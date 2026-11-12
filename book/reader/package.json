@@ -10,7 +10,7 @@
     "dev": "node scripts/build-data.mjs && vite"
   },
   "dependencies": {
-    "markdown-it": "14.1.0",
+    "markdown-it": "14.3.3",
     "mathjax": "3.2.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
