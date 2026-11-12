@@ -1,0 +1,30 @@
+{
+  "c04.stage": {
+    "label": "stage",
+    "text": "The time interval $[t_k,t_{k+1}]$ in which layer $k+1$ grows on the background of the parked layers $0,\\dots,k$. It has four phases: wait, ramp and coast, over-tilt, and hold. Stages are counted from $0$."
+  },
+  "c04.flat-background": {
+    "label": "flat background",
+    "text": "The parked layers seen on the scale of the new layer: near the origin they look like a temperature that changes linearly with height, with a downward gradient dominated by the last parked layer. The new layer feeds on it."
+  },
+  "c04.layer": {
+    "label": "layer",
+    "text": "A plane wave of temperature and vorticity inside a small envelope around the origin, with a polynomial phase and correction pieces. Layer $k+1$ is planted at a tiny seed amplitude at the start of stage $k$ and parked at its end."
+  },
+  "c04.gap-law": {
+    "label": "gap law",
+    "text": "The growth condition on the staircase: every ratio $\\rho_{n+1}=A_{n+1}/A_n$ is at least $e^{67}\\mathfrak A_n^{2.5+3.17(n-1)}$ for $n\\ge1$, together with a first scaled height of at least $10^5$ and floors on the first ratios."
+  },
+  "c04.tstar": {
+    "label": "blowup time",
+    "text": "The time $T^*=\\sup_kt_k$ at which the stages accumulate. The gap law makes the stage lengths summable, so $T^*$ is finite, and the temperature gradient is unbounded as $t\\to T^*$."
+  },
+  "c04.residual-force": {
+    "label": "residual force",
+    "text": "What the designed fields leave over when they are put into the unforced equations: the heat source $f_\\theta=\\partial_t\\theta+u\\cdot\\nabla\\theta$ and the vorticity source $F_\\omega=\\partial_t\\omega+u\\cdot\\nabla\\omega-\\kappa\\partial_0\\theta$. The velocity force is recovered from its curl."
+  },
+  "c04.readout": {
+    "label": "readout",
+    "text": "A statement about the designed fields at chosen points that shows the breakdown: the gradient is at least half the current height somewhere at every time, the temperature stays bounded, and the vorticity at the origin at the landing times is unbounded."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ladder:level-4-lean",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as the README quotes it from ComparatorChallenges/DeGregorioBlowup.lean. The Comparator checks that the theorem of DeGregorio/Comparator/Solution.lean has this type.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.098631, 0.60899, 0.731294, 0.090874]
+      },
+      "title": "Level 4 in Lean",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.60899, 0.330082, 0.60899, 0.330082, 0.624391, 0.098631, 0.624391],
+            [0.131953, 0.624085, 0.588334, 0.624085, 0.588334, 0.639485, 0.131953, 0.639485],
+            [0.148614, 0.639179, 0.763275, 0.639179, 0.763275, 0.65458, 0.148614, 0.65458],
+            [0.165276, 0.654274, 0.380067, 0.654274, 0.380067, 0.669675, 0.165276, 0.669675],
+            [0.181938, 0.669369, 0.696634, 0.669369, 0.696634, 0.684769, 0.181938, 0.684769],
+            [0.181938, 0.684464, 0.829925, 0.684464, 0.829925, 0.699864, 0.181938, 0.699864]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorioBlowup.deGregorio_blowup",
+        "module": "DeGregorio.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorioBlowup.deGregorio_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deGregorio_blowup :\n    ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧\n      ∃ T > 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧\n        ∃ Ω : ℝ → ℝ, ∃ cl cω : ℝ,\n          IsExpandingAsymptoticallySelfSimilarSingularity T w Ω cl cω ∧\n          scalingExponent cl cω = -1 ∧ HasCompactSupport Ω ∧ ∃ Ω', HasH1Derivative Ω Ω' := by",
+            "line": 414
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean",
+            "fragment": "L414"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,871 @@
+{
+  "kind": "curated-mathematical-dependencies",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "description": "Mathematical prerequisites between the main stages of the unforced Euler proof. Each stage is anchored to pinned declarations. For every arrow the generator checks that the module of the later stage imports the module of the earlier one, directly or through other modules; imports are necessary for a proof to use a result, but they do not list the lemmas a proof uses.",
+  "stages": [
+    {
+      "id": "packets",
+      "title": "Packets on a parent flow"
+    },
+    {
+      "id": "correction",
+      "title": "Corrections and the exact child"
+    },
+    {
+      "id": "amplification",
+      "title": "Amplification and frame transfer"
+    },
+    {
+      "id": "iteration",
+      "title": "Scales and the induction"
+    },
+    {
+      "id": "limit",
+      "title": "Limiting datum and breakdown"
+    },
+    {
+      "id": "statement",
+      "title": "Comparator statement"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "deformation",
+      "title": "Deformation along particle paths",
+      "description": "Along the parent flow, Fₜ = MF and Fₜₜ = −HF. The trace of M vanishes, so det F stays equal to one, and pushing a field forward by a determinant-one map keeps its divergence.",
+      "section": "#oe-particles",
+      "sources": [
+        "euler-determinant",
+        "euler-piola"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Packets.Flow.VolumeDivergence"
+      ],
+      "importDepth": 7,
+      "importedModules": 12
+    },
+    {
+      "id": "transverse",
+      "title": "Transported normal and transverse velocity",
+      "description": "The phase normal m = F⁻ᵀm₀ solves mₜ = −Mᵀm, and the transverse velocity keeps m·v = 0.",
+      "section": "#oe-particles",
+      "sources": [
+        "euler-normal"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Transverse.Packets.Data.Time"
+      ],
+      "importDepth": 21,
+      "importedModules": 77
+    },
+    {
+      "id": "profile",
+      "title": "The periodic profile",
+      "description": "f_δ(t) = arctan(sin t/(1 + δ − cos t)) is odd, 2π-periodic and of mean zero, with f′_δ(0) = 1/δ and f′_δ ≥ −1.",
+      "section": "#oe-profile",
+      "sources": [
+        "euler-profile",
+        "euler-profile-peak",
+        "euler-profile-floor",
+        "euler-profile-gevrey"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Analysis.Gevrey.PeriodicProfile"
+      ],
+      "importDepth": 3,
+      "importedModules": 4
+    },
+    {
+      "id": "gevrey",
+      "title": "Order-two Gevrey majorants",
+      "description": "Derivative bounds of the form Rⁿ⁺ᵈ((n + d)!)². A derivative raises the shift d by one, and the triangular estimate solves recursive bounds at the cost of one shift.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-majorant",
+        "euler-triangular"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Analysis.Gevrey.Basic"
+      ],
+      "importDepth": 0,
+      "importedModules": 0
+    },
+    {
+      "id": "mean-inverse",
+      "title": "Mean inverse with localized initial velocity",
+      "description": "The boundary operator is nonnegative. With the pressure upper bound, the initial strain bounds and a short interval, the displacement form is coercive, so the angle-independent correction exists and its initial velocity is compactly supported.",
+      "section": "#oe-inverses",
+      "sources": [
+        "euler-boundary-operator",
+        "euler-mean-coercive"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Mean.Boundary.Operator",
+        "Euler.Mean.Variational.Operator"
+      ],
+      "importDepth": 5,
+      "importedModules": 13
+    },
+    {
+      "id": "expansion",
+      "title": "Expansion in inverse frequency",
+      "description": "The coefficients of the expansion are defined by strong recursion over the order, each from the earlier ones and the two linear inverses.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-profiles"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Profile.Recursion.Basic"
+      ],
+      "importDepth": 7,
+      "importedModules": 16
+    },
+    {
+      "id": "truncation",
+      "title": "Expansion length",
+      "description": "The expansion stops after N_k = ⌊k^ϑ⌋ orders, with ϑ = 10⁻⁶.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-theta",
+        "euler-truncation"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Source.Scales.Frequency"
+      ],
+      "importDepth": 4,
+      "importedModules": 5
+    },
+    {
+      "id": "residual-bound",
+      "title": "Residual of the truncated expansion",
+      "description": "With the mean and transverse inverses supplying the coefficients, the residual of the truncated packet is bounded in the normalized Gevrey norm.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-source-residual"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Source.PacketBounds"
+      ],
+      "importDepth": 57,
+      "importedModules": 800
+    },
+    {
+      "id": "correction",
+      "title": "Exact correction of the residual",
+      "description": "A residual of size 2 exp(−(7/10) X log k), with X = k^ϑ, is removed by a correction of size at most exp(−√X) with zero initial velocity.",
+      "section": "#oe-correction",
+      "sources": [
+        "euler-residual-small",
+        "euler-inviscid"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Correction",
+        "Euler.Packets.Correction.Scalar"
+      ],
+      "importDepth": 44,
+      "importedModules": 260
+    },
+    {
+      "id": "packet-exact",
+      "title": "Leading gradient and pressure Hessian",
+      "description": "Given a correction budget, the gradient of the exact velocity increment differs from αχ₁f′_δ v⊗m, and the pressure-Hessian increment from its rank-one leading term, by a cost over k plus the contribution of the correction.",
+      "section": "#oe-leading",
+      "sources": [
+        "euler-gradient-error",
+        "euler-hessian-error"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Exact.Global.Shear",
+        "Euler.Packets.Exact.PressureError"
+      ],
+      "importDepth": 65,
+      "importedModules": 1005
+    },
+    {
+      "id": "child-map",
+      "title": "Particle map of the child",
+      "description": "For a graph flow with the stated jet bounds, the child particle map, the parent map composed with the slow flow, keeps factorial derivative bounds.",
+      "section": "#oe-leading",
+      "sources": [
+        "euler-child-fields"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Child.Physical.SourceBound"
+      ],
+      "importDepth": 42,
+      "importedModules": 558
+    },
+    {
+      "id": "initial-increment",
+      "title": "Initial increments: size and support",
+      "description": "Under the geometry and frequency guards, with σx ≤ 2, the amplitude is at most a power of the packet parameter times exp(−x/8). The oscillatory increment obeys ℓ⁻ˢkˢ bounds with that factor, the mean increment ℓ⁻ˢk⁻² bounds, and both are supported in the ball of radius two.",
+      "section": "#oe-initial",
+      "sources": [
+        "euler-packet-split",
+        "euler-initial-amplitude",
+        "euler-initial-bounds",
+        "euler-initial-support"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Construction.Stage.InitialInput"
+      ],
+      "importDepth": 74,
+      "importedModules": 1270
+    },
+    {
+      "id": "certificate",
+      "title": "Certified constant 0.6257391613",
+      "description": "Rational interval arithmetic proves 0.6257391613 < (256/257) tanh(√2)/√2.",
+      "section": "#oe-reduction-certificate",
+      "sources": [
+        "euler-certified"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Core.Numerics.CertifiedBounds"
+      ],
+      "importDepth": 0,
+      "importedModules": 0
+    },
+    {
+      "id": "growth",
+      "title": "Growth of the ideal transverse velocity",
+      "description": "For 0 ≤ β ≤ 1/2, solutions of ((1 + (βt²)²)V′)′ = 2(1 − β²t²)V with V(0) = 1 and V′(0) ≥ 0 satisfy V(t) ≥ cosh(t/√2) for t ≥ 0 with βt² ≤ 1, and V(1/√β) ≥ exp(1/(4√β)) for 0 < β ≤ 1/16. Reduction of order keeps a fixed fraction of the growth for every nonnegative initial slope.",
+      "section": "#oe-growth",
+      "sources": [
+        "euler-cosh",
+        "euler-endpoint",
+        "euler-reduction-integral",
+        "euler-slope"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Stability.Relative"
+      ],
+      "importDepth": 2,
+      "importedModules": 3
+    },
+    {
+      "id": "pressure-sign",
+      "title": "The pressure sign m·Mv > 0",
+      "description": "Under all hypotheses of Section 6.4, including transversality m·v = 0, positive scaled velocity V, K ≥ 1, e ≥ 0, and a reference scalar solution with Z(0) = 1 and Z′(0) ≥ 0, the pairing m·Mv is positive at scaled times 1 ≤ τ ≤ Θ. Where the profile slope is positive, the leading pressure increment is negative semidefinite.",
+      "section": "#oe-sign",
+      "sources": [
+        "euler-pressure-sign"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Stability"
+      ],
+      "importDepth": 12,
+      "importedModules": 22
+    },
+    {
+      "id": "history",
+      "title": "Activation through the history problem",
+      "description": "A stationary displacement with zero start selects activation data with v_p ≤ 0 < v_q.",
+      "section": "#oe-history",
+      "sources": [
+        "euler-activation"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Activation"
+      ],
+      "importDepth": 47,
+      "importedModules": 434
+    },
+    {
+      "id": "geometry",
+      "title": "Growth and frame transfer (Proposition 4.1)",
+      "description": "For a parent carrying the shear h q pᵀ, the transported pair m, v grows, keeps the pressure sign, and defines the next frame p₂ = m/|m|, q₂ = v/|v|.",
+      "section": "#oe-transfer",
+      "sources": [
+        "euler-geometry"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification"
+      ],
+      "importDepth": 17,
+      "importedModules": 50
+    },
+    {
+      "id": "packet-choice",
+      "title": "A packet at every admissible frequency",
+      "description": "At a frequency passing the guards, the joined choice provides the correction budget, the graph flow, the child label bounds, the displacement bound and the source errors; from it the smooth child state is built.",
+      "section": "#oe-stage-step",
+      "sources": [
+        "euler-joined-choice",
+        "euler-joined-state"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Construction.Parent.Geometry.JoinedChoice"
+      ],
+      "importDepth": 76,
+      "importedModules": 1364
+    },
+    {
+      "id": "base",
+      "title": "The base flow",
+      "description": "The curl of a cutoff vector potential: compactly supported, odd and divergence free, with gradient equal to the linear shear on the unit ball.",
+      "section": "#oe-base",
+      "sources": [
+        "euler-base-datum",
+        "euler-base-plateau"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Base.Euler.Data.Datum"
+      ],
+      "importDepth": 6,
+      "importedModules": 23
+    },
+    {
+      "id": "scale-formulas",
+      "title": "The scale sequences",
+      "description": "x_j = j²x_{j−1}, and the shear, frequency, spike and support scale are exponentials of ±x_{j−1} divided by j⁵, j², j³ and j^{7/2}.",
+      "section": "#oe-scales",
+      "sources": [
+        "euler-scale-sequence",
+        "euler-shear",
+        "euler-frequency",
+        "euler-spike",
+        "euler-support-scale"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Scales.Source.Sequence"
+      ],
+      "importDepth": 5,
+      "importedModules": 10
+    },
+    {
+      "id": "scale-choice",
+      "title": "One scale choice for every stage",
+      "description": "Constants with J ≥ 3, D ≥ 1334 and X ≥ 8 exist for which the stage guards hold and the stage costs form small series.",
+      "section": "#oe-scales",
+      "sources": [
+        "euler-scales",
+        "euler-exists-scales"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Scales"
+      ],
+      "importDepth": 77,
+      "importedModules": 1368
+    },
+    {
+      "id": "stage",
+      "title": "The stage invariant",
+      "description": "An exact smooth odd Euler state with its horizon, gradient and Hessian bounds, cumulative pressure bound and parent frame.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-stage"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Stage"
+      ],
+      "importDepth": 79,
+      "importedModules": 1370
+    },
+    {
+      "id": "first-stage",
+      "title": "The first stage",
+      "description": "The first packet over the base flow, with shear X¹⁰⁰⁰ present at time zero.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-first-stage"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Base"
+      ],
+      "importDepth": 80,
+      "importedModules": 1432
+    },
+    {
+      "id": "gradient-growth",
+      "title": "Central gradients tend to infinity",
+      "description": "At every stage after the first, the gradient at the origin at the activation time is at least half the parent shear, which is at least n + 1.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-gradient-lower"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Stage.Growth"
+      ],
+      "importDepth": 80,
+      "importedModules": 1371
+    },
+    {
+      "id": "stages",
+      "title": "The infinite family of stages",
+      "description": "Recursion from the first stage by the successor step at one chosen system of scales.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-stages",
+        "euler-successor",
+        "euler-construction-scales",
+        "euler-gradient-top"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction"
+      ],
+      "importDepth": 85,
+      "importedModules": 1476
+    },
+    {
+      "id": "summability",
+      "title": "Summable initial increments",
+      "description": "The Hˢ norms of the oscillatory and mean increments are summable for every s, and the limit is supported in the ball of radius two.",
+      "section": "#oe-limit",
+      "sources": [
+        "euler-high-summable",
+        "euler-mean-summable",
+        "euler-increment-support"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.Limit.Convergence"
+      ],
+      "importDepth": 75,
+      "importedModules": 1308
+    },
+    {
+      "id": "stability",
+      "title": "H³ stability on varying horizons",
+      "description": "Evolutions on shorter intervals whose initial H³ distance to a fixed evolution tends to zero cannot have central gradients tending to infinity.",
+      "section": "#oe-stability",
+      "sources": [
+        "euler-stability"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Stability.VaryingHorizon"
+      ],
+      "importDepth": 47,
+      "importedModules": 521
+    },
+    {
+      "id": "h3-convergence",
+      "title": "H³ convergence at sampled times",
+      "description": "For evolutions on a common fixed interval [0, T], if the initial H³ distances to a fixed evolution tend to zero, so do the H³ distances at any sequence of times in [0, T].",
+      "section": "#oe-stability",
+      "sources": [
+        "euler-h3-convergence"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Analysis.Sobolev.Limits.H3CurlConvergence"
+      ],
+      "importDepth": 46,
+      "importedModules": 519
+    },
+    {
+      "id": "lifespan-api",
+      "title": "Maximal lifespan",
+      "description": "Local existence and failure at one horizon B give a finite lifespan, the supremum of the existence times, at most B.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-lifespan-structure",
+        "euler-exists-lifespan"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Continuation.Lifespan"
+      ],
+      "importDepth": 56,
+      "importedModules": 789
+    },
+    {
+      "id": "datum",
+      "title": "The limiting datum and its lifespan",
+      "description": "The initial data of the stages converge in every Hˢ. The limit has no evolution on the base horizon, hence a finite lifespan.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-initial-datum",
+        "euler-no-base",
+        "euler-finite-lifespan",
+        "euler-lifespan"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown"
+      ],
+      "importDepth": 86,
+      "importedModules": 1532
+    },
+    {
+      "id": "support",
+      "title": "Compact support and T* ≤ 1",
+      "description": "The limiting datum is supported in the closed ball of radius two, and its lifespan is at most the base horizon, which is at most one.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-datum-support",
+        "euler-lifespan-one"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.FiniteLifespan"
+      ],
+      "importDepth": 88,
+      "importedModules": 1572
+    },
+    {
+      "id": "bkm",
+      "title": "Beale–Kato–Majda alternative",
+      "description": "The logarithmic gradient bound and Gronwall make the time integral of the vorticity supremum infinite at a finite lifespan.",
+      "section": "#oe-bkm",
+      "sources": [
+        "euler-bkm-estimate",
+        "euler-bkm"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Continuation.BKM.Basic"
+      ],
+      "importDepth": 60,
+      "importedModules": 822
+    },
+    {
+      "id": "limsup",
+      "title": "Gradient blow-up at T*",
+      "description": "The supremum of the velocity gradient has infinite upper limit as t increases to T*.",
+      "section": "#oe-continuation",
+      "sources": [
+        "euler-limsup"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.C1Limsup"
+      ],
+      "importDepth": 61,
+      "importedModules": 807
+    },
+    {
+      "id": "recovery",
+      "title": "Recovery of an evolution from a classical solution",
+      "description": "A classical global solution whose vorticity is compactly supported is an ordinary evolution near each time, hence agrees with the maximal solution.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-recovery",
+        "euler-identification"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Maximal.Identification",
+        "Euler.Comparator.Recovery.LocalEvolution"
+      ],
+      "importDepth": 58,
+      "importedModules": 836
+    },
+    {
+      "id": "contradiction",
+      "title": "No global classical solution",
+      "description": "A global smooth solution that agrees with the maximal velocity on [0, T*) and whose vorticity stays in a fixed compact set has bounded vorticity there, contradicting the divergent vorticity integral.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-contradiction"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Compactness.Vorticity.Contradiction"
+      ],
+      "importDepth": 61,
+      "importedModules": 827
+    },
+    {
+      "id": "confinement",
+      "title": "Vorticity confinement",
+      "description": "The vorticity of every stage is transported by its flow and stays in one closed ball, of radius two plus a particle displacement cap. H³ convergence passes this support to the maximal solution.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-vorticity-support",
+        "euler-canonical-vorticity",
+        "euler-vorticity-ball"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Vorticity.Confinement.Canonical"
+      ],
+      "importDepth": 88,
+      "importedModules": 1541
+    },
+    {
+      "id": "maximal",
+      "title": "The maximal Sobolev solution",
+      "description": "The maximal velocity, extended by zero, solves the Sobolev class on [0, T*). For T > 0 a solution in that class exists on [0, T] exactly when T < T*; the C¹ norm has infinite upper limit at T* and the vorticity integral diverges.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-maximal-solution",
+        "euler-existence-iff",
+        "euler-maximal-c1",
+        "euler-maximal-vorticity"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Maximal.Solution"
+      ],
+      "importDepth": 91,
+      "importedModules": 1577
+    },
+    {
+      "id": "main",
+      "title": "The exported theorems",
+      "description": "Euler.exists_compact_smooth_euler_singularity, Euler.euler_breakdown_R3 and Euler.exists_compact_smooth_euler_gradient_blowup.",
+      "section": "#oe-theorem",
+      "sources": [
+        "euler-main",
+        "euler-breakdown",
+        "euler-gradient",
+        "euler-no-global"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Solution"
+      ],
+      "importDepth": 92,
+      "importedModules": 1622
+    }
+  ],
+  "edges": [
+    [
+      "gevrey",
+      "profile"
+    ],
+    [
+      "deformation",
+      "packet-choice"
+    ],
+    [
+      "expansion",
+      "residual-bound"
+    ],
+    [
+      "transverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "residual-bound"
+    ],
+    [
+      "mean-inverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "correction"
+    ],
+    [
+      "expansion",
+      "packet-exact"
+    ],
+    [
+      "profile",
+      "packet-exact"
+    ],
+    [
+      "expansion",
+      "initial-increment"
+    ],
+    [
+      "mean-inverse",
+      "initial-increment"
+    ],
+    [
+      "geometry",
+      "initial-increment"
+    ],
+    [
+      "certificate",
+      "growth"
+    ],
+    [
+      "growth",
+      "pressure-sign"
+    ],
+    [
+      "pressure-sign",
+      "geometry"
+    ],
+    [
+      "growth",
+      "geometry"
+    ],
+    [
+      "transverse",
+      "history"
+    ],
+    [
+      "geometry",
+      "packet-choice"
+    ],
+    [
+      "history",
+      "packet-choice"
+    ],
+    [
+      "packet-exact",
+      "packet-choice"
+    ],
+    [
+      "child-map",
+      "packet-choice"
+    ],
+    [
+      "truncation",
+      "packet-choice"
+    ],
+    [
+      "correction",
+      "packet-choice"
+    ],
+    [
+      "residual-bound",
+      "packet-choice"
+    ],
+    [
+      "scale-formulas",
+      "scale-choice"
+    ],
+    [
+      "base",
+      "scale-choice"
+    ],
+    [
+      "scale-choice",
+      "stage"
+    ],
+    [
+      "stage",
+      "first-stage"
+    ],
+    [
+      "base",
+      "first-stage"
+    ],
+    [
+      "packet-exact",
+      "first-stage"
+    ],
+    [
+      "stage",
+      "gradient-growth"
+    ],
+    [
+      "first-stage",
+      "stages"
+    ],
+    [
+      "gradient-growth",
+      "stages"
+    ],
+    [
+      "packet-choice",
+      "stages"
+    ],
+    [
+      "initial-increment",
+      "summability"
+    ],
+    [
+      "scale-formulas",
+      "summability"
+    ],
+    [
+      "stages",
+      "datum"
+    ],
+    [
+      "summability",
+      "datum"
+    ],
+    [
+      "stability",
+      "datum"
+    ],
+    [
+      "lifespan-api",
+      "datum"
+    ],
+    [
+      "datum",
+      "support"
+    ],
+    [
+      "stages",
+      "confinement"
+    ],
+    [
+      "datum",
+      "confinement"
+    ],
+    [
+      "h3-convergence",
+      "confinement"
+    ],
+    [
+      "lifespan-api",
+      "bkm"
+    ],
+    [
+      "lifespan-api",
+      "limsup"
+    ],
+    [
+      "lifespan-api",
+      "recovery"
+    ],
+    [
+      "bkm",
+      "contradiction"
+    ],
+    [
+      "bkm",
+      "maximal"
+    ],
+    [
+      "limsup",
+      "maximal"
+    ],
+    [
+      "recovery",
+      "main"
+    ],
+    [
+      "contradiction",
+      "main"
+    ],
+    [
+      "confinement",
+      "main"
+    ],
+    [
+      "maximal",
+      "main"
+    ],
+    [
+      "support",
+      "main"
+    ]
+  ]
+}

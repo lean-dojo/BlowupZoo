@@ -1,0 +1,48 @@
+The output of the two axiom commands of the main README ("Building and checking", "Axioms"),
+recorded on 2026-11-11 at commit 28518378b0 after a full build. scripts/statement_sheets.py reads
+the lines below and prints them on the sheets; it does not run Lean. To refresh this file, run the
+two commands after `lake build` and paste their output under the two headings.
+
+lake env lean scripts/PrintAxioms.lean
+
+'boussinesq_smooth_force_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoussinesqBlowup.Num.Cert.gradientBlowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'euler_smooth_force_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerBlowup.Num.Cert.theorem01prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'forced_boussinesq_affine_core_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCore.StaircaseBlowupStatement.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Comparator.navier_stokes_breakdown_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Comparator.navier_stokes_breakdown_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokesR3.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.PeriodicPaper.periodic_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.euler_breakdown_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.exists_compact_smooth_euler_singularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.exists_compact_smooth_euler_gradient_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeGregorio.blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeGregorio.blowup_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeGregorioBlowup.deGregorio_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeGregorioBlowup.deGregorio_blowup_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Statement.of_unstableProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.unstableProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NavierStokes.Nonuniqueness.abs_integral_inner_frozenStationaryResidual_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+printf 'import PowerODE.Blowup\nimport Burgers.Blowup\nimport Heat.Blowup\nimport Stretching.Blowup\n#print axioms PowerODE.blowup\n#print axioms Burgers.gradient_blowup\n#print axioms Heat.blowup\n#print axioms Heat.lifespan_le\n#print axioms Stretching.blowup\n' | lake env lean --stdin
+
+'PowerODE.blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Burgers.gradient_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heat.blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heat.lifespan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretching.blowup' depends on axioms: [propext, Classical.choice, Quot.sound]

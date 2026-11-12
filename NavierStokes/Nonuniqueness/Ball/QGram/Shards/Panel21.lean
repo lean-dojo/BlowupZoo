@@ -1,0 +1,141 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G0
+public import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G1
+public import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G2
+public import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G3
+public import NavierStokes.Nonuniqueness.Precomputed
+public meta import NavierStokes.Nonuniqueness.Precomputed
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G0
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G1
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G2
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Shards.P21G3
+
+/-!
+# The Gram kernel on panel `21`
+
+The flags of the `32` nodes of panel `21` and the sums of their weighted pair rows, both sectors,
+from the four shards of the panel.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics Finset
+
+/-- At every node `i < 32` of panel `21` in the odd sector, the `128`-bit flag slot `650`
+is `1`, certifying the packed row guards and the caps on sums of absolute values. -/
+theorem oddFlagsP21 : ∀ i < 32, slot 128 (25 * (25 + 1)) (oddOut 21 i) = 1 := by
+  intro i hi
+  interval_cases i
+  exacts [gramFlagsP21N0.1, gramFlagsP21N1.1, gramFlagsP21N2.1, gramFlagsP21N3.1,
+      gramFlagsP21N4.1, gramFlagsP21N5.1, gramFlagsP21N6.1, gramFlagsP21N7.1,
+      gramFlagsP21N8.1, gramFlagsP21N9.1, gramFlagsP21N10.1, gramFlagsP21N11.1,
+      gramFlagsP21N12.1, gramFlagsP21N13.1, gramFlagsP21N14.1, gramFlagsP21N15.1,
+      gramFlagsP21N16.1, gramFlagsP21N17.1, gramFlagsP21N18.1, gramFlagsP21N19.1,
+      gramFlagsP21N20.1, gramFlagsP21N21.1, gramFlagsP21N22.1, gramFlagsP21N23.1,
+      gramFlagsP21N24.1, gramFlagsP21N25.1, gramFlagsP21N26.1, gramFlagsP21N27.1,
+      gramFlagsP21N28.1, gramFlagsP21N29.1, gramFlagsP21N30.1, gramFlagsP21N31.1]
+
+/-- The weighted pair rows of the `32` nodes of panel `21`, odd sector, plus the bias. -/
+def oddPanelLitP21 : ℕ := precomputed% 20800 0x3304cb3db7f2603f
+  computed_nat% (Int.toNat (
+      ((oddSumLitP21B0 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B1 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B2 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B3 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B4 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B5 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B6 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B7 : ℤ) - zBias 256 650) +
+      zBias 256 650))
+
+/-- The stored odd literal on panel `21`, cast to `ℤ`, equals the sum of all `32` node pair
+rows with weights `gramNodeWeight` at scale `2^64`, plus `zBias 256 650`. Each row has `650`
+signed pair slots, widened from `128` to `256` bits by `pairsWide 650` before weighting. -/
+theorem oddPanelP21 : (oddPanelLitP21 : ℤ) = oddPanelSum 21 + zBias 256 650 := by
+  have hlit : (oddPanelLitP21 : ℤ) =
+      ((oddSumLitP21B0 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B1 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B2 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B3 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B4 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B5 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B6 : ℤ) - zBias 256 650) +
+      ((oddSumLitP21B7 : ℤ) - zBias 256 650) +
+      zBias 256 650 := by decide +kernel
+  have h0 := oddSumP21B0
+  have h1 := oddSumP21B1
+  have h2 := oddSumP21B2
+  have h3 := oddSumP21B3
+  have h4 := oddSumP21B4
+  have h5 := oddSumP21B5
+  have h6 := oddSumP21B6
+  have h7 := oddSumP21B7
+  unfold oddPanelSum
+  simp only [sum_range_succ, sum_range_zero, zero_add]
+  linear_combination hlit + h0 + h1 + h2 + h3 + h4 + h5 + h6 + h7
+
+/-- At every node `i < 32` of panel `21` in the even sector, the `128`-bit flag slot `380`
+is `1`, certifying the packed row guards and the caps on sums of absolute values. -/
+theorem evenFlagsP21 : ∀ i < 32, slot 128 (19 * (19 + 1)) (evenOut 21 i) = 1 := by
+  intro i hi
+  interval_cases i
+  exacts [gramFlagsP21N0.2, gramFlagsP21N1.2, gramFlagsP21N2.2, gramFlagsP21N3.2,
+      gramFlagsP21N4.2, gramFlagsP21N5.2, gramFlagsP21N6.2, gramFlagsP21N7.2,
+      gramFlagsP21N8.2, gramFlagsP21N9.2, gramFlagsP21N10.2, gramFlagsP21N11.2,
+      gramFlagsP21N12.2, gramFlagsP21N13.2, gramFlagsP21N14.2, gramFlagsP21N15.2,
+      gramFlagsP21N16.2, gramFlagsP21N17.2, gramFlagsP21N18.2, gramFlagsP21N19.2,
+      gramFlagsP21N20.2, gramFlagsP21N21.2, gramFlagsP21N22.2, gramFlagsP21N23.2,
+      gramFlagsP21N24.2, gramFlagsP21N25.2, gramFlagsP21N26.2, gramFlagsP21N27.2,
+      gramFlagsP21N28.2, gramFlagsP21N29.2, gramFlagsP21N30.2, gramFlagsP21N31.2]
+
+/-- The weighted pair rows of the `32` nodes of panel `21`, even sector, plus the bias. -/
+def evenPanelLitP21 : ℕ := precomputed% 12160 0xbb463691874aa3d6
+  computed_nat% (Int.toNat (
+      ((evenSumLitP21B0 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B1 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B2 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B3 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B4 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B5 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B6 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B7 : ℤ) - zBias 256 380) +
+      zBias 256 380))
+
+/-- The stored even literal on panel `21`, cast to `ℤ`, equals the sum of all `32` node pair
+rows with weights `gramNodeWeight` at scale `2^64`, plus `zBias 256 380`. Each row has `380`
+signed pair slots, widened from `128` to `256` bits by `pairsWide 380` before weighting. -/
+theorem evenPanelP21 : (evenPanelLitP21 : ℤ) = evenPanelSum 21 + zBias 256 380 := by
+  have hlit : (evenPanelLitP21 : ℤ) =
+      ((evenSumLitP21B0 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B1 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B2 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B3 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B4 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B5 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B6 : ℤ) - zBias 256 380) +
+      ((evenSumLitP21B7 : ℤ) - zBias 256 380) +
+      zBias 256 380 := by decide +kernel
+  have h0 := evenSumP21B0
+  have h1 := evenSumP21B1
+  have h2 := evenSumP21B2
+  have h3 := evenSumP21B3
+  have h4 := evenSumP21B4
+  have h5 := evenSumP21B5
+  have h6 := evenSumP21B6
+  have h7 := evenSumP21B7
+  unfold evenPanelSum
+  simp only [sum_range_succ, sum_range_zero, zero_add]
+  linear_combination hlit + h0 + h1 + h2 + h3 + h4 + h5 + h6 + h7
+
+end NavierStokes.Nonuniqueness.Ball

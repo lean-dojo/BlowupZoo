@@ -1,0 +1,18 @@
+[
+  {
+    "key": "beale1984",
+    "authors": "J. Thomas Beale, Tosio Kato, and Andrew Majda",
+    "title": "Remarks on the breakdown of smooth solutions for the 3-D Euler equations",
+    "venue": "Communications in Mathematical Physics 94 (1984), no. 1, 61 to 66",
+    "year": "1984",
+    "url": "https://doi.org/10.1007/BF01212349"
+  },
+  {
+    "key": "majda_bertozzi",
+    "authors": "Andrew J. Majda and Andrea L. Bertozzi",
+    "title": "Vorticity and Incompressible Flow",
+    "venue": "Cambridge University Press",
+    "year": "2001",
+    "url": "https://doi.org/10.1017/CBO9780511613203"
+  }
+]

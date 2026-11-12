@@ -1,0 +1,69 @@
+{
+  "id": "openai-ns:alternative-d",
+  "relation": "exactMatch",
+  "note": "Exact match: Alternative (D), with the periodic pressure of the erratum to the problem statement. The proof derives it from NavierStokes.PeriodicPaper.periodic_corollary with the zero datum.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "citation": {
+        "id": "openai-navier-stokes-2026",
+        "type": "report",
+        "title": "Finite time blowup for Navier–Stokes",
+        "author": [
+          {
+            "literal": "OpenAI"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026]
+          ]
+        },
+        "URL": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.246067, 0.855971, 0.220974, 0.018783]
+      },
+      "title": "Alternative (D) from Corollary 10.6",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "openai-navier-stokes-2026",
+          "bytes": 2959204,
+          "physical_page_count": 166
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

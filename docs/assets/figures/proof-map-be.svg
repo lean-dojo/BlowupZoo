@@ -1,0 +1,1380 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 2759.95 1240.50" id="pm-be-parts" aria-labelledby="pm-be-parts-title pm-be-parts-desc" width="2760pt" height="1241pt">
+<title id="pm-be-parts-title">Main declarations of the Alpöge–Buckmaster formalization and their dependencies (by part of the proof)</title><desc id="pm-be-parts-desc">Read from top to bottom. An arrow runs from a declaration to one whose statement or proof names it, directly or through declarations not drawn; arrows implied by a longer path are omitted. Dashed lines join each challenge statement to the solution theorem that Comparator compares with it.</desc><style>text{font-family:"DejaVu Sans",system-ui,sans-serif}text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace}</style><g id="be-parts-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1222.5)">
+<g id="be-parts-clust1" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M2008,-707.5C2008,-707.5 2525.9,-707.5 2525.9,-707.5 2531.9,-707.5 2537.9,-713.5 2537.9,-719.5 2537.9,-719.5 2537.9,-1103.5 2537.9,-1103.5 2537.9,-1109.5 2531.9,-1115.5 2525.9,-1115.5 2525.9,-1115.5 2008,-1115.5 2008,-1115.5 2002,-1115.5 1996,-1109.5 1996,-1103.5 1996,-1103.5 1996,-719.5 1996,-719.5 1996,-713.5 2002,-707.5 2008,-707.5" />
+<text text-anchor="middle" x="2071.95" y="-1101.5" fill="#5a6058" style="font-size:12.5px">Stages and the tower</text>
+</g>
+<g id="be-parts-clust2" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M843,-958C843,-958 1171,-958 1171,-958 1177,-958 1183,-964 1183,-970 1183,-970 1183,-1184.5 1183,-1184.5 1183,-1190.5 1177,-1196.5 1171,-1196.5 1171,-1196.5 843,-1196.5 843,-1196.5 837,-1196.5 831,-1190.5 831,-1184.5 831,-1184.5 831,-970 831,-970 831,-964 837,-958 843,-958" />
+<text text-anchor="middle" x="943.95" y="-1182.5" fill="#5a6058" style="font-size:12.5px">Interval certificates and windows</text>
+</g>
+<g id="be-parts-clust3" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1222,-562.5C1222,-562.5 1938,-562.5 1938,-562.5 1944,-562.5 1950,-568.5 1950,-574.5 1950,-574.5 1950,-919 1950,-919 1950,-925 1944,-931 1938,-931 1938,-931 1222,-931 1222,-931 1216,-931 1210,-925 1210,-919 1210,-919 1210,-574.5 1210,-574.5 1210,-568.5 1216,-562.5 1222,-562.5" />
+<text text-anchor="middle" x="1318.95" y="-917" fill="#5a6058" style="font-size:12.5px">Force, readouts and uniqueness</text>
+</g>
+<g id="be-parts-clust4" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M2383.9,-8C2383.9,-8 2703.9,-8 2703.9,-8 2709.9,-8 2715.9,-14 2715.9,-20 2715.9,-20 2715.9,-522.8 2715.9,-522.8 2715.9,-528.8 2709.9,-534.8 2703.9,-534.8 2703.9,-534.8 2383.9,-534.8 2383.9,-534.8 2377.9,-534.8 2371.9,-528.8 2371.9,-522.8 2371.9,-522.8 2371.9,-20 2371.9,-20 2371.9,-14 2377.9,-8 2383.9,-8" />
+<text text-anchor="middle" x="2480.95" y="-520.75" fill="#5a6058" style="font-size:12.5px">Assembly of the planar theorem</text>
+</g>
+<g id="be-parts-clust5" class="pm-part">
+</g>
+<g id="be-parts-clust6" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M41,-79.5C41,-79.5 1055,-79.5 1055,-79.5 1061,-79.5 1067,-85.5 1067,-91.5 1067,-91.5 1067,-523.5 1067,-523.5 1067,-529.5 1061,-535.5 1055,-535.5 1055,-535.5 41,-535.5 41,-535.5 35,-535.5 28.9,-529.5 28.9,-523.5 28.9,-523.5 28.9,-91.5 28.9,-91.5 28.9,-85.5 35,-79.5 41,-79.5" />
+<text text-anchor="middle" x="133.95" y="-521.5" fill="#5a6058" style="font-size:12.5px">The ring and three dimensions</text>
+</g>
+<g id="be-parts-clust7" class="pm-part">
+</g>
+<g id="be-parts-clust8" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1181,-234.8C1181,-234.8 2351.9,-234.8 2351.9,-234.8 2357.9,-234.8 2363.9,-240.8 2363.9,-246.8 2363.9,-246.8 2363.9,-522.8 2363.9,-522.8 2363.9,-528.8 2357.9,-534.8 2351.9,-534.8 2351.9,-534.8 1181,-534.8 1181,-534.8 1175,-534.8 1169,-528.8 1169,-522.8 1169,-522.8 1169,-246.8 1169,-246.8 1169,-240.8 1175,-234.8 1181,-234.8" />
+<text text-anchor="middle" x="1223.45" y="-520.75" fill="#5a6058" style="font-size:12.5px">The affine core</text>
+</g>
+<g id="be-parts-clust9" class="pm-part">
+</g>
+
+<g id="be-parts-e-tower--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d13 d14 d16 d17 d18 d30" data-from="tower" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2525.8,-984.3C2557.4,-977.6 2591.4,-964.7 2613.9,-940 2633.3,-918.8 2626.9,-905.5 2626.9,-876.8 2626.9,-876.8 2626.9,-876.8 2626.9,-594.8 2626.9,-564.3 2623.4,-529.4 2620.5,-506.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2622.4,-505.9 2619.8,-500.7 2618.6,-506.4 2622.4,-505.9" />
+</g>
+
+
+<g id="be-parts-e-theorem-h--tower" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 d14 d17 d18 d30" data-from="theorem-h" data-to="tower" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2483.5,-755.6C2496,-762.9 2508.5,-772.8 2515.9,-785.5 2531.5,-812 2519.1,-823.8 2519.9,-854.5 2521.1,-892.5 2537.8,-906.5 2519.9,-940 2513.1,-952.9 2501.4,-963.1 2489.2,-970.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2488,-969.3 2484.3,-973.8 2490,-972.6 2488,-969.3" />
+</g>
+
+<g id="be-parts-e-base--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d15 d17 d18 d30" data-from="base" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2282.1,-719.3C2344.8,-674.6 2512.9,-554.7 2584.2,-503.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2585.4,-505.3 2588.8,-500.6 2583.2,-502.2 2585.4,-505.3" />
+</g>
+
+
+<g id="be-parts-e-glue--tower" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 d16" data-from="glue" data-to="tower" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2443.9,-1045.3C2443.9,-1036.5 2443.9,-1025.7 2443.9,-1016.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2445.9,-1016 2443.9,-1010.5 2442,-1016 2445.9,-1016" />
+</g>
+
+<g id="be-parts-e-tower-field--theorem-h" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 u14 d17 d30" data-from="tower-field" data-to="theorem-h" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2432.6,-785.4C2434.1,-777.9 2435.8,-769.2 2437.4,-761.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2439.4,-761.3 2438.6,-755.6 2435.6,-760.6 2439.4,-761.3" />
+</g>
+
+<g id="be-parts-e-tower-field--base" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u15 d17 d30" data-from="tower-field" data-to="base" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2380.4,-785.4C2357.7,-776.7 2330.8,-766.4 2307.9,-757.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2308.3,-755.7 2302.5,-755.6 2307,-759.3 2308.3,-755.7" />
+</g>
+
+<g id="be-parts-e-prop49--theorem-h" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 u14 d18 d30" data-from="prop49" data-to="theorem-h" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2302.1,-787C2328.3,-777.9 2360.5,-766.7 2387.4,-757.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2388.1,-759.2 2392.7,-755.6 2386.9,-755.5 2388.1,-759.2" />
+</g>
+
+<g id="be-parts-e-prop49--base" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u15 d18 d30" data-from="prop49" data-to="base" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2254.3,-786.8C2254.9,-779 2255.6,-769.8 2256.2,-761.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2258.1,-761.5 2256.6,-755.8 2254.3,-761.2 2258.1,-761.5" />
+</g>
+
+<g id="be-parts-e-prop49--tstar" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u20 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36 d18 d30" data-from="prop49" data-to="tstar" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2208.7,-787C2185.4,-778 2156.7,-766.9 2132.6,-757.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2133.1,-755.8 2127.2,-755.6 2131.7,-759.3 2133.1,-755.8" />
+</g>
+
+<g id="be-parts-e-tail--tstar" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u20 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36 d19" data-from="tail" data-to="tstar" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2090.1,-785.4C2089,-777.9 2087.7,-769.2 2086.4,-761.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2088.3,-760.7 2085.6,-755.6 2084.5,-761.3 2088.3,-760.7" />
+</g>
+
+<g id="be-parts-e-tstar--readout-grad" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u24 d18 d19 d20 d30" data-from="tstar" data-to="readout-grad" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2083.9,-719.1C2084,-699 2080.9,-666.2 2061.9,-647 2045,-629.9 1991.5,-617.1 1943.2,-608.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1943.4,-606.8 1937.7,-607.8 1942.8,-610.6 1943.4,-606.8" />
+</g>
+
+<g id="be-parts-e-tstar--theta-bounded" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u25 d18 d19 d20 d30" data-from="tstar" data-to="theta-bounded" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2068.2,-719.4C2049.2,-698.5 2014,-664 1976,-647 1890.2,-608.8 1859.2,-634.2 1767,-617 1765.8,-616.8 1764.8,-616.6 1763.6,-616.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1763.8,-614.5 1758,-615.3 1763.1,-618.2 1763.8,-614.5" />
+</g>
+
+<g id="be-parts-e-tstar--readout-vort" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u26 d18 d19 d20 d30" data-from="tstar" data-to="readout-vort" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2014.3,-719.5C1994.9,-715.1 1973.7,-710.7 1954,-707.5 1876.3,-694.9 1855.8,-700.8 1778,-689.5 1771.1,-688.5 1764,-687.4 1756.9,-686.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1757.2,-684.3 1751.5,-685.3 1756.6,-688.1 1757.2,-684.3" />
+</g>
+
+<g id="be-parts-e-tstar--staircase" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u22 u27 d18 d19 d20 d30" data-from="tstar" data-to="staircase" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2026.9,-719.4C1995.3,-709.8 1955.9,-697.8 1923.5,-688" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1923.8,-686 1918,-686.3 1922.7,-689.7 1923.8,-686" />
+</g>
+
+<g id="be-parts-e-tstar--designed" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u29 d18 d19 d20 d30" data-from="tstar" data-to="designed" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2017.4,-719.5C1997.2,-714.8 1974.8,-710.3 1954,-707.5 1789.5,-685.2 1745.4,-712 1581,-689.5 1580,-689.4 1579,-689.2 1578,-689.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1578.1,-687.1 1572.4,-688.2 1577.5,-691 1578.1,-687.1" />
+</g>
+
+<g id="be-parts-e-tstar--ring-design" class="pm-edge u32 u33 u35 u36 d18 d19 d20 d30" data-from="tstar" data-to="ring-design" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2087.8,-719.5C2092.2,-700.6 2096.3,-669.7 2083.9,-647 2051.1,-586.4 2019.7,-583.2 1954,-562.5 1786.6,-509.8 1337.2,-568.9 1165,-535.5 1157.2,-534 960.4,-461.6 864.5,-426.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="865,-424.4 859.2,-424.3 863.7,-428 865,-424.4" />
+</g>
+
+
+<g id="be-parts-e-beta--lemma751" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u22 d21" data-from="beta" data-to="lemma751" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2138.1,-982.7C2195.2,-975.6 2280.5,-965.3 2354.9,-958 2379.9,-955.5 2562.9,-958.4 2579.9,-940 2625.5,-890.7 2543.3,-715.1 2533.9,-707.5 2521.2,-697.1 1962.3,-648.3 1946,-647 1716.5,-628.5 1657,-648.5 1429,-617 1424.3,-616.4 1419.5,-615.6 1414.7,-614.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1414.8,-612.8 1409.1,-613.8 1414.2,-616.6 1414.8,-612.8" />
+</g>
+
+<g id="be-parts-e-beta--ring-design" class="pm-edge u32 u33 u35 u36 d21" data-from="beta" data-to="ring-design" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2007.9,-988.8C1833.7,-982.4 1359.3,-962.5 1206,-931 946,-877.5 232.3,-752.1 79,-535.5 -49.8,-353.7 105.7,-505.8 717,-427.5 722,-426.9 727.1,-426.1 732.3,-425.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="732.9,-427.1 738,-424.3 732.2,-423.3 732.9,-427.1" />
+</g>
+
+
+<g id="be-parts-e-windows-of-certs--certified" class="pm-edge u0 u1 u2 d3 d4 d5 d6" data-from="windows-of-certs" data-to="certified" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1092,-970.8C1092,-947.9 1092,-909.7 1092,-876.8 1092,-876.8 1092,-876.8 1092,-667.2 1092,-587.4 1128.9,-385.7 1168,-316 1193.5,-270.4 1204.8,-255.1 1253,-234.8 1357.2,-190.7 2141.8,-188.5 2389.3,-189" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2389.6,-190.9 2395.1,-189 2389.6,-187.1 2389.6,-190.9" />
+</g>
+
+
+<g id="be-parts-e-check-piece--windows-of-certs" class="pm-edge u0 u1 u2 u3 d4 d5 d6" data-from="check-piece" data-to="windows-of-certs" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1063.4,-1043.9C1067.8,-1036 1073,-1026.8 1077.8,-1018.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1079.6,-1018.9 1080.7,-1013.1 1076.3,-1017 1079.6,-1018.9" />
+</g>
+
+<g id="be-parts-e-tube--check-piece" class="pm-edge u0 u1 u2 u3 u4 d5" data-from="tube" data-to="check-piece" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M939.6,-1123.4C961.5,-1112.1 989.5,-1097.5 1012.2,-1085.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1013.3,-1087.3 1017.3,-1083 1011.5,-1083.9 1013.3,-1087.3" />
+</g>
+
+<g id="be-parts-e-tube--euler-windows" class="pm-edge u32 u33 u34 d5" data-from="tube" data-to="euler-windows" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M843.4,-1142.6C666.7,-1142.8 163.9,-1131.3 163.9,-993 163.9,-993 163.9,-993 163.9,-594.8 163.9,-564.8 167.7,-530.6 170.9,-507.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="172.8,-507.6 171.7,-501.9 169,-507.1 172.8,-507.6" />
+</g>
+
+<g id="be-parts-e-eval--check-piece" class="pm-edge u0 u1 u2 u3 u4 d6" data-from="eval" data-to="check-piece" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1053,-1123.2C1053,-1112.9 1053,-1099.8 1053,-1088.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1054.9,-1088.6 1053,-1083.1 1051,-1088.6 1054.9,-1088.6" />
+</g>
+
+<g id="be-parts-e-eval--euler-windows" class="pm-edge u32 u33 u34 d6" data-from="eval" data-to="euler-windows" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M980.8,-1125.3C816.2,-1087.2 426.9,-996.5 426.9,-993 426.9,-993 426.9,-993 426.9,-594.8 426.9,-520.6 338,-567.2 270.9,-535.5 251.6,-526.3 230.9,-514.7 213.7,-504.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="214.6,-502.9 208.9,-501.7 212.7,-506.2 214.6,-502.9" />
+</g>
+
+<g id="be-parts-e-table--cert-theorem01" class="pm-edge u0 u1 d7" data-from="table" data-to="cert-theorem01" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M957.5,-969.9C987.3,-950.1 1024,-917.5 1024,-876.8 1024,-876.8 1024,-876.8 1024,-804 1024,-698.2 1114,-442.3 1114,-336.5 1114,-336.5 1114,-336.5 1114,-263.8 1114,-136.3 2070.7,-114.8 2378.1,-111.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2378.4,-113.2 2383.9,-111.2 2378.4,-109.3 2378.4,-113.2" />
+</g>
+
+<g id="be-parts-e-table--euler-windows" class="pm-edge u32 u33 u34 d7" data-from="table" data-to="euler-windows" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M843.4,-987.9C768.6,-980.3 666,-955.4 666,-876.8 666,-876.8 666,-876.8 666,-594.8 666,-506 356.2,-560.4 270.9,-535.5 248.7,-529 226.1,-516.4 208.4,-504.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="209.2,-503.1 203.6,-501.7 207.1,-506.4 209.2,-503.1" />
+</g>
+
+
+<g id="be-parts-e-lemma751--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d21 d22 d23 d27 d30 d31" data-from="lemma751" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1377,-577.7C1392.8,-571.7 1411.5,-565.7 1429,-562.5 1443.9,-559.8 2511.3,-539.8 2525.9,-535.5 2548.1,-529 2570.4,-515.7 2587.3,-503.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2588.6,-505.3 2592,-500.5 2586.4,-502.1 2588.6,-505.3" />
+</g>
+
+
+<g id="be-parts-e-lemma02--lemma751" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u22 d23" data-from="lemma02" data-to="lemma751" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1505.3,-857.6C1483.8,-825.5 1436.9,-753.7 1404,-689.5 1394.6,-671.2 1397.3,-664.1 1386,-647 1379,-636.5 1369.7,-626.4 1361.1,-617.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1362.2,-616.3 1356.9,-613.9 1359.5,-619.1 1362.2,-616.3" />
+</g>
+
+<g id="be-parts-e-readout-grad--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d24 d30" data-from="readout-grad" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1937.9,-586.6C2046.3,-576 2243.3,-557.2 2411.9,-543.5 2437.3,-541.5 2501.7,-543.2 2525.9,-535.5 2547.7,-528.6 2569.6,-515.6 2586.5,-503.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2587.7,-505.4 2591.1,-500.7 2585.5,-502.3 2587.7,-505.4" />
+</g>
+
+
+<g id="be-parts-e-theta-bounded--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d25 d30" data-from="theta-bounded" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1725.2,-574.7C1738.5,-569.8 1753.1,-565.2 1767,-562.5 1808.4,-554.4 2485.5,-547.5 2525.9,-535.5 2547.9,-529 2570,-515.8 2586.9,-504" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2588.2,-505.4 2591.6,-500.7 2586,-502.3 2588.2,-505.4" />
+</g>
+
+
+<g id="be-parts-e-readout-vort--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d26 d30" data-from="readout-vort" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1597.9,-650.2C1591.8,-649 1585.8,-647.9 1580,-647 1428.7,-623.3 1138.8,-671.9 1246,-562.5 1295.7,-511.7 2457.6,-555.3 2525.9,-535.5 2548.2,-529.1 2570.4,-515.8 2587.3,-503.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2588.6,-505.3 2592,-500.5 2586.4,-502.2 2588.6,-505.3" />
+</g>
+
+
+<g id="be-parts-e-staircase--lemma751" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u22 d18 d19 d20 d27 d30" data-from="staircase" data-to="lemma751" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1785.8,-651.2C1777.1,-649.7 1768.3,-648.2 1760,-647 1613.8,-625.9 1574.9,-639.6 1429,-617 1424.7,-616.3 1420.3,-615.6 1415.9,-614.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1416.1,-612.9 1410.4,-613.8 1415.4,-616.7 1416.1,-612.9" />
+</g>
+
+<g id="be-parts-e-uniqueness--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d28 d30" data-from="uniqueness" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1545.5,-577.7C1559.6,-571.7 1576.2,-565.7 1592,-562.5 1617.4,-557.3 2501.1,-542.8 2525.9,-535.5 2548,-529 2570.1,-515.9 2587,-504" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2588.2,-505.5 2591.6,-500.8 2586,-502.4 2588.2,-505.5" />
+</g>
+
+<g id="be-parts-e-uniqueness--affine-parts" class="pm-edge u47 u48 u49 u51 d28 d30" data-from="uniqueness" data-to="affine-parts" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1545.9,-577.7C1560,-571.8 1576.4,-565.9 1592,-562.5 1668.5,-545.8 1865.7,-546.9 1944,-543.5 1971,-542.3 2162.1,-543.5 2187.9,-535.5 2210.7,-528.4 2233.3,-513.6 2249.6,-501.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2250.8,-502.6 2254,-497.7 2248.5,-499.6 2250.8,-502.6" />
+</g>
+
+<g id="be-parts-e-uniqueness--thm75" class="pm-edge u47 u48 u49 u55 d28 d30" data-from="uniqueness" data-to="thm75" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1546.3,-577.6C1560.3,-571.8 1576.6,-565.9 1592,-562.5 1721.5,-533.6 1757.5,-551.3 1890,-543.5 1923,-541.6 2007.8,-546.8 2039,-535.5 2058,-528.6 2076.3,-515.1 2090,-503.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2091.6,-504.3 2094.4,-499.2 2089,-501.4 2091.6,-504.3" />
+</g>
+
+
+<g id="be-parts-e-designed--theorem01-at" class="pm-edge u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d29 d30" data-from="designed" data-to="theorem01-at" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1411.8,-651.8C1403.1,-650.2 1394.3,-648.5 1386,-647 1348.7,-640.1 1242.3,-646.1 1218,-617 1202.4,-598.4 1202,-580.8 1218,-562.5 1258,-516.5 1293.1,-547.9 1354,-543.5 1386.4,-541.1 2494.6,-544.4 2525.9,-535.5 2548.2,-529.2 2570.5,-515.9 2587.4,-504" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2588.7,-505.4 2592,-500.6 2586.4,-502.3 2588.7,-505.4" />
+</g>
+
+
+<g id="be-parts-e-potential--tower-field" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 u14 u15 u17 d30" data-from="potential" data-to="tower-field" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1810.1,-868.6C1968.1,-856.1 2316.1,-828.3 2341.9,-824.5 2342.8,-824.4 2343.6,-824.3 2344.4,-824.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2344.7,-826 2349.8,-823.3 2344.1,-822.2 2344.7,-826" />
+</g>
+
+<g id="be-parts-e-potential--prop49" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u13 u14 u15 u18 u20 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36 d30" data-from="potential" data-to="prop49" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1810.3,-867.8C1896.8,-859.6 2040.9,-844.4 2163.9,-824.5 2164.9,-824.3 2165.9,-824.2 2166.9,-824" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2167.4,-825.9 2172.5,-823.1 2166.7,-822.1 2167.4,-825.9" />
+</g>
+
+<g id="be-parts-e-potential--uniqueness" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u28 u47 u48 u49 u51 u55 d30" data-from="potential" data-to="uniqueness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1739,-854.6C1753.2,-804.9 1786.1,-678.2 1760,-647 1735.6,-617.9 1629,-624.9 1592,-617 1589,-616.4 1586,-615.7 1582.9,-615" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1583.2,-613.1 1577.4,-613.8 1582.4,-616.9 1583.2,-613.1" />
+</g>
+
+<g id="be-parts-e-potential--pol-pair" class="pm-edge u32 u33 u35 u38 u40 d30" data-from="potential" data-to="pol-pair" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1655.7,-858.5C1463.6,-818.4 948.8,-713.5 516,-647 414.1,-631.4 386.1,-641.3 285.9,-617 182.2,-591.8 121.3,-622.9 60,-535.5 40,-507.1 43.5,-488 60,-457.5 66.2,-445.8 76.6,-436.4 87.7,-429" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="88.8,-430.5 92.4,-425.9 86.8,-427.3 88.8,-430.5" />
+</g>
+
+<g id="be-parts-e-bogovskii--lemma751" class="pm-edge u0 u1 u2 u8 u9 u10 u12 u22 d31" data-from="bogovskii" data-to="lemma751" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1308.9,-650.2C1313.8,-640.9 1319.9,-629.3 1325.2,-619.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1327,-619.9 1327.8,-614.1 1323.6,-618.1 1327,-619.9" />
+</g>
+
+<g id="be-parts-e-bogovskii--pol-pair" class="pm-edge u32 u33 u35 u38 u40 d31" data-from="bogovskii" data-to="pol-pair" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1222.4,-659.6C955.2,-633 88.6,-546.2 79,-535.5 55.8,-509.7 64.7,-489.1 79,-457.5 83.8,-446.6 92.4,-437.2 101.4,-429.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="102.8,-430.9 105.8,-425.9 100.3,-427.9 102.8,-430.9" />
+</g>
+
+<g id="be-parts-c-cc-bouss--bouss-solution" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M2536.1,-38C2541.3,-38 2546.6,-38 2551.9,-38" />
+</g>
+
+<g id="be-parts-e-cert-theorem01--bouss-solution" class="pm-edge u0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="cert-theorem01" data-to="bouss-solution" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2522.6,-85.9C2542.4,-77.1 2565,-67 2584.1,-58.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2585.2,-60.2 2589.4,-56.2 2583.6,-56.6 2585.2,-60.2" />
+</g>
+
+<g id="be-parts-e-certified--cert-theorem01" class="pm-edge u0 u1 d2 d3 d4 d5 d6 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="certified" data-to="cert-theorem01" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2466.5,-163C2467.3,-155.3 2468.2,-146.8 2469,-138.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2470.9,-138.7 2469.6,-133.1 2467.1,-138.3 2470.9,-138.7" />
+</g>
+
+<g id="be-parts-e-theorem01pp--certified" class="pm-edge u0 u1 u2 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="theorem01pp" data-to="certified" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2463.9,-243.4C2463.9,-235.8 2463.9,-227.1 2463.9,-218.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2465.9,-218.8 2463.9,-213.3 2462,-218.8 2465.9,-218.8" />
+</g>
+
+<g id="be-parts-e-theorem01p--theorem01pp" class="pm-edge u0 u1 u2 u8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="theorem01p" data-to="theorem01pp" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2463.9,-315.7C2463.9,-308.4 2463.9,-299.8 2463.9,-291.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2465.9,-291.5 2463.9,-286 2462,-291.5 2465.9,-291.5" />
+</g>
+
+<g id="be-parts-e-theorem01--theorem01p" class="pm-edge u0 u1 u2 u8 u9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="theorem01" data-to="theorem01p" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2463.9,-386.5C2463.9,-378.6 2463.9,-369.3 2463.9,-360.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2465.9,-360.8 2463.9,-355.3 2462,-360.8 2465.9,-360.8" />
+</g>
+
+<g id="be-parts-e-rescale--theorem01" class="pm-edge u0 u1 u2 u8 u9 u10 d11" data-from="rescale" data-to="theorem01" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2454.1,-461.2C2455.7,-452.3 2457.8,-441.2 2459.5,-431.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2461.5,-431.6 2460.6,-425.8 2457.7,-430.9 2461.5,-431.6" />
+</g>
+
+<g id="be-parts-e-theorem01-at--theorem01" class="pm-edge u0 u1 u2 u8 u9 u10 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="theorem01-at" data-to="theorem01" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2573.9,-458.5C2553.6,-449 2529.4,-437.7 2508.9,-428.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2509.6,-426.4 2503.8,-425.8 2507.9,-429.9 2509.6,-426.4" />
+</g>
+
+<g id="be-parts-c-cc-euler--euler-solution" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M739.2,-109.5C734,-109.5 728.8,-109.5 723.5,-109.5" />
+</g>
+
+<g id="be-parts-e-euler-cert--euler-solution" class="pm-edge u32 d5 d6 d7 d18 d19 d20 d21 d30 d31 d33 d34 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46" data-from="euler-cert" data-to="euler-solution" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M623.3,-168.7C630,-157.7 638.5,-143.8 645.6,-132.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="647.2,-133.3 648.5,-127.6 644,-131.3 647.2,-133.3" />
+</g>
+
+<g id="be-parts-e-euler-windows--euler-cert" class="pm-edge u32 u33 d5 d6 d7 d34" data-from="euler-windows" data-to="euler-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M86.8,-457.7C72.6,-450.4 59.8,-440.6 51,-427.5 40.4,-411.8 40,-400.4 51,-385 164,-225.8 416.5,-195 540.5,-189.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="540.9,-191.7 546.3,-189.5 540.7,-187.8 540.9,-191.7" />
+</g>
+
+<g id="be-parts-e-ring-theorem--euler-cert" class="pm-edge u32 u33 d18 d19 d20 d21 d30 d31 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46" data-from="ring-theorem" data-to="euler-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M612,-244.9C612,-235.3 612,-223.6 612,-213.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="613.9,-213.3 612,-207.8 610,-213.3 613.9,-213.3" />
+</g>
+
+<g id="be-parts-e-ring-design--ring-theorem" class="pm-edge u32 u33 u35 d18 d19 d20 d21 d30 d36 d37" data-from="ring-design" data-to="ring-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M788.3,-388.1C751.8,-362.8 683.5,-315.4 643.5,-287.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="644.3,-285.9 638.7,-284.3 642.1,-289.1 644.3,-285.9" />
+</g>
+
+<g id="be-parts-e-ring-tower--ring-design" class="pm-edge u32 u33 u35 u36 d37" data-from="ring-tower" data-to="ring-design" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M853.1,-461.2C845.9,-451.5 836.8,-439.3 829.1,-428.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="830.5,-427.6 825.7,-424.3 827.4,-429.9 830.5,-427.6" />
+</g>
+
+<g id="be-parts-e-ring-root--ring-theorem" class="pm-edge u32 u33 u35 d30 d31 d38 d39 d40 d41 d42 d43 d44 d45 d46" data-from="ring-root" data-to="ring-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M544.4,-315.7C556,-307.1 570,-296.8 582.1,-287.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="583.6,-289.1 586.9,-284.3 581.3,-286 583.6,-289.1" />
+</g>
+
+<g id="be-parts-e-ring-rescale--ring-root" class="pm-edge u32 u33 u35 u38 d39" data-from="ring-rescale" data-to="ring-root" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M923.9,-388.2C918.9,-387 913.8,-385.9 909,-385 803.6,-364.7 680.6,-351 601.3,-343.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="601.3,-341.6 595.6,-343 601,-345.4 601.3,-341.6" />
+</g>
+
+<g id="be-parts-e-pol-pair--ring-root" class="pm-edge u32 u33 u35 u38 d30 d31 d40 d41 d45 d46" data-from="pol-pair" data-to="ring-root" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M213.2,-386.8C216.2,-386.2 219.1,-385.6 221.9,-385 294.2,-370.6 376.9,-357.4 436.7,-348.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="437.2,-350.2 442.4,-347.5 436.7,-346.4 437.2,-350.2" />
+</g>
+
+<g id="be-parts-e-moment--pol-pair" class="pm-edge u32 u33 u35 u38 u40 d41" data-from="moment" data-to="pol-pair" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M295.8,-460C265.6,-450 228.4,-437.8 197.5,-427.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="198.1,-425.7 192.2,-425.8 196.8,-429.4 198.1,-425.7" />
+</g>
+
+<g id="be-parts-e-classical3--ring-root" class="pm-edge u32 u33 u35 u38 d42 d45 d46" data-from="classical3" data-to="ring-root" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M363.3,-386.7C392,-377.5 426.7,-366.3 456.1,-356.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="456.9,-358.6 461.5,-355.1 455.7,-354.9 456.9,-358.6" />
+</g>
+
+<g id="be-parts-e-bkm3--ring-root" class="pm-edge u32 u33 u35 u38 d43 d45 d46" data-from="bkm3" data-to="ring-root" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M484.8,-386.5C490.4,-378.3 497,-368.6 502.9,-359.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="504.6,-360.9 506.1,-355.3 501.4,-358.7 504.6,-360.9" />
+</g>
+
+<g id="be-parts-e-uniqueness3--ring-root" class="pm-edge u32 u33 u35 u38 d44 d45" data-from="uniqueness3" data-to="ring-root" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M603.6,-386.6C588.6,-377.8 570.6,-367.1 555.1,-357.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="556.1,-356.3 550.4,-355.1 554.1,-359.6 556.1,-356.3" />
+</g>
+
+<g id="be-parts-e-potential3--pol-pair" class="pm-edge u32 u33 u35 u38 u40 d45" data-from="potential3" data-to="pol-pair" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M593.6,-459.9C589.4,-459 585.1,-458.2 581,-457.5 423.1,-430.6 380.1,-452.6 221.9,-427.5 220.4,-427.2 218.8,-427 217.2,-426.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="217.6,-424.8 211.8,-425.8 216.9,-428.6 217.6,-424.8" />
+</g>
+
+<g id="be-parts-e-potential3--classical3" class="pm-edge u32 u33 u35 u38 u42 d45" data-from="potential3" data-to="classical3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M592.2,-460C588.4,-459.1 584.6,-458.3 581,-457.5 497.2,-440.1 474.8,-444.1 390.9,-427.5 390.1,-427.3 389.3,-427.2 388.4,-427" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="388.6,-425.1 382.8,-425.8 387.8,-428.8 388.6,-425.1" />
+</g>
+
+<g id="be-parts-e-potential3--bkm3" class="pm-edge u32 u33 u35 u38 u43 d45" data-from="potential3" data-to="bkm3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M612.5,-460C586.2,-450.1 553.9,-438 526.8,-427.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="527.3,-425.9 521.5,-425.8 525.9,-429.6 527.3,-425.9" />
+</g>
+
+<g id="be-parts-e-potential3--uniqueness3" class="pm-edge u32 u33 u35 u38 u44 d45" data-from="potential3" data-to="uniqueness3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M654.9,-459.8C651.6,-451.1 647.6,-440.7 644.1,-431.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="645.8,-430.6 642.1,-426.1 642.2,-431.9 645.8,-430.6" />
+</g>
+
+<g id="be-parts-e-curl-lift--pol-pair" class="pm-edge u32 u33 u35 u38 u40 d46" data-from="curl-lift" data-to="pol-pair" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M443.7,-459.9C440.1,-459.1 436.5,-458.2 432.9,-457.5 340.3,-437.9 315,-445 221.9,-427.5 220.9,-427.3 219.8,-427.1 218.7,-426.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="219,-425 213.2,-425.8 218.3,-428.8 219,-425" />
+</g>
+
+<g id="be-parts-e-curl-lift--classical3" class="pm-edge u32 u33 u35 u38 u42 d46" data-from="curl-lift" data-to="classical3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M454.7,-460C426.7,-450.1 392.3,-437.9 363.6,-427.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="364.1,-425.8 358.3,-425.8 362.9,-429.5 364.1,-425.8" />
+</g>
+
+<g id="be-parts-e-curl-lift--bkm3" class="pm-edge u32 u33 u35 u38 u43 d46" data-from="curl-lift" data-to="bkm3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M497.8,-459.8C493.4,-451 488.3,-440.5 483.7,-431.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="485.4,-430.2 481.2,-426.1 481.9,-431.9 485.4,-430.2" />
+</g>
+
+<g id="be-parts-c-cc-affine--affine-solution" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M1427,-264.8C1432.2,-264.8 1437.5,-264.8 1442.7,-264.8" />
+</g>
+
+<g id="be-parts-e-affine-external--affine-solution" class="pm-edge u47 d28 d30 d48 d49 d50 d51 d52 d53 d54 d55 d56" data-from="affine-external" data-to="affine-solution" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1555.6,-315.7C1550.8,-307.1 1545.2,-296.9 1540.2,-287.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1541.9,-287 1537.5,-283.1 1538.5,-288.8 1541.9,-287" />
+</g>
+
+<g id="be-parts-e-affine-statement--affine-external" class="pm-edge u47 u48 d28 d30 d49 d50 d51 d52 d53 d54 d55 d56" data-from="affine-statement" data-to="affine-external" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1653.8,-385.2C1638.2,-376.6 1620,-366.5 1604.2,-357.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1605.2,-356.1 1599.4,-355.1 1603.3,-359.4 1605.2,-356.1" />
+</g>
+
+<g id="be-parts-e-affine-of-x--affine-statement" class="pm-edge u47 u48 u49 d50" data-from="affine-of-x" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1882.3,-460C1847.5,-450.4 1804.8,-438.7 1768.5,-428.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1769,-426.9 1763.2,-427.3 1768,-430.6 1769,-426.9" />
+</g>
+
+<g id="be-parts-e-affine-parts--affine-statement" class="pm-edge u47 u48 u49 d28 d30 d51" data-from="affine-parts" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2207.9,-461.4C2201.2,-459.9 2194.5,-458.6 2187.9,-457.5 2048.2,-433.5 1884.3,-419.7 1783.8,-412.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1783.8,-410.9 1778.2,-412.4 1783.5,-414.7 1783.8,-410.9" />
+</g>
+
+<g id="be-parts-e-lemma-s--affine-statement" class="pm-edge u47 u48 u49 d52" data-from="lemma-s" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1625.5,-461.2C1636.4,-452.2 1649.9,-440.9 1661.7,-430.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1663,-432.4 1666,-427.4 1660.5,-429.4 1663,-432.4" />
+</g>
+
+<g id="be-parts-e-theorem-a--affine-statement" class="pm-edge u47 u48 u49 d53" data-from="theorem-a" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1503.1,-458.5C1536.9,-449.2 1577,-438.2 1611.5,-428.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1612.1,-430.6 1616.9,-427.3 1611.1,-426.9 1612.1,-430.6" />
+</g>
+
+<g id="be-parts-e-cascade--affine-statement" class="pm-edge u47 u48 u49 d54" data-from="cascade" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1321.4,-461.4C1327.6,-460 1333.9,-458.7 1340,-457.5 1426.2,-440.6 1525.6,-426.9 1596.3,-418.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1596.6,-420 1601.8,-417.4 1596.1,-416.1 1596.6,-420" />
+</g>
+
+<g id="be-parts-e-thm75--affine-statement" class="pm-edge u47 u48 u49 d28 d30 d55" data-from="thm75" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2049.7,-459.9C2046.1,-459.1 2042.5,-458.2 2039,-457.5 1953.3,-439.3 1854.5,-425.7 1783.9,-417.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1783.7,-415.4 1778,-416.6 1783.2,-419.2 1783.7,-415.4" />
+</g>
+
+<g id="be-parts-e-compatible--affine-statement" class="pm-edge u47 u48 u49 d56" data-from="compatible" data-to="affine-statement" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1752.6,-459.8C1742.1,-451 1729.5,-440.4 1718.3,-431" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1719.4,-429.4 1713.9,-427.3 1716.9,-432.4 1719.4,-429.4" />
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<g id="be-parts-n-tower" class="pm-node pm-s-proved pmn-tower u0 u1 u2 u8 u9 u10 u12 d14 d16 d17 d18 d30" data-node="tower" data-status="proved" data-stage="construction">
+<title>The infinite tower
+BoussinesqBlowup.Tower.towerExists
+theorem towerExists {κ : ℝ} {Pr : Profiles} (NStar Cg Cε Nrow : ℝ → ℝ) (Kexp : ℕ) (hNdom : ∀ β : ℝ, 0 &lt; β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (hNrow : ∀ β : ℝ, 0 &lt; β → Nrow β ≤ NStar β) (hNabs : ∀ β : ℝ, 0 &lt; β →…
+The infinite tower: the base stage, Theorem H at every stage, and the glued limit of the prefixes.
+Proved in Lean. Its statement and proof reach 1,771 declarations before meeting another box (42,670 lines), 5 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Tower/TheoremK.lean#L1175" rel="noopener" aria-label="The infinite tower: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2513.4,-1010C2513.4,-1010 2374.4,-1010 2374.4,-1010 2368.4,-1010 2362.4,-1004 2362.4,-998 2362.4,-998 2362.4,-986 2362.4,-986 2362.4,-980 2368.4,-974 2374.4,-974 2374.4,-974 2513.4,-974 2513.4,-974 2519.4,-974 2525.4,-980 2525.4,-986 2525.4,-986 2525.4,-998 2525.4,-998 2525.4,-1004 2519.4,-1010 2513.4,-1010" />
+<text text-anchor="middle" x="2443.9" y="-995.3" fill="#24302a" style="font-size:11.5px">The infinite tower</text>
+<text text-anchor="start" x="2411.95" y="-983.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2421.95" y="-983.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2425.95" y="-983.8" fill="#596159" style="font-size:8px" class="pm-sub">towerExists</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem-h" class="pm-node pm-s-proved pmn-theorem-h u0 u1 u2 u8 u9 u10 u12 u13 d17 d18 d30" data-node="theorem-h" data-status="proved" data-stage="construction">
+<title>Theorem H: one stage
+BoussinesqBlowup.Tower.theoremH
+theorem theoremH {κ : ℝ} {Pr : Profiles} (NStar Cg Cε Nrow : ℝ → ℝ) (Kexp : ℕ) (hNdom : ∀ β : ℝ, 0 &lt; β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (hNrow : ∀ β : ℝ, 0 &lt; β → Nrow β ≤ NStar β) (hNabs : ∀ β : ℝ, 0 &lt; β → Tow…
+One stage: a family of runs indexed by the hump length, and its first landing root in [1.47, 1.60].
+Proved in Lean. Its statement and proof reach 3,863 declarations before meeting another box (118,802 lines), 98 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/StageStep/TheoremH/Statement.lean#L393" rel="noopener" aria-label="Theorem H: one stage: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2513.9,-755.5C2513.9,-755.5 2369.9,-755.5 2369.9,-755.5 2363.9,-755.5 2357.9,-749.5 2357.9,-743.5 2357.9,-743.5 2357.9,-731.5 2357.9,-731.5 2357.9,-725.5 2363.9,-719.5 2369.9,-719.5 2369.9,-719.5 2513.9,-719.5 2513.9,-719.5 2519.9,-719.5 2525.9,-725.5 2525.9,-731.5 2525.9,-731.5 2525.9,-743.5 2525.9,-743.5 2525.9,-749.5 2519.9,-755.5 2513.9,-755.5" />
+<text text-anchor="middle" x="2441.9" y="-740.8" fill="#24302a" style="font-size:11.5px">Theorem H: one stage</text>
+<text text-anchor="start" x="2416.45" y="-729.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2426.45" y="-729.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2430.45" y="-729.3" fill="#596159" style="font-size:8px" class="pm-sub">theoremH</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-base" class="pm-node pm-s-proved pmn-base u0 u1 u2 u8 u9 u10 u12 d17 d18 d30" data-node="base" data-status="proved" data-stage="construction">
+<title>The first stage
+BoussinesqBlowup.Tower.base_exists
+theorem base_exists (κ : ℝ) (hκ : 0 &lt; κ) (hκ' : κ ≤ 1e5) (Pr : Profiles) (hW : FlatWindowsUndressed) : ∃ C₁ : ℝ, ∀ Cg Cε : ℝ → ℝ, C₁ ≤ Cg (1 / 80) → (∀ β : ℝ, Cg β ≤ Cε β) → ∀ Nrow : ℝ → ℝ, BackgroundGaugeRows (κ
+The first stage, built on the base layer with the undressed windows.
+Proved in Lean. Its statement and proof reach 3,093 declarations before meeting another box (83,144 lines), 27 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Tower/BaseRun/Exists.lean#L1216" rel="noopener" aria-label="The first stage: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2329.4,-755.5C2329.4,-755.5 2186.4,-755.5 2186.4,-755.5 2180.4,-755.5 2174.4,-749.5 2174.4,-743.5 2174.4,-743.5 2174.4,-731.5 2174.4,-731.5 2174.4,-725.5 2180.4,-719.5 2186.4,-719.5 2186.4,-719.5 2329.4,-719.5 2329.4,-719.5 2335.4,-719.5 2341.4,-725.5 2341.4,-731.5 2341.4,-731.5 2341.4,-743.5 2341.4,-743.5 2341.4,-749.5 2335.4,-755.5 2329.4,-755.5" />
+<text text-anchor="middle" x="2257.9" y="-740.8" fill="#24302a" style="font-size:11.5px">The first stage</text>
+<text text-anchor="start" x="2225.95" y="-729.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2235.95" y="-729.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2239.95" y="-729.3" fill="#596159" style="font-size:8px" class="pm-sub">base_exists</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-glue" class="pm-node pm-s-proved pmn-glue u0 u1 u2 u8 u9 u10 u12 u13" data-node="glue" data-status="proved" data-stage="construction">
+<title>Gluing the prefixes
+BoussinesqBlowup.Tower.tower_glue
+theorem tower_glue {κ : ℝ} {Pr : Profiles} (seq : ℕ → TowerData κ Pr) (hagree : ∀ n, 1 ≤ n → (seq n).AgreesUpTo (seq (n + 1)) n) (hmono : ∀ n, 1 ≤ n → (seq (n + 1)).t n &lt; (seq (n + 1)).t (n + 1)) (hB : ∀ n, 1 ≤ n → (seq n).BaseOK) : ∃ T : TowerData κ Pr, T.BaseOK ∧ ∀ n, 1 ≤ n → (seq n).AgreesUpTo T…
+Prefixes that agree up to each stage have one tower that agrees with all of them.
+Proved in Lean. Its statement and proof reach 42 declarations before meeting another box (348 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Tower/TheoremK/Prefixes.lean#L1307" rel="noopener" aria-label="Gluing the prefixes: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2500.9,-1081.5C2500.9,-1081.5 2386.9,-1081.5 2386.9,-1081.5 2380.9,-1081.5 2374.9,-1075.5 2374.9,-1069.5 2374.9,-1069.5 2374.9,-1057.5 2374.9,-1057.5 2374.9,-1051.5 2380.9,-1045.5 2386.9,-1045.5 2386.9,-1045.5 2500.9,-1045.5 2500.9,-1045.5 2506.9,-1045.5 2512.9,-1051.5 2512.9,-1057.5 2512.9,-1057.5 2512.9,-1069.5 2512.9,-1069.5 2512.9,-1075.5 2506.9,-1081.5 2500.9,-1081.5" />
+<text text-anchor="middle" x="2443.9" y="-1065.05" fill="#24302a" style="font-size:11.5px">Gluing the prefixes</text>
+<text text-anchor="middle" x="2443.9" y="-1056.35" fill="#596159" style="font-size:8px" class="pm-sub">tower_glue</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-tower-field" class="pm-node pm-s-proved pmn-tower-field u0 u1 u2 u8 u9 u10 u12 u13 u14 u15 d30" data-node="tower-field" data-status="proved" data-stage="construction">
+<title>The field of the tower equation
+BoussinesqBlowup.Evolution.Tower.tower_field
+theorem tower_field (T R γ c : ℝ) (r₀ : Fin (F.k + 1) → ℝ) (hF : FrameOK F κ T R γ c r₀) : ∃ RJ : ℝ, 0 ≤ RJ ∧ (∀ (t₀ T' : ℝ) (h Z : ℝ → E F), 0 ≤ t₀ → t₀ ≤ T' → T' ≤ T → ContinuousOn h (Icc 0 t₀) → (∀ s ∈ Icc 0 t₀, h s ∈ Region F R γ c r₀) → HistOK F κ Pr h t₀ R → Kit.VolterraAdm 0 t₀ T' h (Region…
+The right side of the tower equation is a Volterra field on a region of states.
+Proved in Lean. Its statement and proof reach 801 declarations before meeting another box (14,448 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Evolution/Tower.lean#L921" rel="noopener" aria-label="The field of the tower equation: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2495.9,-824.5C2495.9,-824.5 2361.9,-824.5 2361.9,-824.5 2355.9,-824.5 2349.9,-818.5 2349.9,-812.5 2349.9,-812.5 2349.9,-797.5 2349.9,-797.5 2349.9,-791.5 2355.9,-785.5 2361.9,-785.5 2361.9,-785.5 2495.9,-785.5 2495.9,-785.5 2501.9,-785.5 2507.9,-791.5 2507.9,-797.5 2507.9,-797.5 2507.9,-812.5 2507.9,-812.5 2507.9,-818.5 2501.9,-824.5 2495.9,-824.5" />
+<text text-anchor="middle" x="2428.9" y="-812.3" fill="#24302a" style="font-size:11.5px">The field of the tower</text>
+<text text-anchor="middle" x="2428.9" y="-800.8" fill="#24302a" style="font-size:11.5px">equation</text>
+<text text-anchor="middle" x="2428.9" y="-792.1" fill="#596159" style="font-size:8px" class="pm-sub">tower_field</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-prop49" class="pm-node pm-s-proved pmn-prop49 u0 u1 u2 u8 u9 u10 u12 u13 u14 u15 u20 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36 d30" data-node="prop49" data-status="proved" data-stage="construction">
+<title>One layer
+BoussinesqBlowup.Layer.exists_stageOutput
+theorem exists_stageOutput (Pr : Profiles) (β Cg : ℝ) : ∃ (Nthr : ℝ) (Csz : ℕ → ℝ) (Csh : ℝ), ∀ (p : LayerParams), p.β = β → Nthr ≤ p.N → ∀ {κ : ℝ} {B : Background} (R : RecipeKin κ p.M B) (K : S4Const) (Nprev tv T : ℝ), GaugeHyp κ p B K Nprev Cg → S4Hyp R p K → S4GlobalHyp B p K → AmpBound p R → P…
+One layer on a background: an exact solution with a force at most (M + 2) N^(-1/2) in C^m0.
+Proved in Lean. Its statement and proof reach 1,405 declarations before meeting another box (36,235 lines), 3 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Stage/StageProposition.lean#L523" rel="noopener" aria-label="One layer: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2321.4,-823C2321.4,-823 2184.4,-823 2184.4,-823 2178.4,-823 2172.4,-817 2172.4,-811 2172.4,-811 2172.4,-799 2172.4,-799 2172.4,-793 2178.4,-787 2184.4,-787 2184.4,-787 2321.4,-787 2321.4,-787 2327.4,-787 2333.4,-793 2333.4,-799 2333.4,-799 2333.4,-811 2333.4,-811 2333.4,-817 2327.4,-823 2321.4,-823" />
+<text text-anchor="middle" x="2252.9" y="-808.3" fill="#24302a" style="font-size:11.5px">One layer</text>
+<text text-anchor="start" x="2204.95" y="-796.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2214.95" y="-796.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2218.95" y="-796.8" fill="#596159" style="font-size:8px" class="pm-sub">exists_stageOutput</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-tail" class="pm-node pm-s-proved pmn-tail u0 u1 u2 u8 u9 u10 u12 u20 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36" data-node="tail" data-status="proved" data-stage="construction">
+<title>Stage lengths after stage 2
+BoussinesqBlowup.Tower.Schedule.tail_time_le
+theorem tail_time_le (frakA rho : ℕ → ℝ) (h : GapLaw frakA rho) (d : ℕ → ℝ) (hd0 : ∀ n, 0 ≤ d n) (hd : ∀ n, 2 ≤ n → d n ≤ 1.2 * frakA (n - 1) ^ (-(1 / 2 : ℝ))) : Summable (fun j ↦ d (j + 2)) ∧ ∑' j, d (j + 2) ≤ 0.06
+Under the gap law, stage lengths from stage 2 on add up to at most 0.06.
+Proved in Lean. Its statement and proof reach 5 declarations before meeting another box (28 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Schedule.lean#L739" rel="noopener" aria-label="Stage lengths after stage 2: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2143.9,-824.5C2143.9,-824.5 2042,-824.5 2042,-824.5 2036,-824.5 2030,-818.5 2030,-812.5 2030,-812.5 2030,-797.5 2030,-797.5 2030,-791.5 2036,-785.5 2042,-785.5 2042,-785.5 2143.9,-785.5 2143.9,-785.5 2149.9,-785.5 2155.9,-791.5 2155.9,-797.5 2155.9,-797.5 2155.9,-812.5 2155.9,-812.5 2155.9,-818.5 2149.9,-824.5 2143.9,-824.5" />
+<text text-anchor="middle" x="2092.9" y="-812.3" fill="#24302a" style="font-size:11.5px">Stage lengths after</text>
+<text text-anchor="middle" x="2092.9" y="-800.8" fill="#24302a" style="font-size:11.5px">stage 2</text>
+<text text-anchor="middle" x="2092.9" y="-792.1" fill="#596159" style="font-size:8px" class="pm-sub">tail_time_le</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-tstar" class="pm-node pm-s-proved pmn-tstar u0 u1 u2 u8 u9 u10 u12 u22 u24 u25 u26 u27 u29 u32 u33 u35 u36 d18 d19 d30" data-node="tstar" data-status="proved" data-stage="construction">
+<title>A finite blow-up time
+BoussinesqBlowup.SolutionConstruction.Tstar_le
+theorem Tstar_le (NStar Cg : ℝ → ℝ) (T : TowerData κ Pr) (hT : TowerSpec NStar Cg T) : BddAbove (Set.range T.t) ∧ T.Tstar ≤ T.t 2 + 0.06 ∧ (∀ k, T.t k &lt; T.Tstar) ∧ Tendsto T.t atTop (𝓝 T.Tstar)
+The blow-up time T* is finite, T* &lt;= t_2 + 0.06, and every parking time is below it.
+Proved in Lean. Its statement and proof reach 264 declarations before meeting another box (1,092 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/SolutionConstruction/ForceSum.lean#L146" rel="noopener" aria-label="A finite blow-up time: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2145.9,-755.5C2145.9,-755.5 2020,-755.5 2020,-755.5 2014,-755.5 2008,-749.5 2008,-743.5 2008,-743.5 2008,-731.5 2008,-731.5 2008,-725.5 2014,-719.5 2020,-719.5 2020,-719.5 2145.9,-719.5 2145.9,-719.5 2151.9,-719.5 2157.9,-725.5 2157.9,-731.5 2157.9,-731.5 2157.9,-743.5 2157.9,-743.5 2157.9,-749.5 2151.9,-755.5 2145.9,-755.5" />
+<text text-anchor="middle" x="2082.9" y="-739.05" fill="#24302a" style="font-size:11.5px">A finite blow-up time</text>
+<text text-anchor="middle" x="2082.9" y="-730.35" fill="#596159" style="font-size:8px" class="pm-sub">Tstar_le</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-beta" class="pm-node pm-s-proved pmn-beta u0 u1 u2 u8 u9 u10 u12 u22 u32 u33 u35 u36" data-node="beta" data-status="proved" data-stage="construction">
+<title>β tends to zero
+BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero
+theorem beta_tendsto_zero (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho β : ℕ → ℝ) (hgl : GapLaw frakA rho) (hH : HalvingRule NStar κ frakA rho β) : Tendsto β atTop (𝓝 0) ∧ Tendsto (fun n ↦ (m0 (β n) : ℝ)) atTop atTop
+Under the gap law the halving rule drives beta to zero, so m0 tends to infinity.
+Proved in Lean. Its statement and proof reach 13 declarations before meeting another box (232 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean#L495" rel="noopener" aria-label="β tends to zero: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2125.9,-1010C2125.9,-1010 2020,-1010 2020,-1010 2014,-1010 2008,-1004 2008,-998 2008,-998 2008,-986 2008,-986 2008,-980 2014,-974 2020,-974 2020,-974 2125.9,-974 2125.9,-974 2131.9,-974 2137.9,-980 2137.9,-986 2137.9,-986 2137.9,-998 2137.9,-998 2137.9,-1004 2131.9,-1010 2125.9,-1010" />
+<text text-anchor="middle" x="2072.9" y="-995.3" fill="#24302a" style="font-size:11.5px">β tends to zero</text>
+<text text-anchor="start" x="2027.45" y="-983.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2037.45" y="-983.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2041.45" y="-983.8" fill="#596159" style="font-size:8px" class="pm-sub">beta_tendsto_zero</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-windows-of-certs" class="pm-node pm-s-proved pmn-windows-of-certs u0 u1 u2 d4 d5 d6" data-node="windows-of-certs" data-status="proved" data-stage="numerics">
+<title>Landing windows from certificates
+BoussinesqBlowup.Num.landingWindowsODE_of_certs
+theorem landingWindowsODE_of_certs (tab : List HCell) (hs : TableSound tab) (lU : List SubBoxCert) (hlU : ∀ S ∈ lU, S.Valid tab) (hcovU : subBoxesCover lU = true) (lD : List DSubBoxCert) (hlD : ∀ S ∈ lD, S.Valid tab) (hcovD : dCellsCover lD = true) : LandingWindowsODE
+Passing certificates give every landing window of the reduced equation, a statement about real solutions.
+Proved in Lean. Its statement and proof reach 793 declarations before meeting another box (18,008 lines), 3 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Num/Final.lean#L107" rel="noopener" aria-label="Landing windows from certificates: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1159,-1013C1159,-1013 1025,-1013 1025,-1013 1019,-1013 1013,-1007 1013,-1001 1013,-1001 1013,-983 1013,-983 1013,-977 1019,-971 1025,-971 1025,-971 1159,-971 1159,-971 1165,-971 1171,-977 1171,-983 1171,-983 1171,-1001 1171,-1001 1171,-1007 1165,-1013 1159,-1013" />
+<text text-anchor="middle" x="1092.0" y="-1001.05" fill="#24302a" style="font-size:11.5px">Landing windows from</text>
+<text text-anchor="middle" x="1092.0" y="-989.55" fill="#24302a" style="font-size:11.5px">certificates</text>
+<text text-anchor="start" x="1025.95" y="-978.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1035.95" y="-978.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1039.95" y="-978.05" fill="#596159" style="font-size:8px" class="pm-sub">landingWindowsODE_of_certs</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-check-piece" class="pm-node pm-s-proved pmn-check-piece u0 u1 u2 u3 d5 d6" data-node="check-piece" data-status="proved" data-stage="numerics">
+<title>A passing piece traps its tube
+BoussinesqBlowup.Num.checkPiece_sound
+theorem checkPiece_sound (F : FieldData) (S : FieldSem F) (P : Array FixedInterval) (pc : PieceCert) (h : checkPiece F P pc = true) (p : Fin F.nParam → ℝ) (hp : S.pOK p) (hP : ∀ k : Fin F.nParam, FixedInterval.mem (p k) (P.getD k ⟨0,0⟩)) (x : Fin F.nState → ℝ → ℝ) (b : ℝ) (hb : b ≤ ((pc.u0 + pc.len…
+A piece certificate that the checker accepts traps every solution of the real field in its tube.
+Proved in Lean. Its statement and proof reach 150 declarations before meeting another box (1,784 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Num/Check.lean#L946" rel="noopener" aria-label="A passing piece traps its tube: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1114,-1083C1114,-1083 992,-1083 992,-1083 986,-1083 980,-1077 980,-1071 980,-1071 980,-1056 980,-1056 980,-1050 986,-1044 992,-1044 992,-1044 1114,-1044 1114,-1044 1120,-1044 1126,-1050 1126,-1056 1126,-1056 1126,-1071 1126,-1071 1126,-1077 1120,-1083 1114,-1083" />
+<text text-anchor="middle" x="1053.0" y="-1070.8" fill="#24302a" style="font-size:11.5px">A passing piece traps</text>
+<text text-anchor="middle" x="1053.0" y="-1059.3" fill="#24302a" style="font-size:11.5px">its tube</text>
+<text text-anchor="middle" x="1053.0" y="-1050.6" fill="#596159" style="font-size:8px" class="pm-sub">checkPiece_sound</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-tube" class="pm-node pm-s-proved pmn-tube u0 u1 u2 u3 u4 u32 u33 u34" data-node="tube" data-status="proved" data-stage="numerics">
+<title>Walls crossed only inward
+BoussinesqBlowup.Num.tube_invariant_piece
+theorem tube_invariant_piece {n : ℕ} {x v lo hi lo' hi' : Fin n → ℝ → ℝ} {a b : ℝ} (hxc : ∀ i, ContinuousOn (x i) (Icc a b)) (hxd : ∀ i, ∀ s ∈ Ioo a b, HasDerivAt (x i) (v i s) s) (hlo : ∀ i, ∀ s ∈ Icc a b, HasDerivAt (lo i) (lo' i s) s) (hhi : ∀ i, ∀ s ∈ Icc a b, HasDerivAt (hi i) (hi' i s) s) (hi…
+The first-exit argument: walls that the field crosses only inward keep a solution inside.
+Proved in Lean. Its statement and proof reach 1 declarations before meeting another box (6 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Num/Tube.lean#L81" rel="noopener" aria-label="Walls crossed only inward: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M952.5,-1162.5C952.5,-1162.5 855.5,-1162.5 855.5,-1162.5 849.5,-1162.5 843.5,-1156.5 843.5,-1150.5 843.5,-1150.5 843.5,-1135.5 843.5,-1135.5 843.5,-1129.5 849.5,-1123.5 855.5,-1123.5 855.5,-1123.5 952.5,-1123.5 952.5,-1123.5 958.5,-1123.5 964.5,-1129.5 964.5,-1135.5 964.5,-1135.5 964.5,-1150.5 964.5,-1150.5 964.5,-1156.5 958.5,-1162.5 952.5,-1162.5" />
+<text text-anchor="middle" x="904.0" y="-1150.3" fill="#24302a" style="font-size:11.5px">Walls crossed only</text>
+<text text-anchor="middle" x="904.0" y="-1138.8" fill="#24302a" style="font-size:11.5px">inward</text>
+<text text-anchor="middle" x="904.0" y="-1130.1" fill="#596159" style="font-size:8px" class="pm-sub">tube_invariant_piece</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-eval" class="pm-node pm-s-proved pmn-eval u0 u1 u2 u3 u4 u32 u33 u34" data-node="eval" data-status="proved" data-stage="numerics">
+<title>Interval evaluation is sound
+BoussinesqBlowup.Num.evalI_sound
+theorem evalI_sound (e : Expr) {ρ : ℕ → ℝ} {σ : ℕ → FixedInterval} (hρ : ∀ i, FixedInterval.mem (ρ i) (σ i)) {I : FixedInterval} (h : evalI e σ = some I) : FixedInterval.mem (evalR e ρ) I
+The interval evaluator of formulas returns an interval that contains the real value.
+Proved in Lean. Its statement and proof reach 107 declarations before meeting another box (818 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Num/Expr.lean#L196" rel="noopener" aria-label="Interval evaluation is sound: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1113,-1162.5C1113,-1162.5 993,-1162.5 993,-1162.5 987,-1162.5 981,-1156.5 981,-1150.5 981,-1150.5 981,-1135.5 981,-1135.5 981,-1129.5 987,-1123.5 993,-1123.5 993,-1123.5 1113,-1123.5 1113,-1123.5 1119,-1123.5 1125,-1129.5 1125,-1135.5 1125,-1135.5 1125,-1150.5 1125,-1150.5 1125,-1156.5 1119,-1162.5 1113,-1162.5" />
+<text text-anchor="middle" x="1053.0" y="-1150.3" fill="#24302a" style="font-size:11.5px">Interval evaluation is</text>
+<text text-anchor="middle" x="1053.0" y="-1138.8" fill="#24302a" style="font-size:11.5px">sound</text>
+<text text-anchor="middle" x="1053.0" y="-1130.1" fill="#596159" style="font-size:8px" class="pm-sub">evalI_sound</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-table" class="pm-node pm-s-certificate pmn-table u0 u1 u32 u33 u34" data-node="table" data-status="certificate" data-stage="numerics">
+<title>The 128-cell table
+BoussinesqBlowup.Num.hTab_sound
+theorem hTab_sound : TableSound hTab
+The 128-cell table bounds the smooth step and its first two derivatives.
+Certified computation. Its statement and proof reach 123 declarations before meeting another box (4,392 lines), 8 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Num/FlatStepTableData.lean#L644" rel="noopener" aria-label="The 128-cell table: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M980.5,-1010C980.5,-1010 859.5,-1010 859.5,-1010 853.5,-1010 847.5,-1004 847.5,-998 847.5,-998 847.5,-986 847.5,-986 847.5,-980 853.5,-974 859.5,-974 859.5,-974 980.5,-974 980.5,-974 986.5,-974 992.5,-980 992.5,-986 992.5,-986 992.5,-998 992.5,-998 992.5,-1004 986.5,-1010 980.5,-1010" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M984.5,-1014C984.5,-1014 855.5,-1014 855.5,-1014 849.5,-1014 843.5,-1008 843.5,-1002 843.5,-1002 843.5,-982 843.5,-982 843.5,-976 849.5,-970 855.5,-970 855.5,-970 984.5,-970 984.5,-970 990.5,-970 996.5,-976 996.5,-982 996.5,-982 996.5,-1002 996.5,-1002 996.5,-1008 990.5,-1014 984.5,-1014" />
+<text text-anchor="middle" x="920.0" y="-993.55" fill="#24302a" style="font-size:11.5px">The 128-cell table</text>
+<text text-anchor="middle" x="920.0" y="-984.85" fill="#596159" style="font-size:8px" class="pm-sub">hTab_sound</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-lemma751" class="pm-node pm-s-proved pmn-lemma751 u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d21 d23 d27 d30 d31" data-node="lemma751" data-status="proved" data-stage="analysis">
+<title>The residual force
+BoussinesqBlowup.SolutionConstruction.exists_velocity_force
+theorem exists_velocity_force (NStar Cg : ℝ → ℝ) (Kexp : ℕ) (hNdom : ∀ β : ℝ, 0 &lt; β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (hNrate : ∀ β : ℝ, 0 &lt; β → Layer.NthrRates Pr β (Cg β) ≤ NStar β) (hNforce : ∀ β : ℝ, 0 &lt; β…
+The residual force is odd, supported in a fixed ball and bounded in every derivative up to T*.
+Proved in Lean. Its statement and proof reach 3,327 declarations before meeting another box (110,143 lines), 29 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/TimeRegularity/DesignedResidual.lean#L416" rel="noopener" aria-label="The residual force: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1408.5,-613.8C1408.5,-613.8 1265.5,-613.8 1265.5,-613.8 1259.5,-613.8 1253.5,-607.8 1253.5,-601.8 1253.5,-601.8 1253.5,-589.8 1253.5,-589.8 1253.5,-583.8 1259.5,-577.8 1265.5,-577.8 1265.5,-577.8 1408.5,-577.8 1408.5,-577.8 1414.5,-577.8 1420.5,-583.8 1420.5,-589.8 1420.5,-589.8 1420.5,-601.8 1420.5,-601.8 1420.5,-607.8 1414.5,-613.8 1408.5,-613.8" />
+<text text-anchor="middle" x="1337.0" y="-599.05" fill="#24302a" style="font-size:11.5px">The residual force</text>
+<text text-anchor="start" x="1282.45" y="-587.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1292.45" y="-587.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1296.45" y="-587.55" fill="#596159" style="font-size:8px" class="pm-sub">exists_velocity_force</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-lemma02" class="pm-node pm-s-proved pmn-lemma02 u0 u1 u2 u8 u9 u10 u12 u22" data-node="lemma02" data-status="proved" data-stage="analysis">
+<title>Inverting the curl
+BoussinesqBlowup.CurlInversion.exists_odd_curl_inverse
+theorem exists_odd_curl_inverse (hB : BogovskiiAnnulusR2) (hP : PotentialTheoryR2) (R : ℝ) (hR : 0 &lt; R) : ∃ Rec : (R2 → ℝ) → (R2 → R2), (∀ F₁ F₂ : R2 → ℝ, ∀ a b : ℝ, EvenMeanZeroData R F₁ → EvenMeanZeroData R F₂ → Rec (a • F₁ + b • F₂) = a • Rec F₁ + b • Rec F₂) ∧ (∀ F : R2 → ℝ, EvenMeanZeroData R…
+A linear operator inverting the curl with compact support, for even data of mean zero.
+Proved in Lean. Its statement and proof reach 138 declarations before meeting another box (2,009 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/CurlInversion/Basic.lean#L1065" rel="noopener" aria-label="Inverting the curl: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1577.5,-893.8C1577.5,-893.8 1456.5,-893.8 1456.5,-893.8 1450.5,-893.8 1444.5,-887.8 1444.5,-881.8 1444.5,-881.8 1444.5,-869.8 1444.5,-869.8 1444.5,-863.8 1450.5,-857.8 1456.5,-857.8 1456.5,-857.8 1577.5,-857.8 1577.5,-857.8 1583.5,-857.8 1589.5,-863.8 1589.5,-869.8 1589.5,-869.8 1589.5,-881.8 1589.5,-881.8 1589.5,-887.8 1583.5,-893.8 1577.5,-893.8" />
+<text text-anchor="middle" x="1517.0" y="-877.3" fill="#24302a" style="font-size:11.5px">Inverting the curl</text>
+<text text-anchor="middle" x="1517.0" y="-868.6" fill="#596159" style="font-size:8px" class="pm-sub">exists_odd_curl_inverse</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-readout-grad" class="pm-node pm-s-proved pmn-readout-grad u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d30" data-node="readout-grad" data-status="proved" data-stage="analysis">
+<title>The gradient readout
+BoussinesqBlowup.SolutionConstruction.readout_grad
+theorem readout_grad (NStar Cg : ℝ → ℝ) (Kexp : ℕ) (hNdom : ∀ β : ℝ, 0 &lt; β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (T : TowerData κ Pr) (hT : TowerSpec NStar Cg T) (h : StaircaseFacts T) : (∀ τ ∈ Ico 0 T.Tstar, ∃ x,…
+At every time some point has |grad theta| &gt;= A_stage/2, and the heights tend to infinity.
+Proved in Lean. Its statement and proof reach 1,663 declarations before meeting another box (40,865 lines), 8 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/Readout/Gradient.lean#L1200" rel="noopener" aria-label="The gradient readout: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1925.5,-613.8C1925.5,-613.8 1786.5,-613.8 1786.5,-613.8 1780.5,-613.8 1774.5,-607.8 1774.5,-601.8 1774.5,-601.8 1774.5,-589.8 1774.5,-589.8 1774.5,-583.8 1780.5,-577.8 1786.5,-577.8 1786.5,-577.8 1925.5,-577.8 1925.5,-577.8 1931.5,-577.8 1937.5,-583.8 1937.5,-589.8 1937.5,-589.8 1937.5,-601.8 1937.5,-601.8 1937.5,-607.8 1931.5,-613.8 1925.5,-613.8" />
+<text text-anchor="middle" x="1856.0" y="-599.05" fill="#24302a" style="font-size:11.5px">The gradient readout</text>
+<text text-anchor="start" x="1821.45" y="-587.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1831.45" y="-587.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1835.45" y="-587.55" fill="#596159" style="font-size:8px" class="pm-sub">readout_grad</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theta-bounded" class="pm-node pm-s-proved pmn-theta-bounded u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d30" data-node="theta-bounded" data-status="proved" data-stage="analysis">
+<title>The temperature stays bounded
+BoussinesqBlowup.SolutionConstruction.theta_bounded
+theorem theta_bounded (NStar Cg : ℝ → ℝ) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (T : TowerData κ Pr) (hT : TowerSpec NStar Cg T) : ∃ Mθ : ℝ, ∀ t ∈ Ico 0 T.Tstar, ∀ x, |Designed.theta T t x| ≤ Mθ
+The designed temperature is bounded on [0, T*) x R^2.
+Proved in Lean. Its statement and proof reach 901 declarations before meeting another box (17,440 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/ForceSum.lean#L286" rel="noopener" aria-label="The temperature stays bounded: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1746,-616.8C1746,-616.8 1612,-616.8 1612,-616.8 1606,-616.8 1600,-610.8 1600,-604.8 1600,-604.8 1600,-586.8 1600,-586.8 1600,-580.8 1606,-574.8 1612,-574.8 1612,-574.8 1746,-574.8 1746,-574.8 1752,-574.8 1758,-580.8 1758,-586.8 1758,-586.8 1758,-604.8 1758,-604.8 1758,-610.8 1752,-616.8 1746,-616.8" />
+<text text-anchor="middle" x="1679.0" y="-604.8" fill="#24302a" style="font-size:11.5px">The temperature stays</text>
+<text text-anchor="middle" x="1679.0" y="-593.3" fill="#24302a" style="font-size:11.5px">bounded</text>
+<text text-anchor="start" x="1642.45" y="-581.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1652.45" y="-581.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1656.45" y="-581.8" fill="#596159" style="font-size:8px" class="pm-sub">theta_bounded</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-readout-vort" class="pm-node pm-s-proved pmn-readout-vort u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d30" data-node="readout-vort" data-status="proved" data-stage="analysis">
+<title>Vorticity at the origin
+BoussinesqBlowup.SolutionConstruction.readout_vorticity
+theorem readout_vorticity (NStar Cg : ℝ → ℝ) (Kexp : ℕ) (hNdom : ∀ β : ℝ, 0 &lt; β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (hNshear : ∀ β : ℝ, 0 &lt; β → NthrShear Pr β (Cg β) ≤ NStar β) (T : TowerData κ Pr) (hT : TowerSpe…
+The vorticity becomes arbitrarily large close to T*; the proof reads it at the origin along the parking times.
+Proved in Lean. Its statement and proof reach 1,659 declarations before meeting another box (40,488 lines), 5 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/Readout.lean#L865" rel="noopener" aria-label="Vorticity at the origin: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1739.5,-686.2C1739.5,-686.2 1600.5,-686.2 1600.5,-686.2 1594.5,-686.2 1588.5,-680.2 1588.5,-674.2 1588.5,-674.2 1588.5,-662.2 1588.5,-662.2 1588.5,-656.2 1594.5,-650.2 1600.5,-650.2 1600.5,-650.2 1739.5,-650.2 1739.5,-650.2 1745.5,-650.2 1751.5,-656.2 1751.5,-662.2 1751.5,-662.2 1751.5,-674.2 1751.5,-674.2 1751.5,-680.2 1745.5,-686.2 1739.5,-686.2" />
+<text text-anchor="middle" x="1670.0" y="-671.55" fill="#24302a" style="font-size:11.5px">Vorticity at the origin</text>
+<text text-anchor="start" x="1624.45" y="-660.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1634.45" y="-660.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1638.45" y="-660.05" fill="#596159" style="font-size:8px" class="pm-sub">readout_vorticity</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-staircase" class="pm-node pm-s-proved pmn-staircase u0 u1 u2 u8 u9 u10 u12 u22 d18 d19 d20 d30" data-node="staircase" data-status="proved" data-stage="analysis">
+<title>The staircase of heights
+BoussinesqBlowup.SolutionConstruction.staircase_facts
+theorem staircase_facts (NStar Cg : ℝ → ℝ) (T : TowerData κ Pr) (hT : TowerSpec NStar Cg T) : StaircaseFacts T
+The parking times and heights of the tower form a superexponential staircase.
+Proved in Lean. Its statement and proof reach 250 declarations before meeting another box (1,035 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/Readout/Gradient.lean#L141" rel="noopener" aria-label="The staircase of heights: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1926,-686.2C1926,-686.2 1798,-686.2 1798,-686.2 1792,-686.2 1786,-680.2 1786,-674.2 1786,-674.2 1786,-662.2 1786,-662.2 1786,-656.2 1792,-650.2 1798,-650.2 1798,-650.2 1926,-650.2 1926,-650.2 1932,-650.2 1938,-656.2 1938,-662.2 1938,-662.2 1938,-674.2 1938,-674.2 1938,-680.2 1932,-686.2 1926,-686.2" />
+<text text-anchor="middle" x="1862.0" y="-669.8" fill="#24302a" style="font-size:11.5px">The staircase of heights</text>
+<text text-anchor="middle" x="1862.0" y="-661.1" fill="#596159" style="font-size:8px" class="pm-sub">staircase_facts</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-uniqueness" class="pm-node pm-s-proved pmn-uniqueness u0 u1 u2 u8 u9 u10 u12 u47 u48 u49 u51 u55 d30" data-node="uniqueness" data-status="proved" data-stage="analysis">
+<title>Lipschitz uniqueness
+BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz
+theorem uniqueness_lipschitz (κ T' : ℝ) (hT' : 0 &lt; T') (θ θ' : ℝ → R2 → ℝ) (u u' : ℝ → R2 → R2) (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2) (hfu : ContinuousOn (fun z : ℝ × R2 ↦ fu z.1 z.2) (Icc 0 T' ×ˢ univ)) (h : InLipschitzClass κ T' θ u fθ fu) (h' : InLipschitzClass κ T' θ' u' fθ fu) (h0 : θ' 0 = θ 0)…
+Two Lipschitz class solutions with the same data and forces agree, by an energy estimate.
+Proved in Lean. Its statement and proof reach 162 declarations before meeting another box (3,128 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean#L1240" rel="noopener" aria-label="Lipschitz uniqueness: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1571.5,-613.8C1571.5,-613.8 1448.5,-613.8 1448.5,-613.8 1442.5,-613.8 1436.5,-607.8 1436.5,-601.8 1436.5,-601.8 1436.5,-589.8 1436.5,-589.8 1436.5,-583.8 1442.5,-577.8 1448.5,-577.8 1448.5,-577.8 1571.5,-577.8 1571.5,-577.8 1577.5,-577.8 1583.5,-583.8 1583.5,-589.8 1583.5,-589.8 1583.5,-601.8 1583.5,-601.8 1583.5,-607.8 1577.5,-613.8 1571.5,-613.8" />
+<text text-anchor="middle" x="1510.0" y="-597.3" fill="#24302a" style="font-size:11.5px">Lipschitz uniqueness</text>
+<text text-anchor="middle" x="1510.0" y="-588.6" fill="#596159" style="font-size:8px" class="pm-sub">uniqueness_lipschitz</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-designed" class="pm-node pm-s-proved pmn-designed u0 u1 u2 u8 u9 u10 u12 d18 d19 d20 d30" data-node="designed" data-status="proved" data-stage="analysis">
+<title>A pressure for the designed fields
+BoussinesqBlowup.designed_pair_solves
+theorem designed_pair_solves {κ : ℝ} {Pr : Profiles} (NStar Cg : ℝ → ℝ) (hNuni : ∀ β : ℝ, 0 &lt; β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β) (T : TowerData κ Pr) (hT : TowerSpec NStar Cg T) (fu : ℝ → R2 → R2) (hfu : ∀ t ∈ Ico 0 T.Tstar, ∀ x, curl2 (fu t) x = SolutionConstruction.Designed.fOmega T t x…
+Given the velocity force, a pressure makes the designed fields a classical solution.
+Proved in Lean. Its statement and proof reach 1,113 declarations before meeting another box (21,419 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/DesignedSolution.lean#L1434" rel="noopener" aria-label="A pressure for the designed fields: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1560,-689.2C1560,-689.2 1424,-689.2 1424,-689.2 1418,-689.2 1412,-683.2 1412,-677.2 1412,-677.2 1412,-659.2 1412,-659.2 1412,-653.2 1418,-647.2 1424,-647.2 1424,-647.2 1560,-647.2 1560,-647.2 1566,-647.2 1572,-653.2 1572,-659.2 1572,-659.2 1572,-677.2 1572,-677.2 1572,-683.2 1566,-689.2 1560,-689.2" />
+<text text-anchor="middle" x="1492.0" y="-677.3" fill="#24302a" style="font-size:11.5px">A pressure for the</text>
+<text text-anchor="middle" x="1492.0" y="-665.8" fill="#24302a" style="font-size:11.5px">designed fields</text>
+<text text-anchor="start" x="1439.45" y="-654.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1449.45" y="-654.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1453.45" y="-654.3" fill="#596159" style="font-size:8px" class="pm-sub">designed_pair_solves</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-potential" class="pm-node pm-s-proved pmn-potential u0 u1 u2 u8 u9 u10 u12 u13 u14 u15 u17 u18 u20 u22 u24 u25 u26 u27 u28 u29 u32 u33 u35 u36 u38 u40 u47 u48 u49 u51 u55" data-node="potential" data-status="proved" data-stage="analysis">
+<title>Potential theory in the plane
+BoussinesqBlowup.Lit.potential_theory_R2
+theorem potential_theory_R2 : PotentialTheoryR2
+Newtonian potential, Schauder, harmonic interior bounds, Weyl and Sobolev embedding in the plane.
+Proved in Lean. Its statement and proof reach 458 declarations before meeting another box (7,770 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Lit/PotentialTheory.lean#L70" rel="noopener" aria-label="Potential theory in the plane: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1798,-896.8C1798,-896.8 1668,-896.8 1668,-896.8 1662,-896.8 1656,-890.8 1656,-884.8 1656,-884.8 1656,-866.8 1656,-866.8 1656,-860.8 1662,-854.8 1668,-854.8 1668,-854.8 1798,-854.8 1798,-854.8 1804,-854.8 1810,-860.8 1810,-866.8 1810,-866.8 1810,-884.8 1810,-884.8 1810,-890.8 1804,-896.8 1798,-896.8" />
+<text text-anchor="middle" x="1733.0" y="-884.8" fill="#24302a" style="font-size:11.5px">Potential theory in the</text>
+<text text-anchor="middle" x="1733.0" y="-873.3" fill="#24302a" style="font-size:11.5px">plane</text>
+<text text-anchor="start" x="1682.95" y="-861.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1692.95" y="-861.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1696.95" y="-861.8" fill="#596159" style="font-size:8px" class="pm-sub">potential_theory_R2</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-bogovskii" class="pm-node pm-s-proved pmn-bogovskii u0 u1 u2 u8 u9 u10 u12 u22 u32 u33 u35 u38 u40" data-node="bogovskii" data-status="proved" data-stage="analysis">
+<title>Bogovskii on annuli
+BoussinesqBlowup.Lit.bogovskii_annulus_R2
+theorem bogovskii_annulus_R2 : BogovskiiAnnulusR2
+A Bogovskii operator on annuli that inverts the divergence with compact support.
+Proved in Lean. Its statement and proof reach 524 declarations before meeting another box (9,380 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Lit/BogovskiiAnnulus.lean#L1078" rel="noopener" aria-label="Bogovskii on annuli: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1365.5,-686.2C1365.5,-686.2 1234.5,-686.2 1234.5,-686.2 1228.5,-686.2 1222.5,-680.2 1222.5,-674.2 1222.5,-674.2 1222.5,-662.2 1222.5,-662.2 1222.5,-656.2 1228.5,-650.2 1234.5,-650.2 1234.5,-650.2 1365.5,-650.2 1365.5,-650.2 1371.5,-650.2 1377.5,-656.2 1377.5,-662.2 1377.5,-662.2 1377.5,-674.2 1377.5,-674.2 1377.5,-680.2 1371.5,-686.2 1365.5,-686.2" />
+<text text-anchor="middle" x="1300.0" y="-669.8" fill="#24302a" style="font-size:11.5px">Bogovskii on annuli</text>
+<text text-anchor="middle" x="1300.0" y="-661.1" fill="#596159" style="font-size:8px" class="pm-sub">bogovskii_annulus_R2</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-cc-bouss" class="pm-node pm-s-challenge pmn-cc-bouss" data-node="cc-bouss" data-status="challenge" data-stage="challenge">
+<title>Challenge: Boussinesq
+boussinesq_smooth_force_blowup
+theorem boussinesq_smooth_force_blowup : ∀ κ : ℝ, 0 &lt; κ → ∃ (T : ℝ) (_ : 0 &lt; T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2), ClassicalBoussinesq κ T θ p u fu fθ ∧ (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧ (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧ HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧ Smo…
+The trusted statement, which imports Mathlib only; Comparator compares the solution theorem with it.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L75" rel="noopener" aria-label="Challenge: Boussinesq: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M2523.9,-56C2523.9,-56 2395.9,-56 2395.9,-56 2389.9,-56 2383.9,-50 2383.9,-44 2383.9,-44 2383.9,-32 2383.9,-32 2383.9,-26 2389.9,-20 2395.9,-20 2395.9,-20 2523.9,-20 2523.9,-20 2529.9,-20 2535.9,-26 2535.9,-32 2535.9,-32 2535.9,-44 2535.9,-44 2535.9,-50 2529.9,-56 2523.9,-56" />
+<text text-anchor="middle" x="2459.9" y="-39.55" fill="#24302a" style="font-size:11.5px">Challenge: Boussinesq</text>
+<text text-anchor="middle" x="2459.9" y="-30.85" fill="#596159" style="font-size:8px" class="pm-sub">boussinesq_smooth_force_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-bouss-solution" class="pm-node pm-s-proved pmn-bouss-solution d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 pm-main" data-node="bouss-solution" data-status="proved" data-stage="assembly">
+<title>Boussinesq blow-up
+boussinesq_smooth_force_blowup
+theorem boussinesq_smooth_force_blowup : ∀ κ : ℝ, 0 &lt; κ → ∃ (T : ℝ) (_ : 0 &lt; T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2), ClassicalBoussinesq κ T θ p u fu fθ ∧ (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧ (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧ HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧ Smo…
+The Boussinesq challenge theorem, restated over the library vocabulary and read off Num.Cert.gradientBlowup with g = A/2.
+Proved in Lean. Its statement and proof reach 12 declarations before meeting another box (44 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Solution.lean#L28" rel="noopener" aria-label="Boussinesq blow-up: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M2691.9,-56C2691.9,-56 2563.9,-56 2563.9,-56 2557.9,-56 2551.9,-50 2551.9,-44 2551.9,-44 2551.9,-32 2551.9,-32 2551.9,-26 2557.9,-20 2563.9,-20 2563.9,-20 2691.9,-20 2691.9,-20 2697.9,-20 2703.9,-26 2703.9,-32 2703.9,-32 2703.9,-44 2703.9,-44 2703.9,-50 2697.9,-56 2691.9,-56" />
+<text text-anchor="middle" x="2627.9" y="-39.55" fill="#24302a" style="font-size:11.5px;font-weight:bold">Boussinesq blow-up</text>
+<text text-anchor="middle" x="2627.9" y="-30.85" fill="#596159" style="font-size:8px" class="pm-sub">boussinesq_smooth_force_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-cert-theorem01" class="pm-node pm-s-certificate pmn-cert-theorem01 u0 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="cert-theorem01" data-status="certificate" data-stage="assembly">
+<title>The planar theorem, certified
+BoussinesqBlowup.Num.Cert.gradientBlowup
+theorem gradientBlowup : GradientBlowup
+The planar theorem with no hypotheses: gradientBlowup_of_certs applied to the table and the certificate lists.
+Certified computation. Its statement and proof reach 3,537 declarations before meeting another box (35,593 lines), 1,336 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Num/Cert/Final01.lean#L28" rel="noopener" aria-label="The planar theorem, certified: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M2543.9,-129C2543.9,-129 2399.9,-129 2399.9,-129 2393.9,-129 2387.9,-123 2387.9,-117 2387.9,-117 2387.9,-102 2387.9,-102 2387.9,-96 2393.9,-90 2399.9,-90 2399.9,-90 2543.9,-90 2543.9,-90 2549.9,-90 2555.9,-96 2555.9,-102 2555.9,-102 2555.9,-117 2555.9,-117 2555.9,-123 2549.9,-129 2543.9,-129" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M2547.9,-133C2547.9,-133 2395.9,-133 2395.9,-133 2389.9,-133 2383.9,-127 2383.9,-121 2383.9,-121 2383.9,-98 2383.9,-98 2383.9,-92 2389.9,-86 2395.9,-86 2395.9,-86 2547.9,-86 2547.9,-86 2553.9,-86 2559.9,-92 2559.9,-98 2559.9,-98 2559.9,-121 2559.9,-121 2559.9,-127 2553.9,-133 2547.9,-133" />
+<text text-anchor="middle" x="2471.9" y="-116.8" fill="#24302a" style="font-size:11.5px">The planar theorem,</text>
+<text text-anchor="middle" x="2471.9" y="-105.3" fill="#24302a" style="font-size:11.5px">certified</text>
+<text text-anchor="middle" x="2471.9" y="-96.6" fill="#596159" style="font-size:8px" class="pm-sub">gradientBlowup</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-certified" class="pm-node pm-s-proved pmn-certified u0 u1 d3 d4 d5 d6 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="certified" data-status="proved" data-stage="assembly">
+<title>From passing certificates to the theorem
+BoussinesqBlowup.Num.gradientBlowup_of_certs
+theorem gradientBlowup_of_certs (tab : List HCell) (hs : TableSound tab) (lU : List SubBoxCert) (hlU : ∀ S ∈ lU, S.Valid tab) (hcovU : subBoxesCover lU = true) (lD : List DSubBoxCert) (hlD : ∀ S ∈ lD, S.Valid tab) (hcovD : dCellsCover lD = true) : GradientBlowup
+Any sound table and covering lists of passing certificates give the planar theorem.
+Proved in Lean. Its statement and proof reach 37 declarations before meeting another box (185 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean#L390" rel="noopener" aria-label="From passing certificates to the theorem: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2520.4,-213.2C2520.4,-213.2 2407.4,-213.2 2407.4,-213.2 2401.4,-213.2 2395.4,-207.2 2395.4,-201.2 2395.4,-201.2 2395.4,-175.2 2395.4,-175.2 2395.4,-169.2 2401.4,-163.2 2407.4,-163.2 2407.4,-163.2 2520.4,-163.2 2520.4,-163.2 2526.4,-163.2 2532.4,-169.2 2532.4,-175.2 2532.4,-175.2 2532.4,-201.2 2532.4,-201.2 2532.4,-207.2 2526.4,-213.2 2520.4,-213.2" />
+<text text-anchor="middle" x="2463.9" y="-201.3" fill="#24302a" style="font-size:11.5px">From passing</text>
+<text text-anchor="middle" x="2463.9" y="-189.8" fill="#24302a" style="font-size:11.5px">certificates to the</text>
+<text text-anchor="middle" x="2463.9" y="-178.3" fill="#24302a" style="font-size:11.5px">theorem</text>
+<text text-anchor="middle" x="2463.9" y="-169.6" fill="#596159" style="font-size:8px" class="pm-sub">gradientBlowup_of_certs</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem01pp" class="pm-node pm-s-proved pmn-theorem01pp u0 u1 u2 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="theorem01pp" data-status="proved" data-stage="assembly">
+<title>The theorem from the windows
+BoussinesqBlowup.theorem01''
+theorem theorem01'' (hW : LandingWindowsODE) : GradientBlowup
+The planar theorem from the landing windows of the reduced equation alone.
+Proved in Lean. Its statement and proof reach 117 declarations before meeting another box (2,005 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean#L380" rel="noopener" aria-label="The theorem from the windows: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2524.4,-285.8C2524.4,-285.8 2403.4,-285.8 2403.4,-285.8 2397.4,-285.8 2391.4,-279.8 2391.4,-273.8 2391.4,-273.8 2391.4,-255.8 2391.4,-255.8 2391.4,-249.8 2397.4,-243.8 2403.4,-243.8 2403.4,-243.8 2524.4,-243.8 2524.4,-243.8 2530.4,-243.8 2536.4,-249.8 2536.4,-255.8 2536.4,-255.8 2536.4,-273.8 2536.4,-273.8 2536.4,-279.8 2530.4,-285.8 2524.4,-285.8" />
+<text text-anchor="middle" x="2463.9" y="-273.8" fill="#24302a" style="font-size:11.5px">The theorem from the</text>
+<text text-anchor="middle" x="2463.9" y="-262.3" fill="#24302a" style="font-size:11.5px">windows</text>
+<text text-anchor="start" x="2431.95" y="-250.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2441.95" y="-250.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2445.95" y="-250.8" fill="#596159" style="font-size:8px" class="pm-sub">theorem01''</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem01p" class="pm-node pm-s-proved pmn-theorem01p u0 u1 u2 u8 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="theorem01p" data-status="proved" data-stage="assembly">
+<title>With the literature layer
+BoussinesqBlowup.theorem01'
+theorem theorem01' (hW : LandingWindowsW) (hU : FlatWindowsUndressed) : GradientBlowup
+The planar theorem with the two analytic hypotheses discharged by the literature layer.
+Proved in Lean. Its statement and proof reach 66 declarations before meeting another box (376 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean#L376" rel="noopener" aria-label="With the literature layer: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2521.9,-355C2521.9,-355 2405.9,-355 2405.9,-355 2399.9,-355 2393.9,-349 2393.9,-343 2393.9,-343 2393.9,-328 2393.9,-328 2393.9,-322 2399.9,-316 2405.9,-316 2405.9,-316 2521.9,-316 2521.9,-316 2527.9,-316 2533.9,-322 2533.9,-328 2533.9,-328 2533.9,-343 2533.9,-343 2533.9,-349 2527.9,-355 2521.9,-355" />
+<text text-anchor="middle" x="2463.9" y="-342.8" fill="#24302a" style="font-size:11.5px">With the literature</text>
+<text text-anchor="middle" x="2463.9" y="-331.3" fill="#24302a" style="font-size:11.5px">layer</text>
+<text text-anchor="middle" x="2463.9" y="-322.6" fill="#596159" style="font-size:8px" class="pm-sub">theorem01'</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem01" class="pm-node pm-s-proved pmn-theorem01 u0 u1 u2 u8 u9 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="theorem01" data-status="proved" data-stage="assembly">
+<title>Every κ &gt; 0 from four hypotheses
+BoussinesqBlowup.gradientBlowup_of_windows
+theorem gradientBlowup_of_windows (hB : BogovskiiAnnulusR2) (hP : PotentialTheoryR2) (hW : LandingWindowsW) (hU : FlatWindowsUndressed) : GradientBlowup
+The planar theorem for every kappa &gt; 0 from four hypotheses, by rescaling the case kappa = 10^5.
+Proved in Lean. Its statement and proof reach 83 declarations before meeting another box (448 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean#L361" rel="noopener" aria-label="Every κ &gt; 0 from four hypotheses: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2522.9,-425.8C2522.9,-425.8 2404.9,-425.8 2404.9,-425.8 2398.9,-425.8 2392.9,-419.8 2392.9,-413.8 2392.9,-413.8 2392.9,-398.8 2392.9,-398.8 2392.9,-392.8 2398.9,-386.8 2404.9,-386.8 2404.9,-386.8 2522.9,-386.8 2522.9,-386.8 2528.9,-386.8 2534.9,-392.8 2534.9,-398.8 2534.9,-398.8 2534.9,-413.8 2534.9,-413.8 2534.9,-419.8 2528.9,-425.8 2522.9,-425.8" />
+<text text-anchor="middle" x="2463.9" y="-413.55" fill="#24302a" style="font-size:11.5px">Every κ &gt; 0 from four</text>
+<text text-anchor="middle" x="2463.9" y="-402.05" fill="#24302a" style="font-size:11.5px">hypotheses</text>
+<text text-anchor="middle" x="2463.9" y="-393.35" fill="#596159" style="font-size:8px" class="pm-sub">gradientBlowup_of_windows</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-rescale" class="pm-node pm-s-proved pmn-rescale u0 u1 u2 u8 u9 u10" data-node="rescale" data-status="proved" data-stage="assembly">
+<title>Rescaling κ
+BoussinesqBlowup.boussinesq_rescale
+theorem boussinesq_rescale (κ κ' : ℝ) (hκ : 0 &lt; κ) (hκ' : 0 &lt; κ') (h : GradientBlowupAt κ') : GradientBlowupAt κ
+Multiplying the temperature and its source by kappa'/kappa moves the statement from kappa' to kappa.
+Proved in Lean. Its statement and proof reach 21 declarations before meeting another box (147 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/SolutionConstruction/DesignedSolution.lean#L263" rel="noopener" aria-label="Rescaling κ: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2505.4,-497.5C2505.4,-497.5 2396.4,-497.5 2396.4,-497.5 2390.4,-497.5 2384.4,-491.5 2384.4,-485.5 2384.4,-485.5 2384.4,-473.5 2384.4,-473.5 2384.4,-467.5 2390.4,-461.5 2396.4,-461.5 2396.4,-461.5 2505.4,-461.5 2505.4,-461.5 2511.4,-461.5 2517.4,-467.5 2517.4,-473.5 2517.4,-473.5 2517.4,-485.5 2517.4,-485.5 2517.4,-491.5 2511.4,-497.5 2505.4,-497.5" />
+<text text-anchor="middle" x="2450.9" y="-481.05" fill="#24302a" style="font-size:11.5px">Rescaling κ</text>
+<text text-anchor="middle" x="2450.9" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">boussinesq_rescale</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem01-at" class="pm-node pm-s-proved pmn-theorem01-at u0 u1 u2 u8 u9 u10 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="theorem01-at" data-status="proved" data-stage="assembly">
+<title>Thirteen clauses at κ = 10⁵
+BoussinesqBlowup.gradientBlowupAt_of_windows
+theorem gradientBlowupAt_of_windows (hB : BogovskiiAnnulusR2) (hP : PotentialTheoryR2) (hW : LandingWindowsW) (hU : FlatWindowsUndressed) : GradientBlowupAt 1e5
+The thirteen clauses at kappa = 10^5: tower, force, solution, readouts and uniqueness.
+Proved in Lean. Its statement and proof reach 2,582 declarations before meeting another box (88,545 lines), 8 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean#L315" rel="noopener" aria-label="Thirteen clauses at κ = 10⁵: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2687.9,-500.5C2687.9,-500.5 2545.9,-500.5 2545.9,-500.5 2539.9,-500.5 2533.9,-494.5 2533.9,-488.5 2533.9,-488.5 2533.9,-470.5 2533.9,-470.5 2533.9,-464.5 2539.9,-458.5 2545.9,-458.5 2545.9,-458.5 2687.9,-458.5 2687.9,-458.5 2693.9,-458.5 2699.9,-464.5 2699.9,-470.5 2699.9,-470.5 2699.9,-488.5 2699.9,-488.5 2699.9,-494.5 2693.9,-500.5 2687.9,-500.5" />
+<text text-anchor="middle" x="2616.9" y="-488.55" fill="#24302a" style="font-size:11.5px">Thirteen clauses at κ =</text>
+<text text-anchor="middle" x="2616.9" y="-477.05" fill="#24302a" style="font-size:11.5px">10⁵</text>
+<text text-anchor="start" x="2548.95" y="-465.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="2558.95" y="-465.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="2562.95" y="-465.55" fill="#596159" style="font-size:8px" class="pm-sub">gradientBlowupAt_of_windows</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-cc-euler" class="pm-node pm-s-challenge pmn-cc-euler" data-node="cc-euler" data-status="challenge" data-stage="challenge">
+<title>Challenge: Euler
+euler_smooth_force_blowup
+theorem euler_smooth_force_blowup : ∃ (T : ℝ) (_ : 0 &lt; T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ), ClassicalEuler T u f p ∧ HasCompactSupport (u 0) ∧ (∀ i : Fin 3, SmoothForce T (fun z =&gt; (f z.1 z.2) i)) ∧ (∃ g : ℝ → ℝ, Tendsto g (𝓝[&lt;] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧ (∀ M : ℝ,…
+The trusted statement, which imports Mathlib only; Comparator compares the solution theorem with it.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L64" rel="noopener" aria-label="Challenge: Euler: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M856.5,-127.5C856.5,-127.5 751.5,-127.5 751.5,-127.5 745.5,-127.5 739.5,-121.5 739.5,-115.5 739.5,-115.5 739.5,-103.5 739.5,-103.5 739.5,-97.5 745.5,-91.5 751.5,-91.5 751.5,-91.5 856.5,-91.5 856.5,-91.5 862.5,-91.5 868.5,-97.5 868.5,-103.5 868.5,-103.5 868.5,-115.5 868.5,-115.5 868.5,-121.5 862.5,-127.5 856.5,-127.5" />
+<text text-anchor="middle" x="804.0" y="-111.05" fill="#24302a" style="font-size:11.5px">Challenge: Euler</text>
+<text text-anchor="middle" x="804.0" y="-102.35" fill="#596159" style="font-size:8px" class="pm-sub">euler_smooth_force_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-euler-solution" class="pm-node pm-s-proved pmn-euler-solution d5 d6 d7 d18 d19 d20 d21 d30 d31 d33 d34 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46 pm-main" data-node="euler-solution" data-status="proved" data-stage="euler">
+<title>Euler blow-up
+euler_smooth_force_blowup
+theorem euler_smooth_force_blowup : ∃ (T : ℝ) (_ : 0 &lt; T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ), ClassicalEuler T u f p ∧ HasCompactSupport (u 0) ∧ (∀ i : Fin 3, SmoothForce T (fun z ↦ (f z.1 z.2) i)) ∧ (∃ g : ℝ → ℝ, Tendsto g (𝓝[&lt;] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧ (∀ M : ℝ, ∃…
+The Euler challenge theorem, read off the ring theorem at radius 1.
+Proved in Lean. Its statement and proof reach 10 declarations before meeting another box (35 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Solution.lean#L27" rel="noopener" aria-label="Euler blow-up: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M711.5,-127.5C711.5,-127.5 606.5,-127.5 606.5,-127.5 600.5,-127.5 594.5,-121.5 594.5,-115.5 594.5,-115.5 594.5,-103.5 594.5,-103.5 594.5,-97.5 600.5,-91.5 606.5,-91.5 606.5,-91.5 711.5,-91.5 711.5,-91.5 717.5,-91.5 723.5,-97.5 723.5,-103.5 723.5,-103.5 723.5,-115.5 723.5,-115.5 723.5,-121.5 717.5,-127.5 711.5,-127.5" />
+<text text-anchor="middle" x="659.0" y="-111.05" fill="#24302a" style="font-size:11.5px;font-weight:bold">Euler blow-up</text>
+<text text-anchor="middle" x="659.0" y="-102.35" fill="#596159" style="font-size:8px" class="pm-sub">euler_smooth_force_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-euler-cert" class="pm-node pm-s-proved pmn-euler-cert u32 d5 d6 d7 d18 d19 d20 d21 d30 d31 d34 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46" data-node="euler-cert" data-status="proved" data-stage="euler">
+<title>The ring theorem, certified
+EulerBlowup.Num.Cert.theorem01prime
+theorem theorem01prime : EulerBlowup.Ring.Theorem01primeStatement'
+The ring theorem with no hypotheses, from the dressed landing windows.
+Proved in Lean. Its statement and proof reach 16 declarations before meeting another box (75 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Num/Cert/FinalPrime.lean#L111" rel="noopener" aria-label="The ring theorem, certified: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M665.5,-207.8C665.5,-207.8 558.5,-207.8 558.5,-207.8 552.5,-207.8 546.5,-201.8 546.5,-195.8 546.5,-195.8 546.5,-180.8 546.5,-180.8 546.5,-174.8 552.5,-168.8 558.5,-168.8 558.5,-168.8 665.5,-168.8 665.5,-168.8 671.5,-168.8 677.5,-174.8 677.5,-180.8 677.5,-180.8 677.5,-195.8 677.5,-195.8 677.5,-201.8 671.5,-207.8 665.5,-207.8" />
+<text text-anchor="middle" x="612.0" y="-195.55" fill="#24302a" style="font-size:11.5px">The ring theorem,</text>
+<text text-anchor="middle" x="612.0" y="-184.05" fill="#24302a" style="font-size:11.5px">certified</text>
+<text text-anchor="middle" x="612.0" y="-175.35" fill="#596159" style="font-size:8px" class="pm-sub">theorem01prime</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-euler-windows" class="pm-node pm-s-certificate pmn-euler-windows u32 u33 d5 d6 d7" data-node="euler-windows" data-status="certificate" data-stage="euler">
+<title>Dressed landing windows
+EulerBlowup.Num.Cert.landingWindowsW_cert
+theorem landingWindowsW_cert : LandingWindowsW
+The dressed landing windows from the dressed half of the Boussinesq certificates.
+Certified computation. Its statement and proof reach 3,441 declarations before meeting another box (40,198 lines), 1,234 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Num/Cert/FinalPrime.lean#L106" rel="noopener" aria-label="Dressed landing windows: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M246.9,-497.5C246.9,-497.5 103,-497.5 103,-497.5 97,-497.5 91,-491.5 91,-485.5 91,-485.5 91,-473.5 91,-473.5 91,-467.5 97,-461.5 103,-461.5 103,-461.5 246.9,-461.5 246.9,-461.5 252.9,-461.5 258.9,-467.5 258.9,-473.5 258.9,-473.5 258.9,-485.5 258.9,-485.5 258.9,-491.5 252.9,-497.5 246.9,-497.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M250.9,-501.5C250.9,-501.5 99,-501.5 99,-501.5 93,-501.5 87,-495.5 87,-489.5 87,-489.5 87,-469.5 87,-469.5 87,-463.5 93,-457.5 99,-457.5 99,-457.5 250.9,-457.5 250.9,-457.5 256.9,-457.5 262.9,-463.5 262.9,-469.5 262.9,-469.5 262.9,-489.5 262.9,-489.5 262.9,-495.5 256.9,-501.5 250.9,-501.5" />
+<text text-anchor="middle" x="174.9" y="-481.05" fill="#24302a" style="font-size:11.5px">Dressed landing windows</text>
+<text text-anchor="middle" x="174.9" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">landingWindowsW_cert</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-ring-theorem" class="pm-node pm-s-proved pmn-ring-theorem u32 u33 d18 d19 d20 d21 d30 d31 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46" data-node="ring-theorem" data-status="proved" data-stage="euler">
+<title>The ring theorem from the windows
+EulerBlowup.Ring3D.theorem01prime
+theorem theorem01prime (hW : LandingWindowsW) : EulerBlowup.Ring.Theorem01primeStatement'
+The ring theorem from the dressed windows, through a ring design for every radius r0 &gt;= 4.
+Proved in Lean. Its statement and proof reach 64 declarations before meeting another box (358 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Outline.lean#L399" rel="noopener" aria-label="The ring theorem from the windows: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M673,-284.2C673,-284.2 551,-284.2 551,-284.2 545,-284.2 539,-278.2 539,-272.2 539,-272.2 539,-257.2 539,-257.2 539,-251.2 545,-245.2 551,-245.2 551,-245.2 673,-245.2 673,-245.2 679,-245.2 685,-251.2 685,-257.2 685,-257.2 685,-272.2 685,-272.2 685,-278.2 679,-284.2 673,-284.2" />
+<text text-anchor="middle" x="612.0" y="-272.05" fill="#24302a" style="font-size:11.5px">The ring theorem from</text>
+<text text-anchor="middle" x="612.0" y="-260.55" fill="#24302a" style="font-size:11.5px">the windows</text>
+<text text-anchor="middle" x="612.0" y="-251.85" fill="#596159" style="font-size:8px" class="pm-sub">theorem01prime</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-ring-design" class="pm-node pm-s-proved pmn-ring-design u32 u33 u35 d18 d19 d20 d21 d30 d37" data-node="ring-design" data-status="proved" data-stage="euler">
+<title>A ring design
+EulerBlowup.Ring.SolutionConstruction.ringDesignExists
+theorem ringDesignExists (hW : LandingWindowsW) : Ring3D.RingDesignExists
+The ring tower with background swirl 10^5 r0^3/2, packaged as a design output on the half-plane.
+Proved in Lean. Its statement and proof reach 10,877 declarations before meeting another box (508,255 lines), 257 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Design.lean#L1158" rel="noopener" aria-label="A ring design: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M889,-424.2C889,-424.2 737,-424.2 737,-424.2 731,-424.2 725,-418.2 725,-412.2 725,-412.2 725,-400.2 725,-400.2 725,-394.2 731,-388.2 737,-388.2 737,-388.2 889,-388.2 889,-388.2 895,-388.2 901,-394.2 901,-400.2 901,-400.2 901,-412.2 901,-412.2 901,-418.2 895,-424.2 889,-424.2" />
+<text text-anchor="middle" x="813.0" y="-409.55" fill="#24302a" style="font-size:11.5px">A ring design</text>
+<text text-anchor="start" x="769.45" y="-398.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="779.45" y="-398.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="783.45" y="-398.05" fill="#596159" style="font-size:8px" class="pm-sub">ringDesignExists</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-ring-tower" class="pm-node pm-s-proved pmn-ring-tower u32 u33 u35 u36" data-node="ring-tower" data-status="proved" data-stage="euler">
+<title>The tower on the ring
+EulerBlowup.Ring.Tower.towerExists_ring
+theorem towerExists_ring {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pde : PDEIface g κc Pr) (hloc : pde.IsLocal) (K : (R2 → ℝ) → R2 → R2) (NStar Cr Cd Cg Cε En : ℝ → ℝ) (b : RingBaseParams g) (hκ : 0 &lt; κc) (hH : HStepRing Pr κc pde K NStar Cr Cd Cg Cε En b) (T₁ : Tower.TowerData g κc Pr) (hBF :…
+The tower on the ring, every stage a dressed run of the planar reduced equation.
+Proved in Lean. Its statement and proof reach 287 declarations before meeting another box (4,342 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Tower/TheoremK.lean#L1365" rel="noopener" aria-label="The tower on the ring: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M929,-497.5C929,-497.5 803,-497.5 803,-497.5 797,-497.5 791,-491.5 791,-485.5 791,-485.5 791,-473.5 791,-473.5 791,-467.5 797,-461.5 803,-461.5 803,-461.5 929,-461.5 929,-461.5 935,-461.5 941,-467.5 941,-473.5 941,-473.5 941,-485.5 941,-485.5 941,-491.5 935,-497.5 929,-497.5" />
+<text text-anchor="middle" x="866.0" y="-481.05" fill="#24302a" style="font-size:11.5px">The tower on the ring</text>
+<text text-anchor="middle" x="866.0" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">towerExists_ring</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-ring-root" class="pm-node pm-s-proved pmn-ring-root u32 u33 u35 d30 d31 d39 d40 d41 d42 d43 d44 d45 d46" data-node="ring-root" data-status="proved" data-stage="euler">
+<title>Lift, force and readouts at r₀ ≥ 4
+EulerBlowup.Ring3D.theorem01prime_of_design'
+theorem theorem01prime_of_design' (hRD : RingDesignExists) : EulerBlowup.Ring.Theorem01primeStatement'
+Lift, force, pressure, readouts and uniqueness at each radius r0 &gt;= 4, rescaled below 4.
+Proved in Lean. Its statement and proof reach 409 declarations before meeting another box (6,008 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Outline.lean#L305" rel="noopener" aria-label="Lift, force and readouts at r₀ ≥ 4: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M583.5,-355C583.5,-355 454.4,-355 454.4,-355 448.4,-355 442.4,-349 442.4,-343 442.4,-343 442.4,-328 442.4,-328 442.4,-322 448.4,-316 454.4,-316 454.4,-316 583.5,-316 583.5,-316 589.5,-316 595.5,-322 595.5,-328 595.5,-328 595.5,-343 595.5,-343 595.5,-349 589.5,-355 583.5,-355" />
+<text text-anchor="middle" x="519.0" y="-342.8" fill="#24302a" style="font-size:11.5px">Lift, force and readouts</text>
+<text text-anchor="middle" x="519.0" y="-331.3" fill="#24302a" style="font-size:11.5px">at r₀ ≥ 4</text>
+<text text-anchor="middle" x="519.0" y="-322.6" fill="#596159" style="font-size:8px" class="pm-sub">theorem01prime_of_design'</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-ring-rescale" class="pm-node pm-s-proved pmn-ring-rescale u32 u33 u35 u38" data-node="ring-rescale" data-status="proved" data-stage="euler">
+<title>Every ring radius
+EulerBlowup.Ring3D.statementAt_rescale
+theorem statementAt_rescale {R r : ℝ} (hR : 0 &lt; R) (hr : 0 &lt; r) : StatementAt R → StatementAt r
+The scaling u(ct, cx) carries the ring theorem from one radius to any other.
+Proved in Lean. Its statement and proof reach 46 declarations before meeting another box (428 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean#L583" rel="noopener" aria-label="Every ring radius: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1043,-424.2C1043,-424.2 929,-424.2 929,-424.2 923,-424.2 917,-418.2 917,-412.2 917,-412.2 917,-400.2 917,-400.2 917,-394.2 923,-388.2 929,-388.2 929,-388.2 1043,-388.2 1043,-388.2 1049,-388.2 1055,-394.2 1055,-400.2 1055,-400.2 1055,-412.2 1055,-412.2 1055,-418.2 1049,-424.2 1043,-424.2" />
+<text text-anchor="middle" x="986.0" y="-407.8" fill="#24302a" style="font-size:11.5px">Every ring radius</text>
+<text text-anchor="middle" x="986.0" y="-399.1" fill="#596159" style="font-size:8px" class="pm-sub">statementAt_rescale</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-pol-pair" class="pm-node pm-s-proved pmn-pol-pair u32 u33 u35 u38 d30 d31 d41 d45 d46" data-node="pol-pair" data-status="proved" data-stage="euler">
+<title>A meridional force for the residual
+EulerBlowup.Ring3D.polPair_exists
+theorem polPair_exists {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) : ∃ F₁ F₂, PolPair D ((D.R₀ + r₀ / 2) / 2) F₁ F₂
+A smooth compactly supported meridional force whose curl is the vorticity residual.
+Proved in Lean. Its statement and proof reach 471 declarations before meeting another box (7,463 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean#L142" rel="noopener" aria-label="A meridional force for the residual: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M200.9,-425.8C200.9,-425.8 71,-425.8 71,-425.8 65,-425.8 59,-419.8 59,-413.8 59,-413.8 59,-398.8 59,-398.8 59,-392.8 65,-386.8 71,-386.8 71,-386.8 200.9,-386.8 200.9,-386.8 206.9,-386.8 212.9,-392.8 212.9,-398.8 212.9,-398.8 212.9,-413.8 212.9,-413.8 212.9,-419.8 206.9,-425.8 200.9,-425.8" />
+<text text-anchor="middle" x="135.9" y="-413.55" fill="#24302a" style="font-size:11.5px">A meridional force for</text>
+<text text-anchor="middle" x="135.9" y="-402.05" fill="#24302a" style="font-size:11.5px">the residual</text>
+<text text-anchor="middle" x="135.9" y="-393.35" fill="#596159" style="font-size:8px" class="pm-sub">polPair_exists</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-moment" class="pm-node pm-s-proved pmn-moment u32 u33 u35 u38 u40" data-node="moment" data-status="proved" data-stage="euler">
+<title>The residual has mean zero
+EulerBlowup.Ring3D.resOm_moment
+theorem resOm_moment {r₀ : ℝ} {K : (R2 → ℝ) → (R2 → R2)} (hK : KaxiFacts r₀ K) (D : RingDesignOutput r₀ K) : ∀ t ∈ Ico 0 D.T, ∫ x, resOm r₀ K D.Gam D.om t x = 0
+The vorticity residual has integral zero at every time.
+Proved in Lean. Its statement and proof reach 111 declarations before meeting another box (1,323 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean#L553" rel="noopener" aria-label="The residual has mean zero: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M412.9,-499C412.9,-499 290.9,-499 290.9,-499 284.9,-499 278.9,-493 278.9,-487 278.9,-487 278.9,-472 278.9,-472 278.9,-466 284.9,-460 290.9,-460 290.9,-460 412.9,-460 412.9,-460 418.9,-460 424.9,-466 424.9,-472 424.9,-472 424.9,-487 424.9,-487 424.9,-493 418.9,-499 412.9,-499" />
+<text text-anchor="middle" x="351.9" y="-486.8" fill="#24302a" style="font-size:11.5px">The residual has mean</text>
+<text text-anchor="middle" x="351.9" y="-475.3" fill="#24302a" style="font-size:11.5px">zero</text>
+<text text-anchor="middle" x="351.9" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">resOm_moment</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-classical3" class="pm-node pm-s-proved pmn-classical3 u32 u33 u35 u38 d45 d46" data-node="classical3" data-status="proved" data-stage="euler">
+<title>A classical Euler solution
+EulerBlowup.Ring3D.designed_classical3
+theorem designed_classical3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) {R : ℝ} {F₁ F₂ : ℝ × R2 → ℝ} (hF : PolPair D R F₁ F₂) : ∃ p : ℝ → R3 → ℝ, ClassicalEuler D.T (uR3 D) (fR3 D F₁ F₂) p
+The lifted flow with its force and a pressure is a classical Euler solution.
+Proved in Lean. Its statement and proof reach 395 declarations before meeting another box (6,006 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean#L768" rel="noopener" aria-label="A classical Euler solution: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M370.4,-425.8C370.4,-425.8 241.4,-425.8 241.4,-425.8 235.4,-425.8 229.4,-419.8 229.4,-413.8 229.4,-413.8 229.4,-398.8 229.4,-398.8 229.4,-392.8 235.4,-386.8 241.4,-386.8 241.4,-386.8 370.4,-386.8 370.4,-386.8 376.4,-386.8 382.4,-392.8 382.4,-398.8 382.4,-398.8 382.4,-413.8 382.4,-413.8 382.4,-419.8 376.4,-425.8 370.4,-425.8" />
+<text text-anchor="middle" x="305.9" y="-413.55" fill="#24302a" style="font-size:11.5px">A classical Euler</text>
+<text text-anchor="middle" x="305.9" y="-402.05" fill="#24302a" style="font-size:11.5px">solution</text>
+<text text-anchor="middle" x="305.9" y="-393.35" fill="#596159" style="font-size:8px" class="pm-sub">designed_classical3</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-bkm3" class="pm-node pm-s-proved pmn-bkm3 u32 u33 u35 u38 d45 d46" data-node="bkm3" data-status="proved" data-stage="euler">
+<title>The Beale–Kato–Majda integral diverges
+EulerBlowup.Ring3D.readout_bkm3
+theorem readout_bkm3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) : ∀ M : ℝ, ∃ T' ∈ Ico 0 D.T, ∃ g : ℝ → ℝ, (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (uR3 D τ) x‖ ≥ g τ) ∧ IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M
+The Beale-Kato-Majda integral of the lifted flow passes every level.
+Proved in Lean. Its statement and proof reach 173 declarations before meeting another box (1,567 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean#L316" rel="noopener" aria-label="The Beale–Kato–Majda integral diverges: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M533.5,-425.8C533.5,-425.8 410.4,-425.8 410.4,-425.8 404.4,-425.8 398.4,-419.8 398.4,-413.8 398.4,-413.8 398.4,-398.8 398.4,-398.8 398.4,-392.8 404.4,-386.8 410.4,-386.8 410.4,-386.8 533.5,-386.8 533.5,-386.8 539.5,-386.8 545.5,-392.8 545.5,-398.8 545.5,-398.8 545.5,-413.8 545.5,-413.8 545.5,-419.8 539.5,-425.8 533.5,-425.8" />
+<text text-anchor="middle" x="472.0" y="-413.55" fill="#24302a" style="font-size:11.5px">The Beale–Kato–Majda</text>
+<text text-anchor="middle" x="472.0" y="-402.05" fill="#24302a" style="font-size:11.5px">integral diverges</text>
+<text text-anchor="middle" x="472.0" y="-393.35" fill="#596159" style="font-size:8px" class="pm-sub">readout_bkm3</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-uniqueness3" class="pm-node pm-s-proved pmn-uniqueness3 u32 u33 u35 u38 d45" data-node="uniqueness3" data-status="proved" data-stage="euler">
+<title>Uniqueness in three dimensions
+EulerBlowup.Ring3D.uniqueness_lipschitz3
+theorem uniqueness_lipschitz3 (T' : ℝ) (hT' : 0 &lt; T') (u u' f : ℝ → R3 → R3) (hf : ContinuousOn (fun z : ℝ × R3 ↦ f z.1 z.2) (Icc 0 T' ×ˢ univ)) (h : InLipschitzClass3 T' u f) (h' : InLipschitzClass3 T' u' f) (h0 : u' 0 = u 0) : ∀ t ∈ Icc 0 T', u' t = u t
+Lipschitz class uniqueness in three dimensions.
+Proved in Lean. Its statement and proof reach 160 declarations before meeting another box (2,939 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Uniqueness.lean#L809" rel="noopener" aria-label="Uniqueness in three dimensions: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M696.5,-425.8C696.5,-425.8 573.5,-425.8 573.5,-425.8 567.5,-425.8 561.5,-419.8 561.5,-413.8 561.5,-413.8 561.5,-398.8 561.5,-398.8 561.5,-392.8 567.5,-386.8 573.5,-386.8 573.5,-386.8 696.5,-386.8 696.5,-386.8 702.5,-386.8 708.5,-392.8 708.5,-398.8 708.5,-398.8 708.5,-413.8 708.5,-413.8 708.5,-419.8 702.5,-425.8 696.5,-425.8" />
+<text text-anchor="middle" x="635.0" y="-413.55" fill="#24302a" style="font-size:11.5px">Uniqueness in three</text>
+<text text-anchor="middle" x="635.0" y="-402.05" fill="#24302a" style="font-size:11.5px">dimensions</text>
+<text text-anchor="middle" x="635.0" y="-393.35" fill="#596159" style="font-size:8px" class="pm-sub">uniqueness_lipschitz3</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-potential3" class="pm-node pm-s-proved pmn-potential3 u32 u33 u35 u38 u40 u42 u43 u44" data-node="potential3" data-status="proved" data-stage="euler">
+<title>Potential theory in space
+EulerBlowup.Ring3D.Lit3.potential_theory_R3
+theorem potential_theory_R3 : PotentialTheoryR3
+The Newtonian potential of space with decay bounds, and Weyl with Liouville.
+Proved in Lean. Its statement and proof reach 125 declarations before meeting another box (1,741 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean#L1486" rel="noopener" aria-label="Potential theory in space: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M722.5,-499C722.5,-499 601.5,-499 601.5,-499 595.5,-499 589.5,-493 589.5,-487 589.5,-487 589.5,-472 589.5,-472 589.5,-466 595.5,-460 601.5,-460 601.5,-460 722.5,-460 722.5,-460 728.5,-460 734.5,-466 734.5,-472 734.5,-472 734.5,-487 734.5,-487 734.5,-493 728.5,-499 722.5,-499" />
+<text text-anchor="middle" x="662.0" y="-486.8" fill="#24302a" style="font-size:11.5px">Potential theory in</text>
+<text text-anchor="middle" x="662.0" y="-475.3" fill="#24302a" style="font-size:11.5px">space</text>
+<text text-anchor="middle" x="662.0" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">potential_theory_R3</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-curl-lift" class="pm-node pm-s-proved pmn-curl-lift u32 u33 u35 u38 u40 u42 u43" data-node="curl-lift" data-status="proved" data-stage="euler">
+<title>The curl of a lifted field
+EulerBlowup.Ring3D.curl3_lift
+theorem curl3_lift (r₀ z₀ : ℝ) (v : R2 → R2) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis) (hv : DifferentiableAt ℝ v (merid r₀ z₀ x)) (hΓ : DifferentiableAt ℝ Γ (merid r₀ z₀ x)) : curl3 (fun y ↦ liftPol r₀ z₀ v y + liftSwirl r₀ z₀ Γ y) x = (-(pd 0 Γ (merid r₀ z₀ x) / cylR x)) • eR x + (curl2 v (merid r…
+The curl of a lifted axisymmetric field, componentwise in the cylindrical frame.
+Proved in Lean. Its statement and proof reach 18 declarations before meeting another box (50 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean#L1009" rel="noopener" aria-label="The curl of a lifted field: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M561,-499C561,-499 452.9,-499 452.9,-499 446.9,-499 440.9,-493 440.9,-487 440.9,-487 440.9,-472 440.9,-472 440.9,-466 446.9,-460 452.9,-460 452.9,-460 561,-460 561,-460 567,-460 573,-466 573,-472 573,-472 573,-487 573,-487 573,-493 567,-499 561,-499" />
+<text text-anchor="middle" x="507.0" y="-486.8" fill="#24302a" style="font-size:11.5px">The curl of a lifted</text>
+<text text-anchor="middle" x="507.0" y="-475.3" fill="#24302a" style="font-size:11.5px">field</text>
+<text text-anchor="middle" x="507.0" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">curl3_lift</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-cc-affine" class="pm-node pm-s-challenge pmn-cc-affine" data-node="cc-affine" data-status="challenge" data-stage="challenge">
+<title>Challenge: affine core
+forced_boussinesq_affine_core_blowup
+theorem forced_boussinesq_affine_core_blowup : AffineCore.External.Theorem1
+The trusted statement, which imports Mathlib only; Comparator compares the solution theorem with it.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L278" rel="noopener" aria-label="Challenge: affine core: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M1415,-282.8C1415,-282.8 1269,-282.8 1269,-282.8 1263,-282.8 1257,-276.8 1257,-270.8 1257,-270.8 1257,-258.8 1257,-258.8 1257,-252.8 1263,-246.8 1269,-246.8 1269,-246.8 1415,-246.8 1415,-246.8 1421,-246.8 1427,-252.8 1427,-258.8 1427,-258.8 1427,-270.8 1427,-270.8 1427,-276.8 1421,-282.8 1415,-282.8" />
+<text text-anchor="middle" x="1342.0" y="-266.3" fill="#24302a" style="font-size:11.5px">Challenge: affine core</text>
+<text text-anchor="middle" x="1342.0" y="-257.6" fill="#596159" style="font-size:8px" class="pm-sub">forced_boussinesq_affine_core_blo…</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-affine-solution" class="pm-node pm-s-proved pmn-affine-solution d28 d30 d48 d49 d50 d51 d52 d53 d54 d55 d56 pm-main" data-node="affine-solution" data-status="proved" data-stage="affine">
+<title>Affine-core blow-up
+forced_boussinesq_affine_core_blowup
+theorem forced_boussinesq_affine_core_blowup : AffineCore.External.Theorem1
+The affine-core challenge theorem, one line from External.Theorem1.proof.
+Proved in Lean. Its statement and proof reach 21 declarations before meeting another box (74 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Solution.lean#L27" rel="noopener" aria-label="Affine-core blow-up: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1601,-282.8C1601,-282.8 1455,-282.8 1455,-282.8 1449,-282.8 1443,-276.8 1443,-270.8 1443,-270.8 1443,-258.8 1443,-258.8 1443,-252.8 1449,-246.8 1455,-246.8 1455,-246.8 1601,-246.8 1601,-246.8 1607,-246.8 1613,-252.8 1613,-258.8 1613,-258.8 1613,-270.8 1613,-270.8 1613,-276.8 1607,-282.8 1601,-282.8" />
+<text text-anchor="middle" x="1528.0" y="-266.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">Affine-core blow-up</text>
+<text text-anchor="middle" x="1528.0" y="-257.6" fill="#596159" style="font-size:8px" class="pm-sub">forced_boussinesq_affine_core_blo…</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-affine-external" class="pm-node pm-s-proved pmn-affine-external u47 d28 d30 d49 d50 d51 d52 d53 d54 d55 d56" data-node="affine-external" data-status="proved" data-stage="affine">
+<title>Theorem1 in the challenge vocabulary
+AffineCore.External.Theorem1.proof
+theorem Theorem1.proof : Theorem1
+Theorem1 in the challenge vocabulary, from the library statement with its staircase forgotten.
+Proved in Lean. Its statement and proof reach 49 declarations before meeting another box (204 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Proofs/External/Theorem1.lean#L138" rel="noopener" aria-label="Theorem1 in the challenge vocabulary: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1623,-355C1623,-355 1509,-355 1509,-355 1503,-355 1497,-349 1497,-343 1497,-343 1497,-328 1497,-328 1497,-322 1503,-316 1509,-316 1509,-316 1623,-316 1623,-316 1629,-316 1635,-322 1635,-328 1635,-328 1635,-343 1635,-343 1635,-349 1629,-355 1623,-355" />
+<text text-anchor="middle" x="1566.0" y="-342.8" fill="#24302a" style="font-size:11.5px">Theorem1 in the</text>
+<text text-anchor="middle" x="1566.0" y="-331.3" fill="#24302a" style="font-size:11.5px">challenge vocabulary</text>
+<text text-anchor="middle" x="1566.0" y="-322.6" fill="#596159" style="font-size:8px" class="pm-sub">Theorem1</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-affine-statement" class="pm-node pm-s-proved pmn-affine-statement u47 u48 d28 d30 d50 d51 d52 d53 d54 d55 d56" data-node="affine-statement" data-status="proved" data-stage="affine">
+<title>Theorem1 with its staircase
+AffineCore.StaircaseBlowupStatement.proof
+theorem StaircaseBlowupStatement.proof : StaircaseBlowupStatement
+Theorem1 with its staircase, assembled from the proofs of all the leaves.
+Proved in Lean. Its statement and proof reach 11,917 declarations before meeting another box (182,494 lines), 47 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Outline.lean#L131" rel="noopener" aria-label="Theorem1 with its staircase: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1766,-427.2C1766,-427.2 1614,-427.2 1614,-427.2 1608,-427.2 1602,-421.2 1602,-415.2 1602,-415.2 1602,-397.2 1602,-397.2 1602,-391.2 1608,-385.2 1614,-385.2 1614,-385.2 1766,-385.2 1766,-385.2 1772,-385.2 1778,-391.2 1778,-397.2 1778,-397.2 1778,-415.2 1778,-415.2 1778,-421.2 1772,-427.2 1766,-427.2" />
+<text text-anchor="middle" x="1690.0" y="-415.3" fill="#24302a" style="font-size:11.5px">Theorem1 with its</text>
+<text text-anchor="middle" x="1690.0" y="-403.8" fill="#24302a" style="font-size:11.5px">staircase</text>
+<text text-anchor="start" x="1628.45" y="-392.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1638.45" y="-392.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1642.45" y="-392.3" fill="#596159" style="font-size:8px" class="pm-sub">StaircaseBlowupStatement</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-affine-of-x" class="pm-node pm-s-proved pmn-affine-of-x u47 u48 u49" data-node="affine-of-x" data-status="proved" data-stage="affine">
+<title>From X-class uniqueness to Theorem1
+AffineCore.Assembly.StaircaseBlowupOfXClassStatement.proof
+theorem StaircaseBlowupOfXClassStatement.proof : StaircaseBlowupOfXClassStatement
+The statement with uniqueness in the X class implies Theorem1.
+Proved in Lean. Its statement and proof reach 31 declarations before meeting another box (145 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/StaircaseBlowupOfXClass.lean#L35" rel="noopener" aria-label="From X-class uniqueness to Theorem1: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2018.5,-499C2018.5,-499 1881.5,-499 1881.5,-499 1875.5,-499 1869.5,-493 1869.5,-487 1869.5,-487 1869.5,-472 1869.5,-472 1869.5,-466 1875.5,-460 1881.5,-460 1881.5,-460 2018.5,-460 2018.5,-460 2024.5,-460 2030.5,-466 2030.5,-472 2030.5,-472 2030.5,-487 2030.5,-487 2030.5,-493 2024.5,-499 2018.5,-499" />
+<text text-anchor="middle" x="1950.0" y="-486.8" fill="#24302a" style="font-size:11.5px">From X-class uniqueness</text>
+<text text-anchor="middle" x="1950.0" y="-475.3" fill="#24302a" style="font-size:11.5px">to Theorem1</text>
+<text text-anchor="middle" x="1950.0" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">StaircaseBlowupOfXClassStatement</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-affine-parts" class="pm-node pm-s-proved pmn-affine-parts u47 u48 u49 d28 d30" data-node="affine-parts" data-status="proved" data-stage="affine">
+<title>Twenty leaves
+AffineCore.Assembly.XClassBlowupOfPartsStatement.proof
+theorem XClassBlowupOfPartsStatement.proof : XClassBlowupOfPartsStatement
+Twenty leaves give the statement with uniqueness in the X class.
+Proved in Lean. Its statement and proof reach 580 declarations before meeting another box (2,912 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassBlowupOfParts.lean#L558" rel="noopener" aria-label="Twenty leaves: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2339.9,-497.5C2339.9,-497.5 2207.9,-497.5 2207.9,-497.5 2201.9,-497.5 2195.9,-491.5 2195.9,-485.5 2195.9,-485.5 2195.9,-473.5 2195.9,-473.5 2195.9,-467.5 2201.9,-461.5 2207.9,-461.5 2207.9,-461.5 2339.9,-461.5 2339.9,-461.5 2345.9,-461.5 2351.9,-467.5 2351.9,-473.5 2351.9,-473.5 2351.9,-485.5 2351.9,-485.5 2351.9,-491.5 2345.9,-497.5 2339.9,-497.5" />
+<text text-anchor="middle" x="2273.9" y="-481.05" fill="#24302a" style="font-size:11.5px">Twenty leaves</text>
+<text text-anchor="middle" x="2273.9" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">XClassBlowupOfPartsStatement</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-lemma-s" class="pm-node pm-s-proved pmn-lemma-s u47 u48 u49" data-node="lemma-s" data-status="proved" data-stage="affine">
+<title>Lemma S: one stage
+AffineCore.LemmaS.LemS.proof
+theorem LemS.proof (hsteps : LemSOfSteps) (hbase : LemSBase) (hstep : LemSStep) (hlinks : ModelLinksInhabited) (hsmallI : SmallEnoughInhabited) (hsched : ScheduleFactsClosed) (l1 : ReducedLandedVorticityStatement) (l2 : ReducedLogLengthStatement) (l3 : ReducedSteerGainStatement) (l4 : ReducedKickSt…
+The analysis of one stage on the affine core: no failed step, landing ranges and bounds.
+Proved in Lean. Its statement and proof reach 367 declarations before meeting another box (2,576 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Skeleton/Proofs/LemmaS/LemS.lean#L89" rel="noopener" aria-label="Lemma S: one stage: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1669,-497.5C1669,-497.5 1541,-497.5 1541,-497.5 1535,-497.5 1529,-491.5 1529,-485.5 1529,-485.5 1529,-473.5 1529,-473.5 1529,-467.5 1535,-461.5 1541,-461.5 1541,-461.5 1669,-461.5 1669,-461.5 1675,-461.5 1681,-467.5 1681,-473.5 1681,-473.5 1681,-485.5 1681,-485.5 1681,-491.5 1675,-497.5 1669,-497.5" />
+<text text-anchor="middle" x="1605.0" y="-481.05" fill="#24302a" style="font-size:11.5px">Lemma S: one stage</text>
+<text text-anchor="middle" x="1605.0" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">LemS</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-theorem-a" class="pm-node pm-s-proved pmn-theorem-a u47 u48 u49" data-node="theorem-a" data-status="proved" data-stage="affine">
+<title>Theorem A: time regularity
+AffineCore.TheoremA.ThmAClosed.proof
+theorem ThmAClosed.proof : ThmAClosed
+Time regularity of the skeleton: each time derivative costs one factor of the gauge.
+Proved in Lean. Its statement and proof reach 2,310 declarations before meeting another box (26,729 lines), 3 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TheoremA/ThmAClosed.lean#L122" rel="noopener" aria-label="Theorem A: time regularity: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1500.5,-500.5C1500.5,-500.5 1359.5,-500.5 1359.5,-500.5 1353.5,-500.5 1347.5,-494.5 1347.5,-488.5 1347.5,-488.5 1347.5,-470.5 1347.5,-470.5 1347.5,-464.5 1353.5,-458.5 1359.5,-458.5 1359.5,-458.5 1500.5,-458.5 1500.5,-458.5 1506.5,-458.5 1512.5,-464.5 1512.5,-470.5 1512.5,-470.5 1512.5,-488.5 1512.5,-488.5 1512.5,-494.5 1506.5,-500.5 1500.5,-500.5" />
+<text text-anchor="middle" x="1430.0" y="-488.55" fill="#24302a" style="font-size:11.5px">Theorem A: time</text>
+<text text-anchor="middle" x="1430.0" y="-477.05" fill="#24302a" style="font-size:11.5px">regularity</text>
+<text text-anchor="start" x="1399.95" y="-465.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1409.95" y="-465.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1413.95" y="-465.55" fill="#596159" style="font-size:8px" class="pm-sub">ThmAClosed</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-cascade" class="pm-node pm-s-proved pmn-cascade u47 u48 u49" data-node="cascade" data-status="proved" data-stage="affine">
+<title>The cascade lemma
+AffineCore.Cascade.CascadeLemmaClosed.proof
+theorem CascadeLemmaClosed.proof (hi : cascadeLemma_i_closed) (hii : cascadeLemma_ii_closed) (hiii : cascadeLemma_iii_closed) : CascadeLemmaClosed
+Given its three parts, each layer is exactly affine on its core and adds a force at most N_m^(-1/2) in k_m derivatives.
+Proved in Lean. Its statement and proof reach 291 declarations before meeting another box (1,349 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Cascade/Proofs/CascadeLemmaClosed.lean#L35" rel="noopener" aria-label="The cascade lemma: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1319,-497.5C1319,-497.5 1193,-497.5 1193,-497.5 1187,-497.5 1181,-491.5 1181,-485.5 1181,-485.5 1181,-473.5 1181,-473.5 1181,-467.5 1187,-461.5 1193,-461.5 1193,-461.5 1319,-461.5 1319,-461.5 1325,-461.5 1331,-467.5 1331,-473.5 1331,-473.5 1331,-485.5 1331,-485.5 1331,-491.5 1325,-497.5 1319,-497.5" />
+<text text-anchor="middle" x="1256.0" y="-481.05" fill="#24302a" style="font-size:11.5px">The cascade lemma</text>
+<text text-anchor="middle" x="1256.0" y="-472.35" fill="#596159" style="font-size:8px" class="pm-sub">CascadeLemmaClosed</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-thm75" class="pm-node pm-s-proved pmn-thm75 u47 u48 u49 d28 d30" data-node="thm75" data-status="proved" data-stage="affine">
+<title>Uniqueness in the X class
+AffineCore.Assembly.XClassUniquenessStatement.proof
+theorem XClassUniquenessStatement.proof (hsub : XClassSubLipschitzClass) : XClassUniquenessStatement
+Uniqueness of the affine-core solution, from the planar uniqueness theorem with kappa = 1.
+Proved in Lean. Its statement and proof reach 22 declarations before meeting another box (104 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassUniqueness.lean#L63" rel="noopener" aria-label="Uniqueness in the X class: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M2167.4,-499C2167.4,-499 2058.4,-499 2058.4,-499 2052.4,-499 2046.5,-493 2046.5,-487 2046.5,-487 2046.5,-472 2046.5,-472 2046.5,-466 2052.4,-460 2058.4,-460 2058.4,-460 2167.4,-460 2167.4,-460 2173.4,-460 2179.4,-466 2179.4,-472 2179.4,-472 2179.4,-487 2179.4,-487 2179.4,-493 2173.4,-499 2167.4,-499" />
+<text text-anchor="middle" x="2112.9" y="-486.8" fill="#24302a" style="font-size:11.5px">Uniqueness in the X</text>
+<text text-anchor="middle" x="2112.9" y="-475.3" fill="#24302a" style="font-size:11.5px">class</text>
+<text text-anchor="middle" x="2112.9" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">XClassUniquenessStatement</text>
+</a>
+</g>
+</g>
+
+<g id="be-parts-n-compatible" class="pm-node pm-s-proved pmn-compatible u47 u48 u49" data-node="compatible" data-status="proved" data-stage="affine">
+<title>One design meets every range
+AffineCore.DesignParams.CompatibleInhabited.proof
+theorem CompatibleInhabited.proof : CompatibleInhabited
+One explicit design and one set of windows meet every range at once.
+Proved in Lean. Its statement and proof reach 79 declarations before meeting another box (475 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/CompatibleInhabited.lean#L147" rel="noopener" aria-label="One design meets every range: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1841,-499C1841,-499 1709,-499 1709,-499 1703,-499 1697,-493 1697,-487 1697,-487 1697,-472 1697,-472 1697,-466 1703,-460 1709,-460 1709,-460 1841,-460 1841,-460 1847,-460 1853,-466 1853,-472 1853,-472 1853,-487 1853,-487 1853,-493 1847,-499 1841,-499" />
+<text text-anchor="middle" x="1775.0" y="-486.8" fill="#24302a" style="font-size:11.5px">One design meets every</text>
+<text text-anchor="middle" x="1775.0" y="-475.3" fill="#24302a" style="font-size:11.5px">range</text>
+<text text-anchor="middle" x="1775.0" y="-466.6" fill="#596159" style="font-size:8px" class="pm-sub">CompatibleInhabited</text>
+</a>
+</g>
+</g>
+
+
+</g>
+</svg>

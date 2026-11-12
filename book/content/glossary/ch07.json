@@ -1,0 +1,34 @@
+{
+  "c07.polyphase": {
+    "label": "polynomial phase",
+    "text": "The phase $X(t)$ of a layer, a polynomial of degree $M$ in $x$ whose coefficients solve a finite system of ordinary differential equations. The layer's temperature is an amplitude times $\\sin(NX)$, so the level lines of $X$ are its wave fronts, and the gradient of $X$ at the origin is its wave vector."
+  },
+  "c07.trunctransport": {
+    "label": "truncated transport",
+    "text": "The equation $X'=\\mathrm{jet}_M(-\\mathrm{jet}_M U\\cdot\\nabla X)$: the transport equation $\\partial_tX+U\\cdot\\nabla X=0$ with the velocity and the right side both cut to their Taylor polynomials of degree $M$ at the origin. Its solution agrees with the exactly transported phase to degree $M$ at the origin."
+  },
+  "c07.amplitudepropagator": {
+    "label": "amplitude propagator",
+    "text": "The two by two matrix $\\hat R(t,s)$ that carries the temperature amplitude and the scaled vorticity amplitude of a layer from time $s$ to time $t$. It solves $\\partial_t\\hat R=\\sigma\\begin{pmatrix}0&a\\\\ b&0\\end{pmatrix}\\hat R$, with $a$ and $b$ read from the wave vector and the background gradient."
+  },
+  "c07.seedmode": {
+    "label": "seed mode",
+    "text": "The starting shape of a layer: one harmonic $-\\theta_{\\rm seed}f(x/\\ell)\\sin(NX)$, a wave of frequency $N$ inside a smooth bump of radius $\\ell$. Its amplitude $\\theta_{\\rm seed}=N^{-1-m_0}$ makes it about $N^{-1}$ in $m_0$ derivatives."
+  },
+  "c07.mainpiece": {
+    "label": "main piece",
+    "text": "The seed mode carried forward by the linear evolution of the layer and multiplied by a ramp that switches it on over the time $1/N_{\\rm prev}$. It has the plane wave gradient and shear at the origin, and it solves the equations only at leading order."
+  },
+  "c07.duhamelpiece": {
+    "label": "Duhamel piece",
+    "text": "A correction to a layer obtained by feeding the error left by the earlier pieces into Duhamel's formula, the superposition of the linear evolution of the source from every earlier time. Each such piece is smaller than the one before by a factor $N^{-2\\beta}$."
+  },
+  "c07.stageoutput": {
+    "label": "stage output",
+    "text": "The bundle of facts proved about one layer: the background plus the layer solves the forced equations exactly, the force is at most $(M+2)N^{-1/2}$ in $C^{m_0}$, and the layer's size, support, gradient, vorticity gradient and shear at the origin are as the reduced equation predicts."
+  },
+  "c07.threshold": {
+    "label": "threshold",
+    "text": "A frequency $N_{\\rm thr}$ above which a statement about all layers with a given $\\beta$ holds. The proof shows that such a number exists and picks one with Classical.choose, so it is never computed."
+  }
+}

@@ -1,0 +1,4881 @@
+{
+  "_comment": "Curated nodes (plain entries) and nodes collected from chapter [[links]] by tooling/collect_links.py (entries with auto: true, regenerated on every run).",
+  "phases": [
+    {
+      "id": "story",
+      "title": "The story without equations",
+      "chapter": "the-story-without-equations",
+      "part": "opening",
+      "nodes": []
+    },
+    {
+      "id": "statements",
+      "title": "What is proved",
+      "chapter": "what-is-proved",
+      "part": "opening",
+      "nodes": [
+        {
+          "name": "boussinesq_smooth_force_blowup",
+          "title": "Forced Boussinesq blowup in the plane for every buoyancy constant"
+        },
+        {
+          "name": "euler_smooth_force_blowup",
+          "title": "Forced Euler blowup in three dimensions with a diverging vorticity integral"
+        },
+        {
+          "name": "forced_boussinesq_affine_core_blowup",
+          "title": "Forced Boussinesq blowup from an explicit datum at rest"
+        },
+        "BoussinesqBlowup.ClassicalBoussinesq",
+        "BoussinesqBlowup.SmoothForce",
+        "BoussinesqBlowup.InLipschitzClass",
+        "BoussinesqBlowup.InClassP",
+        {
+          "name": "BoussinesqBlowup.Staircase",
+          "title": "Times tending to T with superexponentially growing heights"
+        },
+        "BoussinesqBlowup.Staircase.stage",
+        {
+          "name": "BoussinesqBlowup.GradientBlowup",
+          "title": "The staircase form of the Boussinesq theorem"
+        },
+        "EulerBlowup.ClassicalEuler",
+        "EulerBlowup.InLipschitzClass3",
+        "AffineCore.External.Theorem1",
+        "AffineCore.External.thetaIn",
+        "AffineCore.External.datumN0",
+        "AffineCore.External.IsRadialCutoff",
+        {
+          "name": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+          "title": "Alternative (C): breakdown on the whole space"
+        },
+        {
+          "name": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+          "title": "Alternative (D): breakdown on the torus"
+        },
+        "NavierStokes.Comparator.NavierStokesExistenceAndSmoothness",
+        "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn",
+        "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic",
+        "NavierStokes.Comparator.InitialVelocityConditionDecay",
+        "NavierStokes.Comparator.ForceConditionDecay",
+        {
+          "name": "Euler.euler_breakdown_R3",
+          "title": "Unforced Euler has no global smooth finite energy solution"
+        },
+        {
+          "name": "Euler.exists_compact_smooth_euler_singularity",
+          "title": "Euler singularity with a maximal lifespan"
+        },
+        {
+          "name": "Euler.exists_compact_smooth_euler_gradient_blowup",
+          "title": "Euler gradient blowup"
+        },
+        "Euler.EulerExistenceAndSmoothnessR3",
+        "Euler.EulerSobolevExistenceAndSmoothnessR3On",
+        "Euler.velocityC1Norm",
+        "Euler.vorticityNorm",
+        {
+          "name": "NavierStokesR3.theorem_1_1_with_initial_rest",
+          "auto": true
+        },
+        {
+          "name": "Euler.toL2",
+          "auto": true
+        },
+        {
+          "name": "Euler.SobolevSmoothOn",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.toL2_field",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.toL2_jet",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.exists_sobolevSolution_iff",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "The two programs compared",
+      "chapter": "the-two-programs-compared",
+      "part": "opening",
+      "nodes": []
+    },
+    {
+      "id": "mechanism",
+      "title": "How buoyancy grows a gradient",
+      "chapter": "how-buoyancy-grows-a-gradient",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.Layer.U_apply_zero",
+          "title": "An odd background velocity vanishes at the origin"
+        },
+        "BoussinesqBlowup.Layer.uFr",
+        "BoussinesqBlowup.Layer.pCoef",
+        "BoussinesqBlowup.Layer.inner_uFr_G",
+        "BoussinesqBlowup.Layer.ampGen",
+        {
+          "name": "BoussinesqBlowup.Tower.classMGradient",
+          "title": "The velocity gradient at the origin: a rigid rotation plus one shear per layer"
+        },
+        "BoussinesqBlowup.Layer.IsSteeringProfile",
+        "BoussinesqBlowup.Tower.TowerData.uSt",
+        "BoussinesqBlowup.TowerEstimates.TowerData.steering_site_gradient",
+        {
+          "name": "BoussinesqBlowup.boussinesq_rescale",
+          "title": "Moving the Boussinesq statement from one buoyancy constant to another"
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.Background.WellFormed",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Frame.rotJ",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.hasDerivWithinAt_xiN",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.TowerEstimates.TowerData.GM",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.xiN",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.harmonic_coupling_eq",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.TowerEstimates.TowerData.DM",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.profiles_exist",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.perpGrad",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.GradientBlowupAt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.gradientBlowup_iff",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "one-pass",
+      "title": "The Boussinesq proof in one pass",
+      "chapter": "the-boussinesq-proof-in-one-pass",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.gradientBlowupAt_one_of_affineCore",
+          "title": "The Boussinesq body at κ = 1 from the affine-core theorem"
+        },
+        {
+          "name": "BoussinesqBlowup.gradientBlowup_of_affineCore",
+          "title": "Rescaling from κ = 1 to every κ"
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.gradientBlowup",
+          "title": "The planar theorem under the name the solution reads"
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz",
+          "title": "Uniqueness in the Lipschitz class"
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.Schedule.GapLaw",
+          "title": "The gap law"
+        },
+        "BoussinesqBlowup.Tower.Schedule.tail_time_le",
+        {
+          "name": "BoussinesqBlowup.torque",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.overTilt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.flatBeta",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.manStart",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.slow",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.StaircaseFacts",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerSpec",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.designed_force3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.readout_grad3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.designed_bounded3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.designed_lipschitz3",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.StaircaseBlowupOfXClassStatement.proof",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.XClassBlowupStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Cascade.CascadeLemmaClosed",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Interface.ThresholdExists",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "reduced-ode",
+      "title": "One stage as an ordinary differential equation",
+      "chapter": "one-stage-as-an-ordinary-differential-equation",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        "BoussinesqBlowup.ReducedSystem.flat_bridge",
+        "BoussinesqBlowup.ReducedSystem.holdTrajectory_exists",
+        "BoussinesqBlowup.ReducedSystem.Dressing",
+        "BoussinesqBlowup.ReducedSystem.FlatManoeuvre",
+        "BoussinesqBlowup.FlatWindowsDressedBig",
+        "BoussinesqBlowup.FlatWindowsDressedSmall",
+        "BoussinesqBlowup.IsBoxPoint",
+        "BoussinesqBlowup.holdControl",
+        "BoussinesqBlowup.flatStep",
+        "BoussinesqBlowup.bProfile",
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.childC",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.InBox",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.flatRealizedControl",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.flatZ_mem",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.flatStep_rampCost",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.DressedPreCrossingRun",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.flatOverTiltField",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.holdTrajectory_exists_torque_aux",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.IsHoldTrajectory",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.PruferSystem",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.prufer_exists",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.prufer_polar",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.prufer_antitone",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.FlatLandingSlope",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.SolvesGapPert",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.eigenSlope",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.GapWindowPert",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.pertPush",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.gapWindowPert_capture_growth",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Fan.pert_capture",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.realized_firstRoot_exists_small_transfer_aux",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.trivial",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.InAdditiveBox",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedBigBox",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedSmallBox",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.fold",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.Dressing.IsC1",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.St",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.feedDen",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.rsInit",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.flatControl",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.flatHump",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.flatOverTiltControl",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.IsFlatOverTiltTrajectory",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.IsFlatPruferAngle",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.LandingWindowsW",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.dressedRsField",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates checked by the kernel",
+      "chapter": "certificates-checked-by-the-kernel",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval",
+          "title": "Fixed-point intervals on the scale 2^-60"
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalI_sound",
+          "title": "The interval evaluator contains the real value"
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalD_sound",
+          "title": "The derivative evaluator contains value and derivative"
+        },
+        {
+          "name": "BoussinesqBlowup.Num.tube_invariant_piece",
+          "title": "Inflow on every wall keeps a solution in its tube"
+        },
+        {
+          "name": "BoussinesqBlowup.Num.tableCertOK_sound",
+          "title": "The smooth step table is correct"
+        },
+        "BoussinesqBlowup.Num.hTab_sound",
+        "BoussinesqBlowup.Num.dCellsCover",
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mul",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_const",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_add",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_sub",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_neg",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_sqr",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_div",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_sqrt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalR",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalI",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalD",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.evalD_slope_sound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.preAux",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.preAux_sound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.ThiM",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.tableCertOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.chainOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.DSubBoxCert",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.theta_pos_smallD_dressed",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.rbZlo",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.rbZhi",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.rsZlo",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.rsZhi",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.dressedGroups_of_certs",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.contDiff_one_extend_Icc",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.pLeafOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.const",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.add",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.sub",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mul4",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.div",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.sqrt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.ible",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.shr",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.shrUp",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FixedInterval.mem_mul",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Expr",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.IPoly",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FieldData",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.FieldSem",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.HCell",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.CellOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.TableSound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.hTab",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.hTab_cert",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.landingWindowsW_of_dcerts",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.preRhsAP",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.SubBox0.dpreB_OmA",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.SubBox0.dpreB_OmA_ok",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.omPOKA_sound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.pCheckPiece_sound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.FlatWindowsDressedBig.signs",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "title": "A layer on a background",
+      "chapter": "a-layer-on-a-background",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.Layer.exists_stageOutput",
+          "title": "One layer on a background, thresholds chosen first"
+        },
+        "BoussinesqBlowup.Layer.LayerParams",
+        "BoussinesqBlowup.Layer.Background",
+        "BoussinesqBlowup.Layer.S4Hyp",
+        "BoussinesqBlowup.Layer.StageOutput",
+        "BoussinesqBlowup.Layer.IsTransportedPhase",
+        "BoussinesqBlowup.Layer.aCoef",
+        "BoussinesqBlowup.Layer.bCoef",
+        "BoussinesqBlowup.Layer.ReadsOffLambda",
+        "BoussinesqBlowup.Layer.seedMode",
+        "BoussinesqBlowup.Layer.mainPiece",
+        "BoussinesqBlowup.Layer.duhamel",
+        "BoussinesqBlowup.Layer.Def46.nextPiece",
+        "BoussinesqBlowup.Layer.pieceFam",
+        {
+          "name": "BoussinesqBlowup.Layer.exists_envBoundAt",
+          "title": "The envelope bound on each Duhamel piece"
+        },
+        "BoussinesqBlowup.Layer.thetaUpTo_solves",
+        {
+          "name": "BoussinesqBlowup.Layer.cnorm_good_forces_le",
+          "title": "The force the layer leaves behind is small"
+        },
+        "BoussinesqBlowup.Layer.exists_cnormV_biotSavart_packet_sub_uK_le",
+        "BoussinesqBlowup.Layer.thetaLayer",
+        "BoussinesqBlowup.Layer.omegaLayer",
+        "BoussinesqBlowup.Layer.uLayer",
+        "BoussinesqBlowup.Layer.GaugeHyp",
+        "BoussinesqBlowup.Layer.AmpBound",
+        "BoussinesqBlowup.Layer.NthrUniform",
+        "BoussinesqBlowup.Analysis.Poly",
+        "BoussinesqBlowup.Analysis.SolvesTrunc",
+        {
+          "name": "BoussinesqBlowup.Layer.Background.G",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.Background.sigma",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.Background.seedDir",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.RecipeKin",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.HabSel",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.Pres2.realTh",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.solOp",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.CszOf",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.CshOf",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "tower-ode",
+      "title": "The tower as one system",
+      "chapter": "the-tower-as-one-system",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        "BoussinesqBlowup.Evolution.Tower.oneTime_propagator",
+        "BoussinesqBlowup.Evolution.Tower.Cdot_rigid",
+        "BoussinesqBlowup.Evolution.KinData",
+        {
+          "name": "BoussinesqBlowup.Layer.IsCoreCutoff",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.frameE2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.BaseOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Evolution.Tower.pNorm",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Evolution.Tower.steeringProfile_core_jets",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.truncField",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.VolterraAdm",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.IsVolterraField",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Evolution.Tower.volterra_unique_of_Ioo",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Evolution.Tower.PhaseData",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "staircase",
+      "title": "Climbing the staircase",
+      "chapter": "climbing-the-staircase",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        "BoussinesqBlowup.Tower.TowerData",
+        "BoussinesqBlowup.Tower.TowerData.StateRed",
+        "BoussinesqBlowup.Tower.TowerData.varsigma",
+        "BoussinesqBlowup.Tower.Schedule.steerR",
+        "BoussinesqBlowup.SolutionConstruction.Tstar_le_gap_aux",
+        "BoussinesqBlowup.SolutionConstruction.Tstar_le_varsigma_aux",
+        "BoussinesqBlowup.Tower.ControlMember",
+        "BoussinesqBlowup.Tower.flatScheme",
+        "BoussinesqBlowup.Tower.TowerData.landingFn",
+        "BoussinesqBlowup.Tower.TowerData.zOf",
+        "BoussinesqBlowup.Tower.TowerData.realEps1",
+        "BoussinesqBlowup.TowerEstimates.TowerData.logAgrad_hasDeriv",
+        "BoussinesqBlowup.fold_mem_box",
+        "BoussinesqBlowup.Num.otOmOK",
+        "BoussinesqBlowup.Num.ODChunk.ok",
+        "BoussinesqBlowup.Num.Cert.SubBox0.okB_all",
+        "BoussinesqBlowup.Num.slope_pos_smallD_dressed",
+        "BoussinesqBlowup.Num.flatWindowsDressedBig_of_certs",
+        "BoussinesqBlowup.Tower.child_gauge_scalars_aux_logN",
+        "BoussinesqBlowup.Tower.theoremH_bootstrap_aux_induction",
+        "BoussinesqBlowup.Tower.StageCarried",
+        "BoussinesqBlowup.SolutionConstruction.Escalation.Esc",
+        "BoussinesqBlowup.SolutionConstruction.Escalation.HalvingRule",
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.esc_gap",
+          "title": "Escalation pays for the next gap"
+        },
+        "BoussinesqBlowup.SolutionConstruction.Escalation.esc_available",
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.I",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.Aflat",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.frakA",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.rho",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.sigmaFlat",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.clock",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.State",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.Schedule.psi0R",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.Schedule.varpiR",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.StageDrive",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.Tstar",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.whatD",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.levelScale",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.TowerEstimates.epsUpTo",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.HB01234.dOmBig",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.SubBox0.dOmSmall",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.Cert.SubBox0.okS_all",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Num.ODChunk.landOK",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.LayerParams.N",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.NStar",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.continuity_induction",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.m0",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.qβ",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.MoveOut",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.AgreesUpTo",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.tower_glue_aux_ev",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerSpec.halving",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.ControlScheme",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.StageCond",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.ofSlow",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Evolution.Tower.crossed_unique",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.epsJ",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.Abs10Sched",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "force",
+      "title": "A force that stays smooth",
+      "chapter": "a-force-that-stays-smooth",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero",
+          "title": "The layer parameter tends to zero"
+        },
+        "BoussinesqBlowup.CurlInversion.recOp",
+        "BoussinesqBlowup.SolutionConstruction.Tstar_le",
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.tIn",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.cnorm_layer_force_le",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.quadratic_term_arith",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.StateCore.S7_gauge",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero_growth_aux",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero_esc_aux",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.CurlInversion.newtonGrad",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.CurlInversion.IsCutoff",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.CurlInversion.cutoff_exists",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.CurlInversion.cutoffError",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.CurlInversion.BogovskiiOn",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Jrot",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "readout",
+      "title": "Reading off the blowup",
+      "chapter": "reading-off-the-blowup",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        "BoussinesqBlowup.SolutionConstruction.staircaseOf",
+        {
+          "name": "BoussinesqBlowup.gradSize",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.curl2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.Agrad",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.stage_eq",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.siteGrad",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Staircase.tendsto_A_stage",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Staircase.tendsto_stage",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Staircase.tendsto_A",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.Omega",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerSpec.older",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.sigmaS2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.boussinesq_rescale_aux_staircase",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "uniqueness",
+      "title": "Uniqueness without the pressure",
+      "chapter": "uniqueness-without-the-pressure",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.lerayQ_ker",
+          "title": "The kernel of the gradient projection is the divergence-free fields"
+        },
+        "BoussinesqBlowup.lerayQ",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxOneSol",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxHodge",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxKerQ",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxUIncr",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxIncr",
+        "BoussinesqBlowup.SolutionConstruction.uniq_eq_integral_of_sq_increments",
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxEnergy",
+          "title": "The energy inequality with constant 8M + |κ|"
+        },
+        "BoussinesqBlowup.SolutionConstruction.uniq_transport_zero",
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniq_gronwall",
+          "title": "Grönwall from a zero start"
+        },
+        "BoussinesqBlowup.SolutionConstruction.eq_zero_of_energy_increment",
+        "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxConclude",
+        {
+          "name": "EulerBlowup.Ring3D.uniqueness_lipschitz3",
+          "title": "The same argument for three dimensional Euler"
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxSliceWeak",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniq_weak_deriv_1d",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxUorth",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.divFreeL2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.curlFreeL2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.liouville_L2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniq_lerayQ_eq_self",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxΘIncr",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.eLpNorm_sub_le_of_inner_increment",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.SolutionConstruction.uniq_lip_L2_bounded",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.XClassUniquenessStatement.proof",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.curlTests3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.lerayQ3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.PotentialTheoryR3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.s_unq_4_auxEnergy",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": "The analysis underneath",
+      "chapter": "the-analysis-underneath",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.Lit.potential_theory_R2",
+          "title": "The five facts of planar potential theory"
+        },
+        "BoussinesqBlowup.PotentialTheoryR2",
+        "BoussinesqBlowup.Lit.newtonian",
+        "BoussinesqBlowup.Lit.schauder",
+        "BoussinesqBlowup.Lit.harmonicInterior",
+        "BoussinesqBlowup.Lit.weyl",
+        "BoussinesqBlowup.Lit.sobolevEmbedding",
+        {
+          "name": "BoussinesqBlowup.Lit.bogovskii_annulus_R2",
+          "title": "A Bogovskii operator on every annulus"
+        },
+        "BoussinesqBlowup.BogovskiiAnnulusR2",
+        "BoussinesqBlowup.Lit.div_bogPiece",
+        "BoussinesqBlowup.Lit.CalderonZygmund.cotlarStein",
+        "BoussinesqBlowup.Lit.CalderonZygmund.marcinkiewicz_weak11_strong",
+        "BoussinesqBlowup.Lit.CalderonZygmund.eLpNorm_fderiv_bogOp_le",
+        "BoussinesqBlowup.Analysis.IsSeedProfile",
+        "BoussinesqBlowup.Analysis.Pres",
+        "BoussinesqBlowup.Analysis.abs_iteratedPartialDeriv_comp_clm_le",
+        "BoussinesqBlowup.Kit.ode_exists_global",
+        "BoussinesqBlowup.Kit.volterra_exists_local",
+        {
+          "name": "BoussinesqBlowup.Gfun",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.newtonPotential",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.iterPartial_newtonPotential",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.laplacian_newtonPotential_eq",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.newton_pairing",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.Greg_ibp",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.Greg_tendsto",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.biotSavart",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.real_schauder",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.sobolevNorm",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.bogPiece",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.bogOp",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.bogPiece_sobolev",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.AnnulusData",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.segment_norm_gt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.splitCoeff",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.exists_parameters",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.VarKernel",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.homKer",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.AngularPart",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.truncate",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.truncated_L2_uniform",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.cstar_cotlarStein",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.HormanderKernel",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.weak11_of_CZPair",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.czCubes",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.czGood",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.Lp_of_L2",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.truncated_Lp_uniform",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.smoothTruncate_Lp_uniform",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.CalderonZygmund.varKernel_Lp",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Lit.certOK_sound",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.cnormOn",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.cnorm",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.cnormOn_univ",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.taylorTrunc",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.jet",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.slotPhase",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.iteratedPartialDeriv_comp_smul",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Analysis.iteratedPartialDeriv_intervalIntegral",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.ode_unique_of_eq_left",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.ode_contDiffOn",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.contDiffOn_of_matching_jets",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.first_root_of_sign_change",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Kit.biotSavart_contDiffOn_Icc",
+          "auto": true
+        },
+        {
+          "name": "ChainPlanar.InLipschitzClass",
+          "auto": true
+        },
+        {
+          "name": "ChainPlanar.smoothForce_iff",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ring-equations",
+      "title": "Swirl plays temperature",
+      "chapter": "swirl-plays-temperature",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "EulerBlowup.Ring.torque",
+          "title": "The centrifugal torque of the swirl, whose cross term with a background is planar buoyancy"
+        },
+        "EulerBlowup.Ring.kappaEff",
+        "EulerBlowup.Ring.RingGeom",
+        {
+          "name": "EulerBlowup.Ring.Tower.sum_fOmega_eq",
+          "title": "The per-layer torques add up to the torque of the whole swirl"
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.ampGenRing",
+          "title": "The ring amplitude rule is the planar one plus stretching"
+        },
+        "EulerBlowup.Ring.Layer.ampGenRing_apply",
+        "EulerBlowup.Ring.div_vOfPsi",
+        {
+          "name": "EulerBlowup.Ring.Layer.Rtil_prop",
+          "title": "Conjugation by the accumulated stretching gives a planar amplitude system"
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.base_reduced_ring",
+          "title": "The base stage of the ring is a dressed planar run with no linear slot"
+        },
+        "EulerBlowup.Ring.Layer.NodeRecipeKin",
+        "EulerBlowup.Ring.ReducedSystem.PsiSt",
+        "EulerBlowup.Ring.Layer.DressHyp",
+        "EulerBlowup.Ring3D.resGam",
+        "EulerBlowup.Ring3D.resOm",
+        {
+          "name": "EulerBlowup.Ring3D.KaxiFacts",
+          "title": "The properties of the meridional velocity law the ring proof uses"
+        },
+        "EulerBlowup.Ring3D.halfPlane",
+        "EulerBlowup.Ring3D.streamVel",
+        {
+          "name": "EulerBlowup.SmoothForce",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Axisymmetric",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.angMom",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.Lop",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.RingGeom.four_le_r₀",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.merid",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.gammaLt",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.fOmega",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.kappaC",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Evolution.Raw.adOf",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Evolution.Raw.bdOf",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.RingGeom.mu",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.gz",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.H",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.nextPiece",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.Ft",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.FtO_gzNodal",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.FtO_Hline",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.FtO_stretchV",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.FtO_torqueJet",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.kappaEffN",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.gzField",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Def46r.FgO_torqueRem",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground.imu",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeRecipeKin.Rtil",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Rtil_design",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.Rhat_le_Rtil",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.steerH",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.ReducedSystem.vSt_localized_divFree",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.ReducedSystem.vSt",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.ReducedSystem.SteerCutoff",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.ReducedSystem.fPhiSt",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.KaxiFacts.curl_eq",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.KaxiFacts.div_eq",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ring-tower",
+      "title": "The ring tower",
+      "chapter": "the-ring-tower",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "EulerBlowup.Ring.Layer.NodeBackground",
+          "title": "A planar background seen from a moving node"
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.TLop",
+          "title": "The planar velocity recipe with a curvature term"
+        },
+        "EulerBlowup.Ring.Layer.neg_opLN_PsiK_ring_eq",
+        "EulerBlowup.Ring.Tower.TowerData",
+        "EulerBlowup.Ring.Tower.TowerData.NodeKinematics",
+        "EulerBlowup.Ring.Tower.TowerData.chiK",
+        "EulerBlowup.Ring.Tower.TowerData.cwt",
+        "EulerBlowup.Ring.Tower.SiteJetBoundsRing",
+        "EulerBlowup.Ring.Tower.kappaC_close_at",
+        {
+          "name": "EulerBlowup.Ring.Tower.node_separation_le",
+          "title": "Consecutive nodes separate by a vanishing phase"
+        },
+        "EulerBlowup.Ring.Tower.growth_tail_ring",
+        "EulerBlowup.Ring.Tower.HStepRing",
+        "EulerBlowup.Ring.Tower.hStep_of_theoremH_ring",
+        "EulerBlowup.Ring.Tower.stageSystemR_window",
+        "EulerBlowup.Ring.Tower.hCH_of_chain_at",
+        "EulerBlowup.Ring.Tower.base_sv_window_ring",
+        "EulerBlowup.Ring.Tower.base_exists_ring",
+        "EulerBlowup.Ring.Tower.towerExists_ring",
+        "EulerBlowup.Ring.Tower.TowerSpecRing",
+        "EulerBlowup.Ring.SolutionConstruction.Designed.Gam",
+        "EulerBlowup.Ring.SolutionConstruction.Designed.om",
+        "EulerBlowup.Ring.SolutionConstruction.node_near_ring",
+        "EulerBlowup.Ring.SolutionConstruction.readout_merid_final",
+        "EulerBlowup.Ring.SolutionConstruction.bkm_ring",
+        "EulerBlowup.Ring.SolutionConstruction.ringDesignOutput_of_tower",
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists",
+          "title": "A design output exists for every ring radius from 4 up"
+        },
+        {
+          "name": "EulerBlowup.Num.Cert.landingWindowsW_cert",
+          "title": "The ring windows from the dressed certificates alone"
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.nodeRel",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.Designed.FGam",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.Designed.Fom",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.nbg",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.GamFlat",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.Vlt",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.parA",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.parT",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.opLNC_mul_exp_phase_ring",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.aRing",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.RingGeom.radN",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Layer.lap_psiK_eq_packet_add_rK",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.KN_packet_sub_vK_ring",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.KN",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Layer.vKRing",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.SiteJetBounds",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.conjFactor_eq_exp_imu_fan",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.flatZ",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerSpecRing.siteSpeed",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.dTot",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerSpecRing.dtot",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.LnodeGrow",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.hfam_of_Lr_aux_birth31_upper",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.LandedR",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.lemmaH0R_of_Lr_aux_land85",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.sepPerp",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.sepPar",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerData.phaseOff",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.pairing_integrated",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.DriftHyps",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.StageFactsRing",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.TowerSpecRing.slotbox",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.Tower.TowerData.realLam",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.ReducedSystem.dressedCoastSigma",
+          "auto": true
+        },
+        {
+          "name": "BoussinesqBlowup.landingWindowsW_of_dressed",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.Tower.BaseFactsRing",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.om_moment_zero",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.Fom_moment_zero",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.xHalf",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring_par_aux",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ring3d",
+      "title": "Into three dimensions",
+      "chapter": "into-three-dimensions",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "EulerBlowup.Ring3D.liftSwirl",
+          "title": "The swirl rotated into an azimuthal velocity"
+        },
+        "EulerBlowup.Ring3D.liftPol",
+        {
+          "name": "EulerBlowup.Ring3D.curl3_lift",
+          "title": "The curl of a lifted flow, component by component"
+        },
+        {
+          "name": "EulerBlowup.Ring3D.Kaxi",
+          "title": "The meridional velocity law read from Biot-Savart in space"
+        },
+        "EulerBlowup.Ring3D.kaxi_trace",
+        "EulerBlowup.Ring3D.uDes",
+        "EulerBlowup.Ring3D.kaxiFacts",
+        "EulerBlowup.Ring3D.Lit3.potential_theory_R3",
+        {
+          "name": "EulerBlowup.Ring3D.resOm_moment",
+          "title": "The vorticity residual has integral zero"
+        },
+        "EulerBlowup.Ring3D.force_recovery_param",
+        "EulerBlowup.Ring3D.polPair_exists",
+        "EulerBlowup.Ring3D.gradient_of_curl_free3_param",
+        "EulerBlowup.Ring3D.designed_classical3",
+        "EulerBlowup.Ring3D.readout_vort3",
+        "EulerBlowup.Ring3D.readout_bkm3",
+        {
+          "name": "EulerBlowup.Ring3D.statementAt_rescale",
+          "title": "The Euler scaling moves the ring to any radius"
+        },
+        "EulerBlowup.Ring3D.RingDesignOutput",
+        "EulerBlowup.Ring3D.RingDesignExists",
+        "EulerBlowup.Ring3D.theorem01prime_of_design'",
+        "EulerBlowup.Ring3D.theorem01prime",
+        {
+          "name": "EulerBlowup.Num.Cert.theorem01prime",
+          "title": "The ring theorem from the dressed certificates"
+        },
+        {
+          "name": "EulerBlowup.Ring3D.merid",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.embed0",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.offAxis",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.eR",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.ePhi",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.eZ",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.liftFun",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.liftAzim",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.angMom_lift",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.gradNorm_lift",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.div3_lift",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.G3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.newton3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.vecPot",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.biotSavart3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.biotSavart3_div_curl",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.AdmSrc",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.stokesStream",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.kaxi_rep",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.bs_of_curl",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.Lit3.newton3_poisson",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.Lit3.Gdelta",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.Lit3.weylLiouville3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.uR3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.uR3_facts",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.solidTorus",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.lift_support",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.uR3_data",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.fR3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.pdt3_lift",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.advect3_lift",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.PolPair",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.force_recovery",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.polRec",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.RecData",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.euler_residual_curl_free",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.StatementAt",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.statementAt_iff",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.scaleU",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.scaleP",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.scaleF",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.classicalEuler_rescale",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.cylR_smul",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.staircaseRescale",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.stage_rescale",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.smoothForce_rescale",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.inLipschitzClass3_rescale",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.designed_support3",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.Ring3D.designed_force_support3",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "affine-core",
+      "title": "An exactly affine core",
+      "chapter": "an-exactly-affine-core",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "AffineCore.Fields.baseTheta",
+          "title": "The base temperature, swapped to an exactly linear profile"
+        },
+        "AffineCore.Assembly.BaseProfileSwap",
+        "AffineCore.Assembly.BaseTemperatureForce",
+        {
+          "name": "AffineCore.Along.hasDerivAt_zeta",
+          "title": "The conormal of a layer along the stage equations"
+        },
+        "AffineCore.TwoScale.LevelZeroShearStatement",
+        "AffineCore.TwoScale.NestingCoreStatement",
+        {
+          "name": "AffineCore.Readings.Gbelow",
+          "title": "The gradient that a layer reads from the layers below"
+        },
+        "AffineCore.Readings.acoef",
+        {
+          "name": "AffineCore.StageField.fieldWith",
+          "title": "The stage equations on the core"
+        },
+        "AffineCore.Protocol.scheduleOf",
+        "AffineCore.Protocol.StageSetup",
+        {
+          "name": "AffineCore.Protocol.StageSetup.lam",
+          "title": "The landing root"
+        },
+        "AffineCore.Protocol.StageSetup.landing",
+        "AffineCore.Protocol.protocolData",
+        "AffineCore.Protocol.readout",
+        "AffineCore.SkeletonReadout",
+        "AffineCore.logGain",
+        {
+          "name": "AffineCore.Cascade.CascadeLemmaIi",
+          "title": "Each layer is exactly affine on the core"
+        },
+        "AffineCore.Cascade.CascadeLemmaIii",
+        "AffineCore.Fields.forceTheta",
+        "AffineCore.Fields.IsAssembled",
+        {
+          "name": "AffineCore.LemmaS.LemS",
+          "title": "Lemma S, the analysis of the stages"
+        },
+        "AffineCore.LemmaS.LemmaSFacts",
+        {
+          "name": "AffineCore.TheoremA.ThmAClosed",
+          "title": "Theorem A, time regularity of the skeleton"
+        },
+        {
+          "name": "AffineCore.Assembly.XClassUniquenessStatement",
+          "title": "Uniqueness in the Lipschitz class"
+        },
+        {
+          "name": "AffineCore.Mat2.rotGen",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.BaseRigidRotation",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.BaseLinearAtOrigin",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TwoScale.V0",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.CascadeClasses.natural",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TwoScale.NestingTubeBallStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TwoScale.NestingRadiusStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TwoScale.NestingBaseCellStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.ta",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.t1",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.tb",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.plantState",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Readings.ustar",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.thetaSeed",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.StageField.Zsteer",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.StageField.control",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.NoDefault",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.LemSPlus",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Interface.LargenessN1",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.beta",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.KAdmissible",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.kOfMaster",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Cascade.CascadeLemma",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "affine-letters",
+      "title": "Letters instead of numbers",
+      "chapter": "letters-instead-of-numbers",
+      "part": "alpoge-buckmaster",
+      "nodes": [
+        {
+          "name": "AffineCore.DesignParams.Admissible",
+          "title": "The range of the design letters"
+        },
+        {
+          "name": "AffineCore.DesignParams.AdmissibleInhabited.designW",
+          "title": "The witness design, built from one smooth step"
+        },
+        {
+          "name": "AffineCore.LemmaSWindows.Valid",
+          "title": "The range of the Lemma S windows"
+        },
+        {
+          "name": "AffineCore.DesignParams.Compatible",
+          "title": "The clauses that tie windows to design"
+        },
+        {
+          "name": "AffineCore.DesignParams.CompatibleInhabited.windowsW",
+          "title": "The witness windows"
+        },
+        {
+          "name": "AffineCore.DesignParams.DesignForInhabited.proof",
+          "title": "Rescaling the witness to any datum"
+        },
+        {
+          "name": "AffineCore.TheoremA.Letters.Order",
+          "title": "The range of the Theorem A letters"
+        },
+        {
+          "name": "AffineCore.TheoremA.EpsSmall",
+          "title": "The error allowance, small against one gauge"
+        },
+        {
+          "name": "AffineCore.Interface.ThresholdExists.proof",
+          "title": "One threshold for all the largeness conditions"
+        },
+        "AffineCore.Interface.OrderOfChoice",
+        {
+          "name": "AffineCore.Protocol.StageSetup.Boxes",
+          "title": "A bootstrap box as a structure"
+        },
+        "AffineCore.Protocol.StageSetup.Boxes.BoxSpec",
+        "AffineCore.Skeleton.StageAux.BoxesGrowth.boxZetaLenTop",
+        {
+          "name": "AffineCore.Protocol.StageSetup.StageLeaves.conclusions",
+          "title": "The leaves of a stage give its conclusions"
+        },
+        {
+          "name": "AffineCore.ODE.closed_open_of_contDiffOn",
+          "title": "The bootstrap on a compact set"
+        },
+        "AffineCore.Leaves.GenHeads",
+        "AffineCore.Leaves.GenHeadsRec.proof",
+        {
+          "name": "AffineCore.Assembly.XClassBlowupOfPartsStatement",
+          "title": "Twenty parts give the affine-core theorem"
+        },
+        "AffineCore.Assembly.XClassBlowupOfPartsStatement.proof",
+        "AffineCore.StaircaseBlowupStatement.proof",
+        {
+          "name": "AffineCore.External.Theorem1.proof",
+          "title": "The published statement, from the internal one"
+        },
+        {
+          "name": "AffineCore.DesignParams",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.steerRange",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.DesignParams.AdmissibleInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaSWindows",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.I0",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.DesignParams.zPlus",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.DesignParams.CompatibleInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.DesignParams.DesignForInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TheoremA.Letters",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TheoremA.Letters.Valid",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TheoremA.LettersForInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.TheoremA.LettersForInhabited.lettersForInhabitedWitness",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.ProfileBounds",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.ProfileBounds.HoldsInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Cascade.CascadeLetters.CascadeLettersInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.XClassBlowupOfPartsStatement.t1pCascadeLetters",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Interface.Largeness",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Interface.LargenessN3",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Interface.LargenessN2",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.Boxes.RecoverLower",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Skeleton.StageAux.BoxesGrowth.specs",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Skeleton.StageAux.BoxesGrowth.Consts.ofLetters",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.StageLetters",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.StageLetters.Dominates",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.SmallEnough",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.SmallEnoughInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.ModelLinksInhabited",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.ReducedRampVorticityLowerStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.StageLeaves",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.StageConclusions",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.ODE.hitTime_spec",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.ODE.continuousOn_param_observable",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.ODE.leastRoot_spec",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Protocol.StageSetup.Boxes.toRunData",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Skeleton.Step.conclusions_at",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.stageLeaves_of_genHeads",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.recordOf",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.LeafData",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.GenStanding",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.GrowthTopLengthLowerStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.GenHeadsRec",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Leaves.LemSGenRecoverGLowerFromRec",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.TiltRatesStatement.proof",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.LemmaS.CovectorTransportStatement.proof",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.StaircaseBlowupStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.InXClass",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.SolvesX",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.StaircaseBlowupStatement.xClassBlowupStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.Assembly.StaircaseBlowupOfXClassStatement",
+          "auto": true
+        },
+        {
+          "name": "AffineCore.BlowupStatement",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-physics",
+      "title": "The physics of the blowup",
+      "chapter": "the-physics-of-the-blowup",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokesR3.ViscosityScaling.candidate_at_viscosity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.origin",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.axis_tendsto",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalAngularGrowth.selected_exponent_small",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.CompactEnergy.uniform_finite_energy",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.CompactEnergy.energy_balance",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.residual_identity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.error_jetRate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedSignedDynamics.unitPulse_ode",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedPrimaryCovariance.averagedDefect_meanClass",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalPaper.Properties.exterior",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BaseExterior.heatVelocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BaseExterior.heatCoefficient_contDiffOn_closed",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.exterior_fields_eq_heat",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.exterior_residual_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.R3CompactCandidate.selected_compact_candidate",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-outline",
+      "title": "The Navier–Stokes proof in one pass",
+      "chapter": "the-navier-stokes-proof-in-one-pass",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.SimilarityCoordinates.exists_positive_solution",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityCoordinates.coordinateQ",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityCoordinates.eq_coordinateQ",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityCoordinates.tau_coordinate_identity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.normalizedStress_zero_outside",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.fixedProfile",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.ProfileData",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalProfile.Witness",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalConeAssembly.IsAdmissible",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LabelSumBounds.finite_sum_jet_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedPrimaryBounds.local_inputs",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCyclePreservation.next_runInvariant",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCyclePreservation.state_runInvariant",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ExponentLedger.stageParameter",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.sigma",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionAnalyticStep.step",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.FiveRowRank.five_rows",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SolenoidalDiagonal.eventually_zero_tail",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.slowStage_locally_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.slowSum_smoothOn",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalResidualFlatness.selected_schedule",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateAssembly.selected_witness",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalPaper.local_theorem",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalPaper.Properties",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalAngularGrowth.selectedVelocity_angularGrowth",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TimeLocalization.activatedVelocity_zero_early",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TimeLocalization.activatedPressure_zero_early",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpacetimeGluing.smoothExtension",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpacetimeGluing.smoothExtension_contDiff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CandidateFromLimits.force_eq_activated_residual",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.WholeSpaceUniqueness.classical_uniqueness_on_Icc",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-leading-flow",
+      "title": "The leading order flow",
+      "chapter": "the-leading-order-flow",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.SimilarityCoordinates.coordinateEta_abs_lt_one",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityCoordinates.scalarSlope_eq_L",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityProfile.partialT_pullback",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityProfile.partialS_pullback",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SimilarityProfile.partialZ_pullback",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CoordinateAlgebra.time_chain_coefficient",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CoordinateAlgebra.axial_chain_coefficient",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.average",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialFluxResidual.residualRadial_radialB",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialFluxResidual.fluxResidual",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.primitive",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.M",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.I",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.J",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.S",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.W_formula",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.angularLag_equation",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.Profiles.axialLag",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActivationStocks.profileStockOne_eq",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActivationStocks.profileStockTwo_eq",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActivationStocks.profiles_stocks_congr",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalConeAssembly.coordinates_of_prefix",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConeAlgebra.true_cone_iff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConeAlgebra.coneBound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConeAlgebra.coneBound_gt_two",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConeAlgebra.relaxed_cone_of_le_two",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConeAlgebra.finite_amplitude_cone",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalConeAssembly.isAdmissible_iff_loop",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TrueConeLoop.InAdmissibleCone",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActiveAnnulusWeight.weight_pos",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActiveAnnulusWeight.weight_smooth",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ActiveAnnulusWeight.radialWeight_zero_left",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ReservedPatches.leftOffset",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ReservedPatches.rightOffset",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ReservedPatches.right_eq_left_mul_exp",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PowerMomentMatrix.expSum_coefficients_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PowerMomentMatrix.intervalMomentMatrix_det_ne_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PowerMomentMatrix.bumpMomentMatrix_det_ne_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.FiveRowRank.angularPowers_injective",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MomentRepair.exists_unique_small_correction",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothMomentRepair.compact_inverse_quadratic_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TerminalEdgeFactor.profileStress_factorization",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TerminalEdgeFactor.profileAngularFactor_zero_pos",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TrueConeLoop.exists_family_choices",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TrueConeLoop.family_pointwise_properties",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TrueConeLoop.family_joint_contDiffOn",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TrueConeLoop.family_nominal_neighborhood",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalConeAssembly.Witness.seed_admissible",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NominalConeAssembly.Witness.history_after",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.OutgoingSchedule.sigma",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.OutgoingSchedule.pulseRamp",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.OutgoingSchedule.mainPulse",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.OutgoingSchedule.mainPulse_eq_sub",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.OutgoingSchedule.pulseRamp_eq_sub",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseAmplitude.pulseConstant_lower",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseAmplitude.pulseConstant_upper",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseAmplitude.pulseConstant",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectedPulseAmplitude.amplitude_spec",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SchedulePressure.angular_square_factorization",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profile",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profile_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profile_le_one",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profile_h_sub_one_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profile_logSlope_lt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profileJet_ode",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.radialProfile",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.forward_radial_heat_equation",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.scaled_radialProfile_derivative_neg",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.iteratedDerivWithin_profile",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.profileJet",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.derivativeCoeff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.term",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.profile",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisProfile.cubicLower_gt_quarter",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel_one_gt_quarter",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.profile_gt_quarter",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel_le_odd_partial_sum",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel_one_log_slope_gt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel_contiguous",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisProfile.quarticUpper",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.bessel_zero_lt_neg_eighteen_hundredths",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisSeries.profile_log_slope_at_four",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AxisReference.referenceCoefficients_log_slope_at_four",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NaturalAxisRange.base_source_lower",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt_smooth_family",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt_mean",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt_projection",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt_variance",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothLoop.poissonTilt_periodic",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-corrections",
+      "title": "Correcting to every order",
+      "chapter": "correcting-to-every-order",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.AnnularSlowBase.velocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowExpansionResidual.navierStokesResidual_slowVelocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowDivergence.radialFlux_div_radial",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PositiveAxisSystem.jetSystem_iff_expanded",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PositiveAxisSystem.expanded_iff_positiveOrder",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PositiveAxisSystem.coefficient1_shape",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.adjacent_derivative_letters_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.GoodWord",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.losses_le_half",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.halfLength",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.norm_word_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.wordMajorant",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.wordMajorant_le_exponential",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraAnalyticBounds.summable_wordMajorant",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NilpotentVolterra.integralSolution_spec_open",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.NilpotentVolterra.integral_solution_unique",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.VolterraParity.sideSolution_spec",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowStressSupport.moment_five",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowStressSupport.angular_integral_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowStressSupport.axial_integral_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowStressSupport.stress_exterior",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowStressSupport.support_eventually_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowFirstOrderEdge.profileStress_factorization",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowFirstOrderEdge.physicalSource_scaled",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ConstructedSlowBase.repaired_finiteIdentities",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.baseVelocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.streamFactor",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.integratedStream",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.baseVelocity_divergence_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.AdmissibleScales",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.exists_admissibleScales",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.powerStage",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.slowStage",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.slowSum",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBorelBase.blown_tail_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCutoffs.cutoff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCutoffs.scaledCutoff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCutoffs.cutoff_one_of_abs_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCutoffs.cutoff_zero_of_one_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.pressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.stressForce",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.leading_stress_eq",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.weight",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.leading_lowerBound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.scales_admissible",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.AnnularSlowBase.weighted_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlowBaseEndpoint.velocityNonzeroAxial",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-torus",
+      "title": "The auxiliary torus",
+      "chapter": "the-auxiliary-torus",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.slow_power_epsilon_tendsto_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.rho_mem_Ioo",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.radialCoefficient_eq",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.timeCoefficient_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.radialCoefficient_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.DiophantineGraph.conjugate_product_lower",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.DiophantineGraph.radialSymbol",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.DiophantineGraph.time_reciprocal_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.slotLength_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotColoring.colorData_proper",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotColoring.palette_card",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotColoring.nativeGap",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotColoring.nativeGapBudget",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotGeometry.centers_avoid_covering",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SlotGeometry.exists_oriented_slots",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PartitionedCovariance.exists_slotSystem",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TorusAverages.squareAverage_covering_iterate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.carrier_viscosity_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.kappa_small",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-oscillations",
+      "title": "Oscillations that carry momentum",
+      "chapter": "oscillations-that-carry-momentum",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.SmoothCovariance.reconstruct_amplitudes",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TangentProjection.pressure_cancellation",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseGrowth.netGrowth_slot_midpoint",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseGrowth.netGrowth_at_threshold",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GaussianEnvelope.envelope",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GaussianEnvelope.reference_gaussian_bounds",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MovingFrameODE.modal_energy_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PartitionedCovariance.Pulse.wave_covariance",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCovariance.StrictCone",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpatialCurl.spatialDivergence_spatialCurl",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedPrimaryDynamics.harmonicResidual_re_eq_good_add_excluded",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LinearWaveBounds.excludedSlotError",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-mean-corrections",
+      "title": "Mean corrections",
+      "chapter": "mean-corrections",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.TransportPrimitive.transport_compactIntegral",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.FiveRowRank.FiveRows",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MeanIncrementBounds.gr",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TransportPrimitive.compactIntegral",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TransportPrimitive.compactIntegral_supported",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PressureStream.meanPressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PressureStream.torusAverage_physicalCompact_of_mass_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PressureStream.stream_divergence_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionState.pressureDefect",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionState.thetaDefect",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionState.axialDefect",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GaugeMomentBalances.state_angular_moment",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GaugeMomentBalances.reconstructed_state_axial_moment",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TemporalMeanUpdate.absoluteInverse_coverMap",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TemporalMeanUpdate.temporalInverse_solves",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothFourierData.inverse_solves_smooth_periodic",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalizedMomentRepair.matrix_det_ne_zero",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalRankDefect.defects_after_solved_rows_on",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-iteration",
+      "title": "Closing the iteration",
+      "chapter": "closing-the-iteration",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokes.ChartScales.kappa",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LinearWaveResidual.linearResidual",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LinearWaveResidual.linearResidual_mode_split",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalizedMeanInteraction.local_mean_advects_wave",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ExponentLedger.waveExponent",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ExponentLedger.meanExponent",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ExponentLedger.stage_parameter_succ",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.sigma_succ",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionState.State",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionStep.CycleParameters",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedInitialization.initialState",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedInitialization.initialCycleState",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedInitialCoherence.initialized",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ExponentLedger.meanUpdateExponent",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.gain_le_wave",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.gain_le_wavePressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.gain_le_mean",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateConstruction.cycle",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CorrectionStep.CycleState",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateConstruction.qbig",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ChartScales.Q",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateConstruction.firstBand",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateConstruction.four_le_firstBand",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PhysicalStageBounds.potentialLoss",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PhysicalStageBounds.directLoss",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PhysicalStageBounds.pressureLoss",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedIterationLedger.gain",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MixedCandidateAssembly.StageEstimates",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GluedStageEstimates.gluedStageEstimates",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.DiagonalScale.exists_diagonal_scales",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.DiagonalScale.doublingEnvelope",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.GermCandidateAssembly.exists_candidate_witness_of_finite_stages",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CandidateConsequences.PeriodicCandidate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateAssembly.witness",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCandidateAssembly.Witness",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.LocalPaper.properties_of_schedule",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "ns-breakdown",
+      "title": "Whole space and torus breakdown",
+      "chapter": "whole-space-and-torus-breakdown",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "NavierStokesR3.theorem_1_1",
+          "title": "Theorem 1.1: forced Navier–Stokes blowup on the whole space"
+        },
+        "NavierStokesR3.theorem_1_1_with_dissipation",
+        "NavierStokesR3.ProblemStatement.breakdownStatement",
+        "NavierStokesR3.ProblemStatement.CandidateProperties",
+        "NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution",
+        {
+          "name": "NavierStokes.PeriodicPaper.periodic_corollary",
+          "title": "Corollary 10.6: periodic breakdown"
+        },
+        "NavierStokes.PeriodicPaper.breakdownStatement",
+        {
+          "name": "NavierStokes.SpatialLocalization.spatialCutoff",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpatialLocalization.supportCylinder",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SmoothCutoffs.timeSwitch",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TimeLocalization.activatedVelocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TimeLocalization.activatedPressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpatialLocalization.periodicPressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.term",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.norm_iteratedDeriv_term_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.localScale",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.term_derivative_tail_bound",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.extension_jets",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.BorelExtension.extension",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CandidateFromLimits.force",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.JointResidualLimits.AwayExtensions",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.JointResidualLimits.VanishingJointJets",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpacetimeEndpoint.contDiffOn_joint_extension",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SpacetimeEndpoint.boundary_jets_eq_limits",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.CompactEnergy.candidate_energy_estimates",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.CompactEnergy.candidate_energy_dissipation_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.WholeSpaceUniqueness.candidate_global_agrees_before_one",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.WholeSpaceUniqueness.candidate_unique_on_Icc",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.H3Comparison.theorem_1_1_with_maximalH3",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ParabolicScaling.clock",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ParabolicScaling.force",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.exists_compression_scale",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ParabolicScaling.compressedCandidate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.of_compact_candidate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicLocalization.periodize",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.CandidateProperties",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.CandidateProperties.no_global_solution",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.GlobalSmoothSolution",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicViscosityUniqueness.classical_uniqueness_on_Icc",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PeriodicUniqueness.classical_uniqueness_on_Icc",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.PositiveTimeForce.force",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.comparator_of_breakdown",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ProblemStatement.CandidateProperties.no_global_solution_one",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.SelectedCandidate.of_localized_fields",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.R3CompactCandidate.velocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.R3CompactCandidate.pressure",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MixedPeriodicAssembly.boundaryLimits",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.CandidateFromLimits.candidate_properties",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.MixedPeriodicAssembly.periodicVelocity",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.R3CompactCandidate.of_periodic_local_model",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.R3CompactCandidate.compactForce",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ComparatorBridge.option_D_of_paper_candidate",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "euler-amplification",
+      "title": "How Euler amplifies",
+      "chapter": "how-euler-amplifies",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketProfileRecursion.profiles",
+          "auto": true
+        },
+        {
+          "name": "Euler.ParentPacketFrames.exists_geometryJoinedChoice",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.stages",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales.firstStage",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.successor",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_finite_lifespan",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.gradient_lower",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales.previousShear_ge_index",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.gradient_atTop",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.highIncrement_summable",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.meanIncrement_summable",
+          "auto": true
+        },
+        {
+          "name": "Euler.DeformationVolume.determinant_hasDerivAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.DeformationTime.inverse_strain_hasDerivWithinAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.TransversePacketProvider.Data.normal_hasDerivWithinAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.CylinderAngleAverage.average",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketActivationHistory.exists_activated_primary",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.pressureIncrement",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_odd",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_periodic",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_mean_zero",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_deriv_zero",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_deriv_lower",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_gevrey",
+          "auto": true
+        },
+        {
+          "name": "Euler.PeriodicProfile.profile_hasDerivAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.initialLimit_support",
+          "auto": true
+        },
+        {
+          "name": "Euler.Gevrey.majorant",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "euler-packet",
+      "title": "A wave packet on a smooth flow",
+      "chapter": "a-wave-packet-on-a-smooth-flow",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "Euler.Gevrey.sum_inv_choose_le_three",
+          "auto": true
+        },
+        {
+          "name": "Euler.Gevrey.triangular_inverse_majorant",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.normalizedBump",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.innerCutoff",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.innerCutoff_support",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.innerCutoff_gevrey",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.outerCutoff",
+          "auto": true
+        },
+        {
+          "name": "Euler.SpatialCutoffs.outerCutoff_gevrey",
+          "auto": true
+        },
+        {
+          "name": "Euler.ContinuousTimeWeight.weight",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceFrequency.theta",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceFrequency.truncation",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceFrequency.smallPower",
+          "auto": true
+        },
+        {
+          "name": "EulerMeanBoundary.boundaryOperator",
+          "auto": true
+        },
+        {
+          "name": "EulerMeanBoundary.boundaryOperator_positive",
+          "auto": true
+        },
+        {
+          "name": "EulerMeanBoundary.boundaryOperator_reflection",
+          "auto": true
+        },
+        {
+          "name": "EulerMeanHarmonic.mean_boundary_lower_bound",
+          "auto": true
+        },
+        {
+          "name": "Euler.MeanVariationalOperator.meanOperator_coercive",
+          "auto": true
+        },
+        {
+          "name": "Euler.MeanVariationalOperator.meanSolver",
+          "auto": true
+        },
+        {
+          "name": "Euler.MeanSourceInverse.sourceMeanSolver",
+          "auto": true
+        },
+        {
+          "name": "Euler.CylinderDirichlet.Coefficients.coordinateSolver",
+          "auto": true
+        },
+        {
+          "name": "Euler.CylinderDirichlet.Coefficients.physical_balance_ae",
+          "auto": true
+        },
+        {
+          "name": "Euler.AngleMeanZeroPrimitive.primitive",
+          "auto": true
+        },
+        {
+          "name": "Euler.MeanFixedSobolevGevrey.solution_translation_block_gevrey",
+          "auto": true
+        },
+        {
+          "name": "Euler.FixedEvolutionSobolev.velocityPath_block_gevrey",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketProfileRecursion.step",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketProfileRecursion.profiles_mean",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketProfileRecursion.profiles_corrector",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketCylinderField.sourceResidual_normalized_bound",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketCorrectionScalar.residual",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketCorrectionScalar.residual_small",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketCorrectionScalar.delta",
+          "auto": true
+        },
+        {
+          "name": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+          "auto": true
+        },
+        {
+          "name": "Euler.AllOrderDriftCorrection.Budget.pointField_smooth",
+          "auto": true
+        },
+        {
+          "name": "Euler.AllOrderDriftCorrection.Budget.commonPath_odd",
+          "auto": true
+        },
+        {
+          "name": "Euler.ParentPacketFrames.Parent.exactPacketPressure_gradient",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketPressure.gradient_physical_covector",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketGraphHessian.fastForce_hasFDerivAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketGraphHessian.fastHessianRemainder",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketTerminalDatum.initializedExactPhysicalVelocity_global_gradient_error",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketTerminalDatum.initializedExactPhysicalPressure_hessian_error",
+          "auto": true
+        },
+        {
+          "name": "Euler.PhysicalChildFields.exists_source_child_fields",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.packet_split",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.high_zero_outside",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.mean_zero_outside",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "euler-transfer",
+      "title": "Amplification and transfer",
+      "chapter": "amplification-and-transfer",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "Euler.PacketMovingFrame.primaryShear_hasDerivWithinAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.primaryShear",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.frame",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.frame_orthonormal",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.scaledTime",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.activationDirection",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.neighborStabilityConstant",
+          "auto": true
+        },
+        {
+          "name": "Euler.TransverseActivationSelection.activationConstant",
+          "auto": true
+        },
+        {
+          "name": "Euler.TransverseActivationSelection.corrected_velocity_tangent",
+          "auto": true
+        },
+        {
+          "name": "Euler.TransverseActivationSelection.exists_activation_endpoint",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketActivationHistory.history_eq_stationary_of_terminal",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.frameMatrix",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.frameRate",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.scaledRay",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.scaledVelocity",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.scaledRay_hasDerivWithinAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketExistence.scalarODE_exists_global",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketGrowth.scalarODE_slope_uniform_lower_rational",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketPerturbation.forced_variation_of_constants",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketPerturbation.scalarODE_perturbed_difference_bound",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.controlled_neighbor_relative_error_within",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketFrameStability.pressure_ratio_error",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.controlled_pressure_ratio_lower",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketFrameStability.scalarODE_ideal_numerator_positive",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.physical_pressure_positive",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketFrameRenewal.scalarODE_target_frame_renewal",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketFrameRenewal.parent_ray_compression",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketTargetCompression.target_compression_bound",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketMovingFrame.physical_target_compression",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketStage.early_forward_exponential_suppression",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "euler-scales",
+      "title": "Scales and iteration",
+      "chapter": "scales-and-iteration",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "Euler.BaseDatum.velocity",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.potential",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.linear",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.linear_q",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.velocity_support",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.velocity_divergence",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.velocity_odd",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.velocity_plateau",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.velocity_fderiv_plateau",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.linear_trace",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.initialTime",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.initialCoefficientCost",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleChoice.scaleSequence",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.shear",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.frequency",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.spike",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.supportScale",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.previousShear",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.previousFrequency",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.olderShear",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketLowConstants.gradientConstant",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketLowConstants.hessianConstant",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.exists_scales",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.exists_base_power",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.firstFrequencyPower",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketUniformSource.frequencyPower",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.baseRadius_inv_le_frequency",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.eventually_firstScaleGuards",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketBaseGuardScales.eventually_base_guards",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.activationMargin",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.geometryConstant",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.FirstScaleGuards",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleChoice.SmallSeries",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketNestedHorizons.stepLength",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.nextTime",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.step",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.nextHorizon",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleSequence.timeWidth",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketBaseGuardScales.baseHorizon",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketBaseGuardScales.baseHorizon_eq_timeWidth",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketScaleGeometry.activation_time_bounds",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.step_bounds",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.step_pos",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.coupling_bounds",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.time_reciprocal",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.core_cap",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.packets_horizon_antitone",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.horizon_lower",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales.shear_separation",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketSourceScaleChoice.goodCost",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketPressureScale.badCost",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales.initial_series",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales.pressure_series",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketBaseGuardScales.baseGuardCost",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.exists_firstPacketChoice",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.initialError",
+          "auto": true
+        },
+        {
+          "name": "Euler.BaseDatum.initialPressureCost",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.forwardNext",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.joinedNext",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.constructionScales",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.packets",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.activationGradient",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.packets_gradient_atTop",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "euler-limit",
+      "title": "The limiting datum",
+      "chapter": "the-limiting-datum",
+      "part": "openai",
+      "nodes": [
+        {
+          "name": "EulerPacketInduction.Stage.initialDataLimit",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.lifespan",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.initialLimit",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.initialLimit_Hm",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketInitial.fullInitialLimit",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.tendsto_derivativeSum_sub_initialDatum",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_divergence",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_solenoidal",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_support",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_compact",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_nonzero",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.HasEulerEvolution",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.Evolution.no_gradient_escape_of_initial_tendsto_varying",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_no_packet_horizon",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_no_base",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.initialDataLimit_no_euler",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_local",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.Stage.exists_local_evolution",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.exists_finite_lifespan",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.lifespan_le_base",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.lifespan_le_packet_horizon",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.lifespan_le_one",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.gradient_unbounded",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.gradient_unbounded_near_endpoint",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.logarithmicGradientConstant",
+          "auto": true
+        },
+        {
+          "name": "EulerOrdinarySobolev.logarithmic_gradient_bound_solenoidal",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalPressureExtension",
+          "auto": true
+        },
+        {
+          "name": "Euler.InitialVelocityConditionDecay",
+          "auto": true
+        },
+        {
+          "name": "Euler.InitialVelocityCondition",
+          "auto": true
+        },
+        {
+          "name": "Euler.initialVelocityConditionDecay_of_compact",
+          "auto": true
+        },
+        {
+          "name": "Euler.EulerExistenceAndSmoothness",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.compactCurlLocalUpgrade",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocity_eq_of_compactCurlLocalUpgrade",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.packets_vorticity_support",
+          "auto": true
+        },
+        {
+          "name": "EulerPacketInduction.canonicalVorticityBall",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.finiteLifespan_contradiction_of_compact_vorticity",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximal_sobolevSolution",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_bounded_energy",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximal_sobolev_existence_iff",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_c1_locally_bounded",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_vorticity_locally_integrable",
+          "auto": true
+        },
+        {
+          "name": "Euler.vorticity",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_c1_limsup",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_vorticity_integral",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_gradient_locally_bounded",
+          "auto": true
+        },
+        {
+          "name": "Euler.ComparatorBridge.maximalVelocityExtension_gradient_limsup",
+          "auto": true
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "title": "Reading the Lean proof",
+      "chapter": "reading-the-lean-proof",
+      "part": "closing",
+      "nodes": [
+        {
+          "name": "BoussinesqBlowup.Num.PieceCert",
+          "title": "One piece certificate"
+        },
+        {
+          "name": "EulerBlowup.Ring.Theorem01primeStatement'",
+          "title": "The Euler statement with its support clauses"
+        },
+        "EulerBlowup.Theorem01primeStatement",
+        {
+          "name": "AffineCore.BlowupStatement.proof",
+          "title": "The affine-core theorem without the internal staircase"
+        },
+        {
+          "name": "ChainPlanar.classicalBoussinesq_iff",
+          "title": "A classical solution in the challenge's words and the library's"
+        },
+        "ChainPlanar.curl2",
+        {
+          "name": "BoussinesqBlowup.Analysis.cnorm",
+          "title": "The C^j norm of the planar analysis library"
+        },
+        "Core.CertifiedBounds.euler_reduction_integral_lower",
+        "Core.CertifiedBounds.chart_log_ratio_mem_Ioo",
+        "Core.CertifiedBounds.pulse_energy_debt_lower",
+        "Core.CertifiedBounds.pulse_integral_lower",
+        "Core.CertifiedBounds.exterior_exp_upper",
+        {
+          "name": "EulerPacketInduction.initialDatum_blowup",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ComparisonGronwall.exp_neg_mul_le_of_deriv_le",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.ScalarEnergyBound.forced_gronwall",
+          "auto": true
+        },
+        {
+          "name": "Euler.SquaredMetricStability.linear_growth_bound",
+          "auto": true
+        },
+        {
+          "name": "ContinuousLinearMap.compLeftContinuous₂",
+          "auto": true
+        },
+        {
+          "name": "ContinuousLinearMap.norm_compLeftContinuous₂_le",
+          "auto": true
+        },
+        {
+          "name": "Euler.DeformationVolume.measurePreserving_of_det_one",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TangentODE.IntervalSystem.exists_contracting_iterate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.compact_parameter_integral_hasFDerivAt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ProfileHistories.compact_parameter_integral_smooth",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TailEnergyBounds.postPulseEnergy_hasDerivAt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.ResetEnergyBounds.resetEnergy_hasDerivAt",
+          "auto": true
+        },
+        {
+          "name": "NavierStokesR3.CompactTimeIntegral.hasDerivAt_integral_of_contDiffOn_of_hasDerivAt",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketPerturbation.integral_absorb",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.FlatKernelBounds.hasDerivAt_coordinate",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.TailEnergyBounds.integral_shift_exp",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialHeatProfile.kernel_hasDerivAt_z",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PulseAmplitude.weightedSquare_integral",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.PhaseCalculus.backwardMaterialOp_phase",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialSchedule.pulse_negative_energy_integral",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.RadialSchedule.pulse_energy_debt_bounds_tight",
+          "auto": true
+        },
+        {
+          "name": "Core.CertifiedBounds.pulse_integral_upper",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedCycleResidualBounds.base_exterior_jetRate",
+          "auto": true
+        },
+        {
+          "name": "Euler.PacketFrameStability.scalarODE_relative_state_consequences",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedSignedNativeBounds.norm_coverEquiv_symm_le_mul",
+          "auto": true
+        },
+        {
+          "name": "NavierStokes.SelectedSignedNativeBounds.norm_coverPower_symm_le_mul",
+          "auto": true
+        },
+        {
+          "name": "EulerBlowup.curl3",
+          "auto": true
+        }
+      ]
+    }
+  ]
+}

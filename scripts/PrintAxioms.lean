@@ -1,0 +1,38 @@
+import BoussinesqBlowup.Solution
+import EulerBlowup.Solution
+import AffineCore.Solution
+import NavierStokes.Comparator.Solution
+import Euler.Comparator.Solution
+import DeGregorio.Blowup
+import DeGregorio.Comparator.Solution
+import DeGregorio.Comparator.Extended
+import NavierStokes.Nonuniqueness
+import NavierStokes.Nonuniqueness.Eigenvalue.UnstableEigenvalue
+import NavierStokes.Nonuniqueness.Eigenvalue.EigenvalueEnclosure
+import NavierStokes.Nonuniqueness.Profile.RefinedResidualEnergy
+
+#print axioms boussinesq_smooth_force_blowup
+#print axioms BoussinesqBlowup.Num.Cert.gradientBlowup
+#print axioms euler_smooth_force_blowup
+#print axioms EulerBlowup.Num.Cert.theorem01prime
+#print axioms forced_boussinesq_affine_core_blowup
+#print axioms AffineCore.StaircaseBlowupStatement.proof
+#print axioms NavierStokes.Comparator.navier_stokes_breakdown_R3
+#print axioms NavierStokes.Comparator.navier_stokes_breakdown_periodic
+#print axioms NavierStokesR3.theorem_1_1
+#print axioms NavierStokes.PeriodicPaper.periodic_corollary
+#print axioms Euler.euler_breakdown_R3
+#print axioms Euler.exists_compact_smooth_euler_singularity
+#print axioms Euler.exists_compact_smooth_euler_gradient_blowup
+#print axioms DeGregorio.blowup
+#print axioms DeGregorio.blowup_unique
+#print axioms NavierStokes.nonuniqueness
+#print axioms DeGregorioBlowup.deGregorio_blowup
+#print axioms DeGregorioBlowup.deGregorio_blowup_extended
+#print axioms NavierStokes.Nonuniqueness.Statement.of_unstableProfile
+#print axioms NavierStokes.Nonuniqueness.theorem2
+#print axioms NavierStokes.Nonuniqueness.unstableProfile
+#print axioms NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates
+#print axioms NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo
+#print axioms NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert
+#print axioms NavierStokes.Nonuniqueness.abs_integral_inner_frozenStationaryResidual_le

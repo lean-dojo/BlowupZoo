@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-10-09T14:32:08-0700",
+  "profile": "native",
+  "workers": 8,
+  "max_rss_mib": 163840,
+  "min_free_mib": 65536,
+  "head": "cfc2667ef4f43b2e95c7b7f36a7e3e23a2fda1a0",
+  "status": "passed",
+  "finished_at": "2026-10-09T15:51:12-0700"
+}

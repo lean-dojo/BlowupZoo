@@ -1,0 +1,35 @@
+{
+  "id": "lean",
+  "title": "Reading the Lean proof",
+  "chapter": "reading-the-lean-proof",
+  "part": "closing",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.Num.PieceCert",
+      "title": "One piece certificate"
+    },
+    {
+      "name": "EulerBlowup.Ring.Theorem01primeStatement'",
+      "title": "The Euler statement with its support clauses"
+    },
+    "EulerBlowup.Theorem01primeStatement",
+    {
+      "name": "AffineCore.BlowupStatement.proof",
+      "title": "The affine-core theorem without the internal staircase"
+    },
+    {
+      "name": "ChainPlanar.classicalBoussinesq_iff",
+      "title": "A classical solution in the challenge's words and the library's"
+    },
+    "ChainPlanar.curl2",
+    {
+      "name": "BoussinesqBlowup.Analysis.cnorm",
+      "title": "The C^j norm of the planar analysis library"
+    },
+    "Core.CertifiedBounds.euler_reduction_integral_lower",
+    "Core.CertifiedBounds.chart_log_ratio_mem_Ioo",
+    "Core.CertifiedBounds.pulse_energy_debt_lower",
+    "Core.CertifiedBounds.pulse_integral_lower",
+    "Core.CertifiedBounds.exterior_exp_upper"
+  ]
+}

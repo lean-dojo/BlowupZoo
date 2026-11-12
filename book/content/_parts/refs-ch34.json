@@ -1,0 +1,42 @@
+[
+  {
+    "key": "chenhouhuang2021",
+    "authors": "Jiajie Chen, Thomas Y. Hou and De Huang",
+    "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+    "venue": "Communications on Pure and Applied Mathematics 74 (2021), no. 6, 1282 to 1350",
+    "year": "2021",
+    "url": "https://doi.org/10.1002/cpa.21991"
+  },
+  {
+    "key": "constantin1985",
+    "authors": "Peter Constantin, Peter D. Lax and Andrew Majda",
+    "title": "A simple one-dimensional model for the three-dimensional vorticity equation",
+    "venue": "Communications on Pure and Applied Mathematics 38 (1985), no. 6, 715 to 724",
+    "year": "1985",
+    "url": "https://doi.org/10.1002/cpa.3160380605"
+  },
+  {
+    "key": "degregorio1990",
+    "authors": "Salvatore De Gregorio",
+    "title": "On a one-dimensional model for the three-dimensional vorticity equation",
+    "venue": "Journal of Statistical Physics 59 (1990), no. 5 to 6, 1251 to 1263",
+    "year": "1990",
+    "url": "https://doi.org/10.1007/BF01334750"
+  },
+  {
+    "key": "evans2010",
+    "authors": "Lawrence C. Evans",
+    "title": "Partial Differential Equations, second edition",
+    "venue": "Graduate Studies in Mathematics 19, American Mathematical Society",
+    "year": "2010",
+    "url": "https://doi.org/10.1090/gsm/019"
+  },
+  {
+    "key": "kaplan1963",
+    "authors": "Stanley Kaplan",
+    "title": "On the growth of solutions of quasi-linear parabolic equations",
+    "venue": "Communications on Pure and Applied Mathematics 16 (1963), no. 3, 305 to 330",
+    "year": "1963",
+    "url": "https://doi.org/10.1002/cpa.3160160307"
+  }
+]

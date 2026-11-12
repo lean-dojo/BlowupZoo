@@ -1,0 +1,63 @@
+{
+  "id": "ladder:level-0-text",
+  "kind": "theorem",
+  "note": "Chapter 34 states the theorem of level 0 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.098631, 0.326375, 0.805001, 0.053065]
+      },
+      "title": "Level 0, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.326375, 0.901359, 0.326375, 0.901359, 0.34925, 0.098631, 0.34925],
+            [0.098631, 0.34147, 0.903632, 0.34147, 0.903632, 0.364345, 0.098631, 0.364345],
+            [0.098631, 0.356565, 0.333142, 0.356565, 0.333142, 0.37944, 0.098631, 0.37944]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.blowup",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hp : 1 < p) (hu₀ : 0 < u₀) :\n    0 < odeBlowUpTime p u₀ ∧ odeSolution p u₀ 0 = u₀ ∧\n      (∀ t < odeBlowUpTime p u₀, HasDerivAt (odeSolution p u₀) (odeSolution p u₀ t ^ p) t) ∧\n      NormBlowsUpAt (odeSolution p u₀) (odeBlowUpTime p u₀) ∧\n      ∀ ⦃T : ℝ⦄ ⦃u : ℝ → ℝ⦄, 0 ≤ T → u 0 = u₀ → ContinuousOn u (Icc 0 T) →\n        (∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ p) (Ici t) t) →\n        T < odeBlowUpTime p u₀ ∧ EqOn u (odeSolution p u₀) (Icc 0 T) :=",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    }
+  ]
+}

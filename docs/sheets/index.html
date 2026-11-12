@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George" name="author"/>
+<meta content="Statement sheets of BlowupZoo: for each level of the blowup ladder, the source theorem set against the Lean theorem, clause by clause." name="description"/>
+<title>Statement sheets · BlowupZoo</title>
+<link href="../assets/leanpde-favicon.png" rel="icon" type="image/png"/>
+<link href="../assets/reader.css" rel="stylesheet"/>
+<link href="../assets/reproducibility.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" href="#record">Skip to the sheets</a>
+<header class="masthead"><a class="project" href="../index.html"><img alt="LeanPDE" class="logo-light" height="318" src="../assets/leanpde-light.webp" width="1352"/></a><a class="record-return" href="../certified.html">What Lean certifies</a></header>
+<main class="record-page" id="record" tabindex="-1"><article>
+<h1>Statement sheets</h1>
+<p>A sheet sets the theorem of one level of the ladder, as its source states it, against the Lean theorem, clause by clause. A row has words of the source with their page, the Lean text that states them with its file and line, a grade and a reason. The grades are Same; Same, different form; Better in Lean; Less in Lean; Not in the paper; Not in Lean.</p>
+<p>For levels 0 to 3 and for the theorems of Alpöge and Buckmaster the source is our own ladder text, and those sheets say so. A script checks every quote against its Lean file or its PDF. It does not check the grades: whether a row is graded rightly is for a reader to judge.</p>
+<p>All the sheets are also in one PDF, after a table of the levels: <a href="ladder-sheets.pdf">ladder-sheets.pdf</a> (41 pages, 151 rows).</p>
+<div aria-label="The statement sheets" class="table-scroll" role="region" tabindex="0"><table><thead><tr><th scope="col">Sheet</th><th scope="col">Source theorem</th><th scope="col">Lean theorem</th><th scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="level-0.pdf">Level 0</a>. The ordinary differential equation u′ = uᵖ (2 pages)</td><td>The statement of our own ladder text (a classical fact)</td><td><code>PowerODE.blowup</code></td><td>6: 3 Same; 2 Same, different form; 1 Better in Lean</td></tr>
+<tr><td><a href="level-1.pdf">Level 1</a>. Burgers&#x27; equation (4 pages)</td><td>The statement of our own ladder text</td><td><code>Burgers.gradient_blowup</code></td><td>11: 6 Same; 2 Same, different form; 3 Less in Lean</td></tr>
+<tr><td><a href="level-2.pdf">Level 2</a>. The heat equation with source u² on an interval (3 pages)</td><td>The statement of our own ladder text</td><td><code>Heat.blowup</code>, <code>Heat.lifespan_le</code></td><td>6: 5 Same; 1 Same, different form</td></tr>
+<tr><td><a href="level-3.pdf">Level 3</a>. The vortex stretching model (3 pages)</td><td>The statement of our own ladder text (the model of Constantin, Lax and Majda)</td><td><code>Stretching.blowup</code></td><td>6: 3 Same; 3 Same, different form</td></tr>
+<tr><td><a href="level-4.pdf">Level 4</a>. The De Gregorio model (6 pages)</td><td>Chen, Hou and Huang, Theorem 1</td><td><code>DeGregorioBlowup.deGregorio_blowup</code>, <code>DeGregorioBlowup.deGregorio_blowup_extended</code></td><td>22: 5 Same; 9 Same, different form; 4 Less in Lean; 3 Not in the paper; 1 Not in Lean</td></tr>
+<tr><td><a href="level-5.pdf">Level 5</a>. The forced Boussinesq system in the plane (6 pages)</td><td>The statements of our own ladder text (the manuscript of Alpöge and Buckmaster is not public)</td><td><code>boussinesq_smooth_force_blowup</code>, <code>forced_boussinesq_affine_core_blowup</code></td><td>22: 19 Same; 1 Same, different form; 2 Better in Lean</td></tr>
+<tr><td><a href="level-6.pdf">Level 6</a>. The Euler equations, with and without a force (7 pages)</td><td>Forced: the statement of our own ladder text (the manuscript of Alpöge and Buckmaster is not public). Unforced: Theorem 1.1 of the Euler paper</td><td><code>euler_smooth_force_blowup</code>, <code>Euler.exists_compact_smooth_euler_singularity</code>, <code>Euler.exists_compact_smooth_euler_gradient_blowup</code></td><td>25: 14 Same; 5 Same, different form; 5 Not in the paper; 1 Not in Lean</td></tr>
+<tr><td><a href="level-7.pdf">Level 7</a>. The forced Navier–Stokes equations (8 pages)</td><td>Theorem 1.1 and Corollary 10.6 of the Navier–Stokes paper; alternatives (C) and (D) of Fefferman</td><td><code>NavierStokesR3.theorem_1_1</code>, <code>NavierStokes.Comparator.navier_stokes_breakdown_R3</code>, <code>NavierStokes.PeriodicPaper.periodic_corollary</code>, <code>NavierStokes.Comparator.navier_stokes_breakdown_periodic</code></td><td>39: 23 Same; 15 Same, different form; 1 Not in the paper</td></tr>
+<tr><td><a href="level-8.pdf">Level 8</a>. Nonuniqueness for the Navier–Stokes equations (4 pages)</td><td>Hou, Wang and Yang, Theorem 1</td><td><code>NavierStokes.nonuniqueness</code></td><td>14: 5 Same; 7 Same, different form; 1 Less in Lean; 1 Not in Lean</td></tr>
+</tbody></table></div>
+<p>The sheets are built by <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/scripts/statement_sheets.py"><code>scripts/statement_sheets.py</code></a> from the rows in <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/literature/clauses"><code>literature/clauses/</code></a>. The <a href="../overlay/index.html">annotated PDFs</a> show the ladder text and the paper of Hou, Wang and Yang with the Lean declarations that state their passages.</p>
+</article></main>
+</body>
+</html>

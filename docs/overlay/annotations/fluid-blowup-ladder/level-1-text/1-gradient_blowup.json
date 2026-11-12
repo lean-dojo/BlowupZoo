@@ -1,0 +1,86 @@
+{
+  "id": "ladder:level-1-text",
+  "kind": "theorem",
+  "note": "Chapter 34 states the theorem of level 1 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.098631, 0.880419, 0.805001, 0.048181]
+      },
+      "title": "Level 1, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.703229, 0.880419, 0.901371, 0.880419, 0.901371, 0.89582, 0.703229, 0.89582],
+            [0.098631, 0.889464, 0.903632, 0.889464, 0.903632, 0.912339, 0.098631, 0.912339],
+            [0.098631, 0.904558, 0.901796, 0.904558, 0.901796, 0.9286, 0.098631, 0.9286]
+          ]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.098631, 0.074618, 0.805913, 0.024041]
+      },
+      "title": "Level 1, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.gradient_blowup",
+        "module": "Burgers.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.gradient_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_blowup (hu₀ : ContDiff ℝ 1 u₀) (hM : ∀ x, |u₀ x| ≤ M)\n    (hmin : ∀ x, deriv u₀ ξ₀ ≤ deriv u₀ x) (hneg : deriv u₀ ξ₀ < 0) :\n    let T := -1 / deriv u₀ ξ₀\n    let u := conservationClassicalSolution id u₀\n    conservationShockTime id u₀ = (T : WithTop ℝ) ∧\n      T = NonlinearHeat.odeBlowUpTime 2 (-deriv u₀ ξ₀) ∧\n      (∀ x, u !₂[0, x] = u₀ x) ∧\n      (∀ p : ℝ^2, p 0 ∈ Ioo 0 T →\n        ContDiffAt ℝ 1 u p ∧ (∂[(0 : Fin 2)] u) p + u p * (∂[(1 : Fin 2)] u) p = 0) ∧\n      (∀ p, |u p| ≤ M) ∧\n      (∀ t ∈ Ioo 0 T,\n        (∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀] = -NonlinearHeat.odeSolution 2 (-deriv u₀ ξ₀) t) ∧\n      Tendsto (fun t ↦ ‖(∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀]‖) (𝓝[<] T) atTop ∧\n      ∀ T' > T, ¬ ∃ v : ℝ^2 → ℝ, (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → ContDiffAt ℝ 1 v p) ∧\n  …",
+            "line": 73,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Burgers/Blowup.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    }
+  ]
+}

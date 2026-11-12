@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesNonuniqueness",
+  "solution_module": "NavierStokes.Nonuniqueness",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "NavierStokes.nonuniqueness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "ladder:level-6-lean-unforced-euler",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 1 quotes it from ComparatorChallenges/Euler.lean. The Comparator checks that the theorem of Euler/Comparator/Solution.lean has this type.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.098631, 0.22407, 0.747957, 0.241823]
+      },
+      "title": "Level 6 in Lean, unforced Euler",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.22407, 0.388415, 0.22407, 0.388415, 0.23947, 0.098631, 0.23947],
+            [0.098631, 0.239164, 0.513357, 0.239164, 0.513357, 0.254565, 0.098631, 0.254565],
+            [0.131953, 0.254259, 0.671648, 0.254259, 0.671648, 0.26966, 0.131953, 0.26966],
+            [0.148614, 0.269354, 0.704963, 0.269354, 0.704963, 0.284754, 0.148614, 0.284754],
+            [0.148614, 0.28445, 0.346747, 0.28445, 0.346747, 0.29985, 0.148614, 0.29985],
+            [0.148614, 0.299544, 0.663309, 0.299544, 0.663309, 0.314945, 0.148614, 0.314945],
+            [0.148614, 0.314639, 0.69664, 0.314639, 0.69664, 0.33004, 0.148614, 0.33004],
+            [0.148614, 0.329734, 0.296759, 0.329734, 0.296759, 0.345134, 0.148614, 0.345134],
+            [0.165276, 0.344828, 0.846588, 0.344828, 0.846588, 0.360229, 0.165276, 0.360229],
+            [0.148614, 0.359923, 0.313425, 0.359923, 0.313425, 0.375324, 0.148614, 0.375324],
+            [0.165276, 0.375019, 0.602223, 0.375019, 0.602223, 0.39042, 0.165276, 0.39042],
+            [0.165276, 0.390114, 0.613325, 0.390114, 0.613325, 0.405514, 0.165276, 0.405514],
+            [0.148614, 0.405208, 0.747154, 0.405208, 0.747154, 0.420609, 0.148614, 0.420609],
+            [0.148614, 0.420303, 0.621657, 0.420303, 0.621657, 0.435704, 0.148614, 0.435704],
+            [0.148614, 0.435398, 0.59667, 0.435398, 0.59667, 0.450798, 0.148614, 0.450798],
+            [0.115292, 0.450493, 0.163485, 0.450493, 0.163485, 0.465893, 0.115292, 0.465893]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.exists_compact_smooth_euler_singularity",
+        "module": "Euler.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.exists_compact_smooth_euler_singularity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_compact_smooth_euler_singularity :\n    ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ),\n      InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧\n      0 < Tstar ∧ Tstar ≤ 1 ∧\n      EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧\n      (∃ E : ℝ, ∀ t ∈ Ico (0 : ℝ) Tstar, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E) ∧\n      (∀ T : ℝ, 0 < T →\n        ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧\n      (∀ T ∈ Ioo 0 Tstar,\n        (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧\n        (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤) ∧\n      Filter.limsup (fun t : ℝ ↦ velocityC1Norm (v · t)) (𝓝[<] Tstar) = ⊤ ∧\n      (∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤ ∧\n      ¬ (∃ w q, EulerExistenceAndSmoothnessR3 u₀ w q) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    }
+  ]
+}

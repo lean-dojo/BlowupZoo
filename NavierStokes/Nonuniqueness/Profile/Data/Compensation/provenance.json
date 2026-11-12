@@ -1,0 +1,143 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+  "sourceSHA256": {
+    "approx_Q.mat": "882268ff1c2453c5bb24651683bef0cce164c790a03efb25430e87dba98a4502",
+    "Q_bound.mat": "24a383f7d7e642ff38bd7fc5f946cdf3bd1b85d08ae7b9d3a6369797575886fc"
+  },
+  "encoding": "16 lowercase hex digits per binary64 word, row-major after HDF5 transpose",
+  "entryOrder": [
+    "A11",
+    "A12",
+    "A13",
+    "A22",
+    "A23",
+    "A33"
+  ],
+  "boundaryDescriptors": [
+    [
+      "10",
+      "11"
+    ],
+    [
+      "10",
+      "00"
+    ],
+    [
+      "00",
+      "01"
+    ],
+    [
+      "10",
+      "11"
+    ],
+    [
+      "00",
+      "00"
+    ],
+    [
+      "00",
+      "11"
+    ]
+  ],
+  "physicalCutoffRadius": 32,
+  "radialArgument": "pi * physical_radius / 64",
+  "boundProposalRadialVariable": "unit_radius = physical_radius / 32",
+  "boundProposalSpectralArgument": "pi * unit_radius / 2",
+  "arrays": {
+    "A11": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 4603610227856746908,
+      "lastWord": 0,
+      "hexSHA256": "d500d1ffd7d76019de9c3be1d328415220b51ab02129b1922511532bcaf1b72c",
+      "rationalSHA256": "63acc6a0870075d2407cf66bada1f0a76d32aa4f1056288b0579576db526dd43"
+    },
+    "A12": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 13826760530495368859,
+      "lastWord": 0,
+      "hexSHA256": "7aca63724d0e7ad002c3be341631270412d627aff55ffa3e87b6841ed17cc03c",
+      "rationalSHA256": "1f812a5f9fc52942aec57ec3053825969e78cba871fdb0c9601ea6ca76cd52ef"
+    },
+    "A13": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 13781827431039704917,
+      "lastWord": 0,
+      "hexSHA256": "ca9bfa956a879c6dbb4d0172c96947756060dcf3e8ce88decd70dec90d03ca95",
+      "rationalSHA256": "96d55fe2635aeb8f2d586d153caedb672ac3334209ec1effe3f2e59bb731b189"
+    },
+    "A22": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 4604750539158358929,
+      "lastWord": 0,
+      "hexSHA256": "866d43830f8205aea3b11d12013f5dbd2b5eac454f1a588ab61e10d85d157f68",
+      "rationalSHA256": "1e63a9e114517355843f7570a90d33fc0644ea73bb60aa1e6a0829ede63c1f35"
+    },
+    "A23": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 4585288967813891983,
+      "lastWord": 0,
+      "hexSHA256": "c495c491478173167423b303ea4305affd81b9d5b12bbd7cc97eae5c663f5c4e",
+      "rationalSHA256": "ee8049780f479719de3ab13c7884782fc7026082d7ced125cf9b033dc3d57505"
+    },
+    "A33": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "firstWord": 4581907820593223447,
+      "lastWord": 0,
+      "hexSHA256": "7c39c5ade4f0fa28a7c5d55a84f4627c5077907fcce446ed313aaf33988acdab",
+      "rationalSHA256": "02523a8e003105ac6c548ab02f627ff157ee4faed60f77842df9da59792a5b5b"
+    },
+    "bounds_lo": {
+      "shape": [
+        13,
+        6
+      ],
+      "words": 78,
+      "firstWord": 4616720311266286032,
+      "lastWord": 5034275811581004357,
+      "hexSHA256": "77034a2219efc452a42b82b833159e44ad6971b7eac0b04b4aa2ca53eddcfd0d",
+      "rationalSHA256": "8c309e07e9a9736539ca354d2c08bd2cda47c007d595b61350bd870f206d2b49"
+    },
+    "bounds_hi": {
+      "shape": [
+        13,
+        6
+      ],
+      "words": 78,
+      "firstWord": 4616720311715627195,
+      "lastWord": 5153470148562739765,
+      "hexSHA256": "91ddde60d868c2b192660ae3950572a8ddac0e12482fd6e4543dc55592f93752",
+      "rationalSHA256": "400649dea42742cfea187c40ec5890b3451fdfa80c5f6d929fdb687cb747a1ae"
+    }
+  },
+  "trust": "Exact inputs only; the bound table has no certified analytic correspondence",
+  "storedScale": 1,
+  "evaluationGridShape": [
+    4097,
+    2049
+  ]
+}

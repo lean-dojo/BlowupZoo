@@ -1,0 +1,64 @@
+{
+  "id": "ladder:level-3-text",
+  "kind": "theorem",
+  "note": "Chapter 34 states the theorem of level 3 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.098044, 0.452575, 0.805588, 0.06816]
+      },
+      "title": "Level 3, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.452575, 0.901369, 0.452575, 0.901369, 0.47545, 0.098631, 0.47545],
+            [0.098208, 0.467669, 0.903632, 0.467669, 0.903632, 0.490544, 0.098208, 0.490544],
+            [0.098631, 0.482765, 0.903631, 0.482765, 0.903631, 0.50564, 0.098631, 0.50564],
+            [0.098044, 0.49786, 0.341714, 0.49786, 0.341714, 0.520735, 0.098044, 0.520735]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.blowup",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup {A c : ℝ} (hA : 0 < A) (hc : 0 < c) :\n    let T := 2 * c / A\n    let w := NonlinearHeat.odeSolution 2 (A / (2 * c))\n    DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 T) ∧\n      (∀ x, (fields A c).vorticity x 0 = -(A * x) / (x ^ 2 + c ^ 2)) ∧\n      (∀ t, (fields A c).velocity 0 t = 0) ∧\n      (∀ x t, |(fields A c).velocity x t| ≤ A * (Real.pi / 2)) ∧\n      (∀ t ∈ Ico 0 T, IsGreatest (range fun x ↦ |(fields A c).vorticity x t|) (w t) ∧\n        deriv (fun x ↦ (fields A c).velocity x t) 0 = 2 * w t) ∧\n      T = NonlinearHeat.odeBlowUpTime 2 (A / (2 * c)) ∧ Tendsto w (𝓝[<] T) atTop := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    }
+  ]
+}

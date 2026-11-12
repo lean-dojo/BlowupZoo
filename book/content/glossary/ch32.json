@@ -1,0 +1,34 @@
+{
+  "c32.hm": {
+    "label": "$H^m$",
+    "text": "The Sobolev space of fields whose derivatives up to order $m$ are square integrable. Convergence in every $H^m$ gives uniform convergence of every derivative, by Sobolev embedding."
+  },
+  "c32.uzero": {
+    "label": "$u_0$",
+    "text": "The limiting initial velocity, the limit of the stage data $U_j(0)$ in every $H^m$. It is smooth, compactly supported, odd and divergence free."
+  },
+  "c32.tinf": {
+    "label": "$T_\\infty$",
+    "text": "The limit of the increasing target times $t_j$. The smooth solution from $u_0$ cannot be continued past it."
+  },
+  "c32.kp": {
+    "label": "Kato-Ponce estimates",
+    "text": "Commutator estimates in Sobolev norms. They bound what is left over when a derivative $\\partial^\\alpha$ is moved past the transport term $(U_j\\cdot\\nabla)$."
+  },
+  "c32.limsup": {
+    "label": "$\\limsup$",
+    "text": "The limit superior: the largest value the function approaches along some sequence of times $t\\uparrow T^*$. An infinite $\\limsup$ means the quantity is unbounded near $T^*$, not that it tends to infinity along every sequence."
+  },
+  "c32.bkm": {
+    "label": "criterion of Beale, Kato and Majda",
+    "text": "The 1984 theorem that a smooth three-dimensional Euler solution continues past $T$ whenever $\\int_0^T\\|\\operatorname{curl}u(t)\\|_{L^\\infty}dt<\\infty$."
+  },
+  "c32.tstar": {
+    "label": "$T^*$",
+    "text": "The maximal lifespan of the smooth solution from $u_0$: the supremum of the times up to which it exists. Here $0<T^*\\le T_\\infty$."
+  },
+  "c32.gronwall": {
+    "label": "Gronwall's inequality",
+    "text": "If $Z'\\le a+bZ$ with $a(t),b(t)\\ge0$, then $Z(t)\\le\\big(Z(0)+\\int_0^ta\\big)\\exp\\big(\\int_0^tb\\big)$. A linear differential inequality can grow at most exponentially in the integral of its rate."
+  }
+}

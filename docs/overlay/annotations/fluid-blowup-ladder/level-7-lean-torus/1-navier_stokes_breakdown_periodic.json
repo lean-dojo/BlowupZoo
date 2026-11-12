@@ -1,0 +1,68 @@
+{
+  "id": "ladder:level-7-lean-torus",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 1 quotes it from ComparatorChallenges/NavierStokes.lean. The Comparator checks that the theorem of NavierStokes/Comparator/Solution.lean has this type.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.098631, 0.276902, 0.631324, 0.10597]
+      },
+      "title": "Level 7 in Lean, torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.276902, 0.446734, 0.276902, 0.446734, 0.292302, 0.098631, 0.292302],
+            [0.098631, 0.291996, 0.580013, 0.291996, 0.580013, 0.307397, 0.098631, 0.307397],
+            [0.098631, 0.307091, 0.654978, 0.307091, 0.654978, 0.322492, 0.098631, 0.322492],
+            [0.131953, 0.322186, 0.430054, 0.322186, 0.430054, 0.337586, 0.131953, 0.337586],
+            [0.131953, 0.337282, 0.671644, 0.337282, 0.671644, 0.352682, 0.131953, 0.352682],
+            [0.131953, 0.352376, 0.729955, 0.352376, 0.729955, 0.367777, 0.131953, 0.367777],
+            [0.115292, 0.367471, 0.163485, 0.367471, 0.163485, 0.382872, 0.115292, 0.382872]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

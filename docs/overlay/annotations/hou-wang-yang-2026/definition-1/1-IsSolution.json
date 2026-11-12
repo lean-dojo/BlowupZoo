@@ -1,0 +1,85 @@
+{
+  "id": "hwy:definition-1",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: We read the energy inequality with the dissipation integrated to t, ∫₀ᵗ ‖∇u‖², and require it at every t ∈ [0, T) (R4), and u(0) = u_in holds almost everywhere for the representative. Test fields are smooth on ℝ × ℝ³, divergence free, with compact support in (−∞, T) × ℝ³ (R6). The weak gradient G is part of the data.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v2",
+      "version": "v2",
+      "sha256": "2d369eade29bd0d5e8dfc6d7def7ed19b8282ab4450860978f3691176d9f8318",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas"
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 3, 19]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v2"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v2"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.105545, 0.386559, 0.789262, 0.217658]
+      },
+      "title": "Definition 1 (Leray–Hopf solution)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2148337,
+          "physical_page_count": 74
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "LerayHopf.IsSolution",
+        "module": "NavierStokes.Nonuniqueness.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "LerayHopf.IsSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSolution (T : ℝ) (u₀ : ℝ³ → ℝ³) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) :\n    Prop where\n  /-- The initial condition of (1.1), `u(0, ·) = u₀`. -/\n  initialValue : u 0 =ᵐ[volume] u₀\n  /-- `u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable : AEStronglyMeasurable (uncurry u) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- `∇u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable_gradient :\n    AEStronglyMeasurable (uncurry G) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- `u(t) ∈ L²_σ` for almost every `t`; the `L^∞` bound in time is the energy inequality. -/\n  memLp_two : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), MemLp (u t) 2\n  /-- `u(t)` is divergence-free for almost every `t`. -/\n  divergenceFree : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), IsDivergenceFree (u t)\n  /-- `u(t) ∈ H¹` with weak gradient `G t` for almost every `t`; the `L²` bound in time is the\n  energy inequality. -/\n  weakGradient : IsWeakGradient T u G\n  /-- Property 1, the weak form of (1.1) against divergence-free test fields `v` vanishing near\n  `t = T`: `−∫₀^T ⟨u, ∂ₜv⟩ + ∫₀^T ⟨∇u, ∇v⟩ + ∫₀^T ⟨u·∇u, v⟩ = ⟨u₀, v(0, ·)⟩`. -/\n  weakForm : ∀ v : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry v) → HasCompactSupport (uncurry v) →\n    tsupport (uncurry v) ⊆ Iio T ×ˢ univ → (∀ t x, divergence (v t) x = 0) →\n    -(∫ t in Ioo 0 T, ∫ x, inner ℝ (u t x) (deriv (fun s => v s x) t)) +\n        (∫ t in Ioo 0 T, ∫ x, ∑ j, inner ℝ (G t x j) (partialDeriv j (v t) x)) +\n        (∫ t in Ioo 0 T, ∫ x, inner ℝ (∑ j, u t x j • G t x j) (v t x)) =\n      ∫ x, inner ℝ (u₀ x) (v 0 x)\n  /-- Property 2, the energy inequality `½‖u(t)‖² + ∫₀^t ‖∇u‖² ≤ ½‖u₀‖²` at every `t ∈ [0, T)`. -/\n  energyInequality : ∀ t ∈ Ico 0 T,\n    2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤\n      2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    }
+  ]
+}

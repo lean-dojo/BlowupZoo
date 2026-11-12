@@ -1,0 +1,46 @@
+{
+  "c31.xzero": {
+    "label": "$x_0$",
+    "text": "The starting value of the scale recursion, chosen last and as large as needed. The first shear is $x_0^{1000}$ and the tilt of the base flow is $x_0^{-2}$."
+  },
+  "c31.kb": {
+    "label": "$K_B$",
+    "text": "An upper bound for the largest eigenvalue of the base flow's pressure Hessian on its short existence interval. Every later flow keeps the bound $K_B+1$."
+  },
+  "c31.normal": {
+    "label": "normal stages",
+    "text": "The stages $j\\ge J$, where a packet built over the parent $U^{j-1}$ is amplified to produce $U^j$. The base flow is $U^{J-2}$ and the first packet gives $U^{J-1}$."
+  },
+  "c31.hj": {
+    "label": "$h_j$",
+    "text": "The shear of stage $j$: the strength of the rank-one gradient $h_jq_2p_2^T$ that the stage-$j$ packet leaves at the origin at its target time. For normal stages $\\log h_j=x_{j-1}/j^5$."
+  },
+  "c31.kj": {
+    "label": "$k_j$",
+    "text": "The frequency of the stage-$j$ packet in the scaled label, with $\\log k_j=x_{j-1}/j^2$. The largest of the four scales."
+  },
+  "c31.ellj": {
+    "label": "$\\ell_j$",
+    "text": "The physical width of the stage-$j$ packet, with $\\log\\ell_j^{-1}=x_{j-1}/j^{7/2}$."
+  },
+  "c31.deltaj": {
+    "label": "$\\delta_j$",
+    "text": "The spike parameter of the stage-$j$ angular profile: the profile's derivative peaks at $f_{\\delta_j}'(0)=\\delta_j^{-1}$, with $\\log\\delta_j^{-1}=x_{j-1}/j^3$."
+  },
+  "c31.xj": {
+    "label": "$x_j$",
+    "text": "The dimensionless target of stage $j$ in the scaled time of Proposition 4.1, defined by $x_j=j^2x_{j-1}$. The next stage uses it as $x_{\\rm prev}$, and every other scale is an exponential of it."
+  },
+  "c31.cm": {
+    "label": "$C_M$",
+    "text": "The constant in the gradient bound $\\|\\nabla U^i\\|_{L^\\infty}\\le C_Mh_i$, fixed once for all stages."
+  },
+  "c31.tj": {
+    "label": "$t_j$",
+    "text": "The target time of stage $j$, when its shear reaches $h_j$. It is also the activation time of stage $j+1$."
+  },
+  "c31.pj": {
+    "label": "$P_j$",
+    "text": "The data bound of the stage-$j$ packet: a single number that dominates the coefficient bounds, inverse lengths and scales the packet construction depends on."
+  }
+}

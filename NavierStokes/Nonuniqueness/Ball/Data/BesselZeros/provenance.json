@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+  "sourceSHA256": {
+    "bessel_zeros.mat": "731f0c56ece56e736d5e16dd00c8503755cc22a1e86d47bb9ca59f038fb84a54"
+  },
+  "encoding": "16 lowercase big-endian hex digits per binary64 word, row-major",
+  "source": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness/blob/615ee6f3eca3abad7b5814fe9334bcd80bea0328/data/bessel_zeros.mat",
+  "license": "The source repository has no license file at this commit; the data are embedded with the project owner's approval and this provenance record.",
+  "extractor": {
+    "path": "PDE/Fluid/NavierStokes/HouWangYang/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "71011e9466f9867cdb51c2e1f7617048067553ddd751a1bc0b689c51a5612b6b"
+  },
+  "kind": "bessel-zeros",
+  "trust": "Literal inputs only; no root, interlacing or completeness claim",
+  "grid": {
+    "file": "grid.json",
+    "precision": 96,
+    "entries": "decimal strings n with word value n / 2^precision",
+    "sha256": "4072e2810aeb4daed02b4dacd9566dbd87960bae344960009e71c6450de48cf4"
+  },
+  "arrays": {
+    "Y_zeros": {
+      "shape": [
+        96,
+        32
+      ],
+      "words": 3072,
+      "hexSHA256": "b5c8a4551282fbbaa5d7d79b5ce2cce92c0f520efef5dbf558e76896ae2ba67a",
+      "rationalSHA256": "4dc1d2c4bf12ccf3a8dcdd0443c085f9217cefbd3aeeb1ee0a82fddcba18c52c"
+    },
+    "Z_zeros": {
+      "shape": [
+        95,
+        31
+      ],
+      "words": 2945,
+      "hexSHA256": "bc5e40df62fa31e487b5975a2a796320b1c4ec5a4052b3fb2fde14c6ad2f5579",
+      "rationalSHA256": "1f465a284c45ddce6215f735c69d8524453d1938f59435300e68bc9f719ae4dc"
+    }
+  }
+}

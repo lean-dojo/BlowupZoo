@@ -1,0 +1,42 @@
+{
+  "c27.heatswirl": {
+    "label": "heat swirl",
+    "text": "The purely azimuthal flow $u=K(r,\\tau)e_\\theta$ with $K=r^{-1-2h}H_{\\mathrm{ext}}(\\tau/r^2)$ that fills the exterior $X\\ge X_{\\mathrm{ext}}$. It solves the radial heat equation, and its centrifugal pressure balances it, so its residual is exactly zero."
+  },
+  "c27.admissible": {
+    "label": "admissible force",
+    "text": "A force allowed by the problem statement: smooth on all of space-time and decaying with all derivatives. Here it will be smooth and compactly supported in $\\mathbb R^3\\times(0,\\infty)$."
+  },
+  "c27.stream": {
+    "label": "Stokes streamfunctions",
+    "text": "For an axisymmetric flow without swirl, a function $S(r,z,t)$ with $u_r=-r^{-1}\\partial_zS$ and $u_z=r^{-1}\\partial_rS$. Then $(S/r)e_\\theta$ is a vector potential whose curl is that flow."
+  },
+  "c27.taylor": {
+    "label": "Taylor coefficients",
+    "text": "The limits $F_j$ at $t=1$ of the $j$-th time derivatives of the force. A smooth continuation past $t=1$ must have exactly these derivatives there."
+  },
+  "c27.riesz": {
+    "label": "Riesz transforms",
+    "text": "The singular integral operators $R_i$ with $R_iR_j=\\partial_i\\partial_j(-\\Delta)^{-1}$. Applied to the momentum flux $g_{ij}$, the sum $\\sum R_iR_jg_{ij}$ gives the pressure that the flux forces."
+  },
+  "c27.gronwall": {
+    "label": "Gronwall",
+    "text": "Gronwall's inequality: if $E'\\le aE+b$ with $E(0)=0$, then $E(t)\\le b\\,t\\,e^{at}$. With $b=0$ the quantity stays zero."
+  },
+  "c27.periodic-pressure": {
+    "label": "the official problem statement",
+    "text": "Fefferman's official Clay problem statement, which requires the pressure in the periodic problem to be periodic as well."
+  },
+  "c27.options": {
+    "label": "options (C) and (D)",
+    "text": "The two breakdown alternatives of the Clay problem statement: (C) breakdown on $\\mathbb R^3$ with decaying data and force, and (D) breakdown on the torus $\\mathbb R^3/\\mathbb Z^3$."
+  },
+  "c27.comparator": {
+    "label": "comparator",
+    "text": "A checking tool that compares the statements of the submitted Lean theorems with the statements in a trusted challenge file, so that the proof cannot quietly prove something weaker."
+  },
+  "c27.borel": {
+    "label": "Borel's lemma",
+    "text": "Every sequence of numbers (or smooth functions of $x$) $a_0,a_1,\\dots$ is the list of Taylor coefficients at a point of some smooth function, even when the Taylor series itself diverges. The proof sums the Taylor terms with cutoffs whose supports shrink fast enough."
+  }
+}

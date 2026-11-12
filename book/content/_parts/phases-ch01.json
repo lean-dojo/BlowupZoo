@@ -1,0 +1,68 @@
+{
+  "id": "statements",
+  "title": "What is proved",
+  "chapter": "what-is-proved",
+  "part": "opening",
+  "nodes": [
+    {
+      "name": "boussinesq_smooth_force_blowup",
+      "title": "Forced Boussinesq blowup in the plane for every buoyancy constant"
+    },
+    {
+      "name": "euler_smooth_force_blowup",
+      "title": "Forced Euler blowup in three dimensions with a diverging vorticity integral"
+    },
+    {
+      "name": "forced_boussinesq_affine_core_blowup",
+      "title": "Forced Boussinesq blowup from an explicit datum at rest"
+    },
+    "BoussinesqBlowup.ClassicalBoussinesq",
+    "BoussinesqBlowup.SmoothForce",
+    "BoussinesqBlowup.InLipschitzClass",
+    "BoussinesqBlowup.InClassP",
+    {
+      "name": "BoussinesqBlowup.Staircase",
+      "title": "Times tending to T with superexponentially growing heights"
+    },
+    "BoussinesqBlowup.Staircase.stage",
+    {
+      "name": "BoussinesqBlowup.GradientBlowup",
+      "title": "The staircase form of the Boussinesq theorem"
+    },
+    "EulerBlowup.ClassicalEuler",
+    "EulerBlowup.InLipschitzClass3",
+    "AffineCore.External.Theorem1",
+    "AffineCore.External.thetaIn",
+    "AffineCore.External.datumN0",
+    "AffineCore.External.IsRadialCutoff",
+    {
+      "name": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+      "title": "Alternative (C): breakdown on the whole space"
+    },
+    {
+      "name": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+      "title": "Alternative (D): breakdown on the torus"
+    },
+    "NavierStokes.Comparator.NavierStokesExistenceAndSmoothness",
+    "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn",
+    "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic",
+    "NavierStokes.Comparator.InitialVelocityConditionDecay",
+    "NavierStokes.Comparator.ForceConditionDecay",
+    {
+      "name": "Euler.euler_breakdown_R3",
+      "title": "Unforced Euler has no global smooth finite energy solution"
+    },
+    {
+      "name": "Euler.exists_compact_smooth_euler_singularity",
+      "title": "Euler singularity with a maximal lifespan"
+    },
+    {
+      "name": "Euler.exists_compact_smooth_euler_gradient_blowup",
+      "title": "Euler gradient blowup"
+    },
+    "Euler.EulerExistenceAndSmoothnessR3",
+    "Euler.EulerSobolevExistenceAndSmoothnessR3On",
+    "Euler.velocityC1Norm",
+    "Euler.vorticityNorm"
+  ]
+}

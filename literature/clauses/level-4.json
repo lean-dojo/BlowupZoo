@@ -1,0 +1,622 @@
+{
+  "level": 4,
+  "title": "The De Gregorio model",
+  "summary": "Chen, Hou and Huang, Theorem 1",
+  "equation": "$\\omega_t + u\\,\\omega_x = u_x\\,\\omega$, $u_x = H\\omega$ on $\\mathbb{R}$, with $H$ the Hilbert transform. This is the model (1.3) of the paper with $a = 1$.",
+  "sources": {
+    "chh": {
+      "name": "Chen, Hou and Huang",
+      "citation": "J. Chen, T. Y. Hou and D. Huang, *On the finite time blowup of the De Gregorio model for the 3D Euler equations*, Comm. Pure Appl. Math. 74 (2021), no. 6, 1282–1350. Quoted from arXiv:1905.06387v3, whose numbering the Lean names follow.",
+      "pdf": "chen-hou-huang-2021",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e"
+    }
+  },
+  "scope": "One datum and one solution: both theorems are existence statements, as Theorem 1 is. In the library the datum is smooth, odd and compactly supported, and close to the reference profile $f_0$, a cubic Hermite spline that the library builds from the profile data the authors published (8001 values, `DeGregorio/Profiles/provenance.json`). The first theorem below is derived from the library theorem `DeGregorio.blowup` (`DeGregorio/Outline.lean:234`), the extended one from `DeGregorio.blowup_unique` (`DeGregorio/Blowup.lean:70`), which adds uniqueness and smoothness.",
+  "comparisons": [
+    {
+      "id": "theorem-1",
+      "heading": "Theorem 1 and its Lean statement",
+      "passages": [
+        {
+          "key": "T1",
+          "source": "chh",
+          "label": "Theorem 1",
+          "short": "Thm 1",
+          "pages": [
+            3
+          ],
+          "quote": "There exist some $C_c^\\infty$ initial data on $\\mathbb{R}$ such that the solution of (1.3) with $a = 1$ develops an expanding and asymptotically self-similar singularity in finite time with scaling exponent $\\gamma = -1$ and compactly supported self-similar profile $\\Omega \\in H^1(\\mathbb{R})$."
+        },
+        {
+          "key": "A",
+          "source": "chh",
+          "label": "The sentence after Theorem 1",
+          "short": "After Thm 1",
+          "pages": [
+            3
+          ],
+          "quote": "Although the initial data and the self-similar profile $\\Omega$ have compact support, due to the expanding nature of the blowup, the support of the solution will become unbounded at the blowup time."
+        },
+        {
+          "key": "D",
+          "source": "chh",
+          "label": "Definition 1.1 (Two types of asymptotically self-similar singularities)",
+          "short": "Def 1.1",
+          "pages": [
+            2
+          ],
+          "quote": "We say that a singular solution $\\omega$ of (1.3) is asymptotically self-similar if there exists a solution of (1.4) $(\\Omega, c_l, c_\\omega)$ with $\\Omega \\neq 0$ in some weighted $H^1$ space and $c_\\omega < 0$ such that the following statement holds true. By rescaling $\\omega$ dynamically, i.e. $C_\\omega(t)\\omega(C_l(t)x, t)$ for some time dependent scaling factors $C_\\omega(t), C_l(t) > 0$, it converges to $\\Omega$ as $t \\to T^-$ in some weighted $L^2$ norm, where $T > 0$ is the blowup time. In addition, we say that the asymptotically self-similar singularity is of the expanding type if the self-similar solution (1.5) associated to $(\\Omega, c_l, c_\\omega)$ satisfies $\\gamma < 0$ and of the focusing type if $\\gamma > 0$. We call $\\gamma$ the scaling exponent."
+        },
+        {
+          "key": "E",
+          "source": "chh",
+          "label": "Equations (1.3), (1.4) and (1.5)",
+          "short": "(1.3)",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Specifically, the inviscid De Gregorio model is given below $\\omega_t + a u \\omega_x = u_x \\omega$, $u_x = H\\omega$, $(1.3)$ where $H$ is the Hilbert transform and $a \\in \\mathbb{R}$ is a parameter. [...] Let $\\Omega, c_l, c_\\omega$ be the solution of the self-similar equation of (1.3) given below $(c_l x + aU)\\Omega_x = (c_\\omega + U_x)\\Omega$, $U_x = H\\Omega$, $(1.4)$ with $c_\\omega < 0$ and a self-similar profile $\\Omega \\neq 0$ in some weighted $H^1$ space. Then for some given $T > 0$, $\\omega(x,t) = \\frac{1}{(T-t)|c_\\omega|}\\,\\Omega\\!\\left(\\frac{x}{(T-t)^\\gamma}\\right)$, $\\gamma = -\\frac{c_l}{c_\\omega}$, $(1.5)$ is a self-similar singular solution of (1.3)."
+        },
+        {
+          "key": "R2",
+          "source": "chh",
+          "label": "Remark 1.2",
+          "short": "Rem 1.2",
+          "pages": [
+            2,
+            3
+          ],
+          "quote": "We will specify in later Sections the weighted $L^2$ norm in which the dynamically rescaled function of $\\omega$ converges to the self-similar profile $\\Omega$ in the following Theorems. We will also specify in later Sections the stronger weighted $H^1$ norm that the self-similar profile $\\Omega$ belongs to, so that the Hilbert transform $U_x = H\\Omega$ is well defined and $(\\Omega, c_l, c_\\omega)$ is a solution of (1.4). In the case of small $|a|$, we refer to Propositions 3.1, 3.2 and Section 3.3 for more precise statements. Similar statements also apply to other cases."
+        },
+        {
+          "key": "S3",
+          "source": "chh",
+          "label": "Section 3.1, on the blowup time",
+          "short": "Sec. 3.1",
+          "pages": [
+            8
+          ],
+          "quote": "If there exist $C, c > 0$ such that for any $\\tau > 0$, $c_\\omega(\\tau) \\le -C < 0$ and $|\\tilde\\omega|$ is bounded from below $\\|\\tilde\\omega(\\cdot, \\tau)\\|_{L^\\infty} \\ge c$ for all $\\tau > 0$, we then have $C_\\omega(\\tau) \\le e^{-C\\tau}$, $t(\\infty) \\le \\int_0^\\infty e^{-C\\tau}\\,d\\tau = C^{-1} < +\\infty$, and that $\\|\\omega(\\cdot, t(\\tau)\\|_{L^\\infty} = \\|\\omega(C_l(\\tau)\\cdot, t(\\tau))\\|_{L^\\infty} = C_\\omega(\\tau)^{-1}\\|\\tilde\\omega(x, \\tau)\\|_{L^\\infty} \\ge c e^{C\\tau}$ blows up in finite time $T = t(\\infty)$."
+        },
+        {
+          "key": "S4",
+          "source": "chh",
+          "label": "Section 4, the end of the proof of Theorem 1",
+          "short": "Sec. 4",
+          "pages": [
+            30
+          ],
+          "quote": "Note that $\\varphi$ is of order $O(x^{-4})$ near $x = 0$ and $O((x - L)^{-2})$ near $x = L$, and $\\psi$ is of order $O(x^{-2})$ near $x = 0$ and $O(1)$ near $x = L$. [...] Using this estimate and a convergence argument similar to that in Section 3.3, we prove that the solution eventually converges to the self-similar profile $\\omega_\\infty$ with scaling factors $c_{l,\\infty} = c_{\\omega,\\infty} < 0$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "DeGregorioBlowup.deGregorio_blowup",
+          "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+          "line": 144,
+          "proved": {
+            "file": "DeGregorio/Comparator/Solution.lean",
+            "line": 414
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "There exist some $C_c^\\infty$ initial data on $\\mathbb{R}$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 145
+            }
+          ],
+          "grade": "Same",
+          "why": "A smooth datum with compact support."
+        },
+        {
+          "paper": "the solution of (1.3) with $a = 1$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∃ T > 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 146
+            },
+            {
+              "text": "regular : ContDiffOn ℝ 1 (Function.uncurry w) (univ ×ˢ Ico 0 T)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 89
+            },
+            {
+              "text": "compact_support : ∀ t ∈ Ico 0 T, HasCompactSupport (w · t)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 90
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean gives a classical solution from the datum on $[0, T)$: $C^1$ in $(x, t)$ and compactly supported at each time, with (1.3) as in the next row. It does not say that this solution is the only one, or that it is smooth. The second table has smoothness, and uniqueness in one class (reading R3 of the statement file). That class asks for one bounded support interval on every $[0, T']$, and this statement for compact support at each time only, so the uniqueness of the library (LeanPDE, `IsClassicalSolutionFrom.eq`, `PDE/Fluid/DeGregorio/Uniqueness/Classical.lean:265`) does not apply to its class as stated.",
+          "cited": [
+            {
+              "file": "PDE/Fluid/DeGregorio/Uniqueness/Classical.lean",
+              "line": 265,
+              "text": "theorem eq (h : IsClassicalSolutionFrom w₀ T fields)",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "$\\omega_t + a u \\omega_x = u_x \\omega$, $u_x = H\\omega$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "equation : ∃ u ux : ℝ → ℝ → ℝ, (∀ t ∈ Ico 0 T, ∀ x, HasHilbertTransformAt (w · t) x (ux x t)) ∧ (∀ t ∈ Ico 0 T, u 0 t = 0 ∧ ∀ x, HasDerivAt (u · t) (ux x t) x) ∧ (∀ t ∈ Ico 0 T, ∀ x, derivWithin (w x ·) (Ici 0) t + u x t * deriv (w · t) x = ux x t * w x t)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 91
+            },
+            {
+              "text": "(∀ ε > 0, IntegrableOn (fun y => f y / (x - y)) {y | ε < |x - y|}) ∧ Tendsto (fun ε => (1 / Real.pi) * ∫ y in {y | ε < |x - y|}, f y / (x - y)) (𝓝[>] 0) (𝓝 v)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 80
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "With $a = 1$, at every point, the time derivative one-sided at $t = 0$. $H$ is the principal value $\\frac{1}{\\pi}\\,\\mathrm{p.v.}\\!\\int \\frac{f(y)}{x - y}\\,dy$ at every point (line 79). Equation (1.3) fixes $u$ up to a function of time. Lean takes $u(0, t) = 0$, which fits the odd solutions of the paper (readings R1, R2).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 79,
+              "text": "def HasHilbertTransformAt (f : ℝ → ℝ) (x v : ℝ) : Prop :="
+            }
+          ]
+        },
+        {
+          "paper": "in finite time",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∃ T > 0",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 146
+            }
+          ],
+          "grade": "Same",
+          "why": "The blowup time is a positive real number."
+        },
+        {
+          "paper": "a singular solution $\\omega$ of (1.3)",
+          "from": "D",
+          "lean": [
+            {
+              "text": "blowup : ∀ M : ℝ, ∀ᶠ t in 𝓝[<] T, ∃ x, M < |w x t|",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 125
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Definition 1.1 does not define singular. In Section 3.1, when $c_\\omega(\\tau) \\le -C < 0$ and $\\|\\tilde\\omega(\\cdot, \\tau)\\|_{L^\\infty}$ stays bounded below, the $L^\\infty$ norm of $\\omega$ is at least $c e^{C\\tau}$ and blows up at the time $T = t(\\infty)$ (page 8, quoted above). Lean states $\\sup_x |\\omega(x, t)| \\to \\infty$ as $t \\to T^-$, a limit and not only an upper limit (reading R4)."
+        },
+        {
+          "paper": "there exists a solution of (1.4) $(\\Omega, c_l, c_\\omega)$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "profile : IsSelfSimilarProfile Ω cl cω",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 126
+            },
+            {
+              "text": "∃ Ω' V : ℝ → ℝ, HasH1Derivative Ω Ω' ∧ LocallyIntegrable V ∧ (∀ᵐ x, HasHilbertTransformAt Ω x (V x)) ∧ ∀ᵐ x, (cl * x + ∫ y in (0 : ℝ)..x, V y) * Ω' x = (cω + V x) * Ω x",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 106
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "(1.4) with $a = 1$ holds almost everywhere, with $\\Omega_x$ the $H^1$ derivative, $U_x = H\\Omega$ a principal value at almost every point and $U(x) = \\int_0^x H\\Omega$. The paper obtains (1.4) for the limit as an identity in $L^2(\\varphi)$, by the argument of Section 3.3 (page 15), which the end of Section 4 invokes (readings R2, R6)."
+        },
+        {
+          "paper": "with $\\Omega \\neq 0$ in some weighted $H^1$ space",
+          "from": "D",
+          "lean": [
+            {
+              "text": "profile_ne_zero : ¬ Ω =ᵐ[volume] 0",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 127
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean asks that $\\Omega \\neq 0$ in $L^2$ and $\\Omega \\in H^1(\\mathbb{R})$, the space that Theorem 1 names (last row). Remark 1.2 leaves the weighted space to later sections. In Section 4 it has the weights $\\varphi$ of (4.6) (page 18) and $\\psi$ of (4.37) (page 27), and it is not in this statement (reading R5). The second table has its part at the origin."
+        },
+        {
+          "paper": "$c_\\omega < 0$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "cω_neg : cω < 0",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 128
+            }
+          ],
+          "grade": "Same",
+          "why": "The same inequality."
+        },
+        {
+          "paper": "By rescaling $\\omega$ dynamically, i.e. $C_\\omega(t)\\omega(C_l(t)x, t)$ for some time dependent scaling factors $C_\\omega(t), C_l(t) > 0$, it converges to $\\Omega$ as $t \\to T^-$ in some weighted $L^2$ norm",
+          "from": "D",
+          "lean": [
+            {
+              "text": "converges : ∃ Cω Cl : ℝ → ℝ, (∀ t ∈ Ico 0 T, 0 < Cω t ∧ 0 < Cl t) ∧ Tendsto (fun t => ∫⁻ x, ENNReal.ofReal (convergenceWeight x * (Cω t * w (Cl t * x) t - Ω x) ^ 2)) (𝓝[<] T) (𝓝 0)",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 129
+            },
+            {
+              "text": "noncomputable def convergenceWeight (x : ℝ) : ℝ := 1 + 1 / x ^ 4",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 117
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean's norm is $L^2((1 + x^{-4})\\,dx)$ on $\\mathbb{R}$. Remark 1.2 leaves the norm to later sections. For $a = 1$ the end of Section 4 invokes the argument of Section 3.3, which gives convergence in $L^2(\\varphi)$ (page 15), here with the weight $\\varphi$ of (4.6) on $(0, L)$, $L = 10$. That weight grows like $x^{-4}$ at the origin and like $(x - L)^{-2}$ at $x = L$. Lean keeps the growth at the origin and leaves out the one at the edge (reading R7). The library theorem `DeGregorio.blowup` has the convergence in $L^2(\\varphi)$ on $(0, 10)$, with $\\varphi$ built from $f_0$."
+        },
+        {
+          "paper": "of the expanding type if the self-similar solution (1.5) associated to $(\\Omega, c_l, c_\\omega)$ satisfies $\\gamma < 0$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "expanding : scalingExponent cl cω < 0",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 137
+            },
+            {
+              "text": "noncomputable def scalingExponent (cl cω : ℝ) : ℝ := -cl / cω",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 112
+            }
+          ],
+          "grade": "Same",
+          "why": "$\\gamma = -c_l / c_\\omega$, as in (1.5)."
+        },
+        {
+          "paper": "with scaling exponent $\\gamma = -1$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "scalingExponent cl cω = -1",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 149
+            }
+          ],
+          "grade": "Same",
+          "why": "The same value."
+        },
+        {
+          "paper": "compactly supported self-similar profile $\\Omega \\in H^1(\\mathbb{R})$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "HasCompactSupport Ω ∧ ∃ Ω', HasH1Derivative Ω Ω'",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 149
+            },
+            {
+              "text": "MemLp Ω 2 ∧ MemLp Ω' 2 ∧ ∀ a b : ℝ, Ω b - Ω a = ∫ x in a..b, Ω' x",
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 100
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "$H^1(\\mathbb{R})$ for a function: $\\Omega$ and $\\Omega'$ are square integrable and $\\Omega(b) - \\Omega(a) = \\int_a^b \\Omega'$, which fixes the continuous representative (reading R5)."
+        },
+        {
+          "paper": "the support of the solution will become unbounded at the blowup time",
+          "from": "A",
+          "grade": "Not in Lean",
+          "why": "No clause of this statement says it. The statement has the compact support of the solution at each time (line 90) and nothing on its size, and its scaling factors $C_l(t)$ are not tied to $T - t$. The extended statement implies the sentence (last row of the second table).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/DeGregorioBlowup.lean",
+              "line": 90,
+              "text": "compact_support : ∀ t ∈ Ico 0 T, HasCompactSupport (w · t)"
+            }
+          ]
+        }
+      ],
+      "verdict": "Less in Lean in three clauses. The statement gives a $C^1$ solution without its uniqueness or its smoothness, the profile in $H^1(\\mathbb{R})$ without the weighted space of Section 4, and the convergence with the weight $1 + x^{-4}$ in place of $\\varphi$. The sentence after Theorem 1, on the growth of the support, is not in this statement. The other nine clauses are the same, four of them in a different form.",
+      "notes": [
+        "The last row and Remarks 1.3 and 1.4 are statements of the paper about the solution of Theorem 1, outside the theorem. This statement has none of the three. The second table sets them against the extended statement."
+      ]
+    },
+    {
+      "id": "extended",
+      "heading": "What the extended statement adds",
+      "passages": [
+        {
+          "key": "T1",
+          "source": "chh",
+          "label": "Theorem 1",
+          "short": "Thm 1",
+          "pages": [
+            3
+          ],
+          "quote": "There exist some $C_c^\\infty$ initial data on $\\mathbb{R}$ such that the solution of (1.3) with $a = 1$ develops an expanding and asymptotically self-similar singularity in finite time with scaling exponent $\\gamma = -1$ and compactly supported self-similar profile $\\Omega \\in H^1(\\mathbb{R})$."
+        },
+        {
+          "key": "A",
+          "source": "chh",
+          "label": "The sentence after Theorem 1",
+          "short": "After Thm 1",
+          "pages": [
+            3
+          ],
+          "quote": "Although the initial data and the self-similar profile $\\Omega$ have compact support, due to the expanding nature of the blowup, the support of the solution will become unbounded at the blowup time."
+        },
+        {
+          "key": "S413",
+          "source": "chh",
+          "label": "Section 4.1.3, on the regularity of the solution",
+          "short": "Sec. 4.1.3",
+          "pages": [
+            18
+          ],
+          "quote": "We will choose odd initial perturbation $\\omega_0$ such that $\\omega_0 + \\bar\\omega \\in C_c^\\infty$ and $\\omega_{0,x}(0) = 0$. Standard local well-posedness result shows that $\\omega + \\bar\\omega$ remains smooth locally in time. Hence, the regularity of $\\omega$ and $\\bar\\omega$ are the same before blowup."
+        },
+        {
+          "key": "R3",
+          "source": "chh",
+          "label": "Remark 1.3",
+          "short": "Rem 1.3",
+          "pages": [
+            3
+          ],
+          "quote": "Surprisingly, the blowup solution in Theorem 1 satisfies the property that $\\|\\omega(x,t)/x\\|_{L^\\infty}$ is uniformly bounded up to the blowup time, $\\sup_{t \\in [0,T)} \\|\\omega(x,t)/x\\|_\\infty < +\\infty$, which can be seen from the special scaling exponent $\\gamma = -1$ and the proof of Theorem 1."
+        },
+        {
+          "key": "R4",
+          "source": "chh",
+          "label": "Remark 1.4",
+          "short": "Rem 1.4",
+          "pages": [
+            3
+          ],
+          "quote": "The uniform boundedness of $\\|\\omega(t)/x\\|_{L^\\infty}$ over $[0, T)$ implies that $\\omega(x,t)$ cannot blowup at any finite $x$, which is consistent with the expanding nature of the blowup."
+        },
+        {
+          "key": "D",
+          "source": "chh",
+          "label": "Definition 1.1, its first sentence",
+          "short": "Def 1.1",
+          "pages": [
+            2
+          ],
+          "quote": "We say that a singular solution $\\omega$ of (1.3) is asymptotically self-similar if there exists a solution of (1.4) $(\\Omega, c_l, c_\\omega)$ with $\\Omega \\neq 0$ in some weighted $H^1$ space and $c_\\omega < 0$ such that the following statement holds true."
+        }
+      ],
+      "lean": [
+        {
+          "name": "DeGregorioBlowup.deGregorio_blowup_extended",
+          "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+          "line": 187,
+          "proved": {
+            "file": "DeGregorio/Comparator/Extended.lean",
+            "line": 106,
+            "strip": [
+              "DeGregorioBlowup."
+            ]
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "the solution of (1.3) with $a = 1$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∃ u : ℝ → ℝ → ℝ, IsClassicalSolutionFrom w₀ T w u ∧ (∀ (T' : ℝ) (w' u' : ℝ → ℝ → ℝ), IsClassicalSolutionFrom w₀ T' w' u' → ∀ t ∈ Ico 0 (min T T'), ∀ x, w' x t = w x t ∧ u' x t = u x t)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 190
+            },
+            {
+              "text": "regular : ContDiffOn ℝ 1 (Function.uncurry w) (univ ×ˢ Ico 0 T)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 124
+            },
+            {
+              "text": "biotSavart : ∀ t ∈ Ico 0 T, ∀ x, ∃ v, HasDerivAt (u · t) v x ∧ HasHilbertTransformAt (w · t) x v",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 126
+            },
+            {
+              "text": "velocity_zero : ∀ t ∈ Ico 0 T, u 0 t = 0",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 128
+            },
+            {
+              "text": "equation : ∀ t ∈ Ioo 0 T, ∀ x, deriv (w x ·) t + u x t * deriv (w · t) x = deriv (u · t) x * w x t",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 130
+            },
+            {
+              "text": "support : ∀ T' < T, ∃ L, ∀ t ∈ Icc 0 T', ∀ x, L ≤ |x| → w x t = 0",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 133
+            },
+            {
+              "text": "initial : ∀ x, w x 0 = w₀ x",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 135
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The paper speaks of the solution and names no class. It cites standard local well-posedness for the smoothness of the solution (Section 4.1.3) and takes its uniqueness for granted. Lean states that the solution is the only one in a named class (lines 122 to 135): $C^1$ vorticity on $\\mathbb{R} \\times [0, T)$, $u_x = H\\omega$ at every point, $u(0, t) = 0$, and support in one bounded interval on every $[0, T']$ with $T' < T$. The class is a reading of the statement file (R9), and Lean states no uniqueness outside it. With $u(0, t) = 0$, a solution of the standard Sobolev theory from this datum is $C^1$ and its support moves with the flow, so it is in the class: this is an argument on paper.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 122,
+              "text": "structure IsClassicalSolutionFrom (w₀ : ℝ → ℝ) (T : ℝ) (w u : ℝ → ℝ → ℝ) : Prop where"
+            },
+            {
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 135,
+              "text": "initial : ∀ x, w x 0 = w₀ x"
+            }
+          ]
+        },
+        {
+          "lean": [
+            {
+              "text": "ContDiffOn ℝ ∞ (Function.uncurry w) (univ ×ˢ Ico 0 T) ∧ ContDiffOn ℝ ∞ (Function.uncurry u) (univ ×ˢ Ico 0 T)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 193
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Theorem 1 does not state it. Section 4.1.3 asserts it for the rescaled solution $\\omega + \\bar\\omega$, from standard local well-posedness. Lean states, and proves, that the vorticity and the velocity are $C^\\infty$ in $(x, t)$ on $\\mathbb{R} \\times [0, T)$.",
+          "paper": "Standard local well-posedness result shows that $\\omega + \\bar\\omega$ remains smooth locally in time.",
+          "from": "S413"
+        },
+        {
+          "lean": [
+            {
+              "text": "(∀ ε > 0, ∀ᶠ t in 𝓝[<] T, ∀ x, (T - t) * |w x t - Ω (x / (T - t) ^ scalingExponent cl cω) / ((T - t) * |cω|)| ≤ ε)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 199
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: the solution has the form (1.5) up to $o(1/(T - t))$, uniformly in $x$."
+        },
+        {
+          "lean": [
+            {
+              "text": "Tendsto (fun t ↦ (T - t) * ⨆ x, |w x t|) (𝓝[<] T) (𝓝 ((⨆ x, |Ω x|) / |cω|))",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 202
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion, the blowup rate: $(T - t)\\,\\|\\omega(\\cdot, t)\\|_\\infty \\to \\|\\Omega\\|_\\infty / |c_\\omega|$."
+        },
+        {
+          "paper": "$\\sup_{t \\in [0,T)} \\|\\omega(x,t)/x\\|_\\infty < +\\infty$",
+          "from": "R3",
+          "lean": [
+            {
+              "text": "(∃ M, ∀ t ∈ Ico 0 T, ∀ x, |w x t| ≤ M * |x|)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 203
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "One constant $M$ with $|\\omega(x, t)| \\le M |x|$ at every point of $\\mathbb{R} \\times [0, T)$. This is the bound on the norm of $\\omega/x$, since $\\omega$ is continuous."
+        },
+        {
+          "paper": "$\\omega(x,t)$ cannot blowup at any finite $x$",
+          "from": "R4",
+          "lean": [
+            {
+              "text": "(∀ R, ∃ M, ∀ t ∈ Ico 0 T, ∀ x ∈ Icc (-R) R, |w x t| ≤ M)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 204
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Read as: $\\omega$ is bounded on every bounded interval, uniformly for $t \\in [0, T)$."
+        },
+        {
+          "lean": [
+            {
+              "text": "∃ s < 0, HasDerivAt Ω s 0 ∧ (∀ R, ∀ ε > 0, ∀ᶠ t in 𝓝[<] T, ∀ x ∈ Icc (-R) R, |w x t - s / |cω| * x| ≤ ε)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 205
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: $\\omega(x, t) \\to (s / |c_\\omega|)\\,x$ uniformly on bounded intervals as $t \\to T^-$, where $s < 0$ is the slope of $\\Omega$ at the origin."
+        },
+        {
+          "paper": "with $\\Omega \\neq 0$ in some weighted $H^1$ space",
+          "from": "D",
+          "lean": [
+            {
+              "text": "IntegrableOn (fun x ↦ (Ω' x - s) ^ 2 / x ^ 2) (Ioi 0) ∧ IntegrableOn (fun x ↦ (Ω x - s * x) ^ 2 / x ^ 4) (Ioi 0)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 207
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The part at the origin of the weighted space of Section 4: $(\\Omega - s x)\\,x^{-2}$ and $(\\Omega' - s)\\,x^{-1}$ are square integrable on $(0, \\infty)$. The rest of that space is not stated: that $\\Omega - \\bar\\omega$ is in $L^2(\\varphi)$ and its derivative in $L^2(\\psi)$ on $(0, L)$, with the weights of (4.6) (page 18) and (4.37) (page 27). That includes the growth of $\\varphi$ at $x = L$ and the size of the two norms (reading R8)."
+        },
+        {
+          "paper": "the support of the solution will become unbounded at the blowup time",
+          "from": "A",
+          "lean": [
+            {
+              "text": "(∀ ε > 0, ∀ᶠ t in 𝓝[<] T, ∀ x, (T - t) * |w x t - Ω (x / (T - t) ^ scalingExponent cl cω) / ((T - t) * |cω|)| ≤ ε)",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 199
+            },
+            {
+              "text": "scalingExponent cl cω = -1",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 197
+            },
+            {
+              "text": "profile_ne_zero : ¬ Ω =ᵐ[volume] 0",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 167
+            },
+            {
+              "text": "cω_neg : cω < 0",
+              "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+              "line": 168
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Not a clause, but a consequence of four: the form (1.5) of the third row, $\\gamma = -1$, $\\Omega \\neq 0$ and $c_\\omega < 0$. Take $y \\neq 0$ with $\\Omega(y) \\neq 0$. For $t < T$ and $x = y/(T - t)$ the first clause gives $|(T - t)\\,\\omega(x, t) - \\Omega(y)/|c_\\omega|| \\le \\varepsilon$ for $t$ close to $T$. So $\\omega(y/(T - t), t) \\neq 0$ there, at a point that tends to infinity. This is an argument on paper."
+        }
+      ],
+      "notes": [
+        "The extended theorem repeats the clauses of the first table (its lines 188 to 189 and 195 to 198). The rows above are the clauses it adds, and in the last row a sentence of the paper that follows from its clauses."
+      ],
+      "verdict": "The extended statement adds uniqueness of the solution in one named class, its smoothness, Remarks 1.3 and 1.4, and three conclusions that the paper does not state. The growth of the support follows from its clauses. It has less than the paper in one clause: of the weighted space of the profile it has the part at the origin. The convergence weight of the first table is unchanged.",
+      "cited": [
+        {
+          "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+          "line": 188,
+          "text": "∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧"
+        },
+        {
+          "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+          "line": 189,
+          "text": "∃ T > 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧"
+        },
+        {
+          "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+          "line": 195,
+          "text": "∃ Ω : ℝ → ℝ, ∃ cl cω : ℝ,"
+        },
+        {
+          "file": "ComparatorChallenges/DeGregorioBlowupExtended.lean",
+          "line": 198,
+          "text": "∃ Ω', HasH1Derivative Ω Ω' ∧"
+        }
+      ]
+    }
+  ],
+  "verdict": "Lean states and proves a theorem that matches Theorem 1 with its Definition 1.1, with these qualifications. Less in Lean: the weight of the convergence ($1 + x^{-4}$ in place of $\\varphi$) and the weighted $H^1$ space of the profile. The first statement gives a $C^1$ solution without its uniqueness and has nothing on the growth of the support. The extended statement has uniqueness in one named class, smoothness, and clauses that imply that growth. The other clauses are the same, some in a different form.",
+  "cited": [
+    {
+      "file": "DeGregorio/Outline.lean",
+      "line": 234,
+      "text": "theorem _root_.DeGregorio.blowup :"
+    },
+    {
+      "file": "DeGregorio/Blowup.lean",
+      "line": 70,
+      "text": "theorem _root_.DeGregorio.blowup_unique :"
+    }
+  ]
+}

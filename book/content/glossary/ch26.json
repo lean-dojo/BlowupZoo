@@ -1,0 +1,66 @@
+{
+  "c26.pulseinverse": {
+    "label": "pulse inverse",
+    "text": "The solution operator of Chapter 24 for the linear amplitude equation of a wave packet. Given one oscillating source harmonic, it returns the wave amplitude and pressure that cancel it."
+  },
+  "c26.harmonic": {
+    "label": "angular harmonic",
+    "text": "A term $f\\,e^{ikm\\Phi}$ with an integer $m$ in the expansion of a field in a wave phase $\\Phi$. The term with $m=0$ is the angular mean, and the terms with $m\\neq0$ oscillate."
+  },
+  "c26.defects": {
+    "label": "defects",
+    "text": "The three radial integrals $\\mathcal P$, $\\mathcal J_\\theta$, $\\mathcal J_z$ of the mean residual in the pressure and the two tangential momentum equations. While they are nonzero, the mean corrections cannot be kept compactly supported in the shell."
+  },
+  "c26.wclass": {
+    "label": "$W_\\alpha$",
+    "text": "The class of wave amplitudes of order $\\alpha$: supported in the labelled domain and bounded, with all derivatives, by $C\\varepsilon^\\alpha$ times powers of $S_*$, edge weights and the pulse envelope. A larger $\\alpha$ means a smaller term."
+  },
+  "c26.mclass": {
+    "label": "$M_\\alpha$",
+    "text": "The class of angular mean coefficients of order $\\alpha$: independent of $\\theta$ and bounded, with all derivatives, by $C\\varepsilon^\\alpha$ times powers of $S_*$ and edge weights."
+  },
+  "c26.sclass": {
+    "label": "$S_\\alpha$",
+    "text": "The class of radial moments and defects of order $\\alpha$, functions of the slow variables $(Z,T)$ bounded with all derivatives by $C\\varepsilon^\\alpha$ times powers of $S_*$."
+  },
+  "c26.nphi": {
+    "label": "$n_\\Phi$",
+    "text": "The phase normal of a wave, the direction of its wave vector in chart units. Transverse amplitudes are perpendicular to it."
+  },
+  "c26.flat": {
+    "label": "flat",
+    "text": "Smaller than every power of $q$: for each $N$ the term and its derivatives are bounded by $C_Nq^N$ as $q\\downarrow0$."
+  },
+  "c26.kappa": {
+    "label": "$\\kappa_s$",
+    "text": "The fixed exponent $10^{-5}$. Through the auxiliary torus coordinate, each radial derivative $D_r$ costs at most a factor $\\varepsilon^{-\\kappa_s}$, so orders drop by small multiples of $\\kappa_s$."
+  },
+  "c26.bj": {
+    "label": "$B_j$",
+    "text": "The order of the supported wave residual at stage $j$, $B_j=1/2+\\sigma_j$ with $\\sigma_j=1/5+j/10$."
+  },
+  "c26.cj": {
+    "label": "$C^*_j$",
+    "text": "The order of the tangential mean residuals and the defects at stage $j$, $C^*_j=1+\\sigma_j$, half an order above the waves."
+  },
+  "c26.floors": {
+    "label": "floors",
+    "text": "Lower bounds (9.9) on the orders of the accumulated corrections: waves in $W_{1/2}$, waves beyond the primary ones in $W_{0.68}$, means in $M_{0.9}$, radial mean in $M_{1.9}$."
+  },
+  "c26.ellm": {
+    "label": "$\\ell_m$",
+    "text": "The power of $q$ lost by $m$ physical derivatives of a stage increment, the same for every stage."
+  },
+  "c26.km": {
+    "label": "$K_m$",
+    "text": "The power of $q$ lost by $m$ physical derivatives of the residual, the same for every stage."
+  },
+  "c26.aj": {
+    "label": "$a_j$",
+    "text": "The cutoff scale of stage $j$. The increment is multiplied by $\\chi(a_jq)$, so it is fully on for $q<1/(2a_j)$ and absent for $q>1/a_j$. The scales at least double from stage to stage."
+  },
+  "c26.locfinite": {
+    "label": "locally finite",
+    "text": "Near each point with $q>0$ only finitely many terms of the sum are nonzero, so the sum is smooth there with no convergence question."
+  }
+}

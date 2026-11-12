@@ -1,0 +1,42 @@
+{
+  "c24.g": {
+    "label": "$g$",
+    "text": "The radial shear of the chart base velocity in the tangential order $(\\theta,z)$, $g=(RF_R,G_R)$, where $F=V/R$ is the angular velocity and $G$ the axial velocity."
+  },
+  "c24.lambda0": {
+    "label": "$\\lambda_0$",
+    "text": "The growth rate of a pulse at zero tilt, $\\lambda_0^2=-2F_0N_\\theta(2F_0N_\\theta+|g_0|)$, positive by the profile bounds."
+  },
+  "c24.cone": {
+    "label": "cone condition",
+    "text": "Condition (7.1): the target stress must be a positive combination of the two covariance directions of a box, with a uniform margin."
+  },
+  "c24.pulse": {
+    "label": "pulse",
+    "text": "One wave on one auxiliary rectangle, living over fast time $v\\in[0,L_s]$. It grows by the shear instability and then decays by viscosity."
+  },
+  "c24.tilt": {
+    "label": "tilt $s$",
+    "text": "The radial tilt of the phase normal in units of its tangential part, $s(v)=\\sigma(u_*/2+u_*v/L_s)$. It grows linearly along the pulse."
+  },
+  "c24.envelope": {
+    "label": "envelope",
+    "text": "$P(v)=\\exp\\int_{L_s/2}^v(\\lambda-d_{\\rm ref})$, equal to one at the midpoint of the pulse and Gaussian on both sides (7.16)."
+  },
+  "c24.q": {
+    "label": "$q$",
+    "text": "The concentration scale, which tends to zero at the singular point. In band $\\ell$ it is comparable to $2^{-\\ell}$."
+  },
+  "c24.covariance": {
+    "label": "covariance",
+    "text": "$C(w)=\\langle\\langle w_rw_{\\rm tan}\\rangle_\\theta\\rangle_Y$, the angular and auxiliary average of radial times tangential wave velocity. Its radial divergence acts on the mean flow like a stress."
+  },
+  "c24.psi": {
+    "label": "$\\psi$",
+    "text": "The time cutoff (6.16) along a rectangle: equal to one where $|v-L_s/2|\\le L_s/5$ and zero where $|v-L_s/2|\\ge L_s/3$."
+  },
+  "c24.ustar": {
+    "label": "$u_*$",
+    "text": "A fixed positive number chosen once with $u_*/\\sqrt{1+u_*^2}$ above the largest value of $|c_0T_K/T_N|$ over the annulus. It sets the tilt schedule $s(v)$ and the opening of the cone the waves can reach."
+  }
+}

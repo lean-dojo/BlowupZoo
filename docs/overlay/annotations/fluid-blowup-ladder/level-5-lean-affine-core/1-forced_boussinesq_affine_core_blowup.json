@@ -1,0 +1,63 @@
+{
+  "id": "ladder:level-5-lean-affine-core",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 1 quotes it from ComparatorChallenges/AffineCore.lean. The Comparator checks that the theorem of AffineCore/Solution.lean has this type.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.098631, 0.28445, 0.68131, 0.030495]
+      },
+      "title": "Level 5 in Lean, affine core",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.098631, 0.28445, 0.430071, 0.28445, 0.430071, 0.29985, 0.098631, 0.29985],
+            [0.098631, 0.299544, 0.779941, 0.299544, 0.779941, 0.314945, 0.098631, 0.314945]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "forced_boussinesq_affine_core_blowup",
+        "module": "AffineCore.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "forced_boussinesq_affine_core_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forced_boussinesq_affine_core_blowup : AffineCore.External.Theorem1 :=",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Solution.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    }
+  ]
+}

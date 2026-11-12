@@ -1,0 +1,21 @@
+{
+  "id": "ns-breakdown",
+  "title": "Whole space and torus breakdown",
+  "chapter": "whole-space-and-torus-breakdown",
+  "part": "openai",
+  "nodes": [
+    {
+      "name": "NavierStokesR3.theorem_1_1",
+      "title": "Theorem 1.1: forced Navier–Stokes blowup on the whole space"
+    },
+    "NavierStokesR3.theorem_1_1_with_dissipation",
+    "NavierStokesR3.ProblemStatement.breakdownStatement",
+    "NavierStokesR3.ProblemStatement.CandidateProperties",
+    "NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution",
+    {
+      "name": "NavierStokes.PeriodicPaper.periodic_corollary",
+      "title": "Corollary 10.6: periodic breakdown"
+    },
+    "NavierStokes.PeriodicPaper.breakdownStatement"
+  ]
+}

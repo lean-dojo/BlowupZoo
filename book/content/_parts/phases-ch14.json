@@ -1,0 +1,43 @@
+{
+  "id": "ring-equations",
+  "title": "Swirl plays temperature",
+  "chapter": "swirl-plays-temperature",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "EulerBlowup.Ring.torque",
+      "title": "The centrifugal torque of the swirl, whose cross term with a background is planar buoyancy"
+    },
+    "EulerBlowup.Ring.kappaEff",
+    "EulerBlowup.Ring.RingGeom",
+    {
+      "name": "EulerBlowup.Ring.Tower.sum_fOmega_eq",
+      "title": "The per-layer torques add up to the torque of the whole swirl"
+    },
+    {
+      "name": "EulerBlowup.Ring.Layer.ampGenRing",
+      "title": "The ring amplitude rule is the planar one plus stretching"
+    },
+    "EulerBlowup.Ring.Layer.ampGenRing_apply",
+    "EulerBlowup.Ring.div_vOfPsi",
+    {
+      "name": "EulerBlowup.Ring.Layer.Rtil_prop",
+      "title": "Conjugation by the accumulated stretching gives a planar amplitude system"
+    },
+    {
+      "name": "EulerBlowup.Ring.Tower.base_reduced_ring",
+      "title": "The base stage of the ring is a dressed planar run with no linear slot"
+    },
+    "EulerBlowup.Ring.Layer.NodeRecipeKin",
+    "EulerBlowup.Ring.ReducedSystem.PsiSt",
+    "EulerBlowup.Ring.Layer.DressHyp",
+    "EulerBlowup.Ring3D.resGam",
+    "EulerBlowup.Ring3D.resOm",
+    {
+      "name": "EulerBlowup.Ring3D.KaxiFacts",
+      "title": "The properties of the meridional velocity law the ring proof uses"
+    },
+    "EulerBlowup.Ring3D.halfPlane",
+    "EulerBlowup.Ring3D.streamVel"
+  ]
+}

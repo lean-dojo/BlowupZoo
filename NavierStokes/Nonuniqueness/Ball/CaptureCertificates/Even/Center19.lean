@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.CenterDefs
+public import CAS.Numerics.Tactic
+public meta import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.CenterDefs
+
+/-!
+# The even center against the certified entries, row groups `27` to `30`
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics
+
+/-- For the even capture center, row groups `27 ≤ gA < 31` (mode indices
+`540 ≤ a < 574`) are checked against all `96` column groups. With `c_ab` the signed
+`106`-bit center entry and `E_ab` the decoded `64`-bit tile entry, the integer bound is
+`|m_a m_b E_ab + [a = b] dg_b * 2^147 - c_ab * 2^147| ≤ 2^146`,
+where `m` and `dg` are read from `evenCapMTab` and `evenCapDgTab`.
+The center matrix uses the entries `c_ab / 2^40`; `g` is relative to group `27`. -/
+theorem evenCapCenter_19 : ∀ g : Fin 4, ∀ gB : Fin 96,
+    evenCapBlock (27 + g.val) gB = true := by
+  cega [fast, batch := 96]
+
+end NavierStokes.Nonuniqueness.Ball

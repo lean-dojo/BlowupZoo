@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "kind": "illustrative-binary64-word-inspection",
+  "repository": "https://github.com/Robertboy18/BlowupZoo",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "sources": [
+    {
+      "role": "values",
+      "path": "DeGregorio/Certificates/SlopeResidual/candidates.json",
+      "sourceBlob": "ea8d8091fb07308212f54da1c7d170ba1c5e78bd",
+      "sha256": "5c7d94696b6d241f5615594b035244263061a3d8aa98e160dbbd97f9d285616b",
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/candidates.json"
+    },
+    {
+      "role": "raw",
+      "path": "DeGregorio/Profiles/Data/raw-profile.json",
+      "sourceBlob": "99e732dff392165d93a48cfa49fec38a4d5b3f46",
+      "sha256": "2c5ebc1047c1c015ff6c84669df355eaa6d785c798d6581e7d41574c260a8b11",
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/raw-profile.json"
+    },
+    {
+      "role": "replay",
+      "path": "DeGregorio/Profiles/Data/Replay.lean",
+      "sourceBlob": "de516f97ef4f48fcfe593d43fca46c57be546e25",
+      "sha256": "d2a52baf860686a0669e0fae4f5aba470aed61755bf7f21d38ba3cf702ed1d8a",
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean"
+    },
+    {
+      "role": "agreement",
+      "path": "DeGregorio/Certificates/SlopeResidual/Global.lean",
+      "sourceBlob": "3edf5d08b159a731a57839e001e11c93db7f98fc",
+      "sha256": "0a5a2f39092d82bc3a6e299b80adce0bee1fb5b70f21655bf654d6bd1befa358",
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean"
+    },
+    {
+      "role": "decoding",
+      "path": "DeGregorio/Certificates/SlopeResidual/Data.lean",
+      "sourceBlob": "1b8fcfb96c17d74880bf8c32123120aaaabf1f53",
+      "sha256": "27f4e3d2a6b70c88f1eb218755e23f97a0a8937b7f621fa2820ecdca2e601e04",
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Data.lean"
+    }
+  ],
+  "primaryIndex": 800,
+  "primary": {
+    "index": 800,
+    "meshNumerator": "800",
+    "meshDenominator": "800",
+    "x": 1.0,
+    "storedValueNumerator": "-72419435321664471040",
+    "storedValueDenominator": "73786976294838206464",
+    "binary64Hex": "bfef682c25d7f180",
+    "binary64Bits": "1011111111101111011010000010110000100101110101111111000110000000",
+    "wordUnsigned": "13830387519500841344",
+    "signBit": 1,
+    "exponentBits": "01111111110",
+    "exponentBiased": 1022,
+    "exponentUnbiased": -1,
+    "fractionBits": "1111011010000010110000100101110101111111000110000000",
+    "fractionInteger": "4336663473418624",
+    "classification": "normal",
+    "numerator": "-69064555474915",
+    "denominator": "70368744177664",
+    "decimal": "-0.9814663638240262",
+    "decimalExact": "-0.9814663638240261889222892932593822479248046875",
+    "value": -0.9814663638240262
+  },
+  "samples": [
+    {
+      "index": 0,
+      "meshNumerator": "0",
+      "meshDenominator": "800",
+      "x": 0.0,
+      "storedValueNumerator": "0",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "0000000000000000",
+      "binary64Bits": "0000000000000000000000000000000000000000000000000000000000000000",
+      "wordUnsigned": "0",
+      "signBit": 0,
+      "exponentBits": "00000000000",
+      "exponentBiased": 0,
+      "exponentUnbiased": null,
+      "fractionBits": "0000000000000000000000000000000000000000000000000000",
+      "fractionInteger": "0",
+      "classification": "zero",
+      "numerator": "0",
+      "denominator": "1",
+      "decimal": "0.0",
+      "decimalExact": "0",
+      "value": 0.0
+    },
+    {
+      "index": 1,
+      "meshNumerator": "1",
+      "meshDenominator": "800",
+      "x": 0.00125,
+      "storedValueNumerator": "-92233549946802704",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bf547adecccf3d21",
+      "binary64Bits": "1011111101010100011110101101111011001100110011110011110100100001",
+      "wordUnsigned": "13786779456625392929",
+      "signBit": 1,
+      "exponentBits": "01111110101",
+      "exponentBiased": 1013,
+      "exponentUnbiased": -10,
+      "fractionBits": "0100011110101101111011001100110011110011110100100001",
+      "fractionInteger": "1260997244304673",
+      "classification": "normal",
+      "numerator": "-5764596871675169",
+      "denominator": "4611686018427387904",
+      "decimal": "-0.0012499976903546722",
+      "decimalExact": "-0.00124999769035467216994617078995588599354960024356842041015625",
+      "value": -0.0012499976903546722
+    },
+    {
+      "index": 400,
+      "meshNumerator": "400",
+      "meshDenominator": "800",
+      "x": 0.5,
+      "storedValueNumerator": "-36721769507042340864",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bfdfd9deece6f07b",
+      "binary64Bits": "1011111111011111110110011101111011101100111001101111000001111011",
+      "wordUnsigned": "13826008932531236987",
+      "signBit": 1,
+      "exponentBits": "01111111101",
+      "exponentBiased": 1021,
+      "exponentUnbiased": -2,
+      "fractionBits": "1111110110011101111011101100111001101111000001111011",
+      "fractionInteger": "4461676131184763",
+      "classification": "normal",
+      "numerator": "-8965275758555259",
+      "denominator": "18014398509481984",
+      "decimal": "-0.4976727784630907",
+      "decimalExact": "-0.497672778463090714762273591986740939319133758544921875",
+      "value": -0.4976727784630907
+    },
+    {
+      "index": 800,
+      "meshNumerator": "800",
+      "meshDenominator": "800",
+      "x": 1.0,
+      "storedValueNumerator": "-72419435321664471040",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bfef682c25d7f180",
+      "binary64Bits": "1011111111101111011010000010110000100101110101111111000110000000",
+      "wordUnsigned": "13830387519500841344",
+      "signBit": 1,
+      "exponentBits": "01111111110",
+      "exponentBiased": 1022,
+      "exponentUnbiased": -1,
+      "fractionBits": "1111011010000010110000100101110101111111000110000000",
+      "fractionInteger": "4336663473418624",
+      "classification": "normal",
+      "numerator": "-69064555474915",
+      "denominator": "70368744177664",
+      "decimal": "-0.9814663638240262",
+      "decimalExact": "-0.9814663638240261889222892932593822479248046875",
+      "value": -0.9814663638240262
+    },
+    {
+      "index": 1600,
+      "meshNumerator": "1600",
+      "meshDenominator": "800",
+      "x": 2.0,
+      "storedValueNumerator": "-136830469357434880000",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bffdab9debafcf83",
+      "binary64Bits": "1011111111111101101010111001110111101011101011111100111110000011",
+      "wordUnsigned": "13834402325104414595",
+      "signBit": 1,
+      "exponentBits": "01111111111",
+      "exponentBiased": 1023,
+      "exponentUnbiased": 0,
+      "fractionBits": "1101101010111001110111101011101011111100111110000011",
+      "fractionInteger": "3847869449621379",
+      "classification": "normal",
+      "numerator": "-8351469076991875",
+      "denominator": "4503599627370496",
+      "decimal": "-1.8543986517442768",
+      "decimalExact": "-1.8543986517442767603114361918414942920207977294921875",
+      "value": -1.8543986517442768
+    },
+    {
+      "index": 2400,
+      "meshNumerator": "2400",
+      "meshDenominator": "800",
+      "x": 3.0,
+      "storedValueNumerator": "-186184555924434550784",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "c0042fa8d654978b",
+      "binary64Bits": "1100000000000100001011111010100011010110010101001001011110001011",
+      "wordUnsigned": "13836236357385885579",
+      "signBit": 1,
+      "exponentBits": "10000000000",
+      "exponentBiased": 1024,
+      "exponentUnbiased": 1,
+      "fractionBits": "0100001011111010100011010110010101001001011110001011",
+      "fractionInteger": "1178302103721867",
+      "classification": "normal",
+      "numerator": "-5681901731092363",
+      "denominator": "2251799813685248",
+      "decimal": "-2.5232712502065104",
+      "decimalExact": "-2.523271250206510440960983032709918916225433349609375",
+      "value": -2.5232712502065104
+    },
+    {
+      "index": 3200,
+      "meshNumerator": "3200",
+      "meshDenominator": "800",
+      "x": 4.0,
+      "storedValueNumerator": "-215241616632659410944",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "c0075627abdb5cf3",
+      "binary64Bits": "1100000000000111010101100010011110101011110110110101110011110011",
+      "wordUnsigned": "13837123108506131699",
+      "signBit": 1,
+      "exponentBits": "10000000000",
+      "exponentBiased": 1024,
+      "exponentUnbiased": 1,
+      "fractionBits": "0111010101100010011110101011110110110101110011110011",
+      "fractionInteger": "2065053223967987",
+      "classification": "normal",
+      "numerator": "-6568652851338483",
+      "denominator": "2251799813685248",
+      "decimal": "-2.9170678545302677",
+      "decimalExact": "-2.917067854530267734247672706260345876216888427734375",
+      "value": -2.9170678545302677
+    },
+    {
+      "index": 3802,
+      "meshNumerator": "3802",
+      "meshDenominator": "800",
+      "x": 4.7525,
+      "storedValueNumerator": "-221931182940313092096",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "c0080fd3e615b730",
+      "binary64Bits": "1100000000001000000011111101001111100110000101011011011100110000",
+      "wordUnsigned": "13837327257868547888",
+      "signBit": 1,
+      "exponentBits": "10000000000",
+      "exponentBiased": 1024,
+      "exponentUnbiased": 1,
+      "fractionBits": "1000000011111101001111100110000101011011011100110000",
+      "fractionInteger": "2269202586384176",
+      "classification": "normal",
+      "numerator": "-423300138359667",
+      "denominator": "140737488355328",
+      "decimal": "-3.007728383577067",
+      "decimalExact": "-3.00772838357706717715700506232678890228271484375",
+      "value": -3.007728383577067
+    },
+    {
+      "index": 4800,
+      "meshNumerator": "4800",
+      "meshDenominator": "800",
+      "x": 6.0,
+      "storedValueNumerator": "-204107723749703876608",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "c00621209aaebd52",
+      "binary64Bits": "1100000000000110001000010010000010011010101011101011110101010010",
+      "wordUnsigned": "13836783329060240722",
+      "signBit": 1,
+      "exponentBits": "10000000000",
+      "exponentBiased": 1024,
+      "exponentUnbiased": 1,
+      "fractionBits": "0110001000010010000010011010101011101011110101010010",
+      "fractionInteger": "1725273778077010",
+      "classification": "normal",
+      "numerator": "-3114436702723753",
+      "denominator": "1125899906842624",
+      "decimal": "-2.7661754688812517",
+      "decimalExact": "-2.76617546888125165338578881346620619297027587890625",
+      "value": -2.7661754688812517
+    },
+    {
+      "index": 6400,
+      "meshNumerator": "6400",
+      "meshDenominator": "800",
+      "x": 8.0,
+      "storedValueNumerator": "-114820549537213677568",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bff8e5d225d5c30e",
+      "binary64Bits": "1011111111111000111001011101001000100101110101011100001100001110",
+      "wordUnsigned": "13833058946209137422",
+      "signBit": 1,
+      "exponentBits": "01111111111",
+      "exponentBiased": 1023,
+      "exponentUnbiased": 0,
+      "fractionBits": "1000111001011101001000100101110101011100001100001110",
+      "fractionInteger": "2504490554344206",
+      "classification": "normal",
+      "numerator": "-3504045090857351",
+      "denominator": "2251799813685248",
+      "decimal": "-1.5561086156778319",
+      "decimalExact": "-1.556108615677831874535286260652355849742889404296875",
+      "value": -1.5561086156778319
+    },
+    {
+      "index": 7999,
+      "meshNumerator": "7999",
+      "meshDenominator": "800",
+      "x": 9.99875,
+      "storedValueNumerator": "-61201716283981920",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "bf4b2dd45fd8080c",
+      "binary64Bits": "1011111101001011001011011101010001011111110110000000100000001100",
+      "wordUnsigned": "13784161474661845004",
+      "signBit": 1,
+      "exponentBits": "01111110100",
+      "exponentBiased": 1012,
+      "exponentUnbiased": -11,
+      "fractionBits": "1011001011011101010001011111110110000000100000001100",
+      "fractionInteger": "3146614908127244",
+      "classification": "normal",
+      "numerator": "-1912553633874435",
+      "denominator": "2305843009213693952",
+      "decimal": "-0.0008294379219366834",
+      "decimalExact": "-0.0008294379219366833887183698692524558282457292079925537109375",
+      "value": -0.0008294379219366834
+    },
+    {
+      "index": 8000,
+      "meshNumerator": "8000",
+      "meshDenominator": "800",
+      "x": 10.0,
+      "storedValueNumerator": "0",
+      "storedValueDenominator": "73786976294838206464",
+      "binary64Hex": "0000000000000000",
+      "binary64Bits": "0000000000000000000000000000000000000000000000000000000000000000",
+      "wordUnsigned": "0",
+      "signBit": 0,
+      "exponentBits": "00000000000",
+      "exponentBiased": 0,
+      "exponentUnbiased": null,
+      "fractionBits": "0000000000000000000000000000000000000000000000000000",
+      "fractionInteger": "0",
+      "classification": "zero",
+      "numerator": "0",
+      "denominator": "1",
+      "decimal": "0.0",
+      "decimalExact": "0",
+      "value": 0.0
+    }
+  ],
+  "primaryStageHistory": [
+    {
+      "stage": 0,
+      "binary64Hex": "bfef682ed80d4035",
+      "decimal": "-0.9814676494370419"
+    },
+    {
+      "stage": 1,
+      "binary64Hex": "bfef682ec09def72",
+      "decimal": "-0.9814676057862768"
+    },
+    {
+      "stage": 2,
+      "binary64Hex": "bfef682ea99fef55",
+      "decimal": "-0.981467562959987"
+    },
+    {
+      "stage": 3,
+      "binary64Hex": "bfef682e92a1eeeb",
+      "decimal": "-0.9814675201336888"
+    },
+    {
+      "stage": 4,
+      "binary64Hex": "bfef682e7ba3ee65",
+      "decimal": "-0.9814674773073874"
+    },
+    {
+      "stage": 5,
+      "binary64Hex": "bfef682e64a5edd6",
+      "decimal": "-0.981467434481085"
+    },
+    {
+      "stage": 6,
+      "binary64Hex": "bfef682e4da7ed48",
+      "decimal": "-0.9814673916547827"
+    },
+    {
+      "stage": 7,
+      "binary64Hex": "bfef682e36a9ecc0",
+      "decimal": "-0.9814673488284811"
+    },
+    {
+      "stage": 8,
+      "binary64Hex": "bfef682e1fabec42",
+      "decimal": "-0.9814673060021806"
+    },
+    {
+      "stage": 9,
+      "binary64Hex": "bfef682e08adebcf",
+      "decimal": "-0.9814672631758813"
+    },
+    {
+      "stage": 10,
+      "binary64Hex": "bfef682df1afeb6a",
+      "decimal": "-0.9814672203495836"
+    },
+    {
+      "stage": 11,
+      "binary64Hex": "bfef682ddab1eb13",
+      "decimal": "-0.9814671775232874"
+    },
+    {
+      "stage": 12,
+      "binary64Hex": "bfef682dc3b3eacc",
+      "decimal": "-0.981467134696993"
+    },
+    {
+      "stage": 13,
+      "binary64Hex": "bfef682dacb5ea95",
+      "decimal": "-0.9814670918707004"
+    },
+    {
+      "stage": 14,
+      "binary64Hex": "bfef682d95b7ea6f",
+      "decimal": "-0.9814670490444096"
+    },
+    {
+      "stage": 15,
+      "binary64Hex": "bfef682d7eb9ea5a",
+      "decimal": "-0.9814670062181208"
+    },
+    {
+      "stage": 16,
+      "binary64Hex": "bfef682d67bbea56",
+      "decimal": "-0.9814669633918338"
+    },
+    {
+      "stage": 17,
+      "binary64Hex": "bfef682d50bdea64",
+      "decimal": "-0.9814669205655489"
+    },
+    {
+      "stage": 18,
+      "binary64Hex": "bfef682d39bfea84",
+      "decimal": "-0.9814668777392659"
+    },
+    {
+      "stage": 19,
+      "binary64Hex": "bfef682d22c1eab5",
+      "decimal": "-0.9814668349129848"
+    },
+    {
+      "stage": 20,
+      "binary64Hex": "bfef682d0bc3eaf8",
+      "decimal": "-0.9814667920867057"
+    },
+    {
+      "stage": 21,
+      "binary64Hex": "bfef682cf4c5eb4e",
+      "decimal": "-0.9814667492604288"
+    },
+    {
+      "stage": 22,
+      "binary64Hex": "bfef682cddc7ebb6",
+      "decimal": "-0.9814667064341538"
+    },
+    {
+      "stage": 23,
+      "binary64Hex": "bfef682cc6c9ec2f",
+      "decimal": "-0.9814666636078807"
+    },
+    {
+      "stage": 24,
+      "binary64Hex": "bfef682cafcbecbb",
+      "decimal": "-0.9814666207816097"
+    },
+    {
+      "stage": 25,
+      "binary64Hex": "bfef682c98cded59",
+      "decimal": "-0.9814665779553408"
+    },
+    {
+      "stage": 26,
+      "binary64Hex": "bfef682c81cfee0a",
+      "decimal": "-0.9814665351290739"
+    },
+    {
+      "stage": 27,
+      "binary64Hex": "bfef682c6ad1eecc",
+      "decimal": "-0.9814664923028089"
+    },
+    {
+      "stage": 28,
+      "binary64Hex": "bfef682c53d3efa0",
+      "decimal": "-0.9814664494765459"
+    },
+    {
+      "stage": 29,
+      "binary64Hex": "bfef682c3cd5f087",
+      "decimal": "-0.9814664066502851"
+    },
+    {
+      "stage": 30,
+      "binary64Hex": "bfef682c25d7f180",
+      "decimal": "-0.9814663638240262"
+    }
+  ],
+  "provenance": {
+    "quantity": "Final smoothed nodal values used by the exact reference spline, at the exact mesh i/800.",
+    "storedArray": "values",
+    "commonDenominator": "73786976294838206464",
+    "distinction": "The slope-residual JSON words array contains proposed SLOPE words, not these profile-value words. The value words here are reconstructed exactly from values[i]/2^66.",
+    "rawInput": "raw-profile.json preserves all 8001 original binary64 words, including the nonzero last value.",
+    "normalization": "Before smoothing, replace only node 8000 by positive zero. Both endpoints remain unchanged during every sweep.",
+    "sweeps": 30,
+    "update": "Simultaneous: all three operands come from the previous stage.",
+    "operationOrder": [
+      "a = left / 4.0",
+      "b = 0.5 * center",
+      "c = a + b",
+      "d = 0.25 * right",
+      "next = c + d"
+    ],
+    "rounding": "IEEE 754 binary64, round-to-nearest ties-to-even after each operation; no fused multiply-add.",
+    "leanValueAgreement": "all_values_eq: Model.toReal (smoothedProfile 30 i) = certifiedValues i.",
+    "mesh": "Exact rational i/800, not a claim that the separately rounded MATLAB sampling coordinate equals this knot.",
+    "plotAgreement": "The existing blowup-profile.json point at x=1 agrees exactly with sample index800."
+  },
+  "leanDeclarations": [
+    {
+      "name": "smoothProfile",
+      "path": "DeGregorio/Profiles/Data/Replay.lean",
+      "line": 124,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L124"
+    },
+    {
+      "name": "smoothedProfile",
+      "path": "DeGregorio/Profiles/Data/Replay.lean",
+      "line": 136,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L136"
+    },
+    {
+      "name": "referenceMesh",
+      "path": "DeGregorio/Profiles/Data/Replay.lean",
+      "line": 162,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L162"
+    },
+    {
+      "name": "referenceInput",
+      "path": "DeGregorio/Profiles/Data/Replay.lean",
+      "line": 180,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L180"
+    },
+    {
+      "name": "all_values_eq",
+      "path": "DeGregorio/Certificates/SlopeResidual/Global.lean",
+      "line": 36,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean#L36"
+    },
+    {
+      "name": "certifiedValues",
+      "path": "DeGregorio/Certificates/SlopeResidual/Data.lean",
+      "line": 99,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Data.lean#L99"
+    }
+  ],
+  "validation": {
+    "pythonBinary64ReplayAll8001ValuesMatched": true,
+    "allSampleWordFractionRoundTripsMatched": true,
+    "existingPlotX1Matched": true,
+    "method": "Independent Python struct packing/unpacking and exact Fraction comparisons, plus 30 simultaneous binary64 sweeps from pinned raw words. No Lean build was run.",
+    "scope": "These checks inspect source data and independently reproduce arithmetic; they are not new Lean proof checks."
+  },
+  "captionScope": "One displayed word illustrates exact decoding and the preprocessing-to-spline interface. The PDE proof uses the complete nodal vector, an independently certified slope candidate, continuum residual bounds, coercivity and evolution theorems; no global estimate or blow-up conclusion follows from this one word."
+}

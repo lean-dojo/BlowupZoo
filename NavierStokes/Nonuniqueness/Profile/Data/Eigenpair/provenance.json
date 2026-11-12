@@ -1,0 +1,55 @@
+{
+  "sourceSHA256": "8b72114a0856615a15b206d0122072ed441b626df8ac1f781802dd08470e0843",
+  "encoding": "16 lowercase big-endian hex digits per binary64 word, row-major",
+  "source": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness/blob/615ee6f3eca3abad7b5814fe9334bcd80bea0328/data/up_eig.mat",
+  "kind": "eigenpair",
+  "scale": 22,
+  "trust": "Literal inputs only; no residual, stability or eigenpair proof",
+  "arrays": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b453ea3e451c6af028c4e5d02c9e5195f6556dd31a57df694ae869856e5b51b5",
+      "rationalSHA256": "2edc97a043c1b3ef6e1891f0f6a872635bfa93e7913a2d15293e8be2d8f5a1d8"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "7bcec515a35ad088bbfbb930f3edbb2bdb16ab8391f775d08c19d781ca4990f3",
+      "rationalSHA256": "ece8a115acb206726c217a835dccd987962e2c0f04ecfc92d47a33566f7ce25b"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f1e70c1500158d70c017f24c64dd89876f5ae49f1578c944b828992301c8045a",
+      "rationalSHA256": "ff43801c07ad07fd3607bea7fecd0a54876189aba84ece1e74e87da4ed31b2c1"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b0def10b3642cb4d8528a068ba1a7caf24b12d08ace85e37aae43eef0bc80c73",
+      "rationalSHA256": "be1b617f560f9a93076b78b07c0b5a2e02e813ffb93c711d17d42e86f0df5d8b"
+    },
+    "lambda": {
+      "shape": [
+        1,
+        1
+      ],
+      "words": 1,
+      "hexSHA256": "2b167ee8ab63845a900a323bacd72da896f4c90a966c3ac5a5f638c2aa10c849",
+      "rationalSHA256": "55e8e703dff749432f99a6b268e1134b8869291ed56e95760600c33eaeefe7c1"
+    }
+  }
+}

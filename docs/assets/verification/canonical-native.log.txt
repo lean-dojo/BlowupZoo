@@ -1,0 +1,7 @@
+Building Challenge
+Build completed successfully (4930 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, LeanPDEComparator.canonical_blowup, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (4930 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, LeanPDEComparator.canonical_blowup, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+uncaught exception: Illegal axiom detected: '_private.PDE.Blowup.DeGregorio.Certificates.SlopeResidual.Rows.0.PDE.Blowup.DeGregorio.Profiles.GlobalReplay.replay_rows_checked.finiteBatchFamily_1_5._native.cegaFast.ax_3'

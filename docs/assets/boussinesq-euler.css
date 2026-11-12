@@ -1,0 +1,27 @@
+/* Forced Boussinesq and Euler reader. Static figures only; the shared figure styles come from nonuniqueness.css. */
+.be-book-figure img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);padding:4px;box-sizing:border-box}
+.be-figure-credit{display:block;margin-top:8px;font:12px/1.6 var(--ui);color:var(--muted)}
+.be-figure-credit a{font:inherit}
+.be-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:12px/1.5 var(--ui);margin:0 0 14px}
+.be-legend span{display:flex;align-items:center;gap:7px}
+.be-legend span::before{content:"";width:12px;height:12px;border-radius:3px;border:1.2px solid;display:inline-block}
+.be-key-numerics::before{background:#eaf1f8;border-color:#52799a!important}
+.be-key-construction::before{background:#eaf3ec;border-color:#537d60!important}
+.be-key-analysis::before{background:#f0edf6;border-color:#817296!important}
+.be-key-assembly::before{background:#f9eee1;border-color:#ad7842!important}
+.be-key-euler::before{background:#e6f2f2;border-color:#3f7f7f!important}
+.be-key-affine::before{background:#f6f0e1;border-color:#9b7b3f!important}
+.be-key-challenge::before{background:#f3f3f1;border-color:#7a7d76!important}
+.be-graph-scroll{max-height:760px}
+.be-graph-scroll #dependency-svg{display:block;min-width:900px;width:100%;height:auto}
+#dependency-svg .dep-node text{font-family:var(--ui);fill:#25312b}
+#dependency-svg a{cursor:pointer}
+#dependency-svg a:focus-visible polygon,#dependency-svg a:focus-visible path,#dependency-svg .dep-node a:hover path,#dependency-svg .dep-node a:hover polygon{stroke:var(--ink);stroke-width:2.4}
+:root[data-theme=dark] #dependency-svg .dep-node text{fill:var(--ink)}
+:root[data-theme=dark] #dependency-svg .dep-compare path{stroke:#a8aea0}
+.be-number-table td{font-variant-numeric:tabular-nums}
+.be-counts{font-size:inherit}
+@media print{.be-graph-scroll{max-height:none;overflow:visible}.be-graph-scroll #dependency-svg{min-width:0}}
+.be-sketch img{display:block;width:100%;height:auto;background:#fffdf6;border:1px solid var(--line);padding:4px;box-sizing:border-box}
+.be-sketch figcaption a{font:12px var(--ui);margin-left:4px;white-space:nowrap}
+.be-cleanup-table td{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}

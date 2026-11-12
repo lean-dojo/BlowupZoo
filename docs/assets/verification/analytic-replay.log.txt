@@ -1,0 +1,9 @@
+Building Challenge
+Build completed successfully (4930 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, LeanPDEComparator.shared_log_panel, LeanPDEComparator.energy_boundary, PDE.Symbolic.Continuum.RationalInterval.translatedLogPanelInterval_sound, PDE.Analysis.abs_sum_moment_products_le_of_trace_le, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (4930 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, LeanPDEComparator.shared_log_panel, LeanPDEComparator.energy_boundary, PDE.Symbolic.Continuum.RationalInterval.translatedLogPanelInterval_sound, PDE.Analysis.abs_sum_moment_products_le_of_trace_le, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

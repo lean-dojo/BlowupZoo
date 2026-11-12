@@ -1,0 +1,7709 @@
+{
+  "kind": "curated-mathematical-dependencies",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "description": "Mathematical prerequisites between the main stages of the unforced Euler proof. Each stage is anchored to pinned declarations. For every arrow the generator checks that the module of the later stage imports the module of the earlier one, directly or through other modules; imports are necessary for a proof to use a result, but they do not list the lemmas a proof uses.",
+  "stages": [
+    {
+      "id": "packets",
+      "title": "Packets on a parent flow"
+    },
+    {
+      "id": "correction",
+      "title": "Corrections and the exact child"
+    },
+    {
+      "id": "amplification",
+      "title": "Amplification and frame transfer"
+    },
+    {
+      "id": "iteration",
+      "title": "Scales and the induction"
+    },
+    {
+      "id": "limit",
+      "title": "Limiting datum and breakdown"
+    },
+    {
+      "id": "statement",
+      "title": "Comparator statement"
+    }
+  ],
+  "map": "openai-euler",
+  "sources": {
+    "BlowupZoo": {
+      "revision": "main",
+      "url": "https://github.com/Robertboy18/BlowupZoo"
+    },
+    "LeanPDE": {
+      "revision": "main",
+      "url": "https://github.com/Robertboy18/PDEAtlas"
+    },
+    "LeanCAS": {
+      "revision": "main",
+      "url": "https://github.com/Robertboy18/SymLean"
+    },
+    "FloatLib": {
+      "revision": "0fe4f0496153a1a494115af1fbcb825069cb4017",
+      "url": "https://github.com/lean-dojo/FloatLib"
+    }
+  },
+  "roots": [
+    "Euler.Comparator.Solution"
+  ],
+  "nodes": [
+    {
+      "id": "deformation",
+      "title": "Deformation along particle paths",
+      "description": "Along the parent flow, Fₜ = MF and Fₜₜ = −HF. The trace of M vanishes, so det F stays equal to one, and pushing a field forward by a determinant-one map keeps its divergence.",
+      "section": "#oe-particles",
+      "sources": [
+        "euler-determinant",
+        "euler-piola"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Packets.Flow.VolumeDivergence"
+      ],
+      "importDepth": 7,
+      "importedModules": 12,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.DeformationVolume.determinant_hasDerivAt",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Smooth/Flow/Deformation/Volume.lean",
+          "line": 45,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Smooth/Flow/Deformation/Volume.lean#L45",
+          "statement": "theorem determinant_hasDerivAt (F M : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (t : ℝ) (hF : ∀ i j, HasDerivAt (fun s ↦ F s i j) ((M t * F t) i j) t) : HasDerivAt (fun s ↦ (F s).det) ((M t).trace * (F t).det) t"
+        },
+        {
+          "declaration": "Euler.PacketVolumeDivergence.divergence_pushforward",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Flow/VolumeDivergence.lean",
+          "line": 150,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Flow/VolumeDivergence.lean#L150",
+          "statement": "theorem divergence_pushforward (X Y v : ℝ^3 → ℝ^3) (x : ℝ^3) (A : ℝ^3 ≃L[ℝ] ℝ^3) (hX : ContDiffAt ℝ 2 X x) (hA : fderiv ℝ X x = A.toContinuousLinearMap) (hdet : (fun y ↦ (operatorMatrix (fderiv ℝ X y)).det) =ᶠ[𝓝 x] fun _ ↦ (1 : ℝ)) (hleft : ∀ y, Y (X y) = y) (hY : DifferentiableAt ℝ Y (X x)) (hv : DifferentiableAt ℝ v x) : divergence (fun y ↦ fderiv ℝ X (Y y) (v (Y y))) (X x) = divergence v x"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Analysis"
+      ],
+      "supply": {
+        "declarations": 19,
+        "lines": 134,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "transverse",
+      "title": "Transported normal and transverse velocity",
+      "description": "The phase normal m = F⁻ᵀm₀ solves mₜ = −Mᵀm, and the transverse velocity keeps m·v = 0.",
+      "section": "#oe-particles",
+      "sources": [
+        "euler-normal"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Transverse.Packets.Data.Time"
+      ],
+      "importDepth": 21,
+      "importedModules": 77,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.TransversePacketProvider.Data.normal_hasDerivWithinAt",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Transverse/Packets/Data/Time.lean",
+          "line": 133,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Transverse/Packets/Data/Time.lean#L133",
+          "statement": "theorem normal_hasDerivWithinAt (t : ℝ) (ht : t ∈ Icc (0 : ℝ) D.T) (x : ℝ^3) : HasDerivWithinAt (fun r ↦ extendPath D.T D.T_pos.le D.normal.field r x) (extendPath D.T D.T_pos.le D.normalDerivative t x) (Icc (0 : ℝ) D.T) t"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Transverse"
+      ],
+      "supply": {
+        "declarations": 4,
+        "lines": 10,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "profile",
+      "title": "The periodic profile",
+      "description": "f_δ(t) = arctan(sin t/(1 + δ − cos t)) is odd, 2π-periodic and of mean zero, with f′_δ(0) = 1/δ and f′_δ ≥ −1.",
+      "section": "#oe-profile",
+      "sources": [
+        "euler-profile",
+        "euler-profile-peak",
+        "euler-profile-floor",
+        "euler-profile-gevrey"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Analysis.Gevrey.PeriodicProfile"
+      ],
+      "importDepth": 3,
+      "importedModules": 4,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PeriodicProfile.profile",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/PeriodicProfile.lean",
+          "line": 50,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/PeriodicProfile.lean#L50",
+          "statement": "@[expose] def profile (δ t : ℝ) : ℝ"
+        },
+        {
+          "declaration": "Euler.PeriodicProfile.profile_deriv_zero",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/PeriodicProfile.lean",
+          "line": 108,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/PeriodicProfile.lean#L108",
+          "statement": "theorem profile_deriv_zero (δ : ℝ) (hδ : 0 < δ) : deriv (profile δ) 0 = δ⁻¹"
+        },
+        {
+          "declaration": "Euler.PeriodicProfile.profile_deriv_lower",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/PeriodicProfile.lean",
+          "line": 111,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/PeriodicProfile.lean#L111",
+          "statement": "theorem profile_deriv_lower (δ : ℝ) (hδ : 0 < δ) (t : ℝ) : -1 ≤ deriv (profile δ) t"
+        },
+        {
+          "declaration": "Euler.PeriodicProfile.profile_gevrey",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/PeriodicProfile.lean",
+          "line": 206,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/PeriodicProfile.lean#L206",
+          "statement": "theorem profile_gevrey (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (n : ℕ) (t : ℝ) : |iteratedDeriv n (profile δ) t| ≤ (100 * (δ ^ 2)⁻¹) * majorant (40 * (δ ^ 2)⁻¹) 0 n"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Analysis"
+      ],
+      "supply": {
+        "declarations": 26,
+        "lines": 316,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "gevrey",
+      "title": "Order-two Gevrey majorants",
+      "description": "Derivative bounds of the form Rⁿ⁺ᵈ((n + d)!)². A derivative raises the shift d by one, and the triangular estimate solves recursive bounds at the cost of one shift.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-majorant",
+        "euler-triangular"
+      ],
+      "stage": "packets",
+      "modules": [
+        "Euler.Analysis.Gevrey.Basic"
+      ],
+      "importDepth": 0,
+      "importedModules": 0,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.Gevrey.majorant",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/Basic.lean",
+          "line": 135,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/Basic.lean#L135",
+          "statement": "@[expose] def majorant (R : ℝ) (d n : ℕ) : ℝ"
+        },
+        {
+          "declaration": "Euler.Gevrey.triangular_inverse_majorant",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Gevrey/Basic.lean",
+          "line": 270,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Gevrey/Basic.lean#L270",
+          "statement": "theorem triangular_inverse_majorant (A Rc R : ℝ) (hA : 1 ≤ A) (hRc : 0 ≤ Rc) (hlarge : 2 * A * (Rc + 1) ≤ R) (d : ℕ) (F Z : ℕ → ℝ) (hF : ∀ n, F n ≤ majorant R d n) (hZ : ∀ n, Z n ≤ A * (F n + ∑ k ∈ range n, (n.choose (k + 1) : ℝ) * Rc ^ (k + 1) * ((k + 1).factorial : ℝ) ^ 2 * Z (n - (k + 1)))) : ∀ n, Z n ≤ majorant R (d + 1) n"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Analysis"
+      ],
+      "supply": {
+        "declarations": 9,
+        "lines": 113,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "mean-inverse",
+      "title": "Mean inverse with localized initial velocity",
+      "description": "The boundary operator is nonnegative. With the pressure upper bound, the initial strain bounds and a short interval, the displacement form is coercive, so the angle-independent correction exists and its initial velocity is compactly supported.",
+      "section": "#oe-inverses",
+      "sources": [
+        "euler-boundary-operator",
+        "euler-mean-coercive"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Mean.Boundary.Operator",
+        "Euler.Mean.Variational.Operator"
+      ],
+      "importDepth": 5,
+      "importedModules": 13,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerMeanBoundary.boundaryOperator_positive",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Mean/Boundary/Operator.lean",
+          "line": 233,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Mean/Boundary/Operator.lean#L233",
+          "statement": "theorem boundaryOperator_positive (χ : Cutoff) (z : L2) : 0 ≤ ⟪boundaryOperator χ z, z⟫_ℝ"
+        },
+        {
+          "declaration": "Euler.MeanVariationalOperator.meanOperator_coercive",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Mean/Variational/Operator.lean",
+          "line": 78,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Mean/Variational/Operator.lean#L78",
+          "statement": "theorem meanOperator_coercive (u : V) : (1/2 : ℝ)*‖u‖^2 ≤ ⟪meanOperator J R H C u, u⟫_ℝ"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Mean"
+      ],
+      "supply": {
+        "declarations": 35,
+        "lines": 206,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "expansion",
+      "title": "Expansion in inverse frequency",
+      "description": "The coefficients of the expansion are defined by strong recursion over the order, each from the earlier ones and the two linear inverses.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-profiles"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Profile.Recursion.Basic"
+      ],
+      "importDepth": 7,
+      "importedModules": 16,
+      "status": "definition",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketProfileRecursion.profiles",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Profile/Recursion/Basic.lean",
+          "line": 233,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Profile/Recursion/Basic.lean#L233",
+          "statement": "@[expose] def profiles (O : Operators) (primary : Profile) : ℕ → Profile"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 38,
+        "lines": 109,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "truncation",
+      "title": "Expansion length",
+      "description": "The expansion stops after N_k = ⌊k^ϑ⌋ orders, with ϑ = 10⁻⁶.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-theta",
+        "euler-truncation"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Source.Scales.Frequency"
+      ],
+      "importDepth": 4,
+      "importedModules": 5,
+      "status": "definition",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketSourceFrequency.theta",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Source/Scales/Frequency.lean",
+          "line": 52,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Source/Scales/Frequency.lean#L52",
+          "statement": "@[expose] def theta : ℝ"
+        },
+        {
+          "declaration": "Euler.PacketSourceFrequency.truncation",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Source/Scales/Frequency.lean",
+          "line": 56,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Source/Scales/Frequency.lean#L56",
+          "statement": "@[expose] def truncation (k : ℝ) : ℕ"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 1,
+        "lines": 1,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "residual-bound",
+      "title": "Residual of the truncated expansion",
+      "description": "With the mean and transverse inverses supplying the coefficients, the residual of the truncated packet is bounded in the normalized Gevrey norm.",
+      "section": "#oe-expansion",
+      "sources": [
+        "euler-source-residual"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Source.PacketBounds"
+      ],
+      "importDepth": 57,
+      "importedModules": 800,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketCylinderField.sourceResidual_normalized_bound",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Source/PacketBounds.lean",
+          "line": 114,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Source/PacketBounds.lean#L114",
+          "statement": "theorem sourceResidual_normalized_bound (Ag : SourceCoefficientAgreement M D) (N : ℕ) (hN : 1 ≤ N) (k X : ℝ) (hk : 4 ≤ k) (hbase : tailBase R K.H0 BC.termCost N ≤ k ^ (1 / 100 : ℝ)) (hcoef : BC.multiplierCost ≤ k ^ (1 / 100 : ℝ)) (hX : 6 ≤ X) (hNX : X - 1 ≤ (N : ℝ)) : (((sourceCoefficientData M S hTime).inverse.multiply (sourceResidualField M hTime S A Ag N hN k⁻¹ (inv_ne_zero (by linarith)))).smul k).WordBound 6 (4*R) (Real.exp (-(7/10)*X*Real.log k)) 0"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 1158,
+        "lines": 8113,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "correction",
+      "title": "Exact correction of the residual",
+      "description": "A residual of size 2 exp(−(7/10) X log k), with X = k^ϑ, is removed by a correction of size at most exp(−√X) with zero initial velocity.",
+      "section": "#oe-correction",
+      "sources": [
+        "euler-residual-small",
+        "euler-inviscid"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Correction",
+        "Euler.Packets.Correction.Scalar"
+      ],
+      "importDepth": 44,
+      "importedModules": 260,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketCorrectionScalar.residual_small",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Correction/Scalar.lean",
+          "line": 79,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Correction/Scalar.lean#L79",
+          "statement": "theorem residual_small (C T k X : ℝ) (hX : 64 ≤ X) (hk : 1 ≤ Real.log k) (hgrowth : 3 * C * T ≤ X / 4) : 2*residual k X*Real.exp (3*C*T) ≤ delta X/2"
+        },
+        {
+          "declaration": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Correction.lean",
+          "line": 184,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Correction.lean#L184",
+          "statement": "theorem exists_inviscid_correction {q : ℕ} (hq : 6 ≤ q) (S : ℝ) (hS : 0 < S) (D : CorrectionData period ((q + 1) + 1) (Icc (0 : ℝ) S)) (KG1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.metric.coefficient t)) (KL1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.linear.coefficient t)) (KQ1 : ∀ i t, CoefficientJet period standardDirection (q + 1) ((D.quadratic i).coefficient t)) (hG1 : Continuous (fun t ↦ coefficientSobolevOperator period (KG1 t))) (hL1 : Continuous (fun t ↦ coefficientSobolevOperator period (KL1 t))) (hQ1 : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ1 i t))) (KG0 : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t)) (KL0 : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t)) (KQ0 : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t)) (hG0 : Continuous (fun t ↦ c…"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 208,
+        "lines": 1590,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "packet-exact",
+      "title": "Leading gradient and pressure Hessian",
+      "description": "Given a correction budget, the gradient of the exact velocity increment differs from αχ₁f′_δ v⊗m, and the pressure-Hessian increment from its rank-one leading term, by a cost over k plus the contribution of the correction.",
+      "section": "#oe-leading",
+      "sources": [
+        "euler-gradient-error",
+        "euler-hessian-error"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Exact.Global.Shear",
+        "Euler.Packets.Exact.PressureError"
+      ],
+      "importDepth": 65,
+      "importedModules": 1005,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketTerminalDatum.initializedExactPhysicalVelocity_global_gradient_error",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Exact/Global/Shear.lean",
+          "line": 196,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Exact/Global/Shear.lean#L196",
+          "statement": "theorem initializedExactPhysicalVelocity_global_gradient_error (Cagree : SourceCoefficientAgreement M D) (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (hk : 4 ≤ k) (Q : Budget period D.T_pos (initializedCorrectionData M D hTime τ hτ hτT B δ hδ ξ hs α Cagree N hN k hk)) (hbase : tailBase P.joined.R P.scales.H0 P.coefficients.termCost N ≤ k ^ (1 / 100 : ℝ)) (t : Icc (0 : ℝ) D.T) (Y : ℝ^3 → ℝ^3) (x : ℝ^3) (hY : HasFDerivAt Y (D.FInv.field t (Y x)) x) : ‖fderiv ℝ (initializedExactPhysicalVelocity M D hTime τ hτ hτT B δ hδ ξ hs α Cagree N hN k hk Q t Y) x - (α*deriv (profile δ) (k*⟪D.m₀, Y x⟫_ℝ)) • rankOne ℝ (canonicalVelocity τ hτ hτT B ξ hs t (Y x)) (D.normal.field t (Y x))‖ ≤ initializedGlobalShearCost P.joined.R P.scales.H0 P.normal.C/k + ‖fderiv ℝ (fun y ↦ k⁻¹ • D.F.field t (Y y) (Q.pointField period t (cylinderGraph period k D.m₀ (Y y)))) x‖"
+        },
+        {
+          "declaration": "Euler.PacketTerminalDatum.initializedExactPhysicalPressure_hessian_error",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Exact/PressureError.lean",
+          "line": 183,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Exact/PressureError.lean#L183",
+          "statement": "theorem initializedExactPhysicalPressure_hessian_error (hbase : tailBase P.joined.R P.scales.H0 P.coefficients.termCost N ≤ k ^ (1 / 100 : ℝ)) (hdet : ∀ t x, (Euler.PacketPiola.operatorMatrix (D.F.field t x)).det = 1) (t : Icc (0 : ℝ) D.T) (x : ℝ^3) : ‖fderiv ℝ (∇ (initializedExactPhysicalPressure M D hTime τ hτ hτT B δ hδ ξ hs α Cagree N hN k hk Q t (Y t))) x - (Euler.PacketPrimaryPressure.coefficient τ hτ hτT B ξ hs α t (Y t x) * deriv (profile δ) (k*⟪D.m₀, Y t x⟫_ℝ)) • rankOne ℝ (D.normal.field t (Y t x)) (D.normal.field t (Y t x))‖ ≤ initializedPressureHessianCost P.normal P.joined.R P.scales.H0 P.joined.Rc P.joined.C₀/k + ‖fderiv ℝ (∇ (Q.physicalPotential D period k Y t)) x‖"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 1681,
+        "lines": 11217,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "child-map",
+      "title": "Particle map of the child",
+      "description": "For a graph flow with the stated jet bounds, the child particle map, the parent map composed with the slow flow, keeps factorial derivative bounds.",
+      "section": "#oe-leading",
+      "sources": [
+        "euler-child-fields"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Packets.Child.Physical.SourceBound"
+      ],
+      "importDepth": 42,
+      "importedModules": 558,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PhysicalChildFields.exists_source_child_fields",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Child/Physical/SourceBound.lean",
+          "line": 179,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Child/Physical/SourceBound.lean#L179",
+          "statement": "theorem exists_source_child_fields (q : ℕ) (hk : 69 ≤ k) (hKk : K ≤ k) (hbig : 2 + 45 * embeddingCost ≤ k) (hcost : fixedCost q ≤ k) (hb : ∀ t : Icc (0 : ℝ) T, (G.displacementField k m ell hell t).HasJetBound k (k^2) ∧ (G.velocityField k m ell hell t).HasJetBound k (k^2) ∧ (G.accelerationFieldL2 k m ell hell t).HasJetBound k (k^2) ∧ HasSupBound (G.displacementField k m ell hell t).field k (k^2) ∧ HasSupBound (G.velocityField k m ell hell t).field k (k^2)) : ∃ E : Icc (0 : ℝ) T → Euler.ChildParticleFieldBounds.Data, (∀ t, (E t).parentDisplacement=D t ∧ (E t).parentVelocity=V t ∧ (E t).parentAcceleration=W t ∧ (E t).displacement=G.displacementField k m ell hell t ∧ (E t).velocity=G.velocityField k m ell hell t ∧ (E t).acceleration=G.accelerationFieldL2 k m ell hell t ∧ (E t).inner=(flowData T G.time_nonneg (physicalCoefficient k m T G.A ell)).forward t) ∧ (∀ t n, classicalBlockSize basisV…"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 479,
+        "lines": 3998,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "initial-increment",
+      "title": "Initial increments: size and support",
+      "description": "Under the geometry and frequency guards, with σx ≤ 2, the amplitude is at most a power of the packet parameter times exp(−x/8). The oscillatory increment obeys ℓ⁻ˢkˢ bounds with that factor, the mean increment ℓ⁻ˢk⁻² bounds, and both are supported in the ball of radius two.",
+      "section": "#oe-initial",
+      "sources": [
+        "euler-packet-split",
+        "euler-initial-amplitude",
+        "euler-initial-bounds",
+        "euler-initial-support"
+      ],
+      "stage": "correction",
+      "modules": [
+        "Euler.Construction.Stage.InitialInput"
+      ],
+      "importDepth": 74,
+      "importedModules": 1270,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketInitial.packet_split",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Packets/Initial/Data/Fields.lean",
+          "line": 78,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Packets/Initial/Data/Fields.lean#L78",
+          "statement": "theorem packet_split (N : ℕ) (κ t : ℝ) (a : ℕ → Profile) : timeSlice t (fieldSum (N+1) κ (assembledVelocity N a)) = high N κ t a + mean N κ t a"
+        },
+        {
+          "declaration": "Euler.ParentPacketFrames.LabelData.geometry_initial_amplitude",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Parent/Geometry/InitialBounds.lean",
+          "line": 91,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Parent/Geometry/InitialBounds.lean#L91",
+          "statement": "theorem geometry_initial_amplitude (ξ : U) (hδ : 0 < J.δ) (hδ1 : J.δ ≤ 1) (x : ℝ) (hσ : P.sigma * x ≤ 2) : let X"
+        },
+        {
+          "declaration": "Euler.PacketInitial.Input.initial_bounds",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Stage/InitialInput.lean",
+          "line": 233,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Stage/InitialInput.lean#L233",
+          "statement": "theorem initial_bounds (x : ℝ) (hσ : A.frame.sigma * x ≤ 2) (k : ℝ) (hk : 4 ≤ k) (hfrequency : A.FrequencyGuard k) (s : ℕ) : derivativeSum s (A.high k) ≤ (A.parent.ell⁻¹) ^ s * k ^ s * (Euler.PacketInitialAmplitude.constant * Euler.PacketInitialCost.sourceConstant s * A.parameterSize ^ (Euler.PacketInitialAmplitude.degree + Euler.PacketInitialCost.sourcePower s)) * Real.exp (-x / 8) ∧ derivativeSum s (A.mean k) ≤ (A.parent.ell⁻¹) ^ s / k ^ 2 * (Euler.PacketInitialCost.sourceConstant s * A.parameterSize ^ Euler.PacketInitialCost.sourcePower s)"
+        },
+        {
+          "declaration": "Euler.PacketInitial.Input.initial_support",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Stage/InitialInput.lean",
+          "line": 252,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Stage/InitialInput.lean#L252",
+          "statement": "theorem initial_support (k : ℝ) : tsupport (A.high k) ⊆ Metric.closedBall 0 2 ∧ tsupport (A.mean k) ⊆ Metric.closedBall 0 2"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Packets"
+      ],
+      "supply": {
+        "declarations": 60,
+        "lines": 165,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "certificate",
+      "title": "Certified constant 0.6257391613",
+      "description": "Rational interval arithmetic proves 0.6257391613 < (256/257) tanh(√2)/√2.",
+      "section": "#oe-reduction-certificate",
+      "sources": [
+        "euler-certified"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Core.Numerics.CertifiedBounds"
+      ],
+      "importDepth": 0,
+      "importedModules": 0,
+      "status": "certificate",
+      "anchors": [
+        {
+          "declaration": "Core.CertifiedBounds.euler_reduction_integral_lower",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Core/Numerics/CertifiedBounds.lean",
+          "line": 35,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Core/Numerics/CertifiedBounds.lean#L35",
+          "statement": "theorem euler_reduction_integral_lower : (6257391613 / 10000000000 : ℝ) < (256 / 257) * Real.tanh (Real.sqrt 2) / Real.sqrt 2"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Core/Numerics"
+      ],
+      "supply": {
+        "declarations": 0,
+        "lines": 0,
+        "certificates": 1
+      },
+      "main": false
+    },
+    {
+      "id": "growth",
+      "title": "Growth of the ideal transverse velocity",
+      "description": "For 0 ≤ β ≤ 1/2, solutions of ((1 + (βt²)²)V′)′ = 2(1 − β²t²)V with V(0) = 1 and V′(0) ≥ 0 satisfy V(t) ≥ cosh(t/√2) for t ≥ 0 with βt² ≤ 1, and V(1/√β) ≥ exp(1/(4√β)) for 0 < β ≤ 1/16. Reduction of order keeps a fixed fraction of the growth for every nonnegative initial slope.",
+      "section": "#oe-growth",
+      "sources": [
+        "euler-cosh",
+        "euler-endpoint",
+        "euler-reduction-integral",
+        "euler-slope"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Stability.Relative"
+      ],
+      "importDepth": 2,
+      "importedModules": 3,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketGrowth.scalarODE_cosh_lower",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Original/Amplification/Growth/Ideal.lean",
+          "line": 229,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Original/Amplification/Growth/Ideal.lean#L229",
+          "statement": "theorem scalarODE_cosh_lower {β T : ℝ} {V V₁ : ℝ → ℝ} (hβ : 0 ≤ β) (hβsmall : β ≤ 1 / 2) (hT : 0 ≤ T) (hscale : β * T ^ 2 ≤ 1) (hV : ∀ t ∈ Icc 0 T, HasDerivAt V (V₁ t) t) (hflux : ∀ t ∈ Icc 0 T, HasDerivAt (fun s ↦ (1 + (β * s ^ 2) ^ 2) * V₁ s) (2 * (1 - β * (β * t ^ 2)) * V t) t) (hV0 : V 0 = 1) (hV₁0 : 0 ≤ V₁ 0) : ∀ t ∈ Icc 0 T, cosh (t / √2) ≤ V t ∧ √2 * sinh (t / √2) ≤ (1 + (β * t ^ 2) ^ 2) * V₁ t"
+        },
+        {
+          "declaration": "Euler.PacketGrowth.scalarODE_endpoint_exponential",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Original/Amplification/Growth/Ideal.lean",
+          "line": 303,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Original/Amplification/Growth/Ideal.lean#L303",
+          "statement": "theorem scalarODE_endpoint_exponential {β : ℝ} {V V₁ : ℝ → ℝ} (hβ : 0 < β) (hβsmall : β ≤ 1 / 16) (hV : ∀ t ∈ Icc 0 (1 / √β), HasDerivAt V (V₁ t) t) (hflux : ∀ t ∈ Icc 0 (1 / √β), HasDerivAt (fun s ↦ (1 + (β * s ^ 2) ^ 2) * V₁ s) (2 * (1 - β * (β * t ^ 2)) * V t) t) (hV0 : V 0 = 1) (hV₁0 : 0 ≤ V₁ 0) : exp (1 / (4 * √β)) ≤ V (1 / √β)"
+        },
+        {
+          "declaration": "Euler.PacketGrowth.scalarODE_reduction_integral_one_lower_rational",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Original/Amplification/Stability/Relative.lean",
+          "line": 302,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Original/Amplification/Stability/Relative.lean#L302",
+          "statement": "theorem scalarODE_reduction_integral_one_lower_rational {ε : ℝ} {U U₁ : ℝ → ℝ} (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (hU : ∀ t ∈ Icc 0 1, HasDerivAt U (U₁ t) t) (hfluxU : ∀ t ∈ Icc 0 1, HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s) (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t) (hU0 : U 0 = 1) (hU₁0 : U₁ 0 = 0) : (6257391613 / 10000000000 : ℝ) ≤ ∫ s in (0 : ℝ)..1, 1 / ((1 + (ε ^ 2 * s ^ 2) ^ 2) * (U s) ^ 2)"
+        },
+        {
+          "declaration": "Euler.PacketGrowth.scalarODE_slope_uniform_lower_rational",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Original/Amplification/Stability/Relative.lean",
+          "line": 373,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Original/Amplification/Stability/Relative.lean#L373",
+          "statement": "theorem scalarODE_slope_uniform_lower_rational {ε lam : ℝ} {U U₁ V V₁ : ℝ → ℝ} (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (hlam : 0 ≤ lam) (hU : ∀ t, 0 ≤ t → HasDerivAt U (U₁ t) t) (hV : ∀ t, 0 ≤ t → HasDerivAt V (V₁ t) t) (hfluxU : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s) (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t) (hfluxV : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * V₁ s) (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * V t) t) (hU0 : U 0 = 1) (hU₁0 : U₁ 0 = 0) (hV0 : V 0 = 1) (hV₁0 : V₁ 0 = lam) : ∀ t, 1 ≤ t → ((6257391613 / 10000000000) * (1 + lam)) * U t ≤ V t"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Amplification"
+      ],
+      "supply": {
+        "declarations": 26,
+        "lines": 571,
+        "certificates": 1
+      },
+      "main": false
+    },
+    {
+      "id": "pressure-sign",
+      "title": "The pressure sign m·Mv > 0",
+      "description": "Under all hypotheses of Section 6.4, including transversality m·v = 0, positive scaled velocity V, K ≥ 1, e ≥ 0, and a reference scalar solution with Z(0) = 1 and Z′(0) ≥ 0, the pairing m·Mv is positive at scaled times 1 ≤ τ ≤ Θ. Where the profile slope is positive, the leading pressure increment is negative semidefinite.",
+      "section": "#oe-sign",
+      "sources": [
+        "euler-pressure-sign"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Stability"
+      ],
+      "importDepth": 12,
+      "importedModules": 22,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketMovingFrame.physical_pressure_positive",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Amplification/Stability.lean",
+          "line": 158,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Amplification/Stability.lean#L158",
+          "statement": "theorem physical_pressure_positive (M : ℝ^3 →L[ℝ] ℝ^3) (m v r w : ℝ → ℝ^3) {s₀ t₀ a ε τ σ Θ K e : ℝ} {Z Z₁ : ℝ → ℝ} (ha : 0 < a) (hs₀ : 0 < s₀) (hε : 0 < ε) (hm : m (physicalTime t₀ a ε τ) ≠ 0) (hv : v (physicalTime t₀ a ε τ) ≠ 0) (hmv : ⟪m (physicalTime t₀ a ε τ), v (physicalTime t₀ a ε τ)⟫_ℝ = 0) (hrw : ⟪r (physicalTime t₀ a ε τ), w (physicalTime t₀ a ε τ)⟫_ℝ = 0) (hV : 0 < scaledVelocity m v w t₀ a ε τ 1) (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hK : 1 ≤ K) (he : 0 ≤ e) (hσΘ : 1 ≤ σ * Θ) (hτ : 1 ≤ τ) (hτΘ : τ ≤ Θ) (hsmall : 1000000 * K * e * Θ ^ 40 ≤ 1) (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t) (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s) (2 * (1 - σ ^ 2 * (σ ^ 2 * t ^ 2)) * Z t) t) (hZ0 : Z 0 = 1) (hZ₁0 : 0 ≤ Z₁ 0) (hP : |scaledRay m v r s₀ t₀ a ε τ 0 - σ ^ 2 * τ ^ 2| ≤ 800 * e * Θ ^ 5) (hQ : |scaledRay m v r s₀ t₀ a ε τ 1 - (-2 * σ ^ 2 * τ)| ≤ 800 * e * Θ…"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Amplification"
+      ],
+      "supply": {
+        "declarations": 82,
+        "lines": 1045,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "history",
+      "title": "Activation through the history problem",
+      "description": "A stationary displacement with zero start selects activation data with v_p ≤ 0 < v_q.",
+      "section": "#oe-history",
+      "sources": [
+        "euler-activation"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification.Activation"
+      ],
+      "importDepth": 47,
+      "importedModules": 434,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketActivationHistory.exists_activated_primary",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Amplification/Activation.lean",
+          "line": 79,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Amplification/Activation.lean#L79",
+          "statement": "theorem exists_activated_primary (m v : ℝ → ℝ^3) (hm : m τ ≠ 0) (hv : v τ ≠ 0) (hmv : ⟪m τ, v τ⟫_ℝ = 0) (hchoice : D.m₀ = activationDirection (D.deformationEquiv ⟨τ, hτ.le, hτT.le⟩ 0) (cross (unit (m τ)) (unit (v τ)))) (hHs : ∀ t, (B.H.field t 0).IsSymmetric) (h CM CH ζ a ε : ℝ) (hh : 0 < h) (hLayer : 1 ≤ h * τ) (hCM : 0 ≤ CM) (hCH : 0 ≤ CH) (hζ : 0 ≤ ζ) (hε : 0 < ε) (hM : ∀ t : Icc (0 : ℝ) τ, ‖(D.initial τ hτ hτT.le).M.field t 0‖ ≤ CM*h) (hHnorm : ‖B.coefficients.labelHessian 0‖ ≤ CH*h^2) (hζsmall : 16*(activationConstant CM CH+1)*ζ ≤ 1) (hB : ‖D.M.field ⟨τ, hτ.le, hτT.le⟩ 0- h • rankOne ℝ (unit (v τ)) (unit (m τ))‖ ≤ ζ*h) (hBpp : ⟪D.M.field ⟨τ, hτ.le, hτT.le⟩ 0 (unit (m τ)), unit (m τ)⟫_ℝ < 0) : let s₀"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Amplification"
+      ],
+      "supply": {
+        "declarations": 24,
+        "lines": 272,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "geometry",
+      "title": "Growth and frame transfer (Proposition 4.1)",
+      "description": "For a parent carrying the shear h q pᵀ, the transported pair m, v grows, keeps the pressure sign, and defines the next frame p₂ = m/|m|, q₂ = v/|v|.",
+      "section": "#oe-transfer",
+      "sources": [
+        "euler-geometry"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Amplification"
+      ],
+      "importDepth": 17,
+      "importedModules": 50,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Amplification.lean",
+          "line": 379,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Amplification.lean#L379",
+          "statement": "theorem PhysicalGeometryData.exists_geometry {α : Type*} (D : PhysicalGeometryData α) : ∃ F F₁ Z Z₁ : ℝ → ℝ, PhysicalGeometryConclusion D F F₁ Z Z₁"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler"
+      ],
+      "supply": {
+        "declarations": 403,
+        "lines": 6361,
+        "certificates": 5
+      },
+      "main": false
+    },
+    {
+      "id": "packet-choice",
+      "title": "A packet at every admissible frequency",
+      "description": "At a frequency passing the guards, the joined choice provides the correction budget, the graph flow, the child label bounds, the displacement bound and the source errors; from it the smooth child state is built.",
+      "section": "#oe-stage-step",
+      "sources": [
+        "euler-joined-choice",
+        "euler-joined-state"
+      ],
+      "stage": "amplification",
+      "modules": [
+        "Euler.Construction.Parent.Geometry.JoinedChoice"
+      ],
+      "importDepth": 76,
+      "importedModules": 1364,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.ParentPacketFrames.exists_geometryJoinedChoice",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Parent/Geometry/JoinedChoice.lean",
+          "line": 106,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Parent/Geometry/JoinedChoice.lean#L106",
+          "statement": "theorem exists_geometryJoinedChoice (hfrequency : I.FrequencyGuard k) (hK : I.label.K ≤ k) (hell : I.parent.ell⁻¹ ≤ k ^ (3 / 4 : ℝ)) : Nonempty (GeometryJoinedChoice I S k hk nextEll hnext hnext1)"
+        },
+        {
+          "declaration": "Euler.ParentPacketFrames.GeometryJoinedChoice.state",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Parent/Geometry/JoinedChoice.lean",
+          "line": 144,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Parent/Geometry/JoinedChoice.lean#L144",
+          "statement": "@[expose] def state (hSym : ∀ x, -x ∈ I.support ↔ x ∈ I.support) : SmoothState F.parent"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 1692,
+        "lines": 11275,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "base",
+      "title": "The base flow",
+      "description": "The curl of a cutoff vector potential: compactly supported, odd and divergence free, with gradient equal to the linear shear on the unit ball.",
+      "section": "#oe-base",
+      "sources": [
+        "euler-base-datum",
+        "euler-base-plateau"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Base.Euler.Data.Datum"
+      ],
+      "importDepth": 6,
+      "importedModules": 23,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.BaseDatum.velocity",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Base/Euler/Data/Datum.lean",
+          "line": 77,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Base/Euler/Data/Datum.lean#L77",
+          "statement": "@[expose] def velocity (L : ℝ^3 →L[ℝ] ℝ^3) : ℝ^3 → ℝ^3"
+        },
+        {
+          "declaration": "Euler.BaseDatum.velocity_fderiv_plateau",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Base/Euler/Data/Datum.lean",
+          "line": 116,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Base/Euler/Data/Datum.lean#L116",
+          "statement": "theorem velocity_fderiv_plateau (L : ℝ^3 →L[ℝ] ℝ^3) (hL : LinearMap.trace ℝ ℝ^3 L.toLinearMap = 0) (x : ℝ^3) (hx : ‖x‖ < 1) : fderiv ℝ (velocity L) x=L"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 13,
+        "lines": 80,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "scale-formulas",
+      "title": "The scale sequences",
+      "description": "x_j = j²x_{j−1}, and the shear, frequency, spike and support scale are exponentials of ±x_{j−1} divided by j⁵, j², j³ and j^{7/2}.",
+      "section": "#oe-scales",
+      "sources": [
+        "euler-scale-sequence",
+        "euler-shear",
+        "euler-frequency",
+        "euler-spike",
+        "euler-support-scale"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Scales.Source.Sequence"
+      ],
+      "importDepth": 5,
+      "importedModules": 10,
+      "status": "definition",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketSourceScaleChoice.scaleSequence",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales/Source/Choice/Basic.lean",
+          "line": 313,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales/Source/Choice/Basic.lean#L313",
+          "statement": "@[expose] def scaleSequence (J : ℕ) (X : ℝ) : ℕ → ℝ | 0 => X | n+1 => ((J+n : ℕ) : ℝ)^2*scaleSequence J X n"
+        },
+        {
+          "declaration": "Euler.PacketSourceScaleSequence.shear",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales/Source/Sequence.lean",
+          "line": 59,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales/Source/Sequence.lean#L59",
+          "statement": "@[expose] def shear (J : ℕ) (X : ℝ) (n : ℕ) : ℝ"
+        },
+        {
+          "declaration": "Euler.PacketSourceScaleSequence.frequency",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales/Source/Sequence.lean",
+          "line": 63,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales/Source/Sequence.lean#L63",
+          "statement": "@[expose] def frequency (J : ℕ) (X : ℝ) (n : ℕ) : ℝ"
+        },
+        {
+          "declaration": "Euler.PacketSourceScaleSequence.spike",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales/Source/Sequence.lean",
+          "line": 67,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales/Source/Sequence.lean#L67",
+          "statement": "@[expose] def spike (J : ℕ) (X : ℝ) (n : ℕ) : ℝ"
+        },
+        {
+          "declaration": "Euler.PacketSourceScaleSequence.supportScale",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales/Source/Sequence.lean",
+          "line": 71,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales/Source/Sequence.lean#L71",
+          "statement": "@[expose] def supportScale (J : ℕ) (X : ℝ) (n : ℕ) : ℝ"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 0,
+        "lines": 0,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "scale-choice",
+      "title": "One scale choice for every stage",
+      "description": "Constants with J ≥ 3, D ≥ 1334 and X ≥ 8 exist for which the stage guards hold and the stage costs form small series.",
+      "section": "#oe-scales",
+      "sources": [
+        "euler-scales",
+        "euler-exists-scales"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Scales"
+      ],
+      "importDepth": 77,
+      "importedModules": 1368,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketInductionScales.Scales",
+          "kind": "structure",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales.lean",
+          "line": 152,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales.lean#L152",
+          "statement": "structure Scales (c B : ℝ)"
+        },
+        {
+          "declaration": "Euler.PacketInductionScales.exists_scales",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Scales.lean",
+          "line": 221,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Scales.lean#L221",
+          "statement": "theorem exists_scales (c B : ℝ) (hc : 0 ≤ c) : Nonempty (Scales c B)"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 1209,
+        "lines": 8127,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "stage",
+      "title": "The stage invariant",
+      "description": "An exact smooth odd Euler state with its horizon, gradient and Hessian bounds, cumulative pressure bound and parent frame.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-stage"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Stage"
+      ],
+      "importDepth": 79,
+      "importedModules": 1370,
+      "status": "definition",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.Stage",
+          "kind": "structure",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Stage.lean",
+          "line": 83,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Stage.lean#L83",
+          "statement": "structure Stage {c B : ℝ} (S : Scales c B) (n : ℕ)"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 196,
+        "lines": 894,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "first-stage",
+      "title": "The first stage",
+      "description": "The first packet over the base flow, with shear X¹⁰⁰⁰ present at time zero.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-first-stage"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Base"
+      ],
+      "importDepth": 80,
+      "importedModules": 1432,
+      "status": "definition",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketInductionScales.Scales.firstStage",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Base.lean",
+          "line": 61,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Base.lean#L61",
+          "statement": "@[expose] def firstStage : Stage S 0"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 2680,
+        "lines": 17921,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "gradient-growth",
+      "title": "Central gradients tend to infinity",
+      "description": "At every stage after the first, the gradient at the origin at the activation time is at least half the parent shear, which is at least n + 1.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-gradient-lower"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction.Stage.Growth"
+      ],
+      "importDepth": 80,
+      "importedModules": 1371,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.Stage.gradient_lower",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction/Stage/Growth.lean",
+          "line": 82,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction/Stage/Growth.lean#L82",
+          "statement": "theorem gradient_lower (hn : n ≠ 0) : previousShear S.J S.X n/2 ≤ P.activationGradient"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Construction"
+      ],
+      "supply": {
+        "declarations": 188,
+        "lines": 850,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "stages",
+      "title": "The infinite family of stages",
+      "description": "Recursion from the first stage by the successor step at one chosen system of scales.",
+      "section": "#oe-invariant",
+      "sources": [
+        "euler-stages",
+        "euler-successor",
+        "euler-construction-scales",
+        "euler-gradient-top"
+      ],
+      "stage": "iteration",
+      "modules": [
+        "Euler.Construction"
+      ],
+      "importDepth": 85,
+      "importedModules": 1476,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.stages",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction.lean",
+          "line": 166,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction.lean#L166",
+          "statement": "@[expose] def stages : (n : ℕ) → Stage S n | 0 => S.firstStage | n+1 => (stages n).successor hq hB"
+        },
+        {
+          "declaration": "EulerPacketInduction.Stage.successor",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction.lean",
+          "line": 143,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction.lean#L143",
+          "statement": "@[expose] def successor {n : ℕ} (P : Stage S n) (hq : requiredExponent ≤ q) (hB : commonThreshold gradientConstant hessianConstant ≤ B) : Stage S (n+1)"
+        },
+        {
+          "declaration": "EulerPacketInduction.constructionScales",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction.lean",
+          "line": 194,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction.lean#L194",
+          "statement": "def constructionScales : ConstructionScales"
+        },
+        {
+          "declaration": "EulerPacketInduction.packets_gradient_atTop",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Construction.lean",
+          "line": 207,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Construction.lean#L207",
+          "statement": "theorem packets_gradient_atTop : Tendsto (fun n ↦ (packets n).activationGradient) atTop atTop"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler"
+      ],
+      "supply": {
+        "declarations": 1262,
+        "lines": 9875,
+        "certificates": 4
+      },
+      "main": false
+    },
+    {
+      "id": "summability",
+      "title": "Summable initial increments",
+      "description": "The Hˢ norms of the oscillatory and mean increments are summable for every s, and the limit is supported in the ball of radius two.",
+      "section": "#oe-limit",
+      "sources": [
+        "euler-high-summable",
+        "euler-mean-summable",
+        "euler-increment-support"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.Limit.Convergence"
+      ],
+      "importDepth": 75,
+      "importedModules": 1308,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.PacketInitial.highIncrement_summable",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown/Limit/Convergence.lean",
+          "line": 73,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown/Limit/Convergence.lean#L73",
+          "statement": "theorem highIncrement_summable (s : ℕ) : Summable (fun n ↦ derivativeSum s ((A n).high (frequency J X n)))"
+        },
+        {
+          "declaration": "Euler.PacketInitial.meanIncrement_summable",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown/Limit/Convergence.lean",
+          "line": 99,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown/Limit/Convergence.lean#L99",
+          "statement": "theorem meanIncrement_summable (s : ℕ) : Summable (fun n ↦ derivativeSum s ((A n).mean (frequency J X n)))"
+        },
+        {
+          "declaration": "Euler.PacketInitial.initialLimit_support",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown/Limit/Convergence.lean",
+          "line": 209,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown/Limit/Convergence.lean#L209",
+          "statement": "theorem initialLimit_support : tsupport (V).field ⊆ Metric.closedBall 0 2"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Breakdown"
+      ],
+      "supply": {
+        "declarations": 73,
+        "lines": 514,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "stability",
+      "title": "H³ stability on varying horizons",
+      "description": "Evolutions on shorter intervals whose initial H³ distance to a fixed evolution tends to zero cannot have central gradients tending to infinity.",
+      "section": "#oe-stability",
+      "sources": [
+        "euler-stability"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Stability.VaryingHorizon"
+      ],
+      "importDepth": 47,
+      "importedModules": 521,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerOrdinarySobolev.Evolution.no_gradient_escape_of_initial_tendsto_varying",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/LocalTheory/Stability/VaryingHorizon.lean",
+          "line": 148,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/LocalTheory/Stability/VaryingHorizon.lean#L148",
+          "statement": "theorem no_gradient_escape_of_initial_tendsto_varying (hinit : Tendsto (fun n ↦ tensorNorm 3 ((R n).difference (V n) ⟨0, le_rfl, hD n⟩)) atTop (𝓝 0)) (times : ∀ n, Icc (0 : ℝ) (durations n)) : ¬ Tendsto (fun n ↦ ‖fderiv ℝ ((V n).velocity (times n)).field 0‖) atTop atTop"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/LocalTheory"
+      ],
+      "supply": {
+        "declarations": 282,
+        "lines": 2063,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "h3-convergence",
+      "title": "H³ convergence at sampled times",
+      "description": "For evolutions on a common fixed interval [0, T], if the initial H³ distances to a fixed evolution tend to zero, so do the H³ distances at any sequence of times in [0, T].",
+      "section": "#oe-stability",
+      "sources": [
+        "euler-h3-convergence"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Analysis.Sobolev.Limits.H3CurlConvergence"
+      ],
+      "importDepth": 46,
+      "importedModules": 519,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerOrdinarySobolev.Evolution.sampled_h3_tendsto_of_initial_h3",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Analysis/Sobolev/Limits/H3CurlConvergence.lean",
+          "line": 46,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Analysis/Sobolev/Limits/H3CurlConvergence.lean#L46",
+          "statement": "theorem sampled_h3_tendsto_of_initial_h3 (U : Evolution T hT) (V : ℕ → Evolution T hT) (hinit : Tendsto (fun n ↦ tensorNorm 3 (U.difference (V n) ⟨0, le_rfl, hT⟩)) atTop (𝓝 0)) (times : ℕ → Icc (0 : ℝ) T) : Tendsto (fun n ↦ tensorNorm 3 (U.difference (V n) (times n))) atTop (𝓝 0)"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Analysis"
+      ],
+      "supply": {
+        "declarations": 270,
+        "lines": 1955,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "lifespan-api",
+      "title": "Maximal lifespan",
+      "description": "Local existence and failure at one horizon B give a finite lifespan, the supremum of the existence times, at most B.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-lifespan-structure",
+        "euler-exists-lifespan"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Continuation.Lifespan"
+      ],
+      "importDepth": 56,
+      "importedModules": 789,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerOrdinarySobolev.FiniteLifespan",
+          "kind": "structure",
+          "repository": "BlowupZoo",
+          "path": "Euler/LocalTheory/Continuation/Lifespan.lean",
+          "line": 80,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Lifespan.lean#L80",
+          "statement": "structure FiniteLifespan (A : SmoothL2Field ℝ^3)"
+        },
+        {
+          "declaration": "EulerOrdinarySobolev.exists_finite_lifespan",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/LocalTheory/Continuation/Lifespan.lean",
+          "line": 94,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Lifespan.lean#L94",
+          "statement": "theorem exists_finite_lifespan (A : SmoothL2Field ℝ^3) (B : ℝ) (hB : 0 < B) (hlocal : ∃ T, HasEulerEvolution A T) (hfail : ¬ HasEulerEvolution A B) : ∃ L : FiniteLifespan A, L.duration ≤ B"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/LocalTheory"
+      ],
+      "supply": {
+        "declarations": 5,
+        "lines": 23,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "datum",
+      "title": "The limiting datum and its lifespan",
+      "description": "The initial data of the stages converge in every Hˢ. The limit has no evolution on the base horizon, hence a finite lifespan.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-initial-datum",
+        "euler-no-base",
+        "euler-finite-lifespan",
+        "euler-lifespan"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown"
+      ],
+      "importDepth": 86,
+      "importedModules": 1532,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.initialDatum",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown.lean",
+          "line": 151,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown.lean#L151",
+          "statement": "@[expose] def initialDatum : SmoothL2Field ℝ^3"
+        },
+        {
+          "declaration": "EulerPacketInduction.initialDatum_no_base",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown.lean",
+          "line": 172,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown.lean#L172",
+          "statement": "theorem initialDatum_no_base : ¬ HasEulerEvolution initialDatum (baseHorizon constructionScales.J constructionScales.X)"
+        },
+        {
+          "declaration": "EulerPacketInduction.initialDatum_finite_lifespan",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown.lean",
+          "line": 198,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown.lean#L198",
+          "statement": "theorem initialDatum_finite_lifespan : ∃ L : FiniteLifespan initialDatum, L.duration ≤ baseHorizon constructionScales.J constructionScales.X"
+        },
+        {
+          "declaration": "EulerPacketInduction.lifespan",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown.lean",
+          "line": 208,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown.lean#L208",
+          "statement": "def lifespan : FiniteLifespan initialDatum"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler"
+      ],
+      "supply": {
+        "declarations": 1468,
+        "lines": 11073,
+        "certificates": 4
+      },
+      "main": false
+    },
+    {
+      "id": "support",
+      "title": "Compact support and T* ≤ 1",
+      "description": "The limiting datum is supported in the closed ball of radius two, and its lifespan is at most the base horizon, which is at most one.",
+      "section": "#oe-lifespan",
+      "sources": [
+        "euler-datum-support",
+        "euler-lifespan-one"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.FiniteLifespan"
+      ],
+      "importDepth": 88,
+      "importedModules": 1572,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.initialDatum_support",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown.lean",
+          "line": 191,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown.lean#L191",
+          "statement": "theorem initialDatum_support : tsupport initialDatum.field ⊆ Metric.closedBall 0 2"
+        },
+        {
+          "declaration": "EulerPacketInduction.lifespan_le_one",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown/FiniteLifespan.lean",
+          "line": 48,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown/FiniteLifespan.lean#L48",
+          "statement": "theorem lifespan_le_one : lifespan.duration ≤ 1"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler"
+      ],
+      "supply": {
+        "declarations": 2649,
+        "lines": 19489,
+        "certificates": 4
+      },
+      "main": false
+    },
+    {
+      "id": "bkm",
+      "title": "Beale–Kato–Majda alternative",
+      "description": "The logarithmic gradient bound and Gronwall make the time integral of the vorticity supremum infinite at a finite lifespan.",
+      "section": "#oe-bkm",
+      "sources": [
+        "euler-bkm-estimate",
+        "euler-bkm"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.LocalTheory.Continuation.BKM.Basic"
+      ],
+      "importDepth": 60,
+      "importedModules": 822,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+          "line": 180,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean#L180",
+          "statement": "theorem logarithmic_gradient_bound (A : SmoothL2Field ℝ^3) (hdiv : ∀ y, EulerSmoothLimit.divergence A.field y = 0) (W : ℝ) (hW : ∀ y, ‖vectorCurl A.field y‖ ≤ W) (x : ℝ^3) : ‖fderiv ℝ A.field x‖ ≤ logarithmicGradientConstant * (1 + ‖A.toLp‖ + W * Real.log (Real.exp 1 + tensorNorm 3 A))"
+        },
+        {
+          "declaration": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+          "line": 311,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean#L311",
+          "statement": "theorem vorticity_lintegral_eq_top : (∫⁻ r in Ico (0 : ℝ) L.duration, ENNReal.ofReal (L.maximalVorticityDensity r))=⊤"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/LocalTheory"
+      ],
+      "supply": {
+        "declarations": 513,
+        "lines": 3806,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "limsup",
+      "title": "Gradient blow-up at T*",
+      "description": "The supremum of the velocity gradient has infinite upper limit as t increases to T*.",
+      "section": "#oe-continuation",
+      "sources": [
+        "euler-limsup"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Breakdown.C1Limsup"
+      ],
+      "importDepth": 61,
+      "importedModules": 807,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Breakdown/C1Limsup.lean",
+          "line": 71,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Breakdown/C1Limsup.lean#L71",
+          "statement": "theorem maximalGradientNorm_limsup : Filter.limsup (fun t : L.Time ↦ ENNReal.ofReal (L.maximalGradientNorm t)) L.endpointFilter = ⊤"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Breakdown"
+      ],
+      "supply": {
+        "declarations": 712,
+        "lines": 5226,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "recovery",
+      "title": "Recovery of an evolution from a classical solution",
+      "description": "A classical global solution whose vorticity is compactly supported is an ordinary evolution near each time, hence agrees with the maximal solution.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-recovery",
+        "euler-identification"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Maximal.Identification",
+        "Euler.Comparator.Recovery.LocalEvolution"
+      ],
+      "importDepth": 58,
+      "importedModules": 836,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.ComparatorBridge.compactCurlLocalUpgrade",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Recovery/LocalEvolution.lean",
+          "line": 135,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Recovery/LocalEvolution.lean#L135",
+          "statement": "theorem compactCurlLocalUpgrade : CompactCurlLocalUpgrade"
+        },
+        {
+          "declaration": "Euler.ComparatorBridge.maximalVelocity_eq_of_compactCurlLocalUpgrade",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Maximal/Identification.lean",
+          "line": 70,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Maximal/Identification.lean#L70",
+          "statement": "theorem maximalVelocity_eq_of_compactCurlLocalUpgrade (h : EulerExistenceAndSmoothnessR3 A.field v p) (hcompact : ∀ t : L.Time, HasCompactSupport (vectorCurl (L.maximalVelocity t))) (hupgrade : CompactCurlLocalUpgrade) : ∀ t : L.Time, L.maximalVelocity t = (v · (t : ℝ))"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Comparator"
+      ],
+      "supply": {
+        "declarations": 951,
+        "lines": 8127,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "contradiction",
+      "title": "No global classical solution",
+      "description": "A global smooth solution that agrees with the maximal velocity on [0, T*) and whose vorticity stays in a fixed compact set has bounded vorticity there, contradicting the divergent vorticity integral.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-contradiction"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Compactness.Vorticity.Contradiction"
+      ],
+      "importDepth": 61,
+      "importedModules": 827,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.ComparatorBridge.finiteLifespan_contradiction_of_compact_vorticity",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Compactness/Vorticity/Contradiction.lean",
+          "line": 157,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Compactness/Vorticity/Contradiction.lean#L157",
+          "statement": "theorem finiteLifespan_contradiction_of_compact_vorticity (h : EulerExistenceAndSmoothnessR3 A.field v p) (K : Set ℝ^3) (hK : IsCompact K) (hmatch : ∀ t : L.Time, L.maximalVelocity t = (v · (t : ℝ))) (hsupport : ∀ (t : L.Time) x, x ∉ K → vectorCurl (L.maximalVelocity t) x = 0) : False"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Compactness"
+      ],
+      "supply": {
+        "declarations": 507,
+        "lines": 3703,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "confinement",
+      "title": "Vorticity confinement",
+      "description": "The vorticity of every stage is transported by its flow and stays in one closed ball, of radius two plus a particle displacement cap. H³ convergence passes this support to the maximal solution.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-vorticity-support",
+        "euler-canonical-vorticity",
+        "euler-vorticity-ball"
+      ],
+      "stage": "limit",
+      "modules": [
+        "Euler.Vorticity.Confinement.Canonical"
+      ],
+      "importDepth": 88,
+      "importedModules": 1541,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "EulerPacketInduction.packets_vorticity_support",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Vorticity/Confinement/Stages.lean",
+          "line": 130,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Vorticity/Confinement/Stages.lean#L130",
+          "statement": "theorem packets_vorticity_support (n : ℕ) (t : Icc (0 : ℝ) (packets n).parent.T) : tsupport (vectorCurl (fun x ↦ (packets n).state.evolution.velocity (t,x))) ⊆ Metric.closedBall 0 (2 + particleDisplacementCap constructionScales le_rfl le_rfl)"
+        },
+        {
+          "declaration": "EulerPacketInduction.canonical_vorticity_support",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Vorticity/Confinement/Canonical.lean",
+          "line": 118,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Vorticity/Confinement/Canonical.lean#L118",
+          "statement": "theorem canonical_vorticity_support (t : lifespan.Time) : tsupport (vectorCurl (lifespan.maximalVelocity t)) ⊆ canonicalVorticityBall"
+        },
+        {
+          "declaration": "EulerPacketInduction.canonicalVorticityBall",
+          "kind": "def",
+          "repository": "BlowupZoo",
+          "path": "Euler/Vorticity/Confinement/Canonical.lean",
+          "line": 68,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Vorticity/Confinement/Canonical.lean#L68",
+          "statement": "def canonicalVorticityBall : Set ℝ^3"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Vorticity"
+      ],
+      "supply": {
+        "declarations": 3635,
+        "lines": 25768,
+        "certificates": 4
+      },
+      "main": false
+    },
+    {
+      "id": "maximal",
+      "title": "The maximal Sobolev solution",
+      "description": "The maximal velocity, extended by zero, solves the Sobolev class on [0, T*). For T > 0 a solution in that class exists on [0, T] exactly when T < T*; the C¹ norm has infinite upper limit at T* and the vorticity integral diverges.",
+      "section": "#oe-bridge",
+      "sources": [
+        "euler-maximal-solution",
+        "euler-existence-iff",
+        "euler-maximal-c1",
+        "euler-maximal-vorticity"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Maximal.Solution"
+      ],
+      "importDepth": 91,
+      "importedModules": 1577,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.ComparatorBridge.maximal_sobolevSolution",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Maximal/Solution.lean",
+          "line": 106,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Maximal/Solution.lean#L106",
+          "statement": "theorem maximal_sobolevSolution : EulerSobolevExistenceAndSmoothnessR3On (Ico 0 L.duration) A.field (maximalVelocityExtension L) (maximalPressureExtension L)"
+        },
+        {
+          "declaration": "Euler.ComparatorBridge.maximal_sobolev_existence_iff",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Maximal/Solution.lean",
+          "line": 133,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Maximal/Solution.lean#L133",
+          "statement": "theorem maximal_sobolev_existence_iff (T : ℝ) (hT : 0 < T) : (∃ v p, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) A.field v p) ↔ T < L.duration"
+        },
+        {
+          "declaration": "Euler.ComparatorBridge.maximalVelocityExtension_c1_limsup",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Maximal/Fields.lean",
+          "line": 174,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Maximal/Fields.lean#L174",
+          "statement": "theorem maximalVelocityExtension_c1_limsup : Filter.limsup (fun t : ℝ ↦ Euler.velocityC1Norm (maximalVelocityExtension L · t)) (𝓝[<] L.duration) = ⊤"
+        },
+        {
+          "declaration": "Euler.ComparatorBridge.maximalVelocityExtension_vorticity_integral",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Maximal/Fields.lean",
+          "line": 206,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Maximal/Fields.lean#L206",
+          "statement": "theorem maximalVelocityExtension_vorticity_integral : (∫⁻ t in Ico (0 : ℝ) L.duration, Euler.vorticityNorm (maximalVelocityExtension L · t)) = ⊤"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Comparator"
+      ],
+      "supply": {
+        "declarations": 831,
+        "lines": 6190,
+        "certificates": 0
+      },
+      "main": false
+    },
+    {
+      "id": "main",
+      "title": "The exported theorems",
+      "description": "Euler.exists_compact_smooth_euler_singularity, Euler.euler_breakdown_R3 and Euler.exists_compact_smooth_euler_gradient_blowup.",
+      "section": "#oe-theorem",
+      "sources": [
+        "euler-main",
+        "euler-breakdown",
+        "euler-gradient",
+        "euler-no-global"
+      ],
+      "stage": "statement",
+      "modules": [
+        "Euler.Comparator.Solution"
+      ],
+      "importDepth": 92,
+      "importedModules": 1622,
+      "status": "proved",
+      "anchors": [
+        {
+          "declaration": "Euler.exists_compact_smooth_euler_singularity",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Solution.lean",
+          "line": 71,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L71",
+          "statement": "theorem exists_compact_smooth_euler_singularity : ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ), InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧ 0 < Tstar ∧ Tstar ≤ 1 ∧ EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧ (∃ E : ℝ, ∀ t ∈ Ico (0 : ℝ) Tstar, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E) ∧ (∀ T : ℝ, 0 < T → ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧ (∀ T ∈ Ioo 0 Tstar, (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧ (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤) ∧ Filter.limsup (fun t : ℝ ↦ velocityC1Norm (v · t)) (𝓝[<] Tstar) = ⊤ ∧ (∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤ ∧ ¬ (∃ w q, EulerExistenceAndSmoothnessR3 u₀ w q)"
+        },
+        {
+          "declaration": "Euler.euler_breakdown_R3",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Solution.lean",
+          "line": 51,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L51",
+          "statement": "theorem euler_breakdown_R3 : ∃ u₀ : ℝ³ → ℝ³, InitialVelocityConditionDecay u₀ ∧ ¬ (∃ v p, EulerExistenceAndSmoothnessR3 u₀ v p)"
+        },
+        {
+          "declaration": "Euler.exists_compact_smooth_euler_gradient_blowup",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Solution.lean",
+          "line": 105,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L105",
+          "statement": "theorem exists_compact_smooth_euler_gradient_blowup : ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ), InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧ 0 < Tstar ∧ Tstar ≤ 1 ∧ EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧ (∀ T : ℝ, 0 < T → ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧ (∀ T ∈ Ioo 0 Tstar, (⨆ t ∈ Icc (0 : ℝ) T, ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖) < ⊤) ∧ Filter.limsup (fun t : ℝ ↦ ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖) (𝓝[<] Tstar) = ⊤"
+        },
+        {
+          "declaration": "Euler.initialDatum_no_global_solution",
+          "kind": "theorem",
+          "repository": "BlowupZoo",
+          "path": "Euler/Comparator/Solution.lean",
+          "line": 38,
+          "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L38",
+          "statement": "private theorem initialDatum_no_global_solution : ¬ (∃ v p, EulerExistenceAndSmoothnessR3 initialDatum.field v p)"
+        }
+      ],
+      "file": [
+        "BlowupZoo",
+        "Euler/Comparator"
+      ],
+      "supply": {
+        "declarations": 1754,
+        "lines": 12774,
+        "certificates": 4
+      },
+      "main": true
+    }
+  ],
+  "edges": [
+    [
+      "gevrey",
+      "profile"
+    ],
+    [
+      "deformation",
+      "packet-choice"
+    ],
+    [
+      "expansion",
+      "residual-bound"
+    ],
+    [
+      "transverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "residual-bound"
+    ],
+    [
+      "mean-inverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "correction"
+    ],
+    [
+      "expansion",
+      "packet-exact"
+    ],
+    [
+      "profile",
+      "packet-exact"
+    ],
+    [
+      "expansion",
+      "initial-increment"
+    ],
+    [
+      "mean-inverse",
+      "initial-increment"
+    ],
+    [
+      "geometry",
+      "initial-increment"
+    ],
+    [
+      "certificate",
+      "growth"
+    ],
+    [
+      "growth",
+      "pressure-sign"
+    ],
+    [
+      "pressure-sign",
+      "geometry"
+    ],
+    [
+      "growth",
+      "geometry"
+    ],
+    [
+      "transverse",
+      "history"
+    ],
+    [
+      "geometry",
+      "packet-choice"
+    ],
+    [
+      "history",
+      "packet-choice"
+    ],
+    [
+      "packet-exact",
+      "packet-choice"
+    ],
+    [
+      "child-map",
+      "packet-choice"
+    ],
+    [
+      "truncation",
+      "packet-choice"
+    ],
+    [
+      "correction",
+      "packet-choice"
+    ],
+    [
+      "residual-bound",
+      "packet-choice"
+    ],
+    [
+      "scale-formulas",
+      "scale-choice"
+    ],
+    [
+      "base",
+      "scale-choice"
+    ],
+    [
+      "scale-choice",
+      "stage"
+    ],
+    [
+      "stage",
+      "first-stage"
+    ],
+    [
+      "base",
+      "first-stage"
+    ],
+    [
+      "packet-exact",
+      "first-stage"
+    ],
+    [
+      "stage",
+      "gradient-growth"
+    ],
+    [
+      "first-stage",
+      "stages"
+    ],
+    [
+      "gradient-growth",
+      "stages"
+    ],
+    [
+      "packet-choice",
+      "stages"
+    ],
+    [
+      "initial-increment",
+      "summability"
+    ],
+    [
+      "scale-formulas",
+      "summability"
+    ],
+    [
+      "stages",
+      "datum"
+    ],
+    [
+      "summability",
+      "datum"
+    ],
+    [
+      "stability",
+      "datum"
+    ],
+    [
+      "lifespan-api",
+      "datum"
+    ],
+    [
+      "datum",
+      "support"
+    ],
+    [
+      "stages",
+      "confinement"
+    ],
+    [
+      "datum",
+      "confinement"
+    ],
+    [
+      "h3-convergence",
+      "confinement"
+    ],
+    [
+      "lifespan-api",
+      "bkm"
+    ],
+    [
+      "lifespan-api",
+      "limsup"
+    ],
+    [
+      "lifespan-api",
+      "recovery"
+    ],
+    [
+      "bkm",
+      "contradiction"
+    ],
+    [
+      "bkm",
+      "maximal"
+    ],
+    [
+      "limsup",
+      "maximal"
+    ],
+    [
+      "recovery",
+      "main"
+    ],
+    [
+      "contradiction",
+      "main"
+    ],
+    [
+      "confinement",
+      "main"
+    ],
+    [
+      "maximal",
+      "main"
+    ],
+    [
+      "support",
+      "main"
+    ]
+  ],
+  "displayedEdges": [
+    [
+      "gevrey",
+      "profile"
+    ],
+    [
+      "deformation",
+      "packet-choice"
+    ],
+    [
+      "expansion",
+      "residual-bound"
+    ],
+    [
+      "transverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "residual-bound"
+    ],
+    [
+      "mean-inverse",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "correction"
+    ],
+    [
+      "expansion",
+      "packet-exact"
+    ],
+    [
+      "profile",
+      "packet-exact"
+    ],
+    [
+      "expansion",
+      "initial-increment"
+    ],
+    [
+      "mean-inverse",
+      "initial-increment"
+    ],
+    [
+      "geometry",
+      "initial-increment"
+    ],
+    [
+      "certificate",
+      "growth"
+    ],
+    [
+      "growth",
+      "pressure-sign"
+    ],
+    [
+      "pressure-sign",
+      "geometry"
+    ],
+    [
+      "transverse",
+      "history"
+    ],
+    [
+      "geometry",
+      "packet-choice"
+    ],
+    [
+      "history",
+      "packet-choice"
+    ],
+    [
+      "packet-exact",
+      "packet-choice"
+    ],
+    [
+      "child-map",
+      "packet-choice"
+    ],
+    [
+      "truncation",
+      "packet-choice"
+    ],
+    [
+      "correction",
+      "packet-choice"
+    ],
+    [
+      "residual-bound",
+      "packet-choice"
+    ],
+    [
+      "scale-formulas",
+      "scale-choice"
+    ],
+    [
+      "base",
+      "scale-choice"
+    ],
+    [
+      "scale-choice",
+      "stage"
+    ],
+    [
+      "stage",
+      "first-stage"
+    ],
+    [
+      "packet-exact",
+      "first-stage"
+    ],
+    [
+      "stage",
+      "gradient-growth"
+    ],
+    [
+      "first-stage",
+      "stages"
+    ],
+    [
+      "gradient-growth",
+      "stages"
+    ],
+    [
+      "packet-choice",
+      "stages"
+    ],
+    [
+      "initial-increment",
+      "summability"
+    ],
+    [
+      "scale-formulas",
+      "summability"
+    ],
+    [
+      "stages",
+      "datum"
+    ],
+    [
+      "summability",
+      "datum"
+    ],
+    [
+      "stability",
+      "datum"
+    ],
+    [
+      "lifespan-api",
+      "datum"
+    ],
+    [
+      "datum",
+      "support"
+    ],
+    [
+      "datum",
+      "confinement"
+    ],
+    [
+      "h3-convergence",
+      "confinement"
+    ],
+    [
+      "lifespan-api",
+      "bkm"
+    ],
+    [
+      "lifespan-api",
+      "limsup"
+    ],
+    [
+      "lifespan-api",
+      "recovery"
+    ],
+    [
+      "bkm",
+      "contradiction"
+    ],
+    [
+      "bkm",
+      "maximal"
+    ],
+    [
+      "limsup",
+      "maximal"
+    ],
+    [
+      "recovery",
+      "main"
+    ],
+    [
+      "contradiction",
+      "main"
+    ],
+    [
+      "confinement",
+      "main"
+    ],
+    [
+      "maximal",
+      "main"
+    ],
+    [
+      "support",
+      "main"
+    ]
+  ],
+  "nameEvidence": [
+    [
+      "gevrey",
+      "profile"
+    ],
+    [
+      "expansion",
+      "residual-bound"
+    ],
+    [
+      "gevrey",
+      "residual-bound"
+    ],
+    [
+      "expansion",
+      "packet-exact"
+    ],
+    [
+      "certificate",
+      "growth"
+    ],
+    [
+      "growth",
+      "pressure-sign"
+    ],
+    [
+      "pressure-sign",
+      "geometry"
+    ],
+    [
+      "growth",
+      "geometry"
+    ],
+    [
+      "truncation",
+      "packet-choice"
+    ],
+    [
+      "scale-formulas",
+      "scale-choice"
+    ],
+    [
+      "base",
+      "scale-choice"
+    ],
+    [
+      "base",
+      "first-stage"
+    ],
+    [
+      "first-stage",
+      "stages"
+    ],
+    [
+      "gradient-growth",
+      "stages"
+    ],
+    [
+      "initial-increment",
+      "summability"
+    ],
+    [
+      "scale-formulas",
+      "summability"
+    ],
+    [
+      "stages",
+      "datum"
+    ],
+    [
+      "summability",
+      "datum"
+    ],
+    [
+      "stability",
+      "datum"
+    ],
+    [
+      "datum",
+      "support"
+    ],
+    [
+      "stages",
+      "confinement"
+    ],
+    [
+      "datum",
+      "confinement"
+    ],
+    [
+      "h3-convergence",
+      "confinement"
+    ],
+    [
+      "lifespan-api",
+      "bkm"
+    ],
+    [
+      "bkm",
+      "contradiction"
+    ],
+    [
+      "bkm",
+      "maximal"
+    ],
+    [
+      "recovery",
+      "main"
+    ],
+    [
+      "contradiction",
+      "main"
+    ],
+    [
+      "confinement",
+      "main"
+    ],
+    [
+      "maximal",
+      "main"
+    ],
+    [
+      "support",
+      "main"
+    ]
+  ],
+  "summary": {
+    "BlowupZoo": {
+      "modules": 1623,
+      "lines": 236848,
+      "declarations": 12070,
+      "certificates": 18
+    },
+    "LeanPDE": {
+      "modules": 75,
+      "lines": 12582,
+      "declarations": 603,
+      "certificates": 0
+    },
+    "LeanCAS": {
+      "modules": 215,
+      "lines": 57340,
+      "declarations": 3270,
+      "certificates": 44
+    },
+    "FloatLib": {
+      "modules": 60,
+      "lines": 13494,
+      "declarations": 953,
+      "certificates": 0
+    },
+    "externalModules": 298
+  },
+  "countRoots": [
+    "Euler.Comparator.Solution"
+  ],
+  "stagesOrder": null,
+  "statusTitles": {
+    "proved": "Proved in Lean",
+    "certificate": "Certified computation",
+    "definition": "Definition",
+    "leanpde": "From LeanPDE",
+    "leancas": "From SymLean",
+    "floatlib": "From FloatLib",
+    "challenge": "Challenge statement",
+    "supplied": "Field supplied",
+    "partial": "Field partly supplied",
+    "open": "Field not supplied yet",
+    "step": "Inside other proofs"
+  },
+  "caption": "<strong class=\"oe-figure-number\">Figure</strong> From a packet on a parent flow to exact correction, the scale induction and finite-time breakdown. Arrows follow module imports between stages; they do not identify individual uses of lemmas. <a href=\"../certified.html#cert-map\">Map conventions</a>.",
+  "mode": "viewer",
+  "figureId": "proof-dependency-graph",
+  "figureClass": "",
+  "heading": "",
+  "assets": "dist/openai-euler/assets",
+  "views": [
+    [
+      "parts",
+      "By part of the proof"
+    ],
+    [
+      "files",
+      "By library and folder"
+    ]
+  ],
+  "added": {
+    "deformation": 1790372156,
+    "transverse": 1790372156,
+    "profile": 1790372156,
+    "gevrey": 1790372156,
+    "mean-inverse": 1790372156,
+    "expansion": 1790372156,
+    "truncation": 1790372156,
+    "residual-bound": 1790372156,
+    "correction": 1790372156,
+    "packet-exact": 1790372156,
+    "initial-increment": 1790372156,
+    "certificate": 1790372156,
+    "packet-choice": 1790372156,
+    "base": 1790372156,
+    "support": 1790372156,
+    "limsup": 1790372156,
+    "recovery": 1790372156,
+    "contradiction": 1790372156,
+    "confinement": 1790372156,
+    "maximal": 1790372156,
+    "main": 1790372156,
+    "growth": 1793672865,
+    "pressure-sign": 1793672865,
+    "history": 1793672865,
+    "geometry": 1793672865,
+    "scale-formulas": 1793672865,
+    "scale-choice": 1793672865,
+    "stage": 1793672865,
+    "first-stage": 1793672865,
+    "gradient-growth": 1793672865,
+    "stages": 1793672865,
+    "summability": 1793672865,
+    "stability": 1793672865,
+    "h3-convergence": 1793672865,
+    "lifespan-api": 1793672865,
+    "datum": 1793672865,
+    "bkm": 1793672865,
+    "child-map": 1793934824
+  },
+  "growth": {
+    "deformation": 0.0,
+    "transverse": 0.027,
+    "profile": 0.0541,
+    "gevrey": 0.0811,
+    "mean-inverse": 0.1081,
+    "expansion": 0.1351,
+    "truncation": 0.1622,
+    "residual-bound": 0.1892,
+    "correction": 0.2162,
+    "packet-exact": 0.2432,
+    "initial-increment": 0.2703,
+    "certificate": 0.2973,
+    "packet-choice": 0.3243,
+    "base": 0.3514,
+    "support": 0.3784,
+    "limsup": 0.4054,
+    "recovery": 0.4324,
+    "contradiction": 0.4595,
+    "confinement": 0.4865,
+    "maximal": 0.5135,
+    "main": 0.5405,
+    "growth": 0.5676,
+    "pressure-sign": 0.5946,
+    "history": 0.6216,
+    "geometry": 0.6486,
+    "scale-formulas": 0.6757,
+    "scale-choice": 0.7027,
+    "stage": 0.7297,
+    "first-stage": 0.7568,
+    "gradient-growth": 0.7838,
+    "stages": 0.8108,
+    "summability": 0.8378,
+    "stability": 0.8649,
+    "h3-convergence": 0.8919,
+    "lifespan-api": 0.9189,
+    "datum": 0.9459,
+    "bkm": 0.973,
+    "child-map": 1.0
+  },
+  "metricGroups": [
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1783389772,
+      "modules": 2,
+      "lines": 291,
+      "declarations": 16,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1785427181,
+      "modules": 5,
+      "lines": 628,
+      "declarations": 32,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1785617034,
+      "modules": 2,
+      "lines": 856,
+      "declarations": 46,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1785797716,
+      "modules": 17,
+      "lines": 3494,
+      "declarations": 243,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786238645,
+      "modules": 36,
+      "lines": 8834,
+      "declarations": 630,
+      "certificates": 6
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786584331,
+      "modules": 4,
+      "lines": 2547,
+      "declarations": 134,
+      "certificates": 1
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786722933,
+      "modules": 1,
+      "lines": 174,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1787539256,
+      "modules": 11,
+      "lines": 2697,
+      "declarations": 146,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1788376406,
+      "modules": 1,
+      "lines": 145,
+      "declarations": 6,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1788877694,
+      "modules": 14,
+      "lines": 5785,
+      "declarations": 360,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789489735,
+      "modules": 10,
+      "lines": 1199,
+      "declarations": 115,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789663279,
+      "modules": 5,
+      "lines": 635,
+      "declarations": 51,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789870765,
+      "modules": 2,
+      "lines": 313,
+      "declarations": 25,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789874976,
+      "modules": 1,
+      "lines": 70,
+      "declarations": 3,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790089720,
+      "modules": 9,
+      "lines": 1518,
+      "declarations": 110,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790282578,
+      "modules": 2,
+      "lines": 428,
+      "declarations": 17,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790351299,
+      "modules": 11,
+      "lines": 2028,
+      "declarations": 169,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790529783,
+      "modules": 6,
+      "lines": 650,
+      "declarations": 35,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790990642,
+      "modules": 3,
+      "lines": 386,
+      "declarations": 35,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1791864997,
+      "modules": 1,
+      "lines": 228,
+      "declarations": 7,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792819333,
+      "modules": 3,
+      "lines": 536,
+      "declarations": 23,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "expansion",
+        "first-stage",
+        "geometry",
+        "gevrey",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "profile",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "scale-formulas",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1793168120,
+      "modules": 1,
+      "lines": 79,
+      "declarations": 8,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1767213690,
+      "modules": 1,
+      "lines": 1386,
+      "declarations": 77,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1780884435,
+      "modules": 1,
+      "lines": 238,
+      "declarations": 29,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790282578,
+      "modules": 1,
+      "lines": 104,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "expansion",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1787147469,
+      "modules": 1,
+      "lines": 204,
+      "declarations": 19,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1793320668,
+      "modules": 1,
+      "lines": 81,
+      "declarations": 5,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1767213690,
+      "modules": 1,
+      "lines": 227,
+      "declarations": 12,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1785698727,
+      "modules": 1,
+      "lines": 872,
+      "declarations": 36,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1789870765,
+      "modules": 1,
+      "lines": 62,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1789932044,
+      "modules": 1,
+      "lines": 41,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1789970328,
+      "modules": 1,
+      "lines": 87,
+      "declarations": 5,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790009643,
+      "modules": 1,
+      "lines": 42,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790282578,
+      "modules": 1,
+      "lines": 71,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790372156,
+      "modules": 2,
+      "lines": 220,
+      "declarations": 20,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790529783,
+      "modules": 5,
+      "lines": 565,
+      "declarations": 32,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790565540,
+      "modules": 1,
+      "lines": 121,
+      "declarations": 9,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "first-stage",
+        "gradient-growth",
+        "packet-choice",
+        "scale-choice",
+        "scale-formulas",
+        "stage"
+      ],
+      "added": 1790372156,
+      "modules": 88,
+      "lines": 14227,
+      "declarations": 766,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "first-stage",
+        "gradient-growth",
+        "packet-choice",
+        "scale-choice",
+        "scale-formulas",
+        "stage"
+      ],
+      "added": 1793672865,
+      "modules": 53,
+      "lines": 9702,
+      "declarations": 555,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "base",
+        "first-stage",
+        "gradient-growth",
+        "packet-choice",
+        "scale-choice",
+        "scale-formulas",
+        "stage"
+      ],
+      "added": 1793934824,
+      "modules": 14,
+      "lines": 2712,
+      "declarations": 155,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1784990927,
+      "modules": 12,
+      "lines": 2519,
+      "declarations": 124,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1785427181,
+      "modules": 17,
+      "lines": 3526,
+      "declarations": 162,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786238645,
+      "modules": 8,
+      "lines": 2473,
+      "declarations": 135,
+      "certificates": 5
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786306603,
+      "modules": 1,
+      "lines": 51,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786584331,
+      "modules": 2,
+      "lines": 1076,
+      "declarations": 40,
+      "certificates": 9
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786719522,
+      "modules": 2,
+      "lines": 229,
+      "declarations": 7,
+      "certificates": 1
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1786720257,
+      "modules": 1,
+      "lines": 1751,
+      "declarations": 89,
+      "certificates": 9
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1787539256,
+      "modules": 5,
+      "lines": 1559,
+      "declarations": 115,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1788877694,
+      "modules": 2,
+      "lines": 427,
+      "declarations": 23,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789706702,
+      "modules": 1,
+      "lines": 1902,
+      "declarations": 100,
+      "certificates": 6
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789870765,
+      "modules": 1,
+      "lines": 195,
+      "declarations": 0,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1789874976,
+      "modules": 3,
+      "lines": 180,
+      "declarations": 11,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790351299,
+      "modules": 2,
+      "lines": 777,
+      "declarations": 70,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790369229,
+      "modules": 2,
+      "lines": 500,
+      "declarations": 31,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790439001,
+      "modules": 1,
+      "lines": 77,
+      "declarations": 3,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 55,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1791008352,
+      "modules": 1,
+      "lines": 401,
+      "declarations": 36,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1791864997,
+      "modules": 1,
+      "lines": 704,
+      "declarations": 40,
+      "certificates": 7
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792176028,
+      "modules": 1,
+      "lines": 501,
+      "declarations": 32,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792426642,
+      "modules": 1,
+      "lines": 515,
+      "declarations": 47,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792435278,
+      "modules": 1,
+      "lines": 318,
+      "declarations": 18,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792501125,
+      "modules": 1,
+      "lines": 100,
+      "declarations": 6,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792555138,
+      "modules": 1,
+      "lines": 80,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1792897696,
+      "modules": 1,
+      "lines": 149,
+      "declarations": 13,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1793483921,
+      "modules": 1,
+      "lines": 155,
+      "declarations": 6,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "certificate",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "pressure-sign",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse",
+        "truncation"
+      ],
+      "added": 1793732897,
+      "modules": 1,
+      "lines": 1409,
+      "declarations": 30,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1788123891,
+      "modules": 1,
+      "lines": 193,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1787147469,
+      "modules": 1,
+      "lines": 368,
+      "declarations": 27,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1787539256,
+      "modules": 1,
+      "lines": 185,
+      "declarations": 19,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 144,
+      "declarations": 9,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "mean-inverse",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1791161753,
+      "modules": 1,
+      "lines": 124,
+      "declarations": 6,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "expansion",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1786584331,
+      "modules": 1,
+      "lines": 226,
+      "declarations": 3,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789706702,
+      "modules": 1,
+      "lines": 164,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 120,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1786584331,
+      "modules": 2,
+      "lines": 497,
+      "declarations": 10,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789706702,
+      "modules": 1,
+      "lines": 55,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 4,
+      "lines": 634,
+      "declarations": 36,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790565540,
+      "modules": 1,
+      "lines": 100,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1786584331,
+      "modules": 1,
+      "lines": 83,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790070512,
+      "modules": 1,
+      "lines": 90,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 106,
+      "declarations": 8,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "history",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support",
+        "transverse"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 79,
+      "declarations": 5,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1788663959,
+      "modules": 1,
+      "lines": 145,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789706702,
+      "modules": 2,
+      "lines": 502,
+      "declarations": 21,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790032605,
+      "modules": 1,
+      "lines": 40,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 120,
+      "declarations": 8,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790565540,
+      "modules": 3,
+      "lines": 192,
+      "declarations": 13,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "child-map",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1791161753,
+      "modules": 3,
+      "lines": 206,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1786238645,
+      "modules": 2,
+      "lines": 767,
+      "declarations": 61,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789706702,
+      "modules": 1,
+      "lines": 39,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789870765,
+      "modules": 1,
+      "lines": 82,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789929216,
+      "modules": 1,
+      "lines": 87,
+      "declarations": 3,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 15,
+      "lines": 1931,
+      "declarations": 81,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 4,
+      "lines": 460,
+      "declarations": 20,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1793672865,
+      "modules": 20,
+      "lines": 2518,
+      "declarations": 124,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "h3-convergence",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "scale-choice",
+        "stability",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 66,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "recovery",
+        "residual-bound",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 169,
+      "declarations": 8,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "confinement",
+        "contradiction",
+        "datum",
+        "lifespan-api",
+        "limsup",
+        "main",
+        "maximal",
+        "recovery",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 105,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "contradiction",
+        "limsup",
+        "main",
+        "maximal",
+        "support"
+      ],
+      "added": 1789706702,
+      "modules": 1,
+      "lines": 123,
+      "declarations": 4,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "contradiction",
+        "main",
+        "maximal",
+        "support"
+      ],
+      "added": 1786584331,
+      "modules": 2,
+      "lines": 315,
+      "declarations": 11,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "lifespan-api",
+        "stability"
+      ],
+      "added": 1790372156,
+      "modules": 8,
+      "lines": 1363,
+      "declarations": 87,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "bkm",
+        "lifespan-api",
+        "stability"
+      ],
+      "added": 1793672865,
+      "modules": 66,
+      "lines": 9679,
+      "declarations": 610,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "certificate"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 65,
+      "declarations": 6,
+      "certificates": 6
+    },
+    {
+      "nodes": [
+        "certificate",
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790351299,
+      "modules": 9,
+      "lines": 1697,
+      "declarations": 84,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "certificate",
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1791494719,
+      "modules": 12,
+      "lines": 1941,
+      "declarations": 102,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "certificate",
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1794087123,
+      "modules": 11,
+      "lines": 5217,
+      "declarations": 362,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "confinement",
+        "datum",
+        "deformation",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "recovery",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789970228,
+      "modules": 1,
+      "lines": 87,
+      "declarations": 9,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1789941781,
+      "modules": 1,
+      "lines": 131,
+      "declarations": 3,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1792897696,
+      "modules": 1,
+      "lines": 833,
+      "declarations": 31,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "correction",
+        "expansion",
+        "initial-increment",
+        "packet-exact",
+        "residual-bound",
+        "truncation"
+      ],
+      "added": 1790372156,
+      "modules": 299,
+      "lines": 40564,
+      "declarations": 1995,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "correction",
+        "expansion",
+        "initial-increment",
+        "packet-exact",
+        "residual-bound",
+        "truncation"
+      ],
+      "added": 1793672865,
+      "modules": 13,
+      "lines": 1608,
+      "declarations": 85,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "child-map",
+        "correction",
+        "expansion",
+        "initial-increment",
+        "packet-exact",
+        "residual-bound",
+        "truncation"
+      ],
+      "added": 1793934824,
+      "modules": 21,
+      "lines": 3634,
+      "declarations": 231,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement"
+      ],
+      "added": 1790372156,
+      "modules": 5,
+      "lines": 635,
+      "declarations": 23,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement"
+      ],
+      "added": 1793672865,
+      "modules": 4,
+      "lines": 517,
+      "declarations": 23,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 9,
+      "lines": 924,
+      "declarations": 30,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "correction",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1793672865,
+      "modules": 20,
+      "lines": 2676,
+      "declarations": 64,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1785427181,
+      "modules": 9,
+      "lines": 2591,
+      "declarations": 145,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1785797716,
+      "modules": 1,
+      "lines": 198,
+      "declarations": 9,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1786238645,
+      "modules": 2,
+      "lines": 762,
+      "declarations": 20,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1786584331,
+      "modules": 6,
+      "lines": 1306,
+      "declarations": 46,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1787539256,
+      "modules": 2,
+      "lines": 346,
+      "declarations": 14,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1788877694,
+      "modules": 2,
+      "lines": 928,
+      "declarations": 34,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790282578,
+      "modules": 1,
+      "lines": 234,
+      "declarations": 10,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 81,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1793500329,
+      "modules": 1,
+      "lines": 383,
+      "declarations": 36,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1786584331,
+      "modules": 1,
+      "lines": 573,
+      "declarations": 11,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "geometry",
+        "gradient-growth",
+        "history",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "pressure-sign",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790529783,
+      "modules": 1,
+      "lines": 35,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 16,
+      "lines": 1835,
+      "declarations": 112,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "packet-exact",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1793672865,
+      "modules": 3,
+      "lines": 401,
+      "declarations": 5,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "initial-increment",
+        "main",
+        "maximal",
+        "packet-choice",
+        "scale-choice",
+        "stage",
+        "stages",
+        "summability",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 3,
+      "lines": 425,
+      "declarations": 27,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "main",
+        "maximal",
+        "packet-choice",
+        "scale-choice",
+        "stage",
+        "stages",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 127,
+      "declarations": 9,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "confinement",
+        "datum",
+        "first-stage",
+        "gradient-growth",
+        "main",
+        "maximal",
+        "scale-choice",
+        "stage",
+        "stages",
+        "support"
+      ],
+      "added": 1790372156,
+      "modules": 7,
+      "lines": 913,
+      "declarations": 54,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "contradiction"
+      ],
+      "added": 1790372156,
+      "modules": 8,
+      "lines": 1300,
+      "declarations": 54,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "contradiction",
+        "main",
+        "recovery"
+      ],
+      "added": 1790372156,
+      "modules": 1,
+      "lines": 34,
+      "declarations": 1,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "datum",
+        "geometry",
+        "stages",
+        "support"
+      ],
+      "added": 1793672865,
+      "modules": 8,
+      "lines": 2632,
+      "declarations": 66,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "deformation",
+        "gevrey",
+        "h3-convergence",
+        "profile"
+      ],
+      "added": 1790372156,
+      "modules": 262,
+      "lines": 31925,
+      "declarations": 1698,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "deformation",
+        "gevrey",
+        "h3-convergence",
+        "profile"
+      ],
+      "added": 1793672865,
+      "modules": 325,
+      "lines": 47467,
+      "declarations": 2420,
+      "certificates": 1
+    },
+    {
+      "nodes": [
+        "deformation",
+        "gevrey",
+        "h3-convergence",
+        "profile"
+      ],
+      "added": 1793934824,
+      "modules": 10,
+      "lines": 1611,
+      "declarations": 93,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "growth",
+        "history",
+        "pressure-sign"
+      ],
+      "added": 1793672865,
+      "modules": 50,
+      "lines": 11849,
+      "declarations": 393,
+      "certificates": 10
+    },
+    {
+      "nodes": [
+        "growth",
+        "history",
+        "pressure-sign"
+      ],
+      "added": 1793934824,
+      "modules": 1,
+      "lines": 263,
+      "declarations": 12,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "limsup",
+        "summability"
+      ],
+      "added": 1790372156,
+      "modules": 3,
+      "lines": 224,
+      "declarations": 18,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "limsup",
+        "summability"
+      ],
+      "added": 1793672865,
+      "modules": 7,
+      "lines": 1072,
+      "declarations": 46,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "maximal",
+        "recovery"
+      ],
+      "added": 1790372156,
+      "modules": 14,
+      "lines": 1996,
+      "declarations": 94,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "maximal",
+        "recovery"
+      ],
+      "added": 1793672865,
+      "modules": 3,
+      "lines": 718,
+      "declarations": 53,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "recovery"
+      ],
+      "added": 1790050201,
+      "modules": 6,
+      "lines": 457,
+      "declarations": 26,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "recovery"
+      ],
+      "added": 1790070103,
+      "modules": 1,
+      "lines": 55,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "recovery"
+      ],
+      "added": 1790956510,
+      "modules": 1,
+      "lines": 99,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "main",
+        "recovery"
+      ],
+      "added": 1791161753,
+      "modules": 1,
+      "lines": 44,
+      "declarations": 2,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "mean-inverse"
+      ],
+      "added": 1790372156,
+      "modules": 125,
+      "lines": 17892,
+      "declarations": 970,
+      "certificates": 1
+    },
+    {
+      "nodes": [
+        "transverse"
+      ],
+      "added": 1790372156,
+      "modules": 106,
+      "lines": 16534,
+      "declarations": 880,
+      "certificates": 0
+    },
+    {
+      "nodes": [
+        "transverse"
+      ],
+      "added": 1793672865,
+      "modules": 29,
+      "lines": 4236,
+      "declarations": 185,
+      "certificates": 0
+    }
+  ],
+  "metricTotals": {
+    "modules": 1973,
+    "lines": 320264,
+    "declarations": 16896,
+    "certificates": 62
+  },
+  "metricDescription": "Source files represented by the visible boxes, within the recorded import closure; shared files counted once.",
+  "metricCertificateLabel": "Certified computations",
+  "metricInventoryRemainder": 0,
+  "layout": {
+    "parts": {
+      "deformation": [
+        0.7142,
+        0.0875,
+        0.8183,
+        0.114
+      ],
+      "transverse": [
+        0.5806,
+        0.0875,
+        0.7012,
+        0.114
+      ],
+      "profile": [
+        0.4619,
+        0.0885,
+        0.5676,
+        0.1129
+      ],
+      "gevrey": [
+        0.4623,
+        0.0407,
+        0.5624,
+        0.0672
+      ],
+      "mean-inverse": [
+        0.4363,
+        0.272,
+        0.549,
+        0.306
+      ],
+      "expansion": [
+        0.3157,
+        0.2757,
+        0.4237,
+        0.3022
+      ],
+      "truncation": [
+        0.594,
+        0.3325,
+        0.6862,
+        0.357
+      ],
+      "residual-bound": [
+        0.3066,
+        0.3315,
+        0.4328,
+        0.358
+      ],
+      "correction": [
+        0.4044,
+        0.2239,
+        0.5211,
+        0.2503
+      ],
+      "packet-exact": [
+        0.1458,
+        0.3315,
+        0.2798,
+        0.358
+      ],
+      "child-map": [
+        0.4596,
+        0.3315,
+        0.581,
+        0.358
+      ],
+      "initial-increment": [
+        0.4458,
+        0.3834,
+        0.5601,
+        0.4099
+      ],
+      "certificate": [
+        0.7118,
+        0.1635,
+        0.838,
+        0.1954
+      ],
+      "growth": [
+        0.7268,
+        0.2228,
+        0.8324,
+        0.2513
+      ],
+      "pressure-sign": [
+        0.7185,
+        0.2757,
+        0.8502,
+        0.3022
+      ],
+      "history": [
+        0.851,
+        0.1662,
+        0.9653,
+        0.1927
+      ],
+      "geometry": [
+        0.7264,
+        0.3264,
+        0.847,
+        0.3631
+      ],
+      "packet-choice": [
+        0.7122,
+        0.3834,
+        0.8407,
+        0.4099
+      ],
+      "base": [
+        0.2325,
+        0.4594,
+        0.335,
+        0.4838
+      ],
+      "scale-formulas": [
+        0.3476,
+        0.4594,
+        0.4533,
+        0.4838
+      ],
+      "scale-choice": [
+        0.2795,
+        0.5042,
+        0.4064,
+        0.5306
+      ],
+      "stage": [
+        0.2846,
+        0.551,
+        0.4012,
+        0.5754
+      ],
+      "first-stage": [
+        0.1931,
+        0.5967,
+        0.324,
+        0.6212
+      ],
+      "gradient-growth": [
+        0.3366,
+        0.5957,
+        0.4533,
+        0.6222
+      ],
+      "stages": [
+        0.2621,
+        0.6427,
+        0.389,
+        0.6712
+      ],
+      "summability": [
+        0.471,
+        0.7209,
+        0.5822,
+        0.7473
+      ],
+      "stability": [
+        0.324,
+        0.7209,
+        0.458,
+        0.7473
+      ],
+      "h3-convergence": [
+        0.214,
+        0.7688,
+        0.3409,
+        0.7953
+      ],
+      "lifespan-api": [
+        0.2136,
+        0.7219,
+        0.3114,
+        0.7463
+      ],
+      "datum": [
+        0.3539,
+        0.7679,
+        0.4816,
+        0.7964
+      ],
+      "support": [
+        0.4474,
+        0.817,
+        0.5822,
+        0.8455
+      ],
+      "bkm": [
+        0.0303,
+        0.8181,
+        0.1525,
+        0.8445
+      ],
+      "limsup": [
+        0.1651,
+        0.819,
+        0.2889,
+        0.8434
+      ],
+      "confinement": [
+        0.3019,
+        0.819,
+        0.4344,
+        0.8434
+      ],
+      "recovery": [
+        0.337,
+        0.8954,
+        0.4623,
+        0.9293
+      ],
+      "contradiction": [
+        0.0528,
+        0.8991,
+        0.1868,
+        0.9255
+      ],
+      "maximal": [
+        0.1994,
+        0.8991,
+        0.324,
+        0.9255
+      ],
+      "main": [
+        0.3177,
+        0.9498,
+        0.4627,
+        0.9742
+      ]
+    },
+    "files": {
+      "deformation": [
+        0.4596,
+        0.114,
+        0.5269,
+        0.1443
+      ],
+      "profile": [
+        0.5351,
+        0.1151,
+        0.6034,
+        0.143
+      ],
+      "gevrey": [
+        0.5384,
+        0.0466,
+        0.6031,
+        0.0769
+      ],
+      "h3-convergence": [
+        0.369,
+        0.114,
+        0.4511,
+        0.1443
+      ],
+      "transverse": [
+        0.62,
+        0.114,
+        0.698,
+        0.1443
+      ],
+      "mean-inverse": [
+        0.7516,
+        0.1096,
+        0.8245,
+        0.1484
+      ],
+      "expansion": [
+        0.5547,
+        0.3544,
+        0.6246,
+        0.3847
+      ],
+      "truncation": [
+        0.6098,
+        0.415,
+        0.6695,
+        0.4429
+      ],
+      "residual-bound": [
+        0.8554,
+        0.4138,
+        0.937,
+        0.4441
+      ],
+      "correction": [
+        0.633,
+        0.3544,
+        0.7085,
+        0.3847
+      ],
+      "packet-exact": [
+        0.6779,
+        0.4138,
+        0.7646,
+        0.4441
+      ],
+      "child-map": [
+        0.5228,
+        0.4138,
+        0.6014,
+        0.4441
+      ],
+      "initial-increment": [
+        0.773,
+        0.4138,
+        0.847,
+        0.4441
+      ],
+      "certificate": [
+        0.2708,
+        0.1109,
+        0.3525,
+        0.1474
+      ],
+      "geometry": [
+        0.1089,
+        0.3486,
+        0.1869,
+        0.3905
+      ],
+      "stages": [
+        0.1048,
+        0.5933,
+        0.1869,
+        0.6259
+      ],
+      "datum": [
+        0.1005,
+        0.6497,
+        0.1831,
+        0.6823
+      ],
+      "support": [
+        0.0997,
+        0.7059,
+        0.1869,
+        0.7385
+      ],
+      "growth": [
+        0.304,
+        0.2056,
+        0.3723,
+        0.2382
+      ],
+      "pressure-sign": [
+        0.2956,
+        0.2616,
+        0.3808,
+        0.2919
+      ],
+      "history": [
+        0.3889,
+        0.2616,
+        0.4629,
+        0.2919
+      ],
+      "packet-choice": [
+        0.3527,
+        0.486,
+        0.4358,
+        0.5163
+      ],
+      "base": [
+        0.2943,
+        0.3556,
+        0.3606,
+        0.3835
+      ],
+      "scale-formulas": [
+        0.3688,
+        0.3556,
+        0.4371,
+        0.3835
+      ],
+      "scale-choice": [
+        0.2946,
+        0.4138,
+        0.3767,
+        0.4441
+      ],
+      "stage": [
+        0.2688,
+        0.4872,
+        0.3443,
+        0.5151
+      ],
+      "first-stage": [
+        0.3525,
+        0.5408,
+        0.4371,
+        0.5687
+      ],
+      "gradient-growth": [
+        0.2688,
+        0.5396,
+        0.3443,
+        0.5699
+      ],
+      "summability": [
+        0.4833,
+        0.486,
+        0.5552,
+        0.5163
+      ],
+      "limsup": [
+        0.4996,
+        0.5957,
+        0.5797,
+        0.6236
+      ],
+      "stability": [
+        0.1352,
+        0.114,
+        0.2219,
+        0.1443
+      ],
+      "lifespan-api": [
+        0.1071,
+        0.0477,
+        0.1704,
+        0.0757
+      ],
+      "bkm": [
+        0.0477,
+        0.114,
+        0.1268,
+        0.1443
+      ],
+      "confinement": [
+        0.4438,
+        0.7954,
+        0.5294,
+        0.8234
+      ],
+      "contradiction": [
+        0.1479,
+        0.2067,
+        0.2346,
+        0.237
+      ],
+      "recovery": [
+        0.6302,
+        0.8803,
+        0.7113,
+        0.9191
+      ],
+      "maximal": [
+        0.5412,
+        0.8845,
+        0.6218,
+        0.9148
+      ],
+      "main": [
+        0.5412,
+        0.9425,
+        0.635,
+        0.9705
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "c20.q": {
+    "label": "concentration scale $q$",
+    "text": "The positive root of $q-z^2q^{2h}=\\tau$. It is comparable to $\\tau+|z|^{1/D}$ and vanishes only at the singular point $z=0$, $\\tau=0$."
+  },
+  "c20.flat": {
+    "label": "flat",
+    "text": "A field is flat when every derivative is $O(q^N)$ for every $N$: it vanishes to infinite order at the singular point."
+  },
+  "c20.phasemap": {
+    "label": "phase map",
+    "text": "The map $Y(r,t)$ into the auxiliary torus $\\mathbb T^2$ along which the extended pulse fields are evaluated to get physical velocities."
+  }
+}

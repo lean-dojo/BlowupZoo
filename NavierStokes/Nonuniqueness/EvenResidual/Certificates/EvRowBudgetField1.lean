@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+module
+
+public import NavierStokes.Nonuniqueness.EvenResidual.RowBudget
+public import CAS.Numerics.NatLiteral
+public import CAS.Numerics.Tactic
+
+-- Compiled producers used by nat_literal% while elaborating these stored tables.
+meta import NavierStokes.Nonuniqueness.EvenResidual.RowBudget -- shake: keep
+meta import CAS.Numerics.PackedSlots -- shake: keep
+
+/-!
+# The budget numbers of the even field series, fields 5 to 9
+
+The numerators `evSL1Nat a p` and `evXANat a p` of the bounds of the `ℓ¹` errors and sizes of
+the even field series `p < 16` of the fields `5 ≤ a ≤ 9`, computed during elaboration, and
+their check with `cega [fast]`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.EvenResidual
+
+open CAS.Numerics
+
+/-- The numerators `evSL1Nat (5 + i) p` (slots `16 i + p` of `256` bits). -/
+def evSL1Lit1 : ℕ :=
+  nat_literal% (packSlots 256 80 fun t ↦ evSL1Nat (5 + t / 16) (t % 16))
+
+/-- The numerators `evXANat (5 + i) p` (slots `16 i + p` of `256` bits). -/
+def evXALit1 : ℕ :=
+  nat_literal% (packSlots 256 80 fun t ↦ evXANat (5 + t / 16) (t % 16))
+
+/-- For fields 5 through 9, both 256-bit literal tables reproduce the computed error and size
+numerators for all sixteen series, at slot `16*i+p` within this field block. -/
+theorem evFieldBudgetLit1_check : ∀ i : Fin 5, natAll 16 (fun p ↦
+    Nat.beq (slot 256 (16 * i + p) evSL1Lit1) (evSL1Nat (5 + i) p) &&
+      Nat.beq (slot 256 (16 * i + p) evXALit1) (evXANat (5 + i) p)) = true := by
+  cega [fast, batch := 1]
+
+end NavierStokes.Nonuniqueness.EvenResidual

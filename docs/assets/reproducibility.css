@@ -1,0 +1,5 @@
+.record-page{margin:0 auto;padding:42px 24px 70px;max-width:950px;min-height:0;transition:none}.record-page h1{font:500 36px/1.25 var(--serif);margin:0 0 26px}.record-page article h2{margin-top:42px}.record-page pre{overflow-x:auto;white-space:pre;padding:16px;background:var(--proof);border:1px solid var(--line);font-size:13px}.record-page p code,.record-page td code{overflow-wrap:anywhere}.record-page table{width:100%}.record-page .table-scroll{max-width:100%}.record-return{margin-left:auto;font:13px var(--ui);text-decoration:none}@media(max-width:600px){.record-page{padding:30px 20px 50px}.record-page h1{font-size:30px}.record-return{font-size:11px}.record-page pre{font-size:12px}.masthead .project{min-width:0}}@media print{.masthead,.skip{display:none}.record-page{max-width:none;padding:0;margin:0}.record-page pre{white-space:pre-wrap;overflow:visible}.record-page article h2{break-after:avoid}.record-page tr{break-inside:avoid}}
+
+#code-organization details{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:4px}
+#code-organization summary{cursor:pointer;font-weight:600}
+#code-organization details>p:first-of-type{margin-top:16px}

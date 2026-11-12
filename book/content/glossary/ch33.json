@@ -1,0 +1,62 @@
+{
+  "c33.module": {
+    "label": "module",
+    "text": "One Lean file, named by its path with dots in place of slashes and without the .lean suffix. A module lists the modules it needs in import lines, and Lean checks it only after all of them."
+  },
+  "c33.importdepth": {
+    "label": "import depth",
+    "text": "Zero for a module that imports no module of the package, and otherwise one more than the largest import depth among the package modules it imports. It is the length of the longest chain of imports below the module."
+  },
+  "c33.decidekernel": {
+    "label": "decide +kernel",
+    "text": "A tactic that proves a proposition with a decision procedure by asking the Lean kernel itself to evaluate the procedure to true. The result is an ordinary proof term, checked like any other, with no compiled code in the trusted base."
+  },
+  "c33.comparator": {
+    "label": "Comparator",
+    "text": "A program of the Lean FRO that builds a challenge module and a solution module in a sandbox, exports their compiled declarations, checks that the named theorems and every constant their statements use are identical terms in both, checks the axioms, and replays the solution in the kernel and optionally in a second kernel."
+  },
+  "c33.auxtheorem": {
+    "label": "auxiliary theorem",
+    "text": "A theorem that Lean creates while elaborating a definition, to hold a small proof the definition needs, such as the proof that 2 is not zero behind a numeral of type Fin 2. It is named after the first declaration of the module that needs it, with the suffix _proof_1, and later declarations reuse it."
+  },
+  "c33.trustedbase": {
+    "label": "trusted base",
+    "text": "Everything that has to be correct for a checked proof to mean what its statement says: the kernel, the permitted axioms, the statement files with Mathlib under them, and the programs that build, export and sandbox the check. The proof itself is not part of it."
+  },
+  "c33.lake": {
+    "label": "Lake",
+    "text": "Lean's build tool. It reads the project description, fetches the pinned dependencies, and compiles the files in import order, which checks every proof in them."
+  },
+  "c33.mathlib": {
+    "label": "Mathlib",
+    "text": "The community library of formalized mathematics for Lean, covering analysis, measure theory, linear algebra and much more. The project takes its standard results from it."
+  },
+  "c33.floatlib": {
+    "label": "FloatLib",
+    "text": "A Lean library for certified numerics. Its containment theorems say that an interval with rational endpoints, computed by the library, contains the true value of a function such as $\\exp$ or $\\log$."
+  },
+  "c33.interval": {
+    "label": "interval arithmetic",
+    "text": "Computing with intervals instead of single numbers, so that every result is an interval guaranteed to contain the exact value."
+  },
+  "c33.sorry": {
+    "label": "sorry",
+    "text": "A Lean placeholder that closes any goal without a proof. Lean accepts it with a warning, so a file that uses it states a claim without proving it."
+  },
+  "c33.hasderivat": {
+    "label": "HasDerivAt",
+    "text": "Mathlib's predicate saying that a function has a given derivative at a point: HasDerivAt U (U₁ t) t means $U'(t)=U_1(t)$."
+  },
+  "c33.kernel": {
+    "label": "kernel",
+    "text": "The small core of Lean that checks proofs. Everything else, including the automation that searches for proofs, only produces proofs for the kernel to check."
+  },
+  "c33.axiom": {
+    "label": "axiom",
+    "text": "A statement assumed without proof. The final theorems use only Lean's three standard axioms: propositional extensionality, the axiom of choice and the soundness of quotients."
+  },
+  "c33.nanoda": {
+    "label": "nanoda",
+    "text": "A second, independently written implementation of Lean's kernel. The Comparator can recheck the exported proofs with it. The configurations here leave it off."
+  }
+}

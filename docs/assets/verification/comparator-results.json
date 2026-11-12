@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-10-09T16:37:42.554818-07:00",
+  "lean": "4.34.0",
+  "comparator_revision": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+  "lean4export_revision": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "kernel_subset": {
+    "status": "passed",
+    "configuration": "Verification/Comparator/kernel.json",
+    "log": "_out/afm-research/comparator/kernel-full-subset/command.log",
+    "selected_theorems": [
+      "LeanPDEComparator.shared_log_panel",
+      "LeanPDEComparator.energy_boundary",
+      "PDE.Symbolic.Continuum.RationalInterval.translatedLogPanelInterval_sound",
+      "PDE.Analysis.abs_sum_moment_products_le_of_trace_le"
+    ],
+    "checker": "Comparator built-in Lean kernel"
+  },
+  "canonical_native": {
+    "status": "rejected_by_strict_axiom_policy",
+    "configuration": "Verification/Comparator/canonical.json",
+    "log": "_out/afm-research/comparator/canonical-native/command.log",
+    "first_illegal_axiom": "_private.PDE.Blowup.DeGregorio.Certificates.SlopeResidual.Rows.0.PDE.Blowup.DeGregorio.Profiles.GlobalReplay.replay_rows_checked.finiteBatchFamily_1_5._native.cegaFast.ax_3"
+  },
+  "full_kernel_build": "not_run",
+  "independent_external_kernel": "not_configured",
+  "sandbox": {
+    "backend": "Bubblewrap",
+    "host_linux": "5.4",
+    "architecture": "x86_64",
+    "probe_results": [
+      "allowed directory write passed",
+      "outside write denied",
+      "IPv4 socket denied",
+      "Unix-domain socket denied"
+    ]
+  },
+  "fixture_sha256": {
+    "Verification/Comparator/lakefile.toml": "e4f7fa4123c1fd018dcf44e24af690888de3fafc52ae841f426c781d1f8e5f18",
+    "Verification/Comparator/Challenge.lean": "ce293d05cec622238681f7f615b41259344e54cf3d3d30da5d77eb0f36e8a017",
+    "Verification/Comparator/README.md": "ef4fe7c0e37f66642b4cd2e344bc2d592cbeda9384de0765a5ca8d3a9b32760e",
+    "Verification/Comparator/sandbox.py": "3e9fc7601cf138861d279eae2e390b8d66b44c2e4220e59afe4044c067e18173",
+    "Verification/Comparator/lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "Verification/Comparator/kernel.json": "0b1a480b71287fbb2bc7e47aa48b57f4d9b4eabd74fbfefb5cca8c198138b238",
+    "Verification/Comparator/canonical.json": "4a60184ba10570cf5b13721cfd3bac34684653178894aaa05d9c07369d9c12d4",
+    "Verification/Comparator/lake-manifest.json": "d2dd954862f6459b50788e8c93747d42f9234f5c984daed4af9dc8e24a57e778",
+    "Verification/Comparator/.gitignore": "3c12caa05648d2349bcc91bdb2009fffeb683b46e87c046aee2ead1f624987c7",
+    "Verification/Comparator/Solution.lean": "ce293d05cec622238681f7f615b41259344e54cf3d3d30da5d77eb0f36e8a017"
+  }
+}

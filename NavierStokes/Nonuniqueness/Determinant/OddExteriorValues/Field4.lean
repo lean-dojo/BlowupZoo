@@ -1,0 +1,48 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Determinant.OddExteriorProgram
+
+/-!
+# The odd exterior program of the field 4
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Determinant
+
+/-- The exact exterior-program integer for field 4, radial component 0, contracts
+its 301 by 150 table integers against rounded radial difference moments and angular
+sum moments with shift 1. The real energy bound additionally needs
+the moment-error allowance and scaling. -/
+theorem oddExtValue_4_0 :
+    oddExtValue 4 0 =
+      4240004083549624954322619861232683804000256 := by
+  decide +kernel
+
+/-- The exact exterior-program integer for field 4, polar component 1, contracts
+its 301 by 150 table integers against rounded radial difference moments and angular
+difference moments with shift 1. The real energy bound additionally needs
+the moment-error allowance and scaling. -/
+theorem oddExtValue_4_1 :
+    oddExtValue 4 1 =
+      3870071343012507289329117304969611567431680 := by
+  decide +kernel
+
+/-- The exact exterior-program integer for field 4, swirl component 2, contracts
+its 301 by 150 table integers against rounded radial difference moments and angular
+difference moments with shift 2. The real energy bound additionally needs
+the moment-error allowance and scaling. -/
+theorem oddExtValue_4_2 :
+    oddExtValue 4 2 =
+      2969146545246730272065268772048617033433088 := by
+  decide +kernel
+
+end NavierStokes.Nonuniqueness.Determinant

@@ -1,0 +1,18 @@
+/* Styles specific to the unforced Euler paper tab. */
+.oe-legend span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--stage-color);border:1px solid var(--stage-stroke);margin-right:6px;border-radius:2px}
+.oe-legend-packets{--stage-color:#f6f0e1;--stage-stroke:#9b7b3f}
+.oe-legend-correction{--stage-color:#eaf1f8;--stage-stroke:#52799a}
+.oe-legend-amplification{--stage-color:#eaf3ec;--stage-stroke:#537d60}
+.oe-legend-iteration{--stage-color:#f0edf6;--stage-stroke:#817296}
+.oe-legend-limit{--stage-color:#f9eee1;--stage-stroke:#ad7842}
+.oe-legend-statement{--stage-color:#eeeeec;--stage-stroke:#6c6f6d}
+.oe-table td .lean-button{display:block;margin:0 0 4px}
+.oe-table caption code{font-size:.85em}
+.oe-references{font-size:15px!important}
+@media screen and (max-width:600px){
+.oe-table,.oe-table caption,.oe-table tbody{display:block}
+.oe-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.oe-table tbody tr{display:block;padding:15px 0;border-bottom:1px solid var(--line)}
+.oe-table tbody th,.oe-table tbody td{display:block;padding:0;border:0;width:auto}
+.oe-table tbody th{margin-bottom:6px}
+}

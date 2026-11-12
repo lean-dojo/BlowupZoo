@@ -1,0 +1,219 @@
+{
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "kind": "mathematical-dependencies",
+  "nodes": [
+    {
+      "id": "data",
+      "label": "Exact coefficient data",
+      "anchor": "ns-candidate",
+      "source": "ns-data",
+      "description": "The frozen refined candidate fixes 1200 radial and 150 angular modes at scale 22.",
+      "uses": "Stored binary64 words and the divergence reconstruction.",
+      "gives": "An exact 1200 \u00d7 150 refined candidate at scale 22."
+    },
+    {
+      "id": "residual",
+      "label": "Continuum residual",
+      "anchor": "ns-certificates",
+      "source": "ns-compact-residual",
+      "description": "The residual-energy estimate bounds the continuum field, including the compactified endpoints.",
+      "uses": "Row checks, factor-table bounds, coefficient errors, and the volume conversion.",
+      "gives": "The continuum L2 residual is at most \u03b5\u1d64 = 7/5000000."
+    },
+    {
+      "id": "capture",
+      "label": "Compensation and capture",
+      "anchor": "ns-coercivity",
+      "source": "ns-profile",
+      "description": "Quadratic-form and finite-rank bounds control the directions that obstruct coercivity.",
+      "uses": "Fluid compensation and even/odd capture certificates.",
+      "gives": "Positive coercivity after the finite-rank losses."
+    },
+    {
+      "id": "even",
+      "label": "19 even fields \u00b7 correction",
+      "anchor": "ns-budget",
+      "source": "ns-budget",
+      "description": "Exact rational residual, nonlinear, and coercivity budgets close the profile-correction theorem.",
+      "uses": "\u03b5\u1d64 + C\u208ar\u2080\u00b2 \u2264 a r\u2080 and a r\u2080\u00b2 \u2264 4b r\u2081\u00b2.",
+      "gives": "Corrections on every ball of radius at least 32, with uniform bounds."
+    },
+    {
+      "id": "odd",
+      "label": "25 odd fields \u00b7 determinant",
+      "anchor": "ns-determinant",
+      "source": "ns-determinant",
+      "description": "Cross-integral enclosures prove the strict negative determinant used in the spectral criterion.",
+      "uses": "Continuum cross-integral enclosures for 25 odd fields.",
+      "gives": "The exact finite-rank determinant is strictly negative."
+    },
+    {
+      "id": "profile",
+      "label": "Exact smooth profile",
+      "anchor": "ns-exact-profile",
+      "source": "ns-smooth",
+      "description": "Uniform ball estimates, exhaustion, and regularity yield the exact smooth profile and pressure.",
+      "uses": "Uniform ball bounds, local compactness, and elliptic regularity.",
+      "gives": "A smooth exact profile, its pressure, and a controlled finite-rank correction."
+    },
+    {
+      "id": "eigen",
+      "label": "Positive unstable eigenvalue",
+      "anchor": "ns-eigen-errors",
+      "source": "ns-eigen",
+      "description": "The protected error margin carries the spectral criterion to the exact profile.",
+      "uses": "A negative determinant, solvability, and 1 \u2212 \u03b8 \u2212 \u03b4 \u2212 \u03b5tG > 0.",
+      "gives": "A nonzero weak eigenfunction with a positive evolution eigenvalue."
+    },
+    {
+      "id": "unstable",
+      "label": "UnstableProfile",
+      "anchor": "ns-solutions",
+      "source": "ns-unstable",
+      "description": "The profile, pressure, far field, and weak unstable eigenmode meet the general PDE interface.",
+      "uses": "The smooth profile, far-field datum, decay estimates, and instability.",
+      "gives": "The hypotheses of the general nonuniqueness construction."
+    },
+    {
+      "id": "localize",
+      "label": "Explicit homogeneous cutoff",
+      "anchor": "ns-localization",
+      "source": "ns-localization-divergence",
+      "description": "A tangential correction cancels the cutoff divergence. The exterior field has L4 norm proportional to R^(-1/4).",
+      "uses": "Degree-minus-one homogeneity and distributional divergence-freeness.",
+      "gives": "A compactly supported datum and an exterior field small in L4 for large R."
+    },
+    {
+      "id": "ancient",
+      "label": "Localized ancient solution family",
+      "anchor": "ns-ancient",
+      "source": "ns-terminal-coordinate",
+      "description": "The stable and unstable Green kernels give a contraction for each prescribed unstable terminal coordinate.",
+      "uses": "An exponential dichotomy, small cutoff terms, and two contraction budgets.",
+      "gives": "An ancient correction for every parameter s, with PZ\u02e2(0) = s c\u2080e."
+    },
+    {
+      "id": "trace",
+      "label": "Common strong initial trace",
+      "anchor": "ns-common-trace",
+      "source": "ns-physical-trace",
+      "description": "Heat continuity and the physical L2 dilation factor t^(1/4) give the same initial datum for every parameter.",
+      "uses": "The exact heat/profile decomposition and bounded ancient corrections.",
+      "gives": "Strong L2 convergence to one parameter-independent datum."
+    },
+    {
+      "id": "energy",
+      "label": "Suitable Leray\u2013Hopf class",
+      "anchor": "ns-energy",
+      "source": "ns-general",
+      "description": "Pressure, initial-trace, dissipation, and local energy estimates establish the required weak-solution class.",
+      "uses": "Pressure bounds, dissipation, the initial trace, and weak formulation.",
+      "gives": "Suitable Leray\u2013Hopf solutions of the unforced equations."
+    },
+    {
+      "id": "norms",
+      "label": "Endpoint norms and smoothness",
+      "anchor": "ns-integrability",
+      "source": "ns-endpoint",
+      "description": "The mixed-norm theorem includes infinite exponents. Terminal regularity is established separately.",
+      "uses": "Dilation estimates, the cutoff bounds, and terminal regularity.",
+      "gives": "Mixed norms for 3/q + 2/s > 1, including infinite exponents."
+    },
+    {
+      "id": "distinct",
+      "label": "Space-time distinctness",
+      "anchor": "ns-distinctness",
+      "source": "ns-distinct",
+      "description": "Weak time continuity turns space-time equality into terminal equality, contradicting slice separation.",
+      "uses": "The preserved terminal projection, Fubini, and weak L2 time continuity.",
+      "gives": "Different parameters give different space-time equivalence classes."
+    },
+    {
+      "id": "main",
+      "label": "NavierStokes.nonuniqueness",
+      "anchor": "ns-main-statement",
+      "source": "ns-main",
+      "description": "The frozen certificates and general construction give infinitely many distinct suitable solutions with a common datum.",
+      "uses": "The frozen unstable profile and the complete general construction.",
+      "gives": "An infinite pairwise distinct sequence at parameters 1/(n + 2)."
+    }
+  ],
+  "edges": [
+    [
+      "data",
+      "residual"
+    ],
+    [
+      "data",
+      "capture"
+    ],
+    [
+      "residual",
+      "even"
+    ],
+    [
+      "capture",
+      "even"
+    ],
+    [
+      "capture",
+      "odd"
+    ],
+    [
+      "even",
+      "profile"
+    ],
+    [
+      "odd",
+      "eigen"
+    ],
+    [
+      "profile",
+      "eigen"
+    ],
+    [
+      "profile",
+      "unstable"
+    ],
+    [
+      "eigen",
+      "unstable"
+    ],
+    [
+      "unstable",
+      "localize"
+    ],
+    [
+      "localize",
+      "ancient"
+    ],
+    [
+      "ancient",
+      "trace"
+    ],
+    [
+      "trace",
+      "energy"
+    ],
+    [
+      "trace",
+      "norms"
+    ],
+    [
+      "trace",
+      "distinct"
+    ],
+    [
+      "energy",
+      "main"
+    ],
+    [
+      "norms",
+      "main"
+    ],
+    [
+      "distinct",
+      "main"
+    ]
+  ]
+}

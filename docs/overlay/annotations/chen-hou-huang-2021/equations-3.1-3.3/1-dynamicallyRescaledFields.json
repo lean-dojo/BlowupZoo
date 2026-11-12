@@ -1,0 +1,88 @@
+{
+  "id": "chh:equations-3.1-3.3",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "Close match: For every a, a classical solution of (1.3) gives under (3.1) a classical solution of (3.2). The scale laws of (3.3) are taken in differential form, C_ω′ = c_ω C_ω, C_l′ = −c_l C_l and t′ = C_ω, and the spatial scale is positive.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.158497, 0.700616, 0.682906, 0.157628]
+      },
+      "title": "The dynamic rescaling (3.1) to (3.3)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalSolutionOn.dynamicallyRescaledFields",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalSolutionOn.dynamicallyRescaledFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalSolutionOn.dynamicallyRescaledFields\n    (a : ℝ) (data : DynamicRescalingData) (fields : Fields)\n    (physicalTimes rescaledTimes : Set ℝ)\n    (hsolution : IsClassicalSolutionOn a fields physicalTimes)\n    (htime : Set.MapsTo data.physicalTime rescaledTimes physicalTimes)\n    (hlaws : ∀ τ ∈ rescaledTimes, SatisfiesDynamicScaleODEsAt data τ)\n    (hscale : ∀ τ ∈ rescaledTimes, 0 < data.spatialScale τ) :\n    IsClassicalRescaledSolutionOn a (dynamicallyRescaledFields data fields)\n      data.spatialRate data.vorticityRate rescaledTimes where",
+            "line": 355
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling.lean",
+            "fragment": "L355"
+          }
+        }
+      }
+    }
+  ]
+}

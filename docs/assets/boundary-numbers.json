@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "total": 26642,
+    "totalLines": 2359893,
+    "certificates": 25961,
+    "analysis": 681,
+    "analysisLines": 201446,
+    "boussinesqAnalysis": 453,
+    "eulerAnalysis": 228,
+    "eulerAnalysisLines": 106244,
+    "general": 465,
+    "generalLines": 154099
+  },
+  "bundleFields": 32,
+  "finiteRank": {
+    "functionals": 30,
+    "modes": 34
+  }
+}

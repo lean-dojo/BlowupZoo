@@ -1,0 +1,34 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+module
+
+public import NavierStokes.Nonuniqueness.EvenResidual.GramBlocks
+public import CAS.Numerics.NatLiteral
+
+-- Compiled producers used by nat_literal% while elaborating these stored tables.
+meta import NavierStokes.Nonuniqueness.EvenResidual.GramBlocks -- shake: keep
+
+/-!
+# The even node sums of the nodes 250 to 299
+
+The node sums of the nodes `250` to `299` (`evGramBlockLit5`), computed during elaboration
+by `evGramBlockPack`; the kernel compares every slot with its node sum (`evGramBlock5_spec`).
+Written by `Computation/EvenResidual/even-gram-modules.py`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.EvenResidual
+
+/-- The node sums of the nodes `250` to `299`. -/
+def evGramBlockLit5 : ℕ := nat_literal% (evGramBlockPack 250 50)
+
+/-- The 384-bit signed slot `19 * s + a` of `evGramBlockLit5` stores the sum of `evNodeTerm s i a`
+over nodes `250 ≤ i < 300`, for `s < 8` and `a < 19`. -/
+theorem evGramBlock5_spec : EvGramBlockSpec evGramBlockLit5 250 50 :=
+  evGramBlockSpec_of_check (by decide +kernel)
+
+end NavierStokes.Nonuniqueness.EvenResidual

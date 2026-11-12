@@ -1,0 +1,813 @@
+{
+ "package": "closure route",
+ "source": {
+  "repository": "HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328"
+ },
+ "measure": "Euclidean volume on R^3 (Lean's volume) throughout. The ball eigenvectors of eig.mat are E-normalized in the quadrant convention (Euclidean / (4 pi)); every finite-rank field is divided by sqrt(4 pi), which leaves g, K7, |G^U|, |G^v|, lambda_j, K5, K6, eps3, eps4 unchanged and divides A, I, sup norms and pointwise map norms by sqrt(4 pi). The source pairing is Euclidean / (4 pi 22^2).",
+ "status": "float64 study, untrusted; every value below is a target for a certificate package",
+ "i_profile_closure": {
+  "statement": "NavierStokes.exists_solenoidal_transport_correction_of_finiteRank, hbudget and hgradient",
+  "common": {
+   "eps": "7/5000000",
+   "eps_float": 1.276793506099686e-06,
+   "eps_source": "--eps",
+   "g": "139/25",
+   "sqrt_g_upper": "235797/100000",
+   "A": "51/200",
+   "A_float": 0.24220750642558797,
+   "I": "693/1000",
+   "I_float": 0.6592000679284301,
+   "M3": "89087247/20000000",
+   "M1": "11674167167624/13025592643725",
+   "M1_float": 0.8962484461885855,
+   "M2": "16216501692880892408/3618220142630298211875",
+   "M2_float": 0.004481900230949507,
+   "K5": "180008/390825",
+   "K6": "1089/2500",
+   "eps4": "121/10000",
+   "eps4_form": "operator (see v_labels.eps4)",
+   "eps3": "1/100000000",
+   "p0": "329/5",
+   "delta_Q": "1/5000"
+  },
+  "published_phi": {
+   "K7_operator": 0.00017904807304034776,
+   "K7_operator_residual": "unprojected, with the stored pressures",
+   "K7_trace": 0.0002631440163240891,
+   "K7_scalar_form_sqrt_g_lambda_max_G_r": 0.00045931893161980426,
+   "a": 0.046339051696010145,
+   "b": 0.10375155381141456,
+   "feasible": true,
+   "relative_residuals": [
+    3.22899926905486e-05,
+    3.3815740983123466e-05,
+    2.6553552889305456e-05,
+    3.716778009741012e-05,
+    3.337850493468591e-05,
+    2.8433745733701062e-05,
+    3.4644739497933546e-05,
+    3.694898977659038e-05,
+    2.660631523675949e-05,
+    2.6233132731263193e-05,
+    3.1664434532522906e-05,
+    3.09666496373973e-05,
+    3.134244381251697e-05,
+    3.8424581305295244e-05,
+    3.082342050834565e-05,
+    3.325392395615109e-05,
+    3.8035480538889385e-05,
+    2.2412367909764088e-05,
+    3.6672460451879605e-05
+   ],
+   "K7_after_optimal_pressure_full_basis": 0.00017904807303996124,
+   "K7_swirl_lower_bound": 4.547117856128288e-05,
+   "K7_leray_projected": {
+    "meaning": "|Pi_W r| <= |P r| <= |r - grad p| for solenoidal subspaces W and pressures p; the swirl part of P r is that of r",
+    "grid": [
+     2200,
+     1100,
+     900
+    ],
+    "K7_lower_by_solenoidal_basis": {
+     "300 x 150": 4.5957756196380844e-05,
+     "600 x 300": 0.00012600077421967093
+    },
+    "K7_upper_by_pressure_basis": {
+     "300 x 150": 0.00017904807304010075,
+     "600 x 300": 0.0001260064369033757
+    },
+    "K7_bracket": [
+     0.00012600077421967093,
+     0.0001260064369033757
+    ],
+    "grid_convergence": [
+     {
+      "grid": [
+       900,
+       500,
+       640
+      ],
+      "bracket": [
+       0.00012600077421959607,
+       0.00012600643690325624
+      ]
+     },
+     {
+      "grid": [
+       1400,
+       800,
+       800
+      ],
+      "bracket": [
+       0.00012600077421941688,
+       0.00012600643690313722
+      ]
+     },
+     {
+      "grid": [
+       2200,
+       1100,
+       900
+      ],
+      "bracket": [
+       0.00012600077421967093,
+       0.0001260064369033757
+      ]
+     }
+    ],
+    "orthogonality_to_pressure_gradients": {
+     "solenoidal_projections_max": 8.322123996883308e-12,
+     "published_phi_max": 1.428571270644062e-13
+    }
+   },
+   "residual_trace_by_radius": [
+    {
+     "r_range": [
+      0,
+      8
+     ],
+     "trace": 3.1299567733123394e-10
+    },
+    {
+     "r_range": [
+      8,
+      16
+     ],
+     "trace": 9.816095056669632e-10
+    },
+    {
+     "r_range": [
+      16,
+      24
+     ],
+     "trace": 4.346998961988372e-08
+    },
+    {
+     "r_range": [
+      24,
+      28
+     ],
+     "trace": 1.4757208904926063e-09
+    },
+    {
+     "r_range": [
+      28,
+      30
+     ],
+     "trace": 3.208070315380123e-09
+    },
+    {
+     "r_range": [
+      30,
+      31
+     ],
+     "trace": 1.1456547393575481e-08
+    },
+    {
+     "r_range": [
+      31,
+      31.5
+     ],
+     "trace": 7.751362114572744e-09
+    },
+    {
+     "r_range": [
+      31.5,
+      32
+     ],
+     "trace": 1.6705832602795288e-09
+    },
+    {
+     "r_range": [
+      32,
+      32.5
+     ],
+     "trace": 4.2488539291962006e-10
+    },
+    {
+     "r_range": [
+      32.5,
+      33
+     ],
+     "trace": 2.5414693315169376e-10
+    },
+    {
+     "r_range": [
+      33,
+      34
+     ],
+     "trace": 3.0839407560944637e-10
+    },
+    {
+     "r_range": [
+      34,
+      40
+     ],
+     "trace": 4.926961478711334e-10
+    },
+    {
+     "r_range": [
+      40,
+      64
+     ],
+     "trace": 2.79175639766847e-10
+    },
+    {
+     "r_range": [
+      64,
+      1000000000.0
+     ],
+     "trace": 2.1180739183829346e-10
+    }
+   ]
+  },
+  "refreshed_phi_target": {
+   "K7": "1/250",
+   "K7_form": "operator (see v_labels.K7)",
+   "K7_max_for_closure": 0.04152365994460571,
+   "a": "1230718760085944988401/28945761141042385695000",
+   "a_float": 0.042518099769050494,
+   "b": "1351425476101/13025592643725",
+   "b_float": 0.10375155381141456,
+   "r0": "83/2500000",
+   "r0_float": 3.32e-05,
+   "r1": "107/10000000",
+   "r1_float": 1.07e-05,
+   "a_decimal_lower": "4251/100000",
+   "b_decimal_lower": "103/1000",
+   "decimal_values_pass_hbudget_and_hgradient": true,
+   "decimal_values_hold_with_vector_form_eps4": true,
+   "a_with_vector_form_eps4": 0.042517928536438626,
+   "b_with_vector_form_eps4": 0.10371730728904184,
+   "hbudget_slack": 6.691135975812361e-09,
+   "hgradient_slack": 6.489112940371974e-13,
+   "closure_ratio_a2_over_4epsM3": 72.47264695356658,
+   "lambda_max_G_r_in_scalar_form_for_target": 2.877697841726619e-06,
+   "lambda_max_G_r_in_scalar_form_for_closure": 0.0003101104919415923,
+   "basis_floor_relative": {
+    "angular_tail_beyond_150_modes_max": 1.7974079832872112e-05,
+    "radial_tail_beyond_300_modes_max": 0.00010862211139750405
+   }
+  },
+  "componentwise_A_fallback": {
+   "A": "101/250",
+   "A_float": 0.3840968010183518,
+   "M3": "120142497/25000000",
+   "r0": "83/2500000",
+   "r1": "107/10000000",
+   "decimal_values_pass_hbudget_and_hgradient": true,
+   "A_max_at_target_r0": 2.7259899686638165,
+   "meaning": "A from norm_l2MatrixTransport_le, sqrt(sum_j sum_ki |D_j,ki|_inf^2); with it the radii grow to r0, r1 here and the decimal a, b still pass"
+  }
+ },
+ "ii_shifted_compensation": {
+  "lambda_min_Q": -3.973652087466243e-05,
+  "argmin_rho_theta": [
+   0.80078125,
+   1.4588157292792447
+  ],
+  "negative_set_rho_range": [
+   0.67041015625,
+   1.0
+  ],
+  "lambda_min_distribution": {
+   "-3e-05": {
+    "mesh_fraction": 0.005401802187860825,
+    "volume_fraction": 0.016541812650363717
+   },
+   "-1e-05": {
+    "mesh_fraction": 0.019834065397755004,
+    "volume_fraction": 0.06364832834246514
+   },
+   "0": {
+    "mesh_fraction": 0.03060814912687926,
+    "volume_fraction": 0.10029285417322246
+   },
+   "1e-05": {
+    "mesh_fraction": 0.2066650001785523,
+    "volume_fraction": 0.4494955314009299
+   },
+   "0.0001": {
+    "mesh_fraction": 0.41899463152757443,
+    "volume_fraction": 0.698483480358826
+   },
+   "0.001": {
+    "mesh_fraction": 0.8366175052672928,
+    "volume_fraction": 0.8883281496288606
+   },
+   "0.01": {
+    "mesh_fraction": 1.0,
+    "volume_fraction": 1.0
+   }
+  },
+  "delta_Q": "1/5000",
+  "cell_error_budget": 0.00016026347912533758,
+  "second_derivative_global": {
+   "rho": 4740.254655672552,
+   "theta": 5774.300161184644
+  },
+  "even": {
+   "K5": "180008/390825",
+   "K6": "1089/2500",
+   "K6_float": 0.4352765065184358,
+   "eps4": "121/10000",
+   "eps4_float": 0.01150854806597056,
+   "eps4_vector_form": "3/200",
+   "eps4_vector_form_float": 0.01421447812605773,
+   "eps3": "1/100000000",
+   "eps3_float": 1.0087634008900388e-12,
+   "cross_term": "none: the Q_d-projection exceeds the published quadratic divided by (1 - eps3) by at most delta_Q |Pi f|^2, which cancels against <Q f, f> = <Q_d f, f> - delta_Q |f|^2_{L2(B32)}",
+   "M1": "11674167167624/13025592643725",
+   "M2": "16216501692880892408/3618220142630298211875",
+   "K6_unshifted": 0.4349261406212196,
+   "pencil_eigenvalues_19_20": [
+    0.44863545736009613,
+    0.4349261406212192
+   ]
+  },
+  "odd": {
+   "K5": "180008/390825",
+   "K6": "1113/2500",
+   "K6_float": 0.4448405240267917,
+   "eps4": "23/2000",
+   "eps4_float": 0.010882230855281127,
+   "eps4_vector_form": "29/2000",
+   "eps4_vector_form_float": 0.013798121414931183,
+   "eps3": "1/100000000",
+   "eps3_float": 1.8800679401702968e-13,
+   "cross_term": "none: the Q_d-projection exceeds the published quadratic divided by (1 - eps3) by at most delta_Q |Pi f|^2, which cancels against <Q f, f> = <Q_d f, f> - delta_Q |f|^2_{L2(B32)}",
+   "M1": "67424663608/74433012075",
+   "M2": "93699329119522936/20675836480741633125",
+   "K6_unshifted": 0.4434631513447387,
+   "pencil_eigenvalues_25_26": [
+    0.478636656069201,
+    0.4434631513447659
+   ]
+  },
+  "margin_loss_from_shift": {
+   "a": 2.1424699053140817e-06,
+   "a_odd": 7.252638836283132e-06,
+   "b_even": 0.00042849398106281633,
+   "b_odd": 0.0014505277672566264,
+   "b_even_with_paper_denominator": 0.010565282020677524
+  },
+  "options_even": [
+   {
+    "delta_Q": 0.0,
+    "K6": 0.4349261406212196,
+    "eps4": 1.7575991945581036e-12,
+    "eps4_vector_form": 1.9730810624366493e-12,
+    "M1_sharp_form": 0.8954903317553589,
+    "M1_paper_form": 0.8954903317568876,
+    "b_sharp": 0.10450966824464114,
+    "b_paper": 0.10450966824311236,
+    "a_loss": 0.0,
+    "qmin_mesh_vertices_float": null
+   },
+   {
+    "delta_Q": 5e-05,
+    "K6": 0.43500539299132307,
+    "eps4": 0.0028771370163394416,
+    "eps4_vector_form": 0.003553619531233124,
+    "M1_sharp_form": 0.8955783024738888,
+    "M1_paper_form": 0.8980886861496123,
+    "b_sharp": 0.10442169752611119,
+    "b_paper": 0.10191131385038765,
+    "a_loss": 4.3985359264975264e-07,
+    "qmin_mesh_vertices_float": 20489587.0
+   },
+   {
+    "delta_Q": 0.0001,
+    "K6": 0.4350894114386784,
+    "eps4": 0.005754274032883037,
+    "eps4_vector_form": 0.007107239062841218,
+    "M1_sharp_form": 0.8956782443465188,
+    "M1_paper_form": 0.9007146383459892,
+    "b_sharp": 0.10432175565348123,
+    "b_paper": 0.0992853616540108,
+    "a_loss": 9.395629557995555e-07,
+    "qmin_mesh_vertices_float": 6712638.0
+   },
+   {
+    "delta_Q": 0.0002,
+    "K6": 0.4352765065184358,
+    "eps4": 0.01150854806597056,
+    "eps4_vector_form": 0.01421447812605773,
+    "M1_sharp_form": 0.8959188257364217,
+    "M1_paper_form": 0.9060556137760364,
+    "b_sharp": 0.10408117426357832,
+    "b_paper": 0.09394438622396362,
+    "a_loss": 2.1424699053140817e-06,
+    "qmin_mesh_vertices_float": 3212349.0
+   },
+   {
+    "delta_Q": 0.0005,
+    "K6": 0.4361673541299669,
+    "eps4": 0.02877137016523364,
+    "eps4_vector_form": 0.035536195315707605,
+    "M1_sharp_form": 0.897144073923213,
+    "M1_paper_form": 0.9230072511160874,
+    "b_sharp": 0.10285592607678695,
+    "b_paper": 0.07699274888391261,
+    "a_loss": 8.268710839270944e-06,
+    "qmin_mesh_vertices_float": 1264856.0
+   },
+   {
+    "delta_Q": 0.001,
+    "K6": 0.4403467727554,
+    "eps4": 0.05754274033067168,
+    "eps4_vector_form": 0.07107239063179037,
+    "M1_sharp_form": 0.9024762170992909,
+    "M1_paper_form": 0.9564265460654592,
+    "b_sharp": 0.09752378290070907,
+    "b_paper": 0.04357345393454082,
+    "a_loss": 3.492942671966037e-05,
+    "qmin_mesh_vertices_float": 630746.0
+   },
+   {
+    "delta_Q": 0.0013,
+    "K6": 0.44395979262861796,
+    "eps4": 0.07480556242993437,
+    "eps4_vector_form": 0.09239410782143992,
+    "M1_sharp_form": 0.9071553581821544,
+    "M1_paper_form": 0.9793511022345266,
+    "b_sharp": 0.09284464181784557,
+    "b_paper": 0.020648897765473406,
+    "a_loss": 5.832513213397783e-05,
+    "qmin_mesh_vertices_float": 484962.0
+   },
+   {
+    "delta_Q": 0.002,
+    "K6": 0.4538148423969105,
+    "eps4": 0.11508548066154754,
+    "eps4_vector_form": 0.1421447812639557,
+    "M1_sharp_form": 0.9206750328845804,
+    "M1_paper_form": 1.0402990615986298,
+    "b_sharp": 0.07932496711541959,
+    "b_paper": -0.04029906159862984,
+    "a_loss": 0.00012592350564610778,
+    "qmin_mesh_vertices_float": 314608.0
+   }
+  ],
+  "options_odd": [
+   {
+    "delta_Q": 0.0,
+    "K6": 0.4434631513447387,
+    "eps4": 8.996082386508968e-13,
+    "eps4_vector_form": 1.2866295840377833e-12,
+    "M1_sharp_form": 0.904027342478878,
+    "M1_paper_form": 0.9040273424796759,
+    "b_sharp": 0.09597265752112205,
+    "b_paper": 0.09597265752032413,
+    "a_loss": 0.0,
+    "qmin_mesh_vertices_float": null
+   },
+   {
+    "delta_Q": 5e-05,
+    "K6": 0.4437963181094747,
+    "eps4": 0.002720557713949566,
+    "eps4_vector_form": 0.003449530353745162,
+    "M1_sharp_form": 0.9043689113771073,
+    "M1_paper_form": 0.9067902636718045,
+    "b_sharp": 0.09563108862289271,
+    "b_paper": 0.09320973632819551,
+    "a_loss": 1.7078444911466929e-06,
+    "qmin_mesh_vertices_float": 20489587.0
+   },
+   {
+    "delta_Q": 0.0001,
+    "K6": 0.4441368555743278,
+    "eps4": 0.005441115427726518,
+    "eps4_vector_form": 0.006899060707473717,
+    "M1_sharp_form": 0.904724430856549,
+    "M1_paper_form": 0.9095842163990937,
+    "b_sharp": 0.09527556914345103,
+    "b_paper": 0.0904157836009063,
+    "a_loss": 3.48544188835509e-06,
+    "qmin_mesh_vertices_float": 6712638.0
+   },
+   {
+    "delta_Q": 0.0002,
+    "K6": 0.4448405240267917,
+    "eps4": 0.010882230855281127,
+    "eps4_vector_form": 0.013798121414931183,
+    "M1_sharp_form": 0.9054778702461346,
+    "M1_paper_form": 0.915267261891414,
+    "b_sharp": 0.09452212975386542,
+    "b_paper": 0.08473273810858595,
+    "a_loss": 7.252638836283132e-06,
+    "qmin_mesh_vertices_float": 3212349.0
+   },
+   {
+    "delta_Q": 0.0005,
+    "K6": 0.4471403659535541,
+    "eps4": 0.02720557713794497,
+    "eps4_vector_form": 0.034495303537303824,
+    "M1_sharp_form": 0.9080869240201188,
+    "M1_paper_form": 0.9331152788948529,
+    "b_sharp": 0.09191307597988119,
+    "b_paper": 0.0668847211051471,
+    "a_loss": 2.029790770620432e-05,
+    "qmin_mesh_vertices_float": 1264856.0
+   },
+   {
+    "delta_Q": 0.001,
+    "K6": 0.4516482140652615,
+    "eps4": 0.05441115427571799,
+    "eps4_vector_form": 0.06899060707459159,
+    "M1_sharp_form": 0.9136558610758982,
+    "M1_paper_form": 0.9657877617740679,
+    "b_sharp": 0.08634413892410175,
+    "b_paper": 0.03421223822593211,
+    "a_loss": 4.8142592985101486e-05,
+    "qmin_mesh_vertices_float": 630746.0
+   },
+   {
+    "delta_Q": 0.0013,
+    "K6": 0.4547826353292481,
+    "eps4": 0.070734500558382,
+    "eps4_vector_form": 0.08968778919696442,
+    "M1_sharp_form": 0.9177667660835933,
+    "M1_paper_form": 0.9873498603755559,
+    "b_sharp": 0.08223323391640669,
+    "b_paper": 0.012650139624444057,
+    "a_loss": 6.869711802357682e-05,
+    "qmin_mesh_vertices_float": 484962.0
+   },
+   {
+    "delta_Q": 0.002,
+    "K6": 0.46340671398988625,
+    "eps4": 0.10882230855126476,
+    "eps4_vector_form": 0.13798121414916784,
+    "M1_sharp_form": 0.9297291662220758,
+    "M1_paper_form": 1.0442592779301447,
+    "b_sharp": 0.0702708337779242,
+    "b_paper": -0.044259277930144725,
+    "a_loss": 0.00012850911871598925,
+    "qmin_mesh_vertices_float": 314608.0
+   }
+  ]
+ },
+ "iii_finite_rank_maps": {
+  "GU_L2_to_L2": 4.250947328645391,
+  "GU_loose_sqrt_g_gphi": 17.827837526782062,
+  "Gv_L2_to_L2": 22.118112827922452,
+  "Gv_loose_sqrt_g_gphi": 46.1654450805974,
+  "U2_L2": "|U2| <= GU |U1|",
+  "GU_inf": "159/1000",
+  "GU_inf_float": 0.1462169084028702,
+  "GU_grad_frobenius": "311/1000",
+  "GU_grad_float": 0.2867367805466149,
+  "GU_inf_loose": "63/100",
+  "GU_grad_loose": "731/1000",
+  "sup_grad_phi_op_quadrant": [
+   0.6849905706751174,
+   0.10875044353332033,
+   0.07433123532593532,
+   0.07018878251997276,
+   0.09245375946794819,
+   0.09747337226198112,
+   0.11496222289710853,
+   0.12623207424235725,
+   0.1156796214148332,
+   0.12539925970557636,
+   0.14449239116035187,
+   0.1378769960686837,
+   0.1134697185075989,
+   0.03428289305995118,
+   0.13381912609282678,
+   0.13813028443672953,
+   0.13672281079848506,
+   0.02599932255253899,
+   0.12465523022710992
+  ]
+ },
+ "iv_determinant_route": {
+  "one_minus_theta": "7008348467/74433012075",
+  "one_minus_theta_float": 0.09415645385864899,
+  "one_minus_theta_with_vector_form_eps4": 0.09412171636202228,
+  "c": "493/1000",
+  "a_odd": 0.046468172269267145,
+  "r0": "83/2500000",
+  "r1": "107/10000000",
+  "eps_options": {
+   "Ladyzhenskaya constant 3^(-3/4) <= 4387/10000 (27 |u|_4^8 <= |u|^2 |grad u|^6); tight pointwise maps": {
+    "eps": "93/2500000",
+    "eps_float": 3.6791967506294895e-05,
+    "eps_U1_part": 8.330193767477557e-06,
+    "eps_U2_part": 2.8461773738817338e-05,
+    "kappa_prime": 0.09411925385864899,
+    "tG_max_for_delta_0": 2531.087469318521,
+    "tG_max_for_delta_0.01": 2262.2702650174456
+   },
+   "Ladyzhenskaya constant 3^(-3/4) <= 4387/10000 (27 |u|_4^8 <= |u|^2 |grad u|^6); loose pointwise maps": {
+    "eps": "883/10000000",
+    "eps_float": 8.734672846760994e-05,
+    "eps_U1_part": 8.330193767477557e-06,
+    "eps_U2_part": 7.901653470013239e-05,
+    "kappa_prime": 0.09406815385864899,
+    "tG_max_for_delta_0": 1066.324505760464,
+    "tG_max_for_delta_0.01": 953.0742226347563
+   },
+   "plan constant 2 (|u|_4^4 <= 4 |u| |grad u|^3); tight pointwise maps": {
+    "eps": "21/312500",
+    "eps_float": 6.643849481234164e-05,
+    "eps_U1_part": 3.797672107352431e-05,
+    "eps_U2_part": 2.8461773738817338e-05,
+    "kappa_prime": 0.09408925385864898,
+    "tG_max_for_delta_0": 1401.1377062298955,
+    "tG_max_for_delta_0.01": 1252.3281824203718
+   },
+   "plan constant 2 (|u|_4^4 <= 4 |u| |grad u|^3); loose pointwise maps": {
+    "eps": "119/1000000",
+    "eps_float": 0.0001169932557736567,
+    "eps_U1_part": 3.797672107352431e-05,
+    "eps_U2_part": 7.901653470013239e-05,
+    "kappa_prime": 0.09403745385864898,
+    "tG_max_for_delta_0": 791.2307046945292,
+    "tG_max_for_delta_0.01": 707.1970912491511
+   },
+   "Talenti constant K_s^(3/2) = 0.2793; tight pointwise maps": {
+    "eps": "171/5000000",
+    "eps_float": 3.376483508520163e-05,
+    "eps_U1_part": 5.303061346384288e-06,
+    "eps_U2_part": 2.8461773738817338e-05,
+    "kappa_prime": 0.09412225385864899,
+    "tG_max_for_delta_0": 2753.1126859254086,
+    "tG_max_for_delta_0.01": 2460.7150251066955
+   },
+   "Talenti constant K_s^(3/2) = 0.2793; loose pointwise maps": {
+    "eps": "213/2500000",
+    "eps_float": 8.431959604651667e-05,
+    "eps_U1_part": 5.303061346384288e-06,
+    "eps_U2_part": 7.901653470013239e-05,
+    "kappa_prime": 0.09407125385864898,
+    "tG_max_for_delta_0": 1105.122697871467,
+    "tG_max_for_delta_0.01": 987.7518058526875
+   }
+  },
+  "delta_and_tG": "not computable without the odd mu = 0 solves of FiniteRank/finite-rank-fields.py",
+  "eigenpair_route": {
+   "eps_v_float": 1.65374e-05,
+   "eps5": 1.826939218009694e-05,
+   "radii": "r0, r1 of the refreshed even fields",
+   "M0": 6.387588269392181,
+   "M5_upper": 0.15961020501312662,
+   "M3v": 3413.828286702345,
+   "threshold_eps_v_plus_eps5": 1.8656047847782051e-06,
+   "threshold_if_Gv_were_0": 0.0009970671429467563
+  },
+  "tG_heuristic_lower_estimate": {
+   "value": 16.130920548852394,
+   "captured_fraction_of_published_eigenfunction": 0.9635557017346539,
+   "P0_over_norm_sq": 1.9382271736707124,
+   "Qvv_over_norm_sq": 2.0115361988740177,
+   "meaning": "I + Phi l is about L^{-1}(L + l*l); on the eigenfunction of L with eigenvalue lambda = -0.1131 it scales that direction by about 1 + |l v|^2 / lambda, so t_G is at least about this value (non-normality and the off-diagonal components are ignored)"
+  }
+ },
+ "loose_bounds": {
+  "A_l1_coefficient_bound": 26.826332776234533,
+  "A_max_admissible": 135.27158954304306,
+  "sup_phi_l1_coefficient_bound": 0.6650016948445949
+ },
+ "v_labels": {
+  "eps": {
+   "label": "tight",
+   "method": "exact tensor rule on the trigonometric residual of the candidate",
+   "slack": "closure ratio a^2/(4 eps M3) = 72.47"
+  },
+  "eta1": {
+   "label": "tight",
+   "method": "two-level mesh with 3x3 Sylvester vertices (fluid_compensation)",
+   "slack": "float margin 0.0089 (float64 minima -0.1901 inside B32, -0.1724 outside)"
+  },
+  "lambda_Q": {
+   "label": "tight",
+   "method": "vertex mesh (Profile.CompensationMaximum)",
+   "slack": "4.5 - 4.4695 = 0.0305"
+  },
+  "delta_Q": {
+   "label": "tight",
+   "method": "same vertex pipeline as Profile.CompensationMaximum, cell error <= 0.00016",
+   "slack": "lambda_min(Q) >= -3.97365e-05"
+  },
+  "K5": {
+   "label": "exact",
+   "method": "Bessel-zero completeness at alpha = 100 (PDE.Fluid.Stokes.Ball.TailBound, Ball.RootEnclosures)"
+  },
+  "K6, eps3, p0": {
+   "label": "exact",
+   "method": "finite matrices on the 1257 / 1260 ball modes (Ball.EvenCaptureCertificate, Ball.OddCaptureCertificate), LDL^T with margin 3e-4 on K6"
+  },
+  "eps4": {
+   "label": "exact",
+   "form": "operator form sqrt(lambda_max(G_E^(-1/2) Lambda^-1 R^T B^-1 R Lambda^-1 G_E^(-1/2))) for the residuals R = A_delta C - B C Lambda of the shifted pencil",
+   "method": "Ball.EvenCaptureCertificate and Ball.OddCaptureCertificate state it as the Loewner bound Lambda^-1 R^T B^-1 R Lambda^-1 <= eps4^2 G_E and certify it by an LDL^T of the 19 x 19 (25 x 25) difference (CAS.Numerics.ldltCheck); the angle bound of Lemma 2 follows from it for every coefficient vector",
+   "vector_form": "the vector form |G_E^(-1/2) Lambda^-1 (|r_j|_E)_j| is 0.01421 (even) and 0.01380 (odd) at delta_Q = 1/5000, above the operator targets; a certificate in that form needs 3/200 and 29/2000, with which b = 0.103717 still exceeds 103/1000 and 1 - theta = 0.094122"
+  },
+  "g": {
+   "label": "exact",
+   "method": "19 x 19 Gram of Q psi_j / lambda_j by ball quadrature"
+  },
+  "K7": {
+   "label": "tight",
+   "form": "operator (product-norm) form sqrt(lambda_max(G_q^(1/2) G_r G_q^(1/2))) of the map f -> sum_j <f, q_j> r_j, with G_r the 19 x 19 residual Gram",
+   "method": "exact rules on the refreshed residuals (even_residual_gram); even_residual_gram certifies the entries of G_r and PDE.Analysis.Matrix.productNorm_le applies with the certified G_q. A scalar bound lambda_max(G_r) <= gr gives only K7 <= sqrt(g gr), which is 0.0005 on the published residuals (2.6 times the operator form); in that form the even fields need lambda_max(G_r) <= 2.88e-06 for the target and 0.00031 for closure",
+   "slack": "needs K7 <= 0.0415; target 0.004"
+  },
+  "A": {
+   "label": "tight",
+   "form": "A^2 >= sum_j (ess sup_x |grad phi_j(x)|_op)^2",
+   "method": "mesh sup of |grad phi_j| in operator norm with cell error, then ContinuousLinearMap.norm_l2MatrixTransport_le_of_ae_sum_sq_le, which bounds |l2MatrixTransport D| by M when sum_k (sum_i D_ki(x) v_i)^2 <= M^2 |v|^2 for almost every x",
+   "componentwise_fallback": "norm_l2MatrixTransport_le gives sqrt(sum_ki |D_ki|_inf^2), at least the sup of the pointwise Frobenius norm (0.2863) and 0.3726 here; hbudget at r0 = 83/2500000 allows A <= 2.7260, so this form needs A = 101/250 with r0 = 83/2500000 and r1 = 107/10000000, which pass hbudget and hgradient",
+   "reason": "coefficient (l1) bound 26.8 against admissible 135.27"
+  },
+  "I": {
+   "label": "tight",
+   "method": "exact tensor rule on the products phi_i . grad phi_j",
+   "reason": "the Hoelder bound sqrt(tr G_phi) A = 1.99 exceeds the admissible 57.95"
+  },
+  "GU": {
+   "label": "exact",
+   "method": "19 x 19 product norm lambda_max(G_q^(1/2) G_phi G_q^(1/2)) (PDE.Analysis.Matrix.productNorm_le)"
+  },
+  "GU_inf, GU_grad": {
+   "label": "tight recommended",
+   "reason": "loose values (sqrt(g) times the l2 sum of sup norms) are admissible only if t_G <= 1066.3 (Ladyzhenskaya constant 3^(-3/4)) or 1105.1 (Talenti constant)"
+  },
+  "one_minus_theta, c": {
+   "label": "exact",
+   "method": "odd capture constants (Ball.OddCapture)"
+  }
+ },
+ "vi_verdict": {
+  "route": "refined candidate",
+  "candidate": "refined U-bar (1200 x 150, Computation/RefinedProfile/Data), Q, psi-bar and lambda-bar of eig-besselbasis.mat on besselBasis 32, Bessel data",
+  "conditions": [
+   "the 19 even fields solved here for the right-hand sides Q psi-bar_j have relative residuals at most 3.8e-05 and K7 = 0.00018 in operator form (Leray-projected residual in [0.000126, 0.000126]), below the target 0.004 and the closure bound 0.0415; the final even fields on the frozen candidate solve the same right-hand sides to K7 <= 0.004",
+   "the even field words solve the right-hand sides Q psi-bar_j of eig-besselbasis.mat",
+   "K7 and eps4 are operator (product-norm) forms: even_residual_gram certifies the entries of G_r, Ball.EvenCaptureCertificate and Ball.OddCaptureCertificate certify Loewner bounds, all through CAS.Numerics.ldltCheck; the vector-form eps4 targets 3/200 and 29/2000 also keep b >= 103/1000",
+   "A = 51/200 uses the pointwise operator norm of grad phi_j through norm_l2MatrixTransport_le_of_ae_sum_sq_le; with the componentwise bound of norm_l2MatrixTransport_le, A = 101/250 and r0 = 83/2500000, r1 = 107/10000000",
+   "the determinant route closes if t_G <= 2531.1 (Ladyzhenskaya constant 3^(-3/4), tight pointwise maps) and the residual delta of the odd solves is small; the heuristic lower estimate of t_G is 16.1",
+   "with this candidate's residual bound the determinant window is t_G <= 2531.1 for delta = 0 and 2262.3 for delta <= 1/100 (Ladyzhenskaya constant 3^(-3/4), tight pointwise maps)"
+  ]
+ },
+ "recommendation_shifted_capture": "State the shifted corollary with the published compensation on the left: if Q_d = Q + delta 1_{B32} I is positive semidefinite, K5, K6 and eps4 are the capture constants of Q_d (K6 on the Q_d-orthogonal complement of span(psi_j), eps4 the operator-form angle bound of the pencil (A + delta M, B), that is Lambda^-1 R^T B^-1 R Lambda^-1 <= eps4^2 G_E) and G_Q >= (1 - eps3) Lambda, then <Q f, f> - sum_j <f, Q psi_j>^2 / lambda_j <= M1 |grad f|^2 + (eta2 M1 + eps3 p0 / (1 - eps3)) |f|^2 with M1 = K5 + K6 / (1 - eps4^2). No cross-term certificate and no delta term are needed: for g in span(psi_j), <Q_d f, g>^2 / <Q_d g, g> <= <Q f, g>^2 / <Q g, g> + delta <f, g>^2 / |g|^2, so the Q_d-projection norm is at most the published quadratic divided by (1 - eps3) plus delta |Pi f|^2, and delta |Pi f|^2 <= delta |f|^2_{L2(B32)} cancels against <Q f, f> = <Q_d f, f> - delta |f|^2_{L2(B32)}. The denominator is (1 - eps4^2), by the bound |f^E|^2 >= (1 - eps4^2)|f_sm|^2 for a decomposition along two subspaces at angle with cosine eps4.",
+ "published_constants": {
+  "measure_factors": "the source pairing (22 times the quadrant integral in (beta, theta)) is the Euclidean pairing divided by 4 pi 22^2; eig.mat uses 32^3 times unit-ball integrals, the Euclidean pairing divided by 4 pi; so Grams that pair the ball eigenvectors with (beta, theta) integrals change by 484 = 22^2 and norms by 22",
+  "GQ2_frobenius": {
+   "eigenproblem_measure": 12.645746243991727,
+   "source_measure": 0.026127574884280427,
+   "notebook_interval": [
+    0.0241888,
+    0.0243409
+   ],
+   "paper": 0.025
+  },
+  "K7_trace": {
+   "eigenproblem_measure": 0.0002631440163240891,
+   "source_measure": 5.436859841406774e-07,
+   "notebook_interval": [
+    0.0,
+    0.00118812
+   ],
+   "paper_bound": 0.0012
+  },
+  "sqrt_sum_phi_sq": {
+   "eigenproblem_measure": 7.8195973325779935,
+   "source_measure": 0.35543624238991545,
+   "paper": 0.36
+  }
+ },
+ "sign_convention": "the stored phi^U satisfy L phi = -(Q psi) + err in the coercive sign L = -1/2 - x.grad/2 - Laplacian + U.grad + .grad U + grad pressure; the stored field is -phi-bar_j for the finite-rank field phi-bar_j of the profile correction, and the residual Gram does not depend on this sign",
+ "rerun": {
+  "eigenpairs": "eig-besselbasis.mat on besselBasis 32 (BallEigenpairs/results)",
+  "even_fields": "the 19 even fields solved here for the right-hand sides Q psi-bar_j of eig-besselbasis.mat; the keys 'published_phi' of i_profile_closure describe these fields",
+  "odd_fields": "odd-phi-gram.py reads the 24 fields of phi_odd/, so map_norm_Gv (paired with the first 24 q_j when more odd modes are kept) and the eigenpair-route diagnostic refer to those fields; G_q_odd and p0 (odd) refer to the eigenpairs of eig-besselbasis.mat",
+  "odd_count": 25,
+  "radii": "closure-route.py's rule: r0, r1 rounded for the exact a, b and raised in the last decimal place until the decimal a, b pass hbudget and hgradient",
+  "compensation_qmin": "copied from Closure/results (depends on Q only)",
+  "even_field_solves": {
+   "solve-even-0of2.npz": "1ac95456e875aad4a9ddf0cd33fa18c228b4fd5d94a261f04fd5b00c02411047",
+   "solve-even-1of2.npz": "552df2c0b51eefea2e81b4728efd383ac1632b34f0a48e26cc7648244bb1d710"
+  },
+  "even_field_solver": {
+   "method": "cg",
+   "merge_low": 1,
+   "boundary_set": 3,
+   "solve_grid": [
+    500,
+    350,
+    451
+   ]
+  },
+  "verdict_text": "vi_verdict: the candidate line and the first two conditions are restated for this rerun; the other conditions are the closure study's text with this rerun's numbers",
+  "residual_bound": {
+   "candidate": "refined U-bar (1200 x 150, Computation/RefinedProfile/Data)",
+   "eps_float": 1.276793506099686e-06,
+   "eps": "7/5000000",
+   "meaning": "eps of this candidate; the even fields, the maps and the chain results are those of the published candidate, whose targets carry over with their margins"
+  }
+ }
+}

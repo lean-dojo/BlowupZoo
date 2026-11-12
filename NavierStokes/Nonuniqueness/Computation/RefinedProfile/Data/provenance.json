@@ -1,0 +1,59 @@
+{
+  "derivedFrom": {
+    "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+    "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+    "file": "UP.mat",
+    "sha256": "c654a7f3ae86446e705d16ac925087c23fa6ca38931b9034770023b5de50bba3"
+  },
+  "method": "one Gauss-Newton least-squares step of refine-profile.py (stage newton) from UP.mat padded to the shape below",
+  "layout": "boundary set 2 of the source: u1 sin((2m+1) beta) x P_(2l+2) Legendre family, u2 the polar overwrite of u1 (M + 1 rows), u3 sin((2m+1) beta) x sin((2l+1) theta), p cos((2m+1) beta) x cos(2l theta); beta = atan(r / scale)",
+  "trust": "Literal coefficient inputs only; no residual or stability bound",
+  "float64Evaluation": {
+    "note": "untrusted floating-point values of refine-profile.py --stage evaluate",
+    "eps_U_code_double_double": "1.6371672647337762625e-8",
+    "eps_U_euclidean": "1.276793506099686e-6",
+    "compactified_residual_energy": 1.5309932542601374e-16,
+    "published_compactified_residual_energy": 2.3454752603050405e-13,
+    "energy_ratio_published_over_candidate": 1531.9958162967264
+  },
+  "encoding": "16 lowercase big-endian hex digits per binary64 word, row-major",
+  "scale": 22.0,
+  "arrays": {
+    "u1": {
+      "shape": [
+        1200,
+        150
+      ],
+      "words": 180000,
+      "hexSHA256": "ad2f039203754868912a1bf04d346ff7e84e367c57aacb79b7471bbb41aee9c6",
+      "rationalSHA256": "bfd77b78003766a1d2b85c4795b04b0c665a10e882358d743afdfe7e58e22629"
+    },
+    "u2": {
+      "shape": [
+        1201,
+        150
+      ],
+      "words": 180150,
+      "hexSHA256": "8643445cbea3393da4f755b6fb873c3b0f78a4ba30e9a87b21fdb7c555ee65c3",
+      "rationalSHA256": "982d1ad06b39997a13f13059db98f1d083e04618e2779f9f3a8b2fd75f69ea86"
+    },
+    "u3": {
+      "shape": [
+        1200,
+        150
+      ],
+      "words": 180000,
+      "hexSHA256": "57a1e722b5430f2dc0e092971fef0883c52190a34d2a0b034b835892e8e972a2",
+      "rationalSHA256": "2377cb98b5055840be41ec53fb8cdee41add0c57226879b3173f941af6372f38"
+    },
+    "p": {
+      "shape": [
+        1200,
+        150
+      ],
+      "words": 180000,
+      "hexSHA256": "0783471ceb7fb256c25f87852c8261338dca9dee0887d27fd36a6124a9f62d23",
+      "rationalSHA256": "e2cbd7a31aa16bfd136a3391b4e01a8a4f9df2a124e5ad384b2fc753b168cc0e"
+    }
+  }
+}

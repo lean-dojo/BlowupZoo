@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-4",
+  "kind": "theorem",
+  "note": "The README's statement of level 4 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.139328, 0.255681, 0.76204, 0.068235]
+      },
+      "title": "Level 4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.139328, 0.255681, 0.901368, 0.255681, 0.901368, 0.278694, 0.139328, 0.278694],
+            [0.139328, 0.270851, 0.901365, 0.270851, 0.901365, 0.293726, 0.139328, 0.293726],
+            [0.139328, 0.285946, 0.90136, 0.285946, 0.90136, 0.308821, 0.139328, 0.308821],
+            [0.139328, 0.301041, 0.332794, 0.301041, 0.332794, 0.323916, 0.139328, 0.323916]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.blowup",
+        "module": "DeGregorio.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.DeGregorio.blowup :\n    ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (∀ t ∈ Ico 0 p.duration,\n        (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n        (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t) ∧\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) ∧\n        (fun x ↦ physical.vorticity x 0) = p.datum ∧\n        (fun x ↦ physical.velocity x 0) = hilbertPVVelocity p.datum ∧\n        ContDiff ℝ ∞ (fun x ↦ physical.vorticity x 0) ∧\n  …",
+            "line": 234,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    }
+  ]
+}

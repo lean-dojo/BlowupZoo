@@ -1,0 +1,62 @@
+{
+  "c23.q": {
+    "label": "$q$",
+    "text": "The concentration scale, a function of height and time that tends to zero only at the singular point. The waves live where $X=r^2/(2q)$ lies in the annulus $X_a<X<X_b$."
+  },
+  "c23.band": {
+    "label": "dyadic band",
+    "text": "The region where $q$ is comparable to $Q=2^{-\\ell}$ for an integer $\\ell$. Each band has its own rescaled chart $(R,Z,T)$."
+  },
+  "c23.eps": {
+    "label": "$\\varepsilon$",
+    "text": "The small parameter of a band, $\\varepsilon=Q^h=2^{-h\\ell}$. It tends to zero as $\\ell\\to\\infty$, slowly because $h<1/100$."
+  },
+  "c23.sstar": {
+    "label": "$S_*$",
+    "text": "The slow scale of a band, $S_*=\\ell^2$. A pulse lasts about $S_*$ turnover times, and estimates may lose fixed powers of $S_*$."
+  },
+  "c23.jg": {
+    "label": "$J_g$",
+    "text": "The integer matrix $\\begin{pmatrix}3&1\\\\1&5\\end{pmatrix}$ with eigenvalues $4\\pm\\sqrt2$. It maps the torus $\\mathbb T^2$ onto itself $14$ to one."
+  },
+  "c23.y": {
+    "label": "$Y$",
+    "text": "The auxiliary torus variable in $\\mathbb T^2$. Waves are built as functions of $Y$ and then evaluated along the phase map $Y=v_rr^{d_r}+v_tt$."
+  },
+  "c23.vt": {
+    "label": "$v_t$",
+    "text": "The eigenvector $(b_g,1)$ of $J_g$ for the larger eigenvalue $4+\\sqrt2$. Time moves the phase map along it."
+  },
+  "c23.vr": {
+    "label": "$v_r$",
+    "text": "The eigenvector $(1,-b_g)$ of $J_g$ for the smaller eigenvalue $4-\\sqrt2$. Radius moves the phase map along it."
+  },
+  "c23.bandtorus": {
+    "label": "band torus",
+    "text": "The variable $Y_i=J_g^{\\,i}Y$ used in band $\\ell$, with the power $i=i(\\ell)$ of (6.5) chosen so that the fast time coefficient $c_i$ is about $1/S_*$."
+  },
+  "c23.label": {
+    "label": "label",
+    "text": "A triple $\\gamma=(\\ell,a,\\sigma)$: a band, a box of mesh $S_*^{-3}$ in chart coordinates, and a sign choosing one of two phases. Each label carries one wave."
+  },
+  "c23.rect": {
+    "label": "auxiliary rectangle",
+    "text": "A small parallelogram $R_\\gamma$ on the band torus with sides along $v_r$ and $v_t$ of half length $r_0$. The wave of a label is supported in its rectangle."
+  },
+  "c23.v": {
+    "label": "$v$",
+    "text": "Fast time along a rectangle, normalized so that $\\partial_{t,*}v=1$. It runs over $[0,L_s]$ with $L_s\\asymp S_*$."
+  },
+  "c23.h": {
+    "label": "$H$",
+    "text": "The common torus variable $J_g^{\\,i_0}Y$ near a point, with $i_0$ the smallest band power there. Each nearby band variable is $J_g^{\\Delta}H$ for a bounded $\\Delta$."
+  },
+  "c23.classes": {
+    "label": "coefficient classes",
+    "text": "$\\mathcal M_\\alpha$, $\\mathcal S_\\alpha$, $\\mathcal W_\\alpha$: mean coefficients, radial moments and wave amplitudes whose derivatives are bounded by $\\varepsilon^\\alpha$ times a polynomial in $S_*$, with edge weights for means and amplitudes."
+  },
+  "c23.zeta": {
+    "label": "$\\zeta$",
+    "text": "The edge weight (6.23) on the annulus $X_a<X<X_b$. It vanishes at both edges faster than any power, even after division by powers of $\\delta$."
+  }
+}

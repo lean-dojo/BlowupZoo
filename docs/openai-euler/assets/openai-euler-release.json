@@ -1,0 +1,181 @@
+{
+  "repository": "https://github.com/Robertboy18/BlowupZoo",
+  "commit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependencies": {
+    "LeanPDE": "a76a3f90bb54d8a3a419593417c0e31df60ea346",
+    "SymLean": "7e2b59f2a42cad9fff2ed591a385cff410542ce2",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "Comparator": "e3dcf3083fc53d44b27a4431fabf7d43181583f5",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "floatlib": "0fe4f0496153a1a494115af1fbcb825069cb4017"
+  },
+  "challenge": {
+    "path": "ComparatorChallenges/Euler.lean",
+    "sha256": "b11e9bafc220c8126142a9c9281cfeab4872d8f74a7d4899fed206f7f6e1d4f7",
+    "blob": "d797fa5083a1bd0ab24356420a4e4576841b7e33"
+  },
+  "definitions": {
+    "path": "Euler/Comparator/Definitions.lean",
+    "sha256": "2aa2cbd938df9e2ea8519aba326e6f3be15a24cfa32128356ff3342a6d2039fe",
+    "blob": "00d8e10c029f62e5423fd00f8c5d0ab5dc5d0fec"
+  },
+  "solution": {
+    "path": "Euler/Comparator/Solution.lean",
+    "sha256": "9cdcbab808a08d720967db99d6f8f49b741ef52eaae40bd384eab0dc78bbf8c8",
+    "blob": "02cae08007c18a55d41d70778c53de90d4541c2f"
+  },
+  "configuration": {
+    "path": "ComparatorChallenges/Euler.json",
+    "value": {
+      "challenge_module": "ComparatorChallenges.Euler",
+      "solution_module": "Euler.Comparator.Solution",
+      "enable_nanoda": false,
+      "theorem_names": [
+        "Euler.euler_breakdown_R3",
+        "Euler.exists_compact_smooth_euler_singularity"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    }
+  },
+  "printedAxioms": [
+    "Euler.euler_breakdown_R3",
+    "Euler.exists_compact_smooth_euler_gradient_blowup",
+    "Euler.exists_compact_smooth_euler_singularity"
+  ],
+  "libraryOptions": {
+    "Euler": [
+      "autoImplicit false",
+      "warningAsError true"
+    ],
+    "Core": [
+      "autoImplicit false",
+      "warningAsError true"
+    ],
+    "certificateProfileDefault": "kernel"
+  },
+  "sourceScan": {
+    "scope": "Euler/ and Core/ at the pinned revision, comments removed",
+    "sorry": 0,
+    "admit": 0,
+    "native_decide": 0,
+    "axiomDeclarations": 0,
+    "decideKernel": 0
+  },
+  "comparison": {
+    "kind": "normalized-source-comparison",
+    "normalization": "Ignore comments and whitespace; identify lambda spellings ↦ and =>; theorem statements are compared up to := by.",
+    "scope": "Source text only. No Lean, Lake, or Comparator run.",
+    "declarations": [
+      {
+        "name": "Euler.divergence",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "00bf7b3aa9a94ad5356bec58f96ff2453ed6f3bc5badc2bbf1db238955890b3d",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L48",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L58"
+      },
+      {
+        "name": "Euler.InitialVelocityCondition",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "63fdb9b113610bb7c53a690b17b1a0e7f65f433969b6c68d708dbba6af100c32",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L54",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L64"
+      },
+      {
+        "name": "Euler.InitialVelocityConditionDecay",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "0b959b8e6ed44e0718bfdcf37372182dc76679d573ba14bc73cc30d9a14295e5",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L59",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L72"
+      },
+      {
+        "name": "Euler.EulerExistenceAndSmoothness",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "02237bc1530d223001a93bf381b6f29c05c42795646217a46f634004dc25edc6",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L65",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L80"
+      },
+      {
+        "name": "Euler.EulerExistenceAndSmoothnessR3",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "1ccfb1ec05a397826531857ea585b43c88f961fe2eee54d845cdf6ab28908b46",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L77",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L95"
+      },
+      {
+        "name": "Euler.toL2",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "c2eb8b7ea979b0d0a7065ddd01a4f2f42c0f05611a72b1c29e06a0c9126c6884",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L114",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L107"
+      },
+      {
+        "name": "Euler.SobolevSmoothOn",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "34ea58406f915623f36c7f0d5fc5bcb8f218aabbaa83e1a088a8fbaccd481bf6",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L121",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L115"
+      },
+      {
+        "name": "Euler.EulerSobolevExistenceAndSmoothnessR3On",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "60524bc6a2d657dbbd3afef7d723a8c8804a9763dbcd453ea1979cf55dae8531",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L136",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L133"
+      },
+      {
+        "name": "Euler.vorticity",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "3f05d73a98f8ecfd86332d8a8a48ea4f7747511f02feb43dfc956e07c8444f10",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L151",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L148"
+      },
+      {
+        "name": "Euler.velocityC1Norm",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "cf208ce5240d326b729d60c0fa4c5fdb447a20b2c7af56c8b9d13b07fd20e806",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L157",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L155"
+      },
+      {
+        "name": "Euler.vorticityNorm",
+        "kind": "definition",
+        "matched": true,
+        "normalizedSha256": "795c53e5302e339dccc1c5814f8d71764ae64e680d64f075c43d721886356cd2",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L161",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Definitions.lean#L160"
+      },
+      {
+        "name": "Euler.euler_breakdown_R3",
+        "kind": "theorem statement",
+        "matched": true,
+        "normalizedSha256": "b4fc4459602904aa9200a4e3b989f92ef0c68373494bcc71702609810b2911d3",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L85",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L51"
+      },
+      {
+        "name": "Euler.exists_compact_smooth_euler_singularity",
+        "kind": "theorem statement",
+        "matched": true,
+        "normalizedSha256": "341a3b9f2cd97836137d291afa9a505e2033eb02c8f368f75bd9d4762571a4e7",
+        "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean#L170",
+        "solutionUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean#L71"
+      }
+    ]
+  },
+  "review": "Source inspection only; no Lean, Lake, or Comparator build was run for this website."
+}

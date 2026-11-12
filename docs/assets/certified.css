@@ -1,0 +1,25 @@
+/* Tables of the "What Lean certifies" tab. */
+.cert-table th[scope=row]{font-weight:600;min-width:140px}
+.cert-table td,.cert-table th{overflow-wrap:break-word}
+.cert-table code{overflow-wrap:anywhere}
+.cert-table .math.inline{white-space:normal}
+.cert-clauses th[scope=row]{width:20%}.cert-clauses td{width:40%}
+.cert-clauses-two th[scope=row]{width:28%}
+.cert-estimates th[scope=row]{width:21%}.cert-estimates td:nth-of-type(1){width:13%}.cert-estimates td:nth-of-type(2){width:44%}.cert-estimates td:nth-of-type(3){width:22%}
+.cert-data th[scope=row]{width:28%}.cert-data td:nth-of-type(1){width:34%}
+.cert-references{font-size:15px;line-height:1.7}
+@media screen and (max-width:700px){.cert-table,.cert-table caption,.cert-table tbody{display:block}.cert-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)}.cert-table tbody tr{display:block;padding:15px 0;border-bottom:1px solid var(--line)}.cert-table tbody th,.cert-table tbody td{display:block;width:auto!important;padding:0 0 8px;border:0;font-size:15px;line-height:1.65}.cert-table tbody th{font-size:16px}}
+
+.cert-overview th:first-child{width:25%}.cert-overview td{width:37.5%}.cert-overview td:last-child{width:37.5%}
+.cert-overview,.cert-checks-table{font-size:.91em}
+#article details.proof-detail[data-tier="3"]>summary{line-height:1.5;padding-block:8px}
+
+.scope-state{display:inline-block;font-family:var(--ui);font-size:.75em;font-weight:500;color:var(--green);margin-top:5px}
+.scope-state.progress{color:var(--muted)}
+
+.cert-overview tbody#cert-roadmap tr:first-child{border-top:2px solid var(--line)}
+.scope-state.open-problem{color:var(--muted)}
+
+.fluid-landscape{margin:24px 0}
+.fluid-landscape a{display:block}
+.fluid-landscape img{display:block;width:100%;height:auto;background:#fff}

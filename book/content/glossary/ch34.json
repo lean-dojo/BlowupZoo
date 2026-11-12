@@ -1,0 +1,18 @@
+{
+  "c34.lifespan": {
+    "label": "lifespan",
+    "text": "The supremum of the times $T$ for which a solution exists on $[0,T]$. A finite lifespan with a norm that becomes infinite as $t$ increases to it is finite-time blowup."
+  },
+  "c34.characteristic": {
+    "label": "characteristic",
+    "text": "For Burgers' equation, the line $x=\\xi+tu_0(\\xi)$ in the plane of time and space, on which a solution keeps its initial value $u_0(\\xi)$. Two characteristics that cross carry two values to one point, and the slope of the solution becomes infinite before they meet."
+  },
+  "c34.eigenfunction": {
+    "label": "eigenfunction",
+    "text": "Here a function $w$ with $w''=-\\lambda w$ inside the interval and $w=0$ at its ends. The first one, $\\sin(\\pi x/L)$ on $(0,L)$ up to a factor, is positive inside, and its eigenvalue $\\lambda=(\\pi/L)^2$ is the rate at which diffusion and the boundary drain the solution."
+  },
+  "c34.hilbert": {
+    "label": "Hilbert transform",
+    "text": "The operator $H$ on functions of the real line that multiplies the Fourier transform by $-i\\operatorname{sgn}\\xi$. It takes $b/(b^2+x^2)$ to $x/(b^2+x^2)$, and applying it twice gives minus the identity."
+  }
+}

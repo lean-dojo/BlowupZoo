@@ -1,0 +1,89 @@
+{
+  "id": "chh:theorem-1",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "DeGregorioBlowup.deGregorio_blowup (close match): Theorem 1 in the readings (R1) to (R7) of ComparatorChallenges/DeGregorioBlowup.lean, which states it under the same name. The theorem asks for a classical solution, C¹ in (x, t) on ℝ × [0, T), and not for its uniqueness or smoothness (R3), and for convergence in L²((1 + x⁻⁴) dx) instead of the weighted L²(φ) on (0, 10) of Section 4 (R7). DeGregorioBlowup.deGregorio_blowup_extended (close match): Theorem 1 in the readings (R1) to (R9) of ComparatorChallenges/DeGregorioBlowupExtended.lean. Here the solution is the only classical solution from its datum in the class of (R9), and it is C^∞ in (x, t); the convergence is still in L²((1 + x⁻⁴) dx) (R7). The theorem also states (1.5), the blowup rate and Remarks 1.3 and 1.4 for the same solution. DeGregorio.blowup (close match): Theorem 1 for the library's own fields: a smooth, odd, compactly supported datum near the profile f₀, the cubic spline through the published samples, and the physical fields rebuilt with the scales (3.1) to (3.3) from a global rescaled trajectory. The vorticity is C¹ on ℝ × [0, T) and its sup norm blows up at the finite time T, and in rescaled variables it converges in L² and in L²(φ) on (0, 10) to a nonzero, compactly supported, stationary H¹ profile. The two rates are equal, so γ = −1. DeGregorio.blowup_unique (close match): DeGregorio.blowup with the uniqueness of the solution among normalized classical solutions from its datum whose support stays in one bounded interval on every [0, T′], T′ < T, and with joint C^∞ smoothness of vorticity and velocity on ℝ × [0, T).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.158495, 0.166931, 0.68291, 0.058428]
+      },
+      "title": "Theorem 1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.blowup_unique",
+        "module": "DeGregorio.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.blowup_unique",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.DeGregorio.blowup_unique :\n    ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (∀ t ∈ Ico 0 p.duration,\n        (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n        (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t) ∧\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) ∧\n        (fun x ↦ physical.vorticity x 0) = p.datum ∧\n        (fun x ↦ physical.velocity x 0) = hilbertPVVelocity p.datum ∧\n        ContDiff ℝ ∞ (fun x ↦ physical.vorticity x 0) ∧\n  …",
+            "line": 70,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Blowup.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    }
+  ]
+}

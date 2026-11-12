@@ -1,0 +1,67 @@
+{
+  "candidate": {
+    "folder": "Data",
+    "provenance_sha256": "fdb2d384cd7a3704404df35314e3c64587d030a2ffc35a456a8d3e32848f9e41"
+  },
+  "eta1": 0.199,
+  "meaning": "lambda_min of Q + sym grad Ubar on the mesh inside r <= 32 and of sym grad Ubar outside (Q vanishes there); the compensation inequality needs lambda_min >= -eta1 with a mesh budget",
+  "inside": {
+    "candidate": {
+      "lambda_min": -0.19009423305577225,
+      "beta": 0.6963579570944913,
+      "r": 18.39379309538276,
+      "theta": 1.5446163880149815,
+      "margin_to_eta1": 0.008905766944227761,
+      "fraction_margin_below_1e-3": 0.0,
+      "fraction_margin_below_5e-3": 0.0,
+      "mesh": [
+        3001,
+        1501
+      ]
+    },
+    "published": {
+      "lambda_min": -0.190094242874527,
+      "beta": 0.6963579570944913,
+      "r": 18.39379309538276,
+      "theta": 1.5446163880149815,
+      "margin_to_eta1": 0.008905757125473007,
+      "fraction_margin_below_1e-3": 0.0,
+      "fraction_margin_below_5e-3": 0.0,
+      "mesh": [
+        3001,
+        1501
+      ]
+    },
+    "max_pointwise_change": 1.1721929837893441e-07
+  },
+  "outside": {
+    "candidate": {
+      "lambda_min": -0.17243623823495682,
+      "beta": 0.9685089806599324,
+      "r": 31.999999999999996,
+      "theta": 1.5707963267948963,
+      "margin_to_eta1": 0.026563761765043187,
+      "fraction_margin_below_1e-3": 0.0,
+      "fraction_margin_below_5e-3": 0.0,
+      "mesh": [
+        3001,
+        1501
+      ]
+    },
+    "published": {
+      "lambda_min": -0.1724362414503684,
+      "beta": 0.9685089806599324,
+      "r": 31.999999999999996,
+      "theta": 1.5707963267948963,
+      "margin_to_eta1": 0.02656375854963161,
+      "fraction_margin_below_1e-3": 0.0,
+      "fraction_margin_below_5e-3": 0.0,
+      "mesh": [
+        3001,
+        1501
+      ]
+    },
+    "max_pointwise_change": 1.1324689574987445e-08
+  },
+  "seconds": 21.1
+}

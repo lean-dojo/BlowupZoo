@@ -1,0 +1,82 @@
+BlowupZoo: finite-time blowup and nonuniqueness for fluid equations in Lean
+
+This repository combines the Lean 4 formalisations of three projects. All are distributed under the terms of the
+Apache License, Version 2.0 (refer to the LICENSE file).
+
+The Boussinesq, Euler and affine-core formalisation, in BoussinesqBlowup/, EulerBlowup/, AffineCore/ and
+ComparatorChallenges/{BoussinesqBlowup,EulerBlowup,AffineCore}.*, comes from fluid_lean
+(https://github.com/tristanbuckmaster/fluid_lean), the project of Levent Alpöge and Tristan Buckmaster.
+Copyright 2026 Anthropic, PBC
+
+The Lean library Cm24, under BoussinesqBlowup/Analysis/, was developed by that project as a self-contained library on
+top of Mathlib. No code from any other formalisation is included in it.
+
+The Navier–Stokes and Euler formalisation, in Core/, NavierStokes/ (apart from NavierStokes/Nonuniqueness/ and
+NavierStokes/Nonuniqueness.lean), Euler/ and ComparatorChallenges/{NavierStokes.*,Euler.*,NavierStokesAndEuler.yaml},
+comes from OpenAI's NavierStokesAndEuler (https://github.com/openai/NavierStokesAndEuler), distributed under the Apache
+License, Version 2.0.
+
+ComparatorChallenges/NavierStokes.lean, ComparatorChallenges/Euler.lean, NavierStokes/Comparator/Definitions.lean and
+Euler/Comparator/Definitions.lean are modified from the Formal Conjectures project
+(https://github.com/google-deepmind/formal-conjectures), Copyright 2026 The Formal Conjectures Authors, licensed under
+the Apache License, Version 2.0. Each of these files carries that notice.
+
+The De Gregorio and Navier–Stokes nonuniqueness formalisations, in DeGregorio/, NavierStokes/Nonuniqueness/ and
+NavierStokes/Nonuniqueness.lean, come from LeanPDE (https://github.com/Robertboy18/PDEAtlas), Copyright 2026 LeanPDE Team,
+distributed under the Apache License, Version 2.0, and every file keeps its header. The numerical data of the
+nonuniqueness proof under NavierStokes/Nonuniqueness/ come from HouGroup2026/3d-navier-stokes-nonuniqueness
+(https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness, commit 615ee6f3eca3abad7b5814fe9334bcd80bea0328), which
+has no license file; they are embedded with the project owner's approval and the provenance records next to them.
+
+The De Gregorio reference profile, in DeGregorio/Profiles/, is the numerical profile that Jiajie Chen, Thomas Y. Hou
+and De Huang published with "On the finite time blowup of the De Gregorio model for the 3D Euler equations", Comm. Pure
+Appl. Math. 74 (2021), no. 6, 1282-1350 (arXiv:1905.06387v3): the file Post_Processing/w8000.mat of the public folder
+that the paper cites as reference [3] (https://www.dropbox.com/sh/jw3hkkgx9q6m9fj/AAC46ea4QorTCNAzVTkMQQnOa?dl=0),
+read with the post-processing codes of the same folder. The folder states no license.
+DeGregorio/Profiles/provenance.json records every file used, its SHA-256 hash and how each value was read.
+
+Levels 0 to 3 of the blowup ladder, in PowerODE/, Burgers/, Heat/ and Stretching/, were written for this repository,
+Copyright 2026 LeanPDE Team, distributed under the Apache License, Version 2.0.
+
+docs/overlay/hou-wang-yang/hou-wang-yang-2026.pdf is an unmodified copy of Thomas Hou, Yixuan Wang and Changhe Yang,
+"Nonuniqueness of Leray-Hopf solutions to the unforced incompressible 3D Navier-Stokes Equation", arXiv:2509.25116v2
+(https://arxiv.org/abs/2509.25116v2), Copyright the authors, who distribute it under the Creative Commons Attribution
+4.0 International License (https://creativecommons.org/licenses/by/4.0/). It is not covered by the Apache License, and
+the file hou-wang-yang-2026.pdf.LICENSE.txt next to it repeats this notice. It is the only file of another author's
+paper in this repository.
+
+literature/fluid-blowup-ladder.pdf, and its copy docs/overlay/ladder/fluid-blowup-ladder.pdf, is our own text, "The
+blowup ladder, levels 0 to 8", built by book/tooling/ladder_pdf.py from the README and the book of this repository. The
+statement sheets in literature/sheets/, and their copies in docs/sheets/, are our own; they quote the statements of the
+theorems of the cited papers, with their pages. Both are distributed under the Apache License, Version 2.0.
+
+The site in docs/ and the PDF viewer in pdf-overlay/ contain unmodified files of third-party distributions. Each of
+the three below is under its own license, and its license file is kept with every copy:
+
+- PDF.js 6.2.108 (https://github.com/mozilla/pdf.js, the legacy build of the npm package pdfjs-dist), Copyright 2024
+  Mozilla Foundation, Apache License, Version 2.0, in pdf-overlay/vendor/pdfjs/, docs/overlay/ladder/vendor/pdfjs/ and
+  docs/overlay/hou-wang-yang/vendor/pdfjs/. The license is the file LICENSE of each of these folders. Its two files
+  bundle core-js 3.49.0 (MIT License); each carries the copyright line of core-js and the address of its license in
+  its code.
+- KaTeX 0.19.1 (https://github.com/KaTeX/KaTeX), Copyright (c) 2013-2020 Khan Academy and other contributors, MIT
+  License, in pdf-overlay/vendor/katex/, docs/overlay/ladder/vendor/katex/ and docs/overlay/hou-wang-yang/vendor/katex/.
+  The license is the file LICENSE of each of these folders.
+- MathJax 3.2.2 (https://github.com/mathjax/MathJax), Apache License, Version 2.0, in docs/assets/mathjax/. The license
+  is docs/assets/mathjax/LICENSE. docs/openai-euler/assets/mathjax/ holds a second copy of its 23 font files, with a
+  copy of that license file. The font files state their own terms in their metadata: 20 name Design Science, Inc. and
+  MathJax_Zero names The MathJax Consortium, all 21 under the SIL Open Font License, Version 1.1, and the two
+  MathJax_Vector fonts name The MathJax Consortium and state no license.
+
+pdf-overlay/THIRD_PARTY.md lists the third-party files of the viewer and says where the digests of each are recorded,
+among them Literature Links 1.0.1 (https://github.com/mathlib-initiative/literature-links, Apache License, Version
+2.0) in pdf-overlay/tools/literature_links/. No license file is kept beside that copy; the text of its license is the
+LICENSE file of this repository.
+
+This work depends on Lean 4 (https://github.com/leanprover/lean4), mathlib4
+(https://github.com/leanprover-community/mathlib4), SymLean (https://github.com/Robertboy18/SymLean), LeanPDE
+(https://github.com/Robertboy18/PDEAtlas) and comparator (https://github.com/leanprover/comparator), together with their
+own dependencies, among them FloatLib (https://github.com/lean-dojo/FloatLib), which comes through SymLean. The build
+tool retrieves them from their repositories at the revisions recorded in lake-manifest.json, and this repository
+includes none of them. Lean 4, mathlib4, SymLean, LeanPDE, comparator, batteries, aesop, Qq, ProofWidgets4,
+import-graph, LeanSearchClient, plausible and lean4export are available under the Apache License, Version 2.0. FloatLib
+and Cli (leanprover/lean4-cli) are available under the MIT License.

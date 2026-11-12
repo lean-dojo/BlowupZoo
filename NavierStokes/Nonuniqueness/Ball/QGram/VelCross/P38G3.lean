@@ -1,0 +1,46 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.QGram.VelCrossNodes
+public import NavierStokes.Nonuniqueness.Ball.QGram.Nodes.OddP38
+public import CAS.Numerics.ComputedLiteral
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.VelCrossNodes
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Nodes.OddP38
+
+/-!
+# The cross kernel against the frozen velocities at nodes `24` to `31` of panel `38`
+
+The `vel_cross_node` commands of `VelCrossNodes`, written by `Computation/Ball/table-shards.py`.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics
+open NavierStokes.Nonuniqueness.Determinant (residualKernel velBallStage velBallModes)
+
+vel_cross_node residualKernel 38 24 20001 0x38fa33b0fa973430
+
+vel_cross_node residualKernel 38 25 20001 0x3704b7a1ba184693
+
+vel_cross_node residualKernel 38 26 20001 0x6ffe11ba12a89e14
+
+vel_cross_node residualKernel 38 27 20001 0x039b0589c9fa9e3e
+
+vel_cross_node residualKernel 38 28 20001 0x51c8d632fc428c48
+
+vel_cross_node residualKernel 38 29 20001 0x921a0abd4e46417f
+
+vel_cross_node residualKernel 38 30 20001 0x45018c29f9dd0ce8
+
+vel_cross_node residualKernel 38 31 20001 0x183ed0a98c6da5d9
+
+end NavierStokes.Nonuniqueness.Ball

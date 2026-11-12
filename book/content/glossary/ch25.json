@@ -1,0 +1,38 @@
+{
+  "c25.shell": {
+    "label": "active shell",
+    "text": "The annulus $X_a<X<X_b$ where the stress and all mean corrections are supported."
+  },
+  "c25.moments": {
+    "label": "moment constraints",
+    "text": "$M_\\theta=\\int R^2\\langle v\\rangle_Y\\,dR=0$ and $M_z=\\int R\\langle\\gamma\\rangle_Y\\,dR=0$ (8.2): zero angular momentum and zero axial flux of the averaged correction."
+  },
+  "c25.w": {
+    "label": "$W$",
+    "text": "The angular averages $W_{ab}=\\langle w_aw_b\\rangle_\\theta$ of products of wave velocities. They enter the mean equations as stresses."
+  },
+  "c25.ic": {
+    "label": "compact primitive",
+    "text": "$I_cg=Ig-\\chi_mJg$ (8.5): the radial integral along the phase map minus a cutoff times the full integral. It vanishes below and above the shell."
+  },
+  "c25.pdefect": {
+    "label": "pressure defect",
+    "text": "$\\mathcal P=\\int\\langle g_r\\rangle_Y\\,dR$, the total integral of the radial pressure source, which is moved onto a fixed bump $\\rho$."
+  },
+  "c25.jtheta": {
+    "label": "$\\mathcal J_\\theta$",
+    "text": "The azimuthal flux defect $\\int R^2\\langle Gv+V\\gamma+\\gamma v+W_{z\\theta}\\rangle_Y\\,dR$ of (8.15)."
+  },
+  "c25.jz": {
+    "label": "$\\mathcal J_z$",
+    "text": "The axial flux defect of (8.15): the weighted integral of the axial momentum flux minus half the second moment of the radial pressure source."
+  },
+  "c25.defects": {
+    "label": "compatibility defects",
+    "text": "The three functions $\\mathcal P$, $\\mathcal J_\\theta$, $\\mathcal J_z$ of $(Z,T)$. When they vanish, the mean residual has compactly supported primitives."
+  },
+  "c25.patch": {
+    "label": "mean patch",
+    "text": "A reserved radial interval $I_m$ inside the shell where the base is a pure power law, $G=0$ and $V=a(\\eta)x^{-1-2\\lambda}$. The five-row corrections are placed there."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.AffineCore",
+  "solution_module": "AffineCore.Solution",
+  "theorem_names": [
+    "forced_boussinesq_affine_core_blowup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

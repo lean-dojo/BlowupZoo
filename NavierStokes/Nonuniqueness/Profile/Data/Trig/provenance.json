@@ -1,0 +1,57 @@
+{
+  "format": "two 64-bit words per entry, cosine then sine, each the integer plus 2^63, 16 lowercase hexadecimal digits, no separators",
+  "generator": "NavierStokes/Nonuniqueness/Computation/Trig/generate-trig-tables.py",
+  "command": "python3 -B NavierStokes/Nonuniqueness/Computation/Trig/generate-trig-tables.py --write",
+  "tables": [
+    {
+      "file": "trig-pi-606.hex",
+      "sha256": "447a884cd83ef208872ef621bcf3803497a74af0090f9663be4269459744a884",
+      "definition": "CAS.Numerics.trigTable 606 62",
+      "p": 62,
+      "N": 606,
+      "entries": 2425,
+      "angle": "k * pi / (2 * 606), k = 0..2424",
+      "largest_error": "0.499761"
+    },
+    {
+      "file": "trig-pi-612.hex",
+      "sha256": "09cd45e90674d8ce78c30d3870627ca8498f1339f1aa86b309e85e93c52ce5b4",
+      "definition": "CAS.Numerics.trigTable 612 62",
+      "p": 62,
+      "N": 612,
+      "entries": 2449,
+      "angle": "k * pi / (2 * 612), k = 0..2448",
+      "largest_error": "0.499176"
+    },
+    {
+      "file": "trig-pi-2406.hex",
+      "sha256": "a8810ce855619890c3f03688337c70726d58d38f744c4a6bfb857bd01b2f6053",
+      "definition": "CAS.Numerics.trigTable 2406 62",
+      "p": 62,
+      "N": 2406,
+      "entries": 9625,
+      "angle": "k * pi / (2 * 2406), k = 0..9624",
+      "largest_error": "0.50023"
+    },
+    {
+      "file": "trig-pi-1806.hex",
+      "sha256": "77fb1678fbbb5a3f9145b586d1c3588a8f94cc07f747479813872463b2e9b781",
+      "definition": "CAS.Numerics.trigTable 1806 62",
+      "p": 62,
+      "N": 1806,
+      "entries": 7225,
+      "angle": "k * pi / (2 * 1806), k = 0..7224",
+      "largest_error": "0.500007"
+    },
+    {
+      "file": "trig-pi-304.hex",
+      "sha256": "297f63de2a5215c05b6944889bbf99eca6479797388b0aa4e0c05a697e2d5469",
+      "definition": "CAS.Numerics.trigTable 304 62",
+      "p": 62,
+      "N": 304,
+      "entries": 1217,
+      "angle": "k * pi / (2 * 304), k = 0..1216",
+      "largest_error": "0.499973"
+    }
+  ]
+}

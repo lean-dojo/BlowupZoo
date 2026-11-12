@@ -1,0 +1,885 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 2379.00 911.50" id="pm-certified-parts" aria-labelledby="pm-certified-parts-title pm-certified-parts-desc" width="2379pt" height="912pt">
+<title id="pm-certified-parts-title">What the kernel checks for the De Gregorio and Navier–Stokes nonuniqueness theorems (by part of the proof)</title><desc id="pm-certified-parts-desc">Read from top to bottom. An arrow runs from a result to one whose statement or proof names it, directly or through declarations that are not drawn; arrows implied by a longer path are left out. Dashed lines join each challenge statement to the solution theorem Comparator compares with it.</desc><style>text{font-family:"DejaVu Sans",system-ui,sans-serif}text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace}</style><g id="certified-parts-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 893.5)">
+<g id="certified-parts-clust1" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1687,-774.5C1687,-774.5 2171,-774.5 2171,-774.5 2177,-774.5 2183,-780.5 2183,-786.5 2183,-786.5 2183,-855.5 2183,-855.5 2183,-861.5 2177,-867.5 2171,-867.5 2171,-867.5 1687,-867.5 1687,-867.5 1681,-867.5 1675,-861.5 1675,-855.5 1675,-855.5 1675,-786.5 1675,-786.5 1675,-780.5 1681,-774.5 1687,-774.5" />
+<text text-anchor="middle" x="1775" y="-853.5" fill="#5a6058" style="font-size:12.5px">Stored numbers and FloatLib</text>
+</g>
+<g id="certified-parts-clust2" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1582,-508.5C1582,-508.5 2323,-508.5 2323,-508.5 2329,-508.5 2335,-514.5 2335,-520.5 2335,-520.5 2335,-735.5 2335,-735.5 2335,-741.5 2329,-747.5 2323,-747.5 2323,-747.5 1582,-747.5 1582,-747.5 1576,-747.5 1570,-741.5 1570,-735.5 1570,-735.5 1570,-520.5 1570,-520.5 1570,-514.5 1576,-508.5 1582,-508.5" />
+<text text-anchor="middle" x="1689.5" y="-733.5" fill="#5a6058" style="font-size:12.5px">De Gregorio: the numerical bounds</text>
+</g>
+<g id="certified-parts-clust3" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M20,-273C20,-273 250,-273 250,-273 256,-273 262,-279 262,-285 262,-285 262,-734 262,-734 262,-740 256,-746 250,-746 250,-746 20,-746 20,-746 14,-746 8,-740 8,-734 8,-734 8,-285 8,-285 8,-279 14,-273 20,-273" />
+<text text-anchor="middle" x="135" y="-732" fill="#5a6058" style="font-size:12.5px">Nonuniqueness: the frozen candidate</text>
+</g>
+<g id="certified-parts-clust4" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1231,-125.8C1231,-125.8 1599,-125.8 1599,-125.8 1605,-125.8 1611,-131.8 1611,-137.8 1611,-137.8 1611,-428 1611,-428 1611,-434 1605,-440 1599,-440 1599,-440 1231,-440 1231,-440 1225,-440 1219,-434 1219,-428 1219,-428 1219,-137.8 1219,-137.8 1219,-131.8 1225,-125.8 1231,-125.8" />
+<text text-anchor="middle" x="1356.5" y="-426" fill="#5a6058" style="font-size:12.5px">De Gregorio: from the bounds to blow-up</text>
+</g>
+<g id="certified-parts-clust5" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M282,-123.5C282,-123.5 1173,-123.5 1173,-123.5 1179,-123.5 1185,-129.5 1185,-135.5 1185,-135.5 1185,-427.2 1185,-427.2 1185,-433.2 1179,-439.2 1173,-439.2 1173,-439.2 282,-439.2 282,-439.2 276,-439.2 270,-433.2 270,-427.2 270,-427.2 270,-135.5 270,-135.5 270,-129.5 276,-123.5 282,-123.5" />
+<text text-anchor="middle" x="438" y="-425.25" fill="#5a6058" style="font-size:12.5px">Nonuniqueness: from the profile to many solutions</text>
+</g>
+<g id="certified-parts-clust6" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M565,-8C565,-8 1599,-8 1599,-8 1605,-8 1611,-14 1611,-20 1611,-20 1611,-84.5 1611,-84.5 1611,-90.5 1605,-96.5 1599,-96.5 1599,-96.5 565,-96.5 565,-96.5 559,-96.5 553,-90.5 553,-84.5 553,-84.5 553,-20 553,-20 553,-14 559,-8 565,-8" />
+<text text-anchor="middle" x="650" y="-82.5" fill="#5a6058" style="font-size:12.5px">The Comparator statements</text>
+</g>
+<g id="certified-parts-clust7" class="pm-part">
+</g>
+<g id="certified-parts-clust8" class="pm-part">
+</g>
+<g id="certified-parts-clust9" class="pm-part">
+</g>
+
+<g id="certified-parts-e-fl-decode--slope-error" class="pm-edge u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32 d0" data-from="fl-decode" data-to="slope-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1799.8,-790.4C1812.8,-784.8 1827.3,-778.9 1841,-774.5 1892.6,-757.8 1926.2,-789.9 1960,-747.5 1981.8,-720.2 1975.5,-677.9 1967.8,-650" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1969.6,-649.4 1966.2,-644.7 1965.9,-650.5 1969.6,-649.4" />
+</g>
+
+
+<g id="certified-parts-e-fl-log--forcing" class="pm-edge u9 u16 u17 u31 u32 d1" data-from="fl-log" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2095.6,-790.3C2086.6,-741.1 2061.7,-611.5 2048,-597.5 2044,-593.4 1992.8,-579.7 1943.7,-567.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1944.2,-565.5 1938.3,-566 1943.2,-569.2 1944.2,-565.5" />
+</g>
+
+<g id="certified-parts-e-fl-log--profile-cert" class="pm-edge u10 u16 u17 u31 u32 d1" data-from="fl-log" data-to="profile-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2100,-790.3C2101.5,-752.6 2101.8,-665.4 2078,-597.5 2074.9,-588.8 2070.1,-580 2065.1,-572.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2066.6,-571 2062,-567.5 2063.4,-573.2 2066.6,-571" />
+</g>
+
+<g id="certified-parts-e-fl-log--refined-cert" class="pm-edge u11 u16 u17 u31 u32 d1" data-from="fl-log" data-to="refined-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2108.6,-790.4C2132.1,-744.7 2193,-626.6 2220.8,-572.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2222.6,-573.4 2223.4,-567.6 2219.1,-571.6 2222.6,-573.4" />
+</g>
+
+
+<g id="certified-parts-e-replay--slope-error" class="pm-edge u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32 d2" data-from="replay" data-to="slope-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1965.8,-786.2C1975.5,-778.1 1984.7,-768.1 1990,-756.5 2005.1,-723.3 1999.8,-709.6 1990,-674.5 1987.6,-665.8 1983.2,-657.1 1978.6,-649.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1980.2,-648.4 1975.6,-644.8 1976.9,-650.4 1980.2,-648.4" />
+</g>
+
+
+<g id="certified-parts-e-slope-system--slope-error" class="pm-edge u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32 d4" data-from="slope-system" data-to="slope-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1896.8,-674.4C1906.1,-666.4 1917.2,-656.9 1927.3,-648.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1928.7,-649.6 1931.6,-644.6 1926.2,-646.7 1928.7,-649.6" />
+</g>
+
+<g id="certified-parts-e-slope-error--weight-floor" class="pm-edge u8 u14 u15 u16 u17 u31 u32 d0 d2 d4 d5" data-from="slope-error" data-to="weight-floor" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1876.4,-599.1C1838.1,-589.3 1792.5,-577.6 1753.4,-567.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1753.5,-565.7 1747.7,-566.2 1752.6,-569.4 1753.5,-565.7" />
+</g>
+
+<g id="certified-parts-e-slope-error--forcing" class="pm-edge u9 u16 u17 u31 u32 d0 d2 d4 d5" data-from="slope-error" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1926.2,-597.5C1913.7,-588.7 1899.3,-578.5 1886.6,-569.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1887.6,-567.8 1882,-566.2 1885.3,-571 1887.6,-567.8" />
+</g>
+
+<g id="certified-parts-e-slope-error--profile-cert" class="pm-edge u10 u16 u17 u31 u32 d0 d2 d4 d5" data-from="slope-error" data-to="profile-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1983.8,-597.5C1993.2,-589.3 2003.8,-580 2013.5,-571.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2015,-572.8 2017.9,-567.8 2012.5,-569.9 2015,-572.8" />
+</g>
+
+<g id="certified-parts-e-slope-error--refined-cert" class="pm-edge u11 u16 u17 u31 u32 d0 d2 d4 d5" data-from="slope-error" data-to="refined-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2039.6,-597.9C2073.1,-588.8 2111.9,-578.3 2146.1,-569.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2146.8,-570.9 2151.6,-567.6 2145.8,-567.2 2146.8,-570.9" />
+</g>
+
+<g id="certified-parts-e-spline--forcing" class="pm-edge u9 u16 u17 u31 u32 d6" data-from="spline" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1721.7,-599.9C1744.9,-590.1 1772.8,-578.4 1796.9,-568.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1797.7,-570 1802,-566.1 1796.2,-566.4 1797.7,-570" />
+</g>
+
+<g id="certified-parts-e-spline--profile-cert" class="pm-edge u10 u16 u17 u31 u32 d6" data-from="spline" data-to="profile-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1766.2,-603.3C1819.4,-593.4 1887.6,-580.4 1948,-567.5 1949,-567.3 1949.9,-567.1 1950.9,-566.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1951.4,-568.7 1956.4,-565.7 1950.6,-565 1951.4,-568.7" />
+</g>
+
+<g id="certified-parts-e-spline--refined-cert" class="pm-edge u11 u16 u17 u31 u32 d6" data-from="spline" data-to="refined-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1766.2,-609.3C1798.7,-605.5 1835.5,-601.3 1869,-597.5 1989.4,-583.9 2020.6,-588.2 2140,-567.5 2140.6,-567.4 2141.2,-567.3 2141.8,-567.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="2142.3,-569 2147.3,-566.2 2141.6,-565.3 2142.3,-569" />
+</g>
+
+<g id="certified-parts-e-spline--dg-continuation" class="pm-edge u14 u16 u17 u31 u32 d6" data-from="spline" data-to="dg-continuation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1596.7,-599.9C1581.4,-592.2 1567.2,-581.8 1558,-567.5 1533.2,-529.1 1591.7,-397.5 1563,-362 1523,-312.5 1485.2,-345.6 1423,-332 1416.8,-330.6 1410.3,-329.2 1403.8,-327.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1404.1,-325.9 1398.3,-326.5 1403.3,-329.6 1404.1,-325.9" />
+</g>
+
+<g id="certified-parts-e-spline--dg-assembly" class="pm-edge u15 u16 u17 u31 u32 d6" data-from="spline" data-to="dg-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1611.9,-600C1597.3,-592.2 1583.5,-581.7 1575,-567.5 1527.7,-488.9 1636.1,-442.9 1593,-362 1586.7,-350.1 1576.4,-340.5 1565.3,-332.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1566.2,-331.1 1560.5,-329.7 1564,-334.3 1566.2,-331.1" />
+</g>
+
+<g id="certified-parts-e-psi-floor--weight-floor" class="pm-edge u8 u14 u15 u16 u17 u31 u32 d7" data-from="psi-floor" data-to="weight-floor" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1746.2,-674.5C1757.2,-666.8 1768,-656.8 1774,-644.5 1783.2,-625.8 1785.1,-615.2 1774,-597.5 1767,-586.3 1756.8,-577.4 1745.4,-570.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1746.2,-568.6 1740.5,-567.5 1744.3,-572 1746.2,-568.6" />
+</g>
+
+<g id="certified-parts-e-weight-floor--dg-continuation" class="pm-edge u14 u16 u17 u31 u32 d0 d2 d4 d5 d7 d8" data-from="weight-floor" data-to="dg-continuation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1662.9,-520.3C1658.1,-481.4 1642.4,-402.2 1593,-362 1533.5,-313.6 1498.2,-347.1 1423,-332 1416.4,-330.7 1409.5,-329.2 1402.7,-327.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1402.7,-325.8 1396.9,-326.5 1401.9,-329.6 1402.7,-325.8" />
+</g>
+
+<g id="certified-parts-e-weight-floor--dg-assembly" class="pm-edge u15 u16 u17 u31 u32 d0 d2 d4 d5 d7 d8" data-from="weight-floor" data-to="dg-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1671.9,-520.5C1681.8,-483.5 1695.2,-409.4 1661,-362 1647.4,-343.1 1626.3,-330.9 1604.3,-323.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1604.8,-321.3 1599,-321.4 1603.6,-325 1604.8,-321.3" />
+</g>
+
+
+<g id="certified-parts-e-forcing--dg-blowup" class="pm-edge u16 u17 u31 u32 d0 d1 d2 d4 d5 d6 d9" data-from="forcing" data-to="dg-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1837.8,-521.9C1803.6,-472.2 1711.5,-346.7 1607,-273 1598.6,-267.1 1589.1,-261.8 1579.5,-257.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1580.2,-255.5 1574.5,-254.9 1578.6,-259 1580.2,-255.5" />
+</g>
+
+
+<g id="certified-parts-e-profile-cert--dg-blowup" class="pm-edge u16 u17 u31 u32 d0 d1 d2 d4 d5 d6 d10" data-from="profile-cert" data-to="dg-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2018,-520.3C1958.1,-468.9 1803.6,-342.9 1654,-273 1638.4,-265.7 1621.2,-259.6 1604.3,-254.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1604.4,-252.6 1598.6,-252.8 1603.3,-256.2 1604.4,-252.6" />
+</g>
+
+
+<g id="certified-parts-e-refined-cert--dg-blowup" class="pm-edge u16 u17 u31 u32 d0 d1 d2 d4 d5 d6 d11" data-from="refined-cert" data-to="dg-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2200.8,-520.4C2120.4,-468.3 1912,-339.5 1720,-273 1683.2,-260.2 1641,-251.4 1604.5,-245.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1604.5,-243.6 1598.8,-244.6 1603.9,-247.4 1604.5,-243.6" />
+</g>
+
+
+<g id="certified-parts-e-ns-data--ns-residual" class="pm-edge u18 u19 u21 u22 u26 u27 u33 d3" data-from="ns-data" data-to="ns-residual" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M175.9,-675.8C173.5,-667.6 170.5,-657.5 167.8,-648.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="169.6,-647.8 166.2,-643.1 165.9,-648.9 169.6,-647.8" />
+</g>
+
+<g id="certified-parts-e-ns-data--ns-determinant" class="pm-edge u20 u21 u27 u33 d3" data-from="ns-data" data-to="ns-determinant" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M112.4,-679.5C93.4,-672.3 74.7,-661.3 63,-644.5 28.4,-594.9 29.6,-560.8 60,-508.5 63.3,-502.9 67.7,-498 72.7,-493.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="73.9,-495.4 77.1,-490.5 71.5,-492.3 73.9,-495.4" />
+</g>
+
+<g id="certified-parts-e-ns-data--ns-smooth" class="pm-edge u23 u27 u33 d3" data-from="ns-data" data-to="ns-smooth" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M209.8,-676C224.3,-667 241.9,-655.7 257,-644.5 366.3,-563.4 486.3,-453.9 536.2,-407.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="537.5,-408.8 540.2,-403.6 534.9,-406 537.5,-408.8" />
+</g>
+
+<g id="certified-parts-e-ns-data--ns-eigen" class="pm-edge u25 u27 u33 d3" data-from="ns-data" data-to="ns-eigen" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M249.7,-690.3C478.2,-680.2 1198,-641.1 1198,-545 1198,-545 1198,-545 1198,-468.2 1198,-420.4 1208.3,-401.3 1181,-362 1171.2,-347.9 1156.3,-337.1 1141.3,-329.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1142,-327.3 1136.3,-326.5 1140.3,-330.8 1142,-327.3" />
+</g>
+
+<g id="certified-parts-e-ns-residual--ns-profile-cert" class="pm-edge u19 u21 u22 u26 u27 u33 d3 d18" data-from="ns-residual" data-to="ns-profile-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M159.7,-598.7C159.6,-590.3 159.5,-580.6 159.4,-571.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="161.3,-571.6 159.3,-566.1 157.4,-571.6 161.3,-571.6" />
+</g>
+
+<g id="certified-parts-e-ns-profile-cert--ns-split" class="pm-edge u21 u22 u26 u27 u33 d3 d18 d19" data-from="ns-profile-cert" data-to="ns-split" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M187.7,-521.7C227.4,-492.2 298.8,-439.3 340.1,-408.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="341.5,-410.1 344.7,-405.2 339.2,-406.9 341.5,-410.1" />
+</g>
+
+
+<g id="certified-parts-e-ns-determinant--ns-eigen-certs" class="pm-edge u21 u27 u33 d3 d20" data-from="ns-determinant" data-to="ns-eigen-certs" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M130.7,-448.1C135.8,-420.3 145,-369.7 150.8,-338" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="152.8,-338 151.8,-332.3 149,-337.3 152.8,-338" />
+</g>
+
+<g id="certified-parts-e-ns-eigen-certs--ns-unstable" class="pm-edge u27 u33 d3 d18 d19 d20 d21 d22 pm-added" data-from="ns-eigen-certs" data-to="ns-unstable" aria-hidden="true">
+<path fill="none" stroke="#7f8f86" stroke-width="0.95" stroke-dasharray="5,2" d="M220.9,-285C235.6,-280.5 251.2,-276.2 266,-273 338.8,-257.3 422.6,-247.5 485.4,-241.7" />
+<polygon fill="#7f8f86" stroke="#7f8f86" stroke-width="0.95" points="485.7,-243.7 491,-241.2 485.3,-239.8 485.7,-243.7" />
+</g>
+
+
+<g id="certified-parts-e-budget--dg-continuation" class="pm-edge u14 u16 u17 u31 u32 d12" data-from="budget" data-to="dg-continuation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1306.7,-361.7C1309.6,-352.4 1313,-341.4 1316,-331.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1317.9,-332.3 1317.7,-326.5 1314.2,-331.2 1317.9,-332.3" />
+</g>
+
+<g id="certified-parts-e-budget--dg-assembly" class="pm-edge u15 u16 u17 u31 u32 d12" data-from="budget" data-to="dg-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1361.6,-361.9C1389.7,-352.4 1422.8,-341 1451.1,-331.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1451.8,-333.1 1456.3,-329.6 1450.5,-329.5 1451.8,-333.1" />
+</g>
+
+<g id="certified-parts-e-barrier--dg-continuation" class="pm-edge u14 u16 u17 u31 u32 d13" data-from="barrier" data-to="dg-continuation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1435.9,-365.9C1413.9,-354.9 1385.2,-340.6 1362.3,-329.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1362.9,-327.3 1357.2,-326.6 1361.2,-330.8 1362.9,-327.3" />
+</g>
+
+<g id="certified-parts-e-barrier--dg-assembly" class="pm-edge u15 u16 u17 u31 u32 d13" data-from="barrier" data-to="dg-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1480.4,-365.9C1486.2,-356.6 1493.3,-344.9 1499.7,-334.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1501.5,-335.3 1502.7,-329.6 1498.2,-333.3 1501.5,-335.3" />
+</g>
+
+<g id="certified-parts-e-dg-continuation--dg-blowup" class="pm-edge u16 u17 u31 u32 d0 d2 d4 d5 d6 d7 d8 d12 d13 d14" data-from="dg-continuation" data-to="dg-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1368,-290.4C1394.5,-280.4 1428.3,-267.6 1456.8,-256.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1457.6,-258.6 1462.1,-254.8 1456.3,-254.9 1457.6,-258.6" />
+</g>
+
+<g id="certified-parts-e-dg-assembly--dg-blowup" class="pm-edge u16 u17 u31 u32 d0 d2 d4 d5 d6 d7 d8 d12 d13 d15" data-from="dg-assembly" data-to="dg-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1515,-287.2C1515,-279 1515,-269.5 1515,-260.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1516.9,-260.4 1515,-254.9 1513.1,-260.4 1516.9,-260.4" />
+</g>
+
+<g id="certified-parts-e-dg-blowup--dg-unique" class="pm-edge u17 u32 d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16" data-from="dg-blowup" data-to="dg-unique" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1459.8,-212.7C1433.6,-203.1 1402.2,-191.7 1375.3,-181.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1375.8,-180.1 1370,-180 1374.5,-183.7 1375.8,-180.1" />
+</g>
+
+<g id="certified-parts-e-dg-blowup--dg-solution" class="pm-edge u31 d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16" data-from="dg-blowup" data-to="dg-solution" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1515,-212.7C1515,-177.1 1515,-102.9 1515,-65.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1516.9,-65 1515,-59.5 1513.1,-65 1516.9,-65" />
+</g>
+
+<g id="certified-parts-e-dg-unique--dg-extended" class="pm-edge u32 d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17" data-from="dg-unique" data-to="dg-extended" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1290.3,-137.8C1265.8,-117.9 1228.3,-87.3 1202.3,-66.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1203.4,-64.5 1197.9,-62.6 1201,-67.5 1203.4,-64.5" />
+</g>
+
+
+<g id="certified-parts-e-ns-split--ns-eigen-certs" class="pm-edge u21 u27 u33 d3 d18 d19 d22" data-from="ns-split" data-to="ns-eigen-certs" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M313,-362.9C286.6,-353.9 255.3,-343.3 227.7,-333.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="228,-332 222.2,-332 226.8,-335.6 228,-332" />
+</g>
+
+<g id="certified-parts-e-ns-split--ns-location" class="pm-edge u26 d3 d18 d19 d22" data-from="ns-split" data-to="ns-location" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M378.7,-362.8C392,-326.1 425.7,-248.5 483,-212.5 532.1,-181.6 683.9,-168.8 786.8,-163.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="787.2,-165.4 792.6,-163.2 787,-161.6 787.2,-165.4" />
+</g>
+
+<g id="certified-parts-e-ns-smooth--ns-unstable" class="pm-edge u27 u33 d3 d23" data-from="ns-smooth" data-to="ns-unstable" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M562.5,-364.2C566.2,-337.1 573,-286.8 576.9,-257.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="578.9,-257.7 577.7,-252 575,-257.2 578.9,-257.7" />
+</g>
+
+<g id="certified-parts-e-ns-criterion--ns-eigen" class="pm-edge u25 u27 u33 d24" data-from="ns-criterion" data-to="ns-eigen" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1094.7,-364.4C1093.5,-354.7 1092.1,-342.6 1090.8,-332.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1092.7,-332 1090.1,-326.8 1088.9,-332.5 1092.7,-332" />
+</g>
+
+<g id="certified-parts-e-ns-eigen--ns-unstable" class="pm-edge u27 u33 d3 d24 d25" data-from="ns-eigen" data-to="ns-unstable" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1002.7,-298.6C919.4,-289.4 789.1,-273.8 677,-255 673,-254.3 668.9,-253.6 664.7,-252.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="664.8,-250.9 659,-251.8 664.1,-254.7 664.8,-250.9" />
+</g>
+
+
+<g id="certified-parts-e-ns-unstable--ns-main" class="pm-edge u33 d3 d18 d19 d20 d21 d22 d23 d24 d25 d27" data-from="ns-unstable" data-to="ns-main" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M586.7,-215.5C600.1,-180.9 630.3,-103.2 645.3,-64.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="647.2,-65.1 647.4,-59.3 643.6,-63.8 647.2,-65.1" />
+</g>
+
+
+<g id="certified-parts-e-ns-ancient--ns-general" class="pm-edge u30 u33 d28" data-from="ns-ancient" data-to="ns-general" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M902.6,-366C875.1,-339.2 821.8,-287.2 791.1,-257.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="792.4,-255.9 787.1,-253.4 789.7,-258.6 792.4,-255.9" />
+</g>
+
+<g id="certified-parts-e-ns-trace--ns-general" class="pm-edge u30 u33 d29" data-from="ns-trace" data-to="ns-general" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M742.7,-364.2C747.9,-337.5 757.5,-288.4 763.3,-259" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="765.2,-259.1 764.4,-253.4 761.4,-258.4 765.2,-259.1" />
+</g>
+
+<g id="certified-parts-e-ns-general--ns-main" class="pm-edge u33 d28 d29 d30" data-from="ns-general" data-to="ns-main" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M756.9,-214.1C735.7,-178.8 689.7,-101.9 667.1,-64.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="668.7,-63 664.2,-59.3 665.4,-65 668.7,-63" />
+</g>
+
+
+<g id="certified-parts-c-dg-challenge--dg-solution" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M1415.8,-41.2C1421,-41.2 1426.1,-41.2 1431.3,-41.2" />
+</g>
+
+<g id="certified-parts-c-dg-extended-challenge--dg-extended" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M1073.2,-41.2C1078.5,-41.2 1083.8,-41.2 1089.2,-41.2" />
+</g>
+
+<g id="certified-parts-c-ns-challenge--ns-main" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M758.9,-41.2C753.5,-41.2 748.1,-41.2 742.8,-41.2" />
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<g id="certified-parts-n-fl-decode" class="pm-node pm-s-floatlib pmn-fl-decode u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32" data-node="fl-decode" data-status="floatlib" data-stage="floats">
+<title>A finite binary64 value is an exact rational
+FloatLib.Floats.Formats.BinaryInterchange.Model.Algebraic.toReal_of_toRat?_eq_some
+theorem toReal_of_toRat?_eq_some {fmt : FloatFormat} {value : Model fmt} {q : Rat} (hvalue : toRat? value = some q) : toReal value = (q : ℝ)
+A binary64 value with a rational reading q is exactly q as a real number, in every format.
+From FloatLib. Its statement and proof reach 56 declarations before meeting another box (232 lines).</title>
+<g><a target="_blank" href="https://github.com/lean-dojo/FloatLib/blob/0fe4f0496153a1a494115af1fbcb825069cb4017/FloatLib/Floats/Formats/BinaryInterchange/Model/RealSemantics.lean#L238" rel="noopener" aria-label="A finite binary64 value is an exact rational: Lean source">
+<path fill="#f7e8e1" stroke="#a15e42" stroke-width="1.15" d="M1821,-829.5C1821,-829.5 1699,-829.5 1699,-829.5 1693,-829.5 1687,-823.5 1687,-817.5 1687,-817.5 1687,-802.5 1687,-802.5 1687,-796.5 1693,-790.5 1699,-790.5 1699,-790.5 1821,-790.5 1821,-790.5 1827,-790.5 1833,-796.5 1833,-802.5 1833,-802.5 1833,-817.5 1833,-817.5 1833,-823.5 1827,-829.5 1821,-829.5" />
+<text text-anchor="middle" x="1760.0" y="-817.3" fill="#24302a" style="font-size:11.5px">A finite binary64 value</text>
+<text text-anchor="middle" x="1760.0" y="-805.8" fill="#24302a" style="font-size:11.5px">is an exact rational</text>
+<text text-anchor="middle" x="1760.0" y="-797.1" fill="#596159" style="font-size:8px" class="pm-sub">toReal_of_toRat?_eq_some</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-fl-log" class="pm-node pm-s-floatlib pmn-fl-log u9 u10 u11 u16 u17 u31 u32" data-node="fl-log" data-status="floatlib" data-stage="floats">
+<title>Certified logarithm enclosures
+FloatLib.Numerics.Enclosure.BinaryGrid.contains_log
+theorem contains_log (x : ℚ) (degree precision : Nat) (hx : 0 &lt; x) : (log x degree precision).Contains (Real.log (x : ℝ))
+For every positive rational input, FloatLib’s logarithm enclosure on a binary grid contains the true logarithm, at every degree and precision.
+From FloatLib. Its statement and proof reach 100 declarations before meeting another box (701 lines).</title>
+<g><a target="_blank" href="https://github.com/lean-dojo/FloatLib/blob/0fe4f0496153a1a494115af1fbcb825069cb4017/FloatLib/Numerics/Enclosure/Elementary/BinaryGridProof.lean#L423" rel="noopener" aria-label="Certified logarithm enclosures: Lean source">
+<path fill="#f7e8e1" stroke="#a15e42" stroke-width="1.15" d="M2158.5,-829.5C2158.5,-829.5 2039.5,-829.5 2039.5,-829.5 2033.5,-829.5 2027.5,-823.5 2027.5,-817.5 2027.5,-817.5 2027.5,-802.5 2027.5,-802.5 2027.5,-796.5 2033.5,-790.5 2039.5,-790.5 2039.5,-790.5 2158.5,-790.5 2158.5,-790.5 2164.5,-790.5 2170.5,-796.5 2170.5,-802.5 2170.5,-802.5 2170.5,-817.5 2170.5,-817.5 2170.5,-823.5 2164.5,-829.5 2158.5,-829.5" />
+<text text-anchor="middle" x="2099.0" y="-817.3" fill="#24302a" style="font-size:11.5px">Certified logarithm</text>
+<text text-anchor="middle" x="2099.0" y="-805.8" fill="#24302a" style="font-size:11.5px">enclosures</text>
+<text text-anchor="middle" x="2099.0" y="-797.1" fill="#596159" style="font-size:8px" class="pm-sub">contains_log</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-replay" class="pm-node pm-s-certificate pmn-replay u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32" data-node="replay" data-status="certificate" data-stage="floats">
+<title>The thirty smoothing sweeps, replayed
+DeGregorio.Profiles.GlobalReplay.stage_matches
+theorem stage_matches (region : Fin 63) : ∀ k ≤ 30, (stage region k).Matches k
+Every stored window of the smoothing, through sweep 30, matches Lean’s own FloatLib replay of the sweeps.
+Certified computation. Its statement and proof reach 490 declarations before meeting another box (3,816 lines), 22 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L462" rel="noopener" aria-label="The thirty smoothing sweeps, replayed: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1995,-829.5C1995,-829.5 1865,-829.5 1865,-829.5 1859,-829.5 1853,-823.5 1853,-817.5 1853,-817.5 1853,-802.5 1853,-802.5 1853,-796.5 1859,-790.5 1865,-790.5 1865,-790.5 1995,-790.5 1995,-790.5 2001,-790.5 2007,-796.5 2007,-802.5 2007,-802.5 2007,-817.5 2007,-817.5 2007,-823.5 2001,-829.5 1995,-829.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1999,-833.5C1999,-833.5 1861,-833.5 1861,-833.5 1855,-833.5 1849,-827.5 1849,-821.5 1849,-821.5 1849,-798.5 1849,-798.5 1849,-792.5 1855,-786.5 1861,-786.5 1861,-786.5 1999,-786.5 1999,-786.5 2005,-786.5 2011,-792.5 2011,-798.5 2011,-798.5 2011,-821.5 2011,-821.5 2011,-827.5 2005,-833.5 1999,-833.5" />
+<text text-anchor="middle" x="1930.0" y="-817.3" fill="#24302a" style="font-size:11.5px">The thirty smoothing</text>
+<text text-anchor="middle" x="1930.0" y="-805.8" fill="#24302a" style="font-size:11.5px">sweeps, replayed</text>
+<text text-anchor="middle" x="1930.0" y="-797.1" fill="#596159" style="font-size:8px" class="pm-sub">stage_matches</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-slope-system" class="pm-node pm-s-leanpde pmn-slope-system u5 u8 u9 u10 u11 u14 u15 u16 u17 u31 u32" data-node="slope-system" data-status="leanpde" data-stage="dg-numerics">
+<title>Slope error from integer rows
+CAS.Splines.HermiteSlopeSystem.slope_error_of_integer_rows
+theorem slope_error_of_integer_rows (mesh : StrictKnotMesh (n + 2)) (p q D B : ℕ) (hD : 0 &lt; D) (hmesh : ∀ i, width mesh i = (p : ℝ) / q) (v m : ℕ → ℤ) (value : Fin (n + 3) → ℝ) (hvalue : ∀ i, value i = realVector D v i) (hrows : ∀ i : Fin (n + 3), |uniformIntegerResidual n p q v m i.val| ≤ uniformI…
+On a uniform mesh, integer bounds on the row residuals of candidate slopes bound their distance to the exact spline slopes.
+From LeanPDE. Its statement and proof reach 54 declarations before meeting another box (407 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/HermiteResidual.lean#L286" rel="noopener" aria-label="Slope error from integer rows: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M1939.5,-713.5C1939.5,-713.5 1810.5,-713.5 1810.5,-713.5 1804.5,-713.5 1798.5,-707.5 1798.5,-701.5 1798.5,-701.5 1798.5,-686.5 1798.5,-686.5 1798.5,-680.5 1804.5,-674.5 1810.5,-674.5 1810.5,-674.5 1939.5,-674.5 1939.5,-674.5 1945.5,-674.5 1951.5,-680.5 1951.5,-686.5 1951.5,-686.5 1951.5,-701.5 1951.5,-701.5 1951.5,-707.5 1945.5,-713.5 1939.5,-713.5" />
+<text text-anchor="middle" x="1875.0" y="-701.3" fill="#24302a" style="font-size:11.5px">Slope error from integer</text>
+<text text-anchor="middle" x="1875.0" y="-689.8" fill="#24302a" style="font-size:11.5px">rows</text>
+<text text-anchor="middle" x="1875.0" y="-681.1" fill="#596159" style="font-size:8px" class="pm-sub">slope_error_of_integer_rows</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-slope-error" class="pm-node pm-s-certificate pmn-slope-error u8 u9 u10 u11 u14 u15 u16 u17 u31 u32 d0 d2 d4" data-node="slope-error" data-status="certificate" data-stage="dg-numerics">
+<title>The stored slopes are within 5/2⁵⁵
+DeGregorio.Profiles.GlobalReplay.global_slope_error
+theorem global_slope_error : ‖candidateSlopes - exactSlopes‖ ≤ slopeError
+The exact residuals of the stored slopes in all 8001 spline equations give ‖m̃ − m‖∞ ≤ 5/2⁵⁵.
+Certified computation. Its statement and proof reach 547 declarations before meeting another box (4,197 lines), 4 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean#L50" rel="noopener" aria-label="The stored slopes are within 5/2⁵⁵: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M2023.5,-640.5C2023.5,-640.5 1892.5,-640.5 1892.5,-640.5 1886.5,-640.5 1880.5,-634.5 1880.5,-628.5 1880.5,-628.5 1880.5,-613.5 1880.5,-613.5 1880.5,-607.5 1886.5,-601.5 1892.5,-601.5 1892.5,-601.5 2023.5,-601.5 2023.5,-601.5 2029.5,-601.5 2035.5,-607.5 2035.5,-613.5 2035.5,-613.5 2035.5,-628.5 2035.5,-628.5 2035.5,-634.5 2029.5,-640.5 2023.5,-640.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M2027.5,-644.5C2027.5,-644.5 1888.5,-644.5 1888.5,-644.5 1882.5,-644.5 1876.5,-638.5 1876.5,-632.5 1876.5,-632.5 1876.5,-609.5 1876.5,-609.5 1876.5,-603.5 1882.5,-597.5 1888.5,-597.5 1888.5,-597.5 2027.5,-597.5 2027.5,-597.5 2033.5,-597.5 2039.5,-603.5 2039.5,-609.5 2039.5,-609.5 2039.5,-632.5 2039.5,-632.5 2039.5,-638.5 2033.5,-644.5 2027.5,-644.5" />
+<text text-anchor="middle" x="1958.0" y="-628.3" fill="#24302a" style="font-size:11.5px">The stored slopes are</text>
+<text text-anchor="middle" x="1958.0" y="-616.8" fill="#24302a" style="font-size:11.5px">within 5/2⁵⁵</text>
+<text text-anchor="middle" x="1958.0" y="-608.1" fill="#596159" style="font-size:8px" class="pm-sub">global_slope_error</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-spline" class="pm-node pm-s-proved pmn-spline u9 u10 u11 u14 u15 u16 u17 u31 u32" data-node="spline" data-status="proved" data-stage="dg-numerics">
+<title>The reference profile is C²
+DeGregorio.Profiles.contDiffOn_two_interpolatedProfile_exactSlopes
+theorem contDiffOn_two_interpolatedProfile_exactSlopes : ContDiffOn ℝ 2 (interpolatedProfile exactSlopes) (Ioo (-10) 10)
+With the exact slopes the cubic Hermite spline f₀ is twice continuously differentiable on (−10, 10).
+Proved in Lean. Its statement and proof reach 540 declarations before meeting another box (4,216 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean#L292" rel="noopener" aria-label="The reference profile is C²: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1754,-642C1754,-642 1594,-642 1594,-642 1588,-642 1582,-636 1582,-630 1582,-630 1582,-612 1582,-612 1582,-606 1588,-600 1594,-600 1594,-600 1754,-600 1754,-600 1760,-600 1766,-606 1766,-612 1766,-612 1766,-630 1766,-630 1766,-636 1760,-642 1754,-642" />
+<text text-anchor="middle" x="1674.0" y="-630.05" fill="#24302a" style="font-size:11.5px">The reference profile is</text>
+<text text-anchor="middle" x="1674.0" y="-618.55" fill="#24302a" style="font-size:11.5px">C²</text>
+<text text-anchor="start" x="1590" y="-607.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1600" y="-607.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1604" y="-607.05" fill="#596159" style="font-size:8px" class="pm-sub">contDiffOn_two_interpolatedProfil…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-psi-floor" class="pm-node pm-s-proved pmn-psi-floor u8 u14 u15 u16 u17 u31 u32" data-node="psi-floor" data-status="proved" data-stage="dg-numerics">
+<title>Bernstein checks give panel positivity
+DeGregorio.Profiles.PsiFloorCertificate.margin_nonneg_of_integer
+theorem margin_nonneg_of_integer (i : ℕ) (h : PanelCheck i) {z : ℝ} (hz : z ∈ Icc 0 1) : 0 ≤ 100 * (((i : ℝ) + z) / 800) * (100 - (((i : ℝ) + z) / 800) ^ 2) + 97 * (100 + (((i : ℝ) + z) / 800) ^ 2) * hermiteValue (1 / 800) ((valueInteger i : ℝ) / denominator) ((valueInteger (i + 1) : ℝ) / denominat…
+A panel that passes its check has six nonnegative Bernstein coefficients, so the derivative-weight margin is nonnegative on the whole closed panel.
+Proved in Lean. Its statement and proof reach 50 declarations before meeting another box (285 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/PsiFloor/Soundness.lean#L82" rel="noopener" aria-label="Bernstein checks give panel positivity: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1770,-713.5C1770,-713.5 1652,-713.5 1652,-713.5 1646,-713.5 1640,-707.5 1640,-701.5 1640,-701.5 1640,-686.5 1640,-686.5 1640,-680.5 1646,-674.5 1652,-674.5 1652,-674.5 1770,-674.5 1770,-674.5 1776,-674.5 1782,-680.5 1782,-686.5 1782,-686.5 1782,-701.5 1782,-701.5 1782,-707.5 1776,-713.5 1770,-713.5" />
+<text text-anchor="middle" x="1711.0" y="-701.3" fill="#24302a" style="font-size:11.5px">Bernstein checks give</text>
+<text text-anchor="middle" x="1711.0" y="-689.8" fill="#24302a" style="font-size:11.5px">panel positivity</text>
+<text text-anchor="middle" x="1711.0" y="-681.1" fill="#596159" style="font-size:8px" class="pm-sub">margin_nonneg_of_integer</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-weight-floor" class="pm-node pm-s-certificate pmn-weight-floor u14 u15 u16 u17 u31 u32 d0 d2 d4 d5 d7" data-node="weight-floor" data-status="certificate" data-stage="dg-numerics">
+<title>The derivative weight is bounded below
+DeGregorio.Stability.TimeDerivative.Coercivity.derivativeWeight_uniform_floor
+theorem derivativeWeight_uniform_floor {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 10) : (97 / 250000 : ℝ) ≤ derivativeWeight x
+The 48,000 integer checks on the 8000 panels give ψ/50 ≥ 97/250000 on (0, 10).
+Certified computation. Its statement and proof reach 694 declarations before meeting another box (5,134 lines), 14 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/Velocity.lean#L46" rel="noopener" aria-label="The derivative weight is bounded below: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1731.5,-563.5C1731.5,-563.5 1598.5,-563.5 1598.5,-563.5 1592.5,-563.5 1586.5,-557.5 1586.5,-551.5 1586.5,-551.5 1586.5,-536.5 1586.5,-536.5 1586.5,-530.5 1592.5,-524.5 1598.5,-524.5 1598.5,-524.5 1731.5,-524.5 1731.5,-524.5 1737.5,-524.5 1743.5,-530.5 1743.5,-536.5 1743.5,-536.5 1743.5,-551.5 1743.5,-551.5 1743.5,-557.5 1737.5,-563.5 1731.5,-563.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1735.5,-567.5C1735.5,-567.5 1594.5,-567.5 1594.5,-567.5 1588.5,-567.5 1582.5,-561.5 1582.5,-555.5 1582.5,-555.5 1582.5,-532.5 1582.5,-532.5 1582.5,-526.5 1588.5,-520.5 1594.5,-520.5 1594.5,-520.5 1735.5,-520.5 1735.5,-520.5 1741.5,-520.5 1747.5,-526.5 1747.5,-532.5 1747.5,-532.5 1747.5,-555.5 1747.5,-555.5 1747.5,-561.5 1741.5,-567.5 1735.5,-567.5" />
+<text text-anchor="middle" x="1665.0" y="-551.3" fill="#24302a" style="font-size:11.5px">The derivative weight is</text>
+<text text-anchor="middle" x="1665.0" y="-539.8" fill="#24302a" style="font-size:11.5px">bounded below</text>
+<text text-anchor="middle" x="1665.0" y="-531.1" fill="#596159" style="font-size:8px" class="pm-sub">derivativeWeight_uniform_floor</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-forcing" class="pm-node pm-s-certificate pmn-forcing u16 u17 u31 u32 d0 d1 d2 d4 d5 d6" data-node="forcing" data-status="certificate" data-stage="dg-numerics">
+<title>The forcing bound
+DeGregorio.Dynamics.canonical_forcing_energy_le
+theorem canonical_forcing_energy_le : weightedEnergySquared originCutoff rightCutoff f₀ (stationaryResidual 1 c₀ c₀ f₀ u₀) ≤ forcingEnergyUpper
+Five certified residual integrals bound the squared weighted energy of the residual F₀ by 2.49 × 10⁻⁹.
+Certified computation. Its statement and proof reach 3,468 declarations before meeting another box (31,673 lines), 268 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L197" rel="noopener" aria-label="The forcing bound: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1924,-562C1924,-562 1780,-562 1780,-562 1774,-562 1768,-556 1768,-550 1768,-550 1768,-538 1768,-538 1768,-532 1774,-526 1780,-526 1780,-526 1924,-526 1924,-526 1930,-526 1936,-532 1936,-538 1936,-538 1936,-550 1936,-550 1936,-556 1930,-562 1924,-562" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1928,-566C1928,-566 1776,-566 1776,-566 1770,-566 1764,-560 1764,-554 1764,-554 1764,-534 1764,-534 1764,-528 1770,-522 1776,-522 1776,-522 1928,-522 1928,-522 1934,-522 1940,-528 1940,-534 1940,-534 1940,-554 1940,-554 1940,-560 1934,-566 1928,-566" />
+<text text-anchor="middle" x="1852.0" y="-545.55" fill="#24302a" style="font-size:11.5px">The forcing bound</text>
+<text text-anchor="middle" x="1852.0" y="-536.85" fill="#596159" style="font-size:8px" class="pm-sub">canonical_forcing_energy_le</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-profile-cert" class="pm-node pm-s-certificate pmn-profile-cert u16 u17 u31 u32 d0 d1 d2 d4 d5 d6" data-node="profile-cert" data-status="certificate" data-stage="dg-numerics">
+<title>The nonlocal coercivity certificate
+DeGregorio.Stability.Nonlocal.Canonical.profileCertificate
+noncomputable def profileCertificate : TimeDerivative.Coercivity.ProfileCertificate (-interpolatedVelocity exactSlopes 10 / 10)
+Coefficient bounds of the operator linearized at f₀, a positive damping reserve and tr(X⁴) &lt; 16.
+Certified computation. Its statement and proof reach 3,299 declarations before meeting another box (24,587 lines), 305 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/Profile.lean#L64" rel="noopener" aria-label="The nonlocal coercivity certificate: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M2115.5,-563.5C2115.5,-563.5 1972.5,-563.5 1972.5,-563.5 1966.5,-563.5 1960.5,-557.5 1960.5,-551.5 1960.5,-551.5 1960.5,-536.5 1960.5,-536.5 1960.5,-530.5 1966.5,-524.5 1972.5,-524.5 1972.5,-524.5 2115.5,-524.5 2115.5,-524.5 2121.5,-524.5 2127.5,-530.5 2127.5,-536.5 2127.5,-536.5 2127.5,-551.5 2127.5,-551.5 2127.5,-557.5 2121.5,-563.5 2115.5,-563.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M2119.5,-567.5C2119.5,-567.5 1968.5,-567.5 1968.5,-567.5 1962.5,-567.5 1956.5,-561.5 1956.5,-555.5 1956.5,-555.5 1956.5,-532.5 1956.5,-532.5 1956.5,-526.5 1962.5,-520.5 1968.5,-520.5 1968.5,-520.5 2119.5,-520.5 2119.5,-520.5 2125.5,-520.5 2131.5,-526.5 2131.5,-532.5 2131.5,-532.5 2131.5,-555.5 2131.5,-555.5 2131.5,-561.5 2125.5,-567.5 2119.5,-567.5" />
+<text text-anchor="middle" x="2044.0" y="-551.3" fill="#24302a" style="font-size:11.5px">The nonlocal coercivity</text>
+<text text-anchor="middle" x="2044.0" y="-539.8" fill="#24302a" style="font-size:11.5px">certificate</text>
+<text text-anchor="middle" x="2044.0" y="-531.1" fill="#596159" style="font-size:8px" class="pm-sub">profileCertificate</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-refined-cert" class="pm-node pm-s-certificate pmn-refined-cert u16 u17 u31 u32 d0 d1 d2 d4 d5 d6" data-node="refined-cert" data-status="certificate" data-stage="dg-numerics">
+<title>The derivative-energy certificate
+DeGregorio.Stability.Refined.Canonical.refined_certificate
+theorem refined_certificate : EvolvedSpatial.RefinedCertificate
+The comparison margins, density bound and second Gram trace bound for the derivative energy.
+Certified computation. Its statement and proof reach 3,007 declarations before meeting another box (23,450 lines), 294 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/Certificate.lean#L61" rel="noopener" aria-label="The derivative-energy certificate: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M2306.5,-563.5C2306.5,-563.5 2163.5,-563.5 2163.5,-563.5 2157.5,-563.5 2151.5,-557.5 2151.5,-551.5 2151.5,-551.5 2151.5,-536.5 2151.5,-536.5 2151.5,-530.5 2157.5,-524.5 2163.5,-524.5 2163.5,-524.5 2306.5,-524.5 2306.5,-524.5 2312.5,-524.5 2318.5,-530.5 2318.5,-536.5 2318.5,-536.5 2318.5,-551.5 2318.5,-551.5 2318.5,-557.5 2312.5,-563.5 2306.5,-563.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M2310.5,-567.5C2310.5,-567.5 2159.5,-567.5 2159.5,-567.5 2153.5,-567.5 2147.5,-561.5 2147.5,-555.5 2147.5,-555.5 2147.5,-532.5 2147.5,-532.5 2147.5,-526.5 2153.5,-520.5 2159.5,-520.5 2159.5,-520.5 2310.5,-520.5 2310.5,-520.5 2316.5,-520.5 2322.5,-526.5 2322.5,-532.5 2322.5,-532.5 2322.5,-555.5 2322.5,-555.5 2322.5,-561.5 2316.5,-567.5 2310.5,-567.5" />
+<text text-anchor="middle" x="2235.0" y="-551.3" fill="#24302a" style="font-size:11.5px">The derivative-energy</text>
+<text text-anchor="middle" x="2235.0" y="-539.8" fill="#24302a" style="font-size:11.5px">certificate</text>
+<text text-anchor="middle" x="2235.0" y="-531.1" fill="#596159" style="font-size:8px" class="pm-sub">refined_certificate</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-data" class="pm-node pm-s-definition pmn-ns-data u18 u19 u20 u21 u22 u23 u25 u26 u27 u33" data-node="ns-data" data-status="definition" data-stage="ns-numerics">
+<title>The frozen candidate
+NavierStokes.SpectralProfile.refinedCandidate
+def refinedCandidate : CandidateCoefficients 1200 150
+The refined candidate with 1200 radial and 150 angular modes, decoded exactly from its stored binary64 words.
+Definition. Its statement and proof reach 7 declarations before meeting another box (22 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedData.lean#L63" rel="noopener" aria-label="The frozen candidate: Lean source">
+<path fill="#faf9f4" stroke="#8b9087" stroke-width="1.15" d="M237.5,-712C237.5,-712 124.5,-712 124.5,-712 118.5,-712 112.5,-706 112.5,-700 112.5,-700 112.5,-688 112.5,-688 112.5,-682 118.5,-676 124.5,-676 124.5,-676 237.5,-676 237.5,-676 243.5,-676 249.5,-682 249.5,-688 249.5,-688 249.5,-700 249.5,-700 249.5,-706 243.5,-712 237.5,-712" />
+<text text-anchor="middle" x="181.0" y="-695.55" fill="#24302a" style="font-size:11.5px">The frozen candidate</text>
+<text text-anchor="middle" x="181.0" y="-686.85" fill="#596159" style="font-size:8px" class="pm-sub">refinedCandidate</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-residual" class="pm-node pm-s-certificate pmn-ns-residual u19 u21 u22 u26 u27 u33 d3" data-node="ns-residual" data-status="certificate" data-stage="ns-numerics">
+<title>The continuum residual
+NavierStokes.SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le
+theorem refinedCandidate_compactifiedResidualEnergy_le : refinedCandidate.compactifiedResidualEnergy ≤ ENNReal.ofReal (Nonuniqueness.Frozen.residualEnergyBound : ℝ)
+The 2407 row checks bound the compactified residual energy of the candidate by ε_U²/22³, with ε_U = 7/5000000.
+Certified computation. Its statement and proof reach 2,366 declarations before meeting another box (20,004 lines), 849 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean#L132" rel="noopener" aria-label="The continuum residual: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M233,-639C233,-639 87,-639 87,-639 81,-639 75,-633 75,-627 75,-627 75,-615 75,-615 75,-609 81,-603 87,-603 87,-603 233,-603 233,-603 239,-603 245,-609 245,-615 245,-615 245,-627 245,-627 245,-633 239,-639 233,-639" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M237,-643C237,-643 83,-643 83,-643 77,-643 71,-637 71,-631 71,-631 71,-611 71,-611 71,-605 77,-599 83,-599 83,-599 237,-599 237,-599 243,-599 249,-605 249,-611 249,-611 249,-631 249,-631 249,-637 243,-643 237,-643" />
+<text text-anchor="middle" x="160.0" y="-622.55" fill="#24302a" style="font-size:11.5px">The continuum residual</text>
+<text text-anchor="middle" x="160.0" y="-613.85" fill="#596159" style="font-size:8px" class="pm-sub">refinedCandidate_compactifiedResi…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-profile-cert" class="pm-node pm-s-certificate pmn-ns-profile-cert u21 u22 u26 u27 u33 d3 d18" data-node="ns-profile-cert" data-status="certificate" data-stage="ns-numerics">
+<title>Compensation and capture
+NavierStokes.Nonuniqueness.profileCertificates
+theorem profileCertificates : ProfileCertificates frozenEvenFields
+The quadratic-form and finite-rank bounds of the 19 even fields, which make the corrected form coercive.
+Certified computation. Its statement and proof reach 8,351 declarations before meeting another box (69,610 lines), 1,675 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean#L60" rel="noopener" aria-label="Compensation and capture: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M234,-562C234,-562 84,-562 84,-562 78,-562 72,-556 72,-550 72,-550 72,-538 72,-538 72,-532 78,-526 84,-526 84,-526 234,-526 234,-526 240,-526 246,-532 246,-538 246,-538 246,-550 246,-550 246,-556 240,-562 234,-562" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M238,-566C238,-566 80,-566 80,-566 74,-566 68,-560 68,-554 68,-554 68,-534 68,-534 68,-528 74,-522 80,-522 80,-522 238,-522 238,-522 244,-522 250,-528 250,-534 250,-534 250,-554 250,-554 250,-560 244,-566 238,-566" />
+<text text-anchor="middle" x="159.0" y="-545.55" fill="#24302a" style="font-size:11.5px">Compensation and capture</text>
+<text text-anchor="middle" x="159.0" y="-536.85" fill="#596159" style="font-size:8px" class="pm-sub">profileCertificates</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-determinant" class="pm-node pm-s-proved pmn-ns-determinant u21 u27 u33 d3" data-node="ns-determinant" data-status="proved" data-stage="ns-numerics">
+<title>Passing checks give a negative determinant
+NavierStokes.Nonuniqueness.Eigenvalue.frozen_det_neg_of_ball
+theorem frozen_det_neg_of_ball {X₀ Lf U Pf : Fin 25 → Fin 25 → ℤ} {a b c' : ℕ} {f p ε : ℚ} (hcheck : detSignCheck X₀ Lf U Pf a b c' f p ε = true) {Lc : Fin 25 → Fin 25 → ℝ} {εL : ℝ} (hL : ∀ i j, |(∫ x in Metric.ball (0 : ℝ^3) 32, ⟪Determinant.compensatedOddEigenfunction publishedCompensation i x, (…
+If the determinant check passes and the ball enclosures and fit inequalities hold, the finite-rank determinant of the 25 odd fields is negative.
+Proved in Lean. Its statement and proof reach 449 declarations before meeting another box (4,692 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/CoordinateField.lean#L157" rel="noopener" aria-label="Passing checks give a negative determinant: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M191.5,-490.2C191.5,-490.2 62.5,-490.2 62.5,-490.2 56.5,-490.2 50.5,-484.2 50.5,-478.2 50.5,-478.2 50.5,-460.2 50.5,-460.2 50.5,-454.2 56.5,-448.2 62.5,-448.2 62.5,-448.2 191.5,-448.2 191.5,-448.2 197.5,-448.2 203.5,-454.2 203.5,-460.2 203.5,-460.2 203.5,-478.2 203.5,-478.2 203.5,-484.2 197.5,-490.2 191.5,-490.2" />
+<text text-anchor="middle" x="127.0" y="-478.3" fill="#24302a" style="font-size:11.5px">Passing checks give a</text>
+<text text-anchor="middle" x="127.0" y="-466.8" fill="#24302a" style="font-size:11.5px">negative determinant</text>
+<text text-anchor="start" x="70" y="-455.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="80" y="-455.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="84" y="-455.3" fill="#596159" style="font-size:8px" class="pm-sub">frozen_det_neg_of_ball</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-eigen-certs" class="pm-node pm-s-certificate pmn-ns-eigen-certs u27 u33 d3 d18 d19 d20 d22" data-node="ns-eigen-certs" data-status="certificate" data-stage="ns-numerics">
+<title>The eigenvalue certificates
+NavierStokes.Nonuniqueness.Eigenvalue.frozenEigenvalueCertificates
+instance frozenEigenvalueCertificates : EigenvalueCertificates frozenOddFields oddDualWeight
+The instance that supplies the determinant sign and the error margin of the 25 odd fields, from the ball enclosures and the passing check.
+Certified computation. Its statement and proof reach 34,497 declarations before meeting another box (202,981 lines), 9,903 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenCertificates.lean#L74" rel="noopener" aria-label="The eigenvalue certificates: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M234,-328C234,-328 78,-328 78,-328 72,-328 66,-322 66,-316 66,-316 66,-301 66,-301 66,-295 72,-289 78,-289 78,-289 234,-289 234,-289 240,-289 246,-295 246,-301 246,-301 246,-316 246,-316 246,-322 240,-328 234,-328" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M238,-332C238,-332 74,-332 74,-332 68,-332 62,-326 62,-320 62,-320 62,-297 62,-297 62,-291 68,-285 74,-285 74,-285 238,-285 238,-285 244,-285 250,-291 250,-297 250,-297 250,-320 250,-320 250,-326 244,-332 238,-332" />
+<text text-anchor="middle" x="156.0" y="-315.8" fill="#24302a" style="font-size:11.5px">The eigenvalue</text>
+<text text-anchor="middle" x="156.0" y="-304.3" fill="#24302a" style="font-size:11.5px">certificates</text>
+<text text-anchor="middle" x="156.0" y="-295.6" fill="#596159" style="font-size:8px" class="pm-sub">frozenEigenvalueCertificates</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-budget" class="pm-node pm-s-certificate pmn-budget u14 u15 u16 u17 u31 u32" data-node="budget" data-status="certificate" data-stage="dg-analysis">
+<title>The closing margin
+DeGregorio.Certificates.stabilityBudget_valid
+theorem stabilityBudget_valid : stabilityBudget.IsValid
+A certified scalar inequality keeps the forcing bound below the capacity of the energy barrier.
+Certified computation. Its statement and proof reach 13 declarations before meeting another box (25 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean#L119" rel="noopener" aria-label="The closing margin: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1353,-402C1353,-402 1247,-402 1247,-402 1241,-402 1235,-396 1235,-390 1235,-390 1235,-378 1235,-378 1235,-372 1241,-366 1247,-366 1247,-366 1353,-366 1353,-366 1359,-366 1365,-372 1365,-378 1365,-378 1365,-390 1365,-390 1365,-396 1359,-402 1353,-402" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1357,-406C1357,-406 1243,-406 1243,-406 1237,-406 1231,-400 1231,-394 1231,-394 1231,-374 1231,-374 1231,-368 1237,-362 1243,-362 1243,-362 1357,-362 1357,-362 1363,-362 1369,-368 1369,-374 1369,-374 1369,-394 1369,-394 1369,-400 1363,-406 1357,-406" />
+<text text-anchor="middle" x="1300.0" y="-385.55" fill="#24302a" style="font-size:11.5px">The closing margin</text>
+<text text-anchor="middle" x="1300.0" y="-376.85" fill="#596159" style="font-size:8px" class="pm-sub">stabilityBudget_valid</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-barrier" class="pm-node pm-s-leanpde pmn-barrier u14 u15 u16 u17 u31 u32" data-node="barrier" data-status="leanpde" data-stage="dg-analysis">
+<title>The sign at the barrier
+PDE.Analysis.Stability.cubic_energy_rate_neg_of_error_sq_lt
+theorem cubic_energy_rate_neg_of_error_sq_lt {decay cubic error radius : ℝ} (hradius : 0 &lt; radius) (hgap : 0 &lt; decay / 2 - cubic * radius) (herror : error ^ 2 &lt; (radius * (decay / 2 - cubic * radius)) ^ 2) : -decay * radius ^ 2 + 2 * cubic * radius ^ 3 + 2 * error * radius &lt; 0
+LeanPDE: when the forcing stays below the budget, the cubic energy rate is negative on the barrier.
+From LeanPDE. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean#L58" rel="noopener" aria-label="The sign at the barrier: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M1543,-402C1543,-402 1397,-402 1397,-402 1391,-402 1385,-396 1385,-390 1385,-390 1385,-378 1385,-378 1385,-372 1391,-366 1397,-366 1397,-366 1543,-366 1543,-366 1549,-366 1555,-372 1555,-378 1555,-378 1555,-390 1555,-390 1555,-396 1549,-402 1543,-402" />
+<text text-anchor="middle" x="1470.0" y="-385.55" fill="#24302a" style="font-size:11.5px">The sign at the barrier</text>
+<text text-anchor="middle" x="1470.0" y="-376.85" fill="#596159" style="font-size:8px" class="pm-sub">cubic_energy_rate_neg_of_error_sq…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-continuation" class="pm-node pm-s-proved pmn-dg-continuation u16 u17 u31 u32 d0 d2 d4 d5 d6 d7 d8 d12 d13" data-node="dg-continuation" data-status="proved" data-stage="dg-analysis">
+<title>Continuation by trapping
+DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds
+theorem LocalInitialization.exists_global_of_fixed_profile_bounds {ε : ℝ} (p : LocalInitialization ε) (hε : ε ≤ energyThreshold ^ 2) (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt; maxForcingEnergy) : ∃ g :…
+With the certificates about the fixed profile f₀, the energy stays trapped and the local solution continues for all rescaled time.
+Proved in Lean. Its statement and proof reach 2,991 declarations before meeting another box (30,693 lines), 81 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean#L93" rel="noopener" aria-label="Continuation by trapping: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1403,-326.5C1403,-326.5 1243,-326.5 1243,-326.5 1237,-326.5 1231,-320.5 1231,-314.5 1231,-314.5 1231,-302.5 1231,-302.5 1231,-296.5 1237,-290.5 1243,-290.5 1243,-290.5 1403,-290.5 1403,-290.5 1409,-290.5 1415,-296.5 1415,-302.5 1415,-302.5 1415,-314.5 1415,-314.5 1415,-320.5 1409,-326.5 1403,-326.5" />
+<text text-anchor="middle" x="1323.0" y="-311.8" fill="#24302a" style="font-size:11.5px">Continuation by trapping</text>
+<text text-anchor="start" x="1239" y="-300.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1249" y="-300.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1253" y="-300.3" fill="#596159" style="font-size:8px" class="pm-sub">exists_global_of_fixed_profile_bo…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-assembly" class="pm-node pm-s-proved pmn-dg-assembly u16 u17 u31 u32 d0 d2 d4 d5 d6 d7 d8 d12 d13" data-node="dg-assembly" data-status="proved" data-stage="dg-analysis">
+<title>Blow-up from the fixed-profile certificates
+DeGregorio.Dynamics.LocalInitialization.physical_stationary_blowup
+theorem LocalInitialization.physical_stationary_blowup {ε : ℝ} (p : LocalInitialization ε) (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2) (profile : ProfileCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt;…
+Decay of the time derivative, the stationary limit and the physical clock of the continued solution, from certificates about the fixed profile f₀.
+Proved in Lean. Its statement and proof reach 3,635 declarations before meeting another box (39,275 lines), 110 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/PhysicalAssembly.lean#L99" rel="noopener" aria-label="Blow-up from the fixed-profile certificates: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1587,-329.5C1587,-329.5 1443,-329.5 1443,-329.5 1437,-329.5 1431,-323.5 1431,-317.5 1431,-317.5 1431,-299.5 1431,-299.5 1431,-293.5 1437,-287.5 1443,-287.5 1443,-287.5 1587,-287.5 1587,-287.5 1593,-287.5 1599,-293.5 1599,-299.5 1599,-299.5 1599,-317.5 1599,-317.5 1599,-323.5 1593,-329.5 1587,-329.5" />
+<text text-anchor="middle" x="1515.0" y="-317.55" fill="#24302a" style="font-size:11.5px">Blow-up from the fixed-</text>
+<text text-anchor="middle" x="1515.0" y="-306.05" fill="#24302a" style="font-size:11.5px">profile certificates</text>
+<text text-anchor="start" x="1449" y="-294.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1459" y="-294.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1463" y="-294.55" fill="#596159" style="font-size:8px" class="pm-sub">physical_stationary_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-blowup" class="pm-node pm-s-proved pmn-dg-blowup u17 u31 u32 d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15" data-node="dg-blowup" data-status="proved" data-stage="dg-analysis">
+<title>Theorem 1 of Chen, Hou and Huang
+DeGregorio.blowup
+theorem _root_.DeGregorio.blowup : ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2)) (g : GlobalNormalizedH2Trajectory p.datum), let data
+Smooth odd compactly supported data blow up at a finite time, and in the rescaled variables the solution converges to a nonzero stationary profile.
+Proved in Lean. Its statement and proof reach 3,275 declarations before meeting another box (34,013 lines), 88 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L234" rel="noopener" aria-label="Theorem 1 of Chen, Hou and Huang: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1586.5,-254.8C1586.5,-254.8 1443.5,-254.8 1443.5,-254.8 1437.5,-254.8 1431.5,-248.8 1431.5,-242.8 1431.5,-242.8 1431.5,-224.8 1431.5,-224.8 1431.5,-218.8 1437.5,-212.8 1443.5,-212.8 1443.5,-212.8 1586.5,-212.8 1586.5,-212.8 1592.5,-212.8 1598.5,-218.8 1598.5,-224.8 1598.5,-224.8 1598.5,-242.8 1598.5,-242.8 1598.5,-248.8 1592.5,-254.8 1586.5,-254.8" />
+<text text-anchor="middle" x="1515.0" y="-242.8" fill="#24302a" style="font-size:11.5px">Theorem 1 of Chen, Hou</text>
+<text text-anchor="middle" x="1515.0" y="-231.3" fill="#24302a" style="font-size:11.5px">and Huang</text>
+<text text-anchor="start" x="1494" y="-219.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1504" y="-219.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1508" y="-219.8" fill="#596159" style="font-size:8px" class="pm-sub">blowup</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-unique" class="pm-node pm-s-proved pmn-dg-unique u32 d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16" data-node="dg-unique" data-status="proved" data-stage="dg-analysis">
+<title>Uniqueness and smoothness
+DeGregorio.blowup_unique
+theorem _root_.DeGregorio.blowup_unique : ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2)) (g : GlobalNormalizedH2Trajectory p.datum), let data
+A blow-up solution that is jointly smooth before the blow-up time and is the only classical solution from its datum on any common lifespan.
+Proved in Lean. Its statement and proof reach 3,317 declarations before meeting another box (35,237 lines), 88 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Blowup.lean#L70" rel="noopener" aria-label="Uniqueness and smoothness: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1386.5,-180C1386.5,-180 1243.5,-180 1243.5,-180 1237.5,-180 1231.5,-174 1231.5,-168 1231.5,-168 1231.5,-150 1231.5,-150 1231.5,-144 1237.5,-138 1243.5,-138 1243.5,-138 1386.5,-138 1386.5,-138 1392.5,-138 1398.5,-144 1398.5,-150 1398.5,-150 1398.5,-168 1398.5,-168 1398.5,-174 1392.5,-180 1386.5,-180" />
+<text text-anchor="middle" x="1315.0" y="-168.05" fill="#24302a" style="font-size:11.5px">Uniqueness and</text>
+<text text-anchor="middle" x="1315.0" y="-156.55" fill="#24302a" style="font-size:11.5px">smoothness</text>
+<text text-anchor="start" x="1278.5" y="-145.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1288.5" y="-145.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1292.5" y="-145.05" fill="#596159" style="font-size:8px" class="pm-sub">blowup_unique</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-split" class="pm-node pm-s-proved pmn-ns-split u21 u26 u27 u33 d3 d18 d19" data-node="ns-split" data-status="proved" data-stage="ns-analysis">
+<title>Correction to an exact profile
+NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit
+theorem exists_isExactCorrectionSplit : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂
+Proposition 1: a correction U₁ with ‖U₁‖ ≤ r₀ and ‖∇U₁‖ ≤ r₁ and a finite-rank correction U₂ turn the candidate into an exact profile.
+Proved in Lean. Its statement and proof reach 17,585 declarations before meeting another box (145,281 lines), 4,161 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean#L70" rel="noopener" aria-label="Correction to an exact profile: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M449.5,-405C449.5,-405 294.5,-405 294.5,-405 288.5,-405 282.5,-399 282.5,-393 282.5,-393 282.5,-375 282.5,-375 282.5,-369 288.5,-363 294.5,-363 294.5,-363 449.5,-363 449.5,-363 455.5,-363 461.5,-369 461.5,-375 461.5,-375 461.5,-393 461.5,-393 461.5,-399 455.5,-405 449.5,-405" />
+<text text-anchor="middle" x="372.0" y="-393.05" fill="#24302a" style="font-size:11.5px">Correction to an exact</text>
+<text text-anchor="middle" x="372.0" y="-381.55" fill="#24302a" style="font-size:11.5px">profile</text>
+<text text-anchor="start" x="299.5" y="-370.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="309.5" y="-370.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="313.5" y="-370.05" fill="#596159" style="font-size:8px" class="pm-sub">exists_isExactCorrectionSplit</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-smooth" class="pm-node pm-s-proved pmn-ns-smooth u27 u33 d3" data-node="ns-smooth" data-status="proved" data-stage="ns-analysis">
+<title>A smooth whole-space profile
+NavierStokes.Nonuniqueness.smoothExactProfile_spec_of_exists
+theorem smoothExactProfile_spec_of_exists (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) : ContDiff ℝ (⊤ : ℕ∞) smoothExactProfile ∧ (∀ k, MemLp (iteratedFDeriv ℝ k (smoothExactProfile - referenceField)) 2 volume) ∧ ContDiff ℝ (⊤ : ℕ∞) (rieszPressure smoothExactProfile) ∧ ∀ x, stationaryVelocityOperato…
+From the split, the exact profile and its pressure are smooth, and every derivative of the correction is in L².
+Proved in Lean. Its statement and proof reach 1,866 declarations before meeting another box (26,210 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean#L95" rel="noopener" aria-label="A smooth whole-space profile: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M630.5,-403.5C630.5,-403.5 489.5,-403.5 489.5,-403.5 483.5,-403.5 477.5,-397.5 477.5,-391.5 477.5,-391.5 477.5,-376.5 477.5,-376.5 477.5,-370.5 483.5,-364.5 489.5,-364.5 489.5,-364.5 630.5,-364.5 630.5,-364.5 636.5,-364.5 642.5,-370.5 642.5,-376.5 642.5,-376.5 642.5,-391.5 642.5,-391.5 642.5,-397.5 636.5,-403.5 630.5,-403.5" />
+<text text-anchor="middle" x="560.0" y="-391.3" fill="#24302a" style="font-size:11.5px">A smooth whole-space</text>
+<text text-anchor="middle" x="560.0" y="-379.8" fill="#24302a" style="font-size:11.5px">profile</text>
+<text text-anchor="middle" x="560.0" y="-371.1" fill="#596159" style="font-size:8px" class="pm-sub">smoothExactProfile_spec_of_exists</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-criterion" class="pm-node pm-s-leanpde pmn-ns-criterion u25 u27 u33" data-node="ns-criterion" data-status="leanpde" data-stage="ns-analysis">
+<title>A sign of a determinant gives an eigenvalue
+PDE.Analysis.Operator.exists_pos_kernel_of_det_neg
+theorem exists_pos_kernel_of_det_neg (D : Submodule ℝ E) (L Lstar : D →ₗ[ℝ] StrongDual ℝ E) (J : E →L[ℝ] StrongDual ℝ E) (ℓ : E →L[ℝ] EuclideanSpace ℝ (Fin m)) (Φ : EuclideanSpace ℝ (Fin m) →L[ℝ] E) (hΦ : ∀ q, Φ q ∈ D) {θ δ ε tG cF : ℝ} (hcapture : ∀ h : D, (1 - θ) * ‖(h : E)‖ ^ 2 ≤ L h h + ‖ℓ h‖ ^…
+LeanPDE: under the operator, capture, residual and coercivity hypotheses, a negative determinant at a shift forces a kernel vector.
+From LeanPDE. Its statement and proof reach 29 declarations before meeting another box (441 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Operator/FiniteRankDeterminant.lean#L673" rel="noopener" aria-label="A sign of a determinant gives an eigenvalue: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M1160.5,-403.5C1160.5,-403.5 1033.5,-403.5 1033.5,-403.5 1027.5,-403.5 1021.5,-397.5 1021.5,-391.5 1021.5,-391.5 1021.5,-376.5 1021.5,-376.5 1021.5,-370.5 1027.5,-364.5 1033.5,-364.5 1033.5,-364.5 1160.5,-364.5 1160.5,-364.5 1166.5,-364.5 1172.5,-370.5 1172.5,-376.5 1172.5,-376.5 1172.5,-391.5 1172.5,-391.5 1172.5,-397.5 1166.5,-403.5 1160.5,-403.5" />
+<text text-anchor="middle" x="1097.0" y="-391.3" fill="#24302a" style="font-size:11.5px">A sign of a determinant</text>
+<text text-anchor="middle" x="1097.0" y="-379.8" fill="#24302a" style="font-size:11.5px">gives an eigenvalue</text>
+<text text-anchor="middle" x="1097.0" y="-371.1" fill="#596159" style="font-size:8px" class="pm-sub">exists_pos_kernel_of_det_neg</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-eigen" class="pm-node pm-s-proved pmn-ns-eigen u27 u33 d3 d24" data-node="ns-eigen" data-status="proved" data-stage="ns-analysis">
+<title>An unstable eigenvalue
+NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates
+theorem exists_unstable_eigen_of_certificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L) (σ : Fin 25 → ℝ) [hcert : EigenvalueCertificates B σ] : ∃ μ : ℝ, 0 &lt; μ ∧ ∃ v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3)), v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧ Nonuniqueness.IsOddAxisymmetric (Stationary.representa…
+With the protected error margin, the determinant sign gives a weak eigenfunction with a positive eigenvalue.
+Proved in Lean. Its statement and proof reach 872 declarations before meeting another box (8,839 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/UnstableEigenvalue.lean#L254" rel="noopener" aria-label="An unstable eigenvalue: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1161,-326.5C1161,-326.5 1015,-326.5 1015,-326.5 1009,-326.5 1003,-320.5 1003,-314.5 1003,-314.5 1003,-302.5 1003,-302.5 1003,-296.5 1009,-290.5 1015,-290.5 1015,-290.5 1161,-290.5 1161,-290.5 1167,-290.5 1173,-296.5 1173,-302.5 1173,-302.5 1173,-314.5 1173,-314.5 1173,-320.5 1167,-326.5 1161,-326.5" />
+<text text-anchor="middle" x="1088.0" y="-310.05" fill="#24302a" style="font-size:11.5px">An unstable eigenvalue</text>
+<text text-anchor="middle" x="1088.0" y="-301.35" fill="#596159" style="font-size:8px" class="pm-sub">exists_unstable_eigen_of_certific…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-location" class="pm-node pm-s-certificate pmn-ns-location d3 d18 d19 d22" data-node="ns-location" data-status="certificate" data-stage="ns-analysis">
+<title>Where the eigenvalue lies
+NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo
+theorem exists_unstable_eigen_mem_Ioo : ∃ μ ∈ Set.Ioo (21 / 200 : ℝ) (3 / 25), ∃ v : H, v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧ Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧ Nonuniqueness.WeakEigenEquation exactProfile μ v
+The determinant criterion at two shifts places an unstable eigenvalue at μ ∈ (21/200, 3/25).
+Certified computation. Its statement and proof reach 47,315 declarations before meeting another box (294,101 lines), 13,488 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueEnclosure.lean#L83" rel="noopener" aria-label="Where the eigenvalue lies: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M965,-178.5C965,-178.5 809,-178.5 809,-178.5 803,-178.5 797,-172.5 797,-166.5 797,-166.5 797,-151.5 797,-151.5 797,-145.5 803,-139.5 809,-139.5 809,-139.5 965,-139.5 965,-139.5 971,-139.5 977,-145.5 977,-151.5 977,-151.5 977,-166.5 977,-166.5 977,-172.5 971,-178.5 965,-178.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M969,-182.5C969,-182.5 805,-182.5 805,-182.5 799,-182.5 793,-176.5 793,-170.5 793,-170.5 793,-147.5 793,-147.5 793,-141.5 799,-135.5 805,-135.5 805,-135.5 969,-135.5 969,-135.5 975,-135.5 981,-141.5 981,-147.5 981,-147.5 981,-170.5 981,-170.5 981,-176.5 975,-182.5 969,-182.5" />
+<text text-anchor="middle" x="887.0" y="-166.3" fill="#24302a" style="font-size:11.5px">Where the eigenvalue</text>
+<text text-anchor="middle" x="887.0" y="-154.8" fill="#24302a" style="font-size:11.5px">lies</text>
+<text text-anchor="middle" x="887.0" y="-146.1" fill="#596159" style="font-size:8px" class="pm-sub">exists_unstable_eigen_mem_Ioo</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-unstable" class="pm-node pm-s-definition pmn-ns-unstable u33 d3 d18 d19 d20 d21 d22 d23 d24 d25" data-node="ns-unstable" data-status="definition" data-stage="ns-analysis">
+<title>The unstable profile
+NavierStokes.Nonuniqueness.unstableProfile
+def unstableProfile : UnstableProfile
+The smooth exact profile, its pressure and far field, and the unstable mode, packaged for the general construction.
+Definition. Its statement and proof reach 15,971 declarations before meeting another box (122,968 lines), 3,981 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L232" rel="noopener" aria-label="The unstable profile: Lean source">
+<path fill="#faf9f4" stroke="#8b9087" stroke-width="1.15" d="M657,-251.8C657,-251.8 503,-251.8 503,-251.8 497,-251.8 491,-245.8 491,-239.8 491,-239.8 491,-227.8 491,-227.8 491,-221.8 497,-215.8 503,-215.8 503,-215.8 657,-215.8 657,-215.8 663,-215.8 669,-221.8 669,-227.8 669,-227.8 669,-239.8 669,-239.8 669,-245.8 663,-251.8 657,-251.8" />
+<text text-anchor="middle" x="580.0" y="-237.05" fill="#24302a" style="font-size:11.5px">The unstable profile</text>
+<text text-anchor="start" x="539" y="-225.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="549" y="-225.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="553" y="-225.55" fill="#596159" style="font-size:8px" class="pm-sub">unstableProfile</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-ancient" class="pm-node pm-s-leanpde pmn-ns-ancient u30 u33" data-node="ns-ancient" data-status="leanpde" data-stage="ns-analysis">
+<title>The ancient family
+NavierStokes.Nonuniqueness.projection_ancientCorrection_terminal
+theorem projection_ancientCorrection_terminal (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) : D.dichotomy.P (ancientCorrection D R s ⟨0, self_mem_Iic⟩) = (s * D.ancientAmplitude) • D.dichotomy.e
+LeanPDE: the ancient correction built for a parameter has exactly the prescribed unstable terminal coordinate.
+From LeanPDE. Its statement and proof reach 927 declarations before meeting another box (11,484 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean#L361" rel="noopener" aria-label="The ancient family: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M993,-402C993,-402 847,-402 847,-402 841,-402 835,-396 835,-390 835,-390 835,-378 835,-378 835,-372 841,-366 847,-366 847,-366 993,-366 993,-366 999,-366 1005,-372 1005,-378 1005,-378 1005,-390 1005,-390 1005,-396 999,-402 993,-402" />
+<text text-anchor="middle" x="920.0" y="-385.55" fill="#24302a" style="font-size:11.5px">The ancient family</text>
+<text text-anchor="middle" x="920.0" y="-376.85" fill="#596159" style="font-size:8px" class="pm-sub">projection_ancientCorrection_term…</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-trace" class="pm-node pm-s-leanpde pmn-ns-trace u30 u33" data-node="ns-trace" data-status="leanpde" data-stage="ns-analysis">
+<title>One initial datum for all of them
+NavierStokes.Nonuniqueness.physical_trace
+theorem physical_trace (hR : 0 &lt; R) : Tendsto (fun t ↦ eLpNorm (velocitySlice (physicalVelocity D R s) t - localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) 2 volume) (𝓝[&gt;] 0) (𝓝 0)
+LeanPDE: every member of the family has the same strong initial trace.
+From LeanPDE. Its statement and proof reach 1,142 declarations before meeting another box (13,545 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean#L138" rel="noopener" aria-label="One initial datum for all of them: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M807,-403.5C807,-403.5 671,-403.5 671,-403.5 665,-403.5 659,-397.5 659,-391.5 659,-391.5 659,-376.5 659,-376.5 659,-370.5 665,-364.5 671,-364.5 671,-364.5 807,-364.5 807,-364.5 813,-364.5 819,-370.5 819,-376.5 819,-376.5 819,-391.5 819,-391.5 819,-397.5 813,-403.5 807,-403.5" />
+<text text-anchor="middle" x="739.0" y="-391.3" fill="#24302a" style="font-size:11.5px">One initial datum for</text>
+<text text-anchor="middle" x="739.0" y="-379.8" fill="#24302a" style="font-size:11.5px">all of them</text>
+<text text-anchor="middle" x="739.0" y="-371.1" fill="#596159" style="font-size:8px" class="pm-sub">physical_trace</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-general" class="pm-node pm-s-proved pmn-ns-general u33 d28 d29" data-node="ns-general" data-status="proved" data-stage="ns-analysis">
+<title>From an unstable profile to the theorem
+NavierStokes.Nonuniqueness.Statement.of_unstableProfile
+theorem of_unstableProfile (D : UnstableProfile) : Statement
+Any unstable profile meeting the interface gives infinitely many suitable Leray–Hopf solutions from one datum.
+Proved in Lean. Its statement and proof reach 2,909 declarations before meeting another box (36,122 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/OfUnstableProfile.lean#L97" rel="noopener" aria-label="From an unstable profile to the theorem: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M839,-253.2C839,-253.2 697,-253.2 697,-253.2 691,-253.2 685,-247.2 685,-241.2 685,-241.2 685,-226.2 685,-226.2 685,-220.2 691,-214.2 697,-214.2 697,-214.2 839,-214.2 839,-214.2 845,-214.2 851,-220.2 851,-226.2 851,-226.2 851,-241.2 851,-241.2 851,-247.2 845,-253.2 839,-253.2" />
+<text text-anchor="middle" x="768.0" y="-241.05" fill="#24302a" style="font-size:11.5px">From an unstable profile</text>
+<text text-anchor="middle" x="768.0" y="-229.55" fill="#24302a" style="font-size:11.5px">to the theorem</text>
+<text text-anchor="middle" x="768.0" y="-220.85" fill="#596159" style="font-size:8px" class="pm-sub">of_unstableProfile</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-challenge" class="pm-node pm-s-challenge pmn-dg-challenge" data-node="dg-challenge" data-status="challenge" data-stage="statements">
+<title>De Gregorio challenge
+DeGregorioBlowup.deGregorio_blowup
+theorem deGregorio_blowup : ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧ ∃ T &gt; 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧ ∃ Ω : ℝ → ℝ, ∃ cl cω : ℝ, IsExpandingAsymptoticallySelfSimilarSingularity T w Ω cl cω ∧ scalingExponent cl cω = -1 ∧ HasCompactSupport Ω ∧ ∃ Ω…
+The trusted statement, which imports Mathlib only.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/DeGregorioBlowup.lean#L144" rel="noopener" aria-label="De Gregorio challenge: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M1403.5,-59.2C1403.5,-59.2 1284.5,-59.2 1284.5,-59.2 1278.5,-59.2 1272.5,-53.2 1272.5,-47.2 1272.5,-47.2 1272.5,-35.2 1272.5,-35.2 1272.5,-29.2 1278.5,-23.2 1284.5,-23.2 1284.5,-23.2 1403.5,-23.2 1403.5,-23.2 1409.5,-23.2 1415.5,-29.2 1415.5,-35.2 1415.5,-35.2 1415.5,-47.2 1415.5,-47.2 1415.5,-53.2 1409.5,-59.2 1403.5,-59.2" />
+<text text-anchor="middle" x="1344.0" y="-42.8" fill="#24302a" style="font-size:11.5px">De Gregorio challenge</text>
+<text text-anchor="middle" x="1344.0" y="-34.1" fill="#596159" style="font-size:8px" class="pm-sub">deGregorio_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-solution" class="pm-node pm-s-proved pmn-dg-solution d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 pm-main" data-node="dg-solution" data-status="proved" data-stage="statements">
+<title>De Gregorio, solution
+DeGregorioBlowup.deGregorio_blowup
+theorem deGregorio_blowup : ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧ ∃ T &gt; 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧ ∃ Ω : ℝ → ℝ, ∃ cl cω : ℝ, IsExpandingAsymptoticallySelfSimilarSingularity T w Ω cl cω ∧ scalingExponent cl cω = -1 ∧ HasCompactSupport Ω ∧ ∃ Ω…
+The solution theorem Comparator checks against the De Gregorio challenge.
+Proved in Lean. Its statement and proof reach 3,236 declarations before meeting another box (33,261 lines), 88 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean#L414" rel="noopener" aria-label="De Gregorio, solution: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1586.5,-59.2C1586.5,-59.2 1443.5,-59.2 1443.5,-59.2 1437.5,-59.2 1431.5,-53.2 1431.5,-47.2 1431.5,-47.2 1431.5,-35.2 1431.5,-35.2 1431.5,-29.2 1437.5,-23.2 1443.5,-23.2 1443.5,-23.2 1586.5,-23.2 1586.5,-23.2 1592.5,-23.2 1598.5,-29.2 1598.5,-35.2 1598.5,-35.2 1598.5,-47.2 1598.5,-47.2 1598.5,-53.2 1592.5,-59.2 1586.5,-59.2" />
+<text text-anchor="middle" x="1515.0" y="-44.55" fill="#24302a" style="font-size:11.5px;font-weight:bold">De Gregorio, solution</text>
+<text text-anchor="start" x="1469.5" y="-33.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1479.5" y="-33.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1483.5" y="-33.05" fill="#596159" style="font-size:8px" class="pm-sub">deGregorio_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-extended-challenge" class="pm-node pm-s-challenge pmn-dg-extended-challenge" data-node="dg-extended-challenge" data-status="challenge" data-stage="statements">
+<title>Extended challenge
+DeGregorioBlowup.deGregorio_blowup_extended
+theorem deGregorio_blowup_extended : ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧ ∃ T &gt; 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧ ∃ u : ℝ → ℝ → ℝ, IsClassicalSolutionFrom w₀ T w u ∧ (∀ (T' : ℝ) (w' u' : ℝ → ℝ → ℝ), IsClassicalSolutionFrom w₀ T' w' u' → ∀ t ∈ Ico…
+The extended trusted statement, which imports Mathlib only.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/DeGregorioBlowupExtended.lean#L187" rel="noopener" aria-label="Extended challenge: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M1061,-59.2C1061,-59.2 951,-59.2 951,-59.2 945,-59.2 939,-53.2 939,-47.2 939,-47.2 939,-35.2 939,-35.2 939,-29.2 945,-23.2 951,-23.2 951,-23.2 1061,-23.2 1061,-23.2 1067,-23.2 1073,-29.2 1073,-35.2 1073,-35.2 1073,-47.2 1073,-47.2 1073,-53.2 1067,-59.2 1061,-59.2" />
+<text text-anchor="middle" x="1006.0" y="-42.8" fill="#24302a" style="font-size:11.5px">Extended challenge</text>
+<text text-anchor="middle" x="1006.0" y="-34.1" fill="#596159" style="font-size:8px" class="pm-sub">deGregorio_blowup_extended</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-dg-extended" class="pm-node pm-s-proved pmn-dg-extended d0 d1 d2 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 pm-main" data-node="dg-extended" data-status="proved" data-stage="statements">
+<title>De Gregorio extended, solution
+DeGregorioBlowup.deGregorio_blowup_extended
+theorem deGregorio_blowup_extended : ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧ ∃ T &gt; 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧ ∃ u : ℝ → ℝ → ℝ, DeGregorioBlowup.IsClassicalSolutionFrom w₀ T w u ∧ (∀ (T' : ℝ) (w' u' : ℝ → ℝ → ℝ), DeGregorioBlowup.IsClassicalSol…
+The solution of the extended challenge: uniqueness, smoothness, the rate, (1.5) and Remarks 1.3 and 1.4.
+Proved in Lean. Its statement and proof reach 3,324 declarations before meeting another box (34,808 lines), 88 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Extended.lean#L106" rel="noopener" aria-label="De Gregorio extended, solution: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1244.5,-62.2C1244.5,-62.2 1101.5,-62.2 1101.5,-62.2 1095.5,-62.2 1089.5,-56.2 1089.5,-50.2 1089.5,-50.2 1089.5,-32.2 1089.5,-32.2 1089.5,-26.2 1095.5,-20.2 1101.5,-20.2 1101.5,-20.2 1244.5,-20.2 1244.5,-20.2 1250.5,-20.2 1256.5,-26.2 1256.5,-32.2 1256.5,-32.2 1256.5,-50.2 1256.5,-50.2 1256.5,-56.2 1250.5,-62.2 1244.5,-62.2" />
+<text text-anchor="middle" x="1173.0" y="-50.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">De Gregorio extended,</text>
+<text text-anchor="middle" x="1173.0" y="-38.8" fill="#24302a" style="font-size:11.5px;font-weight:bold">solution</text>
+<text text-anchor="start" x="1107" y="-27.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1117" y="-27.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1121" y="-27.3" fill="#596159" style="font-size:8px" class="pm-sub">deGregorio_blowup_extended</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-challenge" class="pm-node pm-s-challenge pmn-ns-challenge" data-node="ns-challenge" data-status="challenge" data-stage="statements">
+<title>Nonuniqueness challenge
+NavierStokes.nonuniqueness
+theorem NavierStokes.nonuniqueness : NavierStokes.Nonuniqueness.Statement
+The trusted statement, which imports Mathlib only.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/NavierStokesNonuniqueness.lean#L175" rel="noopener" aria-label="Nonuniqueness challenge: Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M911,-59.2C911,-59.2 771,-59.2 771,-59.2 765,-59.2 759,-53.2 759,-47.2 759,-47.2 759,-35.2 759,-35.2 759,-29.2 765,-23.2 771,-23.2 771,-23.2 911,-23.2 911,-23.2 917,-23.2 923,-29.2 923,-35.2 923,-35.2 923,-47.2 923,-47.2 923,-53.2 917,-59.2 911,-59.2" />
+<text text-anchor="middle" x="841.0" y="-42.8" fill="#24302a" style="font-size:11.5px">Nonuniqueness challenge</text>
+<text text-anchor="middle" x="841.0" y="-34.1" fill="#596159" style="font-size:8px" class="pm-sub">nonuniqueness</text>
+</a>
+</g>
+</g>
+
+<g id="certified-parts-n-ns-main" class="pm-node pm-s-proved pmn-ns-main d3 d18 d19 d20 d21 d22 d23 d24 d25 d27 d28 d29 d30 pm-main" data-node="ns-main" data-status="proved" data-stage="statements">
+<title>Nonuniqueness, solution
+NavierStokes.nonuniqueness
+theorem _root_.NavierStokes.nonuniqueness : Statement
+Theorem 1 of Hou, Wang and Yang, the solution theorem Comparator checks against the challenge.
+Proved in Lean. Its statement and proof reach 7 declarations before meeting another box (53 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L249" rel="noopener" aria-label="Nonuniqueness, solution: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M730.5,-59.2C730.5,-59.2 577.5,-59.2 577.5,-59.2 571.5,-59.2 565.5,-53.2 565.5,-47.2 565.5,-47.2 565.5,-35.2 565.5,-35.2 565.5,-29.2 571.5,-23.2 577.5,-23.2 577.5,-23.2 730.5,-23.2 730.5,-23.2 736.5,-23.2 742.5,-29.2 742.5,-35.2 742.5,-35.2 742.5,-47.2 742.5,-47.2 742.5,-53.2 736.5,-59.2 730.5,-59.2" />
+<text text-anchor="middle" x="654.0" y="-42.8" fill="#24302a" style="font-size:11.5px;font-weight:bold">Nonuniqueness, solution</text>
+<text text-anchor="middle" x="654.0" y="-34.1" fill="#596159" style="font-size:8px" class="pm-sub">nonuniqueness</text>
+</a>
+</g>
+</g>
+
+
+
+</g>
+</svg>

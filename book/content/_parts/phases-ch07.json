@@ -1,0 +1,43 @@
+{
+  "id": "layer",
+  "title": "A layer on a background",
+  "chapter": "a-layer-on-a-background",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.Layer.exists_stageOutput",
+      "title": "One layer on a background, thresholds chosen first"
+    },
+    "BoussinesqBlowup.Layer.LayerParams",
+    "BoussinesqBlowup.Layer.Background",
+    "BoussinesqBlowup.Layer.S4Hyp",
+    "BoussinesqBlowup.Layer.StageOutput",
+    "BoussinesqBlowup.Layer.IsTransportedPhase",
+    "BoussinesqBlowup.Layer.aCoef",
+    "BoussinesqBlowup.Layer.bCoef",
+    "BoussinesqBlowup.Layer.ReadsOffLambda",
+    "BoussinesqBlowup.Layer.seedMode",
+    "BoussinesqBlowup.Layer.mainPiece",
+    "BoussinesqBlowup.Layer.duhamel",
+    "BoussinesqBlowup.Layer.Def46.nextPiece",
+    "BoussinesqBlowup.Layer.pieceFam",
+    {
+      "name": "BoussinesqBlowup.Layer.exists_envBoundAt",
+      "title": "The envelope bound on each Duhamel piece"
+    },
+    "BoussinesqBlowup.Layer.thetaUpTo_solves",
+    {
+      "name": "BoussinesqBlowup.Layer.cnorm_good_forces_le",
+      "title": "The force the layer leaves behind is small"
+    },
+    "BoussinesqBlowup.Layer.exists_cnormV_biotSavart_packet_sub_uK_le",
+    "BoussinesqBlowup.Layer.thetaLayer",
+    "BoussinesqBlowup.Layer.omegaLayer",
+    "BoussinesqBlowup.Layer.uLayer",
+    "BoussinesqBlowup.Layer.GaugeHyp",
+    "BoussinesqBlowup.Layer.AmpBound",
+    "BoussinesqBlowup.Layer.NthrUniform",
+    "BoussinesqBlowup.Analysis.Poly",
+    "BoussinesqBlowup.Analysis.SolvesTrunc"
+  ]
+}

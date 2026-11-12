@@ -1,0 +1,88 @@
+{
+  "id": "chh:equation-1.4",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Narrower: For a = 1. The equation holds almost everywhere, with Ω ∈ H¹(ℝ), U_x = HΩ a principal value at almost every point and U(x) = ∫₀ˣ HΩ, readings (R2), (R5) and (R6).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.158498, 0.584253, 0.68299, 0.04002]
+      },
+      "title": "The self-similar equation (1.4)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorioBlowup.IsSelfSimilarProfile",
+        "module": "DeGregorio.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorioBlowup.IsSelfSimilarProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsSelfSimilarProfile (Ω : ℝ → ℝ) (cl cω : ℝ) : Prop :=\n  ∃ Ω' V : ℝ → ℝ, HasH1Derivative Ω Ω' ∧ LocallyIntegrable V ∧\n    (∀ᵐ x, HasHilbertTransformAt Ω x (V x)) ∧\n    ∀ᵐ x, (cl * x + ∫ y in (0 : ℝ)..x, V y) * Ω' x = (cω + V x) * Ω x",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    }
+  ]
+}

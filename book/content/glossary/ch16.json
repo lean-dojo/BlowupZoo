@@ -1,0 +1,22 @@
+{
+  "c16.lift": {
+    "label": "lift",
+    "text": "A field on the meridional half-plane turned into a field in space by rotating it about the axis: compose with the map sending a point to its height and its radial offset from the ring, then place the value in the cylindrical frame. A scalar stays a scalar, a swirl $\\Gamma$ becomes the azimuthal velocity $(\\Gamma/r)e_\\varphi$, a meridional velocity $(v_z,v_r)$ becomes $v_re_r+v_ze_z$, and a vorticity $f$ becomes $f\\,e_\\varphi$."
+  },
+  "c16.poloidal": {
+    "label": "Stokes stream function",
+    "text": "The function $\\Psi=r\\,A_\\varphi$, the distance to the axis times the azimuthal component of the vector potential of a vortex ring. The meridional velocity is $v_z=r^{-1}\\partial_r\\Psi$, $v_r=-r^{-1}\\partial_z\\Psi$, and the vorticity $f$ is recovered from $-(\\partial_r^2\\Psi-r^{-1}\\partial_r\\Psi+\\partial_z^2\\Psi)=r f$."
+  },
+  "c16.moment": {
+    "label": "vanishing moment",
+    "text": "The condition $\\int\\mathrm{resOm}(t)=0$ on the vorticity residual of the ring equations at each time. It is necessary for a smooth compactly supported meridional force with curl equal to the residual, because such a curl integrates to zero, and the recovery operator shows it is sufficient."
+  },
+  "c16.bkm": {
+    "label": "Beale, Kato and Majda criterion",
+    "text": "A smooth solution of the Euler equations with finite energy can lose its smoothness at a time $T$ only if $\\int_0^T\\max_x|\\operatorname{curl}u(t,x)|\\,dt$ is infinite. The ring theorem proves the matching lower bound: for every level $M$ there is an integrable lower bound for the vorticity whose integral before some $T'<T$ exceeds $M$."
+  },
+  "c16.ringradius": {
+    "label": "ring radius",
+    "text": "The distance $r_0$ from the axis to the centre of the core on the meridional half-plane. The construction needs $r_0\\ge4$, since the core radius is at least 1 and at most $r_0/4$, and every other ring radius is reached by the Euler scaling $u(t,x)\\mapsto u(ct,cx)$."
+  }
+}

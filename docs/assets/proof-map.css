@@ -1,0 +1,137 @@
+/* Proof maps: layered dependency graphs drawn by scripts/make_proof_maps.py. Everything here is CSS:
+   the view, zoom, filter and expand controls are radio buttons and checkboxes, hovering a box lights
+   its prerequisites and consequences through rules generated per map, and SVG titles carry the
+   statements. Pages with dependency-graph.js or nonuniqueness.js add selection on top. */
+.pm-figure{position:relative;border:1px solid var(--line);background:var(--proof);padding:16px 16px 14px;min-width:0;
+  --pm-proved:#e8f1eb;--pm-proved-s:#3d7552;--pm-certificate:#e3edf8;--pm-certificate-s:#386a9d;
+  --pm-definition:#faf9f4;--pm-definition-s:#8b9087;--pm-leanpde:#f5eedf;--pm-leanpde-s:#977335;--pm-leancas:#e4f1ee;--pm-leancas-s:#3f7f78;
+  --pm-floatlib:#f7e8e1;--pm-floatlib-s:#a15e42;--pm-challenge:#f1f1ee;--pm-challenge-s:#70736c;
+  --pm-supplied:#dcebf7;--pm-supplied-s:#386a9d;--pm-partial:#eef3f9;--pm-partial-s:#5f86ad;--pm-open:#ffffff;--pm-open-s:#b0563c;--pm-step:#f6f6f2;--pm-step-s:#a2a79f;
+  --pm-part:#f7f6f1;--pm-part-s:#e0ddd2;--pm-edge:#a3ada6;--pm-up:#2f6a9e;--pm-down:#367a4f;--pm-text:#24302a}
+:root[data-theme=sepia] .pm-figure{--pm-part:#efe8d8;--pm-part-s:#d8ccb4;--pm-definition:#f6f0e3;--pm-open:#f6f0e3}
+:root[data-theme=dark] .pm-figure{--pm-proved:#25382c;--pm-proved-s:#8cc4a0;--pm-certificate:#1f3247;--pm-certificate-s:#8fb7e0;
+  --pm-definition:#262a25;--pm-definition-s:#9aa097;--pm-leanpde:#3a3220;--pm-leanpde-s:#d2b06d;--pm-leancas:#1d3532;--pm-leancas-s:#7fc2b8;--pm-floatlib:#3d2a22;
+  --pm-floatlib-s:#e09a7c;--pm-challenge:#2b2d29;--pm-challenge-s:#a8aca4;--pm-supplied:#1f3247;--pm-supplied-s:#8fb7e0;--pm-partial:#1f2a36;--pm-partial-s:#8fb7e0;--pm-open:#20231f;--pm-open-s:#e0896d;
+  --pm-step:#272a26;--pm-step-s:#7f857b;--pm-part:#262925;--pm-part-s:#3d433a;--pm-edge:#6f7a72;--pm-up:#8fb7e0;
+  --pm-down:#8cc4a0;--pm-text:#e0e3d9}
+.pm-input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.pm-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:0;margin:0 0 14px;
+  border:1px solid var(--line);background:var(--paper)}
+.pm-counts>div{padding:10px 12px;border-right:1px solid var(--line)}.pm-counts>div:last-child{border-right:0}
+.pm-counts dt{font:10.5px/1.4 var(--ui);color:var(--muted);letter-spacing:.02em}
+.pm-counts dd{margin:3px 0 0;font:22px/1.25 var(--serif);font-variant-numeric:tabular-nums;color:var(--ink)}
+.pm-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:12px/1.4 var(--ui);margin:0 0 10px}
+.pm-switch{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--paper)}
+.pm-switch label{padding:7px 11px;cursor:pointer;color:var(--ink);border-right:1px solid var(--line);user-select:none}
+.pm-switch label:last-child{border-right:0}.pm-switch label:hover{color:var(--green)}
+.pm-switch-name{font:600 11px var(--ui);color:var(--muted);margin-right:-6px}
+.pm-expand-label{margin-left:auto;padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer}
+.pm-expand-label:hover{color:var(--green);border-color:var(--green)}
+.pm-legend{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 12px;font:11.5px/1.4 var(--ui)}
+.pm-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);cursor:pointer;user-select:none;color:var(--ink)}
+.pm-chip:hover{border-color:var(--green)}
+.pm-swatch{width:13px;height:13px;border-radius:3px;border:1.4px solid;flex:none}
+.pm-chip .pm-n{color:var(--muted);font-variant-numeric:tabular-nums}
+.pm-chip.pm-c-proved .pm-swatch{background:var(--pm-proved);border-color:var(--pm-proved-s)}
+.pm-chip.pm-c-certificate .pm-swatch{background:var(--pm-certificate);border-color:var(--pm-certificate-s);box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.6px var(--pm-certificate-s)}
+.pm-chip.pm-c-definition .pm-swatch{background:var(--pm-definition);border-color:var(--pm-definition-s)}
+.pm-chip.pm-c-leanpde .pm-swatch{background:var(--pm-leanpde);border-color:var(--pm-leanpde-s)}
+.pm-chip.pm-c-leancas .pm-swatch{background:var(--pm-leancas);border-color:var(--pm-leancas-s)}
+.pm-chip.pm-c-floatlib .pm-swatch{background:var(--pm-floatlib);border-color:var(--pm-floatlib-s)}
+.pm-chip.pm-c-challenge .pm-swatch{background:var(--pm-challenge);border-color:var(--pm-challenge-s);border-style:dashed}
+.pm-chip.pm-c-supplied .pm-swatch{background:var(--pm-supplied);border-color:var(--pm-supplied-s)}
+.pm-chip.pm-c-partial .pm-swatch{background:var(--pm-partial);border-color:var(--pm-partial-s);border-style:dashed}
+.pm-chip.pm-c-open .pm-swatch{background:var(--pm-open);border-color:var(--pm-open-s);border-style:dashed}
+.pm-chip.pm-c-step .pm-swatch{background:var(--pm-step);border-color:var(--pm-step-s);border-style:dotted}
+.pm-key{font:11px/1.5 var(--ui);color:var(--muted);margin:-4px 0 12px}
+.pm-key-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 2px;color:var(--muted)}
+.pm-key-badge .pm-dot{color:var(--pm-certificate-s);font-size:13px}
+.pm-key-badge .pm-dash{display:inline-block;width:22px;border-top:1.6px dashed var(--pm-edge)}
+.pm-key-badge .pm-dash-blue{border-top-color:var(--pm-partial-s)}
+.pm-stage{position:relative;border:1px solid var(--line);background:var(--paper)}
+.pm-viewport{overflow:auto;max-height:780px;min-height:240px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.pm-svg{display:block;height:auto;max-width:none;margin:0}
+.pm-close{display:none}
+/* Boxes and arrows. */
+.pm-svg .pm-part path,.pm-svg .pm-part polygon{fill:var(--pm-part);stroke:var(--pm-part-s)}
+.pm-svg .pm-part text{fill:var(--muted)}
+.pm-svg text{font-family:"DejaVu Sans",system-ui,sans-serif!important}
+.pm-svg text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace!important}
+.pm-svg .pm-node text{fill:var(--pm-text);pointer-events:none}
+.pm-svg .pm-node .pm-sub{fill:var(--muted)}
+.pm-svg .pm-node .pm-badge{fill:var(--pm-certificate-s)}
+.pm-svg .pm-edge.pm-added path{stroke-dasharray:5 3}
+.pm-svg .pm-node path,.pm-svg .pm-node polygon,.pm-svg .pm-node ellipse{transition:stroke .12s,fill .12s,opacity .12s}
+.pm-svg .pm-s-proved :is(path,polygon){fill:var(--pm-proved);stroke:var(--hl,var(--pm-proved-s))}
+.pm-svg .pm-s-certificate :is(path,polygon){fill:var(--pm-certificate);stroke:var(--hl,var(--pm-certificate-s))}
+.pm-svg .pm-s-definition :is(path,polygon){fill:var(--pm-definition);stroke:var(--hl,var(--pm-definition-s))}
+.pm-svg .pm-s-leanpde :is(path,polygon){fill:var(--pm-leanpde);stroke:var(--hl,var(--pm-leanpde-s))}
+.pm-svg .pm-s-leancas :is(path,polygon){fill:var(--pm-leancas);stroke:var(--hl,var(--pm-leancas-s))}
+.pm-svg .pm-s-floatlib :is(path,polygon){fill:var(--pm-floatlib);stroke:var(--hl,var(--pm-floatlib-s))}
+.pm-svg .pm-s-challenge :is(path,polygon){fill:var(--pm-challenge);stroke:var(--hl,var(--pm-challenge-s))}
+.pm-svg .pm-s-supplied :is(path,polygon){fill:var(--pm-supplied);stroke:var(--hl,var(--pm-supplied-s))}
+.pm-svg .pm-s-partial :is(path,polygon){fill:var(--pm-partial);stroke:var(--hl,var(--pm-partial-s))}
+.pm-svg .pm-s-open :is(path,polygon){fill:var(--pm-open);stroke:var(--hl,var(--pm-open-s))}
+.pm-svg .pm-s-step :is(path,polygon){fill:var(--pm-step);stroke:var(--hl,var(--pm-step-s))}
+.pm-svg .pm-node{cursor:pointer;outline:none}
+.pm-svg .pm-node :is(path,polygon){stroke-width:var(--hlw,1.15px)}
+.pm-svg .pm-node.pm-main :is(path,polygon){stroke-width:2.2px}
+.pm-svg .pm-node:is(:hover,:focus-within) :is(path,polygon){stroke-width:2.6px;stroke:var(--ink)}
+.pm-svg .pm-node a:focus-visible path,.pm-svg .pm-node a:focus-visible polygon,.pm-svg .pm-node:focus-visible path,.pm-svg .pm-node:focus-visible polygon{stroke:var(--ink);stroke-width:3;stroke-dasharray:4 2}
+.pm-svg .pm-edge path{stroke:var(--hl,var(--pm-edge));stroke-width:var(--hlw,.95px);transition:stroke .12s,opacity .12s}
+.pm-svg .pm-edge polygon{fill:var(--hl,var(--pm-edge));stroke:var(--hl,var(--pm-edge))}
+.pm-svg .pm-edge.pm-math-only path{stroke-dasharray:5 3}
+.pm-svg .pm-compare path{stroke:var(--pm-challenge-s)}
+.pm-svg .pm-supply path{stroke:var(--pm-partial-s)}.pm-svg .pm-supply polygon{fill:var(--pm-partial-s);stroke:var(--pm-partial-s)}
+.pm-svg .pm-node,.pm-svg .pm-edge{transition:opacity .12s}
+/* The selection of dependency-graph.js and nonuniqueness.js, on proof-map boxes. */
+#dependency-svg .pm-node.is-selected path,#dependency-svg .pm-node.is-selected polygon,
+.ns-graph-scroll .pm-node[aria-pressed=true] path,.ns-graph-scroll .pm-node[aria-pressed=true] polygon{fill:var(--green);stroke:var(--green);stroke-width:2.6}
+#dependency-svg .pm-node.is-selected text,.ns-graph-scroll .pm-node[aria-pressed=true] text{fill:var(--paper)}
+#dependency-svg .pm-node.is-muted{opacity:.3}
+#dependency-svg .pm-node.is-muted path,#dependency-svg .pm-node.is-muted polygon{fill:var(--proof);stroke:var(--line)}
+/* Expanded: the stage covers the window until it is closed again. */
+.pm-figure .pm-expand:checked~.pm-stage{position:fixed;inset:3vh 2vw;z-index:90;box-shadow:0 0 0 100vmax #141b1869;display:flex;flex-direction:column}
+.pm-figure .pm-expand:checked~.pm-stage .pm-viewport{max-height:none;flex:1}
+.pm-figure .pm-expand:checked~.pm-stage .pm-close{display:block;position:absolute;top:8px;right:22px;z-index:2;font:12px var(--ui);padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer}
+/* The statements below the map. */
+.pm-statements{margin:14px 0 0;border:1px solid var(--line);background:var(--paper);padding:0 14px}
+.pm-statements>summary{cursor:pointer;padding:10px 0;font:13px var(--ui)}
+.pm-statements[open]>summary{border-bottom:1px solid var(--line)}
+.pm-statements h5{font:600 12px/1.5 var(--ui);color:var(--muted);letter-spacing:.03em;margin:16px 0 4px}
+.pm-statement{padding:10px 0;border-bottom:1px solid var(--line);font:13px/1.6 var(--ui)}
+.pm-statement:last-child{border-bottom:0}
+.pm-statement:target{background:var(--pale);outline:6px solid var(--pale)}
+.pm-statement-title{font-weight:600}
+.pm-statement .pm-tag{font-size:11px;color:var(--muted);margin-left:8px}
+.pm-statement p{margin:4px 0;text-align:left;font-size:13px;overflow-wrap:anywhere}
+.pm-statement .pm-code{margin:6px 0;padding:8px 10px;background:var(--proof);border:1px solid var(--line);font-size:11.5px;line-height:1.5;overflow-wrap:anywhere}
+.pm-statement .pm-code code{font-size:inherit}
+.pm-statement .pm-links a{font-size:12px;margin-right:14px}
+.pm-figure figcaption{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+@media(max-width:700px){.pm-counts dd{font-size:18px}.pm-expand-label{margin-left:0}.pm-viewport{max-height:520px}}
+@media print{.pm-controls,.pm-legend .pm-n,.pm-close{display:none}.pm-viewport{max-height:none;overflow:visible}.pm-svg{width:100%!important}
+  .pm-svg .pm-node,.pm-svg .pm-edge{opacity:1!important}.pm-statements{display:none}}
+/* The drawing plane: it holds every view (one shown) and the hover cards, placed in percent of it. */
+.pm-viewport{text-align:center}
+.pm-plane{position:relative;display:inline-block;text-align:left;vertical-align:top}
+.pm-plane>.pm-svg{width:100%}
+#dependency-viewport .pm-plane>#dependency-svg{width:850px}
+.pm-card{display:none;position:absolute;z-index:3;width:min(340px,80vw);padding:9px 11px 10px;background:var(--paper);
+  border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px #1d241f24;font:12px/1.5 var(--ui);color:var(--ink);
+  pointer-events:none;text-align:left}
+.pm-card strong{display:block;font:600 13px/1.4 var(--ui)}
+.pm-card span,.pm-card code{display:block;margin-top:3px}
+.pm-card .pm-card-status{font-size:11px;color:var(--green)}
+.pm-card .pm-card-name{font-size:10.5px;color:var(--muted);overflow-wrap:anywhere}
+.pm-card .pm-card-statement{font:11px/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--ink);overflow-wrap:anywhere;
+  background:var(--proof);padding:4px 6px;border-radius:3px}
+.pm-card .pm-card-size{font-size:11px;color:var(--muted)}
+/* The replay controls. */
+.pm-grow{display:inline-flex;align-items:center;gap:8px}
+.pm-grow-label{display:none;padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer}
+.pm-grow-label:hover{color:var(--green);border-color:var(--green)}
+@keyframes pm-grow-a{from{opacity:0}to{opacity:1}}
+@keyframes pm-grow-b{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pm-figure .pm-svg *{animation:none!important}.pm-grow{display:none}}

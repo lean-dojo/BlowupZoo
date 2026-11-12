@@ -1,0 +1,211 @@
+{
+  "level": 3,
+  "title": "The vortex stretching model",
+  "summary": "The statement of our own ladder text (the model of Constantin, Lax and Majda)",
+  "equation": "$\\omega_t = (H\\omega)\\,\\omega$ on the line, with $u_x = H\\omega$ and $H$ the Hilbert transform.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`): the statement of the level in the README and chapter 34 of the book. The model is from P. Constantin, P. D. Lax and A. Majda, *A simple one-dimensional model for the three-dimensional vorticity equation*, Comm. Pure Appl. Math. 38 (1985), no. 6, 715–724, which the module doc of `Stretching.Blowup` cites. We did not set the Lean statement against the text of that paper.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9"
+    }
+  },
+  "scope": "A family of explicit data with two parameters: the vorticity $-Ax/(x^2 + c^2)$ for $A, c > 0$. The theorem says nothing about other data.",
+  "comparisons": [
+    {
+      "id": "blowup",
+      "heading": "The statement and `Stretching.blowup`",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 3 in the README",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "For A, c > 0 the vortex stretching model ωₜ = (Hω)ω of Constantin, Lax and Majda, with H the Hilbert transform, has an explicit solution from −Ax/(x² + c²) whose velocity stays bounded while the vorticity and the velocity gradient at the origin blow up at T = 2c/A."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "Level 3 in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            5
+          ],
+          "quote": "`Stretching.blowup` gives, for all $A, c > 0$, a classical solution on $[0, 2c/A)$ from the vorticity $-Ax/(x^2 + c^2)$ whose velocity vanishes at the origin and is bounded by $A\\pi/2$. The maximum of $|\\omega|$, at $x = b$, is $w(t) = A/(2c - At)$, the level 0 solution of $w' = w^2$ from $A/(2c)$, and the velocity gradient at the origin is $2w(t)$. Both blow up at $T$, while the velocity stays bounded."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Stretching.blowup",
+          "file": "Stretching/Blowup.lean",
+          "line": 178,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For A, c > 0",
+          "from": "R",
+          "lean": [
+            {
+              "text": "{A c : ℝ} (hA : 0 < A) (hc : 0 < c)",
+              "file": "Stretching/Blowup.lean",
+              "line": 178
+            }
+          ],
+          "grade": "Same",
+          "why": "The two hypotheses."
+        },
+        {
+          "paper": "the vortex stretching model ωₜ = (Hω)ω of Constantin, Lax and Majda, with H the Hilbert transform, has an explicit solution",
+          "from": "R",
+          "lean": [
+            {
+              "text": "DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 T)",
+              "file": "Stretching/Blowup.lean",
+              "line": 181
+            },
+            {
+              "text": "-(A * x) / (x ^ 2 + height A c t ^ 2)",
+              "file": "Stretching/Blowup.lean",
+              "line": 75
+            },
+            {
+              "text": "A * Real.arctan (x / height A c t)",
+              "file": "Stretching/Blowup.lean",
+              "line": 79
+            },
+            {
+              "text": "deriv (fields.vorticity x) t + a * fields.velocity x t * deriv (fun y ↦ fields.vorticity y t) x = deriv (fun y ↦ fields.velocity y t) x * fields.vorticity x t",
+              "repo": "LeanPDE",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 102
+            },
+            {
+              "text": "IsHilbertPair (fun x ↦ fields.vorticity x t) (deriv (fun x ↦ fields.velocity x t))",
+              "repo": "LeanPDE",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 110
+            }
+          ],
+          "grade": "Same",
+          "why": "LeanPDE's classical solution of $\\omega_t + a\\,u\\,\\omega_x = u_x\\,\\omega$, $u_x = H\\omega$ with $a = 0$, on $[0, T)$: the vorticity is differentiable in $(x, t)$, the equation holds at every point, and $u_x = H\\omega$ with $H$ the Fourier multiplier $-i\\,\\mathrm{sgn}\\,\\xi$ on $L^2$. The fields are $\\omega = -Ax/(x^2 + b^2)$ and $u = A \\arctan(x/b)$ with $b = c - At/2$ (line 71).",
+          "cited": [
+            {
+              "file": "Stretching/Blowup.lean",
+              "line": 71,
+              "text": "c - A * t / 2"
+            }
+          ]
+        },
+        {
+          "paper": "from −Ax/(x² + c²)",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(∀ x, (fields A c).vorticity x 0 = -(A * x) / (x ^ 2 + c ^ 2))",
+              "file": "Stretching/Blowup.lean",
+              "line": 182
+            }
+          ],
+          "grade": "Same",
+          "why": "The vorticity at time zero."
+        },
+        {
+          "paper": "whose velocity vanishes at the origin and is bounded by $A\\pi/2$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ t, (fields A c).velocity 0 t = 0)",
+              "file": "Stretching/Blowup.lean",
+              "line": 183
+            },
+            {
+              "text": "(∀ x t, |(fields A c).velocity x t| ≤ A * (Real.pi / 2))",
+              "file": "Stretching/Blowup.lean",
+              "line": 184
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "This is the README's bounded velocity, with the bound. Lean states the two clauses at every real $t$, because the fields are total functions. The theorem asserts a solution on $[0, T)$ only (line 181), so at other times the two clauses are not statements about a solution that it gives. For $t < 0$ the formulas still solve the model, which the theorem does not assert. For $t \\ge T$ they do not. At $t = T$ the height $b = c - At/2$ is zero and the vorticity is $-A/x$, which is not continuous at $x = 0$. For $t > T$ it is negative and the derivative of the velocity is $-H\\omega$ (an argument on paper).",
+          "cited": [
+            {
+              "file": "Stretching/Blowup.lean",
+              "line": 181,
+              "text": "DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 T) ∧"
+            }
+          ]
+        },
+        {
+          "paper": "The maximum of $|\\omega|$, at $x = b$, is $w(t) = A/(2c - At)$, the level 0 solution of $w' = w^2$ from $A/(2c)$, and the velocity gradient at the origin is $2w(t)$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "let w := NonlinearHeat.odeSolution 2 (A / (2 * c))",
+              "file": "Stretching/Blowup.lean",
+              "line": 180
+            },
+            {
+              "text": "(∀ t ∈ Ico 0 T, IsGreatest (range fun x ↦ |(fields A c).vorticity x t|) (w t) ∧ deriv (fun x ↦ (fields A c).velocity x t) 0 = 2 * w t)",
+              "file": "Stretching/Blowup.lean",
+              "line": 185
+            },
+            {
+              "text": "-(A * x) / (x ^ 2 + height A c t ^ 2)",
+              "file": "Stretching/Blowup.lean",
+              "line": 75
+            },
+            {
+              "text": "NonlinearHeat.odeSolution 2 (A / (2 * c)) t = A / (2 * height A c t)",
+              "file": "Stretching/Blowup.lean",
+              "line": 147
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "At every time of $[0, T)$ the largest value of $|\\omega|$ is $w(t)$, and it is attained, and $u_x(0, t) = 2w(t)$. Lean does not name the point where it is attained. The point follows by evaluating the formula of the vorticity (line 75) at $x = b$: $|\\omega(b, t)| = Ab/(2b^2) = A/(2b)$, which is $w(t) = A/(2c - At)$ by `solution_two_eq` (line 146). The proof of the maximum takes this point (line 159).",
+          "cited": [
+            {
+              "file": "Stretching/Blowup.lean",
+              "line": 75,
+              "text": "-(A * x) / (x ^ 2 + height A c t ^ 2)"
+            },
+            {
+              "file": "Stretching/Blowup.lean",
+              "line": 146,
+              "text": "theorem solution_two_eq (hA : 0 < A) (hc : 0 < c) (t : ℝ) :"
+            },
+            {
+              "file": "Stretching/Blowup.lean",
+              "line": 159,
+              "text": "refine ⟨⟨b, ?_⟩, ?_⟩"
+            }
+          ]
+        },
+        {
+          "paper": "the vorticity and the velocity gradient at the origin blow up at T = 2c/A",
+          "from": "R",
+          "lean": [
+            {
+              "text": "let T := 2 * c / A",
+              "file": "Stretching/Blowup.lean",
+              "line": 179
+            },
+            {
+              "text": "T = NonlinearHeat.odeBlowUpTime 2 (A / (2 * c)) ∧ Tendsto w (𝓝[<] T) atTop",
+              "file": "Stretching/Blowup.lean",
+              "line": 187
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean states that $w(t) \\to \\infty$ as $t \\to T$ from below and that $T$ is the blowup time of level 0. With the row above, the largest value of $|\\omega|$ and the velocity gradient at the origin tend to infinity."
+        }
+      ],
+      "verdict": "The same as the statement of the ladder text, three rows in a different form: the two clauses on the velocity hold at every real time because the fields are total functions, the place of the maximum of $|\\omega|$ is read off the explicit formula, and the blowup is stated through $w$. The source is our own text, and no published statement is compared."
+    }
+  ],
+  "verdict": "Same as our ladder text: an explicit solution for each $A, c > 0$, bounded velocity, blowup of the vorticity and of the velocity gradient at $T = 2c/A$. No published statement is compared."
+}

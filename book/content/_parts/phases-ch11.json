@@ -1,0 +1,9 @@
+{
+  "id": "readout",
+  "title": "Reading off the blowup",
+  "chapter": "reading-off-the-blowup",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    "BoussinesqBlowup.SolutionConstruction.staircaseOf"
+  ]
+}

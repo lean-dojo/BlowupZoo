@@ -1,0 +1,46 @@
+{
+  "c06.fixed-point-interval": {
+    "label": "fixed-point interval",
+    "text": "A pair of integers $(\\ell,h)$ read on the scale $2^{-60}$. A real number $x$ belongs to it when $\\ell\\le2^{60}x\\le h$. Every operation rounds the lower end down and the upper end up, so the result always contains the true value."
+  },
+  "c06.evaluator": {
+    "label": "expression evaluator",
+    "text": "A function that runs a formula of the certificate language on intervals. One version returns an interval for the value, the other intervals for the value and for the derivative along a path. Each returns nothing rather than divide by an interval that is not positive."
+  },
+  "c06.tube": {
+    "label": "tube",
+    "text": "A lower and an upper wall for each unknown of a differential equation, given as polynomials in time. A tube certificate claims that every solution starting inside stays between the walls."
+  },
+  "c06.barrier": {
+    "label": "barrier",
+    "text": "A curve that a solution can touch but not cross, because wherever the solution meets it the field points back to the allowed side. The two walls of a tube are barriers."
+  },
+  "c06.inflow": {
+    "label": "inflow condition",
+    "text": "The strict inequality on every wall of a tube: where a component equals its upper wall it moves slower than the wall, and where it equals its lower wall it moves faster. With a strict start it keeps the solution inside the tube."
+  },
+  "c06.piece": {
+    "label": "piece",
+    "text": "One tube certificate over one interval of time: a start time, a length, polynomial walls for each unknown and a list of cuts into leaves on which the inflow condition is checked."
+  },
+  "c06.chain": {
+    "label": "chain",
+    "text": "A list of pieces laid end to end, each starting strictly inside the walls where the previous one ended, so that the tube of each piece hands a strict start to the next."
+  },
+  "c06.sub-box": {
+    "label": "sub-box",
+    "text": "One of the eight cells of width $1/800$ into which the axis $C_0=\\psi_0c_0\\in[0,1/100]$ is cut, together with its own pre-crossing tubes and the checks that link it to the shared over-tilt tubes."
+  },
+  "c06.cover": {
+    "label": "cover",
+    "text": "A Boolean check that a list of cells or chunks leaves no gap: the first starts at or below the left end of the range, each starts at or below the end of the one before, and the last ends at or above the right end."
+  },
+  "c06.family": {
+    "label": "certificate family",
+    "text": "A group of certificate files that belong together, such as the eight sub-boxes, the shared over-tilt tubes, the difference-quotient tubes or the dressed tubes that serve several cells at once."
+  },
+  "c06.decide-kernel": {
+    "label": "decide +kernel",
+    "text": "The Lean tactic that proves a decidable statement by having the kernel itself evaluate the decision to true. It uses the kernel's fast arithmetic on natural number literals and adds no axiom, unlike native_decide, which trusts compiled code."
+  }
+}

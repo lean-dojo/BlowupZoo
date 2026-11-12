@@ -1,0 +1,92 @@
+{
+  "id": "ladder:level-6",
+  "kind": "theorem",
+  "note": "The README's statement of level 6 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.138498, 0.406629, 0.76604, 0.083331]
+      },
+      "title": "Level 6",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.139328, 0.406629, 0.901694, 0.406629, 0.901694, 0.429643, 0.139328, 0.429643],
+            [0.139328, 0.421801, 0.904538, 0.421801, 0.904538, 0.444676, 0.139328, 0.444676],
+            [0.138498, 0.436895, 0.901366, 0.436895, 0.901366, 0.45977, 0.138498, 0.45977],
+            [0.139328, 0.45199, 0.901365, 0.45199, 0.901365, 0.474865, 0.139328, 0.474865],
+            [0.139328, 0.467085, 0.190175, 0.467085, 0.190175, 0.48996, 0.139328, 0.48996]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "euler_smooth_force_blowup",
+        "module": "EulerBlowup.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "euler_smooth_force_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem euler_smooth_force_blowup :\n    ∃ (T : ℝ) (_ : 0 < T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ),\n      ClassicalEuler T u f p ∧\n      HasCompactSupport (u 0) ∧\n      (∀ i : Fin 3, SmoothForce T (fun z ↦ (f z.1 z.2) i)) ∧\n      (∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n      (∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ,\n        (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n          IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M) ∧\n      (∀ T' < T, 0 < T' → InLipschitzClass3 T' u f) ∧\n      (∀ T' < T, 0 < T' → ∀ u', InLipschitzClass3 T' u' f → u' 0 = u 0 →\n          ∀ t ∈ Icc 0 T', u' t = u t) := by",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Solution.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.exists_compact_smooth_euler_singularity",
+        "module": "Euler.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.exists_compact_smooth_euler_singularity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_compact_smooth_euler_singularity :\n    ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ),\n      InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧\n      0 < Tstar ∧ Tstar ≤ 1 ∧\n      EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧\n      (∃ E : ℝ, ∀ t ∈ Ico (0 : ℝ) Tstar, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E) ∧\n      (∀ T : ℝ, 0 < T →\n        ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧\n      (∀ T ∈ Ioo 0 Tstar,\n        (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧\n        (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤) ∧\n      Filter.limsup (fun t : ℝ ↦ velocityC1Norm (v · t)) (𝓝[<] Tstar) = ⊤ ∧\n      (∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤ ∧\n      ¬ (∃ w q, EulerExistenceAndSmoothnessR3 u₀ w q) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Comparator/Solution.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "staircase",
+  "title": "Climbing the staircase",
+  "chapter": "climbing-the-staircase",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    "BoussinesqBlowup.Tower.TowerData",
+    "BoussinesqBlowup.Tower.TowerData.StateRed",
+    "BoussinesqBlowup.Tower.TowerData.varsigma",
+    "BoussinesqBlowup.Tower.Schedule.steerR",
+    "BoussinesqBlowup.SolutionConstruction.Tstar_le_gap_aux",
+    "BoussinesqBlowup.SolutionConstruction.Tstar_le_varsigma_aux",
+    "BoussinesqBlowup.Tower.ControlMember",
+    "BoussinesqBlowup.Tower.flatScheme",
+    "BoussinesqBlowup.Tower.TowerData.landingFn",
+    "BoussinesqBlowup.Tower.TowerData.zOf",
+    "BoussinesqBlowup.Tower.TowerData.realEps1",
+    "BoussinesqBlowup.TowerEstimates.TowerData.logAgrad_hasDeriv",
+    "BoussinesqBlowup.fold_mem_box",
+    "BoussinesqBlowup.Num.otOmOK",
+    "BoussinesqBlowup.Num.ODChunk.ok",
+    "BoussinesqBlowup.Num.Cert.SubBox0.okB_all",
+    "BoussinesqBlowup.Num.slope_pos_smallD_dressed",
+    "BoussinesqBlowup.Num.flatWindowsDressedBig_of_certs",
+    "BoussinesqBlowup.Tower.child_gauge_scalars_aux_logN",
+    "BoussinesqBlowup.Tower.theoremH_bootstrap_aux_induction",
+    "BoussinesqBlowup.Tower.StageCarried",
+    "BoussinesqBlowup.SolutionConstruction.Escalation.Esc",
+    "BoussinesqBlowup.SolutionConstruction.Escalation.HalvingRule",
+    {
+      "name": "BoussinesqBlowup.SolutionConstruction.Escalation.esc_gap",
+      "title": "Escalation pays for the next gap"
+    },
+    "BoussinesqBlowup.SolutionConstruction.Escalation.esc_available"
+  ]
+}

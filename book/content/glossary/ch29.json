@@ -1,0 +1,46 @@
+{
+  "c29.frequency": {
+    "label": "frequency",
+    "text": "The large number $k$ in the phase $km_0\\cdot y$, and $\\kappa=k^{-1}$ is the expansion parameter."
+  },
+  "c29.shift": {
+    "label": "shift",
+    "text": "The integer $d$ in the bound $\\sum_{|I|=n}\\sup_t h^{-1}\\|\\partial^If\\|_{H^s}\\le R^{n+d}((n+d)!)^2$. Each derivative, product or linear inverse raises it by a fixed amount, while $R$ stays the same."
+  },
+  "c29.lift": {
+    "label": "lift",
+    "text": "Treating the phase as an independent variable $\\theta$ on the circle $\\mathbb T$. A lifted function $a(t,y,\\theta)$ becomes physical by the graph restriction $\\theta=km_0\\cdot y$."
+  },
+  "c29.activation": {
+    "label": "activation time",
+    "text": "The time $t_0$ that separates the history interval $[0,t_0]$, where the packet is chosen by a boundary value problem, from the forward interval $[t_0,S]$."
+  },
+  "c29.p": {
+    "label": "$P$",
+    "text": "The data bound of the packet: one number $P\\ge2$ whose powers dominate every coefficient bound, $\\ell^{-1}$, $\\delta^{-1}$, $S^{-1}$ and $t_0^{-1}$."
+  },
+  "c29.hessian": {
+    "label": "pressure Hessian",
+    "text": "$H=\\nabla^2p$ along particle paths, the acceleration of the deformation: $F_{tt}=-HF$. The hypotheses need the one-sided bound $H\\le K_+I$."
+  },
+  "c29.boundaryop": {
+    "label": "boundary operator",
+    "text": "$\\mathcal A=\\operatorname{curl}_y\\chi N\\chi\\operatorname{curl}_y$, with $N$ the inverse Laplacian and $\\chi$ a cutoff. It is nonnegative and its output is divergence free and supported in $\\{|\\ell y|\\le2\\}$."
+  },
+  "c29.transinv": {
+    "label": "transverse inverse",
+    "text": "The solution operator of $A_t+MA+m\\,\\partial_\\theta\\pi=f$, $m\\cdot A=0$, for forces with zero angle mean. It works label by label and phase by phase."
+  },
+  "c29.nk": {
+    "label": "$N_k$",
+    "text": "The number of expansion terms, $N_k=\\lfloor k^\\vartheta\\rfloor$ with $\\vartheta=10^{-6}$."
+  },
+  "c29.residual": {
+    "label": "residual",
+    "text": "The error left in Euler's equation after cancelling orders $1$ to $N_k$, of size $R_k=\\exp(-0.7k^\\vartheta\\log k)$ in the weighted norm."
+  },
+  "c29.delta": {
+    "label": "$\\Delta_k$",
+    "text": "The target size $\\exp(-k^{\\vartheta/2})$ of the final correction: far larger than the residual $R_k$, still smaller than every power of $k$."
+  }
+}

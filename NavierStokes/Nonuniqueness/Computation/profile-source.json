@@ -1,0 +1,73 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+  "source_sha256": {
+    "UP.mat": "c654a7f3ae86446e705d16ac925087c23fa6ca38931b9034770023b5de50bba3",
+    "My_Vector.jl": "04cfa1ef51b08f99987ab0870cf7614b6a4ca80b8e736ff1ce89c6105943a440",
+    "My_Scalar.jl": "4314d08bae907a78d85060723472097f847468acdc0b2a5f8c1d05ff0b50aeb6",
+    "My_Fourier.jl": "92b06c15db10b84dffcc2a5d1197ac1e80957b8c25c6437d7cf76baf143e52fa"
+  },
+  "input_matrices": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "storage": "IEEE-754 binary64 interpreted as exact rationals",
+      "rational_sha256": "92ef6be70e944d84265e3306fe8c3bd3e54ac0422e670c7ba46c600b8164d3de"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "storage": "IEEE-754 binary64 interpreted as exact rationals",
+      "rational_sha256": "e0bd4afd870a359cd5ac197794cea4151b4523b027d50b2bf32492972acf0d9c"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "storage": "IEEE-754 binary64 interpreted as exact rationals",
+      "rational_sha256": "96b3fbbc6b845f3504764c4d035ce881e07b8a2673af11d0b26efb1dddcae75a"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "storage": "IEEE-754 binary64 interpreted as exact rationals",
+      "rational_sha256": "aa8eebe2c818c5e3a645d091462311867dcf2fd2c29d78c2208813274d204a8e"
+    }
+  },
+  "scale": 22,
+  "display_grid_shape": [
+    4097,
+    2049
+  ],
+  "indexing": "Zero-based row m and column l; source Julia indices are m+1 and l+1",
+  "digest_encoding": "ASCII numerator/denominator plus newline, row-major order",
+  "loader": {
+    "boundary_index": 2,
+    "domain": "frequency",
+    "radial_coordinate": "beta = atan(physical_radius / 22)",
+    "physical_velocity": "cos(beta) times compactified spherical components",
+    "u1": "sin((2m+1)*beta) times even angular harmonic 2l+2",
+    "u2": "Overwrite stored coefficients, then use negative angular derivative basis",
+    "u3": "sin((2m+1)*beta) times sin((2l+1)*theta)",
+    "p": "cos((2m+1)*beta) times cos(2l*theta)",
+    "angular_conversion": "Direction 1 evaluation matrices; no in-place u1 conversion"
+  },
+  "reconstructed_polar": {
+    "shape": [
+      301,
+      150
+    ],
+    "formula": "-(3*B[m,l]+m*B[m-1,l]-(m+1)*B[m+1,l])/(2*(2l+2)*(2l+3))",
+    "out_of_range_radial_entries": "0",
+    "rational_sha256": "af8e0253f75519b956c99ee790d54bf5f6c838a10de18491b5975a44fe01d5b4",
+    "maximum_exact_difference_from_stored_u2": "1/6755399441055744"
+  },
+  "trust": "Provenance and coefficient semantics only; no continuum estimate is certified"
+}

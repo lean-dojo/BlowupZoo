@@ -1,0 +1,47 @@
+{
+  "id": "ring3d",
+  "title": "Into three dimensions",
+  "chapter": "into-three-dimensions",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "EulerBlowup.Ring3D.liftSwirl",
+      "title": "The swirl rotated into an azimuthal velocity"
+    },
+    "EulerBlowup.Ring3D.liftPol",
+    {
+      "name": "EulerBlowup.Ring3D.curl3_lift",
+      "title": "The curl of a lifted flow, component by component"
+    },
+    {
+      "name": "EulerBlowup.Ring3D.Kaxi",
+      "title": "The meridional velocity law read from Biot-Savart in space"
+    },
+    "EulerBlowup.Ring3D.kaxi_trace",
+    "EulerBlowup.Ring3D.uDes",
+    "EulerBlowup.Ring3D.kaxiFacts",
+    "EulerBlowup.Ring3D.Lit3.potential_theory_R3",
+    {
+      "name": "EulerBlowup.Ring3D.resOm_moment",
+      "title": "The vorticity residual has integral zero"
+    },
+    "EulerBlowup.Ring3D.force_recovery_param",
+    "EulerBlowup.Ring3D.polPair_exists",
+    "EulerBlowup.Ring3D.gradient_of_curl_free3_param",
+    "EulerBlowup.Ring3D.designed_classical3",
+    "EulerBlowup.Ring3D.readout_vort3",
+    "EulerBlowup.Ring3D.readout_bkm3",
+    {
+      "name": "EulerBlowup.Ring3D.statementAt_rescale",
+      "title": "The Euler scaling moves the ring to any radius"
+    },
+    "EulerBlowup.Ring3D.RingDesignOutput",
+    "EulerBlowup.Ring3D.RingDesignExists",
+    "EulerBlowup.Ring3D.theorem01prime_of_design'",
+    "EulerBlowup.Ring3D.theorem01prime",
+    {
+      "name": "EulerBlowup.Num.Cert.theorem01prime",
+      "title": "The ring theorem from the dressed certificates"
+    }
+  ]
+}

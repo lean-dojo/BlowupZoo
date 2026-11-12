@@ -1,0 +1,918 @@
+{
+  "kind": "curated-mathematical-dependencies",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "description": "Mathematical prerequisites between the main proof stages presented in the paper. This is a curated stage graph, not an extracted Lean declaration or import graph; related source excerpts retain their existing verification scope.",
+  "stages": [
+    {
+      "id": "reference",
+      "title": "Exact reference and error transfer"
+    },
+    {
+      "id": "identities",
+      "title": "Rescaling and perturbation identities"
+    },
+    {
+      "id": "quadrature",
+      "title": "Continuum integration and domain estimates"
+    },
+    {
+      "id": "stability",
+      "title": "Weighted stability and coercivity"
+    },
+    {
+      "id": "forcing",
+      "title": "Residual forcing and scalar closure"
+    },
+    {
+      "id": "evolution",
+      "title": "Initialization, trapping and continuation"
+    },
+    {
+      "id": "convergence",
+      "title": "Time-energy decay and stationary limits"
+    },
+    {
+      "id": "physical",
+      "title": "Physical clock, reconstruction and blow-up"
+    },
+    {
+      "id": "assembly",
+      "title": "Final theorem assembly"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "samples",
+      "title": "Exact samples and smoothing replay",
+      "description": "Interpret the stored binary64 data and replay thirty source-order smoothing sweeps to obtain exact nodal values.",
+      "section": "#samples-smoothing-and-the-mesh",
+      "sources": [
+        "replay"
+      ],
+      "stage": "reference"
+    },
+    {
+      "id": "reference",
+      "title": "Exact Hermite reference",
+      "description": "The slope equations have a unique exact solution. Hermite matching, odd reflection and compact extension define f₀, with the required interior regularity and endpoint traces.",
+      "section": "#exact-slope-proof",
+      "sources": [
+        "spline-c2"
+      ],
+      "stage": "reference"
+    },
+    {
+      "id": "slope-error",
+      "title": "Certified slope error",
+      "description": "Integer row checks and strict diagonal dominance give the candidate-to-exact slope error δ = 5/2⁵⁵.",
+      "section": "#prop:residual",
+      "sources": [
+        "slopes-integer",
+        "slope-global"
+      ],
+      "stage": "reference"
+    },
+    {
+      "id": "reference-transfer",
+      "title": "Whole-panel and velocity transfer",
+      "description": "Transfer slope uncertainty to profile values, derivatives, Hilbert transforms, velocities and normalization. The exact reference rate is strictly below −0.69.",
+      "section": "#hermite-transfer-proof",
+      "sources": [
+        "spline-value-error",
+        "hilbert-error",
+        "transport-error"
+      ],
+      "stage": "reference"
+    },
+    {
+      "id": "rescaling",
+      "title": "Dynamic rescaling and fixed support",
+      "description": "Derive the normalized PDE and reconstruction identities. Endpoint normalization fixes the support and uses equal spatial and amplitude rates.",
+      "section": "#rescaling-derivation",
+      "sources": [
+        "reconstruction"
+      ],
+      "stage": "identities"
+    },
+    {
+      "id": "perturbation",
+      "title": "Linear, nonlinear and residual terms",
+      "description": "For q = w − f₀, derive qτ = ℒq + 𝒩(q) + F₀, retaining the nonzero stationary residual.",
+      "section": "#perturbation-equation-proof",
+      "sources": [],
+      "stage": "identities"
+    },
+    {
+      "id": "log-potential",
+      "title": "Hilbert velocity as a logarithmic potential",
+      "description": "Identify the origin-normalized Hilbert velocity with the logarithmic integral used in numerical enclosures.",
+      "section": "#log-potential-proof",
+      "sources": [
+        "log-potential"
+      ],
+      "stage": "quadrature"
+    },
+    {
+      "id": "log-panels",
+      "title": "Certified logarithmic panels",
+      "description": "Continuous endpoint primitives and interval soundness enclose polynomial-logarithm integrals, including panels crossing the singular point.",
+      "section": "#log-panel-soundness-proof",
+      "sources": [
+        "logpanel"
+      ],
+      "stage": "quadrature"
+    },
+    {
+      "id": "residual-domains",
+      "title": "Residual cancellation and integrability",
+      "description": "Origin cancellation, endpoint models and knot matching justify the singular residual quotients and their complete integration domains.",
+      "section": "#residual-integrability-proof",
+      "sources": [],
+      "stage": "quadrature"
+    },
+    {
+      "id": "derivative-quadrature",
+      "title": "Between-node derivative control",
+      "description": "Control variation of F′/x using reflected-kernel differentiation, divided-velocity cancellation, derivative-energy estimates and midpoint inequalities.",
+      "section": "#weighted-derivative-numerics",
+      "sources": [
+        "derivative-midpoint",
+        "cas-kernel",
+        "cas-moment",
+        "cas-divided-modulus"
+      ],
+      "stage": "quadrature"
+    },
+    {
+      "id": "five-integrals",
+      "title": "Five continuum residual bounds",
+      "description": "Prove the five bounds for F₀ and F₀′, including endpoint collars, integrated remainders and candidate-to-exact errors.",
+      "section": "#five-numerical-bounds",
+      "sources": [
+        "residual-left",
+        "residual-right",
+        "residual-ordinary",
+        "derivative-left",
+        "derivative-global"
+      ],
+      "stage": "forcing"
+    },
+    {
+      "id": "weights",
+      "title": "Positive singular weights and energy",
+      "description": "Establish positivity and comparison bounds for φ and ψ, define E² = ∫q²φ + (1/50)∫q′²ψ, and justify its endpoint domains.",
+      "section": "#sec:weights",
+      "sources": [],
+      "stage": "stability"
+    },
+    {
+      "id": "hardy-nonlinear",
+      "title": "Hardy, velocity and nonlinear estimates",
+      "description": "Use endpoint cancellation and weighted estimates to control velocity factors and the cubic nonlinear energy production.",
+      "section": "#hardy-estimates-proof",
+      "sources": [],
+      "stage": "stability"
+    },
+    {
+      "id": "local-damping",
+      "title": "Local damping and positive reserve",
+      "description": "Singular integration by parts identifies the local production. Subtract the interior interaction cost and desired damping to obtain the reserve.",
+      "section": "#the-nonlocal-part-of-the-linear-estimate",
+      "sources": [
+        "ibp"
+      ],
+      "stage": "stability"
+    },
+    {
+      "id": "moment-operator",
+      "title": "Signed moment operator and trace identity",
+      "description": "Represent the three moment products by a self-adjoint finite-rank operator and prove tr(T⁴) = tr(X⁴)/16. The paired matrix X need not be symmetric.",
+      "section": "#trace-factorization-proof",
+      "sources": [
+        "paired-symmetry",
+        "trace-identity",
+        "moments"
+      ],
+      "stage": "stability"
+    },
+    {
+      "id": "gram-certificate",
+      "title": "Canonical signed Gram bound",
+      "description": "Enclose the actual continuum pairings, including endpoint collars, and prove tr(X⁴) < 16.",
+      "section": "#canonical-coercivity-closure",
+      "sources": [
+        "nonlocal-trace"
+      ],
+      "stage": "stability"
+    },
+    {
+      "id": "profile-certificate",
+      "title": "Nonlocal profile certificate",
+      "description": "Combine coefficient bounds, positive reserve, moment-vector domains and the signed Gram estimate into the fixed-profile coercivity certificate.",
+      "section": "#canonical-coercivity-closure",
+      "sources": [
+        "profile-certificate"
+      ],
+      "stage": "stability"
+    },
+    {
+      "id": "refined-certificate",
+      "title": "Refined spatial derivative certificate",
+      "description": "Prove the separate derivative-energy comparisons, density and domain bounds, and refined trace estimate tr(Xder⁴) < 49/5.",
+      "section": "#canonical-coercivity-closure",
+      "sources": [
+        "refined-trace",
+        "refined-certificate"
+      ],
+      "stage": "stability"
+    },
+    {
+      "id": "scalar-budget",
+      "title": "Exact scalar closing margin",
+      "description": "For λ = 3/10, C = 100 and R = 1/2000, prove β = 29663/(12·10¹²) < [R(λ/2 − CR)]² = 1/(4·10⁸).",
+      "section": "#exact-forcing-closure",
+      "sources": [
+        "stability-budget"
+      ],
+      "stage": "forcing"
+    },
+    {
+      "id": "forcing",
+      "title": "Strict residual-energy bound",
+      "description": "Weight comparisons combine the five integrals into the squared forcing bound β; the exact scalar margin makes it strictly admissible.",
+      "section": "#exact-forcing-closure",
+      "sources": [
+        "forcing-combination",
+        "forcing-assembly"
+      ],
+      "stage": "forcing"
+    },
+    {
+      "id": "energy-identity",
+      "title": "Differentiate the actual weighted energy",
+      "description": "Local derivative and majorant estimates justify differentiation under the integrals and identify the residual pairing with the energy derivative.",
+      "section": "#energy-production-proof",
+      "sources": [],
+      "stage": "evolution"
+    },
+    {
+      "id": "smooth-data",
+      "title": "Smooth data inside the energy ball",
+      "description": "Remove endpoint corners and smooth the interior while retaining the origin polynomial, giving smooth odd compact data with arbitrarily small perturbation energy.",
+      "section": "#smooth-data-proof",
+      "sources": [],
+      "stage": "evolution"
+    },
+    {
+      "id": "local-trajectory",
+      "title": "Coupled local normalized solution",
+      "description": "Local PDE theory constructs the vorticity, velocity and common rate from the same datum, with the regularity, support and continuation framework used below.",
+      "section": "#continuation-of-the-normalized-solution",
+      "sources": [],
+      "stage": "evolution"
+    },
+    {
+      "id": "energy-inequality",
+      "title": "Perturbation differential inequality",
+      "description": "Combine linear damping, derivative-energy control, cubic production and forcing to obtain e′ ≤ −λe + 2Ce³ᐟ² + 2ε√e.",
+      "section": "#energy-production-proof",
+      "sources": [],
+      "stage": "evolution"
+    },
+    {
+      "id": "barrier",
+      "title": "Invariant weighted energy ball",
+      "description": "Continuity, the proved derivative and the strict inward boundary estimate keep the actual perturbation energy at most R² on every continued slab.",
+      "section": "#barrier-proof",
+      "sources": [
+        "barrier-used",
+        "barrier-sign"
+      ],
+      "stage": "evolution"
+    },
+    {
+      "id": "continuation",
+      "title": "One global normalized trajectory",
+      "description": "The certified weight floors give N₁(w) ≤ N₁(f₀) + 109R. Within the supported, locally bounded H² class, terminal extension and compatible maximal continuation give one global normalized trajectory.",
+      "section": "#continuation-proof",
+      "sources": [
+        "continuation-h1",
+        "continuation-restart",
+        "continuation-global"
+      ],
+      "stage": "evolution"
+    },
+    {
+      "id": "finite-slabs",
+      "title": "Global spatial slices and local evolution",
+      "description": "Every positive finite slab supplies the spatial regularity, weighted domains and LocalEvolution contract required by the time-energy argument.",
+      "section": "#initial-trace-proof",
+      "sources": [
+        "global-assembly"
+      ],
+      "stage": "evolution"
+    },
+    {
+      "id": "time-equation",
+      "title": "Time differentiation removes fixed forcing",
+      "description": "Derive the homogeneous equation for z = ∂τw, including the differentiated velocity and endpoint rate.",
+      "section": "#time-differentiated-proof",
+      "sources": [
+        "time-equation"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "time-energy",
+      "title": "Separate exponential speed decay",
+      "description": "Use profile coercivity and additional mixed-moment and logarithmic-weight bounds to prove J′ ≤ −J/125 for the time-vorticity energy.",
+      "section": "#time-differentiated-proof",
+      "sources": [
+        "timeenergy"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "weighted-limit",
+      "title": "Full-time weighted Cauchy limit",
+      "description": "Identify the Hilbert-space derivative of (w − f₀)√φ. Integrating its exponentially decaying norm gives a full-time limit and an error bound.",
+      "section": "#integrable-speed-proof",
+      "sources": [
+        "weighted-limit"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "compatible-limit",
+      "title": "One weighted and global H¹ profile",
+      "description": "The weight floor and common odd support give global L² convergence. Uniform Sobolev control identifies an H¹ representative and the compatible weighted difference limit.",
+      "section": "#compatible-limits-proof",
+      "sources": [
+        "stationary-limit"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "rate-limit",
+      "title": "Velocity and normalization-rate limits",
+      "description": "Strong L² convergence gives convergence of the normalized Hilbert velocities and the common endpoint rate c = −U(10)/10.",
+      "section": "#sobolev-limit-proof",
+      "sources": [
+        "rate-limit"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "stationarity",
+      "title": "Stationary equation almost everywhere",
+      "description": "Pass to the normalized PDE using strong profile convergence, weak spatial derivatives, vanishing time derivative and convergent rates.",
+      "section": "#stationary-limit-proof",
+      "sources": [
+        "stationary-limit"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "nonvanishing",
+      "title": "The limiting profile is nonzero",
+      "description": "The reference knot and weighted derivative control retain Ω(1/800) ≤ −1/1000, proving that the continuous representative is nonzero.",
+      "section": "#stationary-limit-proof",
+      "sources": [
+        "stationary-limit",
+        "physical"
+      ],
+      "stage": "convergence"
+    },
+    {
+      "id": "clock",
+      "title": "Negative rate and finite physical clock",
+      "description": "The reference rate and perturbation bound give cω ≤ −67/100. Thus a decays, ∫a is finite, and equal rates make the spatial scale expand.",
+      "section": "#physical-blowup-proof",
+      "sources": [
+        "global-rate",
+        "physical"
+      ],
+      "stage": "physical"
+    },
+    {
+      "id": "physical-solution",
+      "title": "Reconstruct the physical PDE solution",
+      "description": "Use the positive scales and inverse clock to reconstruct the physical fields and prove the PDE on the open lifespan (0,T).",
+      "section": "#the-clock-and-the-reconstruction",
+      "sources": [
+        "physical-blowup",
+        "reconstruction",
+        "physical"
+      ],
+      "stage": "physical"
+    },
+    {
+      "id": "initial-traces",
+      "title": "Preserve the physical initial traces",
+      "description": "Unit initial scales and right continuity identify the initial vorticity and origin-normalized velocity, retaining smoothness and compact support of the datum.",
+      "section": "#initial-trace-proof",
+      "sources": [
+        "global-assembly",
+        "canonical"
+      ],
+      "stage": "physical"
+    },
+    {
+      "id": "uniform-blowup",
+      "title": "Divergence of the spatial uniform norm",
+      "description": "A nonzero limiting value gives a lower bound along a moving physical point. Dividing by the vanishing amplitude scale makes the uniform norm diverge.",
+      "section": "#physical-blowup-proof",
+      "sources": [
+        "uniform-blowup"
+      ],
+      "stage": "physical"
+    },
+    {
+      "id": "dynamics-assembly",
+      "title": "Parameterized physical blow-up assembly",
+      "description": "Assemble continuation, both convergence statements, stationarity, expanding blow-up and initial traces from three fixed-profile certificate hypotheses.",
+      "section": "#initial-trace-proof",
+      "sources": [
+        "global-assembly"
+      ],
+      "stage": "assembly"
+    },
+    {
+      "id": "canonical-theorem",
+      "title": "Canonical expanding blow-up theorem",
+      "description": "Supply the three proved canonical inputs to the parameterized assembly, yielding the stated existence theorem without additional hypotheses.",
+      "section": "#thm:main",
+      "sources": [
+        "canonical"
+      ],
+      "stage": "assembly"
+    }
+  ],
+  "edges": [
+    [
+      "samples",
+      "reference"
+    ],
+    [
+      "samples",
+      "slope-error"
+    ],
+    [
+      "reference",
+      "slope-error"
+    ],
+    [
+      "reference",
+      "reference-transfer"
+    ],
+    [
+      "slope-error",
+      "reference-transfer"
+    ],
+    [
+      "reference",
+      "perturbation"
+    ],
+    [
+      "rescaling",
+      "perturbation"
+    ],
+    [
+      "reference",
+      "log-potential"
+    ],
+    [
+      "reference",
+      "residual-domains"
+    ],
+    [
+      "reference-transfer",
+      "residual-domains"
+    ],
+    [
+      "log-potential",
+      "residual-domains"
+    ],
+    [
+      "log-potential",
+      "derivative-quadrature"
+    ],
+    [
+      "log-panels",
+      "derivative-quadrature"
+    ],
+    [
+      "reference-transfer",
+      "derivative-quadrature"
+    ],
+    [
+      "residual-domains",
+      "derivative-quadrature"
+    ],
+    [
+      "log-potential",
+      "five-integrals"
+    ],
+    [
+      "log-panels",
+      "five-integrals"
+    ],
+    [
+      "reference-transfer",
+      "five-integrals"
+    ],
+    [
+      "residual-domains",
+      "five-integrals"
+    ],
+    [
+      "derivative-quadrature",
+      "five-integrals"
+    ],
+    [
+      "reference",
+      "weights"
+    ],
+    [
+      "reference-transfer",
+      "weights"
+    ],
+    [
+      "weights",
+      "hardy-nonlinear"
+    ],
+    [
+      "reference-transfer",
+      "hardy-nonlinear"
+    ],
+    [
+      "perturbation",
+      "hardy-nonlinear"
+    ],
+    [
+      "weights",
+      "local-damping"
+    ],
+    [
+      "perturbation",
+      "local-damping"
+    ],
+    [
+      "hardy-nonlinear",
+      "local-damping"
+    ],
+    [
+      "weights",
+      "moment-operator"
+    ],
+    [
+      "local-damping",
+      "moment-operator"
+    ],
+    [
+      "weights",
+      "gram-certificate"
+    ],
+    [
+      "reference-transfer",
+      "gram-certificate"
+    ],
+    [
+      "log-potential",
+      "gram-certificate"
+    ],
+    [
+      "moment-operator",
+      "gram-certificate"
+    ],
+    [
+      "local-damping",
+      "profile-certificate"
+    ],
+    [
+      "moment-operator",
+      "profile-certificate"
+    ],
+    [
+      "gram-certificate",
+      "profile-certificate"
+    ],
+    [
+      "weights",
+      "profile-certificate"
+    ],
+    [
+      "weights",
+      "refined-certificate"
+    ],
+    [
+      "reference-transfer",
+      "refined-certificate"
+    ],
+    [
+      "hardy-nonlinear",
+      "refined-certificate"
+    ],
+    [
+      "moment-operator",
+      "refined-certificate"
+    ],
+    [
+      "five-integrals",
+      "forcing"
+    ],
+    [
+      "weights",
+      "forcing"
+    ],
+    [
+      "scalar-budget",
+      "forcing"
+    ],
+    [
+      "reference",
+      "smooth-data"
+    ],
+    [
+      "weights",
+      "smooth-data"
+    ],
+    [
+      "smooth-data",
+      "local-trajectory"
+    ],
+    [
+      "rescaling",
+      "local-trajectory"
+    ],
+    [
+      "local-trajectory",
+      "energy-identity"
+    ],
+    [
+      "perturbation",
+      "energy-identity"
+    ],
+    [
+      "weights",
+      "energy-identity"
+    ],
+    [
+      "energy-identity",
+      "energy-inequality"
+    ],
+    [
+      "profile-certificate",
+      "energy-inequality"
+    ],
+    [
+      "refined-certificate",
+      "energy-inequality"
+    ],
+    [
+      "hardy-nonlinear",
+      "energy-inequality"
+    ],
+    [
+      "forcing",
+      "energy-inequality"
+    ],
+    [
+      "scalar-budget",
+      "barrier"
+    ],
+    [
+      "energy-inequality",
+      "barrier"
+    ],
+    [
+      "local-trajectory",
+      "barrier"
+    ],
+    [
+      "barrier",
+      "continuation"
+    ],
+    [
+      "weights",
+      "continuation"
+    ],
+    [
+      "local-trajectory",
+      "continuation"
+    ],
+    [
+      "continuation",
+      "finite-slabs"
+    ],
+    [
+      "barrier",
+      "finite-slabs"
+    ],
+    [
+      "local-trajectory",
+      "finite-slabs"
+    ],
+    [
+      "finite-slabs",
+      "time-equation"
+    ],
+    [
+      "rescaling",
+      "time-equation"
+    ],
+    [
+      "time-equation",
+      "time-energy"
+    ],
+    [
+      "profile-certificate",
+      "time-energy"
+    ],
+    [
+      "finite-slabs",
+      "time-energy"
+    ],
+    [
+      "time-energy",
+      "weighted-limit"
+    ],
+    [
+      "finite-slabs",
+      "weighted-limit"
+    ],
+    [
+      "weights",
+      "weighted-limit"
+    ],
+    [
+      "weighted-limit",
+      "compatible-limit"
+    ],
+    [
+      "weights",
+      "compatible-limit"
+    ],
+    [
+      "barrier",
+      "compatible-limit"
+    ],
+    [
+      "continuation",
+      "compatible-limit"
+    ],
+    [
+      "compatible-limit",
+      "rate-limit"
+    ],
+    [
+      "finite-slabs",
+      "rate-limit"
+    ],
+    [
+      "compatible-limit",
+      "stationarity"
+    ],
+    [
+      "rate-limit",
+      "stationarity"
+    ],
+    [
+      "time-energy",
+      "stationarity"
+    ],
+    [
+      "finite-slabs",
+      "stationarity"
+    ],
+    [
+      "reference",
+      "nonvanishing"
+    ],
+    [
+      "weights",
+      "nonvanishing"
+    ],
+    [
+      "barrier",
+      "nonvanishing"
+    ],
+    [
+      "compatible-limit",
+      "nonvanishing"
+    ],
+    [
+      "reference-transfer",
+      "clock"
+    ],
+    [
+      "profile-certificate",
+      "clock"
+    ],
+    [
+      "barrier",
+      "clock"
+    ],
+    [
+      "finite-slabs",
+      "clock"
+    ],
+    [
+      "rescaling",
+      "clock"
+    ],
+    [
+      "clock",
+      "physical-solution"
+    ],
+    [
+      "rescaling",
+      "physical-solution"
+    ],
+    [
+      "finite-slabs",
+      "physical-solution"
+    ],
+    [
+      "physical-solution",
+      "initial-traces"
+    ],
+    [
+      "continuation",
+      "initial-traces"
+    ],
+    [
+      "local-trajectory",
+      "initial-traces"
+    ],
+    [
+      "clock",
+      "uniform-blowup"
+    ],
+    [
+      "physical-solution",
+      "uniform-blowup"
+    ],
+    [
+      "compatible-limit",
+      "uniform-blowup"
+    ],
+    [
+      "nonvanishing",
+      "uniform-blowup"
+    ],
+    [
+      "physical-solution",
+      "dynamics-assembly"
+    ],
+    [
+      "weighted-limit",
+      "dynamics-assembly"
+    ],
+    [
+      "stationarity",
+      "dynamics-assembly"
+    ],
+    [
+      "rate-limit",
+      "dynamics-assembly"
+    ],
+    [
+      "nonvanishing",
+      "dynamics-assembly"
+    ],
+    [
+      "uniform-blowup",
+      "dynamics-assembly"
+    ],
+    [
+      "initial-traces",
+      "dynamics-assembly"
+    ],
+    [
+      "dynamics-assembly",
+      "canonical-theorem"
+    ],
+    [
+      "profile-certificate",
+      "canonical-theorem"
+    ],
+    [
+      "refined-certificate",
+      "canonical-theorem"
+    ],
+    [
+      "forcing",
+      "canonical-theorem"
+    ]
+  ],
+  "canonicalApplication": {
+    "theoremKey": "global-assembly",
+    "inputNodeIds": [
+      "profile-certificate",
+      "refined-certificate",
+      "forcing"
+    ],
+    "resultNodeId": "canonical-theorem"
+  }
+}

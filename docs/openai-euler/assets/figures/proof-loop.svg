@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="748.8pt" height="403.2pt" viewBox="0 0 748.8 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-24T06:49:56.352525</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>LeanPDE website figures</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 748.8 403.2 
+L 748.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.114496 157.344768 
+L 283.405824 157.344768 
+Q 292.211712 157.344768 292.211712 152.603136 
+L 292.211712 37.223424 
+Q 292.211712 32.481792 283.405824 32.481792 
+L 47.114496 32.481792 
+Q 38.308608 32.481792 38.308608 37.223424 
+L 38.308608 152.603136 
+Q 38.308608 157.344768 47.114496 157.344768 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #f3f6f4; stroke: #236449; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 450.717696 157.344768 
+L 687.009024 157.344768 
+Q 695.814912 157.344768 695.814912 152.603136 
+L 695.814912 37.223424 
+Q 695.814912 32.481792 687.009024 32.481792 
+L 450.717696 32.481792 
+Q 441.911808 32.481792 441.911808 37.223424 
+L 441.911808 152.603136 
+Q 441.911808 157.344768 450.717696 157.344768 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #f3f6f4; stroke: #236449; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 450.717696 323.301888 
+L 687.009024 323.301888 
+Q 695.814912 323.301888 695.814912 318.560256 
+L 695.814912 203.180544 
+Q 695.814912 198.438912 687.009024 198.438912 
+L 450.717696 198.438912 
+Q 441.911808 198.438912 441.911808 203.180544 
+L 441.911808 318.560256 
+Q 441.911808 323.301888 450.717696 323.301888 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #f3f6f4; stroke: #236449; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 47.114496 323.301888 
+L 283.405824 323.301888 
+Q 292.211712 323.301888 292.211712 318.560256 
+L 292.211712 203.180544 
+Q 292.211712 198.438912 283.405824 198.438912 
+L 47.114496 198.438912 
+Q 38.308608 198.438912 38.308608 203.180544 
+L 38.308608 318.560256 
+Q 38.308608 323.301888 47.114496 323.301888 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #f9eee1; stroke: #ad7842; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 292.008952 94.91328 
+Q 367.060796 94.91328 440.659196 94.91328 
+" clip-path="url(#p2335ebea61)" style="fill: none; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 435.459196 92.31328 
+L 440.659196 94.91328 
+L 435.459196 97.51328 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #5f6662; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 568.86336 158.156987 
+Q 568.86336 177.889657 568.86336 196.168882 
+" clip-path="url(#p2335ebea61)" style="fill: none; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 571.46336 190.968882 
+L 568.86336 196.168882 
+L 566.26336 190.968882 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #5f6662; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 442.117417 260.724013 
+Q 344.791437 253.190745 291.902445 172.877142 
+" clip-path="url(#p2335ebea61)" style="fill: none; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 292.590929 178.650009 
+L 291.902445 172.877142 
+L 296.933829 175.790075 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #5f6662; stroke: #5f6662; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 445.784248 296.43264 
+Q 368.897928 296.43264 293.465053 296.43264 
+" clip-path="url(#p2335ebea61)" style="fill: none; stroke: #ad7842; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 298.665053 299.03264 
+L 293.465053 296.43264 
+L 298.665053 293.83264 
+z
+" clip-path="url(#p2335ebea61)" style="fill: #ad7842; stroke: #ad7842; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #242b29" x="165.26016" y="62.922047" transform="rotate(-0 165.26016 62.922047)">Amplify a wave</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(70.901254 91.538344)">the parent shear h q pᵀ turns m and</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(99.552308 105.713344)">stretches v; at the target</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(108.926019 119.765297)">α δ⁻¹ |m||v| = h_child</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #5f6662" x="165.26016" y="140.263584" transform="rotate(-0 165.26016 140.263584)">PhysicalGeometryData.exists_geometry</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #242b29" x="568.86336" y="62.922047" transform="rotate(-0 568.86336 62.922047)">Correct it exactly</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(487.484258 92.019867)">mean and transverse inverses,</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(491.516094 105.567328)">N_k orders, a final correction:</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(514.134571 120.367406)">an exact odd child Uⱼ</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #5f6662" x="568.86336" y="140.263584" transform="rotate(-0 568.86336 140.263584)">exists_geometryJoinedChoice</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #242b29" x="568.86336" y="228.879167" transform="rotate(-0 568.86336 228.879167)">Check the invariant</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(485.200508 257.495464)">gradient, Hessian, pressure and</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(489.996055 271.670464)">particle-map bounds; the new</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(494.887579 285.722417)">frame p₂ = m/|m|, q₂ = v/|v|</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #5f6662" x="568.86336" y="306.220704" transform="rotate(-0 568.86336 306.220704)">EulerPacketInduction.Stage</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #242b29" x="165.26016" y="228.879167" transform="rotate(-0 165.26016 228.879167)">Pass to the limit</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(93.925785 257.495464)">Uⱼ(0) → u₀ in every Hˢ while</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(103.269965 271.547417)">|∇Uⱼ(tⱼ, 0)| → ∞; stability</text>
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; fill: #242b29" transform="translate(115.352348 286.244956)">then bounds T*(u₀)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans Mono'; text-anchor: middle; fill: #5f6662" x="165.26016" y="306.220704" transform="rotate(-0 165.26016 306.220704)">EulerPacketInduction.lifespan</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #5f6662" transform="translate(328.533635 198.19707)">Uⱼ becomes the</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #5f6662" transform="translate(338.006291 210.199023)">next parent</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ad7842" x="367.06176" y="312.860447" transform="rotate(-0 367.06176 312.860447)">all stages</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5f6662" x="367.06176" y="377.927985" transform="rotate(-0 367.06176 377.927985)">Stage.successor repeats the loop; EulerPacketInduction.stages is the recursion from the first stage.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2335ebea61">
+   <rect x="7.488" y="4.032" width="733.824" height="395.136"/>
+  </clipPath>
+ </defs>
+</svg>

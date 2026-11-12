@@ -1,0 +1,29 @@
+{
+  "id": "one-pass",
+  "title": "The Boussinesq proof in one pass",
+  "chapter": "the-boussinesq-proof-in-one-pass",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.gradientBlowupAt_one_of_affineCore",
+      "title": "The Boussinesq body at κ = 1 from the affine-core theorem"
+    },
+    {
+      "name": "BoussinesqBlowup.gradientBlowup_of_affineCore",
+      "title": "Rescaling from κ = 1 to every κ"
+    },
+    {
+      "name": "BoussinesqBlowup.Num.Cert.gradientBlowup",
+      "title": "The planar theorem under the name the solution reads"
+    },
+    {
+      "name": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz",
+      "title": "Uniqueness in the Lipschitz class"
+    },
+    {
+      "name": "BoussinesqBlowup.Tower.Schedule.GapLaw",
+      "title": "The gap law"
+    },
+    "BoussinesqBlowup.Tower.Schedule.tail_time_le"
+  ]
+}

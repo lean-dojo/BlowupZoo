@@ -1,0 +1,26 @@
+{
+  "c14.swirl": {
+    "label": "swirl",
+    "text": "For a flow symmetric about the $z$ axis, $\\Gamma=r\\,u_\\varphi$, the distance to the axis times the speed around it. It equals the angular momentum $x_1u_2-x_2u_1$ per unit mass. Without forcing each fluid parcel keeps its swirl, the way a Boussinesq parcel keeps its temperature."
+  },
+  "c14.meridional": {
+    "label": "meridional half-plane",
+    "text": "The half-plane $\\{(z,r):r>0\\}$ swept out by a slice through the axis. An axisymmetric field is determined by its values there. The ring proof uses the coordinates $x=(z-z_0,\\ r-r_0)$ centred on the ring, with slot 0 the axial direction and slot 1 the radial offset."
+  },
+  "c14.effbuoy": {
+    "label": "effective buoyancy",
+    "text": "The coefficient $\\kappa_{\\rm eff}=2\\bar\\Gamma/r^3$ in front of $\\partial_z\\Gamma'$ when the centrifugal torque $r^{-3}\\partial_z(\\Gamma^2)$ is expanded around a background swirl $\\bar\\Gamma$. With $\\bar\\Gamma_0=10^5r_0^3/2$ it equals the planar constant $10^5$ on the ring."
+  },
+  "c14.stretching": {
+    "label": "stretching",
+    "text": "The term $(u_r/r)\\,\\omega$ in the equation for the azimuthal vorticity. A vortex ring that moves outward gets longer and spins faster. At the node it appears as the rate $\\mu=\\dot r_c/r_c$, which also makes the velocity gradient there have trace $-\\mu$."
+  },
+  "c14.ringdressing": {
+    "label": "ring dressing",
+    "text": "The planar dressing a ring stage runs with: five small functions that multiply or shift the rows of the reduced ODE. On the ring the steering row and the linear slot are exact, the two amplitude rows are multiplied by factors made from the conjugation $e^{\\pm\\int\\mu}$ and the relative buoyancy, and the additive slot collects the small error of the velocity gradient at the node. The ring parts of the factors are within about a millionth of 1."
+  },
+  "c14.axibs": {
+    "label": "axisymmetric Biot-Savart law",
+    "text": "The rule that recovers the meridional velocity $(u_z,u_r)$ from the azimuthal vorticity $\\omega$ of an axisymmetric flow, through a stream function $\\Psi$ with $-(\\partial_{rr}-r^{-1}\\partial_r+\\partial_{zz})\\Psi=r\\,\\omega$. The ring chapters use it only through the list of properties in KaxiFacts."
+  }
+}

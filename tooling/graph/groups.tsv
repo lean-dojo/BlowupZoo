@@ -1,0 +1,15 @@
+PowerODE	PowerODE	0
+Burgers	Burgers	1
+Heat	Heat	2
+Stretching	Stretching	3
+DeGregorio	DeGregorio	4
+AffineCore	AffineCore	5
+BoussinesqBlowup	BoussinesqBlowup	5
+EulerBlowup	EulerBlowup	6
+Euler	Euler	6
+NavierStokes	NavierStokes	7
+NavierStokes.Nonuniqueness	NavierStokes.Nonuniqueness	8
+Core	Core	shared
+PDE	LeanPDE	lib
+CAS	SymLean	lib
+FloatLib	FloatLib	lib

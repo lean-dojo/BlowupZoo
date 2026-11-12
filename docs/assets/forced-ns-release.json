@@ -1,0 +1,183 @@
+{
+  "repository": "https://github.com/Robertboy18/BlowupZoo",
+  "commit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependencies": {
+    "Comparator": "e3dcf3083fc53d44b27a4431fabf7d43181583f5",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "LeanPDE": "a76a3f90bb54d8a3a419593417c0e31df60ea346",
+    "SymLean": "7e2b59f2a42cad9fff2ed591a385cff410542ce2",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "floatlib": "0fe4f0496153a1a494115af1fbcb825069cb4017",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "root": "NavierStokes.Comparator.Solution",
+  "closure": {
+    "localModules": 648,
+    "navierStokesModules": 638,
+    "coreModules": 10,
+    "physicalLines": 287374,
+    "longestImportChain": 73,
+    "leanpdeModulesImportedDirectly": 43,
+    "leancasModulesImportedDirectly": 5,
+    "mathlibModulesImportedDirectly": 162,
+    "decideKernelFiles": [],
+    "externalImportLines": {
+      "CAS": 152,
+      "FloatLib": 1,
+      "Mathlib": 480,
+      "PDE": 91
+    },
+    "occurrences": {
+      "sorry": 0,
+      "admit": 0,
+      "native_decide": 0,
+      "axiom": 0,
+      "decide +kernel": 0
+    }
+  },
+  "directories": {
+    "NavierStokes/Profiles": {
+      "modules": 139,
+      "lines": 81133,
+      "contents": "The leading profile, joined from an outer and an inner profile, with its stress in the admissible cone"
+    },
+    "NavierStokes/Actual": {
+      "modules": 114,
+      "lines": 57631,
+      "contents": "The correction cycle run with the selected parameters, waves and mean corrections, and the selected local field"
+    },
+    "NavierStokes/Waves": {
+      "modules": 65,
+      "lines": 30230,
+      "contents": "Phases, the pulse equation, and the waves whose averaged products produce the leading stress"
+    },
+    "NavierStokes/Iteration": {
+      "modules": 73,
+      "lines": 29922,
+      "contents": "The correction cycle, its uniform and diagonal estimates, and the assembly of the local field"
+    },
+    "NavierStokes/Base": {
+      "modules": 35,
+      "lines": 23803,
+      "contents": "The base flow: the profile corrected to every order near the axis and summed with cutoffs"
+    },
+    "NavierStokes/Mean": {
+      "modules": 35,
+      "lines": 20454,
+      "contents": "Mean corrections, pressure reconstruction and the repair of the moment constraints"
+    },
+    "NavierStokes/Analysis": {
+      "modules": 54,
+      "lines": 16736,
+      "contents": "Smooth extensions, flat primitives, parameter dependence, moment repair, periodic integration and Volterra estimates"
+    },
+    "NavierStokes/Torus": {
+      "modules": 30,
+      "lines": 12148,
+      "contents": "Dyadic charts, slow cutoffs and rectangles, the common torus and the harmonic coefficient operators"
+    },
+    "NavierStokes/R3": {
+      "modules": 77,
+      "lines": 11935,
+      "contents": "The whole-space argument"
+    },
+    "NavierStokes/Periodic": {
+      "modules": 9,
+      "lines": 1243,
+      "contents": "Periodization and the torus statement"
+    },
+    "Core": {
+      "modules": 10,
+      "lines": 1012,
+      "contents": "Shared certified constants and calculus"
+    },
+    "NavierStokes/Comparator": {
+      "modules": 5,
+      "lines": 661,
+      "contents": "Bridges to the trusted statements"
+    },
+    "NavierStokes/Outline": {
+      "modules": 1,
+      "lines": 275,
+      "contents": "The proof told step by step, and Theorem 1.1 assembled from the steps"
+    },
+    "NavierStokes/ProblemStatement": {
+      "modules": 1,
+      "lines": 191,
+      "contents": "Space-time types, differential operators and the properties of the candidate flow"
+    }
+  },
+  "libraryModulesOutsideClosure": [
+    "NavierStokes.Base.Bounds.AngularGrowth",
+    "NavierStokes.Local",
+    "NavierStokes.Local.Angular.Growth",
+    "NavierStokes.Local.Angular.Scalar",
+    "NavierStokes.Local.Bounds.JetBounds",
+    "NavierStokes.Local.Bounds.ScaleApproach",
+    "NavierStokes.Local.Bounds.ScaleGeometry",
+    "NavierStokes.Local.Heat.Exterior",
+    "NavierStokes.Local.Heat.PaperDomain",
+    "NavierStokes.Local.Residual.Flatness",
+    "NavierStokes.Local.Residual.PotentialRebundle",
+    "NavierStokes.Local.Results.ScheduleWitness",
+    "NavierStokes.R3.H3.Approximation.Basic",
+    "NavierStokes.R3.H3.Approximation.CompactCurve",
+    "NavierStokes.R3.H3.Approximation.CompactHelpers",
+    "NavierStokes.R3.H3.Approximation.L2TimeDerivative",
+    "NavierStokes.R3.H3.Approximation.Operations",
+    "NavierStokes.R3.H3.Approximation.Uniform",
+    "NavierStokes.R3.H3.BoxIntegral",
+    "NavierStokes.R3.H3.Curve",
+    "NavierStokes.R3.H3.Definitions",
+    "NavierStokes.R3.H3.Embedding",
+    "NavierStokes.R3.H3.Energy.Comparison",
+    "NavierStokes.R3.H3.Energy.Difference",
+    "NavierStokes.R3.H3.Energy.DivCurlFourier",
+    "NavierStokes.R3.H3.Energy.PressureDistribution",
+    "NavierStokes.R3.H3.Energy.PressureOrthogonality",
+    "NavierStokes.R3.H3.Energy.Products",
+    "NavierStokes.R3.H3.Energy.Transport",
+    "NavierStokes.R3.H3.Energy.WeakStrong",
+    "NavierStokes.R3.H3.Solutions.CandidateStrong",
+    "NavierStokes.R3.H3.Solutions.CandidateUniqueness",
+    "NavierStokes.R3.H3.Solutions.MaximalLifespan",
+    "NavierStokes.R3.H3.Solutions.NoContinuation",
+    "NavierStokes.R3.H3.Solutions.StrongSolution",
+    "NavierStokes.R3.H3.WeakEmbedding"
+  ],
+  "outsideClosureGroups": {
+    "Base/Bounds": 1,
+    "Local": 1,
+    "Local/Angular": 2,
+    "Local/Bounds": 3,
+    "Local/Heat": 2,
+    "Local/Residual": 2,
+    "Local/Results": 1,
+    "R3/H3": 24
+  },
+  "libraryModules": 674,
+  "challengeSha256": "0cd193b8d5cbd0266e6e2f72e68dd5abcdcf2430ebd435dd9289737e9aa7da61",
+  "configuration": {
+    "challenge_module": "ComparatorChallenges.NavierStokes",
+    "solution_module": "NavierStokes.Comparator.Solution",
+    "enable_nanoda": false,
+    "theorem_names": [
+      "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+      "NavierStokes.Comparator.navier_stokes_breakdown_periodic"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "review": "Source inspection of immutable Git objects; no Lean, Lake or Comparator process was run for this website."
+}

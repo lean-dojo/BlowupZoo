@@ -1,0 +1,174 @@
+{
+ "1_basis_identity": {
+  "even": {
+   "modes": 1257,
+   "points": 300,
+   "max_rel_spherical_vs_cartesian_definition": 1.0211284977983654e-10,
+   "code_evaluation_vs_lean": {
+    "component 0 (code = +1 x Lean)": 2.8051015711420223e-12,
+    "component 1 (code = -1 x Lean)": 4.776289586009062e-12,
+    "component 2 (code = -1 x Lean)": 1.2738266222767232e-13
+   }
+  },
+  "odd": {
+   "modes": 1260,
+   "points": 300,
+   "max_rel_spherical_vs_cartesian_definition": 3.4649783094457107e-11,
+   "code_evaluation_vs_lean": {
+    "component 0 (code = +1 x Lean)": 7.63034476874738e-13,
+    "component 1 (code = -1 x Lean)": 1.6108276056615989e-12,
+    "component 2 (code = -1 x Lean)": 1.3134741963105995e-13
+   }
+  },
+  "seconds": 4.6
+ },
+ "2_frame_controls": {
+  "profile, e_theta sign +1": {
+   "max_abs_div": 1.6767837118791817e-11,
+   "rms_div_over_rms_grad_min": 2.461229878344759e-12,
+   "rms_div_over_rms_grad_max": 2.461229878344759e-12,
+   "rms_div_over_rms_grad_median": 2.461229878344759e-12
+  },
+  "profile, e_theta sign -1": {
+   "max_abs_div": 8.585747492090082,
+   "rms_div_over_rms_grad_min": 0.714952593120657,
+   "rms_div_over_rms_grad_max": 0.714952593120657,
+   "rms_div_over_rms_grad_median": 0.714952593120657
+  },
+  "Q read with (e_theta, e_phi) signs (+1, +1): min lambda_min(sym grad U + 0.199 + Q)": 0.00897067492996849,
+  "Q read with (e_theta, e_phi) signs (-1, -1): min lambda_min(sym grad U + 0.199 + Q)": -4.10729743064438,
+  "Q read with (e_theta, e_phi) signs (-1, +1): min lambda_min(sym grad U + 0.199 + Q)": -4.107168302872514,
+  "Q read with (e_theta, e_phi) signs (+1, -1): min lambda_min(sym grad U + 0.199 + Q)": -1.331723184582892,
+  "Q_test_points": 6000,
+  "seconds": 14.0
+ },
+ "3_divergence": {
+  "points": 400,
+  "step": 0.002,
+  "stencil": "fourth-order central",
+  "even: psi-bar = sum V besselBasis (Cartesian form)": {
+   "max_abs_div": 2.0350561513726717e-13,
+   "rms_div_over_rms_grad_min": 8.023290915670758e-13,
+   "rms_div_over_rms_grad_max": 1.887763892484852e-12,
+   "rms_div_over_rms_grad_median": 1.1616254444068212e-12
+  },
+  "odd: psi-bar = sum V besselBasis (Cartesian form)": {
+   "max_abs_div": 3.3480163086352377e-13,
+   "rms_div_over_rms_grad_min": 6.372308620926777e-13,
+   "rms_div_over_rms_grad_max": 3.237827945499554e-12,
+   "rms_div_over_rms_grad_median": 1.0462550243208108e-12
+  },
+  "seconds": 10.8
+ },
+ "4_energy_gram": {
+  "even": {
+   "gradient_formula_vs_finite_differences_max_rel": 2.182440565936592e-11,
+   "rule": [
+    700,
+    320
+   ],
+   "max_abs_VtEV_minus_I": 2.2071233729548112e-13,
+   "norm_I_minus_VtEV": 4.668343417066186e-13
+  },
+  "odd": {
+   "gradient_formula_vs_finite_differences_max_rel": 2.5368798161296426e-11,
+   "rule": [
+    700,
+    320
+   ],
+   "max_abs_VtEV_minus_I": 3.510525203864745e-13,
+   "norm_I_minus_VtEV": 9.649165730582857e-13
+  },
+  "seconds": 33.5
+ },
+ "5_compensation_gram_cartesian": {
+  "even": {
+   "rule": [
+    400,
+    440,
+    "meridian phi = 0.37"
+   ],
+   "norm_I_minus_Lambda^-1/2_G_Lambda^-1/2 (psi-bar)": 1.2718714970105793e-12
+  },
+  "odd": {
+   "rule": [
+    400,
+    440,
+    "meridian phi = 0.37"
+   ],
+   "norm_I_minus_Lambda^-1/2_G_Lambda^-1/2 (psi-bar)": 4.015676680069191e-13
+  },
+  "seconds": 308.5
+ },
+ "6_residuals_independent_assembly": {
+  "even": {
+   "independent_rule": [
+    1600,
+    640
+   ],
+   "max_residual_energy_norm_over_lambda": 8.273201093600073e-13,
+   "residual_energy_norm_over_lambda": [
+    2.2695161815707355e-13,
+    3.6634645763685117e-13,
+    1.792181830441633e-13,
+    3.699519546062803e-13,
+    5.541961890341228e-13,
+    2.284638152259283e-13,
+    3.4385116613082383e-13,
+    6.087164814445856e-13,
+    8.273201093600073e-13,
+    5.43905386590762e-13,
+    2.1240869801323203e-13,
+    4.2449665708176716e-13,
+    7.907992766692384e-13,
+    2.884302576374481e-13,
+    5.913418452666166e-13,
+    3.375602142926743e-13,
+    2.7225720222173174e-13,
+    3.3169970603279847e-13,
+    3.5819999216620643e-13
+   ],
+   "eps3_one_sided_independent": 1.6071230601800782e-13,
+   "eps3_two_sided_independent": 1.0087375199159745e-12,
+   "max_abs_VtBV_minus_I_independent": 7.038813976123492e-14
+  },
+  "odd": {
+   "independent_rule": [
+    1600,
+    640
+   ],
+   "max_residual_energy_norm_over_lambda": 4.5397039635376263e-13,
+   "residual_energy_norm_over_lambda": [
+    9.236517459415452e-14,
+    1.0472773938090477e-13,
+    1.0553602993105149e-13,
+    1.20780378691588e-13,
+    1.3658044452590987e-13,
+    1.4876568437363472e-13,
+    1.9400036985514426e-13,
+    2.559288085106675e-13,
+    1.4859250767722907e-13,
+    1.4909419664215855e-13,
+    1.7582684205448613e-13,
+    3.145064385058877e-13,
+    2.673350056478373e-13,
+    2.1968310063099108e-13,
+    3.0252837280862473e-13,
+    2.778740525321088e-13,
+    4.2483759128325104e-13,
+    2.741676110765069e-13,
+    4.5397039635376263e-13,
+    1.9639853012535495e-13,
+    3.3774849764354605e-13,
+    2.821627043755547e-13,
+    2.4582132294371716e-13,
+    3.1804123457274997e-13,
+    3.8481261165305475e-13
+   ],
+   "eps3_one_sided_independent": 1.6459636015351337e-13,
+   "eps3_two_sided_independent": 1.8799724297218946e-13,
+   "max_abs_VtBV_minus_I_independent": 7.749356711883593e-14
+  },
+  "seconds": 14.6
+ }
+}

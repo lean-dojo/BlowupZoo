@@ -1,0 +1,67 @@
+{
+  "id": "clay:condition-5",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: With the smoothness of f on ℝⁿ × [0, ∞) that (C) assumes; the bound is on the norm of the m-th derivative in (x, t) within t ≥ 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.209436, 0.659044, 0.58398, 0.020382]
+      },
+      "title": "Condition (5)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.ForceConditionDecay",
+        "module": "NavierStokes.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.ForceConditionDecay",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ForceConditionDecay (f : ℝ^n → ℝ → ℝ^n) : Prop extends ForceCondition f where\n  /-- Decay of the operator norm of the full space-time derivative tensor (condition 5).\n  Derivatives are taken within $\\mathbb{R}^n \\times [0,\\infty)$, including at $t = 0$.\n  For each order $m$ and exponent $K$, one constant works for all $x$ and $t \\ge 0$. -/\n  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,\n    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ K",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Definitions.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    }
+  ]
+}

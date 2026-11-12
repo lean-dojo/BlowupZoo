@@ -1,0 +1,30 @@
+{
+  "c10.designed": {
+    "label": "designed field",
+    "text": "The temperature and velocity obtained by adding all layers of the tower, each switched on at its birth time. They are defined on $[0,T^*)$ and are not asked to solve the unforced equations."
+  },
+  "c10.residual": {
+    "label": "residual force",
+    "text": "What is left when the designed fields are put into the Boussinesq equations. It is taken as the force, so the designed fields solve the forced equations by definition."
+  },
+  "c10.cknorm": {
+    "label": "$C^k$ norm",
+    "text": "The supremum of every partial derivative of order at most $k$ over all points, a number in $[0,\\infty]$. The analysis library writes it as a supremum over words of at most $k$ partial derivatives."
+  },
+  "c10.budget": {
+    "label": "derivative budget",
+    "text": "The number $m_0$ of derivatives in which a layer's residual is still tiny, about $1/(8\\beta)$. Each derivative costs a factor $N^{2\\beta}$, and the quadratic error has $N^{1/4}$ to spare."
+  },
+  "c10.tail": {
+    "label": "geometric tail",
+    "text": "The bound $Ke^{-(79/2)m}$ on the residual of layer $m$ in the derivatives it controls. It comes from $\\log N_m\\ge316\\cdot2^{m-1}$, and its sum over all layers is finite."
+  },
+  "c10.escaped": {
+    "label": "escaped layer",
+    "text": "For a fixed derivative order $k$, a layer whose budget $m_0$ is at most $k$, so the tail bound does not cover it. Since $\\beta\\to0$ only finitely many layers escape, and each has its own finite bound."
+  },
+  "c10.curlinv": {
+    "label": "curl inversion",
+    "text": "A smooth, even, mean zero function supported in a ball of radius $R$ is the curl of a smooth odd field supported in the ball of radius $2R$. The field depends linearly on the function and is one derivative smoother in Hölder norms."
+  }
+}

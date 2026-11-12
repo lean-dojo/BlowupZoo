@@ -1,0 +1,853 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 865.00 2496.00" id="dependency-svg" aria-labelledby="dependency-svg-title dependency-svg-desc" width="865pt" height="2496pt">
+<title id="dependency-svg-title">Mathematical dependencies of the De Gregorio blow-up proof (by part of the proof)</title><desc id="dependency-svg-desc">Read from top to bottom. Select a result to highlight its prerequisites and consequences and open links to the exposition and Lean source. Gold arrows mark the three fixed-profile inputs to the canonical theorem.</desc><style>text{font-family:"DejaVu Sans",system-ui,sans-serif}text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace}</style><g id="degregorio-parts-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 2478)">
+<g id="degregorio-parts-clust1" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M458,-2137C458,-2137 642,-2137 642,-2137 648,-2137 654,-2143 654,-2149 654,-2149 654,-2440 654,-2440 654,-2446 648,-2452 642,-2452 642,-2452 458,-2452 458,-2452 452,-2452 446,-2446 446,-2440 446,-2440 446,-2149 446,-2149 446,-2143 452,-2137 458,-2137" />
+<text text-anchor="middle" x="529.5" y="-2438" fill="#5a6058" style="font-size:12.5px">Reference and rescaling</text>
+</g>
+<g id="degregorio-parts-clust2" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M230,-2140.2C230,-2140.2 378,-2140.2 378,-2140.2 384,-2140.2 390,-2146.2 390,-2152.2 390,-2152.2 390,-2285 390,-2285 390,-2291 384,-2297 378,-2297 378,-2297 230,-2297 230,-2297 224,-2297 218,-2291 218,-2285 218,-2285 218,-2152.2 218,-2152.2 218,-2146.2 224,-2140.2 230,-2140.2" />
+<text text-anchor="middle" x="276" y="-2283" fill="#5a6058" style="font-size:12.5px">Exact identities</text>
+</g>
+<g id="degregorio-parts-clust3" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M495,-1806.5C495,-1806.5 809,-1806.5 809,-1806.5 815,-1806.5 821,-1812.5 821,-1818.5 821,-1818.5 821,-2098 821,-2098 821,-2104 815,-2110 809,-2110 809,-2110 495,-2110 495,-2110 489,-2110 483,-2104 483,-2098 483,-2098 483,-1818.5 483,-1818.5 483,-1812.5 489,-1806.5 495,-1806.5" />
+<text text-anchor="middle" x="548.5" y="-2096" fill="#5a6058" style="font-size:12.5px">Numerical bounds</text>
+</g>
+<g id="degregorio-parts-clust4" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M93,-1652.5C93,-1652.5 463,-1652.5 463,-1652.5 469,-1652.5 475,-1658.5 475,-1664.5 475,-1664.5 475,-2094.8 475,-2094.8 475,-2100.8 469,-2106.8 463,-2106.8 463,-2106.8 93,-2106.8 93,-2106.8 87,-2106.8 81,-2100.8 81,-2094.8 81,-2094.8 81,-1664.5 81,-1664.5 81,-1658.5 87,-1652.5 93,-1652.5" />
+<text text-anchor="middle" x="121" y="-2092.75" fill="#5a6058" style="font-size:12.5px">Coercivity</text>
+</g>
+<g id="degregorio-parts-clust5" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M414,-1460C414,-1460 746,-1460 746,-1460 752,-1460 758,-1466 758,-1472 758,-1472 758,-1613.5 758,-1613.5 758,-1619.5 752,-1625.5 746,-1625.5 746,-1625.5 414,-1625.5 414,-1625.5 408,-1625.5 402,-1619.5 402,-1613.5 402,-1613.5 402,-1472 402,-1472 402,-1466 408,-1460 414,-1460" />
+<text text-anchor="middle" x="508" y="-1611.5" fill="#5a6058" style="font-size:12.5px">Forcing and the closing margin</text>
+</g>
+<g id="degregorio-parts-clust6" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M120,-939C120,-939 304,-939 304,-939 310,-939 316,-945 316,-951 316,-951 316,-1421 316,-1421 316,-1427 310,-1433 304,-1433 304,-1433 120,-1433 120,-1433 114,-1433 108,-1427 108,-1421 108,-1421 108,-951 108,-951 108,-945 114,-939 120,-939" />
+<text text-anchor="middle" x="146.5" y="-1419" fill="#5a6058" style="font-size:12.5px">Evolution</text>
+</g>
+<g id="degregorio-parts-clust7" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M93,-456.5C93,-456.5 477,-456.5 477,-456.5 483,-456.5 489,-462.5 489,-468.5 489,-468.5 489,-900 489,-900 489,-906 483,-912 477,-912 477,-912 93,-912 93,-912 87,-912 81,-906 81,-900 81,-900 81,-468.5 81,-468.5 81,-462.5 87,-456.5 93,-456.5" />
+<text text-anchor="middle" x="108.5" y="-898" fill="#5a6058" style="font-size:12.5px">Limits</text>
+</g>
+<g id="degregorio-parts-clust8" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M234,-196C234,-196 588,-196 588,-196 594,-196 600,-202 600,-208 600,-208 600,-417.5 600,-417.5 600,-423.5 594,-429.5 588,-429.5 588,-429.5 234,-429.5 234,-429.5 228,-429.5 222,-423.5 222,-417.5 222,-417.5 222,-208 222,-208 222,-202 228,-196 234,-196" />
+<text text-anchor="middle" x="283.5" y="-415.5" fill="#5a6058" style="font-size:12.5px">Physical blow-up</text>
+</g>
+<g id="degregorio-parts-clust9" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M311,-8C311,-8 479,-8 479,-8 485,-8 491,-14 491,-20 491,-20 491,-157 491,-157 491,-163 485,-169 479,-169 479,-169 311,-169 311,-169 305,-169 299,-163 299,-157 299,-157 299,-20 299,-20 299,-14 305,-8 311,-8" />
+<text text-anchor="middle" x="337.5" y="-155" fill="#5a6058" style="font-size:12.5px">Assembly</text>
+</g>
+
+<g id="degregorio-parts-e-samples--reference" class="dep-edge pm-edge u1 u2 u3 u5 u6 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0" data-from="samples" data-to="reference" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M550,-2370.7C550,-2363.1 550,-2354.4 550,-2346.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="551.9,-2346.6 550,-2341.1 548.1,-2346.6 551.9,-2346.6" />
+</g>
+
+<g id="degregorio-parts-e-reference--slope-error" class="dep-edge pm-edge u2 u3 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1" data-from="reference" data-to="slope-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M550,-2304.8C550,-2294.9 550,-2282.3 550,-2271.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="551.9,-2271 550,-2265.5 548.1,-2271 551.9,-2271" />
+</g>
+
+<g id="degregorio-parts-e-reference--perturbation" class="dep-edge pm-edge u5 u12 u13 u14 u15 u16 u17 u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1" data-from="reference" data-to="perturbation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M476,-2304.9C470.4,-2302.6 465,-2300 460,-2297 419.5,-2273.1 422.6,-2251 386,-2221.5 372.2,-2210.4 355.9,-2199.7 341.5,-2191.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="342.5,-2189.4 336.8,-2188.3 340.5,-2192.7 342.5,-2189.4" />
+</g>
+
+<g id="degregorio-parts-e-reference--log-potential" class="dep-edge pm-edge u6 u8 u9 u10 u15 u16 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1" data-from="reference" data-to="log-potential" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M632.3,-2304.9C635.2,-2302.6 637.7,-2300 640,-2297 642.7,-2293.4 640.3,-2141.5 639,-2137 632.8,-2116.2 619.5,-2095.6 608,-2080.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="609.3,-2079 604.4,-2075.8 606.3,-2081.4 609.3,-2079" />
+</g>
+
+<g id="degregorio-parts-e-slope-error--reference-transfer" class="dep-edge pm-edge u3 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2" data-from="slope-error" data-to="reference-transfer" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M550,-2221.1C550,-2213.7 550,-2205.2 550,-2197.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="551.9,-2197.1 550,-2191.6 548.1,-2197.1 551.9,-2197.1" />
+</g>
+
+<g id="degregorio-parts-e-reference-transfer--residual-domains" class="dep-edge pm-edge u8 u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3" data-from="reference-transfer" data-to="residual-domains" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M630.8,-2154.5C658.3,-2145.7 687.1,-2131.9 707,-2110 732.8,-2081.6 739.3,-2035.4 740.8,-2007.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="742.7,-2007.8 741,-2002.3 738.9,-2007.7 742.7,-2007.8" />
+</g>
+
+<g id="degregorio-parts-e-reference-transfer--weights" class="dep-edge pm-edge u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3" data-from="reference-transfer" data-to="weights" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M523,-2149.2C495.4,-2128.8 452.8,-2097.2 424.9,-2076.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="425.8,-2074.7 420.2,-2073 423.5,-2077.8 425.8,-2074.7" />
+</g>
+
+
+<g id="degregorio-parts-e-rescaling--perturbation" class="dep-edge pm-edge u5 u12 u13 u14 u15 u16 u17 u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d4" data-from="rescaling" data-to="perturbation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M304.5,-2223.8C304.8,-2214.8 305.1,-2203.9 305.4,-2194.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="307.3,-2194.2 305.5,-2188.6 303.4,-2194.1 307.3,-2194.2" />
+</g>
+
+<g id="degregorio-parts-e-rescaling--local-trajectory" class="dep-edge pm-edge u20 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d4" data-from="rescaling" data-to="local-trajectory" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M230.4,-2227.9C140.4,-2207.8 0,-2168.6 0,-2119 0,-2119 0,-2119 0,-1687 0,-1648.7 94.3,-1392.4 119,-1363 128.2,-1352 140.7,-1343 153.1,-1335.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="154.2,-1337.6 158.1,-1333.2 152.3,-1334.2 154.2,-1337.6" />
+</g>
+
+<g id="degregorio-parts-e-perturbation--hardy-nonlinear" class="dep-edge pm-edge u12 u13 u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d4 d5" data-from="perturbation" data-to="hardy-nonlinear" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M306.9,-2152.2C308.7,-2119 312.7,-2045.4 314.8,-2007.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="316.7,-2007.8 315.1,-2002.2 312.8,-2007.6 316.7,-2007.8" />
+</g>
+
+<g id="degregorio-parts-e-perturbation--energy-identity" class="dep-edge pm-edge u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d4 d5" data-from="perturbation" data-to="energy-identity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M236.7,-2169C156.1,-2164.6 34,-2143.5 34,-2055.8 34,-2055.8 34,-2055.8 34,-1441 34,-1368.2 60.4,-1348.3 112,-1297 123.2,-1285.9 137.5,-1276.8 151.3,-1269.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="152.3,-1271.2 156.4,-1267 150.6,-1267.8 152.3,-1271.2" />
+</g>
+
+
+<g id="degregorio-parts-e-log-potential--residual-domains" class="dep-edge pm-edge u8 u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d6" data-from="log-potential" data-to="residual-domains" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M632,-2033.7C652.7,-2024.4 677.1,-2013.5 697.6,-2004.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="698.5,-2006.1 702.8,-2002.1 697,-2002.5 698.5,-2006.1" />
+</g>
+
+<g id="degregorio-parts-e-log-potential--gram-certificate" class="dep-edge pm-edge u15 u16 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d6" data-from="log-potential" data-to="gram-certificate" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M531,-2033.8C515.6,-2026.1 499.9,-2016.2 488,-2003.5 423,-1934 443.8,-1893 404,-1806.5 402.1,-1802.3 400,-1797.9 397.9,-1793.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="399.6,-1792.7 395.4,-1788.6 396.1,-1794.4 399.6,-1792.7" />
+</g>
+
+<g id="degregorio-parts-e-log-panels--derivative-quadrature" class="dep-edge pm-edge u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d7" data-from="log-panels" data-to="derivative-quadrature" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M590.3,-1964.4C608.9,-1940.4 641.4,-1898.3 662.8,-1870.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="664.5,-1871.4 666.4,-1865.8 661.5,-1869 664.5,-1871.4" />
+</g>
+
+<g id="degregorio-parts-e-residual-domains--derivative-quadrature" class="dep-edge pm-edge u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d8" data-from="residual-domains" data-to="derivative-quadrature" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M734,-1965.8C724.4,-1942.2 706.9,-1899.3 695.4,-1871" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="697.2,-1870.2 693.3,-1865.9 693.6,-1871.7 697.2,-1870.2" />
+</g>
+
+<g id="degregorio-parts-e-derivative-quadrature--five-integrals" class="dep-edge pm-edge u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8 d9" data-from="derivative-quadrature" data-to="five-integrals" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M681.7,-1818.3C676.8,-1768.9 665.2,-1651.8 659.8,-1597.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="661.7,-1597.1 659.3,-1591.8 657.9,-1597.5 661.7,-1597.1" />
+</g>
+
+
+<g id="degregorio-parts-e-weights--hardy-nonlinear" class="dep-edge pm-edge u12 u13 u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d11" data-from="weights" data-to="hardy-nonlinear" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M376.6,-2036.4C365.6,-2027.1 352.1,-2015.7 340.6,-2005.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="341.6,-2004.2 336.1,-2002.1 339.1,-2007.1 341.6,-2004.2" />
+</g>
+
+<g id="degregorio-parts-e-weights--forcing" class="dep-edge pm-edge u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d11" data-from="weights" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M403.5,-2036.7C419,-1995.1 457.8,-1884.7 471,-1788.5 479.2,-1728.6 504.6,-1702.8 471,-1652.5 453.6,-1626.5 423.4,-1651.5 406,-1625.5 386,-1595.6 387.1,-1575.1 406,-1544.5 413.1,-1533.1 423.6,-1524.2 435.2,-1517.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="436.4,-1518.7 440.2,-1514.4 434.5,-1515.4 436.4,-1518.7" />
+</g>
+
+<g id="degregorio-parts-e-weights--smooth-data" class="dep-edge pm-edge u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d11" data-from="weights" data-to="smooth-data" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M331.2,-2054.2C235.2,-2050.9 68,-2029 68,-1916 68,-1916 68,-1916 68,-1687 68,-1627.1 155.8,-1464.3 189.3,-1404.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="191.1,-1405.1 192.2,-1399.3 187.8,-1403.2 191.1,-1405.1" />
+</g>
+
+<g id="degregorio-parts-e-hardy-nonlinear--local-damping" class="dep-edge pm-edge u13 u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12" data-from="hardy-nonlinear" data-to="local-damping" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M316,-1965.8C316,-1958.1 316,-1948.9 316,-1940.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="317.9,-1940.3 316,-1934.8 314.1,-1940.3 317.9,-1940.3" />
+</g>
+
+<g id="degregorio-parts-e-local-damping--moment-operator" class="dep-edge pm-edge u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13" data-from="local-damping" data-to="moment-operator" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M316,-1895.3C316,-1886.8 316,-1876.5 316,-1867.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="317.9,-1867.3 316,-1861.8 314.1,-1867.3 317.9,-1867.3" />
+</g>
+
+<g id="degregorio-parts-e-moment-operator--gram-certificate" class="dep-edge pm-edge u15 u16 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13 d14" data-from="moment-operator" data-to="gram-certificate" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M332.8,-1822.5C340.9,-1813.5 350.8,-1802.6 359.8,-1792.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="361.2,-1794 363.5,-1788.6 358.4,-1791.4 361.2,-1794" />
+</g>
+
+<g id="degregorio-parts-e-moment-operator--refined-certificate" class="dep-edge pm-edge u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13 d14" data-from="moment-operator" data-to="refined-certificate" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M305.9,-1822.3C296.1,-1801.5 284.5,-1767.3 298,-1741.5 303.6,-1730.9 312.3,-1722 322,-1714.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="323.1,-1716.3 326.4,-1711.5 320.9,-1713.2 323.1,-1716.3" />
+</g>
+
+<g id="degregorio-parts-e-gram-certificate--profile-certificate" class="dep-edge pm-edge u16 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d11 d12 d13 d14 d15" data-from="gram-certificate" data-to="profile-certificate" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M323.1,-1741.5C299.3,-1732.7 272,-1722.6 247.7,-1713.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="248,-1711.7 242.2,-1711.6 246.7,-1715.3 248,-1711.7" />
+</g>
+
+<g id="degregorio-parts-e-profile-certificate--energy-inequality" class="dep-edge pm-edge u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d11 d12 d13 d14 d15 d16" data-from="profile-certificate" data-to="energy-inequality" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M230,-1664.4C264.7,-1644.7 305,-1612.4 305,-1569 305,-1569 305,-1569 305,-1314 305,-1275.8 302.2,-1264 283,-1231 277.4,-1221.5 269.5,-1212.6 261.6,-1205.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="262.6,-1203.5 257.2,-1201.2 260,-1206.3 262.6,-1203.5" />
+</g>
+
+<g id="degregorio-parts-e-profile-certificate--canonical-theorem" class="dep-edge pm-edge u39 d0 d1 d2 d3 d4 d5 d6 d11 d12 d13 d14 d15 d16 canonical-input" data-from="profile-certificate" data-to="canonical-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M169.7,-1664.2C148.5,-1620.5 103.1,-1521.5 81,-1433 61.2,-1353.6 60,-1331.9 60,-1250 60,-1250 60,-1250 60,-177 60,-123.9 206.5,-82.1 305.8,-59.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="306.4,-61.7 311.3,-58.6 305.5,-58 306.4,-61.7" />
+</g>
+
+
+<g id="degregorio-parts-e-refined-certificate--energy-inequality" class="dep-edge pm-edge u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13 d14 d17" data-from="refined-certificate" data-to="energy-inequality" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M368.1,-1664.1C362.5,-1640.5 355,-1602.4 355,-1569 355,-1569 355,-1569 355,-1314 355,-1264.7 307.8,-1226.1 272.6,-1204.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="273.2,-1202.3 267.5,-1201 271.2,-1205.5 273.2,-1202.3" />
+</g>
+
+<g id="degregorio-parts-e-refined-certificate--canonical-theorem" class="dep-edge pm-edge u39 d0 d1 d2 d3 d4 d5 d11 d12 d13 d14 d17 canonical-input" data-from="refined-certificate" data-to="canonical-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M463.4,-1683.6C563.9,-1678 718.7,-1663.3 762,-1625.5 781.8,-1608.2 779,-1595.2 779,-1569 779,-1569 779,-1569 779,-177 779,-114.9 598,-74.5 484.5,-55.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="484.5,-53.4 478.8,-54.4 483.9,-57.2 484.5,-53.4" />
+</g>
+
+
+<g id="degregorio-parts-e-five-integrals--forcing" class="dep-edge pm-edge u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8 d9 d10" data-from="five-integrals" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M610,-1544.4C591.8,-1535.6 570.9,-1525.5 552.6,-1516.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="553.3,-1514.9 547.5,-1514.3 551.7,-1518.4 553.3,-1514.9" />
+</g>
+
+<g id="degregorio-parts-e-scalar-budget--forcing" class="dep-edge pm-edge u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d18" data-from="scalar-budget" data-to="forcing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M490.1,-1544.4C492.6,-1536.7 495.3,-1528 497.9,-1520" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="499.7,-1520.5 499.6,-1514.6 496.1,-1519.3 499.7,-1520.5" />
+</g>
+
+<g id="degregorio-parts-e-forcing--energy-inequality" class="dep-edge pm-edge u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8 d9 d10 d11 d18 d19" data-from="forcing" data-to="energy-inequality" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M487.3,-1472C470.1,-1451.1 447,-1416.7 447,-1382 447,-1382 447,-1382 447,-1314 447,-1247.7 370.7,-1214.1 309.6,-1197.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="309.9,-1196 304.1,-1196.5 309,-1199.8 309.9,-1196" />
+</g>
+
+<g id="degregorio-parts-e-forcing--canonical-theorem" class="dep-edge pm-edge u39 d0 d1 d2 d3 d6 d7 d8 d9 d10 d11 d18 d19 canonical-input" data-from="forcing" data-to="canonical-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M549.5,-1472.2C582,-1453.8 621,-1423.2 621,-1382 621,-1382 621,-1382 621,-177 621,-110.3 547.4,-75.8 484.2,-58.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="484.3,-56.6 478.5,-57 483.3,-60.3 484.3,-56.6" />
+</g>
+
+
+<g id="degregorio-parts-e-energy-identity--energy-inequality" class="dep-edge pm-edge u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d20 d21 d22" data-from="energy-identity" data-to="energy-inequality" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M209.4,-1230.8C213.5,-1223.2 218.5,-1214.2 222.9,-1206.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="224.6,-1207 225.6,-1201.2 221.3,-1205.1 224.6,-1207" />
+</g>
+
+<g id="degregorio-parts-e-smooth-data--local-trajectory" class="dep-edge pm-edge u20 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d11 d21" data-from="smooth-data" data-to="local-trajectory" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M201.5,-1362.8C201.2,-1355.5 201,-1346.9 200.7,-1339" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="202.6,-1338.6 200.5,-1333.2 198.8,-1338.8 202.6,-1338.6" />
+</g>
+
+<g id="degregorio-parts-e-local-trajectory--energy-identity" class="dep-edge pm-edge u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d11 d21 d22" data-from="local-trajectory" data-to="energy-identity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M200,-1296.8C200,-1289.5 200,-1280.9 200,-1273" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="201.9,-1272.7 200,-1267.2 198.1,-1272.7 201.9,-1272.7" />
+</g>
+
+<g id="degregorio-parts-e-energy-inequality--barrier" class="dep-edge pm-edge u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23" data-from="energy-inequality" data-to="barrier" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M230,-1164.8C227.9,-1157.4 225.3,-1148.6 223,-1140.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="224.8,-1140 221.4,-1135.2 221.1,-1141 224.8,-1140" />
+</g>
+
+<g id="degregorio-parts-e-barrier--continuation" class="dep-edge pm-edge u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24" data-from="barrier" data-to="continuation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M214.9,-1095.7C214.5,-1088.4 214,-1079.8 213.5,-1071.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="215.4,-1071.3 213.2,-1066 211.6,-1071.6 215.4,-1071.3" />
+</g>
+
+<g id="degregorio-parts-e-continuation--finite-slabs" class="dep-edge pm-edge u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25" data-from="continuation" data-to="finite-slabs" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M213.1,-1023.7C213.6,-1016.1 214.1,-1007.2 214.5,-999.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="216.5,-999.2 214.8,-993.6 212.6,-998.9 216.5,-999.2" />
+</g>
+
+<g id="degregorio-parts-e-finite-slabs--time-equation" class="dep-edge pm-edge u27 u28 u29 u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26" data-from="finite-slabs" data-to="time-equation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M215.8,-951C215.7,-932.1 215.4,-903.9 215.2,-883.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="217.1,-883.6 215.2,-878.1 213.3,-883.6 217.1,-883.6" />
+</g>
+
+<g id="degregorio-parts-e-finite-slabs--clock" class="dep-edge pm-edge u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26" data-from="finite-slabs" data-to="clock" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M299.8,-962.6C370.7,-953.6 464.9,-937.3 493,-912 511.2,-895.6 510,-884 510,-859.5 510,-859.5 510,-859.5 510,-488.8 510,-458.6 505.1,-424.2 501.1,-401.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="502.9,-400.7 500.1,-395.7 499.1,-401.4 502.9,-400.7" />
+</g>
+
+
+<g id="degregorio-parts-e-time-equation--time-energy" class="dep-edge pm-edge u28 u29 u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27" data-from="time-equation" data-to="time-energy" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M215,-838.7C215,-831.4 215,-822.8 215,-814.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="216.9,-814.5 215,-809 213.1,-814.5 216.9,-814.5" />
+</g>
+
+<g id="degregorio-parts-e-time-energy--weighted-limit" class="dep-edge pm-edge u29 u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28" data-from="time-energy" data-to="weighted-limit" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M215,-766.7C215,-759.2 215,-750.5 215,-742.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="216.9,-742.1 215,-736.6 213.1,-742.1 216.9,-742.1" />
+</g>
+
+<g id="degregorio-parts-e-weighted-limit--compatible-limit" class="dep-edge pm-edge u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29" data-from="weighted-limit" data-to="compatible-limit" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M215,-694.2C215,-686.7 215,-678 215,-670" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="216.9,-669.6 215,-664.1 213.1,-669.6 216.9,-669.6" />
+</g>
+
+<g id="degregorio-parts-e-compatible-limit--rate-limit" class="dep-edge pm-edge u31 u32 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30" data-from="compatible-limit" data-to="rate-limit" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M206.8,-621.4C203.7,-613.7 200.1,-604.8 196.7,-596.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="198.5,-595.7 194.7,-591.3 194.9,-597.1 198.5,-595.7" />
+</g>
+
+<g id="degregorio-parts-e-compatible-limit--nonvanishing" class="dep-edge pm-edge u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30" data-from="compatible-limit" data-to="nonvanishing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M237.6,-621.7C268.7,-594.1 324.7,-544.3 358,-514.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="359.5,-516 362.3,-510.9 356.9,-513.1 359.5,-516" />
+</g>
+
+<g id="degregorio-parts-e-rate-limit--stationarity" class="dep-edge pm-edge u32 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-from="rate-limit" data-to="stationarity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M185,-540.9C185,-533.1 185,-524.6 185,-516.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="186.9,-516.5 185,-511 183.1,-516.5 186.9,-516.5" />
+</g>
+
+<g id="degregorio-parts-e-stationarity--dynamics-assembly" class="dep-edge pm-edge u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32" data-from="stationarity" data-to="dynamics-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M186.4,-468.7C187.9,-446 190,-408 190,-375.2 190,-375.2 190,-375.2 190,-228.2 190,-171.6 250.7,-143 306,-128.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="306.5,-130.6 311.3,-127.3 305.5,-126.8 306.5,-130.6" />
+</g>
+
+
+<g id="degregorio-parts-e-nonvanishing--uniform-blowup" class="dep-edge pm-edge u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d33" data-from="nonvanishing" data-to="uniform-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M379.8,-468.5C367.8,-421.5 338.2,-305.3 325.2,-254.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="327,-253.9 323.8,-249 323.3,-254.8 327,-253.9" />
+</g>
+
+
+<g id="degregorio-parts-e-clock--physical-solution" class="dep-edge pm-edge u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34" data-from="clock" data-to="physical-solution" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M496,-353.2C496,-345.7 496,-337 496,-329" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="497.9,-328.6 496,-323.1 494.1,-328.6 497.9,-328.6" />
+</g>
+
+<g id="degregorio-parts-e-physical-solution--initial-traces" class="dep-edge pm-edge u36 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34 d35" data-from="physical-solution" data-to="initial-traces" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M498.3,-280.7C499.1,-273.1 500.1,-264.2 501.1,-256.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="503,-256.2 501.7,-250.6 499.2,-255.8 503,-256.2" />
+</g>
+
+<g id="degregorio-parts-e-physical-solution--uniform-blowup" class="dep-edge pm-edge u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34 d35" data-from="physical-solution" data-to="uniform-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M445.8,-280.7C422.4,-271.4 394.6,-260.4 371,-251" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="371.6,-249.1 365.7,-248.9 370.1,-252.7 371.6,-249.1" />
+</g>
+
+<g id="degregorio-parts-e-initial-traces--dynamics-assembly" class="dep-edge pm-edge u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34 d35 d36" data-from="initial-traces" data-to="dynamics-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M484.8,-208.2C466.2,-188.9 438.1,-159.6 418.3,-139" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="419.6,-137.6 414.4,-135 416.8,-140.3 419.6,-137.6" />
+</g>
+
+
+<g id="degregorio-parts-e-uniform-blowup--dynamics-assembly" class="dep-edge pm-edge u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d33 d34 d35 d37" data-from="uniform-blowup" data-to="dynamics-assembly" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M331.6,-209.5C344.3,-190.4 364.2,-160.7 378.3,-139.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="379.9,-140.7 381.4,-135.1 376.7,-138.6 379.9,-140.7" />
+</g>
+
+
+<g id="degregorio-parts-e-dynamics-assembly--canonical-theorem" class="dep-edge pm-edge u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32 d33 d34 d35 d36 d37 d38" data-from="dynamics-assembly" data-to="canonical-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M395,-92.7C395,-85.2 395,-76.5 395,-68.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="396.9,-68.1 395,-62.6 393.1,-68.1 396.9,-68.1" />
+</g>
+
+
+
+
+
+
+
+
+
+
+<g id="dep-node-samples" class="dep-node pm-node pm-s-certificate pmn-samples u1 u2 u3 u5 u6 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39" data-node="samples" data-status="certificate" data-stage="reference">
+<title>Exact samples and smoothing replay
+theorem stage_matches (region : Fin 63) : ∀ k ≤ 30, (stage region k).Matches k
+Interpret the stored binary64 data and replay thirty source-order smoothing sweeps to obtain exact nodal values.
+Certified computation. Its statement and proof reach 490 declarations before meeting another box (3,816 lines), 22 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M615,-2414C615,-2414 485,-2414 485,-2414 479,-2414 473,-2408 473,-2402 473,-2402 473,-2387 473,-2387 473,-2381 479,-2375 485,-2375 485,-2375 615,-2375 615,-2375 621,-2375 627,-2381 627,-2387 627,-2387 627,-2402 627,-2402 627,-2408 621,-2414 615,-2414" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M619,-2418C619,-2418 481,-2418 481,-2418 475,-2418 469,-2412 469,-2406 469,-2406 469,-2383 469,-2383 469,-2377 475,-2371 481,-2371 481,-2371 619,-2371 619,-2371 625,-2371 631,-2377 631,-2383 631,-2383 631,-2406 631,-2406 631,-2412 625,-2418 619,-2418" />
+<text text-anchor="middle" x="550.0" y="-2401.8" fill="#24302a" style="font-size:11.5px">Exact samples and</text>
+<text text-anchor="middle" x="550.0" y="-2390.3" fill="#24302a" style="font-size:11.5px">smoothing replay</text>
+<text text-anchor="middle" x="550.0" y="-2381.6" fill="#596159" style="font-size:8px" class="pm-sub">stage_matches</text>
+</g>
+</g>
+
+<g id="dep-node-reference" class="dep-node pm-node pm-s-proved pmn-reference u2 u3 u5 u6 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0" data-node="reference" data-status="proved" data-stage="reference">
+<title>Exact Hermite reference
+theorem contDiffOn_two_interpolatedProfile_exactSlopes : ContDiffOn ℝ 2 (interpolatedProfile exactSlopes) (Ioo (-10) 10)
+The slope equations have a unique exact solution. Hermite matching, odd reflection and compact extension define f₀, with the required interior regularity and endpoint traces.
+Proved in Lean. Its statement and proof reach 540 declarations before meeting another box (4,216 lines), 1 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M630,-2341C630,-2341 470,-2341 470,-2341 464,-2341 458,-2335 458,-2329 458,-2329 458,-2317 458,-2317 458,-2311 464,-2305 470,-2305 470,-2305 630,-2305 630,-2305 636,-2305 642,-2311 642,-2317 642,-2317 642,-2329 642,-2329 642,-2335 636,-2341 630,-2341" />
+<text text-anchor="middle" x="550.0" y="-2326.3" fill="#24302a" style="font-size:11.5px">Exact Hermite reference</text>
+<text text-anchor="start" x="466" y="-2314.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="476" y="-2314.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="480" y="-2314.8" fill="#596159" style="font-size:8px" class="pm-sub">contDiffOn_two_interpolatedProfil…</text>
+</g>
+</g>
+
+<g id="dep-node-slope-error" class="dep-node pm-node pm-s-certificate pmn-slope-error u3 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1" data-node="slope-error" data-status="certificate" data-stage="reference">
+<title>Certified slope error
+theorem slope_error_of_integer_rows (mesh : StrictKnotMesh (n + 2)) (p q D B : ℕ) (hD : 0 &lt; D) (hmesh : ∀ i, width mesh i = (p : ℝ) / q) (v m : ℕ → ℤ) (value : Fin (n + 3) → ℝ) (hvalue : ∀ i, value i = realVector D v i) (hrows : ∀ i : Fin (n + 3), |uniformIntegerResidual n p q v m i.val| ≤ uniformI…
+DeGregorio.Profiles.GlobalReplay.global_slope_error
+Integer row checks and strict diagonal dominance give the candidate-to-exact slope error δ = 5/2⁵⁵.
+Certified computation. Its statement and proof reach 569 declarations before meeting another box (4,420 lines), 4 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M616,-2261.5C616,-2261.5 484,-2261.5 484,-2261.5 478,-2261.5 472,-2255.5 472,-2249.5 472,-2249.5 472,-2237.5 472,-2237.5 472,-2231.5 478,-2225.5 484,-2225.5 484,-2225.5 616,-2225.5 616,-2225.5 622,-2225.5 628,-2231.5 628,-2237.5 628,-2237.5 628,-2249.5 628,-2249.5 628,-2255.5 622,-2261.5 616,-2261.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M620,-2265.5C620,-2265.5 480,-2265.5 480,-2265.5 474,-2265.5 468,-2259.5 468,-2253.5 468,-2253.5 468,-2233.5 468,-2233.5 468,-2227.5 474,-2221.5 480,-2221.5 480,-2221.5 620,-2221.5 620,-2221.5 626,-2221.5 632,-2227.5 632,-2233.5 632,-2233.5 632,-2253.5 632,-2253.5 632,-2259.5 626,-2265.5 620,-2265.5" />
+<text text-anchor="middle" x="550.0" y="-2245.05" fill="#24302a" style="font-size:11.5px">Certified slope error</text>
+<text text-anchor="middle" x="550.0" y="-2236.35" fill="#596159" style="font-size:8px" class="pm-sub">slope_error_of_integer_rows +1</text>
+</g>
+</g>
+
+<g id="dep-node-reference-transfer" class="dep-node pm-node pm-s-proved pmn-reference-transfer u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2" data-node="reference-transfer" data-status="proved" data-stage="reference">
+<title>Whole-panel and velocity transfer
+theorem abs_profileError_le (x : ℝ) : |profileError x| ≤ slopeError / 400
+DeGregorio.Profiles.Approximation.abs_hilbert_error_le
+DeGregorio.Profiles.Approximation.abs_transportError_le
+Transfer slope uncertainty to profile values, derivatives, Hilbert transforms, velocities and normalization. The exact reference rate is strictly below −0.69.
+Proved in Lean. Its statement and proof reach 608 declarations before meeting another box (4,717 lines), 1 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M618.5,-2191.2C618.5,-2191.2 481.5,-2191.2 481.5,-2191.2 475.5,-2191.2 469.5,-2185.2 469.5,-2179.2 469.5,-2179.2 469.5,-2161.2 469.5,-2161.2 469.5,-2155.2 475.5,-2149.2 481.5,-2149.2 481.5,-2149.2 618.5,-2149.2 618.5,-2149.2 624.5,-2149.2 630.5,-2155.2 630.5,-2161.2 630.5,-2161.2 630.5,-2179.2 630.5,-2179.2 630.5,-2185.2 624.5,-2191.2 618.5,-2191.2" />
+<text text-anchor="middle" x="550.0" y="-2179.3" fill="#24302a" style="font-size:11.5px">Whole-panel and velocity</text>
+<text text-anchor="middle" x="550.0" y="-2167.8" fill="#24302a" style="font-size:11.5px">transfer</text>
+<text text-anchor="start" x="493" y="-2156.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="503" y="-2156.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="507" y="-2156.3" fill="#596159" style="font-size:8px" class="pm-sub">abs_profileError_le +2</text>
+</g>
+</g>
+
+<g id="dep-node-rescaling" class="dep-node pm-node pm-s-leanpde pmn-rescaling u5 u12 u13 u14 u15 u16 u17 u20 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39" data-node="rescaling" data-status="leanpde" data-stage="identities">
+<title>Dynamic rescaling and fixed support
+def physicallyReconstructedFields (data : DynamicRescalingData) (fields : Fields) : Fields
+Derive the normalized PDE and reconstruction identities. Endpoint normalization fixes the support and uses equal spatial and amplitude rates.
+From LeanPDE. Its statement and proof reach 8 declarations before meeting another box (16 lines).</title>
+<g><path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M365.5,-2263C365.5,-2263 242.5,-2263 242.5,-2263 236.5,-2263 230.5,-2257 230.5,-2251 230.5,-2251 230.5,-2236 230.5,-2236 230.5,-2230 236.5,-2224 242.5,-2224 242.5,-2224 365.5,-2224 365.5,-2224 371.5,-2224 377.5,-2230 377.5,-2236 377.5,-2236 377.5,-2251 377.5,-2251 377.5,-2257 371.5,-2263 365.5,-2263" />
+<text text-anchor="middle" x="304.0" y="-2250.8" fill="#24302a" style="font-size:11.5px">Dynamic rescaling and</text>
+<text text-anchor="middle" x="304.0" y="-2239.3" fill="#24302a" style="font-size:11.5px">fixed support</text>
+<text text-anchor="middle" x="304.0" y="-2230.6" fill="#596159" style="font-size:8px" class="pm-sub">physicallyReconstructedFields</text>
+</g>
+</g>
+
+<g id="dep-node-perturbation" class="dep-node pm-node pm-s-step pmn-perturbation u12 u13 u14 u15 u16 u17 u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d4" data-node="perturbation" data-status="step" data-stage="identities">
+<title>Linear, nonlinear and residual terms
+For q = w − f₀, derive qτ = ℒq + 𝒩(q) + F₀, retaining the nonzero stationary residual.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M363,-2188.2C363,-2188.2 249,-2188.2 249,-2188.2 243,-2188.2 237,-2182.2 237,-2176.2 237,-2176.2 237,-2164.2 237,-2164.2 237,-2158.2 243,-2152.2 249,-2152.2 249,-2152.2 363,-2152.2 363,-2152.2 369,-2152.2 375,-2158.2 375,-2164.2 375,-2164.2 375,-2176.2 375,-2176.2 375,-2182.2 369,-2188.2 363,-2188.2" />
+<text text-anchor="middle" x="306.0" y="-2174.05" fill="#24302a" style="font-size:11.5px">Linear, nonlinear and</text>
+<text text-anchor="middle" x="306.0" y="-2161.05" fill="#24302a" style="font-size:11.5px">residual terms</text>
+</g>
+
+<g id="dep-node-log-potential" class="dep-node pm-node pm-s-proved pmn-log-potential u8 u9 u10 u15 u16 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1" data-node="log-potential" data-status="proved" data-stage="quadrature">
+<title>Hilbert velocity as a logarithmic potential
+theorem interpolatedVelocity_eq_log_potential (slopes : Fin 8001 → ℝ) (x : ℝ) : interpolatedVelocity slopes x = Real.pi⁻¹ * ∫ y, Real.log (x - y) * interpolatedProfile slopes y
+Identify the origin-normalized Hilbert velocity with the logarithmic integral used in numerical enclosures.
+Proved in Lean. Its statement and proof reach 540 declarations before meeting another box (4,350 lines), 1 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M667,-2075.8C667,-2075.8 507,-2075.8 507,-2075.8 501,-2075.8 495,-2069.8 495,-2063.8 495,-2063.8 495,-2045.8 495,-2045.8 495,-2039.8 501,-2033.8 507,-2033.8 507,-2033.8 667,-2033.8 667,-2033.8 673,-2033.8 679,-2039.8 679,-2045.8 679,-2045.8 679,-2063.8 679,-2063.8 679,-2069.8 673,-2075.8 667,-2075.8" />
+<text text-anchor="middle" x="587.0" y="-2063.8" fill="#24302a" style="font-size:11.5px">Hilbert velocity as a</text>
+<text text-anchor="middle" x="587.0" y="-2052.3" fill="#24302a" style="font-size:11.5px">logarithmic potential</text>
+<text text-anchor="start" x="503" y="-2040.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="513" y="-2040.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="517" y="-2040.8" fill="#596159" style="font-size:8px" class="pm-sub">interpolatedVelocity_eq_log_poten…</text>
+</g>
+</g>
+
+<g id="dep-node-log-panels" class="dep-node pm-node pm-s-leancas pmn-log-panels u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39" data-node="log-panels" data-status="leancas" data-stage="quadrature">
+<title>Certified logarithmic panels
+theorem translatedLogPanelInterval_sound {n : ℕ} (terms : ℕ) (c : Fin n → RationalInterval) (a b x : ℚ) (p : ℝ[X]) (v : Fin n → ℝ) (hv : ∀ i, (c i).MemReal (v i)) (hp : ∀ y, p.eval y = ∑ i : Fin n, v i * (y - (x : ℝ)) ^ i.val) : (translatedLogPanelInterval terms c a b x).MemReal (polynomialLogPanel…
+Continuous endpoint primitives and interval soundness enclose polynomial-logarithm integrals, including panels crossing the singular point.
+From SymLean. Its statement and proof reach 96 declarations before meeting another box (491 lines).</title>
+<g><path fill="#e4f1ee" stroke="#3f7f78" stroke-width="1.15" d="M644.5,-2003.5C644.5,-2003.5 507.5,-2003.5 507.5,-2003.5 501.5,-2003.5 495.5,-1997.5 495.5,-1991.5 495.5,-1991.5 495.5,-1976.5 495.5,-1976.5 495.5,-1970.5 501.5,-1964.5 507.5,-1964.5 507.5,-1964.5 644.5,-1964.5 644.5,-1964.5 650.5,-1964.5 656.5,-1970.5 656.5,-1976.5 656.5,-1976.5 656.5,-1991.5 656.5,-1991.5 656.5,-1997.5 650.5,-2003.5 644.5,-2003.5" />
+<text text-anchor="middle" x="576.0" y="-1991.3" fill="#24302a" style="font-size:11.5px">Certified logarithmic</text>
+<text text-anchor="middle" x="576.0" y="-1979.8" fill="#24302a" style="font-size:11.5px">panels</text>
+<text text-anchor="middle" x="576.0" y="-1971.1" fill="#596159" style="font-size:8px" class="pm-sub">translatedLogPanelInterval_sound</text>
+</g>
+</g>
+
+<g id="dep-node-residual-domains" class="dep-node pm-node pm-s-step pmn-residual-domains u9 u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6" data-node="residual-domains" data-status="step" data-stage="quadrature">
+<title>Residual cancellation and integrability
+Origin cancellation, endpoint models and knot matching justify the singular residual quotients and their complete integration domains.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M797,-2002C797,-2002 685,-2002 685,-2002 679,-2002 673,-1996 673,-1990 673,-1990 673,-1978 673,-1978 673,-1972 679,-1966 685,-1966 685,-1966 797,-1966 797,-1966 803,-1966 809,-1972 809,-1978 809,-1978 809,-1990 809,-1990 809,-1996 803,-2002 797,-2002" />
+<text text-anchor="middle" x="741.0" y="-1987.8" fill="#24302a" style="font-size:11.5px">Residual cancellation</text>
+<text text-anchor="middle" x="741.0" y="-1974.8" fill="#24302a" style="font-size:11.5px">and integrability</text>
+</g>
+
+<g id="dep-node-derivative-quadrature" class="dep-node pm-node pm-s-certificate pmn-derivative-quadrature u10 u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8" data-node="derivative-quadrature" data-status="certificate" data-stage="quadrature">
+<title>Between-node derivative control
+theorem integral_normalized_derivative_sq_le (i : Fin 4000) (he : MemLp (deriv (fun x ↦ deriv (candidatePanelResidual (i.castAdd 4000)) x / x)) 2 (volume.restrict (Ioc (referenceMesh.panelLeft (i.castAdd 4000)) (referenceMesh.panelRight (i.castAdd 4000))))) : (∫ x in referenceMesh.panelLeft (i.cast…
+DeGregorio.Certificates.Residual.Convolution.LeftDerivativeIntegral.abs_evenLogOriginKernel_sub_le_far
+DeGregorio.Certificates.Residual.Convolution.LeftDerivativeIntegral.abs_integral_candidateRegularThirdVelocity_moment_le
+DeGregorio.Certificates.Residual.Convolution.LeftDerivativeIntegral.abs_deriv_dividedCandidateVelocity_sub_le
+Control variation of F′/x using reflected-kernel differentiation, divided-velocity cancellation, derivative-energy estimates and midpoint inequalities.
+Certified computation. Its statement and proof reach 2,157 declarations before meeting another box (17,993 lines), 136 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M757,-1861.5C757,-1861.5 611,-1861.5 611,-1861.5 605,-1861.5 599,-1855.5 599,-1849.5 599,-1849.5 599,-1834.5 599,-1834.5 599,-1828.5 605,-1822.5 611,-1822.5 611,-1822.5 757,-1822.5 757,-1822.5 763,-1822.5 769,-1828.5 769,-1834.5 769,-1834.5 769,-1849.5 769,-1849.5 769,-1855.5 763,-1861.5 757,-1861.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M761,-1865.5C761,-1865.5 607,-1865.5 607,-1865.5 601,-1865.5 595,-1859.5 595,-1853.5 595,-1853.5 595,-1830.5 595,-1830.5 595,-1824.5 601,-1818.5 607,-1818.5 607,-1818.5 761,-1818.5 761,-1818.5 767,-1818.5 773,-1824.5 773,-1830.5 773,-1830.5 773,-1853.5 773,-1853.5 773,-1859.5 767,-1865.5 761,-1865.5" />
+<text text-anchor="middle" x="684.0" y="-1849.3" fill="#24302a" style="font-size:11.5px">Between-node derivative</text>
+<text text-anchor="middle" x="684.0" y="-1837.8" fill="#24302a" style="font-size:11.5px">control</text>
+<text text-anchor="middle" x="684.0" y="-1829.1" fill="#596159" style="font-size:8px" class="pm-sub">integral_normalized_derivative_sq…</text>
+</g>
+</g>
+
+<g id="dep-node-weights" class="dep-node pm-node pm-s-step pmn-weights u12 u13 u14 u15 u16 u17 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3" data-node="weights" data-status="step" data-stage="stability">
+<title>Positive singular weights and energy
+Establish positivity and comparison bounds for φ and ψ, define E² = ∫q²φ + (1/50)∫q′²ψ, and justify its endpoint domains.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M450.5,-2072.8C450.5,-2072.8 343.5,-2072.8 343.5,-2072.8 337.5,-2072.8 331.5,-2066.8 331.5,-2060.8 331.5,-2060.8 331.5,-2048.8 331.5,-2048.8 331.5,-2042.8 337.5,-2036.8 343.5,-2036.8 343.5,-2036.8 450.5,-2036.8 450.5,-2036.8 456.5,-2036.8 462.5,-2042.8 462.5,-2048.8 462.5,-2048.8 462.5,-2060.8 462.5,-2060.8 462.5,-2066.8 456.5,-2072.8 450.5,-2072.8" />
+<text text-anchor="middle" x="397.0" y="-2058.55" fill="#24302a" style="font-size:11.5px">Positive singular</text>
+<text text-anchor="middle" x="397.0" y="-2045.55" fill="#24302a" style="font-size:11.5px">weights and energy</text>
+</g>
+
+<g id="dep-node-hardy-nonlinear" class="dep-node pm-node pm-s-step pmn-hardy-nonlinear u13 u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11" data-node="hardy-nonlinear" data-status="step" data-stage="stability">
+<title>Hardy, velocity and nonlinear estimates
+Use endpoint cancellation and weighted estimates to control velocity factors and the cubic nonlinear energy production.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M368.5,-2002C368.5,-2002 263.5,-2002 263.5,-2002 257.5,-2002 251.5,-1996 251.5,-1990 251.5,-1990 251.5,-1978 251.5,-1978 251.5,-1972 257.5,-1966 263.5,-1966 263.5,-1966 368.5,-1966 368.5,-1966 374.5,-1966 380.5,-1972 380.5,-1978 380.5,-1978 380.5,-1990 380.5,-1990 380.5,-1996 374.5,-2002 368.5,-2002" />
+<text text-anchor="middle" x="316.0" y="-1987.8" fill="#24302a" style="font-size:11.5px">Hardy, velocity and</text>
+<text text-anchor="middle" x="316.0" y="-1974.8" fill="#24302a" style="font-size:11.5px">nonlinear estimates</text>
+</g>
+
+<g id="dep-node-local-damping" class="dep-node pm-node pm-s-proved pmn-local-damping u14 u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12" data-node="local-damping" data-status="proved" data-stage="stability">
+<title>Local damping and positive reserve
+theorem dampingTerm_eq_integral_dampingDensity {L cEll cOmega : ℝ} {ubar ubarX omega omegaX phi phiX : ℝ → ℝ} (hL : 0 &lt; L) (hubar : ∀ x ∈ Ioo 0 L, HasDerivAt ubar (ubarX x) x) (homega : ∀ x ∈ Ioo 0 L, HasDerivAt omega (omegaX x) x) (hphi : ∀ x ∈ Ioo 0 L, HasDerivAt phi (phiX x) x) (hderivativeTerm…
+Singular integration by parts identifies the local production. Subtract the interior interaction cost and desired damping to obtain the reserve.
+Proved in Lean. Its statement and proof reach 11 declarations before meeting another box (126 lines).</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M389,-1934.5C389,-1934.5 243,-1934.5 243,-1934.5 237,-1934.5 231,-1928.5 231,-1922.5 231,-1922.5 231,-1907.5 231,-1907.5 231,-1901.5 237,-1895.5 243,-1895.5 243,-1895.5 389,-1895.5 389,-1895.5 395,-1895.5 401,-1901.5 401,-1907.5 401,-1907.5 401,-1922.5 401,-1922.5 401,-1928.5 395,-1934.5 389,-1934.5" />
+<text text-anchor="middle" x="316.0" y="-1922.3" fill="#24302a" style="font-size:11.5px">Local damping and</text>
+<text text-anchor="middle" x="316.0" y="-1910.8" fill="#24302a" style="font-size:11.5px">positive reserve</text>
+<text text-anchor="middle" x="316.0" y="-1902.1" fill="#596159" style="font-size:8px" class="pm-sub">dampingTerm_eq_integral_dampingDe…</text>
+</g>
+</g>
+
+<g id="dep-node-moment-operator" class="dep-node pm-node pm-s-leanpde pmn-moment-operator u15 u16 u17 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13" data-node="moment-operator" data-status="leanpde" data-stage="stability">
+<title>Signed moment operator and trace identity
+theorem isSymmetric_pairedRankOne (v : ι → E) {σ : ι → ι} (hσ : Function.Involutive σ) : (pairedRankOne v σ).toLinearMap.IsSymmetric
+PDE.Analysis.trace_pairedCorrection_pow_four
+PDE.Analysis.abs_sum_moment_products_le_of_trace_le
+Represent the three moment products by a self-adjoint finite-rank operator and prove tr(T⁴) = tr(X⁴)/16. The paired matrix X need not be symmetric.
+From LeanPDE. Its statement and proof reach 28 declarations before meeting another box (211 lines).</title>
+<g><path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M384,-1861.5C384,-1861.5 248,-1861.5 248,-1861.5 242,-1861.5 236,-1855.5 236,-1849.5 236,-1849.5 236,-1834.5 236,-1834.5 236,-1828.5 242,-1822.5 248,-1822.5 248,-1822.5 384,-1822.5 384,-1822.5 390,-1822.5 396,-1828.5 396,-1834.5 396,-1834.5 396,-1849.5 396,-1849.5 396,-1855.5 390,-1861.5 384,-1861.5" />
+<text text-anchor="middle" x="316.0" y="-1849.3" fill="#24302a" style="font-size:11.5px">Signed moment operator</text>
+<text text-anchor="middle" x="316.0" y="-1837.8" fill="#24302a" style="font-size:11.5px">and trace identity</text>
+<text text-anchor="middle" x="316.0" y="-1829.1" fill="#596159" style="font-size:8px" class="pm-sub">isSymmetric_pairedRankOne +2</text>
+</g>
+</g>
+
+<g id="dep-node-gram-certificate" class="dep-node pm-node pm-s-certificate pmn-gram-certificate u16 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d11 d12 d13 d14" data-node="gram-certificate" data-status="certificate" data-stage="stability">
+<title>Canonical signed Gram bound
+theorem matrixTraceFourth_lt_sixteen : (matrixTraceFourth (pairedIntegralBox regularIntegralBox)).hi &lt; 16
+Enclose the actual continuum pairings, including endpoint collars, and prove tr(X⁴) &lt; 16.
+Certified computation. Its statement and proof reach 188 declarations before meeting another box (695 lines), 3 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M446.5,-1784.5C446.5,-1784.5 321.5,-1784.5 321.5,-1784.5 315.5,-1784.5 309.5,-1778.5 309.5,-1772.5 309.5,-1772.5 309.5,-1757.5 309.5,-1757.5 309.5,-1751.5 315.5,-1745.5 321.5,-1745.5 321.5,-1745.5 446.5,-1745.5 446.5,-1745.5 452.5,-1745.5 458.5,-1751.5 458.5,-1757.5 458.5,-1757.5 458.5,-1772.5 458.5,-1772.5 458.5,-1778.5 452.5,-1784.5 446.5,-1784.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M450.5,-1788.5C450.5,-1788.5 317.5,-1788.5 317.5,-1788.5 311.5,-1788.5 305.5,-1782.5 305.5,-1776.5 305.5,-1776.5 305.5,-1753.5 305.5,-1753.5 305.5,-1747.5 311.5,-1741.5 317.5,-1741.5 317.5,-1741.5 450.5,-1741.5 450.5,-1741.5 456.5,-1741.5 462.5,-1747.5 462.5,-1753.5 462.5,-1753.5 462.5,-1776.5 462.5,-1776.5 462.5,-1782.5 456.5,-1788.5 450.5,-1788.5" />
+<text text-anchor="middle" x="384.0" y="-1772.3" fill="#24302a" style="font-size:11.5px">Canonical signed Gram</text>
+<text text-anchor="middle" x="384.0" y="-1760.8" fill="#24302a" style="font-size:11.5px">bound</text>
+<text text-anchor="middle" x="384.0" y="-1752.1" fill="#596159" style="font-size:8px" class="pm-sub">matrixTraceFourth_lt_sixteen</text>
+</g>
+</g>
+
+<g id="dep-node-profile-certificate" class="dep-node pm-node pm-s-certificate pmn-profile-certificate u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d11 d12 d13 d14 d15" data-node="profile-certificate" data-status="certificate" data-stage="stability">
+<title>Nonlocal profile certificate
+noncomputable def profileCertificate : TimeDerivative.Coercivity.ProfileCertificate (-interpolatedVelocity exactSlopes 10 / 10)
+Combine coefficient bounds, positive reserve, moment-vector domains and the signed Gram estimate into the fixed-profile coercivity certificate.
+Certified computation. Its statement and proof reach 3,326 declarations before meeting another box (24,790 lines), 304 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M252.5,-1707.5C252.5,-1707.5 109.5,-1707.5 109.5,-1707.5 103.5,-1707.5 97.5,-1701.5 97.5,-1695.5 97.5,-1695.5 97.5,-1680.5 97.5,-1680.5 97.5,-1674.5 103.5,-1668.5 109.5,-1668.5 109.5,-1668.5 252.5,-1668.5 252.5,-1668.5 258.5,-1668.5 264.5,-1674.5 264.5,-1680.5 264.5,-1680.5 264.5,-1695.5 264.5,-1695.5 264.5,-1701.5 258.5,-1707.5 252.5,-1707.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M256.5,-1711.5C256.5,-1711.5 105.5,-1711.5 105.5,-1711.5 99.5,-1711.5 93.5,-1705.5 93.5,-1699.5 93.5,-1699.5 93.5,-1676.5 93.5,-1676.5 93.5,-1670.5 99.5,-1664.5 105.5,-1664.5 105.5,-1664.5 256.5,-1664.5 256.5,-1664.5 262.5,-1664.5 268.5,-1670.5 268.5,-1676.5 268.5,-1676.5 268.5,-1699.5 268.5,-1699.5 268.5,-1705.5 262.5,-1711.5 256.5,-1711.5" />
+<text text-anchor="middle" x="181.0" y="-1695.3" fill="#24302a" style="font-size:11.5px">Nonlocal profile</text>
+<text text-anchor="middle" x="181.0" y="-1683.8" fill="#24302a" style="font-size:11.5px">certificate</text>
+<text text-anchor="middle" x="181.0" y="-1675.1" fill="#596159" style="font-size:8px" class="pm-sub">profileCertificate</text>
+</g>
+</g>
+
+<g id="dep-node-refined-certificate" class="dep-node pm-node pm-s-certificate pmn-refined-certificate u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d12 d13 d14" data-node="refined-certificate" data-status="certificate" data-stage="stability">
+<title>Refined spatial derivative certificate
+theorem trace_pairedMomentMatrix_four_lt : Matrix.trace (pairedMomentMatrix (volume.restrict (Ioo (0 : ℝ) 10)) W₀ n₀ momentPairSwap ^ 4) &lt; (49 / 5 : ℝ)
+DeGregorio.Stability.Refined.Canonical.refined_certificate
+Prove the separate derivative-energy comparisons, density and domain bounds, and refined trace estimate tr(Xder⁴) &lt; 49/5.
+Certified computation. Its statement and proof reach 3,034 declarations before meeting another box (23,651 lines), 294 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M447,-1707.5C447,-1707.5 301,-1707.5 301,-1707.5 295,-1707.5 289,-1701.5 289,-1695.5 289,-1695.5 289,-1680.5 289,-1680.5 289,-1674.5 295,-1668.5 301,-1668.5 301,-1668.5 447,-1668.5 447,-1668.5 453,-1668.5 459,-1674.5 459,-1680.5 459,-1680.5 459,-1695.5 459,-1695.5 459,-1701.5 453,-1707.5 447,-1707.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M451,-1711.5C451,-1711.5 297,-1711.5 297,-1711.5 291,-1711.5 285,-1705.5 285,-1699.5 285,-1699.5 285,-1676.5 285,-1676.5 285,-1670.5 291,-1664.5 297,-1664.5 297,-1664.5 451,-1664.5 451,-1664.5 457,-1664.5 463,-1670.5 463,-1676.5 463,-1676.5 463,-1699.5 463,-1699.5 463,-1705.5 457,-1711.5 451,-1711.5" />
+<text text-anchor="middle" x="374.0" y="-1695.3" fill="#24302a" style="font-size:11.5px">Refined spatial</text>
+<text text-anchor="middle" x="374.0" y="-1683.8" fill="#24302a" style="font-size:11.5px">derivative certificate</text>
+<text text-anchor="middle" x="374.0" y="-1675.1" fill="#596159" style="font-size:8px" class="pm-sub">trace_pairedMomentMatrix_four_lt …</text>
+</g>
+</g>
+
+<g id="dep-node-five-integrals" class="dep-node pm-node pm-s-certificate pmn-five-integrals u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8 d9" data-node="five-integrals" data-status="certificate" data-stage="forcing">
+<title>Five continuum residual bounds
+theorem integral_canonicalResidual_leftWeighted_sq_le : (∫ x in (0 : ℝ)..5, canonicalResidual x ^ 2 / x ^ 4) ≤ leftResidualIntegralUpper
+DeGregorio.Certificates.Residual.RightNormalizedIntegral.integral_canonical_sq_le
+DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidual_sq_le
+DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_leftWeighted_sq_le
+DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_sq_le
+Prove the five bounds for F₀ and F₀′, including endpoint collars, integrated remainders and candidate-to-exact errors.
+Certified computation. Its statement and proof reach 3,199 declarations before meeting another box (28,994 lines), 241 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M730,-1587.5C730,-1587.5 584,-1587.5 584,-1587.5 578,-1587.5 572,-1581.5 572,-1575.5 572,-1575.5 572,-1560.5 572,-1560.5 572,-1554.5 578,-1548.5 584,-1548.5 584,-1548.5 730,-1548.5 730,-1548.5 736,-1548.5 742,-1554.5 742,-1560.5 742,-1560.5 742,-1575.5 742,-1575.5 742,-1581.5 736,-1587.5 730,-1587.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M734,-1591.5C734,-1591.5 580,-1591.5 580,-1591.5 574,-1591.5 568,-1585.5 568,-1579.5 568,-1579.5 568,-1556.5 568,-1556.5 568,-1550.5 574,-1544.5 580,-1544.5 580,-1544.5 734,-1544.5 734,-1544.5 740,-1544.5 746,-1550.5 746,-1556.5 746,-1556.5 746,-1579.5 746,-1579.5 746,-1585.5 740,-1591.5 734,-1591.5" />
+<text text-anchor="middle" x="657.0" y="-1575.3" fill="#24302a" style="font-size:11.5px">Five continuum residual</text>
+<text text-anchor="middle" x="657.0" y="-1563.8" fill="#24302a" style="font-size:11.5px">bounds</text>
+<text text-anchor="middle" x="657.0" y="-1555.1" fill="#596159" style="font-size:8px" class="pm-sub">integral_canonicalResidual_leftWe…</text>
+</g>
+</g>
+
+<g id="dep-node-scalar-budget" class="dep-node pm-node pm-s-certificate pmn-scalar-budget u19 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39" data-node="scalar-budget" data-status="certificate" data-stage="forcing">
+<title>Exact scalar closing margin
+theorem stabilityBudget_valid : stabilityBudget.IsValid
+For λ = 3/10, C = 100 and R = 1/2000, prove β = 29663/(12·10¹²) &lt; [R(λ/2 − CR)]² = 1/(4·10⁸).
+Certified computation. Its statement and proof reach 13 declarations before meeting another box (25 lines), 1 of them certified computations.</title>
+<g><path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M536,-1587.5C536,-1587.5 430,-1587.5 430,-1587.5 424,-1587.5 418,-1581.5 418,-1575.5 418,-1575.5 418,-1560.5 418,-1560.5 418,-1554.5 424,-1548.5 430,-1548.5 430,-1548.5 536,-1548.5 536,-1548.5 542,-1548.5 548,-1554.5 548,-1560.5 548,-1560.5 548,-1575.5 548,-1575.5 548,-1581.5 542,-1587.5 536,-1587.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M540,-1591.5C540,-1591.5 426,-1591.5 426,-1591.5 420,-1591.5 414,-1585.5 414,-1579.5 414,-1579.5 414,-1556.5 414,-1556.5 414,-1550.5 420,-1544.5 426,-1544.5 426,-1544.5 540,-1544.5 540,-1544.5 546,-1544.5 552,-1550.5 552,-1556.5 552,-1556.5 552,-1579.5 552,-1579.5 552,-1585.5 546,-1591.5 540,-1591.5" />
+<text text-anchor="middle" x="483.0" y="-1575.3" fill="#24302a" style="font-size:11.5px">Exact scalar closing</text>
+<text text-anchor="middle" x="483.0" y="-1563.8" fill="#24302a" style="font-size:11.5px">margin</text>
+<text text-anchor="middle" x="483.0" y="-1555.1" fill="#596159" style="font-size:8px" class="pm-sub">stabilityBudget_valid</text>
+</g>
+</g>
+
+<g id="dep-node-forcing" class="dep-node pm-node pm-s-proved pmn-forcing u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d6 d7 d8 d9 d10 d11 d18" data-node="forcing" data-status="proved" data-stage="forcing">
+<title>Strict residual-energy bound
+theorem weightedEnergySquared_canonicalResidual_le_of_integral_bounds {B₁ B₂ B₃ B₄ B₅ : ℝ} (h₁ : (∫ x in (0 : ℝ)..5, F x ^ 2 / x ^ 4) ≤ B₁) (h₂ : (∫ x in (5 : ℝ)..10, F x ^ 2 / (x - 10) ^ 2) ≤ B₂) (h₃ : (∫ x in (0 : ℝ)..10, F x ^ 2) ≤ B₃) (h₄ : (∫ x in (0 : ℝ)..5, D x ^ 2 / x ^ 2) ≤ B₄) (h₅ : (∫ x…
+DeGregorio.Dynamics.canonical_forcing_energy_le
+Weight comparisons combine the five integrals into the squared forcing bound β; the exact scalar margin makes it strictly admissible.
+Proved in Lean. Its statement and proof reach 1,288 declarations before meeting another box (11,548 lines), 31 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M586,-1514.2C586,-1514.2 426,-1514.2 426,-1514.2 420,-1514.2 414,-1508.2 414,-1502.2 414,-1502.2 414,-1484.2 414,-1484.2 414,-1478.2 420,-1472.2 426,-1472.2 426,-1472.2 586,-1472.2 586,-1472.2 592,-1472.2 598,-1478.2 598,-1484.2 598,-1484.2 598,-1502.2 598,-1502.2 598,-1508.2 592,-1514.2 586,-1514.2" />
+<text text-anchor="middle" x="506.0" y="-1502.3" fill="#24302a" style="font-size:11.5px">Strict residual-energy</text>
+<text text-anchor="middle" x="506.0" y="-1490.8" fill="#24302a" style="font-size:11.5px">bound</text>
+<text text-anchor="start" x="422" y="-1479.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="432" y="-1479.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="436" y="-1479.3" fill="#596159" style="font-size:8px" class="pm-sub">weightedEnergySquared_canonicalRe…</text>
+</g>
+</g>
+
+<g id="dep-node-energy-identity" class="dep-node pm-node pm-s-step pmn-energy-identity u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d11 d21 d22" data-node="energy-identity" data-status="step" data-stage="evolution">
+<title>Differentiate the actual weighted energy
+Local derivative and majorant estimates justify differentiation under the integrals and identify the residual pairing with the energy derivative.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M262.5,-1267C262.5,-1267 137.5,-1267 137.5,-1267 131.5,-1267 125.5,-1261 125.5,-1255 125.5,-1255 125.5,-1243 125.5,-1243 125.5,-1237 131.5,-1231 137.5,-1231 137.5,-1231 262.5,-1231 262.5,-1231 268.5,-1231 274.5,-1237 274.5,-1243 274.5,-1243 274.5,-1255 274.5,-1255 274.5,-1261 268.5,-1267 262.5,-1267" />
+<text text-anchor="middle" x="200.0" y="-1252.8" fill="#24302a" style="font-size:11.5px">Differentiate the actual</text>
+<text text-anchor="middle" x="200.0" y="-1239.8" fill="#24302a" style="font-size:11.5px">weighted energy</text>
+</g>
+
+<g id="dep-node-smooth-data" class="dep-node pm-node pm-s-step pmn-smooth-data u20 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d11" data-node="smooth-data" data-status="step" data-stage="evolution">
+<title>Smooth data inside the energy ball
+Remove endpoint corners and smooth the interior while retaining the origin polynomial, giving smooth odd compact data with arbitrarily small perturbation energy.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M265,-1399C265,-1399 139,-1399 139,-1399 133,-1399 127,-1393 127,-1387 127,-1387 127,-1375 127,-1375 127,-1369 133,-1363 139,-1363 139,-1363 265,-1363 265,-1363 271,-1363 277,-1369 277,-1375 277,-1375 277,-1387 277,-1387 277,-1393 271,-1399 265,-1399" />
+<text text-anchor="middle" x="202.0" y="-1384.8" fill="#24302a" style="font-size:11.5px">Smooth data inside the</text>
+<text text-anchor="middle" x="202.0" y="-1371.8" fill="#24302a" style="font-size:11.5px">energy ball</text>
+</g>
+
+<g id="dep-node-local-trajectory" class="dep-node pm-node pm-s-step pmn-local-trajectory u20 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d11 d21" data-node="local-trajectory" data-status="step" data-stage="evolution">
+<title>Coupled local normalized solution
+Local PDE theory constructs the vorticity, velocity and common rate from the same datum, with the regularity, support and continuation framework used below.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M268,-1333C268,-1333 132,-1333 132,-1333 126,-1333 120,-1327 120,-1321 120,-1321 120,-1309 120,-1309 120,-1303 126,-1297 132,-1297 132,-1297 268,-1297 268,-1297 274,-1297 280,-1303 280,-1309 280,-1309 280,-1321 280,-1321 280,-1327 274,-1333 268,-1333" />
+<text text-anchor="middle" x="200.0" y="-1318.8" fill="#24302a" style="font-size:11.5px">Coupled local normalized</text>
+<text text-anchor="middle" x="200.0" y="-1305.8" fill="#24302a" style="font-size:11.5px">solution</text>
+</g>
+
+<g id="dep-node-energy-inequality" class="dep-node pm-node pm-s-step pmn-energy-inequality u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22" data-node="energy-inequality" data-status="step" data-stage="evolution">
+<title>Perturbation differential inequality
+Combine linear damping, derivative-energy control, cubic production and forcing to obtain e′ ≤ −λe + 2Ce³ᐟ² + 2ε√e.
+Inside other proofs.</title>
+<path fill="#f6f6f2" stroke="#a2a79f" stroke-width="1.15" stroke-dasharray="1,5" d="M292,-1201C292,-1201 178,-1201 178,-1201 172,-1201 166,-1195 166,-1189 166,-1189 166,-1177 166,-1177 166,-1171 172,-1165 178,-1165 178,-1165 292,-1165 292,-1165 298,-1165 304,-1171 304,-1177 304,-1177 304,-1189 304,-1189 304,-1195 298,-1201 292,-1201" />
+<text text-anchor="middle" x="235.0" y="-1186.8" fill="#24302a" style="font-size:11.5px">Perturbation</text>
+<text text-anchor="middle" x="235.0" y="-1173.8" fill="#24302a" style="font-size:11.5px">differential inequality</text>
+</g>
+
+<g id="dep-node-barrier" class="dep-node pm-node pm-s-leanpde pmn-barrier u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23" data-node="barrier" data-status="leanpde" data-stage="evolution">
+<title>Invariant weighted energy ball
+theorem energySquared_le_of_error_sq_lt {e rate : ℝ → ℝ} {a b decay cubic error radius : ℝ} (hradius : 0 &lt; radius) (hgap : 0 &lt; decay / 2 - cubic * radius) (he : ContinuousOn e (Icc a b)) (hderiv : ∀ t ∈ Ico a b, HasDerivWithinAt e (rate t) (Ici t) t) (hbound : ∀ t ∈ Ico a b, e t ≤ radius ^ 2 → rate…
+PDE.Analysis.Stability.cubic_energy_rate_neg_of_error_sq_lt
+Continuity, the proved derivative and the strict inward boundary estimate keep the actual perturbation energy at most R² on every continued slab.
+From LeanPDE. Its statement and proof reach 1 declarations before meeting another box (14 lines).</title>
+<g><path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M289,-1135C289,-1135 143,-1135 143,-1135 137,-1135 131,-1129 131,-1123 131,-1123 131,-1108 131,-1108 131,-1102 137,-1096 143,-1096 143,-1096 289,-1096 289,-1096 295,-1096 301,-1102 301,-1108 301,-1108 301,-1123 301,-1123 301,-1129 295,-1135 289,-1135" />
+<text text-anchor="middle" x="216.0" y="-1122.8" fill="#24302a" style="font-size:11.5px">Invariant weighted</text>
+<text text-anchor="middle" x="216.0" y="-1111.3" fill="#24302a" style="font-size:11.5px">energy ball</text>
+<text text-anchor="middle" x="216.0" y="-1102.6" fill="#596159" style="font-size:8px" class="pm-sub">energySquared_le_of_error_sq_lt +1</text>
+</g>
+</g>
+
+<g id="dep-node-continuation" class="dep-node pm-node pm-s-proved pmn-continuation u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24" data-node="continuation" data-status="proved" data-stage="evolution">
+<title>One global normalized trajectory
+theorem lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le {g : ℝ → ℝ} {E : ℝ} (hg : ContDiff ℝ 1 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0) (hE : 0 ≤ E) (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x)) (hbound : weightedEnergySquared originCu…
+DeGregorio.IsNormalizedHalfOpenTrajectory.exists_extension
+DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds
+The certified weight floors give N₁(w) ≤ N₁(f₀) + 109R. Within the supported, locally bounded H² class, terminal extension and compatible maximal continuation give one global normalized trajectory.
+Proved in Lean. Its statement and proof reach 3,679 declarations before meeting another box (43,799 lines), 81 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M292,-1065.8C292,-1065.8 132,-1065.8 132,-1065.8 126,-1065.8 120,-1059.8 120,-1053.8 120,-1053.8 120,-1035.8 120,-1035.8 120,-1029.8 126,-1023.8 132,-1023.8 132,-1023.8 292,-1023.8 292,-1023.8 298,-1023.8 304,-1029.8 304,-1035.8 304,-1035.8 304,-1053.8 304,-1053.8 304,-1059.8 298,-1065.8 292,-1065.8" />
+<text text-anchor="middle" x="212.0" y="-1053.8" fill="#24302a" style="font-size:11.5px">One global normalized</text>
+<text text-anchor="middle" x="212.0" y="-1042.3" fill="#24302a" style="font-size:11.5px">trajectory</text>
+<text text-anchor="start" x="128" y="-1030.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="138" y="-1030.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="142" y="-1030.8" fill="#596159" style="font-size:8px" class="pm-sub">lpNorm_add_lpNorm_deriv_le_of_wei…</text>
+</g>
+</g>
+
+<g id="dep-node-finite-slabs" class="dep-node pm-node pm-s-proved pmn-finite-slabs u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25" data-node="finite-slabs" data-status="proved" data-stage="evolution">
+<title>Global spatial slices and local evolution
+theorem LocalInitialization.physical_stationary_blowup {ε : ℝ} (p : LocalInitialization ε) (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2) (profile : ProfileCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt;…
+Every positive finite slab supplies the spatial regularity, weighted domains and LocalEvolution contract required by the time-energy argument.
+Proved in Lean. Its statement and proof reach 3,288 declarations before meeting another box (34,482 lines), 88 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M287.5,-993.2C287.5,-993.2 144.5,-993.2 144.5,-993.2 138.5,-993.2 132.5,-987.2 132.5,-981.2 132.5,-981.2 132.5,-963.2 132.5,-963.2 132.5,-957.2 138.5,-951.2 144.5,-951.2 144.5,-951.2 287.5,-951.2 287.5,-951.2 293.5,-951.2 299.5,-957.2 299.5,-963.2 299.5,-963.2 299.5,-981.2 299.5,-981.2 299.5,-987.2 293.5,-993.2 287.5,-993.2" />
+<text text-anchor="middle" x="216.0" y="-981.3" fill="#24302a" style="font-size:11.5px">Global spatial slices</text>
+<text text-anchor="middle" x="216.0" y="-969.8" fill="#24302a" style="font-size:11.5px">and local evolution</text>
+<text text-anchor="start" x="150" y="-958.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="160" y="-958.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="164" y="-958.3" fill="#596159" style="font-size:8px" class="pm-sub">physical_stationary_blowup</text>
+</g>
+</g>
+
+<g id="dep-node-time-equation" class="dep-node pm-node pm-s-leanpde pmn-time-equation u28 u29 u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26" data-node="time-equation" data-status="leanpde" data-stage="convergence">
+<title>Time differentiation removes fixed forcing
+theorem hasDerivAt_time_vorticity_of_rescaledTransport {a x t cL cW : ℝ} {fields : Fields} {spatialRate vorticityRate : ℝ → ℝ} {times : Set ℝ} (htimes : times ∈ 𝓝 t) (htransport : SatisfiesRescaledTransportEquationOn a fields spatialRate vorticityRate times) (hω : ContDiffAt ℝ 2 (Function.uncurry f…
+Derive the homogeneous equation for z = ∂τw, including the differentiated velocity and endpoint rate.
+From LeanPDE. Its statement and proof reach 8 declarations before meeting another box (66 lines).</title>
+<g><path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M288,-878C288,-878 142,-878 142,-878 136,-878 130,-872 130,-866 130,-866 130,-851 130,-851 130,-845 136,-839 142,-839 142,-839 288,-839 288,-839 294,-839 300,-845 300,-851 300,-851 300,-866 300,-866 300,-872 294,-878 288,-878" />
+<text text-anchor="middle" x="215.0" y="-865.8" fill="#24302a" style="font-size:11.5px">Time differentiation</text>
+<text text-anchor="middle" x="215.0" y="-854.3" fill="#24302a" style="font-size:11.5px">removes fixed forcing</text>
+<text text-anchor="middle" x="215.0" y="-845.6" fill="#596159" style="font-size:8px" class="pm-sub">hasDerivAt_time_vorticity_of_resc…</text>
+</g>
+</g>
+
+<g id="dep-node-time-energy" class="dep-node pm-node pm-s-proved pmn-time-energy u29 u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27" data-node="time-energy" data-status="proved" data-stage="convergence">
+<title>Separate exponential speed decay
+theorem energy_le_exp {g : ℝ → ℝ → ℝ} {a b : ℝ} (profile : ProfileCertificate (-(interpolatedVelocity exactSlopes) 10 / 10)) (evolution : ∀ s ∈ Icc a b, LocalEvolution g s) (slice : ∀ s ∈ Ico a b, SpatialSlice g s) : ∀ s ∈ Icc a b, energy g s ≤ energy g a * Real.exp (-(1 / 125 : ℝ) * (s - a))
+Use profile coercivity and additional mixed-moment and logarithmic-weight bounds to prove J′ ≤ −J/125 for the time-vorticity energy.
+Proved in Lean. Its statement and proof reach 2,420 declarations before meeting another box (21,542 lines), 92 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M285.5,-808.8C285.5,-808.8 144.5,-808.8 144.5,-808.8 138.5,-808.8 132.5,-802.8 132.5,-796.8 132.5,-796.8 132.5,-778.8 132.5,-778.8 132.5,-772.8 138.5,-766.8 144.5,-766.8 144.5,-766.8 285.5,-766.8 285.5,-766.8 291.5,-766.8 297.5,-772.8 297.5,-778.8 297.5,-778.8 297.5,-796.8 297.5,-796.8 297.5,-802.8 291.5,-808.8 285.5,-808.8" />
+<text text-anchor="middle" x="215.0" y="-796.8" fill="#24302a" style="font-size:11.5px">Separate exponential</text>
+<text text-anchor="middle" x="215.0" y="-785.3" fill="#24302a" style="font-size:11.5px">speed decay</text>
+<text text-anchor="start" x="178.5" y="-773.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="188.5" y="-773.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="192.5" y="-773.8" fill="#596159" style="font-size:8px" class="pm-sub">energy_le_exp</text>
+</g>
+</g>
+
+<g id="dep-node-weighted-limit" class="dep-node pm-node pm-s-proved pmn-weighted-limit u30 u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28" data-node="weighted-limit" data-status="proved" data-stage="convergence">
+<title>Full-time weighted Cauchy limit
+theorem exists_weightedPerturbation_limit_of_energy_bound (hfinite : ∀ t, MemLp (weightedPerturbation g t) 2 ν) {a δ : ℝ} (hδ : 0 &lt; δ) (evolution : ∀ t ∈ Ici a, LocalEvolution g t) (henergy : ∀ t ∈ Ici a, energy g t ≤ energy g a * Real.exp (-(2 * δ) * (t - a))) : ∃ limit : Lp ℝ 2 ν, Tendsto (fun t…
+Identify the Hilbert-space derivative of (w − f₀)√φ. Integrating its exponentially decaying norm gives a full-time limit and an error bound.
+Proved in Lean. Its statement and proof reach 746 declarations before meeting another box (5,572 lines), 8 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M295,-736.2C295,-736.2 135,-736.2 135,-736.2 129,-736.2 123,-730.2 123,-724.2 123,-724.2 123,-706.2 123,-706.2 123,-700.2 129,-694.2 135,-694.2 135,-694.2 295,-694.2 295,-694.2 301,-694.2 307,-700.2 307,-706.2 307,-706.2 307,-724.2 307,-724.2 307,-730.2 301,-736.2 295,-736.2" />
+<text text-anchor="middle" x="215.0" y="-724.3" fill="#24302a" style="font-size:11.5px">Full-time weighted</text>
+<text text-anchor="middle" x="215.0" y="-712.8" fill="#24302a" style="font-size:11.5px">Cauchy limit</text>
+<text text-anchor="start" x="131" y="-701.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="141" y="-701.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="145" y="-701.3" fill="#596159" style="font-size:8px" class="pm-sub">exists_weightedPerturbation_limit…</text>
+</g>
+</g>
+
+<g id="dep-node-compatible-limit" class="dep-node pm-node pm-s-proved pmn-compatible-limit u31 u32 u33 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29" data-node="compatible-limit" data-status="proved" data-stage="convergence">
+<title>One weighted and global H¹ profile
+theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_weighted_bound {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ} (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times) {ι : Type*} {l : Filter ι} [l.NeBot] {τ : ι → ℝ} (hτ : ∀ n, τ n ∈ times) {f : ι → W^{1,2}(ℝ^1)} {fLim…
+The weight floor and common odd support give global L² convergence. Uniform Sobolev control identifies an H¹ representative and the compatible weighted difference limit.
+Proved in Lean. Its statement and proof reach 874 declarations before meeting another box (7,210 lines), 16 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M295,-663.8C295,-663.8 135,-663.8 135,-663.8 129,-663.8 123,-657.8 123,-651.8 123,-651.8 123,-633.8 123,-633.8 123,-627.8 129,-621.8 135,-621.8 135,-621.8 295,-621.8 295,-621.8 301,-621.8 307,-627.8 307,-633.8 307,-633.8 307,-651.8 307,-651.8 307,-657.8 301,-663.8 295,-663.8" />
+<text text-anchor="middle" x="215.0" y="-651.8" fill="#24302a" style="font-size:11.5px">One weighted and global</text>
+<text text-anchor="middle" x="215.0" y="-640.3" fill="#24302a" style="font-size:11.5px">H¹ profile</text>
+<text text-anchor="start" x="131" y="-628.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="141" y="-628.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="145" y="-628.8" fill="#596159" style="font-size:8px" class="pm-sub">exists_nonzero_stationary_limit_o…</text>
+</g>
+</g>
+
+<g id="dep-node-rate-limit" class="dep-node pm-node pm-s-leanpde pmn-rate-limit u32 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30" data-node="rate-limit" data-status="leanpde" data-stage="convergence">
+<title>Velocity and normalization-rate limits
+theorem IsClassicalRescaledSolutionOn.exists_rate_limit_of_L2_limit {a L : ℝ} {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ} (hsol : IsClassicalRescaledSolutionOn a fields cl cw times) {ι : Type*} {l : Filter ι} [l.NeBot] {τ : ι → ℝ} (hτ : ∀ n, τ n ∈ times) {f : ι → W^{1,2}((Set.univ : Set (ℝ^1)…
+Strong L² convergence gives convergence of the normalized Hilbert velocities and the common endpoint rate c = −U(10)/10.
+From LeanPDE. Its statement and proof reach 94 declarations before meeting another box (978 lines).</title>
+<g><path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M246.5,-591.2C246.5,-591.2 123.5,-591.2 123.5,-591.2 117.5,-591.2 111.5,-585.2 111.5,-579.2 111.5,-579.2 111.5,-553.2 111.5,-553.2 111.5,-547.2 117.5,-541.2 123.5,-541.2 123.5,-541.2 246.5,-541.2 246.5,-541.2 252.5,-541.2 258.5,-547.2 258.5,-553.2 258.5,-553.2 258.5,-579.2 258.5,-579.2 258.5,-585.2 252.5,-591.2 246.5,-591.2" />
+<text text-anchor="middle" x="185.0" y="-579.3" fill="#24302a" style="font-size:11.5px">Velocity and</text>
+<text text-anchor="middle" x="185.0" y="-567.8" fill="#24302a" style="font-size:11.5px">normalization-rate</text>
+<text text-anchor="middle" x="185.0" y="-556.3" fill="#24302a" style="font-size:11.5px">limits</text>
+<text text-anchor="middle" x="185.0" y="-547.6" fill="#596159" style="font-size:8px" class="pm-sub">exists_rate_limit_of_L2_limit</text>
+</g>
+</g>
+
+<g id="dep-node-stationarity" class="dep-node pm-node pm-s-proved pmn-stationarity u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31" data-node="stationarity" data-status="proved" data-stage="convergence">
+<title>Stationary equation almost everywhere
+theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_weighted_bound {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ} (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times) {ι : Type*} {l : Filter ι} [l.NeBot] {τ : ι → ℝ} (hτ : ∀ n, τ n ∈ times) {f : ι → W^{1,2}(ℝ^1)} {fLim…
+Pass to the normalized PDE using strong profile convergence, weak spatial derivatives, vanishing time derivative and convergent rates.
+Proved in Lean. Its statement and proof reach 874 declarations before meeting another box (7,210 lines), 16 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M265,-510.8C265,-510.8 105,-510.8 105,-510.8 99,-510.8 93,-504.8 93,-498.8 93,-498.8 93,-480.8 93,-480.8 93,-474.8 99,-468.8 105,-468.8 105,-468.8 265,-468.8 265,-468.8 271,-468.8 277,-474.8 277,-480.8 277,-480.8 277,-498.8 277,-498.8 277,-504.8 271,-510.8 265,-510.8" />
+<text text-anchor="middle" x="185.0" y="-498.8" fill="#24302a" style="font-size:11.5px">Stationary equation</text>
+<text text-anchor="middle" x="185.0" y="-487.3" fill="#24302a" style="font-size:11.5px">almost everywhere</text>
+<text text-anchor="start" x="101" y="-475.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="111" y="-475.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="115" y="-475.8" fill="#596159" style="font-size:8px" class="pm-sub">exists_nonzero_stationary_limit_o…</text>
+</g>
+</g>
+
+<g id="dep-node-nonvanishing" class="dep-node pm-node pm-s-proved pmn-nonvanishing u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30" data-node="nonvanishing" data-status="proved" data-stage="convergence">
+<title>The limiting profile is nonzero
+theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_weighted_bound {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ} (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times) {ι : Type*} {l : Filter ι} [l.NeBot] {τ : ι → ℝ} (hτ : ∀ n, τ n ∈ times) {f : ι → W^{1,2}(ℝ^1)} {fLim…
+DeGregorio.PhysicalStationaryLimit
+The reference knot and weighted derivative control retain Ω(1/800) ≤ −1/1000, proving that the continuous representative is nonzero.
+Proved in Lean. Its statement and proof reach 921 declarations before meeting another box (7,751 lines), 16 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M465,-510.8C465,-510.8 305,-510.8 305,-510.8 299,-510.8 293,-504.8 293,-498.8 293,-498.8 293,-480.8 293,-480.8 293,-474.8 299,-468.8 305,-468.8 305,-468.8 465,-468.8 465,-468.8 471,-468.8 477,-474.8 477,-480.8 477,-480.8 477,-498.8 477,-498.8 477,-504.8 471,-510.8 465,-510.8" />
+<text text-anchor="middle" x="385.0" y="-498.8" fill="#24302a" style="font-size:11.5px">The limiting profile is</text>
+<text text-anchor="middle" x="385.0" y="-487.3" fill="#24302a" style="font-size:11.5px">nonzero</text>
+<text text-anchor="start" x="301" y="-475.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="311" y="-475.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="315" y="-475.8" fill="#596159" style="font-size:8px" class="pm-sub">exists_nonzero_stationary_limit_o…</text>
+</g>
+</g>
+
+<g id="dep-node-clock" class="dep-node pm-node pm-s-proved pmn-clock u35 u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26" data-node="clock" data-status="proved" data-stage="physical">
+<title>Negative rate and finite physical clock
+theorem LocalInitialization.global_rate_le_neg {ε : ℝ} (p : LocalInitialization ε) (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2) (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt; ma…
+DeGregorio.PhysicalStationaryLimit
+The reference rate and perturbation bound give cω ≤ −67/100. Thus a decays, ∫a is finite, and equal rates make the spatial scale expand.
+Proved in Lean. Its statement and proof reach 3,165 declarations before meeting another box (32,375 lines), 88 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M567.5,-395.2C567.5,-395.2 424.5,-395.2 424.5,-395.2 418.5,-395.2 412.5,-389.2 412.5,-383.2 412.5,-383.2 412.5,-365.2 412.5,-365.2 412.5,-359.2 418.5,-353.2 424.5,-353.2 424.5,-353.2 567.5,-353.2 567.5,-353.2 573.5,-353.2 579.5,-359.2 579.5,-365.2 579.5,-365.2 579.5,-383.2 579.5,-383.2 579.5,-389.2 573.5,-395.2 567.5,-395.2" />
+<text text-anchor="middle" x="496.0" y="-383.3" fill="#24302a" style="font-size:11.5px">Negative rate and finite</text>
+<text text-anchor="middle" x="496.0" y="-371.8" fill="#24302a" style="font-size:11.5px">physical clock</text>
+<text text-anchor="start" x="441.5" y="-360.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="451.5" y="-360.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="455.5" y="-360.3" fill="#596159" style="font-size:8px" class="pm-sub">global_rate_le_neg +1</text>
+</g>
+</g>
+
+<g id="dep-node-physical-solution" class="dep-node pm-node pm-s-proved pmn-physical-solution u36 u37 u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34" data-node="physical-solution" data-status="proved" data-stage="physical">
+<title>Reconstruct the physical PDE solution
+theorem IsClassicalRescaledSolutionOn.exists_physical_stationary_blowup_on_Ioo_of_energy_bound (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw (Ioi 0)) (hcontinuous : Continuous (fun x ↦ fields.vorticity x 0)) (hcompact : HasCompactSupport (fun x ↦ fields.vorticity x 0)) (hcl : Continuous cl)…
+DeGregorio.physicallyReconstructedFields
+DeGregorio.PhysicalStationaryLimit
+Use the positive scales and inverse clock to reconstruct the physical fields and prove the PDE on the open lifespan (0,T).
+Proved in Lean. Its statement and proof reach 1,772 declarations before meeting another box (15,502 lines), 29 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M576,-322.8C576,-322.8 416,-322.8 416,-322.8 410,-322.8 404,-316.8 404,-310.8 404,-310.8 404,-292.8 404,-292.8 404,-286.8 410,-280.8 416,-280.8 416,-280.8 576,-280.8 576,-280.8 582,-280.8 588,-286.8 588,-292.8 588,-292.8 588,-310.8 588,-310.8 588,-316.8 582,-322.8 576,-322.8" />
+<text text-anchor="middle" x="496.0" y="-310.8" fill="#24302a" style="font-size:11.5px">Reconstruct the physical</text>
+<text text-anchor="middle" x="496.0" y="-299.3" fill="#24302a" style="font-size:11.5px">PDE solution</text>
+<text text-anchor="start" x="412" y="-287.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="422" y="-287.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="426" y="-287.8" fill="#596159" style="font-size:8px" class="pm-sub">exists_physical_stationary_blowup…</text>
+</g>
+</g>
+
+<g id="dep-node-initial-traces" class="dep-node pm-node pm-s-proved pmn-initial-traces u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d34 d35" data-node="initial-traces" data-status="proved" data-stage="physical">
+<title>Preserve the physical initial traces
+theorem LocalInitialization.physical_stationary_blowup {ε : ℝ} (p : LocalInitialization ε) (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2) (profile : ProfileCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt;…
+DeGregorio.blowup
+Unit initial scales and right continuity identify the initial vorticity and origin-normalized velocity, retaining smoothness and compact support of the datum.
+Proved in Lean. Its statement and proof reach 3,361 declarations before meeting another box (35,633 lines), 88 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M576,-250.2C576,-250.2 432,-250.2 432,-250.2 426,-250.2 420,-244.2 420,-238.2 420,-238.2 420,-220.2 420,-220.2 420,-214.2 426,-208.2 432,-208.2 432,-208.2 576,-208.2 576,-208.2 582,-208.2 588,-214.2 588,-220.2 588,-220.2 588,-238.2 588,-238.2 588,-244.2 582,-250.2 576,-250.2" />
+<text text-anchor="middle" x="504.0" y="-238.3" fill="#24302a" style="font-size:11.5px">Preserve the physical</text>
+<text text-anchor="middle" x="504.0" y="-226.8" fill="#24302a" style="font-size:11.5px">initial traces</text>
+<text text-anchor="start" x="431.5" y="-215.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="441.5" y="-215.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="445.5" y="-215.3" fill="#596159" style="font-size:8px" class="pm-sub">physical_stationary_blowup +1</text>
+</g>
+</g>
+
+<g id="dep-node-uniform-blowup" class="dep-node pm-node pm-s-proved pmn-uniform-blowup u38 u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d33 d34 d35" data-node="uniform-blowup" data-status="proved" data-stage="physical">
+<title>Divergence of the spatial uniform norm
+theorem IsClassicalRescaledSolutionOn.exists_physical_vorticity_blowup_on_Ioo {a : ℝ} {fields : Fields} {cl cw : ℝ → ℝ} (hsol : IsClassicalRescaledSolutionOn a fields cl cw (Ioi 0)) (hcontinuous : Continuous (fun x ↦ fields.vorticity x 0)) (hcl : Continuous cl) (hcw : Continuous cw) {γ : ℝ} (hγ : 0…
+A nonzero limiting value gives a lower bound along a moving physical point. Dividing by the vanishing amplitude scale makes the uniform norm diverge.
+Proved in Lean. Its statement and proof reach 69 declarations before meeting another box (677 lines).</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M392,-248.8C392,-248.8 246,-248.8 246,-248.8 240,-248.8 234,-242.8 234,-236.8 234,-236.8 234,-221.8 234,-221.8 234,-215.8 240,-209.8 246,-209.8 246,-209.8 392,-209.8 392,-209.8 398,-209.8 404,-215.8 404,-221.8 404,-221.8 404,-236.8 404,-236.8 404,-242.8 398,-248.8 392,-248.8" />
+<text text-anchor="middle" x="319.0" y="-236.55" fill="#24302a" style="font-size:11.5px">Divergence of the</text>
+<text text-anchor="middle" x="319.0" y="-225.05" fill="#24302a" style="font-size:11.5px">spatial uniform norm</text>
+<text text-anchor="middle" x="319.0" y="-216.35" fill="#596159" style="font-size:8px" class="pm-sub">exists_physical_vorticity_blowup_…</text>
+</g>
+</g>
+
+<g id="dep-node-dynamics-assembly" class="dep-node pm-node pm-s-proved pmn-dynamics-assembly u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32 d33 d34 d35 d36 d37" data-node="dynamics-assembly" data-status="proved" data-stage="assembly">
+<title>Parameterized physical blow-up assembly
+theorem LocalInitialization.physical_stationary_blowup {ε : ℝ} (p : LocalInitialization ε) (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2) (profile : ProfileCertificate c₀) (refinedCert : RefinedCertificate) (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ &lt;…
+Assemble continuation, both convergence statements, stationarity, expanding blow-up and initial traces from three fixed-profile certificate hypotheses.
+Proved in Lean. Its statement and proof reach 3,288 declarations before meeting another box (34,482 lines), 88 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M466.5,-134.8C466.5,-134.8 323.5,-134.8 323.5,-134.8 317.5,-134.8 311.5,-128.8 311.5,-122.8 311.5,-122.8 311.5,-104.8 311.5,-104.8 311.5,-98.8 317.5,-92.8 323.5,-92.8 323.5,-92.8 466.5,-92.8 466.5,-92.8 472.5,-92.8 478.5,-98.8 478.5,-104.8 478.5,-104.8 478.5,-122.8 478.5,-122.8 478.5,-128.8 472.5,-134.8 466.5,-134.8" />
+<text text-anchor="middle" x="395.0" y="-122.8" fill="#24302a" style="font-size:11.5px">Parameterized physical</text>
+<text text-anchor="middle" x="395.0" y="-111.3" fill="#24302a" style="font-size:11.5px">blow-up assembly</text>
+<text text-anchor="start" x="329" y="-99.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="339" y="-99.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="343" y="-99.8" fill="#596159" style="font-size:8px" class="pm-sub">physical_stationary_blowup</text>
+</g>
+</g>
+
+<g id="dep-node-canonical-theorem" class="dep-node pm-node pm-s-proved pmn-canonical-theorem d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32 d33 d34 d35 d36 d37 d38 pm-main" data-node="canonical-theorem" data-status="proved" data-stage="assembly">
+<title>Canonical expanding blow-up theorem
+theorem _root_.DeGregorio.blowup : ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2)) (g : GlobalNormalizedH2Trajectory p.datum), let data
+Supply the three proved canonical inputs to the parameterized assembly, yielding the stated existence theorem without additional hypotheses.
+Proved in Lean. Its statement and proof reach 3,250 declarations before meeting another box (33,644 lines), 88 of them certified computations.</title>
+<g><path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M466.5,-62.2C466.5,-62.2 323.5,-62.2 323.5,-62.2 317.5,-62.2 311.5,-56.2 311.5,-50.2 311.5,-50.2 311.5,-32.2 311.5,-32.2 311.5,-26.2 317.5,-20.2 323.5,-20.2 323.5,-20.2 466.5,-20.2 466.5,-20.2 472.5,-20.2 478.5,-26.2 478.5,-32.2 478.5,-32.2 478.5,-50.2 478.5,-50.2 478.5,-56.2 472.5,-62.2 466.5,-62.2" />
+<text text-anchor="middle" x="395.0" y="-50.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">Canonical expanding</text>
+<text text-anchor="middle" x="395.0" y="-38.8" fill="#24302a" style="font-size:11.5px;font-weight:bold">blow-up theorem</text>
+<text text-anchor="start" x="374" y="-27.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="384" y="-27.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="388" y="-27.3" fill="#596159" style="font-size:8px" class="pm-sub">blowup</text>
+</g>
+</g>
+
+
+
+
+
+
+</g>
+</svg>

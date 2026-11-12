@@ -1,0 +1,699 @@
+{
+  "repository": "https://github.com/Robertboy18/BlowupZoo",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "kind": "source-checks",
+  "scope": "Source text at the pinned revision. No Lean, Lake or Comparator run.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "dependencies": {
+    "Comparator": "e3dcf3083fc53d44b27a4431fabf7d43181583f5",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "LeanPDE": "a76a3f90bb54d8a3a419593417c0e31df60ea346",
+    "SymLean": "7e2b59f2a42cad9fff2ed591a385cff410542ce2",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "floatlib": "0fe4f0496153a1a494115af1fbcb825069cb4017",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "normalization": "Ignore comments and whitespace; identify lambda spellings ↦ and =>; preserve all other lexical tokens. Theorem statements are compared up to the := that begins the proof.",
+  "challenges": [
+    {
+      "label": "Forced Boussinesq",
+      "challengePath": "ComparatorChallenges/BoussinesqBlowup.lean",
+      "vocabularyPath": "BoussinesqBlowup/Main.lean",
+      "solutionPath": "BoussinesqBlowup/Solution.lean",
+      "configurationPath": "ComparatorChallenges/BoussinesqBlowup.json",
+      "configuration": {
+        "challenge_module": "ComparatorChallenges.BoussinesqBlowup",
+        "solution_module": "BoussinesqBlowup.Solution",
+        "theorem_names": [
+          "boussinesq_smooth_force_blowup"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "enable_nanoda": false
+      },
+      "challengeImports": [
+        "import Mathlib"
+      ],
+      "challengeLines": 88,
+      "challengeSha256": "ea9548636835341cd3c3e22ae3629d0f2e9c8f6ca2cec161a6fce4d3b3c8d8a3",
+      "sameOrder": true,
+      "declarations": [
+        {
+          "name": "BoussinesqBlowup.R2",
+          "kind": "abbrev",
+          "matched": true,
+          "normalizedSha256": "084d550218a2793e56bf0109384a90a30945d46c820eacab01c0e882c520aa62",
+          "referenceLine": 17,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 83,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L17",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L83"
+        },
+        {
+          "name": "BoussinesqBlowup.e",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "d6cd3f61b9d695bcd16f3c1f8f8f9c16959fd07a78cc47e38b8b25c90ec8e039",
+          "referenceLine": 19,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 86,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L19",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L86"
+        },
+        {
+          "name": "BoussinesqBlowup.pd",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "4943e35340a3a73843e0e94e22466e3bf9567d3daf26a5130813dfdadbb110dd",
+          "referenceLine": 21,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 90,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L21",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L90"
+        },
+        {
+          "name": "BoussinesqBlowup.pdt",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "e32ec544f7028cef9cf9586a11819060e896a222d667212756ac1106920e0ca6",
+          "referenceLine": 23,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 94,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L23",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L94"
+        },
+        {
+          "name": "BoussinesqBlowup.gradSize",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "34b3c52b80112d5e859398ae8d612eee18175fc4c773196b05d71cb7efece67d",
+          "referenceLine": 25,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 97,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L25",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L97"
+        },
+        {
+          "name": "BoussinesqBlowup.curl2",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "9048147fabb9ad9acfedae611b67eb56d9700a17e47be44ce4d14ae076b87f10",
+          "referenceLine": 27,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 100,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L27",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L100"
+        },
+        {
+          "name": "BoussinesqBlowup.div2",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "299bb5f1d19a1be1fd5aa3e934598e70de5343bb30776767ec42485bd2cb8b66",
+          "referenceLine": 30,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 104,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L30",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L104"
+        },
+        {
+          "name": "BoussinesqBlowup.advect",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "a175e7edba78aa9ba92c75bdf368f81e9aff73c5a6159fb0301ab00fe9163381",
+          "referenceLine": 33,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 109,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L33",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L109"
+        },
+        {
+          "name": "BoussinesqBlowup.InClassP",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "aec360c7af7c60a5bd54900baa5cc4ecfa840563f8da823be27ccd4d8aa98b27",
+          "referenceLine": 35,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 113,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L35",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L113"
+        },
+        {
+          "name": "BoussinesqBlowup.SmoothForce",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "61a6fa7441d6ca5a20cebb05979c8cd3e7ec22f3f87e4c255617a91ca36ea765",
+          "referenceLine": 38,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 118,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L38",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L118"
+        },
+        {
+          "name": "BoussinesqBlowup.ClassicalBoussinesq",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "18840df91adc9531bc1f525f6c4e02cdff3fc1430408cddacafe29e102cdcb70",
+          "referenceLine": 45,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 131,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L45",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L131"
+        },
+        {
+          "name": "BoussinesqBlowup.InLipschitzClass",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "2b8c9566f225d849057627ca8c3ece560bdb34bc2f45b2a2c94ad582abb8b2e9",
+          "referenceLine": 57,
+          "copyPath": "BoussinesqBlowup/Main.lean",
+          "copyLine": 155,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L57",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean#L155"
+        },
+        {
+          "name": "boussinesq_smooth_force_blowup",
+          "kind": "theorem",
+          "matched": true,
+          "normalizedSha256": "2b8ed5dbc63b267df3949b17fba4e92b70d19ac53566c947dee249a592e69b17",
+          "referenceLine": 75,
+          "copyPath": "BoussinesqBlowup/Solution.lean",
+          "copyLine": 28,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean#L75",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Solution.lean#L28"
+        }
+      ]
+    },
+    {
+      "label": "Forced Euler",
+      "challengePath": "ComparatorChallenges/EulerBlowup.lean",
+      "vocabularyPath": "EulerBlowup/Ring.lean",
+      "solutionPath": "EulerBlowup/Solution.lean",
+      "configurationPath": "ComparatorChallenges/EulerBlowup.json",
+      "configuration": {
+        "challenge_module": "ComparatorChallenges.EulerBlowup",
+        "solution_module": "EulerBlowup.Solution",
+        "theorem_names": [
+          "euler_smooth_force_blowup"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "enable_nanoda": false
+      },
+      "challengeImports": [
+        "import Mathlib"
+      ],
+      "challengeLines": 75,
+      "challengeSha256": "219ca1e5896876b68c2e63eb7a2e99c61474d5ab28a7a2e27fefa4cd7684aea0",
+      "sameOrder": true,
+      "declarations": [
+        {
+          "name": "EulerBlowup.SmoothForce",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "61a6fa7441d6ca5a20cebb05979c8cd3e7ec22f3f87e4c255617a91ca36ea765",
+          "referenceLine": 17,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 78,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L17",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L78"
+        },
+        {
+          "name": "EulerBlowup.R3",
+          "kind": "abbrev",
+          "matched": true,
+          "normalizedSha256": "6820fd2d09eecfb31a4714701b6d2874c8a25865920b4df42766a912e7cb7a48",
+          "referenceLine": 24,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 91,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L24",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L91"
+        },
+        {
+          "name": "EulerBlowup.e3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "6df3b83ea95efccda104c31cb7afdb051d264aa22ce8aae9775fbf03ba6d45a6",
+          "referenceLine": 26,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 94,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L26",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L94"
+        },
+        {
+          "name": "EulerBlowup.pd3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "ed06b201a33bf219c2a46f2a5bf1922e3721c67d98100370761fe1cc9a869431",
+          "referenceLine": 28,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 97,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L28",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L97"
+        },
+        {
+          "name": "EulerBlowup.pdt3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "6dd5b3d5368291ea75162253282ccd69a5c7d87ee3f15ae27db6367c91809c04",
+          "referenceLine": 30,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 100,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L30",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L100"
+        },
+        {
+          "name": "EulerBlowup.div3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "38a2701e805ec682fe89d266646184106d933efac5c344995bf68f7f88a55fc5",
+          "referenceLine": 32,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 102,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L32",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L102"
+        },
+        {
+          "name": "EulerBlowup.advect3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "0d70feb2f7f294d6cebcc93b0136f07b5067a93507db6491b0fb2602630385d4",
+          "referenceLine": 34,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 104,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L34",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L104"
+        },
+        {
+          "name": "EulerBlowup.curl3",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "bc25e018b425c39e6a61dcdb0e0fbf5381ceebbc5cb7a43946dbbf85e948473d",
+          "referenceLine": 36,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 107,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L36",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L107"
+        },
+        {
+          "name": "EulerBlowup.ClassicalEuler",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "104676869608a59a9706f2b5e75fc4506082f13366689c7f6bfb8329b783cb3c",
+          "referenceLine": 41,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 128,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L41",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L128"
+        },
+        {
+          "name": "EulerBlowup.InLipschitzClass3",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "43b778fc9707e0b51090a07fd6a2a086cbd0fa1d1b5191a9913e8aa918fb9baa",
+          "referenceLine": 50,
+          "copyPath": "EulerBlowup/Ring.lean",
+          "copyLine": 146,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L50",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Ring.lean#L146"
+        },
+        {
+          "name": "euler_smooth_force_blowup",
+          "kind": "theorem",
+          "matched": true,
+          "normalizedSha256": "8a41fd3881564b94144558ee212e103b7993cc4b582774029653bcd8a4005290",
+          "referenceLine": 64,
+          "copyPath": "EulerBlowup/Solution.lean",
+          "copyLine": 27,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean#L64",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/EulerBlowup/Solution.lean#L27"
+        }
+      ]
+    },
+    {
+      "label": "Affine core",
+      "challengePath": "ComparatorChallenges/AffineCore.lean",
+      "vocabularyPath": "AffineCore/Statement/External.lean",
+      "solutionPath": "AffineCore/Solution.lean",
+      "configurationPath": "ComparatorChallenges/AffineCore.json",
+      "configuration": {
+        "challenge_module": "ComparatorChallenges.AffineCore",
+        "solution_module": "AffineCore.Solution",
+        "theorem_names": [
+          "forced_boussinesq_affine_core_blowup"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "enable_nanoda": false
+      },
+      "challengeImports": [
+        "import Mathlib"
+      ],
+      "challengeLines": 279,
+      "challengeSha256": "0c7fca77ab5e710ae0cdce093d64db75d0eb83770069184cad5d70a368ab2e6a",
+      "sameOrder": true,
+      "declarations": [
+        {
+          "name": "ChainPlanar.R2",
+          "kind": "abbrev",
+          "matched": true,
+          "normalizedSha256": "084d550218a2793e56bf0109384a90a30945d46c820eacab01c0e882c520aa62",
+          "referenceLine": 30,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 44,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L30",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L44"
+        },
+        {
+          "name": "ChainPlanar.e",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "d6cd3f61b9d695bcd16f3c1f8f8f9c16959fd07a78cc47e38b8b25c90ec8e039",
+          "referenceLine": 34,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 48,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L34",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L48"
+        },
+        {
+          "name": "ChainPlanar.pd",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "4943e35340a3a73843e0e94e22466e3bf9567d3daf26a5130813dfdadbb110dd",
+          "referenceLine": 39,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 53,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L39",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L53"
+        },
+        {
+          "name": "ChainPlanar.pdt",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "e32ec544f7028cef9cf9586a11819060e896a222d667212756ac1106920e0ca6",
+          "referenceLine": 45,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 59,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L45",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L59"
+        },
+        {
+          "name": "ChainPlanar.gradSize",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "34b3c52b80112d5e859398ae8d612eee18175fc4c773196b05d71cb7efece67d",
+          "referenceLine": 50,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 64,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L50",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L64"
+        },
+        {
+          "name": "ChainPlanar.perpGrad",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "78a948f984773671f62487fdc8b86d68ffa4ab9e6d2abc5d1fba3cb705324647",
+          "referenceLine": 55,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 69,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L55",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L69"
+        },
+        {
+          "name": "ChainPlanar.curl2",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "9048147fabb9ad9acfedae611b67eb56d9700a17e47be44ce4d14ae076b87f10",
+          "referenceLine": 59,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 73,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L59",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L73"
+        },
+        {
+          "name": "ChainPlanar.div2",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "299bb5f1d19a1be1fd5aa3e934598e70de5343bb30776767ec42485bd2cb8b66",
+          "referenceLine": 64,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 78,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L64",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L78"
+        },
+        {
+          "name": "ChainPlanar.advect",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "a175e7edba78aa9ba92c75bdf368f81e9aff73c5a6159fb0301ab00fe9163381",
+          "referenceLine": 70,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 84,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L70",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L84"
+        },
+        {
+          "name": "ChainPlanar.InClassP",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "aec360c7af7c60a5bd54900baa5cc4ecfa840563f8da823be27ccd4d8aa98b27",
+          "referenceLine": 74,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 88,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L74",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L88"
+        },
+        {
+          "name": "ChainPlanar.SmoothForce",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "61a6fa7441d6ca5a20cebb05979c8cd3e7ec22f3f87e4c255617a91ca36ea765",
+          "referenceLine": 83,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 97,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L83",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L97"
+        },
+        {
+          "name": "ChainPlanar.ClassicalBoussinesq",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "18840df91adc9531bc1f525f6c4e02cdff3fc1430408cddacafe29e102cdcb70",
+          "referenceLine": 103,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 117,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L103",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L117"
+        },
+        {
+          "name": "ChainPlanar.InLipschitzClass",
+          "kind": "structure",
+          "matched": true,
+          "normalizedSha256": "2b8c9566f225d849057627ca8c3ece560bdb34bc2f45b2a2c94ad582abb8b2e9",
+          "referenceLine": 135,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 149,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L135",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L149"
+        },
+        {
+          "name": "AffineCore.External.Gfun",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "750a2ce4aba6e3a924877fc2a7c4f394ea0c2c40d213a1410a256c7d3adffce1",
+          "referenceLine": 159,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 172,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L159",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L172"
+        },
+        {
+          "name": "AffineCore.External.newtonPotential",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "0c1e3cb221d07c969fb8d79e04588fda96724cc33036765d876e6257f65013d2",
+          "referenceLine": 164,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 175,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L164",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L175"
+        },
+        {
+          "name": "AffineCore.External.biotSavart",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "8a59c5f5d6cbde2f4dac73b6fb8e15a1818bc490bf3d3d50a62305ec5b27088f",
+          "referenceLine": 168,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 178,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L168",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L178"
+        },
+        {
+          "name": "AffineCore.External.datumN0",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "0f33eb4c463e6680166322558253036b174864c56b0ecc8f931307ac6addc13c",
+          "referenceLine": 174,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 181,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L174",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L181"
+        },
+        {
+          "name": "AffineCore.External.IsRadialCutoff",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "e751fcaced517105a39e7458ce076995227752099467db1c25dd47dd316096b3",
+          "referenceLine": 180,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 185,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L180",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L185"
+        },
+        {
+          "name": "AffineCore.External.thetaIn",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "aa66f4ce575984605af981ce93ed048a2248322cbc953d08186a34b8123b285e",
+          "referenceLine": 189,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 191,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L189",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L191"
+        },
+        {
+          "name": "AffineCore.External.uIn",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "8bc8c1b29f95cba5cf682fa77a27b108af6332c4adbede7b87a65a1fc784eed7",
+          "referenceLine": 193,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 195,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L193",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L195"
+        },
+        {
+          "name": "AffineCore.External.Theorem1",
+          "kind": "def",
+          "matched": true,
+          "normalizedSha256": "071eafc022bf83a102e32463f43e69e67c1428a28d398305ff43d70ea6d7c977",
+          "referenceLine": 240,
+          "copyPath": "AffineCore/Statement/External.lean",
+          "copyLine": 203,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L240",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Statement/External.lean#L203"
+        },
+        {
+          "name": "forced_boussinesq_affine_core_blowup",
+          "kind": "theorem",
+          "matched": true,
+          "normalizedSha256": "4c9d2640c50ad33aeccb578f422242d52fb06df7939701a984c6135d8011109e",
+          "referenceLine": 278,
+          "copyPath": "AffineCore/Solution.lean",
+          "copyLine": 27,
+          "referenceUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean#L278",
+          "copyUrl": "https://github.com/Robertboy18/BlowupZoo/blob/main/AffineCore/Solution.lean#L27"
+        }
+      ]
+    }
+  ],
+  "matchedDeclarations": 46,
+  "lexicalScan": {
+    "sorry": 0,
+    "admit": 0,
+    "native_decide": 0,
+    "axiomDeclarations": 0
+  },
+  "certificates": {
+    "files": 664,
+    "pieces": 1897,
+    "differenceQuotientPieces": 0,
+    "decideKernel": 1333,
+    "families": [
+      "HB01234",
+      "HB567",
+      "HS123",
+      "HS45",
+      "HS67",
+      "OT3H",
+      "SubBox0",
+      "SubBox1",
+      "SubBox2",
+      "SubBox3",
+      "SubBox4",
+      "SubBox5",
+      "SubBox6",
+      "SubBox7"
+    ]
+  },
+  "librarySizes": {
+    "BoussinesqBlowup": {
+      "files": 1008,
+      "lines": 339298
+    },
+    "EulerBlowup": {
+      "files": 447,
+      "lines": 454784
+    },
+    "AffineCore": {
+      "files": 1118,
+      "lines": 306459
+    }
+  },
+  "printAxioms": [
+    "import BoussinesqBlowup.Solution",
+    "import EulerBlowup.Solution",
+    "import AffineCore.Solution",
+    "import NavierStokes.Comparator.Solution",
+    "import Euler.Comparator.Solution",
+    "import DeGregorio.Blowup",
+    "import DeGregorio.Comparator.Solution",
+    "import DeGregorio.Comparator.Extended",
+    "import NavierStokes.Nonuniqueness",
+    "import NavierStokes.Nonuniqueness.Eigenvalue.UnstableEigenvalue",
+    "import NavierStokes.Nonuniqueness.Eigenvalue.EigenvalueEnclosure",
+    "import NavierStokes.Nonuniqueness.Profile.RefinedResidualEnergy",
+    "",
+    "#print axioms boussinesq_smooth_force_blowup",
+    "#print axioms BoussinesqBlowup.Num.Cert.gradientBlowup",
+    "#print axioms euler_smooth_force_blowup",
+    "#print axioms EulerBlowup.Num.Cert.theorem01prime",
+    "#print axioms forced_boussinesq_affine_core_blowup",
+    "#print axioms AffineCore.StaircaseBlowupStatement.proof",
+    "#print axioms NavierStokes.Comparator.navier_stokes_breakdown_R3",
+    "#print axioms NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+    "#print axioms NavierStokesR3.theorem_1_1",
+    "#print axioms NavierStokes.PeriodicPaper.periodic_corollary",
+    "#print axioms Euler.euler_breakdown_R3",
+    "#print axioms Euler.exists_compact_smooth_euler_singularity",
+    "#print axioms Euler.exists_compact_smooth_euler_gradient_blowup",
+    "#print axioms DeGregorio.blowup",
+    "#print axioms DeGregorio.blowup_unique",
+    "#print axioms NavierStokes.nonuniqueness",
+    "#print axioms DeGregorioBlowup.deGregorio_blowup",
+    "#print axioms DeGregorioBlowup.deGregorio_blowup_extended",
+    "#print axioms NavierStokes.Nonuniqueness.Statement.of_unstableProfile",
+    "#print axioms NavierStokes.Nonuniqueness.theorem2",
+    "#print axioms NavierStokes.Nonuniqueness.unstableProfile",
+    "#print axioms NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates",
+    "#print axioms NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo",
+    "#print axioms NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert",
+    "#print axioms NavierStokes.Nonuniqueness.abs_integral_inner_frozenStationaryResidual_le"
+  ]
+}

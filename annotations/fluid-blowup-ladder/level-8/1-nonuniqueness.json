@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-8",
+  "kind": "theorem",
+  "note": "The README's statement of level 8 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.139328, 0.497199, 0.764482, 0.08333]
+      },
+      "title": "Level 8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 872358,
+          "physical_page_count": 24,
+          "quads": [
+            [0.139328, 0.497199, 0.901365, 0.497199, 0.901365, 0.520212, 0.139328, 0.520212],
+            [0.139328, 0.51237, 0.90381, 0.51237, 0.90381, 0.535245, 0.139328, 0.535245],
+            [0.139328, 0.527465, 0.903623, 0.527465, 0.903623, 0.55034, 0.139328, 0.55034],
+            [0.139328, 0.542559, 0.901362, 0.542559, 0.901362, 0.565435, 0.139328, 0.565435],
+            [0.139328, 0.557654, 0.293918, 0.557654, 0.293918, 0.580529, 0.139328, 0.580529]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.nonuniqueness",
+        "module": "NavierStokes.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.nonuniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.nonuniqueness : Statement :=",
+            "line": 249
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
+            "fragment": "L249"
+          }
+        }
+      }
+    }
+  ]
+}

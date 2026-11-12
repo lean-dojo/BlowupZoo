@@ -1,0 +1,38 @@
+{
+  "c22.small": {
+    "label": "$q^{2h}$",
+    "text": "The expansion parameter of the background: the ratio of axial to radial viscosity in the core. It tends to zero at the blowup point, but slowly, since $h<1/100$."
+  },
+  "c22.lambda": {
+    "label": "$q^{\\lambda_n}$",
+    "text": "The extra factor of the order $n$ correction, with $\\lambda_n=2nh$. With $h=1/200$, $\\lambda_1=0.01$."
+  },
+  "c22.picard": {
+    "label": "Picard series",
+    "text": "The solution of a linear integral equation written as the source, plus the integral operator applied to it, plus the operator applied twice, and so on."
+  },
+  "c22.word": {
+    "label": "word",
+    "text": "A product of the letters $\\mathcal K\\xi^2A_0$ and $\\mathcal K\\xi A_1\\partial_\\eta$, where $\\mathcal K$ integrates from the axis. The $k$th Picard term is a sum of $2^k$ words."
+  },
+  "c22.moments": {
+    "label": "moments $m_1,\\dots,m_5$",
+    "text": "The order $n$ integrals $m_1,\\dots,m_5$ of (5.10), analogues of the five running integrals (4.15). They must vanish for the new stress to stay in the annulus."
+  },
+  "c22.cutoff": {
+    "label": "cutoff",
+    "text": "A fixed smooth $\\chi$ equal to one on $[0,1/2]$ and zero on $[1,\\infty)$. The $j$th term is multiplied by $\\chi(a_jq)$, which is zero for $q\\ge1/a_j$."
+  },
+  "c22.borel": {
+    "label": "Borel sum",
+    "text": "A smooth function whose expansion in powers of $q$ is a given, possibly divergent, series. It is built by cutting off the $j$th term where $q\\ge1/a_j$, with $a_j$ growing fast."
+  },
+  "c22.stream": {
+    "label": "streamfunction",
+    "text": "The Stokes streamfunction $\\mathcal S$, with $u_z=\\partial_s\\mathcal S$ and $ru_r=-\\partial_z\\mathcal S$. Every field of this form is divergence free."
+  },
+  "c22.base": {
+    "label": "base field",
+    "text": "The summed background $(u_B,p_B)$ of Proposition 5.5: the leading flow plus all corrections, before any waves are added."
+  }
+}

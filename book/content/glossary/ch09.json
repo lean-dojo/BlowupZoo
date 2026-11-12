@@ -1,0 +1,42 @@
+{
+  "c09.towerdata": {
+    "label": "tower data",
+    "text": "The complete record of a construction: the base flow, the parameters of every layer, the parking times $t_k$, the start of each manoeuvre, the stirrer angle $\\psi(t)$, the chosen hump lengths, and for each layer its temperature, vorticity, velocity, phase and two propagators."
+  },
+  "c09.flatvalue": {
+    "label": "flat value",
+    "text": "The size $A_k=|\\Theta_k|\\,|\\xi_k|$ of layer $k$'s temperature gradient at its parking time $t_k$. Scaled by the diffusivity it is $\\mathfrak A_k=\\kappa A_k$, and the ratio of two consecutive flat values is $\\rho_k$."
+  },
+  "c09.stagetime": {
+    "label": "stage time",
+    "text": "The bound $\\varsigma_k=1.09/\\sigma_{k-1}+3.8/\\varpi_k$ on the length of stage $k$. The first term covers the free part before the manoeuvre, and the second the manoeuvre itself, which lasts at most $3.8$ units of slow time."
+  },
+  "c09.gaplaw": {
+    "label": "gap law",
+    "text": "The growth law of the flat values: $\\mathfrak A_0\\ge10^5$, every ratio at least $10^{10}$, a first ratio of at least $2.8\\times10^{23}$, and $\\rho_{n+1}\\ge e^{67}\\mathfrak A_n^{2.5+3.17(n-1)}$. It makes the stage times summable."
+  },
+  "c09.stirring": {
+    "label": "steering amplitude",
+    "text": "The number $\\mathrm{steer}_m$ that fixes the tilt $\\psi_0(m)=\\mathrm{steer}_m\\mathfrak A_{m-1}^{-1/3}$ of the manoeuvre that builds layer $m$. It is $0.45/\\sqrt2$ for the first two layers and $55.2\\,\\mathfrak A_{m-1}^{1/3}\\rho_{m-1}^{-1/2}$ after that."
+  },
+  "c09.landingfn": {
+    "label": "landing function",
+    "text": "The map that sends a hump length $D$ in $[0.2,1.60]$ to the new layer's vorticity entry $\\hat w_{k+1}$ at the end of the stage run with that hump. Its sign is the sign of the landing slope, and a zero means the new layer parks."
+  },
+  "c09.bootstrap": {
+    "label": "bootstrap",
+    "text": "The argument that closes the circle between the stage estimates and the dressing box. Weak carried bounds on $[t_k,t_s)$ give strong records at $t_s$ and weak bounds a little beyond, and induction on the reals spreads this over the whole stage."
+  },
+  "c09.escalation": {
+    "label": "escalation",
+    "text": "The rule that decides each layer's $\\beta$. The first two layers use $1/80$, and afterwards $\\beta$ is halved exactly when the escalation condition holds for the halved value. The halvings happen infinitely often, so $\\beta$ tends to zero."
+  },
+  "c09.prefix": {
+    "label": "prefix",
+    "text": "A tower finished through some stage $n$. Consecutive prefixes agree on everything up to stage $n$, and each is obtained from the one before by one application of Theorem H."
+  },
+  "c09.glue": {
+    "label": "glue",
+    "text": "The passage from the sequence of prefixes to one infinite tower. Every field of the glued tower is the value on which all prefixes from some point on agree, so nothing is approximated."
+  }
+}

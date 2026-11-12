@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "description": "Public numerical inputs used by the De Gregorio profile and certificate modules.",
+  "retrieved_on_utc": "2026-09-19",
+  "paper": {
+    "authors": [
+      "Jiajie Chen",
+      "Thomas Y. Hou",
+      "De Huang"
+    ],
+    "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+    "arxiv_version": "1905.06387v3",
+    "url": "https://arxiv.org/abs/1905.06387v3",
+    "source_reference": "[3]",
+    "profile_sections": [
+      "4.1",
+      "supplementary 7.3.1"
+    ],
+    "velocity_quadrature_error_reference": "supplementary 7.3.1, additional error 2 * 10^-19"
+  },
+  "public_folder": {
+    "cited_url": "https://www.dropbox.com/sh/jw3hkkgx9q6m9fj/AAC46ea4QorTCNAzVTkMQQnOa?dl=0",
+    "resolved_url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AAIwdWi7f-52En6SRSQn9x0?rlkey=n1981ck3bfa59c6vmafluubnb&dl=0"
+  },
+  "hash_semantics": "SHA-256 of the complete downloaded file bytes before parsing; no newline normalization, MATLAB re-save, or numerical modification.",
+  "files": [
+    {
+      "path_in_public_folder": "Post_Processing/w8000.mat",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AG56DNgza1yXEXdnad4br8c/Post_Processing/w8000.mat?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 58369,
+      "sha256": "d29aab2de3d411b95565859493fb9bdc1b107932c7f3ba767dbd31ef5bd18cb2"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/Fine_profile.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AEYYntOGnsSyFGbQcaLmBqs/Post_Processing/Fine_profile.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 1288,
+      "sha256": "7905afd51b92155ae4f416e8d92e19e0aeb22a39a3c82c1390206caa868c0c60"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/PW_poly3.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/ALR4_QvmLvLcOgYa9ppHCBw/Post_Processing/PW_poly3.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 198,
+      "sha256": "5d9a289dd1bbbea77baea9fab624bae522dfc5a57bd5ddaa99baf0f201d6f180"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/CS_Interpolate.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AEnOvhlJfnJtiJRZP7Dssxw/Post_Processing/CS_Interpolate.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 820,
+      "sha256": "58f6562efb31db05f0a2f30e02b8494fe68fb0a4e7f35514d8d7d6aa59d7ac03"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/CS_Process_w.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AOjcrzkQ9pqun94CncqsNPM/Post_Processing/CS_Process_w.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 238,
+      "sha256": "687c1bb604bc187ea9222d54dd9620c7361e13de12c4ac353a66f04dcbc0855d"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/CubicSpline_Operator.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AD3tlu2CuIuWhrvhAeVnNR8/Post_Processing/CubicSpline_Operator.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 1058,
+      "sha256": "498c3740a187e72e667dfca486ee9394b264d19e7a5c8e73295a238a0964a489"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/hilb_fast.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AK23Z2pz0WQ1hh3NlSe5Vl4/Post_Processing/hilb_fast.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 1205,
+      "sha256": "2b3845d687c7ba978f44df80dca8ac60573d2b839f397894f4d85f12c747188a"
+    },
+    {
+      "path_in_public_folder": "Post_Processing/myhilbu_fast.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AFockrt_uS7y1z4poxFWc5k/Post_Processing/myhilbu_fast.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 4737,
+      "sha256": "f0784ea985a13979851f06be7da72044f3c20c5b84fab5af50de5bce49b58d95"
+    },
+    {
+      "path_in_public_folder": "Computer_aided_Materials/main.m",
+      "url": "https://www.dropbox.com/scl/fo/ddtzu61js8t2oa3srz23l/AGluzQ9LyqWN2gc_JPiu_Io/Computer_aided_Materials/main.m?rlkey=n1981ck3bfa59c6vmafluubnb&dl=1",
+      "bytes": 1713,
+      "sha256": "d357b7693f6c3fab851a2cb4202ff170a3df60d1b691de80b0de5193dc038886"
+    }
+  ],
+  "extraction": {
+    "reader": "Python scipy.io.loadmat with struct_as_record=True and squeeze_me=False; MAT content is parsed as inert arrays, without executing MATLAB or INTLAB code.",
+    "index_convention": "MATLAB indices below are one-based; Python indices are zero-based.",
+    "exact_number_conversion": "float(value).as_integer_ratio() gives the exact rational represented by the finite IEEE 754 binary64 value; no decimal-text conversion or additional rounding is used.",
+    "word_conversion": "struct.unpack('<Q', struct.pack('<d', float(value)))[0] yields the 64-bit encoding as an integer; signed zero is preserved in the encoding.",
+    "raw_profile": {
+      "owner_module": "DeGregorio.Profiles.Data.Replay",
+      "file": "Post_Processing/w8000.mat",
+      "variable": "w",
+      "storage": "8001 x 1 binary64 array.",
+      "mapping": "MATLAB w(k+1,1), for k=0,...,8000, becomes entry k mod 128 in rawProfileWords[k div 128]. Each value is copied by word_conversion; no endpoint or interior value is changed.",
+      "last_word": "0x3c3427ab1d7d7366",
+      "subsequent_transformations": "Data/Replay.lean models Fine_profile.m:10 assigning the last value to positive zero and lines 21-24 performing thirty simultaneous sweeps. rawProfileWords retains the original last word."
+    }
+  },
+  "source_locations": {
+    "normalization_and_smoothing": "Post_Processing/Fine_profile.m:9-24",
+    "slope_solve": "Post_Processing/CS_Process_w.m and CubicSpline_Operator.m",
+    "hermite_basis": "Post_Processing/PW_poly3.m",
+    "sampling_coordinates": "Post_Processing/CS_Interpolate.m:4-6,21",
+    "velocity_matrix_construction": "Post_Processing/hilb_fast.m and myhilbu_fast.m",
+    "loaded_velocity_padding": "Computer_aided_Materials/main.m:44-50"
+  },
+  "slope_candidate": {
+    "owner_module": "DeGregorio.Certificates.SlopeResidual.Data",
+    "generation": "Independent Thomas solve of the exact h = 1/800 spline system using mpmath at 100 decimal digits, then rounded to binary64.",
+    "interpretation": "The retained integer numerators and binary64 words specify the candidate exactly. Lean checks their decoding and residual bounds; correctness does not depend on the numerical solver.",
+    "source_distinction": "This independently generated candidate is not identified with the missing MATLAB slope vector."
+  },
+  "verification_boundary": [
+    "This record identifies the external snapshot. The Lean kernel does not parse the MAT file or prove the recorded SHA-256 hashes; independent extraction and byte checks establish the data correspondence recorded here.",
+    "The Lean development does not reconstruct the unsaved MATLAB nodal slope vector, the dense Hilbert/INTLAB computation, or the weighted residual quadratures. The independent slope candidate and its Lean certificates are separate."
+  ],
+  "profile_generation": {
+    "reproduced_on_utc": "2026-09-22",
+    "source_validation": "Require exactly 58369 complete bytes and SHA-256 d29aab2de3d411b95565859493fb9bdc1b107932c7f3ba767dbd31ef5bd18cb2 before scipy.io.loadmat; reject wrong w shape, non-binary64 dtype, complex or non-finite entries.",
+    "normalization": "Preserve all raw words in rawProfileWords. Replace only node 8000 with positive zero before smoothing; preserve both endpoints during every sweep.",
+    "smoothing": {
+      "sweeps": 30,
+      "arithmetic": "IEEE 754 binary64, round-to-nearest ties-to-even, one rounding after each operation; no fused multiply-add.",
+      "operation_order": [
+        "a = left / 4.0",
+        "b = 0.5 * center",
+        "c = a + b",
+        "d = 0.25 * right",
+        "next = c + d"
+      ],
+      "update": "Simultaneous: every operand comes from the preceding full stage.",
+      "windows": "For chunk b and stage s, emit indices max(0,128*b-(31-s)) through min(8001,128*(b+1)+(31-s))-1.",
+      "stage_windows": 1953
+    },
+    "slope_proposal": {
+      "arithmetic": "mpmath 100 decimal digits; repeat at 150 digits and require identical binary64 rounding of all 8001 entries.",
+      "input": "Exact integer ratios of independently recomputed stage-30 binary64 values.",
+      "system": [
+        "2*m[0]+m[1]=2400*(v[1]-v[0])",
+        "m[i-1]+4*m[i]+m[i+1]=2400*(v[i+1]-v[i-1]), 1<=i<8000",
+        "m[8000]=400*(3*v[8000]-4*v[7999]+v[7998])"
+      ],
+      "solver": "Thomas elimination in increasing index order, then back substitution in decreasing index order; final conversion of each result to binary64.",
+      "common_denominator": 73786976294838206464,
+      "integer_residual_budget": 10240,
+      "claims_matlab_slope_recovery": false
+    },
+    "outputs": {
+      "raw_profile": "Profiles/Data/raw-profile.json, decoded by Profiles/Data/Replay.lean.",
+      "smoothing": "Profiles/Data/Smoothing/candidates.json, checked by Profiles/Data/Replay.lean.",
+      "slope_data": "Certificates/SlopeResidual/Data.lean and Certificates/SlopeResidual/Data/candidates.json.",
+      "integer_checks": [
+        "Certificates/SlopeResidual/Rows.lean",
+        "Certificates/SlopeResidual/InteriorControlChecks.lean",
+        "Certificates/PsiFloor.lean",
+        "Certificates/WeightFloor/IntegerControls.lean",
+        "Certificates/ProfileFactors/Checks.lean"
+      ]
+    },
+    "candidates_sha256": "72687c23f279a312a944c49972e8dae65957611cde96887b8c536c8ca4b1d169",
+    "candidate_hash_semantics": "UTF-8 bytes of candidates.json emitted with indent=2 and a final newline; array words are unsigned integer encodings. Metadata and key order match the historical residual candidate interchange record.",
+    "integer_checks": {
+      "slope_rows": 8001,
+      "interior_nodes": 7999,
+      "psi_panels": 8000,
+      "weight_panels": 8000,
+      "factor_panels": 9600,
+      "max_normalized_residual": 10240
+    },
+    "reproduction_environment": {
+      "python": "3.12.13",
+      "numpy": "2.5.0",
+      "scipy": "1.18.0",
+      "mpmath": "1.3.0"
+    },
+    "trust_boundary": "Python proposes literals and performs independent diagnostics. Lean remains responsible for FloatLib replay, exact decodings, integer predicate proofs and their mathematical soundness. Neither the MAT hash nor the numerical solver is a Lean theorem."
+  },
+  "residual_generation": {
+    "reproduced_on_utc": "2026-09-30",
+    "input": "Fresh profile candidate regenerated in the same process from the pinned w8000.mat, thirty simultaneous binary64 sweeps, and the 100/150-digit Thomas solve. No saved candidate/block JSON is a solver input.",
+    "candidates_sha256": "72687c23f279a312a944c49972e8dae65957611cde96887b8c536c8ca4b1d169",
+    "arithmetic": "Python fractions.Fraction throughout Hermite translation, differentiated jets, logarithm enclosures, primitive differences, dyadic rounding, reflections, sums and point interval operations.",
+    "logarithm": {
+      "reduction_fuel": 64,
+      "terms": 48,
+      "rule": "Reduce absolute nonzero arguments by exact powers of two toward [1,2] for at most 64 steps. Use odd exponents j < max(terms,1), center sum(2*t^j/j), geometric error radius 2*abs(t)^terms/(1-abs(t))/terms, intersect with [1-1/q,q-1], then add the signed log(2) exponent interval. Totalized log(0)=0.",
+      "scope": "Historical untrusted proposal arithmetic. The Lean evaluator uses FloatLib logBounds? at degree 96 for terms=48 and proves containment in these preserved bounds."
+    },
+    "panels": {
+      "mesh_width": "1/800",
+      "count": 8000,
+      "dyadic_bits": 100,
+      "rounding_order": "Evaluate each translated jet-log primitive difference exactly; round each complete panel outward to 2^-100 BEFORE adding/subtracting its reflected panel or summing blocks. Each block has 100 panels; each family has 80 blocks."
+    },
+    "families": [
+      {
+        "name": "Ten",
+        "derivative": 0,
+        "reflection": "odd difference",
+        "x": "10"
+      },
+      {
+        "name": "MidVelocity",
+        "derivative": 0,
+        "reflection": "odd difference",
+        "x": "8001/1600"
+      },
+      {
+        "name": "MidPV",
+        "derivative": 1,
+        "reflection": "even sum",
+        "x": "8001/1600"
+      },
+      {
+        "name": "MidCurvature",
+        "derivative": 2,
+        "reflection": "odd difference",
+        "x": "8001/1600"
+      }
+    ],
+    "outputs": {
+      "families": "Certificates/Residual/{Ten,MidVelocity,MidPV,MidCurvature}.lean records the proposed dyadic endpoints; each combined certificate module checks the full family with CEGA and derives its real bound.",
+      "point_bounds": "Certificates/Residual/Point.lean and Certificates/Residual/Canonical/Point.lean include the candidate slope error before the bounds are transferred to the exact reference."
+    },
+    "point_proposals": {
+      "numerical_bounds": 9,
+      "comparison_modules": [
+        "Certificates/Residual/Normalization.lean",
+        "Certificates/Residual/Point.lean",
+        "Certificates/Residual/Canonical/Point.lean"
+      ],
+      "rule": "Use fresh block sums divided by the Lean pi enclosure; include the final candidate slope times log(abs(x+10))-log(abs(x-10)) before curvature division. Evaluate exact candidate jets at panel 4000, x=8001/1600. Reconstruct residual, derivative and canonical correction with the Lean interval formulas.",
+      "decimal_bounds": "Round each exact interval outward to 10^-15. The final canonical bound is the sum of the separately rounded residual and correction bounds, matching the reviewed bridge proposal convention. Both exact containment and equality of every proposed pair are checked.",
+      "external_proof_inputs": {
+        "pi": [
+          "314159265358979323846/100000000000000000000",
+          "314159265358979323847/100000000000000000000"
+        ],
+        "slope_error": "5/36028797018963968"
+      },
+      "source_vs_numeric_scope": "The nine numerical bounds are regenerated. The three handwritten point module bodies are hash-checked source recipes and comparison targets, not emitted or claimed as regenerated theorem text."
+    },
+    "origins_sha256": "3e9c433978b922d026d28ba29bf447c2f70f1b67dcc10c8d0c3a8b9e4a6d9a33",
+    "record_sha256": {
+      "residual/blocks/MidCurvature.json": "212b7828b79a118e7db548f69070cb49a3bcd45c4ab4dd0c8c771f6187d069f2",
+      "residual/blocks/MidPV.json": "999d2fbe9bb3210b3ce2f07c9a96ebfea342ce3a0867a7fcbf6402df07447672",
+      "residual/blocks/MidVelocity.json": "3a0331440f60866ba078bbd8cb0f0f2877055df2473dbc79a56052fd13a17346",
+      "residual/blocks/Ten.json": "9ba9106474b9a250943fb87bb3dd0b958ca658b7542f1caed4ff4e4e2b2605a4",
+      "residual/points.json": "ae7e9d4f292b7e24f912c11ff87e60b63f2b06bf5effb167ef14322c1f7622fb"
+    },
+    "origin_semantics": "Hashes of the source scripts, formula map, and Lean recipes inspected for the proposal run recorded above. They identify that historical extraction; they are not hashes of the reorganized source tree. The historical checkout had no Git metadata, so no revision is inferred.",
+    "trust_boundary": "The rational endpoints are untrusted proposals. Lean checks containment for each finite family, transfers sum membership to the stored numerator intervals, and derives the real estimates through analytic soundness theorems.",
+    "remaining_extraction_gaps": [
+      "Dense w/wx/u and Hilbert matrix construction, INTLAB propagation, saved residual/quadrature data and dense-to-canonical enclosure relations are not reconstructed. The unsaved original MATLAB nodal slope vector remains unidentified."
+    ]
+  }
+}

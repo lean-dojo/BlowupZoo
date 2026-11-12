@@ -1,0 +1,60 @@
+{
+  "id": "affine-core",
+  "title": "An exactly affine core",
+  "chapter": "an-exactly-affine-core",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "AffineCore.Fields.baseTheta",
+      "title": "The base temperature, swapped to an exactly linear profile"
+    },
+    "AffineCore.Assembly.BaseProfileSwap",
+    "AffineCore.Assembly.BaseTemperatureForce",
+    {
+      "name": "AffineCore.Along.hasDerivAt_zeta",
+      "title": "The conormal of a layer along the stage equations"
+    },
+    "AffineCore.TwoScale.LevelZeroShearStatement",
+    "AffineCore.TwoScale.NestingCoreStatement",
+    {
+      "name": "AffineCore.Readings.Gbelow",
+      "title": "The gradient that a layer reads from the layers below"
+    },
+    "AffineCore.Readings.acoef",
+    {
+      "name": "AffineCore.StageField.fieldWith",
+      "title": "The stage equations on the core"
+    },
+    "AffineCore.Protocol.scheduleOf",
+    "AffineCore.Protocol.StageSetup",
+    {
+      "name": "AffineCore.Protocol.StageSetup.lam",
+      "title": "The landing root"
+    },
+    "AffineCore.Protocol.StageSetup.landing",
+    "AffineCore.Protocol.protocolData",
+    "AffineCore.Protocol.readout",
+    "AffineCore.SkeletonReadout",
+    "AffineCore.logGain",
+    {
+      "name": "AffineCore.Cascade.CascadeLemmaIi",
+      "title": "Each layer is exactly affine on the core"
+    },
+    "AffineCore.Cascade.CascadeLemmaIii",
+    "AffineCore.Fields.forceTheta",
+    "AffineCore.Fields.IsAssembled",
+    {
+      "name": "AffineCore.LemmaS.LemS",
+      "title": "Lemma S, the analysis of the stages"
+    },
+    "AffineCore.LemmaS.LemmaSFacts",
+    {
+      "name": "AffineCore.TheoremA.ThmAClosed",
+      "title": "Theorem A, time regularity of the skeleton"
+    },
+    {
+      "name": "AffineCore.Assembly.XClassUniquenessStatement",
+      "title": "Uniqueness in the Lipschitz class"
+    }
+  ]
+}

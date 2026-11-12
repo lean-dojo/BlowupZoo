@@ -1,0 +1,69 @@
+{
+  "generator": "scripts/statement_sheets.py",
+  "tools": {
+    "pandoc": "pandoc 3.9",
+    "lualatex": "LuaHBTeX, Version 1.13.0 (TeX Live 2021)"
+  },
+  "sheets": {
+    "level-0": {
+      "file": "level-0.pdf",
+      "pages": 2,
+      "sha256": "8dda2200af85e9341d6cc79cc3a4d0dd86150d26779ea7efbfcaaaac57e36099",
+      "text_sha256": "68936c9cb863e085a2f6920c6928ba240c7c6effe3a6c0292a62b8c621e55498"
+    },
+    "level-1": {
+      "file": "level-1.pdf",
+      "pages": 4,
+      "sha256": "6d098d7d442e42955ddfc65d1604dc79b7b2c20fe59cc267ff246b69771a3871",
+      "text_sha256": "0f26467f52ccf938438bc2c07f336e13c932c2c760fbbdbba7a6a0c55f7f884e"
+    },
+    "level-2": {
+      "file": "level-2.pdf",
+      "pages": 3,
+      "sha256": "1cf2410011872fa91e2f1af0064834da5d5ae61d039c8055672803c525d94a1d",
+      "text_sha256": "e425f8329a554fc7da4db90a9eab1ac4735d44af55c9cdfeded9001097420240"
+    },
+    "level-3": {
+      "file": "level-3.pdf",
+      "pages": 3,
+      "sha256": "116ab5a55d50912b76794cfcdde8889848daa7df702a06d8ca7737707d3c13e6",
+      "text_sha256": "4899a8010d0d4d3db2b3594449bd3e363c1db3e320b9df6669951a289cdd0697"
+    },
+    "level-4": {
+      "file": "level-4.pdf",
+      "pages": 6,
+      "sha256": "a5ae34a2c9184a3f37eae83efe2877ab71439075100bd9dbb50d5dfd7b22557c",
+      "text_sha256": "7cafc99d51588689fd71c41c949effe498e35da12217e85666e13b53d77182ec"
+    },
+    "level-5": {
+      "file": "level-5.pdf",
+      "pages": 6,
+      "sha256": "65a7ca68161fc823a8a41fbcda6b0bfb31ff0e7a5de7481e50d5c84e78ce612e",
+      "text_sha256": "86e342c4cae7bedbc3e2267af83b6b0a20b9dd0a0deae6edbc4ae1f3fa456ebf"
+    },
+    "level-6": {
+      "file": "level-6.pdf",
+      "pages": 7,
+      "sha256": "1f37945fe51535ad94bc8549dc125fe80d49f43fa0cdec28621c39e5d3bdc450",
+      "text_sha256": "ce508cde7ec6e1a6f4f204e07f6dc756193a78e6a326474b3ea510656b7f67f8"
+    },
+    "level-7": {
+      "file": "level-7.pdf",
+      "pages": 8,
+      "sha256": "3f70c32b24ecdf2859521bba68af17c7bedbbda5ace335266899b46574349937",
+      "text_sha256": "e823d32eec85b624b6eb0a9c6f905bffc3701debda20275bf2a296ecbc2fe05d"
+    },
+    "level-8": {
+      "file": "level-8.pdf",
+      "pages": 4,
+      "sha256": "3e6ae86595632b42e87e4cdc5653bb00d92ac19e91417816e43e65ed861959a3",
+      "text_sha256": "482f9d59c210770b44953f65260540c7a4176b3b6cb8854cac75bb925aa89d63"
+    },
+    "ladder-sheets": {
+      "file": "ladder-sheets.pdf",
+      "pages": 41,
+      "sha256": "5a8f6b97e06b4e3286bd139f006cba68fea3ffdd035f264e6c7f3c5a769eb31d",
+      "text_sha256": "753ab327e65fd996deccc782786f3f9e0d0b2695465ec6a85e2bf953fdab38f4"
+    }
+  }
+}

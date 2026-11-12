@@ -1,0 +1,284 @@
+{
+  "level": 1,
+  "title": "Burgers' equation",
+  "summary": "The statement of our own ladder text",
+  "equation": "$u_t + u\\,u_x = 0$ on the line, with $u(0, x) = u_0(x)$.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`): the statement of the level in the README and chapter 34 of the book. The module doc of `Burgers.Blowup` cites L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, 2010, §3.4.1. We did not set the Lean statement against that text.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "a1bcd888225de5e3311670a0b8f706b297efa3d327046101b755ec19446d2fa9"
+    }
+  },
+  "scope": "All bounded $C^1$ data whose slope attains a negative minimum. LeanPDE's theorems behind it cover every scalar law $u_t + a(u)\\,u_x = 0$ with $a$ of class $C^1$; here $a$ is the identity.",
+  "comparisons": [
+    {
+      "id": "gradient-blowup",
+      "heading": "The statement and `Burgers.gradient_blowup`",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 1 in the README",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "For a bounded C¹ datum whose slope has a negative minimum m, the characteristic solution of uₜ + u uₓ = 0 solves it for 0 < t < T = −1/m, and its slope blows up as t approaches T. For T' > T, no function that is C¹ near every point of the strip 0 ≤ t ≤ T' solves the equation there and takes the datum at t = 0."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "Level 1 in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            3,
+            4
+          ],
+          "quote": "On the characteristic $x = \\xi + t u_0(\\xi)$ the solution keeps the value $u_0(\\xi)$, and differentiating in $\\xi$ gives its slope there: $u_x(t, \\xi + t u_0(\\xi)) = \\frac{u_0'(\\xi)}{1 + t\\,u_0'(\\xi)}$. If $u_0'$ has a negative minimum $m = u_0'(\\xi_0)$, the denominators first vanish at $T = -1/m$, on the line from $\\xi_0$, and there the slope is $-w(t)$ for the level 0 solution $w$ of $w' = w^2$ from $w(0) = -m$ [2]. `Burgers.gradient_blowup` states this for every bounded $C^1$ profile. The characteristic solution has shock time $T$, the lifespan of $w$. It is $C^1$, solves the equation for $0 < t < T$ and keeps the bound of the profile. Its slope on the line from $\\xi_0$ is $-w(t)$, so it tends to infinity in absolute value as $t$ increases to $T$, and no $C^1$ solution from $u_0$ exists on $[0, T']$ for any $T' > T$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Burgers.gradient_blowup",
+          "file": "Burgers/Blowup.lean",
+          "line": 73,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For a bounded C¹ datum",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hu₀ : ContDiff ℝ 1 u₀) (hM : ∀ x, |u₀ x| ≤ M)",
+              "file": "Burgers/Blowup.lean",
+              "line": 73
+            }
+          ],
+          "grade": "Same",
+          "why": "$u_0$ is $C^1$ on the line and bounded by $M$."
+        },
+        {
+          "paper": "whose slope has a negative minimum m",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hmin : ∀ x, deriv u₀ ξ₀ ≤ deriv u₀ x) (hneg : deriv u₀ ξ₀ < 0)",
+              "file": "Burgers/Blowup.lean",
+              "line": 74
+            }
+          ],
+          "grade": "Same",
+          "why": "The minimum is attained, at a point $\\xi_0$, and $m = u_0'(\\xi_0) < 0$."
+        },
+        {
+          "paper": "the characteristic solution of uₜ + u uₓ = 0 solves it for 0 < t < T = −1/m",
+          "from": "R",
+          "lean": [
+            {
+              "text": "let T := -1 / deriv u₀ ξ₀",
+              "file": "Burgers/Blowup.lean",
+              "line": 75
+            },
+            {
+              "text": "let u := conservationClassicalSolution id u₀",
+              "file": "Burgers/Blowup.lean",
+              "line": 76
+            },
+            {
+              "text": "(∀ p : ℝ^2, p 0 ∈ Ioo 0 T → ContDiffAt ℝ 1 u p ∧ (∂[(0 : Fin 2)] u) p + u p * (∂[(1 : Fin 2)] u) p = 0)",
+              "file": "Burgers/Blowup.lean",
+              "line": 80
+            },
+            {
+              "text": "def conservationClassicalSolution (a u₀ : ℝ → ℝ) (p : ℝ^2) : ℝ := u₀ (conservationFootpoint a u₀ p)",
+              "repo": "LeanPDE",
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+              "line": 128
+            }
+          ],
+          "grade": "Same",
+          "why": "A point $p$ of $\\mathbb{R}^2$ is $(t, x) = (p_0, p_1)$, and $\\partial_0$, $\\partial_1$ are the derivatives in $t$ and $x$. The solution is $u_0$ at the foot of the characteristic through $p$. Lean also states that it is $C^1$ at every point with $0 < t < T$."
+        },
+        {
+          "paper": "The characteristic solution has shock time $T$, the lifespan of $w$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "conservationShockTime id u₀ = (T : WithTop ℝ)",
+              "file": "Burgers/Blowup.lean",
+              "line": 77
+            },
+            {
+              "text": "T = NonlinearHeat.odeBlowUpTime 2 (-deriv u₀ ξ₀)",
+              "file": "Burgers/Blowup.lean",
+              "line": 78
+            },
+            {
+              "text": "{t | 0 ≤ t ∧ ∃ ξ : ℝ, 1 + t * deriv a (u₀ ξ) * deriv u₀ ξ = 0}",
+              "repo": "LeanPDE",
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+              "line": 174
+            }
+          ],
+          "grade": "Same",
+          "why": "The shock time of LeanPDE is the infimum of the times $t \\ge 0$ at which $1 + t\\,u_0'(\\xi)$ vanishes for some $\\xi$. $T$ is also the blowup time of level 0 for $w' = w^2$ from $w(0) = -m$."
+        },
+        {
+          "lean": [
+            {
+              "text": "(∀ x, u !₂[0, x] = u₀ x)",
+              "file": "Burgers/Blowup.lean",
+              "line": 79
+            },
+            {
+              "text": "(ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) (ξ : ℝ) : conservationClassicalSolution a u₀ !₂[t, conservationCharPosition a u₀ t ξ] = u₀ ξ",
+              "repo": "LeanPDE",
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+              "line": 148
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean states the case $t = 0$: the solution takes the datum. For $0 \\le t < T$ the sentence is a theorem of LeanPDE, quoted second (`conservationClassicalSolution_characteristic`; the position on the characteristic is $\\xi + t\\,a(u_0(\\xi))$, and $a$ is the identity here). It is not a clause of this theorem: an omission of the statement, not of the library. Continuity at $t = 0$ is not stated, as the module doc says.",
+          "paper": "On the characteristic $x = \\xi + t u_0(\\xi)$ the solution keeps the value $u_0(\\xi)$",
+          "from": "B"
+        },
+        {
+          "paper": "differentiating in $\\xi$ gives its slope there: $u_x(t, \\xi + t u_0(\\xi)) = \\frac{u_0'(\\xi)}{1 + t\\,u_0'(\\xi)}$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ t ∈ Ioo 0 T, (∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀] = -NonlinearHeat.odeSolution 2 (-deriv u₀ ξ₀) t)",
+              "file": "Burgers/Blowup.lean",
+              "line": 83
+            },
+            {
+              "text": "(ht0 : 0 < t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) (ξ : ℝ) : (∂[(1 : Fin 2)] (conservationClassicalSolution a u₀)) !₂[t, conservationCharPosition a u₀ t ξ] = deriv u₀ ξ / (1 + t * deriv a (u₀ ξ) * deriv u₀ ξ)",
+              "repo": "LeanPDE",
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+              "line": 273
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean states the slope on the characteristic from $\\xi_0$ only, for $0 < t < T$, where the formula gives $m/(1 + mt) = -w(t)$. For every $\\xi$ the formula is a theorem of LeanPDE, quoted second (`partialDeriv_space_conservationClassicalSolution_characteristic`), which the proof applies at $\\xi_0$ (line 108). It is not a clause of this theorem: an omission of the statement, not of the library.",
+          "cited": [
+            {
+              "file": "Burgers/Blowup.lean",
+              "line": 108,
+              "text": "· have h := partialDeriv_space_conservationClassicalSolution_characteristic contDiff_id hu₀"
+            }
+          ]
+        },
+        {
+          "paper": "It is $C^1$, solves the equation for $0 < t < T$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ p : ℝ^2, p 0 ∈ Ioo 0 T → ContDiffAt ℝ 1 u p ∧ (∂[(0 : Fin 2)] u) p + u p * (∂[(1 : Fin 2)] u) p = 0)",
+              "file": "Burgers/Blowup.lean",
+              "line": 80
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean has $C^1$ at every point with $0 < t < T$, and the equation there. If the range $0 < t < T$ is read for the two verbs, as in the module doc (line 20), this is the sentence. Read as $C^1$ up to $t = 0$, the sentence says more: there the theorem states the datum only (docstring, lines 66 and 67). We take this less favourable reading. LeanPDE proves $C^1$ up to $t = 0$ from the side $t \\ge 0$ (`contDiffWithinAt_conservationClassicalSolution`, line 216 of the LeanPDE file of rows 5 and 6); this is not a clause here.",
+          "cited": [
+            {
+              "file": "Burgers/Blowup.lean",
+              "line": 20,
+              "text": "`t = 0`, is `C¹` and solves the equation on `(0, T)`, it stays within the bound of the datum, and"
+            },
+            {
+              "file": "Burgers/Blowup.lean",
+              "line": 66,
+              "text": "* takes the datum at `t = 0`, is `C¹` and solves the equation on `0 < t < T`, and is bounded by"
+            },
+            {
+              "file": "Burgers/Blowup.lean",
+              "line": 67,
+              "text": "the bound of the datum; the theorem does not say that `u` is continuous at `t = 0`;"
+            },
+            {
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+              "line": 216,
+              "text": "theorem contDiffWithinAt_conservationClassicalSolution {a u₀ : ℝ → ℝ}",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "keeps the bound of the profile",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ p, |u p| ≤ M)",
+              "file": "Burgers/Blowup.lean",
+              "line": 82
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The bound $M$ of the datum. Lean states it at every point of the plane, because `u` is a total function. The theorem asserts the equation for $0 < t < T$ only, and the datum at $t = 0$. Outside $0 \\le t < T$ the bound is not a statement about a solution that the theorem gives: where characteristics cross, the value of `u` is $u_0$ at a point that `Function.invFun` picks (line 125 of the same LeanPDE file).",
+          "cited": [
+            {
+              "file": "PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+              "line": 125,
+              "text": "Function.invFun (conservationCharPosition a u₀ (p 0)) (p 1)",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "Its slope on the line from $\\xi_0$ is $-w(t)$, so it tends to infinity in absolute value as $t$ increases to $T$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ t ∈ Ioo 0 T, (∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀] = -NonlinearHeat.odeSolution 2 (-deriv u₀ ξ₀) t)",
+              "file": "Burgers/Blowup.lean",
+              "line": 83
+            },
+            {
+              "text": "Tendsto (fun t ↦ ‖(∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀]‖) (𝓝[<] T) atTop",
+              "file": "Burgers/Blowup.lean",
+              "line": 85
+            }
+          ],
+          "grade": "Same",
+          "why": "On the characteristic from $\\xi_0$ the slope is $-w(t)$ for $0 < t < T$, with $w$ the level 0 solution from $-m$, and its absolute value tends to infinity. This is the README's blowup of the slope, with the place where it happens."
+        },
+        {
+          "paper": "For T' > T, no function that is C¹ near every point of the strip 0 ≤ t ≤ T' solves the equation there and takes the datum at t = 0.",
+          "from": "R",
+          "lean": [
+            {
+              "text": "∀ T' > T, ¬ ∃ v : ℝ^2 → ℝ, (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → ContDiffAt ℝ 1 v p) ∧ (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → (∂[(0 : Fin 2)] v) p + v p * (∂[(1 : Fin 2)] v) p = 0) ∧ ∀ x, v !₂[0, x] = u₀ x",
+              "file": "Burgers/Blowup.lean",
+              "line": 86
+            }
+          ],
+          "grade": "Same",
+          "why": "The same three conditions on a competitor $v$: $C^1$ in a neighbourhood of every point of the closed strip, the equation at those points, and the datum at $t = 0$."
+        },
+        {
+          "paper": "no $C^1$ solution from $u_0$ exists on $[0, T']$ for any $T' > T$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "∀ T' > T, ¬ ∃ v : ℝ^2 → ℝ, (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → ContDiffAt ℝ 1 v p) ∧ (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → (∂[(0 : Fin 2)] v) p + v p * (∂[(1 : Fin 2)] v) p = 0) ∧ ∀ x, v !₂[0, x] = u₀ x",
+              "file": "Burgers/Blowup.lean",
+              "line": 86
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Shorter than the README's sentence. Lean excludes a function that is $C^1$ near every point of the closed strip, and the book a solution that is $C^1$ on the closed strip. The two are equivalent, because a $C^1$ function on the closed strip extends to one that is $C^1$ near it (the note below). The extension is an argument on paper and is not in Lean."
+        }
+      ],
+      "verdict": "The same as the README's statement. Against three clauses of the book Lean has less: the value on the characteristics is stated at $t = 0$ only, the slope on one characteristic only, and nothing on smoothness at $t = 0$, if the words of the book on $C^1$ are read up to $t = 0$. LeanPDE proves the three in general, so these are omissions of the statement. Two clauses are in a different form: the bound holds at every point because `u` is a total function, and a competitor is $C^1$ near the closed strip. The source is our own text, and no published statement is compared.",
+      "notes": [
+        "The extension used in the last row. Let $v$ be $C^1$ on the closed strip $0 \\le t \\le T'$, with one-sided derivatives in $t$ at the two ends. For $-T'/2 < t < 0$ put $v(t, x) = 3v(-t, x) - 2v(-2t, x)$, and for $T' < t < 3T'/2$ put $v(t, x) = 3v(2T' - t, x) - 2v(3T' - 2t, x)$. The value and the two first derivatives match at $t = 0$ and at $t = T'$, so the extended function is $C^1$ near every point of the closed strip, and on the strip it is $v$ with the same derivatives. If $v$ solves the equation on the strip and takes the datum at $t = 0$, the extended function is one that the Lean clause excludes. Elsewhere it may take any values: $C^1$ at a point is a local property."
+      ]
+    }
+  ],
+  "verdict": "Same as the statement of our README: the characteristic solution is classical for $0 < t < T = -1/m$, its slope blows up on one characteristic, and no solution that is $C^1$ near the closed strip exists on $[0, T']$ for $T' > T$. Less in Lean than three clauses of our book, which LeanPDE proves in general. No published statement is compared."
+}
