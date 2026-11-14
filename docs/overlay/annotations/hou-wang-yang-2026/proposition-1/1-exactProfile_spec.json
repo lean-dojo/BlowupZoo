@@ -1,0 +1,160 @@
+{
+  "id": "hwy:proposition-1",
+  "kind": "proposition",
+  "relation": "narrowMatch",
+  "note": "Narrower: Proposition 1 for one approximate profile, the refined candidate of the library, whose certificates are proved in place of Assumption 1. The correction U = U₁ + U₂ is divergence free, with ‖U₁‖_L² ≤ r₀, ‖∇U₁‖_L² ≤ r₁ and explicit bounds on U₂ in place of ‖U‖_L² ≲ ε_U, and Ũ = Ū + U is an even axisymmetric weak solution of the profile equation.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v2",
+      "version": "v2",
+      "sha256": "2d369eade29bd0d5e8dfc6d7def7ed19b8282ab4450860978f3691176d9f8318",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas"
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 3, 19]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v2"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v2"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.105546, 0.855247, 0.789134, 0.083744]
+      },
+      "title": "Proposition 1 (Exact self-similar profile)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2148337,
+          "physical_page_count": 74
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v2",
+      "version": "v2",
+      "sha256": "2d369eade29bd0d5e8dfc6d7def7ed19b8282ab4450860978f3691176d9f8318",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas"
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 3, 19]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v2"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v2"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.105546, 0.077955, 0.788896, 0.095884]
+      },
+      "title": "Proposition 1, continued",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2148337,
+          "physical_page_count": 74
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_spec",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_spec",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_spec :\n    Stationary.divergenceCLM exactCorrection = 0 ∧\n      ‖Stationary.massCLM exactCorrectionCore‖ ≤ (Frozen.r0 : ℝ) ∧\n      ‖Stationary.gradientCLM exactCorrectionCore‖ ≤ (Frozen.r1 : ℝ) ∧\n      WeakProfileEquation exactProfile ∧ IsEvenAxisymmetric exactProfile :=",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_sub_bounds",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_sub_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_sub_bounds :\n    ‖Stationary.massCLM exactCorrectionFiniteRank‖ ≤ (Frozen.mapNorm : ℝ) * Frozen.r0 ∧\n      (∀ᵐ x ∂volume, ‖Stationary.representative exactCorrectionFiniteRank x‖ ≤\n        (Frozen.pointwiseMapNorm : ℝ) * Frozen.r0) ∧\n      ∀ᵐ x ∂volume, gradientNorm exactCorrectionFiniteRank x ≤\n        (Frozen.gradientMapNorm : ℝ) * Frozen.r0 :=",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    }
+  ]
+}

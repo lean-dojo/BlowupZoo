@@ -1,0 +1,74 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Profile.PublishedCompensationData
+
+-- Runtime producers for cega [fast] when cega.nativeCertificates is enabled.
+meta import NavierStokes.Nonuniqueness.Profile.PublishedCompensationData -- shake: keep
+
+/-!
+# Angular second-moment rows: A12, rows 150 to 179
+
+All 150 exact source coefficients of each row enter its weighted row sum, checked
+with `cega [fast]`. The angular frequency is squared before taking the row sum;
+the radial frequency remains available for mixed derivative budgets.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.SpectralProfile
+
+open scoped BigOperators
+
+/-- Exact angular second-moment row block 5 for A12. -/
+def publishedCompensationAngularRowBlockA12_5 : Fin 30 → ℚ :=
+  ![111333958971428890065371 / 604462909807314587353088,
+    693194303456246610772567 / 2417851639229258349412352,
+    395560453529253449302529 / 2417851639229258349412352,
+    1151771189510186250057961 / 4835703278458516698824704,
+    2268476859367654299736605 / 9671406556917033397649408,
+    408174827683226953335249 / 2417851639229258349412352,
+    74853539677143038909713 / 302231454903657293676544,
+    826361627260710801786023 / 4835703278458516698824704,
+    255683721271226896104937 / 1208925819614629174706176,
+    992505942035021451049771 / 4835703278458516698824704,
+    200748491085055790263557 / 1208925819614629174706176,
+    1003183166821546975632771 / 4835703278458516698824704,
+    798642805707968746635311 / 4835703278458516698824704,
+    454268992721522570315071 / 2417851639229258349412352,
+    3611009076700670805197669 / 19342813113834066795298816,
+    773646430508127912718833 / 4835703278458516698824704,
+    1667205617157795183735201 / 9671406556917033397649408,
+    12572713309980212588453107 / 77371252455336267181195264,
+    408724695477002293534873 / 2417851639229258349412352,
+    749913191842200756080349 / 4835703278458516698824704,
+    187163816418248492074797 / 1208925819614629174706176,
+    2982819225022876334283733 / 19342813113834066795298816,
+    5773513663686001347672755 / 38685626227668133590597632,
+    361249657906895295574225 / 2417851639229258349412352,
+    1326272746193503533765899 / 9671406556917033397649408,
+    371465278663072541150945 / 2417851639229258349412352,
+    317734063244940874755635 / 2417851639229258349412352,
+    681236273468863376007229 / 4835703278458516698824704,
+    672945134208465175291581 / 4835703278458516698824704,
+    82273139387701742822123 / 604462909807314587353088]
+
+/-- Each weighted row of block 5 uses every exact A12 source coefficient in that row. -/
+theorem publishedCompensation_angular_row_sum_A12Block5 (i : Fin 30) :
+    (∑ l : Fin 150,
+      |publishedCompensationCoefficient 1 ⟨150 + i.val, by have := i.isLt; omega⟩ l| *
+        (compensationAngularFrequencyNat 1 l : ℚ) ^ 2) =
+          publishedCompensationAngularRowBlockA12_5 i := by
+  have h : ∀ i : Fin 30, (∑ l : Fin 150,
+      |publishedCompensationCoefficient 1 ⟨150 + i.val, by have := i.isLt; omega⟩ l| *
+        (compensationAngularFrequencyNat 1 l : ℚ) ^ 2) =
+          publishedCompensationAngularRowBlockA12_5 i := by
+    cega [fast, batch := 1]
+  exact h i
+
+end NavierStokes.SpectralProfile

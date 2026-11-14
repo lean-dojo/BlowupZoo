@@ -1,0 +1,26 @@
+{
+  "c19.selfsimilar": {
+    "label": "self-similar",
+    "text": "A flow that keeps the same shape as time runs, up to rescaling lengths and speeds by powers of the time left $\\tau=1-t$. Here the radial and axial lengths rescale by different powers."
+  },
+  "c19.reynolds": {
+    "label": "Reynolds number",
+    "text": "The ratio $U\\ell/\\nu$ of a speed times a length to the viscosity. Large values mean transport outruns viscous smoothing on that length."
+  },
+  "c19.stress": {
+    "label": "stress",
+    "text": "A momentum flux: $T_{r\\theta}$ carries angular momentum and $T_{rz}$ axial momentum across cylinders about the axis. Its radial divergence is the force it exerts."
+  },
+  "c19.cone": {
+    "label": "admissible stress cone",
+    "text": "The set of stresses $T=c_1v_1+c_2v_2$ with $c_1,c_2>0$, where $v_1,v_2$ are the covariance directions of the two pulse families. Only such stresses can be carried by real pulse amplitudes."
+  },
+  "c19.dyadic": {
+    "label": "dyadic band",
+    "text": "The range of concentration scales $q$ comparable to $2^{-\\ell}$ for one integer $\\ell$. Pulses are built band by band."
+  },
+  "c19.potential": {
+    "label": "vector potential",
+    "text": "A field $A$ with $u=\\operatorname{curl}A+Be_\\theta$. A curl is always divergence-free, so cutting off $A$ and $B$ before differentiating keeps $u$ exactly incompressible."
+  }
+}

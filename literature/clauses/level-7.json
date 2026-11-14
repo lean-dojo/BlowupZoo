@@ -1,0 +1,1069 @@
+{
+  "level": 7,
+  "title": "The forced Navier–Stokes equations",
+  "summary": "Theorem 1.1 and Corollary 10.6 of the Navier–Stokes paper; alternatives (C) and (D) of Fefferman",
+  "equation": "$\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p + f$, $\\nabla \\cdot u = 0$, $u(\\cdot, 0) = u^\\circ$ on $\\mathbb{R}^3$ or on $\\mathbb{R}^3/\\mathbb{Z}^3$, with viscosity $\\nu > 0$ and a force $f$.",
+  "sources": {
+    "paper": {
+      "name": "the Navier–Stokes paper",
+      "citation": "OpenAI, *Finite time blowup for Navier–Stokes* (2026), https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf. Theorem 1.1 (page 1) and Corollary 10.6 (page 125).",
+      "pdf": "openai-navier-stokes-2026",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f"
+    },
+    "clay": {
+      "name": "Fefferman",
+      "citation": "C. L. Fefferman, *Existence and smoothness of the Navier–Stokes equation*, Clay Mathematics Institute, https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf. Statements (C) and (D) (page 2), conditions (1) to (11) (pages 1 and 2) and the errata (page 6).",
+      "pdf": "fefferman-clay",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c"
+    }
+  },
+  "scope": "Every viscosity $\\nu > 0$, and for each one datum and one force: the theorems are existence statements, and the force is part of the construction. In the Lean proofs of (C) and (D) the initial velocity is zero. For (C) the force is the one of Theorem 1.1. For (D) that force is first compressed by a factor $\\lambda > 1$ (space by $\\lambda$, time by $\\lambda^2$ about $t = 1$, amplitude by $\\lambda^3$) and then summed over $\\mathbb{Z}^3$, as in the proof of Corollary 10.6.",
+  "comparisons": [
+    {
+      "id": "theorem-1.1",
+      "heading": "Theorem 1.1 of the paper and its Lean statement",
+      "main": "NavierStokes/R3/ProblemStatement.lean",
+      "passages": [
+        {
+          "key": "T",
+          "source": "paper",
+          "label": "Theorem 1.1",
+          "short": "Thm 1.1",
+          "pages": [
+            1
+          ],
+          "quote": "For every $\\nu > 0$ there exist a force $f \\in C_c^\\infty(\\mathbb{R}^3 \\times (0,\\infty); \\mathbb{R}^3)$, a compact set $K \\subset \\mathbb{R}^3$, and smooth velocity and pressure fields $u, p$ on $\\mathbb{R}^3 \\times [0,1)$ satisfying $\\partial_t u + (u \\cdot \\nabla)u - \\nu\\Delta u + \\nabla p = f$, $\\nabla \\cdot u = 0$, $u(\\cdot, 0) = 0$, $(1.1)$ such that $\\operatorname{supp} u(\\cdot,t) \\cup \\operatorname{supp} p(\\cdot,t) \\subset K$ for every $0 \\le t < 1$, $\\sup_{0 \\le t < 1} \\|u(t)\\|_{L^2(\\mathbb{R}^3)} < \\infty$, $\\limsup_{t \\uparrow 1} \\|u(t)\\|_{L^\\infty(\\mathbb{R}^3)} = \\infty$. Consequently, there is no smooth solution $(u, P)$ on $\\mathbb{R}^3 \\times [0,\\infty)$ with the same force and initial datum whose kinetic energy is uniformly bounded $\\sup_{t \\ge 0} \\frac{1}{2}\\int_{\\mathbb{R}^3} |u(x,t)|^2\\,dx < \\infty$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "NavierStokesR3.theorem_1_1",
+          "file": "NavierStokes/R3/Theorem.lean",
+          "line": 52,
+          "axioms": true
+        },
+        {
+          "name": "NavierStokesR3.ProblemStatement.breakdownStatement",
+          "file": "NavierStokes/R3/ProblemStatement.lean",
+          "line": 158
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For every $\\nu > 0$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "∀ ν : ℝ, 0 < ν →",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 159
+            }
+          ],
+          "grade": "Same",
+          "why": "Every positive viscosity."
+        },
+        {
+          "paper": "a force $f \\in C_c^\\infty(\\mathbb{R}^3 \\times (0,\\infty); \\mathbb{R}^3)$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "force_smooth : ContDiff ℝ ∞ f",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 124
+            },
+            {
+              "text": "force_support : CompactPositiveTimeSupport f",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 125
+            },
+            {
+              "text": "HasCompactSupport f ∧ tsupport f ⊆ positiveTimeDomain",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 90
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The extension by zero to all of spacetime: smooth, with compact support inside $t > 0$ (`positiveTimeDomain` is `Ioi 0 ×ˢ univ`, line 76; time is the first coordinate).",
+          "cited": [
+            {
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 76,
+              "text": "def positiveTimeDomain : Set SpaceTime := Ioi 0 ×ˢ univ"
+            }
+          ]
+        },
+        {
+          "paper": "a compact set $K \\subset \\mathbb{R}^3$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "support_compact : IsCompact K",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 119
+            }
+          ],
+          "grade": "Same",
+          "why": "The same."
+        },
+        {
+          "paper": "smooth velocity and pressure fields $u, p$ on $\\mathbb{R}^3 \\times [0,1)$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ u preSingularDomain",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 117
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ p preSingularDomain",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 118
+            },
+            {
+              "text": "def preSingularDomain : Set SpaceTime := Ico 0 1 ×ˢ univ",
+              "file": "NavierStokes/ProblemStatement.lean",
+              "line": 70
+            }
+          ],
+          "grade": "Same",
+          "why": "$C^\\infty$ on $[0, 1) \\times \\mathbb{R}^3$, one-sided at $t = 0$."
+        },
+        {
+          "paper": "$\\partial_t u + (u \\cdot \\nabla)u - \\nu\\Delta u + \\nabla p = f$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "navier_stokes : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x : Space, navierStokesResidual ν u p t x = f (t, x)",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 129
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean imposes the equation for $0 < t < 1$, where the time derivative is two-sided (the residual is defined on lines 80 to 85). At $t = 0$ it follows by continuity, since $u$, $p$ and $f$ are smooth up to $t = 0$.",
+          "cited": [
+            {
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 80,
+              "text": "def navierStokesResidual (ν : ℝ) (u : VelocityField) (p : PressureField)"
+            },
+            {
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 85,
+              "text": "NavierStokes.ProblemStatement.pressureGradient p t x"
+            }
+          ]
+        },
+        {
+          "paper": "$\\nabla \\cdot u = 0$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "divergence_free : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : Space, NavierStokes.ProblemStatement.spatialDivergence u t x = 0",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 127
+            }
+          ],
+          "grade": "Same",
+          "why": "At every point and every time of $[0, 1)$."
+        },
+        {
+          "paper": "$u(\\cdot, 0) = 0$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "zero_initial_velocity : ∀ x : Space, u (0, x) = 0",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 126
+            }
+          ],
+          "grade": "Same",
+          "why": "The flow starts from rest."
+        },
+        {
+          "paper": "$\\operatorname{supp} u(\\cdot,t) \\cup \\operatorname{supp} p(\\cdot,t) \\subset K$ for every $0 \\le t < 1$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "velocity_support : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x : Space ↦ u (t, x)) ⊆ K",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 120
+            },
+            {
+              "text": "pressure_support : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x : Space ↦ p (t, x)) ⊆ K",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 122
+            }
+          ],
+          "grade": "Same",
+          "why": "The closed supports of both fields lie in the one set $K$."
+        },
+        {
+          "paper": "$\\sup_{0 \\le t < 1} \\|u(t)\\|_{L^2(\\mathbb{R}^3)} < \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "energy_bounded : UniformFiniteEnergy (Ico 0 1) u",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 131
+            },
+            {
+              "text": "∃ E : ℝ, 0 ≤ E ∧ ∀ t ∈ times, SquareIntegrableAtTime u t ∧ kineticEnergy u t ≤ E",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 105
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "One bound $E$ for $\\frac{1}{2}\\int |u(t, x)|^2\\,dx$ at every time of $[0, 1)$, with $u(t)$ square integrable. This is a bound on the $L^2$ norm."
+        },
+        {
+          "paper": "$\\limsup_{t \\uparrow 1} \\|u(t)\\|_{L^\\infty(\\mathbb{R}^3)} = \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "speed_unbounded : SpeedUnboundedAtOne u",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 132
+            },
+            {
+              "text": "∀ M : ℝ, 0 < M → ∀ δ : ℝ, 0 < δ → ∃ t : ℝ, ∃ x : Space, t ∈ Ioo 0 1 ∧ 1 - δ < t ∧ M < ‖u (t, x)‖",
+              "file": "NavierStokes/ProblemStatement.lean",
+              "line": 123
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "For every $M$ and every $\\delta$ some point has speed above $M$ at a time within $\\delta$ of one. The fields are continuous, so the supremum over points is the $L^\\infty$ norm."
+        },
+        {
+          "paper": "Consequently, there is no smooth solution $(u, P)$ on $\\mathbb{R}^3 \\times [0,\\infty)$ with the same force and initial datum whose kinetic energy is uniformly bounded",
+          "from": "T",
+          "lean": [
+            {
+              "text": "¬ Nonempty (GlobalFiniteEnergySolution ν f)",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 161
+            },
+            {
+              "text": "structure GlobalFiniteEnergySolution (ν : ℝ) (f : VelocityField) where",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 140
+            },
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ velocity futureDomain",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 145
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ pressure futureDomain",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 146
+            },
+            {
+              "text": "zero_initial_velocity : ∀ x : Space, velocity (0, x) = 0",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 147
+            },
+            {
+              "text": "divergence_free : ∀ t ∈ Ici (0 : ℝ), ∀ x : Space, NavierStokes.ProblemStatement.spatialDivergence velocity t x = 0",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 148
+            },
+            {
+              "text": "navier_stokes : ∀ t ∈ Ioi (0 : ℝ), ∀ x : Space, navierStokesResidual ν velocity pressure t x = f (t, x)",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 150
+            },
+            {
+              "text": "energy_bounded : UniformFiniteEnergy (Ici 0) velocity",
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 152
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A competitor (lines 140 to 152, all its fields are quoted) is smooth on $[0, \\infty) \\times \\mathbb{R}^3$ (`futureDomain` is `Ici 0 ×ˢ univ`), starts from zero, is divergence free, solves the equation with the same $\\nu$ and $f$, and has one energy bound for all $t \\ge 0$, with $u(t)$ square integrable, which a finite kinetic energy implies. The equation is asked for $t > 0$ only, which is the same as for $t \\ge 0$ by continuity: this is the different form. Nothing else is asked of it.",
+          "cited": [
+            {
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 140,
+              "text": "structure GlobalFiniteEnergySolution (ν : ℝ) (f : VelocityField) where"
+            },
+            {
+              "file": "NavierStokes/R3/ProblemStatement.lean",
+              "line": 152,
+              "text": "energy_bounded : UniformFiniteEnergy (Ici 0) velocity"
+            }
+          ]
+        }
+      ],
+      "verdict": "The same as Theorem 1.1. Five clauses are in a different form: the force is extended by zero, the equation is imposed at interior times, the energy bound is on the integral, the $L^\\infty$ norm is written with points, and the equation of a competitor is asked for $t > 0$."
+    },
+    {
+      "id": "alternative-C",
+      "heading": "Alternative (C) of Fefferman and its Lean statement",
+      "passages": [
+        {
+          "key": "C",
+          "source": "clay",
+          "label": "Statement (C)",
+          "short": "(C)",
+          "pages": [
+            2
+          ],
+          "quote": "(C) Breakdown of Navier–Stokes solutions on $\\mathbb{R}^3$. Take $\\nu > 0$ and $n = 3$. Then there exist a smooth, divergence-free vector field $u^\\circ(x)$ on $\\mathbb{R}^3$ and a smooth $f(x,t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$, satisfying (4), (5), for which there exist no solutions $(p, u)$ of (1), (2), (3), (6), (7) on $\\mathbb{R}^3 \\times [0,\\infty)$."
+        },
+        {
+          "key": "E",
+          "source": "clay",
+          "label": "Equations (1), (2), (3)",
+          "short": "(1) to (3)",
+          "pages": [
+            1
+          ],
+          "quote": "The Navier–Stokes equations are then given by $\\frac{\\partial}{\\partial t}u_i + \\sum_{j=1}^n u_j \\frac{\\partial u_i}{\\partial x_j} = \\nu \\Delta u_i - \\frac{\\partial p}{\\partial x_i} + f_i(x,t)$ $(x \\in \\mathbb{R}^n, t \\ge 0)$, $(1)$ $\\operatorname{div} u = \\sum_{i=1}^n \\frac{\\partial u_i}{\\partial x_i} = 0$ $(x \\in \\mathbb{R}^n, t \\ge 0)$ $(2)$ with initial conditions $u(x, 0) = u^\\circ(x)$ $(x \\in \\mathbb{R}^n)$. $(3)$"
+        },
+        {
+          "key": "K",
+          "source": "clay",
+          "label": "Conditions (4) to (7)",
+          "short": "(4) to (7)",
+          "pages": [
+            1
+          ],
+          "quote": "Hence, we will restrict attention to forces $f$ and initial conditions $u^\\circ$ that satisfy $|\\partial_x^\\alpha u^\\circ(x)| \\le C_{\\alpha K}(1 + |x|)^{-K}$ on $\\mathbb{R}^n$, for any $\\alpha$ and $K$ $(4)$ and $|\\partial_x^\\alpha \\partial_t^m f(x,t)| \\le C_{\\alpha m K}(1 + |x| + t)^{-K}$ on $\\mathbb{R}^n \\times [0,\\infty)$, for any $\\alpha, m, K$. $(5)$ We accept a solution of (1), (2), (3) as physically reasonable only if it satisfies $p, u \\in C^\\infty(\\mathbb{R}^n \\times [0,\\infty))$ $(6)$ and $\\int_{\\mathbb{R}^n} |u(x,t)|^2\\,dx < C$ for all $t \\ge 0$ (bounded energy). $(7)$"
+        }
+      ],
+      "lean": [
+        {
+          "name": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+          "file": "ComparatorChallenges/NavierStokes.lean",
+          "line": 273,
+          "proved": {
+            "file": "NavierStokes/Comparator/Solution.lean",
+            "line": 45
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "Take $\\nu > 0$ and $n = 3$.",
+          "from": "C",
+          "lean": [
+            {
+              "text": "theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 273
+            }
+          ],
+          "grade": "Same",
+          "why": "For every $\\nu > 0$. The dimension is in the type $\\mathbb{R}^3$ of the fields."
+        },
+        {
+          "paper": "there exist a smooth, divergence-free vector field $u^\\circ(x)$ on $\\mathbb{R}^3$",
+          "from": "C",
+          "lean": [
+            {
+              "text": "div_free : ∀ x, ∇⬝ u₀ x = 0",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 137
+            },
+            {
+              "text": "smooth : ContDiff ℝ ∞ u₀",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 139
+            }
+          ],
+          "grade": "Same",
+          "why": "The two fields of `InitialVelocityCondition`, which `InitialVelocityConditionDecay` extends (line 150).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 150,
+              "text": "structure InitialVelocityConditionDecay (u₀ : ℝ^n → ℝ^n) : Prop extends"
+            }
+          ]
+        },
+        {
+          "paper": "a smooth $f(x,t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$",
+          "from": "C",
+          "lean": [
+            {
+              "text": "smooth : ContDiffOn ℝ ∞ (↿f) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 177
+            }
+          ],
+          "grade": "Same",
+          "why": "$C^\\infty$ in $(x, t)$ on the closed half space $t \\ge 0$."
+        },
+        {
+          "paper": "$|\\partial_x^\\alpha u^\\circ(x)| \\le C_{\\alpha K}(1 + |x|)^{-K}$ on $\\mathbb{R}^n$, for any $\\alpha$ and $K$",
+          "from": "K",
+          "lean": [
+            {
+              "text": "decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / (1 + ‖x‖) ^ K",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 155
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean bounds the norm of the $m$-th derivative as a multilinear map. It bounds every $\\partial_x^\\alpha$ with $|\\alpha| = m$ and is at most $3^m$ times the largest of them, so both conditions hold for the same data. This equivalence is an argument on paper and is not proved in Lean."
+        },
+        {
+          "paper": "$|\\partial_x^\\alpha \\partial_t^m f(x,t)| \\le C_{\\alpha m K}(1 + |x| + t)^{-K}$ on $\\mathbb{R}^n \\times [0,\\infty)$, for any $\\alpha, m, K$",
+          "from": "K",
+          "lean": [
+            {
+              "text": "decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ K",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 190
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The $m$-th derivative in $(x, t)$ jointly, taken within $t \\ge 0$. It carries every mixed derivative of total order $m$, with the same weight. The equivalence is again an argument on paper."
+        },
+        {
+          "paper": "for which there exist no solutions $(p, u)$ of (1), (2), (3), (6), (7) on $\\mathbb{R}^3 \\times [0,\\infty)$",
+          "from": "C",
+          "lean": [
+            {
+              "text": "¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 276
+            }
+          ],
+          "grade": "Same",
+          "why": "No pair $(v, p)$ at all is in the class of the next five rows. The theorem excludes solutions, so the class must not be smaller than Fefferman's, and it is the same."
+        },
+        {
+          "paper": "$\\frac{\\partial}{\\partial t}u_i + \\sum_{j=1}^n u_j \\frac{\\partial u_i}{\\partial x_j} = \\nu \\Delta u_i - \\frac{\\partial p}{\\partial x_i} + f_i(x,t)$ $(x \\in \\mathbb{R}^n, t \\ge 0)$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "navier_stokes : ∀ x, ∀ t ≥ 0, derivWithin (v x ·) (Set.Ici 0) t + fderiv ℝ (v · t) x (v x t) = nu • Δ (v · t) x - gradient (p · t) x + f x t",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 222
+            }
+          ],
+          "grade": "Same",
+          "why": "Equation (1) in vector form, at every $x$ and every $t \\ge 0$, with the one-sided time derivative at $t = 0$."
+        },
+        {
+          "paper": "$\\operatorname{div} u = \\sum_{i=1}^n \\frac{\\partial u_i}{\\partial x_i} = 0$ $(x \\in \\mathbb{R}^n, t \\ge 0)$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "div_free : ∀ x, ∀ t ≥ 0, ∇⬝ (v · t) x = 0",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 227
+            }
+          ],
+          "grade": "Same",
+          "why": "Equation (2). The divergence is the trace of the derivative (line 81).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 81,
+              "text": "def divergence (v : ℝ^n → ℝ^n) (x : ℝ^n) : ℝ := (fderiv ℝ v x).trace ℝ (ℝ^n)"
+            }
+          ]
+        },
+        {
+          "paper": "$u(x, 0) = u^\\circ(x)$ $(x \\in \\mathbb{R}^n)$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "initial_condition : ∀ x, v x 0 = u₀ x",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 229
+            }
+          ],
+          "grade": "Same",
+          "why": "Equation (3)."
+        },
+        {
+          "paper": "$p, u \\in C^\\infty(\\mathbb{R}^n \\times [0,\\infty))$",
+          "from": "K",
+          "lean": [
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 232
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 235
+            }
+          ],
+          "grade": "Same",
+          "why": "Condition (6)."
+        },
+        {
+          "paper": "$\\int_{\\mathbb{R}^n} |u(x,t)|^2\\,dx < C$ for all $t \\ge 0$ (bounded energy)",
+          "from": "K",
+          "lean": [
+            {
+              "text": "integrable : ∀ t ≥ 0, MemLp (‖v · t‖) 2",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 250
+            },
+            {
+              "text": "globally_bounded_energy : ∃ E, ∀ t ≥ 0, (∫ x : ℝ^n, ‖v x t‖ ^ 2) < E",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 253
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Condition (7), with one bound for all times. Lean also states that $v(t)$ is square integrable. Condition (7) implies it, so the class is not smaller; it makes the integral in Lean the true integral."
+        }
+      ],
+      "verdict": "The same as statement (C). Three conditions are in a different form: the decay conditions (4) and (5) are written with the norm of the full derivative instead of each partial derivative, and (7) comes with square integrability."
+    },
+    {
+      "id": "corollary-10.6",
+      "heading": "Corollary 10.6 of the paper and its Lean statement",
+      "main": "NavierStokes/Periodic/Paper/Theorem.lean",
+      "passages": [
+        {
+          "key": "Q",
+          "source": "paper",
+          "label": "The periodic domain",
+          "short": "Sec. 10.5",
+          "pages": [
+            125
+          ],
+          "quote": "The periodic domain and the interior of its fundamental cube are $\\mathbb{T}^3 = \\mathbb{R}^3/\\mathbb{Z}^3$, $Q_0 = (-1/2, 1/2)^3$."
+        },
+        {
+          "key": "S",
+          "source": "paper",
+          "label": "Section 10.5, on the periodic pressure",
+          "short": "Sec. 10.5",
+          "pages": [
+            125
+          ],
+          "quote": "The pressure is periodic as well, as required in the erratum to the problem statement [13]."
+        },
+        {
+          "key": "T",
+          "source": "paper",
+          "label": "Corollary 10.6",
+          "short": "Cor 10.6",
+          "pages": [
+            125
+          ],
+          "quote": "For every $\\nu > 0$, there is a smooth force on $\\mathbb{T}^3 \\times [0,\\infty)$, compactly supported in time, for which the solution $(U, P_{\\mathrm{per}})$ of the periodic Navier–Stokes equations with viscosity $\\nu$ and zero initial velocity is smooth on $[0,1)$ and satisfies $\\limsup_{t \\uparrow 1} \\|U(t)\\|_{L^\\infty(\\mathbb{T}^3)} = \\infty$. Its velocity and pressure have support in a fixed compact subset of the interior of $Q_0$ at every time before one. There is no global smooth periodic solution for the same datum and force."
+        },
+        {
+          "key": "F",
+          "source": "paper",
+          "label": "The proof of Corollary 10.6, on the force",
+          "short": "Proof",
+          "pages": [
+            125,
+            126
+          ],
+          "quote": "We choose $\\lambda > 1$ so large that $\\lambda^{-1}\\mathcal{K}_\\nu \\Subset Q_0$, and put $t_0 = 1 - \\lambda^{-2}$. [...] The force is smooth, with time support contained in $[t_0, 1 + \\lambda^{-2}]$."
+        },
+        {
+          "key": "U",
+          "source": "paper",
+          "label": "The proof of Corollary 10.6, on uniqueness",
+          "short": "Proof",
+          "pages": [
+            126
+          ],
+          "quote": "Finally, on each $[0, T]$ with $T < 1$, two smooth periodic solutions with the same force and datum have difference $w$ obeying $\\frac{1}{2}\\frac{d}{dt}\\|w\\|_{L^2(\\mathbb{T}^3)}^2 + \\nu\\|\\nabla w\\|_{L^2(\\mathbb{T}^3)}^2 \\le \\|\\nabla U\\|_\\infty \\|w\\|_{L^2(\\mathbb{T}^3)}^2$. Periodic integration removes both the transport and pressure terms. Gronwall gives equality of the solutions through $T$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "NavierStokes.PeriodicPaper.periodic_corollary",
+          "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+          "line": 307,
+          "axioms": true
+        },
+        {
+          "name": "NavierStokes.PeriodicPaper.breakdownStatement",
+          "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+          "line": 300
+        },
+        {
+          "name": "NavierStokes.PeriodicViscosityUniqueness.classical_uniqueness_on_Icc",
+          "file": "NavierStokes/Periodic/Viscosity/Uniqueness.lean",
+          "line": 90
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For every $\\nu > 0$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "∀ ν : ℝ, 0 < ν →",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 301
+            }
+          ],
+          "grade": "Same",
+          "why": "Every positive viscosity."
+        },
+        {
+          "paper": "there is a smooth force on $\\mathbb{T}^3 \\times [0,\\infty)$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "force_smooth : ContDiff ℝ ∞ f",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 142
+            },
+            {
+              "text": "force_periodic : UnitSpatialPeriodsOn (Ici 0) f",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 148
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A field on the torus is a field on $\\mathbb{R}^3$ with period one in each coordinate (`UnitSpatialPeriodsOn`, `NavierStokes/ProblemStatement.lean:77`). Lean's force is a total function, smooth on all of spacetime. Its values for $t < 0$ have no meaning for the problem; the fourth row says what they are.",
+          "cited": [
+            {
+              "file": "NavierStokes/ProblemStatement.lean",
+              "line": 77,
+              "text": "def UnitSpatialPeriodsOn {V : Type*} (times : Set ℝ) (g : SpaceTime → V) : Prop :="
+            }
+          ]
+        },
+        {
+          "paper": "compactly supported in time",
+          "from": "T",
+          "lean": [
+            {
+              "text": "force_time_support : CompactFutureTimeSupport f",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 162
+            },
+            {
+              "text": "∃ T : ℝ, 0 ≤ T ∧ ∀ t : ℝ, T ≤ t → ∀ x : Space, f (t, x) = 0",
+              "file": "NavierStokes/ProblemStatement.lean",
+              "line": 118
+            }
+          ],
+          "grade": "Same",
+          "why": "The force vanishes from some time $T \\ge 0$ on."
+        },
+        {
+          "lean": [
+            {
+              "text": "force_zero_nonpos : ∀ t ≤ (0 : ℝ), ∀ x : ℝ^3, f (t, x) = 0",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 164
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: the force is zero for $t \\le 0$. For $t < 0$ this fixes the values of a total function, which have no meaning for the problem. At $t = 0$ it is content: with the smoothness on all of spacetime, the force vanishes at the initial time with all its derivatives. The corollary does not state this. The force of its proof has it: its time support lies in $[t_0, 1 + \\lambda^{-2}]$ with $t_0 = 1 - \\lambda^{-2} > 0$ (quoted above)."
+        },
+        {
+          "paper": "the solution $(U, P_{\\mathrm{per}})$ of the periodic Navier–Stokes equations with viscosity $\\nu$ and zero initial velocity",
+          "from": "T",
+          "lean": [
+            {
+              "text": "velocity_periodic : UnitSpatialPeriodsOn (Ico 0 1) u",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 144
+            },
+            {
+              "text": "pressure_periodic : UnitSpatialPeriodsOn (Ico 0 1) p",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 146
+            },
+            {
+              "text": "zero_initial_velocity : ∀ x : ℝ^3, u (0, x) = 0",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 160
+            },
+            {
+              "text": "divergence_free : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : ℝ^3, spatialDivergence u t x = 0",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 166
+            },
+            {
+              "text": "navier_stokes : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x : ℝ^3, NavierStokesR3.ProblemStatement.navierStokesResidual ν u p t x = f (t, x)",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 169
+            },
+            {
+              "text": "theorem classical_uniqueness_on_Icc {ν a b : ℝ} (hν : 0 < ν)",
+              "file": "NavierStokes/Periodic/Viscosity/Uniqueness.lean",
+              "line": 90
+            },
+            {
+              "text": "(hinitial : ∀ x : ℝ^3, u (a, x) = v (a, x)) : ∀ t ∈ Icc a b, ∀ x : ℝ^3, u (t, x) = v (t, x)",
+              "file": "NavierStokes/Periodic/Viscosity/Uniqueness.lean",
+              "line": 106
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The corollary speaks of the solution: before time one, smooth periodic solutions with a given force and datum are unique, as its proof shows (quoted above). The Lean statement gives a periodic solution with these properties and has no clause on uniqueness. The library proves uniqueness of the velocity as a separate theorem, printed above (`slab a b` is $[a, b] \\times \\mathbb{R}^3$). The proof of the last row uses it (line 218), so it is under the axioms of `periodic_corollary`. The pressure is then fixed up to a function of time. The equation is imposed for $0 < t < 1$, as in Theorem 1.1.",
+          "cited": [
+            {
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 218,
+              "text": "apply PeriodicViscosityUniqueness.classical_uniqueness_on_Icc hν"
+            }
+          ]
+        },
+        {
+          "paper": "is smooth on $[0,1)$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ u preSingularDomain",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 138
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ p preSingularDomain",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 140
+            }
+          ],
+          "grade": "Same",
+          "why": "$C^\\infty$ on $[0, 1) \\times \\mathbb{R}^3$."
+        },
+        {
+          "paper": "$\\limsup_{t \\uparrow 1} \\|U(t)\\|_{L^\\infty(\\mathbb{T}^3)} = \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "speed_unbounded : SpeedUnboundedAtOne u",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 172
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Points with speed above any bound at times as close to one as we like (`NavierStokes/ProblemStatement.lean:122`). The field is continuous, so this is the $L^\\infty$ statement.",
+          "cited": [
+            {
+              "file": "NavierStokes/ProblemStatement.lean",
+              "line": 122,
+              "text": "def SpeedUnboundedAtOne (u : VelocityField) : Prop :="
+            }
+          ]
+        },
+        {
+          "paper": "Its velocity and pressure have support in a fixed compact subset of the interior of $Q_0$ at every time before one.",
+          "from": "T",
+          "lean": [
+            {
+              "text": "support_compact : IsCompact K",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 150
+            },
+            {
+              "text": "support_interior : K ⊆ fundamentalInterior",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 152
+            },
+            {
+              "text": "velocity_support : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x : ℝ^3 ↦ u (t, x)) ∩ fundamentalCube ⊆ K",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 154
+            },
+            {
+              "text": "pressure_support : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x : ℝ^3 ↦ p (t, x)) ∩ fundamentalCube ⊆ K",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 157
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A nonzero periodic field on $\\mathbb{R}^3$ has no compact support, so Lean intersects the supports with the closed cube $[-1/2, 1/2]^3$ and asks that they lie in a compact $K$ inside the open cube (`NavierStokes/Periodic/Paper/Support.lean:47`).",
+          "cited": [
+            {
+              "file": "NavierStokes/Periodic/Paper/Support.lean",
+              "line": 47,
+              "text": "def fundamentalInterior : Set ℝ^3 := {x | ∀ i : Fin 3, |x i| < 1 / 2}"
+            }
+          ]
+        },
+        {
+          "paper": "There is no global smooth periodic solution for the same datum and force.",
+          "from": "T",
+          "lean": [
+            {
+              "text": "¬ Nonempty (GlobalSmoothSolution ν f)",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 303
+            },
+            {
+              "text": "structure GlobalSmoothSolution (ν : ℝ) (f : VelocityField) where",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 175
+            },
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ velocity futureDomain",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 181
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ pressure futureDomain",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 183
+            },
+            {
+              "text": "velocity_periodic : UnitSpatialPeriodsOn (Ici 0) velocity",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 185
+            },
+            {
+              "text": "pressure_periodic : UnitSpatialPeriodsOn (Ici 0) pressure",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 187
+            },
+            {
+              "text": "zero_initial_velocity : ∀ x : ℝ^3, velocity (0, x) = 0",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 189
+            },
+            {
+              "text": "divergence_free : ∀ t ∈ Ici (0 : ℝ), ∀ x : ℝ^3, spatialDivergence velocity t x = 0",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 191
+            },
+            {
+              "text": "navier_stokes : ∀ t ∈ Ioi (0 : ℝ), ∀ x : ℝ^3, NavierStokesR3.ProblemStatement.navierStokesResidual ν velocity pressure t x = f (t, x)",
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 194
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A competitor (lines 175 to 195, all its fields are quoted) has a periodic velocity and a periodic pressure, is smooth on $[0, \\infty) \\times \\mathbb{R}^3$, starts from zero, is divergence free and solves the equation for $t > 0$, which is the same as for $t \\ge 0$ by continuity: this is the different form. No energy bound is asked of it. The paper asks a periodic pressure too: Section 10.5 (quoted above) cites the erratum to the problem statement for it, and the uniqueness step on page 126 removes the pressure term by integration over the torus, which needs it. Without the clause on the pressure the Lean class would be larger.",
+          "cited": [
+            {
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 175,
+              "text": "structure GlobalSmoothSolution (ν : ℝ) (f : VelocityField) where"
+            },
+            {
+              "file": "NavierStokes/Periodic/Paper/Theorem.lean",
+              "line": 195,
+              "text": "NavierStokesR3.ProblemStatement.navierStokesResidual ν velocity pressure t x = f (t, x)"
+            }
+          ]
+        }
+      ],
+      "verdict": "The same as Corollary 10.6, five clauses in a different form: two because the torus is modelled by periodic fields on $\\mathbb{R}^3$, one because the $L^\\infty$ norm is written with points, one because the equation of a competitor is asked for $t > 0$, and one because the corollary speaks of the solution while the statement gives a solution, whose uniqueness is a separate theorem of the library. Lean has one further conclusion: the force vanishes for $t \\le 0$."
+    },
+    {
+      "id": "alternative-D",
+      "heading": "Alternative (D) of Fefferman and its Lean statement",
+      "passages": [
+        {
+          "key": "D",
+          "source": "clay",
+          "label": "Statement (D)",
+          "short": "(D)",
+          "pages": [
+            2
+          ],
+          "quote": "(D) Breakdown of Navier–Stokes Solutions on $\\mathbb{R}^3/\\mathbb{Z}^3$. Take $\\nu > 0$ and $n = 3$. Then there exist a smooth, divergence-free vector field $u^\\circ(x)$ on $\\mathbb{R}^3$ and a smooth $f(x,t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$, satisfying (8), (9), for which there exist no solutions $(p, u)$ of (1), (2), (3), (10), (11) on $\\mathbb{R}^3 \\times [0,\\infty)$."
+        },
+        {
+          "key": "P",
+          "source": "clay",
+          "label": "Conditions (8) to (11)",
+          "short": "(8) to (11)",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Thus, we assume that $u^\\circ(x)$, $f(x,t)$ satisfy $u^\\circ(x + e_j) = u^\\circ(x)$, $f(x + e_j, t) = f(x,t)$ for $1 \\le j \\le n$ $(8)$ ($e_j = j^{\\mathrm{th}}$ unit vector in $\\mathbb{R}^n$). In place of (4) and (5), we assume that $u^\\circ$ is smooth and that $|\\partial_x^\\alpha \\partial_t^m f(x,t)| \\le C_{\\alpha m K}(1 + |t|)^{-K}$ on $\\mathbb{R}^3 \\times [0,\\infty)$, for any $\\alpha, m, K$. $(9)$ We then accept a solution of (1), (2), (3) as physically reasonable if it satisfies $u(x,t) = u(x + e_j, t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$ for $1 \\le j \\le n$ $(10)$ and $p, u \\in C^\\infty(\\mathbb{R}^n \\times [0,\\infty))$. $(11)$"
+        },
+        {
+          "key": "X",
+          "source": "clay",
+          "label": "Errata",
+          "short": "Errata",
+          "pages": [
+            6
+          ],
+          "quote": "The further condition $p(x + e_j, t) = p(x,t)$ should be made explicit in Eqn (8). Eqn (10) should read: $-\\iint_{\\mathbb{R}^3 \\times \\mathbb{R}} u \\cdot \\frac{\\partial\\theta}{\\partial t}\\,dx\\,dt - \\sum_{ij} \\iint_{\\mathbb{R}^3 \\times \\mathbb{R}} u_i u_j \\frac{\\partial\\theta_i}{\\partial x_j}\\,dx\\,dt = \\nu \\iint_{\\mathbb{R}^3 \\times \\mathbb{R}} u \\cdot \\triangle\\theta\\,dx\\,dt + \\iint_{\\mathbb{R}^3 \\times \\mathbb{R}} f \\cdot \\theta\\,dx\\,dt + \\iint_{\\mathbb{R}^3 \\times \\mathbb{R}} p \\cdot (\\operatorname{div}\\theta)\\,dx\\,dt$"
+        }
+      ],
+      "lean": [
+        {
+          "name": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+          "file": "ComparatorChallenges/NavierStokes.lean",
+          "line": 280,
+          "proved": {
+            "file": "NavierStokes/Comparator/Solution.lean",
+            "line": 58
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "Take $\\nu > 0$ and $n = 3$.",
+          "from": "D",
+          "lean": [
+            {
+              "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 280
+            }
+          ],
+          "grade": "Same",
+          "why": "For every $\\nu > 0$, on $\\mathbb{R}^3$."
+        },
+        {
+          "paper": "there exist a smooth, divergence-free vector field $u^\\circ(x)$ on $\\mathbb{R}^3$ and a smooth $f(x,t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "div_free : ∀ x, ∇⬝ u₀ x = 0",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 137
+            },
+            {
+              "text": "smooth : ContDiff ℝ ∞ u₀",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 139
+            },
+            {
+              "text": "smooth : ContDiffOn ℝ ∞ (↿f) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 177
+            }
+          ],
+          "grade": "Same",
+          "why": "As in (C): the fields that `InitialVelocityConditionPeriodic` (line 164) and `ForceConditionPeriodic` (line 200) extend.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 164,
+              "text": "structure InitialVelocityConditionPeriodic (u₀ : ℝ^n → ℝ^n) : Prop extends"
+            },
+            {
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 200,
+              "text": "structure ForceConditionPeriodic (f : ℝ^n → ℝ → ℝ^n) : Prop extends ForceCondition f where"
+            }
+          ]
+        },
+        {
+          "paper": "$u^\\circ(x + e_j) = u^\\circ(x)$, $f(x + e_j, t) = f(x,t)$ for $1 \\le j \\le n$",
+          "from": "P",
+          "lean": [
+            {
+              "text": "isOnePeriodic : IsOnePeriodic u₀",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 167
+            },
+            {
+              "text": "isOnePeriodic : ∀ t ≥ 0, IsOnePeriodic (f · t)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 202
+            },
+            {
+              "text": "∀ x i, f (x + EuclideanSpace.single i 1) = f x",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 122
+            }
+          ],
+          "grade": "Same",
+          "why": "Condition (8): period one in each coordinate direction."
+        },
+        {
+          "paper": "$|\\partial_x^\\alpha \\partial_t^m f(x,t)| \\le C_{\\alpha m K}(1 + |t|)^{-K}$ on $\\mathbb{R}^3 \\times [0,\\infty)$, for any $\\alpha, m, K$",
+          "from": "P",
+          "lean": [
+            {
+              "text": "decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + t) ^ K",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 204
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Condition (9), with the norm of the $m$-th derivative in $(x, t)$ in place of each partial derivative, as for (5). The equivalence is an argument on paper."
+        },
+        {
+          "paper": "for which there exist no solutions $(p, u)$ of (1), (2), (3), (10), (11) on $\\mathbb{R}^3 \\times [0,\\infty)$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 283
+            },
+            {
+              "text": "navier_stokes : ∀ x, ∀ t ≥ 0, derivWithin (v x ·) (Set.Ici 0) t + fderiv ℝ (v · t) x (v x t) = nu • Δ (v · t) x - gradient (p · t) x + f x t",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 222
+            },
+            {
+              "text": "div_free : ∀ x, ∀ t ≥ 0, ∇⬝ (v · t) x = 0",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 227
+            },
+            {
+              "text": "initial_condition : ∀ x, v x 0 = u₀ x",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 229
+            }
+          ],
+          "grade": "Same",
+          "why": "No pair $(v, p)$ at all is in the periodic class, which has equations (1), (2), (3) as in the table for (C) and the next three rows."
+        },
+        {
+          "paper": "$u(x,t) = u(x + e_j, t)$ on $\\mathbb{R}^3 \\times [0,\\infty)$ for $1 \\le j \\le n$",
+          "from": "P",
+          "lean": [
+            {
+              "text": "isOnePeriodic_velocity : ∀ t ≥ 0, IsOnePeriodic (v · t)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 267
+            }
+          ],
+          "grade": "Same",
+          "why": "Condition (10)."
+        },
+        {
+          "paper": "$p, u \\in C^\\infty(\\mathbb{R}^n \\times [0,\\infty))$",
+          "from": "P",
+          "lean": [
+            {
+              "text": "velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 232
+            },
+            {
+              "text": "pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 235
+            }
+          ],
+          "grade": "Same",
+          "why": "Condition (11)."
+        },
+        {
+          "paper": "The further condition $p(x + e_j, t) = p(x,t)$ should be made explicit in Eqn (8).",
+          "from": "X",
+          "lean": [
+            {
+              "text": "isOnePeriodic_pressure : ∀ t ≥ 0, IsOnePeriodic (p · t)",
+              "file": "ComparatorChallenges/NavierStokes.lean",
+              "line": 269
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The comparison is with (D) and the first item of the errata page, which says that the condition should be made explicit in Eqn (8). A pressure belongs to a solution, so Lean asks it of the pressure of a solution. Without the clause the class of solutions would be larger and the theorem stronger: against (10) and (11) alone, Lean excludes fewer pairs."
+        }
+      ],
+      "verdict": "The same as statement (D) with the first item of its errata page. The decay condition (9) is written with the norm of the full derivative, and the periodic pressure is asked of a solution. The second item of that page is not a condition of (D), as the note says.",
+      "notes": [
+        "The second item of the errata page gives an integral identity for test functions $\\theta$: the weak form of the equations, which page 3 prints as its display (12) with two other signs. It states no periodicity condition, and statement (D) does not use the weak form. The sheet takes the periodicity of the velocity, which (D) cites as (10), from page 2 as printed."
+      ]
+    }
+  ],
+  "verdict": "(C), and (D) with the periodic pressure of its errata page: same as Fefferman's statements, with the decay conditions in a different form. Theorem 1.1: same as in the paper, five clauses in a different form. Corollary 10.6: same as in the paper, five clauses in a different form; the uniqueness behind its words *the solution* is a separate theorem of the library, and Lean adds that the force vanishes for $t \\le 0$."
+}

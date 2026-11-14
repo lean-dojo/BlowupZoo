@@ -1,0 +1,1621 @@
+{
+  "kind": "source-name-dependencies",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "description": "Main declarations of the Alpöge-Buckmaster formalization. An edge [A, B] means that the statement or proof of B names A, directly or through declarations that are not drawn, as read from the source text at the pinned revision with namespaces, opened namespaces and imports respected. Challenge statements have no edges; comparedPairs joins each to the solution theorem that Comparator compares with it.",
+  "stages": [
+    {
+      "id": "numerics",
+      "title": "Certificates and windows"
+    },
+    {
+      "id": "construction",
+      "title": "Stages and the tower"
+    },
+    {
+      "id": "analysis",
+      "title": "Force, readouts and uniqueness"
+    },
+    {
+      "id": "assembly",
+      "title": "Assembly of the planar theorem"
+    },
+    {
+      "id": "euler",
+      "title": "The ring and three dimensions"
+    },
+    {
+      "id": "affine",
+      "title": "The affine core"
+    },
+    {
+      "id": "challenge",
+      "title": "Comparator challenge statements"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bouss-solution",
+      "title": "boussinesq_smooth_force_blowup",
+      "description": "The Boussinesq challenge theorem, restated over the library vocabulary and read off Num.Cert.gradientBlowup with g = A/2.",
+      "section": "#be-boussinesq-statement",
+      "sources": [
+        "be-node-bouss-solution"
+      ],
+      "stage": "assembly",
+      "declaration": "boussinesq_smooth_force_blowup",
+      "path": "BoussinesqBlowup/Solution.lean",
+      "line": 28
+    },
+    {
+      "id": "cert-theorem01",
+      "title": "Num.Cert.gradientBlowup",
+      "description": "The planar theorem with no hypotheses: gradientBlowup_of_certs applied to the table and the certificate lists.",
+      "section": "#be-cert-families",
+      "sources": [
+        "be-node-cert-theorem01"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.Cert.gradientBlowup",
+      "path": "BoussinesqBlowup/Num/Cert/Final01.lean",
+      "line": 29
+    },
+    {
+      "id": "certified",
+      "title": "gradientBlowup_of_certs",
+      "description": "Any sound table and covering lists of passing certificates give the planar theorem.",
+      "section": "#be-cert-families",
+      "sources": [
+        "be-node-certified"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.gradientBlowup_of_certs",
+      "path": "BoussinesqBlowup/Outline.lean",
+      "line": 390
+    },
+    {
+      "id": "windows-of-certs",
+      "title": "landingWindowsODE_of_certs",
+      "description": "Passing certificates give every landing window of the reduced equation, a statement about real solutions.",
+      "section": "#be-cert-families",
+      "sources": [
+        "be-node-windows-of-certs"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.landingWindowsODE_of_certs",
+      "path": "BoussinesqBlowup/Num/Final.lean",
+      "line": 107
+    },
+    {
+      "id": "check-piece",
+      "title": "checkPiece_sound",
+      "description": "A piece certificate that the checker accepts traps every solution of the real field in its tube.",
+      "section": "#be-tubes",
+      "sources": [
+        "be-node-check-piece"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.checkPiece_sound",
+      "path": "BoussinesqBlowup/Num/Check.lean",
+      "line": 946
+    },
+    {
+      "id": "tube",
+      "title": "tube_invariant_piece",
+      "description": "The first-exit argument: walls that the field crosses only inward keep a solution inside.",
+      "section": "#be-tubes",
+      "sources": [
+        "be-node-tube"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.tube_invariant_piece",
+      "path": "BoussinesqBlowup/Num/Tube.lean",
+      "line": 81
+    },
+    {
+      "id": "eval",
+      "title": "evalI_sound",
+      "description": "The interval evaluator of formulas returns an interval that contains the real value.",
+      "section": "#be-intervals",
+      "sources": [
+        "be-node-eval"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.evalI_sound",
+      "path": "BoussinesqBlowup/Num/Expr.lean",
+      "line": 196
+    },
+    {
+      "id": "table",
+      "title": "hTab_sound",
+      "description": "The 128-cell table bounds the smooth step and its first two derivatives.",
+      "section": "#be-cert-families",
+      "sources": [
+        "be-node-table"
+      ],
+      "stage": "numerics",
+      "declaration": "BoussinesqBlowup.Num.hTab_sound",
+      "path": "BoussinesqBlowup/Num/FlatStepTableData.lean",
+      "line": 644
+    },
+    {
+      "id": "theorem01pp",
+      "title": "theorem01''",
+      "description": "The planar theorem from the landing windows of the reduced equation alone.",
+      "section": "#be-kappa",
+      "sources": [
+        "be-node-theorem01pp"
+      ],
+      "stage": "assembly",
+      "declaration": "BoussinesqBlowup.theorem01''",
+      "path": "BoussinesqBlowup/Outline.lean",
+      "line": 380
+    },
+    {
+      "id": "theorem01p",
+      "title": "theorem01'",
+      "description": "The planar theorem with the two analytic hypotheses discharged by the literature layer.",
+      "section": "#be-kappa",
+      "sources": [
+        "be-node-theorem01p"
+      ],
+      "stage": "assembly",
+      "declaration": "BoussinesqBlowup.theorem01'",
+      "path": "BoussinesqBlowup/Outline.lean",
+      "line": 376
+    },
+    {
+      "id": "theorem01",
+      "title": "gradientBlowup_of_windows",
+      "description": "The planar theorem for every kappa > 0 from four hypotheses, by rescaling the case kappa = 10^5.",
+      "section": "#be-kappa",
+      "sources": [
+        "be-node-theorem01"
+      ],
+      "stage": "assembly",
+      "declaration": "BoussinesqBlowup.gradientBlowup_of_windows",
+      "path": "BoussinesqBlowup/Outline.lean",
+      "line": 361
+    },
+    {
+      "id": "rescale",
+      "title": "boussinesq_rescale",
+      "description": "Multiplying the temperature and its source by kappa'/kappa moves the statement from kappa' to kappa.",
+      "section": "#be-kappa",
+      "sources": [
+        "be-node-rescale"
+      ],
+      "stage": "assembly",
+      "declaration": "BoussinesqBlowup.boussinesq_rescale",
+      "path": "BoussinesqBlowup/SolutionConstruction/DesignedSolution.lean",
+      "line": 263
+    },
+    {
+      "id": "theorem01-at",
+      "title": "gradientBlowupAt_of_windows",
+      "description": "The thirteen clauses at kappa = 10^5: tower, force, solution, readouts and uniqueness.",
+      "section": "#be-kappa",
+      "sources": [
+        "be-node-theorem01-at"
+      ],
+      "stage": "assembly",
+      "declaration": "BoussinesqBlowup.gradientBlowupAt_of_windows",
+      "path": "BoussinesqBlowup/Outline.lean",
+      "line": 315
+    },
+    {
+      "id": "tower",
+      "title": "towerExists",
+      "description": "The infinite tower: the base stage, Theorem H at every stage, and the glued limit of the prefixes.",
+      "section": "#be-theorem-h",
+      "sources": [
+        "be-node-tower"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Tower.towerExists",
+      "path": "BoussinesqBlowup/Tower/TheoremK.lean",
+      "line": 1175
+    },
+    {
+      "id": "theorem-h",
+      "title": "Theorem H",
+      "description": "One stage: a family of runs indexed by the hump length, and its first landing root in [1.47, 1.60].",
+      "section": "#be-theorem-h",
+      "sources": [
+        "be-node-theorem-h"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Tower.theoremH",
+      "path": "BoussinesqBlowup/StageStep/TheoremH/Statement.lean",
+      "line": 393
+    },
+    {
+      "id": "base",
+      "title": "base_exists",
+      "description": "The first stage, built on the base layer with the undressed windows.",
+      "section": "#be-theorem-h",
+      "sources": [
+        "be-node-base"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Tower.base_exists",
+      "path": "BoussinesqBlowup/Tower/BaseRun/Exists.lean",
+      "line": 1216
+    },
+    {
+      "id": "glue",
+      "title": "tower_glue",
+      "description": "Prefixes that agree up to each stage have one tower that agrees with all of them.",
+      "section": "#be-theorem-h",
+      "sources": [
+        "be-node-glue"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Tower.tower_glue",
+      "path": "BoussinesqBlowup/Tower/TheoremK/Prefixes.lean",
+      "line": 1307
+    },
+    {
+      "id": "tower-field",
+      "title": "tower_field",
+      "description": "The right side of the tower equation is a Volterra field on a region of states.",
+      "section": "#be-tower",
+      "sources": [
+        "be-node-tower-field"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Evolution.Tower.tower_field",
+      "path": "BoussinesqBlowup/Evolution/Tower.lean",
+      "line": 921
+    },
+    {
+      "id": "prop49",
+      "title": "exists_stageOutput",
+      "description": "One layer on a background: an exact solution with a force at most (M + 2) N^(-1/2) in C^m0.",
+      "section": "#be-layer",
+      "sources": [
+        "be-node-prop49"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Layer.exists_stageOutput",
+      "path": "BoussinesqBlowup/Layer/Stage/StageProposition.lean",
+      "line": 534
+    },
+    {
+      "id": "tail",
+      "title": "tail_time_le",
+      "description": "Under the gap law, stage lengths from stage 2 on add up to at most 0.06.",
+      "section": "#be-gap-law",
+      "sources": [
+        "be-node-tail"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.Tower.Schedule.tail_time_le",
+      "path": "BoussinesqBlowup/TowerData/Schedule.lean",
+      "line": 739
+    },
+    {
+      "id": "tstar",
+      "title": "Tstar_le",
+      "description": "The blow-up time T* is finite, T* <= t_2 + 0.06, and every parking time is below it.",
+      "section": "#be-gap-law",
+      "sources": [
+        "be-node-tstar"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.Tstar_le",
+      "path": "BoussinesqBlowup/SolutionConstruction/ForceSum.lean",
+      "line": 161
+    },
+    {
+      "id": "beta",
+      "title": "beta_tendsto_zero",
+      "description": "Under the gap law the halving rule drives beta to zero, so m0 tends to infinity.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-beta"
+      ],
+      "stage": "construction",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero",
+      "path": "BoussinesqBlowup/TowerData/Escalation.lean",
+      "line": 495
+    },
+    {
+      "id": "lemma751",
+      "title": "exists_velocity_force",
+      "description": "The residual force is odd, supported in a fixed ball and bounded in every derivative up to T*.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-lemma751"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.exists_velocity_force",
+      "path": "BoussinesqBlowup/SolutionConstruction/TimeRegularity/DesignedResidual.lean",
+      "line": 416
+    },
+    {
+      "id": "lemma02",
+      "title": "exists_odd_curl_inverse",
+      "description": "A linear operator inverting the curl with compact support, for even data of mean zero.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-lemma02"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.CurlInversion.exists_odd_curl_inverse",
+      "path": "BoussinesqBlowup/CurlInversion/Basic.lean",
+      "line": 1065
+    },
+    {
+      "id": "readout-grad",
+      "title": "readout_grad",
+      "description": "At every time some point has |grad theta| >= A_stage/2, and the heights tend to infinity.",
+      "section": "#be-readout",
+      "sources": [
+        "be-node-readout-grad"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.readout_grad",
+      "path": "BoussinesqBlowup/SolutionConstruction/Readout/Gradient.lean",
+      "line": 1200
+    },
+    {
+      "id": "theta-bounded",
+      "title": "theta_bounded",
+      "description": "The designed temperature is bounded on [0, T*) x R^2.",
+      "section": "#be-readout",
+      "sources": [
+        "be-node-theta-bounded"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.theta_bounded",
+      "path": "BoussinesqBlowup/SolutionConstruction/ForceSum.lean",
+      "line": 286
+    },
+    {
+      "id": "readout-vort",
+      "title": "readout_vorticity",
+      "description": "The vorticity at the origin is unbounded along the parking times.",
+      "section": "#be-readout",
+      "sources": [
+        "be-node-readout-vort"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.readout_vorticity",
+      "path": "BoussinesqBlowup/SolutionConstruction/Readout.lean",
+      "line": 865
+    },
+    {
+      "id": "staircase",
+      "title": "staircase_facts",
+      "description": "The parking times and heights of the tower form a superexponential staircase.",
+      "section": "#be-readout",
+      "sources": [
+        "be-node-staircase"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.staircase_facts",
+      "path": "BoussinesqBlowup/SolutionConstruction/Readout/Gradient.lean",
+      "line": 141
+    },
+    {
+      "id": "uniqueness",
+      "title": "uniqueness_lipschitz",
+      "description": "Two Lipschitz class solutions with the same data and forces agree, by an energy estimate.",
+      "section": "#be-uniqueness",
+      "sources": [
+        "be-node-uniqueness"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz",
+      "path": "BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+      "line": 1243
+    },
+    {
+      "id": "designed",
+      "title": "designed_pair_solves",
+      "description": "Given the velocity force, a pressure makes the designed fields a classical solution.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-designed"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.designed_pair_solves",
+      "path": "BoussinesqBlowup/SolutionConstruction/DesignedSolution.lean",
+      "line": 1434
+    },
+    {
+      "id": "potential",
+      "title": "potential_theory_R2",
+      "description": "Newtonian potential, Schauder, harmonic interior bounds, Weyl and Sobolev embedding in the plane.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-potential"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.Lit.potential_theory_R2",
+      "path": "BoussinesqBlowup/Lit/PotentialTheory.lean",
+      "line": 80
+    },
+    {
+      "id": "bogovskii",
+      "title": "bogovskii_annulus_R2",
+      "description": "A Bogovskii operator on annuli that inverts the divergence with compact support.",
+      "section": "#be-force",
+      "sources": [
+        "be-node-bogovskii"
+      ],
+      "stage": "analysis",
+      "declaration": "BoussinesqBlowup.Lit.bogovskii_annulus_R2",
+      "path": "BoussinesqBlowup/Lit/BogovskiiAnnulus.lean",
+      "line": 1078
+    },
+    {
+      "id": "euler-solution",
+      "title": "euler_smooth_force_blowup",
+      "description": "The Euler challenge theorem, read off the ring theorem at radius 1.",
+      "section": "#be-euler-statement",
+      "sources": [
+        "be-node-euler-solution"
+      ],
+      "stage": "euler",
+      "declaration": "euler_smooth_force_blowup",
+      "path": "EulerBlowup/Solution.lean",
+      "line": 27
+    },
+    {
+      "id": "euler-cert",
+      "title": "Num.Cert.theorem01prime",
+      "description": "The ring theorem with no hypotheses, from the dressed landing windows.",
+      "section": "#be-ring-dressing",
+      "sources": [
+        "be-node-euler-cert"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Num.Cert.theorem01prime",
+      "path": "EulerBlowup/Num/Cert/FinalPrime.lean",
+      "line": 111
+    },
+    {
+      "id": "euler-windows",
+      "title": "landingWindowsW_cert",
+      "description": "The dressed landing windows from the dressed half of the Boussinesq certificates.",
+      "section": "#be-ring-dressing",
+      "sources": [
+        "be-node-euler-windows"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Num.Cert.landingWindowsW_cert",
+      "path": "EulerBlowup/Num/Cert/FinalPrime.lean",
+      "line": 106
+    },
+    {
+      "id": "ring-theorem",
+      "title": "Ring3D.theorem01prime",
+      "description": "The ring theorem from the dressed windows, through a ring design for every radius r0 >= 4.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-ring-theorem"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.theorem01prime",
+      "path": "EulerBlowup/Outline.lean",
+      "line": 399
+    },
+    {
+      "id": "ring-design",
+      "title": "ringDesignExists",
+      "description": "The ring tower with background swirl 10^5 r0^3/2, packaged as a design output on the half-plane.",
+      "section": "#be-ring-dressing",
+      "sources": [
+        "be-node-ring-design"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists",
+      "path": "EulerBlowup/SolutionConstruction/TimeRegularity/Design.lean",
+      "line": 1158
+    },
+    {
+      "id": "ring-tower",
+      "title": "towerExists_ring",
+      "description": "The tower on the ring, every stage a dressed run of the planar reduced equation.",
+      "section": "#be-ring-dressing",
+      "sources": [
+        "be-node-ring-tower"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring.Tower.towerExists_ring",
+      "path": "EulerBlowup/Tower/TheoremK.lean",
+      "line": 1365
+    },
+    {
+      "id": "ring-root",
+      "title": "theorem01prime_of_design'",
+      "description": "Lift, force, pressure, readouts and uniqueness at each radius r0 >= 4, rescaled below 4.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-ring-root"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.theorem01prime_of_design'",
+      "path": "EulerBlowup/Outline.lean",
+      "line": 305
+    },
+    {
+      "id": "ring-rescale",
+      "title": "statementAt_rescale",
+      "description": "The scaling u(ct, cx) carries the ring theorem from one radius to any other.",
+      "section": "#be-ring-radius",
+      "sources": [
+        "be-node-ring-rescale"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.statementAt_rescale",
+      "path": "EulerBlowup/Ring3D/Rescale.lean",
+      "line": 583
+    },
+    {
+      "id": "pol-pair",
+      "title": "polPair_exists",
+      "description": "A smooth compactly supported meridional force whose curl is the vorticity residual.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-pol-pair"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.polPair_exists",
+      "path": "EulerBlowup/Ring3D/Assembly.lean",
+      "line": 142
+    },
+    {
+      "id": "moment",
+      "title": "resOm_moment",
+      "description": "The vorticity residual has integral zero at every time.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-moment"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.resOm_moment",
+      "path": "EulerBlowup/Ring3D/Force.lean",
+      "line": 553
+    },
+    {
+      "id": "classical3",
+      "title": "designed_classical3",
+      "description": "The lifted flow with its force and a pressure is a classical Euler solution.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-classical3"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.designed_classical3",
+      "path": "EulerBlowup/Ring3D/Assembly.lean",
+      "line": 768
+    },
+    {
+      "id": "bkm3",
+      "title": "readout_bkm3",
+      "description": "The Beale-Kato-Majda integral of the lifted flow passes every level.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-bkm3"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.readout_bkm3",
+      "path": "EulerBlowup/Ring3D/Readout.lean",
+      "line": 316
+    },
+    {
+      "id": "uniqueness3",
+      "title": "uniqueness_lipschitz3",
+      "description": "Lipschitz class uniqueness in three dimensions.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-uniqueness3"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.uniqueness_lipschitz3",
+      "path": "EulerBlowup/Ring3D/Uniqueness.lean",
+      "line": 809
+    },
+    {
+      "id": "potential3",
+      "title": "potential_theory_R3",
+      "description": "The Newtonian potential of space with decay bounds, and Weyl with Liouville.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-potential3"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.Lit3.potential_theory_R3",
+      "path": "EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean",
+      "line": 1486
+    },
+    {
+      "id": "curl-lift",
+      "title": "curl3_lift",
+      "description": "The curl of a lifted axisymmetric field, componentwise in the cylindrical frame.",
+      "section": "#be-lift",
+      "sources": [
+        "be-node-curl-lift"
+      ],
+      "stage": "euler",
+      "declaration": "EulerBlowup.Ring3D.curl3_lift",
+      "path": "EulerBlowup/Ring3D/Cyl/Identities.lean",
+      "line": 1009
+    },
+    {
+      "id": "affine-solution",
+      "title": "forced_boussinesq_affine_core_blowup",
+      "description": "The affine-core challenge theorem, one line from External.Theorem1.proof.",
+      "section": "#be-affine-statement",
+      "sources": [
+        "be-node-affine-solution"
+      ],
+      "stage": "affine",
+      "declaration": "forced_boussinesq_affine_core_blowup",
+      "path": "AffineCore/Solution.lean",
+      "line": 27
+    },
+    {
+      "id": "affine-external",
+      "title": "External.Theorem1.proof",
+      "description": "Theorem1 in the challenge vocabulary, from the library statement with its staircase forgotten.",
+      "section": "#be-statement-copies",
+      "sources": [
+        "be-node-affine-external"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.External.Theorem1.proof",
+      "path": "AffineCore/Proofs/External/Theorem1.lean",
+      "line": 138
+    },
+    {
+      "id": "affine-statement",
+      "title": "StaircaseBlowupStatement.proof",
+      "description": "Theorem1 with its staircase, assembled from the proofs of all the leaves.",
+      "section": "#be-letters",
+      "sources": [
+        "be-node-affine-statement"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.StaircaseBlowupStatement.proof",
+      "path": "AffineCore/Outline.lean",
+      "line": 131
+    },
+    {
+      "id": "affine-of-x",
+      "title": "StaircaseBlowupOfXClassStatement.proof",
+      "description": "The statement with uniqueness in the X class implies Theorem1.",
+      "section": "#be-letters",
+      "sources": [
+        "be-node-affine-of-x"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.Assembly.StaircaseBlowupOfXClassStatement.proof",
+      "path": "AffineCore/Assembly/Proofs/StaircaseBlowupOfXClass.lean",
+      "line": 35
+    },
+    {
+      "id": "affine-parts",
+      "title": "XClassBlowupOfPartsStatement.proof",
+      "description": "Twenty leaves give the statement with uniqueness in the X class.",
+      "section": "#be-letters",
+      "sources": [
+        "be-node-affine-parts"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.Assembly.XClassBlowupOfPartsStatement.proof",
+      "path": "AffineCore/Assembly/Proofs/XClassBlowupOfParts.lean",
+      "line": 558
+    },
+    {
+      "id": "lemma-s",
+      "title": "Lemma S",
+      "description": "The analysis of one stage on the affine core: no failed step, landing ranges and bounds.",
+      "section": "#be-affine-stage",
+      "sources": [
+        "be-node-lemma-s"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.LemmaS.LemS.proof",
+      "path": "AffineCore/Skeleton/Proofs/LemmaS/LemS.lean",
+      "line": 89
+    },
+    {
+      "id": "theorem-a",
+      "title": "Theorem A",
+      "description": "Time regularity of the skeleton: each time derivative costs one factor of the gauge.",
+      "section": "#be-affine-stage",
+      "sources": [
+        "be-node-theorem-a"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.TheoremA.ThmAClosed.proof",
+      "path": "AffineCore/Gauge/Proofs/TheoremA/ThmAClosed.lean",
+      "line": 122
+    },
+    {
+      "id": "cascade",
+      "title": "Cascade lemma",
+      "description": "Each layer is exactly affine on its core and adds a force at most N_m^(-1/2) in k_m derivatives.",
+      "section": "#be-affine-stage",
+      "sources": [
+        "be-node-cascade"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.Cascade.CascadeLemmaClosed.proof",
+      "path": "AffineCore/Cascade/Proofs/CascadeLemmaClosed.lean",
+      "line": 35
+    },
+    {
+      "id": "thm75",
+      "title": "XClassUniquenessStatement",
+      "description": "Uniqueness of the affine-core solution, from the planar uniqueness theorem with kappa = 1.",
+      "section": "#be-letters",
+      "sources": [
+        "be-node-thm75"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.Assembly.XClassUniquenessStatement.proof",
+      "path": "AffineCore/Assembly/Proofs/XClassUniqueness.lean",
+      "line": 63
+    },
+    {
+      "id": "compatible",
+      "title": "CompatibleInhabited.proof",
+      "description": "One explicit design and one set of windows meet every range at once.",
+      "section": "#be-letters",
+      "sources": [
+        "be-node-compatible"
+      ],
+      "stage": "affine",
+      "declaration": "AffineCore.DesignParams.CompatibleInhabited.proof",
+      "path": "AffineCore/Design/Proofs/DesignParams/CompatibleInhabited.lean",
+      "line": 147
+    },
+    {
+      "id": "cc-bouss",
+      "title": "Challenge: boussinesq_smooth_force_blowup",
+      "stage": "challenge",
+      "description": "The trusted statement in ComparatorChallenges/BoussinesqBlowup.lean, which imports Mathlib only. Comparator checks that the solution proves exactly this statement.",
+      "section": "#be-comparator",
+      "sources": [
+        "be-node-cc-bouss"
+      ],
+      "declaration": "boussinesq_smooth_force_blowup",
+      "path": "ComparatorChallenges/BoussinesqBlowup.lean"
+    },
+    {
+      "id": "cc-euler",
+      "title": "Challenge: euler_smooth_force_blowup",
+      "stage": "challenge",
+      "description": "The trusted statement in ComparatorChallenges/EulerBlowup.lean, which imports Mathlib only. Comparator checks that the solution proves exactly this statement.",
+      "section": "#be-comparator",
+      "sources": [
+        "be-node-cc-euler"
+      ],
+      "declaration": "euler_smooth_force_blowup",
+      "path": "ComparatorChallenges/EulerBlowup.lean"
+    },
+    {
+      "id": "cc-affine",
+      "title": "Challenge: forced_boussinesq_affine_core_blowup",
+      "stage": "challenge",
+      "description": "The trusted statement in ComparatorChallenges/AffineCore.lean, which imports Mathlib only. Comparator checks that the solution proves exactly this statement.",
+      "section": "#be-comparator",
+      "sources": [
+        "be-node-cc-affine"
+      ],
+      "declaration": "forced_boussinesq_affine_core_blowup",
+      "path": "ComparatorChallenges/AffineCore.lean"
+    }
+  ],
+  "edges": [
+    [
+      "cert-theorem01",
+      "bouss-solution"
+    ],
+    [
+      "certified",
+      "cert-theorem01"
+    ],
+    [
+      "windows-of-certs",
+      "certified"
+    ],
+    [
+      "check-piece",
+      "windows-of-certs"
+    ],
+    [
+      "tube",
+      "cert-theorem01"
+    ],
+    [
+      "tube",
+      "windows-of-certs"
+    ],
+    [
+      "tube",
+      "check-piece"
+    ],
+    [
+      "tube",
+      "euler-windows"
+    ],
+    [
+      "eval",
+      "cert-theorem01"
+    ],
+    [
+      "eval",
+      "windows-of-certs"
+    ],
+    [
+      "eval",
+      "check-piece"
+    ],
+    [
+      "eval",
+      "euler-windows"
+    ],
+    [
+      "table",
+      "cert-theorem01"
+    ],
+    [
+      "table",
+      "euler-windows"
+    ],
+    [
+      "theorem01pp",
+      "certified"
+    ],
+    [
+      "theorem01p",
+      "theorem01pp"
+    ],
+    [
+      "theorem01",
+      "theorem01p"
+    ],
+    [
+      "rescale",
+      "theorem01"
+    ],
+    [
+      "theorem01-at",
+      "theorem01"
+    ],
+    [
+      "tower",
+      "theorem01-at"
+    ],
+    [
+      "theorem-h",
+      "tower"
+    ],
+    [
+      "base",
+      "theorem01-at"
+    ],
+    [
+      "glue",
+      "tower"
+    ],
+    [
+      "tower-field",
+      "theorem-h"
+    ],
+    [
+      "tower-field",
+      "base"
+    ],
+    [
+      "prop49",
+      "theorem01-at"
+    ],
+    [
+      "prop49",
+      "tower"
+    ],
+    [
+      "prop49",
+      "theorem-h"
+    ],
+    [
+      "prop49",
+      "base"
+    ],
+    [
+      "prop49",
+      "tstar"
+    ],
+    [
+      "prop49",
+      "lemma751"
+    ],
+    [
+      "prop49",
+      "readout-grad"
+    ],
+    [
+      "prop49",
+      "theta-bounded"
+    ],
+    [
+      "prop49",
+      "readout-vort"
+    ],
+    [
+      "prop49",
+      "staircase"
+    ],
+    [
+      "prop49",
+      "designed"
+    ],
+    [
+      "prop49",
+      "ring-design"
+    ],
+    [
+      "tail",
+      "tstar"
+    ],
+    [
+      "tail",
+      "ring-design"
+    ],
+    [
+      "tstar",
+      "theorem01-at"
+    ],
+    [
+      "tstar",
+      "lemma751"
+    ],
+    [
+      "tstar",
+      "readout-grad"
+    ],
+    [
+      "tstar",
+      "theta-bounded"
+    ],
+    [
+      "tstar",
+      "readout-vort"
+    ],
+    [
+      "tstar",
+      "staircase"
+    ],
+    [
+      "tstar",
+      "designed"
+    ],
+    [
+      "tstar",
+      "ring-design"
+    ],
+    [
+      "beta",
+      "lemma751"
+    ],
+    [
+      "beta",
+      "ring-design"
+    ],
+    [
+      "lemma751",
+      "theorem01-at"
+    ],
+    [
+      "lemma02",
+      "lemma751"
+    ],
+    [
+      "readout-grad",
+      "theorem01-at"
+    ],
+    [
+      "theta-bounded",
+      "theorem01-at"
+    ],
+    [
+      "readout-vort",
+      "theorem01-at"
+    ],
+    [
+      "staircase",
+      "theorem01-at"
+    ],
+    [
+      "staircase",
+      "lemma751"
+    ],
+    [
+      "uniqueness",
+      "theorem01-at"
+    ],
+    [
+      "uniqueness",
+      "affine-parts"
+    ],
+    [
+      "uniqueness",
+      "thm75"
+    ],
+    [
+      "designed",
+      "theorem01-at"
+    ],
+    [
+      "potential",
+      "theorem01p"
+    ],
+    [
+      "potential",
+      "theorem01-at"
+    ],
+    [
+      "potential",
+      "tower"
+    ],
+    [
+      "potential",
+      "theorem-h"
+    ],
+    [
+      "potential",
+      "base"
+    ],
+    [
+      "potential",
+      "tower-field"
+    ],
+    [
+      "potential",
+      "prop49"
+    ],
+    [
+      "potential",
+      "lemma751"
+    ],
+    [
+      "potential",
+      "readout-grad"
+    ],
+    [
+      "potential",
+      "readout-vort"
+    ],
+    [
+      "potential",
+      "uniqueness"
+    ],
+    [
+      "potential",
+      "designed"
+    ],
+    [
+      "potential",
+      "ring-design"
+    ],
+    [
+      "potential",
+      "pol-pair"
+    ],
+    [
+      "bogovskii",
+      "theorem01p"
+    ],
+    [
+      "bogovskii",
+      "lemma751"
+    ],
+    [
+      "bogovskii",
+      "pol-pair"
+    ],
+    [
+      "euler-cert",
+      "euler-solution"
+    ],
+    [
+      "euler-windows",
+      "euler-cert"
+    ],
+    [
+      "ring-theorem",
+      "euler-cert"
+    ],
+    [
+      "ring-design",
+      "ring-theorem"
+    ],
+    [
+      "ring-tower",
+      "ring-design"
+    ],
+    [
+      "ring-root",
+      "ring-theorem"
+    ],
+    [
+      "ring-rescale",
+      "ring-root"
+    ],
+    [
+      "pol-pair",
+      "ring-root"
+    ],
+    [
+      "moment",
+      "pol-pair"
+    ],
+    [
+      "classical3",
+      "ring-root"
+    ],
+    [
+      "bkm3",
+      "ring-root"
+    ],
+    [
+      "uniqueness3",
+      "ring-root"
+    ],
+    [
+      "potential3",
+      "ring-root"
+    ],
+    [
+      "potential3",
+      "pol-pair"
+    ],
+    [
+      "potential3",
+      "classical3"
+    ],
+    [
+      "potential3",
+      "bkm3"
+    ],
+    [
+      "potential3",
+      "uniqueness3"
+    ],
+    [
+      "curl-lift",
+      "ring-root"
+    ],
+    [
+      "curl-lift",
+      "pol-pair"
+    ],
+    [
+      "curl-lift",
+      "classical3"
+    ],
+    [
+      "curl-lift",
+      "bkm3"
+    ],
+    [
+      "affine-external",
+      "affine-solution"
+    ],
+    [
+      "affine-statement",
+      "affine-external"
+    ],
+    [
+      "affine-of-x",
+      "affine-statement"
+    ],
+    [
+      "affine-parts",
+      "affine-statement"
+    ],
+    [
+      "lemma-s",
+      "affine-statement"
+    ],
+    [
+      "theorem-a",
+      "affine-statement"
+    ],
+    [
+      "cascade",
+      "affine-statement"
+    ],
+    [
+      "thm75",
+      "affine-statement"
+    ],
+    [
+      "compatible",
+      "affine-statement"
+    ]
+  ],
+  "displayedEdges": [
+    [
+      "cert-theorem01",
+      "bouss-solution"
+    ],
+    [
+      "certified",
+      "cert-theorem01"
+    ],
+    [
+      "windows-of-certs",
+      "certified"
+    ],
+    [
+      "check-piece",
+      "windows-of-certs"
+    ],
+    [
+      "tube",
+      "check-piece"
+    ],
+    [
+      "tube",
+      "euler-windows"
+    ],
+    [
+      "eval",
+      "check-piece"
+    ],
+    [
+      "eval",
+      "euler-windows"
+    ],
+    [
+      "table",
+      "cert-theorem01"
+    ],
+    [
+      "table",
+      "euler-windows"
+    ],
+    [
+      "theorem01pp",
+      "certified"
+    ],
+    [
+      "theorem01p",
+      "theorem01pp"
+    ],
+    [
+      "theorem01",
+      "theorem01p"
+    ],
+    [
+      "rescale",
+      "theorem01"
+    ],
+    [
+      "theorem01-at",
+      "theorem01"
+    ],
+    [
+      "tower",
+      "theorem01-at"
+    ],
+    [
+      "theorem-h",
+      "tower"
+    ],
+    [
+      "base",
+      "theorem01-at"
+    ],
+    [
+      "glue",
+      "tower"
+    ],
+    [
+      "tower-field",
+      "theorem-h"
+    ],
+    [
+      "tower-field",
+      "base"
+    ],
+    [
+      "prop49",
+      "theorem-h"
+    ],
+    [
+      "prop49",
+      "base"
+    ],
+    [
+      "prop49",
+      "tstar"
+    ],
+    [
+      "tail",
+      "tstar"
+    ],
+    [
+      "tstar",
+      "readout-grad"
+    ],
+    [
+      "tstar",
+      "theta-bounded"
+    ],
+    [
+      "tstar",
+      "readout-vort"
+    ],
+    [
+      "tstar",
+      "staircase"
+    ],
+    [
+      "tstar",
+      "designed"
+    ],
+    [
+      "tstar",
+      "ring-design"
+    ],
+    [
+      "beta",
+      "lemma751"
+    ],
+    [
+      "beta",
+      "ring-design"
+    ],
+    [
+      "lemma751",
+      "theorem01-at"
+    ],
+    [
+      "lemma02",
+      "lemma751"
+    ],
+    [
+      "readout-grad",
+      "theorem01-at"
+    ],
+    [
+      "theta-bounded",
+      "theorem01-at"
+    ],
+    [
+      "readout-vort",
+      "theorem01-at"
+    ],
+    [
+      "staircase",
+      "lemma751"
+    ],
+    [
+      "uniqueness",
+      "theorem01-at"
+    ],
+    [
+      "uniqueness",
+      "affine-parts"
+    ],
+    [
+      "uniqueness",
+      "thm75"
+    ],
+    [
+      "designed",
+      "theorem01-at"
+    ],
+    [
+      "potential",
+      "tower-field"
+    ],
+    [
+      "potential",
+      "prop49"
+    ],
+    [
+      "potential",
+      "uniqueness"
+    ],
+    [
+      "potential",
+      "pol-pair"
+    ],
+    [
+      "bogovskii",
+      "lemma751"
+    ],
+    [
+      "bogovskii",
+      "pol-pair"
+    ],
+    [
+      "euler-cert",
+      "euler-solution"
+    ],
+    [
+      "euler-windows",
+      "euler-cert"
+    ],
+    [
+      "ring-theorem",
+      "euler-cert"
+    ],
+    [
+      "ring-design",
+      "ring-theorem"
+    ],
+    [
+      "ring-tower",
+      "ring-design"
+    ],
+    [
+      "ring-root",
+      "ring-theorem"
+    ],
+    [
+      "ring-rescale",
+      "ring-root"
+    ],
+    [
+      "pol-pair",
+      "ring-root"
+    ],
+    [
+      "moment",
+      "pol-pair"
+    ],
+    [
+      "classical3",
+      "ring-root"
+    ],
+    [
+      "bkm3",
+      "ring-root"
+    ],
+    [
+      "uniqueness3",
+      "ring-root"
+    ],
+    [
+      "potential3",
+      "pol-pair"
+    ],
+    [
+      "potential3",
+      "classical3"
+    ],
+    [
+      "potential3",
+      "bkm3"
+    ],
+    [
+      "potential3",
+      "uniqueness3"
+    ],
+    [
+      "curl-lift",
+      "pol-pair"
+    ],
+    [
+      "curl-lift",
+      "classical3"
+    ],
+    [
+      "curl-lift",
+      "bkm3"
+    ],
+    [
+      "affine-external",
+      "affine-solution"
+    ],
+    [
+      "affine-statement",
+      "affine-external"
+    ],
+    [
+      "affine-of-x",
+      "affine-statement"
+    ],
+    [
+      "affine-parts",
+      "affine-statement"
+    ],
+    [
+      "lemma-s",
+      "affine-statement"
+    ],
+    [
+      "theorem-a",
+      "affine-statement"
+    ],
+    [
+      "cascade",
+      "affine-statement"
+    ],
+    [
+      "thm75",
+      "affine-statement"
+    ],
+    [
+      "compatible",
+      "affine-statement"
+    ]
+  ],
+  "comparedPairs": [
+    [
+      "cc-bouss",
+      "bouss-solution"
+    ],
+    [
+      "cc-euler",
+      "euler-solution"
+    ],
+    [
+      "cc-affine",
+      "affine-solution"
+    ]
+  ],
+  "libraries": {
+    "BoussinesqBlowup": {
+      "files": 1008,
+      "lines": 339298,
+      "solutionImportClosure": 1003,
+      "certificateModulesInSolutionClosure": 664,
+      "declarations": 10078,
+      "importLinesFromLibraries": {},
+      "externalImportLines": {
+        "LeanPDE": 98,
+        "Mathlib": 5635,
+        "Std": 49,
+        "SymLean": 122,
+        "Batteries": 1
+      }
+    },
+    "EulerBlowup": {
+      "files": 447,
+      "lines": 454784,
+      "solutionImportClosure": 1384,
+      "certificateModulesInSolutionClosure": 598,
+      "declarations": 7105,
+      "importLinesFromLibraries": {
+        "BoussinesqBlowup": 818
+      },
+      "externalImportLines": {
+        "SymLean": 180,
+        "Mathlib": 3015,
+        "Std": 32,
+        "LeanPDE": 90,
+        "Core": 1
+      }
+    },
+    "AffineCore": {
+      "files": 1118,
+      "lines": 306459,
+      "solutionImportClosure": 1212,
+      "certificateModulesInSolutionClosure": 0,
+      "declarations": 12666,
+      "importLinesFromLibraries": {
+        "BoussinesqBlowup": 111
+      },
+      "externalImportLines": {
+        "SymLean": 208,
+        "Mathlib": 16579,
+        "Std": 44,
+        "LeanPDE": 34,
+        "the": 1
+      }
+    }
+  },
+  "declarationsParsed": 29849,
+  "modulesRead": 2573
+}

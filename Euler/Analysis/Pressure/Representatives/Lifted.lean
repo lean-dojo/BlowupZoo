@@ -1,0 +1,185 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import CAS.Notation
+
+public import Euler.Analysis.Cylinder.Lifted.GradientSpace
+
+/-!
+# Multiplication by coefficient fields on L²
+
+A pointwise bounded measurable coefficient field acts on L² functions as a bounded operator.
+A pointwise positive quadratic bound gives the Hilbert-space coercivity used by the lifted
+pressure solver.
+
+## Main definitions
+
+* `Euler.LiftedPressure.coefficientOperator`: the multiplication operator.
+
+## Main results
+
+* `Euler.LiftedPressure.coefficientOperator_coercive`
+* `Euler.LiftedPressure.metric_pressure_cancellation`
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.LiftedPressure
+
+open MeasureTheory InnerProductSpace Euler.LiftedGradientSpace
+open scoped ENNReal NNReal
+
+section Multiplication
+
+variable {α V : Type*} [MeasurableSpace α] {μ : Measure α}
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- Applying a bounded measurable coefficient to an L² field gives an L² field. -/
+theorem coefficientApply_memLp (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (f : Lp V 2 μ) :
+    MemLp (fun x ↦ A x (f x)) 2 μ := by
+  apply (Lp.memLp f).of_le_mul (c := (C : ℝ))
+  · exact (continuous_fst.clm_apply continuous_snd).comp_aestronglyMeasurable
+      (hA.prodMk (Lp.aestronglyMeasurable f))
+  · exact Filter.Eventually.of_forall fun x ↦
+      ((A x).le_opNorm (f x)).trans
+        (mul_le_mul_of_nonneg_right (hbound x) (norm_nonneg _))
+
+/-- Pointwise bounded coefficient application represented as an L² element. -/
+@[expose] def coefficientApply (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (f : Lp V 2 μ) : Lp V 2 μ :=
+  (coefficientApply_memLp A hA C hbound f).toLp (fun x ↦ A x (f x))
+
+/-- The coefficient product is represented by pointwise application. -/
+private theorem coefficientApply_ae (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (f : Lp V 2 μ) :
+    coefficientApply A hA C hbound f =ᵐ[μ] fun x ↦ A x (f x) :=
+  (coefficientApply_memLp A hA C hbound f).coeFn_toLp
+
+/-- The linear map induced by pointwise coefficient multiplication. -/
+@[expose] def coefficientLinearMap (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) : Lp V 2 μ →ₗ[ℝ] Lp V 2 μ where
+  toFun := coefficientApply A hA C hbound
+  map_add' f g := by
+    apply Lp.ext
+    filter_upwards [coefficientApply_ae A hA C hbound (f + g),
+      coefficientApply_ae A hA C hbound f, coefficientApply_ae A hA C hbound g,
+      Lp.coeFn_add f g,
+      Lp.coeFn_add (coefficientApply A hA C hbound f) (coefficientApply A hA C hbound g)]
+      with x hx₁ hx₂ hx₃ hx₄ hx₅
+    simp only [Pi.add_apply] at hx₄ hx₅
+    rw [hx₁, hx₅, hx₂, hx₃, hx₄, map_add]
+  map_smul' r f := by
+    simp only [RingHom.id_apply]
+    apply Lp.ext
+    filter_upwards [coefficientApply_ae A hA C hbound (r • f),
+      coefficientApply_ae A hA C hbound f, Lp.coeFn_smul r f,
+      Lp.coeFn_smul r (coefficientApply A hA C hbound f)] with x hx₁ hx₂ hx₃ hx₄
+    simp only [Pi.smul_apply] at hx₃ hx₄
+    rw [hx₁, hx₄, hx₂, hx₃, map_smul]
+
+/-- The coefficient product has norm at most `C ‖f‖`. -/
+theorem coefficientApply_norm_le (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (f : Lp V 2 μ) :
+    ‖coefficientApply A hA C hbound f‖ ≤ C * ‖f‖ := by
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [coefficientApply_ae A hA C hbound f] with x hx
+  rw [hx]
+  exact ((A x).le_opNorm (f x)).trans
+    (mul_le_mul_of_nonneg_right (hbound x) (norm_nonneg _))
+
+/-- The bounded operator induced by the coefficient field. -/
+@[expose] def coefficientOperator (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) : Lp V 2 μ →L[ℝ] Lp V 2 μ :=
+  (coefficientLinearMap A hA C hbound).mkContinuous C
+    (coefficientApply_norm_le A hA C hbound)
+
+/-- The multiplication operator acts by pointwise application almost everywhere. -/
+theorem coefficientOperator_ae (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (f : Lp V 2 μ) :
+    coefficientOperator A hA C hbound f =ᵐ[μ] fun x ↦ A x (f x) :=
+  coefficientApply_ae A hA C hbound f
+
+/-- The multiplication operator has norm at most `C`. -/
+theorem coefficientOperator_norm_le (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) :
+    ‖coefficientOperator A hA C hbound‖ ≤ C := by
+  exact ContinuousLinearMap.opNorm_le_bound _ C.coe_nonneg
+    (coefficientApply_norm_le A hA C hbound)
+
+/-- Pointwise coercivity yields the integral L² coercivity. -/
+theorem coefficientOperator_coercive (A : α → V →L[ℝ] V) (hA : AEStronglyMeasurable A μ)
+    (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C) (c : ℝ)
+    (hpositive : ∀ x v, c * ‖v‖ ^ 2 ≤ ⟪A x v, v⟫_ℝ) (f : Lp V 2 μ) :
+    c * ‖f‖ ^ 2 ≤ ⟪coefficientOperator A hA C hbound f, f⟫_ℝ := by
+  rw [← real_inner_self_eq_norm_sq, L2.inner_def, L2.inner_def, ← integral_const_mul]
+  apply integral_mono_ae ((L2.integrable_inner f f).const_mul c)
+    (L2.integrable_inner (coefficientOperator A hA C hbound f) f)
+  filter_upwards [coefficientOperator_ae A hA C hbound f] with x hx
+  rw [hx, real_inner_self_eq_norm_sq]
+  exact hpositive x (f x)
+
+/-- Multiplication by a pointwise left inverse undoes multiplication by `B`. -/
+private theorem coefficientOperator_comp_apply (A B : α → V →L[ℝ] V)
+    (hA : AEStronglyMeasurable A μ) (hB : AEStronglyMeasurable B μ)
+    (C D : ℝ≥0) (hA_bound : ∀ x, ‖A x‖ ≤ C) (hB_bound : ∀ x, ‖B x‖ ≤ D)
+    (hAB : ∀ x v, A x (B x v) = v) (f : Lp V 2 μ) :
+    coefficientOperator A hA C hA_bound (coefficientOperator B hB D hB_bound f) = f := by
+  apply Lp.ext
+  filter_upwards [coefficientOperator_ae A hA C hA_bound
+      (coefficientOperator B hB D hB_bound f),
+    coefficientOperator_ae B hB D hB_bound f] with x hx₁ hx₂
+  rw [hx₁, hx₂, hAB]
+
+/-- Pointwise symmetry gives symmetry of the L² multiplication operator. -/
+theorem coefficientOperator_inner_swap (A : α → V →L[ℝ] V)
+    (hA : AEStronglyMeasurable A μ) (C : ℝ≥0) (hbound : ∀ x, ‖A x‖ ≤ C)
+    (hsym : ∀ x v w, ⟪A x v, w⟫_ℝ = ⟪v, A x w⟫_ℝ) (f g : Lp V 2 μ) :
+    ⟪coefficientOperator A hA C hbound f, g⟫_ℝ =
+      ⟪f, coefficientOperator A hA C hbound g⟫_ℝ := by
+  rw [L2.inner_def, L2.inner_def]
+  apply integral_congr_ae
+  filter_upwards [coefficientOperator_ae A hA C hbound f,
+    coefficientOperator_ae A hA C hbound g] with x hx₁ hx₂
+  rw [hx₁, hx₂, hsym]
+
+end Multiplication
+
+section LiftedSolver
+
+variable (period : ℝ) [Fact (0 < period)]
+
+/-- Exact metric-pressure cancellation for pointwise inverse symmetric coefficient fields. -/
+theorem metric_pressure_cancellation (κ : ℝ) (m : ℝ^3)
+    (K G : LiftDomain period → ℝ^3 →L[ℝ] ℝ^3)
+    (hK : AEStronglyMeasurable K (liftMeasure period))
+    (hG : AEStronglyMeasurable G (liftMeasure period))
+    (C D : ℝ≥0) (hK_bound : ∀ x, ‖K x‖ ≤ C) (hG_bound : ∀ x, ‖G x‖ ≤ D)
+    (hK_sym : ∀ x v w, ⟪K x v, w⟫_ℝ = ⟪v, K x w⟫_ℝ)
+    (hKG : ∀ x v, K x (G x v) = v) {e p : LiftL2 period}
+    (he : e ∈ divergenceFreeSpace period κ m) (hp : p ∈ gradientSpace period κ m) :
+    ⟪coefficientOperator K hK C hK_bound e,
+      coefficientOperator G hG D hG_bound p⟫_ℝ = 0 := by
+  rw [coefficientOperator_inner_swap K hK C hK_bound hK_sym,
+    coefficientOperator_comp_apply K G hK hG C D hK_bound hG_bound hKG]
+  rw [real_inner_comm]
+  exact pressure_pairing_zero period κ m hp he
+
+end LiftedSolver
+
+end Euler.LiftedPressure
+
+end

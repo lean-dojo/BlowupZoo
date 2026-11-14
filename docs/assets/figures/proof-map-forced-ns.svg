@@ -1,0 +1,1193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 1881.39 1459.50" id="pm-forced-ns-parts" aria-labelledby="pm-forced-ns-parts-title pm-forced-ns-parts-desc" width="1881pt" height="1460pt">
+<title id="pm-forced-ns-parts-title">Main results of the forced Navier–Stokes formalization and the results they use (by part of the proof)</title><desc id="pm-forced-ns-parts-desc">Read from top to bottom. An arrow runs from a result to one whose statement or proof names it, directly or through declarations that are not drawn; arrows implied by a longer path are left out. Dashed lines join each challenge statement to the solution theorem Comparator compares with it.</desc><style>text{font-family:"DejaVu Sans",system-ui,sans-serif}text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace}</style><g id="forced-ns-parts-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1441.5)">
+<g id="forced-ns-parts-clust1" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M514.4,-1325.5C514.4,-1325.5 1610.4,-1325.5 1610.4,-1325.5 1616.4,-1325.5 1622.4,-1331.5 1622.4,-1337.5 1622.4,-1337.5 1622.4,-1403.5 1622.4,-1403.5 1622.4,-1409.5 1616.4,-1415.5 1610.4,-1415.5 1610.4,-1415.5 514.4,-1415.5 514.4,-1415.5 508.4,-1415.5 502.4,-1409.5 502.4,-1403.5 502.4,-1403.5 502.4,-1337.5 502.4,-1337.5 502.4,-1331.5 508.4,-1325.5 514.4,-1325.5" />
+<text text-anchor="middle" x="600.89" y="-1401.5" fill="#5a6058" style="font-size:12.5px">Tools and certified constants</text>
+</g>
+<g id="forced-ns-parts-clust2" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M780.4,-1137.5C780.4,-1137.5 1650.4,-1137.5 1650.4,-1137.5 1656.4,-1137.5 1662.4,-1143.5 1662.4,-1149.5 1662.4,-1149.5 1662.4,-1286.5 1662.4,-1286.5 1662.4,-1292.5 1656.4,-1298.5 1650.4,-1298.5 1650.4,-1298.5 780.4,-1298.5 780.4,-1298.5 774.4,-1298.5 768.4,-1292.5 768.4,-1286.5 768.4,-1286.5 768.4,-1149.5 768.4,-1149.5 768.4,-1143.5 774.4,-1137.5 780.4,-1137.5" />
+<text text-anchor="middle" x="907.39" y="-1284.5" fill="#5a6058" style="font-size:12.5px">The collapsing vortex and its background</text>
+</g>
+<g id="forced-ns-parts-clust3" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M50.4,-1139.2C50.4,-1139.2 688.4,-1139.2 688.4,-1139.2 694.4,-1139.2 700.4,-1145.2 700.4,-1151.2 700.4,-1151.2 700.4,-1283.2 700.4,-1283.2 700.4,-1289.2 694.4,-1295.2 688.4,-1295.2 688.4,-1295.2 50.4,-1295.2 50.4,-1295.2 44.4,-1295.2 38.4,-1289.2 38.4,-1283.2 38.4,-1283.2 38.4,-1151.2 38.4,-1151.2 38.4,-1145.2 44.4,-1139.2 50.4,-1139.2" />
+<text text-anchor="middle" x="136.89" y="-1281.25" fill="#5a6058" style="font-size:12.5px">Waves on the auxiliary torus</text>
+</g>
+<g id="forced-ns-parts-clust4" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M528.4,-887C528.4,-887 888.4,-887 888.4,-887 894.4,-887 900.4,-893 900.4,-899 900.4,-899 900.4,-1098.5 900.4,-1098.5 900.4,-1104.5 894.4,-1110.5 888.4,-1110.5 888.4,-1110.5 528.4,-1110.5 528.4,-1110.5 522.4,-1110.5 516.4,-1104.5 516.4,-1098.5 516.4,-1098.5 516.4,-899 516.4,-899 516.4,-893 522.4,-887 528.4,-887" />
+<text text-anchor="middle" x="635.39" y="-1096.5" fill="#5a6058" style="font-size:12.5px">Corrections, cycles and summation</text>
+</g>
+<g id="forced-ns-parts-clust5" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M699.4,-637C699.4,-637 1397.4,-637 1397.4,-637 1403.4,-637 1409.4,-643 1409.4,-649 1409.4,-649 1409.4,-848 1409.4,-848 1409.4,-854 1403.4,-860 1397.4,-860 1397.4,-860 699.4,-860 699.4,-860 693.4,-860 687.4,-854 687.4,-848 687.4,-848 687.4,-649 687.4,-649 687.4,-643 693.4,-637 699.4,-637" />
+<text text-anchor="middle" x="812.39" y="-846" fill="#5a6058" style="font-size:12.5px">Cutoff, force, energy and uniqueness</text>
+</g>
+<g id="forced-ns-parts-clust6" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1240.4,-255C1240.4,-255 1582.4,-255 1582.4,-255 1588.4,-255 1594.4,-261 1594.4,-267 1594.4,-267 1594.4,-598 1594.4,-598 1594.4,-604 1588.4,-610 1582.4,-610 1582.4,-610 1240.4,-610 1240.4,-610 1234.4,-610 1228.4,-604 1228.4,-598 1228.4,-598 1228.4,-267 1228.4,-267 1228.4,-261 1234.4,-255 1240.4,-255" />
+<text text-anchor="middle" x="1330.89" y="-596" fill="#5a6058" style="font-size:12.5px">Every viscosity, and the torus</text>
+</g>
+<g id="forced-ns-parts-clust7" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M880.4,-8C880.4,-8 1386.4,-8 1386.4,-8 1392.4,-8 1398.4,-14 1398.4,-20 1398.4,-20 1398.4,-216 1398.4,-216 1398.4,-222 1392.4,-228 1386.4,-228 1386.4,-228 880.4,-228 880.4,-228 874.4,-228 868.4,-222 868.4,-216 868.4,-216 868.4,-20 868.4,-20 868.4,-14 874.4,-8 880.4,-8" />
+<text text-anchor="middle" x="965.39" y="-214" fill="#5a6058" style="font-size:12.5px">The Comparator statements</text>
+</g>
+<g id="forced-ns-parts-clust8" class="pm-part">
+</g>
+<g id="forced-ns-parts-clust9" class="pm-part">
+</g>
+
+<g id="forced-ns-parts-e-coordinates--heat" class="pm-edge u2 u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="heat" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1247.9,-1341.4C1261.2,-1335.5 1276.8,-1329.5 1291.4,-1325.5 1376.7,-1302.3 1405.4,-1329 1488.4,-1298.5 1508.9,-1291 1529.7,-1277.8 1545.6,-1266.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1547,-1267.7 1550.3,-1262.9 1544.7,-1264.6 1547,-1267.7" />
+</g>
+
+<g id="forced-ns-parts-e-coordinates--borel-base" class="pm-edge u3 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="borel-base" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1184.2,-1341.4C1151,-1321.2 1095.7,-1287.6 1059.7,-1265.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1060.6,-1264 1054.9,-1262.8 1058.6,-1267.3 1060.6,-1264" />
+</g>
+
+<g id="forced-ns-parts-e-coordinates--stress" class="pm-edge u4 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="stress" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1246.2,-1341.5C1259.9,-1335.4 1276,-1329.1 1291.4,-1325.5 1336.7,-1314.9 1677.6,-1332.5 1709.4,-1298.5 1732.6,-1273.7 1729,-1249.7 1709.4,-1222 1696.6,-1203.9 1676.7,-1192.3 1655.7,-1184.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1656.2,-1182.9 1650.4,-1183 1655,-1186.6 1656.2,-1182.9" />
+</g>
+
+<g id="forced-ns-parts-e-coordinates--flat-error" class="pm-edge u5 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="flat-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1253.3,-1341.4C1288.7,-1326.6 1334.3,-1307.6 1334.4,-1307.5 1351.4,-1296 1367.6,-1279.2 1379.2,-1265.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1380.8,-1266.9 1382.9,-1261.4 1377.9,-1264.4 1380.8,-1266.9" />
+</g>
+
+<g id="forced-ns-parts-e-coordinates--axis" class="pm-edge u7 u21 u22 u27 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="axis" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1212.4,-1341.2C1212.4,-1322.2 1212.4,-1291.8 1212.4,-1270.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1214.3,-1270 1212.4,-1264.5 1210.5,-1270 1214.3,-1270" />
+</g>
+
+<g id="forced-ns-parts-e-coordinates--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-from="coordinates" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1179.5,-1341.4C1165.9,-1335.2 1149.8,-1328.8 1134.4,-1325.5 1061.7,-1309.7 533.4,-1337.6 465.4,-1307.5 417.2,-1286.2 425.1,-1254.2 383.4,-1222 368.4,-1210.4 350.4,-1199.8 334.4,-1191.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="335.3,-1189.6 329.5,-1188.8 333.5,-1193 335.3,-1189.6" />
+</g>
+
+
+<g id="forced-ns-parts-e-chart-ratio--cycle" class="pm-edge u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d8" data-from="chart-ratio" data-to="cycle" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M514.7,-1356.1C375.9,-1350.3 66,-1333.7 34.4,-1298.5 -13.4,-1245.2 -9.2,-1194.2 34.4,-1137.5 64.3,-1098.5 365.9,-1038.1 523.1,-1008.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="523.6,-1010.8 528.7,-1007.9 522.9,-1007 523.6,-1010.8" />
+</g>
+
+
+<g id="forced-ns-parts-e-pulse-debt--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d14" data-from="pulse-debt" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M695,-1337.5C682.7,-1332.7 669.2,-1328.3 656.4,-1325.5 620.7,-1317.8 356.6,-1330.6 328.4,-1307.5 295,-1280.2 291.1,-1225.6 291.8,-1194.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="293.8,-1194.3 292,-1188.8 289.9,-1194.2 293.8,-1194.3" />
+</g>
+
+
+<g id="forced-ns-parts-e-bump-matrix--stress" class="pm-edge u4 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="stress" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1408.2,-1340C1421.3,-1334.3 1436.2,-1328.8 1450.4,-1325.5 1487.3,-1316.9 1765.3,-1326.9 1790.4,-1298.5 1812.9,-1273 1811.6,-1248.5 1790.4,-1222 1773.4,-1200.8 1710.8,-1187.9 1656.1,-1180.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1656.2,-1178.6 1650.5,-1179.7 1655.7,-1182.4 1656.2,-1178.6" />
+</g>
+
+<g id="forced-ns-parts-e-bump-matrix--flat-error" class="pm-edge u5 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="flat-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1408.6,-1339.8C1421.6,-1334.3 1436.4,-1328.8 1450.4,-1325.5 1476.2,-1319.4 1670.4,-1327 1688.4,-1307.5 1703.4,-1291.3 1510.6,-1304.7 1489.4,-1298.5 1465.4,-1291.5 1441.2,-1277.1 1423.5,-1264.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1424.2,-1263 1418.6,-1261.5 1422,-1266.2 1424.2,-1263" />
+</g>
+
+<g id="forced-ns-parts-e-bump-matrix--exterior-zero" class="pm-edge u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="exterior-zero" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1408.2,-1340C1421.3,-1334.4 1436.2,-1328.8 1450.4,-1325.5 1480,-1318.5 1705.7,-1323.8 1722.4,-1298.5 1741.1,-1270.1 1744.9,-1247.4 1722.4,-1222 1685.6,-1180.5 1529.1,-1201.3 1474.4,-1192 1473.7,-1191.9 1473.1,-1191.8 1472.5,-1191.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1472.3,-1189.7 1466.5,-1190.6 1471.6,-1193.5 1472.3,-1189.7" />
+</g>
+
+<g id="forced-ns-parts-e-bump-matrix--axis" class="pm-edge u7 u21 u22 u27 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="axis" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1344.7,-1339.9C1317.4,-1320.2 1274.4,-1289.1 1244.9,-1267.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1245.8,-1266.1 1240.2,-1264.4 1243.6,-1269.2 1245.8,-1266.1" />
+</g>
+
+<g id="forced-ns-parts-e-bump-matrix--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1333,-1339.8C1319.9,-1334.2 1304.8,-1328.6 1290.4,-1325.5 1203.6,-1306.8 571.1,-1337.8 491.4,-1298.5 451.9,-1279 464.3,-1247.6 428.4,-1222 409.6,-1208.6 386.9,-1198.4 365.4,-1190.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="365.8,-1188.8 360,-1188.8 364.6,-1192.5 365.8,-1188.8" />
+</g>
+
+<g id="forced-ns-parts-e-bump-matrix--five-rows" class="pm-edge u16 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-from="bump-matrix" data-to="five-rows" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1333,-1340C1319.8,-1334.3 1304.8,-1328.7 1290.4,-1325.5 1286.8,-1324.7 767.1,-1300.9 764.4,-1298.5 701.8,-1243.3 710.3,-1130.6 717.4,-1082.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="719.3,-1082.5 718.2,-1076.7 715.5,-1081.9 719.3,-1082.5" />
+</g>
+
+
+<g id="forced-ns-parts-e-tail--borel-base" class="pm-edge u3 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d20" data-from="tail" data-to="borel-base" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1057.5,-1341.2C1050.8,-1321.7 1040,-1290 1032.6,-1268.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1034.4,-1267.5 1030.8,-1262.9 1030.7,-1268.7 1034.4,-1267.5" />
+</g>
+
+<g id="forced-ns-parts-e-tail--flat-error" class="pm-edge u5 u22 u27 u34 u37 u38 u39 u43 u47 u48 d20" data-from="tail" data-to="flat-error" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1095.2,-1341.4C1107.2,-1335.6 1121.1,-1329.5 1134.4,-1325.5 1207.6,-1303.2 1232.4,-1324.4 1304.4,-1298.5 1327.2,-1290.3 1350.7,-1276.3 1368.2,-1264.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1369.5,-1266.1 1373,-1261.4 1367.4,-1262.9 1369.5,-1266.1" />
+</g>
+
+<g id="forced-ns-parts-e-tail--exterior-zero" class="pm-edge u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d20" data-from="tail" data-to="exterior-zero" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1093.5,-1341.3C1105.8,-1335.2 1120.4,-1328.9 1134.4,-1325.5 1149.3,-1321.8 1677.8,-1309.7 1688.4,-1298.5 1711.8,-1273.8 1710.7,-1247.7 1688.4,-1222 1656.9,-1185.8 1521.7,-1200.5 1474.4,-1192 1473.8,-1191.9 1473.1,-1191.8 1472.5,-1191.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1472.3,-1189.7 1466.6,-1190.5 1471.6,-1193.5 1472.3,-1189.7" />
+</g>
+
+<g id="forced-ns-parts-e-tail--axis" class="pm-edge u7 u21 u22 u27 u37 u38 u39 u43 u47 u48 d20" data-from="tail" data-to="axis" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1085.7,-1341.4C1111.2,-1321.8 1153.1,-1289.7 1181.7,-1267.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1183,-1269.2 1186.2,-1264.4 1180.6,-1266.2 1183,-1269.2" />
+</g>
+
+<g id="forced-ns-parts-e-tail--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d20" data-from="tail" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1033.6,-1341.4C1021.3,-1335.2 1006.5,-1328.9 992.4,-1325.5 928.7,-1310.4 459.8,-1340.7 403.4,-1307.5 365.2,-1285.1 380.9,-1255.8 352.4,-1222 343.3,-1211.2 331.7,-1200.8 321.2,-1192.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="322.3,-1190.7 316.8,-1188.8 319.9,-1193.7 322.3,-1190.7" />
+</g>
+
+
+<g id="forced-ns-parts-e-borel-time--exterior-zero" class="pm-edge u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d24" data-from="borel-time" data-to="exterior-zero" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M944.5,-1341.5C959,-1335.3 976.2,-1329 992.4,-1325.5 1010.5,-1321.7 1645.6,-1311.8 1658.4,-1298.5 1681.9,-1274 1680.4,-1247.9 1658.4,-1222 1631.6,-1190.4 1515.1,-1199.8 1474.4,-1192 1473.8,-1191.9 1473.1,-1191.8 1472.5,-1191.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1472.3,-1189.7 1466.6,-1190.5 1471.6,-1193.4 1472.3,-1189.7" />
+</g>
+
+<g id="forced-ns-parts-e-borel-time--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d24" data-from="borel-time" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M874.3,-1341.5C859.8,-1335.3 842.6,-1328.9 826.4,-1325.5 776.7,-1315 412.7,-1334.1 369.4,-1307.5 358.6,-1300.9 322.7,-1230.9 304.4,-1194.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="306,-1193 301.8,-1189 302.6,-1194.7 306,-1193" />
+</g>
+
+
+<g id="forced-ns-parts-e-gronwall--periodic-uniqueness" class="pm-edge u42 u43 u48 d30" data-from="gronwall" data-to="periodic-uniqueness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1610.7,-1349.6C1681.7,-1340 1780.8,-1322.8 1811.4,-1298.5 1833.7,-1280.8 1845.4,-1272.7 1845.4,-1244.2 1845.4,-1244.2 1845.4,-1244.2 1845.4,-667.5 1845.4,-613.7 1686.8,-582.5 1588.2,-568.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1588.3,-566.4 1582.6,-567.6 1587.8,-570.2 1588.3,-566.4" />
+</g>
+
+
+<g id="forced-ns-parts-e-cone--pulse" class="pm-edge u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d1" data-from="cone" data-to="pulse" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M780.3,-1231.9C756.2,-1228.5 729.2,-1224.9 704.4,-1222 564.7,-1205.7 528.4,-1213.2 389.4,-1192 384.9,-1191.3 380.3,-1190.6 375.7,-1189.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="376,-1187.8 370.3,-1188.8 375.4,-1191.6 376,-1187.8" />
+</g>
+
+
+<g id="forced-ns-parts-e-heat--exterior-zero" class="pm-edge u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d2" data-from="heat" data-to="exterior-zero" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1523.2,-1223.7C1498.2,-1214.5 1467.9,-1203.3 1441.8,-1193.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1442.4,-1191.9 1436.6,-1191.8 1441.1,-1195.5 1442.4,-1191.9" />
+</g>
+
+<g id="forced-ns-parts-e-borel-base--cycle-all" class="pm-edge u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d3 d20" data-from="borel-base" data-to="cycle-all" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M985.8,-1223.7C950,-1203.5 902.4,-1167.6 902.4,-1119.5 902.4,-1119.5 902.4,-1119.5 902.4,-1057.5 902.4,-1018.5 913.3,-998.7 885.4,-971.5 857.5,-944.2 750.7,-948.9 712.4,-941.5 711.6,-941.3 710.8,-941.2 710,-941" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="710.3,-939.1 704.5,-940 709.5,-942.9 710.3,-939.1" />
+</g>
+
+
+<g id="forced-ns-parts-e-stress--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d0 d4 d15" data-from="stress" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1553,-1149.6C1540,-1128.2 1522.4,-1092.9 1522.4,-1059.5 1522.4,-1059.5 1522.4,-1059.5 1522.4,-868 1522.4,-812.5 1478,-809.9 1427.4,-787 1342.3,-748.5 1311.5,-772.3 1219.4,-757 1218.3,-756.8 1217.2,-756.6 1216.1,-756.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1216.3,-754.5 1210.6,-755.5 1215.7,-758.3 1216.3,-754.5" />
+</g>
+
+<g id="forced-ns-parts-e-stress--local-theorem" class="pm-edge u34 d0 d4 d15" data-from="stress" data-to="local-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1540.6,-1149.6C1530.3,-1140.9 1518.7,-1130.3 1509.4,-1119.5 1424.1,-1020.5 1347.3,-882.9 1319,-829.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1320.5,-828.5 1316.2,-824.5 1317.1,-830.3 1320.5,-828.5" />
+</g>
+
+
+<g id="forced-ns-parts-e-flat-error--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d0 d5 d15 d20" data-from="flat-error" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1340,-1225.2C1262.4,-1202.3 1118,-1161.6 992.4,-1137.5 926.4,-1124.8 909.4,-1123.5 842.4,-1118.5 824.1,-1117.1 526.6,-1122.1 512.4,-1110.5 445.6,-1055.9 469.4,-1007.5 469.4,-921.2 469.4,-921.2 469.4,-921.2 469.4,-868 469.4,-716.3 820.9,-783.8 1023.4,-757 1025,-756.8 1026.6,-756.6 1028.2,-756.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1028.7,-758.2 1033.8,-755.5 1028.1,-754.4 1028.7,-758.2" />
+</g>
+
+<g id="forced-ns-parts-e-flat-error--local-theorem" class="pm-edge u34 d0 d5 d15 d20" data-from="flat-error" data-to="local-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1337.2,-1225.2C1319.9,-1217.6 1302.4,-1206.9 1290.4,-1192 1269.6,-1166.2 1273.4,-1152.6 1273.4,-1119.5 1273.4,-1119.5 1273.4,-1119.5 1273.4,-919.2 1273.4,-887.1 1286.4,-852 1296.3,-829.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1298.1,-830.6 1298.6,-824.8 1294.6,-829 1298.1,-830.6" />
+</g>
+
+
+<g id="forced-ns-parts-e-exterior-zero--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d0 d2 d6 d15 d20 d24" data-from="exterior-zero" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1387.9,-1149.6C1398.8,-1107.6 1422.4,-1007.1 1422.4,-921.2 1422.4,-921.2 1422.4,-921.2 1422.4,-868 1422.4,-831.2 1432,-812.4 1405.4,-787 1375.1,-758.1 1260.6,-764.2 1219.4,-757 1218.5,-756.8 1217.5,-756.7 1216.6,-756.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1216.8,-754.6 1211.1,-755.5 1216.2,-758.4 1216.8,-754.6" />
+</g>
+
+<g id="forced-ns-parts-e-exterior-zero--local-theorem" class="pm-edge u34 d0 d2 d6 d15 d20 d24" data-from="exterior-zero" data-to="local-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1364.3,-1149.4C1347.7,-1128.4 1325.4,-1094 1325.4,-1059.5 1325.4,-1059.5 1325.4,-1059.5 1325.4,-919.2 1325.4,-888.1 1318.5,-852.7 1313.2,-830.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1315.1,-829.7 1311.9,-824.8 1311.3,-830.6 1315.1,-829.7" />
+</g>
+
+
+<g id="forced-ns-parts-e-axis--germ" class="pm-edge u21 u22 u27 u37 u38 u39 u43 u47 u48 d0 d7 d15 d20" data-from="axis" data-to="germ" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1144.7,-1222.2C1073.1,-1199 970.4,-1158.8 970.4,-1119.5 970.4,-1119.5 970.4,-1119.5 970.4,-1057.5 970.4,-999 908.1,-961.1 859.9,-940.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="860.5,-938.6 854.6,-938.2 859,-942.2 860.5,-938.6" />
+</g>
+
+
+<g id="forced-ns-parts-e-palette--label-sum" class="pm-edge u10 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d9" data-from="palette" data-to="label-sum" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M568,-1225.2C548,-1215 522.6,-1202 501.9,-1191.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="502.7,-1189.7 497,-1188.9 501,-1193.1 502.7,-1189.7" />
+</g>
+
+<g id="forced-ns-parts-e-label-sum--cycle" class="pm-edge u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d9 d10" data-from="label-sum" data-to="cycle" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M495.2,-1152.6C509.5,-1143.9 525.9,-1132.5 538.4,-1119.5 569.2,-1087.5 594.1,-1041.5 607.2,-1014.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="609,-1015 609.6,-1009.2 605.5,-1013.4 609,-1015" />
+</g>
+
+
+<g id="forced-ns-parts-e-cross-zero--cycle" class="pm-edge u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d11" data-from="cross-zero" data-to="cycle" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M617.4,-1151.1C617.4,-1118.3 617.4,-1050.5 617.4,-1015" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="619.3,-1014.6 617.4,-1009.1 615.5,-1014.6 619.3,-1014.6" />
+</g>
+
+
+<g id="forced-ns-parts-e-amplitudes--cycle-all" class="pm-edge u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d12" data-from="amplitudes" data-to="cycle-all" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M157.7,-1151.1C247.2,-1106.2 474.1,-992.5 571.2,-943.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="572.2,-945.5 576.3,-941.4 570.5,-942.1 572.2,-945.5" />
+</g>
+
+
+<g id="forced-ns-parts-e-pulse--cycle" class="pm-edge u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d1 d13 d14 d15 d20 d24" data-from="pulse" data-to="cycle" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M324.5,-1152.7C384.7,-1119.7 516.9,-1047.1 581.1,-1011.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="582,-1013.6 585.9,-1009.2 580.2,-1010.2 582,-1013.6" />
+</g>
+
+
+<g id="forced-ns-parts-e-five-rows--cycle" class="pm-edge u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15 d16" data-from="five-rows" data-to="cycle" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M694.3,-1040.5C680.6,-1031.8 663.8,-1021.2 649.5,-1012.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="650.4,-1010.5 644.7,-1009.2 648.3,-1013.7 650.4,-1010.5" />
+</g>
+
+<g id="forced-ns-parts-e-ledger--cycle-all" class="pm-edge u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d17" data-from="ledger" data-to="cycle-all" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M749.9,-971.4C726.8,-962.7 699.3,-952.4 675.2,-943.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="675.6,-941.5 669.8,-941.3 674.3,-945 675.6,-941.5" />
+</g>
+
+<g id="forced-ns-parts-e-cycle--cycle-all" class="pm-edge u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d1 d8 d9 d10 d11 d13 d14 d15 d16 d18 d20 d24" data-from="cycle" data-to="cycle-all" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M617.1,-972.6C617,-964.9 616.9,-955.6 616.8,-947" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="618.7,-946.8 616.7,-941.3 614.8,-946.8 618.7,-946.8" />
+</g>
+
+<g id="forced-ns-parts-e-cycle-all--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d0 d1 d3 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d24" data-from="cycle-all" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M621.9,-899C631.3,-868.9 653.4,-813 694.4,-787 756.4,-747.7 950.7,-767.1 1023.4,-757 1024.8,-756.8 1026.2,-756.6 1027.7,-756.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1028.2,-758.3 1033.3,-755.5 1027.6,-754.5 1028.2,-758.3" />
+</g>
+
+<g id="forced-ns-parts-e-cycle-all--local-theorem" class="pm-edge u34 d0 d1 d3 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d24" data-from="cycle-all" data-to="local-theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M667.5,-899.2C681.8,-894.4 697.5,-889.8 712.4,-887 930.1,-845.3 997.1,-920.2 1210.4,-860 1234.7,-853.1 1259.6,-839.5 1278.1,-827.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1279.6,-829.1 1283.2,-824.5 1277.5,-825.9 1279.6,-829.1" />
+</g>
+
+
+<g id="forced-ns-parts-e-germ--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d0 d7 d15 d20 d21" data-from="germ" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M760.9,-902.2C742.8,-892.7 723.6,-878.9 713.4,-860 697.9,-831.5 691.6,-811 713.4,-787 736.6,-761.4 989.1,-761.9 1023.4,-757 1024.8,-756.8 1026.2,-756.6 1027.7,-756.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1028.2,-758.2 1033.3,-755.5 1027.6,-754.4 1028.2,-758.2" />
+</g>
+
+
+<g id="forced-ns-parts-e-witness--selected" class="pm-edge u27 u37 u38 u39 u43 u47 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25" data-from="witness" data-to="selected" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1121.4,-719.2C1121.4,-711.6 1121.4,-702.4 1121.4,-694" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1123.3,-693.8 1121.4,-688.3 1119.5,-693.8 1123.3,-693.8" />
+</g>
+
+<g id="forced-ns-parts-e-rest--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d23" data-from="rest" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M996.2,-788.4C1019.8,-779 1049.2,-767.3 1073.5,-757.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1074.2,-759.4 1078.6,-755.5 1072.8,-755.8 1074.2,-759.4" />
+</g>
+
+<g id="forced-ns-parts-e-force--witness" class="pm-edge u22 u27 u37 u38 u39 u43 u47 u48 d25" data-from="force" data-to="witness" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M866.2,-788.8C869,-788.2 871.7,-787.6 874.4,-787 924.4,-776.4 980.3,-765.3 1026.2,-756.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1026.8,-758.3 1031.8,-755.4 1026,-754.6 1026.8,-758.3" />
+</g>
+
+<g id="forced-ns-parts-e-local-model--selected" class="pm-edge u27 u37 u38 u39 u43 u47 u48 d26" data-from="local-model" data-to="selected" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M983.5,-719.4C1008.2,-710.5 1038.7,-699.5 1064.6,-690.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1065.6,-691.8 1070.1,-688.1 1064.3,-688.1 1065.6,-691.8" />
+</g>
+
+<g id="forced-ns-parts-e-selected--initial-rest" class="pm-edge u37 u38 u39 u43 u47 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28" data-from="selected" data-to="initial-rest" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1124.5,-649C1131.8,-610.9 1153.3,-522.9 1204.4,-471 1215.8,-459.4 1230.5,-450.3 1245.5,-443.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1246.3,-445.1 1250.5,-441.1 1244.7,-441.6 1246.3,-445.1" />
+</g>
+
+
+<g id="forced-ns-parts-e-energy--selected" class="pm-edge u27 u37 u38 u39 u43 u47 u48 d28" data-from="energy" data-to="selected" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M841,-719.7C843.8,-719.1 846.6,-718.5 849.4,-718 928.5,-702.1 949,-702.5 1028.4,-688 1029.2,-687.9 1030,-687.7 1030.8,-687.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1031.2,-689.4 1036.3,-686.5 1030.5,-685.6 1031.2,-689.4" />
+</g>
+
+<g id="forced-ns-parts-e-dissipation--with-dissipation" class="pm-edge u39 d29" data-from="dissipation" data-to="with-dissipation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M974.2,-650.5C999.5,-631.5 1034.4,-598.2 1034.4,-559 1034.4,-559 1034.4,-559 1034.4,-420.5 1034.4,-331.1 1152.7,-301.8 1234.9,-292.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1235.5,-294 1240.8,-291.5 1235.1,-290.2 1235.5,-294" />
+</g>
+
+
+<g id="forced-ns-parts-e-uniqueness--agrees" class="pm-edge u32 u33 u37 u38 u39 u43 u47 u48 d31" data-from="uniqueness" data-to="agrees" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1174.3,-786.9C1199.1,-778.2 1228.6,-767.9 1254,-759" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1254.8,-760.8 1259.3,-757.1 1253.5,-757.1 1254.8,-760.8" />
+</g>
+
+<g id="forced-ns-parts-e-agrees--no-global" class="pm-edge u33 u37 u38 u39 u43 u47 u48 d31 d32" data-from="agrees" data-to="no-global" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1306.3,-717.8C1303.8,-710.3 1300.9,-701.5 1298.3,-693.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1300,-692.7 1296.5,-688.1 1296.4,-693.9 1300,-692.7" />
+</g>
+
+<g id="forced-ns-parts-e-no-global--initial-rest" class="pm-edge u37 u38 u39 u43 u47 u48 d31 d32 d33" data-from="no-global" data-to="initial-rest" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1260.8,-648.8C1248,-639 1234.4,-625.7 1227.4,-610 1202.2,-553.6 1195,-524.2 1226.4,-471 1233.1,-459.7 1243.4,-450.9 1254.7,-444" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1255.8,-445.6 1259.6,-441.2 1253.9,-442.2 1255.8,-445.6" />
+</g>
+
+
+
+<g id="forced-ns-parts-e-rescale--at-viscosity" class="pm-edge u36 u37 u38 u39 u43 u47 u48 d35" data-from="rescale" data-to="at-viscosity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1350.8,-539.8C1348,-532.4 1344.7,-523.6 1341.6,-515.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1343.3,-514.7 1339.5,-510.2 1339.7,-516 1343.3,-514.7" />
+</g>
+
+<g id="forced-ns-parts-e-at-viscosity--initial-rest" class="pm-edge u37 u38 u39 u43 u47 u48 d35 d36" data-from="at-viscosity" data-to="initial-rest" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1327.4,-470.8C1325.3,-463.3 1323,-454.5 1320.8,-446.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1322.7,-445.9 1319.4,-441.1 1318.9,-446.9 1322.7,-445.9" />
+</g>
+
+<g id="forced-ns-parts-e-initial-rest--theorem" class="pm-edge u38 u39 u47 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37" data-from="initial-rest" data-to="theorem" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1314.4,-401.9C1314.4,-394.4 1314.4,-385.7 1314.4,-377.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1316.3,-377.6 1314.4,-372.1 1312.5,-377.6 1316.3,-377.6" />
+</g>
+
+<g id="forced-ns-parts-e-initial-rest--periodic" class="pm-edge u43 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37" data-from="initial-rest" data-to="periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1360.7,-401.9C1382.3,-393.2 1408,-382.9 1429.8,-374.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1430.5,-375.9 1434.9,-372.1 1429.1,-372.3 1430.5,-375.9" />
+</g>
+
+<g id="forced-ns-parts-e-theorem--with-dissipation" class="pm-edge u39 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37 d38" data-from="theorem" data-to="with-dissipation" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1313.9,-335.8C1313.6,-328.5 1313.4,-320 1313.1,-312.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1315,-311.6 1313,-306.2 1311.2,-311.8 1315,-311.6" />
+</g>
+
+<g id="forced-ns-parts-e-theorem--solution-r3" class="pm-edge u47 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37 d38" data-from="theorem" data-to="solution-r3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1355.3,-335.9C1368.8,-328.5 1382.8,-318.6 1392.4,-306 1411.6,-280.6 1411.4,-268.8 1411.4,-237 1411.4,-237 1411.4,-237 1411.4,-173.5 1411.4,-134.2 1421,-118.2 1398.4,-86 1390.4,-74.6 1378.7,-65.7 1366.5,-58.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1367.3,-57.1 1361.6,-56.2 1365.5,-60.5 1367.3,-57.1" />
+</g>
+
+
+<g id="forced-ns-parts-e-compression--periodic" class="pm-edge u43 u48 d40" data-from="compression" data-to="periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1527.7,-470.9C1538.2,-463.1 1548.6,-453.1 1554.4,-441 1561.9,-425.4 1562.9,-417.1 1554.4,-402 1548.1,-390.8 1537.9,-381.9 1526.9,-375" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1527.9,-373.4 1522.2,-372.2 1526,-376.7 1527.9,-373.4" />
+</g>
+
+<g id="forced-ns-parts-e-periodize--periodic" class="pm-edge u43 u48 d41" data-from="periodize" data-to="periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1476,-401.9C1476.2,-394.4 1476.5,-385.7 1476.7,-377.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1478.6,-377.6 1476.9,-372.1 1474.8,-377.5 1478.6,-377.6" />
+</g>
+
+<g id="forced-ns-parts-e-periodic-uniqueness--periodic" class="pm-edge u43 u48 d30 d42" data-from="periodic-uniqueness" data-to="periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1543.7,-539.8C1554.5,-532.3 1565.4,-522.2 1571.4,-510 1581.3,-489.6 1563.3,-404.8 1561.4,-402 1553.6,-390.7 1542.2,-381.8 1530.2,-374.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1530.8,-373 1525,-372.1 1528.9,-376.4 1530.8,-373" />
+</g>
+
+<g id="forced-ns-parts-e-periodic--solution-periodic" class="pm-edge u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d30 d31 d32 d33 d35 d36 d37 d40 d41 d42 d43" data-from="periodic" data-to="solution-periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1476.3,-335.8C1473,-296.9 1459.1,-202.1 1402.4,-155 1345.7,-107.9 1311.1,-137.7 1236.5,-125.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1236.8,-123.2 1231.1,-124.2 1236.2,-127 1236.8,-123.2" />
+</g>
+
+
+<g id="forced-ns-parts-c-challenge-r3--solution-r3" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M1220.7,-38C1225.9,-38 1231.1,-38 1236.3,-38" />
+</g>
+
+<g id="forced-ns-parts-c-challenge-periodic--solution-periodic" class="pm-compare" aria-hidden="true">
+<path fill="none" stroke="#7a7d76" stroke-width="0.95" stroke-dasharray="5,2" d="M1042.2,-105.5C1047.4,-105.5 1052.5,-105.5 1057.7,-105.5" />
+</g>
+
+<g id="forced-ns-parts-e-force-decay--bridge-c" class="pm-edge u45 u47 d44" data-from="force-decay" data-to="bridge-c" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1310.6,-154.8C1311.5,-147.4 1312.5,-138.8 1313.5,-130.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1315.4,-130.8 1314.2,-125.1 1311.6,-130.3 1315.4,-130.8" />
+</g>
+
+<g id="forced-ns-parts-e-bridge-c--solution-r3" class="pm-edge u47 d44 d45" data-from="bridge-c" data-to="solution-r3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1315,-85.9C1314.4,-78.4 1313.7,-69.7 1313.1,-61.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1315,-61.4 1312.7,-56.1 1311.2,-61.7 1315,-61.4" />
+</g>
+
+<g id="forced-ns-parts-e-bridge-d--solution-periodic" class="pm-edge u48 d46" data-from="bridge-d" data-to="solution-periodic" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1145.1,-154.8C1145,-147.4 1144.9,-138.8 1144.8,-130.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1146.7,-130.5 1144.7,-125.1 1142.8,-130.6 1146.7,-130.5" />
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<g id="forced-ns-parts-n-coordinates" class="pm-node pm-s-proved pmn-coordinates u2 u3 u4 u5 u6 u7 u13 u18 u19 u21 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="coordinates" data-status="proved" data-stage="tools">
+<title>Similarity coordinates
+NavierStokes.SimilarityCoordinates.exists_positive_solution
+theorem exists_positive_solution {a τ : ℝ} (ha : 0 &lt; a) (ha1 : a &lt; 1) (hτ : 0 &lt; τ) (z : ℝ) : ∃ q : ℝ, 0 &lt; q ∧ forwardScalar a z q = τ
+For 0 &lt; a &lt; 1 and τ &gt; 0 the equation q − z²qᵃ = τ has a positive root; it defines the concentration scale q.
+Proved in Lean. Its statement and proof reach 1 declarations before meeting another box (1 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Profiles/Similarity/Coordinates.lean#L74" rel="noopener" aria-label="Similarity coordinates: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1270.4,-1377.5C1270.4,-1377.5 1154.4,-1377.5 1154.4,-1377.5 1148.4,-1377.5 1142.4,-1371.5 1142.4,-1365.5 1142.4,-1365.5 1142.4,-1353.5 1142.4,-1353.5 1142.4,-1347.5 1148.4,-1341.5 1154.4,-1341.5 1154.4,-1341.5 1270.4,-1341.5 1270.4,-1341.5 1276.4,-1341.5 1282.4,-1347.5 1282.4,-1353.5 1282.4,-1353.5 1282.4,-1365.5 1282.4,-1365.5 1282.4,-1371.5 1276.4,-1377.5 1270.4,-1377.5" />
+<text text-anchor="middle" x="1212.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">Similarity coordinates</text>
+<text text-anchor="middle" x="1212.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">exists_positive_solution</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-chart-ratio" class="pm-node pm-s-certificate pmn-chart-ratio u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="chart-ratio" data-status="certificate" data-stage="tools">
+<title>The chart ratio ρ_g
+Core.CertifiedBounds.chart_log_ratio_mem_Ioo
+theorem chart_log_ratio_mem_Ioo : Real.log (4 - Real.sqrt 2) / Real.log (4 + Real.sqrt 2) ∈ Set.Ioo (562471372415 / 1000000000000 : ℝ) (562471372417 / 1000000000000)
+log(4 − √2)/log(4 + √2) lies in (0.562471372415, 0.562471372417), by FloatLib’s interval tactic.
+Certified computation. Its statement and proof reach 0 declarations before meeting another box (0 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/Core/Numerics/CertifiedBounds.lean#L41" rel="noopener" aria-label="The chart ratio ρ_g: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M631.9,-1377.5C631.9,-1377.5 530.9,-1377.5 530.9,-1377.5 524.9,-1377.5 518.9,-1371.5 518.9,-1365.5 518.9,-1365.5 518.9,-1353.5 518.9,-1353.5 518.9,-1347.5 524.9,-1341.5 530.9,-1341.5 530.9,-1341.5 631.9,-1341.5 631.9,-1341.5 637.9,-1341.5 643.9,-1347.5 643.9,-1353.5 643.9,-1353.5 643.9,-1365.5 643.9,-1365.5 643.9,-1371.5 637.9,-1377.5 631.9,-1377.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M635.9,-1381.5C635.9,-1381.5 526.9,-1381.5 526.9,-1381.5 520.9,-1381.5 514.9,-1375.5 514.9,-1369.5 514.9,-1369.5 514.9,-1349.5 514.9,-1349.5 514.9,-1343.5 520.9,-1337.5 526.9,-1337.5 526.9,-1337.5 635.9,-1337.5 635.9,-1337.5 641.9,-1337.5 647.9,-1343.5 647.9,-1349.5 647.9,-1349.5 647.9,-1369.5 647.9,-1369.5 647.9,-1375.5 641.9,-1381.5 635.9,-1381.5" />
+<text text-anchor="middle" x="581.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">The chart ratio ρ_g</text>
+<text text-anchor="middle" x="581.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">chart_log_ratio_mem_Ioo</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-pulse-debt" class="pm-node pm-s-certificate pmn-pulse-debt u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="pulse-debt" data-status="certificate" data-stage="tools">
+<title>The pulse energy debt
+Core.CertifiedBounds.pulse_energy_debt_lower
+theorem pulse_energy_debt_lower : (2499999999987 / 10000000000000 : ℝ) &lt; (1 - Real.exp (-26)) / 4
+The pulse energy debt (1 − e^(−26))/4 is within 1.3 · 10⁻¹² of 1/4, checked by cega.
+Certified computation. Its statement and proof reach 0 declarations before meeting another box (0 lines), 1 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/Core/Numerics/CertifiedBounds.lean#L47" rel="noopener" aria-label="The pulse energy debt: Lean source">
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M802.4,-1377.5C802.4,-1377.5 680.4,-1377.5 680.4,-1377.5 674.4,-1377.5 668.4,-1371.5 668.4,-1365.5 668.4,-1365.5 668.4,-1353.5 668.4,-1353.5 668.4,-1347.5 674.4,-1341.5 680.4,-1341.5 680.4,-1341.5 802.4,-1341.5 802.4,-1341.5 808.4,-1341.5 814.4,-1347.5 814.4,-1353.5 814.4,-1353.5 814.4,-1365.5 814.4,-1365.5 814.4,-1371.5 808.4,-1377.5 802.4,-1377.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M806.4,-1381.5C806.4,-1381.5 676.4,-1381.5 676.4,-1381.5 670.4,-1381.5 664.4,-1375.5 664.4,-1369.5 664.4,-1369.5 664.4,-1349.5 664.4,-1349.5 664.4,-1343.5 670.4,-1337.5 676.4,-1337.5 676.4,-1337.5 806.4,-1337.5 806.4,-1337.5 812.4,-1337.5 818.4,-1343.5 818.4,-1349.5 818.4,-1349.5 818.4,-1369.5 818.4,-1369.5 818.4,-1375.5 812.4,-1381.5 806.4,-1381.5" />
+<text text-anchor="middle" x="741.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">The pulse energy debt</text>
+<text text-anchor="middle" x="741.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">pulse_energy_debt_lower</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-bump-matrix" class="pm-node pm-s-proved pmn-bump-matrix u4 u5 u6 u7 u13 u16 u18 u19 u21 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="bump-matrix" data-status="proved" data-stage="tools">
+<title>Moment matrices are invertible
+NavierStokes.PowerMomentMatrix.bumpMomentMatrix_det_ne_zero
+theorem bumpMomentMatrix_det_ne_zero {n : ℕ} (a l u : Fin n → ℝ) (β : Fin n → ℝ → ℝ) (ha : Function.Injective a) (hl : ∀ j, 0 &lt; l j) (hsep : ∀ i j, i &lt; j → u i &lt; l j) (hcont : ∀ j, Continuous (β j)) (hnonneg : ∀ j t, 0 ≤ β j t) (hnonzero : ∀ j, ∃ t, β j t ≠ 0) (hsupp : ∀ j, Function.support (β j) ⊆…
+The ordered bump moment matrix is nonsingular, for every size and all distinct exponents.
+Proved in Lean. Its statement and proof reach 10 declarations before meeting another box (129 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Moments/PowerMomentMatrix.lean#L229" rel="noopener" aria-label="Moment matrices are invertible: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1429.9,-1379C1429.9,-1379 1310.9,-1379 1310.9,-1379 1304.9,-1379 1298.9,-1373 1298.9,-1367 1298.9,-1367 1298.9,-1352 1298.9,-1352 1298.9,-1346 1304.9,-1340 1310.9,-1340 1310.9,-1340 1429.9,-1340 1429.9,-1340 1435.9,-1340 1441.9,-1346 1441.9,-1352 1441.9,-1352 1441.9,-1367 1441.9,-1367 1441.9,-1373 1435.9,-1379 1429.9,-1379" />
+<text text-anchor="middle" x="1370.4" y="-1366.8" fill="#24302a" style="font-size:11.5px">Moment matrices are</text>
+<text text-anchor="middle" x="1370.4" y="-1355.3" fill="#24302a" style="font-size:11.5px">invertible</text>
+<text text-anchor="middle" x="1370.4" y="-1346.6" fill="#596159" style="font-size:8px" class="pm-sub">bumpMomentMatrix_det_ne_zero</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-tail" class="pm-node pm-s-proved pmn-tail u3 u5 u6 u7 u13 u18 u19 u21 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="tail" data-status="proved" data-stage="tools">
+<title>Locally finite sums
+NavierStokes.SolenoidalDiagonal.eventually_zero_tail
+theorem eventually_zero_tail {a : ℕ → ℝ} (ha : Tendsto a atTop atTop) {q : X → ℝ} {x : X} (hq : ContinuousAt q x) (hqx : 0 &lt; q x) (A : ℕ → X → V) : ∃ N : ℕ, ∀ᶠ y in 𝓝 x, ∀ j : ℕ, N ≤ j → cutStage a q A j y = 0
+Where q is positive, all late cut stages vanish on a common neighbourhood, so the sum is locally finite.
+Proved in Lean. Its statement and proof reach 7 declarations before meeting another box (26 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Diagonal/Solenoidal.lean#L69" rel="noopener" aria-label="Locally finite sums: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1114.4,-1377.5C1114.4,-1377.5 1012.4,-1377.5 1012.4,-1377.5 1006.4,-1377.5 1000.4,-1371.5 1000.4,-1365.5 1000.4,-1365.5 1000.4,-1353.5 1000.4,-1353.5 1000.4,-1347.5 1006.4,-1341.5 1012.4,-1341.5 1012.4,-1341.5 1114.4,-1341.5 1114.4,-1341.5 1120.4,-1341.5 1126.4,-1347.5 1126.4,-1353.5 1126.4,-1353.5 1126.4,-1365.5 1126.4,-1365.5 1126.4,-1371.5 1120.4,-1377.5 1114.4,-1377.5" />
+<text text-anchor="middle" x="1063.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">Locally finite sums</text>
+<text text-anchor="middle" x="1063.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">eventually_zero_tail</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-borel-time" class="pm-node pm-s-proved pmn-borel-time u6 u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="borel-time" data-status="proved" data-stage="tools">
+<title>Borel extension in time
+NavierStokes.BorelExtension.extension_jets
+theorem extension_jets (a : ℕ → E) (k : ℕ) : iteratedDeriv k (extension a) 0 = a k
+The k-th derivative at zero of the Borel series is the prescribed k-th coefficient.
+Proved in Lean. Its statement and proof reach 42 declarations before meeting another box (182 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Extensions/BorelExtension.lean#L278" rel="noopener" aria-label="Borel extension in time: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M971.9,-1377.5C971.9,-1377.5 846.9,-1377.5 846.9,-1377.5 840.9,-1377.5 834.9,-1371.5 834.9,-1365.5 834.9,-1365.5 834.9,-1353.5 834.9,-1353.5 834.9,-1347.5 840.9,-1341.5 846.9,-1341.5 846.9,-1341.5 971.9,-1341.5 971.9,-1341.5 977.9,-1341.5 983.9,-1347.5 983.9,-1353.5 983.9,-1353.5 983.9,-1365.5 983.9,-1365.5 983.9,-1371.5 977.9,-1377.5 971.9,-1377.5" />
+<text text-anchor="middle" x="909.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">Borel extension in time</text>
+<text text-anchor="middle" x="909.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">extension_jets</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-gronwall" class="pm-node pm-s-leanpde pmn-gronwall u42 u43 u48" data-node="gronwall" data-status="leanpde" data-stage="tools">
+<title>Grönwall from zero
+PDE.Analysis.Evolution.eq_zero_on_Icc_of_deriv_le_mul
+theorem eq_zero_on_Icc_of_deriv_le_mul {E : ℝ → ℝ} {a b K : ℝ} (hcont : ContinuousOn E (Icc a b)) (hnonneg : ∀ t ∈ Icc a b, 0 ≤ E t) (hdiff : ∀ t ∈ Ioo a b, DifferentiableAt ℝ E t) (hbound : ∀ t ∈ Ioo a b, deriv E t ≤ K * E t) (hzero : E a = 0) : ∀ t ∈ Icc a b, E t = 0
+A nonnegative energy that starts at zero and grows at most linearly in itself stays zero.
+From LeanPDE. Its statement and proof reach 1 declarations before meeting another box (37 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/GronwallInterior.lean#L71" rel="noopener" aria-label="Grönwall from zero: Lean source">
+<path fill="#f5eedf" stroke="#977335" stroke-width="1.15" d="M1598.4,-1377.5C1598.4,-1377.5 1470.4,-1377.5 1470.4,-1377.5 1464.4,-1377.5 1458.4,-1371.5 1458.4,-1365.5 1458.4,-1365.5 1458.4,-1353.5 1458.4,-1353.5 1458.4,-1347.5 1464.4,-1341.5 1470.4,-1341.5 1470.4,-1341.5 1598.4,-1341.5 1598.4,-1341.5 1604.4,-1341.5 1610.4,-1347.5 1610.4,-1353.5 1610.4,-1353.5 1610.4,-1365.5 1610.4,-1365.5 1610.4,-1371.5 1604.4,-1377.5 1598.4,-1377.5" />
+<text text-anchor="middle" x="1534.4" y="-1361.05" fill="#24302a" style="font-size:11.5px">Grönwall from zero</text>
+<text text-anchor="middle" x="1534.4" y="-1352.35" fill="#596159" style="font-size:8px" class="pm-sub">eq_zero_on_Icc_of_deriv_le_mul</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-cone" class="pm-node pm-s-proved pmn-cone u13 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="cone" data-status="proved" data-stage="vortex">
+<title>The admissible stress cone
+NavierStokes.ConeAlgebra.true_cone_iff
+theorem true_cone_iff {P J v : ℝ} (hv : 2 &lt; v) : (2 &lt; P ∧ v &lt; coneBound P J) ↔ (v &lt; P ∧ (v - 2) * J ^ 2 &lt; 2 * (P - v) ^ 2)
+Lemma 4.5: for v &gt; 2, a stress lies under the cone bound U(P, J) exactly when the quadratic test (4.22) holds.
+Proved in Lean. Its statement and proof reach 2 declarations before meeting another box (6 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/Algebra.lean#L65" rel="noopener" aria-label="The admissible stress cone: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M908.4,-1262.8C908.4,-1262.8 792.4,-1262.8 792.4,-1262.8 786.4,-1262.8 780.4,-1256.8 780.4,-1250.8 780.4,-1250.8 780.4,-1235.8 780.4,-1235.8 780.4,-1229.8 786.4,-1223.8 792.4,-1223.8 792.4,-1223.8 908.4,-1223.8 908.4,-1223.8 914.4,-1223.8 920.4,-1229.8 920.4,-1235.8 920.4,-1235.8 920.4,-1250.8 920.4,-1250.8 920.4,-1256.8 914.4,-1262.8 908.4,-1262.8" />
+<text text-anchor="middle" x="850.4" y="-1250.55" fill="#24302a" style="font-size:11.5px">The admissible stress</text>
+<text text-anchor="middle" x="850.4" y="-1239.05" fill="#24302a" style="font-size:11.5px">cone</text>
+<text text-anchor="middle" x="850.4" y="-1230.35" fill="#596159" style="font-size:8px" class="pm-sub">true_cone_iff</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-heat" class="pm-node pm-s-proved pmn-heat u6 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0" data-node="heat" data-status="proved" data-stage="vortex">
+<title>The heat exterior solves the equations
+NavierStokes.BaseExterior.heat_navierStokesResidual_zero
+theorem heat_navierStokesResidual_zero (C : ℝ) {h : ℝ} (hh : 0 &lt; h) (hh1 : h &lt; 1 / 2) {t : ℝ} {x : ℝ^3} (ht : t &lt; 1) (hs : 0 &lt; AxisymmetricFields.radialEnergy x) : navierStokesResidual (heatVelocity C h) (heatPressureField C h) t x = 0
+Outside the core the heat swirl and its pressure solve the unforced equations exactly.
+Proved in Lean. Its statement and proof reach 266 declarations before meeting another box (2,058 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base/Geometry/Exterior.lean#L155" rel="noopener" aria-label="The heat exterior solves the equations: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1637.9,-1262.8C1637.9,-1262.8 1508.9,-1262.8 1508.9,-1262.8 1502.9,-1262.8 1496.9,-1256.8 1496.9,-1250.8 1496.9,-1250.8 1496.9,-1235.8 1496.9,-1235.8 1496.9,-1229.8 1502.9,-1223.8 1508.9,-1223.8 1508.9,-1223.8 1637.9,-1223.8 1637.9,-1223.8 1643.9,-1223.8 1649.9,-1229.8 1649.9,-1235.8 1649.9,-1235.8 1649.9,-1250.8 1649.9,-1250.8 1649.9,-1256.8 1643.9,-1262.8 1637.9,-1262.8" />
+<text text-anchor="middle" x="1573.4" y="-1250.55" fill="#24302a" style="font-size:11.5px">The heat exterior solves</text>
+<text text-anchor="middle" x="1573.4" y="-1239.05" fill="#24302a" style="font-size:11.5px">the equations</text>
+<text text-anchor="middle" x="1573.4" y="-1230.35" fill="#596159" style="font-size:8px" class="pm-sub">heat_navierStokesResidual_zero</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-borel-base" class="pm-node pm-s-proved pmn-borel-base u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d20" data-node="borel-base" data-status="proved" data-stage="vortex">
+<title>The summed background is divergence-free
+NavierStokes.SlowBorelBase.baseVelocity_divergence_zero
+theorem baseVelocity_divergence_zero {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ} (hh : 0 &lt; h) (hh1 : h &lt; 1 / 2) {d : Coefficients} (hd : SmoothCoefficients d) (C : ℝ) {t : ℝ} (ht : t &lt; 1) (x : ℝ^3) : ProblemStatement.spatialDivergence (baseVelocity a h C d) t x = 0
+The background built from the cut Borel sum of the streamfunction corrections is exactly incompressible, on the axis too.
+Proved in Lean. Its statement and proof reach 118 declarations before meeting another box (543 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base/Slow/Base/Borel.lean#L1131" rel="noopener" aria-label="The summed background is divergence-free: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1100.4,-1262.8C1100.4,-1262.8 948.4,-1262.8 948.4,-1262.8 942.4,-1262.8 936.4,-1256.8 936.4,-1250.8 936.4,-1250.8 936.4,-1235.8 936.4,-1235.8 936.4,-1229.8 942.4,-1223.8 948.4,-1223.8 948.4,-1223.8 1100.4,-1223.8 1100.4,-1223.8 1106.4,-1223.8 1112.4,-1229.8 1112.4,-1235.8 1112.4,-1235.8 1112.4,-1250.8 1112.4,-1250.8 1112.4,-1256.8 1106.4,-1262.8 1100.4,-1262.8" />
+<text text-anchor="middle" x="1024.4" y="-1250.55" fill="#24302a" style="font-size:11.5px">The summed background is</text>
+<text text-anchor="middle" x="1024.4" y="-1239.05" fill="#24302a" style="font-size:11.5px">divergence-free</text>
+<text text-anchor="middle" x="1024.4" y="-1230.35" fill="#596159" style="font-size:8px" class="pm-sub">baseVelocity_divergence_zero</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-stress" class="pm-node pm-s-proved pmn-stress u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d15" data-node="stress" data-status="proved" data-stage="vortex">
+<title>Residual of the background
+NavierStokes.AnnularSlowBase.residual_identity
+theorem residual_identity (upper : ℝ) (B : ℕ) (z : ProblemStatement.SpaceTime) : ProblemStatement.navierStokesResidual (velocity H v upper B) (pressure H v upper B) z.1 z.2 = stressForce H v upper B z + error H v upper B z
+The Navier–Stokes residual of the background is the annular stress force plus an error.
+Proved in Lean. Its statement and proof reach 3,333 declarations before meeting another box (21,995 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base.lean#L479" rel="noopener" aria-label="Residual of the background: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1638.4,-1191.8C1638.4,-1191.8 1494.4,-1191.8 1494.4,-1191.8 1488.4,-1191.8 1482.4,-1185.8 1482.4,-1179.8 1482.4,-1179.8 1482.4,-1161.8 1482.4,-1161.8 1482.4,-1155.8 1488.4,-1149.8 1494.4,-1149.8 1494.4,-1149.8 1638.4,-1149.8 1638.4,-1149.8 1644.4,-1149.8 1650.4,-1155.8 1650.4,-1161.8 1650.4,-1161.8 1650.4,-1179.8 1650.4,-1179.8 1650.4,-1185.8 1644.4,-1191.8 1638.4,-1191.8" />
+<text text-anchor="middle" x="1566.4" y="-1179.8" fill="#24302a" style="font-size:11.5px">Residual of the</text>
+<text text-anchor="middle" x="1566.4" y="-1168.3" fill="#24302a" style="font-size:11.5px">background</text>
+<text text-anchor="start" x="1520.89" y="-1156.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1530.89" y="-1156.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1534.89" y="-1156.8" fill="#596159" style="font-size:8px" class="pm-sub">residual_identity</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-flat-error" class="pm-node pm-s-proved pmn-flat-error u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d15 d20" data-node="flat-error" data-status="proved" data-stage="vortex">
+<title>The error is flat
+NavierStokes.AnnularSlowBase.error_jetRate
+theorem error_jetRate (upper : ℝ) (B : ℕ) {l : Filter ProblemStatement.SpaceTime} {radius : ℝ} (P : BaseResidual.PhysicalApproach l F.data.h 0 radius) (hr : radius ≤ boxRadius W upper) (m : ℕ) (n : ℝ) (hn : 0 ≤ n) : DiagonalResidual.JetRate l (fun z ↦ (cartesianChart F.data.h z).1) (error H v upper…
+Along an admissible approach to the singular point inside the profile box, every jet of the error is O(qⁿ) for every n.
+Proved in Lean. Its statement and proof reach 3,987 declarations before meeting another box (28,244 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base.lean#L487" rel="noopener" aria-label="The error is flat: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1468.4,-1261.2C1468.4,-1261.2 1324.4,-1261.2 1324.4,-1261.2 1318.4,-1261.2 1312.4,-1255.2 1312.4,-1249.2 1312.4,-1249.2 1312.4,-1237.2 1312.4,-1237.2 1312.4,-1231.2 1318.4,-1225.2 1324.4,-1225.2 1324.4,-1225.2 1468.4,-1225.2 1468.4,-1225.2 1474.4,-1225.2 1480.4,-1231.2 1480.4,-1237.2 1480.4,-1237.2 1480.4,-1249.2 1480.4,-1249.2 1480.4,-1255.2 1474.4,-1261.2 1468.4,-1261.2" />
+<text text-anchor="middle" x="1396.4" y="-1246.55" fill="#24302a" style="font-size:11.5px">The error is flat</text>
+<text text-anchor="start" x="1359.89" y="-1235.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1369.89" y="-1235.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1373.89" y="-1235.05" fill="#596159" style="font-size:8px" class="pm-sub">error_jetRate</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-exterior-zero" class="pm-node pm-s-proved pmn-exterior-zero u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d2 d15 d20 d24" data-node="exterior-zero" data-status="proved" data-stage="vortex">
+<title>No residual outside the core
+NavierStokes.AnnularSlowBase.exterior_residual_zero
+theorem exterior_residual_zero (upper : ℝ) (B : ℕ) {z : ProblemStatement.SpaceTime} (hz : z ∈ BaseExterior.cartesianExterior F.data.h (BaseExterior.nominalExteriorRadius W)) : ProblemStatement.navierStokesResidual (velocity H v upper B) (pressure H v upper B) z.1 z.2 = 0
+On the nominal exterior the background solves the Navier–Stokes equations.
+Proved in Lean. Its statement and proof reach 3,694 declarations before meeting another box (24,834 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base.lean#L652" rel="noopener" aria-label="No residual outside the core: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1454.4,-1191.8C1454.4,-1191.8 1310.4,-1191.8 1310.4,-1191.8 1304.4,-1191.8 1298.4,-1185.8 1298.4,-1179.8 1298.4,-1179.8 1298.4,-1161.8 1298.4,-1161.8 1298.4,-1155.8 1304.4,-1149.8 1310.4,-1149.8 1310.4,-1149.8 1454.4,-1149.8 1454.4,-1149.8 1460.4,-1149.8 1466.4,-1155.8 1466.4,-1161.8 1466.4,-1161.8 1466.4,-1179.8 1466.4,-1179.8 1466.4,-1185.8 1460.4,-1191.8 1454.4,-1191.8" />
+<text text-anchor="middle" x="1382.4" y="-1179.8" fill="#24302a" style="font-size:11.5px">No residual outside the</text>
+<text text-anchor="middle" x="1382.4" y="-1168.3" fill="#24302a" style="font-size:11.5px">core</text>
+<text text-anchor="start" x="1325.39" y="-1156.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1335.39" y="-1156.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1339.39" y="-1156.8" fill="#596159" style="font-size:8px" class="pm-sub">exterior_residual_zero</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-axis" class="pm-node pm-s-proved pmn-axis u21 u22 u27 u37 u38 u39 u43 u47 u48 d0 d15 d20" data-node="axis" data-status="proved" data-stage="vortex">
+<title>Speed at the origin blows up
+NavierStokes.AnnularSlowBase.axis_tendsto
+theorem axis_tendsto (upper : ℝ) (B : ℕ) : Tendsto (fun t : ℝ ↦ ‖velocity H v upper B (t, 0)‖) (𝓝[&lt;] 1) atTop
+At the origin the background velocity is (1 − t)^(−A) j e_z, whose size tends to infinity as t → 1.
+Proved in Lean. Its statement and proof reach 3,436 declarations before meeting another box (22,882 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base.lean#L519" rel="noopener" aria-label="Speed at the origin blows up: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1284.4,-1264.2C1284.4,-1264.2 1140.4,-1264.2 1140.4,-1264.2 1134.4,-1264.2 1128.4,-1258.2 1128.4,-1252.2 1128.4,-1252.2 1128.4,-1234.2 1128.4,-1234.2 1128.4,-1228.2 1134.4,-1222.2 1140.4,-1222.2 1140.4,-1222.2 1284.4,-1222.2 1284.4,-1222.2 1290.4,-1222.2 1296.4,-1228.2 1296.4,-1234.2 1296.4,-1234.2 1296.4,-1252.2 1296.4,-1252.2 1296.4,-1258.2 1290.4,-1264.2 1284.4,-1264.2" />
+<text text-anchor="middle" x="1212.4" y="-1252.3" fill="#24302a" style="font-size:11.5px">Speed at the origin</text>
+<text text-anchor="middle" x="1212.4" y="-1240.8" fill="#24302a" style="font-size:11.5px">blows up</text>
+<text text-anchor="start" x="1177.89" y="-1229.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1187.89" y="-1229.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1191.89" y="-1229.3" fill="#596159" style="font-size:8px" class="pm-sub">axis_tendsto</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-palette" class="pm-node pm-s-proved pmn-palette u10 u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="palette" data-status="proved" data-stage="waves">
+<title>2250 colours
+NavierStokes.SlotColoring.palette_card
+theorem palette_card : Fintype.card Palette = 2250
+The palette of the pulse labels has 9 · 5³ · 2 = 2250 colours.
+Proved in Lean. Its statement and proof reach 1 declarations before meeting another box (1 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean#L121" rel="noopener" aria-label="2250 colours: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M647.9,-1261.2C647.9,-1261.2 554.9,-1261.2 554.9,-1261.2 548.9,-1261.2 542.9,-1255.2 542.9,-1249.2 542.9,-1249.2 542.9,-1237.2 542.9,-1237.2 542.9,-1231.2 548.9,-1225.2 554.9,-1225.2 554.9,-1225.2 647.9,-1225.2 647.9,-1225.2 653.9,-1225.2 659.9,-1231.2 659.9,-1237.2 659.9,-1237.2 659.9,-1249.2 659.9,-1249.2 659.9,-1255.2 653.9,-1261.2 647.9,-1261.2" />
+<text text-anchor="middle" x="601.4" y="-1244.8" fill="#24302a" style="font-size:11.5px">2250 colours</text>
+<text text-anchor="middle" x="601.4" y="-1236.1" fill="#596159" style="font-size:8px" class="pm-sub">palette_card</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-label-sum" class="pm-node pm-s-proved pmn-label-sum u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d9" data-node="label-sum" data-status="proved" data-stage="waves">
+<title>Finite label sums
+NavierStokes.LabelSumBounds.finite_sum_jet_bound
+theorem finite_sum_jet_bound {U : Set D} (hU : IsOpen U) {x : D} (hx : x ∈ U) (F : Finset ι) (label : ι → SlotColoring.Label) (hinj : Set.InjOn label (F : Set ι)) (hlevel : ∀ l ∈ F, 1 ≤ (label l).1) (d : ℝ) (χ : D → WindowPoint) (hχ : ContinuousAt χ x) (f : ι → D → E) (m : ℕ) (hf : ∀ l ∈ F, ContDif…
+The jets of a sum over labels are at most 2250 times the largest jet among the labels present at a point.
+Proved in Lean. Its statement and proof reach 23 declarations before meeting another box (81 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Waves/Physical/LabelSums.lean#L270" rel="noopener" aria-label="Finite label sums: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M517.9,-1188.8C517.9,-1188.8 408.9,-1188.8 408.9,-1188.8 402.9,-1188.8 396.9,-1182.8 396.9,-1176.8 396.9,-1176.8 396.9,-1164.8 396.9,-1164.8 396.9,-1158.8 402.9,-1152.8 408.9,-1152.8 408.9,-1152.8 517.9,-1152.8 517.9,-1152.8 523.9,-1152.8 529.9,-1158.8 529.9,-1164.8 529.9,-1164.8 529.9,-1176.8 529.9,-1176.8 529.9,-1182.8 523.9,-1188.8 517.9,-1188.8" />
+<text text-anchor="middle" x="463.4" y="-1172.3" fill="#24302a" style="font-size:11.5px">Finite label sums</text>
+<text text-anchor="middle" x="463.4" y="-1163.6" fill="#596159" style="font-size:8px" class="pm-sub">finite_sum_jet_bound</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-cross-zero" class="pm-node pm-s-proved pmn-cross-zero u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="cross-zero" data-status="proved" data-stage="waves">
+<title>Pulses on different slots do not interact
+NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero
+theorem SlotSystem.wave_cross_zero {D h : ℝ} {vr vt : Plane} (sys : SlotSystem D h vr vt) {L M : SlotColoring.Label} (hL : 1 ≤ L.1) (hM : 1 ≤ M.1) (hne : L ≠ M) {f g : Plane → ℝ} (hf : support f ⊆ slotSet h sys.radius vr vt L) (hg : support g ⊆ slotSet h sys.radius vr vt M) {q : ℝ} (hq : 0 &lt; q) (x…
+Waves on the slots of two different active labels have vanishing products.
+Proved in Lean. Its statement and proof reach 76 declarations before meeting another box (229 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Waves.lean#L623" rel="noopener" aria-label="Pulses on different slots do not interact: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M676.4,-1190.2C676.4,-1190.2 558.4,-1190.2 558.4,-1190.2 552.4,-1190.2 546.4,-1184.2 546.4,-1178.2 546.4,-1178.2 546.4,-1163.2 546.4,-1163.2 546.4,-1157.2 552.4,-1151.2 558.4,-1151.2 558.4,-1151.2 676.4,-1151.2 676.4,-1151.2 682.4,-1151.2 688.4,-1157.2 688.4,-1163.2 688.4,-1163.2 688.4,-1178.2 688.4,-1178.2 688.4,-1184.2 682.4,-1190.2 676.4,-1190.2" />
+<text text-anchor="middle" x="617.4" y="-1178.05" fill="#24302a" style="font-size:11.5px">Pulses on different</text>
+<text text-anchor="middle" x="617.4" y="-1166.55" fill="#24302a" style="font-size:11.5px">slots do not interact</text>
+<text text-anchor="middle" x="617.4" y="-1157.85" fill="#596159" style="font-size:8px" class="pm-sub">wave_cross_zero</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-amplitudes" class="pm-node pm-s-proved pmn-amplitudes u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="amplitudes" data-status="proved" data-stage="waves">
+<title>Amplitudes that carry the stress
+NavierStokes.SmoothCovariance.reconstruct_amplitudes
+theorem reconstruct_amplitudes {H : Mat2} {T : Vec2} (h : StrictCone H T) : H.mulVec (fun i ↦ amplitudes H T i ^ 2) = T
+On the strict cone the squared amplitudes solve H(a²) = T, so the waves carry the prescribed stress.
+Proved in Lean. Its statement and proof reach 9 declarations before meeting another box (32 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Smooth/Covariance.lean#L128" rel="noopener" aria-label="Amplitudes that carry the stress: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M178.4,-1190.2C178.4,-1190.2 62.4,-1190.2 62.4,-1190.2 56.4,-1190.2 50.4,-1184.2 50.4,-1178.2 50.4,-1178.2 50.4,-1163.2 50.4,-1163.2 50.4,-1157.2 56.4,-1151.2 62.4,-1151.2 62.4,-1151.2 178.4,-1151.2 178.4,-1151.2 184.4,-1151.2 190.4,-1157.2 190.4,-1163.2 190.4,-1163.2 190.4,-1178.2 190.4,-1178.2 190.4,-1184.2 184.4,-1190.2 178.4,-1190.2" />
+<text text-anchor="middle" x="120.4" y="-1178.05" fill="#24302a" style="font-size:11.5px">Amplitudes that carry</text>
+<text text-anchor="middle" x="120.4" y="-1166.55" fill="#24302a" style="font-size:11.5px">the stress</text>
+<text text-anchor="middle" x="120.4" y="-1157.85" fill="#596159" style="font-size:8px" class="pm-sub">reconstruct_amplitudes</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-pulse" class="pm-node pm-s-proved pmn-pulse u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d1 d14 d15 d20 d24" data-node="pulse" data-status="proved" data-stage="waves">
+<title>The pulse equation
+NavierStokes.SelectedSignedDynamics.unitPulse_ode
+theorem unitPulse_ode (j : Fin 2) (L : Label B N0) (n : ℕ) (U : LocalSignedRequest.SlowRegion (2 * h)) (k : TorusInverse.Frequency) {x : FullPoint} (hR : 0 &lt; x.1.1) (hT : 0 &lt; x.1.2.1.1) (hp : (copyPoint j L n k x).1 ∈ (PrimaryGeometryAssembly.domain nominal (choice B N0).prepared.N).carrier L) (ht…
+The unit pulse solves the projected pulse equation along the fast field.
+Proved in Lean. Its statement and proof reach 8,836 declarations before meeting another box (75,389 lines), 20 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual/Signed/Native/Dynamics.lean#L128" rel="noopener" aria-label="The pulse equation: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M368.4,-1188.8C368.4,-1188.8 218.4,-1188.8 218.4,-1188.8 212.4,-1188.8 206.4,-1182.8 206.4,-1176.8 206.4,-1176.8 206.4,-1164.8 206.4,-1164.8 206.4,-1158.8 212.4,-1152.8 218.4,-1152.8 218.4,-1152.8 368.4,-1152.8 368.4,-1152.8 374.4,-1152.8 380.4,-1158.8 380.4,-1164.8 380.4,-1164.8 380.4,-1176.8 380.4,-1176.8 380.4,-1182.8 374.4,-1188.8 368.4,-1188.8" />
+<text text-anchor="middle" x="293.4" y="-1174.05" fill="#24302a" style="font-size:11.5px">The pulse equation</text>
+<text text-anchor="start" x="256.89" y="-1162.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="266.89" y="-1162.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="270.89" y="-1162.55" fill="#596159" style="font-size:8px" class="pm-sub">unitPulse_ode</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-five-rows" class="pm-node pm-s-proved pmn-five-rows u18 u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d15" data-node="five-rows" data-status="proved" data-stage="cycles">
+<title>Five moment rows
+NavierStokes.FiveRowRank.five_rows
+theorem five_rows (lam C a b : ℝ) (d : Debt) (hlam : 0 &lt; lam) (hC : C ≠ 0) (ha : 0 &lt; a) (hab : a &lt; b) : FiveRows (background lam C) (fun _ ↦ 0) d (deltaV lam C a b d) (gamma lam C a b d)
+For the background of the construction, angular and axial increments remove the pressure, axial-momentum and angular-momentum debts.
+Proved in Lean. Its statement and proof reach 58 declarations before meeting another box (228 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Mean.lean#L371" rel="noopener" aria-label="Five moment rows: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M779.4,-1076.5C779.4,-1076.5 663.4,-1076.5 663.4,-1076.5 657.4,-1076.5 651.4,-1070.5 651.4,-1064.5 651.4,-1064.5 651.4,-1052.5 651.4,-1052.5 651.4,-1046.5 657.4,-1040.5 663.4,-1040.5 663.4,-1040.5 779.4,-1040.5 779.4,-1040.5 785.4,-1040.5 791.4,-1046.5 791.4,-1052.5 791.4,-1052.5 791.4,-1064.5 791.4,-1064.5 791.4,-1070.5 785.4,-1076.5 779.4,-1076.5" />
+<text text-anchor="middle" x="721.4" y="-1060.05" fill="#24302a" style="font-size:11.5px">Five moment rows</text>
+<text text-anchor="middle" x="721.4" y="-1051.35" fill="#596159" style="font-size:8px" class="pm-sub">five_rows</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-ledger" class="pm-node pm-s-proved pmn-ledger u19 u22 u27 u34 u37 u38 u39 u43 u47 u48" data-node="ledger" data-status="proved" data-stage="cycles">
+<title>Stage exponents rise by one tenth
+NavierStokes.ExponentLedger.stage_parameter_succ
+theorem stage_parameter_succ (n : ℕ) : stageParameter (n + 1) = stageParameter n + 1 / 10
+The stage parameter σₙ = 1/5 + n/10 rises by 1/10 from one stage to the next.
+Proved in Lean. Its statement and proof reach 1 declarations before meeting another box (1 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Cycle/ExponentLedger.lean#L69" rel="noopener" aria-label="Stage exponents rise by one tenth: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M864.9,-1010.5C864.9,-1010.5 733.9,-1010.5 733.9,-1010.5 727.9,-1010.5 721.9,-1004.5 721.9,-998.5 721.9,-998.5 721.9,-983.5 721.9,-983.5 721.9,-977.5 727.9,-971.5 733.9,-971.5 733.9,-971.5 864.9,-971.5 864.9,-971.5 870.9,-971.5 876.9,-977.5 876.9,-983.5 876.9,-983.5 876.9,-998.5 876.9,-998.5 876.9,-1004.5 870.9,-1010.5 864.9,-1010.5" />
+<text text-anchor="middle" x="799.4" y="-998.3" fill="#24302a" style="font-size:11.5px">Stage exponents rise by</text>
+<text text-anchor="middle" x="799.4" y="-986.8" fill="#24302a" style="font-size:11.5px">one tenth</text>
+<text text-anchor="middle" x="799.4" y="-978.1" fill="#596159" style="font-size:8px" class="pm-sub">stage_parameter_succ</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-cycle" class="pm-node pm-s-proved pmn-cycle u19 u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d1 d8 d9 d10 d11 d13 d14 d15 d16 d20 d24" data-node="cycle" data-status="proved" data-stage="cycles">
+<title>One correction cycle
+NavierStokes.SelectedCyclePreservation.next_runInvariant
+theorem next_runInvariant {B N0 : ℕ} {σ : ℝ} {x : CycleState (Index B N0)} (R : RunInvariant σ x) (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0) (hσ : 1 / 5 ≤ σ) : RunInvariant (σ+1/10) (x.step (SelectedCycleParameters.fixedParameters B N0) (SelectedPrimary.commonContext B))
+One cycle preserves the run invariant and raises the exponent by 1/10.
+Proved in Lean. Its statement and proof reach 14,374 declarations before meeting another box (130,642 lines), 20 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual.lean#L563" rel="noopener" aria-label="One correction cycle: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M693.9,-1009C693.9,-1009 540.9,-1009 540.9,-1009 534.9,-1009 528.9,-1003 528.9,-997 528.9,-997 528.9,-985 528.9,-985 528.9,-979 534.9,-973 540.9,-973 540.9,-973 693.9,-973 693.9,-973 699.9,-973 705.9,-979 705.9,-985 705.9,-985 705.9,-997 705.9,-997 705.9,-1003 699.9,-1009 693.9,-1009" />
+<text text-anchor="middle" x="617.4" y="-994.3" fill="#24302a" style="font-size:11.5px">One correction cycle</text>
+<text text-anchor="start" x="571.89" y="-982.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="581.89" y="-982.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="585.89" y="-982.8" fill="#596159" style="font-size:8px" class="pm-sub">next_runInvariant</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-cycle-all" class="pm-node pm-s-proved pmn-cycle-all u22 u27 u34 u37 u38 u39 u43 u47 u48 d0 d1 d3 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d20 d24" data-node="cycle-all" data-status="proved" data-stage="cycles">
+<title>Every stage of the iteration
+NavierStokes.SelectedCyclePreservation.state_runInvariant
+theorem state_runInvariant (B N0 : ℕ) (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0) (j : ℕ) : RunInvariant (SelectedIterationLedger.sigma j) (state B N0 j)
+Every stage satisfies the run invariant with exponent σⱼ.
+Proved in Lean. Its statement and proof reach 12,720 declarations before meeting another box (112,288 lines), 20 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual.lean#L580" rel="noopener" aria-label="Every stage of the iteration: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M692.4,-941.2C692.4,-941.2 540.4,-941.2 540.4,-941.2 534.4,-941.2 528.4,-935.2 528.4,-929.2 528.4,-929.2 528.4,-911.2 528.4,-911.2 528.4,-905.2 534.4,-899.2 540.4,-899.2 540.4,-899.2 692.4,-899.2 692.4,-899.2 698.4,-899.2 704.4,-905.2 704.4,-911.2 704.4,-911.2 704.4,-929.2 704.4,-929.2 704.4,-935.2 698.4,-941.2 692.4,-941.2" />
+<text text-anchor="middle" x="616.4" y="-929.3" fill="#24302a" style="font-size:11.5px">Every stage of the</text>
+<text text-anchor="middle" x="616.4" y="-917.8" fill="#24302a" style="font-size:11.5px">iteration</text>
+<text text-anchor="start" x="568.39" y="-906.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="578.39" y="-906.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="582.39" y="-906.3" fill="#596159" style="font-size:8px" class="pm-sub">state_runInvariant</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-germ" class="pm-node pm-s-proved pmn-germ u22 u27 u37 u38 u39 u43 u47 u48 d0 d7 d15 d20" data-node="germ" data-status="proved" data-stage="cycles">
+<title>Speed at the origin
+NavierStokes.GermCandidateAssembly.origin_blowup
+theorem origin_blowup (upper : ℝ) (bandFloor : ℕ) {qbig : ℝ} (hqbig : 0 &lt; qbig) (initial : VelocityField) (stages : ℕ → VelocityField) (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig)) (hInitial : AxisZeroOn (MixedAxisPreservation.localDomain F.data.h…
+The speed of the summed field at the origin tends to infinity as t → 1.
+Proved in Lean. Its statement and proof reach 3,419 declarations before meeting another box (22,522 lines), 2 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration.lean#L312" rel="noopener" aria-label="Speed at the origin: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M876.4,-938.2C876.4,-938.2 732.4,-938.2 732.4,-938.2 726.4,-938.2 720.4,-932.2 720.4,-926.2 720.4,-926.2 720.4,-914.2 720.4,-914.2 720.4,-908.2 726.4,-902.2 732.4,-902.2 732.4,-902.2 876.4,-902.2 876.4,-902.2 882.4,-902.2 888.4,-908.2 888.4,-914.2 888.4,-914.2 888.4,-926.2 888.4,-926.2 888.4,-932.2 882.4,-938.2 876.4,-938.2" />
+<text text-anchor="middle" x="804.4" y="-923.55" fill="#24302a" style="font-size:11.5px">Speed at the origin</text>
+<text text-anchor="start" x="767.89" y="-912.05" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="777.89" y="-912.05" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="781.89" y="-912.05" fill="#596159" style="font-size:8px" class="pm-sub">origin_blowup</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-witness" class="pm-node pm-s-proved pmn-witness u27 u37 u38 u39 u43 u47 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d23 d24 d25" data-node="witness" data-status="proved" data-stage="completion">
+<title>The selected witness
+NavierStokes.SelectedCandidateAssembly.selected_witness
+theorem selected_witness : Witness SelectedCandidateConstruction.selectedBudget SelectedCandidateConstruction.selectedThreshold SelectedCandidateConstruction.selectedThreshold_geometry
+Proposition 9.9 and Lemma 5.4: a schedule of cutoff scales whose cut sums give the periodic candidate and its force.
+Proved in Lean. Its statement and proof reach 18,334 declarations before meeting another box (172,128 lines), 22 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/Assembly.lean#L1041" rel="noopener" aria-label="The selected witness: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1198.9,-755.5C1198.9,-755.5 1043.9,-755.5 1043.9,-755.5 1037.9,-755.5 1031.9,-749.5 1031.9,-743.5 1031.9,-743.5 1031.9,-731.5 1031.9,-731.5 1031.9,-725.5 1037.9,-719.5 1043.9,-719.5 1043.9,-719.5 1198.9,-719.5 1198.9,-719.5 1204.9,-719.5 1210.9,-725.5 1210.9,-731.5 1210.9,-731.5 1210.9,-743.5 1210.9,-743.5 1210.9,-749.5 1204.9,-755.5 1198.9,-755.5" />
+<text text-anchor="middle" x="1121.4" y="-740.8" fill="#24302a" style="font-size:11.5px">The selected witness</text>
+<text text-anchor="start" x="1077.89" y="-729.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1087.89" y="-729.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1091.89" y="-729.3" fill="#596159" style="font-size:8px" class="pm-sub">selected_witness</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-rest" class="pm-node pm-s-proved pmn-rest u22 u27 u37 u38 u39 u43 u47 u48" data-node="rest" data-status="proved" data-stage="completion">
+<title>At rest at the start
+NavierStokes.TimeLocalization.activatedVelocity_zero_early
+theorem activatedVelocity_zero_early (u : VelocityField) {t : ℝ} (ht : |t| ≤ 3 / 8) (x : ℝ^3) : activatedVelocity u (t, x) = 0
+The time-activated velocity vanishes for |t| ≤ 3/8.
+Proved in Lean. Its statement and proof reach 11 declarations before meeting another box (21 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Time.lean#L88" rel="noopener" aria-label="At rest at the start: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1012.9,-824.5C1012.9,-824.5 893.9,-824.5 893.9,-824.5 887.9,-824.5 881.9,-818.5 881.9,-812.5 881.9,-812.5 881.9,-800.5 881.9,-800.5 881.9,-794.5 887.9,-788.5 893.9,-788.5 893.9,-788.5 1012.9,-788.5 1012.9,-788.5 1018.9,-788.5 1024.9,-794.5 1024.9,-800.5 1024.9,-800.5 1024.9,-812.5 1024.9,-812.5 1024.9,-818.5 1018.9,-824.5 1012.9,-824.5" />
+<text text-anchor="middle" x="953.4" y="-808.05" fill="#24302a" style="font-size:11.5px">At rest at the start</text>
+<text text-anchor="middle" x="953.4" y="-799.35" fill="#596159" style="font-size:8px" class="pm-sub">activatedVelocity_zero_early</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-force" class="pm-node pm-s-proved pmn-force u22 u27 u37 u38 u39 u43 u47 u48" data-node="force" data-status="proved" data-stage="completion">
+<title>The force is the leftover
+NavierStokes.CandidateFromLimits.force_eq_activated_residual
+theorem force_eq_activated_residual {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t &lt; 1) (x : ℝ^3) : force u p hu hp L hlim (t, x) = navierStokesResidual (activatedVelocity u) (activatedPressure p) t x
+On [0, 1) the force is the Navier–Stokes residual of the activated fields.
+Proved in Lean. Its statement and proof reach 126 declarations before meeting another box (612 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean#L135" rel="noopener" aria-label="The force is the leftover: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M853.9,-826C853.9,-826 732.9,-826 732.9,-826 726.9,-826 720.9,-820 720.9,-814 720.9,-814 720.9,-799 720.9,-799 720.9,-793 726.9,-787 732.9,-787 732.9,-787 853.9,-787 853.9,-787 859.9,-787 865.9,-793 865.9,-799 865.9,-799 865.9,-814 865.9,-814 865.9,-820 859.9,-826 853.9,-826" />
+<text text-anchor="middle" x="793.4" y="-813.8" fill="#24302a" style="font-size:11.5px">The force is the</text>
+<text text-anchor="middle" x="793.4" y="-802.3" fill="#24302a" style="font-size:11.5px">leftover</text>
+<text text-anchor="middle" x="793.4" y="-793.6" fill="#596159" style="font-size:8px" class="pm-sub">force_eq_activated_residual</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-local-model" class="pm-node pm-s-proved pmn-local-model u27 u37 u38 u39 u43 u47 u48" data-node="local-model" data-status="proved" data-stage="completion">
+<title>Whole-space local model
+NavierStokes.R3CompactCandidate.of_periodic_local_model
+theorem of_periodic_local_model {u U : VelocityField} {p P : PressureField} {f : VelocityField} (h : CandidateProperties U P f) (hu : ∀ t x, x ∉ supportCylinder → u (t, x) = 0) (hp : ∀ t x, x ∉ supportCylinder → p (t, x) = 0) (heu : ∀ z : SpaceTime, z.2 ∈ PeriodicLocalization.innerCube (1 / 4) → U…
+A compact whole-space candidate is cut out of its periodic local model.
+Proved in Lean. Its statement and proof reach 61 declarations before meeting another box (291 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Compact.lean#L214" rel="noopener" aria-label="Whole-space local model: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1003.4,-755.5C1003.4,-755.5 869.4,-755.5 869.4,-755.5 863.4,-755.5 857.4,-749.5 857.4,-743.5 857.4,-743.5 857.4,-731.5 857.4,-731.5 857.4,-725.5 863.4,-719.5 869.4,-719.5 869.4,-719.5 1003.4,-719.5 1003.4,-719.5 1009.4,-719.5 1015.4,-725.5 1015.4,-731.5 1015.4,-731.5 1015.4,-743.5 1015.4,-743.5 1015.4,-749.5 1009.4,-755.5 1003.4,-755.5" />
+<text text-anchor="middle" x="936.4" y="-739.05" fill="#24302a" style="font-size:11.5px">Whole-space local model</text>
+<text text-anchor="middle" x="936.4" y="-730.35" fill="#596159" style="font-size:8px" class="pm-sub">of_periodic_local_model</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-selected" class="pm-node pm-s-proved pmn-selected u37 u38 u39 u43 u47 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d28" data-node="selected" data-status="proved" data-stage="completion">
+<title>The candidate at viscosity one
+NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest
+theorem selected_candidate_one_with_initial_rest : ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3, ProblemStatement.CandidateProperties 1 u p f K ∧ ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3, u (t, x) = 0 ∧ p (t, x) = 0
+Proposition 10.1 with Lemmas 10.3 and 10.4 at viscosity one, at rest for |t| ≤ 3/8.
+Proved in Lean. Its statement and proof reach 123 declarations before meeting another box (498 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3.lean#L240" rel="noopener" aria-label="The candidate at viscosity one: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1194.4,-688C1194.4,-688 1048.4,-688 1048.4,-688 1042.4,-688 1036.4,-682 1036.4,-676 1036.4,-676 1036.4,-661 1036.4,-661 1036.4,-655 1042.4,-649 1048.4,-649 1048.4,-649 1194.4,-649 1194.4,-649 1200.4,-649 1206.4,-655 1206.4,-661 1206.4,-661 1206.4,-676 1206.4,-676 1206.4,-682 1200.4,-688 1194.4,-688" />
+<text text-anchor="middle" x="1121.4" y="-675.8" fill="#24302a" style="font-size:11.5px">The candidate at</text>
+<text text-anchor="middle" x="1121.4" y="-664.3" fill="#24302a" style="font-size:11.5px">viscosity one</text>
+<text text-anchor="middle" x="1121.4" y="-655.6" fill="#596159" style="font-size:8px" class="pm-sub">selected_candidate_one_with_initi…</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-energy" class="pm-node pm-s-proved pmn-energy u27 u37 u38 u39 u43 u47 u48" data-node="energy" data-status="proved" data-stage="completion">
+<title>Bounded energy
+NavierStokesR3.CompactEnergy.uniform_finite_energy
+theorem uniform_finite_energy {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (hK : IsCompact K) (hu : ContDiffOn ℝ ∞ u preSingularDomain) (hp : ContDiffOn ℝ ∞ p preSingularDomain) (hsupp : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x ↦ u (t, x)) ⊆ K) (hf : ContDiff ℝ ∞ f) (hcf : HasCompactSupport…
+For the constructed fields, with zero initial velocity and a smooth compactly supported force, one bound holds for the kinetic energy before time one.
+Proved in Lean. Its statement and proof reach 73 declarations before meeting another box (607 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Energy/Compact.lean#L276" rel="noopener" aria-label="Bounded energy: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M828.9,-755.5C828.9,-755.5 711.9,-755.5 711.9,-755.5 705.9,-755.5 699.9,-749.5 699.9,-743.5 699.9,-743.5 699.9,-731.5 699.9,-731.5 699.9,-725.5 705.9,-719.5 711.9,-719.5 711.9,-719.5 828.9,-719.5 828.9,-719.5 834.9,-719.5 840.9,-725.5 840.9,-731.5 840.9,-731.5 840.9,-743.5 840.9,-743.5 840.9,-749.5 834.9,-755.5 828.9,-755.5" />
+<text text-anchor="middle" x="770.4" y="-739.05" fill="#24302a" style="font-size:11.5px">Bounded energy</text>
+<text text-anchor="middle" x="770.4" y="-730.35" fill="#596159" style="font-size:8px" class="pm-sub">uniform_finite_energy</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-dissipation" class="pm-node pm-s-proved pmn-dissipation u39" data-node="dissipation" data-status="proved" data-stage="completion">
+<title>The energy inequality
+NavierStokesR3.CompactEnergy.candidate_energy_estimates
+theorem candidate_energy_estimates {ν : ℝ} (hν : 0 &lt; ν) {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (hc : ProblemStatement.CandidateProperties ν u p f K) : IntervalIntegrable (l2Norm f) volume 0 1 ∧ IntegrableOn (dissipation u) (Ico (0 : ℝ) 1) ∧ (∀ T ∈ Ico (0 : ℝ) 1, l2Sq u T + 2 * ν *…
+Lemma 10.4: integrable force norm and dissipation, and the energy inequality on every shorter interval.
+Proved in Lean. Its statement and proof reach 104 declarations before meeting another box (949 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Energy/IntegratedDissipation.lean#L257" rel="noopener" aria-label="The energy inequality: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1007.9,-686.5C1007.9,-686.5 888.9,-686.5 888.9,-686.5 882.9,-686.5 876.9,-680.5 876.9,-674.5 876.9,-674.5 876.9,-662.5 876.9,-662.5 876.9,-656.5 882.9,-650.5 888.9,-650.5 888.9,-650.5 1007.9,-650.5 1007.9,-650.5 1013.9,-650.5 1019.9,-656.5 1019.9,-662.5 1019.9,-662.5 1019.9,-674.5 1019.9,-674.5 1019.9,-680.5 1013.9,-686.5 1007.9,-686.5" />
+<text text-anchor="middle" x="948.4" y="-670.05" fill="#24302a" style="font-size:11.5px">The energy inequality</text>
+<text text-anchor="middle" x="948.4" y="-661.35" fill="#596159" style="font-size:8px" class="pm-sub">candidate_energy_estimates</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-uniqueness" class="pm-node pm-s-proved pmn-uniqueness u32 u33 u37 u38 u39 u43 u47 u48" data-node="uniqueness" data-status="proved" data-stage="completion">
+<title>Uniqueness on the whole space
+NavierStokesR3.WholeSpaceUniqueness.classical_uniqueness_on_Icc
+theorem classical_uniqueness_on_Icc {T : ℝ} (hT : 0 &lt; T) {u v : VelocityField} {p q : PressureField} {K : Set ℝ^3} (hu : ContDiffOn ℝ ∞ u (Comparison.slab 0 T)) (hv : ContDiffOn ℝ ∞ v (Comparison.slab 0 T)) (hp : ContDiffOn ℝ ∞ p (Comparison.slab 0 T)) (hq : ContDiffOn ℝ ∞ q (Comparison.slab 0 T))…
+Two smooth solutions with the same force and data agree when one stays in a fixed compact set and the other has uniformly bounded kinetic energy.
+Proved in Lean. Its statement and proof reach 531 declarations before meeting another box (6,795 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Comparison/FiniteEnergyComparison.lean#L48" rel="noopener" aria-label="Uniqueness on the whole space: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1189.9,-826C1189.9,-826 1052.9,-826 1052.9,-826 1046.9,-826 1040.9,-820 1040.9,-814 1040.9,-814 1040.9,-799 1040.9,-799 1040.9,-793 1046.9,-787 1052.9,-787 1052.9,-787 1189.9,-787 1189.9,-787 1195.9,-787 1201.9,-793 1201.9,-799 1201.9,-799 1201.9,-814 1201.9,-814 1201.9,-820 1195.9,-826 1189.9,-826" />
+<text text-anchor="middle" x="1121.4" y="-813.8" fill="#24302a" style="font-size:11.5px">Uniqueness on the whole</text>
+<text text-anchor="middle" x="1121.4" y="-802.3" fill="#24302a" style="font-size:11.5px">space</text>
+<text text-anchor="middle" x="1121.4" y="-793.6" fill="#596159" style="font-size:8px" class="pm-sub">classical_uniqueness_on_Icc</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-agrees" class="pm-node pm-s-proved pmn-agrees u33 u37 u38 u39 u43 u47 u48 d31" data-node="agrees" data-status="proved" data-stage="completion">
+<title>A global solution would agree with the candidate
+NavierStokesR3.WholeSpaceUniqueness.candidate_global_agrees_before_one
+theorem candidate_global_agrees_before_one {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set ℝ^3} (h : CandidateProperties 1 u p f K) (v : GlobalFiniteEnergySolution 1 f) : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x, u (t, x) = v.velocity (t, x)
+A global smooth solution with bounded energy equals the candidate at every time before one.
+Proved in Lean. Its statement and proof reach 31 declarations before meeting another box (108 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Comparison/FiniteEnergyComparison.lean#L123" rel="noopener" aria-label="A global solution would agree with the candidate: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1385.4,-757C1385.4,-757 1239.4,-757 1239.4,-757 1233.4,-757 1227.4,-751 1227.4,-745 1227.4,-745 1227.4,-730 1227.4,-730 1227.4,-724 1233.4,-718 1239.4,-718 1239.4,-718 1385.4,-718 1385.4,-718 1391.4,-718 1397.4,-724 1397.4,-730 1397.4,-730 1397.4,-745 1397.4,-745 1397.4,-751 1391.4,-757 1385.4,-757" />
+<text text-anchor="middle" x="1312.4" y="-744.8" fill="#24302a" style="font-size:11.5px">A global solution would</text>
+<text text-anchor="middle" x="1312.4" y="-733.3" fill="#24302a" style="font-size:11.5px">agree with the candidate</text>
+<text text-anchor="middle" x="1312.4" y="-724.6" fill="#596159" style="font-size:8px" class="pm-sub">candidate_global_agrees_before_one</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-no-global" class="pm-node pm-s-proved pmn-no-global u37 u38 u39 u43 u47 u48 d31 d32" data-node="no-global" data-status="proved" data-stage="completion">
+<title>No global solution at viscosity one
+NavierStokesR3.ProblemStatement.CandidateProperties.no_global_solution_one
+theorem CandidateProperties.no_global_solution_one {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set ℝ^3} (h : CandidateProperties 1 u p f K) : ¬ Nonempty (GlobalFiniteEnergySolution 1 f)
+So no global smooth solution with the candidate’s force, zero datum and bounded energy exists.
+Proved in Lean. Its statement and proof reach 33 declarations before meeting another box (105 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Breakdown.lean#L46" rel="noopener" aria-label="No global solution at viscosity one: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1346.4,-688C1346.4,-688 1234.4,-688 1234.4,-688 1228.4,-688 1222.4,-682 1222.4,-676 1222.4,-676 1222.4,-661 1222.4,-661 1222.4,-655 1228.4,-649 1234.4,-649 1234.4,-649 1346.4,-649 1346.4,-649 1352.4,-649 1358.4,-655 1358.4,-661 1358.4,-661 1358.4,-676 1358.4,-676 1358.4,-682 1352.4,-688 1346.4,-688" />
+<text text-anchor="middle" x="1290.4" y="-675.8" fill="#24302a" style="font-size:11.5px">No global solution at</text>
+<text text-anchor="middle" x="1290.4" y="-664.3" fill="#24302a" style="font-size:11.5px">viscosity one</text>
+<text text-anchor="middle" x="1290.4" y="-655.6" fill="#596159" style="font-size:8px" class="pm-sub">no_global_solution_one</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-local-theorem" class="pm-node pm-s-proved pmn-local-theorem d0 d1 d2 d3 d4 d5 d6 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d24" data-node="local-theorem" data-status="proved" data-stage="completion">
+<title>The local theorem
+NavierStokes.LocalPaper.local_theorem
+theorem local_theorem : ∃ h qstar Xa Xext heatNormalization : ℝ, ∃ A D u : VelocityField, ∃ p : PressureField, Properties h qstar Xa Xext heatNormalization A D u p
+The paper’s local theorem with no finite-stage or schedule hypotheses; the breakdown statements do not need it.
+Proved in Lean. Its statement and proof reach 18,203 declarations before meeting another box (171,420 lines), 22 of them certified computations.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Local.lean#L288" rel="noopener" aria-label="The local theorem: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1384.9,-824.5C1384.9,-824.5 1229.9,-824.5 1229.9,-824.5 1223.9,-824.5 1217.9,-818.5 1217.9,-812.5 1217.9,-812.5 1217.9,-800.5 1217.9,-800.5 1217.9,-794.5 1223.9,-788.5 1229.9,-788.5 1229.9,-788.5 1384.9,-788.5 1384.9,-788.5 1390.9,-788.5 1396.9,-794.5 1396.9,-800.5 1396.9,-800.5 1396.9,-812.5 1396.9,-812.5 1396.9,-818.5 1390.9,-824.5 1384.9,-824.5" />
+<text text-anchor="middle" x="1307.4" y="-809.8" fill="#24302a" style="font-size:11.5px">The local theorem</text>
+<text text-anchor="start" x="1270.89" y="-798.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1280.89" y="-798.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1284.89" y="-798.3" fill="#596159" style="font-size:8px" class="pm-sub">local_theorem</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-rescale" class="pm-node pm-s-proved pmn-rescale u36 u37 u38 u39 u43 u47 u48" data-node="rescale" data-status="proved" data-stage="viscosity">
+<title>Scaling the viscosity
+NavierStokesR3.ViscosityScaling.rescale_residual
+theorem rescale_residual (μ a : ℝ) (ha : a ≠ 0) (u : VelocityField) (p : PressureField) (t : ℝ) (x : ℝ^3) : ProblemStatement.navierStokesResidual (a ^ 2 * μ) (rescale a a⁻¹ u) (rescale (a ^ 2) a⁻¹ p) t x = a • ProblemStatement.navierStokesResidual μ u p t (a⁻¹ • x)
+For a ≠ 0, multiplying lengths and velocities by a multiplies the viscosity by a².
+Proved in Lean. Its statement and proof reach 20 declarations before meeting another box (63 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean#L186" rel="noopener" aria-label="Scaling the viscosity: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1411.9,-576C1411.9,-576 1302.9,-576 1302.9,-576 1296.9,-576 1290.9,-570 1290.9,-564 1290.9,-564 1290.9,-552 1290.9,-552 1290.9,-546 1296.9,-540 1302.9,-540 1302.9,-540 1411.9,-540 1411.9,-540 1417.9,-540 1423.9,-546 1423.9,-552 1423.9,-552 1423.9,-564 1423.9,-564 1423.9,-570 1417.9,-576 1411.9,-576" />
+<text text-anchor="middle" x="1357.4" y="-559.55" fill="#24302a" style="font-size:11.5px">Scaling the viscosity</text>
+<text text-anchor="middle" x="1357.4" y="-550.85" fill="#596159" style="font-size:8px" class="pm-sub">rescale_residual</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-at-viscosity" class="pm-node pm-s-proved pmn-at-viscosity u37 u38 u39 u43 u47 u48 d35" data-node="at-viscosity" data-status="proved" data-stage="viscosity">
+<title>The candidate at every viscosity
+NavierStokesR3.ViscosityScaling.candidate_at_viscosity
+theorem candidate_at_viscosity {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (h : ProblemStatement.CandidateProperties 1 u p f K) {ν : ℝ} (hν : 0 &lt; ν) : ProblemStatement.CandidateProperties ν (scaledVelocity ν u) (scaledPressure ν p) (scaledVelocity ν f) ((fun x : ℝ^3 ↦ Real.sqrt ν • x) '…
+The rescaled candidate at viscosity ν &gt; 0, still singular at time one.
+Proved in Lean. Its statement and proof reach 42 declarations before meeting another box (187 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean#L278" rel="noopener" aria-label="The candidate at every viscosity: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1394.4,-510C1394.4,-510 1270.4,-510 1270.4,-510 1264.4,-510 1258.4,-504 1258.4,-498 1258.4,-498 1258.4,-483 1258.4,-483 1258.4,-477 1264.4,-471 1270.4,-471 1270.4,-471 1394.4,-471 1394.4,-471 1400.4,-471 1406.4,-477 1406.4,-483 1406.4,-483 1406.4,-498 1406.4,-498 1406.4,-504 1400.4,-510 1394.4,-510" />
+<text text-anchor="middle" x="1332.4" y="-497.8" fill="#24302a" style="font-size:11.5px">The candidate at every</text>
+<text text-anchor="middle" x="1332.4" y="-486.3" fill="#24302a" style="font-size:11.5px">viscosity</text>
+<text text-anchor="middle" x="1332.4" y="-477.6" fill="#596159" style="font-size:8px" class="pm-sub">candidate_at_viscosity</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-initial-rest" class="pm-node pm-s-proved pmn-initial-rest u38 u39 u43 u47 u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36" data-node="initial-rest" data-status="proved" data-stage="viscosity">
+<title>Theorem 1.1, at rest early
+NavierStokesR3.theorem_1_1_with_initial_rest
+theorem theorem_1_1_with_initial_rest (ν : ℝ) (hν : 0 &lt; ν) : ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3, CandidateProperties ν u p f K ∧ ¬ Nonempty (GlobalFiniteEnergySolution ν f) ∧ ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3, u (t, x) = 0 ∧ p (t, x) = 0
+Theorem 1.1 together with the time interval on which the flow is at rest.
+Proved in Lean. Its statement and proof reach 40 declarations before meeting another box (148 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Outline.lean#L276" rel="noopener" aria-label="Theorem 1.1, at rest early: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1375.9,-441C1375.9,-441 1252.9,-441 1252.9,-441 1246.9,-441 1240.9,-435 1240.9,-429 1240.9,-429 1240.9,-414 1240.9,-414 1240.9,-408 1246.9,-402 1252.9,-402 1252.9,-402 1375.9,-402 1375.9,-402 1381.9,-402 1387.9,-408 1387.9,-414 1387.9,-414 1387.9,-429 1387.9,-429 1387.9,-435 1381.9,-441 1375.9,-441" />
+<text text-anchor="middle" x="1314.4" y="-428.8" fill="#24302a" style="font-size:11.5px">Theorem 1.1, at rest</text>
+<text text-anchor="middle" x="1314.4" y="-417.3" fill="#24302a" style="font-size:11.5px">early</text>
+<text text-anchor="middle" x="1314.4" y="-408.6" fill="#596159" style="font-size:8px" class="pm-sub">theorem_1_1_with_initial_rest</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-theorem" class="pm-node pm-s-proved pmn-theorem u39 u47 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37" data-node="theorem" data-status="proved" data-stage="viscosity">
+<title>Theorem 1.1
+NavierStokesR3.theorem_1_1
+theorem theorem_1_1 : ProblemStatement.breakdownStatement
+For every ν &gt; 0, a smooth compactly supported force and zero data whose solution blows up at time one, and no global solution with bounded energy.
+Proved in Lean. Its statement and proof reach 30 declarations before meeting another box (81 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Theorem.lean#L52" rel="noopener" aria-label="Theorem 1.1: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1369.9,-372C1369.9,-372 1258.9,-372 1258.9,-372 1252.9,-372 1246.9,-366 1246.9,-360 1246.9,-360 1246.9,-348 1246.9,-348 1246.9,-342 1252.9,-336 1258.9,-336 1258.9,-336 1369.9,-336 1369.9,-336 1375.9,-336 1381.9,-342 1381.9,-348 1381.9,-348 1381.9,-360 1381.9,-360 1381.9,-366 1375.9,-372 1369.9,-372" />
+<text text-anchor="middle" x="1314.4" y="-355.55" fill="#24302a" style="font-size:11.5px">Theorem 1.1</text>
+<text text-anchor="middle" x="1314.4" y="-346.85" fill="#596159" style="font-size:8px" class="pm-sub">theorem_1_1</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-with-dissipation" class="pm-node pm-s-proved pmn-with-dissipation d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d29 d31 d32 d33 d35 d36 d37 d38" data-node="with-dissipation" data-status="proved" data-stage="viscosity">
+<title>Theorem 1.1 with dissipation
+NavierStokesR3.theorem_1_1_with_dissipation
+theorem theorem_1_1_with_dissipation (ν : ℝ) (hν : 0 &lt; ν) : ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3, CandidateProperties ν u p f K ∧ ¬ Nonempty (GlobalFiniteEnergySolution ν f) ∧ IntervalIntegrable (CompactEnergy.l2Norm f) volume 0 1 ∧ IntegrableOn (CompactEnerg…
+Theorem 1.1 and all energy conclusions of Lemma 10.4 for the same fields.
+Proved in Lean. Its statement and proof reach 33 declarations before meeting another box (83 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Theorem.lean#L59" rel="noopener" aria-label="Theorem 1.1 with dissipation: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1371.9,-306C1371.9,-306 1252.9,-306 1252.9,-306 1246.9,-306 1240.9,-300 1240.9,-294 1240.9,-294 1240.9,-279 1240.9,-279 1240.9,-273 1246.9,-267 1252.9,-267 1252.9,-267 1371.9,-267 1371.9,-267 1377.9,-267 1383.9,-273 1383.9,-279 1383.9,-279 1383.9,-294 1383.9,-294 1383.9,-300 1377.9,-306 1371.9,-306" />
+<text text-anchor="middle" x="1312.4" y="-293.8" fill="#24302a" style="font-size:11.5px">Theorem 1.1 with</text>
+<text text-anchor="middle" x="1312.4" y="-282.3" fill="#24302a" style="font-size:11.5px">dissipation</text>
+<text text-anchor="middle" x="1312.4" y="-273.6" fill="#596159" style="font-size:8px" class="pm-sub">theorem_1_1_with_dissipation</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-compression" class="pm-node pm-s-proved pmn-compression u43 u48" data-node="compression" data-status="proved" data-stage="viscosity">
+<title>Compression into a quarter cube
+NavierStokes.PeriodicPaper.exists_compression_scale
+theorem exists_compression_scale {ν : ℝ} {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (hc : NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K) : ∃ l : ℝ, 1 &lt; l ∧ (fun y : ℝ^3 ↦ l⁻¹ • y) '' K ⊆ fundamentalInterior ∧ (∀ t &lt; (1 : ℝ), ∀ x : ℝ^3, NavierStokesR3.ParabolicScaling.ve…
+One spatial scaling puts the velocity, pressure and force inside the central quarter cube.
+Proved in Lean. Its statement and proof reach 42 declarations before meeting another box (133 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/ScalingSupport.lean#L97" rel="noopener" aria-label="Compression into a quarter cube: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1551.4,-510C1551.4,-510 1437.4,-510 1437.4,-510 1431.4,-510 1425.4,-504 1425.4,-498 1425.4,-498 1425.4,-483 1425.4,-483 1425.4,-477 1431.4,-471 1437.4,-471 1437.4,-471 1551.4,-471 1551.4,-471 1557.4,-471 1563.4,-477 1563.4,-483 1563.4,-483 1563.4,-498 1563.4,-498 1563.4,-504 1557.4,-510 1551.4,-510" />
+<text text-anchor="middle" x="1494.4" y="-497.8" fill="#24302a" style="font-size:11.5px">Compression into a</text>
+<text text-anchor="middle" x="1494.4" y="-486.3" fill="#24302a" style="font-size:11.5px">quarter cube</text>
+<text text-anchor="middle" x="1494.4" y="-477.6" fill="#596159" style="font-size:8px" class="pm-sub">exists_compression_scale</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-periodize" class="pm-node pm-s-proved pmn-periodize u43 u48" data-node="periodize" data-status="proved" data-stage="viscosity">
+<title>Periodizing the candidate
+NavierStokes.PeriodicPaper.of_compact_candidate
+theorem of_compact_candidate {ν : ℝ} {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (h : NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K) (hK : K ⊆ fundamentalInterior) (hu : ∀ t &lt; (1 : ℝ), ∀ x : ℝ^3, u (t, x) ≠ 0 → ∀ i, |x i| ≤ 1 / 4) (hp : ∀ t &lt; (1 : ℝ), ∀ x : ℝ^3, p (t, x)…
+The compressed whole-space candidate, summed over the lattice, is a periodic candidate.
+Proved in Lean. Its statement and proof reach 76 declarations before meeting another box (410 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean#L244" rel="noopener" aria-label="Periodizing the candidate: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1534.4,-441C1534.4,-441 1416.4,-441 1416.4,-441 1410.4,-441 1404.4,-435 1404.4,-429 1404.4,-429 1404.4,-414 1404.4,-414 1404.4,-408 1410.4,-402 1416.4,-402 1416.4,-402 1534.4,-402 1534.4,-402 1540.4,-402 1546.4,-408 1546.4,-414 1546.4,-414 1546.4,-429 1546.4,-429 1546.4,-435 1540.4,-441 1534.4,-441" />
+<text text-anchor="middle" x="1475.4" y="-428.8" fill="#24302a" style="font-size:11.5px">Periodizing the</text>
+<text text-anchor="middle" x="1475.4" y="-417.3" fill="#24302a" style="font-size:11.5px">candidate</text>
+<text text-anchor="middle" x="1475.4" y="-408.6" fill="#596159" style="font-size:8px" class="pm-sub">of_compact_candidate</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-periodic-uniqueness" class="pm-node pm-s-proved pmn-periodic-uniqueness u43 u48 d30" data-node="periodic-uniqueness" data-status="proved" data-stage="viscosity">
+<title>Periodic uniqueness
+NavierStokes.PeriodicUniqueness.classical_uniqueness_on_Icc
+theorem classical_uniqueness_on_Icc {a b : ℝ} {u v : VelocityField} {p q : PressureField} {f : VelocityField} (hu : ContDiffOn ℝ ∞ u (slab a b)) (hv : ContDiffOn ℝ ∞ v (slab a b)) (hp : ContDiffOn ℝ ∞ p (slab a b)) (hq : ContDiffOn ℝ ∞ q (slab a b)) (hpu : UnitSpatialPeriodsOn (Icc a b) u) (hpv : U…
+Two smooth periodic solutions with the same force and data agree.
+Proved in Lean. Its statement and proof reach 83 declarations before meeting another box (672 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Periodic/Uniqueness.lean#L472" rel="noopener" aria-label="Periodic uniqueness: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1570.4,-576C1570.4,-576 1452.4,-576 1452.4,-576 1446.4,-576 1440.4,-570 1440.4,-564 1440.4,-564 1440.4,-552 1440.4,-552 1440.4,-546 1446.4,-540 1452.4,-540 1452.4,-540 1570.4,-540 1570.4,-540 1576.4,-540 1582.4,-546 1582.4,-552 1582.4,-552 1582.4,-564 1582.4,-564 1582.4,-570 1576.4,-576 1570.4,-576" />
+<text text-anchor="middle" x="1511.4" y="-559.55" fill="#24302a" style="font-size:11.5px">Periodic uniqueness</text>
+<text text-anchor="middle" x="1511.4" y="-550.85" fill="#596159" style="font-size:8px" class="pm-sub">classical_uniqueness_on_Icc</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-periodic" class="pm-node pm-s-proved pmn-periodic u48 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d30 d31 d32 d33 d35 d36 d37 d40 d41 d42" data-node="periodic" data-status="proved" data-stage="viscosity">
+<title>Corollary 10.6
+NavierStokes.PeriodicPaper.periodic_corollary
+theorem periodic_corollary : breakdownStatement
+The periodic corollary, for every positive viscosity.
+Proved in Lean. Its statement and proof reach 107 declarations before meeting another box (695 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean#L307" rel="noopener" aria-label="Corollary 10.6: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1537.4,-372C1537.4,-372 1417.4,-372 1417.4,-372 1411.4,-372 1405.4,-366 1405.4,-360 1405.4,-360 1405.4,-348 1405.4,-348 1405.4,-342 1411.4,-336 1417.4,-336 1417.4,-336 1537.4,-336 1537.4,-336 1543.4,-336 1549.4,-342 1549.4,-348 1549.4,-348 1549.4,-360 1549.4,-360 1549.4,-366 1543.4,-372 1537.4,-372" />
+<text text-anchor="middle" x="1477.4" y="-355.55" fill="#24302a" style="font-size:11.5px">Corollary 10.6</text>
+<text text-anchor="middle" x="1477.4" y="-346.85" fill="#596159" style="font-size:8px" class="pm-sub">periodic_corollary</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-challenge-r3" class="pm-node pm-s-challenge pmn-challenge-r3" data-node="challenge-r3" data-status="challenge" data-stage="statement">
+<title>Challenge (C)
+NavierStokes.Comparator.navier_stokes_breakdown_R3
+theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu &gt; 0) : ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³), InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧ ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)
+The trusted statement of alternative (C), which imports Mathlib only; Comparator compares the solution theorem with it.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/NavierStokes.lean#L273" rel="noopener" aria-label="Challenge (C): Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M1208.4,-56C1208.4,-56 1098.4,-56 1098.4,-56 1092.4,-56 1086.4,-50 1086.4,-44 1086.4,-44 1086.4,-32 1086.4,-32 1086.4,-26 1092.4,-20 1098.4,-20 1098.4,-20 1208.4,-20 1208.4,-20 1214.4,-20 1220.4,-26 1220.4,-32 1220.4,-32 1220.4,-44 1220.4,-44 1220.4,-50 1214.4,-56 1208.4,-56" />
+<text text-anchor="middle" x="1153.4" y="-39.55" fill="#24302a" style="font-size:11.5px">Challenge (C)</text>
+<text text-anchor="middle" x="1153.4" y="-30.85" fill="#596159" style="font-size:8px" class="pm-sub">navier_stokes_breakdown_R3</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-solution-r3" class="pm-node pm-s-proved pmn-solution-r3 d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d31 d32 d33 d35 d36 d37 d38 d44 d45 pm-main" data-node="solution-r3" data-status="proved" data-stage="statement">
+<title>Breakdown on ℝ³ (C)
+NavierStokes.Comparator.navier_stokes_breakdown_R3
+theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu &gt; 0) : ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³), InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧ ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p)
+The solution theorem for alternative (C), compared with the challenge statement.
+Proved in Lean. Its statement and proof reach 6 declarations before meeting another box (27 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean#L45" rel="noopener" aria-label="Breakdown on ℝ³ (C): Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1374.4,-56C1374.4,-56 1248.4,-56 1248.4,-56 1242.4,-56 1236.4,-50 1236.4,-44 1236.4,-44 1236.4,-32 1236.4,-32 1236.4,-26 1242.4,-20 1248.4,-20 1248.4,-20 1374.4,-20 1374.4,-20 1380.4,-20 1386.4,-26 1386.4,-32 1386.4,-32 1386.4,-44 1386.4,-44 1386.4,-50 1380.4,-56 1374.4,-56" />
+<text text-anchor="middle" x="1311.4" y="-39.55" fill="#24302a" style="font-size:11.5px;font-weight:bold">Breakdown on ℝ³ (C)</text>
+<text text-anchor="middle" x="1311.4" y="-30.85" fill="#596159" style="font-size:8px" class="pm-sub">navier_stokes_breakdown_R3</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-challenge-periodic" class="pm-node pm-s-challenge pmn-challenge-periodic" data-node="challenge-periodic" data-status="challenge" data-stage="statement">
+<title>Challenge (D)
+NavierStokes.Comparator.navier_stokes_breakdown_periodic
+theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu &gt; 0) : ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³), InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧ ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
+The trusted statement of alternative (D), which imports Mathlib only; Comparator compares the solution theorem with it.
+Challenge statement.</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/NavierStokes.lean#L280" rel="noopener" aria-label="Challenge (D): Lean source">
+<path fill="#f1f1ee" stroke="#70736c" stroke-width="1.15" stroke-dasharray="5,2" d="M1029.9,-123.5C1029.9,-123.5 892.9,-123.5 892.9,-123.5 886.9,-123.5 880.9,-117.5 880.9,-111.5 880.9,-111.5 880.9,-99.5 880.9,-99.5 880.9,-93.5 886.9,-87.5 892.9,-87.5 892.9,-87.5 1029.9,-87.5 1029.9,-87.5 1035.9,-87.5 1041.9,-93.5 1041.9,-99.5 1041.9,-99.5 1041.9,-111.5 1041.9,-111.5 1041.9,-117.5 1035.9,-123.5 1029.9,-123.5" />
+<text text-anchor="middle" x="961.4" y="-107.05" fill="#24302a" style="font-size:11.5px">Challenge (D)</text>
+<text text-anchor="middle" x="961.4" y="-98.35" fill="#596159" style="font-size:8px" class="pm-sub">navier_stokes_breakdown_periodic</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-solution-periodic" class="pm-node pm-s-proved pmn-solution-periodic d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15 d16 d17 d18 d19 d20 d21 d22 d23 d24 d25 d26 d27 d28 d30 d31 d32 d33 d35 d36 d37 d40 d41 d42 d43 d46 pm-main" data-node="solution-periodic" data-status="proved" data-stage="statement">
+<title>Breakdown on the torus (D)
+NavierStokes.Comparator.navier_stokes_breakdown_periodic
+theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu &gt; 0) : ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³), InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧ ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
+The solution theorem for alternative (D), compared with the challenge statement.
+Proved in Lean. Its statement and proof reach 7 declarations before meeting another box (30 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean#L58" rel="noopener" aria-label="Breakdown on the torus (D): Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1218.9,-125C1218.9,-125 1069.9,-125 1069.9,-125 1063.9,-125 1057.9,-119 1057.9,-113 1057.9,-113 1057.9,-98 1057.9,-98 1057.9,-92 1063.9,-86 1069.9,-86 1069.9,-86 1218.9,-86 1218.9,-86 1224.9,-86 1230.9,-92 1230.9,-98 1230.9,-98 1230.9,-113 1230.9,-113 1230.9,-119 1224.9,-125 1218.9,-125" />
+<text text-anchor="middle" x="1144.4" y="-112.8" fill="#24302a" style="font-size:11.5px;font-weight:bold">Breakdown on the torus</text>
+<text text-anchor="middle" x="1144.4" y="-101.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">(D)</text>
+<text text-anchor="middle" x="1144.4" y="-92.6" fill="#596159" style="font-size:8px" class="pm-sub">navier_stokes_breakdown_periodic</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-force-decay" class="pm-node pm-s-proved pmn-force-decay u45 u47" data-node="force-decay" data-status="proved" data-stage="statement">
+<title>Decay from compact support
+NavierStokesR3.forceConditionDecay_of_compact
+theorem forceConditionDecay_of_compact {f : VelocityField} (hf : ContDiff ℝ ∞ f) (hs : HasCompactSupport f) : NavierStokes.Comparator.ForceConditionDecay (toComparator f)
+A smooth force with compact support meets the challenge’s decay condition.
+Proved in Lean. Its statement and proof reach 18 declarations before meeting another box (102 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean#L41" rel="noopener" aria-label="Decay from compact support: Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1372.4,-194C1372.4,-194 1244.4,-194 1244.4,-194 1238.4,-194 1232.4,-188 1232.4,-182 1232.4,-182 1232.4,-167 1232.4,-167 1232.4,-161 1238.4,-155 1244.4,-155 1244.4,-155 1372.4,-155 1372.4,-155 1378.4,-155 1384.4,-161 1384.4,-167 1384.4,-167 1384.4,-182 1384.4,-182 1384.4,-188 1378.4,-194 1372.4,-194" />
+<text text-anchor="middle" x="1308.4" y="-181.8" fill="#24302a" style="font-size:11.5px">Decay from compact</text>
+<text text-anchor="middle" x="1308.4" y="-170.3" fill="#24302a" style="font-size:11.5px">support</text>
+<text text-anchor="middle" x="1308.4" y="-161.6" fill="#596159" style="font-size:8px" class="pm-sub">forceConditionDecay_of_compact</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-bridge-c" class="pm-node pm-s-proved pmn-bridge-c u47 d44" data-node="bridge-c" data-status="proved" data-stage="statement">
+<title>Bridge to alternative (C)
+NavierStokesR3.comparator_of_breakdown
+theorem comparator_of_breakdown {ν : ℝ} {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set Space} (h : CandidateProperties ν u p f K) (hglobal : ¬ Nonempty (GlobalFiniteEnergySolution ν f)) : ∃ (u₀ : Space → Space) (f : Space → ℝ → Space), NavierStokes.Comparator.InitialVelocityCo…
+The paper’s conclusion gives alternative (C) with the same force.
+Proved in Lean. Its statement and proof reach 50 declarations before meeting another box (195 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean#L97" rel="noopener" aria-label="Bridge to alternative (C): Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1373.9,-125C1373.9,-125 1258.9,-125 1258.9,-125 1252.9,-125 1246.9,-119 1246.9,-113 1246.9,-113 1246.9,-98 1246.9,-98 1246.9,-92 1252.9,-86 1258.9,-86 1258.9,-86 1373.9,-86 1373.9,-86 1379.9,-86 1385.9,-92 1385.9,-98 1385.9,-98 1385.9,-113 1385.9,-113 1385.9,-119 1379.9,-125 1373.9,-125" />
+<text text-anchor="middle" x="1316.4" y="-112.8" fill="#24302a" style="font-size:11.5px">Bridge to alternative</text>
+<text text-anchor="middle" x="1316.4" y="-101.3" fill="#24302a" style="font-size:11.5px">(C)</text>
+<text text-anchor="middle" x="1316.4" y="-92.6" fill="#596159" style="font-size:8px" class="pm-sub">comparator_of_breakdown</text>
+</a>
+</g>
+</g>
+
+<g id="forced-ns-parts-n-bridge-d" class="pm-node pm-s-proved pmn-bridge-d u48" data-node="bridge-d" data-status="proved" data-stage="statement">
+<title>Bridge to alternative (D)
+NavierStokes.ComparatorBridge.option_D_of_paper_candidate
+theorem option_D_of_paper_candidate {ν : ℝ} {u f : VelocityField} {p : PressureField} {K : Set ℝ^3} (h : PeriodicPaper.CandidateProperties ν u p f K) (hno : ¬ Nonempty (PeriodicPaper.GlobalSmoothSolution ν f)) : ∃ (u₀ : ℝ^3 → ℝ^3) (g : ℝ^3 → ℝ → ℝ^3), Comparator.InitialVelocityConditionPeriodic u₀…
+A periodic candidate with no global solution gives alternative (D).
+Proved in Lean. Its statement and proof reach 65 declarations before meeting another box (383 lines).</title>
+<g><a target="_blank" href="https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Comparator.lean#L67" rel="noopener" aria-label="Bridge to alternative (D): Lean source">
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1203.4,-194C1203.4,-194 1087.4,-194 1087.4,-194 1081.4,-194 1075.4,-188 1075.4,-182 1075.4,-182 1075.4,-167 1075.4,-167 1075.4,-161 1081.4,-155 1087.4,-155 1087.4,-155 1203.4,-155 1203.4,-155 1209.4,-155 1215.4,-161 1215.4,-167 1215.4,-167 1215.4,-182 1215.4,-182 1215.4,-188 1209.4,-194 1203.4,-194" />
+<text text-anchor="middle" x="1145.4" y="-181.8" fill="#24302a" style="font-size:11.5px">Bridge to alternative</text>
+<text text-anchor="middle" x="1145.4" y="-170.3" fill="#24302a" style="font-size:11.5px">(D)</text>
+<text text-anchor="middle" x="1145.4" y="-161.6" fill="#596159" style="font-size:8px" class="pm-sub">option_D_of_paper_candidate</text>
+</a>
+</g>
+</g>
+
+
+
+
+
+</g>
+</svg>

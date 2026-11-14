@@ -1,0 +1,30 @@
+{
+  "c34.lifespan": {
+    "label": "lifespan",
+    "text": "The supremum of the times $T$ for which a solution exists on $[0,T]$. A finite lifespan with a norm that becomes infinite as $t$ increases to it is finite-time blowup."
+  },
+  "c34.characteristic": {
+    "label": "characteristic",
+    "text": "For Burgers' equation, the line $x=\\xi+tu_0(\\xi)$ in the plane of time and space, on which a solution keeps its initial value $u_0(\\xi)$. Two characteristics that cross carry two values to one point, and the slope of the solution becomes infinite before they meet."
+  },
+  "c34.eigenfunction": {
+    "label": "eigenfunction",
+    "text": "Here a function $w$ with $w''=-\\lambda w$ inside the interval and $w=0$ at its ends. The first one, $\\sin(\\pi x/L)$ on $(0,L)$ up to a factor, is positive inside, and its eigenvalue $\\lambda=(\\pi/L)^2$ is the rate at which diffusion and the boundary drain the solution."
+  },
+  "c34.energy": {
+    "label": "energy",
+    "text": "For the wave equation $u_{tt}-\\Delta u=|u|^{p-1}u$, the integral of $\\frac12(u_t^2+|\\nabla u|^2)-|u|^{p+1}/(p+1)$ over space. It does not change in time, and it can be negative, because the source enters it with a minus sign."
+  },
+  "c34.hilbert": {
+    "label": "Hilbert transform",
+    "text": "The operator $H$ on functions of the real line that multiplies the Fourier transform by $-i\\operatorname{sgn}\\xi$. It takes $b/(b^2+x^2)$ to $x/(b^2+x^2)$, and applying it twice gives minus the identity."
+  },
+  "c34.principal-value": {
+    "label": "principal value",
+    "text": "The limit of an integral taken over the points at distance more than $\\varepsilon$ from a singularity of the integrand, as $\\varepsilon$ decreases to zero. The Hilbert transform of $\\omega$ at $x$ is the principal value of $\\frac1\\pi\\int\\omega(y)/(x-y)\\,dy$, in which the divergent parts of the contributions from the two sides of $x$ cancel."
+  },
+  "c34.periodic-hilbert": {
+    "label": "periodic Hilbert transform",
+    "text": "The Hilbert transform for functions of period $L$. It multiplies the Fourier coefficient of index $n$ by $-i\\operatorname{sgn}n$, and as a principal value it is the integral against $\\frac1L\\cot(\\pi(x-y)/L)$ over one period."
+  }
+}

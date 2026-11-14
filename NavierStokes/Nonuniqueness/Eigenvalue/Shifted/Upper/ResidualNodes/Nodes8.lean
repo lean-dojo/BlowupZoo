@@ -1,0 +1,218 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Upper.ResidualData.Lists
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualKernel
+public import CAS.Numerics.NatLiteral
+public import NavierStokes.Nonuniqueness.Precomputed
+
+-- Compiled producers for precomputed% verify/write; read mode checks the source term.
+meta import NavierStokes.Nonuniqueness.Precomputed -- shake: keep
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Upper.ResidualData.Lists -- shake: keep
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualKernel -- shake: keep
+
+/-!
+# The residual pairings of the upper family at the nodes 120 to 134
+
+For every node `j` of this range, `nodeLit120` to `nodeLit134` store the packed pairings of the 25
+shifted fields of the upper endpoint at `β = jπ/3612` (computed beforehand by the compiled code of
+`nodePack` and read from their data files by `precomputed%`), and the kernel checks `nodeCheck` with
+them: the bounds of the node constants, the guards of the series and of the rounded residual rows,
+and the packed pairings equal to the stored value. Written by
+`Computation/Shifted/residual-modules.py`.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Shifted.Upper
+
+open Determinant (residualKernel residualRows)
+
+/-- The packed pairings at the node `120`. -/
+def nodeLit120 : ℕ := precomputed% 26775 0x2ba56647b324bbac
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 120)
+    (fun v ↦ residualKernel.profStage1 v 120) 120)
+
+/-- The check of the node `120`. -/
+theorem nodeLit120_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 120)
+      (fun v ↦ residualKernel.profStage1 v 120) 120 nodeLit120 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `121`. -/
+def nodeLit121 : ℕ := precomputed% 26775 0x057cf58bc6eec08f
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 121)
+    (fun v ↦ residualKernel.profStage1 v 121) 121)
+
+/-- The check of the node `121`. -/
+theorem nodeLit121_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 121)
+      (fun v ↦ residualKernel.profStage1 v 121) 121 nodeLit121 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `122`. -/
+def nodeLit122 : ℕ := precomputed% 26775 0x5f43590e507fec42
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 122)
+    (fun v ↦ residualKernel.profStage1 v 122) 122)
+
+/-- The check of the node `122`. -/
+theorem nodeLit122_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 122)
+      (fun v ↦ residualKernel.profStage1 v 122) 122 nodeLit122 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `123`. -/
+def nodeLit123 : ℕ := precomputed% 26775 0x151be88c4c98c233
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 123)
+    (fun v ↦ residualKernel.profStage1 v 123) 123)
+
+/-- The check of the node `123`. -/
+theorem nodeLit123_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 123)
+      (fun v ↦ residualKernel.profStage1 v 123) 123 nodeLit123 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `124`. -/
+def nodeLit124 : ℕ := precomputed% 26775 0xb07aa9408186c647
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 124)
+    (fun v ↦ residualKernel.profStage1 v 124) 124)
+
+/-- The check of the node `124`. -/
+theorem nodeLit124_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 124)
+      (fun v ↦ residualKernel.profStage1 v 124) 124 nodeLit124 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `125`. -/
+def nodeLit125 : ℕ := precomputed% 26775 0xf7bc8965017d7210
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 125)
+    (fun v ↦ residualKernel.profStage1 v 125) 125)
+
+/-- The check of the node `125`. -/
+theorem nodeLit125_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 125)
+      (fun v ↦ residualKernel.profStage1 v 125) 125 nodeLit125 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `126`. -/
+def nodeLit126 : ℕ := precomputed% 26775 0x9c269d71ca6c1ef2
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 126)
+    (fun v ↦ residualKernel.profStage1 v 126) 126)
+
+/-- The check of the node `126`. -/
+theorem nodeLit126_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 126)
+      (fun v ↦ residualKernel.profStage1 v 126) 126 nodeLit126 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `127`. -/
+def nodeLit127 : ℕ := precomputed% 26775 0x965d5efa2c9fea20
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 127)
+    (fun v ↦ residualKernel.profStage1 v 127) 127)
+
+/-- The check of the node `127`. -/
+theorem nodeLit127_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 127)
+      (fun v ↦ residualKernel.profStage1 v 127) 127 nodeLit127 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `128`. -/
+def nodeLit128 : ℕ := precomputed% 26775 0x312da5d3f31f21b0
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 128)
+    (fun v ↦ residualKernel.profStage1 v 128) 128)
+
+/-- The check of the node `128`. -/
+theorem nodeLit128_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 128)
+      (fun v ↦ residualKernel.profStage1 v 128) 128 nodeLit128 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `129`. -/
+def nodeLit129 : ℕ := precomputed% 26775 0xc939196905cf236d
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 129)
+    (fun v ↦ residualKernel.profStage1 v 129) 129)
+
+/-- The check of the node `129`. -/
+theorem nodeLit129_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 129)
+      (fun v ↦ residualKernel.profStage1 v 129) 129 nodeLit129 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `130`. -/
+def nodeLit130 : ℕ := precomputed% 26775 0xcd65c3b2ebfcaf47
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 130)
+    (fun v ↦ residualKernel.profStage1 v 130) 130)
+
+/-- The check of the node `130`. -/
+theorem nodeLit130_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 130)
+      (fun v ↦ residualKernel.profStage1 v 130) 130 nodeLit130 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `131`. -/
+def nodeLit131 : ℕ := precomputed% 26775 0x5797761cd1c7fc89
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 131)
+    (fun v ↦ residualKernel.profStage1 v 131) 131)
+
+/-- The check of the node `131`. -/
+theorem nodeLit131_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 131)
+      (fun v ↦ residualKernel.profStage1 v 131) 131 nodeLit131 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `132`. -/
+def nodeLit132 : ℕ := precomputed% 26775 0x2ceee10cdd90e1dc
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 132)
+    (fun v ↦ residualKernel.profStage1 v 132) 132)
+
+/-- The check of the node `132`. -/
+theorem nodeLit132_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 132)
+      (fun v ↦ residualKernel.profStage1 v 132) 132 nodeLit132 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `133`. -/
+def nodeLit133 : ℕ := precomputed% 26775 0xc4d9dcfd01b5b6b3
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 133)
+    (fun v ↦ residualKernel.profStage1 v 133) 133)
+
+/-- The check of the node `133`. -/
+theorem nodeLit133_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 133)
+      (fun v ↦ residualKernel.profStage1 v 133) 133 nodeLit133 = true := by
+  decide +kernel
+
+/-- The packed pairings at the node `134`. -/
+def nodeLit134 : ℕ := precomputed% 26775 0xfa1501087c8bffa3
+  nat_literal% ((residualRowsOf dataLists dataSums).nodePack
+    (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 134)
+    (fun v ↦ residualKernel.profStage1 v 134) 134)
+
+/-- The check of the node `134`. -/
+theorem nodeLit134_check :
+    residualRows.nodeCheck (fun v ↦ (residualKernelOf dataLists dataSums).stage1 v 134)
+      (fun v ↦ residualKernel.profStage1 v 134) 134 nodeLit134 = true := by
+  decide +kernel
+
+end NavierStokes.Nonuniqueness.Shifted.Upper

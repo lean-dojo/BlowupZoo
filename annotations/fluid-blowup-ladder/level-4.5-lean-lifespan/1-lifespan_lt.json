@@ -1,0 +1,66 @@
+{
+  "id": "ladder:level-4.5-lean-lifespan",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 34 quotes it from HouLuo/Blowup.lean.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.098631, 0.519913, 0.689636, 0.075781]
+      },
+      "title": "Level 4.5 in Lean, the lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.098631, 0.519913, 0.280108, 0.519913, 0.280108, 0.535314, 0.098631, 0.535314],
+            [0.098631, 0.535008, 0.738294, 0.535008, 0.738294, 0.550408, 0.098631, 0.550408],
+            [0.131953, 0.550102, 0.679969, 0.550102, 0.679969, 0.565503, 0.131953, 0.565503],
+            [0.131953, 0.565197, 0.788267, 0.565197, 0.788267, 0.580598, 0.131953, 0.580598],
+            [0.131953, 0.580293, 0.48837, 0.580293, 0.48837, 0.595694, 0.131953, 0.595694]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.lifespan_lt",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.lifespan_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_lt (hL : 0 < L) (h : IsSolution L T ω θ) (hω : (ω · 0).Odd)\n    (hθ : (deriv (θ · 0)).Odd) (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω x 0)\n    (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv (θ · 0) x) (hI : 0 < moment L (θ · 0)) :\n    T < 2 * L * √(√3 / moment L (θ · 0)) := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    }
+  ]
+}

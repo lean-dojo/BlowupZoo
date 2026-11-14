@@ -1,0 +1,602 @@
+{
+  "canonical": {
+    "name": "DeGregorio.blowup",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Outline.lean",
+    "line": 234,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem _root_.DeGregorio.blowup :\n    \u2203 (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (\u2200 t \u2208 Ico 0 p.duration,\n        (\u2200 x, g.fields.vorticity x t = p.fields.vorticity x t) \u2227\n        (\u2200 x, g.fields.velocity x t = p.fields.velocity x t) \u2227 g.rate t = p.rate t) \u2227\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) \u2227\n        (fun x \u21a6 physical.vorticity x 0) = p.datum \u2227\n        (fun x \u21a6 physical.velocity x 0) = hilbertPVVelocity p.datum \u2227\n        ContDiff \u211d \u221e (fun x \u21a6 physical.vorticity x 0) \u2227\n        HasCompactSupport (fun x \u21a6 physical.vorticity x 0) \u2227\n        (\u2200 x, ContinuousWithinAt (Function.uncurry physical.vorticity)\n          (univ \u00d7\u02e2 Ici 0) (x, 0)) \u2227\n        ContDiffOn \u211d 1 (Function.uncurry physical.vorticity) (univ \u00d7\u02e2 Ico 0 data.lifetime) \u2227\n        \u2200 x, HasDerivWithinAt (physical.vorticity x)\n          (deriv (fun y \u21a6 physical.velocity y 0) x * p.datum x -\n            physical.velocity x 0 * deriv p.datum x) (Ici 0) 0 := by\n  have hforcing := canonical_forcing_energy_le.trans_lt stabilityBudget_valid.forcing_lt\n  obtain \u27e8p\u27e9 := exists_normalized_local_trajectory_below_threshold\n  obtain \u27e8g, hagree\u27e9 := p.exists_global_of_fixed_profile_bounds le_rfl\n    Stability.Nonlocal.Canonical.profileCertificate.toNonlocalCertificate\n    Stability.Refined.Canonical.refined_certificate hforcing\n  obtain \u27e8hblowup, hw, hu, hsmooth, hcompact, htrace\u27e9 :=\n    p.physical_stationary_blowup g le_rfl Stability.Nonlocal.Canonical.profileCertificate\n      Stability.Refined.Canonical.refined_certificate hforcing\n  have hrate : \u2200 \u03c4 \u2208 Ici (0 : \u211d), g.forwardRate \u03c4 \u2264 -(67 / 100) := fun _ h\u03c4 \u21a6\n    p.forwardRate_le g h\u03c4\n  obtain \u27e8hC1, hinitial\u27e9 := p.physical_initial_regularity g (by norm_num) hrate\n  exact \u27e8p, g, hagree, hblowup, hw, hu, hsmooth, hcompact, htrace, hC1, hinitial\u27e9",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L234"
+  },
+  "slopes": {
+    "name": "slope_error_le_of_row_residual_bounds",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/Approximation/Splines/HermiteResidual.lean",
+    "line": 182,
+    "status": "Analytic theorem",
+    "code": "theorem slope_error_le_of_row_residual_bounds (mesh : StrictKnotMesh (n + 2))\n    (value approximate : Fin (n + 3) \u2192 \u211d) (finalSlope \u03b5 : \u211d) (h\u03b5 : 0 \u2264 \u03b5)\n    (hresidual : \u2200 i,\n      \u2016residual mesh value finalSlope approximate i\u2016 \u2264 rowMargin mesh i * \u03b5) :\n    \u2016approximate - slopes mesh value finalSlope\u2016 \u2264 \u03b5 := by\n  apply PDE.Analysis.norm_sub_le_of_row_residual_bounds (matrix mesh) (rowMargin mesh) \u03b5\n    h\u03b5 (rowMargin_pos mesh) (fun i \u21a6 (rowMargin_eq mesh i).le)\n    (rightHandSide mesh value finalSlope) (slopes mesh value finalSlope) approximate\n    ((solution_iff mesh value _ finalSlope).mpr (slopes_conditions mesh value finalSlope))\n  exact hresidual\n\nopen scoped Matrix.Norms.Operator in",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/HermiteResidual.lean#L182"
+  },
+  "logpanel": {
+    "name": "translatedLogPanelInterval_sound",
+    "repository": "https://github.com/Robertboy18/SymLean",
+    "revision": "main",
+    "path": "CAS/Continuum/Interval/Rational/TranslatedLogPanel.lean",
+    "line": 85,
+    "status": "Analytic theorem",
+    "code": "theorem translatedLogPanelInterval_sound {n : \u2115} (terms : \u2115)\n    (c : Fin n \u2192 RationalInterval) (a b x : \u211a) (p : \u211d[X]) (v : Fin n \u2192 \u211d)\n    (hv : \u2200 i, (c i).MemReal (v i))\n    (hp : \u2200 y, p.eval y = \u2211 i : Fin n, v i * (y - (x : \u211d)) ^ i.val) :\n    (translatedLogPanelInterval terms c a b x).MemReal\n      (polynomialLogPanel p a b x) := by\n  rw [polynomialLogPanel_eq_sum_of_eval p v a b x hp]\n  refine sum_sound fun i _ \u21a6 mul_sound (hv i) ?_\n  simpa only [Rat.cast_sub] using sub_sound (logMonomialPrimitiveInterval_sound terms i.val (b - x))\n    (logMonomialPrimitiveInterval_sound terms i.val (a - x))",
+    "url": "https://github.com/Robertboy18/SymLean/blob/main/CAS/Continuum/Interval/Rational/TranslatedLogPanel.lean#L85"
+  },
+  "moments": {
+    "name": "abs_sum_moment_products_le_of_trace_le",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/LinearAlgebra/WeightedGram.lean",
+    "line": 152,
+    "status": "Analytic theorem",
+    "code": "theorem abs_sum_moment_products_le_of_trace_le [Fintype \u03b9] [DecidableEq \u03b9]\n    {W omega : \u03b1 \u2192 \u211d} {n : \u03b9 \u00d7 Bool \u2192 \u03b1 \u2192 \u211d} {C : \u211d}\n    (hW : \u2200\u1d50 x \u2202\u03bc, 0 < W x)\n    (hn : \u2200 i, MemLp (fun x \u21a6 n i x / \u221a(W x)) 2 \u03bc)\n    (hC : 0 \u2264 C)\n    (htrace : Matrix.trace (pairedMomentMatrix \u03bc W n momentPairSwap ^ 4) \u2264 16 * C ^ 4)\n    (homega : MemLp (fun x \u21a6 omega x * \u221a(W x)) 2 \u03bc) :\n    |\u2211 i, (\u222b x, n (i, false) x * omega x \u2202\u03bc) *\n        (\u222b x, n (i, true) x * omega x \u2202\u03bc)| \u2264 C * \u222b x, omega x ^ 2 * W x \u2202\u03bc := by\n  rw [\u2190 pairedGram_toLp_div_sqrt momentPairSwap hW hn] at htrace\n  have h := abs_inner_pairedCorrection_le_of_trace_le\n    (fun i \u21a6 (hn i).toLp (fun x \u21a6 n i x / \u221a(W x))) momentPairSwap_involutive hC htrace\n    (homega.toLp (fun x \u21a6 omega x * \u221a(W x)))\n  rwa [inner_pairedCorrection_eq_sum_moments hW hn homega,\n    norm_toLp_mul_sqrt_sq (hW.mono fun _ hx \u21a6 hx.le) homega] at h",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/WeightedGram.lean#L152"
+  },
+  "barrier": {
+    "name": "EnergyBudget.energySquared_le",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/Stability/EnergyBarrier.lean",
+    "line": 101,
+    "status": "Analytic theorem",
+    "code": "theorem EnergyBudget.energySquared_le (p : EnergyBudget) (hp : p.IsValid)\n    {e rate : \u211d \u2192 \u211d} {a b error : \u211d}\n    (he : ContinuousOn e (Icc a b))\n    (hderiv : \u2200 t \u2208 Ico a b, HasDerivWithinAt e (rate t) (Ici t) t)\n    (hbound : \u2200 t \u2208 Ico a b, e t \u2264 p.radius ^ 2 \u2192\n      rate t \u2264 -p.decay * e t + 2 * p.cubic * \u221a(e t) ^ 3 + 2 * error * \u221a(e t))\n    (herror : error ^ 2 \u2264 p.forcingEnergy)\n    (hinit : e a \u2264 p.radius ^ 2) : \u2200 t \u2208 Icc a b, e t \u2264 p.radius ^ 2 :=\n  energySquared_le_of_error_sq_lt hp.radius_pos hp.gap_pos he hderiv hbound\n    (herror.trans_lt hp.forcing_lt) hinit",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean#L101"
+  },
+  "budget": {
+    "name": "stabilityBudget_valid",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/ScalarClosure.lean",
+    "line": 119,
+    "status": "Exact scalar arithmetic",
+    "code": "theorem stabilityBudget_valid : stabilityBudget.IsValid := by\n  constructor\n  \u00b7 norm_num [stabilityBudget, energyThreshold]\n  \u00b7 norm_num [stabilityBudget, energyDecay, nonlinearCoefficient, energyThreshold]\n  \u00b7 change forcingEnergyUpper <\n      (energyThreshold * (energyDecay / 2 - nonlinearCoefficient * energyThreshold)) ^ 2\n    unfold energyDecay nonlinearCoefficient energyThreshold forcingEnergyUpper\n      forcingIntegralBudget leftResidualIntegralUpper rightResidualIntegralUpper\n      residualIntegralUpper leftDerivativeIntegralUpper derivativeIntegralUpper energyMix\n    cega",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean#L119"
+  },
+  "continuation": {
+    "name": "GlobalNormalizedH2Trajectory",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Continuation/Maximal.lean",
+    "line": 33,
+    "status": "Trajectory interface",
+    "code": "structure GlobalNormalizedH2Trajectory (w\u2080 : \u211d \u2192 \u211d) where\n  /-- The coupled vorticity and velocity. -/\n  fields : Fields\n  /-- The common endpoint normalization rate. -/\n  rate : \u211d \u2192 \u211d\n  /-- Every finite slab `[0, T]` is a normalized local trajectory. -/\n  trajectory : \u2200 T : \u211d, 0 < T \u2192 IsNormalizedLocalTrajectory w\u2080 fields rate T\n  /-- The vorticity slices as L\u00b2 classes. -/\n  base : \u211d \u2192 DerivLp 1 2 univ\n  /-- On each finite horizon the slices lie in one H\u00b2 ball with support in\n  `[-10, 10]`; the radius may depend on the horizon. -/\n  locally_bounded : \u2200 T : \u211d, 0 < T \u2192 \u2203 B : NNReal, \u2200 t \u2208 Icc 0 T,\n    base t \u2208 supportedHkBaseBall 1 2 univ\n      (PiLp.equivOfUnique 2 \u211d (fun _ : Fin 1 \u21a6 \u211d) \u207b\u00b9' Icc (-10) 10) B\n  /-- The same fields are represented by the Sobolev base. -/\n  representative : \u2200 t : \u211d, 0 \u2264 t \u2192\n    (oneDimensionalPushforwardL2 (base t) : \u211d \u2192 \u211d) =\u1d50[volume]\n      fun x \u21a6 fields.vorticity x t",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Maximal.lean#L33"
+  },
+  "timeenergy": {
+    "name": "energy_le_exp",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Canonical.lean",
+    "line": 44,
+    "status": "Certificate-backed estimate",
+    "code": "theorem energy_le_exp\n    {g : \u211d \u2192 \u211d \u2192 \u211d} {a b : \u211d}\n    (profile : ProfileCertificate (-(interpolatedVelocity exactSlopes) 10 / 10))\n    (evolution : \u2200 s \u2208 Icc a b, LocalEvolution g s)\n    (slice : \u2200 s \u2208 Ico a b, SpatialSlice g s) :\n    \u2200 s \u2208 Icc a b,\n      energy g s \u2264 energy g a * Real.exp (-(1 / 125 : \u211d) * (s - a)) :=\n  energy_le_exp_of_mixed_moment_targets profile Moments.moment_integral_bounds\n    (fun _ hx \u21a6 Majorant.coefficientMajorant_le hx)\n    (by norm_num : (0 : \u211d) \u2264 4) le_rfl\n    (fun _ hx \u21a6 logBound_energyWeight_exactSlopes_four hx) evolution slice",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Canonical.lean#L44"
+  },
+  "physical": {
+    "name": "PhysicalStationaryLimit",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Physical/Convergence.lean",
+    "line": 121,
+    "status": "Physical limit interface",
+    "code": "structure PhysicalStationaryLimit (times : Set \u211d := Ico 0 (data).lifetime) where\n  /-- The limiting Sobolev profile. -/\n  profile : W^{1,2}(\u211d^1)\n  /-- The common limiting normalization rate. -/\n  rate : \u211d\n  /-- The limiting velocity, normalized at the origin. -/\n  velocity : \u211d \u2192 \u211d\n  /-- The physical solution has positive lifetime. -/\n  lifetime_pos : 0 < (data).lifetime\n  /-- The reconstructed fields solve the physical PDE up to the lifetime. -/\n  physical_solution : IsClassicalSolutionOn 1 physical times\n  /-- The canonical paper energy controls the graph norm. -/\n  norm_profile_le : \u2016profile\u2016 \u2264 \u2016interpolatedProfileH1 exactSlopes\u2016 +\n    (\u221a(1300 : \u211d) + \u221a(500000 / 97 : \u211d)) * Certificates.energyThreshold\n  /-- The limiting perturbation belongs to the singular weighted space. -/\n  memLp_weighted : MemLp\n    (fun x \u21a6 (realLineRepresentative profile x - f\u2080 x) * \u221a(weight x)) 2 \u03bd\n  /-- Global L\u00b2 convergence in the evolving coordinates. -/\n  vorticity_L2_tendsto : Tendsto (fun t \u21a6 eLpNorm\n    (fun x \u21a6 A (\u03c4 t) * (physical).vorticity (L (\u03c4 t) * x) t -\n      realLineRepresentative profile x) 2 volume) (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd 0)\n  /-- Weighted L\u00b2 convergence to the same profile. -/\n  vorticity_weighted_tendsto : Tendsto (fun t \u21a6 eLpNorm\n    (fun x \u21a6 (A (\u03c4 t) * (physical).vorticity (L (\u03c4 t) * x) t -\n      realLineRepresentative profile x) * \u221a(weight x)) 2 \u03bd)\n    (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd 0)\n  /-- The limiting rate obeys the certified canonical bound. -/\n  rate_le : rate \u2264 -67 / 100\n  /-- The common limiting rate is strictly negative. -/\n  rate_neg : rate < 0\n  /-- The similarity exponent `-c_l / c_\u03c9` formed from the common limit `rate` of the two\n  scaling rates is `-1`. Given `rate_neg` this is the identity `-rate / rate = -1`; the\n  content is that both rates have the same limit (`spatialRate_tendsto`,\n  `vorticityRate_tendsto`). -/\n  similarity_exponent : -rate / rate = -1\n  /-- The physical length scale expands without bound. -/\n  spatialScale_tendsto : Tendsto (L \u2218 \u03c4) (\ud835\udcdd[<] (data).lifetime) atTop\n  /-- The spatial normalization rate converges along the inverse clock. -/\n  spatialRate_tendsto : Tendsto (cl \u2218 \u03c4) (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd rate)\n  /-- The vorticity normalization rate has the same limit. -/\n  vorticityRate_tendsto : Tendsto (cw \u2218 \u03c4) (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd rate)\n  /-- The limiting velocity is continuous. -/\n  continuous_velocity : Continuous velocity\n  /-- The limiting velocity vanishes at the origin. -/\n  velocity_zero : velocity 0 = 0\n  /-- The ordinary derivative represents the weak derivative of the velocity. -/\n  weak_derivative : Evolution.HasWeakTimeDerivativeOn univ velocity (deriv velocity)\n  /-- The limiting vorticity and velocity derivative form a Hilbert pair. -/\n  hilbert_pair : IsHilbertPair (realLineRepresentative profile) (deriv velocity)\n  /-- Pointwise velocity convergence in the evolving coordinates. -/\n  velocity_tendsto : \u2200 x, Tendsto\n    (fun t \u21a6 (A (\u03c4 t) / L (\u03c4 t)) * (physical).velocity (L (\u03c4 t) * x) t)\n    (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd (velocity x))\n  /-- The limiting rate is determined by the velocity at the endpoint. -/\n  rate_eq : rate = -velocity 10 / 10\n  /-- The same witnesses solve the stationary equation almost everywhere. -/\n  stationary : \u2200\u1d50 x \u2202volume,\n    stationaryResidual 1 rate rate (realLineRepresentative profile) velocity x = 0\n  /-- The chosen real-line representative is continuous. -/\n  continuous_profile : Continuous (realLineRepresentative profile)\n  /-- Pointwise vorticity convergence to the same representative. -/\n  vorticity_tendsto : \u2200 x, Tendsto\n    (fun t \u21a6 A (\u03c4 t) * (physical).vorticity (L (\u03c4 t) * x) t)\n    (\ud835\udcdd[<] (data).lifetime) (\ud835\udcdd (realLineRepresentative profile x))\n  /-- The limiting profile is odd. -/\n  odd_profile : Function.Odd (realLineRepresentative profile)\n  /-- Its topological support lies in the reference interval. -/\n  tsupport_profile : tsupport (realLineRepresentative profile) \u2286 Icc (-10) 10\n  /-- The limiting profile has compact support. -/\n  compact_profile : HasCompactSupport (realLineRepresentative profile)\n  /-- The representative vanishes at and outside the endpoints. -/\n  profile_eq_zero : \u2200 x \u2209 Ioo (-10 : \u211d) 10, realLineRepresentative profile x = 0\n  /-- A certified reference knot remains strictly negative. -/\n  profile_knot_le : realLineRepresentative profile (1 / 800) \u2264 -(1 / 1000 : \u211d)\n  /-- The Sobolev limit is nonzero. -/\n  profile_ne_zero : profile \u2260 0\n  /-- Its continuous representative is nonzero. -/\n  representative_ne_zero : realLineRepresentative profile \u2260 0\n  /-- The profile has positive square integral on the whole line. -/\n  integral_sq_pos : 0 < \u222b x, realLineRepresentative profile x ^ 2",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Convergence.lean#L121"
+  },
+  "ibp": {
+    "name": "dampingTerm_eq_integral_dampingDensity",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/LinearStability/Energy.lean",
+    "line": 168,
+    "status": "Analytic theorem",
+    "code": "theorem dampingTerm_eq_integral_dampingDensity\n    {L cEll cOmega : \u211d} {ubar ubarX omega omegaX phi phiX : \u211d \u2192 \u211d}\n    (hL : 0 < L)\n    (hubar : \u2200 x \u2208 Ioo 0 L, HasDerivAt ubar (ubarX x) x)\n    (homega : \u2200 x \u2208 Ioo 0 L, HasDerivAt omega (omegaX x) x)\n    (hphi : \u2200 x \u2208 Ioo 0 L, HasDerivAt phi (phiX x) x)\n    (hderivativeTerm :\n      IntegrableOn\n        (fun x \u21a6\n          transportWeightDerivative cEll ubar ubarX phi phiX x * omega x ^ 2)\n        (Ioo 0 L))\n    (htransportTerm :\n      IntegrableOn\n        (fun x \u21a6\n          transportWeight cEll ubar phi x * (2 * omega x * omegaX x))\n        (Ioo 0 L))\n    (hgrowthTerm :\n      IntegrableOn (dampingGrowthIntegrand cOmega ubarX omega phi) (Ioo 0 L))\n    (hleft :\n      Tendsto\n        (fun x \u21a6 transportWeight cEll ubar phi x * omega x ^ 2)\n        (\ud835\udcdd[>] 0) (\ud835\udcdd 0))\n    (hright :\n      Tendsto\n        (fun x \u21a6 transportWeight cEll ubar phi x * omega x ^ 2)\n        (\ud835\udcdd[<] L) (\ud835\udcdd 0)) :\n    dampingTerm L cEll cOmega ubar ubarX omega omegaX phi =\n      \u222b x in Ioo 0 L,\n        dampingDensity cEll cOmega ubar ubarX phi phiX x * omega x ^ 2 := by\n  have htransportRaw :\n      IntegrableOn (dampingTransportIntegrand cEll ubar omega omegaX phi) (Ioo 0 L) := by\n    refine (htransportTerm.const_mul (-1 / 2 : \u211d)).congr ?_\n    filter_upwards with x\n    simp only [dampingTransportIntegrand, transportWeight, transportProfile]\n    ring\n  have hhalfDerivative : IntegrableOn (fun x \u21a6 (1 / 2 : \u211d) *\n      transportWeightDerivative cEll ubar ubarX phi phiX x * omega x ^ 2) (Ioo 0 L) := by\n    refine (hderivativeTerm.const_mul (1 / 2 : \u211d)).congr ?_\n    filter_upwards with x\n    ring\n  unfold dampingTerm\n  rw [integral_add htransportRaw hgrowthTerm, integral_dampingTransportIntegrand_eq hL hubar\n    homega hphi hderivativeTerm htransportTerm hleft hright,\n    \u2190 integral_add hhalfDerivative hgrowthTerm]\n  congr 1 with x\n  simp only [dampingDensity, dampingGrowthIntegrand]\n  ring",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/LinearStability/Energy.lean#L168"
+  },
+  "reconstruction": {
+    "name": "physicallyReconstructedFields",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Fluid/DeGregorio/DynamicRescaling/Reconstruction.lean",
+    "line": 35,
+    "status": "Source declaration with its assumptions",
+    "code": "def physicallyReconstructedFields (data : DynamicRescalingData) (fields : Fields) : Fields where\n  vorticity x t :=\n    (data.vorticityScale (data.rescaledTime t))\u207b\u00b9 *\n      fields.vorticity (x / data.spatialScale (data.rescaledTime t)) (data.rescaledTime t)\n  velocity x t :=\n    data.spatialScale (data.rescaledTime t) / data.vorticityScale (data.rescaledTime t) *\n      fields.velocity (x / data.spatialScale (data.rescaledTime t)) (data.rescaledTime t)",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Reconstruction.lean#L35"
+  },
+  "spline-c2": {
+    "name": "contDiffOn_two_interpolatedProfile_exactSlopes",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Reconstruction/Spline.lean",
+    "line": 292,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem contDiffOn_two_interpolatedProfile_exactSlopes :\n    ContDiffOn \u211d 2 (interpolatedProfile exactSlopes) (Ioo (-10) 10) :=\n  contDiffOn_two_interpolatedProfile exactSlopes\n    c2SlopeEquations_exactSlopes naturalOriginRow_exactSlopes",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean#L292"
+  },
+  "spline-value-error": {
+    "name": "abs_profileError_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Approximation/Error.lean",
+    "line": 172,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_profileError_le (x : \u211d) : |profileError x| \u2264 slopeError / 400 := by\n  by_cases hx : 10 \u2264 |x|\n  \u00b7 rw [profileError_eq_zero hx, abs_zero]\n    positivity [slopeError_pos]\n  have hx' : |x| \u2264 10 := (lt_of_not_ge hx).le\n  have hp {y : \u211d} (hy : y \u2208 Icc 0 10) :\n      |profileError y| \u2264 slopeError / 400 := by\n    rw [profileError_eq_extension, compactOddExtension_eq_of_mem_Icc\n      (by simpa only [referenceMesh_endpoints.1] using assembledError_knot 0) hy]\n    exact abs_assembledError_le hy\n  rcases le_or_gt 0 x with hpos | hneg\n  \u00b7 exact hp \u27e8hpos, (le_abs_self x).trans hx'\u27e9\n  \u00b7 have h := hp (y := -x) \u27e8by linarith, (neg_le_abs x).trans hx'\u27e9\n    simpa only [odd_profileError x, abs_neg] using h",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean#L172"
+  },
+  "hilbert-error": {
+    "name": "abs_hilbert_error_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Approximation/Error.lean",
+    "line": 250,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_hilbert_error_le {x : \u211d} (hx : |x| \u2264 10) :\n    |hilbertPV (interpolatedProfile exactSlopes) x -\n      hilbertPV (interpolatedProfile GlobalReplay.candidateSlopes) x| \u2264 3 * slopeError := by\n  rw [\u2190 hilbertPV_profileError]\n  have h := abs_hilbertPV_le_of_lipschitzWith_of_support lipschitzWith_profileError\n    hasCompactSupport_profileError abs_profileError_le\n    (fun y hy \u21a6 profileError_eq_zero hy) hx\n  change |hilbertPV profileError x| \u2264 (2 * (4 * slopeError) +\n    4 * 10 * (slopeError / 400)) / Real.pi at h\n  apply h.trans\n  apply (div_le_iff\u2080 Real.pi_pos).mpr\n  nlinarith [Real.pi_gt_three, slopeError_pos]",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean#L250"
+  },
+  "transport-error": {
+    "name": "abs_transportError_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Approximation/Error.lean",
+    "line": 400,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_transportError_le {x : \u211d} (hx : x \u2208 Icc (0 : \u211d) 10) :\n    |transportError x| \u2264 6 * slopeError * min x (10 - x) := by\n  have hderiv (y : \u211d) (hy : y \u2208 Icc (0 : \u211d) 10) :\n      \u2016deriv transportError y\u2016 \u2264 6 * slopeError := by\n    simpa only [Real.norm_eq_abs] using abs_deriv_transportError_le hy\n  have hleft := abs_le_mul_dist_of_deriv_le\n    (fun y \u21a6 (hasDerivAt_transportError y).differentiableAt) hderiv\n    (by norm_num : (0 : \u211d) \u2208 Icc (0 : \u211d) 10) hx transportError_zero\n  have hright := abs_le_mul_dist_of_deriv_le\n    (fun y \u21a6 (hasDerivAt_transportError y).differentiableAt) hderiv\n    (by norm_num : (10 : \u211d) \u2208 Icc (0 : \u211d) 10) hx transportError_ten\n  simp only [sub_zero, abs_of_nonneg hx.1] at hleft\n  simp only [abs_of_nonpos (sub_nonpos.mpr hx.2), neg_sub] at hright\n  rcases le_total x (10 - x) with hl | hr\n  \u00b7 simpa only [min_eq_left hl] using hleft\n  \u00b7 simpa only [min_eq_right hr] using hright",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean#L400"
+  },
+  "log-potential": {
+    "name": "interpolatedVelocity_eq_log_potential",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Approximation/Error.lean",
+    "line": 329,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem interpolatedVelocity_eq_log_potential (slopes : Fin 8001 \u2192 \u211d) (x : \u211d) :\n    interpolatedVelocity slopes x =\n      Real.pi\u207b\u00b9 * \u222b y, Real.log (x - y) * interpolatedProfile slopes y :=\n  velocity_eq_log_potential_of_lipschitzWith\n    (exists_lipschitzWith_interpolatedProfile slopes).choose_spec\n    (hasCompactSupport_interpolatedProfile slopes) (odd_interpolatedProfile slopes)\n    (hasDerivAt_interpolatedVelocity slopes) (interpolatedVelocity_zero slopes) x",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean#L329"
+  },
+  "paired-symmetry": {
+    "name": "isSymmetric_pairedRankOne",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+    "line": 79,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem isSymmetric_pairedRankOne (v : \u03b9 \u2192 E) {\u03c3 : \u03b9 \u2192 \u03b9}\n    (h\u03c3 : Function.Involutive \u03c3) : (pairedRankOne v \u03c3).toLinearMap.IsSymmetric := by\n  intro x y\n  simp only [ContinuousLinearMap.coe_coe, pairedRankOne_apply, sum_inner, inner_sum,\n    real_inner_smul_left, real_inner_smul_right]\n  simpa only [mul_comm] using Fintype.sum_bijective \u03c3 h\u03c3.bijective\n    (fun i \u21a6 \u27eav (\u03c3 i), x\u27eb * \u27eav i, y\u27eb)\n    (fun i \u21a6 \u27eax, v i\u27eb * \u27eav (\u03c3 i), y\u27eb) (fun i \u21a6 by\n      rw [h\u03c3 i, real_inner_comm (v (\u03c3 i)) x])\n\nprivate def gramSynthesis (v : \u03b9 \u2192 E) : (\u03b9 \u2192 \u211d) \u2192\u2097[\u211d] E :=\n  \u2211 i, (LinearMap.proj i).smulRight (v i)\n\nprivate def gramAnalysis (v : \u03b9 \u2192 E) (\u03c3 : \u03b9 \u2192 \u03b9) : E \u2192\u2097[\u211d] (\u03b9 \u2192 \u211d) :=\n  LinearMap.pi fun i \u21a6 inner\u209b\u2097 \u211d (v (\u03c3 i))\n\nprivate theorem gramSynthesis_comp_analysis (v : \u03b9 \u2192 E) (\u03c3 : \u03b9 \u2192 \u03b9) :\n    (gramSynthesis v).comp (gramAnalysis v \u03c3) = (pairedRankOne v \u03c3).toLinearMap := by\n  ext x\n  simp [gramSynthesis, gramAnalysis]\n\nprivate theorem gramAnalysis_comp_synthesis [DecidableEq \u03b9] (v : \u03b9 \u2192 E) (\u03c3 : \u03b9 \u2192 \u03b9) :\n    (gramAnalysis v \u03c3).comp (gramSynthesis v) = (pairedGram v \u03c3).toLin' := by\n  apply LinearMap.ext\n  intro x\n  funext i\n  simp [gramSynthesis, gramAnalysis, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,\n    mul_comm]\n\nsection FiniteDimensional\n\nvariable [DecidableEq \u03b9] [FiniteDimensional \u211d E]",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean#L79"
+  },
+  "trace-identity": {
+    "name": "trace_pairedCorrection_pow_four",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+    "line": 134,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem trace_pairedCorrection_pow_four (v : \u03b9 \u2192 E) (\u03c3 : \u03b9 \u2192 \u03b9) :\n    LinearMap.trace \u211d E ((pairedCorrection v \u03c3).toLinearMap ^ 4) =\n      Matrix.trace (pairedGram v \u03c3 ^ 4) / 16 := by\n  simp only [pairedCorrection, ContinuousLinearMap.toLinearMap_smul, smul_pow,\n    map_smul, trace_pairedRankOne_pow_four, smul_eq_mul]\n  norm_num [div_eq_mul_inv, mul_comm]",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean#L134"
+  },
+  "weighted-limit": {
+    "name": "exists_weightedPerturbation_limit_of_energy_bound",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Convergence/Weighted.lean",
+    "line": 94,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem exists_weightedPerturbation_limit_of_energy_bound\n    (hfinite : \u2200 t, MemLp (weightedPerturbation g t) 2 \u03bd)\n    {a \u03b4 : \u211d} (h\u03b4 : 0 < \u03b4)\n    (evolution : \u2200 t \u2208 Ici a, LocalEvolution g t)\n    (henergy : \u2200 t \u2208 Ici a,\n      energy g t \u2264 energy g a * Real.exp (-(2 * \u03b4) * (t - a))) :\n    \u2203 limit : Lp \u211d 2 \u03bd,\n      Tendsto (fun t \u21a6 (hfinite t).toLp (weightedPerturbation g t)) atTop (\ud835\udcdd limit) \u2227\n      \u2200 t \u2208 Ici a,\n        \u2016limit - (hfinite t).toLp (weightedPerturbation g t)\u2016 \u2264\n          \u221a(energy g a) * Real.exp (-\u03b4 * (t - a)) / \u03b4 := by\n  let U : \u211d \u2192 Lp \u211d 2 \u03bd := fun t \u21a6 (hfinite t).toLp (weightedPerturbation g t)\n  have hderiv : \u2200 t \u2208 Ici a, HasDerivAt U (deriv U t) t := by\n    intro t ht\n    obtain \u27e8hq, hd\u27e9 := hasDerivAt_weightedPerturbation hfinite (evolution t ht)\n    exact hd.differentiableAt.hasDerivAt\n  apply Evolution.exists_limit_of_hasDerivAt_norm_sq_le_exp h\u03b4 (energy_nonneg g a)\n    hderiv (aestronglyMeasurable_deriv U (volume.restrict (Ioi a)))\n  intro t ht\n  rw [norm_deriv_weightedPerturbation_sq hfinite (evolution t ht.le)]\n  exact henergy t ht.le",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Weighted.lean#L94"
+  },
+  "rate-limit": {
+    "name": "IsClassicalRescaledSolutionOn.exists_rate_limit_of_L2_limit",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Fluid/DeGregorio/DynamicRescaling/Limit/Normalization.lean",
+    "line": 53,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem IsClassicalRescaledSolutionOn.exists_rate_limit_of_L2_limit\n    {a L : \u211d} {fields : Fields} {cl cw : \u211d \u2192 \u211d} {times : Set \u211d}\n    (hsol : IsClassicalRescaledSolutionOn a fields cl cw times)\n    {\u03b9 : Type*} {l : Filter \u03b9} [l.NeBot]\n    {\u03c4 : \u03b9 \u2192 \u211d} (h\u03c4 : \u2200 n, \u03c4 n \u2208 times)\n    {f : \u03b9 \u2192 W^{1,2}((Set.univ : Set (\u211d^1)))} {F : W^{1,2}((Set.univ : Set (\u211d^1)))}\n    (hrep : \u2200 n, realLineRepresentative (f n) = fun x \u21a6 fields.vorticity x (\u03c4 n))\n    (hnormalized : \u2200 n, fields.velocity 0 (\u03c4 n) = 0)\n    (hcl : \u2200 n, cl (\u03c4 n) = -fields.velocity L (\u03c4 n) / L)\n    (hcw : \u2200 n, cw (\u03c4 n) = cl (\u03c4 n))\n    (hf : Tendsto (fun n \u21a6 realLineCoordinateCLM (baseIndex 1 1) (f n)) l\n      (\ud835\udcdd (realLineCoordinateCLM (baseIndex 1 1) F))) :\n    \u2203 c : \u211d, Tendsto (cl \u2218 \u03c4) l (\ud835\udcdd c) \u2227 Tendsto (cw \u2218 \u03c4) l (\ud835\udcdd c) := by\n  have hpair (n : \u03b9) :\n      IsHilbertPair (realLineRepresentative (f n))\n        (deriv (fun x \u21a6 fields.velocity x (\u03c4 n))) := by\n    rw [hrep n]\n    exact hsol.biotSavart (h\u03c4 n)\n  obtain \u27e8H, _hH, hHlim\u27e9 := exists_hilbertPair_limit_of_tendsto_realLineCoordinate hf hpair\n  have hvelocity (n : \u03b9) :\n      (\u222b x in (0 : \u211d)..L,\n        (hpair n).memLp_right.toLp (deriv (fun y \u21a6 fields.velocity y (\u03c4 n))) x) =\n          fields.velocity L (\u03c4 n) := by\n    simpa only [hnormalized n, sub_zero] using\n      hsol.intervalIntegral_toLp_velocity_deriv (h\u03c4 n) L\n  have hlim := ((tendsto_intervalIntegral_of_tendsto_L2 hHlim 0 L).neg).div_const L\n  have hcllim : Tendsto (cl \u2218 \u03c4) l (\ud835\udcdd (-(\u222b x in (0 : \u211d)..L, H x) / L)) :=\n    hlim.congr' (.of_forall fun n \u21a6 by simp only [hvelocity n, Function.comp_apply, hcl n])\n  exact \u27e8_, hcllim, hcllim.congr' (.of_forall fun n \u21a6 (hcw n).symm)\u27e9",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Limit/Normalization.lean#L53"
+  },
+  "stationary-limit": {
+    "name": "IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_weighted_bound",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Convergence/Stationary.lean",
+    "line": 58,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_weighted_bound\n    {fields : Fields} {cl cw : \u211d \u2192 \u211d} {times : Set \u211d}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times)\n    {\u03b9 : Type*} {l : Filter \u03b9} [l.NeBot]\n    {\u03c4 : \u03b9 \u2192 \u211d} (h\u03c4 : \u2200 n, \u03c4 n \u2208 times)\n    {f : \u03b9 \u2192 W^{1,2}(\u211d^1)} {fLimit : Lp \u211d 2 (volume : Measure \u211d)}\n    (hrep : \u2200 n, realLineRepresentative (f n) = fun x \u21a6 fields.vorticity x (\u03c4 n))\n    (hnormalized : \u2200 n, fields.velocity 0 (\u03c4 n) = 0)\n    (hcl : \u2200 n, cl (\u03c4 n) = -fields.velocity 10 (\u03c4 n) / 10)\n    (hcw : \u2200 n, cw (\u03c4 n) = cl (\u03c4 n))\n    {B : \u211d} (hbound : \u2200 n, \u2016f n\u2016 \u2264 B)\n    (ht : \u2200 n, MemLp (fun x \u21a6 deriv (fields.vorticity x) (\u03c4 n)) 2 volume)\n    (hf : Tendsto (fun n \u21a6 realLineCoordinateCLM (baseIndex 1 1) (f n)) l (\ud835\udcdd fLimit))\n    (hdecay : Tendsto\n      (fun n \u21a6 (ht n).toLp (fun x \u21a6 deriv (fields.vorticity x) (\u03c4 n))) l (\ud835\udcdd 0))\n    (hodd : \u2200\u1da0 n in l, Function.Odd (fun x \u21a6 fields.vorticity x (\u03c4 n)))\n    (hsupport : \u2200\u1da0 n in l, \u2200 x \u2209 Icc (-10 : \u211d) 10, fields.vorticity x (\u03c4 n) = 0)\n    (henergy : \u2200\u1da0 n in l, IntegrableOn\n      (fun x \u21a6 deriv (fun y \u21a6 fields.vorticity y (\u03c4 n) - f\u2080 y) x ^ 2 * \u03c8 x) (Ioo 0 10))\n    (hweighted : \u2200\u1da0 n in l, (\u222b x in Ioo 0 10,\n      deriv (fun y \u21a6 fields.vorticity y (\u03c4 n) - f\u2080 y) x ^ 2 * \u03c8 x) \u2264 97 / 100) :\n    \u2203 (F : W^{1,2}(\u211d^1)) (c : \u211d) (u : \u211d \u2192 \u211d),\n      \u2016F\u2016 \u2264 B \u2227 realLineCoordinateCLM (baseIndex 1 1) F = fLimit \u2227\n      Tendsto (cl \u2218 \u03c4) l (\ud835\udcdd c) \u2227 Tendsto (cw \u2218 \u03c4) l (\ud835\udcdd c) \u2227\n      Continuous u \u2227 u 0 = 0 \u2227\n      Evolution.HasWeakTimeDerivativeOn univ u (deriv u) \u2227\n      IsHilbertPair (realLineRepresentative F) (deriv u) \u2227\n      (\u2200 x, Tendsto (fun n \u21a6 fields.velocity x (\u03c4 n)) l (\ud835\udcdd (u x))) \u2227\n      c = -u 10 / 10 \u2227\n      (\u2200\u1d50 x \u2202volume, stationaryResidual 1 c c (realLineRepresentative F) u x = 0) \u2227\n      Continuous (realLineRepresentative F) \u2227\n      (\u2200 x, Tendsto (fun n \u21a6 fields.vorticity x (\u03c4 n)) l\n        (\ud835\udcdd (realLineRepresentative F x))) \u2227\n      Function.Odd (realLineRepresentative F) \u2227\n      tsupport (realLineRepresentative F) \u2286 Icc (-10) 10 \u2227\n      HasCompactSupport (realLineRepresentative F) \u2227\n      (\u2200 x \u2209 Ioo (-10 : \u211d) 10, realLineRepresentative F x = 0) \u2227\n      realLineRepresentative F (1 / 800) \u2264 -(1 / 1000 : \u211d) \u2227\n      F \u2260 0 \u2227 realLineRepresentative F \u2260 0 \u2227\n      0 < \u222b x, realLineRepresentative F x ^ 2 := by\n  obtain \u27e8F, hF, hbase\u27e9 := exists_h1_of_tendsto_realLineCoordinate f fLimit hbound hf\n  have hconv : Tendsto (fun n \u21a6 realLineCoordinateCLM (baseIndex 1 1) (f n)) l\n      (\ud835\udcdd (realLineCoordinateCLM (baseIndex 1 1) F)) := hbase \u25b8 hf\n  obtain \u27e8c, u, hcllim, hcwlim, hu, hu0, hweak, hpair, hvelocity, hrate, hstationary\u27e9 :=\n    hsol.exists_normalized_stationary_limit_of_bounded_h1\n      h\u03c4 hrep hnormalized hcl hcw hbound ht hconv hdecay\n  have herror (n : \u03b9) :\n      (fun x \u21a6 (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x) =\u1d50[volume.restrict (Ioo 0 10)]\n      (fun x \u21a6 deriv (fun y \u21a6 fields.vorticity y (\u03c4 n) - f\u2080 y) x ^ 2 * \u03c8 x) := by\n    have hloc := locallyIntegrableOn_univ.mp\n      (hasWeakTimeDerivativeOn_realLineCoordinates (f n)).locallyIntegrable_g\n    have hd : \u2200\u1d50 x \u2202volume, HasDerivAt (realLineRepresentative (f n))\n        (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x) x :=\n      SobolevSpace.Slices.ae_hasDerivAt_lineRepresentative_of_locallyIntegrable hloc\n    filter_upwards [ae_restrict_of_ae hd, ae_restrict_mem measurableSet_Ioo] with x hx hxI\n    have hx' : x \u2208 Ioo (-10 : \u211d) 10 := \u27e8by linarith [hxI.1], hxI.2\u27e9\n    have href : DifferentiableAt \u211d f\u2080 x :=\n      ((contDiffOn_two_interpolatedProfile_exactSlopes.differentiableOn\n        (by norm_num)) x hx').differentiableAt (isOpen_Ioo.mem_nhds hx')\n    rw [hrep n] at hx\n    have hderiv : deriv (fun y \u21a6 fields.vorticity y (\u03c4 n) - f\u2080 y) x =\n        realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x - deriv f\u2080 x :=\n      (hx.sub href.hasDerivAt).deriv\n    rw [hderiv]\n  have hzero : \u2200\u1da0 n in l, realLineRepresentative (f n) 0 = 0 := by\n    filter_upwards [hodd] with n hn\n    rw [hrep n]\n    exact hn.map_zero\n  have henergy' : \u2200\u1da0 n in l, IntegrableOn\n      (fun x \u21a6 (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x) (Ioo 0 10) :=\n    henergy.mono fun n hn \u21a6 hn.congr (herror n).symm\n  have hweighted' : \u2200\u1da0 n in l, (\u222b x in Ioo 0 10,\n      (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x) \u2264 97 / 100 :=\n    hweighted.mono fun n hn \u21a6 (integral_congr_ae (herror n)).trans_le hn\n  have hvalue := first_value_le_neg_of_weighted_L2_limit\n    hbound hconv hzero\n    (fun _ hx \u21a6 comparisonPsi_le_derivativeEnergyWeight_exactSlopes hx) henergy' hweighted'\n  have hnegative : realLineRepresentative F (1 / 800) < 0 :=\n    hvalue.trans_lt (by norm_num)\n  have hFne : F \u2260 0 := by\n    intro hzeroF\n    have hz : realLineRepresentative F (1 / 800) = 0 := by\n      change realLineRepresentativeEvalCLM (1 / 800) F = 0\n      rw [hzeroF, map_zero]\n    exact hnegative.ne hz\n  have hrepne : realLineRepresentative F \u2260 0 := by\n    intro hz\n    exact hnegative.ne (congrFun hz (1 / 800))\n  have hpositive : 0 < \u222b x, realLineRepresentative F x ^ 2 :=\n    integral_pos_of_integrable_nonneg_nonzero ((continuous_realLineRepresentative F).pow 2)\n      (memLp_realLineRepresentative F).integrable_sq (fun _ \u21a6 sq_nonneg _)\n      (pow_ne_zero 2 hnegative.ne)\n  have hodd' : \u2200\u1da0 n in l, \u2200\u1d50 x \u2202volume,\n      realLineCoordinateCLM (baseIndex 1 1) (f n) (-x) =\n        -realLineCoordinateCLM (baseIndex 1 1) (f n) x := by\n    filter_upwards [hodd] with n hn\n    have hrefl := (Measure.measurePreserving_neg (volume : Measure \u211d)).quasiMeasurePreserving\n      |>.ae_eq_comp (realLineCoordinate_ae_representative (f n))\n    filter_upwards [realLineCoordinate_ae_representative (f n), hrefl] with x hx hnx\n    simp only [Function.comp_apply] at hnx\n    rw [hx, hnx, hrep n]\n    exact hn x\n  have hsupport' : \u2200\u1da0 n in l,\n      (realLineCoordinateCLM (baseIndex 1 1) (f n) : \u211d \u2192 \u211d)\n        =\u1d50[volume.restrict (Icc (-10 : \u211d) 10)\u1d9c] 0 := by\n    filter_upwards [hsupport] with n hn\n    filter_upwards [ae_restrict_of_ae (realLineCoordinate_ae_representative (f n)),\n      ae_restrict_mem measurableSet_Icc.compl] with x hx hxI\n    rw [hx, hrep n]\n    exact hn x hxI\n  have hs := tsupport_realLineRepresentative_subset_of_L2_tendsto\n    hconv isClosed_Icc hsupport'\n  have hvorticity (x : \u211d) :\n      Tendsto (fun n \u21a6 fields.vorticity x (\u03c4 n)) l (\ud835\udcdd (realLineRepresentative F x)) := by\n    simpa only [hrep] using tendsto_realLineRepresentative_eval_of_L2_tendsto hbound hconv x\n  exact \u27e8F, c, u, hF, hbase, hcllim, hcwlim, hu, hu0, hweak, hpair, hvelocity,\n    hrate, hstationary, continuous_realLineRepresentative F, hvorticity,\n    odd_realLineRepresentative_of_L2_tendsto hconv hodd', hs,\n    isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) hs,\n    fun x hx \u21a6 realLineRepresentative_eq_zero_outside_Ioo_of_L2_tendsto hconv hsupport' hx,\n    hvalue, hFne, hrepne, hpositive\u27e9",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Stationary.lean#L58"
+  },
+  "uniform-blowup": {
+    "name": "IsClassicalRescaledSolutionOn.exists_physical_vorticity_blowup_on_Ioo",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Physical/Amplitude.lean",
+    "line": 114,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem IsClassicalRescaledSolutionOn.exists_physical_vorticity_blowup_on_Ioo\n    {a : \u211d} {fields : Fields} {cl cw : \u211d \u2192 \u211d}\n    (hsol : IsClassicalRescaledSolutionOn a fields cl cw (Ioi 0))\n    (hcontinuous : Continuous (fun x \u21a6 fields.vorticity x 0))\n    (hcl : Continuous cl) (hcw : Continuous cw) {\u03b3 : \u211d} (h\u03b3 : 0 < \u03b3)\n    (hrate : \u2200 \u03c4 \u2208 Ici (0 : \u211d), cw \u03c4 \u2264 -\u03b3)\n    (hcompact : \u2200 \u03c4 \u2208 Ici (0 : \u211d), HasCompactSupport (fun x \u21a6 fields.vorticity x \u03c4))\n    {\u03ba : \u211d} (h\u03ba : 0 < \u03ba)\n    (hnonzero : \u2200\u1da0 \u03c4 in atTop, \u2203 x, \u03ba \u2264 |fields.vorticity x \u03c4|) :\n    0 < (ofRates cl cw).lifetime \u2227\n      IsClassicalSolutionOn a (DeGregorio.physicallyReconstructedFields (ofRates cl cw) fields)\n        (Ioo 0 (ofRates cl cw).lifetime) \u2227\n      \u2203 states : \u211d \u2192 \u211d \u2192\u1d47 \u211d,\n        (\u2200 t \u2208 Ico 0 (ofRates cl cw).lifetime, \u2200 x,\n          states t x =\n            (DeGregorio.physicallyReconstructedFields (ofRates cl cw) fields).vorticity x t) \u2227\n        Tendsto (fun t \u21a6 \u2016states t\u2016) (\ud835\udcdd[<] (ofRates cl cw).lifetime) atTop := by\n  obtain \u27e8hT, hphysical\u27e9 :=\n    hsol.physicallyReconstructedFields_open_interval hcl hcw h\u03b3 hrate\n  refine \u27e8hT, hphysical, exists_bounded_physical_slices_of_nonvanishing\n    (fun \u03c4 h\u03c4 \u21a6 ?_) hcompact hcl hcw h\u03b3 hrate h\u03ba hnonzero\u27e9\n  rcases h\u03c4.eq_or_lt with rfl | h\u03c4\n  \u00b7 exact hcontinuous\n  \u00b7 exact continuous_iff_continuousAt.mpr fun _ \u21a6\n      (hsol.regularity.vorticity_spatial_differentiableAt h\u03c4).continuousAt",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Amplitude.lean#L114"
+  },
+  "global-assembly": {
+    "name": "LocalInitialization.physical_stationary_blowup",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Continuation/PhysicalAssembly.lean",
+    "line": 99,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.physical_stationary_blowup\n    {\u03b5 : \u211d} (p : LocalInitialization \u03b5)\n    (g : GlobalNormalizedH2Trajectory p.datum) (h\u03b5 : \u03b5 \u2264 energyThreshold ^ 2)\n    (profile : ProfileCertificate c\u2080) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f\u2080 F\u2080 < maxForcingEnergy) :\n    let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n    let fields := actualFields g.fields.vorticity\n    let physical := physicallyReconstructedFields data fields\n    Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n      (Ioo 0 data.lifetime)) \u2227\n      (fun x \u21a6 physical.vorticity x 0) = p.datum \u2227\n      (fun x \u21a6 physical.velocity x 0) = hilbertPVVelocity p.datum \u2227\n      ContDiff \u211d \u221e (fun x \u21a6 physical.vorticity x 0) \u2227\n      HasCompactSupport (fun x \u21a6 physical.vorticity x 0) \u2227\n      \u2200 x, ContinuousWithinAt (Function.uncurry physical.vorticity)\n        (univ \u00d7\u02e2 Ici 0) (x, 0) := by\n  have hinitial (x : \u211d) :\n      ContinuousWithinAt (Function.uncurry g.fields.vorticity) (univ \u00d7\u02e2 Ici 0) (x, 0) :=\n    g.continuousOn_vorticity (x, 0) \u27e8mem_univ _, le_rfl\u27e9\n  have hboundary (t : \u211d) (ht : t \u2208 Ioi (0 : \u211d)) (x : \u211d)\n      (_ : x \u2208 ({0, 10} : Set \u211d)) :\n      DifferentiableAt \u211d (Function.uncurry g.fields.vorticity) (x, t) :=\n    g.solution.regularity.vorticity_differentiableAt ht\n  have hslice (t : \u211d) (ht : t \u2208 Ioi (0 : \u211d)) : SpatialSlice g.fields.vorticity t :=\n    p.global_spatialSlice g h\u03b5 profile.toNonlocalCertificate refinedCert herror ht\n  obtain \u27e8result, hw, hu, htrace\u27e9 :=\n    Canonical.exists_physical_stationary_blowup_on_Ioo profile hinitial\n      (g.continuousOn_actualRate 0 le_rfl) hboundary\n      (fun _ ht \u21a6 p.globalLocalEvolution g ht) hslice\n  rw [g.canonical_forwardRate_eq] at result hw hu htrace\n  have hdatum : (fun x \u21a6 g.fields.vorticity x 0) = p.datum := funext g.initial\n  have hw\u2080 := funext fun x \u21a6 (hw x).trans (g.initial x)\n  have hu\u2080 := funext hu\n  rw [hdatum] at hu\u2080\n  refine \u27e8result, hw\u2080, hu\u2080, ?_, ?_, htrace\u27e9\n  \u00b7 simpa only [hw\u2080] using p.smooth\n  \u00b7 simpa only [hw\u2080] using p.compact",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/PhysicalAssembly.lean#L99"
+  },
+  "time-equation": {
+    "name": "hasDerivAt_time_vorticity_of_rescaledTransport",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Fluid/DeGregorio/DynamicRescaling/TimeDerivative.lean",
+    "line": 48,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem hasDerivAt_time_vorticity_of_rescaledTransport\n    {a x t cL cW : \u211d} {fields : Fields} {spatialRate vorticityRate : \u211d \u2192 \u211d}\n    {times : Set \u211d} (htimes : times \u2208 \ud835\udcdd t)\n    (htransport :\n      SatisfiesRescaledTransportEquationOn a fields spatialRate vorticityRate times)\n    (h\u03c9 : ContDiffAt \u211d 2 (Function.uncurry fields.vorticity) (x, t))\n    (hu : ContDiffAt \u211d 2 (Function.uncurry fields.velocity) (x, t))\n    (hL : HasDerivAt spatialRate cL t) (hW : HasDerivAt vorticityRate cW t) :\n    HasDerivAt ((timeDifferentiatedFields fields).vorticity x)\n      (linearizedTransport a (spatialRate t) (vorticityRate t) cL cW\n        (fun y \u21a6 fields.vorticity y t) (fun y \u21a6 fields.velocity y t)\n        (fun y \u21a6 (timeDifferentiatedFields fields).vorticity y t)\n        (fun y \u21a6 (timeDifferentiatedFields fields).velocity y t) x) t := by\n  have h\u03c9t := ((h\u03c9.comp t (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt\n    two_ne_zero).hasDerivAt\n  have hut := ((hu.comp t (contDiffAt_const.prodMk contDiffAt_id)).differentiableAt\n    two_ne_zero).hasDerivAt\n  change HasDerivAt (fields.vorticity x) (deriv (fields.vorticity x) t) t at h\u03c9t\n  change HasDerivAt (fields.velocity x) (deriv (fields.velocity x) t) t at hut\n  have h\u03c9xt := PDE.Analysis.Calculus.hasDerivAt_spatial_deriv h\u03c9\n  have huxt := PDE.Analysis.Calculus.hasDerivAt_spatial_deriv hu\n  have hproduction :=\n    ((hW.add huxt).mul h\u03c9t).sub (((hL.mul_const x).add (hut.const_mul a)).mul h\u03c9xt)\n  have hderiv := hproduction.congr_of_eventuallyEq (show\n      (fun s \u21a6 deriv (fields.vorticity x) s) =\u1da0[\ud835\udcdd t]\n        (fun s \u21a6 (vorticityRate s + deriv (fun y \u21a6 fields.velocity y s) x) *\n          fields.vorticity x s -\n          (spatialRate s * x + a * fields.velocity x s) *\n            deriv (fun y \u21a6 fields.vorticity y s) x) from\n    (show \u2200\u1da0 s in \ud835\udcdd t, s \u2208 times from htimes).mono\n      fun s hs \u21a6 eq_sub_of_add_eq (htransport (x := x) hs))\n  apply hderiv.congr_deriv\n  simp only [linearizedTransport, timeDifferentiatedFields, Pi.add_apply]\n  ring",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/TimeDerivative.lean#L48"
+  },
+  "slope-global": {
+    "name": "global_slope_error",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/SlopeResidual/Global.lean",
+    "line": 50,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem global_slope_error :\n    \u2016candidateSlopes - exactSlopes\u2016 \u2264 slopeError :=\n  slope_error_of_nodes all_nodes_certified",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean#L50"
+  },
+  "residual-left": {
+    "name": "integral_canonicalResidual_leftWeighted_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/LeftNormalizedIntegral.lean",
+    "line": 84,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_canonicalResidual_leftWeighted_sq_le :\n    (\u222b x in (0 : \u211d)..5, canonicalResidual x ^ 2 / x ^ 4) \u2264 leftResidualIntegralUpper := by\n  exact (integral_canonicalResidual_leftWeighted_sq_le_of_candidate\n    (\u03b7 := 1 / 20000) (by norm_num)\n    integral_candidateLeftNormalizedResidual_sq_le).trans\n      (by norm_num [leftResidualIntegralUpper])",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftNormalizedIntegral.lean#L84"
+  },
+  "residual-right": {
+    "name": "integral_canonical_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/RightNormalizedIntegral/ModelIntegral/Canonical.lean",
+    "line": 28,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_canonical_sq_le :\n    (\u222b x in (5 : \u211d)..10, canonicalResidual x ^ 2 / (x - 10) ^ 2) \u2264 rightResidualIntegralUpper := by\n  apply integral_canonical_sq_le_of_model\n  simpa only [show (10 : \u211d) ^ 10 = 10000000000 by norm_num] using\n    sum_integral_normalizedResidualModel_sq_le",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/RightNormalizedIntegral/ModelIntegral/Canonical.lean#L28"
+  },
+  "derivative-midpoint": {
+    "name": "integral_normalized_derivative_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Convolution/LeftDerivativeQuadrature.lean",
+    "line": 59,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_normalized_derivative_sq_le (i : Fin 4000)\n    (he : MemLp (deriv (fun x \u21a6 deriv (candidatePanelResidual (i.castAdd 4000)) x / x)) 2\n      (volume.restrict (Ioc (referenceMesh.panelLeft (i.castAdd 4000))\n        (referenceMesh.panelRight (i.castAdd 4000))))) :\n    (\u222b x in referenceMesh.panelLeft (i.castAdd 4000)..referenceMesh.panelRight (i.castAdd 4000),\n      (deriv (candidatePanelResidual (i.castAdd 4000)) x / x) ^ 2) \u2264\n      (7 / 6) * (1 / 800) *\n        (deriv (candidatePanelResidual (i.castAdd 4000))\n          (referenceMidpointQ (i.castAdd 4000)) /\n            (referenceMidpointQ (i.castAdd 4000) : \u211d)) ^ 2 +\n      (7 * (1 / 800) ^ 2 / 8) *\n        (\u222b x in referenceMesh.panelLeft (i.castAdd 4000)..referenceMesh.panelRight (i.castAdd 4000),\n          deriv (fun y \u21a6 deriv (candidatePanelResidual (i.castAdd 4000)) y / y) x ^ 2) := by\n  have h := integral_sq_le_midpoint_affine_deriv_energy\n    (g := fun x \u21a6 deriv (candidatePanelResidual (i.castAdd 4000)) x / x)\n    (r := 0) (\u03b7 := 1 / 6) (referenceMesh.panelLeft_lt_panelRight (i.castAdd 4000))\n    (by norm_num)\n    (fun x hx \u21a6 (hasDerivAt_normalized_residual_derivative (i.castAdd 4000) hx).differentiableAt)\n    (memLp_normalized_residual_derivative i) he\n  rw [\u2190 referenceMidpointQ_eq_panel_midpoint, referenceMesh_panel_width] at h\n  norm_num at h \u22a2\n  linarith",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Convolution/LeftDerivativeQuadrature.lean#L59"
+  },
+  "derivative-left": {
+    "name": "integral_canonicalResidualDeriv_leftWeighted_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral.lean",
+    "line": 38,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_canonicalResidualDeriv_leftWeighted_sq_le :\n    (\u222b x in (0 : \u211d)..5, canonicalResidualDeriv x ^ 2 / x ^ 2) \u2264 leftDerivativeIntegralUpper :=\n  LeftDerivativeIntegral.integral_canonical_leftWeighted_sq_le_of_derivative_energy\n    LeftDerivativeIntegral.memLp_deriv_normalized_residual_derivative\n    LeftDerivativeIntegral.sum_integral_normalized_derivative_sq_le",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral.lean#L38"
+  },
+  "derivative-global": {
+    "name": "integral_canonicalResidualDeriv_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Convolution/DerivativeIntegral.lean",
+    "line": 117,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_canonicalResidualDeriv_sq_le :\n    (\u222b x in (0 : \u211d)..10, canonicalResidualDeriv x ^ 2) \u2264 derivativeIntegralUpper := by\n  have h := integral_canonicalResidualDeriv_sq_le_of_candidate\n    (\u03b7 := 1 / 1000) (by norm_num) integral_candidateResidualDeriv_sq_le\n  norm_num [derivativeIntegralUpper] at h \u22a2\n  linarith",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Convolution/DerivativeIntegral.lean#L117"
+  },
+  "forcing-assembly": {
+    "name": "canonical_forcing_energy_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Outline.lean",
+    "line": 197,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem canonical_forcing_energy_le :\n    weightedEnergySquared originCutoff rightCutoff f\u2080\n      (stationaryResidual 1 c\u2080 c\u2080 f\u2080 u\u2080) \u2264 forcingEnergyUpper := by\n  rw [\u2190 canonicalResidual_eq_stationaryResidual]\n  exact (weightedEnergySquared_canonicalResidual_le_of_integral_bounds\n    Residual.integral_canonicalResidual_leftWeighted_sq_le\n    Residual.RightNormalizedIntegral.integral_canonical_sq_le\n    Residual.Convolution.integral_canonicalResidual_sq_le\n    Residual.Convolution.integral_canonicalResidualDeriv_leftWeighted_sq_le\n    Residual.Convolution.integral_canonicalResidualDeriv_sq_le)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L197"
+  },
+  "forcing-combination": {
+    "name": "weightedEnergySquared_canonicalResidual_le_of_integral_bounds",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Forcing/Energy.lean",
+    "line": 364,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem weightedEnergySquared_canonicalResidual_le_of_integral_bounds\n    {B\u2081 B\u2082 B\u2083 B\u2084 B\u2085 : \u211d}\n    (h\u2081 : (\u222b x in (0 : \u211d)..5, F x ^ 2 / x ^ 4) \u2264 B\u2081)\n    (h\u2082 : (\u222b x in (5 : \u211d)..10, F x ^ 2 / (x - 10) ^ 2) \u2264 B\u2082)\n    (h\u2083 : (\u222b x in (0 : \u211d)..10, F x ^ 2) \u2264 B\u2083)\n    (h\u2084 : (\u222b x in (0 : \u211d)..5, D x ^ 2 / x ^ 2) \u2264 B\u2084)\n    (h\u2085 : (\u222b x in (0 : \u211d)..10, D x ^ 2) \u2264 B\u2085) :\n    weightedEnergySquared originCutoff rightCutoff f\u2080 F \u2264\n      Certificates.forcingIntegralBudget B\u2081 B\u2082 B\u2083 B\u2084 B\u2085 := by\n  refine weightedEnergySquared_canonicalResidual_le.trans ?_\n  unfold Certificates.forcingIntegralBudget\n  have hmix : 0 \u2264 Certificates.energyMix := by norm_num [Certificates.energyMix]\n  gcongr",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/Energy.lean#L364"
+  },
+  "nonlocal-trace": {
+    "name": "matrixTraceFourth_lt_sixteen",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/TraceBudget.lean",
+    "line": 41,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem matrixTraceFourth_lt_sixteen :\n    (matrixTraceFourth (pairedIntegralBox regularIntegralBox)).hi < 16 := by\n  cega [fast]",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/TraceBudget.lean#L41"
+  },
+  "profile-certificate": {
+    "name": "profileCertificate",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Nonlocal/Canonical/Profile.lean",
+    "line": 64,
+    "status": "Source declaration with its assumptions",
+    "code": "noncomputable def profileCertificate :\n    TimeDerivative.Coercivity.ProfileCertificate\n      (-interpolatedVelocity exactSlopes 10 / 10) :=\n  GramIntegration.profileCertificateOfIntegralBoxes\n    GramIntegration.RegularCells.regularIntegralBox_mem\n    GramIntegration.matrixTraceFourth_lt_sixteen",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/Profile.lean#L64"
+  },
+  "refined-trace": {
+    "name": "trace_pairedMomentMatrix_four_lt",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Refined/Canonical/GramBounds.lean",
+    "line": 55,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem trace_pairedMomentMatrix_four_lt :\n    Matrix.trace (pairedMomentMatrix (volume.restrict (Ioo (0 : \u211d) 10))\n      W\u2080 n\u2080 momentPairSwap ^ 4) < (49 / 5 : \u211d) :=\n  trace_four_lt_of_gramPairedRange\n    (fun i j \u21a6 gramMomentRange_mem (momentPairSwap i) j)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/GramBounds.lean#L55"
+  },
+  "refined-certificate": {
+    "name": "refined_certificate",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Refined/Canonical/Certificate.lean",
+    "line": 61,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem refined_certificate : EvolvedSpatial.RefinedCertificate where\n  nodal_mono := nodal_mono\n  origin_margin := origin_margin\n  right_margin := right_margin\n  density_bound := fun _ hx \u21a6 derivativeDensity_le hx\n  weight_pos := ae_boundaryWeight_pos\n  vectors := memLp_numerators_div_sqrt_boundaryWeight\n  trace_lt := lt_trans trace_pairedMomentMatrix_four_lt (by norm_num)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/Certificate.lean#L61"
+  },
+  "stability-budget": {
+    "name": "stabilityBudget_valid",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/ScalarClosure.lean",
+    "line": 119,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem stabilityBudget_valid : stabilityBudget.IsValid := by\n  constructor\n  \u00b7 norm_num [stabilityBudget, energyThreshold]\n  \u00b7 norm_num [stabilityBudget, energyDecay, nonlinearCoefficient, energyThreshold]\n  \u00b7 change forcingEnergyUpper <\n      (energyThreshold * (energyDecay / 2 - nonlinearCoefficient * energyThreshold)) ^ 2\n    unfold energyDecay nonlinearCoefficient energyThreshold forcingEnergyUpper\n      forcingIntegralBudget leftResidualIntegralUpper rightResidualIntegralUpper\n      residualIntegralUpper leftDerivativeIntegralUpper derivativeIntegralUpper energyMix\n    cega",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean#L119"
+  },
+  "barrier-sign": {
+    "name": "cubic_energy_rate_neg_of_error_sq_lt",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/Stability/EnergyBarrier.lean",
+    "line": 58,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem cubic_energy_rate_neg_of_error_sq_lt {decay cubic error radius : \u211d}\n    (hradius : 0 < radius) (hgap : 0 < decay / 2 - cubic * radius)\n    (herror : error ^ 2 < (radius * (decay / 2 - cubic * radius)) ^ 2) :\n    -decay * radius ^ 2 + 2 * cubic * radius ^ 3 + 2 * error * radius < 0 := by\n  have hforcing : error < radius * (decay / 2 - cubic * radius) := by\n    have hpositive := mul_pos hradius hgap\n    nlinarith [sq_nonneg (error - radius * (decay / 2 - cubic * radius))]\n  have heq : -decay * radius ^ 2 + 2 * cubic * radius ^ 3 + 2 * error * radius =\n      2 * radius * (error - radius * (decay / 2 - cubic * radius)) := by cas\n  rw [heq]\n  exact mul_neg_of_pos_of_neg (mul_pos (by norm_num) hradius) (sub_neg.mpr hforcing)",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean#L58"
+  },
+  "cas-kernel": {
+    "name": "abs_evenLogOriginKernel_sub_le_far",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/Kernel.lean",
+    "line": 30,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_evenLogOriginKernel_sub_le_far {x m y : \u211d}\n    (hx : x \u2208 Icc (0 : \u211d) 5) (hm : m \u2208 Icc (0 : \u211d) 5) (hy : 8 \u2264 y) :\n    |evenLogOriginKernel x y - evenLogOriginKernel m y| \u2264 |x - m| / 3 := by\n  have hd (z : \u211d) (hz : z \u2208 Icc (0 : \u211d) 5) :\n      HasDerivAt (fun t \u21a6 evenLogOriginKernel t y) (-2 * z / (y ^ 2 - z ^ 2)) z := by\n    have hp : y + z \u2260 0 := by linarith [hz.1]\n    have hn : y - z \u2260 0 := by linarith [hz.2]\n    have hd0 : y ^ 2 - z ^ 2 \u2260 0 := by\n      have hy2 : 64 \u2264 y ^ 2 := by nlinarith [sq_nonneg (y - 8)]\n      have hz2 : z ^ 2 \u2264 25 := by nlinarith [hz.1, hz.2]\n      linarith\n    unfold evenLogOriginKernel\n    have hden : y * y + -(z * z) \u2260 0 := by simpa only [pow_two, sub_eq_add_neg] using hd0\n    have hprod : y * (y * y) + (-(y * (z * z)) +\n        (z * (y * y) + -(z * (z * z)))) \u2260 0 := by\n      convert mul_ne_zero hp hd0 using 1\n      ring\n    have hvalid := And.intro hp (And.intro hn (And.intro hd0 (And.intro hden hprod)))\n    cas using hvalid\n  have hb (z : \u211d) (hz : z \u2208 Icc (0 : \u211d) 5) :\n      \u2016deriv (fun t \u21a6 evenLogOriginKernel t y) z\u2016 \u2264 (1 / 3 : \u211d) := by\n    have hy2 : 64 \u2264 y ^ 2 := by nlinarith [sq_nonneg (y - 8)]\n    have hz2 : z ^ 2 \u2264 25 := by nlinarith [hz.1, hz.2]\n    have hden : 0 < y ^ 2 - z ^ 2 := by linarith\n    rw [(hd z hz).deriv, Real.norm_eq_abs, abs_div,\n      abs_of_nonpos (by nlinarith [hz.1] : -2 * z \u2264 0), abs_of_pos hden]\n    apply (div_le_iff\u2080 hden).mpr\n    nlinarith [hz.2]\n  have h := Convex.norm_image_sub_le_of_norm_deriv_le\n    (fun z hz \u21a6 (hd z hz).differentiableAt) hb (convex_Icc (0 : \u211d) 5) hm hx\n  simpa only [Real.norm_eq_abs, one_div, mul_comm (3 : \u211d)\u207b\u00b9, \u2190 div_eq_mul_inv] using h",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/Kernel.lean#L30"
+  },
+  "cas-moment": {
+    "name": "abs_integral_candidateRegularThirdVelocity_moment_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/CurvatureVariation.lean",
+    "line": 68,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_integral_candidateRegularThirdVelocity_moment_le {x : \u211d}\n    (hx : 0 \u2264 x) (hx5 : x \u2264 5) :\n    |\u222b y in (0 : \u211d)..x, y ^ 2 * candidateRegularThirdVelocity y| \u2264 (11 / 30) * x ^ 3 := by\n  calc\n    _ \u2264 \u222b y in (0 : \u211d)..x, |y ^ 2 * candidateRegularThirdVelocity y| :=\n      intervalIntegral.abs_integral_le_integral_abs hx\n    _ \u2264 \u222b y in (0 : \u211d)..x, (11 / 10 : \u211d) * y ^ 2 := by\n      apply intervalIntegral.integral_mono_on hx\n        (intervalIntegrable_regular_moment \u27e8hx, hx5\u27e9).abs\n        ((continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _)\n      intro y hy\n      rw [abs_mul, abs_sq]\n      simpa only [Pi.mul_apply, Pi.pow_apply, id_eq, mul_comm] using mul_le_mul_of_nonneg_left\n        (abs_candidateRegularThirdVelocity_le \u27e8hy.1, hy.2.trans hx5\u27e9) (sq_nonneg y)\n    _ = _ := by cas",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/CurvatureVariation.lean#L68"
+  },
+  "cas-divided-modulus": {
+    "name": "abs_deriv_dividedCandidateVelocity_sub_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/CurvatureVariation.lean",
+    "line": 112,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem abs_deriv_dividedCandidateVelocity_sub_le {x m : \u211d}\n    (hx : x \u2208 Ioc (0 : \u211d) 5) (hm : m \u2208 Ioc (0 : \u211d) 5)\n    (hxm : |x - m| \u2264 1 / 1600) :\n    |deriv dividedCandidateVelocity x - deriv dividedCandidateVelocity m| \u2264\n      (11 / 30) * |x - m| + 1 / 10 ^ 8 := by\n  have hd (y : \u211d) (hy : y \u2208 Ioc (0 : \u211d) 5) :\n      DifferentiableAt \u211d (deriv dividedCandidateVelocity) y :=\n    (hasDerivAt_deriv_dividedCandidateVelocity\n      \u27e8by linarith [hy.1], by linarith [hy.2]\u27e9 hy.1.ne').differentiableAt\n  have h := PDE.Analysis.norm_sub_le_of_deriv_le_add_inv_sqrt\n    (f := deriv dividedCandidateVelocity) (A := (11 / 30 : \u211d)) (B := 1 / 10 ^ 7)\n    (by norm_num)\n    (fun y hy \u21a6 (hd y hy).continuousAt.continuousWithinAt)\n    (fun y hy \u21a6 hd y \u27e8hy.1, hy.2.le\u27e9)\n    (fun y hy \u21a6 show \u2016deriv (deriv dividedCandidateVelocity) y\u2016 \u2264\n        11 / 30 + (1 / 10 ^ 7) / Real.sqrt y by\n      rw [Real.norm_eq_abs, div_div]\n      exact abs_deriv_two_dividedCandidateVelocity_le hy.1 hy.2.le) hx hm\n  have hs : Real.sqrt |x - m| \u2264 1 / 40 := by\n    nlinarith [Real.sq_sqrt (abs_nonneg (x - m)), Real.sqrt_nonneg |x - m|]\n  rw [Real.norm_eq_abs] at h\n  linarith",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/CurvatureVariation.lean#L112"
+  },
+  "cas-damping": {
+    "name": "damping_decomposition",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/ScalarClosure.lean",
+    "line": 131,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem damping_decomposition (l2 h1 : \u211d) :\n    (-(3 / 10) + (15 / 2) * energyMix) * l2 - (1 / 4) * energyMix * h1 =\n      -youngParameter * (l2 + energyMix * h1) -\n        (1 / 10) * l2 - (1 / 5) * energyMix * h1 := by\n  cas",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean#L131"
+  },
+  "residual-ordinary": {
+    "name": "integral_canonicalResidual_sq_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Certificates/Residual/Convolution/GlobalRemainder.lean",
+    "line": 37,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem integral_canonicalResidual_sq_le :\n    (\u222b x in (0 : \u211d)..10, canonicalResidual x ^ 2) \u2264 residualIntegralUpper :=\n  integral_canonicalResidual_sq_le_of_candidate_deriv_bound\n    (fun i _ hx \u21a6 abs_deriv_candidatePanelResidual_le i hx)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Convolution/GlobalRemainder.lean#L37"
+  },
+  "continuation-h1": {
+    "name": "lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Stability/Bootstrap/H1Bound.lean",
+    "line": 40,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le\n    {g : \u211d \u2192 \u211d} {E : \u211d}\n    (hg : ContDiff \u211d 1 g)\n    (hgodd : Function.Odd g) (hgs : \u2200 x, 10 \u2264 x \u2192 g x = 0)\n    (hE : 0 \u2264 E)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f\u2080 (fun x \u21a6 g x - f\u2080 x))\n    (hbound : weightedEnergySquared originCutoff rightCutoff f\u2080\n      (fun x \u21a6 g x - f\u2080 x) \u2264 E ^ 2) :\n    lpNorm g 2 volume + lpNorm (deriv g) 2 volume \u2264\n      lpNorm f\u2080 2 volume + lpNorm (deriv f\u2080) 2 volume + 109 * E := by\n  let q : \u211d \u2192 \u211d := fun x \u21a6 g x - f\u2080 x\n  have hodd : Function.Odd q := odd_sub_interpolatedProfile hgodd exactSlopes\n  have hs : \u2200 x, 10 \u2264 x \u2192 q x = 0 := sub_interpolatedProfile_eq_zero hgs exactSlopes\n  have hsX : \u2200 x, 10 \u2264 x \u2192 deriv q x = 0 := by\n    intro x hx\n    have hzero : HasDerivWithinAt q 0 (Ici x) x :=\n      (hasDerivWithinAt_const x (Ici x) (0 : \u211d)).congr\n        (fun y hy \u21a6 hs y (hx.trans hy)) (hs x hx)\n    exact hzero.deriv_eq_zero (uniqueDiffWithinAt_Ici x)\n  have h\u03c6 : \u2200 x \u2208 Ioo (0 : \u211d) 10, (1 / 650 : \u211d) \u2264 weight x :=\n    fun _ hx \u21a6 TimeCoercivity.one_div_650_le_weight hx\n  have h\u03c3 : \u2200 x \u2208 Ioo (0 : \u211d) 10, (97 / 250000 : \u211d) \u2264 derivativeWeight x :=\n    fun _ hx \u21a6 derivativeWeight_uniform_floor hx\n  have hweightedX :\n      IntegrableOn (fun x \u21a6 deriv q x ^ 2 * derivativeWeight x) (Ioo 0 10) :=\n    integrableOn_deriv_sq_mul_derivativeWeight henergy.derivative\n  rw [weightedEnergySquared_eq_weak_energies] at hbound\n  have hpair := eLpNorm_add_le_of_even_sq_weighted_energy\n    (by norm_num : (0 : \u211d) < 1 / 650) (by norm_num : (0 : \u211d) < 97 / 250000)\n    hE (fun x \u21a6 by simp only [hodd x, neg_sq])\n    (fun x \u21a6 congrArg (fun y : \u211d \u21a6 y ^ 2) (even_deriv_of_odd hodd x))\n    hs hsX h\u03c6 h\u03c3 henergy.vorticity hweightedX hbound\n  have hconstant : \u221a(2 / (1 / 650 : \u211d)) + \u221a(2 / (97 / 250000 : \u211d)) \u2264 109 := by\n    have h\u2080 : \u221a(2 / (1 / 650 : \u211d)) \u2264 37 :=\n      Real.sqrt_le_iff.mpr \u27e8by norm_num, by norm_num\u27e9\n    have h\u2081 : \u221a(2 / (97 / 250000 : \u211d)) \u2264 72 :=\n      Real.sqrt_le_iff.mpr \u27e8by norm_num, by norm_num\u27e9\n    linarith only [h\u2080, h\u2081]\n  have hqSumBound : lpNorm q 2 volume + lpNorm (deriv q) 2 volume \u2264 109 * E :=\n    hpair.trans (mul_le_mul_of_nonneg_right hconstant hE)\n  obtain \u27e8Kf, hKf\u27e9 := exists_lipschitzWith_interpolatedProfile exactSlopes\n  have hf : MemLp f\u2080 2 volume :=\n    hKf.continuous.memLp_of_hasCompactSupport (hasCompactSupport_interpolatedProfile _)\n  have hfX : MemLp (deriv f\u2080) 2 volume :=\n    Calculus.memLp_deriv_of_lipschitzWith_compactSupport hKf\n      (hasCompactSupport_interpolatedProfile _) 2\n  have hderiv : deriv g - deriv f\u2080 =\u1d50[volume] deriv q := by\n    filter_upwards [hKf.ae_differentiableAt (\u03bc := volume)] with x hx\n    exact (deriv_sub (hg.differentiable one_ne_zero x) hx).symm\n  have hderivNorm : lpNorm (deriv g - deriv f\u2080) 2 volume =\n      lpNorm (deriv q) 2 volume :=\n    congrArg ENNReal.toReal (eLpNorm_congr_ae hderiv)\n  have hgBound := lpNorm_le_lpNorm_add_lpNorm_sub' hf (f := g) (by norm_num)\n  have hgXBound := lpNorm_le_lpNorm_add_lpNorm_sub' hfX (f := deriv g) (by norm_num)\n  rw [hderivNorm] at hgXBound\n  change lpNorm g 2 volume \u2264 lpNorm f\u2080 2 volume + lpNorm q 2 volume at hgBound\n  linarith",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Stability/Bootstrap/H1Bound.lean#L40"
+  },
+  "continuation-restart": {
+    "name": "IsNormalizedHalfOpenTrajectory.exists_extension",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Continuation/Extension.lean",
+    "line": 33,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem IsNormalizedHalfOpenTrajectory.exists_extension\n    {w\u2080 : \u211d \u2192 \u211d} {fields : Fields} {\u03c1 : \u211d \u2192 \u211d} {T M : \u211d}\n    (h : IsNormalizedHalfOpenTrajectory w\u2080 fields \u03c1 T)\n    {F : \u211d \u2192 DerivLp 1 2 univ}\n    (hlocal : \u2200 s \u2208 Ioo 0 T, \u2203 B : NNReal, \u2200 t \u2208 Icc 0 s,\n      F t \u2208 supportedHkBaseBall 1 2 univ\n        (PiLp.equivOfUnique 2 \u211d (fun _ : Fin 1 \u21a6 \u211d) \u207b\u00b9' Icc (-10) 10) B)\n    (hrep : \u2200 t \u2208 Ico 0 T,\n      (oneDimensionalPushforwardL2 (F t) : \u211d \u2192 \u211d) =\u1d50[volume]\n        fun x \u21a6 fields.vorticity x t)\n    (hH1 : \u2200 t \u2208 Ioo 0 T,\n      lpNorm (fun x \u21a6 fields.vorticity x t) 2 volume +\n        lpNorm (deriv (fun x \u21a6 fields.vorticity x t)) 2 volume \u2264 M) :\n    \u2203 (extended : Fields) (rate : \u211d \u2192 \u211d) (D : \u211d),\n      T < D \u2227 IsNormalizedLocalTrajectory w\u2080 extended rate D \u2227\n      (\u2200 t \u2208 Ico 0 T,\n        (\u2200 x, extended.vorticity x t = fields.vorticity x t) \u2227\n        (\u2200 x, extended.velocity x t = fields.velocity x t) \u2227 rate t = \u03c1 t) \u2227\n      Continuous (fun p : \u211d \u00d7 Icc (0 : \u211d) D \u21a6\n        deriv (fun x \u21a6 extended.vorticity x p.2) p.1) \u2227\n      Continuous (fun p : \u211d \u00d7 Icc (0 : \u211d) D \u21a6\n        deriv (fun x \u21a6 extended.velocity x p.2) p.1) \u2227\n      \u2203 (B : \u211d) (V : Icc (0 : \u211d) D \u2192 W^{2,2}(\u211d^1)),\n        0 \u2264 B \u2227 (\u2200 t, \u2016V t\u2016 \u2264 B) \u2227\n        \u2200 t, (oneDimensionalPushforwardL2 (wkpBaseCoordinateCLM (V t)) : \u211d \u2192 \u211d)\n          =\u1d50[volume] fun x \u21a6 extended.vorticity x t := by\n  classical\n  obtain \u27e8B, hB\u27e9 := h.exists_uniform_h2 hlocal hrep hH1\n  obtain \u27e8hwx, hux\u27e9 := h.continuous_spatial_derivatives hB hrep\n  obtain \u27e8t\u2080, ht\u2080\u27e9 := nonempty_Ioo.mpr h.duration_pos\n  obtain \u27e8v, next, \u03c3, S, hn, hnwx, hnux, hnvel, hgraph, htraces, _\u27e9 :=\n    h.solution.exists_normalized_terminal_restart_of_local_h2_h1 ht\u2080\n      (IsNormalizedHalfOpenTrajectory.local_h2 hlocal)\n      (fun t ht \u21a6 hrep t (Ioo_subset_Ico_self ht))\n      (fun _ ht \u21a6 h.origin (Ioo_subset_Ico_self ht))\n      (fun _ ht \u21a6 h.endpoint (Ioo_subset_Ico_self ht)) hH1\n      (fun _ ht \u21a6 (h.odd (Ioo_subset_Ico_self ht)).1)\n  let left := Iteration.closeTimeFields T fields\n    (fun x \u21a6 next.vorticity x 0) (fun x \u21a6 next.velocity x 0)\n  let \u03c1c := Function.update \u03c1 T (\u03c3 0)\n  obtain \u27e8hl, hlwx, hlux, hlvel, hlpair\u27e9 := h.close_terminal hn hwx hux htraces\n  have hwmatch : (fun x \u21a6 left.vorticity x T) = fun x \u21a6 next.vorticity x 0 := by\n    simp only [left, Iteration.closeTimeFields, Iteration.closeTimeSlice_terminal]\n  have humatch : (fun x \u21a6 left.velocity x T) = fun x \u21a6 next.velocity x 0 := by\n    simp only [left, Iteration.closeTimeFields, Iteration.closeTimeSlice_terminal]\n  let extended := Iteration.joinFields h.duration_pos.le hn.duration_pos.le left next\n  let rate := Iteration.joinTimeRates h.duration_pos.le hn.duration_pos.le \u03c1c \u03c3\n  have hj : IsNormalizedLocalTrajectory w\u2080 extended rate (T + S) :=\n    hl.join hn hlwx hnwx hlux hnux hlvel hnvel hlpair hwmatch humatch\n  have hagree (t : \u211d) (ht : t \u2208 Ico 0 T) :\n      (\u2200 x, extended.vorticity x t = fields.vorticity x t) \u2227\n      (\u2200 x, extended.velocity x t = fields.velocity x t) \u2227 rate t = \u03c1 t := by\n    refine \u27e8fun x \u21a6 ?_, fun x \u21a6 ?_, ?_\u27e9\n    \u00b7 exact (Iteration.joinTimeSlabs_eq_left h.duration_pos.le hn.duration_pos.le _ _ x\n        (Ico_subset_Icc_self ht)).trans (Iteration.closeTimeSlice_of_ne fields.vorticity\n          (fun x \u21a6 next.vorticity x 0) x ht.2.ne)\n    \u00b7 exact (Iteration.joinTimeSlabs_eq_left h.duration_pos.le hn.duration_pos.le _ _ x\n        (Ico_subset_Icc_self ht)).trans (Iteration.closeTimeSlice_of_ne fields.velocity\n          (fun x \u21a6 next.velocity x 0) x ht.2.ne)\n    \u00b7 exact (Iteration.joinTimeSlabs_eq_left h.duration_pos.le hn.duration_pos.le _ _ 0\n        (Ico_subset_Icc_self ht)).trans (Function.update_of_ne ht.2.ne _ _)\n  have hright (t : \u211d) (ht : t \u2208 Icc T (T + S)) (x : \u211d) :\n      extended.vorticity x t = next.vorticity x (t - T) :=\n    Iteration.joinTimeSlabs_eq_right h.duration_pos.le hn.duration_pos.le\n      (fun x \u21a6 congrFun hwmatch x) x ht\n  refine \u27e8extended, rate, T + S, lt_add_of_pos_right T hn.duration_pos, hj, hagree, ?_, ?_, ?_\u27e9\n  \u00b7 exact (Iteration.continuous_deriv_joinTimeSlabs h.duration_pos.le hn.duration_pos.le\n      hlwx hnwx hwmatch).comp\n      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))\n  \u00b7 exact (Iteration.continuous_deriv_joinTimeSlabs h.duration_pos.le hn.duration_pos.le\n      hlux hnux humatch).comp\n      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))\n  \u00b7 obtain \u27e8K, V, hK, hV, hVrep\u27e9 := hgraph\n    choose W hW hWbase using fun t : Ico (0 : \u211d) T \u21a6 (hB t t.property).1\n    let Q : Icc (0 : \u211d) (T + S) \u2192 W^{2,2}(\u211d^1) := fun t \u21a6\n      if ht : (t : \u211d) < T then W \u27e8t, t.property.1, ht\u27e9\n      else V \u27e8(t : \u211d) - T, sub_nonneg.mpr (not_lt.mp ht),\n        sub_le_iff_le_add.mpr (by simpa only [add_comm S T] using t.property.2)\u27e9\n    refine \u27e8(B : \u211d) + K, Q, add_nonneg B.coe_nonneg hK, ?_, ?_\u27e9\n    \u00b7 intro t\n      by_cases ht : (t : \u211d) < T\n      \u00b7 simpa only [Q, dite_eq_left ht] using\n          (hW \u27e8t, t.property.1, ht\u27e9).trans (le_add_of_nonneg_right hK)\n      \u00b7 simpa only [Q, dite_eq_right ht] using\n          (hV \u27e8(t : \u211d) - T, sub_nonneg.mpr (not_lt.mp ht),\n            sub_le_iff_le_add.mpr (by simpa only [add_comm S T] using t.property.2)\u27e9).trans\n              (le_add_of_nonneg_left B.coe_nonneg)\n    \u00b7 intro t\n      by_cases ht : (t : \u211d) < T\n      \u00b7 have hi : (t : \u211d) \u2208 Ico 0 T := \u27e8t.property.1, ht\u27e9\n        simp only [Q, dite_eq_left ht, hWbase]\n        exact (hrep t hi).trans (.of_forall fun x \u21a6 ((hagree t hi).1 x).symm)\n      \u00b7 simpa only [Q, dite_eq_right ht] using\n          (hVrep \u27e8(t : \u211d) - T, sub_nonneg.mpr (not_lt.mp ht),\n            sub_le_iff_le_add.mpr (by simpa only [add_comm S T] using t.property.2)\u27e9).trans\n              (.of_forall fun x \u21a6 (hright t \u27e8not_lt.mp ht, t.property.2\u27e9 x).symm)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Extension.lean#L33"
+  },
+  "continuation-global": {
+    "name": "LocalInitialization.exists_global_of_fixed_profile_bounds",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+    "line": 93,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.exists_global_of_fixed_profile_bounds\n    {\u03b5 : \u211d} (p : LocalInitialization \u03b5) (h\u03b5 : \u03b5 \u2264 energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c\u2080) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f\u2080 F\u2080 < maxForcingEnergy) :\n    \u2203 g : GlobalNormalizedH2Trajectory p.datum, \u2200 t \u2208 Ico 0 p.duration,\n      (\u2200 x, g.fields.vorticity x t = p.fields.vorticity x t) \u2227\n      (\u2200 x, g.fields.velocity x t = p.fields.velocity x t) \u2227 g.rate t = p.rate t := by\n  rcases p.continuationSegment.exists_global_or_maximal with hglobal | \u27e8a, _, hmax, _\u27e9\n  \u00b7 exact hglobal\n  \u00b7 exact False.elim (p.not_isMax_of_fixed_profile_bounds a\n      h\u03b5 nonlocalCert refinedCert herror hmax)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean#L93"
+  },
+  "unique": {
+    "name": "DeGregorio.blowup_unique",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Blowup.lean",
+    "line": 70,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem _root_.DeGregorio.blowup_unique :\n    \u2203 (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (\u2200 t \u2208 Ico 0 p.duration,\n        (\u2200 x, g.fields.vorticity x t = p.fields.vorticity x t) \u2227\n        (\u2200 x, g.fields.velocity x t = p.fields.velocity x t) \u2227 g.rate t = p.rate t) \u2227\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) \u2227\n        (fun x \u21a6 physical.vorticity x 0) = p.datum \u2227\n        (fun x \u21a6 physical.velocity x 0) = hilbertPVVelocity p.datum \u2227\n        ContDiff \u211d \u221e (fun x \u21a6 physical.vorticity x 0) \u2227\n        HasCompactSupport (fun x \u21a6 physical.vorticity x 0) \u2227\n        (\u2200 x, ContinuousWithinAt (Function.uncurry physical.vorticity)\n          (univ \u00d7\u02e2 Ici 0) (x, 0)) \u2227\n        ContDiffOn \u211d 1 (Function.uncurry physical.vorticity) (univ \u00d7\u02e2 Ico 0 data.lifetime) \u2227\n        (\u2200 x, HasDerivWithinAt (physical.vorticity x)\n          (deriv (fun y \u21a6 physical.velocity y 0) x * p.datum x -\n            physical.velocity x 0 * deriv p.datum x) (Ici 0) 0) \u2227\n        IsClassicalSolutionFrom p.datum data.lifetime physical \u2227\n        (\u2200 (T' : \u211d) (other : Fields), IsClassicalSolutionFrom p.datum T' other \u2192\n          \u2200 t \u2208 Ico 0 (min data.lifetime T'), \u2200 x,\n            other.vorticity x t = physical.vorticity x t \u2227\n              other.velocity x t = physical.velocity x t) \u2227\n        (\u2200 t \u2208 Ico 0 data.lifetime, ContDiff \u211d \u221e (fun x \u21a6 physical.vorticity x t) \u2227\n          ContDiff \u211d \u221e (fun x \u21a6 physical.velocity x t)) \u2227\n        ContDiffOn \u211d \u221e (fun q : \u211d \u00d7 \u211d \u21a6 physical.vorticity q.1 q.2)\n          (univ \u00d7\u02e2 Ico 0 data.lifetime) \u2227\n        ContDiffOn \u211d \u221e (fun q : \u211d \u00d7 \u211d \u21a6 physical.velocity q.1 q.2)\n          (univ \u00d7\u02e2 Ico 0 data.lifetime) := by\n  obtain \u27e8p, g, hagree, hblowup, hw, hu, hsmooth, hcompact, htrace, hC1, hinitial\u27e9 :=\n    DeGregorio.blowup\n  have hrate : \u2200 \u03c4 \u2208 Ici (0 : \u211d), g.forwardRate \u03c4 \u2264 -(67 / 100) := fun _ h\u03c4 \u21a6\n    p.forwardRate_le g h\u03c4\n  have hclass := p.physical_isClassicalSolutionFrom g (by norm_num) hrate\n  have hsmoothSlice (t : \u211d) (ht : t \u2208 Ico 0 (DynamicRescalingData.ofRates g.forwardRate\n      g.forwardRate).lifetime) := p.physical_contDiff_vorticity g (by norm_num) hrate ht\n  obtain \u27e8hjointVorticity, hjointVelocity\u27e9 := p.physical_contDiffOn g (by norm_num) hrate\n  exact \u27e8p, g, hagree, hblowup, hw, hu, hsmooth, hcompact, htrace, hC1, hinitial, hclass,\n    fun T' other hother t ht x \u21a6\n      let h := hclass.eq_of_min hother t ht x\n      \u27e8h.1.symm, h.2.symm\u27e9,\n    fun t ht \u21a6 \u27e8hsmoothSlice t ht, hclass.contDiff_velocity ht (hsmoothSlice t ht)\u27e9,\n    hjointVorticity, hjointVelocity\u27e9",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Blowup.lean#L70"
+  },
+  "self-similar-form": {
+    "name": "LocalInitialization.tendstoUniformly_sub_asymptoticFields",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Similarity/Asymptotics.lean",
+    "line": 257,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.tendstoUniformly_sub_asymptoticFields :\n    TendstoUniformly\n      (fun t x \u21a6 (T - t) * ((physical).vorticity x t - result.asymptoticFields.vorticity x t))\n      0 (\ud835\udcdd[<] T) := by\n  set c := result.rate with hc\n  have hc0 : 0 < |c| := abs_pos.mpr result.rate_neg.ne\n  obtain \u27e8C, hC\u27e9 := result.exists_abs_profile_le\n  have h\u03ba : Tendsto (fun t \u21a6 (T - t) / A (\u03c4 t)) (\ud835\udcdd[<] T) (\ud835\udcdd |c|\u207b\u00b9) := by\n    have h := (p.vorticityScale_div_remainingTime_tendsto result).inv\u2080 hc0.ne'\n    simpa only [inv_div] using h\n  have h\u03bc : Tendsto (fun t \u21a6 |c| * ((T - t) * L (\u03c4 t))) (\ud835\udcdd[<] T) (\ud835\udcdd 1) := by\n    have h := (p.remainingTime_mul_spatialScale_tendsto result).const_mul |c|\n    rwa [mul_inv_cancel\u2080 hc0.ne'] at h\n  have H1 := (p.tendstoUniformly_rescaled_vorticity result).mul_tendsto h\u03ba hC\n  have H0 : TendstoUniformly (fun t x \u21a6 \u03a9 (|c| * ((T - t) * L (\u03c4 t)) * x)) \u03a9 (\ud835\udcdd[<] T) :=\n    fun u hu \u21a6 h\u03bc.eventually\n      (result.compact_profile.tendstoUniformly_comp_mul result.continuous_profile u hu)\n  have H2 := H0.mul_tendsto (tendsto_const_nhds (x := |c|\u207b\u00b9)) hC\n  have H3 := H1.sub H2\n  rw [Metric.tendstoUniformly_iff] at H3 \u22a2\n  intro \u03b5 h\u03b5\n  filter_upwards [H3 \u03b5 h\u03b5, self_mem_nhdsWithin] with t ht htT x\n  have hA := vorticityScale_ofRates_pos g.forwardRate g.forwardRate (\u03c4 t)\n  have hL := spatialScale_ofRates_pos g.forwardRate g.forwardRate (\u03c4 t)\n  have hTt : T - t \u2260 0 := (sub_pos.mpr htT).ne'\n  have hy := ht (x / L (\u03c4 t))\n  simp only [Pi.sub_apply, sub_self] at hy\n  rw [mul_div_cancel\u2080 x hL.ne'] at hy\n  have hx : |c| * ((T - t) * L (\u03c4 t)) * (x / L (\u03c4 t)) = |c| * ((T - t) * x) := by\n    field_simp\n  rw [hx] at hy\n  rw [Pi.zero_apply]\n  convert hy using 2\n  have hA0 := hA.ne'\n  have hc1 := hc0.ne'\n  simp only [PhysicalStationaryLimit.asymptoticFields, expandingSelfSimilarFields, \u2190 hc]\n  field_simp",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Similarity/Asymptotics.lean#L257"
+  },
+  "remark-quotient": {
+    "name": "LocalInitialization.exists_abs_physical_vorticity_div_le",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Similarity/Quotient.lean",
+    "line": 259,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.exists_abs_physical_vorticity_div_le :\n    \u2203 M, \u2200 t \u2208 Ico 0 (data).lifetime, \u2200 x, |(physical).vorticity x t / x| \u2264 M := by\n  obtain \u27e8M, hM0, hM\u27e9 := p.exists_abs_physical_vorticity_le g\n  refine \u27e8M, fun t ht x \u21a6 ?_\u27e9\n  rcases eq_or_ne x 0 with rfl | hx\n  \u00b7 rw [div_zero, abs_zero]\n    exact hM0\n  \u00b7 rw [abs_div, div_le_iff\u2080 (abs_pos.mpr hx)]\n    exact hM t ht x",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Similarity/Quotient.lean#L259"
+  },
+  "profile-energy": {
+    "name": "LocalInitialization.profile_energy",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Convergence/Derivative.lean",
+    "line": 89,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.profile_energy :\n    WeightedEnergyIntegrable originCutoff rightCutoff f\u2080 (fun x \u21a6 \u03a9 x - f\u2080 x) \u2227\n      weightedEnergySquared originCutoff rightCutoff f\u2080 (fun x \u21a6 \u03a9 x - f\u2080 x) \u2264\n        energyThreshold ^ 2 := by\n  have h\u03c1 := g.continuous_forwardRate\n  have hrate : \u2200 s \u2208 Ici (0 : \u211d), g.forwardRate s \u2264 -(67 / 100) :=\n    fun _ hs \u21a6 p.forwardRate_le g hs\n  have hT := result.lifetime_pos\n  have hw0 : 0 \u2264\u1d50[\u03bd] weight :=\n    (ae_restrict_mem measurableSet_Ioo).mono fun _ hx \u21a6 (weight_pos hx).le\n  have h\u03c80 : \u2200 x \u2208 Ioo (0 : \u211d) 10, 0 \u2264 \u03c8 x :=\n    fun _ hx \u21a6 (derivativeEnergyWeight_pos hx (interpolatedProfile_exactSlopes_neg hx)).le\n  have hf\u2080 : Continuous f\u2080 :=\n    (exists_lipschitzWith_interpolatedProfile exactSlopes).choose_spec.continuous\n  -- Forward slices, extended constantly before time zero.\n  set \u03c3 : \u211d \u2192 \u211d := fun t \u21a6 max (\u03c4 t) 0 with h\u03c3def\n  have h\u03c3 (t : \u211d) : 0 \u2264 \u03c3 t := le_max_right _ _\n  have h\u03c3\u03c4 : \u2200\u1da0 t in \ud835\udcdd[<] T, \u03c3 t = \u03c4 t := by\n    filter_upwards [Ioo_mem_nhdsLT hT] with t ht\n    exact max_eq_left (rescaledTime_ofRates_nonneg h\u03c1 (by norm_num) hrate \u27e8ht.1.le, ht.2\u27e9)\n  have hG (t x : \u211d) : DynamicRescalingData.vorticityScale data (\u03c4 t) *\n      (physicallyReconstructedFields data (actualFields g.fields.vorticity)).vorticity\n        (DynamicRescalingData.spatialScale data (\u03c4 t) * x) t = g.fields.vorticity x (\u03c4 t) :=\n    vorticityScale_mul_physicallyReconstructedFields x t\n  -- The base coordinates converge in `L\u00b2`.\n  have hbase : Tendsto (fun t \u21a6 realLineCoordinateCLM (baseIndex 1 1) (g.sliceH1 (\u03c4 t)))\n      (\ud835\udcdd[<] T) (\ud835\udcdd (realLineCoordinateCLM (baseIndex 1 1) result.profile)) := by\n    rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']\n    refine result.vorticity_L2_tendsto.congr' ?_\n    filter_upwards [h\u03c3\u03c4] with t ht\n    apply eLpNorm_congr_ae\n    filter_upwards [realLineCoordinate_ae_representative (g.sliceH1 (\u03c4 t)),\n      realLineCoordinate_ae_representative result.profile] with x hx hU\n    rw [Pi.sub_apply, hx, hU, g.realLineRepresentative_sliceH1, hG]\n    change _ = g.fields.vorticity x (\u03c3 t) - _\n    rw [ht]\n  -- The `L\u00b2(\u03c6)` part of the energy converges.\n  have hfin (t : \u211d) :\n      MemLp (fun x \u21a6 (g.fields.vorticity x (\u03c3 t) - f\u2080 x) * \u221a(weight x)) 2 \u03bd :=\n    memLp_mul_sqrt_of_integrable_weighted_sq_ae\n      ((g.contDiff_one_vorticity (h\u03c3 t)).continuous.sub hf\u2080).aestronglyMeasurable\n      measurable_weight.aestronglyMeasurable hw0\n      (p.global_weightedEnergyIntegrable g (h\u03c3 t)).vorticity\n  have hlim := result.memLp_weighted\n  set X : \u211d \u2192 \u211d := fun t \u21a6 \u222b x in Ioo 0 10, (g.fields.vorticity x (\u03c3 t) - f\u2080 x) ^ 2 * weight x\n    with hXdef\n  set X' : \u211d := \u222b x in Ioo 0 10, (\u03a9 x - f\u2080 x) ^ 2 * weight x with hX'def\n  have hsq {q : \u211d \u2192 \u211d} (hq : MemLp (fun x \u21a6 q x * \u221a(weight x)) 2 \u03bd) :\n      \u2016hq.toLp _\u2016 ^ 2 = \u222b x in Ioo 0 10, q x ^ 2 * weight x := by\n    rw [norm_toLp_mul_sqrt_eq_sqrt_integral hq hw0, Real.sq_sqrt (setIntegral_nonneg\n      measurableSet_Ioo fun x hx \u21a6 mul_nonneg (sq_nonneg _) (weight_pos hx).le)]\n  have hX : Tendsto X (\ud835\udcdd[<] T) (\ud835\udcdd X') := by\n    have hconv : Tendsto (fun t \u21a6 (hfin t).toLp _) (\ud835\udcdd[<] T) (\ud835\udcdd (hlim.toLp _)) := by\n      rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm']\n      refine result.vorticity_weighted_tendsto.congr' ?_\n      filter_upwards [h\u03c3\u03c4] with t ht\n      apply eLpNorm_congr_ae\n      filter_upwards [(hfin t).coeFn_toLp, hlim.coeFn_toLp] with x hx hU\n      rw [Pi.sub_apply, hx, hU, hG, ht]\n      ring\n    have h := ((continuous_norm.tendsto _).comp hconv).pow 2\n    simp only [Function.comp_def, hsq] at h\n    exact h\n  -- Each slice obeys the derivative bound with the remaining energy.\n  have henergy (t : \u211d) : IntegrableOn\n      (fun x \u21a6 (realLineCoordinateCLM (singleDerivIndex 1 0) (g.sliceH1 (\u03c4 t)) x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x) (Ioo 0 10) \u2227\n      \u222b x in Ioo 0 10, (realLineCoordinateCLM (singleDerivIndex 1 0) (g.sliceH1 (\u03c4 t)) x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x \u2264 50 * (energyThreshold ^ 2 - X t) := by\n    have hae := ae_deriv_realLineRepresentative_sub (g.sliceH1 (\u03c4 t))\n    rw [g.realLineRepresentative_sliceH1] at hae\n    have hcongr : (fun x \u21a6 deriv (fun y \u21a6 g.fields.vorticity y (\u03c3 t) - f\u2080 y) x ^ 2 * \u03c8 x)\n        =\u1d50[\u03bd] fun x \u21a6 (realLineCoordinateCLM (singleDerivIndex 1 0) (g.sliceH1 (\u03c4 t)) x -\n          deriv f\u2080 x) ^ 2 * \u03c8 x := by\n      filter_upwards [hae] with x hx\n      rw [hx]\n    have hint := (p.global_weightedEnergyIntegrable g (h\u03c3 t)).derivative\n    refine \u27e8hint.congr hcongr, ?_\u27e9\n    rw [\u2190 integral_congr_ae hcongr]\n    have hE := p.energy_le g (h\u03c3 t)\n    rw [weightedEnergySquared_eq_weak_energies] at hE\n    have hmix : \u222b x in Ioo 0 10, deriv (fun y \u21a6 g.fields.vorticity y (\u03c3 t) - f\u2080 y) x ^ 2 *\n        derivativeWeight x = (1 / 50) * \u222b x in Ioo 0 10,\n          deriv (fun y \u21a6 g.fields.vorticity y (\u03c3 t) - f\u2080 y) x ^ 2 * \u03c8 x := by\n      rw [\u2190 integral_const_mul]\n      exact integral_congr_ae (ae_of_all _ fun x \u21a6 by simp only [derivativeWeight_eq]; ring)\n    rw [hmix] at hE\n    change X t + _ \u2264 _ at hE\n    linarith\n  have hM : Tendsto (fun t \u21a6 50 * (energyThreshold ^ 2 - X t)) (\ud835\udcdd[<] T)\n      (\ud835\udcdd (50 * (energyThreshold ^ 2 - X'))) :=\n    (tendsto_const_nhds.sub hX).const_mul 50\n  obtain \u27e8hint, hbound\u27e9 := integral_sq_realLineDerivative_sub_mul_le\n    (fun t \u21a6 p.norm_sliceH1_le g (\u03c4 t)) hbase\n    Stability.Nonlocal.Canonical.continuousOn_profile_deriv\n    (LinearStability.continuousOn_derivativeEnergyWeight\n      (exists_lipschitzWith_interpolatedProfile exactSlopes).choose_spec.continuous.continuousOn\n      fun x hx \u21a6 (interpolatedProfile_exactSlopes_neg hx).ne)\n    h\u03c80 hM (Eventually.of_forall henergy)\n  -- Back to the derivative of `\u03a9 - f\u2080`.\n  have hcongr : (fun x \u21a6 deriv (fun y \u21a6 \u03a9 y - f\u2080 y) x ^ 2 * \u03c8 x) =\u1d50[\u03bd]\n      fun x \u21a6 (realLineCoordinateCLM (singleDerivIndex 1 0) result.profile x -\n        deriv f\u2080 x) ^ 2 * \u03c8 x := by\n    filter_upwards [ae_deriv_realLineRepresentative_sub result.profile] with x hx\n    rw [hx]\n  have hvort : IntegrableOn (fun x \u21a6 (\u03a9 x - f\u2080 x) ^ 2 * weight x) (Ioo 0 10) := by\n    have h := (memLp_two_iff_integrable_sq hlim.aestronglyMeasurable).mp hlim\n    refine h.congr ?_\n    filter_upwards [hw0] with x hx\n    rw [mul_pow, Real.sq_sqrt hx]\n  refine \u27e8\u27e8hvort, hint.congr hcongr.symm\u27e9, ?_\u27e9\n  rw [weightedEnergySquared_eq_weak_energies]\n  have hmix : \u222b x in Ioo 0 10, deriv (fun y \u21a6 \u03a9 y - f\u2080 y) x ^ 2 * derivativeWeight x =\n      (1 / 50) * \u222b x in Ioo 0 10, deriv (fun y \u21a6 \u03a9 y - f\u2080 y) x ^ 2 * \u03c8 x := by\n    rw [\u2190 integral_const_mul]\n    exact integral_congr_ae (ae_of_all _ fun x \u21a6 by simp only [derivativeWeight_eq]; ring)\n  rw [hmix, integral_congr_ae hcongr]\n  change X' + _ \u2264 _\n  linarith",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Derivative.lean#L89"
+  },
+  "barrier-used": {
+    "name": "energySquared_le_of_error_sq_lt",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/Stability/EnergyBarrier.lean",
+    "line": 87,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem energySquared_le_of_error_sq_lt\n    {e rate : \u211d \u2192 \u211d} {a b decay cubic error radius : \u211d}\n    (hradius : 0 < radius) (hgap : 0 < decay / 2 - cubic * radius)\n    (he : ContinuousOn e (Icc a b))\n    (hderiv : \u2200 t \u2208 Ico a b, HasDerivWithinAt e (rate t) (Ici t) t)\n    (hbound : \u2200 t \u2208 Ico a b, e t \u2264 radius ^ 2 \u2192\n      rate t \u2264 -decay * e t + 2 * cubic * \u221a(e t) ^ 3 + 2 * error * \u221a(e t))\n    (herror : error ^ 2 < (radius * (decay / 2 - cubic * radius)) ^ 2)\n    (hinit : e a \u2264 radius ^ 2) : \u2200 t \u2208 Icc a b, e t \u2264 radius ^ 2 :=\n  energySquared_le_of_inward_rate hradius.le he hderiv hbound\n    (cubic_energy_rate_neg_of_error_sq_lt hradius hgap herror) hinit",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean#L87"
+  },
+  "slopes-integer": {
+    "name": "slope_error_of_integer_rows",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "revision": "main",
+    "path": "PDE/Analysis/Approximation/Splines/HermiteResidual.lean",
+    "line": 286,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem slope_error_of_integer_rows (mesh : StrictKnotMesh (n + 2)) (p q D B : \u2115)\n    (hD : 0 < D)\n    (hmesh : \u2200 i, width mesh i = (p : \u211d) / q) (v m : \u2115 \u2192 \u2124)\n    (value : Fin (n + 3) \u2192 \u211d) (hvalue : \u2200 i, value i = realVector D v i)\n    (hrows : \u2200 i : Fin (n + 3),\n      |uniformIntegerResidual n p q v m i.val| \u2264 uniformIntegerMargin p i.val * B) :\n    \u2016realVector D m - slopes mesh value (backwardDifference value ((p : \u211d) / q))\u2016 \u2264\n      (B : \u211d) / D := by\n  -- a strict mesh has positive widths, so `p / q > 0` forces `p, q > 0`\n  have hpq : (0 : \u211d) < (p : \u211d) / q := hmesh 0 \u25b8 width_pos mesh 0\n  have hp : 0 < p := Nat.pos_of_ne_zero fun h \u21a6 by simp [h] at hpq\n  have hq : 0 < q := Nat.pos_of_ne_zero fun h \u21a6 by simp [h] at hpq\n  rw [funext hvalue]\n  let finalSlope := backwardDifference (n := n) (realVector D v) ((p : \u211d) / q)\n  refine CAS.Numerics.norm_sub_le_of_integer_rows\n    (matrix mesh) (rowMargin mesh) (rightHandSide mesh (realVector D v) finalSlope)\n    (slopes mesh (realVector D v) finalSlope) (realVector D m)\n    ((solution_iff mesh (realVector D v) _ finalSlope).mpr\n      (slopes_conditions mesh (realVector D v) finalSlope))\n    D B hD (fun i \u21a6 uniformIntegerResidual n p q v m i.val)\n    (fun i \u21a6 uniformIntegerMargin p i.val) (fun i \u21a6 uniformRowScale n p q i.val)\n    ?_ (rowMargin_pos mesh) (fun i \u21a6 (rowMargin_eq mesh i).le) ?_ ?_ hrows\n  \u00b7 intro i\n    unfold uniformRowScale\n    split_ifs <;> positivity\n  \u00b7 intro i\n    have hpR : (p : \u211d) \u2260 0 := by exact_mod_cast hp.ne'\n    refine Fin.cases ?_ (fun j \u21a6 ?_) i\n    \u00b7 simp [uniformIntegerMargin, uniformRowScale, hpR]\n    \u00b7 refine Fin.lastCases ?_ (fun k \u21a6 ?_) j\n      \u00b7 rw [Fin.succ_last, rowMargin_last]\n        simp [uniformIntegerMargin, uniformRowScale, hpR]\n      \u00b7 rw [rowMargin_interior, hmesh, hmesh]\n        have hfirst : k.val + 1 \u2260 0 := by omega\n        have hlast : k.val + 1 \u2260 n + 2 := by have := k.isLt; omega\n        simp only [uniformIntegerMargin, uniformRowScale, Fin.val_castSucc, Fin.val_succ,\n          hfirst, hlast, ite_false, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast]\n        ring\n  \u00b7 intro i\n    exact residual_eq_uniformInteger mesh p q D hp hq hD hmesh v m i",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/HermiteResidual.lean#L286"
+  },
+  "replay": {
+    "name": "stage_matches",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Profiles/Data/Replay.lean",
+    "line": 462,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem stage_matches (region : Fin 63) : \u2200 k \u2264 30, (stage region k).Matches k := by\n  intro k\n  induction k with\n  | zero =>\n      intro _\n      exact initialCheck_sound (stage region 0) (initial_checks region)\n  | succ k ih =>\n      intro hk\n      exact transitionCheck_sound (stage region k) (stage region (k + 1)) k\n        (ih (by omega)) (transition_checks region \u27e8k, by omega\u27e9)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean#L462"
+  },
+  "physical-blowup": {
+    "name": "IsClassicalRescaledSolutionOn.exists_physical_stationary_blowup_on_Ioo_of_energy_bound",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Physical/Convergence.lean",
+    "line": 337,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem IsClassicalRescaledSolutionOn.exists_physical_stationary_blowup_on_Ioo_of_energy_bound\n    (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw (Ioi 0))\n    (hcontinuous : Continuous (fun x \u21a6 fields.vorticity x 0))\n    (hcompact : HasCompactSupport (fun x \u21a6 fields.vorticity x 0))\n    (hcl : Continuous cl) (hcw : Continuous cw)\n    {a \u03b4 : \u211d} (ha : 0 < a) (h\u03b4 : 0 < \u03b4)\n    (evolution : \u2200 s \u2208 Ici a, LocalEvolution fields.vorticity s)\n    (slice : \u2200 s \u2208 Ioi (0 : \u211d), SpatialSlice fields.vorticity s)\n    (hnormalized : \u2200 s \u2208 Ioi (0 : \u211d), fields.velocity 0 s = 0)\n    (hcl_normalized : \u2200 s \u2208 Ioi (0 : \u211d), cl s = -fields.velocity 10 s / 10)\n    (hcw_normalized : \u2200 s \u2208 Ioi (0 : \u211d), cw s = cl s)\n    (henergy : \u2200 s \u2208 Ici a, energy fields.vorticity s \u2264\n      energy fields.vorticity a * Real.exp (-(2 * \u03b4) * (s - a))) :\n    Nonempty (PhysicalStationaryBlowup fields cl cw (Ioo 0 (data).lifetime)) := by\n  obtain \u27e8hequal, hrate\u27e9 := hsol.normalized_rates_on_Ici_of_positive_time\n    hcl hcw slice hnormalized hcl_normalized hcw_normalized\n  have h\u03b3 : (0 : \u211d) < 67 / 100 := by norm_num\n  obtain \u27e8_, hphysical\u27e9 := hsol.physicallyReconstructedFields_open_interval\n    hcl hcw h\u03b3 hrate\n  obtain \u27e8result\u27e9 := hsol.exists_physical_stationary_limit_of_energy_bound_on\n    hcl hcw h\u03b3 hrate hequal hphysical h\u03b4 (fun _ hs \u21a6 ha.trans_le hs) evolution\n    (fun s hs \u21a6 slice s (ha.trans_le hs))\n    (fun s hs \u21a6 hnormalized s (ha.trans_le hs))\n    (fun s hs \u21a6 hcl_normalized s (ha.trans_le hs))\n    (fun s hs \u21a6 hcw_normalized s (ha.trans_le hs)) henergy\n  have hsupport (s : \u211d) (hs : s \u2208 Ici (0 : \u211d)) :\n      HasCompactSupport (fun x \u21a6 fields.vorticity x s) := by\n    rcases hs.eq_or_lt with rfl | hs\n    \u00b7 exact hcompact\n    \u00b7 exact (slice s hs).hasCompactSupport\n  obtain \u27e8blowup, _\u27e9 := result.exists_blowup_on_Ioo hsol hcontinuous hcl hcw\n    h\u03b3 hrate hsupport\n  exact \u27e8blowup\u27e9",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Convergence.lean#L337"
+  },
+  "global-rate": {
+    "name": "LocalInitialization.global_rate_le_neg",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "revision": "main",
+    "path": "DeGregorio/Dynamics/Continuation/GlobalTraces.lean",
+    "line": 126,
+    "status": "Source declaration with its assumptions",
+    "code": "theorem LocalInitialization.global_rate_le_neg\n    {\u03b5 : \u211d} (p : LocalInitialization \u03b5)\n    (g : GlobalNormalizedH2Trajectory p.datum) (h\u03b5 : \u03b5 \u2264 energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c\u2080) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f\u2080 F\u2080 < maxForcingEnergy)\n    {t : \u211d} (ht : 0 \u2264 t) :\n    g.rate t \u2264 -67 / 100 :=\n  p.global_rate_le_neg_of_energy g ht\n    (p.global_weightedEnergySquared_le_threshold g h\u03b5 nonlocalCert refinedCert herror ht)",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalTraces.lean#L126"
+  },
+  "dg-current": {
+    "name": "DeGregorio.blowup",
+    "path": "DeGregorio/Outline.lean",
+    "line": 234,
+    "code": "theorem _root_.DeGregorio.blowup :\n    \u2203 (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (\u2200 t \u2208 Ico 0 p.duration,\n        (\u2200 x, g.fields.vorticity x t = p.fields.vorticity x t) \u2227\n        (\u2200 x, g.fields.velocity x t = p.fields.velocity x t) \u2227 g.rate t = p.rate t) \u2227\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) \u2227\n        (fun x \u21a6 physical.vorticity x 0) = p.datum \u2227\n        (fun x \u21a6 physical.velocity x 0) = hilbertPVVelocity p.datum \u2227\n        ContDiff \u211d \u221e (fun x \u21a6 physical.vorticity x 0) \u2227\n        HasCompactSupport (fun x \u21a6 physical.vorticity x 0) \u2227\n        (\u2200 x, ContinuousWithinAt (Function.uncurry physical.vorticity)\n          (univ \u00d7\u02e2 Ici 0) (x, 0)) \u2227\n        ContDiffOn \u211d 1 (Function.uncurry physical.vorticity) (univ \u00d7\u02e2 Ico 0 data.lifetime) \u2227\n        \u2200 x, HasDerivWithinAt (physical.vorticity x)\n          (deriv (fun y \u21a6 physical.velocity y 0) x * p.datum x -\n            physical.velocity x 0 * deriv p.datum x) (Ici 0) 0 := by\n  have hforcing := canonical_forcing_energy_le.trans_lt stabilityBudget_valid.forcing_lt\n  obtain \u27e8p\u27e9 := exists_normalized_local_trajectory_below_threshold\n  obtain \u27e8g, hagree\u27e9 := p.exists_global_of_fixed_profile_bounds le_rfl\n    Stability.Nonlocal.Canonical.profileCertificate.toNonlocalCertificate\n    Stability.Refined.Canonical.refined_certificate hforcing\n  obtain \u27e8hblowup, hw, hu, hsmooth, hcompact, htrace\u27e9 :=\n    p.physical_stationary_blowup g le_rfl Stability.Nonlocal.Canonical.profileCertificate\n      Stability.Refined.Canonical.refined_certificate hforcing\n  have hrate : \u2200 \u03c4 \u2208 Ici (0 : \u211d), g.forwardRate \u03c4 \u2264 -(67 / 100) := fun _ h\u03c4 \u21a6\n    p.forwardRate_le g h\u03c4\n  obtain \u27e8hC1, hinitial\u27e9 := p.physical_initial_regularity g (by norm_num) hrate\n  exact \u27e8p, g, hagree, hblowup, hw, hu, hsmooth, hcompact, htrace, hC1, hinitial\u27e9",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L234"
+  },
+  "dg-classical-definition": {
+    "name": "IsClassicalSolution",
+    "path": "DeGregorio/Comparator/Definitions.lean",
+    "line": 55,
+    "code": "structure IsClassicalSolution (T : \u211d) (w : \u211d \u2192 \u211d \u2192 \u211d) : Prop where\n  regular : ContDiffOn \u211d 1 (Function.uncurry w) (univ \u00d7\u02e2 Ico 0 T)\n  compact_support : \u2200 t \u2208 Ico 0 T, HasCompactSupport (w \u00b7 t)\n  equation : \u2203 u ux : \u211d \u2192 \u211d \u2192 \u211d,\n    (\u2200 t \u2208 Ico 0 T, \u2200 x, HasHilbertTransformAt (w \u00b7 t) x (ux x t)) \u2227\n    (\u2200 t \u2208 Ico 0 T, u 0 t = 0 \u2227 \u2200 x, HasDerivAt (u \u00b7 t) (ux x t) x) \u2227\n    (\u2200 t \u2208 Ico 0 T, \u2200 x,\n      derivWithin (w x \u00b7) (Ici 0) t + u x t * deriv (w \u00b7 t) x = ux x t * w x t)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean#L55"
+  },
+  "dg-convergence-definition": {
+    "name": "IsAsymptoticallySelfSimilarSingularity",
+    "path": "DeGregorio/Comparator/Definitions.lean",
+    "line": 110,
+    "code": "structure IsAsymptoticallySelfSimilarSingularity (T : \u211d) (w : \u211d \u2192 \u211d \u2192 \u211d) (\u03a9 : \u211d \u2192 \u211d)\n    (cl c\u03c9 : \u211d) : Prop where\n  blowup : \u2200 M : \u211d, \u2200\u1da0 t in \ud835\udcdd[<] T, \u2203 x, M < |w x t|\n  profile : IsSelfSimilarProfile \u03a9 cl c\u03c9\n  profile_ne_zero : \u00ac \u03a9 =\u1d50[volume] 0\n  c\u03c9_neg : c\u03c9 < 0\n  converges : \u2203 C\u03c9 Cl : \u211d \u2192 \u211d, (\u2200 t \u2208 Ico 0 T, 0 < C\u03c9 t \u2227 0 < Cl t) \u2227\n    Tendsto\n      (fun t \u21a6 \u222b\u207b x, ENNReal.ofReal (convergenceWeight x * (C\u03c9 t * w (Cl t * x) t - \u03a9 x) ^ 2))\n      (\ud835\udcdd[<] T) (\ud835\udcdd 0)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean#L110"
+  },
+  "dg-comparator-solution": {
+    "name": "deGregorio_blowup",
+    "path": "DeGregorio/Comparator/Solution.lean",
+    "line": 414,
+    "code": "theorem deGregorio_blowup :\n    \u2203 w\u2080 : \u211d \u2192 \u211d, ContDiff \u211d \u221e w\u2080 \u2227 HasCompactSupport w\u2080 \u2227\n      \u2203 T > 0, \u2203 w : \u211d \u2192 \u211d \u2192 \u211d, IsClassicalSolution T w \u2227 (\u2200 x, w x 0 = w\u2080 x) \u2227\n        \u2203 \u03a9 : \u211d \u2192 \u211d, \u2203 cl c\u03c9 : \u211d,\n          IsExpandingAsymptoticallySelfSimilarSingularity T w \u03a9 cl c\u03c9 \u2227\n          scalingExponent cl c\u03c9 = -1 \u2227 HasCompactSupport \u03a9 \u2227 \u2203 \u03a9', HasH1Derivative \u03a9 \u03a9' := by\n  obtain \u27e8p, g, h\u27e9 := DeGregorio.blowup\n  dsimp only at h\n  obtain \u27e8-, \u27e8blow\u27e9, hw0, -, -, -, -, hC1, hinit\u27e9 := h\n  obtain \u27e8hclassical, hsingular, hH1\u27e9 := solution_of_blowup p g blow hw0 hC1 hinit\n  exact \u27e8p.datum, p.smooth, p.compact, _, blow.lifetime_pos, _, hclassical,\n    fun x \u21a6 congrFun hw0 x, _, blow.rate, blow.rate, hsingular, blow.similarity_exponent,\n    blow.compact_profile, _, hH1\u27e9",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean#L414"
+  },
+  "dg-weight-bridge": {
+    "name": "tendsto_lintegral_weight_of_odd",
+    "path": "DeGregorio/Comparator/Solution.lean",
+    "line": 69,
+    "code": "theorem tendsto_lintegral_weight_of_odd {\u03b9 : Type*} {l : Filter \u03b9} {D : \u03b9 \u2192 \u211d \u2192 \u211d}\n    {\u03c6 : \u211d \u2192 \u211d} {c : \u211d} (hc : 0 < c) (h\u03c6m : Measurable \u03c6)\n    (h\u03c6 : \u2200 x \u2208 Ioo (0 : \u211d) 10, c / x ^ 4 \u2264 \u03c6 x)\n    (hgood : \u2200\u1da0 i in l, Measurable (D i) \u2227 \u2200 x, D i (-x) = -D i x)\n    (hL2 : Tendsto (fun i \u21a6 \u222b\u207b x, ENNReal.ofReal (D i x ^ 2)) l (\ud835\udcdd 0))\n    (hW : Tendsto (fun i \u21a6 \u222b\u207b x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * \u03c6 x)) l (\ud835\udcdd 0)) :\n    Tendsto (fun i \u21a6 \u222b\u207b x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2)) l (\ud835\udcdd 0) := by\n  set K : \u211d\u22650\u221e := 2 * ENNReal.ofReal (1 / c) with hK\n  have hc' : 0 \u2264 1 / c := (one_div_pos.mpr hc).le\n  have hbound : \u2200 i, Measurable (D i) \u2192 (\u2200 x, D i (-x) = -D i x) \u2192\n      \u222b\u207b x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2) \u2264\n        2 * (\u222b\u207b x, ENNReal.ofReal (D i x ^ 2)) +\n          K * \u222b\u207b x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * \u03c6 x) := by\n    intro i hmeas hi\n    set W := \u222b\u207b x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * \u03c6 x) with hWdef\n    set F : \u211d \u2192 \u211d\u22650\u221e := fun x \u21a6 ENNReal.ofReal (D i x ^ 2) with hFdef\n    set G : \u211d \u2192 \u211d\u22650\u221e := fun x \u21a6 ENNReal.ofReal (D i x ^ 2 / x ^ 4) with hGdef\n    have hFm : Measurable F := ENNReal.measurable_ofReal.comp (hmeas.pow_const 2)\n    have hGm : Measurable G := ENNReal.measurable_ofReal.comp\n      ((hmeas.pow_const 2).div (measurable_id.pow_const 4))\n    have hsplit : (fun x \u21a6 ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2)) =\n        fun x \u21a6 F x + G x := by\n      funext x\n      simp only [hFdef, hGdef]\n      rw [\u2190 ENNReal.ofReal_add (sq_nonneg _) (div_nonneg (sq_nonneg _) (by positivity))]\n      congr 1\n      ring\n    have hGeven : \u2200 x, G (-x) = G x := by\n      intro x\n      simp only [hGdef]\n      congr 1\n      rw [hi x]\n      ring\n    have hout : \u222b\u207b x in (Ioo (-1 : \u211d) 1)\u1d9c, G x \u2264 \u222b\u207b x, F x := by\n      refine (setLIntegral_mono hFm fun x hx \u21a6 ?_).trans (setLIntegral_le_lintegral _ _)\n      simp only [hFdef, hGdef]\n      apply ENNReal.ofReal_le_ofReal\n      have h1 : 1 \u2264 |x| := by\n        by_contra hlt\n        exact hx (abs_lt.mp (not_le.mp hlt))\n      have h4 : 1 \u2264 x ^ 4 := by\n        have h := one_le_pow\u2080 (n := 4) h1\n        rwa [pow_abs, abs_of_nonneg (by positivity)] at h\n      exact div_le_self (sq_nonneg _) h4\n    have hpos : \u222b\u207b x in Ioo (0 : \u211d) 1, G x \u2264 ENNReal.ofReal (1 / c) * W := by\n      calc \u222b\u207b x in Ioo (0 : \u211d) 1, G x\n          \u2264 \u222b\u207b x in Ioo (0 : \u211d) 1, ENNReal.ofReal (1 / c) *\n              ENNReal.ofReal (D i x ^ 2 * \u03c6 x) := by\n            refine setLIntegral_mono' measurableSet_Ioo fun x hx \u21a6 ?_\n            simp only [hGdef]\n            rw [\u2190 ENNReal.ofReal_mul hc']\n            apply ENNReal.ofReal_le_ofReal\n            have hx10 : x \u2208 Ioo (0 : \u211d) 10 := \u27e8hx.1, by linarith [hx.2]\u27e9\n            have hx4 : 0 < x ^ 4 := by have := hx.1; positivity\n            have h\u03c6x := h\u03c6 x hx10\n            rw [div_le_iff\u2080 hx4] at h\u03c6x\n            rw [div_le_iff\u2080 hx4]\n            have hD := sq_nonneg (D i x)\n            calc D i x ^ 2 = 1 / c * (D i x ^ 2 * c) := by field_simp\n              _ \u2264 1 / c * (D i x ^ 2 * (\u03c6 x * x ^ 4)) := by gcongr\n              _ = 1 / c * (D i x ^ 2 * \u03c6 x) * x ^ 4 := by ring\n        _ = ENNReal.ofReal (1 / c) *\n              \u222b\u207b x in Ioo (0 : \u211d) 1, ENNReal.ofReal (D i x ^ 2 * \u03c6 x) :=\n            lintegral_const_mul _ (ENNReal.measurable_ofReal.comp\n              ((hmeas.pow_const 2).mul h\u03c6m))\n        _ \u2264 ENNReal.ofReal (1 / c) * W := by\n            gcongr\n            exact lintegral_mono_set (Ioo_subset_Ioo_right (by norm_num))\n    have hneg : \u222b\u207b x in Ioo (-1 : \u211d) 0, G x = \u222b\u207b x in Ioo (0 : \u211d) 1, G x := by\n      have h := (Measure.measurePreserving_neg (volume : Measure \u211d)).setLIntegral_comp_preimage\n        (measurableSet_Ioo (a := (-1 : \u211d)) (b := 0)) hGm\n      have hpre : (Neg.neg \u207b\u00b9' Ioo (-1 : \u211d) 0) = Ioo 0 1 := by\n        ext x\n        simp only [mem_preimage, mem_Ioo]\n        constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]\n      rw [hpre] at h\n      simp only [hGeven] at h\n      exact h.symm\n    have hin : \u222b\u207b x in Ioo (-1 : \u211d) 1, G x \u2264\n        (\u222b\u207b x in Ioo (-1 : \u211d) 0, G x) + \u222b\u207b x in Ioo (0 : \u211d) 1, G x := by\n      have hsub : Ioo (-1 : \u211d) 1 \u2286 Ioo (-1 : \u211d) 0 \u222a Ico 0 1 := by\n        intro x hx\n        rcases lt_or_ge x 0 with h | h\n        \u00b7 exact Or.inl \u27e8hx.1, h\u27e9\n        \u00b7 exact Or.inr \u27e8h, hx.2\u27e9\n      calc \u222b\u207b x in Ioo (-1 : \u211d) 1, G x\n          \u2264 \u222b\u207b x in Ioo (-1 : \u211d) 0 \u222a Ico 0 1, G x := lintegral_mono_set hsub\n        _ \u2264 (\u222b\u207b x in Ioo (-1 : \u211d) 0, G x) + \u222b\u207b x in Ico (0 : \u211d) 1, G x :=\n            lintegral_union_le _ _ _\n        _ = (\u222b\u207b x in Ioo (-1 : \u211d) 0, G x) + \u222b\u207b x in Ioo (0 : \u211d) 1, G x := by\n            rw [setLIntegral_congr (Ioo_ae_eq_Ico (\u03bc := volume)).symm]\n    have hI : \u222b\u207b x in Ioo (-1 : \u211d) 1, G x \u2264 2 * (ENNReal.ofReal (1 / c) * W) := by\n      refine hin.trans ?_\n      rw [hneg, \u2190 two_mul]\n      gcongr\n    have e1 : \u222b\u207b x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2) =\n        (\u222b\u207b x, F x) + ((\u222b\u207b x in Ioo (-1 : \u211d) 1, G x) + \u222b\u207b x in (Ioo (-1 : \u211d) 1)\u1d9c, G x) := by\n      rw [hsplit, lintegral_add_left hFm, lintegral_add_compl _ measurableSet_Ioo]\n    rw [e1]\n    calc (\u222b\u207b x, F x) + ((\u222b\u207b x in Ioo (-1 : \u211d) 1, G x) + \u222b\u207b x in (Ioo (-1 : \u211d) 1)\u1d9c, G x)\n        \u2264 (\u222b\u207b x, F x) + (2 * (ENNReal.ofReal (1 / c) * W) + \u222b\u207b x, F x) :=\n          add_le_add le_rfl (add_le_add hI hout)\n      _ = 2 * (\u222b\u207b x, F x) + K * W := by rw [hK]; ring\n  have hlim : Tendsto (fun i \u21a6 2 * (\u222b\u207b x, ENNReal.ofReal (D i x ^ 2)) +\n      K * \u222b\u207b x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * \u03c6 x)) l (\ud835\udcdd 0) := by\n    have h1 := ENNReal.Tendsto.const_mul (a := 2) hL2 (Or.inr (by norm_num))\n    have h2 := ENNReal.Tendsto.const_mul (a := K) hW (Or.inr (by\n      rw [hK]; exact ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top))\n    simpa only [mul_zero, add_zero] using h1.add h2\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim\n    (Eventually.of_forall fun _ \u21a6 zero_le) ?_\n  filter_upwards [hgood] with i hi\n  exact hbound i hi.1 hi.2",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean#L69"
+  }
+}

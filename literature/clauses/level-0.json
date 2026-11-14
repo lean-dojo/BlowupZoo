@@ -1,0 +1,157 @@
+{
+  "level": 0,
+  "title": "The ordinary differential equation $u' = u^p$",
+  "summary": "The statement of our own ladder text (a classical fact)",
+  "equation": "$u' = u^p$ with $p > 1$ and $u(0) = u_0 > 0$.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`): the statement of the level in the README and chapter 34 of the book. The fact is classical. The module doc of LeanPDE's `ConstantBlowUp` cites L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, 2010, §9.4.1, p. 547, for the equation $\\dot u = u^2$ as the mechanism of blowup. We did not set the Lean statement against that text.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    }
+  },
+  "scope": "All cases: every real exponent $p > 1$ and every initial value $u_0 > 0$.",
+  "comparisons": [
+    {
+      "id": "blowup",
+      "heading": "The statement and `PowerODE.blowup`",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 0 in the README",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "For p > 1 and u₀ > 0 the solution of u' = uᵖ, u(0) = u₀ blows up at T = u₀¹⁻ᵖ/(p − 1), and every solution on a closed interval [0, T'] has T' < T and is the explicit one."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "Level 0 in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            4
+          ],
+          "quote": "For $p > 1$ and $u_0 > 0$ the solution of $u' = u^p$, $u(0) = u_0$ is $u(t) = ((p - 1)(T - t))^{-1/(p-1)}$, $T = \\frac{u_0^{1-p}}{p - 1}$. `PowerODE.blowup` says that $T$ is the exact lifespan. The solution exists on $[0, T)$, solves the equation there and tends to infinity at $T$, and every solution on a closed interval $[0, T']$, continuous with right derivatives on $[0, T')$, has $T' < T$ and equals this one."
+        }
+      ],
+      "lean": [
+        {
+          "name": "PowerODE.blowup",
+          "file": "PowerODE/Blowup.lean",
+          "line": 60,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For p > 1 and u₀ > 0",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hp : 1 < p) (hu₀ : 0 < u₀)",
+              "file": "PowerODE/Blowup.lean",
+              "line": 60
+            }
+          ],
+          "grade": "Same",
+          "why": "The two hypotheses, for real $p$ and $u_0$."
+        },
+        {
+          "paper": "the solution of $u' = u^p$, $u(0) = u_0$ is $u(t) = ((p - 1)(T - t))^{-1/(p-1)}$, $T = \\frac{u_0^{1-p}}{p - 1}$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "odeSolution p u₀ 0 = u₀",
+              "file": "PowerODE/Blowup.lean",
+              "line": 61
+            },
+            {
+              "text": "noncomputable def odeSolution (p u₀ t : ℝ) : ℝ := ((p - 1) * (odeBlowUpTime p u₀ - t)) ^ (-1 / (p - 1))",
+              "repo": "LeanPDE",
+              "file": "PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+              "line": 267
+            },
+            {
+              "text": "noncomputable def odeBlowUpTime (p u₀ : ℝ) : ℝ := u₀ ^ (1 - p) / (p - 1)",
+              "repo": "LeanPDE",
+              "file": "PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+              "line": 261
+            }
+          ],
+          "grade": "Same",
+          "why": "The two formulas are definitions of LeanPDE, and the theorem states the initial value."
+        },
+        {
+          "paper": "The solution exists on $[0, T)$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "0 < odeBlowUpTime p u₀",
+              "file": "PowerODE/Blowup.lean",
+              "line": 61
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean states that $T$ is positive. With the equation of the next row, which holds at every $t < T$, this is existence on $[0, T)$."
+        },
+        {
+          "paper": "solves the equation there",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ t < odeBlowUpTime p u₀, HasDerivAt (odeSolution p u₀) (odeSolution p u₀ t ^ p) t)",
+              "file": "PowerODE/Blowup.lean",
+              "line": 62
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "Lean states the equation at every $t < T$, negative times included, with a two-sided derivative. For $t < 0$ the formula is the same solution continued backward, so the wider range is mathematical content: the explicit solution solves the equation on $(-\\infty, T)$, and the text states it on $[0, T)$."
+        },
+        {
+          "paper": "tends to infinity at $T$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "NormBlowsUpAt (odeSolution p u₀) (odeBlowUpTime p u₀)",
+              "file": "PowerODE/Blowup.lean",
+              "line": 63
+            },
+            {
+              "text": "def NormBlowsUpAt {E : Type*} [Norm E] (u : ℝ → E) (T : ℝ) : Prop := NormBlowsUpWithinAt u (Set.Iio T) T",
+              "repo": "LeanPDE",
+              "file": "PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+              "line": 73
+            },
+            {
+              "text": "Tendsto (fun t ↦ ‖u t‖) (nhdsWithin T s) atTop",
+              "repo": "LeanPDE",
+              "file": "PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+              "line": 64
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean states that $|u(t)| \\to \\infty$ as $t \\to T$ from below, a limit. The explicit solution is positive before $T$ (LeanPDE's `odeSolution_pos`), so this is $u(t) \\to +\\infty$, the README's blowup at $T = u_0^{1-p}/(p - 1)$. The theorem has no clause on the sign."
+        },
+        {
+          "paper": "every solution on a closed interval $[0, T']$, continuous with right derivatives on $[0, T')$, has $T' < T$ and equals this one",
+          "from": "B",
+          "lean": [
+            {
+              "text": "∀ ⦃T : ℝ⦄ ⦃u : ℝ → ℝ⦄, 0 ≤ T → u 0 = u₀ → ContinuousOn u (Icc 0 T) → (∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ p) (Ici t) t) → T < odeBlowUpTime p u₀ ∧ EqOn u (odeSolution p u₀) (Icc 0 T)",
+              "file": "PowerODE/Blowup.lean",
+              "line": 64
+            }
+          ],
+          "grade": "Same",
+          "why": "A solution is a continuous $u$ on $[0, T']$ with $u(0) = u_0$ and right derivative $u(t)^p$ at every $t \\in [0, T')$. It agrees with the explicit solution on all of $[0, T']$. The hypothesis `0 ≤ T` is the book's closed interval $[0, T']$."
+        }
+      ],
+      "verdict": "The same as the statement of the ladder text, two clauses in a different form. In one clause Lean states more: the explicit solution solves the equation at negative times too. The source is our own text, and no published statement is compared."
+    }
+  ],
+  "verdict": "Same as our ladder text: the exact lifespan of $u' = u^p$, for all $p > 1$ and $u_0 > 0$. In one clause Lean states more, the equation at negative times. No published statement is compared."
+}

@@ -1,0 +1,149 @@
+{
+  "id": "ladder:level-4.5",
+  "kind": "theorem",
+  "note": "The README's statement of level 4.5 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.138709, 0.844103, 0.764912, 0.08333]
+      },
+      "title": "Level 4.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.139328, 0.844103, 0.903621, 0.844103, 0.903621, 0.867116, 0.139328, 0.867116],
+            [0.139328, 0.859273, 0.90137, 0.859273, 0.90137, 0.882148, 0.139328, 0.882148],
+            [0.138709, 0.874369, 0.903619, 0.874369, 0.903619, 0.897244, 0.138709, 0.897244],
+            [0.139328, 0.889464, 0.901377, 0.889464, 0.901377, 0.912339, 0.139328, 0.912339],
+            [0.139328, 0.904558, 0.901979, 0.904558, 0.901979, 0.927433, 0.139328, 0.927433]
+          ]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.138742, 0.074618, 0.765798, 0.098349]
+      },
+      "title": "Level 4.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.139328, 0.074618, 0.901365, 0.074618, 0.901365, 0.097493, 0.139328, 0.097493],
+            [0.139328, 0.089712, 0.90454, 0.089712, 0.90454, 0.112587, 0.139328, 0.112587],
+            [0.139328, 0.104807, 0.903633, 0.104807, 0.903633, 0.127682, 0.139328, 0.127682],
+            [0.138742, 0.119902, 0.903274, 0.119902, 0.903274, 0.142777, 0.138742, 0.142777],
+            [0.139328, 0.134996, 0.901358, 0.134996, 0.901358, 0.157871, 0.139328, 0.157871],
+            [0.138758, 0.150092, 0.176956, 0.150092, 0.176956, 0.172967, 0.138758, 0.172967]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hL : 0 < L) (hω : ω₀.Odd) (hθ : (deriv θ₀).Odd)\n    (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω₀ x) (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv θ₀ x)\n    (hI : 0 < moment L θ₀) :\n    ¬ ∃ ω θ : ℝ → ℝ → ℝ,\n      (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x) := by",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.lifespan_lt",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.lifespan_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_lt (hL : 0 < L) (h : IsSolution L T ω θ) (hω : (ω · 0).Odd)\n    (hθ : (deriv (θ · 0)).Odd) (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω x 0)\n    (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv (θ · 0) x) (hI : 0 < moment L (θ · 0)) :\n    T < 2 * L * √(√3 / moment L (θ · 0)) := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.exists_blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.exists_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_blowup (hL : 0 < L) :\n    ∃ ω₀ θ₀ : ℝ → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ω₀.Periodic L ∧ θ₀.Periodic L ∧\n      ¬ ∃ ω θ : ℝ → ℝ → ℝ,\n        (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x) := by",
+            "line": 311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,811 @@
+# For each file with a declaration of closure.tsv, the files of this list, counted from 0, that
+# hold a constant which a constant of the file, reached from the main theorems, uses in its
+# statement or its proof. Written by scripts/informal_proofs.py --graph.
+file	uses
+Core/Algebra/QuadraticRoots.lean	-
+Core/Calculus/IntervalPath.lean	-
+Core/Calculus/IteratedDeriv.lean	-
+Core/Calculus/SpatialCurl.lean	-
+Core/Geometry/EuclideanNotation.lean	-
+Core/Geometry/PositiveInterval.lean	-
+Core/Integration/ParameterIntegral.lean	72 79
+Core/Numerics/CertifiedBounds.lean	9 10 16 17 18 19 20 21 22 23 24 730 763 777 783 791 798 806
+Core/Topology/ContinuousMap.lean	76
+FloatLib/FloatLib/Numerics/Automation/Interval/Functions.lean	16 17 18 23 24 39
+FloatLib/FloatLib/Numerics/Automation/Interval/Reify.lean	-
+FloatLib/FloatLib/Numerics/Enclosure/Elementary/BinaryGridProof.lean	12 13 14 15 24 25 26 39 41 42
+FloatLib/FloatLib/Numerics/Enclosure/Elementary/BinaryGridRuntime.lean	14 24 25 42
+FloatLib/FloatLib/Numerics/Enclosure/Elementary/Proof.lean	14 41 42
+FloatLib/FloatLib/Numerics/Enclosure/Elementary/Runtime.lean	42
+FloatLib/FloatLib/Numerics/Enclosure/Elementary/Taylor.lean	-
+FloatLib/FloatLib/Numerics/Enclosure/Expression/Backends.lean	18 24 25 28 30 32 34 36 40
+FloatLib/FloatLib/Numerics/Enclosure/Expression/BackendsProof.lean	16 18 23 24 25 26 28 29 30 31 32 33 35 37 39 40
+FloatLib/FloatLib/Numerics/Enclosure/Expression/Basic.lean	24
+FloatLib/FloatLib/Numerics/Enclosure/Expression/Check.lean	18 24
+FloatLib/FloatLib/Numerics/Enclosure/Expression/CheckProof.lean	18 19 23 24 39
+FloatLib/FloatLib/Numerics/Enclosure/Expression/Extensions.lean	18 19 24
+FloatLib/FloatLib/Numerics/Enclosure/Expression/ExtensionsProof.lean	18 19 20 21 23 24 39
+FloatLib/FloatLib/Numerics/Enclosure/Expression/Real.lean	18 24 39
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Basic.lean	-
+FloatLib/FloatLib/Numerics/Enclosure/Interval/BinaryGrid.lean	24 27
+FloatLib/FloatLib/Numerics/Enclosure/Interval/BinaryGridProof.lean	24 25 27 39
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Bounds.lean	-
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Elementary.lean	14 24 42 46
+FloatLib/FloatLib/Numerics/Enclosure/Interval/ElementaryProof.lean	13 14 24 28 39 41 42 43 44 46 47
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Fused.lean	24 25 27 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/FusedProof.lean	24 25 26 27 30 39 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Hyperbolic.lean	14 24 28 36 40 42
+FloatLib/FloatLib/Numerics/Enclosure/Interval/HyperbolicProof.lean	13 14 24 28 29 32 36 37 39 41 42
+FloatLib/FloatLib/Numerics/Enclosure/Interval/InverseTrig.lean	24 28 42 46
+FloatLib/FloatLib/Numerics/Enclosure/Interval/InverseTrigProof.lean	24 27 28 29 34 39 41 42 43 46
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Operations.lean	24 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/OperationsProof.lean	24 36 39 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Proof.lean	24 27 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Real.lean	24 27 38 40
+FloatLib/FloatLib/Numerics/Enclosure/Interval/Runtime.lean	24 27
+FloatLib/FloatLib/Numerics/Enclosure/Rational/Proof.lean	42
+FloatLib/FloatLib/Numerics/Enclosure/Rational/Runtime.lean	-
+FloatLib/FloatLib/Numerics/Enclosure/Trigonometric/AtanProof.lean	41 42 46
+FloatLib/FloatLib/Numerics/Enclosure/Trigonometric/Reduction/Proof.lean	41 42 43 45 46 47
+FloatLib/FloatLib/Numerics/Enclosure/Trigonometric/Reduction/Runtime.lean	42 46
+FloatLib/FloatLib/Numerics/Enclosure/Trigonometric/Runtime.lean	15 42
+FloatLib/FloatLib/Numerics/Enclosure/Trigonometric/SinCosProof.lean	41 42 46
+LeanPDE/PDE/Analysis/Calculus/Affine/IteratedDerivative.lean	-
+LeanPDE/PDE/Analysis/Calculus/CompactCurry.lean	-
+LeanPDE/PDE/Analysis/Calculus/Composition.lean	-
+LeanPDE/PDE/Analysis/Calculus/Deriv/LinearMap.lean	-
+LeanPDE/PDE/Analysis/Calculus/GaussianIntegral/Bounds.lean	-
+LeanPDE/PDE/Analysis/Calculus/ParametricIntegral/CompactSupport.lean	-
+LeanPDE/PDE/Analysis/Calculus/ParametricIntervalRegularity.lean	-
+LeanPDE/PDE/Analysis/Calculus/Parity.lean	-
+LeanPDE/PDE/Analysis/Calculus/Primitive/Improper.lean	-
+LeanPDE/PDE/Analysis/Calculus/Prod/SliceDerivative.lean	-
+LeanPDE/PDE/Analysis/Calculus/SpaceTime/TimeFirst.lean	231
+LeanPDE/PDE/Analysis/Distribution/Schwartz/Density.lean	-
+LeanPDE/PDE/Analysis/Evolution/Core/Gronwall/Variable.lean	-
+LeanPDE/PDE/Analysis/Evolution/Hilbert/Propagator/Bounds.lean	66
+LeanPDE/PDE/Analysis/Evolution/Hilbert/Propagator/Envelope.lean	61
+LeanPDE/PDE/Analysis/Evolution/ODE/Linear/Scalar.lean	75
+LeanPDE/PDE/Analysis/Evolution/ODE/Linear/Scalar/Barrier.lean	60 63
+LeanPDE/PDE/Analysis/Evolution/Time/GronwallInterior.lean	-
+LeanPDE/PDE/Analysis/InnerProductSpace/Calculus/Norm.lean	-
+LeanPDE/PDE/Analysis/InnerProductSpace/Euclidean/Coordinates.lean	-
+LeanPDE/PDE/Analysis/Integration/CompactByParts.lean	90
+LeanPDE/PDE/Analysis/Integration/CompactPairing.lean	-
+LeanPDE/PDE/Analysis/Integration/InnerProductByParts.lean	68 69 89 90
+LeanPDE/PDE/Analysis/Integration/ParametricIntervalSmooth.lean	-
+LeanPDE/PDE/Analysis/Integration/ParametricIntervalSmooth/Local.lean	71 79
+LeanPDE/PDE/Analysis/Integration/Primitive/Basic.lean	-
+LeanPDE/PDE/Analysis/Integration/Primitive/Parametric.lean	72
+LeanPDE/PDE/Analysis/Integration/Primitive/Regularity.lean	-
+LeanPDE/PDE/Analysis/Normed/ContinuousMap/Bounded/Bilinear.lean	-
+LeanPDE/PDE/Analysis/Normed/PiLp/CompareExp.lean	-
+LeanPDE/PDE/Analysis/ODE/Volterra.lean	-
+LeanPDE/PDE/Analysis/Topology/CompactFamilyBound.lean	-
+LeanPDE/PDE/CoordinateSystems/Cylindrical.lean	-
+LeanPDE/PDE/DistributionTheory/TestFunction/IntegrationByParts.lean	68 82 89 90
+LeanPDE/PDE/FDeriv/Calculus.lean	89 90
+LeanPDE/PDE/FDeriv/Laplacian/Commutation.lean	89 90
+LeanPDE/PDE/FDeriv/Laplacian/Congruence.lean	82 89 90
+LeanPDE/PDE/FDeriv/Laplacian/Continuity.lean	89 90
+LeanPDE/PDE/FDeriv/Laplacian/Cylindrical.lean	50 80 89 90
+LeanPDE/PDE/FDeriv/Laplacian/Intrinsic.lean	-
+LeanPDE/PDE/FDeriv/Laplacian/Regularity.lean	89 90
+LeanPDE/PDE/FDeriv/Operators.lean	90
+LeanPDE/PDE/FDeriv/PartialDeriv.lean	-
+LeanPDE/PDE/FDeriv/PartialDeriv/Energy.lean	-
+LeanPDE/PDE/FDeriv/PartialDeriv/Regularity.lean	90
+LeanPDE/PDE/FDeriv/PartialDeriv/Support.lean	90
+LeanPDE/PDE/FDeriv/PartialDeriv/Transforms.lean	82 90
+LeanPDE/PDE/Parabolic/Heat/Kernel/Basic.lean	-
+LeanPDE/PDE/Parabolic/Heat/Kernel/SpatialDerivatives.lean	95
+LeanPDE/PDE/Solution/Singularity/FiniteTime/Riccati/Explicit.lean	-
+NavierStokes/Actual.lean	4 104 120 121 122 123 124 126 127 129 130 141 152 154 158 161 162 164 166 172 175 176 178 191 208 209 227 253 271 291 313 314 317 318 319 320 326 328 330 331 333 338 340 358 362 376 380 384 391 396 398 399 403 405 408 425 463 479 503 509 546 548 549 636 639 642 650 652 653 659 664 667 691 693 694 695 697 703 711 712 717 726 728
+NavierStokes/Actual/Base/InitializedPhysicalBackground.lean	3 101 197 226 344 350 355 357 424 545 709
+NavierStokes/Actual/Base/Residual.lean	4 227 266 274 275 291 299 312 313 331 380 386 395 403 413 424 437 438 457 459 460 463 486 503 509 538 546 550 636 638 646 650 656 659 662 663 674 737 740 741 798
+NavierStokes/Actual/Base/VelocityBounds.lean	5 228 266 274 275 277 278 279 280 281 284 287 291 348 350 355 357 424 437 438 457 459 463 469 486 503 509 528 546 547 550 560 700 709 737 740 741 798
+NavierStokes/Actual/Carrier/CopySliceRegularity.lean	4 104 127 152 164 223 271 314 319 320 326 328 331 425 463 503 509 546 636 639 644 659 664 667 675 682 685 686 690 697 698 699 705 711 714 719 721 728
+NavierStokes/Actual/Carrier/CutoffJets.lean	4 227 362 639 643 644 659 672 675 685 691 694 697 714 727
+NavierStokes/Actual/Carrier/Geometry.lean	4 128 162 164 166 227 271 313 314 326 328 362 425 463 479 503 509 539 546 548 549 634 635 636 639 642 644 659 661 664 694 697 703 709 711 712 714 717 728
+NavierStokes/Actual/Carrier/PolarCoverage.lean	4 129 227 266 275 291 314 328 377 378 384 391 399 402 412 424 425 437 457 463 503 509 539 548 636 640 646 657 700 709 717 728
+NavierStokes/Actual/Carrier/ReferenceRebase.lean	4 152 153 224 312 319 320 326 328 331 342 374 380 386 401 403 404 413 425 503 509 532 546 636 638 644 646 650 654 657 659 662 667 668 674 675 687 688 689 690 693 705 706 716 717 728
+NavierStokes/Actual/Carrier/Transport.lean	4 108 152 319 328 362 546 664 705
+NavierStokes/Actual/Carrier/TransportBase.lean	4 104 128 166 271 314 319 326 328 362 401 425 463 503 509 546 548 635 636 639 642 643 644 659 664 672 675 686 694 695 705 711 714 728
+NavierStokes/Actual/Current/CarrierJets.lean	4 152 153 159 162 166 168 271 314 319 326 328 331 342 425 463 503 509 546 636 639 646 650 659 664 667 697 703 704 711 728
+NavierStokes/Actual/Current/ModeGeometry.lean	4 105 108 113 116 117 119 127 187 208 209 211 319 326 328 377 391 401 402 424 425 459 503 509 636 640 646 662 702 705 709 717 728
+NavierStokes/Actual/Current/Particular/Assembly.lean	4 104 105 113 123 125 127 129 143 148 152 154 208 226 318 319 320 326 328 331 336 344 384 402 424 460 546 636 640 650 659 662 663 667 690 693 702 703 705 728
+NavierStokes/Actual/Current/Particular/Bounds.lean	2 4 104 105 109 110 113 116 117 119 123 127 129 150 152 153 154 157 162 166 187 197 208 209 211 227 266 313 314 318 319 320 326 328 331 358 374 391 401 402 424 425 437 503 509 531 546 636 639 640 642 643 646 650 659 662 667 668 682 691 693 700 702 703 704 705 709 717 728 737 740 741 798
+NavierStokes/Actual/Current/Particular/Physical.lean	4 104 123 129 148 150 152 154 155 156 160 161 163 175 187 207 208 209 226 227 319 320 326 328 331 342 359 374 401 424 425 459 460 546 551 636 640 643 646 650 659 662 667 668 670 673 674 682 687 690 691 693 702 703 705 709 717 728
+NavierStokes/Actual/Current/ParticularLabelBounds.lean	4 104 108 113 119 123 127 129 152 154 164 208 211 271 314 318 319 320 326 328 357 362 384 401 424 425 463 479 503 509 546 548 636 639 640 642 644 646 659 661 664 690 695 703 705 709 711 712 717 728
+NavierStokes/Actual/Current/ParticularPhysicalCoherence.lean	4 113 152 320 328 424 546 636 646 650 673 702 705
+NavierStokes/Actual/Current/Physical/ChartJets.lean	4 187 246 545 640 646 650 662 671 673 700 702 704 705
+NavierStokes/Actual/Current/Physical/ModeGerms.lean	4 113 116 148 152 187 319 320 328 331 377 402 424 459 546 636 640 646 650 662 663 673 700 702 705 709
+NavierStokes/Actual/Current/SignedCurl.lean	4 105 125 129 143 148 161 163 166 169 175 176 191 196 208 209 226 227 319 326 328 331 336 344 360 384 391 399 401 402 403 409 424 425 459 460 546 636 640 646 649 650 653 659 662 663 667 668 670 674 691 693 702 703 705 716 717 728 737 740 741 798
+NavierStokes/Actual/Current/WaveSupport.lean	4 104 105 108 113 120 127 129 152 205 211 291 306 314 319 320 328 342 344 357 366 369 374 384 391 402 424 425 457 459 463 503 509 539 546 548 636 640 646 650 659 662 663 667 668 673 690 693 695 700 702 705 709 717 728
+NavierStokes/Actual/Cycle/Assembly.lean	4 104 107 108 123 126 127 129 152 164 175 208 209 227 253 266 271 314 318 319 320 326 328 330 331 342 362 374 384 401 425 463 479 503 509 546 548 634 636 639 642 644 649 650 653 654 657 659 660 664 667 668 672 681 687 688 690 691 693 695 703 705 711 712 714 717 726 728
+NavierStokes/Actual/Cycle/Coherence.lean	4 106 123 126 127 129 147 150 152 161 163 167 169 175 179 209 266 271 291 313 314 317 318 319 320 326 328 331 332 340 342 380 384 385 386 391 396 399 401 403 408 409 425 463 503 509 546 548 549 636 639 644 649 650 653 654 657 659 664 667 687 688 690 693 695 703 705 706 711 717 728
+NavierStokes/Actual/Cycle/Geometry.lean	4 126 129 266 313 326 328 333 384 391 425 503 509 636 717
+NavierStokes/Actual/Cycle/Parameters.lean	4 126 129 152 175 227 253 271 313 318 319 320 326 328 330 331 425 463 503 509 546 636 642 649 657 659 664 667 695 703 711 728
+NavierStokes/Actual/Cycle/Periodicity.lean	4 123 129 133 161 206 207 208 209 266 271 312 313 318 319 320 326 328 331 342 380 384 385 399 401 409 425 437 438 503 509 532 546 635 636 644 649 650 654 657 659 667 690 693 703 705 717 728
+NavierStokes/Actual/Cycle/ResidualBounds.lean	4 7 100 104 105 126 128 129 130 141 162 164 166 168 227 266 271 277 287 291 312 313 318 319 320 321 326 328 330 331 337 348 350 378 380 384 385 388 391 394 395 399 401 402 403 409 424 425 437 438 457 460 463 479 500 503 509 531 539 544 546 636 639 640 642 646 649 650 653 654 656 657 659 662 663 664 667 690 694 695 697 700 703 704 709 711 712 717 722 728
+NavierStokes/Actual/Initial/Coherence.lean	4 100 161 164 266 271 291 294 312 313 326 328 330 331 332 338 339 343 380 382 385 386 387 391 396 398 401 403 404 405 408 409 413 424 425 437 438 457 463 503 507 509 532 546 549 636 639 642 647 649 650 651 653 654 657 659 664 667 674 703 705 706 711 716 717 728
+NavierStokes/Actual/Initial/CoreSupport.lean	4 126 128 129 161 165 253 266 271 291 314 318 326 328 330 331 384 391 425 463 503 509 546 548 549 636 639 649 650 654 657 659 664 667 668 670 694 695 711 714 717 718 728
+NavierStokes/Actual/Initial/Excluded.lean	4 77 100 126 130 162 165 166 220 227 266 271 274 275 291 292 293 299 313 314 326 327 328 329 330 331 348 358 362 374 380 388 391 403 409 424 425 437 438 457 459 460 463 486 503 509 538 544 546 548 549 550 636 639 642 644 646 650 651 653 659 664 667 668 672 676 688 691 694 697 703 705 711 714 715 716 717 718 728
+NavierStokes/Actual/Initial/Initialization.lean	4 100 126 128 130 131 161 162 163 164 165 166 220 227 253 266 271 312 313 314 318 319 320 322 326 328 330 331 358 362 374 376 380 384 386 391 395 399 401 403 405 425 463 503 509 546 636 639 642 644 647 649 650 651 652 653 654 657 659 664 666 667 668 670 672 674 690 694 695 703 706 711 712 714 716 717 718 726 728
+NavierStokes/Actual/Initial/Mean/Basic.lean	4 100 126 161 162 164 166 227 266 312 313 326 327 328 329 330 331 374 380 382 383 384 391 395 396 398 401 403 405 425 463 479 503 509 546 636 639 642 650 651 653 654 657 664 667 703 711 712 716 717 728
+NavierStokes/Actual/Initial/Mean/Equation.lean	4 82 90 100 126 161 163 227 266 274 312 313 321 326 328 330 331 332 335 380 382 391 395 396 401 403 409 424 425 457 459 460 503 509 546 636 638 639 645 649 650 651 654 656 657 659 662 663 667 687 703 716 717 728
+NavierStokes/Actual/Initial/NativeRegularity.lean	4 161 162 163 166 227 314 326 328 425 546 636 639 642 650 659 664 667 668 670 672 674 711 714 716 728
+NavierStokes/Actual/Initial/SeedPeriodicity.lean	4 129 161 209 326 328 330 331 635 650 651 659 667 726 728
+NavierStokes/Actual/Iteration/Candidate/Assembly.lean	4 98 99 104 105 111 118 119 121 123 125 126 127 129 135 136 137 138 139 141 143 144 145 146 147 148 149 158 164 185 186 189 192 197 198 199 200 201 205 210 211 226 251 266 274 291 306 307 308 314 319 320 326 328 330 331 336 340 344 345 346 347 349 351 357 364 365 366 368 369 370 373 380 384 385 389 391 399 402 403 409 424 425 457 459 460 463 503 509 546 548 636 640 646 659 662 663 702 703 709 717 728
+NavierStokes/Actual/Iteration/Candidate/Construction.lean	4 100 104 123 125 126 129 147 148 149 205 226 266 312 313 319 320 326 328 331 336 340 344 345 347 366 369 380 389 391 402 403 424 425 459 460 546 636 640 646 662 663 702 703 709 728 737 740 741 798
+NavierStokes/Actual/Iteration/Candidate/GermEndpointInputs.lean	4 138 142 144 147 197 198 199 266 292 293 306 326 328 344 345 347 351 368 371 389 402 424 425 437 463 486 503 509 545 546 636 646 659 700 709 728
+NavierStokes/Actual/Iteration/Candidate/GluedStageEstimates.lean	4 98 99 101 104 112 113 114 121 123 125 127 129 141 144 145 147 152 154 197 198 199 210 211 266 274 319 320 326 328 344 346 348 350 355 368 370 371 372 402 424 425 503 509 546 636 646 659 690 703 709 728
+NavierStokes/Actual/Iteration/EndpointInputs.lean	293 351 424
+NavierStokes/Actual/Iteration/ExteriorPrefix.lean	105 226 266 328 344 346 370 389 424 425 503 509 636 709
+NavierStokes/Actual/Iteration/IntermediateDebtBounds.lean	4 123 129 130 152 158 175 227 317 318 319 320 326 328 331 338 380 382 384 385 391 399 401 403 408 409 636 703 728
+NavierStokes/Actual/Iteration/Ledger.lean	334
+NavierStokes/Actual/Iteration/OffplaneJetExtensions.lean	239 293 344 351 355 369 424 709
+NavierStokes/Actual/Iteration/Physical/PrefixFields.lean	4 100 105 125 129 139 148 164 226 313 314 319 320 326 328 331 336 344 346 370 378 380 384 402 424 425 459 460 503 509 548 636 640 646 649 662 663 702 709 728
+NavierStokes/Actual/Iteration/Physical/StageBounds.lean	4 99 101 126 147 197 204 226 266 274 326 328 331 344 348 350 370 372 380 385 389 391 400 401 402 403 409 424 425 437 463 486 503 509 545 546 636 646 709 717 728
+NavierStokes/Actual/Iteration/StageEstimates.lean	4 98 99 121 123 127 129 130 140 141 144 147 152 158 175 197 227 317 319 320 326 328 331 340 372 385 391 402 403 546 636 728
+NavierStokes/Actual/Mean/Exterior.lean	4 105 126 129 147 149 205 291 319 320 326 328 331 340 380 384 385 391 399 402 403 409 424 425 463 503 509 539 546 636 709 717 728
+NavierStokes/Actual/Mean/PhysicalData.lean	4 126 129 130 148 226 227 266 313 318 319 320 326 328 329 330 331 336 338 339 340 343 380 384 385 386 390 391 396 401 402 403 404 408 409 411 413 424 425 459 460 503 507 509 546 634 636 640 644 646 659 662 663 702 706 709 717 728 737 740 741 798
+NavierStokes/Actual/Mean/PotentialRealization.lean	4 226 319 330 331 336 377 380 387 391 402 403 404 411 424 459 460 532 546 636 640 646 650 656 659 662 663 700 702 705 709
+NavierStokes/Actual/Mean/StageData.lean	4 126 129 147 204 205 319 326 328 331 340 344 345 347 357 366 369 380 384 385 391 399 400 401 402 409 424 459 503 509 546 548 636 640 646 700 709 728
+NavierStokes/Actual/Particular/Coherence/Basic.lean	4 102 106 126 127 152 153 160 161 207 227 266 271 313 319 320 323 325 326 328 331 342 374 386 401 403 425 463 503 509 546 551 636 639 642 643 644 650 653 654 657 659 662 664 667 668 672 675 684 686 687 688 690 693 694 705 706 711 714 716 728
+NavierStokes/Actual/Particular/Coherence/PotentialCoherence.lean	4 106 150 152 161 167 227 319 320 326 328 331 374 386 546 551 636 650 659 667 668 693 702 705 728
+NavierStokes/Actual/Particular/Coherence/StageControls.lean	4 103 104 108 128 153 159 162 166 227 271 289 313 314 319 320 323 326 328 331 342 358 362 374 375 376 401 425 463 475 479 503 509 546 635 636 639 642 643 644 650 653 654 659 660 664 667 668 671 672 674 675 680 681 682 683 685 686 687 688 690 691 693 694 695 697 698 703 705 711 712 714 716 717 719 721 722 727 728
+NavierStokes/Actual/Particular/Data/Background.lean	4 162 166 227 271 319 326 328 330 331 342 358 425 463 503 509 546 636 639 650 656 659 664 667 688 690 703 711 728
+NavierStokes/Actual/Particular/Data/CycleData.lean	4 104 108 120 121 123 124 127 129 130 152 155 156 157 158 166 207 208 209 227 313 314 318 319 320 322 326 328 331 342 359 374 375 376 380 384 399 401 403 405 425 548 636 639 643 644 649 650 651 653 654 657 659 667 674 682 687 688 689 690 693 695 703 705 717 728
+NavierStokes/Actual/Particular/Dynamics.lean	4 104 152 153 156 161 163 208 227 271 313 314 319 320 322 326 328 331 341 342 359 360 374 375 380 395 425 463 503 509 546 551 636 639 643 644 649 650 651 653 654 656 657 659 664 667 668 674 675 679 680 682 685 687 688 690 691 693 694 697 703 705 711 714 722 728
+NavierStokes/Actual/Particular/FrameMatch.lean	4 152 153 161 163 165 177 227 271 312 313 314 319 320 322 323 326 328 331 358 359 374 425 463 503 509 546 635 636 639 642 643 644 650 653 656 659 664 667 668 672 674 675 680 685 686 687 688 689 690 693 694 697 698 703 705 711 714 716 719 721 726 728
+NavierStokes/Actual/Particular/Gaussian.lean	4 104 108 128 152 227 271 312 313 314 319 320 326 328 331 361 362 374 380 425 463 503 509 546 636 639 643 644 650 659 664 667 671 672 681 682 685 687 690 691 693 695 697 703 705 711 714 727
+NavierStokes/Actual/Particular/MeanGain.lean	4 123 129 130 164 227 313 318 319 320 321 326 328 331 380 384 385 391 399 403 405 409 425 463 479 503 509 546 636 639 642 653 664 703 711 712 728
+NavierStokes/Actual/Particular/PaddedBackground.lean	4 104 153 162 166 167 227 266 271 312 313 314 319 326 328 331 358 380 425 463 479 503 509 546 548 549 636 639 653 659 664 667 670 676 688 694 697 703 711 714 717 728
+NavierStokes/Actual/Particular/Realization.lean	4 227 319 323 342 374 636 650 662 667 668 687 690 705
+NavierStokes/Actual/Primary/AbsoluteChart.lean	4 266 271 291 312 313 314 326 328 330 343 380 386 391 403 404 413 425 437 438 463 503 509 532 546 548 549 557 635 636 639 644 650 653 659 664 667 668 670 672 674 675 691 694 697 702 706 711 714 716 717 728 737 740 741 798
+NavierStokes/Actual/Primary/Bounds.lean	4 166 167 220 227 266 271 312 313 314 326 328 330 331 358 374 380 425 463 503 509 546 549 551 636 638 639 642 644 650 653 656 659 662 663 664 667 668 670 674 676 691 694 697 703 705 711 714 716 717 727 728
+NavierStokes/Actual/Primary/Coherence.lean	4 161 226 227 253 266 271 291 312 313 314 326 328 330 403 404 413 424 425 459 460 463 475 503 509 546 548 549 634 636 638 639 640 642 644 646 650 653 656 659 661 662 663 664 667 668 670 672 674 689 691 694 696 697 698 702 705 711 712 714 715 716 717 718 721 727 728
+NavierStokes/Actual/Primary/Covariance.lean	4 215 227 253 257 266 271 276 289 291 312 313 314 316 326 328 330 331 398 403 412 425 463 464 479 486 503 509 531 538 546 548 549 634 635 636 639 642 644 650 659 661 664 667 668 670 675 697 703 709 710 711 712 714 717 718 728 737 740 741 798
+NavierStokes/Actual/Primary/Dynamics.lean	4 161 163 164 167 224 227 231 253 271 312 313 314 326 328 330 331 358 380 425 463 475 503 509 532 546 635 636 639 644 650 653 656 659 664 667 668 670 672 674 689 690 691 694 696 697 698 699 705 710 711 713 714 716 717 718 719 721 726 728 737 740 741 798
+NavierStokes/Actual/Primary/NativeCopies.lean	4 220 227 266 271 289 313 314 326 328 330 331 374 425 463 479 503 509 531 546 548 549 635 636 639 642 643 644 646 650 653 659 661 664 667 668 670 671 672 676 688 691 694 697 703 705 709 711 712 714 715 717 718 728
+NavierStokes/Actual/Primary/PhaseDefect.lean	4 227 266 270 271 272 289 291 312 313 314 326 328 331 380 424 425 437 438 463 479 486 503 509 546 548 549 551 634 636 638 639 642 644 650 653 656 659 662 663 664 667 674 690 694 697 705 711 712 713 714 716 717 727 728
+NavierStokes/Actual/Primary/PhaseJetBounds.lean	4 162 163 166 167 220 227 271 314 326 328 425 463 503 509 546 551 636 639 642 646 659 664 667 694 697 711 714 728
+NavierStokes/Actual/Signed/Coherence.lean	4 126 129 161 175 181 224 227 253 271 313 314 319 326 328 331 384 385 386 391 399 401 403 409 413 425 463 503 509 546 551 636 639 644 649 650 653 659 664 667 668 690 693 697 705 706 708 711 714 716 717 719 726 728
+NavierStokes/Actual/Signed/CurrentSupport.lean	4 98 105 118 120 125 127 129 143 161 169 175 196 208 209 326 328 331 384 401 424 546 636 650 659 662 663 667 668 693 728
+NavierStokes/Actual/Signed/FamilySupport.lean	4 105 166 182 185 187 188 189 194 227 328 425 503 509 546 639 640 642 646 659 664 673 678 701 704 707 709 717
+NavierStokes/Actual/Signed/MeanBinding.lean	4 129 164 175 227 253 257 271 313 319 326 328 330 331 384 398 403 425 463 503 509 546 636 639 644 649 650 659 664 667 668 693 697 703 705 708 710 711 714 717 724 726 728
+NavierStokes/Actual/Signed/Native/Bounds/Basic.lean	4 166 175 181 184 185 187 188 189 191 199 220 227 253 313 326 328 331 385 399 409 425 503 509 546 634 636 639 642 644 646 650 653 659 662 663 664 667 668 673 691 693 703 704 707 708 709 714 716 726 728 729 730 735 763 777 783 791 798 806
+NavierStokes/Actual/Signed/Native/Bounds/Regularity.lean	4 129 166 175 183 184 185 187 188 189 208 209 220 227 253 266 314 326 328 331 384 385 391 399 401 403 409 425 503 509 531 546 548 642 644 650 659 661 662 664 670 673 677 691 703 708 709 717 728
+NavierStokes/Actual/Signed/Native/Bounds/StageControls.lean	4 162 165 166 167 177 224 227 253 266 271 289 291 313 314 319 326 328 331 358 384 385 391 399 403 409 425 463 479 503 509 531 546 548 549 551 635 636 639 642 644 646 650 653 656 659 661 664 667 668 670 672 676 679 689 691 693 694 697 705 708 711 712 714 715 716 717 718 719 720 722 723 726 727 728
+NavierStokes/Actual/Signed/Native/CommonDynamics.lean	4 129 130 161 162 163 165 166 175 191 209 227 253 271 313 314 319 320 322 326 328 331 358 359 360 376 380 384 391 395 399 403 409 425 463 503 509 546 636 639 649 650 651 652 653 654 656 657 659 664 666 667 668 674 691 693 697 703 711 714 716 717 719 721 726 728
+NavierStokes/Actual/Signed/Native/Dynamics.lean	4 165 224 231 271 313 314 326 328 425 463 503 509 546 636 639 650 653 656 659 664 667 668 694 697 698 699 710 711 714 715 716 719 721 726 728
+NavierStokes/Actual/Signed/Native/Gaussian/Basic.lean	4 128 162 165 166 175 209 227 253 314 319 326 328 331 358 361 362 374 384 391 399 403 409 425 546 549 636 639 650 653 659 661 664 667 672 690 691 693 694 697 703 711 714 716 728
+NavierStokes/Actual/Signed/Native/Gaussian/Coherence.lean	4 126 129 169 175 209 227 253 319 326 328 331 384 386 391 399 401 403 409 649 650 659 667 693 706 726 728
+NavierStokes/Actual/Signed/Native/Geometry/ReferenceGeometry.lean	185 187 188 189 253 314 326 328 331 385 399 409 546 636 642 662 667 697 707 708 714 728
+NavierStokes/Actual/Signed/Native/PeriodizedRealization.lean	4 224 227 253 635 639 644 650 659 662 667 668 672 689 694 697 707 708 714 724 726
+NavierStokes/Actual/Signed/Native/Profiles.lean	4 185 187 188 189 220 253 271 328 402 424 425 437 463 479 486 503 509 546 636 639 640 642 644 646 659 664 697 701 707 708 709 711 712
+NavierStokes/Actual/Signed/Native/Unmasked/Binding.lean	4 166 181 184 185 187 188 189 253 313 314 326 328 331 385 399 409 425 503 509 546 548 639 642 644 650 653 659 661 662 664 667 668 673 693 707 708 714 716 726 728
+NavierStokes/Actual/Signed/Native/Unmasked/Bounds.lean	4 162 166 167 175 181 191 208 209 227 253 271 313 314 319 320 326 328 358 401 425 463 479 503 509 546 548 549 636 639 642 650 653 659 661 664 667 668 691 693 694 697 703 711 712 714 715 717 718 723 724 726 727 728
+NavierStokes/Actual/Signed/Physical/Binding.lean	4 106 108 123 129 152 161 163 166 175 181 187 207 209 224 227 253 271 312 313 314 319 320 326 328 331 380 384 385 391 399 403 407 409 425 463 503 509 546 551 636 638 639 642 644 646 650 653 659 662 663 664 667 668 672 674 675 688 691 693 694 697 705 707 708 711 714 716 717 718 719 721 724 726 728
+NavierStokes/Actual/Signed/Physical/Coherence.lean	4 105 118 123 125 126 129 143 148 169 170 173 175 180 181 185 187 188 189 190 193 196 226 253 313 314 319 320 326 328 331 336 344 384 385 386 391 399 401 402 403 409 424 425 460 503 509 546 548 634 636 639 640 642 644 646 650 653 659 662 663 664 667 668 672 675 693 701 702 706 707 708 709 714 716 725 726 728
+NavierStokes/Actual/Signed/Physical/Data.lean	4 181 227 253 299 314 402 424 459 460 546 548 557 635 636 639 640 642 644 646 650 656 659 662 664 667 668 672 673 674 691 693 694 697 700 701 702 703 704 707 708 709 714 718 724 726
+NavierStokes/Actual/Signed/Physical/DependentPhysicalFamily.lean	4 187 253 314 424 546 636 639 640 642 646 650 659 662 664 673 691 697 700 701 704 707 708 709
+NavierStokes/Actual/Signed/Physical/Exterior.lean	4 105 123 129 166 185 187 188 253 271 291 319 320 326 328 331 385 399 402 409 424 425 463 464 486 503 509 546 548 549 639 642 646 659 662 664 697 701 707 708 709 711 717
+NavierStokes/Actual/Signed/Physical/Geometry.lean	4 105 187 196 314 326 328 402 424 425 459 460 503 509 546 548 636 640 646 662 663 702 709 728
+NavierStokes/Actual/Signed/Physical/OutputBounds.lean	4 162 166 175 209 227 253 319 320 326 328 331 358 384 391 399 403 409 636 650 653 659 667 668 691 693 703 728
+NavierStokes/Actual/Signed/Physical/WaveData.lean	4 98 104 105 121 127 129 137 141 158 166 168 171 173 174 180 182 185 187 188 189 194 197 227 320 326 328 331 384 385 391 399 402 403 409 424 503 509 546 636 639 640 642 646 650 659 664 673 678 691 697 700 701 704 707 708 709 714 728
+NavierStokes/Actual/Signed/Physical/Zeros.lean	4 118 129 161 163 169 174 175 185 187 188 189 190 196 209 253 313 319 326 328 331 384 402 424 425 460 503 509 546 548 634 636 639 640 642 646 650 659 662 663 667 668 693 701 707 708 709 717 728
+NavierStokes/Actual/Signed/Positive/TimeData.lean	4 166 185 187 188 189 195 227 246 253 314 328 402 424 425 546 548 636 639 640 642 644 646 659 664 673 678 691 694 697 700 701 704 707 708 709 717
+NavierStokes/Actual/Signed/Positive/TimeLocalization.lean	4 166 185 187 199 203 209 227 253 271 291 313 314 328 424 425 463 503 509 546 548 549 639 642 646 664 673 708 709 711 717 728
+NavierStokes/Actual/Signed/PotentialCoherence.lean	4 126 129 161 163 167 169 175 253 326 328 331 384 386 391 399 401 403 409 424 546 636 639 650 659 662 663 667 668 693 702 705 706 728
+NavierStokes/Actual/Stage/Bounds.lean	227 402 424 546 548 646 700 701 704 709
+NavierStokes/Actual/Stage/InitialCharts.lean	4 132 161 166 168 187 197 199 203 220 227 246 271 313 314 328 362 366 402 424 425 463 503 509 546 549 636 639 640 642 644 646 650 659 664 670 673 691 694 697 700 701 704 709 711 714 717 728
+NavierStokes/Actual/Stage/InitialCopies.lean	4 104 162 166 187 227 266 271 313 314 326 328 358 374 425 463 503 509 531 546 636 639 642 644 646 650 653 659 664 667 668 673 691 697 700 701 703 704 709 711 714 717 728
+NavierStokes/Actual/Stage/InitialCopyIdentities.lean	4 162 163 164 165 166 187 198 199 203 227 271 291 313 314 326 328 362 402 424 425 463 503 509 539 546 549 636 639 640 642 644 646 650 659 662 663 664 667 668 670 673 691 694 697 700 701 709 711 714 717 728
+NavierStokes/Actual/Stage/InitialData.lean	4 163 166 198 199 200 202 203 226 227 271 291 313 326 328 330 402 424 425 457 460 463 503 509 539 546 548 549 636 639 640 642 646 650 659 662 663 664 701 704 705 709 717 728
+NavierStokes/Actual/Stage/InitialPrimaryFields.lean	4 132 161 162 163 166 187 199 200 203 271 326 328 330 402 424 425 459 460 463 503 509 546 634 636 639 640 642 644 646 650 656 659 662 663 664 667 668 673 674 700 701 702 705 709 711 728
+NavierStokes/Actual/Stage/InitialSupport.lean	4 162 164 166 187 199 227 253 271 313 314 326 328 362 391 402 424 425 463 503 509 546 548 549 635 636 639 640 642 644 646 650 659 664 667 668 670 673 691 694 700 701 705 709 711 714 717 718 728
+NavierStokes/Actual/Stage/MeanBounds.lean	4 197 205 344 400 401 402 403 424 636 640 646 704 709
+NavierStokes/Actual/Stage/Support.lean	4 129 197 326 328 357 369 384 399 400 402 424 425 503 509 548 636 640 646 701 709 717 728
+NavierStokes/Actual/Waves/CoefficientPeriodicity.lean	4 123 129 152 166 175 207 208 209 271 319 326 328 331 342 384 401 425 463 503 509 546 635 636 639 644 649 650 651 653 659 664 667 688 690 693 703 705 711 728
+NavierStokes/Actual/Waves/ParticularRegularity.lean	4 152 153 161 163 166 175 208 209 224 227 253 314 318 319 326 328 331 342 382 391 399 401 403 405 425 546 635 636 639 644 650 653 654 657 659 664 667 668 675 686 688 690 691 693 697 705 711 714 716 717 719 721 724 726 728
+NavierStokes/Actual/Waves/Regularity.lean	4 227 253 318 319 331 342 374 382 401 403 405 649 650 653 654 657 659 667 668 670 674 687 688 690 693 703 724 726 728
+NavierStokes/Actual/Waves/RegularityData.lean	4 161 162 163 166 175 208 224 227 253 266 271 291 312 313 314 318 319 326 328 331 360 382 391 399 401 403 405 425 463 464 479 486 503 509 532 539 546 548 549 635 636 639 642 644 649 650 653 657 659 660 661 664 667 668 670 674 689 690 691 693 694 697 711 712 714 717 724 726 728
+NavierStokes/Actual/Waves/ValidBands.lean	4 98 104 106 108 113 115 119 120 121 123 126 127 129 150 151 152 154 205 208 211 226 291 306 318 319 320 326 328 331 344 366 369 374 384 386 401 403 424 425 459 463 503 509 636 640 644 646 650 659 662 663 667 690 693 695 705 706 709 728
+NavierStokes/Actual/Waves/ValidDyadicBandCover.lean	344 402 424 636 641 709
+NavierStokes/Analysis/Calculus/BlowupImplication.lean	-
+NavierStokes/Analysis/Calculus/CompactSmoothFamily.lean	8
+NavierStokes/Analysis/Calculus/EvenSmoothDescent.lean	55 255 259
+NavierStokes/Analysis/Calculus/FiniteHeadClass.lean	227
+NavierStokes/Analysis/Calculus/Holomorphic/AnalyticCoefficientBounds.lean	231 446 447 737 740 741 798
+NavierStokes/Analysis/Calculus/Holomorphic/AnalyticPrimitive.lean	231
+NavierStokes/Analysis/Calculus/Holomorphic/CauchyRestriction.lean	-
+NavierStokes/Analysis/Calculus/Holomorphic/Family.lean	1 8 213 218
+NavierStokes/Analysis/Calculus/JetBounds.lean	2
+NavierStokes/Analysis/Calculus/ODE/Joint.lean	213 223 231 247 260
+NavierStokes/Analysis/Calculus/ODE/NilpotentVolterra.lean	8 263
+NavierStokes/Analysis/Calculus/ODE/Tangent.lean	78 224
+NavierStokes/Analysis/Calculus/ODE/TangentProjection.lean	-
+NavierStokes/Analysis/Calculus/ODE/WeightedJets.lean	62 213 247 260
+NavierStokes/Analysis/Calculus/PhysicalCurl.lean	3 58 424
+NavierStokes/Analysis/Calculus/WeightedClasses.lean	2 220
+NavierStokes/Analysis/Calculus/WeightedQuotients.lean	2 733 734 798
+NavierStokes/Analysis/Extensions/BorelExtension.lean	230 255
+NavierStokes/Analysis/Extensions/DiagonalScale.lean	737 740 741 798
+NavierStokes/Analysis/Extensions/EndpointExtension.lean	-
+NavierStokes/Analysis/Extensions/SpatialBorelExtension.lean	48 229 230 255
+NavierStokes/Analysis/Flat/Covariance.lean	234 253
+NavierStokes/Analysis/Flat/Cutoff.lean	-
+NavierStokes/Analysis/Flat/KernelBounds.lean	231 733 798
+NavierStokes/Analysis/Flat/Primitive/Basic.lean	234
+NavierStokes/Analysis/Flat/Primitive/Factor.lean	234 235 236 259 733 737 740 741 798
+NavierStokes/Analysis/Flat/ZeroExtension.lean	234
+NavierStokes/Analysis/Generic/EndpointExtension.lean	2 232
+NavierStokes/Analysis/Moments/PowerMomentMatrix.lean	-
+NavierStokes/Analysis/Moments/Repair.lean	-
+NavierStokes/Analysis/Parametric/Extension/BoundaryJets.lean	213 214 218 219 248
+NavierStokes/Analysis/Parametric/Extension/EvenDescent.lean	4 214 248
+NavierStokes/Analysis/Parametric/Extension/FlatFactor.lean	234 235 236 237 246 259
+NavierStokes/Analysis/Parametric/Extension/RadialExtension.lean	4 243 356 424
+NavierStokes/Analysis/Parametric/Heat/KernelBounds.lean	2 235
+NavierStokes/Analysis/Parametric/ODE.lean	1 8 223 231
+NavierStokes/Analysis/Parametric/Rephase.lean	257 259
+NavierStokes/Analysis/Parametric/TorusInverse.lean	4 6 72 231 261 659
+NavierStokes/Analysis/Periodic/Integration.lean	6 90 92 424
+NavierStokes/Analysis/Periodic/Sobolev.lean	90 250 252 424
+NavierStokes/Analysis/Periodic/Uniqueness.lean	58 65 88 89 90 250 424
+NavierStokes/Analysis/Smooth/Covariance.lean	254
+NavierStokes/Analysis/Smooth/CovarianceSlots.lean	-
+NavierStokes/Analysis/Smooth/Cutoffs.lean	-
+NavierStokes/Analysis/Smooth/Families/FamilyTorusInverse.lean	4 72 231 249 261 659
+NavierStokes/Analysis/Smooth/Families/Loop.lean	258
+NavierStokes/Analysis/Smooth/Families/LoopMoments.lean	-
+NavierStokes/Analysis/Smooth/Families/ParameterIntegral.lean	-
+NavierStokes/Analysis/Smooth/Families/PathFamily.lean	213 247
+NavierStokes/Analysis/Smooth/FourierData.lean	4 659
+NavierStokes/Analysis/Smooth/Moments/MomentRepair.lean	-
+NavierStokes/Analysis/Volterra/AnalyticBounds.lean	-
+NavierStokes/Analysis/Volterra/Parity.lean	222 263
+NavierStokes/Analysis/Volterra/Regularity.lean	213 218 222 263 264
+NavierStokes/Base.lean	5 273 274 275 277 278 279 280 281 284 287 291 295 296 299 348 424 425 430 435 437 438 442 449 457 459 463 476 486 495 503 508 509 535 538 539 540 544 546 550
+NavierStokes/Base/Axis/Existence.lean	4 213 218 219 222 243 263 264 265 268 550
+NavierStokes/Base/Axis/System.lean	231 263 264 476 537 546 550
+NavierStokes/Base/Axis/Tail.lean	299 461 540 546 550
+NavierStokes/Base/Bounds/AllBandJets.lean	266 271 272 291 437 438 463 486 503 509 546 639 697 714 715
+NavierStokes/Base/Bounds/ChartJets.lean	220 255 289 291 294 424 457 479 546 547 548 549 550 636 639 642 696 697 712 714 715
+NavierStokes/Base/Bounds/RadialJets.lean	231 271 291 424 457 476 546 549 639 697 715
+NavierStokes/Base/Bounds/Residual.lean	2 234 255 269 274 275 291 298 299 300 348 349 424 435 457 459 509 538 540 544 545 546 547 550
+NavierStokes/Base/Bounds/Residual/Rates.lean	2 3 97 212 220 226 255 291 348 424 457 476 485 494 540 545 546 547 550
+NavierStokes/Base/Bounds/Residual/Stress.lean	274 291 299 348 424 457 459 538 540 545 546 547 550
+NavierStokes/Base/Construction/AlignedSpectralCone.lean	234 271 278 279 291 429 435 437 438 463 464 476 479 483 486 503 509 539 546 548 549 639 642 696 712
+NavierStokes/Base/Construction/AssembledSlowBase.lean	5 245 268 281 282 290 291 295 296 297 299 300 379 430 437 438 442 449 461 467 472 476 495 500 503 505 507 508 509 514 530 535 536 537 540 541 546 550 729 730 735 763 777 783 791 798 806
+NavierStokes/Base/Construction/ConstructedSlowBase.lean	245 273 274 275 277 281 282 284 285 287 288 291 296 299 300 348 424 435 437 438 449 451 476 495 496 500 503 509 536 537 540 546 550
+NavierStokes/Base/Construction/EntranceAlignedBase.lean	5 245 273 275 277 278 281 282 283 284 285 286 288 291 295 296 297 298 299 300 430 437 438 442 449 461 463 468 476 486 495 500 503 505 507 508 509 514 530 535 536 537 538 539 540 541 550 553
+NavierStokes/Base/Construction/Exterior.lean	5 277 281 284 287 291 424 437 438 457 476 484 486 489 503 505 509 546 548 550
+NavierStokes/Base/Construction/GlobalSlowProfiles.lean	55 267 268 282 290 296 299 300 379 461 476 540 546 550 733 798
+NavierStokes/Base/Construction/GlobalSlowProfiles/Corrections.lean	214 242 248 268 290 296 300 379 461 476 530 546
+NavierStokes/Base/Construction/GlobalSupport.lean	268 277 281 282 290 299 300 437 438 461 503 509 540 550
+NavierStokes/Base/Construction/ModifiedSlowBase.lean	277 281 282 291 295 296 379 430 437 438 442 449 476 495 503 505 507 508 509 514 535 536 540 550
+NavierStokes/Base/Construction/PrefixIdentity.lean	274 275 291 299 300 424 457 459 476 537 538 540 544 546 550
+NavierStokes/Base/Construction/ZerothIdentity.lean	277 281 282 291 296 297 299 300 476 528 537 538 540 546 550
+NavierStokes/Base/Geometry/Exterior.lean	231 273 274 275 277 291 424 437 438 457 459 467 468 474 476 500 503 509 528 544 546 547 548 550 554 559 560
+NavierStokes/Base/Geometry/FirstOrderBaseEdge.lean	268 273 277 281 282 283 284 290 291 295 296 298 299 300 430 437 438 442 467 468 473 476 491 495 500 503 508 509 535 540 546 550 553 557 559 560
+NavierStokes/Base/Geometry/PhaseGeometry.lean	67 77 475 523 636 639 696 697 698 712 714 721
+NavierStokes/Base/Moments/PositiveOrder.lean	268 379 476 492
+NavierStokes/Base/Slow/Base/Borel.lean	2 220 230 232 255 346 349 424 457 476 540 546 547 550
+NavierStokes/Base/Slow/Base/Endpoint.lean	5 226 266 274 277 279 280 281 284 287 291 293 351 355 356 424 437 438 457 463 476 486 503 509 546 550
+NavierStokes/Base/Slow/Base/EndpointCoordinates.lean	291 424 457 479 548 550
+NavierStokes/Base/Slow/Base/Swirl.lean	2 220 291 424 457 546
+NavierStokes/Base/Slow/Profiles/NaturalAxis.lean	267 268 296 430 442 449 451 476 495 514 535 536 537 541 550
+NavierStokes/Base/Slow/Profiles/Recursion.lean	4 242 243 263 264 265 267 268 461 476 546 550
+NavierStokes/Base/Slow/Residual/CoefficientBridge.lean	2 57 295 296 299 430 431 432 442 446 449 450 451 476 495 496 514 535 536 537 540 541 546 550
+NavierStokes/Base/Slow/Residual/FirstOrderEdge.lean	2 49 220 234 236 244 469 509 526 528 546 550 553 554 555 556 559 560
+NavierStokes/Base/Slow/Residual/Matching.lean	55 268 290 296 300 424 457 459 461 476 491 538 540 546 550
+NavierStokes/Base/Slow/Residual/Support.lean	231 268 290 476 540
+NavierStokes/Comparator/Bridge/Paper.lean	302 303 304 424 566 617
+NavierStokes/Comparator/Bridge/Periodic.lean	58 304 424
+NavierStokes/Comparator/Bridge/WholeSpace.lean	304 424
+NavierStokes/Comparator/Definitions.lean	-
+NavierStokes/Comparator/Solution.lean	301 304 415 418 424 617 633
+NavierStokes/Iteration.lean	4 226 255 266 292 293 307 345 346 347 349 351 355 364 366 367 368 369 370 371 373 389 424 437 463 486 503 509 646 709
+NavierStokes/Iteration/Candidate/Consequences.lean	58 251 308 310 351 355 364 365 373 424
+NavierStokes/Iteration/Candidate/ForceDecay.lean	424
+NavierStokes/Iteration/Candidate/FromLimits.lean	353 355 356 365 424
+NavierStokes/Iteration/Candidate/MaximalLifespan.lean	250 252 424
+NavierStokes/Iteration/Candidate/ResidualLimits.lean	308 355 424 692
+NavierStokes/Iteration/Context/CommonBaseContext.lean	4 227 266 313 316 331 332 380 396 401 437 463 486 503 509 539 546 634 636 644 646 659 662 663 717 728
+NavierStokes/Iteration/Context/ContextAssembly.lean	4 220 227 232 234 266 270 271 272 273 274 291 331 332 380 396 401 403 412 424 437 438 457 463 486 503 509 531 532 539 546 548 549 556 636 639 659 697 715 717 728
+NavierStokes/Iteration/Context/PreparedChartGeometry.lean	4 227 266 271 276 289 291 312 313 437 463 479 486 503 509 531 539 546 548 549 551 635 636 638 639 642 643 644 646 650 659 661 662 663 664 671 672 674 675 688 690 691 694 697 705 708 711 712 713 714 715 717 718 722 727 728
+NavierStokes/Iteration/Context/RankPatch.lean	5 255 266 271 277 279 281 282 284 291 294 295 296 300 379 391 411 412 430 437 438 442 463 467 468 476 486 495 503 505 507 508 509 535 546 548 549
+NavierStokes/Iteration/Context/StressClasses.lean	4 227 266 271 273 291 313 412 435 437 438 463 486 503 509 531 539 546 636 639 697 717 728
+NavierStokes/Iteration/Correction/Analytic.lean	4 227 318 319 320 323 324 331 332 333 335 338 358 376 380 382 383 384 385 391 395 396 398 399 401 403 405 406 408 409 636 649 652 653 654 657 659 695 703 728
+NavierStokes/Iteration/Correction/Construction.lean	4 227 319 320 321 322 331 342 358 376 380 382 383 384 385 391 394 395 396 397 399 401 403 405 408 409 647 649 651 652 653 654 655 657 658 659 660 667 688 690 691 693 695 703 726 728
+NavierStokes/Iteration/Correction/Construction/CycleParameters.lean	4 224 227 253 321 322 331 338 342 374 380 383 384 390 391 392 396 397 399 401 403 636 644 650 653 654 659 667 668 687 688 689 690 693 703 724 726 728
+NavierStokes/Iteration/Correction/Construction/CycleRecurrence.lean	4 227 253 319 321 322 331 342 358 363 374 376 380 382 384 390 391 395 396 401 403 642 649 650 652 653 654 656 657 659 664 667 688 690 691 693 703 726 728
+NavierStokes/Iteration/Correction/Construction/Fields.lean	4 227 331 380 390 391 395 400 401 403 404 413 636 645 649 650 654 657 659 703
+NavierStokes/Iteration/Correction/Construction/SignedStages.lean	4 227 321 331 332 380 384 390 391 392 395 396 397 401 403 404 649 650 652 653 654 656 657 667 703 728
+NavierStokes/Iteration/Correction/Construction/UniformComposition.lean	4 227 319 320 321 322 331 338 358 374 376 380 382 390 391 396 397 401 403 546 636 644 649 650 652 654 657 659 667 675 686 687 688 690 693 703 705 728
+NavierStokes/Iteration/Correction/CrossBasedMeanComposition.lean	4 227 318 319 320 321 323 331 338 380 382 384 385 391 392 396 397 398 399 401 403 409 636 653 659 703 728
+NavierStokes/Iteration/Correction/ErrorNaturality.lean	4 209 319 331 650 654 659 667 688 690 693 705
+NavierStokes/Iteration/Correction/Initialization.lean	4 224 227 253 271 276 289 313 314 328 330 425 463 479 503 509 546 548 551 635 636 639 642 644 650 653 659 662 663 664 667 668 670 672 674 675 676 689 691 694 697 705 709 711 712 714 715 716 717 718 719 720 727 728
+NavierStokes/Iteration/Correction/Initialization/AssembledPrimary.lean	4 227 330 331 380 381 391 392 396 398 401 403 525 634 636 642 647 650 651 659 664 667 703 722 726 728
+NavierStokes/Iteration/Correction/Initialization/CommonWindow.lean	4 224 253 266 271 276 289 291 312 314 315 331 338 391 396 411 412 425 437 438 463 464 479 486 503 505 507 509 546 548 549 634 635 636 639 642 644 646 650 659 661 664 668 672 675 689 694 697 709 710 711 712 714 715 717 718 719 720 721 727 728
+NavierStokes/Iteration/Correction/Initialization/MovingMean.lean	4 227 319 321 322 327 330 331 338 380 383 390 391 392 396 397 398 401 403 636 659 728
+NavierStokes/Iteration/Correction/Initialization/Primary.lean	4 227 331 380 391 395 403 649 650 651 654 667 668 703
+NavierStokes/Iteration/Correction/State.lean	4 227 379 380 403 411 532 649
+NavierStokes/Iteration/Cycle/DefectIncrementBounds.lean	4 227 331 380 381 403 410 525 647
+NavierStokes/Iteration/Cycle/Excluded.lean	4 227 319 320 331 380 382 384 385 388 391 396 403 408 409 636 653 659 728
+NavierStokes/Iteration/Cycle/ExponentLedger.lean	-
+NavierStokes/Iteration/Cycle/MeanEquation.lean	4 6 227 318 319 320 321 331 332 342 380 382 384 385 390 391 395 396 401 403 405 408 409 411 645 649 650 652 653 654 656 657 659 667 687 688 690 703 728
+NavierStokes/Iteration/Cycle/PhysicalPrefixes.lean	4 226 319 320 331 346 370 380 424 460 640 662 663 702 705
+NavierStokes/Iteration/Cycle/Rank/RadialResidual.lean	4 227 331 338 380 385 390 391 392 398 401 403 409 412 532 728
+NavierStokes/Iteration/Cycle/Rank/StateBounds.lean	4 227 331 380 390 391 396 401 403 411 412 531 548 728
+NavierStokes/Iteration/Cycle/Rank/StateCoherence.lean	4 331 338 343 380 386 391 396 401 403 404 411 412 413 546 548 549 636 659 706
+NavierStokes/Iteration/Cycle/State/Coherence.lean	4 312 319 320 321 331 338 339 343 380 384 385 386 391 396 398 401 403 408 409 413 546 636 649 703 706 728
+NavierStokes/Iteration/Cycle/State/ModeSolenoidalReindex.lean	227 331 342 380 649 650 652 653 654 657 688
+NavierStokes/Iteration/Cycle/State/Reindex.lean	227 331 380 395 649 650 654 656 657 688
+NavierStokes/Iteration/Cycle/TemporalStateCoherence.lean	4 312 313 331 380 386 390 391 401 403 404 413 532 546 636 642 650 659 706 737 740 741 798
+NavierStokes/Iteration/Diagonal/CutStageEstimates.lean	2 220 230 255 346 349 424 547 709
+NavierStokes/Iteration/Diagonal/DirectAngular.lean	4 255 349 357 364 424 457 459 544 550 646
+NavierStokes/Iteration/Diagonal/JetBounds.lean	230 255 349
+NavierStokes/Iteration/Diagonal/LocalAngular.lean	255 345 349 364 424 544 548 550 709
+NavierStokes/Iteration/Diagonal/Residual.lean	3 226 346 349 424 544 545
+NavierStokes/Iteration/Diagonal/Solenoidal.lean	226 255 424
+NavierStokes/Iteration/Endpoint/BaseError.lean	266 274 287 291 348 354 355 424 437 457 463 486 503 509 547
+NavierStokes/Iteration/Endpoint/JointResidualLimits.lean	355 424
+NavierStokes/Iteration/Endpoint/OffplaneCorrectionExtensions.lean	255 291 293 349 351 355 424 709
+NavierStokes/Iteration/Endpoint/PastExtension.lean	255 355 365 424 544
+NavierStokes/Iteration/Endpoint/SimilarityApproach.lean	348 548 550
+NavierStokes/Iteration/Endpoint/Spacetime.lean	424
+NavierStokes/Iteration/Endpoint/SpacetimeGluing.lean	239 355 424
+NavierStokes/Iteration/Endpoint/TerminalExtensions.lean	4 292 351 354 355 424 457 636 640 646 709
+NavierStokes/Iteration/Localization/Bounds.lean	2 220 227 650 656 667 668 691 693 703
+NavierStokes/Iteration/Localization/ClosedCellIdentities.lean	227 358 360 650 656 667 668 674 690 693
+NavierStokes/Iteration/Localization/CurlRealization.lean	227 650 667 668 690 691 693
+NavierStokes/Iteration/Localization/GaussianBounds.lean	227 358 650 667 691 693 703
+NavierStokes/Iteration/Localization/GaussianCoverage.lean	4 227 271 314 331 358 361 437 463 479 486 503 509 522 523 635 636 639 642 643 644 650 654 659 664 667 671 672 675 685 687 688 689 690 691 693 694 695 697 703 711 712 714 720 727
+NavierStokes/Iteration/Localization/MeanInteraction.lean	227 331 358 380 649 650 652 654 657 666 690 691 703
+NavierStokes/Iteration/Localization/Spacetime/Spatial.lean	3 226 255 424 457 692
+NavierStokes/Iteration/Localization/Spacetime/Time.lean	58 255 424 543
+NavierStokes/Iteration/Mixed/AxisPreservation.lean	4 345 357 367 424 636 640 642 646 701 704 709
+NavierStokes/Iteration/Mixed/AxisValue.lean	255 349 424 548 709
+NavierStokes/Iteration/Mixed/CandidateAssembly.lean	266 344 346 348 349 351 355 370 371 424 437 463 486 503 709
+NavierStokes/Iteration/Mixed/Diagonal/Extensions.lean	4 255 291 293 349 351 352 355 357 424 457 546 636 640 642 646 701 704 709
+NavierStokes/Iteration/Mixed/Diagonal/Residual.lean	226 344 346 348 349 351 354 355 357 371 424 709
+NavierStokes/Iteration/Mixed/Diagonal/Schedule.lean	255 291 344 346 349 424 709
+NavierStokes/Iteration/Mixed/FiniteBackground.lean	226 344 346 348 370 424 705
+NavierStokes/Iteration/Mixed/PeriodicAssembly.lean	58 226 308 309 311 351 355 364 365 424 544 692
+NavierStokes/Iteration/Uniform/BlockBounds.lean	4 220 227 331 342 649 650 651 653 667 687 688 690 693 703 726
+NavierStokes/Iteration/Uniform/BoundsReindex.lean	227 331 342 374 376 531 654 688 703
+NavierStokes/Iteration/Uniform/HarmonicInteraction.lean	227 331 358 363 380 649 650 652 653 654 657 666 703 722
+NavierStokes/Iteration/Uniform/PolarGraph.lean	4 391 402 403 424 459 460 636 640 646 662 663 700
+NavierStokes/Iteration/Uniform/ResidualJetBounds.lean	2 4 220 227 246 331 355 376 377 395 402 424 459 460 546 636 640 642 646 649 662 663 671 700 703 704 709
+NavierStokes/Mean.lean	492 737 740 741 798
+NavierStokes/Mean/Bounds/IncrementBounds.lean	4 227 231 393 403 525 530 531 532
+NavierStokes/Mean/Bounds/MomentBounds.lean	4 72 220 227 403 410 525 530 531
+NavierStokes/Mean/Gauge/Balance/DebtIncrement.lean	4 227 331 332 380 384 390 391 392 396 397 401 403 728
+NavierStokes/Mean/Gauge/Balance/MassPreservation.lean	4 331 380 387 390 391 392 398 401 403 404 410 525 647 659 728
+NavierStokes/Mean/Gauge/Balance/MeanGain.lean	4 227 231 257 331 332 380 381 385 390 391 392 396 398 399 401 403 410 412 532 548 642 647 659 664 703 728
+NavierStokes/Mean/Gauge/Balance/MomentBalances.lean	4 227 331 332 380 381 390 391 392 398 399 401 403 404 410 412 525 548 659 728
+NavierStokes/Mean/Gauge/Balance/StateCoherence.lean	4 331 387 391 401 403 404 413 546 548 549 636 644 659 705 706
+NavierStokes/Mean/Gauge/Bounds/AliasDecay.lean	2 4 220 227 256 331 380 385 390 391 392 398 400 401 403 404 412 413 525 530 532 636 648 659 728
+NavierStokes/Mean/Gauge/Bounds/Excluded.lean	4 227 331 380 385 387 391 403 409 636 653 659 728
+NavierStokes/Mean/Gauge/Potential/Tail.lean	5 226 231 266 274 279 280 287 291 292 351 355 424 437 438 457 463 469 476 486 503 509 528 546 548 550 560
+NavierStokes/Mean/Gauge/Potential/VariableMean.lean	2 4 220 227 331 380 381 391 392 400 401 403 404 412 413 525 530 531 532 547 636 648 659 728
+NavierStokes/Mean/Gauge/Potential/VariableMean/Gauge.lean	4 234 331 380 381 401 403 404 411 413 525 530 531 532 546 548 636 659
+NavierStokes/Mean/Gauge/Potential/VariableMean/Transport.lean	2 4 220 227 380 381 391 401 403 412 525 530 531 532 545 547 548 728
+NavierStokes/Mean/Local/Coefficient.lean	220 227
+NavierStokes/Mean/Local/Grouping.lean	331 649 650 654 655 656 657
+NavierStokes/Mean/Local/LiftedResidual.lean	6 331 380 645 650 656 657 666
+NavierStokes/Mean/Local/RankDefect.lean	4 227 331 332 379 380 391 400 401 403 410 411 412 525
+NavierStokes/Mean/Moments/MovingBounds.lean	4 220 227 331 332 380 381 390 391 392 396 401 403 412 531 728
+NavierStokes/Mean/Moments/StateMomentBalances.lean	4 331 332 380 381 403 410 532 647 659
+NavierStokes/Mean/Moments/StressPrimitive.lean	49 227 403 410 525 530 531 532
+NavierStokes/Mean/Physical/Domain.lean	4 227 256 261 401 403 412 413 525 530 532 547 548 659
+NavierStokes/Mean/Physical/FiberClasses.lean	4 6 227 259 380 381 403 413 525 530 531 532 647 659
+NavierStokes/Mean/Physical/JetBounds.lean	2 4 220 227 391 392 401 403 404 413 424 457 546 548 549 634 636 640 644 646 700 704 709 728
+NavierStokes/Mean/Pressure/Stream.lean	4 72 525 530 532 647 659
+NavierStokes/Mean/Stage/ChartCompatibility.lean	4 227 261 331 379 380 403 411 413 525 530 532 546 634 635 636 644 646 659
+NavierStokes/Mean/Stage/CovarianceRegularity.lean	4 6 331 380 382 384 391 401 403 649 657 703 728
+NavierStokes/Mean/Stage/CrossDefectClass.lean	4 215 227 331 380 384 385 391 398 399 403 409 703 728
+NavierStokes/Mean/Stage/MeanRequestRebase.lean	4 227 253 331 380 385 399 401 403 409 413 546 639 654 657 662 663 667 697 705 706 707 708 728
+NavierStokes/Mean/Stage/Regularity.lean	4 331 332 380 382 385 390 391 396 398 401 403 404 409 411 659 728
+NavierStokes/Mean/Stage/StateRegularity.lean	4 227 331 332 380 382 384 385 391 396 398 399 401 403 647 659 728
+NavierStokes/Mean/Updates/IntegratedMeanBalances.lean	4 6 49 72 231 403 525
+NavierStokes/Mean/Updates/RankScaling.lean	4 379 403 525 530 532
+NavierStokes/Mean/Updates/RankUpdate.lean	4 220 227 231 379 403 411 525 530 532 547 548 737 740 741 798
+NavierStokes/Mean/Updates/TemporalMeanUpdate.lean	4 72 227 249 256 261 403 525 530 532 635 636 637 642 659
+NavierStokes/Outline.lean	424 563 564 617 625
+NavierStokes/Periodic/Paper/Comparator.lean	302 304 307 418 422 424
+NavierStokes/Periodic/Paper/ScalingSupport.lean	417 424 617 624 692
+NavierStokes/Periodic/Paper/Support.lean	424 692
+NavierStokes/Periodic/Paper/Theorem.lean	252 310 414 416 417 420 421 423 424 544 617 624 692
+NavierStokes/Periodic/Periodize/LatticeCover.lean	692
+NavierStokes/Periodic/Periodize/PDE.lean	419 424 544 617 692
+NavierStokes/Periodic/Periodize/Parabolic.lean	420 424 617 624 625
+NavierStokes/Periodic/Solution/ComparatorSolution.lean	302 304 418 424
+NavierStokes/Periodic/Viscosity/Uniqueness.lean	252 302 424 617
+NavierStokes/ProblemStatement.lean	-
+NavierStokes/Profiles.lean	432 437 463 465 476 483 486 503 509 539
+NavierStokes/Profiles/Activation/Bounds.lean	244 476 507 541
+NavierStokes/Profiles/Activation/Cone.lean	234 426 432 446 449 450 451 462 476 495 496 507 535 536 541
+NavierStokes/Profiles/Activation/Continuation.lean	427 429 431 432 433 449 451 462 476 495 496 534 535 536 541
+NavierStokes/Profiles/Activation/ContinuationBarriers.lean	432 449 451 462 476 495 496 534 535 536 541
+NavierStokes/Profiles/Activation/Holomorphic.lean	54 213 218 219 231 441 442 443 446 449 451 476 495 496 514 535 536 541
+NavierStokes/Profiles/Activation/RampFields.lean	231 427 432 435 446 449 450 451 476 495 496 507 536 541
+NavierStokes/Profiles/Activation/Stocks.lean	426 446 449 450 451 476 495 496 536 541 542
+NavierStokes/Profiles/Activation/TransitionRamp.lean	2 431 441 446 449 451 453 476 495 496 535 536 541
+NavierStokes/Profiles/Annulus/Auxiliary.lean	530
+NavierStokes/Profiles/Annulus/Weight.lean	2 234 426 427 432 446 449 451 476 495 509 526 536 541 556
+NavierStokes/Profiles/Assembly/JoinDebt.lean	438 481 489 503 507 509 536
+NavierStokes/Profiles/Assembly/Nominal.lean	5 428 431 433 438 449 451 467 468 476 481 489 495 500 503 507 508 509 514 536 552
+NavierStokes/Profiles/Assembly/NominalSplice.lean	5 216 431 433 449 451 476 481 489 493 495 496 500 503 507 509 536 541
+NavierStokes/Profiles/Assembly/ScheduledChoice.lean	467 503 507 509 516 519 553 561
+NavierStokes/Profiles/Axis/Coefficients/Evaluation/Algebra.lean	441 444 446 447
+NavierStokes/Profiles/Axis/Coefficients/Evaluation/Basic.lean	231 446 447
+NavierStokes/Profiles/Axis/Coefficients/Holomorphic/Basic.lean	441 446 447
+NavierStokes/Profiles/Axis/Coefficients/Holomorphic/Joint.lean	213 218 219 442 446
+NavierStokes/Profiles/Axis/Coefficients/Operators.lean	446 447
+NavierStokes/Profiles/Axis/Coefficients/Resolvent.lean	444 446 447
+NavierStokes/Profiles/Axis/Coefficients/Space.lean	447
+NavierStokes/Profiles/Axis/Coefficients/WeightEstimates.lean	-
+NavierStokes/Profiles/Axis/Natural/Bounds/Contraction.lean	441 444 445 446 447
+NavierStokes/Profiles/Axis/Natural/Data/Basic.lean	514 729 730 733 734 735 763 777 783 791 798 806
+NavierStokes/Profiles/Axis/Natural/Data/Bridge.lean	440 441 444 445 446 447 448
+NavierStokes/Profiles/Axis/Natural/Data/Coefficients.lean	216 217 231 446 447 448 449 450 455 514
+NavierStokes/Profiles/Axis/Natural/Data/Profile.lean	-
+NavierStokes/Profiles/Axis/Natural/Data/Reference.lean	441 444 445 446 447 448 450 456
+NavierStokes/Profiles/Axis/Natural/GrowingMode.lean	223
+NavierStokes/Profiles/Axis/Natural/Range.lean	449 514
+NavierStokes/Profiles/Axis/Natural/Series.lean	231 452
+NavierStokes/Profiles/Axis/Regularity/Axisymmetric/Fields.lean	3 226 424 733 734 798
+NavierStokes/Profiles/Axis/Regularity/Axisymmetric/LocalResidual.lean	82 84 89 90 424 457 459
+NavierStokes/Profiles/Axis/Regularity/Axisymmetric/Residual.lean	424 457
+NavierStokes/Profiles/Axis/Regularity/CylindricalResidual.lean	80 82 86 89 90 424 457 459
+NavierStokes/Profiles/Axis/Regularity/Source.lean	546 550
+NavierStokes/Profiles/Cone/Algebra.lean	-
+NavierStokes/Profiles/Cone/NominalAssembly.lean	220 427 428 429 431 432 437 438 449 451 462 465 467 468 470 476 477 478 480 483 489 495 496 497 498 500 501 502 503 507 508 509 534 536 541 542 546 552 553 556 557 561
+NavierStokes/Profiles/Cone/Spectral.lean	67 271 291 429 432 449 462 463 465 476 483 538 546 548 549 550 639 696 698 712 733 737 740 741 798
+NavierStokes/Profiles/Cone/TrueLoop.lean	248 257 258 462 562
+NavierStokes/Profiles/Heat/Extended/HeatDebts.lean	231 469 472 474 509 528 552 558
+NavierStokes/Profiles/Heat/Extended/HeatedOutgoing.lean	5 466 468 469 472 474 493 500 503 507 509 519 552 558 561
+NavierStokes/Profiles/Heat/HeatedOutgoing.lean	5 74 469 472 474 493 500 503 507 509 528 552 558
+NavierStokes/Profiles/Heat/ProfileExtension.lean	229 231 528
+NavierStokes/Profiles/Heat/Switch/Cone.lean	462 468 469 472 476 493 497 498 500 501 503 507 509 519 542 546 552 561
+NavierStokes/Profiles/Heat/Switch/HistoryDerivatives.lean	468 470 476 500 501 503 507 509 552 561
+NavierStokes/Profiles/Heat/Tail/Edit.lean	507 509 528
+NavierStokes/Profiles/Heat/Tail/HistoryLimits.lean	231 466 468 469 472 474 491 500 503 509 528 552 737 740 741 798
+NavierStokes/Profiles/Heat/Tail/PhysicalEdit.lean	472 509 528 737 740 741 798
+NavierStokes/Profiles/Heat/ViscousPropagator.lean	67 231 522 523
+NavierStokes/Profiles/Histories/Basic.lean	54 231 542
+NavierStokes/Profiles/Matching/ConeBounds.lean	5 220 428 429 431 433 437 438 441 446 449 451 453 476 478 481 489 495 496 499 503 507 509 534 535 536 541 542 729 730 733 735 763 777 783 791 798 806
+NavierStokes/Profiles/Matching/DebtBounds.lean	220 428 431 433 436 437 438 446 449 451 453 481 489 495 496 503 507 509 535 536
+NavierStokes/Profiles/Matching/PositiveRepresentatives.lean	546 548 549 636 639 642 661 664 712
+NavierStokes/Profiles/Matching/RepairConeBounds.lean	5 220 429 432 436 437 438 449 462 468 470 476 481 489 493 498 499 501 503 507 508 509 534 536 542 546 733 737 740 741 798
+NavierStokes/Profiles/Matching/ShapeTransition.lean	2 72 244 259 507 729 730 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Matching/ShapedWaitBounds.lean	73 231 449 498 499 501 504 507 508 509 561 729 730 735 763 777 783 791 798 806
+NavierStokes/Profiles/Modulated/Cone.lean	5 220 432 449 462 465 476 484 485 487 489 493 529 541 562
+NavierStokes/Profiles/Modulated/Histories.lean	2 5 51 220 476 481 485 489 493 529
+NavierStokes/Profiles/Modulated/Parametric.lean	58 231 248 462 465 529
+NavierStokes/Profiles/Modulated/ProfileAssembly.lean	5 245 277 284 429 432 434 437 438 449 462 463 465 468 476 483 484 485 489 500 503 505 507 509 534 541
+NavierStokes/Profiles/Modulated/StockBounds.lean	432 449 476 541
+NavierStokes/Profiles/Moments/AngularMomentReset.lean	492
+NavierStokes/Profiles/Moments/ProfileMoments.lean	5 220 493 561
+NavierStokes/Profiles/Moments/ReleaseMoments.lean	63 73 231 488 507 509 561 737 740 741 798
+NavierStokes/Profiles/Moments/RenormalizedHeatMoment.lean	248 259 468 472 474 500 503 509 528 548 550 552
+NavierStokes/Profiles/Moments/Repair.lean	240 241 255
+NavierStokes/Profiles/Moments/SeparatedBumps.lean	5 379 492
+NavierStokes/Profiles/Natural/Core.lean	457 548
+NavierStokes/Profiles/Natural/Entrance.lean	216 441 444 445 446 447 448 449 450 451 453 455 456 496 733 737 740 741 797 798
+NavierStokes/Profiles/Natural/Profile.lean	231 441 446 449 450 451
+NavierStokes/Profiles/Outgoing/Cones/Cone.lean	462 482 498 499 501 503 507 509 510 512 517 518 519 546 561 562
+NavierStokes/Profiles/Outgoing/Cones/EntranceCone.lean	73 449 476 499 501 504 507 508 509 542 561
+NavierStokes/Profiles/Outgoing/Cones/EntranceLags.lean	63 64 73 449 504 507 508 509 515 729 730 733 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Outgoing/Dilation.lean	5 472 490 493 503 507 509 552 561 737 740 741 798
+NavierStokes/Profiles/Outgoing/Histories.lean	476 507 508 509 542 561 737 740 741 798
+NavierStokes/Profiles/Outgoing/PreparedOutgoing.lean	439 467 497 498 503 507 509 553
+NavierStokes/Profiles/Outgoing/Profile.lean	74 490 507 508 509 519 561
+NavierStokes/Profiles/Outgoing/PulseBounds.lean	241 255 492 507 737 740 741 798
+NavierStokes/Profiles/Outgoing/Reservations.lean	5 379 468 472 493 500 503 507 509 552
+NavierStokes/Profiles/Outgoing/ResetEnergyBounds.lean	72 488 507 509 511 561
+NavierStokes/Profiles/Outgoing/Schedule/Basic.lean	73 75 231 234 492
+NavierStokes/Profiles/Outgoing/Schedule/Pressure.lean	507 509 511 514 737 740 741 798
+NavierStokes/Profiles/Outgoing/Tail/Basic.lean	73 234 236 507 737 740 741 798
+NavierStokes/Profiles/Outgoing/Tail/Cone.lean	73 462 476 488 490 501 504 506 507 508 509 511 512 513 515 516 518 519 542 546 561 729 730 735 763 777 783 791 798 806
+NavierStokes/Profiles/Outgoing/Tail/EnergyBounds.lean	72 73 507 509 731 733 737 740 741 751 798 799
+NavierStokes/Profiles/Outgoing/Tail/Release.lean	73 462 488 490 504 507 509 511 515 546 561 729 730 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Pressure/Corrected.lean	488 507 508 509 515 561 729 730 735 763 777 783 791 798 806
+NavierStokes/Profiles/Pressure/Datum.lean	231
+NavierStokes/Profiles/Pressure/Future.lean	73 488 507 508 509 511 514 561 730 763 777 783 791 798 806
+NavierStokes/Profiles/Pulse/Amplitude.lean	7 492 504 507 509 511 533 729 730 731 735 737 740 741 751 763 777 783 791 798 799 806
+NavierStokes/Profiles/Pulse/Cone.lean	482 499 501 504 507 509 515 516 518 519 521 524 542 561
+NavierStokes/Profiles/Pulse/ConeFields.lean	73 231 492 498 499 501 504 507 508 509 515 516 519 521 524 542 561 729 730 735 763 777 783 791 798 806
+NavierStokes/Profiles/Pulse/CorrectedPulseAmplitude.lean	0 488 506 507 509 516 561
+NavierStokes/Profiles/Pulse/Covariance.lean	253 254
+NavierStokes/Profiles/Pulse/EnergyHistory.lean	231 476 501 504 507 509 516 524 561 729 730 733 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Pulse/Envelope.lean	523 731 733 737 740 741 751 797 798 799
+NavierStokes/Profiles/Pulse/Growth.lean	-
+NavierStokes/Profiles/Pulse/Lag.lean	231 492 504 507 729 730 731 735 751 763 777 783 791 798 799 806
+NavierStokes/Profiles/Radial/Alias.lean	231
+NavierStokes/Profiles/Radial/EdgeWeightJets.lean	2 234
+NavierStokes/Profiles/Radial/FluxResidual.lean	457 459
+NavierStokes/Profiles/Radial/HeatProfile.lean	231 733 798
+NavierStokes/Profiles/Radial/Modulation.lean	-
+NavierStokes/Profiles/Radial/Primitives/Transport.lean	6 72 231 525
+NavierStokes/Profiles/Radial/Primitives/Weighted.lean	2 227 234 236 237 525 530
+NavierStokes/Profiles/Radial/Pullback.lean	2 234 525 530 531
+NavierStokes/Profiles/Radial/Schedule.lean	7 731 751 798 799
+NavierStokes/Profiles/Reference/Bounds.lean	216 231 432 441 444 446 449 450 451 455 476 495 496 535 536 542
+NavierStokes/Profiles/Reference/JetBounds.lean	216 441 446 449 450 451 453 476 495 496 536
+NavierStokes/Profiles/Reference/Path.lean	231 244 259 446 449 451 476 496
+NavierStokes/Profiles/Residual/Leading/Divergence.lean	476 546 550
+NavierStokes/Profiles/Residual/Leading/Stress.lean	476 537 540 542 546 550 737 740 741 798
+NavierStokes/Profiles/Residual/Leading/StressWeights.lean	5 426 427 429 432 435 437 438 446 449 451 462 463 465 467 468 470 476 483 486 495 503 507 508 509 534 536 538 541 546 550 553 556 557
+NavierStokes/Profiles/Residual/SlowExpansion.lean	424 457 458 459 527 546 550
+NavierStokes/Profiles/Residual/Stress/Activation.lean	231 234 235 236 244 446 451 476 507 536
+NavierStokes/Profiles/Residual/Stress/Algebra.lean	-
+NavierStokes/Profiles/Residual/Stress/Calculus.lean	424
+NavierStokes/Profiles/Residual/Stress/Regularity.lean	424
+NavierStokes/Profiles/Residual/Stress/Stability.lean	2 3 226 424 543 544
+NavierStokes/Profiles/Similarity/CoordinateAlgebra.lean	-
+NavierStokes/Profiles/Similarity/CoordinateBounds.lean	548 737 740 741 798
+NavierStokes/Profiles/Similarity/Coordinates.lean	231
+NavierStokes/Profiles/Similarity/Homogeneity.lean	546 548 550 737 740 741 798
+NavierStokes/Profiles/Similarity/Profile.lean	231 546 548
+NavierStokes/Profiles/Similarity/Scaling.lean	737 740 741 798
+NavierStokes/Profiles/Terminal/Compensation.lean	5 493 561
+NavierStokes/Profiles/Terminal/Cone.lean	462 468 469 472 474 500 503 507 509 528 550 552 554 555 556 559 560 729 730 735 763 777 783 791 798 806
+NavierStokes/Profiles/Terminal/CoordinateHeat.lean	472 474 509 548 550 560
+NavierStokes/Profiles/Terminal/EdgeChart.lean	49 234 236 244 509 528 546 550 559 560 733 798
+NavierStokes/Profiles/Terminal/EdgeFactor.lean	49 234 235 236 244 469 507 509 528 546 550 554 555 559 560 729 730 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Terminal/HistoryBridge.lean	57 462 468 470 471 473 474 476 500 501 503 507 509 538 540 542 546 550 552 553 554 556 559 560 733 737 740 741 798
+NavierStokes/Profiles/Terminal/ParametricCompensation.lean	5 474 493 509 552
+NavierStokes/Profiles/Terminal/Pressure.lean	234 472 474 476 509 512 528 546 548 550 560 729 730 733 735 737 740 741 763 777 783 791 798 806
+NavierStokes/Profiles/Terminal/Stress.lean	56 231 234 236 424 457 458 459 507 509 528 546 550 733 737 740 741 798
+NavierStokes/Profiles/Uniform/AngularReset.lean	72 73 241 262 488 507 509 737 740 741 798
+NavierStokes/Profiles/Uniform/Cone.lean	462
+NavierStokes/R3.lean	134 135 251 306 308 328 349 351 364 365 373 424 544 565 567 579 617 709
+NavierStokes/R3/Candidate/Breakdown.lean	424 574 617
+NavierStokes/R3/Candidate/Compact.lean	255 308 311 364 365 424 544 692
+NavierStokes/R3/Candidate/ForceDecay.lean	302 304 424
+NavierStokes/R3/Candidate/PositiveTimeForce.lean	255 424 617
+NavierStokes/R3/Comparison/Bounds/CompactBounds.lean	6 252 424 571 576 602 617 629
+NavierStokes/R3/Comparison/Bounds/RateBound.lean	570
+NavierStokes/R3/Comparison/Bounds/Young.lean	-
+NavierStokes/R3/Comparison/Cutoffs.lean	90
+NavierStokes/R3/Comparison/Difference/ConservativeDifference.lean	58 68 81 83 84 87 88 89 90 93 252 424 576 602
+NavierStokes/R3/Comparison/FiniteEnergy.lean	424 576 617 629
+NavierStokes/R3/Comparison/FiniteEnergyComparison.lean	58 252 424 568 571 573 576 578 605 616 617
+NavierStokes/R3/Comparison/Gronwall.lean	65
+NavierStokes/R3/Comparison/Setup.lean	90 424 617
+NavierStokes/R3/Comparison/TimeAverages.lean	252 424 573 576 617
+NavierStokes/R3/Comparison/WholeSpaceClosure.lean	58 90 252 424 569 571 576 581 582 584 617 631
+NavierStokes/R3/Energy/Compact.lean	58 68 70 90 93 252 424 580 586 602 617
+NavierStokes/R3/Energy/CompactForceBound.lean	424
+NavierStokes/R3/Energy/Localized/Boundary/FluxEstimates.lean	85 89 90 252 424 571 576 582 617 629 631 632
+NavierStokes/R3/Energy/Localized/Difference.lean	90 252 424 576 583 585 602 617
+NavierStokes/R3/Energy/Localized/Laplacian.lean	68 70 90 93 252 424
+NavierStokes/R3/Energy/Localized/Limit/WholeSpaceLimit.lean	58 252 424 571 575 576 582 617
+NavierStokes/R3/Energy/Localized/Transport.lean	90 252 424 579
+NavierStokes/R3/Energy/ScalarBound.lean	65
+NavierStokes/R3/Fourier/ComparisonSetup.lean	-
+NavierStokes/R3/Fourier/Convolution.lean	-
+NavierStokes/R3/Fourier/GaussianMoments.lean	52
+NavierStokes/R3/Fourier/HarmonicTestFunctionals.lean	587 591 593 594 626 628
+NavierStokes/R3/Fourier/Schwartz/CompactApproximation.lean	59
+NavierStokes/R3/Fourier/Schwartz/Parseval.lean	587
+NavierStokes/R3/Fourier/TestDerivatives.lean	90 424 587
+NavierStokes/R3/Fourier/WeakUniqueness.lean	587
+NavierStokes/R3/HeatKernel/Basic.lean	90 95 96
+NavierStokes/R3/HeatKernel/Cancellation.lean	-
+NavierStokes/R3/HeatKernel/Commutator.lean	576 587 588 595 596 598 599 600 601 618
+NavierStokes/R3/HeatKernel/Fourier.lean	90 94 424 589 595 617 618 623
+NavierStokes/R3/HeatKernel/Fubini.lean	576 596 610 611
+NavierStokes/R3/HeatKernel/PairedBound.lean	576 595 596 601 610 611
+NavierStokes/R3/HeatKernel/TimeBound.lean	595 737 740 741 798
+NavierStokes/R3/Integration/Compact/TimeIntegral.lean	53
+NavierStokes/R3/Integration/TemporalTestUniqueness.lean	-
+NavierStokes/R3/Integration/WeakTimeContinuity.lean	424 571 602 617
+NavierStokes/R3/Pressure/Flux/Canonical.lean	58 424 571 576 587 597 600 607 608 609 613 616 617 621 623 631
+NavierStokes/R3/Pressure/Flux/Identity.lean	68 90 93 252 572 585 587 593 613 614
+NavierStokes/R3/Pressure/Flux/Localized/TensorBounds.lean	424 576 617 629 631 632
+NavierStokes/R3/Pressure/Flux/Selected.lean	58 90 252 424 576 587 606 613 616
+NavierStokes/R3/Pressure/Flux/Test.lean	571 576 627 629 631 632
+NavierStokes/R3/Pressure/Kernels/PairedBound.lean	576
+NavierStokes/R3/Pressure/Kernels/RadialBounds.lean	576
+NavierStokes/R3/Pressure/Recovery/TemporalIdentity.lean	84 88 89 90 93 252 424 572 576 602
+NavierStokes/R3/Pressure/Recovery/Tests/CompactTests.lean	58 68 83 84 88 89 90 93 94 252 424 572 576 587 593 602
+NavierStokes/R3/Pressure/Recovery/Tests/Functionals.lean	576 587 593 615 620 621
+NavierStokes/R3/Pressure/Recovery/Tests/TestBounds.lean	576 587 592 593 622 626
+NavierStokes/R3/Pressure/Recovery/Theorem.lean	58 84 88 89 90 93 252 424 573 576 577 587 590 593 603 604 612 613 614 617 620 622 623
+NavierStokes/R3/ProblemStatement.lean	424
+NavierStokes/R3/Riesz/HeatRepresentation.lean	587 621 622
+NavierStokes/R3/Riesz/L2Bounds.lean	587 592 621 622
+NavierStokes/R3/Riesz/LinearityDecay.lean	587 622
+NavierStokes/R3/Riesz/Pairing.lean	587 592 622
+NavierStokes/R3/Riesz/SymbolRegularity.lean	587
+NavierStokes/R3/Riesz/TestOperators.lean	90 91 424 576 587 593 619 622 629 630
+NavierStokes/R3/Scaling/Parabolic/Definitions.lean	424 617
+NavierStokes/R3/Scaling/Viscosity.lean	424 617
+NavierStokes/R3/Sobolev/FourierWeights.lean	587
+NavierStokes/R3/Sobolev/GradientOperator.lean	90 92 576
+NavierStokes/R3/Sobolev/HilbertFunctionalExtension.lean	-
+NavierStokes/R3/Sobolev/LpNormTools.lean	576
+NavierStokes/R3/Sobolev/SmoothL6.lean	571
+NavierStokes/R3/Sobolev/Weighted/Basic.lean	424 576 617 627 629
+NavierStokes/R3/Sobolev/Weighted/Interpolation.lean	576 629
+NavierStokes/R3/Theorem.lean	414 424 617
+NavierStokes/Torus.lean	4
+NavierStokes/Torus/Averages.lean	4 253 257 261 520 659
+NavierStokes/Torus/Charts/ChartScales.lean	7 551 642
+NavierStokes/Torus/Charts/DiophantineGraph.lean	-
+NavierStokes/Torus/Charts/GraphCalculus.lean	-
+NavierStokes/Torus/Charts/PhaseCalculus.lean	231
+NavierStokes/Torus/Charts/Polar.lean	4 532 737 740 741 798
+NavierStokes/Torus/Charts/ValidBandGluing.lean	-
+NavierStokes/Torus/Coloring.lean	730 737 740 741 763 777 783 791 798 806
+NavierStokes/Torus/CommonCover/Class.lean	4 220 227 635 636 644 646 659
+NavierStokes/Torus/CommonCover/Solve.lean	4 8 213 223 224 247 634 635 659
+NavierStokes/Torus/Coordinates/Angular.lean	-
+NavierStokes/Torus/Coordinates/GraphBounds.lean	2 4 220 246 424 457 546 551 634 636 639 640 642 737 740 741 798
+NavierStokes/Torus/FourierAlias.lean	4 659
+NavierStokes/Torus/FourierAliasBounds.lean	2 4 220 256 525 530 647 659
+NavierStokes/Torus/Harmonics/Fields/Basic.lean	231 645 650
+NavierStokes/Torus/Harmonics/Fields/Calculus.lean	639
+NavierStokes/Torus/Harmonics/Interaction/ErrorHarmonics.lean	331 649 650 667
+NavierStokes/Torus/Harmonics/Interaction/MeanInteraction.lean	227 331 380 649 650 654 657 666
+NavierStokes/Torus/Harmonics/Interaction/WaveInteraction.lean	220 227 331 380 649 650 652 654 656 657 666
+NavierStokes/Torus/Harmonics/Residual/Basic.lean	331 380 645 649 650 656 657
+NavierStokes/Torus/Harmonics/Residual/Grouping.lean	331 654
+NavierStokes/Torus/Harmonics/Residual/Linear.lean	82 86 90 424 639 650
+NavierStokes/Torus/Harmonics/Residual/Operators.lean	649 650 656
+NavierStokes/Torus/Harmonics/Support/StructurePreservation.lean	227 331 380 649 650 652 653 654 657
+NavierStokes/Torus/Inverse.lean	4 637
+NavierStokes/Torus/Labels/SupportPreservation.lean	4 227 331 362 644 649 650 651 652 654 657 659 667 668 672 675 688 690 691 693 694 695 726
+NavierStokes/Torus/Patches/SquaredPartition.lean	636 642
+NavierStokes/Torus/Residual/Bridge.lean	4 82 86 90 331 380 395 403 404 413 424 457 459 460 546 634 636 638 644 646 650 656 657 666 737 740 741 798
+NavierStokes/Torus/Residual/TZ.lean	4 331 380 395 403 404 424 460 546 636 638 650 656 657 662
+NavierStokes/Waves.lean	4 253 257 520 551 634 635 636 642 659 661
+NavierStokes/Waves/Bounds/Covariance.lean	649 654 657
+NavierStokes/Waves/Bounds/Interaction.lean	227 650 656
+NavierStokes/Waves/Bounds/Linear.lean	227 650 656 668
+NavierStokes/Waves/Curl/ClassBounds.lean	2 220 227 551 650 669 697
+NavierStokes/Waves/Curl/Oscillatory.lean	-
+NavierStokes/Waves/Extension/Edge.lean	2 4 234 238 266 271 291 391 437 503 509 522 531 549 639 697 700 714 715 717 718
+NavierStokes/Waves/Gaussian/EnvelopeTransport.lean	2 4 635 644 659
+NavierStokes/Waves/Gaussian/TailFlat.lean	227 522 636 642
+NavierStokes/Waves/Native/Copies/CartesianCopySource.lean	4 220 227 640 646 650 700 703 704
+NavierStokes/Waves/Native/Copy/AngularInvariance.lean	4 223 224 227 231 247 644 650 656 659 667 668 733 798
+NavierStokes/Waves/Native/Copy/SolveCompatibility.lean	4 8 213 247 634 635 643 644 659
+NavierStokes/Waves/Native/Extension/BandExtension.lean	4 224 227 253 266 271 276 291 313 314 437 463 464 479 486 503 509 531 539 546 548 549 636 639 642 661 664 670 689 697 698 711 712 714 715 717 718 719 720 721 727 728
+NavierStokes/Waves/Native/Extension/DyadicExtension.lean	2 661 670 676
+NavierStokes/Waves/Native/Extension/PositiveTimeCopyFamily.lean	4 424 636 642 646 691 701 709
+NavierStokes/Waves/Native/PrincipalEquations.lean	4 224 227 253 644 650 656 659 667 668 674 680 688 689 691 719 721 723 726
+NavierStokes/Waves/Particular/CopyBounds.lean	4 224 227 643 644 650 659 667 668 674 688 689 691 714 715 719 721 722 723
+NavierStokes/Waves/Particular/ScalarParticularSupport.lean	4 227 362 635 644 650 659 660 667 688 691 693 695
+NavierStokes/Waves/Particular/Scaled/Control.lean	4 220 227 231 331 424 454 475 522 523 635 639 643 644 650 654 659 671 675 686 689 690 697 698 703 714 719 721
+NavierStokes/Waves/Particular/Scaled/FrameJets.lean	4 227 475 639 643 644 659 674 682 685 691 697 698 714 715 718 719 721 727
+NavierStokes/Waves/Particular/Scaled/IntervalCopyTransport.lean	4 213 223 224 231 247 644 650 659 668 674 675 686 688 689 699
+NavierStokes/Waves/Particular/Scaled/SelectedControl.lean	4 227 231 314 522 635 636 639 642 643 644 659 664 671 675 680 682 686 690 697 698 703 705 714 719 721 727
+NavierStokes/Waves/Particular/Scaled/TangentTransport.lean	4 643 644 650 659 675 688 689 699
+NavierStokes/Waves/Particular/Wave/Assembly.lean	4 227 331 649 650 651 654 656 657 659 667 688 690 726
+NavierStokes/Waves/Particular/Wave/Bounds.lean	4 224 227 635 644 650 656 659 667 668 674 689
+NavierStokes/Waves/Particular/Wave/Copy.lean	2 4 220 221 223 224 231 424 643 644 650 656 659 668 674 698 714 715 719 721
+NavierStokes/Waves/Particular/Wave/Transport.lean	4 224 227 331 635 644 649 650 651 654 656 659 667 668 671 674 675 688 689
+NavierStokes/Waves/Periodic/CopyGluing.lean	2 4 227 635 644 650 656 659 668 690 703
+NavierStokes/Waves/Periodic/Localization.lean	424
+NavierStokes/Waves/Periodic/PeriodizedWaveBounds.lean	4 227 644 650 656 659 667 668 674 688 690 691
+NavierStokes/Waves/Periodic/PhaseAssembly.lean	4 635 644 659 675 691
+NavierStokes/Waves/Periodic/SourceSupport.lean	4 331 644 645 649 650 654 657 659 690 691
+NavierStokes/Waves/Phase/Estimates.lean	67 77 231 551 636 639 698
+NavierStokes/Waves/Phase/JetBounds.lean	77 220 454 475 523 639 696 698 721
+NavierStokes/Waves/Phase/MovingFrame.lean	67 224 231 454 475
+NavierStokes/Waves/Phase/NormalScaling.lean	223 224 644
+NavierStokes/Waves/Physical/ClassBounds.lean	4 220 227 234 246 424 531 546 636 640 644 646 703 709 728
+NavierStokes/Waves/Physical/CopyBounds.lean	4 220 424 546 635 636 639 640 642 644 646 659 691 697 709
+NavierStokes/Waves/Physical/CurlCovariance.lean	3 4 82 90 226 424 457 459 460 546 638 640 646 650 656 662 668 674
+NavierStokes/Waves/Physical/LabelSums.lean	4 227 331 634 636 642 649 654 657 661 664 665 709
+NavierStokes/Waves/Physical/LocalCopyBounds.lean	4 227 424 546 636 639 640 642 646 691 700 701 703 709
+NavierStokes/Waves/Physical/Particular.lean	3 4 226 331 342 404 424 459 546 634 636 638 644 646 650 656 662 663 674 687 688 690 702 737 740 741 798
+NavierStokes/Waves/Physical/ResidualNaturality.lean	4 331 342 380 546 644 645 649 650 654 657 662 663 688 690 705 737 740 741 798
+NavierStokes/Waves/Physical/Signed.lean	4 227 253 331 399 401 639 662 667 697 705 706 708 728
+NavierStokes/Waves/Physical/SignedPrimaryData.lean	4 224 227 253 331 399 401 404 413 546 548 549 638 639 644 650 662 663 664 667 672 674 688 697 699 705 706 714 724 726 728
+NavierStokes/Waves/Physical/Sum.lean	4 220 424 457 546 550 634 636 639 640 642 644 646 661
+NavierStokes/Waves/Primary/Assembly/FieldAssembly.lean	4 247 253 634 635 642 650 659 664 672 714 721
+NavierStokes/Waves/Primary/Assembly/GeometryAssembly.lean	220 266 271 276 279 289 291 437 438 463 464 479 486 503 509 539 546 548 549 636 639 642 661 664 696 697 698 712 714
+NavierStokes/Waves/Primary/Assembly/Representatives.lean	67 546 548 549 636 639 642 661 664 696 698 737 740 741 798
+NavierStokes/Waves/Primary/Bounds/MaterialDefect.lean	639
+NavierStokes/Waves/Primary/Bounds/PulseBounds.lean	2 4 213 220 221 224 227 231 247 253 475 520 522 523 639 664 668 672 696 697 698 715 721
+NavierStokes/Waves/Primary/Bounds/PulseCalculus.lean	1 2 213 220 221 225 260 697
+NavierStokes/Waves/Primary/Bounds/ResidualClass.lean	227 331 380 531 649 650 651 653 654 656 657 667 668 674 690
+NavierStokes/Waves/Primary/Bounds/TargetBounds.lean	4 67 227 233 234 253 254 266 271 273 276 289 291 412 435 437 454 463 464 475 479 486 503 509 520 523 531 539 546 548 549 636 639 642 664 696 697 698 711 712 714 720 721 728
+NavierStokes/Waves/Primary/Copy/Bounds.lean	2 4 220 224 227 228 253 266 271 273 291 435 437 463 479 486 503 509 539 546 636 639 642 661 664 672 689 691 697 698 711 712 714 715 717 719 720
+NavierStokes/Waves/Primary/Copy/Bridge.lean	4 213 221 223 224 231 247 644 659 698 721
+NavierStokes/Waves/Primary/Covariance/Bounds.lean	4 233 253 454 475 520 522 523 636 664 672 714 721
+NavierStokes/Waves/Primary/Dynamics/ODE.lean	213 224 231 247 260 454 475 523 696 698 733 798
+NavierStokes/Waves/Primary/UniformWeights.lean	227 551 650 668 703
+NavierStokes/Waves/Signed/CopyBounds.lean	2 220 224 227 228 253 650 667 668 689 691 714 722 724 726
+NavierStokes/Waves/Signed/Mean/Covariance.lean	228 233 234 253
+NavierStokes/Waves/Signed/Physical/PhysicalSumCalculus.lean	424 650 702 709
+NavierStokes/Waves/Signed/Physical/WaveUpdate.lean	4 224 227 231 253 331 381 399 403 639 645 649 650 651 656 667 668 674 689 697 714 724
+NavierStokes/Waves/Signed/ReferenceControls.lean	4 227 253 266 271 276 291 331 399 401 435 437 463 479 486 503 509 539 636 639 642 653 691 697 708 711 712 714 715 717 718 720 728
+NavierStokes/Waves/Signed/Request.lean	4 220 227 246 253 331 380 381 399 401 403 404 410 412 413 525 530 531 547 548 635 649 651 653 657 726
+SymLean/CAS/CEGA/Elaboration.lean	735
+SymLean/CAS/CEGA/Query.lean	24 735 740 751 762 763 768 769 772 774 775 777 780 781 783 784 795 798 805
+SymLean/CAS/Calculus/Antiderivative.lean	732 798 799
+SymLean/CAS/Calculus/Euclidean.lean	231 798
+SymLean/CAS/Calculus/ParameterEmbedding.lean	231 732 798
+SymLean/CAS/Calculus/Smoothness.lean	733 798
+SymLean/CAS/Certificate/Relations.lean	-
+SymLean/CAS/ClosedForm/Expression/Polynomial/Normalization.lean	794 796 798
+SymLean/CAS/ClosedForm/Expression/Rational.lean	736 796 798
+SymLean/CAS/ClosedForm/Pipeline/AdvancedPasses.lean	737 739 741 745 793 796 798
+SymLean/CAS/ClosedForm/Pipeline/BottomUp.lean	737 798
+SymLean/CAS/ClosedForm/Pipeline/Configured.lean	737 738 741 742 744 746 748 749 750 751 792 798
+SymLean/CAS/ClosedForm/Pipeline/Core.lean	737 798
+SymLean/CAS/ClosedForm/Pipeline/ExactRoutes.lean	741 743
+SymLean/CAS/ClosedForm/Pipeline/Passes/Basic.lean	736 741 745 795 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/Elementary.lean	737 739 741 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/Factorization.lean	747 793 794 796 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/Normalization.lean	737 739 741 747 796 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/NumericLiteral.lean	796 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/Pythagorean.lean	737 741 793 796 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/RealPower.lean	736 737 739 741 747 792 793 796 798
+SymLean/CAS/ClosedForm/Pipeline/Passes/SqrtNumeral.lean	737 739 741 747 796 798
+SymLean/CAS/ClosedForm/Pipeline/SideClaim.lean	737 741 798
+SymLean/CAS/ClosedForm/SideConditionCompaction.lean	737 738 740 741 745 798
+SymLean/CAS/Continuum/AffineArithmetic.lean	24 762 763
+SymLean/CAS/Continuum/Interval/Elementary/Acos.lean	24 34 35 39 755 763 764
+SymLean/CAS/Continuum/Interval/Elementary/Asin.lean	24 34 35 39 763 764
+SymLean/CAS/Continuum/Interval/Elementary/Atan.lean	15 24 28 29 39 42 46 763 764
+SymLean/CAS/Continuum/Interval/Elementary/Exp.lean	24 28 29 39 763
+SymLean/CAS/Continuum/Interval/Elementary/Hyperbolic.lean	24 32 33 39 763
+SymLean/CAS/Continuum/Interval/Elementary/Log.lean	14 24 28 29 39 42 763
+SymLean/CAS/Continuum/Interval/Elementary/Sqrt.lean	24 28 29 39 763
+SymLean/CAS/Continuum/Interval/Elementary/Trig.lean	24 28 29 39 762 763 764 790
+SymLean/CAS/Continuum/Interval/Rational/Arithmetic.lean	24 27 32 36 37 39 40 763
+SymLean/CAS/Continuum/Interval/Rational/Basic.lean	13 14 24 32 36 39 41 42 43 46 766
+SymLean/CAS/Continuum/Interval/Rational/DyadicHull.lean	24 25 26 763
+SymLean/CAS/Continuum/Interval/Rational/RelativeHull.lean	24 25 763 764
+SymLean/CAS/Continuum/IntervalBackend.lean	735
+SymLean/CAS/Continuum/IntervalEval/Affine.lean	24 753 763 798
+SymLean/CAS/Continuum/IntervalEval/Attempt.lean	24 735 762 763 772
+SymLean/CAS/Continuum/IntervalEval/AutoRange.lean	24 735 751 757 759 760 763 772 773 777 781 782 785 798 804
+SymLean/CAS/Continuum/IntervalEval/Backend.lean	766
+SymLean/CAS/Continuum/IntervalEval/Callbacks.lean	766 770 798
+SymLean/CAS/Continuum/IntervalEval/Context.lean	24 735 737 763 766 773 776 787 789 795 798 805
+SymLean/CAS/Continuum/IntervalEval/Core.lean	24 761 762 763 766 770 771 798 805
+SymLean/CAS/Continuum/IntervalEval/Digits.lean	11 12 24 28 29 39 42 755 756 762 763 764 765 766 770 771 798 801
+SymLean/CAS/Continuum/IntervalEval/Hyperbolic.lean	24 735 757 758 763 772 798 805
+SymLean/CAS/Continuum/IntervalEval/Normalization.lean	737 738 795 798 803
+SymLean/CAS/Continuum/IntervalEval/Planning/Precision.lean	-
+SymLean/CAS/Continuum/IntervalEval/Planning/Requirements.lean	763 771 798
+SymLean/CAS/Continuum/IntervalEval/Registry/Analysis.lean	24 763 771 772 773 778 781 798
+SymLean/CAS/Continuum/IntervalEval/Registry/CenteredForm.lean	24 231 732 735 761 762 763 768 772 777 781 783 784 788 798 804 805
+SymLean/CAS/Continuum/IntervalEval/Registry/Core.lean	757 759 760 763 772 773 777 804
+SymLean/CAS/Continuum/IntervalEval/Registry/Denominator.lean	24 763 772 773 781 798 805
+SymLean/CAS/Continuum/IntervalEval/Registry/Monotonicity.lean	24 732 735 737 741 751 763 768 769 772 776 777 781 784 788 795 798 804 805
+SymLean/CAS/Continuum/IntervalEval/Registry/Planner.lean	763 767 768 772 775 777 781 785 798 804 805
+SymLean/CAS/Continuum/IntervalEval/Registry/Refinement.lean	773 778 779 781 782 786 795 798
+SymLean/CAS/Continuum/IntervalEval/Registry/Unary.lean	24 754 755 756 757 759 760 762 763 771 773 777 778 781 798 805
+SymLean/CAS/Continuum/IntervalEval/Soundness.lean	24 762 763 766 770 771 773 798
+SymLean/CAS/Continuum/IntervalEval/Validity.lean	24 763 772 773 781 785 798 804
+SymLean/CAS/Continuum/IntervalEval/WellFormed.lean	798
+SymLean/CAS/Continuum/IntervalRefinement.lean	24 32 36 763
+SymLean/CAS/Exact/ExpressionSideConditions.lean	798
+SymLean/CAS/Expr/AutomaticSign.lean	798
+SymLean/CAS/Expr/Decomposition.lean	796 798
+SymLean/CAS/Expr/Operators.lean	798
+SymLean/CAS/Expr/Simplify.lean	794 796 798
+SymLean/CAS/Expr/SmartConstructors.lean	798
+SymLean/CAS/Expr/Substitution.lean	798
+SymLean/CAS/Expr/Syntax.lean	-
+SymLean/CAS/Integration/Check.lean	736 737 741 751 752 794 798 800 803
+SymLean/CAS/Integration/TrigNormalization.lean	736 737 740 741 748 751 794 798
+SymLean/CAS/Numerics/TrigFixedPoint.lean	43 46
+SymLean/CAS/Polynomial/Sparse/Representation.lean	798
+SymLean/CAS/Polynomial/Sparse/Semantics.lean	796 798 802
+SymLean/CAS/Route/Core.lean	805
+SymLean/CAS/Route/Step.lean	-
+SymLean/CAS/Tactic/BoxInequality.lean	735 763 783 791 798

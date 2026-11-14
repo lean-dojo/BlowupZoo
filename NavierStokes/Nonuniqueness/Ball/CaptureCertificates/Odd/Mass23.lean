@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Odd.MassDefs
+public import CAS.Numerics.Tactic
+public meta import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Odd.MassDefs
+
+/-!
+# Squared norms of the odd modes `438` to `456`
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics
+
+/-- The odd mass check holds at each global mode `438 + a`, with local index
+`a < 19`. It compares the squared-norm enclosure with the tabulated bounds on
+the grid `2^(-40)`; the root numerator is rounded from 64 to 32 fractional bits. -/
+theorem oddCapMass_23 : ∀ a : Fin 19, oddCapMassOk (438 + a.val) = true := by
+  cega [fast, batch := 19]
+
+end NavierStokes.Nonuniqueness.Ball

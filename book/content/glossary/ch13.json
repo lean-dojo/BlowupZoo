@@ -1,0 +1,42 @@
+{
+  "c13.newtonian": {
+    "label": "Newtonian potential",
+    "text": "The convolution $NF=G*F$ of a source $F$ with the fundamental solution $G(z)=(2\\pi)^{-1}\\log|z|$ of the planar Laplacian. It solves $\\Delta NF=F$, and $\\nabla^\\perp NF$ is the Biot and Savart velocity of the vorticity $F$."
+  },
+  "c13.schauder": {
+    "label": "Schauder estimate",
+    "text": "A bound of the Hölder norm of second derivatives of a solution of $\\Delta w=F$ by the Hölder norm of $F$. Plain sup norms do not suffice, which is why Hölder exponents $0<\\alpha<1$ appear."
+  },
+  "c13.harmonic": {
+    "label": "interior harmonic bound",
+    "text": "A harmonic function bounded by $M$ on a ball of radius $d$ has derivatives of order $k$ at the centre bounded by $(2k/d)^k M$. Harmonic functions are as smooth as their size allows."
+  },
+  "c13.weyl": {
+    "label": "Weyl's lemma",
+    "text": "A locally integrable function that is harmonic in the weak sense, $\\int v\\,\\Delta\\varphi=0$ for all test functions $\\varphi$, agrees almost everywhere with a smooth harmonic function."
+  },
+  "c13.sobolev": {
+    "label": "Sobolev embedding",
+    "text": "Enough square integrable derivatives force continuity. In the plane two derivatives in $L^2$ bound the sup norm and a Hölder seminorm, which the source proves through the Fourier transform."
+  },
+  "c13.bogovskii": {
+    "label": "Bogovskii operator",
+    "text": "A linear right inverse of the divergence on a bounded domain: from a mean zero $g$ supported in the domain it builds a field $v$ supported in the same domain with $\\nabla\\cdot v=g$, one derivative smoother than $g$."
+  },
+  "c13.czoperator": {
+    "label": "Calderón-Zygmund operator",
+    "text": "A singular integral $Tf(x)=\\mathrm{p.v.}\\int K(x-y)f(y)\\,dy$ with a kernel homogeneous of degree $-n$ and mean zero on spheres. Such operators are bounded on $L^p$ for $1<p<\\infty$."
+  },
+  "c13.cotlarstein": {
+    "label": "Cotlar-Stein lemma",
+    "text": "A bound for a sum of operators $\\sum_i T_i$ on a Hilbert space from bounds on the products $T_i^*T_j$ and $T_iT_j^*$. Almost orthogonal pieces add up like orthogonal ones."
+  },
+  "c13.marcinkiewicz": {
+    "label": "Marcinkiewicz interpolation",
+    "text": "An operator of weak type $(1,1)$ that is bounded on $L^r$ is bounded on every $L^p$ with $1<p<r$. Weak type $(1,1)$ bounds the measure of the set where $|Tf|>t$ by $C\\|f\\|_1/t$."
+  },
+  "c13.volterra": {
+    "label": "Volterra equation",
+    "text": "An equation $x'(t)=G(t,x|_{[a,t]})$ whose right side may depend on the whole past of the solution, not only on its present value."
+  }
+}

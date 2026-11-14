@@ -1,0 +1,62 @@
+{
+  "c21.stress": {
+    "label": "stress",
+    "text": "The two-component momentum flux $T_0=(T_{r\\theta},T_{rz})$ through cylinders about the axis. Minus its cylindrical divergence is the leftover tangential force of the leading field."
+  },
+  "c21.q": {
+    "label": "$q$",
+    "text": "The concentration scale, defined by $q-z^2q^{2h}=\\tau$. It is comparable to $\\tau+|z|^{1/D}$ and vanishes only at the blowup point $z=0$, $t=1$."
+  },
+  "c21.eta": {
+    "label": "$\\eta$",
+    "text": "The height in units of the local axial length, $\\eta=zq^{-D}$. It lies in $(-1,1)$, and $\\eta\\to\\pm1$ means reaching time one away from the blowup point."
+  },
+  "c21.x": {
+    "label": "$X$",
+    "text": "The similarity radius $X=r^2/(2q)$. Values of order one describe the core, and the ring where the stress lives is $X_a<X<X_b$."
+  },
+  "c21.small": {
+    "label": "$q^{2h}$",
+    "text": "The expansion parameter of the background: the ratio of axial to radial viscosity in the core. It tends to zero at the blowup point, but slowly, since $h<1/100$."
+  },
+  "c21.e": {
+    "label": "$E$",
+    "text": "The swirl profile: $u_\\theta=q^{-A}E(X,\\eta)$."
+  },
+  "c21.u": {
+    "label": "$U$",
+    "text": "The axial velocity profile: $u_z=q^{-A}U(X,\\eta)$."
+  },
+  "c21.regular": {
+    "label": "regular at the axis",
+    "text": "Smooth across $r=0$ in Cartesian coordinates for every $t<1$ (Definition 3.2)."
+  },
+  "c21.moments": {
+    "label": "five running integrals",
+    "text": "The cumulative radial integrals $M$, $I$, $J$, $S$, $C_p$ of (4.15). With the local profile values they determine the stress, with no radial derivatives."
+  },
+  "c21.relaxedcone": {
+    "label": "relaxed cone",
+    "text": "The cone condition without the viscous requirement: $P_c>2$ and $v_s<\\mathcal U(P_c,J_c)$."
+  },
+  "c21.cone": {
+    "label": "admissible stress cone",
+    "text": "The stress directions that the two viscous wave families can produce: $P_c>2$ and $2<v_s<\\mathcal U(P_c,J_c)$, see (4.21)."
+  },
+  "c21.shear": {
+    "label": "shear",
+    "text": "The normalized radial shear vector $(a,-b_s)$: $a$ measures how fast the angular velocity falls with radius, $b_s$ the radial slope of the axial velocity relative to the swirl."
+  },
+  "c21.annulus": {
+    "label": "annulus",
+    "text": "The ring of similarity radii $X_a<X<X_b$ where the leading stress is nonzero."
+  },
+  "c21.flat": {
+    "label": "flat",
+    "text": "Vanishing together with all derivatives, like $e^{-1/y^2}$ at $y=0$. A flat function is smaller than every power of the distance."
+  },
+  "c21.heat": {
+    "label": "heat exterior",
+    "text": "The purely swirling flow outside the annulus, $c_\\infty s^{-A}\\mathcal H(2\\tau/s)$, an exact solution of the radial heat equation. It needs no force and has smooth limits at $t=1$ for $r>0$."
+  }
+}

@@ -1,0 +1,788 @@
+{
+  "kind": "module-import-reachability",
+  "sourceCommit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "description": "Modules of the forced Navier–Stokes library that hold results of the proof. An edge a -> b means that module b imports module a, directly or through other modules, at the pinned commit; edges implied by longer paths are omitted.",
+  "root": "NavierStokes.Comparator.Solution",
+  "stages": [
+    {
+      "id": "leading",
+      "title": "Concentrating vortex and background"
+    },
+    {
+      "id": "waves",
+      "title": "Oscillations on the auxiliary torus"
+    },
+    {
+      "id": "iteration",
+      "title": "Mean corrections, cycles and summation"
+    },
+    {
+      "id": "completion",
+      "title": "Localization, force, energy and uniqueness"
+    },
+    {
+      "id": "torus",
+      "title": "Viscosity scaling and the torus"
+    },
+    {
+      "id": "statement",
+      "title": "Statements and Comparator bridge"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "coordinates",
+      "title": "Similarity coordinates",
+      "description": "The concentration scale q is the unique positive root of q - z²q^{2h} = τ.",
+      "section": "#fns-similarity",
+      "sources": [
+        "fns-coordinates",
+        "fns-coordinate-unique",
+        "fns-tau-identity"
+      ],
+      "stage": "leading",
+      "module": "NavierStokes.Profiles.Similarity.Coordinates",
+      "path": "NavierStokes/Profiles/Similarity/Coordinates.lean",
+      "lines": 470,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Profiles/Similarity/Coordinates.lean"
+    },
+    {
+      "id": "cone",
+      "title": "Admissible stress cone",
+      "description": "The cone bound 𝒰(P, J) and its equivalence with the two quadratic inequalities of Lemma 4.5.",
+      "section": "#fns-cone",
+      "sources": [
+        "fns-cone-bound",
+        "fns-cone"
+      ],
+      "stage": "leading",
+      "module": "NavierStokes.Profiles.Cone.Algebra",
+      "path": "NavierStokes/Profiles/Cone/Algebra.lean",
+      "lines": 111,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/Algebra.lean"
+    },
+    {
+      "id": "borel-base",
+      "title": "Cut streamfunction sum",
+      "description": "Admissible doubling scales for the Borel sum of the background expansion; the summed velocity is divergence-free.",
+      "section": "#fns-corrections",
+      "sources": [
+        "fns-admissible-scales",
+        "fns-base-divergence"
+      ],
+      "stage": "leading",
+      "module": "NavierStokes.Base.Slow.Base.Borel",
+      "path": "NavierStokes/Base/Slow/Base/Borel.lean",
+      "lines": 1376,
+      "importClosure": 26,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base/Slow/Base/Borel.lean"
+    },
+    {
+      "id": "base",
+      "title": "Background with annular stress",
+      "description": "The residual of the background is a stress force plus an error that is O(qⁿ) for every n; on the axis the velocity is (1 - t)^{-A} j e_z.",
+      "section": "#fns-background",
+      "sources": [
+        "fns-stress-identity",
+        "fns-flat-error",
+        "fns-exterior-zero",
+        "fns-origin",
+        "fns-axis-blowup"
+      ],
+      "stage": "leading",
+      "module": "NavierStokes.Base",
+      "path": "NavierStokes/Base.lean",
+      "lines": 668,
+      "importClosure": 259,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Base.lean"
+    },
+    {
+      "id": "cover",
+      "title": "Covering matrix and slots",
+      "description": "The covering matrix J_g = [[3, 1], [1, 5]] of the auxiliary torus and the oriented slots.",
+      "section": "#fns-torus",
+      "sources": [
+        "fns-cover"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Torus",
+      "path": "NavierStokes/Torus.lean",
+      "lines": 474,
+      "importClosure": 2,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Torus.lean"
+    },
+    {
+      "id": "coloring",
+      "title": "Label colouring",
+      "description": "Labels are coloured by band mod 9, three grid coordinates mod 5 and a sign: 2250 colours.",
+      "section": "#fns-torus",
+      "sources": [
+        "fns-palette"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Torus.Coloring",
+      "path": "NavierStokes/Torus/Coloring.lean",
+      "lines": 270,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean"
+    },
+    {
+      "id": "label-sums",
+      "title": "Finite label sums",
+      "description": "At most 2250 labels meet at a point, so a finite label sum has jets at most 2250 times the largest.",
+      "section": "#fns-torus",
+      "sources": [
+        "fns-label-sum"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Waves.Physical.LabelSums",
+      "path": "NavierStokes/Waves/Physical/LabelSums.lean",
+      "lines": 843,
+      "importClosure": 105,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Waves/Physical/LabelSums.lean"
+    },
+    {
+      "id": "partitioned",
+      "title": "Disjoint slots",
+      "description": "Waves of distinct overlapping labels multiply to zero at every point.",
+      "section": "#fns-torus",
+      "sources": [
+        "fns-cross-zero"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Waves",
+      "path": "NavierStokes/Waves.lean",
+      "lines": 893,
+      "importClosure": 26,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Waves.lean"
+    },
+    {
+      "id": "covariance",
+      "title": "Positive amplitudes",
+      "description": "Under the strict cone condition the square-root amplitudes reproduce the target stress exactly.",
+      "section": "#fns-amplitudes",
+      "sources": [
+        "fns-strict-cone",
+        "fns-amplitudes"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Analysis.Smooth.Covariance",
+      "path": "NavierStokes/Analysis/Smooth/Covariance.lean",
+      "lines": 221,
+      "importClosure": 2,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Smooth/Covariance.lean"
+    },
+    {
+      "id": "pulse",
+      "title": "Pulse equation",
+      "description": "The labelled unit pulses solve the projected amplitude equation along the fast field.",
+      "section": "#fns-pulse",
+      "sources": [
+        "fns-pulse"
+      ],
+      "stage": "waves",
+      "module": "NavierStokes.Actual.Signed.Native.Dynamics",
+      "path": "NavierStokes/Actual/Signed/Native/Dynamics.lean",
+      "lines": 245,
+      "importClosure": 390,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual/Signed/Native/Dynamics.lean"
+    },
+    {
+      "id": "bump-matrix",
+      "title": "Power-moment matrices",
+      "description": "Moments of separated nonnegative bumps against distinct powers form a nonsingular matrix.",
+      "section": "#fns-means",
+      "sources": [
+        "fns-bump-matrix"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Analysis.Moments.PowerMomentMatrix",
+      "path": "NavierStokes/Analysis/Moments/PowerMomentMatrix.lean",
+      "lines": 277,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Moments/PowerMomentMatrix.lean"
+    },
+    {
+      "id": "five-rows",
+      "title": "Five moment rows",
+      "description": "Three azimuthal and two axial bumps solve the five linear conditions of Lemma 8.7.",
+      "section": "#fns-means",
+      "sources": [
+        "fns-five-rows"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Mean",
+      "path": "NavierStokes/Mean.lean",
+      "lines": 506,
+      "importClosure": 5,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Mean.lean"
+    },
+    {
+      "id": "ledger",
+      "title": "Exponent ledger",
+      "description": "The stage exponent σ_n = 1/5 + n/10.",
+      "section": "#fns-cycle",
+      "sources": [
+        "fns-ledger",
+        "fns-ledger-succ"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Iteration.Cycle.ExponentLedger",
+      "path": "NavierStokes/Iteration/Cycle/ExponentLedger.lean",
+      "lines": 81,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Cycle/ExponentLedger.lean"
+    },
+    {
+      "id": "cycle",
+      "title": "One correction cycle",
+      "description": "One cycle preserves the run invariant and raises the exponent from σ to σ + 1/10.",
+      "section": "#fns-cycle",
+      "sources": [
+        "fns-cycle",
+        "fns-cycle-all"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Actual",
+      "path": "NavierStokes/Actual.lean",
+      "lines": 653,
+      "importClosure": 487,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual.lean"
+    },
+    {
+      "id": "solenoidal",
+      "title": "Locally finite sums",
+      "description": "Where q > 0, all but finitely many cut stages vanish on a neighbourhood.",
+      "section": "#fns-summation",
+      "sources": [
+        "fns-tail-zero"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Iteration.Diagonal.Solenoidal",
+      "path": "NavierStokes/Iteration/Diagonal/Solenoidal.lean",
+      "lines": 172,
+      "importClosure": 7,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Diagonal/Solenoidal.lean"
+    },
+    {
+      "id": "germ",
+      "title": "Speed at the origin",
+      "description": "The increments vanish near the axis, so the summed velocity at the origin is the background velocity, which blows up.",
+      "section": "#fns-origin-speed",
+      "sources": [
+        "fns-origin-blowup"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Iteration",
+      "path": "NavierStokes/Iteration.lean",
+      "lines": 436,
+      "importClosure": 350,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration.lean"
+    },
+    {
+      "id": "witness",
+      "title": "Selected witness",
+      "description": "The stage sums at the selected budget, a smooth force and the periodic candidate properties.",
+      "section": "#fns-summation",
+      "sources": [
+        "fns-witness-def",
+        "fns-witness"
+      ],
+      "stage": "iteration",
+      "module": "NavierStokes.Actual.Iteration.Candidate.Assembly",
+      "path": "NavierStokes/Actual/Iteration/Candidate/Assembly.lean",
+      "lines": 1049,
+      "importClosure": 556,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/Assembly.lean"
+    },
+    {
+      "id": "borel-time",
+      "title": "Borel extension in time",
+      "description": "A smooth function of time with prescribed derivatives at one point.",
+      "section": "#fns-force",
+      "sources": [
+        "fns-borel-jets"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.Analysis.Extensions.BorelExtension",
+      "path": "NavierStokes/Analysis/Extensions/BorelExtension.lean",
+      "lines": 289,
+      "importClosure": 3,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Extensions/BorelExtension.lean"
+    },
+    {
+      "id": "from-limits",
+      "title": "Force from terminal limits",
+      "description": "Before time one the glued force equals the residual of the time-activated fields.",
+      "section": "#fns-force",
+      "sources": [
+        "fns-force-residual"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.Iteration.Candidate.FromLimits",
+      "path": "NavierStokes/Iteration/Candidate/FromLimits.lean",
+      "lines": 183,
+      "importClosure": 15,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean"
+    },
+    {
+      "id": "spatial",
+      "title": "Spatial cutoff",
+      "description": "The cutoff χ(16r²)χ(4z), applied to the potential before the curl; supports lie in the cylinder r² ≤ 1/16, |z| ≤ 1/4.",
+      "section": "#fns-localization",
+      "sources": [
+        "fns-spatial-cutoff",
+        "fns-support-cylinder"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.Iteration.Localization.Spacetime.Spatial",
+      "path": "NavierStokes/Iteration/Localization/Spacetime/Spatial.lean",
+      "lines": 272,
+      "importClosure": 18,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Spatial.lean"
+    },
+    {
+      "id": "time",
+      "title": "Time switch",
+      "description": "The time switch 1 - χ(4t/3): the fields vanish for |t| ≤ 3/8.",
+      "section": "#fns-localization",
+      "sources": [
+        "fns-time-switch",
+        "fns-rest"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.Iteration.Localization.Spacetime.Time",
+      "path": "NavierStokes/Iteration/Localization/Spacetime/Time.lean",
+      "lines": 147,
+      "importClosure": 4,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Time.lean"
+    },
+    {
+      "id": "compact",
+      "title": "Whole-space local model",
+      "description": "A field supported in the cylinder that agrees with the periodic solution near the inner cube solves the equation.",
+      "section": "#fns-force",
+      "sources": [
+        "fns-local-model"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.R3.Candidate.Compact",
+      "path": "NavierStokes/R3/Candidate/Compact.lean",
+      "lines": 282,
+      "importClosure": 33,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Compact.lean"
+    },
+    {
+      "id": "energy",
+      "title": "Bounded energy",
+      "description": "A compactly supported smooth flow from rest with a compactly supported force has one energy bound on [0, 1).",
+      "section": "#fns-energy",
+      "sources": [
+        "fns-energy"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.R3.Energy.Compact",
+      "path": "NavierStokes/R3/Energy/Compact.lean",
+      "lines": 319,
+      "importClosure": 9,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Energy/Compact.lean"
+    },
+    {
+      "id": "selected",
+      "title": "Candidate at viscosity one",
+      "description": "CandidateProperties 1 for the localized fields, with the flow at rest for |t| ≤ 3/8.",
+      "section": "#fns-force",
+      "sources": [
+        "fns-selected-candidate",
+        "fns-time-cutoff"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.R3",
+      "path": "NavierStokes/R3.lean",
+      "lines": 250,
+      "importClosure": 567,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3.lean"
+    },
+    {
+      "id": "uniqueness",
+      "title": "Uniqueness without growth conditions",
+      "description": "A smooth finite-energy competitor agrees with the compactly supported candidate before time one.",
+      "section": "#fns-uniqueness",
+      "sources": [
+        "fns-uniqueness",
+        "fns-agrees"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.R3.Comparison.FiniteEnergyComparison",
+      "path": "NavierStokes/R3/Comparison/FiniteEnergyComparison.lean",
+      "lines": 138,
+      "importClosure": 67,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Comparison/FiniteEnergyComparison.lean"
+    },
+    {
+      "id": "breakdown",
+      "title": "No global solution at viscosity one",
+      "description": "Agreement before one and unbounded speed exclude a global smooth finite-energy solution.",
+      "section": "#fns-uniqueness",
+      "sources": [
+        "fns-no-global"
+      ],
+      "stage": "completion",
+      "module": "NavierStokes.R3.Candidate.Breakdown",
+      "path": "NavierStokes/R3/Candidate/Breakdown.lean",
+      "lines": 54,
+      "importClosure": 68,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Breakdown.lean"
+    },
+    {
+      "id": "viscosity",
+      "title": "Viscosity scaling",
+      "description": "u_ν = √ν u(t, x/√ν), p_ν = ν p(t, x/√ν), f_ν = √ν f(t, x/√ν).",
+      "section": "#fns-viscosity",
+      "sources": [
+        "fns-rescale-residual",
+        "fns-scaled-velocity",
+        "fns-at-viscosity"
+      ],
+      "stage": "torus",
+      "module": "NavierStokes.R3.Scaling.Viscosity",
+      "path": "NavierStokes/R3/Scaling/Viscosity.lean",
+      "lines": 299,
+      "importClosure": 3,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean"
+    },
+    {
+      "id": "theorem",
+      "title": "Theorem 1.1",
+      "description": "The whole-space theorem at every viscosity ν > 0.",
+      "section": "#fns-paper-theorem",
+      "sources": [
+        "fns-theorem",
+        "fns-initial-rest",
+        "fns-dissipation"
+      ],
+      "stage": "torus",
+      "module": "NavierStokes.R3.Theorem",
+      "path": "NavierStokes/R3/Theorem.lean",
+      "lines": 74,
+      "importClosure": 634,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/R3/Theorem.lean"
+    },
+    {
+      "id": "compression",
+      "title": "Compression scale",
+      "description": "A factor l > 1 that puts the compressed supports in the cube |x_i| ≤ 1/4.",
+      "section": "#fns-torus-section",
+      "sources": [
+        "fns-compression"
+      ],
+      "stage": "torus",
+      "module": "NavierStokes.Periodic.Paper.ScalingSupport",
+      "path": "NavierStokes/Periodic/Paper/ScalingSupport.lean",
+      "lines": 127,
+      "importClosure": 7,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/ScalingSupport.lean"
+    },
+    {
+      "id": "periodic-uniqueness",
+      "title": "Periodic uniqueness",
+      "description": "Two smooth periodic solutions with the same force and data agree, by Grönwall on the unit cube.",
+      "section": "#fns-torus-section",
+      "sources": [
+        "fns-periodic-uniqueness",
+        "fns-gronwall"
+      ],
+      "stage": "torus",
+      "module": "NavierStokes.Analysis.Periodic.Uniqueness",
+      "path": "NavierStokes/Analysis/Periodic/Uniqueness.lean",
+      "lines": 539,
+      "importClosure": 4,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Analysis/Periodic/Uniqueness.lean"
+    },
+    {
+      "id": "periodic",
+      "title": "Corollary 10.6",
+      "description": "Periodizing the compressed candidate gives the torus statement at every viscosity.",
+      "section": "#fns-torus-section",
+      "sources": [
+        "fns-periodize",
+        "fns-periodic-corollary"
+      ],
+      "stage": "torus",
+      "module": "NavierStokes.Periodic.Paper.Theorem",
+      "path": "NavierStokes/Periodic/Paper/Theorem.lean",
+      "lines": 316,
+      "importClosure": 642,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean"
+    },
+    {
+      "id": "definitions",
+      "title": "Copied definitions",
+      "description": "The library copy of the challenge definitions, compared by the Comparator.",
+      "section": "#fns-clauses",
+      "sources": [
+        "fns-def-solution",
+        "fns-def-rn",
+        "fns-def-periodic"
+      ],
+      "stage": "statement",
+      "module": "NavierStokes.Comparator.Definitions",
+      "path": "NavierStokes/Comparator/Definitions.lean",
+      "lines": 247,
+      "importClosure": 1,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Definitions.lean"
+    },
+    {
+      "id": "bridge-r3",
+      "title": "Bridge to option (C)",
+      "description": "Zero datum, decay from compact support, and a comparator solution turned into a competitor.",
+      "section": "#fns-paper-theorem",
+      "sources": [
+        "fns-bridge",
+        "fns-force-decay-proof"
+      ],
+      "stage": "statement",
+      "module": "NavierStokes.Comparator.Bridge.Paper",
+      "path": "NavierStokes/Comparator/Bridge/Paper.lean",
+      "lines": 110,
+      "importClosure": 7,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean"
+    },
+    {
+      "id": "bridge-d",
+      "title": "Bridge to option (D)",
+      "description": "The periodic candidate gives option (D) with the same force.",
+      "section": "#fns-torus-section",
+      "sources": [
+        "fns-option-d"
+      ],
+      "stage": "statement",
+      "module": "NavierStokes.Periodic.Paper.Comparator",
+      "path": "NavierStokes/Periodic/Paper/Comparator.lean",
+      "lines": 76,
+      "importClosure": 644,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Comparator.lean"
+    },
+    {
+      "id": "solution",
+      "title": "Comparator solution",
+      "description": "navier_stokes_breakdown_R3 and navier_stokes_breakdown_periodic under the challenge names.",
+      "section": "#fns-theorem",
+      "sources": [
+        "fns-solution-r3",
+        "fns-solution-periodic"
+      ],
+      "stage": "statement",
+      "module": "NavierStokes.Comparator.Solution",
+      "path": "NavierStokes/Comparator/Solution.lean",
+      "lines": 68,
+      "importClosure": 648,
+      "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean"
+    }
+  ],
+  "edges": [
+    [
+      "base",
+      "germ"
+    ],
+    [
+      "base",
+      "pulse"
+    ],
+    [
+      "borel-base",
+      "base"
+    ],
+    [
+      "borel-time",
+      "borel-base"
+    ],
+    [
+      "borel-time",
+      "from-limits"
+    ],
+    [
+      "breakdown",
+      "theorem"
+    ],
+    [
+      "bridge-d",
+      "solution"
+    ],
+    [
+      "bridge-r3",
+      "solution"
+    ],
+    [
+      "bump-matrix",
+      "five-rows"
+    ],
+    [
+      "coloring",
+      "partitioned"
+    ],
+    [
+      "compact",
+      "selected"
+    ],
+    [
+      "compression",
+      "periodic"
+    ],
+    [
+      "cone",
+      "base"
+    ],
+    [
+      "coordinates",
+      "borel-base"
+    ],
+    [
+      "coordinates",
+      "label-sums"
+    ],
+    [
+      "covariance",
+      "partitioned"
+    ],
+    [
+      "cover",
+      "partitioned"
+    ],
+    [
+      "cycle",
+      "witness"
+    ],
+    [
+      "definitions",
+      "bridge-r3"
+    ],
+    [
+      "definitions",
+      "compact"
+    ],
+    [
+      "energy",
+      "selected"
+    ],
+    [
+      "energy",
+      "uniqueness"
+    ],
+    [
+      "five-rows",
+      "base"
+    ],
+    [
+      "five-rows",
+      "label-sums"
+    ],
+    [
+      "from-limits",
+      "compact"
+    ],
+    [
+      "from-limits",
+      "cycle"
+    ],
+    [
+      "from-limits",
+      "germ"
+    ],
+    [
+      "germ",
+      "witness"
+    ],
+    [
+      "label-sums",
+      "germ"
+    ],
+    [
+      "label-sums",
+      "pulse"
+    ],
+    [
+      "ledger",
+      "pulse"
+    ],
+    [
+      "partitioned",
+      "base"
+    ],
+    [
+      "partitioned",
+      "label-sums"
+    ],
+    [
+      "periodic",
+      "bridge-d"
+    ],
+    [
+      "periodic-uniqueness",
+      "energy"
+    ],
+    [
+      "periodic-uniqueness",
+      "germ"
+    ],
+    [
+      "pulse",
+      "cycle"
+    ],
+    [
+      "selected",
+      "theorem"
+    ],
+    [
+      "solenoidal",
+      "borel-base"
+    ],
+    [
+      "solenoidal",
+      "spatial"
+    ],
+    [
+      "spatial",
+      "compact"
+    ],
+    [
+      "spatial",
+      "cycle"
+    ],
+    [
+      "spatial",
+      "germ"
+    ],
+    [
+      "theorem",
+      "periodic"
+    ],
+    [
+      "time",
+      "from-limits"
+    ],
+    [
+      "time",
+      "spatial"
+    ],
+    [
+      "uniqueness",
+      "breakdown"
+    ],
+    [
+      "viscosity",
+      "compression"
+    ],
+    [
+      "viscosity",
+      "theorem"
+    ],
+    [
+      "witness",
+      "selected"
+    ]
+  ],
+  "reachablePairs": 264
+}

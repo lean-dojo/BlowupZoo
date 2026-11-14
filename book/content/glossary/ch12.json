@@ -1,0 +1,30 @@
+{
+  "c12.lipclass": {
+    "label": "Lipschitz class",
+    "text": "The solutions the uniqueness theorem compares: velocity and temperature that are locally Lipschitz in space and time, have finite energy and bounded gradients, are divergence-free, and satisfy the equations in the weak sense. Smoothness is not assumed."
+  },
+  "c12.weakform": {
+    "label": "weak pressure-free form",
+    "text": "The momentum equation multiplied by a smooth, compactly supported, divergence-free test field $\\varphi$ and integrated over space and time, with every derivative moved onto $\\varphi$. The pressure term $\\nabla p\\cdot\\varphi$ integrates to zero against such a field, so it is simply absent."
+  },
+  "c12.divfreetest": {
+    "label": "divergence-free test field",
+    "text": "A smooth compactly supported field $\\varphi$ with $\\nabla\\cdot\\varphi=0$. In the plane every such field near a point is a rotated gradient $\\nabla^\\perp\\psi=(-\\partial_1\\psi,\\partial_0\\psi)$ of a scalar $\\psi$."
+  },
+  "c12.leray": {
+    "label": "Leray projection",
+    "text": "The orthogonal splitting of a square integrable vector field into a divergence-free part and a gradient part. The Lean source works with the projection onto the gradient part, whose kernel is exactly the divergence-free fields."
+  },
+  "c12.increment": {
+    "label": "increment",
+    "text": "The change $V(s_2)-V(s_1)$ of a time dependent quantity between two times. The proof controls increments instead of time derivatives, because a Lipschitz solution need not be differentiable in time at every point."
+  },
+  "c12.gronwall": {
+    "label": "Grönwall's inequality",
+    "text": "If a nonnegative continuous $y$ satisfies $y(s)\\le y(0)+K\\int_0^s y$, then $y(s)\\le y(0)e^{Ks}$. With $y(0)=0$ the bound is zero, which is how energy estimates prove uniqueness."
+  },
+  "c12.transport": {
+    "label": "transport term",
+    "text": "A term $(b\\cdot\\nabla)v$ that carries $v$ along the flow of $b$. When $b$ is divergence-free, $\\int (b\\cdot\\nabla v)\\,v = 0$, so transport moves energy around without creating any."
+  }
+}

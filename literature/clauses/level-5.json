@@ -1,0 +1,632 @@
+{
+  "level": 5,
+  "title": "The forced Boussinesq system in the plane",
+  "summary": "The statements of our own ladder text (the manuscript of Alpöge and Buckmaster is not public)",
+  "equation": "$\\partial_t \\theta + u \\cdot \\nabla \\theta = f_\\theta$, $\\partial_t u + (u \\cdot \\nabla)u + \\nabla p = \\kappa\\,\\theta\\,e_1 + f_u$, $\\nabla \\cdot u = 0$ on $\\mathbb{R}^2$, with buoyancy constant $\\kappa > 0$, a heat source $f_\\theta$ and a body force $f_u$. Coordinates are numbered from 0, and $e_1$ is the vertical unit vector.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`, built from the README and the book). The proofs and the two statement files are from the Lean code of L. Alpöge and T. Buckmaster. Their manuscript is not public, so this sheet sets our statement in words against their statement files and compares nothing with the manuscript.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    }
+  },
+  "scope": "The first theorem holds for every buoyancy constant $\\kappa > 0$ and gives, for each, one pair of forces and one solution. The second theorem has $\\kappa = 1$ and holds for a family of explicit data: every $A_0 \\ge 1$ and every radial cutoff $\\chi_0$, and for each datum it gives one pair of forces and one solution.",
+  "comparisons": [
+    {
+      "id": "boussinesq",
+      "heading": "The Boussinesq theorem",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 5 in the README, first sentence",
+          "short": "README",
+          "pages": [
+            3
+          ],
+          "quote": "For every buoyancy constant κ > 0 there are smooth, compactly supported data and a smooth force vanishing outside a fixed ball for which the planar Boussinesq system has a classical solution on [0, T) whose temperature stays bounded while its gradient and the vorticity become unbounded as t → T."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "The Boussinesq theorem in the book, chapter 1",
+          "short": "Book",
+          "pages": [
+            14,
+            15
+          ],
+          "quote": "In words, for every $\\kappa > 0$ there are a time $T > 0$, fields $\\theta$, $p$, $u$ and forces $f_\\theta$, $f_u$ such that the following hold.\n\n1. Classical solution. $(\\theta, u, p)$ is a classical solution of the forced Boussinesq system on $[0, T)$, as above.\n2. Oddness. At every $t \\in [0, T)$ the pair $(\\theta(t), u(t))$ is odd, and so is the pair of forces $(f_\\theta(t), f_u(t))$.\n3. Compact data. The initial temperature $\\theta(0)$ and the initial velocity $u(0)$ vanish outside a bounded set.\n4. Smooth forces. $f_\\theta$ and both components of $f_u$ are smooth forces on $[0, T)$ in the sense of `BoussinesqBlowup.SmoothForce`.\n5. Gradient blowup. Some function $g$ tends to $+\\infty$ as $\\tau \\to T^-$, and for each $\\tau \\in [0, T)$ some point $x$ has $|\\nabla\\theta(\\tau, x)| \\ge g(\\tau)$. So $\\sup_x |\\nabla\\theta(\\tau, x)| \\to \\infty$ as $\\tau \\to T^-$. This is a limit, not a limit superior: the gradient does not come back down.\n6. Bounded temperature. One constant $M$ bounds $|\\theta|$ on all of $[0, T) \\times \\mathbb{R}^2$. The temperature does not grow. Only its slope does.\n7. Unbounded vorticity. For every $M$ there are times $\\tau$ arbitrarily close to $T$ at which $|\\omega(\\tau, x)| \\ge M$ somewhere. The symbol `∃ᶠ τ in 𝓝[<] T` reads “frequently as $\\tau$ approaches $T$ from below”, so $\\limsup_{\\tau \\to T^-} \\sup_x |\\omega(\\tau, x)| = \\infty$.\n8. A Lipschitz class solution. For each $0 < T' < T$ the pair $(\\theta, u)$ lies in the class `BoussinesqBlowup.InLipschitzClass` on $[0, T']$, described in the next section.\n9. Uniqueness. On each such $[0, T']$ any other pair $(\\theta', u')$ in that class, with the same forces and the same initial values, equals $(\\theta, u)$ at every time."
+        }
+      ],
+      "lean": [
+        {
+          "name": "boussinesq_smooth_force_blowup",
+          "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+          "line": 75,
+          "proved": {
+            "file": "BoussinesqBlowup/Solution.lean",
+            "line": 28
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "for every $\\kappa > 0$ there are a time $T > 0$, fields $\\theta$, $p$, $u$ and forces $f_\\theta$, $f_u$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "∀ κ : ℝ, 0 < κ →",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 76
+            },
+            {
+              "text": "∃ (T : ℝ) (_ : 0 < T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 77
+            }
+          ],
+          "grade": "Same",
+          "why": "Every $\\kappa > 0$. The time and the fields may depend on $\\kappa$.",
+          "also": [
+            {
+              "paper": "For every buoyancy constant κ > 0",
+              "from": "R"
+            }
+          ]
+        },
+        {
+          "paper": "Classical solution. $(\\theta, u, p)$ is a classical solution of the forced Boussinesq system on $[0, T)$, as above.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "ClassicalBoussinesq κ T θ p u fu fθ",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 78
+            }
+          ],
+          "grade": "Same",
+          "why": "`ClassicalBoussinesq` (lines 45 to 55): $\\theta$, $u$, $p$ are $C^\\infty$ on $[0, T) \\times \\mathbb{R}^2$, $u(t)$ is divergence free, $u(t)$ and $\\theta(t)$ are square integrable, and both equations hold at every point, with the one-sided time derivative at $t = 0$.",
+          "also": [
+            {
+              "paper": "the planar Boussinesq system has a classical solution on [0, T)",
+              "from": "R"
+            }
+          ],
+          "cited": [
+            {
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 45,
+              "text": "structure ClassicalBoussinesq (κ T : ℝ) (θ p : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2)"
+            },
+            {
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 55,
+              "text": "= κ * θ t x * (if i = 1 then 1 else 0) + (fu t x) i"
+            }
+          ]
+        },
+        {
+          "paper": "Oddness. At every $t \\in [0, T)$ the pair $(\\theta(t), u(t))$ is odd, and so is the pair of forces $(f_\\theta(t), f_u(t))$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧ (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t))",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 79
+            },
+            {
+              "text": "(∀ x, θ (-x) = -θ x) ∧ (∀ x, u (-x) = -u x)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 36
+            }
+          ],
+          "grade": "Same",
+          "why": "Odd under $x \\mapsto -x$."
+        },
+        {
+          "paper": "Compact data. The initial temperature $\\theta(0)$ and the initial velocity $u(0)$ vanish outside a bounded set.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 80
+            }
+          ],
+          "grade": "Same",
+          "why": "Compact support of both data. The next row has the README's word smooth."
+        },
+        {
+          "paper": "smooth, compactly supported data",
+          "from": "R",
+          "lean": [
+            {
+              "text": "smoothθ : ContDiffOn ℝ ∞ (fun z : ℝ × R2 => θ z.1 z.2) (Ico 0 T ×ˢ univ)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 47
+            },
+            {
+              "text": "smoothu : ContDiffOn ℝ ∞ (fun z : ℝ × R2 => u z.1 z.2) (Ico 0 T ×ˢ univ)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 48
+            },
+            {
+              "text": "HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 80
+            }
+          ],
+          "grade": "Same",
+          "why": "The data $\\theta(0)$ and $u(0)$ are smooth because $\\theta$ and $u$ are $C^\\infty$ on $[0, T) \\times \\mathbb{R}^2$, and they have compact support."
+        },
+        {
+          "paper": "Smooth forces. $f_\\theta$ and both components of $f_u$ are smooth forces on $[0, T)$ in the sense of `BoussinesqBlowup.SmoothForce`.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "SmoothForce T (fun z => fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z => (fu z.1 z.2) i))",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 81
+            },
+            {
+              "text": "smooth : ContDiffOn ℝ ∞ F (Ico 0 T ×ˢ univ)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 40
+            },
+            {
+              "text": "support : ∃ Rball : ℝ, ∀ t ∈ Ico 0 T, ∀ x : E, Rball < ‖x‖ → F (t, x) = 0",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 41
+            },
+            {
+              "text": "bounded : ∀ k : ℕ, ∃ M : ℝ, ∀ z ∈ Ico 0 T ×ˢ (univ : Set E), ‖iteratedFDerivWithin ℝ k F (Ico 0 T ×ˢ univ) z‖ ≤ M",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 42
+            }
+          ],
+          "grade": "Same",
+          "why": "Smooth on $[0, T) \\times \\mathbb{R}^2$, zero outside one ball at all times (the README's fixed ball), and with the derivative of each order bounded up to the time $T$. The README's smooth force is this pair: a heat source $f_\\theta$ and a body force $f_u$. The README states the bounds on the derivatives in a section that is not part of the ladder PDF (`README.md:77` to `79`).",
+          "also": [
+            {
+              "paper": "a smooth force vanishing outside a fixed ball",
+              "from": "R"
+            }
+          ]
+        },
+        {
+          "paper": "Gradient blowup. Some function $g$ tends to $+\\infty$ as $\\tau \\to T^-$, and for each $\\tau \\in [0, T)$ some point $x$ has $|\\nabla\\theta(\\tau, x)| \\ge g(\\tau)$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, gradSize (θ τ) x ≥ g τ)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 82
+            }
+          ],
+          "grade": "Same",
+          "why": "`gradSize` is the norm of the derivative of $\\theta(\\tau)$ at $x$ (line 25).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 25,
+              "text": "def gradSize (g : R2 → ℝ) (x : R2) : ℝ := ‖fderiv ℝ g x‖"
+            }
+          ]
+        },
+        {
+          "paper": "Bounded temperature. One constant $M$ bounds $|\\theta|$ on all of $[0, T) \\times \\mathbb{R}^2$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∃ M : ℝ, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 83
+            }
+          ],
+          "grade": "Same",
+          "why": "The same.",
+          "also": [
+            {
+              "paper": "whose temperature stays bounded",
+              "from": "R"
+            }
+          ]
+        },
+        {
+          "paper": "Unbounded vorticity. For every $M$ there are times $\\tau$ arbitrarily close to $T$ at which $|\\omega(\\tau, x)| \\ge M$ somewhere.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 84
+            }
+          ],
+          "grade": "Same",
+          "why": "An upper limit: the largest vorticity exceeds every bound at times as close to $T$ as we like."
+        },
+        {
+          "paper": "its gradient and the vorticity become unbounded as t → T",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, gradSize (θ τ) x ≥ g τ)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 82
+            },
+            {
+              "text": "(∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 84
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "The book uses unbounded for an upper limit: above every bound at times as close to $T$ as we like (its clause 7). For the vorticity Lean states exactly this. For the gradient Lean states more, the limit of the book's clause 5: a lower bound $g(\\tau)$ that tends to infinity, so the gradient does not come back down."
+        },
+        {
+          "paper": "A Lipschitz class solution. For each $0 < T' < T$ the pair $(\\theta, u)$ lies in the class `BoussinesqBlowup.InLipschitzClass` on $[0, T']$",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ T' < T, 0 < T' → InLipschitzClass κ T' θ u fθ fu)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 85
+            }
+          ],
+          "grade": "Same",
+          "why": "The class (lines 57 to 71): locally Lipschitz fields on $[0, T'] \\times \\mathbb{R}^2$ with bounded $L^2$ norms and bounded derivatives, divergence free almost everywhere, with the temperature equation almost everywhere and the momentum equation against smooth divergence-free test fields. The pressure does not appear.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 57,
+              "text": "structure InLipschitzClass (κ T' : ℝ) (θ : ℝ → R2 → ℝ) (u : ℝ → R2 → R2)"
+            },
+            {
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 71,
+              "text": "+ (κ * θ z.1 z.2 * (if i = 1 then 1 else 0) + (fu z.1 z.2) i) * (φ z) i ) = 0"
+            }
+          ]
+        },
+        {
+          "paper": "Uniqueness. On each such $[0, T']$ any other pair $(\\theta', u')$ in that class, with the same forces and the same initial values, equals $(\\theta, u)$ at every time.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass κ T' θ' u' fθ fu → θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t)",
+              "file": "ComparatorChallenges/BoussinesqBlowup.lean",
+              "line": 86
+            }
+          ],
+          "grade": "Same",
+          "why": "The same."
+        }
+      ],
+      "verdict": "The Lean statement has the nine clauses that the book reads from it. The README's sentence states fewer: it leaves out the oddness, the Lipschitz class and uniqueness, and the bounds on the derivatives of the forces, which the README states in another section. For the gradient it says unbounded where Lean has a limit.",
+      "notes": [
+        "In its clauses 5 and 7 the book adds what follows from them: $\\sup_x |\\nabla\\theta(\\tau, x)| \\to \\infty$ as $\\tau \\to T^-$, and $\\limsup_{\\tau \\to T^-} \\sup_x |\\omega(\\tau, x)| = \\infty$. Lean states the forms that the rows quote, which do not write the supremum over $x$."
+      ]
+    },
+    {
+      "id": "affine-core",
+      "heading": "The theorem from an explicit datum (affine core)",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 5 in the README, second sentence",
+          "short": "README",
+          "pages": [
+            3
+          ],
+          "quote": "The affine-core theorem proves the same with κ = 1 from an explicit datum with velocity zero, and the theorem for every κ follows from it: multiplying the temperature and its force by a constant changes κ and keeps the flow."
+        },
+        {
+          "key": "D",
+          "source": "ladder",
+          "label": "The datum in the book, chapter 1",
+          "short": "Book",
+          "pages": [
+            17,
+            18
+          ],
+          "quote": "So $N_0 = \\lceil \\sqrt{A_0}/2 \\rceil$, a positive integer, and $\\theta_0(x) = -\\frac{A_0}{N_0} \\sin(N_0 x_1)\\,\\chi_0(x)$, where $\\chi_0$ is smooth, compactly supported, a function of $|x|$ alone, and equal to 1 on the open disc of radius 2."
+        },
+        {
+          "key": "A",
+          "source": "ladder",
+          "label": "The theorem in the book, chapter 1",
+          "short": "Book",
+          "pages": [
+            19
+          ],
+          "quote": "For every $A_0 \\ge 1$ and every radial cutoff $\\chi_0$ there are $T > 0$ and fields with the following properties, beyond the classical solution, the oddness, the compact data, the smooth forces, the bounded temperature, the unbounded vorticity, the Lipschitz class and uniqueness, which read exactly as in the first theorem with $\\kappa = 1$.\n\n1. The datum. $\\theta(0) = \\theta_0$ and $u(0) = 0$. The fluid starts at rest.\n2. One ball. A single radius $R$ contains the supports of $\\theta(t)$, of the vorticity $\\omega(t)$ and of both forces at every $t \\in [0, T)$. The ball need not contain the support of the velocity, since a velocity with compactly supported vorticity in the plane decays only like $1/|x|$ in general.\n3. The Biot-Savart law. At every time the velocity is the one its vorticity determines.\n4. Pressure normalized. $p(t, 0) = 0$. The equations fix the pressure only up to a function of time, and this choice removes it.\n5. Gradient blowup. For every $M$, from some time on before $T$, some point has $|\\nabla\\theta| \\ge M$. This is the statement $\\sup_x |\\nabla\\theta(\\tau, x)| \\to \\infty$ once more, written with `∀ᶠ` (“eventually”) instead of a lower bound $g$. The two forms are equivalent."
+        }
+      ],
+      "lean": [
+        {
+          "name": "forced_boussinesq_affine_core_blowup",
+          "file": "ComparatorChallenges/AffineCore.lean",
+          "line": 278,
+          "proved": {
+            "file": "AffineCore/Solution.lean",
+            "line": 27
+          },
+          "axioms": true
+        },
+        {
+          "name": "AffineCore.External.Theorem1",
+          "file": "ComparatorChallenges/AffineCore.lean",
+          "line": 240,
+          "proved": {
+            "file": "AffineCore/Statement/External.lean",
+            "line": 203
+          }
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For every $A_0 \\ge 1$ and every radial cutoff $\\chi_0$",
+          "from": "A",
+          "lean": [
+            {
+              "text": "∀ A₀ : ℝ, 1 ≤ A₀ → ∀ χ₀ : R2 → ℝ, IsRadialCutoff χ₀ →",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 241
+            },
+            {
+              "text": "ContDiff ℝ ∞ χ₀ ∧ HasCompactSupport χ₀ ∧ (∀ x y : R2, ‖x‖ = ‖y‖ → χ₀ x = χ₀ y) ∧ ∀ x : R2, ‖x‖ < 2 → χ₀ x = 1",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 181
+            }
+          ],
+          "grade": "Same",
+          "why": "A cutoff is smooth, compactly supported, a function of $|x|$ alone and equal to 1 on the open disc of radius 2."
+        },
+        {
+          "paper": "there are $T > 0$ and fields",
+          "from": "A",
+          "lean": [
+            {
+              "text": "∃ (T : ℝ) (_ : 0 < T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 242
+            }
+          ],
+          "grade": "Same",
+          "why": "A positive time, the temperature, the pressure, the velocity and the two forces."
+        },
+        {
+          "paper": "with κ = 1",
+          "from": "R",
+          "lean": [
+            {
+              "text": "ClassicalBoussinesq 1 T θ p u fu fθ",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 243
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The buoyancy constant is 1 in every clause. That the theorem for every $\\kappa$ follows is proved in the library and is not a clause of this statement: `BoussinesqBlowup.gradientBlowup_of_affineCore` (`BoussinesqBlowup/Outline.lean:147`) takes the affine-core solution at $A_0 = 1$, from the form of the theorem that has its staircase, and `BoussinesqBlowup.boussinesq_rescale` (`BoussinesqBlowup/Rescaling.lean:175`) multiplies the temperature and its force by $1/\\kappa$ and keeps the velocity, the pressure and the time.",
+          "also": [
+            {
+              "paper": "and the theorem for every κ follows from it: multiplying the temperature and its force by a constant changes κ and keeps the flow",
+              "from": "R"
+            }
+          ],
+          "cited": [
+            {
+              "file": "BoussinesqBlowup/Outline.lean",
+              "line": 147,
+              "text": "theorem gradientBlowup_of_affineCore : GradientBlowup :="
+            },
+            {
+              "file": "BoussinesqBlowup/Rescaling.lean",
+              "line": 175,
+              "text": "theorem boussinesq_rescale (κ κ' : ℝ) (hκ : 0 < κ) (hκ' : 0 < κ') (h : GradientBlowupAt κ') :"
+            }
+          ]
+        },
+        {
+          "paper": "The datum. $\\theta(0) = \\theta_0$ and $u(0) = 0$.",
+          "from": "A",
+          "lean": [
+            {
+              "text": "θ 0 = thetaIn A₀ χ₀ ∧ u 0 = uIn",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 247
+            },
+            {
+              "text": "-(A₀ / (datumN0 A₀ : ℝ)) * Real.sin ((datumN0 A₀ : ℝ) * x 1) * χ₀ x",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 190
+            },
+            {
+              "text": "def datumN0 (A₀ : ℝ) : ℕ := ⌈Real.sqrt A₀ / 2⌉₊",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 174
+            },
+            {
+              "text": "def uIn : R2 → R2 := fun _ => 0",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 193
+            }
+          ],
+          "grade": "Same",
+          "why": "$\\theta_0(x) = -(A_0/N_0) \\sin(N_0 x_1)\\,\\chi_0(x)$ with $N_0 = \\lceil \\sqrt{A_0}/2 \\rceil$, as the book writes it. The Lean coordinate `x 1` is the vertical one.",
+          "also": [
+            {
+              "paper": "from an explicit datum with velocity zero",
+              "from": "R"
+            }
+          ]
+        },
+        {
+          "paper": "One ball. A single radius $R$ contains the supports of $\\theta(t)$, of the vorticity $\\omega(t)$ and of both forces at every $t \\in [0, T)$.",
+          "from": "A",
+          "lean": [
+            {
+              "text": "(∃ R : ℝ, ∀ t ∈ Ico 0 T, ∀ x : R2, R < ‖x‖ → θ t x = 0 ∧ curl2 (u t) x = 0 ∧ fθ t x = 0 ∧ fu t x = 0)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 249
+            }
+          ],
+          "grade": "Same",
+          "why": "The four fields vanish outside one ball at all times."
+        },
+        {
+          "paper": "The Biot-Savart law. At every time the velocity is the one its vorticity determines.",
+          "from": "A",
+          "lean": [
+            {
+              "text": "(∀ t ∈ Ico 0 T, Differentiable ℝ (newtonPotential (curl2 (u t))) ∧ ∀ x : R2, u t x = biotSavart (curl2 (u t)) x)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 251
+            },
+            {
+              "text": "def biotSavart (ζ : R2 → ℝ) : R2 → R2 := perpGrad (newtonPotential ζ)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 168
+            }
+          ],
+          "grade": "Same",
+          "why": "The velocity is the rotated gradient of the potential of its vorticity with the kernel $(2\\pi)^{-1} \\log |z|$ (lines 159 to 168). Lean also states that the potential is differentiable.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 159,
+              "text": "def Gfun (z : R2) : ℝ := (2 * π)⁻¹ * Real.log ‖z‖"
+            },
+            {
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 168,
+              "text": "def biotSavart (ζ : R2 → ℝ) : R2 → R2 := perpGrad (newtonPotential ζ)"
+            }
+          ]
+        },
+        {
+          "paper": "Pressure normalized. $p(t, 0) = 0$.",
+          "from": "A",
+          "lean": [
+            {
+              "text": "(∀ t ∈ Ico 0 T, p t 0 = 0)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 253
+            }
+          ],
+          "grade": "Same",
+          "why": "The same."
+        },
+        {
+          "paper": "Gradient blowup. For every $M$, from some time on before $T$, some point has $|\\nabla\\theta| \\ge M$.",
+          "from": "A",
+          "lean": [
+            {
+              "text": "(∀ M : ℝ, ∀ᶠ τ in 𝓝[<] T, ∃ x, gradSize (θ τ) x ≥ M)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 254
+            }
+          ],
+          "grade": "Same",
+          "why": "A limit: for every $M$ the bound holds at all times close enough to $T$."
+        },
+        {
+          "paper": "the classical solution, the oddness, the compact data, the smooth forces, the bounded temperature, the unbounded vorticity, the Lipschitz class and uniqueness, which read exactly as in the first theorem with $\\kappa = 1$",
+          "from": "A",
+          "lean": [
+            {
+              "text": "ClassicalBoussinesq 1 T θ p u fu fθ",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 243
+            },
+            {
+              "text": "(∀ t ∈ Ico 0 T, InClassP (θ t) (u t))",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 243
+            },
+            {
+              "text": "(∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t))",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 244
+            },
+            {
+              "text": "(∀ T' < T, 0 < T' → InLipschitzClass 1 T' θ u fθ fu)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 245
+            },
+            {
+              "text": "HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 246
+            },
+            {
+              "text": "SmoothForce T (fun z => fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z => (fu z.1 z.2) i))",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 248
+            },
+            {
+              "text": "(∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 255
+            },
+            {
+              "text": "(∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 256
+            },
+            {
+              "text": "(∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass 1 T' θ' u' fθ fu → θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 257
+            }
+          ],
+          "grade": "Same",
+          "why": "The clauses of the first table, with 1 in place of $\\kappa$. The definitions are copies of those of the first statement file, in the namespace `ChainPlanar` (lines 26 to 151), which also has `perpGrad` (line 55) for the Biot-Savart law.",
+          "also": [
+            {
+              "paper": "The affine-core theorem proves the same",
+              "from": "R"
+            }
+          ],
+          "cited": [
+            {
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 26,
+              "text": "namespace ChainPlanar"
+            },
+            {
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 151,
+              "text": "end ChainPlanar"
+            },
+            {
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 55,
+              "text": "def perpGrad (ψ : R2 → ℝ) (x : R2) : R2 := -(pd 1 ψ x) • e 0 + (pd 0 ψ x) • e 1"
+            }
+          ]
+        },
+        {
+          "paper": "The affine-core theorem proves the same",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(∀ M : ℝ, ∀ᶠ τ in 𝓝[<] T, ∃ x, gradSize (θ τ) x ≥ M)",
+              "file": "ComparatorChallenges/AffineCore.lean",
+              "line": 254
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "The same includes the README's words on the gradient: it becomes unbounded, an upper limit as the book uses the word (first table, row 10). Lean states a limit: for every $M$ the bound holds at all times close enough to $T$."
+        }
+      ],
+      "verdict": "The Lean statement has the clauses that the book reads from it: the eight shared with the first theorem and the five of its own. For the gradient Lean states a limit, more than the README's word unbounded.",
+      "notes": [
+        "The book adds that the gradient clause is $\\sup_x |\\nabla\\theta(\\tau, x)| \\to \\infty$ once more, in a form equivalent to the one of the first theorem. Lean states it as the row quotes it, with `∀ᶠ`."
+      ]
+    }
+  ],
+  "verdict": "Same as our ladder text, which reads the two statement files clause by clause. In the gradient clause of both theorems Lean states more than the README's sentences: a limit. No published statement is compared: the manuscript is not public."
+}

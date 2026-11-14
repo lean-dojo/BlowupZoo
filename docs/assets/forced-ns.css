@@ -1,0 +1,7 @@
+.fns-figure img{background:#fff}
+.fns-directory-table{width:100%;border-collapse:collapse;font:14px/1.55 var(--ui)}
+.fns-directory-table caption{text-align:left;font:13px/1.6 var(--ui);color:var(--muted);margin-bottom:8px}
+.fns-directory-table th,.fns-directory-table td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.fns-directory-table thead th{font-weight:600;color:var(--muted)}
+.fns-directory-table .fns-number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fns-directory-table .fns-total th,.fns-directory-table .fns-total td{font-weight:600;border-bottom:0}

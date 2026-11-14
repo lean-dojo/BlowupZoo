@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George" name="author"/>
+<meta content="How to build and check the BlowupZoo formalizations behind the six tabs, and where their main declarations are." name="description"/>
+<title>Reproducibility · LeanPDE</title>
+<link href="assets/leanpde-favicon.png" rel="icon" type="image/png"/>
+<link href="assets/reader.css" rel="stylesheet"/>
+<link href="assets/reproducibility.css" rel="stylesheet"/>
+<script src="assets/math-config.js"></script>
+<script defer="" src="assets/mathjax/tex-chtml.js"></script>
+</head>
+<body>
+<a class="skip" href="#record">Skip to the record</a>
+<header class="masthead"><a class="project" href="index.html"><img alt="LeanPDE" class="logo-light" height="318" src="assets/leanpde-light.webp" width="1352"/></a><a class="record-return" href="certified.html">What Lean certifies</a></header>
+<main class="record-page" id="record" tabindex="-1"><article>
+<h1>Reproducibility</h1>
+<section class="level1" id="fluid-release"><h2>Published code and verification records</h2>
+<p><a href="https://github.com/Robertboy18/BlowupZoo/tree/main">BlowupZoo</a> is one ladder of Lake libraries, from the ODE \(u'=u^p\) at level 0 to the Navier–Stokes equations at level 8. Levels 0 to 3 are the <a href="certified.html#cert-burgers">model problems</a>, levels 2.5, 3.5 and 4.5 are three more models between them (wave equations with a power source, the generalized Constantin–Lax–Majda model with \(a=1/2\) and the Hou–Luo model on the circle), and the five completed application developments are levels 4 to 8.</p>
+<p>The <a href="boundary-blowup.html#bb-lean">boundary blow-up formalization</a> is still in progress, and its code is not public. The commands and verification records below concern the published BlowupZoo development.</p>
+<div aria-label="Formalizations in the release" class="table-scroll" role="region" tabindex="0"><table><thead><tr><th scope="col">Tab</th><th scope="col">Result</th><th scope="col">Libraries</th><th scope="col">Comparator challenges</th></tr></thead><tbody>
+<tr><td><a href="certified.html#cert-burgers">Model problems</a></td><td>Levels 0 to 3: <code>PowerODE.blowup</code>, <code>Burgers.gradient_blowup</code>, <code>Heat.blowup</code> with <code>Heat.lifespan_le</code>, and <code>Stretching.blowup</code></td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/PowerODE"><code>PowerODE</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Burgers"><code>Burgers</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Heat"><code>Heat</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Stretching"><code>Stretching</code></a></td><td>none; their statements use LeanPDE’s definitions</td></tr>
+<tr><td><a href="sheets/index.html">Levels 2.5, 3.5 and 4.5</a></td><td><code>Wave.levine</code> with <code>Wave.lifespan_le</code>, <code>Wave.john</code>, <code>Wave.levine_unbounded</code> and <code>Wave.john_unbounded</code>; <code>GeneralizedCLM.blowup</code>; <code>HouLuo.blowup</code> with <code>HouLuo.lifespan_lt</code> and <code>HouLuo.exists_blowup</code></td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Wave"><code>Wave</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/GeneralizedCLM"><code>GeneralizedCLM</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/HouLuo"><code>HouLuo</code></a></td><td>none; their statements use LeanPDE’s definitions</td></tr>
+<tr><td><a href="index.html">De Gregorio blow-up</a></td><td>Chen–Hou–Huang expanding blow-up, <code>DeGregorio.blowup</code>, with uniqueness and smoothness in <code>DeGregorio.blowup_unique</code></td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/DeGregorio"><code>DeGregorio</code></a></td><td><code>DeGregorioBlowup</code>, <code>DeGregorioBlowupExtended</code></td></tr>
+<tr><td><a href="navier-stokes.html">Navier–Stokes nonuniqueness</a></td><td>Hou–Wang–Yang nonuniqueness of suitable Leray–Hopf solutions, <code>NavierStokes.nonuniqueness</code>, with an unstable eigenvalue located in <code>Eigenvalue.exists_unstable_eigen_mem_Ioo</code></td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/NavierStokes/Nonuniqueness"><code>NavierStokes/Nonuniqueness</code></a></td><td><code>NavierStokesNonuniqueness</code></td></tr>
+<tr><td><a href="forced-navier-stokes.html">Forced Navier–Stokes blow-up</a></td><td>OpenAI, Clay alternatives (C) and (D) for the forced equations</td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/NavierStokes"><code>NavierStokes</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Core"><code>Core</code></a></td><td><code>NavierStokes</code></td></tr>
+<tr><td><a href="openai-euler/index.html">Unforced Euler blow-up</a></td><td>OpenAI, finite-time singularity of the unforced Euler equations</td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Euler"><code>Euler</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/Core"><code>Core</code></a></td><td><code>Euler</code></td></tr>
+<tr><td><a href="boussinesq-euler.html">Forced Boussinesq and Euler blow-up</a></td><td>Alpöge–Buckmaster, forced Boussinesq and Euler blow-up</td><td><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/BoussinesqBlowup"><code>BoussinesqBlowup</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/EulerBlowup"><code>EulerBlowup</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/AffineCore"><code>AffineCore</code></a></td><td><code>BoussinesqBlowup</code>, <code>EulerBlowup</code>, <code>AffineCore</code></td></tr>
+</tbody></table></div>
+<p>BlowupZoo builds on <a href="https://github.com/Robertboy18/PDEAtlas/tree/main">PDEAtlas</a>, which this page also calls LeanPDE, the name of its Lake package. It supplies the calculus, the fluid operators and the general theory of the De Gregorio equation. LeanPDE builds on <a href="https://github.com/Robertboy18/SymLean/tree/main">SymLean</a>, the computer algebra system behind <code>cas</code>, <code>cega</code> and the interval arithmetic, and SymLean in turn brings in <a href="https://github.com/lean-dojo/FloatLib/tree/0fe4f0496153a1a494115af1fbcb825069cb4017">FloatLib</a> for its interval enclosures of the elementary functions. The source links of this site open the <code>main</code> branches of the three repositories; <code>lake-manifest.json</code> records the revisions BlowupZoo builds against.</p>
+<div aria-label="Toolchain and dependencies" class="table-scroll" role="region" tabindex="0"><table><thead><tr><th>Dependency</th><th>Version</th></tr></thead><tbody>
+<tr><td>Lean</td><td><code>v4.35.0</code></td></tr>
+<tr><td>Mathlib</td><td><a href="https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"><code>v4.35.0</code></a></td></tr>
+<tr><td>Comparator</td><td><a href="https://github.com/leanprover/comparator/tree/e3dcf3083fc53d44b27a4431fabf7d43181583f5"><code>v4.35.0</code></a></td></tr>
+<tr><td>LeanPDE, SymLean and FloatLib</td><td>as recorded in BlowupZoo's <code>lake-manifest.json</code></td></tr>
+</tbody></table></div>
+</section>
+<!-- repro:trust -->
+<section class="level1" id="trust"><h2>What you need to trust</h2>
+<ul>
+<li>the eight statement files in <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/ComparatorChallenges"><code>ComparatorChallenges/</code></a>, 1,453 lines, 545 of them outside comments. Each imports only Mathlib, defines every notion its theorems use, and states them with a <code>sorry</code> proof, the format that <a href="https://github.com/leanprover/comparator">Comparator</a> expects;</li>
+<li>the Mathlib definitions they use: the real numbers, Euclidean space, derivatives, integrals, Lᵖ norms and limits;</li>
+<li>Lean's kernel, with the three axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</li>
+</ul>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Statement file</th>
+<th style="text-align: right;">Lines</th>
+<th style="text-align: right;">Outside comments</th>
+<th>Theorems</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/AffineCore.lean"><code>AffineCore.lean</code></a></td>
+<td style="text-align: right;">279</td>
+<td style="text-align: right;">85</td>
+<td><code>forced_boussinesq_affine_core_blowup</code></td>
+<td>Alpöge and Buckmaster</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/BoussinesqBlowup.lean"><code>BoussinesqBlowup.lean</code></a></td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">65</td>
+<td><code>boussinesq_smooth_force_blowup</code></td>
+<td>Alpöge and Buckmaster</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/EulerBlowup.lean"><code>EulerBlowup.lean</code></a></td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">54</td>
+<td><code>euler_smooth_force_blowup</code></td>
+<td>Alpöge and Buckmaster</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/Euler.lean"><code>Euler.lean</code></a></td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">80</td>
+<td><code>Euler.euler_breakdown_R3</code>, <code>Euler.exists_compact_smooth_euler_singularity</code></td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/NavierStokes.lean"><code>NavierStokes.lean</code></a></td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">84</td>
+<td><code>NavierStokes.Comparator.navier_stokes_breakdown_R3</code>, <code>NavierStokes.Comparator.navier_stokes_breakdown_periodic</code></td>
+<td>OpenAI, from Formal Conjectures</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/DeGregorioBlowup.lean"><code>DeGregorioBlowup.lean</code></a></td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">45</td>
+<td><code>DeGregorioBlowup.deGregorio_blowup</code></td>
+<td>us, from the paper</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/DeGregorioBlowupExtended.lean"><code>DeGregorioBlowupExtended.lean</code></a></td>
+<td style="text-align: right;">211</td>
+<td style="text-align: right;">69</td>
+<td><code>DeGregorioBlowup.deGregorio_blowup_extended</code></td>
+<td>us, from the paper</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/NavierStokesNonuniqueness.lean"><code>NavierStokesNonuniqueness.lean</code></a></td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">63</td>
+<td><code>NavierStokes.nonuniqueness</code></td>
+<td>us, from the paper</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenAI's two files are the challenge files of NavierStokesAndEuler, unchanged. Alpöge and Buckmaster's three are the <code>Challenge.lean</code> files of fluid_lean with an eight-line license comment added at the top and no other change. We wrote the other three from the papers, and their docstrings say how we read each phrase. The folder <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/literature/README.md"><code>literature/</code></a> links the theorems and definitions that come from public papers to the passages they state, in the <a href="https://github.com/mathlib-initiative/literature-links">Literature Links</a> format, and <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/literature/README.md#the-pdf-overlay"><code>pdf-overlay/</code></a> shows them on the pages of the PDFs.</p>
+<p>You can skip everything else, because the kernel checks it: about 11,700 Lean files of proofs and certificates, and the libraries PDEAtlas, SymLean and FloatLib. Levels 0 to 3.5 and 4.5 have no statement files, so there you read the statement in the level's <code>Blowup.lean</code> and the PDEAtlas definitions it names, such as <code>odeSolution</code> and <code>NormBlowsUpAt</code>.</p>
+</section>
+<!-- /repro:trust -->
+<!-- repro:checking -->
+<section class="level1" id="app:reproduce"><h2>Checking it yourself</h2>
+<p>You need <a href="https://github.com/leanprover/elan">elan</a>, which installs Lean <code>v4.35.0</code> from <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/lean-toolchain"><code>lean-toolchain</code></a>. Mathlib is pinned at <code>v4.35.0</code> and <code>lake-manifest.json</code> pins every other dependency, so don't run <code>lake update</code>. Download Mathlib's prebuilt files, then build a level:</p>
+<pre><code>lake exe cache get
+lake build DeGregorio</code></pre>
+<p>Only Mathlib comes prebuilt. PDEAtlas, SymLean, FloatLib and this package are built from source, and the build is the check: it checks every proof and every numerical certificate in Lean's kernel. That makes it slow, and I'm fine with that, because I'd rather wait for the kernel than trust compiled code. Lake builds only what a level imports:</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Level</th>
+<th><code>lake build</code> target</th>
+<th style="text-align: right;">Modules of this repository</th>
+<th style="text-align: right;">Module build time, summed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td><code>PowerODE</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>Burgers</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">22 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>Heat</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.5</td>
+<td><code>Wave</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">66 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>Stretching</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.5</td>
+<td><code>GeneralizedCLM</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">93 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>DeGregorio</code></td>
+<td style="text-align: right;">666</td>
+<td style="text-align: right;">1.4 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">4.5</td>
+<td><code>HouLuo</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">171 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>AffineCore</code></td>
+<td style="text-align: right;">1,176</td>
+<td style="text-align: right;">2.3 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>BoussinesqBlowup</code></td>
+<td style="text-align: right;">1,556</td>
+<td style="text-align: right;">4.0 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>EulerBlowup</code></td>
+<td style="text-align: right;">885</td>
+<td style="text-align: right;">6.5 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>Euler</code></td>
+<td style="text-align: right;">1,610</td>
+<td style="text-align: right;">2.9 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>NavierStokes</code></td>
+<td style="text-align: right;">683</td>
+<td style="text-align: right;">1.7 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>NavierStokesNonuniqueness</code></td>
+<td style="text-align: right;">6,676</td>
+<td style="text-align: right;">80.6 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>BoussinesqBlowupOriginal</code></td>
+<td style="text-align: right;">1,003</td>
+<td style="text-align: right;">5.4 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>EulerOriginal</code></td>
+<td style="text-align: right;">772</td>
+<td style="text-align: right;">1.6 h</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>NavierStokesOriginal</code></td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">1.3 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>The times are sums of the build times that Lake reported (its lines <code>Built M (t)</code>) for the modules of this repository that a target needs, with the certificates checked in the kernel, on a shared 96-core machine with 8 workers for each build, on 12 November 2026. The rows of levels 2.5, 3.5 and 4.5 are from the build of 14 November 2026, after their general lemmas moved to PDEAtlas; <code>HouLuo.Kernel</code> did not change and counts with its time of 13 November. Otherwise a module that was built more than once counts with its first build. PDEAtlas, SymLean, FloatLib and Mathlib were already built and are not counted. The four build commands of levels 0 to 7 took 13 minutes for <code>PowerODE Burgers Heat Stretching DeGregorio Core ComparatorChallenges</code>, 19 minutes for <code>AffineCore</code>, 46 minutes for <code>Euler NavierStokes EulerOriginal NavierStokesOriginal</code> and 95 minutes for <code>BoussinesqBlowup BoussinesqBlowupCertificates EulerBlowup BoussinesqBlowupOriginal</code>, each after the ones before it. Level 8 was built between 09:40 and 18:44 UTC, in one build slot of 8 workers until 13:00 and in two after that, with pauses and with other builds in one of the slots at times. Plain <code>lake build</code> builds the seventeen default libraries, about 95 hours of module time, but you don't need level 8 to check the others.</p>
+<p>The largest process that was measured used about 8 GB of memory: the maximum resident set size, 7,894,232 kB of 1,024 bytes (7.5 GiB), that <code>/usr/bin/time -v lake build</code> reported for the last part of the build of 11 November 2026, which compiled 5,000 modules of level 8 and 32 of level 7 with 24 workers. So lower <code>LEAN_NUM_THREADS</code> on a machine with little memory per core. <code>lake build -R -Kcertificates=fast</code> evaluates the <code>cega [fast]</code> certificates with compiled code instead, which also trusts Lean's compiler, and builds into <code>.lake/build-fast</code>. <code>-Kcertificates=kernel</code> switches back.</p>
+<p><code>lake build NavierStokes.Nonuniqueness.Eigenvalue.EigenvalueEnclosure</code> builds only the location of the nonuniqueness eigenvalue, with the modules it imports: a module name is a target too.</p>
+<h3 id="data-files">Data files</h3>
+<p>Some certificates of the nonuniqueness proof are natural numbers of up to 1.4 million bits. We compute them once and store them in <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/NavierStokes/Nonuniqueness/Data"><code>NavierStokes/Nonuniqueness/Data/</code></a>, 17,805 files and 315 MB. The source writes such a number as <code>precomputed% size hash t</code>, where <code>t</code> says how it is computed, and <code>precomputed%</code> reads the value from its file after checking the size and hash. The kernel checks every theorem about the value, so a file can only supply a number. <code>python3 scripts/precomputed.py verify MODULE</code> computes a module's numbers with Lean and compares them with the files. Without Lean, <code>python3 scripts/precomputed.py check</code> compares every size and hash with its file and prints <code>1699 modules, 0 with problems</code>.</p>
+<h3 id="axioms">Axioms</h3>
+<p>After a full <code>lake build</code>, the first command prints the axioms of 25 declarations, the main theorems from level 4 up and their library theorems, and the second those of 16 theorems of the model problems, levels 0 to 3.5 and 4.5. Each depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<pre><code>lake env lean scripts/PrintAxioms.lean
+lake env lean scripts/PrintAxiomsModels.lean</code></pre>
+<p>To check one level alone, build it and ask for the axioms of its theorems. For the forced Navier–Stokes theorems that is 1.7 hours of module build time (an estimated quarter of an hour on 8 cores):</p>
+<pre><code>lake exe cache get
+lake build NavierStokes
+printf &#39;import NavierStokes.Comparator.Solution\n#print axioms NavierStokes.Comparator.navier_stokes_breakdown_R3\n#print axioms NavierStokes.Comparator.navier_stokes_breakdown_periodic\n&#39; | lake env lean --stdin</code></pre>
+<pre><code>&#39;NavierStokes.Comparator.navier_stokes_breakdown_R3&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;NavierStokes.Comparator.navier_stokes_breakdown_periodic&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+<h3 id="escape-hatches">Escape hatches</h3>
+<p>A proof could also cheat through compiled code or unchecked declarations. This search lists every use of the keywords that allow it:</p>
+<pre><code>git grep -nwE &#39;implemented_by|extern|csimp|unsafe|partial def|opaque|native_decide|sorry|axiom|debug.skipKernelTC&#39; -- &#39;*.lean&#39;</code></pre>
+<p>It finds 43 lines, and none of them can affect a theorem. (We search for <code>partial def</code> because <code>partial</code> alone matches about 1,500 lines of comments on partial derivatives and partial sums.)</p>
+<ul>
+<li>10 <code>sorry</code>s are the placeholder proofs of the statement files, which no module imports. 4 more are in comments.</li>
+<li>2 <code>implemented_by</code> and 13 <code>csimp</code> attributes in <code>NavierStokes/Nonuniqueness/</code> change only compiled code, which computes certificate values before they are stored. The kernel never runs it, so a wrong value would fail a check.</li>
+<li>3 <code>partial def</code>s in <code>Precomputed.lean</code> convert between bytes and numbers for <code>precomputed%</code> during elaboration.</li>
+<li>4 <code>unsafe def</code>s and the string <code>"axiom"</code> are in <code>book/tooling/ExportNodes.lean</code>, a book script in no library.</li>
+<li>5 <code>unsafe def</code>s and a <code>partial def</code> are in <code>tooling/graph/Export.lean</code>, a script in no library that exports the declaration graph for the analyses of <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/tooling/graph/README.md"><code>tooling/graph</code></a>.</li>
+</ul>
+<p>There is no <code>extern</code>, <code>opaque</code>, <code>native_decide</code>, <code>axiom</code> declaration or <code>debug.skipKernelTC</code>, and a theorem that depended on compiled code would show an extra axiom such as <code>Lean.ofReduceBool</code> in the axiom check.</p>
+<h3 id="comparator">Comparator</h3>
+<div id="comparator-runs"><p><a href="https://github.com/leanprover/comparator">Comparator</a> checks that a library module proves exactly the theorems of a statement file, with the same definitions and the three standard axioms, and replays the proofs in Lean's kernel. It is optional. In a fresh clone, with <a href="https://github.com/Zouuup/landrun">landrun</a> and <a href="https://github.com/leanprover/lean4export">lean4export</a> on the path,</p>
+<pre><code>lake exe comparator ComparatorChallenges/NavierStokes.json</code></pre>
+<p>checks one challenge. On one thread the replay took 585 s for <code>NavierStokes</code>, 925 s for <code>AffineCore</code> and 1,104 s for <code>Euler</code>, and on 23 October 2026 8,359 s for <code>EulerBlowup</code> and 12,452 s for the original proof of <code>BoussinesqBlowup</code>. The five original challenges passed this way before the computer algebra system moved into SymLean. Comparator has not been run since levels 5 to 7 were shortened, and the <code>BoussinesqBlowup</code> challenge now replays the affine-core proof.</p>
+<p>The De Gregorio and nonuniqueness proofs are too large to replay. The two De Gregorio statements and the nonuniqueness statement are checked with a patched Comparator (<a href="https://github.com/Robertboy18/BlowupZoo/blob/main/ComparatorChallenges/README.md">ComparatorChallenges/README.md</a>) that keeps the statement, definition and axiom checks and skips the replay, and the default build checks their proofs in the kernel. Each reports “Your solution’s statements, definitions and axioms are okay (no kernel replay)”. <code>DeGregorioBlowupExtended</code> passed in 193 s with 8.5 GB of memory on one thread, and <code>DeGregorioBlowup</code> in 187 s, also before the move. How the Hou-group theorems were compared with statements written from their papers is explained on the <a href="certified.html#cert-comparator">What Lean certifies</a> tab.</p></div>
+<h3 id="the-site">The site</h3>
+<p><code>python3 scripts/site_check.py --repo .</code> checks that the site needs nothing outside <code>docs/</code>, that its source links name the <code>main</code> branches, and that the linked files and lines exist in the local checkouts of the three repositories. With <code>--fragments</code> it also checks the <code>#id</code> targets of the pages.</p>
+</section>
+<!-- /repro:checking -->
+<!-- repro:original-proofs -->
+<section class="level1" id="original-proofs"><h2>Original and default proofs</h2>
+<p>At levels 5, 6 and 7 the default libraries prove some steps differently from the proofs they started from: by a shorter route, or, for Lemma 3.2, with budgets that no longer bound the derivatives of the pressure Hessian. The original proofs are still here, as three Lake libraries that <code>lake build</code> builds only when you name them: <code>BoussinesqBlowupOriginal</code>, <code>EulerOriginal</code> and <code>NavierStokesOriginal</code>, in the folder <code>Original/</code> of each level. For each step the <code>Original</code> library has a theorem proved by the original route, under a name in <code>Original</code>. After the theorem name it has the text of the default theorem. For three of the seven theorems it is also the proposition of the default theorem. The other four are the original statements: they are about original definitions that differ from the default ones. The last column says which.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Level</th>
+<th>Step</th>
+<th>Default proof</th>
+<th>Original proof</th>
+<th>Theorem of the <code>Original</code> library</th>
+<th>Its statement and the default one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Solution.lean"><code>boussinesq_smooth_force_blowup</code></a></td>
+<td>from the affine-core theorem at κ = 1, by multiplying the temperature and its force by a constant (<a href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Outline.lean"><code>Outline.lean</code></a>, <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Rescaling.lean"><code>Rescaling.lean</code></a>)</td>
+<td>a tower of layers in the plane, each a stage of a reduced system whose landing windows are certified by interval arithmetic on eight cells</td>
+<td><code>BoussinesqBlowup.Original.boussinesq_smooth_force_blowup</code></td>
+<td>the same proposition; every definition under it is in <a href="https://github.com/Robertboy18/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean"><code>BoussinesqBlowup/Main.lean</code></a>, which both libraries import</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>the viscous correction of Lemma 3.3</td>
+<td>a continuation of the mild solution one Sobolev order higher, from a tame bound on the source</td>
+<td>heat maximal regularity</td>
+<td><code>Euler.Original.exists_global_gevrey_correction</code></td>
+<td>the same proposition</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>the scalar estimates of §4.4 and §4.5</td>
+<td>one Liouville normal form and the Sturm comparison of PDEAtlas</td>
+<td>three separate arguments: growth, inversion and the relative propagator</td>
+<td><code>Euler.Original.exists_geometry</code></td>
+<td>the same proposition</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Lemma 3.2</td>
+<td>momentum forms: the Jacobi equation, a hypothesis of both proofs, removes the pressure Hessian from the forms, so the budgets bound <code>F</code> and <code>F_t</code> only; the pointwise upper bound on the Hessian is still needed, for coercivity (<a href="https://github.com/Robertboy18/BlowupZoo/blob/main/Euler/Transverse.lean"><code>Euler/Transverse.lean</code></a>, implementation notes)</td>
+<td>forms that contain the pressure Hessian, with budgets that also bound the derivatives of the Hessian of every order and, for the mean inverse, of the initial velocity gradient</td>
+<td><code>Euler.Original.mean_grade_profile_bounds</code>, <code>Euler.Original.transverse_corrector_time_bound</code></td>
+<td>the original statements, over the original budgets: <code>Euler.MeanPacketProvider.Budget</code> with its <code>SobolevData</code>, and <code>Euler.TransversePacketJoin.Budget</code>, which also takes the history data as a parameter, with their cost functions</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>the tilt of the loop of Lemma C.1</td>
+<td>an explicit tilt built from the Poisson kernel</td>
+<td>an exponential tilt whose variance is solved for</td>
+<td><code>NavierStokes.Original.family_joint_contDiffOn</code></td>
+<td>the original statement, about the original tilt <code>NavierStokes.TrueConeLoop.seedTilt</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>the agreement of the charts of a correction state</td>
+<td>three fields of the state: mean velocity, mean pressure, velocity oscillation</td>
+<td>all seven fields, which also proves that the errors and the axis alias agree</td>
+<td><code>NavierStokes.Original.state_runInvariant</code></td>
+<td>the original statement, about the original seven-field <code>NavierStokes.PhysicalResidualNaturality.StateOn</code> and the invariant <code>NavierStokes.SelectedCycleCoherence.Coherent</code> built on it; the run itself is built with the default tilt</td>
+</tr>
+</tbody>
+</table></div>
+<p>"The same proposition" was checked on the Lean terms, not on the text: a script compared 64-bit fingerprints of the two statements and of the type and, for a definition, the value of every declaration of this repository that they mention, directly or through other declarations, and found them equal. For the two Euler theorems some of these declarations are made a second time, unchanged, in <code>Original</code> modules (137 of 449 and 65 of 68).</p>
+<p>At level 5 the original library proves the main theorem. At levels 6 and 7 it proves the steps that changed, and the main theorems are proved once, by the default libraries. The next table has the sizes, measured on this tree. The original modules that differ are those whose default module is gone or differs from them in code; the default modules that differ are these default modules and the new ones. Lines are all lines of their files; the build time is the sum of the times Lake reported for these modules in the build described <a href="#app:reproduce">above</a>. For Lemma 3.2 and for the charts, the default modules above the step that only follow the changed structures (42 and 3 modules) are not counted and have no original copy. The last two columns are the whole <code>Original</code> library of the step: the original modules that differ and the original modules that import them.</p>
+<div class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Level</th>
+<th>Step</th>
+<th style="text-align: right;">Original: modules</th>
+<th style="text-align: right;">lines</th>
+<th style="text-align: right;">build</th>
+<th style="text-align: right;">Default: modules</th>
+<th style="text-align: right;">lines</th>
+<th style="text-align: right;">build</th>
+<th style="text-align: right;"><code>Original</code> library: modules</th>
+<th style="text-align: right;">lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>boussinesq_smooth_force_blowup</code></td>
+<td style="text-align: right;">744</td>
+<td style="text-align: right;">218,448</td>
+<td style="text-align: right;">4.1 h</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">69,245</td>
+<td style="text-align: right;">38 min</td>
+<td style="text-align: right;">961</td>
+<td style="text-align: right;">316,479</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>the viscous correction of Lemma 3.3</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">4,511</td>
+<td style="text-align: right;">7.2 min</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">3,458</td>
+<td style="text-align: right;">3.6 min</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">11,943</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>the scalar estimates of §4.4 and §4.5</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">6,193</td>
+<td style="text-align: right;">3.1 min</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5,150</td>
+<td style="text-align: right;">1.9 min</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">11,718</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Lemma 3.2</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">5,274</td>
+<td style="text-align: right;">6.9 min</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">5,502</td>
+<td style="text-align: right;">6.1 min</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">17,045</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>the tilt of the loop of Lemma C.1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,988</td>
+<td style="text-align: right;">0.3 min</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,226</td>
+<td style="text-align: right;">0.2 min</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,212</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>the agreement of the charts of a correction state</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12,153</td>
+<td style="text-align: right;">4.0 min</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11,424</td>
+<td style="text-align: right;">3.8 min</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">76,110</td>
+</tr>
+</tbody>
+</table></div>
+<p>The level 5 theorem imports 1,003 modules of this repository with 339,013 lines by the original route (5.4 h of module build time) and 1,177 modules with 340,532 lines by the default route (2.3 h); 1,115 of these are modules of the affine-core library, which its own theorem needs anyway. Without <code>Original/</code>, the folder <code>BoussinesqBlowup/</code> went from 1,008 files and 339,298 lines to 441 files and 190,055 lines; what is left is the statement, the proof from the affine-core theorem, and the planar machinery that the affine-core and forced Euler proofs use. The three <code>Original</code> libraries together have 1,346 files and 435,507 lines.</p>
+<p>A module of an <code>Original</code> library is the module of the original proof, with <code>Original</code> added to the names of the modules it imports from the same library. Apart from the seven theorems it keeps the declaration names of the original proof. So default and <code>Original</code> modules clash: Lean rejects an import that declares a name a second time (<code>environment already contains ...</code>).</p>
+<ul>
+<li>An <code>Original</code> module cannot be imported together with the default module of the same path when the two, or modules they import, declare a common name. 760 of the 1,346 <code>Original</code> modules have a default module of the same path. 756 of these pairs declare a common public name themselves, three more clash through their imports, and one pair, <code>Euler.Mean.Variational.FormGevrey</code> and its original, can be imported together.</li>
+<li><code>BoussinesqBlowupOriginal</code> copies planar modules that <code>AffineCore</code> and <code>EulerBlowup</code> import in their default version, so <code>BoussinesqBlowup.Original.Solution</code> cannot be imported together with <code>AffineCore.Solution</code> or <code>EulerBlowup.Solution</code>.</li>
+<li>The two steps of level 7 clash with each other: <code>NavierStokes.Original.Actual</code> imports the default modules of the tilt (<code>NavierStokes.Analysis.Parametric.Rephase</code>, <code>NavierStokes.Analysis.Smooth.Families.Loop</code>, <code>NavierStokes.Profiles.Cone.TrueLoop</code>), so <code>NavierStokes.Original.state_runInvariant</code> is about the run built with the default tilt, and the module cannot be imported together with <code>NavierStokes.Original.Profiles.Cone.TrueLoop</code>. That is why the tilt has its own axiom script.</li>
+<li>The other six <code>Original</code> theorems can be imported together, and <code>scripts/PrintAxiomsOriginal.lean</code> does so.</li>
+<li>No default module imports an <code>Original</code> one.</li>
+</ul>
+<p>To check the original proofs:</p>
+<pre><code>lake build BoussinesqBlowupOriginal EulerOriginal NavierStokesOriginal
+lake env lean scripts/PrintAxiomsOriginal.lean
+lake env lean scripts/PrintAxiomsOriginalTilt.lean</code></pre>
+<p>The two scripts print the axioms of the seven theorems of the table, and each depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+</section>
+<!-- /repro:original-proofs -->
+<section class="level1" id="statement-comparison"><h2>The statement files</h2>
+<p>Each challenge in <code>ComparatorChallenges/</code> states its theorem in a file that imports only Mathlib, and its solution imports copies of the same definitions. For the two Hou-group papers we compared those copies with the statement files after removing comments and whitespace and identifying the two lambda arrows <code>=&gt;</code> and <code>↦</code>: seven Navier–Stokes definitions, eight De Gregorio definitions and the nine of the extended De Gregorio statement match token for token (<a href="assets/statement-correspondence.json">the comparison</a>). This checks the copied source vocabulary; proof checking and comparison of the elaborated statements are separate. Whether the statement file says what the paper says is a question for a reader, and the <a href="navier-stokes.html#ns-statement-correspondence">Navier–Stokes clause table</a> and the <a href="index.html#dg-statement-correspondence">De Gregorio statement</a> go through it clause by clause.</p>
+<ul class="reference-list" role="list"><li><a href="assets/fluid-release.json">Release data</a></li><li><a href="assets/fluid-sources.json">Hou-group declaration excerpts</a></li><li><a href="assets/hwy-budget.json">Navier–Stokes budget inputs</a></li><li><a href="assets/forced-ns-sources.json">Forced Navier–Stokes excerpts</a></li><li><a href="openai-euler/assets/sources.json">Unforced Euler excerpts</a></li><li><a href="assets/be-sources.json">Boussinesq and Euler excerpts</a></li></ul>
+</section>
+<section class="level1" id="app:map"><h2>Formal entry points</h2>
+<p>Paths under <code>DeGregorio/</code> are in BlowupZoo, paths under <code>PDE/</code> are in LeanPDE, and paths under <code>CAS/</code> are in SymLean.</p>
+<div id="tab:map">
+<div aria-label="Scrollable mathematical table" class="table-scroll" role="region" tabindex="0"><table>
+<caption>Mathematical roles and their formal entry points.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Declaration or source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Physical blowup</td>
+<td style="text-align: left;"><code>DeGregorio.blowup</code>,
+in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean">DeGregorio/Outline</a>, which tells the proof step by step.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Uniqueness and smoothness</td>
+<td style="text-align: left;"><code>DeGregorio.blowup_unique</code>,
+in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Blowup.lean">DeGregorio/Blowup</a>; the class <code>IsClassicalSolutionFrom</code>, in <a class="source-link" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Uniqueness/Classical.lean">PDE/Fluid/DeGregorio/Uniqueness/Classical</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rate, self-similar form and Remarks 1.3, 1.4</td>
+<td style="text-align: left;"><code>tendsto_remainingTime_mul_iSup</code> and <code>tendstoUniformly_sub_asymptoticFields</code>, in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Similarity/Asymptotics.lean">DeGregorio/Dynamics/Similarity/Asymptotics</a>; <code>exists_abs_physical_vorticity_div_le</code>, in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Similarity/Quotient.lean">DeGregorio/Dynamics/Similarity/Quotient</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Packaged limit</td>
+<td style="text-align: left;"><code>PhysicalStationaryLimit</code> and
+<code>PhysicalStationaryBlowup</code>, in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Convergence.lean">DeGregorio/Dynamics/Physical/Convergence</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Certificate assembly</td>
+<td style="text-align: left;"><code>LocalInitialization.exists_global_of_fixed_profile_bounds</code>,
+in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean">DeGregorio/Dynamics/Continuation/GlobalExistence</a>, and <code>LocalInitialization.physical_stationary_blowup</code>, in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/PhysicalAssembly.lean">DeGregorio/Dynamics/Continuation/PhysicalAssembly</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Slope residual</td>
+<td style="text-align: left;"><code>slope_error_le_of_row_residual_bounds</code>
+and <code>slope_error_of_integer_rows</code>, in <a class="source-link" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/HermiteResidual.lean">PDE/Analysis/Approximation/Splines/HermiteResidual</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Exact candidate import</td>
+<td style="text-align: left;"><code>json_data</code><code>%</code>, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Numerics/Json.lean">CAS/Numerics/Json</a>;
+<code>json_slot_blocks</code><code>%</code>, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Numerics/SlotBlocks.lean">CAS/Numerics/SlotBlocks</a>;
+<code>json_slot_array</code><code>%</code> and <code>json_slot_windows</code><code>%</code>, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Numerics/SlotWindows.lean">CAS/Numerics/SlotWindows</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Finite-family checks</td>
+<td style="text-align: left;">CEGA certificate batching, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Numerics/Tactic.lean">CAS/Numerics/Tactic</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Log panel soundness</td>
+<td style="text-align: left;"><code>translatedLogPanelInterval_sound</code>
+and <code>translatedLogPanelInterval_eq_shared</code>, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Continuum/Interval/Rational/TranslatedLogPanel.lean">CAS/Continuum/Interval/Rational/TranslatedLogPanel</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weighted moment bound</td>
+<td style="text-align: left;"><code>abs_sum_moment_products_le_of_trace_le</code>,
+in <a class="source-link" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/WeightedGram.lean">PDE/Analysis/LinearAlgebra/WeightedGram</a>;
+operator estimate in <a class="source-link" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean">PDE/Analysis/LinearAlgebra/GramFourthPower</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy barrier</td>
+<td style="text-align: left;"><code>EnergyBudget.energySquared_le</code>, in
+<a class="source-link" href="https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean">PDE/Analysis/Stability/EnergyBarrier</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Canonical budget</td>
+<td style="text-align: left;"><code>forcingEnergyUpper</code> and
+<code>stabilityBudget_valid</code>, in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean">DeGregorio/Certificates/ScalarClosure</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Global evolution</td>
+<td style="text-align: left;"><code>GlobalNormalizedH2Trajectory</code>,
+in <a class="source-link" href="https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Maximal.lean">DeGregorio/Dynamics/Continuation/Maximal</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Structural derivative</td>
+<td style="text-align: left;"><code>Verified.Expr.diff</code>, in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Expr/Syntax.lean">CAS/Expr/Syntax</a>;
+correctness in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Calculus/Euclidean.lean">CAS/Calculus/Euclidean</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primitive search</td>
+<td style="text-align: left;">Integration planner in <a class="source-link" href="https://github.com/Robertboy18/SymLean/blob/main/CAS/Integration/Planner.lean">CAS/Integration/Planner</a>.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section class="level1" id="code-organization"><h2>Source organization</h2>
+<p>The counts in this section are those of the edition of this site. They were not measured again after the later changes to levels 5 to 7, which <a href="#original-proofs">Original and default proofs</a> describes.</p>
+<details><summary>Forced Navier–Stokes</summary>
+<p>We kept OpenAI’s main theorems and their statement file unchanged and
+rewrote the code behind them. We measured OpenAI’s original code and the
+version we link here the same way, on the forced Navier–Stokes library
+without its nonuniqueness part, together with its root file and the
+statement file. Lines count every line of the <code>.lean</code> files,
+lines of code leave out blank lines and comments, and the declaration
+counts are a lexical scan of the code lines.</p>
+<div aria-label="OpenAI's original code and the cleaned-up code" class="table-scroll" role="region" tabindex="0">
+<table class="fns-directory-table fns-cleanup-table" role="table">
+<caption>
+The forced Navier–Stokes code before and after the cleanup.
+</caption>
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+</th>
+<th class="fns-number" role="columnheader" scope="col">
+OpenAI original
+</th>
+<th class="fns-number" role="columnheader" scope="col">
+Cleaned up
+</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th role="rowheader" scope="row">
+Lean files
+</th>
+<td class="fns-number" role="cell">
+818
+</td>
+<td class="fns-number" role="cell">
+675
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines
+</th>
+<td class="fns-number" role="cell">
+429,567
+</td>
+<td class="fns-number" role="cell">
+291,791
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines of code
+</th>
+<td class="fns-number" role="cell">
+362,460
+</td>
+<td class="fns-number" role="cell">
+211,378
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Theorems and lemmas
+</th>
+<td class="fns-number" role="cell">
+27,276
+</td>
+<td class="fns-number" role="cell">
+13,600
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Definitions
+</th>
+<td class="fns-number" role="cell">
+8,323
+</td>
+<td class="fns-number" role="cell">
+5,844
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Structures and classes
+</th>
+<td class="fns-number" role="cell">
+533
+</td>
+<td class="fns-number" role="cell">
+370
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Largest file (lines)
+</th>
+<td class="fns-number" role="cell">
+9,849
+</td>
+<td class="fns-number" role="cell">
+1,455
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Doc comments
+</th>
+<td class="fns-number" role="cell">
+7,723 for 36,160 declarations
+</td>
+<td class="fns-number" role="cell">
+22,325 for 19,832 declarations
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The code is 41.7% smaller and has 50% fewer theorems and lemmas,
+while the doc comments nearly tripled. In the original nearly four in
+five declarations had no doc comment, and now every module has one and
+all but about half a percent of the declarations do. Most of
+the reduction comes from deleting declarations that the two exported
+theorems never use, merging duplicated definitions and lemma families,
+and folding single-use lemmas into the proofs that need them. Later
+passes removed lemmas that only restated Mathlib, along with
+<code>have</code>s and hypotheses that no proof used, and moved the code
+to LeanPDE’s notation and lemmas and to SymLean’s tactics. Two examples show the kind of
+change. In the original, the initialization of the correction cycle
+existed twice, in two files of about 5,570 lines each that differed only
+in a paragraph of documentation and the name of their namespace, and
+nothing imported the second. The original’s periodic uniqueness proof
+also carried its own Grönwall lemma, proved from scratch with an
+integrating factor, and it now calls the shared Grönwall theorem of <a href="forced-navier-stokes.html#fns-torus-section">Section 8.6</a>.</p>
+<p>OpenAI’s code kept 707 of its files side by side in one directory,
+next to a second one for the whole-space analysis of energy, uniqueness
+and <span class="math inline">\(H^3\)</span> solutions. We sorted them
+into 12 directories: ten for the steps of the proof in the paper’s order,
+from the profiles, the base flow, the torus and the waves to the
+iteration and the whole-space and periodic arguments, one for the
+analysis the steps share and one for the transfer to the reference
+statements. Next to them, nine steps have a module of the same name that
+states the step’s main result, an outline module tells the proof step by
+step, and a problem-statement module defines the properties of the
+candidate flow.
+Forty-six files of the original were longer than 1,455 lines, the length of
+the longest file now, and the longest of them had 9,849. Not counted in
+the table are the eleven files of Core, 1,102 lines with calculus and
+certified constants that both OpenAI proofs share.</p>
+</details><details><summary>Unforced Euler</summary>
+<p>Both Euler counts include the library and its statement file, and
+OpenAI’s count also its root file. Lines of code exclude blank lines and comments; declaration counts
+come from a lexical scan of the code lines.</p>
+<div aria-label="The Euler library before and after the cleanup" class="table-scroll" role="region" tabindex="0">
+<table class="oe-table oe-cleanup-table" role="table">
+<caption>
+Euler library and statement file, before and after the
+cleanup.
+</caption>
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+</th>
+<th role="columnheader" scope="col">
+OpenAI’s original
+</th>
+<th role="columnheader" scope="col">
+Cleaned up
+</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th role="rowheader" scope="row">
+Lean files
+</th>
+<td class="oe-number" role="cell">
+1,841
+</td>
+<td class="oe-number" role="cell">
+1,618
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines
+</th>
+<td class="oe-number" role="cell">
+211,765
+</td>
+<td class="oe-number" role="cell">
+236,465
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines of code
+</th>
+<td class="oe-number" role="cell">
+170,967
+</td>
+<td class="oe-number" role="cell">
+144,732
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Theorems and lemmas
+</th>
+<td class="oe-number" role="cell">
+11,255
+</td>
+<td class="oe-number" role="cell">
+8,865
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Definitions
+</th>
+<td class="oe-number" role="cell">
+3,403
+</td>
+<td class="oe-number" role="cell">
+3,022
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Structures and classes
+</th>
+<td class="oe-number" role="cell">
+134
+</td>
+<td class="oe-number" role="cell">
+136
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Largest file (lines)
+</th>
+<td class="oe-number" role="cell">
+20,755
+</td>
+<td class="oe-number" role="cell">
+998
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Doc comments
+</th>
+<td class="oe-number" role="cell">
+4,989 for 14,811 declarations
+</td>
+<td class="oe-number" role="cell">
+13,606 for 12,043 declarations
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The code is 15.3% smaller and has 21% fewer theorems and lemmas.
+Total lines grew by 11.7%. The licence headers add 11,312 lines, and the added doc comments and the <code>module</code> and <code>public section</code> lines of Lean’s module system more than make up for the smaller code: without the headers the total would have grown by 6.3%. The table separates code from comment and blank lines.</p>
+<p>A few changes are easy to see. OpenAI’s Euler library was one flat
+folder of 1,839 files, and the largest of them was 20,755 lines long.
+Ours has 1,617 modules. All but eight sit in 13 folders: seven for the
+steps of the proof in the paper’s order, two for the analysis and the
+local theory, and four for the transfer to the reference statements. The
+other eight sit next to them, a module for each step that states its
+main result and an outline that tells the proof step by step. The
+longest module is 998 lines. Eight of the original files were standalone duplicates of
+other modules, left over from an experiment with resource limits, and
+the final theorems imported none of them, so they’re gone. One estimate
+also got sharper along the way. In the reduction-of-order step the proof
+needs a positive lower bound for an integral, and OpenAI’s version used
+<span class="math inline">\(1/(2e^6)\approx0.0012\)</span>. When we
+moved it onto LeanPDE we compared the solution with <span class="math inline">\(\cosh(\sqrt2\,s)\)</span> instead of <span class="math inline">\(e^{3s}\)</span>, let <code>cas</code> integrate
+<span class="math inline">\(\operatorname{sech}^2\)</span> exactly, and
+certified the result with FloatLib’s enclosures (<a href="openai-euler/index.html#oe-reduction-certificate">the reduction-of-order estimate</a>), which gives the lower bound <span class="math inline">\(0.6257391613\)</span>.</p>
+</details><details><summary>Boussinesq and Euler</summary>
+<p>Alpöge and Buckmaster’s original code is three separate Lake projects
+on Lean v4.32.2, one per theorem. We rebuilt it as three libraries of
+the BlowupZoo package on LeanPDE, and neither the theorems nor their
+challenge statements changed, apart from a licence comment at the top of each statement file. Lake builds the generated certificate families of
+<code>BoussinesqBlowup</code> as a fourth library, <code>BoussinesqBlowupCertificates</code>, without the
+line-length linter.
+Counting every Lean file of the three libraries with their statement
+files and scripts, the version we link here has 43.9% less code than the
+original, and its certificates went from 240,565 lines of code to
+30,172. Lines understate the reduction. The formatting pass that brought
+the libraries to Mathlib’s style, which breaks every line longer than 100
+characters outside the certificate data, added 121,717 lines on its own.
+Counted in characters of code, which line breaks leave alone, the code is
+54.9% smaller.</p>
+<div aria-label="The original code and the cleaned-up code" class="table-scroll" role="region" tabindex="0">
+<table class="ns-correspondence-table be-cleanup-table" role="table">
+<caption>
+The three Alpöge–Buckmaster libraries, with their statement files and
+scripts, in the original and in the version linked here.
+</caption>
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+</th>
+<th role="columnheader" scope="col">
+Alpöge–Buckmaster original
+</th>
+<th role="columnheader" scope="col">
+Cleaned up
+</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th role="rowheader" scope="row">
+Lean files
+</th>
+<td role="cell">
+3,748
+</td>
+<td role="cell">
+2,577
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines
+</th>
+<td role="cell">
+1,811,649
+</td>
+<td role="cell">
+1,101,021
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines of code
+</th>
+<td role="cell">
+1,698,254
+</td>
+<td role="cell">
+953,118
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Theorems and lemmas
+</th>
+<td role="cell">
+68,392
+</td>
+<td role="cell">
+23,869
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Definitions
+</th>
+<td role="cell">
+28,589
+</td>
+<td role="cell">
+5,483
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Structures and classes
+</th>
+<td role="cell">
+814
+</td>
+<td role="cell">
+535
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines in the largest file
+</th>
+<td role="cell">
+101,042
+</td>
+<td role="cell">
+1,659
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+<code>set_option maxHeartbeats</code>
+</th>
+<td role="cell">
+5,161
+</td>
+<td role="cell">
+173
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+<code>set_option maxRecDepth</code>
+</th>
+<td role="cell">
+660
+</td>
+<td role="cell">
+3
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+<code>decide +kernel</code> checks
+</th>
+<td role="cell">
+22,297
+</td>
+<td role="cell">
+1,343
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Certificate files
+</th>
+<td role="cell">
+2,076
+</td>
+<td role="cell">
+665
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lines of certificate code
+</th>
+<td role="cell">
+240,565
+</td>
+<td role="cell">
+30,172
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Lines count every line of a Lean file, lines of code leave out blank
+lines and comments, the declaration counts are a lexical scan of the
+code lines, and the <code>set_option</code> rows count occurrences. All
+but one of the 665 certificate files sit in the planar certificate tree
+counted in Section 6.3, and the other belongs to the ring. In lines the
+code is 39.2% smaller, less than in code, because every one of the 2,573 modules and all but 3 of the 29,855
+declarations of the libraries carry a doc comment, and every library file a licence header.</p>
+<p>A large part of the original was copies. Their Euler project carried
+its own copy of nearly all of the Boussinesq library. Of its files, 999
+sit at the same paths as files of the Boussinesq project, and 997 of
+those are identical to them once the library’s name is changed, about
+384,000 lines in all. Each of the three projects also carried its own
+copy of the supporting library Cm24, of 36,547, 36,547 and 25,822 lines,
+and the affine core carried a renamed copy of the planar library called
+ChainPlanar. Now Cm24 exists once, as the <code>Analysis</code> folder of
+BoussinesqBlowup, and the Euler and affine-core libraries import
+BoussinesqBlowup instead of copying it. Inside the libraries, thousands of theorems were proved
+twice under different names, and many proofs were near-copies of one
+another. We split the 41 files longer than 3,000 lines into 275 modules
+of one topic each, and later 266 of the 270 files still longer than
+1,500 lines, Mathlib’s limit, into 606. Positional names such as
+<code>S6</code> and <code>S7</code> gave way to names that say what a
+folder holds, like <code>Tower</code> and <code>SolutionConstruction</code>.</p>
+<div aria-label="Where the lines went" class="table-scroll" role="region" tabindex="0">
+<table class="ns-correspondence-table be-cleanup-table" role="table">
+<caption>
+Where the 710,628 lines went. A negative entry is lines added.
+</caption>
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">
+Change
+</th>
+<th role="columnheader" scope="col">
+Lines removed
+</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<th role="rowheader" scope="row">
+One copy of each shared library
+</th>
+<td role="cell">
+473,774
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Declarations and files that none of the three theorems uses
+</th>
+<td role="cell">
+141,642
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Theorems proved twice under different names, kept once
+</th>
+<td role="cell">
+107,879
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Certificates refitted with fewer, longer pieces
+</th>
+<td role="cell">
+125,493
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Near-copies of a proof merged into one shared lemma
+</th>
+<td role="cell">
+64,246
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Dead <code>have</code>s and other steps the linter reports as unused
+</th>
+<td role="cell">
+9,939
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Long hypothesis lists bundled into structures
+</th>
+<td role="cell">
+3,492
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lemmas proved from LeanPDE or Mathlib instead of from scratch
+</th>
+<td role="cell">
+2,384
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Multi-line proofs that one tactic closes, <code>cas</code> and
+<code>cega</code> included
+</th>
+<td role="cell">
+10,895
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Heartbeat options that no proof needs, outside the certificates
+</th>
+<td role="cell">
+1,241
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Statements written out several times, and duplicate definitions
+</th>
+<td role="cell">
+357
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Hypotheses that no proof uses, removed with their arguments at every
+call
+</th>
+<td role="cell">
+2,224
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The move to LeanPDE main, with more of its calculus and 69 more
+<code>cas</code> and <code>cega</code> calls
+</th>
+<td role="cell">
+581
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The move to Lean v4.34.0
+</th>
+<td role="cell">
+−252
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Headers and docstrings of the modules that large files were split into
+</th>
+<td role="cell">
+−6,822
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The axiom printout, which now covers the OpenAI theorems too
+</th>
+<td role="cell">
+−9
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Duplicates found while documenting every declaration, removed
+</th>
+<td role="cell">
+6,150
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Doc comments on modules and declarations
+</th>
+<td role="cell">
+−72,510
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The move to Lean v4.35.0 and the later entries of the axiom printout
+</th>
+<td role="cell">
+−59
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Duplicates, near-duplicates, unused declarations and linter findings of the October audit
+</th>
+<td role="cell">
+1,410
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Licence headers naming the original authors
+</th>
+<td role="cell">
+−20,104
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Mathlib’s formatting, mostly lines longer than 100 characters broken
+</th>
+<td role="cell">
+−121,717
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Descriptive names for the positional namespaces and paper-numbered declarations
+</th>
+<td role="cell">
+−9,733
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Files longer than 1,500 lines split into modules, and the duplicated lemmas they held merged
+</th>
+<td role="cell">
+−11,516
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Near-duplicate lemmas merged into one copy
+</th>
+<td role="cell">
+720
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Linter findings, <code>simp only</code>, private helpers and the doc comments the linter asked for
+</th>
+<td role="cell">
+−598
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+A newer LeanPDE, whose calculus lemmas moved and changed names
+</th>
+<td role="cell">
+−455
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Shared elementary lemmas moved to lower modules, with the imports that fetched them
+</th>
+<td role="cell">
+25
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Near-duplicate lemmas of the three libraries merged into shared lower modules
+</th>
+<td role="cell">
+348
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Shorter proofs, the four longest files in named steps and private helpers
+</th>
+<td role="cell">
+14,837
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Duplicate declarations merged, with the import one module then needed
+</th>
+<td role="cell">
+108
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Hypotheses that no proof uses, that the others imply or that only exclude degenerate cases, removed, with the proofs now deriving them or handling those cases
+</th>
+<td role="cell">
+−1,046
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Docstrings and module docs corrected
+</th>
+<td role="cell">
+−2
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Unused declarations deleted, and module docs and docstrings rewritten to state what the code proves
+</th>
+<td role="cell">
+663
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+References sections citing the published sources, How it works paragraphs, and stale comments corrected
+</th>
+<td role="cell">
+−985
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Duplicates removed and proofs simplified
+</th>
+<td role="cell">
+1,108
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The proofs organized by their steps, and the unperturbed windows cut to the seven clauses the proof reads, with the certificate and checker modules that only the other clauses needed
+</th>
+<td role="cell">
+22,323
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Main theorems proved by named steps, hypotheses that no proof needs dropped, and module-local helpers made private
+</th>
+<td role="cell">
+−342
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Step lemmas generalized, and repeated arguments, estimates and helpers shared or retired
+</th>
+<td role="cell">
+3,677
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Field contracts and certified estimates documented
+</th>
+<td role="cell">
+−1,709
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+Lean’s module system: <code>module</code> headers, public sections, exposed definitions and explicit imports
+</th>
+<td role="cell">
+−37,569
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+The move to SymLean, with the libraries organized by proof
+</th>
+<td role="cell">
+540
+</td>
+</tr>
+<tr role="row">
+<th role="rowheader" scope="row">
+<strong>Total</strong>
+</th>
+<td role="cell">
+<strong>710,628</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Certificates changed the most, relative to their size. Each
+certificate piece of the original covered a short stretch of a
+trajectory. We refitted the pieces into fewer, longer ones, each
+covering a run of the old pieces, and check them with the same checker.
+A file of piece data now checks all its pieces with one
+<code>List.all</code> theorem instead of one theorem each, and the
+certificates need no heartbeat options. They prove the same windows as
+before. Planar and ring versions of a proof now share one argument
+wherever their statements allow it.</p>
+<ul class="reference-list" id="be-references" role="list">
+<li>Levent Alpöge and Tristan Buckmaster. Manuscript in preparation (2026).</li>
+<li>Formalization in BlowupZoo: <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/BoussinesqBlowup">BoussinesqBlowup</a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/EulerBlowup">EulerBlowup</a>, <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/AffineCore">AffineCore</a>, and the <a href="https://github.com/Robertboy18/BlowupZoo/tree/main/ComparatorChallenges">challenge files</a>.</li>
+<li><a href="https://github.com/Robertboy18/BlowupZoo/tree/main/book">The BlowupZoo book</a>, Part I.</li>
+<li><a href="https://github.com/tristanbuckmaster/fluid_lean">fluid_lean</a>, the original project of Alpöge and Buckmaster.</li>
+<li>J. Thomas Beale, T. Kato, and A. Majda. <a href="https://doi.org/10.1007/BF01212349"><em>Remarks on the breakdown of smooth solutions for the 3-D Euler equations</em></a>. Communications in Mathematical Physics 94 (1984), 61–66.</li>
+<li>A. D. D. Craik and W. O. Criminale. <a href="https://doi.org/10.1098/rspa.1986.0061"><em>Evolution of wavelike disturbances in shear flows: a class of exact solutions of the Navier–Stokes equations</em></a>. Proceedings of the Royal Society of London A 406 (1986), 13–26.</li>
+</ul>
+</details></section><section class="level1" id="web-edition"><h2>Web edition</h2><ul class="reference-list" role="list"><li><a href="https://roed314.github.io/gq2/paper/paper.html">Roe and Turturean’s presentation</a>. Paper reader interface.</li><li><a href="https://resolution.org/post/formalizing-resolution-of-singularities">Resolution project’s exposition</a>. Rotating view, module network, and source treemap.</li></ul></section></article></main>
+</body>
+</html>

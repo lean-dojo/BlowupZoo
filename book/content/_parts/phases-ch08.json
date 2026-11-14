@@ -1,0 +1,11 @@
+{
+  "id": "tower-ode",
+  "title": "The tower as one system",
+  "chapter": "the-tower-as-one-system",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    "BoussinesqBlowup.Evolution.Tower.oneTime_propagator",
+    "BoussinesqBlowup.Evolution.Tower.Cdot_rigid",
+    "BoussinesqBlowup.Evolution.KinData"
+  ]
+}

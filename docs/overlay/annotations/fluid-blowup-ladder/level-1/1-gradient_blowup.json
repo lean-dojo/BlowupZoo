@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-1",
+  "kind": "theorem",
+  "note": "The README's statement of level 1 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.139328, 0.330877, 0.762041, 0.068234]
+      },
+      "title": "Level 1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.139328, 0.330877, 0.901369, 0.330877, 0.901369, 0.35389, 0.139328, 0.35389],
+            [0.139328, 0.346047, 0.901368, 0.346047, 0.901368, 0.368922, 0.139328, 0.368922],
+            [0.139328, 0.361142, 0.901366, 0.361142, 0.901366, 0.384017, 0.139328, 0.384017],
+            [0.139328, 0.376236, 0.208261, 0.376236, 0.208261, 0.399111, 0.139328, 0.399111]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.gradient_blowup",
+        "module": "Burgers.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.gradient_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_blowup (hu₀ : ContDiff ℝ 1 u₀) (hM : ∀ x, |u₀ x| ≤ M)\n    (hmin : ∀ x, deriv u₀ ξ₀ ≤ deriv u₀ x) (hneg : deriv u₀ ξ₀ < 0) :\n    let T := -1 / deriv u₀ ξ₀\n    let u := conservationClassicalSolution id u₀\n    conservationShockTime id u₀ = (T : WithTop ℝ) ∧\n      T = NonlinearHeat.odeBlowUpTime 2 (-deriv u₀ ξ₀) ∧\n      (∀ x, u !₂[0, x] = u₀ x) ∧\n      (∀ p : ℝ^2, p 0 ∈ Ioo 0 T →\n        ContDiffAt ℝ 1 u p ∧ (∂[(0 : Fin 2)] u) p + u p * (∂[(1 : Fin 2)] u) p = 0) ∧\n      (∀ p, |u p| ≤ M) ∧\n      (∀ t ∈ Ioo 0 T,\n        (∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀] = -NonlinearHeat.odeSolution 2 (-deriv u₀ ξ₀) t) ∧\n      Tendsto (fun t ↦ ‖(∂[(1 : Fin 2)] u) !₂[t, ξ₀ + t * u₀ ξ₀]‖) (𝓝[<] T) atTop ∧\n      ∀ T' > T, ¬ ∃ v : ℝ^2 → ℝ, (∀ p : ℝ^2, p 0 ∈ Icc 0 T' → ContDiffAt ℝ 1 v p) ∧\n  …",
+            "line": 73,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Burgers/Blowup.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    }
+  ]
+}

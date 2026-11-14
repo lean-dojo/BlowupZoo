@@ -1,0 +1,442 @@
+[
+  {
+    "key": "alpoge_buckmaster",
+    "authors": "Levent Alpöge and Tristan Buckmaster",
+    "title": "Blowup for the Boussinesq equations with smooth forcing; Blowup for the Euler equations with smooth forcing",
+    "venue": "two manuscripts, not public",
+    "year": "2026",
+    "url": ""
+  },
+  {
+    "key": "beale1984",
+    "authors": "J. Thomas Beale, Tosio Kato, and Andrew Majda",
+    "title": "Remarks on the breakdown of smooth solutions for the 3-D Euler equations",
+    "venue": "Communications in Mathematical Physics 94 (1984), no. 1, 61 to 66",
+    "year": "1984",
+    "url": "https://doi.org/10.1007/BF01212349"
+  },
+  {
+    "key": "bourgain2015",
+    "authors": "Jean Bourgain and Dong Li",
+    "title": "Strong ill-posedness of the incompressible Euler equation in borderline Sobolev spaces",
+    "venue": "Inventiones Mathematicae 201 (2015), no. 1, 97 to 157",
+    "year": "2015",
+    "url": "https://doi.org/10.1007/s00222-014-0548-6"
+  },
+  {
+    "key": "brenier2008",
+    "authors": "Yann Brenier",
+    "title": "Generalized solutions and hydrostatic approximation of the Euler equations",
+    "venue": "Physica D 237 (2008), no. 14 to 17, 1982 to 1988",
+    "year": "2008",
+    "url": "https://doi.org/10.1016/j.physd.2008.02.026"
+  },
+  {
+    "key": "buckmaster2019b",
+    "authors": "Tristan Buckmaster, Camillo De Lellis, László Székelyhidi, Jr., and Vlad Vicol",
+    "title": "Onsager's conjecture for admissible weak solutions",
+    "venue": "Communications on Pure and Applied Mathematics 72 (2019), no. 2, 229 to 274",
+    "year": "2019",
+    "url": "https://doi.org/10.1002/cpa.21781"
+  },
+  {
+    "key": "chen2020",
+    "authors": "Jiajie Chen",
+    "title": "Singularity formation and global well-posedness for the generalized Constantin-Lax-Majda equation with dissipation",
+    "venue": "Nonlinearity 33 (2020), no. 5, 2502",
+    "year": "2020",
+    "url": "https://arxiv.org/abs/1908.09385v1"
+  },
+  {
+    "key": "chen2022",
+    "authors": "Jiajie Chen and Thomas Y. Hou",
+    "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+    "venue": "arXiv:2210.07191",
+    "year": "2022",
+    "url": "https://arxiv.org/abs/2210.07191"
+  },
+  {
+    "key": "chen2025",
+    "authors": "Jiajie Chen and Thomas Y. Hou",
+    "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous numerics",
+    "venue": "Multiscale Modeling and Simulation 23 (2025), no. 1, 25 to 130",
+    "year": "2025",
+    "url": "https://doi.org/10.1137/23M1580395"
+  },
+  {
+    "key": "chen2026",
+    "authors": "Jiajie Chen",
+    "title": "Asymptotically self-similar blowup for 3D incompressible Euler with C^{1,1/3-} velocity II: 3D profiles, blowup, and limiting behavior",
+    "venue": "arXiv:2605.15130",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2605.15130"
+  },
+  {
+    "key": "chenhouhuang2021",
+    "authors": "Jiajie Chen, Thomas Y. Hou and De Huang",
+    "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+    "venue": "Communications on Pure and Applied Mathematics 74 (2021), no. 6, 1282 to 1350",
+    "year": "2021",
+    "url": "https://doi.org/10.1002/cpa.21991"
+  },
+  {
+    "key": "cheverry2006",
+    "authors": "Christophe Cheverry",
+    "title": "Cascade of phases in turbulent flows",
+    "venue": "Bulletin de la Société Mathématique de France 134 (2006), no. 1, 33 to 82",
+    "year": "2006",
+    "url": "https://doi.org/10.24033/bsmf.2501"
+  },
+  {
+    "key": "choi2017",
+    "authors": "Kyudong Choi, Thomas Y. Hou, Alexander Kiselev, Guo Luo, Vladimir Šverák and Yao Yao",
+    "title": "On the finite-time blowup of a one-dimensional model for the three-dimensional axisymmetric Euler equations",
+    "venue": "Communications on Pure and Applied Mathematics 70 (2017), no. 11, 2218 to 2243",
+    "year": "2017",
+    "url": "https://doi.org/10.1002/cpa.21697"
+  },
+  {
+    "key": "comparator",
+    "authors": "Henrik Böving",
+    "title": "Comparator",
+    "venue": "Lean FRO, GitHub repository, tag v4.35.0",
+    "year": "",
+    "url": "https://github.com/leanprover/comparator"
+  },
+  {
+    "key": "constantin1985",
+    "authors": "Peter Constantin, Peter D. Lax and Andrew Majda",
+    "title": "A simple one-dimensional model for the three-dimensional vorticity equation",
+    "venue": "Communications on Pure and Applied Mathematics 38 (1985), no. 6, 715 to 724",
+    "year": "1985",
+    "url": "https://doi.org/10.1002/cpa.3160380605"
+  },
+  {
+    "key": "cordoba2022",
+    "authors": "Diego Córdoba and Luis Martínez-Zoroa",
+    "title": "Non existence and strong ill-posedness in C^k and Sobolev spaces for SQG",
+    "venue": "Advances in Mathematics 407 (2022), article 108570",
+    "year": "2022",
+    "url": "https://doi.org/10.1016/j.aim.2022.108570"
+  },
+  {
+    "key": "cordoba2023",
+    "authors": "Diego Córdoba and Luis Martínez-Zoroa",
+    "title": "Blow-up for the incompressible 3D Euler equations with uniform C^{1,1/2-ε} ∩ L^2 force",
+    "venue": "arXiv:2309.08495",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2309.08495"
+  },
+  {
+    "key": "cordoba2024",
+    "authors": "Diego Córdoba and Luis Martínez-Zoroa",
+    "title": "Finite time singularities of smooth solutions for the 2D incompressible porous media (IPM) equation with a smooth source",
+    "venue": "arXiv:2410.22920, revised 2025",
+    "year": "2024",
+    "url": "https://arxiv.org/abs/2410.22920"
+  },
+  {
+    "key": "cordoba2024b",
+    "authors": "Diego Córdoba, Luis Martínez-Zoroa, and Wojciech S. Ożański",
+    "title": "Instantaneous gap loss of Sobolev regularity for the 2D incompressible Euler equations",
+    "venue": "Duke Mathematical Journal 173 (2024), no. 10, 1931 to 1971",
+    "year": "2024",
+    "url": "https://doi.org/10.1215/00127094-2023-0052"
+  },
+  {
+    "key": "cordoba2025",
+    "authors": "Diego Córdoba, Luis Martínez-Zoroa, and Fan Zheng",
+    "title": "Finite time singularities to the 3D incompressible Euler equations for solutions in C^∞(R^3 \\ {0}) ∩ C^{1,α} ∩ L^2",
+    "venue": "Annals of PDE 11 (2025), no. 2, article 19",
+    "year": "2025",
+    "url": "https://doi.org/10.1007/s40818-025-00214-2"
+  },
+  {
+    "key": "craik1986",
+    "authors": "A. D. D. Craik and W. O. Criminale",
+    "title": "Evolution of wavelike disturbances in shear flows: a class of exact solutions of the Navier–Stokes equations",
+    "venue": "Proceedings of the Royal Society of London, Series A 406 (1986), no. 1830, 13 to 26",
+    "year": "1986",
+    "url": "https://doi.org/10.1098/rspa.1986.0061"
+  },
+  {
+    "key": "degregorio1990",
+    "authors": "Salvatore De Gregorio",
+    "title": "On a one-dimensional model for the three-dimensional vorticity equation",
+    "venue": "Journal of Statistical Physics 59 (1990), no. 5 to 6, 1251 to 1263",
+    "year": "1990",
+    "url": "https://doi.org/10.1007/BF01334750"
+  },
+  {
+    "key": "delellis2009",
+    "authors": "Camillo De Lellis and László Székelyhidi, Jr.",
+    "title": "The Euler equations as a differential inclusion",
+    "venue": "Annals of Mathematics 170 (2009), no. 3, 1417 to 1436",
+    "year": "2009",
+    "url": "https://doi.org/10.4007/annals.2009.170.1417"
+  },
+  {
+    "key": "delellis2013",
+    "authors": "Camillo De Lellis and László Székelyhidi, Jr.",
+    "title": "Dissipative continuous Euler flows",
+    "venue": "Inventiones Mathematicae 193 (2013), no. 2, 377 to 407",
+    "year": "2013",
+    "url": "https://doi.org/10.1007/s00222-012-0429-9"
+  },
+  {
+    "key": "elgindi2017",
+    "authors": "Tarek M. Elgindi and In-Jee Jeong",
+    "title": "Ill-posedness for the incompressible Euler equations in critical Sobolev spaces",
+    "venue": "Annals of PDE 3 (2017), no. 1, article 7",
+    "year": "2017",
+    "url": "https://doi.org/10.1007/s40818-017-0027-7"
+  },
+  {
+    "key": "elgindi2020",
+    "authors": "Tarek M. Elgindi and Nader Masmoudi",
+    "title": "L^∞ ill-posedness for a class of equations arising in hydrodynamics",
+    "venue": "Archive for Rational Mechanics and Analysis 235 (2020), no. 3, 1979 to 2025",
+    "year": "2020",
+    "url": "https://doi.org/10.1007/s00205-019-01457-7"
+  },
+  {
+    "key": "elgindi2021",
+    "authors": "Tarek M. Elgindi",
+    "title": "Finite-time singularity formation for C^{1,α} solutions to the incompressible Euler equations on R^3",
+    "venue": "Annals of Mathematics 194 (2021), no. 3, 647 to 727",
+    "year": "2021",
+    "url": "https://doi.org/10.4007/annals.2021.194.3.2"
+  },
+  {
+    "key": "elgindi2021b",
+    "authors": "Tarek M. Elgindi, Tej-Eddine Ghoul, and Nader Masmoudi",
+    "title": "On the stability of self-similar blow-up for C^{1,α} solutions to the incompressible Euler equations on R^3",
+    "venue": "Cambridge Journal of Mathematics 9 (2021), no. 4, 1035 to 1075",
+    "year": "2021",
+    "url": "https://doi.org/10.4310/cjm.2021.v9.n4.a4"
+  },
+  {
+    "key": "elgindi2023",
+    "authors": "Tarek M. Elgindi and Federico Pasqualotto",
+    "title": "From instability to singularity formation in incompressible fluids",
+    "venue": "arXiv:2310.19780",
+    "year": "2023",
+    "url": "https://arxiv.org/abs/2310.19780"
+  },
+  {
+    "key": "evans2010",
+    "authors": "Lawrence C. Evans",
+    "title": "Partial Differential Equations, second edition",
+    "venue": "Graduate Studies in Mathematics 19, American Mathematical Society",
+    "year": "2010",
+    "url": "https://doi.org/10.1090/gsm/019"
+  },
+  {
+    "key": "fabijonas2004",
+    "authors": "Bruce R. Fabijonas and Darryl D. Holm",
+    "title": "Multi-frequency Craik–Criminale solutions of the Navier–Stokes equations",
+    "venue": "Journal of Fluid Mechanics 506 (2004), 207 to 215",
+    "year": "2004",
+    "url": "https://doi.org/10.1017/S0022112004008511"
+  },
+  {
+    "key": "fefferman_clay",
+    "authors": "Charles L. Fefferman",
+    "title": "Existence and smoothness of the Navier–Stokes equation",
+    "venue": "Clay Mathematics Institute, Millennium Prize Problem statement",
+    "year": "",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+  },
+  {
+    "key": "floatlib",
+    "authors": "FloatLib Team",
+    "title": "FloatLib",
+    "venue": "GitHub repository",
+    "year": "",
+    "url": "https://github.com/lean-dojo/FloatLib"
+  },
+  {
+    "key": "fluid_lean",
+    "authors": "Levent Alpöge and Tristan Buckmaster",
+    "title": "fluid_lean",
+    "venue": "GitHub repository",
+    "year": "",
+    "url": "https://github.com/tristanbuckmaster/fluid_lean"
+  },
+  {
+    "key": "formal_conjectures",
+    "authors": "The Formal Conjectures Authors",
+    "title": "Formal Conjectures: FormalConjectures/Millenium/NavierStokes.lean",
+    "venue": "Google DeepMind, GitHub repository, revision 8bf45ed",
+    "year": "",
+    "url": "https://github.com/google-deepmind/formal-conjectures/blob/8bf45ed70d48b2b2a501de9c00b26bfa38c573ee/FormalConjectures/Millenium/NavierStokes.lean"
+  },
+  {
+    "key": "friedlander1991",
+    "authors": "Susan Friedlander and Misha M. Vishik",
+    "title": "Instability criteria for the flow of an inviscid incompressible fluid",
+    "venue": "Physical Review Letters 66 (1991), no. 17, 2204 to 2206",
+    "year": "1991",
+    "url": "https://doi.org/10.1103/PhysRevLett.66.2204"
+  },
+  {
+    "key": "isett2018",
+    "authors": "Philip Isett",
+    "title": "A proof of Onsager's conjecture",
+    "venue": "Annals of Mathematics 188 (2018), no. 3, 871 to 963",
+    "year": "2018",
+    "url": "https://doi.org/10.4007/annals.2018.188.3.4"
+  },
+  {
+    "key": "jeong2025",
+    "authors": "In-Jee Jeong, Luis Martínez-Zoroa, and Wojciech S. Ożański",
+    "title": "Instantaneous continuous loss of Sobolev regularity for the 3D incompressible Euler equation",
+    "venue": "arXiv:2508.06333",
+    "year": "2025",
+    "url": "https://arxiv.org/abs/2508.06333"
+  },
+  {
+    "key": "john1979",
+    "authors": "Fritz John",
+    "title": "Blow-up of solutions of nonlinear wave equations in three space dimensions",
+    "venue": "Manuscripta Mathematica 28 (1979), 235 to 268",
+    "year": "1979",
+    "url": "https://doi.org/10.1007/BF01647974"
+  },
+  {
+    "key": "kaplan1963",
+    "authors": "Stanley Kaplan",
+    "title": "On the growth of solutions of quasi-linear parabolic equations",
+    "venue": "Communications on Pure and Applied Mathematics 16 (1963), no. 3, 305 to 330",
+    "year": "1963",
+    "url": "https://doi.org/10.1002/cpa.3160160307"
+  },
+  {
+    "key": "kato1972",
+    "authors": "Tosio Kato",
+    "title": "Nonstationary flows of viscous and ideal fluids in R^3",
+    "venue": "Journal of Functional Analysis 9 (1972), no. 3, 296 to 305",
+    "year": "1972",
+    "url": "https://doi.org/10.1016/0022-1236(72)90003-1"
+  },
+  {
+    "key": "lean4",
+    "authors": "Leonardo de Moura and Sebastian Ullrich",
+    "title": "The Lean 4 theorem prover and programming language",
+    "venue": "Automated Deduction (CADE 28), Lecture Notes in Computer Science, Springer, 625 to 635",
+    "year": "2021",
+    "url": "https://doi.org/10.1007/978-3-030-79876-5_37"
+  },
+  {
+    "key": "leanpde",
+    "authors": "LeanPDE Team",
+    "title": "LeanPDE",
+    "venue": "GitHub repository",
+    "year": "",
+    "url": "https://github.com/Robertboy18/PDEAtlas"
+  },
+  {
+    "key": "ledizes2006",
+    "authors": "S. Le Dizès and S. Leblanc",
+    "title": "Note on 'Multi-frequency Craik–Criminale solutions of the Navier–Stokes equations' by B. R. Fabijonas and D. D. Holm",
+    "venue": "Journal of Fluid Mechanics 550 (2006), 43 to 50",
+    "year": "2006",
+    "url": "https://doi.org/10.1017/S0022112005007949"
+  },
+  {
+    "key": "levine1974",
+    "authors": "Howard A. Levine",
+    "title": "Instability and nonexistence of global solutions to nonlinear wave equations of the form Pu_tt = -Au + F(u)",
+    "venue": "Transactions of the American Mathematical Society 192 (1974), 1 to 21",
+    "year": "1974",
+    "url": "https://doi.org/10.1090/S0002-9947-1974-0344697-2"
+  },
+  {
+    "key": "lifschitz1991",
+    "authors": "Alexander Lifschitz and Eliezer Hameiri",
+    "title": "Local stability conditions in fluid dynamics",
+    "venue": "Physics of Fluids A 3 (1991), no. 11, 2644 to 2651",
+    "year": "1991",
+    "url": "https://doi.org/10.1063/1.858153"
+  },
+  {
+    "key": "luo2014",
+    "authors": "Guo Luo and Thomas Y. Hou",
+    "title": "Potentially singular solutions of the 3D axisymmetric Euler equations",
+    "venue": "Proceedings of the National Academy of Sciences 111 (2014), no. 36, 12968 to 12973",
+    "year": "2014",
+    "url": "https://doi.org/10.1073/pnas.1405238111"
+  },
+  {
+    "key": "lushnikov2021",
+    "authors": "Pavel M. Lushnikov, Denis A. Silantyev and Michael Siegel",
+    "title": "Collapse vs. blow up and global existence in the generalized Constantin-Lax-Majda equation",
+    "venue": "Journal of Nonlinear Science 31 (2021), article 82",
+    "year": "2021",
+    "url": "https://arxiv.org/abs/2010.01201v2"
+  },
+  {
+    "key": "majda_bertozzi",
+    "authors": "Andrew J. Majda and Andrea L. Bertozzi",
+    "title": "Vorticity and Incompressible Flow",
+    "venue": "Cambridge University Press",
+    "year": "2001",
+    "url": "https://doi.org/10.1017/CBO9780511613203"
+  },
+  {
+    "key": "mathlib",
+    "authors": "The mathlib Community",
+    "title": "The Lean mathematical library",
+    "venue": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 367 to 381",
+    "year": "2020",
+    "url": "https://doi.org/10.1145/3372885.3373824"
+  },
+  {
+    "key": "okamoto2008",
+    "authors": "Hisashi Okamoto, Takashi Sakajo and Marcus Wunsch",
+    "title": "On a generalization of the Constantin-Lax-Majda equation",
+    "venue": "Nonlinearity 21 (2008), no. 10, 2447 to 2461",
+    "year": "2008",
+    "url": "https://doi.org/10.1088/0951-7715/21/10/013"
+  },
+  {
+    "key": "openai_euler",
+    "authors": "OpenAI",
+    "title": "Finite time blowup for the Euler equation",
+    "venue": "OpenAI",
+    "year": "2026",
+    "url": "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf"
+  },
+  {
+    "key": "openai_ns",
+    "authors": "OpenAI",
+    "title": "Finite time blowup for Navier–Stokes",
+    "venue": "OpenAI",
+    "year": "2026",
+    "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+  },
+  {
+    "key": "openai_repo",
+    "authors": "OpenAI",
+    "title": "NavierStokesAndEuler",
+    "venue": "GitHub repository",
+    "year": "",
+    "url": "https://github.com/openai/NavierStokesAndEuler"
+  },
+  {
+    "key": "shkoller2026",
+    "authors": "Steve Shkoller",
+    "title": "Incompressible Euler blowup at the C^{1,1/3} threshold",
+    "venue": "arXiv:2603.10945",
+    "year": "2026",
+    "url": "https://arxiv.org/abs/2603.10945"
+  },
+  {
+    "key": "symlean",
+    "authors": "SymLean Team",
+    "title": "SymLean",
+    "venue": "GitHub repository",
+    "year": "",
+    "url": "https://github.com/Robertboy18/SymLean"
+  }
+]

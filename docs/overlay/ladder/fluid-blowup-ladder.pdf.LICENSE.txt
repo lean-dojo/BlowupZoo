@@ -1,0 +1,13 @@
+fluid-blowup-ladder.pdf
+
+"The blowup ladder, levels 0 to 8" is a text of the repository BlowupZoo,
+https://github.com/Robertboy18/BlowupZoo: the section "What it covers" of its README
+and chapters 34 and 1 of its book, set as one PDF by book/tooling/ladder_pdf.py. The
+repository has the same file as literature/fluid-blowup-ladder.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+918534 bytes, sha256 24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879.
+
+SPDX-License-Identifier: Apache-2.0

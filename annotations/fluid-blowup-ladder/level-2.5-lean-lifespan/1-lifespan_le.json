@@ -1,0 +1,66 @@
+{
+  "id": "ladder:level-2.5-lean-lifespan",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 34 quotes it from Wave/Blowup.lean.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.098631, 0.397381, 0.756285, 0.075781]
+      },
+      "title": "Level 2.5 in Lean, the lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.098631, 0.397381, 0.263445, 0.397381, 0.263445, 0.412782, 0.098631, 0.412782],
+            [0.098631, 0.412476, 0.854916, 0.412476, 0.854916, 0.427877, 0.098631, 0.427877],
+            [0.131953, 0.427572, 0.838257, 0.427572, 0.838257, 0.442973, 0.131953, 0.442973],
+            [0.131953, 0.442667, 0.838258, 0.442667, 0.838258, 0.458067, 0.131953, 0.458067],
+            [0.131953, 0.457761, 0.613328, 0.457761, 0.613328, 0.473162, 0.131953, 0.473162]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}\n    {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :\n    T ≤ 2 * (∫ x, g x ^ 2) / ((p - 1) * ∫ x, g x * h x) := by",
+            "line": 397
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L397"
+          }
+        }
+      }
+    }
+  ]
+}

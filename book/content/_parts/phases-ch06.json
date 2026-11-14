@@ -1,0 +1,30 @@
+{
+  "id": "certificates",
+  "title": "Certificates checked by the kernel",
+  "chapter": "certificates-checked-by-the-kernel",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.Num.FixedInterval",
+      "title": "Fixed-point intervals on the scale 2^-60"
+    },
+    {
+      "name": "BoussinesqBlowup.Num.evalI_sound",
+      "title": "The interval evaluator contains the real value"
+    },
+    {
+      "name": "BoussinesqBlowup.Num.evalD_sound",
+      "title": "The derivative evaluator contains value and derivative"
+    },
+    {
+      "name": "BoussinesqBlowup.Num.tube_invariant_piece",
+      "title": "Inflow on every wall keeps a solution in its tube"
+    },
+    {
+      "name": "BoussinesqBlowup.Num.tableCertOK_sound",
+      "title": "The smooth step table is correct"
+    },
+    "BoussinesqBlowup.Num.hTab_sound",
+    "BoussinesqBlowup.Num.dCellsCover"
+  ]
+}

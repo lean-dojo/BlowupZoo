@@ -1,0 +1,372 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import NavierStokes.Profiles.Terminal.Compensation
+public import NavierStokes.Profiles.Heat.Tail.PhysicalEdit
+
+/-!
+# Terminal compensation for parameter-dependent debts
+
+In the outer construction of Appendix A the terminal power law is replaced by an exact heat flow,
+and the resulting change of three moments is compensated by bumps on a reserved interval (Lemmas A.6
+and A.8, Proposition A.7). That compensation is carried through a parameter `η` on a compact set.
+The physical heat parameter is `1 - η²`, and its contribution to the debt derivative is kept. The
+three debt rows live at the scales `1/K`, `1` and `√K`, and a fixed radius ratio costs one bounded
+linear operator. Smoothness at the ends of a compact parameter range is relative smoothness, so all
+endpoint derivatives are `derivWithin`.
+
+## Main definitions
+
+* `FirstJetWithinBound`: uniform bounds on a correction and its first radial and parameter
+  derivatives.
+* `radiusRatioCLM`: the change from the heat-switch normalization to a patch at radius `q K`.
+* `physicalDebt`: the three physical debts with diffusion parameter `1 - η²`.
+
+## Main results
+
+* `exists_variable_compensation`: exact compensation of a varying debt with first-jet bounds.
+* `exists_compensation_for_switch_family`: the same on the reserved patch at radius `q K`.
+
+## References
+
+* OpenAI, *Finite time blowup for Navier–Stokes*,
+  [PDF](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
+  Proposition A.7 and its proof: the moment changes (A.40) to (A.42) caused by the replacement
+  (A.39), and their compensation by three bumps.
+-/
+
+public section
+
+noncomputable section
+
+open Set Function Filter MeasureTheory
+open scoped BigOperators ContDiff Topology
+open NavierStokes.TerminalCompensation
+open NavierStokes.SeparatedBumps
+
+namespace NavierStokes.ParametricTerminalCompensation
+
+/-- At parameter `η`, the scaled correction, its radial derivative and its parameter derivative
+within `S` are all bounded by `L`, uniformly in the radius. -/
+noncomputable def FirstJetWithinBound (P : Core.PositiveInterval) (a : ℝ → ℝ) (c : ℝ → Coeff)
+    (S : Set ℝ) (η L : ℝ) : Prop :=
+  ∀ x : ℝ, |a η * correction P (c η) x| ≤ L ∧
+    |a η * deriv (correction P (c η)) x| ≤ L ∧
+    |derivWithin (fun θ ↦ a θ * correction P (c θ) x) S η| ≤ L
+
+/-- A first-jet bound persists under enlarging the constant. -/
+theorem FirstJetWithinBound.mono {P : Core.PositiveInterval} {a : ℝ → ℝ} {c : ℝ → Coeff}
+    {S : Set ℝ} {η L M : ℝ} (h : FirstJetWithinBound P a c S η L) (hLM : L ≤ M) :
+    FirstJetWithinBound P a c S η M := by
+  intro x
+  exact ⟨(h x).1.trans hLM, (h x).2.1.trans hLM, (h x).2.2.trans hLM⟩
+
+/-- A smooth positive amplitude on a compact set has one bound `D` for its amplitude factors, the
+amplitude itself and their derivatives within the set. -/
+private theorem compact_amplitude_within_bounds {S : Set ℝ} (hS : IsCompact S)
+    (huniq : UniqueDiffOn ℝ S) {a : ℝ → ℝ} (ha : ContDiffOn ℝ ∞ a S)
+    (hpos : ∀ η ∈ S, 0 < a η) :
+    ∃ D : ℝ, 0 < D ∧ ∀ η ∈ S,
+      ‖amplitudeFactors (a η)‖ ≤ D ∧
+      ‖derivWithin (fun θ ↦ amplitudeFactors (a θ)) S η‖ ≤ D ∧
+      |a η| ≤ D ∧ |derivWithin a S η| ≤ D := by
+  have hF := amplitudeFactors_contDiffOn ha hpos
+  have hFd : ContDiffOn ℝ ∞ (derivWithin (fun θ ↦ amplitudeFactors (a θ)) S) S :=
+    hF.derivWithin huniq (by simp)
+  have had : ContDiffOn ℝ ∞ (derivWithin a S) S := ha.derivWithin huniq (by simp)
+  obtain ⟨B₀, hb₀⟩ := hS.exists_bound_of_continuousOn hF.continuousOn
+  obtain ⟨B₁, hb₁⟩ := hS.exists_bound_of_continuousOn hFd.continuousOn
+  obtain ⟨B₂, hb₂⟩ := hS.exists_bound_of_continuousOn ha.continuousOn
+  obtain ⟨B₃, hb₃⟩ := hS.exists_bound_of_continuousOn had.continuousOn
+  have h₀ := abs_nonneg B₀; have h₁ := abs_nonneg B₁; have h₂ := abs_nonneg B₂
+  have h₃ := abs_nonneg B₃
+  refine ⟨1 + |B₀| + |B₁| + |B₂| + |B₃|, by positivity, fun η hη ↦ ⟨?_, ?_, ?_, ?_⟩⟩
+  · linarith only [hb₀ η hη, le_abs_self B₀, h₀, h₁, h₂, h₃]
+  · linarith only [hb₁ η hη, le_abs_self B₁, h₀, h₁, h₂, h₃]
+  · linarith only [(Real.norm_eq_abs _).symm.trans_le (hb₂ η hη), le_abs_self B₂, h₀, h₁, h₂, h₃]
+  · linarith only [(Real.norm_eq_abs _).symm.trans_le (hb₃ η hη), le_abs_self B₃, h₀, h₁, h₂, h₃]
+
+/-- Value and first-derivative bounds for the amplitude debt in terms of the bound `D` on the
+amplitude factors. -/
+private theorem amplitudeDebt_variable_bounds {S : Set ℝ} (huniq : UniqueDiffOn ℝ S)
+    {a : ℝ → ℝ} {v : ℝ → Coeff} (ha : ContDiffOn ℝ ∞ a S)
+    (hpos : ∀ η ∈ S, 0 < a η) (hv : ContDiffOn ℝ ∞ v S)
+    {D : ℝ} (hD : ∀ η ∈ S, ‖amplitudeFactors (a η)‖ ≤ D ∧
+      ‖derivWithin (fun θ ↦ amplitudeFactors (a θ)) S η‖ ≤ D)
+    {η : ℝ} (hη : η ∈ S) :
+    ‖amplitudeDebt (a η) (v η)‖ ≤ D * ‖v η‖ ∧
+      ‖derivWithin (fun θ ↦ amplitudeDebt (a θ) (v θ)) S η‖ ≤
+        D * (‖v η‖ + ‖derivWithin v S η‖) := by
+  have hF : DifferentiableWithinAt ℝ (fun θ ↦ amplitudeFactors (a θ)) S η :=
+    ((amplitudeFactors_contDiffOn ha hpos) η hη).differentiableWithinAt (by simp)
+  have hv' : DifferentiableWithinAt ℝ v S η :=
+    (hv η hη).differentiableWithinAt (by simp)
+  constructor
+  · dsimp [amplitudeDebt]
+    rw [norm_neg]
+    exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hD η hη).1 (norm_nonneg _))
+  · rw [(show HasDerivWithinAt (fun θ ↦ amplitudeDebt (a θ) (v θ)) _ S η from
+      (hF.hasDerivWithinAt.mul hv'.hasDerivWithinAt).neg).derivWithin (huniq η hη), norm_neg]
+    calc
+      _ ≤ ‖derivWithin (fun θ ↦ amplitudeFactors (a θ)) S η * v η‖ +
+          ‖amplitudeFactors (a η) * derivWithin v S η‖ := norm_add_le _ _
+      _ ≤ D * ‖v η‖ + D * ‖derivWithin v S η‖ := by
+        exact add_le_add
+          ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hD η hη).2 (norm_nonneg _)))
+          ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hD η hη).1 (norm_nonneg _)))
+      _ = _ := by ring
+
+/-- The chain rule bound `‖(g ∘ d)'‖ ≤ C ‖d'‖` when `‖Dg‖ ≤ C` on the ball containing `d η`. -/
+private theorem composed_solver_derivWithin_bound {g : Coeff → Coeff} {ε C : ℝ}
+    (hg : ContDiffOn ℝ ∞ g (Metric.ball 0 ε))
+    (hbound : ∀ v ∈ Metric.ball (0 : Coeff) ε, ‖fderiv ℝ g v‖ ≤ C)
+    {S : Set ℝ} {d : ℝ → Coeff} {η : ℝ} (huniq : UniqueDiffWithinAt ℝ S η)
+    (hd : DifferentiableWithinAt ℝ d S η) (hmem : d η ∈ Metric.ball (0 : Coeff) ε) :
+    ‖derivWithin (g ∘ d) S η‖ ≤ C * ‖derivWithin d S η‖ := by
+  have hgd := (hg.contDiffAt (Metric.isOpen_ball.mem_nhds hmem)).differentiableAt
+    (by simp : (∞ : WithTop ℕ∞) ≠ 0)
+  rw [(hgd.hasFDerivAt.comp_hasDerivWithinAt η hd.hasDerivWithinAt).derivWithin huniq]
+  exact ((fderiv ℝ g (d η)).le_opNorm _).trans
+    (mul_le_mul_of_nonneg_right (hbound (d η) hmem) (norm_nonneg _))
+
+/-- The constructed three-row inverse applies to a varying debt.
+The derivative estimate includes its first parameter derivative. -/
+private theorem exists_variable_compensation (P : Core.PositiveInterval) (lam : ℝ) (hlam : 0 ≤ lam)
+    {S : Set ℝ} (hS : IsCompact S) (huniq : UniqueDiffOn ℝ S)
+    (a : ℝ → ℝ) (ha : ContDiffOn ℝ ∞ a S) (hpos : ∀ η ∈ S, 0 < a η) :
+    ∃ ε C : ℝ, 0 < ε ∧ 0 < C ∧ ∀ v : ℝ → Coeff,
+      ContDiffOn ℝ ∞ v S → (∀ η ∈ S, ‖v η‖ < ε) →
+      ∃ c : ℝ → Coeff, ContDiffOn ℝ ∞ c S ∧ ∀ η ∈ S,
+        momentMap P lam (c η) = amplitudeDebt (a η) (v η) ∧
+        ‖c η‖ ≤ C * ‖v η‖ ∧
+        ‖derivWithin c S η‖ ≤ C * (‖v η‖ + ‖derivWithin v S η‖) ∧
+        FirstJetWithinBound P a c S η (C * (‖v η‖ + ‖derivWithin v S η‖)) ∧
+        ∀ x : ℝ, 0 < x → 0 < a η * (baseProfile lam x + correction P (c η) x) := by
+  obtain ⟨g, ε₀, C₀, hε₀, hC₀, hg, _, hspec⟩ := exists_normalized_compensation P lam hlam
+  obtain ⟨D, hD, hbounds⟩ := compact_amplitude_within_bounds hS huniq ha hpos
+  obtain ⟨J, hJ, hjet⟩ := correction_first_jet_bound P
+  let B : ℝ := C₀ * D
+  let T : ℝ := D * B + D * (J * B)
+  let C : ℝ := 1 + B + T
+  have hB : 0 < B := mul_pos hC₀ hD
+  have hT : 0 < T := by dsimp [T]; positivity
+  have hC : 0 < C := by dsimp [C]; positivity
+  have hBC : B ≤ C := by dsimp [C]; linarith
+  have hTC : T ≤ C := by dsimp [C]; linarith
+  have hDBC : D * B ≤ C := by dsimp [T] at hTC; nlinarith [mul_pos hD (mul_pos hJ hB)]
+  refine ⟨ε₀ / D, C, div_pos hε₀ hD, hC, fun v hv hvsmall ↦ ?_⟩
+  let d : ℝ → Coeff := fun η ↦ amplitudeDebt (a η) (v η)
+  have hd : ContDiffOn ℝ ∞ d S := ((amplitudeFactors_contDiffOn ha hpos).mul hv).neg
+  have hd_bound : ∀ η ∈ S, ‖d η‖ ≤ D * ‖v η‖ ∧
+      ‖derivWithin d S η‖ ≤ D * (‖v η‖ + ‖derivWithin v S η‖) := by
+    intro η hη
+    exact amplitudeDebt_variable_bounds huniq ha hpos hv
+      (fun θ hθ ↦ ⟨(hbounds θ hθ).1, (hbounds θ hθ).2.1⟩) hη
+  have hmap : MapsTo d S (Metric.ball (0 : Coeff) ε₀) := by
+    intro η hη
+    change dist (d η) 0 < ε₀
+    rw [dist_zero_right]
+    apply (hd_bound η hη).1.trans_lt
+    have ht := (lt_div_iff₀ hD).mp (hvsmall η hη)
+    simpa only [mul_comm] using ht
+  let c : ℝ → Coeff := g ∘ d
+  have hc : ContDiffOn ℝ ∞ c S := hg.comp hd hmap
+  refine ⟨c, hc, ?_⟩
+  intro η hη
+  let N : ℝ := ‖v η‖ + ‖derivWithin v S η‖
+  have hN : 0 ≤ N := add_nonneg (norm_nonneg _) (norm_nonneg _)
+  have hvN : ‖v η‖ ≤ N := le_add_of_nonneg_right (norm_nonneg _)
+  have hm : d η ∈ Metric.ball (0 : Coeff) ε₀ := hmap hη
+  have hval : ‖c η‖ ≤ B * ‖v η‖ := by
+    exact ((hspec (d η) hm).2.1).trans
+      (by simpa only [B, mul_assoc] using mul_le_mul_of_nonneg_left (hd_bound η hη).1 hC₀.le)
+  have hdif : DifferentiableWithinAt ℝ d S η := (hd η hη).differentiableWithinAt (by simp)
+  have hcdif : DifferentiableWithinAt ℝ c S η := (hc η hη).differentiableWithinAt (by simp)
+  have hcderiv : ‖derivWithin c S η‖ ≤ B * N := by
+    apply (composed_solver_derivWithin_bound hg (fun w hw ↦ (hspec w hw).2.2.1)
+      (huniq η hη) hdif hm).trans
+    simpa only [B, N, mul_assoc] using mul_le_mul_of_nonneg_left (hd_bound η hη).2 hC₀.le
+  have hcorr : ∀ x, |correction P (c η) x| ≤ B * ‖v η‖ ∧
+      |deriv (correction P (c η)) x| ≤ B * ‖v η‖ := by
+    intro x
+    have hb : C₀ * ‖d η‖ ≤ B * ‖v η‖ := by
+      simpa only [B, mul_assoc] using mul_le_mul_of_nonneg_left (hd_bound η hη).1 hC₀.le
+    exact ⟨((hspec (d η) hm).2.2.2 x).1.1.trans hb,
+      ((hspec (d η) hm).2.2.2 x).1.2.trans hb⟩
+  refine ⟨(hspec (d η) hm).1,
+    hval.trans (mul_le_mul_of_nonneg_right hBC (norm_nonneg _)),
+    hcderiv.trans (mul_le_mul_of_nonneg_right hBC hN), ?_, ?_⟩
+  · intro x
+    have ha₀ : |a η| ≤ D := (hbounds η hη).2.2.1
+    have ha₁ : |derivWithin a S η| ≤ D := (hbounds η hη).2.2.2
+    have hparam : |correction P (derivWithin c S η) x| ≤ (J * B) * N := by
+      exact ((hjet (derivWithin c S η) x).1).trans
+        (by simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hcderiv hJ.le)
+    have hmul₀ : |a η * correction P (c η) x| ≤ (D * B) * ‖v η‖ := by
+      rw [abs_mul]
+      exact (mul_le_mul ha₀ (hcorr x).1 (abs_nonneg _) hD.le).trans_eq (by ring)
+    have hmul₁ : |a η * deriv (correction P (c η)) x| ≤ (D * B) * ‖v η‖ := by
+      rw [abs_mul]
+      exact (mul_le_mul ha₀ (hcorr x).2 (abs_nonneg _) hD.le).trans_eq (by ring)
+    have hsize : (D * B) * ‖v η‖ ≤ C * N :=
+      (mul_le_mul_of_nonneg_right hDBC (norm_nonneg _)).trans
+        (mul_le_mul_of_nonneg_left hvN hC.le)
+    refine ⟨hmul₀.trans hsize, hmul₁.trans hsize, ?_⟩
+    have hadif : DifferentiableWithinAt ℝ a S η := (ha η hη).differentiableWithinAt (by simp)
+    have hfd : HasDerivWithinAt (fun θ ↦ correction P (c θ) x)
+        (correction P (derivWithin c S η) x) S η :=
+      (correctionCLM P x).hasFDerivAt.comp_hasDerivWithinAt η hcdif.hasDerivWithinAt
+    rw [(hadif.hasDerivWithinAt.fun_mul hfd).derivWithin (huniq η hη)]
+    calc
+      _ ≤ |derivWithin a S η * correction P (c η) x| +
+          |a η * correction P (derivWithin c S η) x| := abs_add_le _ _
+      _ ≤ D * (B * ‖v η‖) + D * ((J * B) * N) := by
+        simp only [abs_mul]
+        exact add_le_add (mul_le_mul ha₁ (hcorr x).1 (abs_nonneg _) hD.le)
+          (mul_le_mul ha₀ hparam (abs_nonneg _) hD.le)
+      _ ≤ D * (B * N) + D * ((J * B) * N) := by cas
+      _ = T * N := by dsimp [T]; ring
+      _ ≤ C * N := mul_le_mul_of_nonneg_right hTC hN
+  · intro x hx
+    exact mul_pos (hpos η hη) (((hspec (d η) hm).2.2.2 x).2 hx)
+
+/-- Change from the heat-switch normalization to a patch at radius `q*K`. -/
+noncomputable def radiusRatioCLM (q : ℝ) : Coeff →L[ℝ] Coeff :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun v ↦ ![v 0, v 1 / q, v 2 / (q * Real.sqrt q)]
+      map_add' := fun u v ↦ by
+        ext i
+        fin_cases i <;> simp [Pi.add_apply, add_div]
+      map_smul' := fun r v ↦ by
+        ext i
+        fin_cases i <;> simp [Pi.smul_apply, smul_eq_mul, mul_div_assoc] }
+
+/-- Scaling at radius `q K` is the radius-ratio map applied to scaling at `K`. -/
+private theorem scaledDebt_radiusRatio (q K : ℝ) (hq : 0 < q) (d : Coeff) :
+    scaledDebt (q * K) d = radiusRatioCLM q (scaledDebt K d) := by
+  ext i
+  fin_cases i
+  · rfl
+  · change d 1 / (q * K) = (d 1 / K) / q
+    rw [div_div, mul_comm K q]
+  · change d 2 / (q * K * Real.sqrt (2 * (q * K))) =
+      (d 2 / (K * Real.sqrt (2 * K))) / (q * Real.sqrt q)
+    rw [show 2 * (q * K) = q * (2 * K) by ring, Real.sqrt_mul hq.le, div_div]
+    congr 1
+    ring
+
+/-- The fixed ratio costs one bounded linear operator in both the value and
+the parameter derivative. -/
+private theorem scaled_family_ratio_bounds (q : ℝ) (hq : 0 < q)
+    {S : Set ℝ} (huniq : UniqueDiffOn ℝ S) (d : ℝ → ℝ → Coeff)
+    (B : ℝ) (hB : 0 < B)
+    (hreg : ∀ K : ℝ, 1 ≤ K → ContDiffOn ℝ ∞ (fun η ↦ scaledDebt K (d K η)) S)
+    (hbound : ∀ K : ℝ, 1 ≤ K → ∀ η ∈ S,
+      ‖scaledDebt K (d K η)‖ ≤ B / K ∧
+      ‖derivWithin (fun θ ↦ scaledDebt K (d K θ)) S η‖ ≤ B / K) :
+    ∃ Bq : ℝ, 0 < Bq ∧ ∀ K : ℝ, 1 ≤ K →
+      ContDiffOn ℝ ∞ (fun η ↦ scaledDebt (q * K) (d K η)) S ∧
+      ∀ η ∈ S, ‖scaledDebt (q * K) (d K η)‖ ≤ Bq / K ∧
+        ‖derivWithin (fun θ ↦ scaledDebt (q * K) (d K θ)) S η‖ ≤ Bq / K := by
+  let L : Coeff →L[ℝ] Coeff := radiusRatioCLM q
+  let C : ℝ := ‖L‖ + 1
+  have hC : 0 < C := by dsimp [C]; positivity
+  have hLC : ‖L‖ ≤ C := by dsimp [C]; linarith
+  refine ⟨C * B, mul_pos hC hB, fun K hK ↦ ?_⟩
+  have heq : (fun η ↦ scaledDebt (q * K) (d K η)) =
+      (fun η ↦ L (scaledDebt K (d K η))) :=
+    funext fun η ↦ scaledDebt_radiusRatio q K hq (d K η)
+  rw [heq]
+  refine ⟨L.contDiff.comp_contDiffOn (hreg K hK), ?_⟩
+  intro η hη
+  have hnorm : ∀ v : Coeff, ‖L v‖ ≤ C * ‖v‖ := fun v ↦
+    (L.le_opNorm v).trans (mul_le_mul_of_nonneg_right hLC (norm_nonneg v))
+  constructor
+  · rw [scaledDebt_radiusRatio q K hq]
+    exact (hnorm _).trans
+      (by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left (hbound K hK η hη).1 hC.le)
+  · rw [show derivWithin (fun θ ↦ L (scaledDebt K (d K θ))) S η = _ from
+      (L.hasFDerivAt.comp_hasDerivWithinAt η (((hreg K hK) η hη).differentiableWithinAt
+        (by simp)).hasDerivWithinAt).derivWithin (huniq η hη)]
+    exact (hnorm _).trans
+      (by simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left (hbound K hK η hη).2 hC.le)
+
+/-- Uniform `O(1/K)` value and derivative bounds for a nonconstant debt family, normalized at the
+heat switch, give exact compensation on the reserved patch at radius `q K` with the same first-jet
+cost. The ratio map transports both bounds to the patch. -/
+theorem exists_compensation_for_switch_family (P : Core.PositiveInterval) (lam : ℝ) (hlam : 0 ≤ lam)
+    (q : ℝ) (hq : 0 < q) {S : Set ℝ} (hS : IsCompact S) (huniq : UniqueDiffOn ℝ S)
+    (a : ℝ → ℝ) (ha : ContDiffOn ℝ ∞ a S) (hpos : ∀ η ∈ S, 0 < a η)
+    (d : ℝ → ℝ → Coeff) (B : ℝ) (hB : 0 < B)
+    (hreg : ∀ K : ℝ, 1 ≤ K → ContDiffOn ℝ ∞ (fun η ↦ scaledDebt K (d K η)) S)
+    (hbound : ∀ K : ℝ, 1 ≤ K → ∀ η ∈ S,
+      ‖scaledDebt K (d K η)‖ ≤ B / K ∧
+      ‖derivWithin (fun θ ↦ scaledDebt K (d K θ)) S η‖ ≤ B / K) :
+    ∃ K₀ C : ℝ, 0 < K₀ ∧ 0 < C ∧ ∀ K : ℝ, K₀ ≤ K →
+      ∃ c : ℝ → Coeff, ContDiffOn ℝ ∞ c S ∧ ∀ η ∈ S,
+        physicalMoments P lam (q * K) (a η) (c η) + d K η = 0 ∧
+        ‖c η‖ ≤ C / K ∧ ‖derivWithin c S η‖ ≤ C / K ∧
+        FirstJetWithinBound P a c S η (C / K) ∧
+        ∀ X : ℝ, 0 < X → 0 < physicalProfile P lam (q * K) (a η) (c η) X := by
+  obtain ⟨Bq, hBq, hdata⟩ := scaled_family_ratio_bounds q hq huniq d B hB hreg hbound
+  obtain ⟨ε, C₁, hε, hC₁, hsolve⟩ := exists_variable_compensation P lam hlam hS huniq a ha hpos
+  let K₀ : ℝ := max 1 (1 + Bq / ε)
+  have hK₀ : 0 < K₀ := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  refine ⟨K₀, 2 * C₁ * Bq, hK₀, by positivity, fun K hlarge ↦ ?_⟩
+  have hKone : 1 ≤ K := (le_max_left _ _).trans hlarge
+  have hK : 0 < K := lt_of_lt_of_le zero_lt_one hKone
+  have hqK : 0 < q * K := mul_pos hq hK
+  let v : ℝ → Coeff := fun η ↦ scaledDebt (q * K) (d K η)
+  have hsmall : Bq / K < ε := by
+    rw [div_lt_iff₀ hK, mul_comm, ← div_lt_iff₀ hε]
+    linarith [(le_max_right 1 (1 + Bq / ε)).trans hlarge]
+  obtain ⟨c, hc, hspec⟩ := hsolve v (hdata K hKone).1
+    (fun η hη ↦ (((hdata K hKone).2 η hη).1).trans_lt hsmall)
+  refine ⟨c, hc, ?_⟩
+  intro η hη
+  have hs := hspec η hη
+  have hv : ‖v η‖ ≤ Bq / K := ((hdata K hKone).2 η hη).1
+  have hvd : ‖derivWithin v S η‖ ≤ Bq / K := ((hdata K hKone).2 η hη).2
+  have hcost : C₁ * (‖v η‖ + ‖derivWithin v S η‖) ≤ 2 * C₁ * Bq / K :=
+    (mul_le_mul_of_nonneg_left (add_le_add hv hvd) hC₁.le).trans_eq (by ring)
+  have hcost₀ : C₁ * ‖v η‖ ≤ 2 * C₁ * Bq / K :=
+    (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (norm_nonneg _)) hC₁.le).trans hcost
+  exact ⟨physicalMoments_cancel P lam (q * K) (a η) hqK (hpos η hη) (c η) (d K η)
+    (hs.1.trans (normalizedDebt_eq ..).symm),
+    hs.2.1.trans hcost₀, hs.2.2.1.trans hcost, hs.2.2.2.1.mono hcost,
+    fun X hX ↦ hs.2.2.2.2 (X / (q * K)) (div_pos hX hqK)⟩
+
+/-- Rows of sizes `B / K`, `B` and `B √K` give a scaled debt of norm at most `B / K`. -/
+theorem scaled_triple_norm_bound {K B p e i : ℝ} (hK : 0 < K) (hB : 0 ≤ B)
+    (hp : |p| ≤ B / K) (he : |e| ≤ B) (hi : |i| ≤ B * Real.sqrt K) :
+    ‖scaledDebt K ![p, e, i]‖ ≤ B / K := by
+  apply (pi_norm_le_iff_of_nonneg (div_nonneg hB hK.le)).mpr
+  intro j
+  fin_cases j
+  · exact hp
+  · change |e / K| ≤ B / K
+    rw [abs_div, abs_of_pos hK]
+    exact div_le_div_of_nonneg_right he hK.le
+  · have hroot : 0 < Real.sqrt (2 * K) := Real.sqrt_pos.2 (by positivity)
+    have hden : 0 < K * Real.sqrt (2 * K) := mul_pos hK hroot
+    change |i / (K * Real.sqrt (2 * K))| ≤ B / K
+    rw [abs_div, abs_of_pos hden, div_le_iff₀ hden]
+    calc
+      |i| ≤ B * Real.sqrt K := hi
+      _ ≤ B * Real.sqrt (2 * K) := mul_le_mul_of_nonneg_left
+        (Real.sqrt_le_sqrt (by linarith)) hB
+      _ = (B / K) * (K * Real.sqrt (2 * K)) := by field_simp
+
+/-- The three physical debts use the diffusion parameter `1-η²`. -/
+@[expose] noncomputable def physicalDebt (T : OutgoingTail.TailData) (K η : ℝ) : Coeff :=
+  ![ParametricHeatTail.physicalPressure T K η,
+    ParametricHeatTail.physicalEnergy T K η,
+    ParametricHeatTail.physicalAngular T K η]
+
+end NavierStokes.ParametricTerminalCompensation

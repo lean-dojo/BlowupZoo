@@ -1,0 +1,168 @@
+{
+ "source_commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+ "grids": [
+  {
+   "grid": [
+    900,
+    500,
+    640
+   ],
+   "K7_stored_pressure": 0.00017904807304020717,
+   "K7_swirl": 4.547117856128288e-05,
+   "trace_stored_pressure": 7.229798435833944e-08,
+   "trace_swirl": 5.552293862690005e-09,
+   "pressure_fits": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_upper": 0.00017904807303996124,
+     "trace_upper": 7.229798435766505e-08
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_upper": 0.00012600643690325624,
+     "trace_upper": 2.433709562037541e-08
+    }
+   ],
+   "solenoidal_projections": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_lower": 4.595775619617905e-05,
+     "trace_lower": 6.026103130513236e-09,
+     "gradient_content_max": 5.90254330807939e-12
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_lower": 0.00012600077421959607,
+     "trace_lower": 2.3896261638889935e-08,
+     "gradient_content_max": 3.4309689192343565e-12
+    }
+   ],
+   "phi_gradient_content_max": 1.0749108283463429e-13,
+   "orthogonality_check_pressure_basis": [
+    600,
+    300
+   ]
+  },
+  {
+   "grid": [
+    1400,
+    800,
+    800
+   ],
+   "K7_stored_pressure": 0.00017904807304023874,
+   "K7_swirl": 4.5471178561297156e-05,
+   "trace_stored_pressure": 7.229798435940086e-08,
+   "trace_swirl": 5.552293862703144e-09,
+   "pressure_fits": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_upper": 0.0001790480730399928,
+     "trace_upper": 7.229798435872651e-08
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_upper": 0.00012600643690313722,
+     "trace_upper": 2.433709562051552e-08
+    }
+   ],
+   "solenoidal_projections": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_lower": 4.595775619613256e-05,
+     "trace_lower": 6.026103130506848e-09,
+     "gradient_content_max": 8.322123996883308e-12
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_lower": 0.00012600077421941688,
+     "trace_lower": 2.389626163729516e-08,
+     "gradient_content_max": 3.8495831872769e-12
+    }
+   ],
+   "phi_gradient_content_max": 1.428571270644062e-13,
+   "orthogonality_check_pressure_basis": [
+    600,
+    300
+   ]
+  },
+  {
+   "grid": [
+    2200,
+    1100,
+    900
+   ],
+   "K7_stored_pressure": 0.00017904807304034665,
+   "K7_swirl": 4.547117856128192e-05,
+   "trace_stored_pressure": 7.229798435895312e-08,
+   "trace_swirl": 5.552293862696015e-09,
+   "pressure_fits": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_upper": 0.00017904807304010075,
+     "trace_upper": 7.229798435827874e-08
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_upper": 0.0001260064369033757,
+     "trace_upper": 2.4337095620649828e-08
+    }
+   ],
+   "solenoidal_projections": [
+    {
+     "basis": [
+      300,
+      150
+     ],
+     "K7_lower": 4.5957756196380844e-05,
+     "trace_lower": 6.026103131088891e-09,
+     "gradient_content_max": 4.5035552031593835e-12
+    },
+    {
+     "basis": [
+      600,
+      300
+     ],
+     "K7_lower": 0.00012600077421967093,
+     "trace_lower": 2.389626163840906e-08,
+     "gradient_content_max": 2.62970646560044e-12
+    }
+   ],
+   "phi_gradient_content_max": 1.2641167179317293e-13,
+   "orthogonality_check_pressure_basis": [
+    600,
+    300
+   ]
+  }
+ ],
+ "time_s": 194.1
+}

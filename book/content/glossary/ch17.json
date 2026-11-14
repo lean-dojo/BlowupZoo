@@ -1,0 +1,30 @@
+{
+  "c17.affinecore": {
+    "label": "affine core",
+    "text": "A small ball around the origin on which, after the first unit of time, the temperature is exactly a linear function $\\langle G,x\\rangle$ and the velocity exactly a linear map $Dx$. On it the Boussinesq system becomes a finite system of ordinary differential equations with no error term."
+  },
+  "c17.affinelaws": {
+    "label": "affine laws",
+    "text": "The three ordinary differential equations that a plane wave of temperature $\\Theta\\sin\\langle\\xi,x\\rangle$ and vorticity $\\Omega\\cos\\langle\\xi,x\\rangle$ obeys on a background with gradient $G$ and strain $D$: $\\xi'=-D^{\\mathsf T}\\xi$, $\\Theta'=-\\Omega\\langle\\xi^\\perp,G\\rangle/|\\xi|^2$ and $\\Omega'=\\xi_0\\Theta$. The Lean proof writes them straight into the stage equations, once for each layer."
+  },
+  "c17.protocol": {
+    "label": "protocol",
+    "text": "The rule that runs the stages one after another. Each stage plants a new layer in its growing mode, lets it grow to a target, blends and steers it, and ends it with a kick whose strength is the least root of the landing function. Every stage input is a function of the letters of the design and of the stages before."
+  },
+  "c17.landingroot": {
+    "label": "landing root",
+    "text": "The least kick strength $\\lambda$ in $[0,\\lambda_{\\max}]$ at which the vorticity of the new layer vanishes at the end of its stage. It is defined as the least zero of the landing function $\\lambda\\mapsto\\Omega_m(t_b;\\lambda)$, and Lemma S proves that it exists and lies in an explicit range."
+  },
+  "c17.cascade": {
+    "label": "cascade",
+    "text": "The construction of each layer as a finite sum of $2k+8$ levels in two scale form, a fast phase $N\\langle\\zeta,x\\rangle$ and a slow envelope carried by the flow map. Its lemma says that the layer is exactly affine on the flat core intersected with the cell, and that the force the layer adds is at most $N^{-1/2}$ in $k$ derivatives."
+  },
+  "c17.theorema": {
+    "label": "Theorem A",
+    "text": "The time regularity of the skeleton: every time derivative of order $n$ up to $Q_m-1$ of the strain below, the flow maps, the stirring rate, the directions and the ramps of stage $m$ is at most $C_n\\Pi_m^n$ times a bound on the quantity, where $\\Pi_m$ is the gauge $N_{m-1}^4(\\log N_m)^{10}$."
+  },
+  "c17.lemmas": {
+    "label": "Lemma S",
+    "text": "The analysis of the stage equations. For valid windows, an admissible and compatible design and all small $\\varepsilon$, there is a threshold above which every first frequency $N_1$ gives a protocol with no failed step, together with the ranges of every stage: landing roots, log gains, tilts, amplitudes and flow maps."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Finite-time blowup for the Euler equations: the proof in words",
+  "subtitle": "Theorem 1.1 of the Euler paper, step by step, with the Lean declarations of BlowupZoo that prove each step",
+  "source": {
+    "name": "the Euler paper",
+    "citation": "OpenAI, *Finite time blowup for the Euler equation* (2026), https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf",
+    "pdf": "openai-euler-2026",
+    "sha256": "a0c234518e6c489e16996805023eb2e75c00b7c03455f7a3a5be2c124954bfdd",
+    "pages": 57,
+    "url": "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf"
+  },
+  "arrows": [
+    [
+      "03-setting.md",
+      "04-mean.md"
+    ],
+    [
+      "03-setting.md",
+      "05-transverse.md"
+    ],
+    [
+      "04-mean.md",
+      "06-expansion.md"
+    ],
+    [
+      "05-transverse.md",
+      "06-expansion.md"
+    ],
+    [
+      "06-expansion.md",
+      "07-correction.md"
+    ],
+    [
+      "07-correction.md",
+      "08-packet.md"
+    ],
+    [
+      "05-transverse.md",
+      "09-amplification.md"
+    ],
+    [
+      "08-packet.md",
+      "10-iteration.md"
+    ],
+    [
+      "09-amplification.md",
+      "10-iteration.md"
+    ],
+    [
+      "12-continuation.md",
+      "10-iteration.md"
+    ],
+    [
+      "10-iteration.md",
+      "11-limit.md"
+    ],
+    [
+      "12-continuation.md",
+      "11-limit.md"
+    ],
+    [
+      "11-limit.md",
+      "13-statement.md"
+    ],
+    [
+      "12-continuation.md",
+      "13-statement.md"
+    ]
+  ]
+}

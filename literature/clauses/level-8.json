@@ -1,0 +1,369 @@
+{
+  "level": 8,
+  "title": "Nonuniqueness for the Navier–Stokes equations",
+  "summary": "Hou, Wang and Yang, Theorem 1",
+  "equation": "$\\partial_t u + u \\cdot \\nabla u - \\Delta u + \\nabla p = 0$, $\\operatorname{div} u = 0$, $u(t = 0, x) = u_{\\mathrm{in}}(x)$ on $\\mathbb{R}^3$, without force. These are the equations (1.1) of the paper.",
+  "sources": {
+    "hwy": {
+      "name": "Hou, Wang and Yang",
+      "citation": "T. Hou, Y. Wang and C. Yang, *Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation*, arXiv:2509.25116v2 (2026).",
+      "pdf": "hou-wang-yang-2026",
+      "sha256": "2d369eade29bd0d5e8dfc6d7def7ed19b8282ab4450860978f3691176d9f8318"
+    }
+  },
+  "scope": "One datum, as in Theorem 1: an existence statement. Lean gives a sequence of solutions from that datum, any two of them different.",
+  "comparisons": [
+    {
+      "id": "theorem-1",
+      "heading": "Theorem 1 and its Lean statement",
+      "passages": [
+        {
+          "key": "T1",
+          "source": "hwy",
+          "label": "Theorem 1 (Nonuniqueness of Leray–Hopf solutions)",
+          "short": "Thm 1",
+          "pages": [
+            1
+          ],
+          "quote": "There exist infinitely many distinct suitable Leray–Hopf solutions to the Navier–Stokes equation (1.1) on $\\mathbb{R}^3 \\times [0,1]$ with the same divergence-free initial condition $u_{\\mathrm{in}} = u_{\\mathrm{loc}}$ of compact support, with $u_{\\mathrm{loc}} \\in C^\\infty(\\mathbb{R}^3 \\backslash \\{0\\})$ $\\cap\\; L^q$ for any $q < 3$. The solutions are $L^s([0,1]; L^q(\\mathbb{R}^3))$, for any $q \\geqslant 2$, $\\frac{3}{q} + \\frac{2}{s} > 1$, and smooth for positive times. They just miss the Prodi–Serrin condition that guarantees a unique solution, see (1.3)."
+        },
+        {
+          "key": "D1",
+          "source": "hwy",
+          "label": "Definition 1 (Leray–Hopf solution)",
+          "short": "Def 1",
+          "pages": [
+            2
+          ],
+          "quote": "Let $T > 0$, $u_{\\mathrm{in}} \\in L^2_\\sigma$. A Leray–Hopf solution on $\\mathbb{R}^3 \\times [0, T)$ with initial data $u_{\\mathrm{in}}$ is a divergence-free vector field $u \\in L^\\infty_{\\mathrm{loc}}([0,T); L^2_\\sigma(\\mathbb{R}^3)) \\cap L^2_{\\mathrm{loc}}([0,T); H^1_\\sigma(\\mathbb{R}^3))$, with the following properties: 1. It holds that for all test functions $v \\in C_0^\\infty([0,T); C_{0,\\sigma}^\\infty(\\mathbb{R}^3))$: $-\\int_0^T \\langle u, \\partial_t v\\rangle + \\int_0^T \\langle \\nabla u, \\nabla v\\rangle + \\int_0^T \\langle u \\cdot \\nabla u, v\\rangle = \\langle u_{\\mathrm{in}}, v(0,\\cdot)\\rangle$. 2. $u$ satisfies the energy inequality: $\\frac{1}{2}\\|u(t,\\cdot)\\|_{L^2}^2 + \\int_0^T \\|\\nabla u\\|_{L^2}^2 \\leqslant \\frac{1}{2}\\|u_{\\mathrm{in}}\\|_{L^2}^2$."
+        },
+        {
+          "key": "R1",
+          "source": "hwy",
+          "label": "Remark 1 (Suitability)",
+          "short": "Rem 1",
+          "pages": [
+            2
+          ],
+          "quote": "Solutions built via Leray's original construction are, moreover, suitable, which means they satisfy the stronger local energy inequality: $(\\partial_t - \\Delta)\\frac{1}{2}|u|^2 + |\\nabla u|^2 + \\operatorname{div}((\\frac{1}{2}|u|^2 + p)u) \\leqslant 0$ $(1.2)$ in a distributional sense."
+        },
+        {
+          "key": "P",
+          "source": "hwy",
+          "label": "The condition (1.3)",
+          "short": "(1.3)",
+          "pages": [
+            2
+          ],
+          "quote": "A strong solution is a Leray–Hopf solution that satisfies the Prodi–Serrin [44, 45] condition in $L^s L^q$ spaces: $u \\in L^s_{\\mathrm{loc}}([0,T); L^q(\\mathbb{R}^3))$, $3 < q < \\infty$, $2 < s < \\infty$, $\\frac{3}{q} + \\frac{2}{s} \\leqslant 1$. $(1.3)$"
+        }
+      ],
+      "lean": [
+        {
+          "name": "NavierStokes.nonuniqueness",
+          "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+          "line": 175,
+          "proved": {
+            "file": "NavierStokes/Nonuniqueness.lean",
+            "line": 249,
+            "strip": [
+              "_root_.",
+              "NavierStokes.Nonuniqueness."
+            ]
+          },
+          "axioms": true
+        },
+        {
+          "name": "NavierStokes.Nonuniqueness.Statement",
+          "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+          "line": 160,
+          "proved": {
+            "file": "NavierStokes/Nonuniqueness/Statement.lean",
+            "line": 139
+          }
+        }
+      ],
+      "rows": [
+        {
+          "paper": "There exist infinitely many distinct",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∃ (u : ℕ → ℝ → ℝ³ → ℝ³) (p : ℕ → ℝ → ℝ³ → ℝ) (G : ℕ → ℝ → ℝ³ → Fin 3 → ℝ³),",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 163
+            },
+            {
+              "text": "Pairwise fun m n => ¬ uncurry (u m) =ᵐ[volume.restrict (Ioo 0 1 ×ˢ univ)] uncurry (u n)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 168
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A sequence of solutions, any two of which differ on a set of positive measure in $(0, 1) \\times \\mathbb{R}^3$ (reading R7). Each comes with a pressure $p$ and a weak gradient $G$."
+        },
+        {
+          "paper": "suitable",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "LerayHopf.IsSuitable 1 (u n) (p n) (G n)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 164
+            },
+            {
+              "text": "memLp_pressure : ∀ K : Set (ℝ × ℝ³), IsCompact K → K ⊆ Ioo 0 T ×ˢ univ → MemLp (uncurry p) (3 / 2) (volume.restrict K)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 133
+            },
+            {
+              "text": "navierStokes : ∀ w : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry w) → HasCompactSupport (uncurry w) → tsupport (uncurry w) ⊆ Ioo 0 T ×ˢ univ → ∫ z : ℝ × ℝ³, (-inner ℝ (u z.1 z.2) (deriv (fun s => w s z.2) z.1) + ∑ j, inner ℝ (G z.1 z.2 j) (partialDeriv j (w z.1) z.2) + inner ℝ (∑ j, u z.1 z.2 j • G z.1 z.2 j) (w z.1 z.2) - p z.1 z.2 * divergence (w z.1) z.2) = 0",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 137
+            },
+            {
+              "text": "localEnergyInequality : ∀ φ : ℝ → ℝ³ → ℝ, ContDiff ℝ ∞ (uncurry φ) → HasCompactSupport (uncurry φ) → tsupport (uncurry φ) ⊆ Ioo 0 T ×ˢ univ → (∀ t x, 0 ≤ φ t x) → ∫ z : ℝ × ℝ³, (∑ j, ‖G z.1 z.2 j‖ ^ 2) * φ z.1 z.2 ≤ ∫ z : ℝ × ℝ³, (2⁻¹ * ‖u z.1 z.2‖ ^ 2 * (deriv (fun s => φ s z.2) z.1 + Δ (φ z.1) z.2) + (2⁻¹ * ‖u z.1 z.2‖ ^ 2 + p z.1 z.2) * fderiv ℝ (φ z.1) z.2 (u z.1 z.2))",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 146
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Remark 1 asks for (1.2) in a distributional sense. Lean spells this out in three fields: the pressure is in $L^{3/2}$ on compact subsets of $(0, 1) \\times \\mathbb{R}^3$, the pair $(u, p)$ solves (1.1) in distributions, and (1.2) holds against every nonnegative test function (reading R5). The first two are more than Remark 1 writes."
+        },
+        {
+          "paper": "Leray–Hopf solutions to the Navier–Stokes equation (1.1) on $\\mathbb{R}^3 \\times [0,1]$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "LerayHopf.IsSolution 1 u₀ (u n) (G n)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 164
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Definition 1 with $T = 1$, in the next four rows. Definition 1 is written on $[0, T)$ and the theorem on $[0, 1]$. The solutions are smooth up to $t = 1$, so nothing is lost there (reading R3)."
+        },
+        {
+          "paper": "Let $T > 0$, $u_{\\mathrm{in}} \\in L^2_\\sigma$.",
+          "from": "D1",
+          "lean": [
+            {
+              "text": "LerayHopf.IsSolution 1 u₀ (u n) (G n)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 164
+            },
+            {
+              "text": "(∀ q : ℝ≥0∞, q < 3 → MemLp u₀ q)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 162
+            },
+            {
+              "text": "LerayHopf.IsDivergenceFree u₀",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 161
+            }
+          ],
+          "grade": "Same",
+          "why": "$T = 1$, and the datum is in $L^2$ (the case $q = 2$ of line 162) and divergence free. The definition takes both for granted, and the theorem supplies them.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 162,
+              "text": "(∀ q : ℝ≥0∞, q < 3 → MemLp u₀ q) ∧"
+            }
+          ]
+        },
+        {
+          "paper": "a divergence-free vector field $u \\in L^\\infty_{\\mathrm{loc}}([0,T); L^2_\\sigma(\\mathbb{R}^3)) \\cap L^2_{\\mathrm{loc}}([0,T); H^1_\\sigma(\\mathbb{R}^3))$",
+          "from": "D1",
+          "lean": [
+            {
+              "text": "memLp_two : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), MemLp (u t) 2",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 109
+            },
+            {
+              "text": "divergenceFree : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), IsDivergenceFree (u t)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 111
+            },
+            {
+              "text": "weakGradient : IsWeakGradient T u G",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 114
+            },
+            {
+              "text": "aestronglyMeasurable : AEStronglyMeasurable (uncurry u) (volume.restrict (Ioo 0 T ×ˢ univ))",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 104
+            },
+            {
+              "text": "AEStronglyMeasurable (uncurry G) (volume.restrict (Ioo 0 T ×ˢ univ))",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 107
+            },
+            {
+              "text": "def IsDivergenceFree (v : ℝ³ → ℝ³) : Prop := ∀ φ : ℝ³ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, fderiv ℝ φ x (v x) = 0",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 88
+            },
+            {
+              "text": "def IsWeakGradient (T : ℝ) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) : Prop := ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ∀ φ : ℝ³ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∀ j : Fin 3, ∫ x, φ x • G t x j = -∫ x, partialDeriv j φ x • u t x",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 93
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "For almost every $t$, $u(t)$ is in $L^2$, is divergence free in distributions and has the weak gradient $G(t)$, and $u$ and $G$ are measurable on $(0, T) \\times \\mathbb{R}^3$. These fields alone give no bound in time. The bounds $L^\\infty L^2$ and $L^2 H^1$ follow from the energy inequality two rows below, since $u_0 \\in L^2$."
+        },
+        {
+          "paper": "for all test functions $v \\in C_0^\\infty([0,T); C_{0,\\sigma}^\\infty(\\mathbb{R}^3))$: $-\\int_0^T \\langle u, \\partial_t v\\rangle + \\int_0^T \\langle \\nabla u, \\nabla v\\rangle + \\int_0^T \\langle u \\cdot \\nabla u, v\\rangle = \\langle u_{\\mathrm{in}}, v(0,\\cdot)\\rangle$",
+          "from": "D1",
+          "lean": [
+            {
+              "text": "weakForm : ∀ v : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry v) → HasCompactSupport (uncurry v) → tsupport (uncurry v) ⊆ Iio T ×ˢ univ → (∀ t x, divergence (v t) x = 0) → -(∫ t in Ioo 0 T, ∫ x, inner ℝ (u t x) (deriv (fun s => v s x) t)) + (∫ t in Ioo 0 T, ∫ x, ∑ j, inner ℝ (G t x j) (partialDeriv j (v t) x)) + (∫ t in Ioo 0 T, ∫ x, inner ℝ (∑ j, u t x j • G t x j) (v t x)) = ∫ x, inner ℝ (u₀ x) (v 0 x)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 117
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The same identity. A test field is smooth on $\\mathbb{R} \\times \\mathbb{R}^3$, divergence free at every time, with compact support in $(-\\infty, T) \\times \\mathbb{R}^3$. Every test field on $[0, T) \\times \\mathbb{R}^3$ extends to one of these (reading R6)."
+        },
+        {
+          "paper": "$u$ satisfies the energy inequality: $\\frac{1}{2}\\|u(t,\\cdot)\\|_{L^2}^2 + \\int_0^T \\|\\nabla u\\|_{L^2}^2 \\leqslant \\frac{1}{2}\\|u_{\\mathrm{in}}\\|_{L^2}^2$",
+          "from": "D1",
+          "lean": [
+            {
+              "text": "energyInequality : ∀ t ∈ Ico 0 T, 2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤ 2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 125
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The display has the integral of the dissipation up to $T$ and does not say for which $t$ it holds. Lean has the integral up to $t$, at every $t \\in [0, 1)$, with lower Lebesgue integrals. For $t < T$ the display as printed asks more than Lean's inequality. With the integral up to $t$, the form the statement file takes it to have, the two are the same (its first reading and R4, lines 33 to 34 and 44 to 46).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 33,
+              "text": "* (typo) Definition 1 writes the dissipation in the energy inequality as `∫₀^T ‖∇u‖²`; the intended"
+            },
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 34,
+              "text": "form, used here, is `∫₀^t ‖∇u‖²`."
+            },
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 44,
+              "text": "* (R4) The energy inequality is required at every `t ∈ [0, T)`: the paper's display does not"
+            },
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 46,
+              "text": "(Definition 1 cites Sohr's book; the passage itself was not checked). The initial condition"
+            }
+          ]
+        },
+        {
+          "paper": "with the same divergence-free initial condition $u_{\\mathrm{in}} = u_{\\mathrm{loc}}$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "LerayHopf.IsDivergenceFree u₀",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 161
+            },
+            {
+              "text": "initialValue : u 0 =ᵐ[volume] u₀",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 102
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "One datum $u_0$ for all the solutions, divergence free in distributions (line 88). Each solution takes it through the weak form, and Lean also asks that $u(0) = u_0$ almost everywhere. Lean states that such a datum exists. It does not say that it is the paper's $u_{\\mathrm{loc}}$, the compactly supported part of the datum of its construction (Section 2.2).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 88,
+              "text": "def IsDivergenceFree (v : ℝ³ → ℝ³) : Prop :="
+            }
+          ]
+        },
+        {
+          "paper": "of compact support",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "HasCompactSupport u₀",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 161
+            }
+          ],
+          "grade": "Same",
+          "why": "The same."
+        },
+        {
+          "paper": "$u_{\\mathrm{loc}} \\in C^\\infty(\\mathbb{R}^3 \\backslash \\{0\\})$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "ContDiffOn ℝ ∞ u₀ {0}ᶜ",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 161
+            }
+          ],
+          "grade": "Same",
+          "why": "Smooth on the complement of the origin."
+        },
+        {
+          "paper": "$\\cap\\; L^q$ for any $q < 3$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "(∀ q : ℝ≥0∞, q < 3 → MemLp u₀ q)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 162
+            }
+          ],
+          "grade": "Same",
+          "why": "Every exponent $q < 3$ (reading R8)."
+        },
+        {
+          "paper": "The solutions are $L^s([0,1]; L^q(\\mathbb{R}^3))$, for any $q \\geqslant 2$, $\\frac{3}{q} + \\frac{2}{s} > 1$",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "∀ q s : ℝ≥0∞, 2 ≤ q → 1 ≤ s → 1 < 3 / q + 2 / s → eLpNorm (fun t => eLpNorm (u n t) q volume) s (volume.restrict (Ioo 0 1)) < ⊤",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 166
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "`< ⊤` says that the mixed norm is finite. The exponents range over $[1, \\infty]$ with $q \\ge 2$, and the endpoints $q = \\infty$ and $s = \\infty$ are included (reading R1). The paper states no lower bound on $s$; the bound $s \\ge 1$ loses nothing, because the time interval is bounded."
+        },
+        {
+          "paper": "and smooth for positive times",
+          "from": "T1",
+          "lean": [
+            {
+              "text": "ContDiffOn ℝ ∞ (uncurry (u n)) (Ioc 0 1 ×ˢ univ)",
+              "file": "ComparatorChallenges/NavierStokesNonuniqueness.lean",
+              "line": 165
+            }
+          ],
+          "grade": "Same",
+          "why": "The velocity is $C^\\infty$ on $(0, 1] \\times \\mathbb{R}^3$, one-sided at $t = 1$. Nothing is asked of the smoothness of the pressure (readings R2, R9)."
+        },
+        {
+          "paper": "They just miss the Prodi–Serrin condition that guarantees a unique solution, see (1.3).",
+          "from": "T1",
+          "grade": "Not in Lean",
+          "why": "Lean states the integrability for $3/q + 2/s > 1$ (two rows above) and not that the solutions fail the condition (1.3), quoted above. That follows from the nonuniqueness and the uniqueness theorem under (1.3), which is not part of the Lean statement."
+        }
+      ],
+      "notes": [],
+      "verdict": "Every claim of Theorem 1 is stated except its last sentence, on the condition (1.3). Definition 1 and Remark 1 are written out in full, with the choices that the statement file records as its readings: the exponents include the infinite endpoints, the energy inequality holds at every time with the dissipation integrated up to that time, and suitability is written out with a pressure that is locally in $L^{3/2}$. Against the display of the energy inequality as printed, Lean has less. The datum is given by its properties and is not named."
+    }
+  ],
+  "verdict": "Theorem 1 with two qualifications. Against the display of the energy inequality as printed Lean has less: the dissipation is integrated up to $t$, as the statement file reads it. The sentence on the condition (1.3) is not in Lean. The other clauses are the same, seven of them in a different form: Definition 1 and Remark 1 are written out in the readings of the statement file."
+}

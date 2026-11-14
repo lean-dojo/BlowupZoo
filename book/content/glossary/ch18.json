@@ -1,0 +1,26 @@
+{
+  "c18.letter": {
+    "label": "letter",
+    "text": "A constant of the proof that is named instead of computed: a field of a Lean structure such as DesignParams, LemmaSWindows or TheoremA.Letters. Lemmas quantify over all letters in range and use nothing else about them."
+  },
+  "c18.range": {
+    "label": "range",
+    "text": "A structure of type Prop that lists the inequalities and properties a group of letters must satisfy, such as DesignParams.Admissible, LemmaSWindows.Valid or DesignParams.Compatible. It is the only thing the proof knows about the letters."
+  },
+  "c18.inhabitant": {
+    "label": "inhabitant",
+    "text": "One explicit choice of every letter of a group that satisfies its range, given as the proof of a proposition whose name ends in Inhabited. It shows the range is not empty, and it is the only place where the numbers of the witness enter the proof."
+  },
+  "c18.boxspec": {
+    "label": "box spec",
+    "text": "One entry of a bootstrap box: an observable on the stage state together with an assumed band and a strictly narrower recovered band. The edges are formulas in the letters and the error sizes."
+  },
+  "c18.leaf": {
+    "label": "leaf",
+    "text": "One proposition of the cut of the proof, stated once in a statement module and proved once, as a theorem named X.proof, in a proof module under the directory Proofs of a step of AffineCore."
+  },
+  "c18.proofdir": {
+    "label": "proof directory",
+    "text": "The directory Proofs of one of the six steps of AffineCore, such as Skeleton/Proofs or Cascade/Proofs, or the directory Proofs/External. Proof modules import statements, and results of other proof modules mostly enter as hypotheses."
+  }
+}

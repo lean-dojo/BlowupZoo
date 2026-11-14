@@ -1,0 +1,45 @@
+{
+  "id": "clay:statement-a",
+  "kind": "theorem",
+  "relation": "noMatch",
+  "note": "No match: The repository proves the breakdown alternatives (C) and (D). It states neither (A) nor (B), and its copy of the Formal Conjectures file, ComparatorChallenges/NavierStokes.lean, keeps only (C) and (D).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.209437, 0.349482, 0.609223, 0.061538]
+      },
+      "title": "(A) Existence and smoothness of Navier–Stokes solutions on ℝ³",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main"
+    }
+  ]
+}

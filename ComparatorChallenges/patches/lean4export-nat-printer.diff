@@ -1,0 +1,38 @@
+--- a/Export.lean
++++ b/Export.lean
+@@ -4,6 +4,26 @@
+ open Lean
+ open Std (HashMap)
+ 
++/-- The decimal digits of `n`, left-padded with zeros to exactly `width` digits when `pad` (then
++`n < 10 ^ width`); without `pad`, `width` is only an upper bound for the number of digits. Above
++1000 digits the number is split at `10 ^ (width / 2)`, so the cost is that of a few big divisions
++and not that of the quadratic `Nat.repr`. -/
++partial def Export.decimalDigits (n width : Nat) (pad : Bool) : String :=
++  if width ≤ 1000 then
++    let s := toString n
++    if pad then String.ofList (List.replicate (width - s.length) '0') ++ s else s
++  else
++    let lo := width / 2
++    let p := 10 ^ lo
++    let q := n / p
++    if !pad && q == 0 then Export.decimalDigits (n % p) lo false
++    else Export.decimalDigits q (width - lo) pad ++ Export.decimalDigits (n % p) lo true
++
++/-- `toString n`, by divide and conquer. `n.log2 * 30103 / 100000 + 2` bounds the number of decimal
++digits of `n`, since `log 2 / log 10 < 0.30103`. -/
++def Export.natToDecimal (n : Nat) : String :=
++  Export.decimalDigits n (n.log2 * 30103 / 100000 + 2) false
++
+ def Lean.BinderInfo.toJson : BinderInfo → Json
+   | .default => "default"
+   | .implicit => "implicit"
+@@ -166,7 +186,7 @@
+         ])
+       ]
+     | .bvar i => return .mkObj [("bvar", i)]
+-    | .lit (.natVal i) => dumpNatDeps; return .mkObj [("natVal", s!"{i}")]
++    | .lit (.natVal i) => dumpNatDeps; return .mkObj [("natVal", Export.natToDecimal i)]
+     | .lit (.strVal s) => dumpStrDeps; return .mkObj [("strVal", s)]
+     | .sort l => return .mkObj [("sort", ← dumpLevel l)]
+     | .const n us => return .mkObj [

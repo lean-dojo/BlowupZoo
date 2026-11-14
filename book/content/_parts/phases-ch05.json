@@ -1,0 +1,18 @@
+{
+  "id": "reduced-ode",
+  "title": "One stage as an ordinary differential equation",
+  "chapter": "one-stage-as-an-ordinary-differential-equation",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    "BoussinesqBlowup.ReducedSystem.flat_bridge",
+    "BoussinesqBlowup.ReducedSystem.holdTrajectory_exists",
+    "BoussinesqBlowup.ReducedSystem.Dressing",
+    "BoussinesqBlowup.ReducedSystem.FlatManoeuvre",
+    "BoussinesqBlowup.FlatWindowsDressedBig",
+    "BoussinesqBlowup.FlatWindowsDressedSmall",
+    "BoussinesqBlowup.IsBoxPoint",
+    "BoussinesqBlowup.holdControl",
+    "BoussinesqBlowup.flatStep",
+    "BoussinesqBlowup.bProfile"
+  ]
+}

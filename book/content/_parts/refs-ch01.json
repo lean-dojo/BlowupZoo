@@ -1,0 +1,26 @@
+[
+  {
+    "key": "alpoge_buckmaster",
+    "authors": "Levent Alpöge and Tristan Buckmaster",
+    "title": "Blowup for the Boussinesq equations with smooth forcing; Blowup for the Euler equations with smooth forcing",
+    "venue": "two manuscripts, not public",
+    "year": "2026",
+    "url": ""
+  },
+  {
+    "key": "beale1984",
+    "authors": "J. Thomas Beale, Tosio Kato, and Andrew Majda",
+    "title": "Remarks on the breakdown of smooth solutions for the 3-D Euler equations",
+    "venue": "Communications in Mathematical Physics 94 (1984), no. 1, 61 to 66",
+    "year": "1984",
+    "url": "https://doi.org/10.1007/BF01212349"
+  },
+  {
+    "key": "comparator",
+    "authors": "Henrik Böving",
+    "title": "Comparator",
+    "venue": "Lean FRO, GitHub repository, tag v4.35.0",
+    "year": "",
+    "url": "https://github.com/leanprover/comparator"
+  }
+]

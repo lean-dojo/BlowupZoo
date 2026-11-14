@@ -1,0 +1,1055 @@
+{
+ "package": "frozen parameters",
+ "status": "frozen; values are targets for certificate packages, not certified; float64 inputs from the closure route of the refined candidate with the ball eigenpairs of eig-besselbasis.mat",
+ "measure": "Euclidean volume on R^3 (Lean's volume) throughout. The ball eigenvectors of eig.mat are E-normalized in the quadrant convention (Euclidean / (4 pi)); every finite-rank field is divided by sqrt(4 pi), which leaves g, K7, |G^U|, |G^v|, lambda_j, K5, K6, eps3, eps4 unchanged and divides A, I, sup norms and pointwise map norms by sqrt(4 pi). The source pairing is Euclidean / (4 pi 22^2).",
+ "candidate": {
+  "lean": "NavierStokes.Nonuniqueness.frozenCandidate (abbrev for NavierStokes.SpectralProfile.refinedCandidate)",
+  "type": "NavierStokes.SpectralProfile.CandidateCoefficients 1200 150",
+  "scale": 22,
+  "lean_data": [
+   "Profile/RefinedData.lean",
+   "Profile/RefinedDataRadial.lean",
+   "Profile/RefinedDataPolar.lean",
+   "Profile/RefinedDataSwirl.lean",
+   "Profile/RefinedDataPressure.lean"
+  ],
+  "word_files": [
+   {
+    "array": "u1",
+    "file": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/Data/u1.hex",
+    "shape": [
+     1200,
+     150
+    ],
+    "words": 180000,
+    "hexSHA256": "ad2f039203754868912a1bf04d346ff7e84e367c57aacb79b7471bbb41aee9c6",
+    "rationalSHA256": "bfd77b78003766a1d2b85c4795b04b0c665a10e882358d743afdfe7e58e22629",
+    "checked": "hex and rational digests; every word finite"
+   },
+   {
+    "array": "u2",
+    "file": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/Data/u2.hex",
+    "shape": [
+     1201,
+     150
+    ],
+    "words": 180150,
+    "hexSHA256": "8643445cbea3393da4f755b6fb873c3b0f78a4ba30e9a87b21fdb7c555ee65c3",
+    "rationalSHA256": "982d1ad06b39997a13f13059db98f1d083e04618e2779f9f3a8b2fd75f69ea86",
+    "checked": "hex and rational digests; every word finite"
+   },
+   {
+    "array": "u3",
+    "file": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/Data/u3.hex",
+    "shape": [
+     1200,
+     150
+    ],
+    "words": 180000,
+    "hexSHA256": "57a1e722b5430f2dc0e092971fef0883c52190a34d2a0b034b835892e8e972a2",
+    "rationalSHA256": "2377cb98b5055840be41ec53fb8cdee41add0c57226879b3173f941af6372f38",
+    "checked": "hex and rational digests; every word finite"
+   },
+   {
+    "array": "p",
+    "file": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/Data/p.hex",
+    "shape": [
+     1200,
+     150
+    ],
+    "words": 180000,
+    "hexSHA256": "0783471ceb7fb256c25f87852c8261338dca9dee0887d27fd36a6124a9f62d23",
+    "rationalSHA256": "e2cbd7a31aa16bfd136a3391b4e01a8a4f9df2a124e5ad384b2fc753b168cc0e",
+    "checked": "hex and rational digests; every word finite"
+   }
+  ],
+  "word_provenance": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/Data/provenance.json",
+  "method": "one Gauss-Newton least-squares step of refine-profile.py (stage newton) from UP.mat padded to the shape below",
+  "lean_parameters": "NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean (namespace NavierStokes.Nonuniqueness.Frozen)"
+ },
+ "source_data": {
+  "source": {
+   "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+   "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+   "sha256": {
+    "UP.mat": "c654a7f3ae86446e705d16ac925087c23fa6ca38931b9034770023b5de50bba3",
+    "approx_Q.mat": "882268ff1c2453c5bb24651683bef0cce164c790a03efb25430e87dba98a4502",
+    "eig.mat": "10e6cd12b1d8632e89597e161a5b0fec7bf8f57ac2bf893049a55f408459cd8b",
+    "bessel_zeros.mat": "731f0c56ece56e736d5e16dd00c8503755cc22a1e86d47bb9ca59f038fb84a54",
+    "up_eig.mat": "8b72114a0856615a15b206d0122072ed441b626df8ac1f781802dd08470e0843"
+   },
+   "phi_files_checked": 43,
+   "pinned_list": "NavierStokes/Nonuniqueness/Computation/Spectral/source-data.json"
+  },
+  "published_candidate_words": [
+   {
+    "array": "u1",
+    "file": "NavierStokes/Nonuniqueness/Profile/Data/u1.hex",
+    "shape": [
+     300,
+     150
+    ],
+    "words": 45000,
+    "hexSHA256": "e9c58e870a2b18f23b3351b47138e87722dd3ff50ce16281c95a9a7e57a2dd4b",
+    "rationalSHA256": "92ef6be70e944d84265e3306fe8c3bd3e54ac0422e670c7ba46c600b8164d3de",
+    "checked": "hex and rational digests; every word equals the UP.mat entry"
+   },
+   {
+    "array": "u2",
+    "file": "NavierStokes/Nonuniqueness/Profile/Data/u2.hex",
+    "shape": [
+     301,
+     150
+    ],
+    "words": 45150,
+    "hexSHA256": "ec40246863841aedea198cd0b20f444988dd6a6a454fec926a0426262861cb2f",
+    "rationalSHA256": "e0bd4afd870a359cd5ac197794cea4151b4523b027d50b2bf32492972acf0d9c",
+    "checked": "hex and rational digests; every word equals the UP.mat entry"
+   },
+   {
+    "array": "u3",
+    "file": "NavierStokes/Nonuniqueness/Profile/Data/u3.hex",
+    "shape": [
+     300,
+     150
+    ],
+    "words": 45000,
+    "hexSHA256": "4ca865771851eb077af3111161c9c256c6b0c19b97affff8c1d9771ef026693e",
+    "rationalSHA256": "96b3fbbc6b845f3504764c4d035ce881e07b8a2673af11d0b26efb1dddcae75a",
+    "checked": "hex and rational digests; every word equals the UP.mat entry"
+   },
+   {
+    "array": "p",
+    "file": "NavierStokes/Nonuniqueness/Profile/Data/p.hex",
+    "shape": [
+     300,
+     150
+    ],
+    "words": 45000,
+    "hexSHA256": "0a1b36bff8ceded15da592676a2aa8c913a1ed63b9929a55a497d6cf35342932",
+    "rationalSHA256": "aa8eebe2c818c5e3a645d091462311867dcf2fd2c29d78c2208813274d204a8e",
+    "checked": "hex and rational digests; every word equals the UP.mat entry"
+   }
+  ],
+  "published_word_provenance": "NavierStokes/Nonuniqueness/Profile/Data/provenance.json",
+  "compensation_words": {
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A11.hex": "d500d1ffd7d76019de9c3be1d328415220b51ab02129b1922511532bcaf1b72c",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A12.hex": "7aca63724d0e7ad002c3be341631270412d627aff55ffa3e87b6841ed17cc03c",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A13.hex": "ca9bfa956a879c6dbb4d0172c96947756060dcf3e8ce88decd70dec90d03ca95",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A22.hex": "866d43830f8205aea3b11d12013f5dbd2b5eac454f1a588ab61e10d85d157f68",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A23.hex": "c495c491478173167423b303ea4305affd81b9d5b12bbd7cc97eae5c663f5c4e",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/A33.hex": "7c39c5ade4f0fa28a7c5d55a84f4627c5077907fcce446ed313aaf33988acdab",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/bounds_hi.hex": "91ddde60d868c2b192660ae3950572a8ddac0e12482fd6e4543dc55592f93752",
+   "NavierStokes/Nonuniqueness/Profile/Data/Compensation/bounds_lo.hex": "77034a2219efc452a42b82b833159e44ad6971b7eac0b04b4aa2ca53eddcfd0d"
+  },
+  "eigenpair_words": {
+   "NavierStokes/Nonuniqueness/Profile/Data/Eigenpair/lambda.hex": "2b167ee8ab63845a900a323bacd72da896f4c90a966c3ac5a5f638c2aa10c849",
+   "NavierStokes/Nonuniqueness/Profile/Data/Eigenpair/p.hex": "b0def10b3642cb4d8528a068ba1a7caf24b12d08ace85e37aae43eef0bc80c73",
+   "NavierStokes/Nonuniqueness/Profile/Data/Eigenpair/u1.hex": "b453ea3e451c6af028c4e5d02c9e5195f6556dd31a57df694ae869856e5b51b5",
+   "NavierStokes/Nonuniqueness/Profile/Data/Eigenpair/u2.hex": "7bcec515a35ad088bbfbb930f3edbb2bdb16ab8391f775d08c19d781ca4990f3",
+   "NavierStokes/Nonuniqueness/Profile/Data/Eigenpair/u3.hex": "f1e70c1500158d70c017f24c64dd89876f5ae49f1578c944b828992301c8045a"
+  },
+  "ball_eigenpairs": {
+   "file": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/results/eig-besselbasis.mat",
+   "sha256": "057b877b26730a442eca7ac27d87112efae5a832ca2e3f57ad61e6e1c5d6f2b7",
+   "captured": {
+    "even": 19,
+    "odd": 25
+   },
+   "words": {
+    "NavierStokes/Nonuniqueness/Ball/Data/Eigenvectors/eig_val_even.hex": "705e659ee25b0453a80c94725e172eeba615021289dbe76b37e1fcfbff40151d",
+    "NavierStokes/Nonuniqueness/Ball/Data/Eigenvectors/eig_val_odd.hex": "644c3283d551ec06bc310be9d2ffe17214cfb9e5b4f384052c52199ddceeca2e",
+    "NavierStokes/Nonuniqueness/Ball/Data/Eigenvectors/eig_vec_even.hex": "0cb7dfd7d3c6743154c3d480abb6ada0d39c19534a39443f356a9a2f7742d3f2",
+    "NavierStokes/Nonuniqueness/Ball/Data/Eigenvectors/eig_vec_odd.hex": "b42213df29508e31dfce24aa204919ab82f56613c7a4ae1567fd6c6c63f62c40"
+   },
+   "meaning": "eigenpairs on besselBasis 32 (1257 even, 1260 odd modes); bessel_zeros.mat pinned above"
+  }
+ },
+ "interfaces": {
+  "residual": {
+   "epsU": {
+    "value": "7/5000000",
+    "float": 1.4e-06,
+    "symbol": "eps_U",
+    "meaning": "bound of the Euclidean L2 norm of the stationary residual of the frozen candidate",
+    "consumers": [
+     "residual_energy",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.epsU",
+    "float_value": 1.276793506099686e-06,
+    "margin": 0.09649680493495127,
+    "energy_margin": 1.2023052432325567
+   },
+   "residualEnergyBound": {
+    "value": "49/266200000000000000",
+    "float": 1.8407212622088656e-16,
+    "symbol": "eps_U^2 / 22^3",
+    "meaning": "target of frozenCandidate.compactifiedResidualEnergy (22^3 times it is the squared Euclidean norm)",
+    "consumers": [
+     "residual_energy"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.residualEnergyBound",
+    "float_value": 1.5309932919030134e-16,
+    "float_compactified_energy": 1.5309932542601374e-16
+   }
+  },
+  "compensation": {
+   "eta1": {
+    "value": "199/1000",
+    "float": 0.199,
+    "symbol": "eta_1",
+    "meaning": "fluid compensation: Q + sym grad U >= -eta1 I (inside r <= 32; outside Q = 0)",
+    "consumers": [
+     "fluid_compensation",
+     "Correction",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eta1"
+   },
+   "lambdaQ": {
+    "value": "9/2",
+    "float": 4.5,
+    "symbol": "lambda_Q",
+    "meaning": "lambda_max(Q) <= lambdaQ everywhere",
+    "consumers": [
+     "Profile.CompensationMaximum",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.lambdaQ"
+   },
+   "deltaQ": {
+    "value": "1/5000",
+    "float": 0.0002,
+    "symbol": "delta_Q",
+    "meaning": "lambda_min(Q) >= -deltaQ everywhere; Q_delta = Q + deltaQ 1_{B32} I is PSD",
+    "consumers": [
+     "Profile.CompensationMinimum",
+     "even_capture",
+     "odd_capture",
+     "Ball.EvenCapture",
+     "Ball.OddCapture",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.deltaQ",
+    "float_lambda_min": -3.973652087466243e-05,
+    "float_argmin_rho_theta": [
+     0.80078125,
+     1.4588157292792447
+    ]
+   }
+  },
+  "ball": {
+   "ballRadius": {
+    "value": "32/1",
+    "float": 32.0,
+    "symbol": "R",
+    "meaning": "radius of the ball of the modes",
+    "consumers": [
+     "Ball.Quadrature",
+     "even_capture",
+     "odd_capture",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.ballRadius"
+   },
+   "eta2": {
+    "value": "1/200",
+    "float": 0.005,
+    "symbol": "eta_2",
+    "meaning": "ball energy norm E(u) = |grad u|^2 + eta2 |u|^2 on B(0,32) (5.12 in unit-ball units)",
+    "consumers": [
+     "Ball.Quadrature",
+     "PDE.Fluid.Stokes.Ball.TailBound",
+     "even_capture",
+     "odd_capture",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eta2"
+   },
+   "besselCut": {
+    "value": "100/1",
+    "float": 100.0,
+    "symbol": "alpha_cut",
+    "meaning": "all roots below the cut are captured",
+    "consumers": [
+     "PDE.Fluid.Stokes.Ball.TailBound",
+     "Ball.RootEnclosures",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.besselCut"
+   },
+   "k5": {
+    "value": "180008/390825",
+    "float": 0.46058466065374526,
+    "symbol": "K_5",
+    "meaning": "(lambdaQ + deltaQ) / (eta2 + cut^2 / R^2), tail bound for Q_delta",
+    "consumers": [
+     "PDE.Fluid.Stokes.Ball.TailBound",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.k5"
+   },
+   "eps3": {
+    "value": "1/100000000",
+    "float": 1e-08,
+    "symbol": "eps_3",
+    "meaning": "one-sided Gram mismatch G_Q >= (1 - eps3) Lambda for the unshifted Q (both sectors)",
+    "consumers": [
+     "even_capture",
+     "odd_capture",
+     "Ball.EvenCapture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eps3",
+    "float_even": 1.0087634008900388e-12,
+    "float_odd": 1.8800679401702968e-13,
+    "form": "one-sided (hypothesis hgram of finiteRank_capture_le_of_shift_gram), not the two-sided norm"
+   }
+  },
+  "even_capture": {
+   "k6Even": {
+    "value": "1089/2500",
+    "float": 0.4356,
+    "symbol": "K_6 (even)",
+    "meaning": "K6 B - A_delta + (A_delta C) Lambda^-1 (A_delta C)^T >= 0 on the 1257 modes",
+    "consumers": [
+     "even_capture",
+     "Ball.EvenCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.k6Even",
+    "float_value": 0.4352765065184358
+   },
+   "eps4Even": {
+    "value": "3/200",
+    "float": 0.015,
+    "symbol": "eps_4 (even)",
+    "meaning": "angle bound of the shifted pencil in either form of Lemma 2",
+    "consumers": [
+     "even_capture",
+     "Ball.EvenCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eps4Even",
+    "float_loewner": 0.011508548065970566,
+    "float_norm_form": 0.014214478126058028,
+    "float_paper_vector_form": 0.01421447812605773,
+    "loewner_target": "121/10000",
+    "rule": "up(1.05 x norm form |w| / sqrt(lambda_min(G_E)), 3 digits)"
+   },
+   "p0Even": {
+    "value": "329/5",
+    "float": 65.8,
+    "symbol": "p_0 (even)",
+    "meaning": "projection bound sum_j <f, Q psi_j>^2 / lambda_j <= p0 |f|^2 (p0 >= mu_max g)",
+    "consumers": [
+     "even_capture",
+     "Ball.EvenCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.p0Even",
+    "float_value": 65.07028908889619
+   },
+   "eigenvalueMaxEven": {
+    "value": "1466/125",
+    "float": 11.728,
+    "symbol": "mu_max (even)",
+    "meaning": "upper bound of the largest even eigenvalue",
+    "consumers": [
+     "even_capture",
+     "Ball.EvenCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eigenvalueMaxEven",
+    "exact_binary64": "206311463186159/17592186044416"
+   },
+   "m1Even": {
+    "value": "14008434728/15629482575",
+    "float": 0.8962826927109582,
+    "symbol": "M_1 (even)",
+    "meaning": "K5 + K6 / (1 - eps4^2)",
+    "consumers": [
+     "Ball.EvenCapture",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.m1Even"
+   },
+   "m2Even": {
+    "value": "19459015871975726/4341522894084770625",
+    "float": 0.0044820714635613705,
+    "symbol": "M_2 (even)",
+    "meaning": "eta2 M1 + eps3 p0 / (1 - eps3)",
+    "consumers": [
+     "Ball.EvenCapture",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.m2Even"
+   }
+  },
+  "odd_capture": {
+   "k6Odd": {
+    "value": "1113/2500",
+    "float": 0.4452,
+    "symbol": "K_6 (odd)",
+    "meaning": "as k6Even on the 1260 odd modes (with e_z)",
+    "consumers": [
+     "odd_capture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.k6Odd",
+    "float_value": 0.4448405240267917
+   },
+   "eps4Odd": {
+    "value": "29/2000",
+    "float": 0.0145,
+    "symbol": "eps_4 (odd)",
+    "meaning": "angle bound of the shifted pencil in either form of Lemma 2",
+    "consumers": [
+     "odd_capture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eps4Odd",
+    "float_loewner": 0.010882230855281123,
+    "float_norm_form": 0.013798121414931506,
+    "float_paper_vector_form": 0.013798121414931183,
+    "loewner_target": "23/2000",
+    "rule": "up(1.05 x norm form |w| / sqrt(lambda_min(G_E)), 3 digits)"
+   },
+   "p0Odd": {
+    "value": "261/1",
+    "float": 261.0,
+    "symbol": "p_0 (odd)",
+    "meaning": "as p0Even for the 25 odd modes (p0 >= mu_max g_odd)",
+    "consumers": [
+     "odd_capture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.p0Odd",
+    "float_value": 257.774032580374
+   },
+   "gramOdd": {
+    "value": "301/50",
+    "float": 6.02,
+    "symbol": "g (odd)",
+    "meaning": "Gram of the odd q_j = Q psi_j / lambda_j: lambda_max <= g",
+    "consumers": [
+     "odd_capture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.gramOdd",
+    "float_value": 6.012592783532155,
+    "rule": "up(1.001 x float, 3 digits)",
+    "max_for_p0": 6.0878386422130735
+   },
+   "eigenvalueMaxOdd": {
+    "value": "42873/1000",
+    "float": 42.873,
+    "symbol": "mu_max (odd)",
+    "meaning": "upper bound of the largest odd eigenvalue",
+    "consumers": [
+     "odd_capture",
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.eigenvalueMaxOdd",
+    "exact_binary64": "6033748037610189/140737488355328"
+   },
+   "m1Odd": {
+    "value": "52439324936/57887826525",
+    "float": 0.9058782836379777,
+    "symbol": "M_1 (odd)",
+    "meaning": "K5 + K6 / (1 - eps4^2)",
+    "consumers": [
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.m1Odd"
+   },
+   "m2Odd": {
+    "value": "998278954662344/220273310297266875",
+    "float": 0.004532001418215989,
+    "symbol": "M_2 (odd)",
+    "meaning": "eta2 M1 + eps3 p0 / (1 - eps3)",
+    "consumers": [
+     "Ball.OddCapture"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.m2Odd"
+   }
+  },
+  "profile_closure": {
+   "gram": {
+    "value": "139/25",
+    "float": 5.56,
+    "symbol": "g",
+    "meaning": "Gram of q_j = Q psi_j / lambda_j: lambda_max <= g",
+    "consumers": [
+     "even_capture",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.gram",
+    "float_value": 5.548545940866517
+   },
+   "sqrtGram": {
+    "value": "235797/100000",
+    "float": 2.35797,
+    "symbol": "sqrt(g) upper",
+    "meaning": "sqrt(g) <= sqrtGram",
+    "consumers": [
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.sqrtGram"
+   },
+   "operatorNorm": {
+    "value": "51/200",
+    "float": 0.255,
+    "symbol": "A",
+    "meaning": "sum_j |l2MatrixTransport (grad phi_j)|^2 <= A^2 (pointwise operator norm)",
+    "consumers": [
+     "even_operator",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.operatorNorm",
+    "float_value": 0.24220750642558797
+   },
+   "interactionNorm": {
+    "value": "693/1000",
+    "float": 0.693,
+    "symbol": "I",
+    "meaning": "sum_ij |grad phi_j . phi_i|^2 <= I^2",
+    "consumers": [
+     "even_interaction",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.interactionNorm",
+    "float_value": 0.6592000679284301
+   },
+   "m3": {
+    "value": "89087247/20000000",
+    "float": 4.45436235,
+    "symbol": "M_3",
+    "meaning": "sqrtGram A + g I",
+    "consumers": [
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.m3"
+   },
+   "k7": {
+    "value": "1/250",
+    "float": 0.004,
+    "symbol": "K_7",
+    "meaning": "operator form sqrt(lambda_max(G_q^1/2 G_r G_q^1/2)) of the residuals of the refreshed even fields",
+    "consumers": [
+     "FiniteRank/finite-rank-fields.py",
+     "even_residual_gram",
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.k7",
+    "ceilings": {
+     "at_frozen_radii": 0.004201369007623449,
+     "with_frozen_a": 0.00400792853643863,
+     "with_reoptimised_radii": 0.04152365994460571,
+     "meaning": "K7 <= 0.00420 at the frozen radii (a lowered to a_min); with the frozen decimal a, K7 <= 0.0040079; 0.0415 only with re-optimised radii"
+    },
+    "scalar_form_gr": "1/347500"
+   },
+   "massCoercivity": {
+    "value": "4251/100000",
+    "float": 0.04251,
+    "symbol": "a",
+    "meaning": "a <= 1/4 - eta1 - M2 - K7",
+    "consumers": [
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.massCoercivity",
+    "exact": "1476740481200067947/34732183152678165000"
+   },
+   "gradientCoercivity": {
+    "value": "103/1000",
+    "float": 0.103,
+    "symbol": "b",
+    "meaning": "b <= 1 - M1",
+    "consumers": [
+     "Correction"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.gradientCoercivity",
+    "exact": "1621047847/15629482575"
+   },
+   "r0": {
+    "value": "83/2500000",
+    "float": 3.32e-05,
+    "symbol": "r_0",
+    "meaning": "L2 radius of the profile correction",
+    "consumers": [
+     "Correction",
+     "ExactProfile",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.r0"
+   },
+   "r1": {
+    "value": "107/10000000",
+    "float": 1.07e-05,
+    "symbol": "r_1",
+    "meaning": "gradient radius of the profile correction",
+    "consumers": [
+     "Correction",
+     "ExactProfile",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.r1"
+   },
+   "hbudget_slack": 6.422223643336e-09,
+   "hgradient_slack": 3.136576e-13,
+   "hbudget_pool": {
+    "hbudget_slack": 6.422223643336e-09,
+    "epsU_max": 1.406422223643336e-06,
+    "M3_max": 10.280882566410218,
+    "A_max": 2.7259899686638165,
+    "I_max": 1.7409352907212625,
+    "a_min_at_frozen_radii": 0.04231655952881518,
+    "a_max_from_hgradient": 0.042794563797358104,
+    "meaning": "hbudget eps + M3 r0^2 <= a r0 at the frozen a and r0 leaves one slack shared by eps_U, K7 (through a), A and I (through M3); each maximum holds with the other values at their frozen targets"
+   }
+  },
+  "finite_rank_maps": {
+   "mapNorm": {
+    "value": "447/100",
+    "float": 4.47,
+    "symbol": "G^U",
+    "meaning": "L2 -> L2 norm of the even finite-rank map (U2 <= G^U r0)",
+    "consumers": [
+     "exact_split",
+     "ExactProfile"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.mapNorm",
+    "float_value": 4.250947328645391,
+    "rule": "up(1.05 x float, 3 digits), set here"
+   },
+   "pointwiseMapNorm": {
+    "value": "159/1000",
+    "float": 0.159,
+    "symbol": "G^U_inf",
+    "meaning": "|U2|_inf <= G^U_inf |U1|",
+    "consumers": [
+     "exact_split",
+     "ExactProfile",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.pointwiseMapNorm",
+    "float_value": 0.1462169084028702
+   },
+   "gradientMapNorm": {
+    "value": "311/1000",
+    "float": 0.311,
+    "symbol": "G^U_grad",
+    "meaning": "|grad U2|_inf (Frobenius) <= G^U_grad |U1|",
+    "consumers": [
+     "exact_split",
+     "ExactProfile",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.gradientMapNorm",
+    "float_value": 0.2867367805466149
+   },
+   "phiGram": {
+    "value": "479/100",
+    "float": 4.79,
+    "symbol": "g_phi",
+    "meaning": "lambda_max of the Gram of the even phi_j",
+    "consumers": [
+     "Profile.FiniteRank"
+    ],
+    "float_value": 4.55835647119242,
+    "rule": "up(1.05 x float, 3 digits), set here; not used by a closure inequality"
+   },
+   "supNorm": {
+    "value": "67/250",
+    "float": 0.268,
+    "symbol": "B^U",
+    "meaning": "sum_j (sup |phi_j|)^2 <= B^2",
+    "consumers": [
+     "Profile.FiniteRank"
+    ],
+    "float_value": 0.2545812803489615,
+    "rule": "up(1.05 x mesh value / 0.97, 3 digits), set here; not used by a closure inequality"
+   }
+  },
+  "determinant_route": {
+   "energyWeight": {
+    "value": "493/1000",
+    "float": 0.493,
+    "symbol": "c",
+    "meaning": "E-norm |grad h|^2 + c |h|^2 of the odd sector; (1 - theta) c <= 1/4 - eta1 - M2",
+    "consumers": [
+     "Ball.OddCapture",
+     "Determinant",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.energyWeight"
+   },
+   "oddCapture": {
+    "value": "5448501589/57887826525",
+    "float": 0.09412171636202228,
+    "symbol": "1 - theta",
+    "meaning": "1 - M1 (odd)",
+    "consumers": [
+     "Ball.OddCapture",
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.oddCapture"
+   },
+   "epsDet": {
+    "value": "93/2500000",
+    "float": 3.72e-05,
+    "symbol": "eps",
+    "meaning": "E -> E* norm of L_star - L_U (profile correction), C_L = 3^(-3/4) <= 4387/10000, tight maps",
+    "consumers": [
+     "Eigenvalue.UnstableEigenvalue"
+    ],
+    "lean": "NavierStokes.Nonuniqueness.Frozen.epsDet",
+    "float_value": 3.6791967506294895e-05
+   },
+   "acceptance": {
+    "rule": "beta = (1 - theta) - delta - eps * t_G > 0",
+    "delta_max": "1/100",
+    "tG_max": "1200/1",
+    "beta_at_window": "1142755373837/28943913262500",
+    "beta_at_window_float": 0.03948171636202228,
+    "tG_window_delta_0": 2530.15366564576,
+    "tG_window_delta_0.01": 2261.336461344685,
+    "odd_solves_float": {
+     "tG": 1069.458511205185,
+     "delta": 0.00021184424725410119,
+     "beta": 0.054126015497935304,
+     "tG_room": 0.1220631632055611,
+     "source": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/results/route-targets.json",
+     "meaning": "crude L2 dual bound of t_G and residual delta of the 25 odd solves (set 4) in float64; the certified values are slightly larger"
+    },
+    "meaning": "delta and t_G are outputs of the odd solves on the frozen candidate; the window holds for delta <= 1/100 and t_G <= 1200",
+    "consumers": [
+     "FiniteRank/finite-rank-fields.py",
+     "Determinant",
+     "Eigenvalue.UnstableEigenvalue"
+    ]
+   }
+  }
+ },
+ "exact_checks": {
+  "a <= 1/4 - eta1 - M2 - K7 (even)": true,
+  "b <= 1 - M1 (even)": true,
+  "g <= sqrt_g^2": true,
+  "hbudget: eps + (sqrt_g A + g I) r0^2 <= a r0": true,
+  "hgradient: a r0^2 <= 4 b r1^2": true,
+  "eps4^2 < 1 (even, odd)": true,
+  "0 <= eps3 < 1": true,
+  "p0 >= mu_max g (even, exact mu_max)": true,
+  "p0 >= mu_max g (odd, exact mu_max)": true,
+  "p0 >= mu_max g (even, decimal mu_max)": true,
+  "p0 >= mu_max g (odd, decimal mu_max)": true,
+  "g_odd >= lambda_max(G_q odd) (float)": true,
+  "eps_U^2 >= 1.2 |E^U|^2 (float, measured residual of the refined candidate)": true,
+  "(1 - theta) c <= 1/4 - eta1 - M2 (odd)": true,
+  "1 - theta - 1/100 - eps_det * 1200 > 0": true,
+  "t_G <= tG_max and delta <= delta_max for the odd solves (float)": true
+ },
+ "derived": {
+  "operator_form_eps4_values": {
+   "M1_even": "11674167167624/13025592643725",
+   "M2_even": "16216501692880892408/3618220142630298211875",
+   "M1_odd": "67424663608/74433012075",
+   "M2_odd": "93699329119522936/20675836480741633125",
+   "one_minus_theta": "7008348467/74433012075",
+   "meaning": "the route file's values with the Loewner eps4 targets"
+  },
+  "frozen_vs_operator_form": {
+   "b_margin_loss": 3.424652237271695e-05,
+   "tG_window_delta_0.01_operator_form": 2262.2702650174456
+  }
+ },
+ "alternatives": {
+  "componentwise_A": {
+   "A": "101/250",
+   "A_float": 0.3840968010183518,
+   "M3": "120142497/25000000",
+   "r0": "83/2500000",
+   "r1": "107/10000000",
+   "decimal_values_pass_hbudget_and_hgradient": true,
+   "A_max_at_target_r0": 2.7259899686638165,
+   "meaning": "A from norm_l2MatrixTransport_le, sqrt(sum_j sum_ki |D_j,ki|_inf^2); with it the radii grow to r0, r1 here and the decimal a, b still pass",
+   "active": false,
+   "note": "passes at the frozen radii; the frozen A uses norm_l2MatrixTransport_le_of_ae_sum_sq_le"
+  },
+  "talenti_constant": {
+   "active": false,
+   "note": "not needed: the constant of l4_ladyzhenskaya_gradient gives the window above"
+  }
+ },
+ "methods": {
+  "meaning": "rules and meshes of the certificates; the exact rules are fixed by the degrees, the meshes are plans whose binding condition is the stated tolerance",
+  "residual_energy": {
+   "rule": "exact tensor rule: quarterTrapezoidWeight in beta, quarterSinWeight in theta",
+   "beta_intervals": 2406,
+   "theta_intervals": 612,
+   "nodes": [
+    2407,
+    613
+   ],
+   "residualTrig_degrees": [
+    4810,
+    610
+   ],
+   "exactness": "squared residual: cosine series of degree 4M + 10 = 4810 < 2 * 2406 in beta and 4L + 10 = 610 <= 612 in theta",
+   "tables": [
+    "trigTable 2406 62",
+    "trigTable 612 62"
+   ],
+   "table_precision_bits": 62,
+   "lean_rule": "NavierStokes.Nonuniqueness.frozen_compactifiedResidualEnergy_eq_nodes",
+   "energy_margin": 0.20230524323255694
+  },
+  "compensation_maximum": {
+   "cells": [
+    512,
+    1024
+   ],
+   "vertices": [
+    513,
+    1025
+   ],
+   "radial_cell": "[i/512, (i+1)/512] (unit radius)",
+   "angular_cell": "(pi/2) [j/1024, (j+1)/1024]",
+   "table": "trigPi 1024 24, computed during elaboration",
+   "float_max": 4.469496390010697,
+   "budget": "287/64 + 3/80000 + 1247/80000 = 9/2",
+   "slack": 0.030503609989303015
+  },
+  "compensation_minimum": {
+   "tolerance": "per block: (tau - 2^22) 2^-24 + 3 * 35/2^28 + Frobenius norm of the cell remainders <= deltaQ",
+   "float_cell_error_budget": 0.00016026347912533758,
+   "blocks": [
+    64,
+    64
+   ],
+   "block_cells": [
+    32,
+    32
+   ],
+   "grid": "pi/4096",
+   "vertex_cells_per_block": "2^a x 2^c, a, c <= 5",
+   "block_table": "Profile/Data/Compensation/minimum-cover.json",
+   "second_differences": "radial step 2, angular step 1, bounds per block",
+   "table": "trigPi 2048 28, computed during elaboration",
+   "value_error": "35/2^28",
+   "vertices": 350840
+  },
+  "fluid_compensation": {
+   "mesh_line": "beta* = arctan(32/22) = arctan(16/11)",
+   "slope_table": "trigSlope 11 16 62 n, n <= 4820",
+   "float_minima": {
+    "inside": {
+     "candidate": {
+      "lambda_min": -0.19009423305577225,
+      "r": 18.39379309538276,
+      "theta": 1.5446163880149815,
+      "margin_to_eta1": 0.008905766944227761,
+      "mesh": [
+       3001,
+       1501
+      ]
+     },
+     "published": {
+      "lambda_min": -0.190094242874527,
+      "r": 18.39379309538276,
+      "theta": 1.5446163880149815,
+      "margin_to_eta1": 0.008905757125473007,
+      "mesh": [
+       3001,
+       1501
+      ]
+     }
+    },
+    "outside": {
+     "candidate": {
+      "lambda_min": -0.17243623823495682,
+      "r": 31.999999999999996,
+      "theta": 1.5707963267948963,
+      "margin_to_eta1": 0.026563761765043187,
+      "mesh": [
+       3001,
+       1501
+      ]
+     },
+     "published": {
+      "lambda_min": -0.1724362414503684,
+      "r": 31.999999999999996,
+      "theta": 1.5707963267948963,
+      "margin_to_eta1": 0.02656375854963161,
+      "mesh": [
+       3001,
+       1501
+      ]
+     }
+    }
+   },
+   "float_minima_source": "NavierStokes/Nonuniqueness/Computation/RefinedProfile/results/compensation-1200x150.json",
+   "margin_inside": 0.008905766944227761,
+   "margin_outside": 0.026563761765043187,
+   "planned_meshes": "coarse grid about 1600 x 1600 for second-derivative sups, vertex mesh about 2000 x 2000 with 3x3 Sylvester tests; planned cell error 1/500 inside r <= 32"
+  },
+  "fluid_compensation_gradient": {
+   "gradientTrig_degrees": [
+    2404,
+    304
+   ]
+  },
+  "ball_quadrature": {
+   "radial_rule": "Gauss-Legendre, about 900 nodes, remainder from |d^k j_l(alpha r)| <= alpha^k"
+  },
+  "root_enclosures": {
+   "cut": 100,
+   "root_enclosure_width_near_cut": "1/100",
+   "explicit_sign_checks": "Y l = 97..99, Z l = 96..99 at alpha = 100; l >= 100 symbolic"
+  },
+  "even_capture": {
+   "modes": 1257,
+   "captured": 19,
+   "K6_ldlt_margin": "3/10000",
+   "eps4_form": "Loewner form or norm form |w| / sqrt(lambda_min(G_E))"
+  },
+  "odd_capture": {
+   "modes": 1260,
+   "captured": 25,
+   "includes": "e_z (zeroMode)",
+   "K6_ldlt_margin": "3/10000"
+  },
+  "finite_rank_fields": {
+   "even_fields": 19,
+   "odd_fields": 25,
+   "odd_boundary_set": 4,
+   "odd_mu": 0,
+   "K7_target": "1/250",
+   "K7_scalar_alternative": "lambda_max(G_r) <= 1/347500",
+   "ball_eigenpairs": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/results/eig-besselbasis.mat"
+  },
+  "rounding_rules": {
+   "K6": "up(float + 3e-4, 4 digits)",
+   "eps4": "up(1.05 x float, 3 digits)",
+   "p0": "up(1.01 x float, 3 digits)",
+   "g": "up(1.001 x float, 3 digits)",
+   "A, I, maps": "up(1.05 x float, 3 digits), mesh sups divided by 0.97",
+   "eps_det": "up(1.01 x float, 3 digits)",
+   "r0, r1": "closure-route.py radii: three digits for the exact a, b, then raised in the last decimal place until the decimal a, b pass"
+  },
+  "trig_tables": [
+   {
+    "definition": "CAS.Numerics.trigTable 606 62",
+    "file": "Profile/Data/Trig/trig-pi-606.hex",
+    "sha256": "447a884cd83ef208872ef621bcf3803497a74af0090f9663be4269459744a884",
+    "entries": 2425
+   },
+   {
+    "definition": "CAS.Numerics.trigTable 612 62",
+    "file": "Profile/Data/Trig/trig-pi-612.hex",
+    "sha256": "09cd45e90674d8ce78c30d3870627ca8498f1339f1aa86b309e85e93c52ce5b4",
+    "entries": 2449
+   },
+   {
+    "definition": "CAS.Numerics.trigTable 2406 62",
+    "file": "Profile/Data/Trig/trig-pi-2406.hex",
+    "sha256": "a8810ce855619890c3f03688337c70726d58d38f744c4a6bfb857bd01b2f6053",
+    "entries": 9625
+   },
+   {
+    "definition": "CAS.Numerics.trigTable 1806 62",
+    "file": "Profile/Data/Trig/trig-pi-1806.hex",
+    "sha256": "77fb1678fbbb5a3f9145b586d1c3588a8f94cc07f747479813872463b2e9b781",
+    "entries": 7225
+   },
+   {
+    "definition": "CAS.Numerics.trigTable 304 62",
+    "file": "Profile/Data/Trig/trig-pi-304.hex",
+    "sha256": "297f63de2a5215c05b6944889bbf99eca6479797388b0aa4e0c05a697e2d5469",
+    "entries": 1217
+   }
+  ]
+ },
+ "published_candidate": {
+  "active": false,
+  "candidate": "NavierStokes.SpectralProfile.publishedCandidate (CandidateCoefficients 300 150)",
+  "route_file": {
+   "file": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/closure/route.json",
+   "sha256": "d1cfc92c41f6661a797aff045c754e25ad2ec7e6c5bf4979b4e7f419a5a0b5be"
+  },
+  "epsU": "1/20000",
+  "epsU_float": 4.997461430792279e-05,
+  "residualEnergyBound": "1/4259200000000",
+  "energy_float": 2.345475277259242e-13,
+  "r0": "69/50000",
+  "r1": "4433/10000000",
+  "epsDet": "31/20000",
+  "tG_window_delta_0": 60.723687975498244,
+  "tG_window_delta_0.01": 54.27207507227244,
+  "reason": "the determinant window of this candidate, t_G <= 54.3 for delta <= 1/100, lies far below the float64 bound of t_G of the odd solves",
+  "residual_energy rule": {
+   "beta_intervals": 606,
+   "theta_intervals": 612,
+   "nodes": [
+    607,
+    613
+   ],
+   "beta_degree": 1210
+  }
+ },
+ "provenance": {
+  "route_json": {
+   "file": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/closure/route-refined.json",
+   "sha256": "ae08ab8e0b4ef50b85acb5394ec78fb8d577b716fa225dd9b8244a8f2dc38b66"
+  },
+  "results": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/closure/results",
+  "results_sha256": {
+   "ball-capture-even.json": "0313b071bf610ae88a9a09e3ac0705cdb68c905e57d4c64b317f62c9de5782d8",
+   "ball-capture-odd.json": "f43a8d66acde7eebbb252a7048c111b578a0ecf6228132445a24159205c2288f",
+   "capture-count.json": "e3a42451f3b41f956e0ca08470f34811f3c18d4112dae3f628bd01c1c4b633ac",
+   "compensation-qmin.json": "e6909c47e0dece1536e4593f5982b6d76e84d984f89bfe80d5ee1db2c0a6aa10",
+   "eigenfunction-capture.json": "cd0f3613d904509f99f12149b84e54ef8893379e26574f0ecf91357c9ada78c9",
+   "eps4-forms.json": "c60c518148477aeeaff73cdb0f1884850ab2faa15b728e21f1c58c1dc407af7e",
+   "odd-phi-gram.json": "f97070d52485e53c20e24510b81b86f18ed707e8d8d8634e82b6c06db64aa79b",
+   "phi-residual-conv.json": "9155fbba5c975257de824ebf6daa1c73fef5bb0ee6056726256edc04b2a22831",
+   "phi-residual-structure.json": "2538a36a0fbaf19db96dea819441ef44a38da9a8a8c33bb60f577720df583c44",
+   "pointwise-bounds.json": "a64ef5df98b46babea78deeae296ce54ac6340a8903e3f8d46db59c7219191e4",
+   "projected-residual.json": "22dbac0211df5eddc256aef2a2198c8683407869b8215b3f72cfef67f15d6c32",
+   "rhs-spectrum.json": "51752940f1817abcf69bdfb3aa035a84c311d82cfed9e84731a4a954e5735f06",
+   "validate-fields.json": "45f89a989197b4ac9432be906e360e761548e4e9d713736a71ce763f5881ee5f",
+   "G_q_even.npy": "a0dafe57667cf8eb3e7186b4a941cd630bcdcbd32b4e5cff91e5d858768aebb8",
+   "G_q_odd.npy": "7f2f8a616e04892a83b3af6a39991f5a80ced4b829339cc232c5a5561a676d9b"
+  },
+  "results_note": "json digests are of the sorted-key dump without time_s fields",
+  "scripts_sha256": {
+   "ball-capture.py": "bba7d1fac71dc3b9e06b4eb6a541a50b91770c3961e1cc5a5f0e0f0142e72edd",
+   "closure-route.py": "48c32e868996426fdf32cd605cfbfeda3451678561778f062d1e6843f024b475",
+   "closure_fields.py": "cb98183a3d257faef6d88f9e01fad1a573fcc41a5c6d7b59bfb0bfc0ac6aa90b",
+   "compensation-qmin.py": "754cbe0fcf961ccc5849a55e196ac80e3876bf208a2c8699d74f348c09f021e7",
+   "eigenfunction-capture.py": "50daaef61c8f650711efd675ef7962632978eeabd05f28f39f7705d43ad799ff",
+   "eps4-forms.py": "5688ff6f2189b2d1f3de8fbcecc52dad9bb66a548f7cac841c81aa16ccf146e6",
+   "odd-phi-gram.py": "d9d8fc9cf36055789edf69e0df24c3bdb0d0387f07c96ad712742022035c920e",
+   "phi-residual-gram.py": "b888390811882f6d8fad75e562f5c12bfc4585293847bd267a132d211b66b105",
+   "phi-residual-structure.py": "6f0bfaee2363b2f30b14f6fb6b479e4faa8cd96719d1ca2e0575b891316de2ec",
+   "pointwise-bounds.py": "06075ce2b59a7a6ab20d4702776522da8216163c47a64d229261ea285fcfe5c8",
+   "projected-residual.py": "ccd4671fdcf1f98a1f0ef96cee3a9278744faf77e2ba50d3d0a3121ef612379d",
+   "rhs-spectrum.py": "a39fed5e6f19ccfb5e1ae0082880cd95e69b744342e433d832f33f04ee98757e",
+   "validate-fields.py": "644d01efe4a986cfff148bfff14a0d59a97ff49a72697633df0df220a5b4c0f1",
+   "BallEigenpairs/assemble.py": "fb4b5ff5a13254475889e445450e0ee5441cc1726495d0774cb23144860e7bb0",
+   "BallEigenpairs/besselbasis.py": "933f7d5cd2e238ef27f5490c9df748ab33eaab30c9d1f2a0c6716de9debf2b07",
+   "BallEigenpairs/capture-count.py": "fa6ff0e65433536ecb80d677ef9ab7481a91ada4563c82177510cb764e6e8aad",
+   "BallEigenpairs/closure-rerun.py": "7cabd6136c0a7c3c2da9b2ea0ed657eeb7d7baa831429f11b04e998c99d39b9c",
+   "BallEigenpairs/leanframe.py": "ef57305331a1d35f63af797366f33d358e349a1557337af798371f9a3136abfb",
+   "BallEigenpairs/solve.py": "e9b919cbbd6a6d4160b7a16dc909f83cc166b2f69a448946b12e94350a3d800d",
+   "BallEigenpairs/validate.py": "d8c04afdc293c5692a7588aa6685f0af87f17b0cd346922f7fddd8e666b375f0",
+   "BallEigenpairs/words.py": "141f2627de3845d5de451677e3e609eec18c987b84fe2e551f35280bed4daca3",
+   "RefinedProfile/candidate_io.py": "fac32f6a75cc42dd8c6b9f7fa7c51f9533495dcb5686057aa3ea2a2c383e530e",
+   "RefinedProfile/refine-profile.py": "6859a849b9ff677925e30a14245f88762a5714459e9f68c915c86004ce05bcbe",
+   "RefinedProfile/route-targets.py": "30e75ec8aaa7c5f89227d654464660b5dd134d28df3a4640823c71cf19957d1f"
+  },
+  "closure_run_order": "closure-route.py and BallEigenpairs/closure-rerun.py docstrings"
+ }
+}

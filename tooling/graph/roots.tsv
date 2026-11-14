@@ -1,0 +1,38 @@
+# name	level	role
+# The main theorems of the ladder at levels 0 to 3 and 4 to 8 (README, "What it covers"), and the
+# library theorems of scripts/PrintAxioms.lean. Together the rows are the theorems of that script and
+# the five theorems of levels 0 to 3 of scripts/PrintAxiomsModels.lean; levels 2.5, 3.5 and 4.5 have
+# no row. `main` rows are the roots of the reachability analyses. A `library` row gets a
+# skeleton, a row that compares it with the main theorems, and a row in the table that takes every
+# row of this file as a root. A name that is not a constant in scope stops the export and the
+# analysis.
+PowerODE.blowup	0	main
+Burgers.gradient_blowup	1	main
+Heat.blowup	2	main
+Heat.lifespan_le	2	main
+Stretching.blowup	3	main
+DeGregorio.blowup	4	main
+DeGregorioBlowup.deGregorio_blowup	4	main
+DeGregorioBlowup.deGregorio_blowup_extended	4	main
+forced_boussinesq_affine_core_blowup	5	main
+boussinesq_smooth_force_blowup	5	main
+euler_smooth_force_blowup	6	main
+Euler.euler_breakdown_R3	6	main
+Euler.exists_compact_smooth_euler_singularity	6	main
+NavierStokes.Comparator.navier_stokes_breakdown_R3	7	main
+NavierStokes.Comparator.navier_stokes_breakdown_periodic	7	main
+NavierStokes.nonuniqueness	8	main
+DeGregorio.blowup_unique	4	library
+BoussinesqBlowup.Num.Cert.gradientBlowup	5	library
+AffineCore.StaircaseBlowupStatement.proof	5	library
+EulerBlowup.Num.Cert.theorem01prime	6	library
+Euler.exists_compact_smooth_euler_gradient_blowup	6	library
+NavierStokesR3.theorem_1_1	7	library
+NavierStokes.PeriodicPaper.periodic_corollary	7	library
+NavierStokes.Nonuniqueness.Statement.of_unstableProfile	8	library
+NavierStokes.Nonuniqueness.theorem2	8	library
+NavierStokes.Nonuniqueness.unstableProfile	8	library
+NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates	8	library
+NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo	8	library
+NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert	8	library
+NavierStokes.Nonuniqueness.abs_integral_inner_frozenStationaryResidual_le	8	library

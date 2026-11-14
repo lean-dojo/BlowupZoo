@@ -1,0 +1,1650 @@
+{
+  "lemmas": [
+    {
+      "id": "lemma-3-2a",
+      "title": "Lemma 3.2(a): the mean inverse",
+      "statement": "For smooth data satisfying the hypotheses of Section 3 there is a growth constant $R = P^c$ such that for every integer $d \\ge 10$ and every $h_0 > 0$ the following holds. An angle-independent smooth force $f$ of shift $d - 10$ with the constant profile $h_0$ gives, through the mean problem, fields $B$, $B_t$ and $d \\bar q$ of shift $d$ with the same profile. These fields satisfy $B_t + M B + d \\bar q = f$ and $d \\cdot B = 0$, and the initial trace $B(0)$ is supported in $\\{|\\ell y| \\le 2\\}$.",
+      "paper": "[Lemma 3.2, p. 17](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=17), part (a); [the mean inverse](04-mean.md).",
+      "lean": [
+        {
+          "name": "Euler.MeanPacketProvider.SobolevData.path_envelope_bounds",
+          "file": "Euler/Mean.lean",
+          "line": 171
+        }
+      ],
+      "rows": [
+        {
+          "words": "smooth data satisfying the hypotheses of Section 3",
+          "lean": [
+            {
+              "text": "theorem path_envelope_bounds (E : SobolevData D ι q R)",
+              "file": "Euler/Mean.lean",
+              "line": 171
+            },
+            {
+              "text": "frame_bound : ∀ n t x,",
+              "file": "Euler/Mean/Packets/Data/SobolevData.lean",
+              "line": 95
+            },
+            {
+              "text": "frame_derivative_bound : ∀ n t x,",
+              "file": "Euler/Mean/Packets/Data/SobolevData.lean",
+              "line": 98
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "The data `D` carry the equations $F_t = MF$ and $F_{tt} = -HF$ and the coercivity of Section 3. The only bounds of every order are those of `E`: Gevrey bounds for $F$ and for $F_t$. The paper also assumes Gevrey bounds for $F_{tt}$, $M$ and $H$. Section 4 says how the Hessian leaves the form."
+        },
+        {
+          "words": "there is a growth constant $R = P^c$",
+          "lean": [
+            {
+              "text": "radius_budget : 2*M*(sobolevCoefficientRadius ι Rc+1) ≤ R",
+              "file": "Euler/Mean/Packets/Data/SobolevData.lean",
+              "line": 84
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The radius is a parameter of the hypothesis: `SobolevData` asks that it absorb the costs of the inverse, in this field and the two after it, and the theorem holds for every such radius. That one exists, with an explicit value in terms of the bounds of $F$ and $F_t$, of the boundary coefficient $L$ and of a bound for $S^{-1}$, is the definition [`sourceMeanBudget`](../../../Euler/Packets/Parent/Mean/Budget.lean#L128), where the lemma is applied; it also uses $\\det F = 1$ and $S \\le 1$."
+        },
+        {
+          "words": "for every integer $d \\ge 10$ and every $h_0 > 0$",
+          "lean": [
+            {
+              "text": "{raw : VectorField} (G : Forcing D raw) (d : ℕ) (A : ℝ) (hA : 0 ≤ A)",
+              "file": "Euler/Mean.lean",
+              "line": 174
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Every shift $d \\ge 0$ of the force and every amplitude $A \\ge 0$, which is $h_0$. In the paper $d$ is the shift of the output, so its $d - 10$ is the $d$ of Lean."
+        },
+        {
+          "words": "An angle-independent smooth force $f$ of shift $d - 10$ with the constant profile $h_0$",
+          "lean": [
+            {
+              "text": "(hb : ∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.path) n a ≤",
+              "file": "Euler/Mean.lean",
+              "line": 175
+            },
+            {
+              "text": "A*majorant R d n) :",
+              "file": "Euler/Mean.lean",
+              "line": 176
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "`block directions q … n a` is the sum, over words of length $n$ in the given directions, of the $H^q$ norms of the derivatives of the force translated by $a$, uniformly in time, and `majorant R d n` is $R^{n+d} ((n+d)!)^2$. The bound is asked for every translate, which is the bound at $a = 0$ since the norms are translation invariant. The Sobolev order $q$ is arbitrary; the paper fixes $s = 6$."
+        },
+        {
+          "words": "fields $B$, $B_t$ and $d \\bar q$ of shift $d$ with the same profile",
+          "lean": [
+            {
+              "text": "A*(E.velocityAmplitude*majorant R (d+2) n)) ∧",
+              "file": "Euler/Mean.lean",
+              "line": 178
+            },
+            {
+              "text": "A*(E.derivativeAmplitude*majorant R (d+3) n)) ∧",
+              "file": "Euler/Mean.lean",
+              "line": 180
+            },
+            {
+              "text": "A*(E.pressureAmplitude*majorant R (d+3) n)) := by",
+              "file": "Euler/Mean.lean",
+              "line": 182
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "From a force of shift $d$, Lean gives $B$ at shift $d + 2$ and $B_t$, $d \\bar q$ at shift $d + 3$, with the profile multiplied by three constants of the data. So it spends three shifts where the paper allows ten, and keeps a constant where the paper has none. A bound with a constant $C$ at shift $d + 3$ gives the bound of the paper at shift $d + 10$ when $C \\le R^7$, because the majorant grows by at least the factor $R$ with each shift. This last step is an argument on paper; the expansion carries the constants instead."
+        },
+        {
+          "words": "These fields satisfy $B_t + M B + d \\bar q = f$ and $d \\cdot B = 0$, and the initial trace $B(0)$ is supported in $\\{|\\ell y| \\le 2\\}$",
+          "lean": [
+            {
+              "text": "theorem equation (t : Icc (0 : ℝ) D.T) (x : ℝ^3) (θ : ℝ) :",
+              "file": "Euler/Mean/Packets/Data/Provider.lean",
+              "line": 129
+            },
+            {
+              "text": "tsupport (fun x ↦ (meanSolve D raw).1 (0,(x,θ))) ⊆ {x : ℝ^3 | ‖D.ℓ • x‖ ≤ 2} := by",
+              "file": "Euler/Mean/Packets/Data/Contract.lean",
+              "line": 62
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The theorem printed above has the bounds only. The equation, the constraint and the support are separate theorems of the library, quoted here: `Forcing.equation`, `meanSolve_divergence` in the file of the second quote, and `meanSolve_initial_support`. The constraint is stated as $\\operatorname{div}_y (F^{-1} B) = 0$, which is $d \\cdot B = 0$ by the Jacobian identity when $\\det F = 1$."
+        }
+      ],
+      "verdict": "The bounds of Lemma 3.2(a), from weaker hypotheses on the coefficients, with fewer shifts and explicit constants. The radius is a hypothesis, and the equation is stated in other theorems."
+    },
+    {
+      "id": "lemma-3-2b",
+      "title": "Lemma 3.2(b): the transverse inverse",
+      "statement": "For smooth data satisfying the hypotheses of Section 3, and with the growth constant $R = P^c$ of part (a), the following holds for every integer $d \\ge 10$ and every $h_0 > 0$. Let $t_0 > 0$. Let the force $f$ have zero angle mean and spatial support in $|y| \\le 1/2$, and let it have shift $d - 10$ with the profile $h = h_0$ on $[0, t_0]$ and $h = h_0 \\, g$ on $[t_0, S]$, where $g$ is the propagator profile of Section 3. Solve the transverse problem with zero displacement at both ends of the history interval, continued forward. Then $A$, $A_t$, $\\pi$, $C_A$ and $C_{A,t}$ have shift $d$ with the profile $h$, and so have $Q_A$ and $d \\pi$. The solution is transverse, $m \\cdot A = 0$, the fields keep zero angle mean, and any closed set that contains the support of the force at every time contains theirs.",
+      "paper": "[Lemma 3.2, p. 17](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=17), part (b); [the transverse inverse](05-transverse.md).",
+      "lean": [
+        {
+          "name": "Euler.TransversePacketJoin.Budget.velocity_bound",
+          "file": "Euler/Transverse.lean",
+          "line": 187
+        },
+        {
+          "name": "Euler.TransversePacketJoin.Budget.corrector_time_bound",
+          "file": "Euler/Transverse.lean",
+          "line": 320
+        }
+      ],
+      "rows": [
+        {
+          "words": "For smooth data satisfying the hypotheses of Section 3",
+          "lean": [
+            {
+              "text": "(L : Budget D τ hτ hτT ι q) {raw : VectorField} (G : Forcing P D raw)",
+              "file": "Euler/Transverse.lean",
+              "line": 173
+            },
+            {
+              "text": "(hF : ∀ n t x, ‖iteratedFDeriv ℝ n (D.F.field t : ℝ^3 → EndSpace) x‖ ≤ C * majorant R 0 n)",
+              "file": "Euler/Packets/Parent/JoinedBudget.lean",
+              "line": 63
+            },
+            {
+              "text": "inverse_bound : ∀ n t x,",
+              "file": "Euler/Transverse/Packets/Budgets/Normal.lean",
+              "line": 76
+            },
+            {
+              "text": "strain_bound : ∀ n t x,",
+              "file": "Euler/Transverse/Packets/Budgets/Normal.lean",
+              "line": 80
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "The data `D` hold $F$, $F_t$, $F^{-1}$ and $M$ with $F_t = M F$, and no Hessian. The budget for $A$ and $A_t$ is built from Gevrey bounds for $F$ and $F_t$ (second quote, from `sourceJoinedBudget`); the bounds for $\\pi$, its gradient, $C_A$ and $C_{A,t}$ take a second budget, `NormalBudget`, with Gevrey bounds for $F^{-1}$ and $M$ as well. The paper also assumes Gevrey bounds for $F_{tt}$ and $H$. Section 5 says how the Hessian leaves the form."
+        },
+        {
+          "words": "with the growth constant $R = P^c$ of part (a)",
+          "lean": [
+            {
+              "text": "R : ℝ",
+              "file": "Euler/Transverse/Packets/Budgets/Basic.lean",
+              "line": 79
+            },
+            {
+              "text": "forcing_radius : sobolevCoefficientRadius ι (4*Ri) ≤ R",
+              "file": "Euler/Transverse/Packets/Budgets/Basic.lean",
+              "line": 101
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The radius is a field of the hypothesis `Budget`, which asks in five fields that it absorb the costs of the inverse, and the theorems hold for every such budget. That one exists for a parent is the definition [`sourceJoinedBudget`](../../../Euler/Packets/Parent/JoinedBudget.lean#L59), where the lemma is applied."
+        },
+        {
+          "words": "the following holds for every integer $d \\ge 10$ and every $h_0 > 0$",
+          "lean": [
+            {
+              "text": "(A : ℝ) (hA : 0 ≤ A) (d : ℕ)",
+              "file": "Euler/Transverse.lean",
+              "line": 175
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Every shift $d \\ge 0$ of the force and every amplitude $A \\ge 0$, which is $h_0$; the $d - 10$ of the paper is the $d$ of Lean, as in [§](lemmas.json#lemma-3-2a)."
+        },
+        {
+          "words": "Let $t_0 > 0$.",
+          "lean": [
+            {
+              "text": "{D : Data U} {τ : ℝ} {hτ : 0 < τ} {hτT : τ < D.T}",
+              "file": "Euler/Transverse.lean",
+              "line": 171
+            }
+          ],
+          "grade": "Same",
+          "why": "The activation time is $\\tau$, with $0 < \\tau < T$."
+        },
+        {
+          "words": "Let the force $f$ have zero angle mean and spatial support in $|y| \\le 1/2$",
+          "lean": [
+            {
+              "text": "path : C(Icc (0 : ℝ) D.T,Supported P ℝ^3 D.support D.support_measurable)",
+              "file": "Euler/Transverse/Packets/Forcing.lean",
+              "line": 56
+            },
+            {
+              "text": "mean_zero : ∀ t, average P (path t : CylinderL2 P ℝ^3) = 0",
+              "file": "Euler/Transverse/Packets/Forcing.lean",
+              "line": 66
+            },
+            {
+              "text": "support_subset : D.support ⊆ neighborhood",
+              "file": "Euler/Transverse/Packets/Forward/Bounds.lean",
+              "line": 166
+            },
+            {
+              "text": "neighborhood_halfball : ∀ x ∈ neighborhood, ‖x‖ ≤ (1/2 : ℝ)",
+              "file": "Euler/Transverse/Packets/Forward/Bounds.lean",
+              "line": 168
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The force is supported in the fixed compact set `D.support` of the data, and the budget asks that this set have an open neighbourhood inside the ball $|y| \\le 1/2$. So Lean treats forces supported in a compact subset of the open half ball that is fixed with the data. The zero angle mean is the same."
+        },
+        {
+          "words": "let it have shift $d - 10$ with the profile $h = h_0$ on $[0, t_0]$ and $h = h_0 \\, g$ on $[t_0, S]$",
+          "lean": [
+            {
+              "text": "(hforce : ∀ n, block directions q (fun a ↦ pathTranslate P a",
+              "file": "Euler/Transverse.lean",
+              "line": 176
+            },
+            {
+              "text": "A * majorant L.R d n)",
+              "file": "Euler/Transverse.lean",
+              "line": 178
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The force is divided by `L.fullProfile`, which is $1$ on $[0, \\tau]$ and $g(t - \\tau)$ after, with $\\tau = t_0$. Its shift is $d$ and its amplitude $A$ is $h_0$; the paper counts $d$ at the output."
+        },
+        {
+          "words": "Solve the transverse problem with zero displacement at both ends of the history interval, continued forward.",
+          "lean": [
+            {
+              "text": "theorem velocity_bound (n : ℕ) :",
+              "file": "Euler/Transverse.lean",
+              "line": 187
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The solution is `velocityPath τ hτ hτT B G` of the printed theorem: the history solution of the coercive problem of Section 5 on $[0, \\tau]$, joined at $\\tau$ to the forward solution. It is a definition of the library and not a hypothesis."
+        },
+        {
+          "words": "Then $A$, $A_t$, $\\pi$, $C_A$ and $C_{A,t}$ have shift $d$ with the profile $h$",
+          "lean": [
+            {
+              "text": "(L.velocityCost*A)*majorant L.R (d+3) n :=",
+              "file": "Euler/Transverse.lean",
+              "line": 190
+            },
+            {
+              "text": "(3*L.pressureAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+              "file": "Euler/Transverse.lean",
+              "line": 295
+            },
+            {
+              "text": "(L.correctorTimeAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+              "file": "Euler/Transverse.lean",
+              "line": 323
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Six theorems of this file: $A$, $A_t$ and $\\pi$ at shift $d + 3$, and $\\nabla_y \\pi$, $C_A$ and $C_{A,t}$ at shift $d + 4$, each with an explicit amplitude times $A$; the first and the last are printed. The remark on constants and shifts of [§](lemmas.json#lemma-3-2a) applies."
+        },
+        {
+          "words": "and so have $Q_A$ and $d \\pi$",
+          "lean": [
+            {
+              "text": "theorem potentialPath_normalized_bound (n : ℕ) :",
+              "file": "Euler/Transverse/Packets/Corrector/Bounds.lean",
+              "line": 73
+            },
+            {
+              "text": "theorem WordBound.normalized_slowPressure",
+              "file": "Euler/Packets/Cylinder/Budgets/Weighted/Advection.lean",
+              "line": 100
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "No theorem about this solution states the two bounds. Lean bounds $\\nabla_y \\pi$ (previous row). The bound for $Q_A$ at the shift of $A$ and the bound for $d \\pi = F^{-T} \\nabla_y \\pi$ are the two general lemmas quoted, which take the bound of the row above and coefficient bounds as hypotheses; the expansion applies them."
+        },
+        {
+          "words": "The solution is transverse, $m \\cdot A = 0$, the fields keep zero angle mean, and any closed set that contains the support of the force at every time contains theirs",
+          "lean": [
+            {
+              "text": "⟪D.normalField (t,(x,θ)),vector τ hτ hτT B G (t,(x,θ))⟫_ℝ = 0 := by",
+              "file": "Euler/Transverse/Packets/Joined/Provider.lean",
+              "line": 47
+            },
+            {
+              "text": "theorem velocityPath_mean_zero (t : Icc (0 : ℝ) D.T) : average P (velocityPath τ hτ hτT B G t) =",
+              "file": "Euler/Transverse/Packets/Joined/Support.lean",
+              "line": 107
+            },
+            {
+              "text": "velocityPath τ hτ hτT B G t ∈ Supported P ℝ^3 D.support D.support_measurable :=",
+              "file": "Euler/Transverse/Packets/Joined/Support.lean",
+              "line": 101
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the two theorems printed: these are separate theorems, quoted here. The support statement is for the fixed support set `D.support` of the data, which contains the support of the force, and not for an arbitrary closed set."
+        }
+      ],
+      "verdict": "The bounds of Lemma 3.2(b) for a positive activation time, from weaker hypotheses on the coefficients, with three or four shifts and explicit amplitudes; the case $t_0 = 0$ and the primary have bounds of the same form. The radius is a hypothesis, the support of the force is a fixed compact set, the bounds for $Q_A$ and $d \\pi$ are general lemmas, and transversality, zero mean and the support are separate theorems."
+    },
+    {
+      "id": "lemma-3-3",
+      "title": "Lemma 3.3: the correction",
+      "statement": "For the truncated velocity and pressure $(W^a, q^a)$ of Section 6 there is a smooth velocity correction $e$ on $[0, S] \\times \\mathbb{R}^3 \\times \\mathbb{T}$ with $e(0) = 0$ and $\\operatorname{div}_D e = 0$ that solves the correction equation with a vector pressure $\\mathsf{p}_e$, $D \\times \\mathsf{p}_e = 0$. The correction satisfies $\\sup_t \\|e(t)\\|_{\\rho_*} \\le P^c \\Delta_k$ at a fixed radius $\\rho_* = P^{-c}$, with $\\Delta_k = \\exp(-k^{\\vartheta/2})$. The same bound holds for $e_t$ and $\\mathsf{p}_e$. There is a smooth scalar $q_e$ with $\\nabla_y q_e = \\kappa \\, \\mathsf{p}_e(t, y, k m_0 \\cdot y)$, and the corrected fields restricted to the phase graph form an exact Euler solution on $[0, S]$, smooth and odd, whose initial increment is $\\ell \\, W^a(0, y, k m_0 \\cdot y)$.",
+      "paper": "[Lemma 3.3, p. 24](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=24); [the correction](07-correction.md).",
+      "lean": [
+        {
+          "name": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+          "file": "Euler/Correction.lean",
+          "line": 184
+        }
+      ],
+      "rows": [
+        {
+          "words": "For the truncated velocity and pressure $(W^a, q^a)$ of Section 6",
+          "lean": [
+            {
+              "text": "(D : CorrectionData period ((q + 1) + 1) (Icc (0 : ℝ) S))",
+              "file": "Euler/Correction.lean",
+              "line": 185
+            },
+            {
+              "text": "(hz : ∀ t, value period (D.approximation t) ∈ divergenceFreeSpace period D.κ D.direction) :",
+              "file": "Euler/Correction.lean",
+              "line": 208
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "The theorem is for any correction data: a metric, the coefficients of the lower-order term, an approximation $z^a$ with $\\operatorname{div}_D z^a = 0$ and a residual, with budgets for them. The truncated packet is one instance, built in `Euler/Packets/Correction/`."
+        },
+        {
+          "words": "there is a smooth velocity correction $e$ on $[0, S] \\times \\mathbb{R}^3 \\times \\mathbb{T}$",
+          "lean": [
+            {
+              "text": "∃ e : C(Icc (0 : ℝ) S, SobolevSpace period (q + 1)),",
+              "file": "Euler/Correction.lean",
+              "line": 211
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "One finite Sobolev order: $e$ is a continuous path in $H^{q+1}$ of the cylinder, for a given $q \\ge 6$. The corrections of all orders agree by uniqueness and give the smooth correction: [`finite_exists`](../../../Euler/Correction/AllOrder/Drift/Finite.lean#L46) and [`pointField_smooth`](../../../Euler/Correction/AllOrder/Drift/Correction.lean#L175), which is smoothness in $(y, \\theta)$ at each time, with a jointly continuous representative and first time derivative."
+        },
+        {
+          "words": "$e(0) = 0$ and $\\operatorname{div}_D e = 0$",
+          "lean": [
+            {
+              "text": "e ⟨0, le_rfl, hS.le⟩ = 0 ∧",
+              "file": "Euler/Correction.lean",
+              "line": 212
+            },
+            {
+              "text": "(∀ t, value period (e t) ∈ divergenceFreeSpace period D.κ D.direction) ∧",
+              "file": "Euler/Correction.lean",
+              "line": 213
+            }
+          ],
+          "grade": "Same",
+          "why": "At time zero, and at every time."
+        },
+        {
+          "words": "that solves the correction equation with a vector pressure $\\mathsf{p}_e$",
+          "lean": [
+            {
+              "text": "HasDerivAt (fun r ↦ truncateOperator period q (extendPath S hS.le e r))",
+              "file": "Euler/Correction.lean",
+              "line": 220
+            },
+            {
+              "text": "(Dlow.pressure period hq ⟨t, ht.1.le, ht.2.le⟩ (e ⟨t, ht.1.le, ht.2.le⟩))) t := by",
+              "file": "Euler/Correction.lean",
+              "line": 223
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The last clause is the equation in $H^q$ at interior times: $e_t$ equals minus the source $b \\cdot \\nabla e + Z(e) + r^a$ minus the metric applied to the pressure. The pressure is not an unknown: it is `Dlow.pressure`, the pressure inverse applied to the source."
+        },
+        {
+          "words": "$D \\times \\mathsf{p}_e = 0$",
+          "lean": [
+            {
+              "text": "theorem CorrectionData.pressure_mem_gradient {q : ℕ} {T : Type*} [TopologicalSpace T]",
+              "file": "Euler/Correction/Equation/Evolution/Euler.lean",
+              "line": 59
+            },
+            {
+              "text": "value period (D.pressure period hq t e) ∈ gradientSpace period D.κ D.direction := by",
+              "file": "Euler/Correction/Equation/Evolution/Euler.lean",
+              "line": 61
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed. A separate theorem, quoted here, says that the pressure lies in the closed span of the lifted gradients, which is the form of $D \\times \\mathsf{p}_e = 0$ that the scalar potential of the row before the last uses."
+        },
+        {
+          "words": "The correction satisfies $\\sup_t \\|e(t)\\|_{\\rho_*} \\le P^c \\Delta_k$ at a fixed radius $\\rho_* = P^{-c}$",
+          "lean": [
+            {
+              "text": "(∀ (P : ℕ) (_ : P ≤ N) (hP : P + 6 ≤ q + 1) t,",
+              "file": "Euler/Correction.lean",
+              "line": 215
+            },
+            {
+              "text": "energyNorm period P hP (R t) (K.operatorPath period t) (e t) ≤ Δ / 2) ∧",
+              "file": "Euler/Correction.lean",
+              "line": 218
+            },
+            {
+              "text": "(hsmall : 2 * B.full.residual * Real.exp (3 * C * S) ≤ Δ / 2)",
+              "file": "Euler/Correction.lean",
+              "line": 206
+            },
+            {
+              "text": "(hdecay : 2 * C * (B.drift + Δ) * S ≤ ρ0 / 2) (hscale : ρ0 * B.full.Rc ≤ 1)",
+              "file": "Euler/Correction.lean",
+              "line": 205
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The weighted energy $X_m$ of $e$ at the radius $R(t) = \\rho_0 - 2C(B_0 + \\Delta)t \\ge \\rho_0/2$, in the metric $K$, is at most $\\Delta / 2$, for every $0 < \\Delta \\le 1$ with $2 R_k e^{3CS} \\le \\Delta / 2$. The theorem printed has this for the cutoffs $m$ with $m \\le N = q - 4$ and $m + 6 \\le q + 1$, that is for $m \\le q - 5 = N - 1$; a bound at every cutoff comes only after the orders are assembled, each cutoff $m$ from the order $q = m + 6$, in [`Budget.fieldTower_energy`](../../../Euler/Correction/AllOrder/Drift/Correction.lean#L97). The paper's $\\Delta_k$ is one such $\\Delta$, and its norm at the radius $\\rho_*$ is bounded by a power of $P$ times this energy; for the packet the bound with one constant at every cutoff is in [`initialized_uniform_flow_and_shear`](../../../Euler/Packets/Initialized/Uniform/Flow.lean#L265)."
+        },
+        {
+          "words": "The same bound holds for $e_t$ and $\\mathsf{p}_e$",
+          "lean": [
+            {
+              "text": "theorem Budget.pressureTower_reducedNorm_delta",
+              "file": "Euler/Correction/AllOrder/Drift/Pressure/Bounds.lean",
+              "line": 176
+            },
+            {
+              "text": "theorem Budget.timeDerivativeTower_reducedNorm_delta",
+              "file": "Euler/Correction/AllOrder/Drift/Pressure/Bounds.lean",
+              "line": 188
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed: two separate theorems, at the reduced radius."
+        },
+        {
+          "words": "There is a smooth scalar $q_e$ with $\\nabla_y q_e = \\kappa \\, \\mathsf{p}_e(t, y, k m_0 \\cdot y)$",
+          "lean": [
+            {
+              "text": "∇ (B.normalizedGraphPotential period k t) x =",
+              "file": "Euler/Correction/AllOrder/Drift/Pressure/Basic.lean",
+              "line": 101
+            },
+            {
+              "text": "A.κ • B.pointPressure period t (cylinderGraph period k A.direction x) :=",
+              "file": "Euler/Correction/AllOrder/Drift/Pressure/Basic.lean",
+              "line": 102
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed: a separate theorem, quoted here."
+        },
+        {
+          "words": "the corrected fields restricted to the phase graph form an exact Euler solution on $[0, S]$, smooth and odd, whose initial increment is $\\ell \\, W^a(0, y, k m_0 \\cdot y)$",
+          "lean": [
+            {
+              "text": "theorem exact_source_euler",
+              "file": "Euler/Packets/Exact/Physical/Euler.lean",
+              "line": 234
+            },
+            {
+              "text": "-reflection period (B.commonPath period t) = B.commonPath period t :=",
+              "file": "Euler/Correction/AllOrder/Drift/Correction.lean",
+              "line": 183
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed. That the corrected fields solve Euler's equations is `exact_source_euler`; the parity is `commonPath_odd`; the initial increment follows from $e(0) = 0$ and is used in [§](lemmas.json#proposition-3-1-initial)."
+        }
+      ],
+      "verdict": "The existence and the energy bound of Lemma 3.3 at one Sobolev order, for general correction data. The other conclusions of the lemma are separate theorems of the library."
+    },
+    {
+      "id": "proposition-3-1",
+      "title": "Proposition 3.1, Claims 1 and 2: the gradient, the pressure Hessian and the particle map",
+      "statement": "Let $t_0 > 0$. Let the parent satisfy the hypotheses of Section 3 with data bound $P$, and let the frequency satisfy $P^Q \\le k^{\\vartheta/100}$. Then there is a smooth odd exact Euler solution $u_{\\mathrm{new}}$ on $[0, S]$ with pressure $p_{\\mathrm{new}}$. At $x = X(t, \\ell y)$ with $\\theta = k \\, m_0 \\cdot y$, $\\nabla u_{\\mathrm{new}} - \\nabla u = \\alpha \\chi_1 \\, v \\otimes m \\, f_\\delta'(\\theta) + O(k^{-1/4})$ and $\\nabla^2 p_{\\mathrm{new}} - \\nabla^2 p = -2 \\alpha \\chi_1 (m \\cdot M v) \\frac{m \\otimes m}{D_m} f_\\delta'(\\theta) + O(k^{-1/4})$, uniformly in space and on $[0, S]$. If the particle map of the parent obeys the label bound (3.15) of the paper, $\\sum_{|I| = n} \\sup_t \\| \\partial_a^I (X - \\mathrm{id}, X_t, X_{tt}) \\|_{H^s} \\le K_h^{n+1} (n!)^2$ for all $n$, with a constant $K_h \\le P^{c_0}$, the particle map of $u_{\\mathrm{new}}$ obeys the same bound with the constant $k^{C_*}$, $C_* = 10(s + 2)$.",
+      "paper": "[Proposition 3.1, p. 13](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=13), Claims 1 and 2; [one packet](08-packet.md).",
+      "lean": [
+        {
+          "name": "Euler.ParentPacketFrames.LabelData.joined_uniform_child",
+          "file": "Euler/Packets.lean",
+          "line": 294
+        }
+      ],
+      "rows": [
+        {
+          "words": "Let the parent satisfy the hypotheses of Section 3 with data bound $P$",
+          "lean": [
+            {
+              "text": "(hW : Euler.PacketRadiusPolynomial.RadiusPrimitives J.mean J.linear J.normal",
+              "file": "Euler/Packets.lean",
+              "line": 264
+            },
+            {
+              "text": "(hprofile : ∀ t, α * J.linear.fullProfile t ≤ W)",
+              "file": "Euler/Packets.lean",
+              "line": 268
+            },
+            {
+              "text": "variable {A : Parent} (L : LabelData A) (I : ParticleInverse A) (H : LowBounds A)",
+              "file": "Euler/Packets.lean",
+              "line": 255
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The hypotheses are records: the parent `A` with its label data `L` and its one-sided bounds `H`, and the inputs `J` with the budgets of the two inverses at one radius; the propagator bound of hypothesis 3 is a field of `J.linear`. The number `W` is $P$: it bounds the times and their inverses, the budgets, $\\delta^{-1}$ and the endpoint, and `hprofile` is $\\sup \\alpha g \\le P$. Lean assumes more in one respect: the label data `L` and the bound `hKk` are hypotheses of the whole theorem, so the first claim is stated under the label bound, which the paper assumes for the second claim only. The first claim without the label bound, under budgets for the coefficients, is [`initialized_uniform_flow_and_shear`](../../../Euler/Packets/Initialized/Uniform/Flow.lean#L265)."
+        },
+        {
+          "words": "let the frequency satisfy $P^Q \\le k^{\\vartheta/100}$",
+          "lean": [
+            {
+              "text": "(hfrequency : Euler.PacketInitializedOutputCost.uniformConstant *",
+              "file": "Euler/Packets.lean",
+              "line": 270
+            },
+            {
+              "text": "(k : ℝ) (hk : UniversalFrequency k)",
+              "file": "Euler/Packets.lean",
+              "line": 269
+            },
+            {
+              "text": "(hKk : L.K ≤ k) (hinv : A.ell⁻¹ ≤ k ^ (3 / 4 : ℝ))",
+              "file": "Euler/Packets.lean",
+              "line": 272
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "`hfrequency` is the condition with an explicit constant and power, and `smallPower k` is $k^{\\vartheta/100}$. The lower bounds on $k$ that do not depend on the parent, the paper's $k \\ge k_0(c_0)$, are `UniversalFrequency k`. Two more hypotheses, $K_h \\le k$ and $\\ell^{-1} \\le k^{3/4}$, follow in the paper from the label bound (3.15), with $K_h \\le P^{c_0}$, and the frequency condition."
+        },
+        {
+          "words": "there is a smooth odd exact Euler solution $u_{\\mathrm{new}}$ on $[0, S]$ with pressure $p_{\\mathrm{new}}$",
+          "lean": [
+            {
+              "text": "∃ (hn : 1 ≤ truncation k)",
+              "file": "Euler/Packets.lean",
+              "line": 295
+            },
+            {
+              "text": "(Q : Budget period A.T_pos",
+              "file": "Euler/Packets.lean",
+              "line": 296
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The theorem gives the correction budget `Q` of Lemma 3.3 and the graph flow `G`. The new velocity and pressure are the definitions `initializedExactPhysicalVelocity` and `initializedExactPhysicalPressure` built from `Q`. That they solve Euler's equations is [`normalizedExact_euler`](../../../Euler/Construction/Parent/Packets/Exact/Divergence.lean#L104), and the smooth odd state of the child is assembled in the iteration."
+        },
+        {
+          "words": "$\\nabla u_{\\mathrm{new}} - \\nabla u = \\alpha \\chi_1 \\, v \\otimes m \\, f_\\delta'(\\theta) + O(k^{-1/4})$",
+          "lean": [
+            {
+              "text": "(α*deriv (profile δ) (k*⟪m,I.normalized t x⟫_ℝ)) •",
+              "file": "Euler/Packets.lean",
+              "line": 310
+            },
+            {
+              "text": "((A.transverseData m hm R S hS).normal.field t (I.normalized t x))‖ ≤ k^(-(1/4 : ℝ)) ∧",
+              "file": "Euler/Packets.lean",
+              "line": 313
+            }
+          ],
+          "grade": "Same",
+          "why": "The gradient of the velocity increment minus $\\alpha f_\\delta'(k \\, m_0 \\cdot y)$ times the rank-one map of $\\chi_1 v$ (`canonicalVelocity`) and $m$ (`normal.field`) has norm at most $k^{-1/4}$, where $y$ = `I.normalized t x` is the label of the normalized point $x$."
+        },
+        {
+          "words": "$\\nabla^2 p_{\\mathrm{new}} - \\nabla^2 p = -2 \\alpha \\chi_1 (m \\cdot M v) \\frac{m \\otimes m}{D_m} f_\\delta'(\\theta) + O(k^{-1/4})$",
+          "lean": [
+            {
+              "text": "(Euler.PacketPrimaryPressure.coefficient τ hτ hτT (A.historyOn H m hm R S hS τ hτ hτT)",
+              "file": "Euler/Packets.lean",
+              "line": 318
+            },
+            {
+              "text": "k^(-(1/4 : ℝ))) ∧",
+              "file": "Euler/Packets.lean",
+              "line": 322
+            }
+          ],
+          "grade": "Same",
+          "why": "`PacketPrimaryPressure.coefficient` is $-2 \\alpha \\chi_1 (m \\cdot M v) / D_m$, and the rank-one map is $m \\otimes m$."
+        },
+        {
+          "words": "uniformly in space and on $[0, S]$",
+          "lean": [
+            {
+              "text": "(∀ (t : Icc (0 : ℝ) A.T) (x : ℝ^3),",
+              "file": "Euler/Packets.lean",
+              "line": 305
+            }
+          ],
+          "grade": "Same",
+          "why": "Every time of the closed interval and every point; `A.T` is $S$."
+        },
+        {
+          "words": "If the particle map of the parent obeys the label bound (3.15) of the paper, $\\sum_{|I| = n} \\sup_t \\| \\partial_a^I (X - \\mathrm{id}, X_t, X_{tt}) \\|_{H^s} \\le K_h^{n+1} (n!)^2$ for all $n$, with a constant $K_h \\le P^{c_0}$, the particle map of $u_{\\mathrm{new}}$ obeys the same bound with the constant $k^{C_*}$, $C_* = 10(s + 2)$",
+          "lean": [
+            {
+              "text": "∃ LC : LabelData (A.child G k m hgraph nextEll hnext hnext1), LC.K=k^80 := by",
+              "file": "Euler/Packets.lean",
+              "line": 325
+            },
+            {
+              "text": "displacement_bound : ∀ t, HasLabelBound K (displacement t)",
+              "file": "Euler/Packets/Parent/Data/LabelData.lean",
+              "line": 65
+            },
+            {
+              "text": "∀ n, classicalBlockSize basisVector 6 A.toLp A.translation_contDiff n ≤",
+              "file": "Euler/Packets/Parent/Label/Budgets.lean",
+              "line": 43
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The child is `A.child G …`, the composition $X \\circ Y$ with the localization length of the next stage, and its label constant is $k^{80}$, which is $k^{C_*}$ for $s = 6$. The label bound of the record `LabelData` is weaker in form than (3.15): at each time and for each of the three fields it bounds the sum over the words, where the paper bounds the sum over the words of the suprema over time, with the three fields in one norm (Section 3). So the theorem assumes less of the parent than the paper does, and it also concludes less of the child. Its conclusion gives the bound of the paper for the child with $3 k^{80}$ in place of $k^{80}$, because there are $3^n$ words of length $n$ and three fields, and not with $k^{80}$ itself; this conversion is a deduction on paper. The iteration uses the bound in Lean's form on both sides. That $X \\circ Y$ is the particle map of $u_{\\mathrm{new}}$ is a separate theorem, [`Parent.child_velocity_corrected`](../../../Euler/Packets/Child/Physical/PacketMatch.lean#L111). The constant of the parent enters through `hKk : L.K ≤ k`, in place of $K_h \\le P^{c_0}$."
+        }
+      ],
+      "notes": [
+        "The theorem has one conclusion that the proposition does not state: the graph flow $Y$ moves points by at most $k^{-1/4}$ (the clause before the last). The iteration uses it. The theorem for $t_0 = 0$, `forward_uniform_child`, has the same form."
+      ],
+      "verdict": "Claims 1 and 2 with the errors as stated. The Euler equation for the new fields is a separate theorem, and the hypotheses are records with explicit constants. The theorem assumes the label bound for both claims, and its label bound is weaker in form than (3.15) and (3.16), as a hypothesis and as a conclusion."
+    },
+    {
+      "id": "proposition-3-1-initial",
+      "title": "Proposition 3.1, Claim 3: the initial increment",
+      "statement": "The initial increment of the child splits as $u_{\\mathrm{high},0} + u_{\\mathrm{mean},0}$, with supports in $\\{|a| \\le \\ell/2\\}$ and $\\{|a| \\le 2\\}$. For each fixed integer $m \\ge 0$, $\\|u_{\\mathrm{high},0}\\|_{H^m} \\le \\ell^{-m} \\alpha \\, k^m P^{c_m}$ and $\\|u_{\\mathrm{mean},0}\\|_{H^m} \\le \\ell^{-m} k^{-2} P^{c_m}$.",
+      "paper": "[Proposition 3.1, p. 13](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=13), Claim 3, with [(3.17), p. 13](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=13); [one packet](08-packet.md).",
+      "lean": [
+        {
+          "name": "Euler.PacketInitial.Input.initial_bounds",
+          "file": "Euler/Construction/Stage/InitialInput.lean",
+          "line": 233
+        }
+      ],
+      "rows": [
+        {
+          "words": "The initial increment of the child splits as $u_{\\mathrm{high},0} + u_{\\mathrm{mean},0}$",
+          "lean": [
+            {
+              "text": "(truncation k) hn k hk Q ⟨0, le_rfl, A.data.T_pos.le⟩ id)=A.high k+A.mean k :=",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 276
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed: the theorem `sameQ_initial` of the same file, quoted here, says that the exact velocity at time zero, in physical scale, is `high k + mean k`, for every correction."
+        },
+        {
+          "words": "with supports in $\\{|a| \\le \\ell/2\\}$ and $\\{|a| \\le 2\\}$",
+          "lean": [
+            {
+              "text": "tsupport (A.high k) ⊆ Metric.closedBall 0 2 ∧ tsupport (A.mean k) ⊆ Metric.closedBall 0 2 := by",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 253
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Not in the theorem printed, and in `initial_support` both supports are the closed ball of radius $2$. The smaller support of the oscillating part is [`initializedInitialHigh_support`](../../../Euler/Packets/Initialized/Initial.lean#L76)."
+        },
+        {
+          "words": "$\\|u_{\\mathrm{high},0}\\|_{H^m} \\le \\ell^{-m} \\alpha \\, k^m P^{c_m}$",
+          "lean": [
+            {
+              "text": "derivativeSum s (A.high k) ≤",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 235
+            },
+            {
+              "text": "(A.parent.ell⁻¹) ^ s * k ^ s *",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 236
+            },
+            {
+              "text": "Real.exp (-x / 8) ∧",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 240
+            },
+            {
+              "text": "theorem initial_bounds (x : ℝ) (hσ : A.frame.sigma * x ≤ 2) (k : ℝ)",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 233
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Lean states the bound for the packet of a stage, whose amplitude is the one of (4.13): the factor $\\alpha$ is replaced by its bound from Proposition 4.1, a power of the parameter size times $e^{-x/8}$, for every $x$ with $\\sqrt\\beta \\, x \\le 2$. The proposition is for every amplitude. `derivativeSum s` is the sum of the $L^2$ norms of the derivatives up to order $s$. The bound with the factor $\\alpha$ explicit, for a general amplitude, is [`initializedInitialHigh_Hm`](../../../Euler/Packets/Initialized/Initial.lean#L117)."
+        },
+        {
+          "words": "$\\|u_{\\mathrm{mean},0}\\|_{H^m} \\le \\ell^{-m} k^{-2} P^{c_m}$",
+          "lean": [
+            {
+              "text": "derivativeSum s (A.mean k) ≤",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 241
+            },
+            {
+              "text": "(A.parent.ell⁻¹) ^ s / k ^ 2 * (Euler.PacketInitialCost.sourceConstant s *",
+              "file": "Euler/Construction/Stage/InitialInput.lean",
+              "line": 242
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "With $P^{c_m}$ as an explicit constant times a power of the parameter size of the stage. As in the row above, the theorem is for the packet of a stage, which has a positive activation time (the field `history_pos` of `Input`). The bound for a general packet is [`initializedInitialMean_Hm`](../../../Euler/Packets/Initialized/Initial.lean#L134)."
+        }
+      ],
+      "verdict": "The two bounds of (3.17) in the form in which the limit of the initial data uses them: for the packet of a stage, which has a positive activation time, with the amplitude already replaced by its exponential bound. The bounds for a general packet are separate theorems."
+    },
+    {
+      "id": "proposition-4-1",
+      "title": "Proposition 4.1: amplification and the next frame",
+      "statement": "Let the parent satisfy the hypotheses of Section 9. Then there is a primary transverse velocity $v$ with the following properties. (1) Its central activation data satisfy $v_q(t_0, 0) = 1$ and $-C \\le v_p(t_0, 0) \\le 0$. On every label of the packet, $m \\cdot M v > 0$ for $\\tau \\ge 1$. (2) At the target, $a_2 / a = 1 + O(x_{\\mathrm{tar}}^{-4} + \\beta x_{\\mathrm{tar}}^{-2} + \\sqrt\\beta \\, x_{\\mathrm{tar}}^{-3} + e_* \\Theta^{40})$ and $\\beta_2 x_{\\mathrm{tar}}^2 = 1 + O(\\sqrt\\beta + x_{\\mathrm{tar}}^{-4} + e_* \\Theta^{40})$. The parent gradient satisfies $p_2 \\cdot M p_2 \\le -c \\sqrt{h_*} / (x_{\\mathrm{prev}} x_{\\mathrm{tar}}) + C (G_* + E_*)$. (3) On the packet support, $|m||v| / A_{\\mathrm{tar}} \\le C$ for $\\tau \\ge 1$. On the history interval and for $0 \\le \\tau < 1$, $|m||v| / A_{\\mathrm{tar}} \\le K_h^c \\Theta^c \\varepsilon^{-c} \\exp(-b x_{\\mathrm{prev}})$. (4) There is a positive function $g$ with $g(t_0) = 1$ such that every transverse solution is propagated from $s$ to $t$ with norm at most $P^c g(t) / g(s)$. The amplitude $\\alpha = \\delta h_{\\mathrm{child}} / A_{\\mathrm{tar}}$ satisfies $\\alpha \\le P^c e^{-b x_{\\mathrm{prev}}}$ and $\\sup \\alpha g \\le P^c$.",
+      "paper": "[Proposition 4.1, p. 35](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=35), with the hypotheses of [§4.1, pp. 34–36](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=34); [amplification](09-amplification.md).",
+      "lean": [
+        {
+          "name": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+          "file": "Euler/Amplification.lean",
+          "line": 379
+        },
+        {
+          "name": "Euler.PacketMovingFrame.PhysicalGeometryConclusion",
+          "file": "Euler/Amplification.lean",
+          "line": 250
+        },
+        {
+          "name": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+          "file": "Euler/Amplification.lean",
+          "line": 327
+        }
+      ],
+      "rows": [
+        {
+          "words": "Let the parent satisfy the hypotheses of Section 9",
+          "lean": [
+            {
+              "text": "parent_decomposition : ∀ ξ t, t ∈ S → M ξ t = B t+",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 278
+            },
+            {
+              "text": "small : 1000000*neighborStabilityConstant*(16*(ε*Θ*(4*G)^2+d))*Θ^40 ≤ 1",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 245
+            },
+            {
+              "text": "short_extension : H-y⁻¹/σ ≤ 1",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 224
+            },
+            {
+              "text": "B_derivative_bound : ∀ t ∈ S, ‖B₁ t‖ ≤ G^2",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 273
+            },
+            {
+              "text": "sigma_small : σ ≤ 1/4",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 213
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The record `PhysicalGeometryData` has hypotheses 1 and 3 of Section 9 as fields, at every label of the packet: the shear form (4.3) with $h = c \\, |m_{\\mathrm{old}}| |v_{\\mathrm{old}}|$, which contains the identity for $\\dot h / h$; the bounds on $B$, $\\dot B$ and $E$; the frozen coefficients (4.4) with $a \\ge \\tfrac12$ and $0 < \\beta \\le \\tfrac1{16}$; and the target $x_{\\mathrm{tar}} \\ge 2$. Its smallness condition is $10^6 K e \\, \\Theta^{40} \\le 1$ with $e = 16(\\varepsilon \\Theta (4G)^2 + d)$, where the paper has $e_* \\Theta^{60} \\le x_{\\mathrm{prev}}^{-10}$ with an unspecified constant in $e_*$, and its interval extends at most one unit of $\\tau$ past the target, where the paper has $\\Theta^{-60}$. The conditions of the paper imply these when the constant $C$ of $e_*$ is large and $\\beta_0 \\le \\tfrac1{16}$. Hypothesis 2, the bound on the particle map, is not a field; its consequences at the labels of the packet are, and the stages supply them when they build the record ([`Guards.geometryData`](../../../Euler/Construction/Stage/Geometry/Source/Assembly.lean#L308)). The history conditions (4.6) and (4.7) of hypothesis 4 are not fields: they serve to produce the activation data of the next row."
+        },
+        {
+          "words": "Its central activation data satisfy $v_q(t_0, 0) = 1$ and $-C \\le v_p(t_0, 0) \\le 0$",
+          "lean": [
+            {
+              "text": "initial_velocity_error : ∀ ξ, |scaledVelocity m v (w ξ) t₀ a ε 0 1-1|+",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 292
+            },
+            {
+              "text": "slope_nonneg : 0 ≤ lam",
+              "file": "Euler/Amplification/Statement.lean",
+              "line": 238
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "In the record these are hypotheses, in scaled form: at $\\tau = 0$ the scaled velocity of every label is within $e$ of $(U, V) = (-\\lambda, 1)$ with $\\lambda \\ge 0$. The theorem does not produce them. They are produced at the central label from the history conditions, which include $h_* t_0 \\ge 1$, by [`exists_activated_primary`](../../../Euler/Amplification/Activation.lean#L79)."
+        },
+        {
+          "words": "On every label of the packet, $m \\cdot M v > 0$ for $\\tau \\ge 1$",
+          "lean": [
+            {
+              "text": "positive_pressure : ∀ ξ τ, τ ∈ Icc 1 D.H →",
+              "file": "Euler/Amplification.lean",
+              "line": 276
+            },
+            {
+              "text": "0 < ⟪D.r ξ (D.time τ), (D.M ξ (D.time τ)) (D.w ξ (D.time τ))⟫_ℝ",
+              "file": "Euler/Amplification.lean",
+              "line": 277
+            }
+          ],
+          "grade": "Same",
+          "why": "`r ξ` and `w ξ` are the ray and the velocity at the label `ξ`, and `D.time τ` is the physical time of the scaled time $\\tau \\in [1, H]$."
+        },
+        {
+          "words": "$a_2 / a = 1 + O(x_{\\mathrm{tar}}^{-4} + \\beta x_{\\mathrm{tar}}^{-2} + \\sqrt\\beta \\, x_{\\mathrm{tar}}^{-3} + e_* \\Theta^{40})$ and $\\beta_2 x_{\\mathrm{tar}}^2 = 1 + O(\\sqrt\\beta + x_{\\mathrm{tar}}^{-4} + e_* \\Theta^{40})$",
+          "lean": [
+            {
+              "text": "|D.nextCoupling / D.a - 1| ≤ D.y ^ 4 + D.σ ^ 2 * D.y ^ 2 + 8 * D.σ * D.y ^ 3 +",
+              "file": "Euler/Amplification.lean",
+              "line": 330
+            },
+            {
+              "text": "|(D.y⁻¹) ^ 2 * D.nextTilt - 1| ≤",
+              "file": "Euler/Amplification.lean",
+              "line": 332
+            }
+          ],
+          "grade": "Same",
+          "why": "With $y = 1/x_{\\mathrm{tar}}$ and $\\sigma = \\sqrt\\beta$, and explicit constants: the error terms are $y^4 + \\sigma^2 y^2 + 8 \\sigma y^3 + 3 \\cdot 10^7 K e \\Theta^{40}$ and $1500 \\sigma + 3 \\cdot 10^7 K e \\Theta^{40}$. This is the theorem `next_frame`, a consequence of the record of conclusions."
+        },
+        {
+          "words": "$p_2 \\cdot M p_2 \\le -c \\sqrt{h_*} / (x_{\\mathrm{prev}} x_{\\mathrm{tar}}) + C (G_* + E_*)$",
+          "lean": [
+            {
+              "text": "compression_bound : D.nextCompression ≤ -(D.targetShear*D.ε)/(10*D.target)+3*(D.G+D.d)",
+              "file": "Euler/Amplification.lean",
+              "line": 290
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The bound is $-h(t_{\\mathrm{tar}}) \\varepsilon / (10 \\tau_{\\mathrm{tar}}) + 3(G + d)$ with $\\tau_{\\mathrm{tar}} = x_{\\mathrm{tar}} / \\sqrt\\beta$. Since $h \\varepsilon$ is comparable to $\\sqrt{h_*}$ and $\\sqrt\\beta$ to $1 / x_{\\mathrm{prev}}$, this is the form of the paper; the comparison is made where the stages use it."
+        },
+        {
+          "words": "On the packet support, $|m||v| / A_{\\mathrm{tar}} \\le C$ for $\\tau \\ge 1$",
+          "lean": [
+            {
+              "text": "horizon_size : ∀ ξ τ, τ ∈ Icc 1 D.H → D.size ξ τ ≤ 64*exp 6*D.targetSize",
+              "file": "Euler/Amplification.lean",
+              "line": 283
+            }
+          ],
+          "grade": "Same",
+          "why": "With $C = 64 e^6$."
+        },
+        {
+          "words": "On the history interval and for $0 \\le \\tau < 1$, $|m||v| / A_{\\mathrm{tar}} \\le K_h^c \\Theta^c \\varepsilon^{-c} \\exp(-b x_{\\mathrm{prev}})$",
+          "lean": [
+            {
+              "text": "early_size : ∀ ξ τ, τ ∈ Icc 0 1 →",
+              "file": "Euler/Amplification.lean",
+              "line": 286
+            },
+            {
+              "text": "D.size ξ τ/D.targetSize ≤ earlyPrefactor*D.Θ^5*exp (-(1/(4*D.σ)))",
+              "file": "Euler/Amplification.lean",
+              "line": 287
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The record has the bound after activation, for $0 \\le \\tau \\le 1$, with $1/(4\\sqrt\\beta)$ for $b x_{\\mathrm{prev}}$. The history interval is not part of the record."
+        },
+        {
+          "words": "There is a positive function $g$ with $g(t_0) = 1$ such that every transverse solution is propagated from $s$ to $t$ with norm at most $P^c g(t) / g(s)$",
+          "lean": [
+            {
+              "text": "tangent_propagator : ∀ ξ (u : ℝ → ℝ^3),",
+              "file": "Euler/Amplification.lean",
+              "line": 304
+            },
+            {
+              "text": "‖u t‖ ≤ (560*D.Θ^10/D.ε)*",
+              "file": "Euler/Amplification.lean",
+              "line": 309
+            },
+            {
+              "text": "initial_values : F 0 = 1 ∧ F₁ 0 = 0 ∧ Z 0 = 1 ∧ Z₁ 0 = D.lam",
+              "file": "Euler/Amplification.lean",
+              "line": 253
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "With $g(t) = V_\\lambda(a(t - t_0)/\\varepsilon)$, which is `Z` read in physical time, and the constant $560 \\Theta^{10} / \\varepsilon$. The bound is for the solution vector $u$; the paper states it for the coordinates $a_\\perp$ with $u = F R_\\perp a_\\perp$, and the two differ by the bounds on $F$ and $F^{-1}$."
+        },
+        {
+          "words": "The amplitude $\\alpha = \\delta h_{\\mathrm{child}} / A_{\\mathrm{tar}}$ satisfies $\\alpha \\le P^c e^{-b x_{\\mathrm{prev}}}$ and $\\sup \\alpha g \\le P^c$",
+          "lean": [
+            {
+              "text": "amplitude_normalization : D.amplitude*D.targetSize = D.δ*D.hchild",
+              "file": "Euler/Amplification.lean",
+              "line": 294
+            },
+            {
+              "text": "amplitude_exponential : D.amplitude ≤ (4*D.Θ*D.δ*D.hchild/D.s₀)*exp (-(1/(4*D.σ)))",
+              "file": "Euler/Amplification.lean",
+              "line": 296
+            },
+            {
+              "text": "amplitude_profile : ∀ τ ∈ Icc 0 D.H, D.amplitude*Z τ ≤ 8*exp 6*D.δ*D.hchild/D.s₀",
+              "file": "Euler/Amplification.lean",
+              "line": 298
+            }
+          ],
+          "grade": "Same",
+          "why": "With explicit constants, and $1/(4\\sqrt\\beta)$ for $b x_{\\mathrm{prev}}$."
+        }
+      ],
+      "notes": [
+        "The record of hypotheses is [`PhysicalGeometryData`](../../../Euler/Amplification/Statement.lean#L160); it has 154 lines and is not printed here. The record of conclusions also has the intermediate estimates (4.18) and (4.28), the fields `ray_control` and `state_error`."
+      ],
+      "verdict": "The pressure sign, the frame transfer, the compression, the sizes after activation, the propagator and the amplitude, with explicit constants. The activation data are hypotheses of the record, and the size bound on the history interval is not in it."
+    },
+    {
+      "id": "scales",
+      "title": "The choice of the scales (§5.2 and §5.5)",
+      "statement": "There are constants $D_k$, $J$ and $x_0$ for which the scales (5.3) satisfy the inequalities that the stages use. Among them: the correction errors $k_j^{-1/4}$ are summable; the pressure costs $\\delta_j h_j h_{j-1}$ and $b_j$ are summable; the relative changes of the coupling $a$ are summable; the stage error of Proposition 4.1 is small at every stage; $S_{\\mathrm{base}} \\le 1$; the coercivity condition holds on the base interval; and the frequency condition holds at every stage.",
+      "paper": "[§5.2, pp. 45–47](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=45) and [§5.5, pp. 49–51](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=49); [the iteration](10-iteration.md).",
+      "lean": [
+        {
+          "name": "Euler.PacketInductionScales.exists_scales",
+          "file": "Euler/Construction/Scales.lean",
+          "line": 221
+        },
+        {
+          "name": "Euler.PacketInductionScales.Scales",
+          "file": "Euler/Construction/Scales.lean",
+          "line": 152
+        }
+      ],
+      "rows": [
+        {
+          "words": "There are constants $D_k$, $J$ and $x_0$",
+          "lean": [
+            {
+              "text": "theorem exists_scales (c B : ℝ) (hc : 0 ≤ c) : Nonempty (Scales c B) := by",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 221
+            }
+          ],
+          "grade": "Same",
+          "why": "A record `Scales c B` exists, for every exponent $c \\ge 0$ of the cost of neighbouring labels and every floor $B$ for the frequencies. Its fields `D`, `J`, `X` are $D_k$, $J$, $x_0$; $D_0 = 1000$ is fixed in the definitions of the scales."
+        },
+        {
+          "words": "the correction errors $k_j^{-1/4}$ are summable",
+          "lean": [
+            {
+              "text": "correction_series : SmallSeries (fun n ↦ (frequency J X n)^(-(1/4 : ℝ))) δ",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 189
+            }
+          ],
+          "grade": "Same",
+          "why": "Their sum is at most a budget $\\delta \\le 1/16$."
+        },
+        {
+          "words": "the pressure costs $\\delta_j h_j h_{j-1}$ and $b_j$ are summable",
+          "lean": [
+            {
+              "text": "bad_series : SmallSeries",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 191
+            },
+            {
+              "text": "good_series : SmallSeries",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 194
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean sums majorants: `badCost` is a monomial bound for $b_j$ of (5.15), and `goodCost` bounds $\\delta_j h_j h_{j-1}$ of (5.16) with an upper bound for $h_{j-1}$. Each sum is at most $\\delta$, so the costs themselves are summable."
+        },
+        {
+          "words": "the relative changes of the coupling $a$ are summable",
+          "lean": [
+            {
+              "text": "renewal_series : SmallSeries (renewalCost J D 4 c frameConstant X) (1/4)",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 198
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "`renewalCost` is a majorant of the relative change of $a$ at a stage. Its sum is at most $1/4$, which keeps $a$ within $1/2$ of $1$."
+        },
+        {
+          "words": "the stage error of Proposition 4.1 is small at every stage",
+          "lean": [
+            {
+              "text": "normalForm : NormalFormBounds J D 4 c X δ",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 175
+            },
+            {
+              "text": "SmallSeries (geometryErrorCost J D C c X a) δ",
+              "file": "Euler/Construction/Scales/Source/Choice/GeometryError.lean",
+              "line": 285
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The error of each stage is a term of a series, `geometryErrorCost`, whose sum is at most $\\delta$ for every sequence of couplings with values in $[0, 2]$; the smallness condition of a stage follows since each term is at most the sum."
+        },
+        {
+          "words": "$S_{\\mathrm{base}} \\le 1$",
+          "lean": [
+            {
+              "text": "time_small : baseHorizon J X ≤ 1",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 200
+            }
+          ],
+          "grade": "Same",
+          "why": "`baseHorizon J X` is $6 J^2 x_0^{-498}$."
+        },
+        {
+          "words": "the coercivity condition holds on the base interval",
+          "lean": [
+            {
+              "text": "localized : baseGuardCost J (initialCoefficientCost+1) (initialCoefficientCost+1)",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 202
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The left side of (5.17) on the base interval, as one cost that is at most $1/2$."
+        },
+        {
+          "words": "the frequency condition holds at every stage",
+          "lean": [
+            {
+              "text": "normal_frequency : ∀ n, UniversalFrequency (frequency J X n)",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 179
+            },
+            {
+              "text": "frequency_series : SmallSeries",
+              "file": "Euler/Construction/Scales.lean",
+              "line": 183
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The record has the lower bounds on $k_j$ that do not depend on the parent, and bounds on the scale sequence. The condition $P_j^Q \\le k_j^{\\vartheta/100}$ of a stage, with the data bound of that stage, is derived from them in the modules of the stages and is not a field."
+        }
+      ],
+      "verdict": "A record of scales exists with the inequalities and small series that the stages consume. The frequency condition of a stage is derived from its fields elsewhere."
+    },
+    {
+      "id": "stages",
+      "title": "The stages (§5.4 and §5.7)",
+      "statement": "For every $n \\ge 0$ there is a state at the stage $j = J + n$. Its parent $U_{j-1}$ is a smooth odd exact Euler solution on $[0, S_{j-1}]$, with $S_{j-1} = t_{j-1} + 2 W_j \\le S_{\\mathrm{base}}$. It satisfies $\\|M_{j-1}\\| \\le C_M h_{j-1}$ and $\\|H_{j-1}\\| \\le C_H h_{j-1} h_{j-2}$, and the one-sided bounds (5.5). Its particle map has the label bound of the paper, in the form (3.16), with $K_h = k_{j-1}^{C_*}$. Its gradient at the origin has the shear form (4.3) with $h(t_{j-1}) = h_{j-1}$ and $|E| \\le k_{j-1}^{-1/4}$, with $a$ and $\\beta x_{j-1}^2$ in $[\\tfrac12, 2]$, and with $\\bar B_{pp} < 0$ at activation when $j > J$. The gradients $|\\nabla U_{j-1}(t_{j-1}, 0)|$ tend to infinity.",
+      "paper": "[§5.4, p. 48](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=48) and [§5.7, pp. 52–54](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=52); [the iteration](10-iteration.md).",
+      "lean": [
+        {
+          "name": "EulerPacketInduction.Stage",
+          "file": "Euler/Construction/Stage.lean",
+          "line": 83
+        },
+        {
+          "name": "EulerPacketInduction.packets_gradient_atTop",
+          "file": "Euler/Construction.lean",
+          "line": 207
+        }
+      ],
+      "rows": [
+        {
+          "words": "For every $n \\ge 0$ there is a state at the stage $j = J + n$",
+          "lean": [
+            {
+              "text": "def packets (n : ℕ) : Stage constructionScales n := stages constructionScales le_rfl le_rfl n",
+              "file": "Euler/Construction.lean",
+              "line": 202
+            }
+          ],
+          "grade": "Same",
+          "why": "The family `packets`, defined by recursion from the first stage and `Stage.successor`."
+        },
+        {
+          "words": "Its parent $U_{j-1}$ is a smooth odd exact Euler solution on $[0, S_{j-1}]$",
+          "lean": [
+            {
+              "text": "state : SmoothState parent",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 87
+            }
+          ],
+          "grade": "Same",
+          "why": "The record `SmoothState` has the Euler solution with its parity and its particle-map data. Smooth is meant in the class of the library: smooth in $x$ at each time, with every spatial derivative in $L^2$ and continuous in time, and Euler's equations on the open time interval."
+        },
+        {
+          "words": "with $S_{j-1} = t_{j-1} + 2 W_j \\le S_{\\mathrm{base}}$",
+          "lean": [
+            {
+              "text": "horizon_eq : parent.T=time+2*timeWidth S.J S.X n",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 100
+            },
+            {
+              "text": "horizon_le : parent.T ≤ baseHorizon S.J S.X",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 102
+            }
+          ],
+          "grade": "Same",
+          "why": "The field `time` is $t_{j-1}$."
+        },
+        {
+          "words": "It satisfies $\\|M_{j-1}\\| \\le C_M h_{j-1}$ and $\\|H_{j-1}\\| \\le C_H h_{j-1} h_{j-2}$",
+          "lean": [
+            {
+              "text": "gradientConstant*previousShear S.J S.X n",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 111
+            },
+            {
+              "text": "hessianConstant*previousShear S.J S.X n*olderShear S.J S.X n",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 115
+            }
+          ],
+          "grade": "Same",
+          "why": "At every time of $[0, S_{j-1}]$ and every point."
+        },
+        {
+          "words": "and the one-sided bounds (5.5)",
+          "lean": [
+            {
+              "text": "pressure_bound : low.K ≤ initialCoefficientCost+initialPressureCost S.D S.X+",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 127
+            },
+            {
+              "text": "core_bound : low.Bc ≤ gradientConstant*S.X^1000+∑ i ∈ range n, initialIncrement S.J S.X i",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 123
+            },
+            {
+              "text": "exterior_bound : low.Be ≤ initialCoefficientCost+∑ i ∈ range n, initialIncrement S.J S.X i",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 119
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The bounds hold with constants `low.K`, `low.Bc`, `low.Be` (fields of `LowBounds`), and these are at most the base values plus the sums of the increments of the earlier stages. The small series of the scales keep the sums below the margins $1$ and $2$ of (5.5) and (5.6)."
+        },
+        {
+          "words": "Its particle map has the label bound of the paper, in the form (3.16), with $K_h = k_{j-1}^{C_*}$",
+          "lean": [
+            {
+              "text": "label_eq : state.labels.K=(previousFrequency S.J S.D S.X n)^80",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 107
+            },
+            {
+              "text": "displacement_bound : ∀ t, HasLabelBound K (displacement t)",
+              "file": "Euler/Packets/Parent/Data/LabelData.lean",
+              "line": 65
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "$C_* = 80$. The label bound of the record is in Lean's form, at each time and for each of the three fields, which is weaker than the form of the paper ([§](lemmas.json#proposition-3-1), row 7). It gives (3.16) with $3 k_{j-1}^{80}$ in place of $k_{j-1}^{80}$, by a deduction on paper. Each stage assumes the bound of its parent and proves the bound of its child in this form, so the induction closes."
+        },
+        {
+          "words": "Its gradient at the origin has the shear form (4.3) with $h(t_{j-1}) = h_{j-1}$ and $|E| \\le k_{j-1}^{-1/4}$",
+          "lean": [
+            {
+              "text": "frame : ParentFrame (frameData parent) time",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 136
+            },
+            {
+              "text": "frame_shear : frame.shear=previousShear S.J S.X n",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 138
+            },
+            {
+              "text": "frame_error : frame.error ≤ priorError S.J S.D S.X n",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 143
+            }
+          ],
+          "grade": "Same",
+          "why": "The record `ParentFrame` has the older gradient, the ray, the velocity and the shear form."
+        },
+        {
+          "words": "with $a$ and $\\beta x_{j-1}^2$ in $[\\tfrac12, 2]$",
+          "lean": [
+            {
+              "text": "coupling_error : |frame.a-1| ≤ 2*∑ i ∈ range n, renewalCost S.J S.D 4 c frameConstant S.X i",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 146
+            },
+            {
+              "text": "tilt_lower : 1/2 ≤ frame.sigma^2*(scaleSequence S.J S.X n)^2",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 148
+            },
+            {
+              "text": "tilt_upper : frame.sigma^2*(scaleSequence S.J S.X n)^2 ≤ 2",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 150
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "For $a$ the field bounds $|a - 1|$ by twice a partial sum of the renewal costs, which is at most $1/2$ by the scales; so $a \\in [\\tfrac12, \\tfrac32]$."
+        },
+        {
+          "words": "with $\\bar B_{pp} < 0$ at activation when $j > J$",
+          "lean": [
+            {
+              "text": "compression : n ≠ 0 →",
+              "file": "Euler/Construction/Stage.lean",
+              "line": 153
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "$\\bar B = B + E$ is the gradient of the parent at the origin without its shear (Section 9). Lean states $B_{pp} + k_{j-1}^{-1/4} < 0$ for the older gradient $B$, which gives $\\bar B_{pp} < 0$ because $|E| \\le k_{j-1}^{-1/4}$."
+        },
+        {
+          "words": "The gradients $|\\nabla U_{j-1}(t_{j-1}, 0)|$ tend to infinity",
+          "lean": [
+            {
+              "text": "Tendsto (fun n ↦ (packets n).activationGradient) atTop atTop := Stage.gradient_atTop packets",
+              "file": "Euler/Construction.lean",
+              "line": 208
+            }
+          ],
+          "grade": "Same",
+          "why": "`activationGradient` is the norm of the gradient of the parent at the origin at its activation time."
+        }
+      ],
+      "verdict": "The invariant of §5.4 as a record, and the divergence of the central gradients. The one-sided bounds and the range of $a$ are recorded through sums that the scales bound. The label bound is carried in Lean's form, which is weaker than (3.16)."
+    },
+    {
+      "id": "limit",
+      "title": "The limiting datum (§6.1)",
+      "statement": "The initial velocities of the stages converge in every $H^s$ to a field $u_0$. The field $u_0$ is smooth, divergence free, and supported in the closed ball of radius $2$.",
+      "paper": "[§6.1, p. 54](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=54), with [(6.3), p. 54](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=54); [the limit](11-limit.md).",
+      "lean": [
+        {
+          "name": "EulerPacketInduction.initialDatum",
+          "file": "Euler/Breakdown.lean",
+          "line": 151
+        },
+        {
+          "name": "EulerPacketInduction.tendsto_derivativeSum_sub_initialDatum",
+          "file": "Euler/Breakdown.lean",
+          "line": 155
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_divergence",
+          "file": "Euler/Breakdown.lean",
+          "line": 186
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_support",
+          "file": "Euler/Breakdown.lean",
+          "line": 191
+        }
+      ],
+      "rows": [
+        {
+          "words": "The initial velocities of the stages converge in every $H^s$ to a field $u_0$",
+          "lean": [
+            {
+              "text": "Tendsto (fun n ↦ derivativeSum s",
+              "file": "Euler/Breakdown.lean",
+              "line": 156
+            },
+            {
+              "text": "((fun x ↦ (packets n).state.evolution.velocity (0, x))-initialDatum.field))",
+              "file": "Euler/Breakdown.lean",
+              "line": 157
+            }
+          ],
+          "grade": "Same",
+          "why": "For every $s$, the sum of the $L^2$ norms of the derivatives up to order $s$ of the difference tends to zero. `derivativeSum` is this sum for fields whose derivatives are in $L^2$, which the velocities of the stages and the datum are."
+        },
+        {
+          "words": "The field $u_0$ is smooth",
+          "lean": [
+            {
+              "text": "@[expose] def initialDatum : SmoothL2Field ℝ^3 := Stage.initialDataLimit packets le_rfl le_rfl",
+              "file": "Euler/Breakdown.lean",
+              "line": 151
+            }
+          ],
+          "grade": "Same",
+          "why": "By its type: a `SmoothL2Field` is a smooth field with every derivative in $L^2$."
+        },
+        {
+          "words": "divergence free",
+          "lean": [
+            {
+              "text": "theorem initialDatum_divergence (x : ℝ^3) : divergence initialDatum.field x=0 :=",
+              "file": "Euler/Breakdown.lean",
+              "line": 186
+            }
+          ],
+          "grade": "Same",
+          "why": "At every point."
+        },
+        {
+          "words": "supported in the closed ball of radius $2$",
+          "lean": [
+            {
+              "text": "theorem initialDatum_support : tsupport initialDatum.field ⊆ Metric.closedBall 0 2 :=",
+              "file": "Euler/Breakdown.lean",
+              "line": 191
+            }
+          ],
+          "grade": "Same",
+          "why": "The closed support."
+        }
+      ],
+      "verdict": "The limit (6.3) and its properties, as stated."
+    },
+    {
+      "id": "no-base",
+      "title": "The finite lifespan (§6.2)",
+      "statement": "The datum $u_0$ has a smooth Euler solution on some interval $[0, T]$ with $T > 0$, and none on $[0, S_{\\mathrm{base}}]$. Hence it has a finite maximal lifespan $T_*$ with $0 < T_* \\le S_{\\mathrm{base}}$.",
+      "paper": "[§6.2, pp. 54–55](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=54), with [(6.6), p. 55](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=55); [the limit](11-limit.md).",
+      "lean": [
+        {
+          "name": "EulerPacketInduction.initialDatum_local",
+          "file": "Euler/Breakdown.lean",
+          "line": 164
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_no_base",
+          "file": "Euler/Breakdown.lean",
+          "line": 172
+        },
+        {
+          "name": "EulerPacketInduction.initialDatum_finite_lifespan",
+          "file": "Euler/Breakdown.lean",
+          "line": 198
+        }
+      ],
+      "rows": [
+        {
+          "words": "The datum $u_0$ has a smooth Euler solution on some interval $[0, T]$ with $T > 0$",
+          "lean": [
+            {
+              "text": "theorem initialDatum_local : ∃ T, HasEulerEvolution initialDatum T := by",
+              "file": "Euler/Breakdown.lean",
+              "line": 164
+            }
+          ],
+          "grade": "Same",
+          "why": "`HasEulerEvolution A T` contains $T > 0$."
+        },
+        {
+          "words": "and none on $[0, S_{\\mathrm{base}}]$",
+          "lean": [
+            {
+              "text": "¬ HasEulerEvolution initialDatum (baseHorizon constructionScales.J constructionScales.X) := by",
+              "file": "Euler/Breakdown.lean",
+              "line": 173
+            }
+          ],
+          "grade": "Same",
+          "why": "The paper excludes a solution on an interval that contains the accumulation time $T_\\infty$ of the target times, which is at most $S_{\\mathrm{base}}$; Section 11 says how the two arguments differ."
+        },
+        {
+          "words": "Hence it has a finite maximal lifespan $T_*$ with $0 < T_* \\le S_{\\mathrm{base}}$",
+          "lean": [
+            {
+              "text": "∃ L : FiniteLifespan initialDatum,",
+              "file": "Euler/Breakdown.lean",
+              "line": 199
+            },
+            {
+              "text": "L.duration ≤ baseHorizon constructionScales.J constructionScales.X :=",
+              "file": "Euler/Breakdown.lean",
+              "line": 200
+            },
+            {
+              "text": "shorter : ∀ S, 0 < S → S < duration → HasEulerEvolution A S",
+              "file": "Euler/LocalTheory/Continuation/Lifespan.lean",
+              "line": 86
+            },
+            {
+              "text": "maximal : ∀ S, duration < S → ¬ HasEulerEvolution A S",
+              "file": "Euler/LocalTheory/Continuation/Lifespan.lean",
+              "line": 88
+            }
+          ],
+          "grade": "Same",
+          "why": "A `FiniteLifespan` is a time $T_* > 0$ with a solution on every $[0, S]$, $S < T_*$, and none on $[0, S]$ for $S > T_*$."
+        }
+      ],
+      "verdict": "Local existence, non-persistence on the base interval, and the lifespan, as stated."
+    },
+    {
+      "id": "continuation",
+      "title": "The two statements at the lifespan (§6.3)",
+      "statement": "Let a datum have a finite maximal lifespan $T_*$, and let $u$ be its maximal solution. Then $\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$ and $\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty} \\, dt = \\infty$. The second rests on the bound $\\|\\nabla u\\|_{L^\\infty} \\le C [1 + \\|u_0\\|_{L^2} + \\|\\omega\\|_{L^\\infty} \\log(e + \\|u\\|_{H^3})]$.",
+      "paper": "[§6.3, pp. 55–56](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=55), with [(6.7), p. 56](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=56); [continuation](12-continuation.md).",
+      "lean": [
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+          "file": "Euler/Breakdown/C1Limsup.lean",
+          "line": 71
+        },
+        {
+          "name": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+          "file": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+          "line": 311
+        },
+        {
+          "name": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+          "file": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+          "line": 180
+        }
+      ],
+      "rows": [
+        {
+          "words": "$\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$",
+          "lean": [
+            {
+              "text": "Filter.limsup (fun t : L.Time ↦ ENNReal.ofReal (L.maximalGradientNorm t))",
+              "file": "Euler/Breakdown/C1Limsup.lean",
+              "line": 72
+            }
+          ],
+          "grade": "Same",
+          "why": "For every finite lifespan `L`. `maximalGradientNorm t` is the supremum over $x$ of the norm of $\\nabla u(t, x)$, and `endpointFilter` is $t \\uparrow T_*$."
+        },
+        {
+          "words": "$\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty} \\, dt = \\infty$",
+          "lean": [
+            {
+              "text": "(∫⁻ r in Ico (0 : ℝ) L.duration, ENNReal.ofReal (L.maximalVorticityDensity r))=⊤ :=",
+              "file": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+              "line": 312
+            }
+          ],
+          "grade": "Same",
+          "why": "The lower Lebesgue integral over $[0, T_*)$."
+        },
+        {
+          "words": "the bound $\\|\\nabla u\\|_{L^\\infty} \\le C [1 + \\|u_0\\|_{L^2} + \\|\\omega\\|_{L^\\infty} \\log(e + \\|u\\|_{H^3})]$",
+          "lean": [
+            {
+              "text": "‖fderiv ℝ A.field x‖ ≤ logarithmicGradientConstant *",
+              "file": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+              "line": 183
+            },
+            {
+              "text": "(1 + ‖A.toLp‖ + W * Real.log (Real.exp 1 + tensorNorm 3 A)) := by",
+              "file": "Euler/LocalTheory/Continuation/BKM/Basic.lean",
+              "line": 184
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "At one time, for any smooth divergence-free $L^2$ field $A$ with $|\\operatorname{curl} A| \\le W$ at every point. The $L^2$ norm of the field itself stands where the paper has $\\|u_0\\|_{L^2}$; along a solution the two are equal by conservation of energy. `tensorNorm 3 A` is the $H^3$ norm."
+        }
+      ],
+      "verdict": "Both conclusions of Theorem 1.1 at the lifespan, for every datum with a finite lifespan, and the logarithmic bound at one time."
+    },
+    {
+      "id": "theorem-1-1",
+      "title": "Theorem 1.1 for the constructed datum",
+      "statement": "Let $u_0$ be the limiting datum and $T_*$ its lifespan. Then $u_0$ is smooth, compactly supported, divergence free and not zero. The lifespan satisfies $0 < T_* \\le 1$. A smooth solution from $u_0$ with a scalar pressure exists on $[0, T]$ exactly when $0 < T < T_*$. The maximal solution $u$ on $[0, T_*)$ satisfies $\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$ and $\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty} \\, dt = \\infty$.",
+      "paper": "[Theorem 1.1, p. 1](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=1); [the theorem](01-theorem.md).",
+      "lean": [
+        {
+          "name": "EulerPacketInduction.initialDatum_blowup",
+          "file": "Euler/Outline.lean",
+          "line": 290
+        }
+      ],
+      "rows": [
+        {
+          "words": "$u_0$ is smooth, compactly supported, divergence free and not zero",
+          "lean": [
+            {
+              "text": "ContDiff ℝ ∞ initialDatum.field ∧ HasCompactSupport initialDatum.field ∧",
+              "file": "Euler/Outline.lean",
+              "line": 291
+            },
+            {
+              "text": "(∀ x, divergence initialDatum.field x = 0) ∧ initialDatum.field ≠ 0 ∧",
+              "file": "Euler/Outline.lean",
+              "line": 292
+            }
+          ],
+          "grade": "Same",
+          "why": "The four properties of the field of the datum."
+        },
+        {
+          "words": "The lifespan satisfies $0 < T_* \\le 1$",
+          "lean": [
+            {
+              "text": "0 < lifespan.duration ∧ lifespan.duration ≤ 1 ∧",
+              "file": "Euler/Outline.lean",
+              "line": 293
+            }
+          ],
+          "grade": "Same",
+          "why": "The theorem of the paper has $T_* < \\infty$; the bound by one comes from $S_{\\mathrm{base}} \\le 1$."
+        },
+        {
+          "words": "A smooth solution from $u_0$ with a scalar pressure exists on $[0, T]$ exactly when $0 < T < T_*$",
+          "lean": [
+            {
+              "text": "(∀ T, HasScalarEulerEvolution initialDatum T ↔ 0 < T ∧ T < lifespan.duration) ∧",
+              "file": "Euler/Outline.lean",
+              "line": 294
+            }
+          ],
+          "grade": "Same",
+          "why": "`HasScalarEulerEvolution` is the class of Section 12 with a scalar pressure. This clause is what makes $T_*$ the maximal lifespan."
+        },
+        {
+          "words": "$\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$",
+          "lean": [
+            {
+              "text": "Filter.limsup (fun t : lifespan.Time ↦ ENNReal.ofReal (lifespan.maximalGradientNorm t))",
+              "file": "Euler/Outline.lean",
+              "line": 295
+            },
+            {
+              "text": "lifespan.endpointFilter = ⊤ ∧",
+              "file": "Euler/Outline.lean",
+              "line": 296
+            }
+          ],
+          "grade": "Same",
+          "why": "As in [§](lemmas.json#continuation), for the lifespan of the datum."
+        },
+        {
+          "words": "$\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty} \\, dt = \\infty$",
+          "lean": [
+            {
+              "text": "(∫⁻ t in Ico (0 : ℝ) lifespan.duration,",
+              "file": "Euler/Outline.lean",
+              "line": 297
+            },
+            {
+              "text": "ENNReal.ofReal (lifespan.maximalVorticityDensity t)) = ⊤ := by",
+              "file": "Euler/Outline.lean",
+              "line": 298
+            }
+          ],
+          "grade": "Same",
+          "why": "As in [§](lemmas.json#continuation)."
+        }
+      ],
+      "verdict": "Theorem 1.1 for the constructed datum, in the definitions of the library. The statement sheet of level 6 compares the theorem of the paper with the statement of Section 1."
+    },
+    {
+      "id": "transfer",
+      "title": "The passage to the statement of Section 1",
+      "statement": "Let a datum have a finite maximal lifespan $T_*$. For every $T > 0$, a solution from it in the Sobolev class of the statement exists on $[0, T]$ exactly when $T < T_*$. If a global solution in the wider class agrees with the maximal solution on $[0, T_*)$, and the vorticity of the maximal solution vanishes outside a compact set at all times, there is a contradiction. A global solution in the wider class with compactly supported initial vorticity is, on a short interval, an evolution.",
+      "paper": "Not in the paper. See [§](13-statement.md).",
+      "lean": [
+        {
+          "name": "Euler.ComparatorBridge.maximal_sobolev_existence_iff",
+          "file": "Euler/Comparator/Maximal/Solution.lean",
+          "line": 133
+        },
+        {
+          "name": "Euler.ComparatorBridge.finiteLifespan_contradiction_of_compact_vorticity",
+          "file": "Euler/Compactness/Vorticity/Contradiction.lean",
+          "line": 157
+        },
+        {
+          "name": "Euler.ComparatorBridge.CompactCurlLocalUpgrade",
+          "file": "Euler/Comparator/Maximal/EvolutionIdentification.lean",
+          "line": 69
+        },
+        {
+          "name": "Euler.ComparatorBridge.compactCurlLocalUpgrade",
+          "file": "Euler/Comparator/Recovery/LocalEvolution.lean",
+          "line": 135
+        }
+      ],
+      "rows": [
+        {
+          "words": "For every $T > 0$, a solution from it in the Sobolev class of the statement exists on $[0, T]$ exactly when $T < T_*$",
+          "lean": [
+            {
+              "text": "theorem maximal_sobolev_existence_iff (T : ℝ) (hT : 0 < T) :",
+              "file": "Euler/Comparator/Maximal/Solution.lean",
+              "line": 133
+            },
+            {
+              "text": "(∃ v p, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) A.field v p) ↔",
+              "file": "Euler/Comparator/Maximal/Solution.lean",
+              "line": 134
+            }
+          ],
+          "grade": "Same",
+          "why": "The hypothesis `hT : 0 < T` is the $T > 0$ of the words, and `L.duration` is $T_*$."
+        },
+        {
+          "words": "If a global solution in the wider class agrees with the maximal solution on $[0, T_*)$, and the vorticity of the maximal solution vanishes outside a compact set at all times, there is a contradiction",
+          "lean": [
+            {
+              "text": "(hmatch : ∀ t : L.Time, L.maximalVelocity t = (v · (t : ℝ)))",
+              "file": "Euler/Compactness/Vorticity/Contradiction.lean",
+              "line": 160
+            },
+            {
+              "text": "vectorCurl (L.maximalVelocity t) x = 0) : False := by",
+              "file": "Euler/Compactness/Vorticity/Contradiction.lean",
+              "line": 162
+            }
+          ],
+          "grade": "Same",
+          "why": "The wider class is `EulerExistenceAndSmoothnessR3`, and the compact set is `K`."
+        },
+        {
+          "words": "A global solution in the wider class with compactly supported initial vorticity is, on a short interval, an evolution",
+          "lean": [
+            {
+              "text": "EulerExistenceAndSmoothnessR3 u₀ v p → HasCompactSupport (vectorCurl u₀) →",
+              "file": "Euler/Comparator/Maximal/EvolutionIdentification.lean",
+              "line": 71
+            },
+            {
+              "text": "theorem compactCurlLocalUpgrade : CompactCurlLocalUpgrade := by",
+              "file": "Euler/Comparator/Recovery/LocalEvolution.lean",
+              "line": 135
+            }
+          ],
+          "grade": "Same",
+          "why": "There are $\\delta > 0$ and an evolution on $[0, \\delta]$ whose velocity is the given one."
+        }
+      ],
+      "verdict": "The equivalence of existence in the two classes on closed intervals, and the two analytic steps of the exclusion of a global solution, as stated."
+    }
+  ]
+}

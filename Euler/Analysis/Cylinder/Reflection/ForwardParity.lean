@@ -1,0 +1,91 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Analysis.Cylinder.Reflection.Field
+public import Euler.Analysis.Cylinder.Lp.Coefficients.CoefficientTime
+import Euler.Analysis.Linear.Duhamel.Naturality
+import Euler.Analysis.Linear.Duhamel.Symmetry
+
+/-!
+# Parity of the supported forward evolution
+
+For even coefficients the supported forward evolution commutes with joint reflection. Hence odd
+forcing and odd initial data give an odd solution, both on the supported space and after inclusion
+into cylinder L².
+
+## Main results
+
+* `solution_reflection`: the forward solution commutes with reflection of the forcing and the
+  initial data
+* `solution_reflection_neg`: odd forcing and odd initial data give an odd supported solution
+* `solution_full_reflection_neg`: odd forcing and odd initial data give a solution that is odd in
+  cylinder L²
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.CylinderForwardParity
+
+open Set Euler.LpCylinderTranslation Euler.LpCylinderPaths Euler.LpCylinderRectangular
+  Euler.LpCylinderCoefficients Euler.CylinderFieldReflection Euler.LinearDuhamel
+open scoped BoundedContinuousFunction
+
+variable (P : ℝ) [Fact (0 < P)]
+  {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+  (S : Set ℝ^3) (hS : MeasurableSet S) (hSym : ∀ x, -x ∈ S ↔ x ∈ S)
+  (T : ℝ) (hT : 0 ≤ T) (B : C(Icc (0 : ℝ) T, ℝ^3 →ᵇ V →L[ℝ] V))
+  (hB : ∀ t x, B t (-x) = B t x)
+  (U : Evolution T hT (liftedOperatorPath P S hS T B))
+
+include hB in
+/-- The forward solution commutes with reflection of the forcing and the initial data. -/
+private theorem solution_reflection (f : C(Icc (0 : ℝ) T, Supported P V S hS))
+    (a₀ : Supported P V S hS) :
+    supportedPathReflection P S hS hSym (U.solution f a₀) =
+      U.solution (supportedPathReflection P S hS hSym f) (supportedReflection P S hS hSym a₀) := by
+  apply (U.solution_map U (supportedReflection P S hS hSym) _ f a₀).symm
+  intro t u
+  change liftedOperator P S hS (B t) (supportedReflection P S hS hSym u) =
+    supportedReflection P S hS hSym (liftedOperator P S hS (B t) u)
+  rw [← supportedOperator_eq_square]
+  exact (supportedReflection_operator P S hS hSym (B t) (hB t) u).symm
+
+include hB in
+/-- Odd forcing and odd initial data give an odd supported solution. -/
+private theorem solution_reflection_neg (f : C(Icc (0 : ℝ) T, Supported P V S hS))
+    (a₀ : Supported P V S hS)
+    (hf : ∀ t, supportedReflection P S hS hSym (f t) = -f t)
+    (ha₀ : supportedReflection P S hS hSym a₀ = -a₀) (t : Icc (0 : ℝ) T) :
+    supportedReflection P S hS hSym (U.solution f a₀ t) = -U.solution f a₀ t := by
+  have hfp : supportedPathReflection P S hS hSym f = -f := by
+    apply ContinuousMap.ext
+    exact hf
+  have he := solution_reflection P S hS hSym T hT B hB U f a₀
+  rw [hfp,ha₀,U.solution_neg] at he
+  exact congrArg (fun p : C(Icc (0 : ℝ) T,Supported P V S hS) ↦ p t) he
+
+include hB hSym in
+/-- Odd forcing and odd initial data give a solution that is odd in cylinder L². -/
+theorem solution_full_reflection_neg (f : C(Icc (0 : ℝ) T, Supported P V S hS))
+    (a₀ : Supported P V S hS)
+    (hf : ∀ t, reflection P (f t : CylinderL2 P V) = -(f t : CylinderL2 P V))
+    (ha₀ : reflection P (a₀ : CylinderL2 P V) = -(a₀ : CylinderL2 P V)) (t : Icc (0 : ℝ) T) :
+    reflection P (U.solution f a₀ t : CylinderL2 P V) = -(U.solution f a₀ t : CylinderL2 P V) := by
+  have h := solution_reflection_neg P S hS hSym T hT B hB U f a₀
+    (fun r ↦ Subtype.ext (hf r)) (Subtype.ext ha₀) t
+  exact congrArg (fun u : Supported P V S hS ↦ (u : CylinderL2 P V)) h
+
+end Euler.CylinderForwardParity

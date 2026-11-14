@@ -1,0 +1,911 @@
+{
+  "level": 2.5,
+  "title": "Wave equations with a power source",
+  "summary": "The statements of our own ladder text (theorems of Levine and John)",
+  "equation": "$u_{tt} - \\Delta u = |u|^{p-1}u$ on $\\mathbb{R}^n$ and $u_{tt} - \\Delta u = |u|^p$ on $\\mathbb{R}^3$, with $u = g$ and $u_t = h$ at time zero.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`): the statement of the level in the README and chapter 34 of the book. The module doc of `Wave.Blowup` cites H. A. Levine, *Instability and nonexistence of global solutions to nonlinear wave equations of the form $Pu_{tt} = -Au + F(u)$*, Trans. Amer. Math. Soc. 192 (1974), 1–21; F. John, *Blow-up of solutions of nonlinear wave equations in three space dimensions*, Manuscripta Math. 28 (1979), 235–268; and L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, 2010, §12.3.2 and §12.5. None of the three was opened, for the module doc or for this sheet, so we did not set the Lean statements against their texts.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    }
+  },
+  "scope": "All data of the stated kinds. `Wave.levine`: every $p > 1$, every dimension $n \\ge 1$ and all compactly supported data of negative energy; `Wave.lifespan_le`: those with $\\int gh > 0$. `Wave.john`: $\\mathbb{R}^3$, every $1 < p < 1 + \\sqrt2$ and all compactly supported $g \\in C^3$, $h \\in C^2$ with $\\int g \\ge 0$, $\\int h > 0$. These three bound the durations of solutions and do not state that one exists. The solutions are constructed in $\\mathbb{R}^3$ only: maximal classical ones from data $g \\in C^3$, $h \\in C^2$, for $p > 2$ in the first equation and $2 \\le p < 1 + \\sqrt2$ in the second, and from smooth data solutions of two equations, $u_{tt} - \\Delta u = u^3$ and $u_{tt} - \\Delta u = u^2$, that are unbounded near a finite time. The last table is one example with numbers.",
+  "comparisons": [
+    {
+      "id": "levine",
+      "heading": "Large data: `Wave.levine` and `Wave.lifespan_le`",
+      "passages": [
+        {
+          "key": "RL",
+          "source": "ladder",
+          "label": "Level 2.5 in the README, on large data",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "For p > 1 and n ≥ 1, compactly supported data g, h on ℝⁿ with negative energy ∫ ½(h² + |∇g|²) − |g|ᵖ⁺¹/(p + 1) have no arbitrarily long classical solutions of uₜₜ − Δu = |u|ᵖ⁻¹u, and when ∫gh > 0 a solution on [0, T) has T ≤ 2∫g²/((p − 1)∫gh). This is Levine's concavity argument."
+        },
+        {
+          "key": "BL",
+          "source": "ladder",
+          "label": "The solutions and `Wave.levine` in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            6
+          ],
+          "quote": "Here `energy p g h` is $E$ at time zero, and `IsSolutionBefore f g h T u` is LeanPDE's classical solution before $T$: the function $u$ is $C^2$ for $t<T$, solves $u_{tt}-\\Delta u+f(u)=0$ for $0\\le t<T$ and has the data $g$, $h$. LeanPDE writes the source on the left, so $f(z)=-|z|^{p-1}z$. `Wave.levine` needs no condition on $\\int gh$ and states no time: for every compactly supported datum of negative energy on $\\mathbb R^n$, $n\\ge1$, the durations $T$ of all classical solutions have a common bound."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Wave.levine",
+          "file": "Wave/Blowup.lean",
+          "line": 385,
+          "axioms": true
+        },
+        {
+          "name": "Wave.lifespan_le",
+          "file": "Wave/Blowup.lean",
+          "line": 397,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For p > 1 and n ≥ 1",
+          "from": "RL",
+          "lean": [
+            {
+              "text": "[Fact (0 < n)] (hp : 1 < p)",
+              "file": "Wave/Blowup.lean",
+              "line": 385
+            }
+          ],
+          "grade": "Same",
+          "why": "The exponent and the dimension: `Fact (0 < n)` says that $n \\ge 1$."
+        },
+        {
+          "paper": "compactly supported data g, h on ℝⁿ",
+          "from": "RL",
+          "lean": [
+            {
+              "text": "{g h : ℝ^n → ℝ} (hg : HasCompactSupport g)",
+              "file": "Wave/Blowup.lean",
+              "line": 385
+            },
+            {
+              "text": "(hh : HasCompactSupport h)",
+              "file": "Wave/Blowup.lean",
+              "line": 386
+            }
+          ],
+          "grade": "Same",
+          "why": "Two functions on $\\mathbb{R}^n$ with compact support."
+        },
+        {
+          "paper": "with negative energy ∫ ½(h² + |∇g|²) − |g|ᵖ⁺¹/(p + 1)",
+          "from": "RL",
+          "also": [
+            {
+              "paper": "`energy p g h` is $E$ at time zero",
+              "from": "BL"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(hE : energy p g h < 0)",
+              "file": "Wave/Blowup.lean",
+              "line": 386
+            },
+            {
+              "text": "∫ x, 1 / 2 * ((h x) ^ 2 + ∑ i, ((∂[i] g) x) ^ 2) - |g x| ^ (p + 1) / (p + 1)",
+              "file": "Wave/Blowup.lean",
+              "line": 365
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The energy of the data. Lean defines it for all functions $g$, $h$: the integral and the partial derivatives $\\partial_i g$ are total, with the value zero where the integrand is not integrable or $g$ is not differentiable, and the theorem asks nothing of the regularity of the data. For the data of a solution of the class of the next row, which are $C^2$ and $C^1$, this is the energy of the text. Other data have no solution in that class, and for them the theorem says nothing."
+        },
+        {
+          "paper": "have no arbitrarily long classical solutions of uₜₜ − Δu = |u|ᵖ⁻¹u",
+          "from": "RL",
+          "also": [
+            {
+              "paper": "for every compactly supported datum of negative energy on $\\mathbb R^n$, $n\\ge1$, the durations $T$ of all classical solutions have a common bound",
+              "from": "BL"
+            },
+            {
+              "paper": "the function $u$ is $C^2$ for $t<T$, solves $u_{tt}-\\Delta u+f(u)=0$ for $0\\le t<T$ and has the data $g$, $h$",
+              "from": "BL"
+            }
+          ],
+          "lean": [
+            {
+              "text": "BddAbove (existenceTimes (fun z ↦ -(|z| ^ (p - 1) * z)) g h)",
+              "file": "Wave/Blowup.lean",
+              "line": 387
+            },
+            {
+              "text": "{T | ∃ u, IsSolutionBefore f g h T u}",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+              "line": 82,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "regular : ContDiffOn ℝ 2 u {p | p 0 < T}",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+              "line": 34,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "equation : ∀ p, p 0 ∈ Ico 0 T → waveOperator u p = -f (u p)",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+              "line": 35,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "position : ∀ x, u (timeSpaceCons 0 x) = g x",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+              "line": 36,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "velocity : ∀ x, (∂[0] u) (timeSpaceCons 0 x) = h x",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+              "line": 37,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "The set of the durations $T$ of all solutions before $T$ is bounded above. A solution before $T$ is LeanPDE's `IsSolutionBefore`: $C^2$ on $\\{t < T\\}$, with $u_{tt} - \\Delta u = -f(u)$ for $0 \\le t < T$, where $f(z) = -|z|^{p-1}z$, and with $u = g$ and $u_t = h$ at time zero. For $t < 0$ it is any $C^2$ continuation and need not solve the equation, as the chapter says of the class."
+        },
+        {
+          "paper": "and when ∫gh > 0 a solution on [0, T) has T ≤ 2∫g²/((p − 1)∫gh)",
+          "from": "RL",
+          "lean": [
+            {
+              "text": "(hE : energy p g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}",
+              "file": "Wave/Blowup.lean",
+              "line": 398
+            },
+            {
+              "text": "{u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :",
+              "file": "Wave/Blowup.lean",
+              "line": 399
+            },
+            {
+              "text": "T ≤ 2 * (∫ x, g x ^ 2) / ((p - 1) * ∫ x, g x * h x)",
+              "file": "Wave/Blowup.lean",
+              "line": 400
+            }
+          ],
+          "grade": "Same",
+          "why": "`Wave.lifespan_le`: for every solution before $T$ from compactly supported data of negative energy with $\\int gh > 0$."
+        }
+      ],
+      "notes": [
+        "The two theorems bound the durations of the solutions that exist. They do not state that a solution exists; the third table has the solutions, in $\\mathbb{R}^3$. A bound on the durations excludes a solution for all $t \\ge 0$ in LeanPDE's class `IsGlobalSolution`, since such a solution restricts to every duration (`IsGlobalSolution.before`, `PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Lifespan.lean:48`). For a locally Lipschitz reaction, which the power is for $p > 1$, the converse holds too (`exists_globalSolution_of_unbounded`, `:83`).",
+        "The README calls this Levine's concavity argument. The module doc of `Wave.Blowup` has a table that sets the two theorems against Levine's theorem in the form of §12.5.1, Theorem 1, of Evans, with five notes. Its source column is written from LeanPDE's module docs. Nobody opened Evans's book or Levine's paper, so every grade of that table rests on a text that was not read, and this sheet does not repeat the table. Its notes say: (1) the source has a general potential $V$ and the theorem here one family, the power, which the table grades Less in Lean; LeanPDE has the general potential (`WaveEquation.NegativeEnergy.bddAbove_existenceTimes_of_compact_negative_energy`). (2) For the power the growth condition $z V'(z) \\le \\Lambda V(z)$ of the source holds with equality and $\\Lambda = p + 1$ (`Wave.potential_spec`, line 369). (3) The source has smooth data, and the theorem here asks nothing of the regularity of the data (third row). (4) The source excludes a smooth global solution, and the theorem here bounds the durations (the note above). (5) LeanPDE's module doc describes Levine's (II-4) as a lower bound for $\\int u^2$ that becomes infinite at a finite time, which is $2\\int g^2/((p - 1)\\int gh)$ for the power. `Wave.lifespan_le` says that no solution lives beyond that time, for $\\int gh > 0$ only, and it states neither the lower bound nor the divergence, which the table grades Less in Lean. What these notes say of Lean and of LeanPDE can be checked in the files. What they say of the source was not checked: the general potential and its growth condition, the smooth data, the smooth global solution and the content of (II-4)."
+      ],
+      "cited": [
+        {
+          "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Lifespan.lean",
+          "line": 83,
+          "text": "theorem exists_globalSolution_of_unbounded [Fact (0 < n)] {f : ℝ → ℝ} (hf : LocallyLipschitz f)",
+          "repo": "LeanPDE"
+        },
+        {
+          "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Lifespan.lean",
+          "line": 48,
+          "text": "theorem IsGlobalSolution.before {f : ℝ → ℝ} {g h : ℝ^n → ℝ} {u : ℝ^(n + 1) → ℝ}",
+          "repo": "LeanPDE"
+        },
+        {
+          "file": "Wave/Blowup.lean",
+          "line": 369,
+          "text": "theorem potential_spec (hp : 1 < p) :"
+        }
+      ],
+      "verdict": "The same as the statement of the ladder text. One row is in a different form: Lean's energy is defined for all data, and it is the energy of the text for the data of a classical solution. The source is our own text, and no published statement is compared."
+    },
+    {
+      "id": "john",
+      "heading": "Small data: `Wave.john`",
+      "passages": [
+        {
+          "key": "RJ",
+          "source": "ladder",
+          "label": "Level 2.5 in the README, on small data",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "In ℝ³ and for 1 < p < 1 + √2, John's theorem excludes arbitrarily long solutions of uₜₜ − Δu = |u|ᵖ from compactly supported data g ∈ C³, h ∈ C² with ∫g ≥ 0 and ∫h > 0, however small."
+        },
+        {
+          "key": "BJ",
+          "source": "ladder",
+          "label": "John's theorem in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            6
+          ],
+          "quote": "under two mean conditions that come from the proof in §12.5.2 of Evans [...] says that for $1<p<1+\\sqrt2$ compactly supported data $g\\in C^3$, $h\\in C^2$ on $\\mathbb R^3$ with $\\int g\\ge0$ and $\\int h>0$, however small, have no arbitrarily long classical solutions of $u_{tt}-\\Delta u=|u|^p$ (`Wave.john`)."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Wave.john",
+          "file": "Wave/Blowup.lean",
+          "line": 442,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "In ℝ³ and for 1 < p < 1 + √2",
+          "from": "RJ",
+          "lean": [
+            {
+              "text": "theorem john (hp : 1 < p) (hp' : p < 1 + √2) {g h : ℝ^3 → ℝ}",
+              "file": "Wave/Blowup.lean",
+              "line": 442
+            }
+          ],
+          "grade": "Same",
+          "why": "The range of the exponent, and data on $\\mathbb{R}^3$."
+        },
+        {
+          "paper": "from compactly supported data g ∈ C³, h ∈ C²",
+          "from": "RJ",
+          "lean": [
+            {
+              "text": "(hg : ContDiff ℝ 3 g)",
+              "file": "Wave/Blowup.lean",
+              "line": 442
+            },
+            {
+              "text": "(hh : ContDiff ℝ 2 h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)",
+              "file": "Wave/Blowup.lean",
+              "line": 443
+            }
+          ],
+          "grade": "Same",
+          "why": "The regularity and the support of the data."
+        },
+        {
+          "paper": "with ∫g ≥ 0 and ∫h > 0, however small",
+          "from": "RJ",
+          "lean": [
+            {
+              "text": "(hG : 0 ≤ ∫ x, g x) (hH : 0 < ∫ x, h x) :",
+              "file": "Wave/Blowup.lean",
+              "line": 444
+            }
+          ],
+          "grade": "Same",
+          "why": "The two mean conditions. The theorem has no hypothesis on the size of the data."
+        },
+        {
+          "paper": "John's theorem excludes arbitrarily long solutions of uₜₜ − Δu = |u|ᵖ",
+          "from": "RJ",
+          "also": [
+            {
+              "paper": "for $1<p<1+\\sqrt2$ compactly supported data $g\\in C^3$, $h\\in C^2$ on $\\mathbb R^3$ with $\\int g\\ge0$ and $\\int h>0$, however small, have no arbitrarily long classical solutions of $u_{tt}-\\Delta u=|u|^p$ (`Wave.john`)",
+              "from": "BJ"
+            }
+          ],
+          "lean": [
+            {
+              "text": "BddAbove (existenceTimes (fun z ↦ -|z| ^ p) g h)",
+              "file": "Wave/Blowup.lean",
+              "line": 445
+            }
+          ],
+          "grade": "Same",
+          "why": "As in the first table, with $f(z) = -|z|^p$: the durations of all solutions before $T$ have a common bound."
+        }
+      ],
+      "notes": [
+        "The chapter says that this is the form of John's theorem that LeanPDE proves, under two mean conditions that come from the proof in §12.5.2 of Evans. The module doc of `Wave.Blowup` has a table that sets `Wave.john` against Theorem 2 of §12.5.2 of Evans, with three notes. Nobody opened Evans's book or John's paper, so every grade of that table rests on a text that was not read, and this sheet does not repeat the table. Its notes say: (6) the source has smooth data, which are $C^3$ and $C^2$, and Lean assumes less if smooth means $C^\\infty$ there, which was not checked. (7) The mean conditions of the source are $\\int g > 0$ and $\\int h > 0$, and Lean allows $\\int g = 0$; the text of the source was not checked. (8) John's own theorem, as we know it from the literature, excludes a global solution from every nonzero compactly supported datum, so the two mean conditions and the regularity $g \\in C^3$, $h \\in C^2$ are extra hypotheses here, which the table grades Less in Lean. The mean conditions are those of the averaging proof of Evans that LeanPDE formalizes, and the regularity is what LeanPDE's proof uses. All of this rests on the two texts that were not opened. The Lean hypotheses are in the second and third rows."
+      ],
+      "verdict": "The same as the statement of the ladder text. The source is our own text, and no published statement is compared."
+    },
+    {
+      "id": "maximal",
+      "heading": "The solutions in $\\mathbb{R}^3$: `Wave.levine_maximal` and `Wave.john_maximal`",
+      "passages": [
+        {
+          "key": "RM",
+          "source": "ladder",
+          "label": "Level 2.5 in the README, on the solutions",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "In ℝ³ these solutions exist where the power is C² (p > 2 in the first equation, 2 ≤ p < 1 + √2 in the second), so each theorem gives a maximal classical solution with a finite lifespan."
+        },
+        {
+          "key": "BE",
+          "source": "ladder",
+          "label": "The local solutions in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            6
+          ],
+          "quote": "LeanPDE solves $u_{tt}-\\Delta u+f(u)=0$ on $\\mathbb R^3$ for a short time for every $f\\in C^2$ and all compactly supported $g\\in C^3$, $h\\in C^2$, with no condition on the sign of $f$ or on $f(0)$."
+        },
+        {
+          "key": "BM",
+          "source": "ladder",
+          "label": "The maximal solutions in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            6
+          ],
+          "quote": "When the durations are bounded, the union of all solutions is a maximal solution: it lives up to a finite time, and no classical solution with the same data extends it. This is `Wave.levine_maximal` for $p>2$, where $|u|^{p-1}u$ is $C^2$, and `Wave.john_maximal` for $2\\le p<1+\\sqrt2$, where $|u|^p$ is $C^2$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Wave.levine_maximal",
+          "file": "Wave/Blowup.lean",
+          "line": 433,
+          "axioms": true
+        },
+        {
+          "name": "Wave.john_maximal",
+          "file": "Wave/Blowup.lean",
+          "line": 454,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "(p > 2 in the first equation, 2 ≤ p < 1 + √2 in the second)",
+          "from": "RM",
+          "also": [
+            {
+              "paper": "This is `Wave.levine_maximal` for $p>2$, where $|u|^{p-1}u$ is $C^2$, and `Wave.john_maximal` for $2\\le p<1+\\sqrt2$, where $|u|^p$ is $C^2$",
+              "from": "BM"
+            }
+          ],
+          "lean": [
+            {
+              "text": "theorem levine_maximal (hp : 2 < p)",
+              "file": "Wave/Blowup.lean",
+              "line": 433
+            },
+            {
+              "text": "theorem john_maximal (hp : 2 ≤ p) (hp' : p < 1 + √2)",
+              "file": "Wave/Blowup.lean",
+              "line": 454
+            }
+          ],
+          "grade": "Same",
+          "why": "The two ranges of the exponent."
+        },
+        {
+          "paper": "all compactly supported $g\\in C^3$, $h\\in C^2$",
+          "from": "BE",
+          "lean": [
+            {
+              "text": "{g h : ℝ^3 → ℝ} (hg : ContDiff ℝ 3 g) (hh : ContDiff ℝ 2 h)",
+              "file": "Wave/Blowup.lean",
+              "line": 433
+            },
+            {
+              "text": "(hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hE : energy p g h < 0) :",
+              "file": "Wave/Blowup.lean",
+              "line": 434
+            },
+            {
+              "text": "{g h : ℝ^3 → ℝ} (hg : ContDiff ℝ 3 g)",
+              "file": "Wave/Blowup.lean",
+              "line": 454
+            },
+            {
+              "text": "(hh : ContDiff ℝ 2 h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)",
+              "file": "Wave/Blowup.lean",
+              "line": 455
+            },
+            {
+              "text": "(hG : 0 ≤ ∫ x, g x) (hH : 0 < ∫ x, h x) :",
+              "file": "Wave/Blowup.lean",
+              "line": 456
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "Both theorems take compactly supported data $g \\in C^3$, $h \\in C^2$ on $\\mathbb{R}^3$, and each adds a hypothesis, quoted here: negative energy in the first, the two mean conditions in the second. The chapter states a solution for a short time for all such data. That statement is proved separately, by LeanPDE's `exists_classical_of_compact_data` (`PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/FinitePower/LocalExistence.lean:136`). It is not a clause of these two theorems: an omission of the statements, not of the library.",
+          "cited": [
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/FinitePower/LocalExistence.lean",
+              "line": 136,
+              "text": "theorem exists_classical_of_compact_data {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) {g h : ℝ^3 → ℝ}",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "for every $f\\in C^2$",
+          "from": "BE",
+          "lean": [
+            {
+              "text": "IsMaximalSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 435
+            },
+            {
+              "text": "IsMaximalSolutionBefore (fun z ↦ -|z| ^ p) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 457
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The chapter states the solution for a short time for every reaction $f \\in C^2$. The two theorems are for two families of reactions, $-|z|^{p-1}z$ with $p > 2$ and $-|z|^p$ with $2 \\le p < 1 + \\sqrt2$, which are $C^2$ in these ranges (first row), under the hypotheses of the row above. The statement for every $f \\in C^2$ is LeanPDE's `exists_classical_of_compact_data` (`PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/FinitePower/LocalExistence.lean:136`), which the proofs of both theorems use through `exists_maximalSolution_of_compact_data`. It is not a clause of them: an omission of the statements, not of the library.",
+          "cited": [
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/FinitePower/LocalExistence.lean",
+              "line": 136,
+              "text": "theorem exists_classical_of_compact_data {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) {g h : ℝ^3 → ℝ}",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "so each theorem gives a maximal classical solution with a finite lifespan",
+          "from": "RM",
+          "lean": [
+            {
+              "text": "(hg : ContDiff ℝ 3 g) (hh : ContDiff ℝ 2 h)",
+              "file": "Wave/Blowup.lean",
+              "line": 433
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The README states the theorem on large data for all compactly supported data (first table). Read with that sentence, these words promise a maximal solution for such data, and `Wave.levine_maximal` also asks $g \\in C^3$ and $h \\in C^2$, as the chapter says (second row). The words can also be read with the data of the sentence on small data, which has this regularity. We take the less favourable reading. For `Wave.john_maximal` the regularity is a hypothesis of `Wave.john` already."
+        },
+        {
+          "paper": "a maximal classical solution with a finite lifespan",
+          "from": "RM",
+          "also": [
+            {
+              "paper": "it lives up to a finite time, and no classical solution with the same data extends it",
+              "from": "BM"
+            }
+          ],
+          "lean": [
+            {
+              "text": "∃ T u, IsMaximalSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 435
+            },
+            {
+              "text": "∃ T u, IsMaximalSolutionBefore (fun z ↦ -|z| ^ p) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 457
+            },
+            {
+              "text": "extends IsSolutionBefore f g h T u where",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Lifespan.lean",
+              "line": 42,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "nonextendible : ∀ {S : ℝ} {v : ℝ^(n + 1) → ℝ}, T < S → IsSolutionBefore f g h S v → (∀ p, p 0 ∈ Ico 0 T → v p = u p) → False",
+              "file": "PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Lifespan.lean",
+              "line": 43,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "A solution before a real time $T$, of the class of the first table, such that no solution before a later time $S$ with the same data agrees with it for $0 \\le t < T$. The time $T$ is a real number, so it is finite."
+        }
+      ],
+      "notes": [
+        "The module doc of `Wave.Blowup` compares these two theorems with no source. It says that they are not clauses of the theorems of Levine and John: they add the solution whose lifespan those theorems bound."
+      ],
+      "verdict": "The claims on maximal solutions agree under their stated hypotheses. General local existence, for every $f \\in C^2$ and all compactly supported data $g \\in C^3$, $h \\in C^2$, is a separate theorem of the library: the two theorems state it for two powers under their hypotheses (Less in Lean, two rows). Less in Lean than one reading of the README: for the first equation the maximal solution needs data $g \\in C^3$, $h \\in C^2$, which the README names only for the second."
+    },
+    {
+      "id": "unbounded",
+      "heading": "Smooth data: `Wave.levine_unbounded` and `Wave.john_unbounded`",
+      "passages": [
+        {
+          "key": "RU",
+          "source": "ladder",
+          "label": "Level 2.5 in the README, on smooth data",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "For smooth compactly supported data and the smooth powers, uₜₜ − Δu = u³ with negative energy and uₜₜ − Δu = u² with ∫g ≥ 0, ∫h > 0 have a unique solution that is smooth on [0, T) with T < ∞ and unbounded on every strip [a, T) × ℝ³. That is a statement about the limit superior of the supremum norm, not about its limit."
+        },
+        {
+          "key": "BU",
+          "source": "ladder",
+          "label": "Smooth data in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            6,
+            7
+          ],
+          "quote": "LeanPDE's maximal smooth wave either lives for all $t\\ge0$ or is unbounded on every strip $[a,T)\\times\\mathbb R^3$ below a finite time $T$, and the two theorems exclude the first case: for $u_{tt}-\\Delta u=u^3$ from smooth compactly supported data of negative energy (`Wave.levine_unbounded`), and for $u_{tt}-\\Delta u=u^2$ from smooth compactly supported data with $\\int g\\ge0$ and $\\int h>0$ (`Wave.john_unbounded`). The solution is smooth on $[0,T)\\times\\mathbb R^3$, every classical solution with the same data is a restriction of it, the durations of the classical solutions are exactly the times in $(0,T]$, and $T\\le\\int g^2/\\int gh$ for the cubic equation when $\\int gh>0$. Unbounded is a statement about a limit superior: there are times $t_k\\to T$ and points $x_k$ with $|u(t_k,x_k)|\\to\\infty$. The theorems do not say that $\\sup_x|u(t,x)|$ tends to infinity as $t\\to T$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Wave.levine_unbounded",
+          "file": "Wave/Blowup.lean",
+          "line": 480,
+          "axioms": true
+        },
+        {
+          "name": "Wave.john_unbounded",
+          "file": "Wave/Blowup.lean",
+          "line": 524,
+          "axioms": true
+        },
+        {
+          "name": "Wave.levine_unbounded_lifespan_le",
+          "file": "Wave/Blowup.lean",
+          "line": 513
+        }
+      ],
+      "rows": [
+        {
+          "paper": "For smooth compactly supported data",
+          "from": "RU",
+          "lean": [
+            {
+              "text": "{g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)",
+              "file": "Wave/Blowup.lean",
+              "line": 480
+            },
+            {
+              "text": "(hh : ContDiff ℝ (⊤ : ℕ∞) h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)",
+              "file": "Wave/Blowup.lean",
+              "line": 481
+            }
+          ],
+          "grade": "Same",
+          "why": "Smooth data with compact support on $\\mathbb{R}^3$, in both theorems (lines 524 and 525 for the second). `ContDiff ℝ (⊤ : ℕ∞)` is the class $C^\\infty$.",
+          "cited": [
+            {
+              "file": "Wave/Blowup.lean",
+              "line": 524,
+              "text": "theorem john_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hh : ContDiff ℝ (⊤ : ℕ∞) h)"
+            },
+            {
+              "file": "Wave/Blowup.lean",
+              "line": 525,
+              "text": "(hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hG : 0 ≤ ∫ x, g x)"
+            }
+          ]
+        },
+        {
+          "paper": "uₜₜ − Δu = u³ with negative energy",
+          "from": "RU",
+          "also": [
+            {
+              "paper": "for $u_{tt}-\\Delta u=u^3$ from smooth compactly supported data of negative energy (`Wave.levine_unbounded`)",
+              "from": "BU"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(hE : energy 3 g h < 0) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 482
+            },
+            {
+              "text": "equation : ∀ t ∈ Ioo 0 T, ∀ x, waveOperator u (timeSpaceCons t x) + f (u (timeSpaceCons t x)) = 0",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 116,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "The energy of the first table at $p = 3$, where $|g|^{p+1}/(p+1) = g^4/4$ (`abs_rpow_three_add_one`, line 469), and the equation $u_{tt} - \\Delta u + f(u) = 0$ with $f(z) = -z^3$ for $0 < t < T$. `IsUnboundedWave` is in `PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean` of LeanPDE.",
+          "cited": [
+            {
+              "file": "Wave/Blowup.lean",
+              "line": 469,
+              "text": "theorem abs_rpow_three_add_one (z : ℝ) : |z| ^ ((3 : ℝ) + 1) / (3 + 1) = z ^ 4 / 4 := by"
+            }
+          ]
+        },
+        {
+          "paper": "uₜₜ − Δu = u² with ∫g ≥ 0, ∫h > 0",
+          "from": "RU",
+          "also": [
+            {
+              "paper": "for $u_{tt}-\\Delta u=u^2$ from smooth compactly supported data with $\\int g\\ge0$ and $\\int h>0$ (`Wave.john_unbounded`)",
+              "from": "BU"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(hG : 0 ≤ ∫ x, g x)",
+              "file": "Wave/Blowup.lean",
+              "line": 525
+            },
+            {
+              "text": "(hH : 0 < ∫ x, h x) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 2) g h T u",
+              "file": "Wave/Blowup.lean",
+              "line": 526
+            }
+          ],
+          "grade": "Same",
+          "why": "The two mean conditions of the second table, and the equation with $f(z) = -z^2$."
+        },
+        {
+          "paper": "that is smooth on [0, T) with T < ∞",
+          "from": "RU",
+          "also": [
+            {
+              "paper": "The solution is smooth on $[0,T)\\times\\mathbb R^3$",
+              "from": "BU"
+            }
+          ],
+          "lean": [
+            {
+              "text": "time_pos : 0 < T",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 108,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "smooth : ContDiffOn ℝ (⊤ : ℕ∞) u {p | p 0 ∈ Ico 0 T}",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 110,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "position : ∀ x, u (timeSpaceCons 0 x) = g x",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 112,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "velocity : ∀ x, HasDerivWithinAt (fun t ↦ u (timeSpaceCons t x)) (h x) (Ici 0) 0",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 114,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "$T$ is a positive real number. The solution is smooth on the set $0 \\le t < T$, up to the initial time, where it equals $g$ and has the velocity $h$ as a derivative from the right."
+        },
+        {
+          "paper": "have a unique solution",
+          "from": "RU",
+          "also": [
+            {
+              "paper": "every classical solution with the same data is a restriction of it",
+              "from": "BU"
+            }
+          ],
+          "lean": [
+            {
+              "text": "maximal : ∀ (S : ℝ) (v : ℝ^(n + 1) → ℝ), ContDiffOn ℝ 2 v {p | p 0 ∈ Ioo 0 S} → ContDiffOn ℝ 1 v {p | p 0 ∈ Ico 0 S} → (∀ t ∈ Ioo 0 S, ∀ x, waveOperator v (timeSpaceCons t x) + f (v (timeSpaceCons t x)) = 0) → (∀ x, v (timeSpaceCons 0 x) = g x) → (∀ x, derivWithin (fun t ↦ v (timeSpaceCons t x)) (Ici 0) 0 = h x) → S ≤ T",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 120,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "S ≤ T ∧ ∀ t ∈ Ico 0 S, ∀ x, v (timeSpaceCons t x) = u (timeSpaceCons t x)",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 219,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The two theorems state the field `maximal`: a solution with the same data that is $C^2$ for $0 < t < S$ and $C^1$ for $0 \\le t < S$ has $S \\le T$. That it then agrees with $u$ for $0 \\le t < S$ is not a clause of theirs. It is the theorem `IsUnboundedWave.eqOn` (`PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean:212`), for a locally Lipschitz $f$, as $-z^3$ and $-z^2$ are. So the solution is unique in that class. The classical solutions of the first table, restricted to $t \\ge 0$, are in it: the proof of `IsUnboundedWave.le_of_isSolutionBefore` (`:304`) checks its conditions for them.",
+          "cited": [
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 212,
+              "text": "theorem eqOn [Fact (0 < n)] (hf : LocallyLipschitz f) (hu : IsUnboundedWave f g h T u)",
+              "repo": "LeanPDE"
+            },
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 304,
+              "text": "theorem le_of_isSolutionBefore (hu : IsUnboundedWave f g h T u) {v : ℝ^(n + 1) → ℝ}",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "and unbounded on every strip [a, T) × ℝ³",
+          "from": "RU",
+          "also": [
+            {
+              "paper": "That is a statement about the limit superior of the supremum norm, not about its limit.",
+              "from": "RU"
+            },
+            {
+              "paper": "Unbounded is a statement about a limit superior: there are times $t_k\\to T$ and points $x_k$ with $|u(t_k,x_k)|\\to\\infty$. The theorems do not say that $\\sup_x|u(t,x)|$ tends to infinity as $t\\to T$.",
+              "from": "BU"
+            }
+          ],
+          "lean": [
+            {
+              "text": "unbounded : ∀ a < T, ∀ B : ℝ, ∃ t ∈ Ico (max 0 a) T, ∃ x, B < |u (timeSpaceCons t x)|",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 126,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "For every $a < T$ and every bound $B$ there are a time $t$ with $\\max(0, a) \\le t < T$ and a point $x$ with $|u(t, x)| > B$. This says that the upper limit of $\\sup_x |u(t, x)|$ as $t \\to T$ is infinite. No clause gives a limit, as the text says."
+        },
+        {
+          "paper": "the durations of the classical solutions are exactly the times in $(0,T]$",
+          "from": "BU",
+          "lean": [
+            {
+              "text": "maximal : ∀ (S : ℝ) (v : ℝ^(n + 1) → ℝ), ContDiffOn ℝ 2 v {p | p 0 ∈ Ioo 0 S} → ContDiffOn ℝ 1 v {p | p 0 ∈ Ico 0 S} → (∀ t ∈ Ioo 0 S, ∀ x, waveOperator v (timeSpaceCons t x) + f (v (timeSpaceCons t x)) = 0) → (∀ x, v (timeSpaceCons 0 x) = g x) → (∀ x, derivWithin (fun t ↦ v (timeSpaceCons t x)) (Ici 0) 0 = h x) → S ≤ T",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 120,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "existenceTimes f g h = Ioc 0 T",
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 330,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Not a clause of the two theorems. It follows from their conclusion by the theorem `IsUnboundedWave.existenceTimes_eq` (`PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean:329`), for a continuous $f$, as $-z^3$ and $-z^2$ are. One half comes from the field `maximal`: no classical solution with the same data lives longer than $T$ (`IsUnboundedWave.le_of_isSolutionBefore`, `:304`). The other half: $u$ agrees for $t \\ge 0$ with a classical solution before $T$ (`IsUnboundedWave.exists_isMaximalSolutionBefore`, `:321`), which restricts to every shorter duration.",
+          "cited": [
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 329,
+              "text": "theorem existenceTimes_eq (hf : Continuous f) (hu : IsUnboundedWave f g h T u) :",
+              "repo": "LeanPDE"
+            },
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 304,
+              "text": "theorem le_of_isSolutionBefore (hu : IsUnboundedWave f g h T u) {v : ℝ^(n + 1) → ℝ}",
+              "repo": "LeanPDE"
+            },
+            {
+              "file": "PDE/Hyperbolic/NonlinearWave/Cauchy/Regularity/Classical/Persistence/UnboundedWave.lean",
+              "line": 321,
+              "text": "theorem exists_isMaximalSolutionBefore (hf : Continuous f) (hu : IsUnboundedWave f g h T u) :",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "$T\\le\\int g^2/\\int gh$ for the cubic equation when $\\int gh>0$",
+          "from": "BU",
+          "lean": [
+            {
+              "text": "(hh : HasCompactSupport h) (hE : energy 3 g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}",
+              "file": "Wave/Blowup.lean",
+              "line": 514
+            },
+            {
+              "text": "{u : ℝ^4 → ℝ} (hu : IsUnboundedWave (fun z ↦ -z ^ 3) g h T u) :",
+              "file": "Wave/Blowup.lean",
+              "line": 515
+            },
+            {
+              "text": "T ≤ (∫ x, g x ^ 2) / ∫ x, g x * h x",
+              "file": "Wave/Blowup.lean",
+              "line": 516
+            }
+          ],
+          "grade": "Same",
+          "why": "`Wave.levine_unbounded_lifespan_le`, the third theorem printed above: for every unbounded wave of the cubic equation from compactly supported data of negative energy with $\\int gh > 0$. It is the bound of `Wave.lifespan_le` at $p = 3$."
+        }
+      ],
+      "notes": [
+        "`Wave.levine_unbounded_lifespan_le` is not in `axioms.txt`.",
+        "The module doc of `Wave.Blowup` has a table that sets these two theorems against Theorem 2 of §12.3.2 of Evans, parts (i) and (ii), as LeanPDE's module docs cite them, with five notes. Evans's book was not opened, so every grade of that table rests on a text that was not read, and this sheet does not repeat the table. Its notes say: (9) the source is for every smooth $f$ with $f(0) = 0$ and the two theorems for two equations, which the table grades Less in Lean; LeanPDE has the general statements (`exists_global_or_isUnboundedWave`, `exists_isUnboundedWave_of_negative_energy`, `exists_isUnboundedWave_oddPower`). (10) The source gives a smooth local solution, and Lean a solution that is smooth on $[0, T)$ for the maximal time $T$ (fourth row). (11) Uniqueness is `IsUnboundedWave.eqOn` (fifth row). (12) By LeanPDE's module doc the source states the blowup as a limit of $\\|u(\\cdot, t)\\|_{L^\\infty(\\mathbb{R}^3)}$, and Lean has an upper limit (sixth row), which the table grades Less in Lean. (13) The time $T$ is a real number, so it is finite, and the two nonexistence theorems exclude the global case. What these notes say of the source was not checked, and note (12) most of all: we do not know whether the book states a limit."
+      ],
+      "verdict": "The same as the statement of the ladder text. Two rows are in a different form: the uniqueness of the solution and the set of the durations of the classical solutions are theorems of the library about an unbounded wave, and not clauses of the two theorems."
+    },
+    {
+      "id": "example",
+      "heading": "The explicit data: `Wave.smoothBump_levine_unbounded_le_one`",
+      "passages": [
+        {
+          "key": "RX",
+          "source": "ladder",
+          "label": "Level 2.5 in the README, on the explicit data",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "The explicit data are multiples of the C³ bump (1 − |x|²/R²)₊⁴ and of the smooth bump equal to exp(−1/(1 − |x|²/R²)) for |x| < R and to zero outside. From u = uₜ = 100 times the smooth bump with R = 1, the solution of uₜₜ − Δu = u³ is unbounded near a time T ≤ 1."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Wave.smoothBump_levine_unbounded_le_one",
+          "file": "Wave/Blowup.lean",
+          "line": 841
+        },
+        {
+          "name": "Wave.bump",
+          "file": "Wave/Blowup.lean",
+          "line": 587
+        },
+        {
+          "name": "Wave.smoothBump",
+          "file": "Wave/Blowup.lean",
+          "line": 723
+        }
+      ],
+      "rows": [
+        {
+          "paper": "The explicit data are multiples of the C³ bump (1 − |x|²/R²)₊⁴",
+          "from": "RX",
+          "lean": [
+            {
+              "text": "def bump (R : ℝ) (x : ℝ^3) : ℝ := (1 - ‖x‖ ^ 2 / R ^ 2)⁺ ^ 4",
+              "file": "Wave/Blowup.lean",
+              "line": 587
+            },
+            {
+              "text": "theorem contDiff_bump (A R : ℝ) : ContDiff ℝ 3 fun x ↦ A * bump R x :=",
+              "file": "Wave/Blowup.lean",
+              "line": 590
+            }
+          ],
+          "grade": "Same",
+          "why": "The bump on $\\mathbb{R}^3$, and every multiple of it is $C^3$."
+        },
+        {
+          "paper": "and of the smooth bump equal to exp(−1/(1 − |x|²/R²)) for |x| < R and to zero outside",
+          "from": "RX",
+          "lean": [
+            {
+              "text": "def smoothBump (R : ℝ) (x : ℝ^3) : ℝ := expNegInvGlue (1 - ‖x‖ ^ 2 / R ^ 2)",
+              "file": "Wave/Blowup.lean",
+              "line": 723
+            },
+            {
+              "text": "theorem contDiff_smoothBump (A R : ℝ) : ContDiff ℝ (⊤ : ℕ∞) fun x ↦ A * smoothBump R x :=",
+              "file": "Wave/Blowup.lean",
+              "line": 726
+            }
+          ],
+          "grade": "Same",
+          "why": "Mathlib's `expNegInvGlue P` is $e^{-1/P}$ for $P > 0$ and $0$ for $P \\le 0$, and $P = 1 - |x|^2/R^2$ is positive exactly for $|x| < R$ when $R > 0$, which the theorems on these data assume. Every multiple of the bump is smooth."
+        },
+        {
+          "paper": "From u = uₜ = 100 times the smooth bump with R = 1, the solution of uₜₜ − Δu = u³ is unbounded near a time T ≤ 1.",
+          "from": "RX",
+          "lean": [
+            {
+              "text": "∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) (fun x ↦ 100 * smoothBump 1 x)",
+              "file": "Wave/Blowup.lean",
+              "line": 842
+            },
+            {
+              "text": "(fun x ↦ 100 * smoothBump 1 x) T u ∧ T ≤ 1",
+              "file": "Wave/Blowup.lean",
+              "line": 843
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean gives a time $T \\le 1$ and a solution from these data that is an unbounded wave before $T$, in the sense of the fourth table. The text says the solution: it is unique in the class of `IsUnboundedWave.eqOn` (fourth table, fifth row), which is a theorem of the library and not a clause here."
+        }
+      ],
+      "notes": [
+        "`Wave.smoothBump_levine_unbounded_le_one` is not in `axioms.txt`. The other theorems on the two bumps are listed in the module doc of `Wave.Blowup`: negative energy and the lifespan for the cubic equation (`Wave.energy_bump`, `Wave.bump_levine_maximal`, `Wave.bump_lifespan_le`, `Wave.energy_smoothBump_neg`, `Wave.smoothBump_levine_unbounded`), and the data $\\delta$ times a bump, $\\varepsilon$ times the same bump for John's theorem (`Wave.bump_john`, `Wave.bump_john_maximal`, `Wave.smoothBump_john_unbounded`). This sheet does not compare them."
+      ],
+      "verdict": "The same as the statement of the ladder text for the one example with numbers that it gives; the solution is unique by a theorem of the library."
+    }
+  ],
+  "verdict": "Same as our ladder text, with three qualifications. The uniqueness of the smooth solution and the set of the durations of the classical solutions are theorems of the library, not clauses of the theorems of the level. So is the solution for a short time for every $C^2$ reaction and all compactly supported data $g \\in C^3$, $h \\in C^2$: the theorems of the level have it for two powers under their hypotheses (Less in Lean). One reading of the README promises maximal solutions for more data than Lean has. No published statement is compared: the texts of Levine, John and Evans were not opened."
+}

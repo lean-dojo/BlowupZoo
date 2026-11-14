@@ -1,0 +1,54 @@
+{
+  "c05.reduced-state": {
+    "label": "reduced state",
+    "text": "The four numbers $(C,\\Phi,\\Theta,V)$ that describe the new layer during one stage: the turn of its wave vector relative to the old layer, the growth of the old layer's vorticity, the growth of the new temperature amplitude and the new vorticity amplitude, all in slow time."
+  },
+  "c05.control": {
+    "label": "control",
+    "text": "The function $p(s)$ that sets the lean $\\psi_0p$ of the old layer from the vertical. One stage uses it in four phases: a smooth ramp, a coast at $p=1$, an over-tilt window and a hold."
+  },
+  "c05.torque": {
+    "label": "torque",
+    "text": "The factor $\\tau=\\cos(\\psi_0p)-C\\sin(\\psi_0p)/\\psi_0$ by which temperature makes vorticity in the reduced equation, $V'=\\tau\\Theta$. It equals $\\cos(\\psi_0p)(1-\\beta)$ with $\\beta$ the over-tilt, so it is positive before the crossing, negative under the hump and zero in the hold."
+  },
+  "c05.over-tilt": {
+    "label": "over-tilt",
+    "text": "The number $\\beta=C\\tan(\\psi_0p)/\\psi_0$. The new wave vector is vertical and the torque vanishes exactly when $\\beta=1$. The crossing is the first time $\\beta$ reaches $1$."
+  },
+  "c05.coast": {
+    "label": "coast",
+    "text": "The phase after the ramp in which the control stays at $p=1$ while $C$ grows, until the over-tilt reaches $1$ at slow time about $1.907$. The coast rate $\\sigma=\\Phi\\tan\\psi_0/\\psi_0$ at the crossing is the rate at which the over-tilt would keep growing."
+  },
+  "c05.hump": {
+    "label": "hump",
+    "text": "The prescribed excess of the over-tilt over $1$ in the window after the crossing, built on $\\sigma u(1-u/D)^2$ and blended in and cut off by the smooth step over a fifth of a unit of slow time at each end. Its peak is $4\\sigma D/27$, and its length $D$ is the free parameter of the stage."
+  },
+  "c05.landing-root": {
+    "label": "landing root",
+    "text": "The first hump length $D$ at which the Prüfer angle, and with it the vorticity amplitude $V$, is exactly zero at the end of the window. Every $D$ is a different manoeuvre. The windows place the root in $[1.47,1.60]$."
+  },
+  "c05.hold-control": {
+    "label": "hold control",
+    "text": "The control $p=\\arctan(\\psi_0/C)/\\psi_0$ used after landing. It keeps the over-tilt at exactly $1$, so the torque is zero, $V$ stays zero and the temperature amplitude is frozen."
+  },
+  "c05.riccati": {
+    "label": "Riccati variable",
+    "text": "The ratio $r=V/\\Theta$ of vorticity to temperature amplitude. It solves $r'=\\tau-r^2/(\\psi_0^2+C^2)$, which involves only $C$, $\\Phi$ and $r$, so the size of the wave drops out."
+  },
+  "c05.prufer-angle": {
+    "label": "Prüfer angle",
+    "text": "The angle $\\vartheta=\\arctan(V/\\Theta)$ of the pair $(\\Theta,V)$ in the over-tilt window, which solves $\\vartheta'=-(\\gamma\\cos^2\\vartheta+\\alpha\\sin^2\\vartheta)$ and never increases while the over-tilt is at least $1$."
+  },
+  "c05.window": {
+    "label": "window",
+    "text": "A certified range for one quantity of the stage, such as the crossing time, the landing root or the value of $C$ at landing, that holds at every box point. The windows are W1 to W11, with no W10, plus the crossing and sign clauses."
+  },
+  "c05.dressing": {
+    "label": "dressing",
+    "text": "Five small functions of slow time $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3,\\Lambda,\\eta_{\\rm add}$ that perturb the reduced equation: relative errors on the three nonlinear right sides and an additive error $\\eta=\\Lambda C+\\eta_{\\rm add}$ on $C'$. They carry the errors of the full tower into the stage."
+  },
+  "c05.box-point": {
+    "label": "box point",
+    "text": "A starting point of a stage with $0<\\psi_0\\le1/100$, $c_0\\in[0,1]$, $w\\in[0,3/2]$ and $\\Theta_0>0$. Every window holds at every box point."
+  }
+}

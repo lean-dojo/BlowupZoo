@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeanPDEComparator.shared_log_panel",
+    "LeanPDEComparator.energy_boundary",
+    "PDE.Symbolic.Continuum.RationalInterval.translatedLogPanelInterval_sound",
+    "PDE.Analysis.abs_sum_moment_products_le_of_trace_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

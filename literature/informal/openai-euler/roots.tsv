@@ -1,0 +1,8 @@
+# name	level	role
+# The theorem that this write-up proves, as a roots file of tooling/graph: the closure of its
+# `main` rows is the dependency closure that the coverage table measures. The `library` rows are
+# corollaries for the same datum, which the report compares with it.
+Euler.exists_compact_smooth_euler_singularity	6	main
+Euler.euler_breakdown_R3	6	library
+Euler.exists_compact_smooth_euler_gradient_blowup	6	library
+EulerPacketInduction.initialDatum_blowup	6	library

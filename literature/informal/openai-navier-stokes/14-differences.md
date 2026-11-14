@@ -1,0 +1,37 @@
+# Where the Lean proof takes another route than the paper
+
+The Lean proof follows the paper section by section. Its intermediate statements are those of
+the paper, or parts and special cases of them: the appendix compares them clause by clause and
+says where Lean states less. This section is about something else, the places where the argument
+or the form of a statement is not the one of the paper. Two of them are steps that the
+library proves in two ways: the default route, which Sections 3 and 8 describe, and the route
+of the proof that this library started from, kept in the library `NavierStokesOriginal` in the
+folder `NavierStokes/Original/`, which is built only on request. For these the table names the
+theorem of the original route.
+
+| Step | In the paper | In the Lean proof | Theorem of the original route |
+|:-----------|:----------------------|:----------------------|:----------------------|
+| The loop of Lemma C.1 ([§](03-profile.md)) | Around the loop the shear ratio is an affine function of an exponentially tilted weight (C.5), whose parameter is found by solving for the variance (C.10). | The tilt is explicit: the Poisson kernel $K_q(\theta) = (1 - q^2) / (1 - 2 q \cos \theta + q^2)$, whose mean and variance are computed by the mean value property on the disc. Nothing is solved for, and the dependence on parameters is read off the formula. | [`NavierStokes.Original.family_joint_contDiffOn`](../../../NavierStokes/Original/Profiles/Cone/TrueLoop.lean#L670 "outside"). It is the original statement, about the exponential tilt. |
+| The charts of a state ([§](08-cycle.md)) | A state is a pair of physical fields with bounds in the normalized variables of each chart (Definition 9.4); the agreement between charts is argued in §8.7. | The invariant of the run also records that the formulas of neighbouring charts agree where they overlap. The default route compares three fields of a state: the mean velocity, the mean pressure and the oscillating velocity. The original route compares all seven, also the oscillating pressure and the three errors kept apart, and its invariant has one more clause, for the axis alias. | [`NavierStokes.Original.state_runInvariant`](../../../NavierStokes/Original/Actual.lean#L580 "outside"). It is the original statement, about the seven-field comparison. |
+| The parameters of Theorem 4.6 ([§](03-profile.md)) | $0 < h < 1/100$. | $h$ and the axis bias are at most $1/1000$, and $h \le \lambda / 4$. | |
+| The form of Theorem 4.6 ([§](03-profile.md)) | One theorem with six conclusions about one profile. | A record of the pieces of the construction exists. Some conclusions are theorems about the final profile: the support of the stress, the positivity on the closed annulus, the cone at each point of the open annulus, the margins on the two collars, and the weighted bounds (4.27). The analyticity near the axis, the moments, the heat exterior, the reserved intervals and the two edge directions are theorems about the steps of the construction. Their passage to the final profile and the one margin of (4.26) on the closed annulus are not public Lean theorems in the form of Theorem 4.6; Section 3 gives them as deductions on paper, except for the edge directions. Lean proves a uniform margin of its own, for the cone (7.1) that the waves use. | |
+| The blowup of the local field ([§](04-base.md), [§](08-cycle.md)) | The swirl grows along the ray $x_\tau = ( \sqrt{2 X_{\mathrm{in}} \tau}, 0, 0 )$, by the expansion (3.6) of Theorem 3.1. | The axial velocity at the origin is exactly $(1 - t)^{-(1/2 + h)} \, j$ for the base flow, and every correction vanishes near the axis. Theorem 3.1 is proved too, but the main theorems do not use it. | |
+| The supports of Lemma 6.1 ([§](05-torus.md)) | A coloring of a graph of bounded degree exists, and centers are chosen with finitely many open conditions. | The coloring is explicit, with $2250$ colors, and the centers are explicit points on the first axis. | |
+| The constants of the pulse ([§](06-waves.md)) | Constants $c, C$ and errors $O(S_*^{-1})$. | The pulse equation is treated as an ordinary differential equation with parameters, and the constants are explicit functions of the bounds on its coefficients. | |
+| The cycle ([§](08-cycle.md)) | Proposition 9.6, for the fields of the construction, with the loss $\kappa_s = 10^{-5}$. | One theorem for a general state at order $\sigma \ge 1/5$, with a loss $\kappa \le 1/200$ as a parameter, and a second layer that proves its hypotheses for the fields of the construction. | |
+| The limits of the force at time one ([§](09-force.md)) | Uniform convergence on $\mathbb{R}^3$ of each derivative, by three regions. | The cutoffs are fixed and not small, since every term of the sum is cut. The cut fields are first made periodic, with period one. The limits and the extension are proved for the periodic model, and the fields on $\mathbb{R}^3$ are the cut fields, extended by zero. | |
+| The support of the force ([§](09-force.md)) | $K \times [0, 2]$, with the force zero near $t = 0$. | The force is multiplied by a cutoff in time, equal to one on $[3/8, 1]$. Its support lies in $[1/16, 21/16]$ in time and in the dilation of $K$ by two in space. | |
+| The energy ([§](09-force.md)) | The inequality (10.13), with the dissipation. | The main theorems use a uniform bound, from the energy identity and an integrating factor. The inequality (10.13) is a separate theorem. | |
+| The pressure of Lemma 10.5 ([§](10-uniqueness.md)) | The distribution $\pi_* = \sum R_i R_j g_{ij}$; the boundedness of Riesz transforms on $L^p$; the kernel bound $C \lvert x - y \rvert^{-3}$. | Pairings of $g_{ij}$ with $R_i R_j$ of test functions; the $L^2$ bound of $R_i R_j$ and the Sobolev inequality; the kernel bound derived from the heat semigroup. The bound on the pressure flux has another form than (10.19). | |
+| Lemma 10.5, the statement ([§](10-uniqueness.md)) | For the constructed flow and a competitor with zero datum. | For any smooth solution with supports in a compact set and any smooth solution of bounded energy with the same initial values. | |
+| The compressed flow ([§](11-viscosity.md)) | Summed over the lattice directly. | First shown to have all the properties of Theorem 1.1 again; the velocity and the pressure are set to zero from time one on before the sum. | |
+| Uniqueness on the torus ([§](11-viscosity.md)) | The energy estimate at viscosity $\nu$. | The estimate at viscosity one, moved to viscosity $\nu$ by a change of time and amplitude. | |
+| The Clay statements ([§](12-statement.md)) | Two sentences after Theorem 1.1, and remarks in the proofs that the force has the required decay and that the pressure is periodic. The translation between the definitions is not written out. | Two theorems in the definitions of the statement file, with the conditions on the datum, the force and the class of solutions proved from the records of the library. | |
+
+For the first two rows the main README of the repository has the sizes of the two routes, and
+`scripts/PrintAxiomsOriginal.lean` and `scripts/PrintAxiomsOriginalTilt.lean` print the axioms
+of the two original theorems.
+
+**Paper.** [Lemma C.1, p. 158](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=158);
+[Definition 9.4, p. 106](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=106);
+[Theorem 4.6, pp. 32–34](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf#page=32).

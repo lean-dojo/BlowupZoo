@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time gradient blow-up for the forced two-dimensional inviscid Boussinesq system — Lean 4 formalisation"
+  description: >-
+    For every real A₀ ≥ 1 and every radial smooth compactly supported cut-off χ₀ on ℝ² equal to 1 on the ball of
+    radius 2, there exist a time T > 0, smooth forcing terms f_θ, f_u on [0, T) × ℝ² with every mixed space–time
+    derivative bounded up to T and supports in a fixed ball, and a classical solution (θ, u, p) of the
+    two-dimensional inviscid Boussinesq system with buoyancy constant 1 and that forcing, issuing from the explicit
+    odd initial temperature −(A₀/N₀) sin(N₀ x₂) χ₀(x), N₀ = ⌈(√A₀)/2⌉, and zero initial velocity, such that the
+    temperature stays bounded while ‖∇θ(t, ·)‖_∞ → +∞ as t ↑ T and the vorticity has limes superior +∞, and such
+    that for every T′ < T the solution lies in the finite-energy Lipschitz class on [0, T′] and is unique there
+    among weak solutions in that class with the same data and forcing. The proof is complete Lean 4 over Mathlib and LeanPDE,
+    with no sorry and no axiom beyond propext, Classical.choice and Quot.sound; every constant of the construction
+    is a letter with a stated admissible range; the order hypotheses between the letters are shown consistent
+    in Lean by exact rational arithmetic, and no floating-point or interval certificate is evaluated. The formal statement certifies blow-up and no
+    particular rate.
+  authors:
+    - "Levent Alpöge"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Levent Alpöge"
+
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q31", "35B44", "76B03", "76R10"]
+
+sources:
+  - title: "Finite-time gradient blow-up with bounded temperature for the inviscid Boussinesq system on the plane under smooth compactly supported forcing (provisional title — the title printed on the current edition of the manuscript in preparation; to be confirmed by the authors)"
+    authors: ["Levent Alpöge", "Tristan Buckmaster"]
+    type: original-proof
+    relationship: other
+    note: >-
+      Manuscript in preparation (2026) presenting the result; the title above is that of its current edition and is provisional. The formal proof keeps every constant of the
+      construction as a letter with its admissible range and proves the finitely many inequalities between the
+      letters inside Lean.
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  # Counts for the proof development; the deliberate sorry of the statement file, which states the theorem with a
+  # placeholder proof by design, is excluded.
+  scope: >-
+    A complete Lean 4 proof over Mathlib and LeanPDE of the single proposition stated in the Mathlib-only module
+    ComparatorChallenges/AffineCore.lean, configured for comparator against that statement with the three standard axioms permitted
+    (ComparatorChallenges/AffineCore.json, enable_nanoda); the comparator run is pending.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: forced_boussinesq_affine_core_blowup
+      file: ComparatorChallenges/AffineCore.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: ComparatorChallenges/AffineCore.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: [Claude]
+  notes: "All Lean code, including the statement layer and the trusted statement file, was written by Claude (Anthropic) under human direction."
+
+fidelity:
+  divergences: >-
+    The certified proposition asserts boundedness of the temperature, blow-up of its gradient, unboundedness of
+    the vorticity along a sequence of times, compact supports, the Biot–Savart representation, class membership and
+    uniqueness. Neither sup-norm appears literally in the Lean statement: the gradient blow-up is rendered as «for
+    every M, eventually as τ ↑ T some point x has ‖∇θ(τ, x)‖ ≥ M», and the vorticity statement as «for every M,
+    frequently as τ ↑ T some point x has |curl u(τ, x)| ≥ M». No rate of blow-up is certified. The forcing is part
+    of the data produced by the theorem, not prescribed. Uniqueness is stated in pressure-free weak form against all
+    finite-energy Lipschitz competitors with the same forcing.
+
+review:
+  status: unreviewed
+  reviewers: []
+  notes: "Challenge.lean has not yet been read by the responsible maintainer; status will be updated after that read."
+alignment:
+  namespace: ""
+  statements:
+    - source: >-
+        Finite-time blow-up of the temperature gradient, with bounded temperature, for the two-dimensional inviscid
+        Boussinesq system driven by a smooth, compactly supported forcing whose mixed derivatives of every order stay
+        bounded up to the blow-up time, from explicit odd initial temperature and zero initial velocity, within the
+        finite-energy Lipschitz uniqueness class.
+      lean: forced_boussinesq_affine_core_blowup
+      module: ComparatorChallenges.AffineCore
+      status: proved
+
+acknowledgements: "Built on Lean 4, Mathlib and LeanPDE."

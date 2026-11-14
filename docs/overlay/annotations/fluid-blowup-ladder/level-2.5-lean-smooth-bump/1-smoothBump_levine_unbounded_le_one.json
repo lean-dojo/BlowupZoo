@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-2.5-lean-smooth-bump",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 34 quotes it from Wave/Blowup.lean.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.098631, 0.407095, 0.622998, 0.060685]
+      },
+      "title": "Level 2.5 in Lean, a smooth datum",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.098631, 0.407095, 0.263445, 0.407095, 0.263445, 0.422495, 0.098631, 0.422495],
+            [0.098631, 0.42219, 0.471714, 0.42219, 0.471714, 0.43759, 0.098631, 0.43759],
+            [0.131953, 0.437284, 0.721629, 0.437284, 0.721629, 0.452685, 0.131953, 0.452685],
+            [0.148614, 0.452379, 0.555019, 0.452379, 0.555019, 0.46778, 0.148614, 0.46778]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.smoothBump_levine_unbounded_le_one",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.smoothBump_levine_unbounded_le_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothBump_levine_unbounded_le_one :\n    ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) (fun x ↦ 100 * smoothBump 1 x)\n      (fun x ↦ 100 * smoothBump 1 x) T u ∧ T ≤ 1 := by",
+            "line": 841
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L841"
+          }
+        }
+      }
+    }
+  ]
+}

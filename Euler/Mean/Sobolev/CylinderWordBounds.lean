@@ -1,0 +1,167 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Mean.Packets.CylinderFields
+import Euler.Analysis.Cylinder.Mean.Path
+import Euler.Analysis.Parameters.Word.Restriction
+import Euler.Analysis.Cylinder.Sobolev.Words.ActionWords
+public import Euler.Packets.Cylinder.Field.Bounds
+
+/-!
+# Mean estimates in cylinder words
+
+The packet recursion measures fields on the cylinder with words in four letters, three spatial
+and one angular. For an angle-independent field the angular letter gives zero, so the spatial
+word bounds of the mean inverse transfer to cylinder word bounds and back. The embedding costs
+`√P` and the angular mean `P⁻¹ √P`, whose product is one; neither the radius nor the base
+Sobolev order changes.
+
+## Main results
+
+* `ordinary_word_bound`: cylinder word bounds give spatial word bounds.
+* `toCylinderField_word_bound`: spatial word bounds give cylinder word bounds.
+* `embedding_mean_norm_product`: the two transfer factors multiply to one.
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+  Section 3.3.
+* F. Zheng, *Finite-time blowup of the Euler equation without forcing*,
+  [arXiv:2610.02509v1](https://arxiv.org/abs/2610.02509v1). Section 8.
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.MeanPacketProvider
+
+open Set Real MeasureTheory ContinuousLinearMap EulerMeanSolenoidal Euler.LiftedGradientSpace
+  Euler.LpCylinderTranslation Euler.CylinderSpatialEmbedding Euler.CylinderSpatialMean
+  Euler.MeanTimeContinuousTranslation Euler.CylinderSobolev Euler.ParameterWordGevrey Euler.Gevrey
+  Euler.PacketCylinderField Euler.PacketProfileRecursion
+open scoped ContDiff
+
+variable (P T : ℝ) [Fact (0 < P)]
+
+private local instance : NormedAddCommGroup C(Icc (0 : ℝ) T,L2) := inferInstance
+private local instance : NormedSpace ℝ C(Icc (0 : ℝ) T,L2) := inferInstance
+private local instance : NormedAddCommGroup C(Icc (0 : ℝ) T,LiftL2 P) := inferInstance
+private local instance : NormedSpace ℝ C(Icc (0 : ℝ) T,LiftL2 P) := inferInstance
+
+/-- The embedded path map has norm at most `√P`. -/
+private theorem spatialEmbeddingPath_norm : ‖spatialEmbeddingPath P T‖ ≤ sqrt P := by
+  apply opNorm_le_bound _ (sqrt_nonneg P)
+  intro p
+  apply (ContinuousMap.norm_le _ (mul_nonneg (sqrt_nonneg P) (norm_nonneg p))).mpr
+  intro t
+  exact ((embedding (V := ℝ^3) P).le_of_opNorm_le (embedding_norm P) (p t)).trans
+    (mul_le_mul_of_nonneg_left (p.norm_coe_le_norm t) (sqrt_nonneg P))
+
+/-- The angular mean of an embedded path is the original path. -/
+private theorem pathMean_spatialEmbeddingPath (p : C(Icc (0 : ℝ) T, L2)) :
+    pathMean P (spatialEmbeddingPath P T p) = p := by
+  apply ContinuousMap.ext
+  intro t
+  exact mean_embedding P (p t)
+
+/-- Cylinder blocks of the embedded path are at most `√P` times the spatial blocks. -/
+private theorem spatialEmbeddingPath_block_le (p : C(Icc (0 : ℝ) T, L2))
+    (hp : ContDiff ℝ ∞ (fun a : ℝ^3 ↦ pathTranslation T a p))
+    (q n : ℕ) (a : LiftTangent) :
+    block standardDirection q
+      (fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)) n a ≤
+      sqrt P*block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation T b p) n a.1 := by
+  let f := fun b : ℝ^3 ↦ pathTranslation T b p
+  let fstMap : LiftTangent →L[ℝ] ℝ^3 := fst ℝ ℝ^3 ℝ
+  have he : (fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)) =
+      (spatialEmbeddingPath P T) ∘ (f ∘ fstMap) :=
+    funext (fun b ↦ spatialEmbeddingPath_translation P T p b)
+  refine (congrArg (fun g : LiftTangent → C(Icc (0 : ℝ) T,LiftL2 P) ↦
+    block standardDirection q g n a) he).trans_le ?_
+  have hh := block_comp_clm_le_of_norm_le standardDirection q (spatialEmbeddingPath P T)
+    (spatialEmbeddingPath_norm P T) (f ∘ fstMap) (hp.comp fstMap.contDiff) n a
+  exact hh.trans_eq (congrArg (fun r : ℝ ↦ sqrt P*r)
+    (block_comp_right standardDirection fstMap q f hp n a))
+
+/-- Spatial blocks are at most `P⁻¹ √P` times the cylinder blocks of the embedded path. -/
+private theorem ordinaryPath_block_le (p : C(Icc (0 : ℝ) T, L2))
+    (hp : ContDiff ℝ ∞ (fun a : ℝ^3 ↦ pathTranslation T a p))
+    (q n : ℕ) (a : ℝ^3) :
+    block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation T b p) n a ≤
+      (P⁻¹*sqrt P)*block standardDirection q
+        (fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)) n (a,0) := by
+  let f := fun b : ℝ^3 ↦ pathTranslation T b p
+  let fstMap : LiftTangent →L[ℝ] ℝ^3 := fst ℝ ℝ^3 ℝ
+  let g := fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)
+  have he : (fun b : LiftTangent ↦ pathMean P (g b)) = f ∘ fstMap := by
+    funext b
+    change pathMean P (pathTranslate P b (spatialEmbeddingPath P T p)) = f (fstMap b)
+    rw [spatialEmbeddingPath_translation, pathMean_spatialEmbeddingPath]
+    rfl
+  have hh :=
+      pathMean_block_bound P standardDirection q g (spatialEmbeddingPath_orbit P T p hp) n (a,0)
+  rw [he, block_comp_right standardDirection fstMap q f hp] at hh
+  exact hh
+
+/-- A cylinder word bound for the embedded path gives a spatial word bound with factor `P⁻¹ √P`. -/
+private theorem ordinaryPath_majorant (p : C(Icc (0 : ℝ) T, L2))
+    (hp : ContDiff ℝ ∞ (fun a : ℝ^3 ↦ pathTranslation T a p))
+    (q : ℕ) (R A : ℝ) (d : ℕ)
+    (hb : ∀ n, block standardDirection q
+      (fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)) n 0 ≤
+        A*majorant R d n)
+    (n : ℕ) (a : ℝ^3) :
+    block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation T b p) n a ≤
+      ((P⁻¹*sqrt P)*A)*majorant R d n := by
+  have hh := ordinaryPath_block_le P T p hp q n a
+  rw [path_block_constant P standardDirection q (spatialEmbeddingPath P T p)
+    (spatialEmbeddingPath_orbit P T p hp)] at hh
+  exact hh.trans ((mul_le_mul_of_nonneg_left (hb n)
+    (mul_nonneg (inv_nonneg.mpr (le_of_lt (Fact.out : 0 < P))) (sqrt_nonneg P))).trans_eq (by ring))
+
+/-- A spatial word bound gives a cylinder word bound for the embedded path with factor `√P`. -/
+private theorem spatialEmbeddingPath_majorant (p : C(Icc (0 : ℝ) T, L2))
+    (hp : ContDiff ℝ ∞ (fun a : ℝ^3 ↦ pathTranslation T a p))
+    (q : ℕ) (R A : ℝ) (d : ℕ)
+    (hb : ∀ n a, block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation T b p) n a ≤
+      A*majorant R d n) (n : ℕ) :
+    block standardDirection q
+      (fun b : LiftTangent ↦ pathTranslate P b (spatialEmbeddingPath P T p)) n 0 ≤
+      (sqrt P*A)*majorant R d n := by
+  exact (spatialEmbeddingPath_block_le P T p hp q n 0).trans
+    ((mul_le_mul_of_nonneg_left (hb n 0) (sqrt_nonneg P)).trans_eq (by ring))
+
+/-- The two transfer factors multiply to one: `√P · P⁻¹ √P = 1`. -/
+theorem embedding_mean_norm_product : sqrt P*(P⁻¹*sqrt P) = 1 := by
+  have hP := (Fact.out : 0 < P)
+  calc
+    _ = P⁻¹*(sqrt P)^2 := by ring
+    _ = 1 := by rw [sq_sqrt hP.le, inv_mul_cancel₀ hP.ne']
+
+namespace Forcing
+
+variable {T} {D : Data} {raw : VectorField} (G : Forcing D raw)
+
+/-- A cylinder word bound on a mean forcing gives the spatial word bound on its path. -/
+theorem ordinary_word_bound {q : ℕ} {R A : ℝ} {d : ℕ}
+    (hb : (G.toCylinderField P).WordBound q R A d) (n : ℕ) (a : ℝ^3) :
+    block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation D.T b G.path) n a ≤
+      ((P⁻¹*sqrt P)*A)*majorant R d n :=
+  ordinaryPath_majorant P D.T G.path G.path_orbit q R A d hb n a
+
+/-- A spatial word bound on a mean forcing gives the cylinder word bound on its field. -/
+theorem toCylinderField_word_bound {q : ℕ} {R A : ℝ} {d : ℕ}
+    (hb : ∀ n a, block spatialDirection q (fun b : ℝ^3 ↦ pathTranslation D.T b G.path) n a ≤
+      A*majorant R d n) : (G.toCylinderField P).WordBound q R (sqrt P*A) d :=
+  spatialEmbeddingPath_majorant P D.T G.path G.path_orbit q R A d hb
+
+end Forcing
+end Euler.MeanPacketProvider

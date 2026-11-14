@@ -1,0 +1,89 @@
+{
+  "id": "chh:section-3.3",
+  "kind": "proof",
+  "relation": "relatedMatch",
+  "note": "Related: The convergence argument of Section 3.3 for a = 1, as Section 4.4.1 applies it: exponential decay of the time energy gives a nonzero, odd, compactly supported stationary H¹ limit, in L² and in L²(φ), with limiting rate at most −0.67.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.158496, 0.11698, 0.37016, 0.017629]
+      },
+      "title": "Section 3.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound",
+        "module": "DeGregorio.Dynamics.Convergence.Assembly"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound\n    {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times)\n    {a δ : ℝ} (hδ : 0 < δ) (htimes : Ici a ⊆ times)\n    (evolution : ∀ t ∈ Ici a, LocalEvolution fields.vorticity t)\n    (slice : ∀ t ∈ Ici a, SpatialSlice fields.vorticity t)\n    (hnormalized : ∀ t ∈ Ici a, fields.velocity 0 t = 0)\n    (hcl : ∀ t ∈ Ici a, cl t = -fields.velocity 10 t / 10)\n    (hcw : ∀ t ∈ Ici a, cw t = cl t)\n    (henergy : ∀ t ∈ Ici a, energy fields.vorticity t ≤\n      energy fields.vorticity a * Real.exp (-(2 * δ) * (t - a))) :\n    ∃ (F : W^{1,2}(ℝ^1)) (c : ℝ) (u : ℝ → ℝ),\n      ‖F‖ ≤ ‖interpolatedProfileH1 exactSlopes‖ +\n        (√(1300 : ℝ) + √(500000 / 97 : ℝ)) * Certificates.energyThreshold ∧\n  …",
+            "line": 72,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Assembly.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    }
+  ]
+}

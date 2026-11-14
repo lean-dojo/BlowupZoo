@@ -1,0 +1,71 @@
+{
+  "id": "affine-letters",
+  "title": "Letters instead of numbers",
+  "chapter": "letters-instead-of-numbers",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "AffineCore.DesignParams.Admissible",
+      "title": "The range of the design letters"
+    },
+    {
+      "name": "AffineCore.DesignParams.AdmissibleInhabited.designW",
+      "title": "The witness design, built from one smooth step"
+    },
+    {
+      "name": "AffineCore.LemmaSWindows.Valid",
+      "title": "The range of the Lemma S windows"
+    },
+    {
+      "name": "AffineCore.DesignParams.Compatible",
+      "title": "The clauses that tie windows to design"
+    },
+    {
+      "name": "AffineCore.DesignParams.CompatibleInhabited.windowsW",
+      "title": "The witness windows"
+    },
+    {
+      "name": "AffineCore.DesignParams.DesignForInhabited.proof",
+      "title": "Rescaling the witness to any datum"
+    },
+    {
+      "name": "AffineCore.TheoremA.Letters.Order",
+      "title": "The range of the Theorem A letters"
+    },
+    {
+      "name": "AffineCore.TheoremA.EpsSmall",
+      "title": "The error allowance, small against one gauge"
+    },
+    {
+      "name": "AffineCore.Interface.ThresholdExists.proof",
+      "title": "One threshold for all the largeness conditions"
+    },
+    "AffineCore.Interface.OrderOfChoice",
+    {
+      "name": "AffineCore.Protocol.StageSetup.Boxes",
+      "title": "A bootstrap box as a structure"
+    },
+    "AffineCore.Protocol.StageSetup.Boxes.BoxSpec",
+    "AffineCore.Skeleton.StageAux.BoxesGrowth.boxZetaLenTop",
+    {
+      "name": "AffineCore.Protocol.StageSetup.StageLeaves.conclusions",
+      "title": "The leaves of a stage give its conclusions"
+    },
+    {
+      "name": "AffineCore.ODE.closed_open_of_contDiffOn",
+      "title": "The bootstrap on a compact set"
+    },
+    "AffineCore.Leaves.GenHeads",
+    "AffineCore.Leaves.GenHeadsRec.proof",
+    {
+      "name": "AffineCore.Assembly.XClassBlowupOfPartsStatement",
+      "title": "Twenty parts give the affine-core theorem"
+    },
+    "AffineCore.Assembly.XClassBlowupOfPartsStatement.proof",
+    "AffineCore.StaircaseBlowupStatement.proof",
+    {
+      "name": "AffineCore.External.Theorem1.proof",
+      "title": "The published statement, from the internal one"
+    }
+  ]
+}

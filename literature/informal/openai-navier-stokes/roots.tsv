@@ -1,0 +1,8 @@
+# name	level	role
+# The two theorems that this write-up proves, as a roots file of tooling/graph: the closure of
+# its `main` rows is the dependency closure that the coverage table measures. The `library` rows
+# are the theorems of the paper in the form of the library, which the report compares with them.
+NavierStokes.Comparator.navier_stokes_breakdown_R3	7	main
+NavierStokes.Comparator.navier_stokes_breakdown_periodic	7	main
+NavierStokesR3.theorem_1_1	7	library
+NavierStokes.PeriodicPaper.periodic_corollary	7	library

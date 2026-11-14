@@ -1,0 +1,50 @@
+{
+  "id": "ring-tower",
+  "title": "The ring tower",
+  "chapter": "the-ring-tower",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "EulerBlowup.Ring.Layer.NodeBackground",
+      "title": "A planar background seen from a moving node"
+    },
+    {
+      "name": "EulerBlowup.Ring.Layer.TLop",
+      "title": "The planar velocity recipe with a curvature term"
+    },
+    "EulerBlowup.Ring.Layer.neg_opLN_PsiK_ring_eq",
+    "EulerBlowup.Ring.Tower.TowerData",
+    "EulerBlowup.Ring.Tower.TowerData.NodeKinematics",
+    "EulerBlowup.Ring.Tower.TowerData.chiK",
+    "EulerBlowup.Ring.Tower.TowerData.cwt",
+    "EulerBlowup.Ring.Tower.SiteJetBoundsRing",
+    "EulerBlowup.Ring.Tower.kappaC_close_at",
+    {
+      "name": "EulerBlowup.Ring.Tower.node_separation_le",
+      "title": "Consecutive nodes separate by a vanishing phase"
+    },
+    "EulerBlowup.Ring.Tower.growth_tail_ring",
+    "EulerBlowup.Ring.Tower.HStepRing",
+    "EulerBlowup.Ring.Tower.hStep_of_theoremH_ring",
+    "EulerBlowup.Ring.Tower.stageSystemR_window",
+    "EulerBlowup.Ring.Tower.hCH_of_chain_at",
+    "EulerBlowup.Ring.Tower.base_sv_window_ring",
+    "EulerBlowup.Ring.Tower.base_exists_ring",
+    "EulerBlowup.Ring.Tower.towerExists_ring",
+    "EulerBlowup.Ring.Tower.TowerSpecRing",
+    "EulerBlowup.Ring.SolutionConstruction.Designed.Gam",
+    "EulerBlowup.Ring.SolutionConstruction.Designed.om",
+    "EulerBlowup.Ring.SolutionConstruction.node_near_ring",
+    "EulerBlowup.Ring.SolutionConstruction.readout_merid_final",
+    "EulerBlowup.Ring.SolutionConstruction.bkm_ring",
+    "EulerBlowup.Ring.SolutionConstruction.ringDesignOutput_of_tower",
+    {
+      "name": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists",
+      "title": "A design output exists for every ring radius from 4 up"
+    },
+    {
+      "name": "EulerBlowup.Num.Cert.landingWindowsW_cert",
+      "title": "The ring windows from the dressed certificates alone"
+    }
+  ]
+}

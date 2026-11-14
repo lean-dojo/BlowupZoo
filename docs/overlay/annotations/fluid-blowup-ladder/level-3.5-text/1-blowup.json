@@ -1,0 +1,66 @@
+{
+  "id": "ladder:level-3.5-text",
+  "kind": "theorem",
+  "note": "Chapter 34 states the theorem of level 3.5 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.098208, 0.18783, 0.803161, 0.071537]
+      },
+      "title": "Level 3.5, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.098631, 0.18783, 0.901369, 0.18783, 0.901369, 0.214189, 0.098631, 0.214189],
+            [0.098208, 0.202924, 0.901354, 0.202924, 0.901354, 0.227153, 0.098208, 0.227153],
+            [0.098208, 0.218019, 0.531063, 0.218019, 0.531063, 0.243294, 0.098208, 0.243294],
+            [0.508743, 0.218019, 0.901357, 0.218019, 0.901357, 0.243294, 0.508743, 0.243294],
+            [0.098631, 0.234962, 0.297475, 0.234962, 0.297475, 0.259367, 0.098631, 0.259367]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.blowup",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup {K b₀ : ℝ} (hK : 0 < K) (hb₀ : 0 < b₀) (x₀ : ℝ) :\n    let T := 8 * b₀ ^ 3 / (3 * K)\n    let w := NonlinearHeat.odeSolution 2 (3 * K / (8 * b₀ ^ 3))\n    let F := (fields K b₀).translate x₀\n    DeGregorio.IsClassicalSolutionOn (1 / 2) F (Iio T) ∧\n      (∀ x, F.vorticity x 0 = -(2 * K * (x - x₀)) / ((x - x₀) ^ 2 + b₀ ^ 2) ^ 2) ∧\n      (∀ t, F.velocity x₀ t = 0) ∧\n      (∀ t < T,\n        (∀ x, HasHilbertPV (fun y ↦ F.vorticity y t) x (deriv (fun y ↦ F.velocity y t) x)) ∧\n        IsGreatest (range fun x ↦ |F.vorticity x t|) (√3 * w t) ∧\n        deriv (fun x ↦ F.velocity x t) x₀ = 8 / 3 * w t ∧\n        Integrable (fun x ↦ F.velocity x t ^ 2) ∧\n        ∫ x, F.velocity x t ^ 2 = 4 * Real.pi * K / 3 * w t ∧\n        ∀ x, F.vorticity x t =\n  …",
+            "line": 368,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    }
+  ]
+}

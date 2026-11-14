@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Odd.CenterDefs
+public import CAS.Numerics.Tactic
+public meta import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Odd.CenterDefs
+
+/-!
+# The odd center against the certified entries, row groups `48` to `48`
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics
+
+/-- For the odd capture center, row groups `48 ≤ gA < 49` (mode indices
+`647 ≤ a < 678`) are checked against all `95` column groups. With `c_ab` the signed
+`109`-bit center entry and `E_ab` the decoded `64`-bit tile entry, the integer bound is
+`|m_a m_b E_ab + [a = b] dg_b * 2^149 - c_ab * 2^149| ≤ 2^148`,
+where `m` and `dg` are read from `oddCapMTab` and `oddCapDgTab`.
+The center matrix uses the entries `c_ab / 2^40`; `g` is relative to group `48`. -/
+theorem oddCapCenter_22 : ∀ g : Fin 1, ∀ gB : Fin 95,
+    oddCapBlock (48 + g.val) gB = true := by
+  cega [fast, batch := 95]
+
+end NavierStokes.Nonuniqueness.Ball

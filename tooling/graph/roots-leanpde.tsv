@@ -1,0 +1,6 @@
+# name	level	role
+# The three theorems that LeanPDE's README states in full. LeanPDE is a library: every theorem is a
+# result for its users, so "unreached" here only means "not needed for these three".
+SobolevSpace.exists_fullENorm_morreyBound	Morrey	main
+HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.lifespan_le	Kaplan	main
+Boussinesq.HalfPlane.exists_isSolutionOn_Ioo	Boussinesq	main

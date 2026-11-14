@@ -1,0 +1,36 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualGramBlocks
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Lower.ResidualPairings
+public import CAS.Numerics.NatLiteral
+
+-- Compiled producers used by nat_literal% while elaborating these stored tables.
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualGramBlocks -- shake: keep
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Lower.ResidualPairings -- shake: keep
+
+/-!
+# The residual node sums of the lower family, nodes 1700 to 1749
+
+The node sums of the nodes `1700` to `1749` (`gramBlockLit34`), computed during elaboration by
+`gramBlockPack`; the kernel compares every slot with its node sum (`gramBlock34_spec`). Written by
+`Computation/Shifted/residual-modules.py`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Shifted.Lower
+
+/-- The node sums of the nodes `1700` to `1749`. -/
+def gramBlockLit34 : ℕ := nat_literal% (gramBlockPack residualNodes 1700 50)
+
+/-- The block literal stores the node sums of its nodes. -/
+theorem gramBlock34_spec : GramBlockSpec residualNodes gramBlockLit34 1700 50 :=
+  gramBlockSpec_of_check residualNodes (by decide +kernel)
+
+end NavierStokes.Nonuniqueness.Shifted.Lower

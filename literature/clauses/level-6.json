@@ -1,0 +1,682 @@
+{
+  "level": 6,
+  "title": "The Euler equations, with and without a force",
+  "summary": "Forced: the statement of our own ladder text (the manuscript of Alpöge and Buckmaster is not public). Unforced: Theorem 1.1 of the Euler paper",
+  "equation": "$\\partial_t u + (u \\cdot \\nabla)u + \\nabla p = f$, $\\nabla \\cdot u = 0$, $u(\\cdot, 0) = u_0$ on $\\mathbb{R}^3$. The unforced equations have $f = 0$.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "For the forced theorem: *The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`, built from the README and the book). The proof and the statement file are from the Lean code of L. Alpöge and T. Buckmaster. Their manuscript is not public, so the first table sets our statement in words against their statement file and compares nothing with the manuscript.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    },
+    "paper": {
+      "name": "the Euler paper",
+      "citation": "For the unforced theorem: OpenAI, *Finite time blowup for the Euler equation* (2026), https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf. Theorem 1.1 (page 1).",
+      "pdf": "openai-euler-2026",
+      "sha256": "a0c234518e6c489e16996805023eb2e75c00b7c03455f7a3a5be2c124954bfdd"
+    }
+  },
+  "scope": "One solution in each theorem: both are existence statements. The forced theorem gives one force, one initial velocity and one solution. The unforced theorem gives one initial velocity.",
+  "comparisons": [
+    {
+      "id": "forced",
+      "heading": "The forced Euler theorem",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 6 in the README, first sentence",
+          "short": "README",
+          "pages": [
+            3
+          ],
+          "quote": "There are a smooth force and a smooth, compactly supported initial velocity for which the Euler equations on ℝ³ have a classical solution on [0, T), an axisymmetric ring with swirl, with ∫₀ᵀ M(t) dt = ∞."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "The forced Euler theorem in the book, chapter 1",
+          "short": "Book",
+          "pages": [
+            16,
+            17
+          ],
+          "quote": "There exist $T > 0$, a velocity, a force and a pressure with these properties.\n\n1. Classical solution of the forced Euler equations on $[0, T)$.\n2. Compact data. $u(0)$ vanishes outside a bounded set.\n3. Smooth force. Each of the three components of $f$ is a smooth force on $[0, T)$, with one supporting ball and every derivative bounded.\n4. Vorticity blowup. Some $g$ tends to $+\\infty$ as $\\tau \\to T^-$ with $|\\operatorname{curl} u(\\tau, x)| \\ge g(\\tau)$ at some point for each $\\tau$. So $\\|\\omega(\\tau)\\|_\\infty \\to \\infty$.\n5. The Beale, Kato and Majda integral diverges. For every $M$ there are $T' < T$ and an integrable $g \\ge 0$ on $[0, T']$ that lies below the vorticity maximum at each time, with $\\int_0^{T'} g \\ge M$. So $\\int_0^T \\|\\omega(\\tau)\\|_\\infty\\,d\\tau = \\infty$.\n6. A Lipschitz class solution on every $[0, T']$ with $T' < T$, in the class `EulerBlowup.InLipschitzClass3`.\n7. Uniqueness in that class, for the same force and the same initial velocity."
+        }
+      ],
+      "lean": [
+        {
+          "name": "euler_smooth_force_blowup",
+          "file": "ComparatorChallenges/EulerBlowup.lean",
+          "line": 64,
+          "proved": {
+            "file": "EulerBlowup/Solution.lean",
+            "line": 27
+          },
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "Classical solution of the forced Euler equations on $[0, T)$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "∃ (T : ℝ) (_ : 0 < T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ),",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 65
+            },
+            {
+              "text": "ClassicalEuler T u f p",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 66
+            }
+          ],
+          "grade": "Same",
+          "why": "`ClassicalEuler` (lines 41 to 48): $u$ and $p$ are $C^\\infty$ on $[0, T) \\times \\mathbb{R}^3$, $u(t)$ is divergence free and square integrable, and the momentum equation holds at every point, with the one-sided time derivative at $t = 0$.",
+          "also": [
+            {
+              "paper": "the Euler equations on ℝ³ have a classical solution on [0, T)",
+              "from": "R"
+            }
+          ],
+          "cited": [
+            {
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 41,
+              "text": "structure ClassicalEuler (T : ℝ) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ) : Prop where"
+            },
+            {
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 48,
+              "text": "= (f t x) i"
+            }
+          ]
+        },
+        {
+          "paper": "Compact data. $u(0)$ vanishes outside a bounded set.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "HasCompactSupport (u 0)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 67
+            }
+          ],
+          "grade": "Same",
+          "why": "Compact support of the initial velocity. The next row has the README's word smooth."
+        },
+        {
+          "paper": "a smooth, compactly supported initial velocity",
+          "from": "R",
+          "lean": [
+            {
+              "text": "smoothu : ContDiffOn ℝ ∞ (fun z : ℝ × R3 => u z.1 z.2) (Ico 0 T ×ˢ univ)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 42
+            },
+            {
+              "text": "HasCompactSupport (u 0)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 67
+            }
+          ],
+          "grade": "Same",
+          "why": "$u(0)$ is smooth because $u$ is $C^\\infty$ on $[0, T) \\times \\mathbb{R}^3$, and it has compact support."
+        },
+        {
+          "paper": "Smooth force. Each of the three components of $f$ is a smooth force on $[0, T)$, with one supporting ball and every derivative bounded.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ i : Fin 3, SmoothForce T (fun z => (f z.1 z.2) i))",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 68
+            },
+            {
+              "text": "smooth : ContDiffOn ℝ ∞ F (Ico 0 T ×ˢ univ)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 19
+            },
+            {
+              "text": "support : ∃ Rball : ℝ, ∀ t ∈ Ico 0 T, ∀ x : E, Rball < ‖x‖ → F (t, x) = 0",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 20
+            },
+            {
+              "text": "bounded : ∀ k : ℕ, ∃ M : ℝ, ∀ z ∈ Ico 0 T ×ˢ (univ : Set E), ‖iteratedFDerivWithin ℝ k F (Ico 0 T ×ˢ univ) z‖ ≤ M",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 21
+            }
+          ],
+          "grade": "Same",
+          "why": "The derivative of each order in $(t, x)$ is bounded on all of $[0, T) \\times \\mathbb{R}^3$, so the force stays smooth up to the time $T$. The README's sentence has the word smooth only. It states the ball and the bounds on the derivatives in a section that is not part of the ladder PDF (`README.md:77` to `79`).",
+          "also": [
+            {
+              "paper": "a smooth force",
+              "from": "R"
+            }
+          ]
+        },
+        {
+          "paper": "Vorticity blowup. Some $g$ tends to $+\\infty$ as $\\tau \\to T^-$ with $|\\operatorname{curl} u(\\tau, x)| \\ge g(\\tau)$ at some point for each $\\tau$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, ‖curl3 (u τ) x‖ ≥ g τ)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 69
+            }
+          ],
+          "grade": "Same",
+          "why": "The largest vorticity tends to infinity as a limit, not only as an upper limit."
+        },
+        {
+          "paper": "The Beale, Kato and Majda integral diverges. For every $M$ there are $T' < T$ and an integrable $g \\ge 0$ on $[0, T']$ that lies below the vorticity maximum at each time, with $\\int_0^{T'} g \\ge M$.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ, (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧ IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 70
+            }
+          ],
+          "grade": "Same",
+          "why": "For every $M$ there is $T'$ in $[0, T)$, and for each $\\tau$ in $[0, T']$ some point has $|\\operatorname{curl} u(\\tau, x)| \\ge g(\\tau)$. Lean takes no maximum over $x$."
+        },
+        {
+          "paper": "with ∫₀ᵀ M(t) dt = ∞",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ, (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧ IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 70
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "$M(t)$ is the largest value of $|\\omega(t, x)|$ over $x$. The README defines it in a section that is not part of the ladder PDF (`README.md:76`). Lean writes neither the supremum nor the integral up to $T$: the lower bounds $g$ of the row above have integrals above every number, which gives the divergence of the integral of $M$. Clause 5 of the book ends with the same statement.",
+          "also": [
+            {
+              "paper": "So $\\int_0^T \\|\\omega(\\tau)\\|_\\infty\\,d\\tau = \\infty$.",
+              "from": "B"
+            }
+          ]
+        },
+        {
+          "paper": "an axisymmetric ring with swirl",
+          "from": "R",
+          "grade": "Not in Lean",
+          "why": "These words describe the construction behind the theorem. The statement has no clause on the shape of the solution, as the ladder text says on its page 17."
+        },
+        {
+          "paper": "A Lipschitz class solution on every $[0, T']$ with $T' < T$, in the class `EulerBlowup.InLipschitzClass3`.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ T' < T, 0 < T' → InLipschitzClass3 T' u f)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 72
+            }
+          ],
+          "grade": "Same",
+          "why": "The class (lines 50 to 60): a locally Lipschitz velocity on $[0, T'] \\times \\mathbb{R}^3$ with one bound for its $L^2$ norm and its derivative, divergence free almost everywhere, that solves the momentum equation against smooth divergence-free test fields. The pressure does not appear.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 50,
+              "text": "structure InLipschitzClass3 (T' : ℝ) (u f : ℝ → R3 → R3) : Prop where"
+            },
+            {
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 60,
+              "text": "+ (f z.1 z.2) i * (φ z) i ) = 0"
+            }
+          ]
+        },
+        {
+          "paper": "Uniqueness in that class, for the same force and the same initial velocity.",
+          "from": "B",
+          "lean": [
+            {
+              "text": "(∀ T' < T, 0 < T' → ∀ u', InLipschitzClass3 T' u' f → u' 0 = u 0 → ∀ t ∈ Icc 0 T', u' t = u t)",
+              "file": "ComparatorChallenges/EulerBlowup.lean",
+              "line": 73
+            }
+          ],
+          "grade": "Same",
+          "why": "On every $[0, T']$ before the blowup the solution is the only member of the class with its force and initial velocity."
+        }
+      ],
+      "verdict": "The Lean statement has the seven clauses that the book reads from it, and the README's clauses except one: its words on the shape of the solution, an axisymmetric ring with swirl, are not a clause of the statement.",
+      "notes": [
+        "Clause 4 of the book ends with what follows from it: $\\|\\omega(\\tau)\\|_\\infty \\to \\infty$. Lean states the form with the lower bound $g$, which the row quotes, and does not write the supremum over $x$."
+      ]
+    },
+    {
+      "id": "unforced",
+      "heading": "Theorem 1.1 of the Euler paper and its Lean statement",
+      "passages": [
+        {
+          "key": "E",
+          "source": "paper",
+          "label": "The equations (1.1)",
+          "short": "(1.1)",
+          "pages": [
+            1
+          ],
+          "quote": "We study the unforced incompressible Euler equations on $\\mathbb{R}^3$: $\\partial_t u + (u \\cdot \\nabla)u + \\nabla p = 0$, $\\nabla \\cdot u = 0$, $u(\\cdot, 0) = u_0$. $(1.1)$ Here $u(t, x) \\in \\mathbb{R}^3$ is the velocity and $p(t, x) \\in \\mathbb{R}$ is the pressure."
+        },
+        {
+          "key": "S",
+          "source": "paper",
+          "label": "The setting of Theorem 1.1",
+          "short": "Sec. 1",
+          "pages": [
+            1
+          ],
+          "quote": "We take the initial datum in $C^\\infty_{c,\\sigma}(\\mathbb{R}^3) = \\{u_0 \\in C_c^\\infty(\\mathbb{R}^3; \\mathbb{R}^3) : \\nabla \\cdot u_0 = 0\\}$ $(1.2)$ and write $T_*(u_0)$ for the maximal lifespan of its smooth Euler solution. Local existence gives $T_*(u_0) > 0$ [24]."
+        },
+        {
+          "key": "T",
+          "source": "paper",
+          "label": "Theorem 1.1",
+          "short": "Thm 1.1",
+          "pages": [
+            1
+          ],
+          "quote": "There exists $u_0 \\in C^\\infty_{c,\\sigma}(\\mathbb{R}^3)$ such that $0 < T_*(u_0) < \\infty$. Its smooth Euler solution satisfies $\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$, $\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty}\\,dt = \\infty$."
+        },
+        {
+          "key": "L",
+          "source": "paper",
+          "label": "Section 5.1, the local theory",
+          "short": "Sec. 5.1",
+          "pages": [
+            44,
+            45
+          ],
+          "quote": "We record the local theory used both here and at the end of the proof. For smooth divergence-free data, the projected Euler equation has a unique smooth solution on an interval whose length is bounded below in terms of the initial $H^3$ norm. [...] Passing to the projected equation constructs the solution and its continuous time derivatives. The same difference estimate proves uniqueness. The pressure gradient is the ordinary $L^2$ gradient projection of $-u \\cdot \\nabla u$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "Euler.exists_compact_smooth_euler_singularity",
+          "file": "ComparatorChallenges/Euler.lean",
+          "line": 170,
+          "proved": {
+            "file": "Euler/Comparator/Solution.lean",
+            "line": 71
+          },
+          "axioms": true
+        },
+        {
+          "name": "Euler.exists_compact_smooth_euler_gradient_blowup",
+          "file": "Euler/Comparator/Solution.lean",
+          "line": 105,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "There exists $u_0 \\in C^\\infty_{c,\\sigma}(\\mathbb{R}^3)$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 172
+            },
+            {
+              "text": "div_free : ∀ x, ∇⬝ u₀ x = 0",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 55
+            },
+            {
+              "text": "smooth : ContDiff ℝ ∞ u₀",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 56
+            },
+            {
+              "text": "decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / (1 + ‖x‖) ^ K",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 61
+            }
+          ],
+          "grade": "Same",
+          "why": "Smooth, divergence free and compactly supported, the class (1.2). The decay clause follows from the compact support, and $u_0 \\neq 0$ from the finite lifespan."
+        },
+        {
+          "paper": "$T_*(u_0)$ for the maximal lifespan of its smooth Euler solution",
+          "from": "S",
+          "lean": [
+            {
+              "text": "(∀ T : ℝ, 0 < T → ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar))",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 176
+            },
+            {
+              "text": "velocity_smooth : SobolevSmoothOn I v",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 140
+            },
+            {
+              "text": "spatial_smooth : ∀ t ∈ I, ContDiff ℝ ∞ (v · t)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 122
+            },
+            {
+              "text": "integrable : ∀ t ∈ I, MemLp (v · t) 2",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 123
+            },
+            {
+              "text": "jets_integrable : ∀ m : ℕ, ∀ t ∈ I, MemLp (iteratedFDeriv ℝ m (v · t)) 2",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 124
+            },
+            {
+              "text": "continuous : ContinuousOn (fun t => toL2 (v · t)) I",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 125
+            },
+            {
+              "text": "jets_continuous : ∀ m : ℕ, ContinuousOn (fun t => toL2 (iteratedFDeriv ℝ m (v · t))) I",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 126
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "A solution in a named class exists on $[0, T]$ exactly when $T < T_*$. In the class every spatial derivative of the velocity is in $L^2$ and continuous in time in $L^2$, and so is a strong $L^2$ time derivative (next row). The paper's smooth solutions are those of its local theory (Section 5.1), with every Sobolev norm finite. A solution in the Lean class solves the projected equation of that section, so by its uniqueness and its estimates (5.2) the two lifespans agree. This is an argument on paper. The library proves one step of it: a solution in the class exists on $[0, T]$ exactly when one of the library's own evolutions does (`Euler.ComparatorBridge.exists_sobolevSolution_iff`, `Euler/Comparator/Bridge/Sobolev.lean:207`). Higher time derivatives and the smoothness of the pressure are not stated in Lean.",
+          "cited": [
+            {
+              "file": "Euler/Comparator/Bridge/Sobolev.lean",
+              "line": 207,
+              "text": "theorem exists_sobolevSolution_iff (A : SmoothL2Field Space) (T : ℝ) (hT : 0 < T) :"
+            }
+          ]
+        },
+        {
+          "paper": "$\\partial_t u + (u \\cdot \\nabla)u + \\nabla p = 0$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "euler : ∃ w : ℝ³ → ℝ → ℝ³, SobolevSmoothOn I w ∧ (∀ t ∈ interior I, HasDerivAt (fun s => toL2 (v · s)) (toL2 (w · t)) t) ∧ (∀ x, ∀ t ∈ interior I, w x t + fderiv ℝ (v · t) x (v x t) = -gradient (p · t) x)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 142
+            },
+            {
+              "text": "pressure_differentiable : ∀ t ∈ interior I, Differentiable ℝ (p · t)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 141
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The time derivative is a field $w$: the derivative of $t \\mapsto v(t)$ in $L^2$, itself in the class of the row above. At interior times $w + (v \\cdot \\nabla)v = -\\nabla p$ holds at every point. That $w$ is the pointwise time derivative of $v$ is an argument on paper. At $t = 0$ Lean imposes neither the equation nor anything on the pressure. For the velocity the equation at $t = 0$ follows by continuity in time, with the pressure gradient that the equation defines, which is again an argument on paper."
+        },
+        {
+          "paper": "$\\nabla \\cdot u = 0$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "div_free : ∀ x, ∀ t ∈ I, ∇⬝ (v · t) x = 0",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 138
+            }
+          ],
+          "grade": "Same",
+          "why": "At every point and every time of the interval."
+        },
+        {
+          "paper": "$u(\\cdot, 0) = u_0$",
+          "from": "E",
+          "lean": [
+            {
+              "text": "initial_condition : ∀ x, v x 0 = u₀ x",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 139
+            }
+          ],
+          "grade": "Same",
+          "why": "At every point."
+        },
+        {
+          "paper": "$0 < T_*(u_0) < \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 171
+            },
+            {
+              "text": "0 < Tstar",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 173
+            }
+          ],
+          "grade": "Same",
+          "why": "$T_*$ is a real number, so it is finite, and it is positive."
+        },
+        {
+          "paper": "Its smooth Euler solution",
+          "from": "T",
+          "lean": [
+            {
+              "text": "EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 174
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean gives one solution $v$ in the class on $[0, T_*)$ and states the conclusions of the rows below for it. It has no clause that the solution in the class is unique. The paper takes existence and uniqueness of the smooth solution from its local theory (Section 5.1, quoted above). That solution is in the class, and in the class the velocity is unique (the first note below), so $v$ is the velocity of the solution of the paper. Both steps are arguments on paper that use proofs of the library. In time the class states one derivative of the velocity and nothing on the pressure, as the row on the lifespan says."
+        },
+        {
+          "paper": "$\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "Filter.limsup (fun t : ℝ => velocityC1Norm (v · t)) (𝓝[<] Tstar) = ⊤",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 181
+            },
+            {
+              "text": "(⨆ x, ENNReal.ofReal ‖v x‖) + (⨆ x, ENNReal.ofReal ‖fderiv ℝ v x‖)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 158
+            },
+            {
+              "text": "(∀ T ∈ Ioo 0 Tstar, (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧ (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 178
+            },
+            {
+              "text": "(∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 182
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "In the statement file the upper limit is for $\\sup |v| + \\sup \\|\\nabla v\\|$, which alone says less than the clause of the paper. For the solution of this theorem the clause of the paper follows from the two vorticity clauses, quoted third and fourth (the second note below). This step is an argument on paper. The library proves the gradient form directly (next row)."
+        },
+        {
+          "paper": "$\\limsup_{t \\uparrow T_*} \\|\\nabla u(t)\\|_{L^\\infty} = \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "Filter.limsup (fun t : ℝ ↦ ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖) (𝓝[<] Tstar) = ⊤",
+              "file": "Euler/Comparator/Solution.lean",
+              "line": 114
+            }
+          ],
+          "grade": "Same",
+          "why": "The gradient alone, in the second theorem printed above. That theorem is proved in the library and is not in the statement file. As a statement it is a separate existence theorem, without the vorticity clause. Its proof takes the datum and the solution of the first theorem (`Euler/Comparator/Solution.lean:85` and `:116`).",
+          "cited": [
+            {
+              "file": "Euler/Comparator/Solution.lean",
+              "line": 85,
+              "text": "refine ⟨initialDatum.field, lifespan.duration, maximalVelocityExtension lifespan,"
+            },
+            {
+              "file": "Euler/Comparator/Solution.lean",
+              "line": 116,
+              "text": "refine ⟨initialDatum.field, lifespan.duration, maximalVelocityExtension lifespan,"
+            }
+          ]
+        },
+        {
+          "paper": "$\\int_0^{T_*} \\|\\operatorname{curl} u(t)\\|_{L^\\infty}\\,dt = \\infty$",
+          "from": "T",
+          "lean": [
+            {
+              "text": "(∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 182
+            },
+            {
+              "text": "⨆ x, ENNReal.ofReal ‖vorticity v x‖",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 162
+            }
+          ],
+          "grade": "Same",
+          "why": "The supremum over points of the norm of the curl (line 151), integrated with the lower Lebesgue integral, which is defined for every function and is the integral of a measurable one.",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 151,
+              "text": "noncomputable def vorticity (v : ℝ³ → ℝ³) (x : ℝ³) : ℝ³ :="
+            }
+          ]
+        },
+        {
+          "lean": [
+            {
+              "text": "Tstar ≤ 1",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 173
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: a bound on the blowup time. It is a normalization: $\\lambda u(\\lambda t, x)$ solves the equations from $\\lambda u_0$ with lifespan $T_*/\\lambda$ and keeps every other clause, so the bound costs nothing in an existence statement. This is an argument on paper. The paper's proof has a bound of its own, $T_* \\le S_{\\mathrm{base}}$ ((6.6), page 55)."
+        },
+        {
+          "lean": [
+            {
+              "text": "(∃ E : ℝ, ∀ t ∈ Ico (0 : ℝ) Tstar, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 175
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: the energy is bounded on $[0, T_*)$."
+        },
+        {
+          "lean": [
+            {
+              "text": "(∀ T ∈ Ioo 0 Tstar, (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧ (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 178
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: the $C^1$ norm is bounded and the vorticity integral is finite on every shorter interval, so the blowup is at $T_*$ and not before."
+        },
+        {
+          "lean": [
+            {
+              "text": "(∀ T ∈ Ioo 0 Tstar, (⨆ t ∈ Icc (0 : ℝ) T, ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖) < ⊤)",
+              "file": "Euler/Comparator/Solution.lean",
+              "line": 112
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion of the second theorem: the gradient is bounded on every shorter interval."
+        },
+        {
+          "lean": [
+            {
+              "text": "¬ (∃ w q, EulerExistenceAndSmoothnessR3 u₀ w q)",
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 183
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: no global smooth solution with bounded energy starts from $u_0$ (the class of lines 65 to 81), the analogue of alternative (C) for the Euler equations. It is also stated alone, as `Euler.euler_breakdown_R3` (line 85).",
+          "cited": [
+            {
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 65,
+              "text": "structure EulerExistenceAndSmoothness"
+            },
+            {
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 81,
+              "text": "globally_bounded_energy : ∃ E : ℝ, ∀ t ≥ 0, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E"
+            },
+            {
+              "file": "ComparatorChallenges/Euler.lean",
+              "line": 85,
+              "text": "theorem euler_breakdown_R3 :"
+            }
+          ]
+        }
+      ],
+      "verdict": "The same as Theorem 1.1, four clauses in a different form. In each of the four the clause of the paper is reached by an argument that the row gives, and the arguments on paper are not checked in Lean. The solution class is the paper's by arguments on paper (the rows on the lifespan and on the equation). The statement gives a solution and has no clause on its uniqueness, which follows from results of the library by an argument on paper. It has the upper limit for the $C^1$ norm, and the gradient clause of the paper follows with the vorticity clauses; a second theorem states that clause directly. Lean has five further conclusions.",
+      "notes": [
+        "Uniqueness in the class, used in the row on the solution. A solution in the class on $[0, T_*)$ is one on every $[0, T]$ with $T < T_*$, since each condition of the class is asked at the times of the interval or of its interior. The proof of `hasScalarEulerEvolution_of_sobolev` (`Euler/Comparator/Bridge/Sobolev.lean:127`) shows that the velocities $v(t)$ of a solution in the class on $[0, T]$ solve the scalar Euler equation of the library. This is read from the proof: the statement only says that an evolution exists. So they are the velocity of one of the evolutions of the library (`exists_evolution_iff_scalar`, `Euler/LocalTheory/Evolution/ClassicalClass.lean:211`). Two evolutions with the same initial velocity have the same velocity at every time (`EulerOrdinarySobolev.Evolution.velocity_eq_of_initial`, `Euler/LocalTheory/Evolution/Uniqueness.lean:50`), by the $L^2$ estimate for their difference, which is the uniqueness of Section 5.1. So two solutions in the class from $u_0$ have the same velocity on every $[0, T]$. The library does not state this consequence. In the other direction an evolution of the library gives a solution in the class (`evolution_sobolevSolution`, line 163 of the first file); that the solutions of Section 5.1 are these evolutions is an argument on paper. For $0 < t < T_*$ the pressure is then fixed up to a function of time.",
+        "The gradient clause from the vorticity clauses, used in the first row on the upper limit. Each component of $\\operatorname{curl} v$ is a difference of two entries of $\\nabla v$, so $|\\operatorname{curl} v| \\le 2\\sqrt{3}\\,\\|\\nabla v\\|$. If the upper limit of $\\|\\nabla v(t)\\|_{L^\\infty}$ at $T_*$ were finite, there would be $B$ and $\\delta > 0$ with $\\|\\nabla v(t)\\|_{L^\\infty} \\le B$ on $(T_* - \\delta, T_*)$. The vorticity integral over $[0, T_* - \\delta/2)$ is finite (line 180), and over the rest it is at most $\\sqrt{3}\\,B\\,\\delta$. So the integral over $[0, T_*)$ would be finite, against line 182.",
+        "No Lean statement has both conclusions of Theorem 1.1 in the form of the paper for one solution. The first theorem reaches the gradient clause by the argument on paper above, and the second is a separate existence statement, without the vorticity clause. In the library both theorems are proved for one datum and one solution: `maximalVelocityExtension_gradient_limsup` and `maximalVelocityExtension_vorticity_integral` (`Euler/Comparator/Maximal/Fields.lean:198` and `:206`) are about the same field. The library theorem `EulerPacketInduction.initialDatum_blowup` (`Euler/Outline.lean:290`) has both conclusions for the constructed datum, in the library's own definitions."
+      ],
+      "cited": [
+        {
+          "file": "Euler/Comparator/Bridge/Sobolev.lean",
+          "line": 127,
+          "text": "private theorem hasScalarEulerEvolution_of_sobolev"
+        },
+        {
+          "file": "Euler/LocalTheory/Evolution/ClassicalClass.lean",
+          "line": 211,
+          "text": "theorem exists_evolution_iff_scalar (hpos : 0 < T)"
+        },
+        {
+          "file": "Euler/LocalTheory/Evolution/Uniqueness.lean",
+          "line": 50,
+          "text": "theorem velocity_eq_of_initial (U V : Evolution T hT)"
+        },
+        {
+          "file": "Euler/Comparator/Bridge/Sobolev.lean",
+          "line": 163,
+          "text": "private theorem evolution_sobolevSolution {T : ℝ} {hT : 0 ≤ T}"
+        },
+        {
+          "file": "ComparatorChallenges/Euler.lean",
+          "line": 180,
+          "text": "(∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤) ∧"
+        },
+        {
+          "file": "ComparatorChallenges/Euler.lean",
+          "line": 182,
+          "text": "(∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤ ∧"
+        },
+        {
+          "file": "Euler/Comparator/Maximal/Fields.lean",
+          "line": 198,
+          "text": "theorem maximalVelocityExtension_gradient_limsup :"
+        },
+        {
+          "file": "Euler/Comparator/Maximal/Fields.lean",
+          "line": 206,
+          "text": "theorem maximalVelocityExtension_vorticity_integral :"
+        },
+        {
+          "file": "Euler/Outline.lean",
+          "line": 290,
+          "text": "theorem initialDatum_blowup :"
+        }
+      ]
+    }
+  ],
+  "verdict": "Forced: same as our ladder text, except the README's words on the shape of the solution, which are not in Lean. Unforced: same as Theorem 1.1 of the paper, four clauses in a different form. The rows give the arguments, some of them on paper and not checked in Lean: the solution class, uniqueness in it, and the gradient clause from the vorticity clauses. Lean has five conclusions that are not in the paper."
+}

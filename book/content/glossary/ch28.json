@@ -1,0 +1,58 @@
+{
+  "c28.packet": {
+    "label": "wave packet",
+    "text": "A localized high-frequency oscillation added to a parent flow: stripes of constant phase inside a small cutoff region, carried along by the parent's particles."
+  },
+  "c28.bkm": {
+    "label": "Beale, Kato and Majda",
+    "text": "The criterion that a smooth 3D Euler solution continues past time $T$ whenever $\\int_0^T\\|\\operatorname{curl}u\\|_{L^\\infty}\\,dt<\\infty$. A singularity therefore needs this integral to be infinite."
+  },
+  "c28.parent": {
+    "label": "parent",
+    "text": "The exact smooth odd Euler solution $U_{j-1}$ from the previous stage. Adding a packet and its corrections to it gives the child $U_j$."
+  },
+  "c28.deformation": {
+    "label": "deformation matrix",
+    "text": "$F=\\nabla_aX$, the derivative of the particle map with respect to the starting label. It records how a small neighbourhood of a particle is stretched and rotated, and $\\det F=1$ by incompressibility."
+  },
+  "c28.normal": {
+    "label": "phase normal",
+    "text": "The vector $m=F^{-T}m_0$, perpendicular to the transported surfaces of constant phase. The physical wave vector of the packet is $(k/\\ell)m$."
+  },
+  "c28.transverse": {
+    "label": "transverse velocity",
+    "text": "The velocity coefficient $v$ of the packet, perpendicular to $m$. Its equation (2.4) contains the extra term that keeps $m\\cdot v=0$."
+  },
+  "c28.frequency": {
+    "label": "frequency",
+    "text": "The large number $k$ in the phase $km_0\\cdot y$. The velocity of the packet is of size $1/k$ while its gradient is of order one."
+  },
+  "c28.shear": {
+    "label": "shear",
+    "text": "The rank-one matrix $hqp^T$ in the parent gradient at the origin, with strength $h$ and orthonormal directions $p,q$. It moves fluid along $q$ at a rate proportional to the position along $p$."
+  },
+  "c28.angleavg": {
+    "label": "angle average",
+    "text": "$\\langle A\\rangle_\\theta$, the average over one period of the phase variable $\\theta$ when the phase is treated as an independent variable. It splits a correction into a mean part and an oscillatory part."
+  },
+  "c28.activation": {
+    "label": "activation time",
+    "text": "The time $t_0=t_{j-1}$ at which the new packet starts to be driven forward. Before it lies the history interval $[0,t_0]$, where the packet is chosen by a boundary value problem."
+  },
+  "c28.profile": {
+    "label": "profile",
+    "text": "The odd, zero-mean, $2\\pi$-periodic function $f_\\delta$ that shapes the oscillation. Its derivative is $\\delta^{-1}$ at zero and bounded below by a fixed constant."
+  },
+  "c28.amplitude": {
+    "label": "amplitude",
+    "text": "The number $\\alpha$ multiplying the packet, chosen by $\\alpha\\delta^{-1}|m||v|=h_{\\rm child}$ at the target so that the packet's gradient there is the next shear."
+  },
+  "c28.gevrey": {
+    "label": "Gevrey",
+    "text": "A bound $|f|_n\\le CR^n(n!)^2$ on all derivatives. Order two is weaker than analyticity (order one), so it allows compactly supported cutoffs."
+  },
+  "c28.history": {
+    "label": "history",
+    "text": "The interval $[0,t_0]$ before the packet's activation time. On it the packet's displacement solves a boundary value problem that starts from zero at time zero, which is what makes the packet small in the initial data."
+  }
+}

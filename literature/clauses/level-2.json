@@ -1,0 +1,206 @@
+{
+  "level": 2,
+  "title": "The heat equation with source $u^2$ on an interval",
+  "summary": "The statement of our own ladder text",
+  "equation": "$u_t - u_{xx} = u^2$ on $(0, L)$, with $u = 0$ at both ends and $u(0, x) = g(x) \\ge 0$.",
+  "sources": {
+    "ladder": {
+      "name": "the ladder text",
+      "citation": "*The blowup ladder, levels 0 to 8*, our own text (`literature/fluid-blowup-ladder.pdf`): the statement of the level in the README and chapter 34 of the book. The module doc of `Heat.Blowup` cites L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19, American Mathematical Society, 2010, §9.4.1, Theorem 1 (Blow-up for large data) and its proof, pp. 548 to 549, and the book cites S. Kaplan, *On the growth of solutions of quasi-linear parabolic equations*, Comm. Pure Appl. Math. 16 (1963), no. 3, 305–330, for the argument. We did not set the Lean statements against either text.",
+      "pdf": "fluid-blowup-ladder",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    }
+  },
+  "scope": "Every length $L > 0$ and every datum $g \\ge 0$ on $(0, L)$ whose moment exceeds $(\\pi/L)^2$, in one space dimension. LeanPDE's theorems behind it hold on any bounded open set of $\\mathbb{R}^n$, with the eigenfunction as a hypothesis. The theorems exclude global solutions and bound the lifespan. They do not state that a solution exists.",
+  "comparisons": [
+    {
+      "id": "blowup",
+      "heading": "The statement, `Heat.blowup` and `Heat.lifespan_le`",
+      "passages": [
+        {
+          "key": "R",
+          "source": "ladder",
+          "label": "Level 2 in the README",
+          "short": "README",
+          "pages": [
+            2
+          ],
+          "quote": "uₜ − uₓₓ = u² on (0, L) with zero boundary values has no global solution from a datum g ≥ 0 whose moment η₀ against the first Dirichlet eigenfunction, normalized to integral one, exceeds its eigenvalue λ = (π/L)². This is Kaplan's argument, and `Heat.lifespan_le` bounds the lifespan by λ⁻¹ log(η₀/(η₀ − λ))."
+        },
+        {
+          "key": "B",
+          "source": "ladder",
+          "label": "Level 2 in the book, chapter 34",
+          "short": "Book",
+          "pages": [
+            5
+          ],
+          "quote": "On $(0, L)$ the first Dirichlet eigenfunction, normalized to integral one, is $w(x) = \\frac{\\pi}{2L} \\sin(\\pi x/L)$, with eigenvalue $\\lambda = (\\pi/L)^2$. [...] The solutions are LeanPDE's `IsInteriorDirichletSquareSolution`: $C^2$ inside the space-time cylinder, continuous up to its closure, zero at the two ends at positive times and equal to the datum $g \\ge 0$ at time zero. `Heat.blowup` says that no such solution exists for all time when $\\int w\\,g > \\lambda$, and `Heat.lifespan_le` bounds how long one lives"
+        }
+      ],
+      "lean": [
+        {
+          "name": "Heat.blowup",
+          "file": "Heat/Blowup.lean",
+          "line": 167,
+          "axioms": true
+        },
+        {
+          "name": "Heat.lifespan_le",
+          "file": "Heat/Blowup.lean",
+          "line": 204,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "uₜ − uₓₓ = u² on (0, L) with zero boundary values",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hL : 0 < L)",
+              "file": "Heat/Blowup.lean",
+              "line": 167
+            },
+            {
+              "text": "def interval (L : ℝ) : Set (ℝ^1) := {x | x 0 ∈ Ioo 0 L}",
+              "file": "Heat/Blowup.lean",
+              "line": 80
+            },
+            {
+              "text": "equation : ∀ t ∈ Ioo 0 T, ∀ x ∈ Ω, deriv (fun r ↦ u r x) t - laplacian (u t) x = u t x ^ 2",
+              "repo": "LeanPDE",
+              "file": "PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+              "line": 49
+            },
+            {
+              "text": "boundary : ∀ x ∈ frontier Ω, ∀ t ∈ Ioo 0 T, u t x = 0",
+              "repo": "LeanPDE",
+              "file": "PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+              "line": 52
+            }
+          ],
+          "grade": "Same",
+          "why": "The interval is the set `interval L` of $\\mathbb{R}^1$. The equation and the boundary values are two fields of LeanPDE's `IsInteriorDirichletSquareSolution`, for $0 < t < T$."
+        },
+        {
+          "paper": "$C^2$ inside the space-time cylinder, continuous up to its closure, zero at the two ends at positive times and equal to the datum $g \\ge 0$ at time zero",
+          "from": "B",
+          "lean": [
+            {
+              "text": "smooth : ContDiffOn ℝ 2 u.uncurry (Ioo 0 T ×ˢ Ω)",
+              "repo": "LeanPDE",
+              "file": "PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+              "line": 47
+            },
+            {
+              "text": "continuous : ContinuousOn u.uncurry (Icc 0 T ×ˢ closure Ω)",
+              "repo": "LeanPDE",
+              "file": "PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+              "line": 45
+            },
+            {
+              "text": "initial : ∀ x ∈ Ω, u 0 x = g x",
+              "repo": "LeanPDE",
+              "file": "PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+              "line": 54
+            }
+          ],
+          "grade": "Same",
+          "why": "The other three fields of the solution class: $C^2$ on $(0, T) \\times (0, L)$, continuous on $[0, T] \\times [0, L]$, and equal to $g$ inside the interval at time zero."
+        },
+        {
+          "paper": "has no global solution",
+          "from": "R",
+          "lean": [
+            {
+              "text": "¬ ∀ T > 0, ∃ u, IsInteriorDirichletSquareSolution (interval L) T g u",
+              "file": "Heat/Blowup.lean",
+              "line": 169
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean denies that a solution on $[0, T]$ exists for every $T > 0$, even a different one for each $T$. A solution for all time gives one on every $[0, T]$, so it is excluded. As written the Lean form is the stronger one. The two are equivalent, because solutions in this class are unique (the note below), so solutions on all intervals fit together to one for all time. Uniqueness is an argument on paper and is not in Lean."
+        },
+        {
+          "paper": "from a datum g ≥ 0",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hg : ∀ x ∈ interval L, 0 ≤ g x)",
+              "file": "Heat/Blowup.lean",
+              "line": 167
+            }
+          ],
+          "grade": "Same",
+          "why": "Nonnegative on the interval."
+        },
+        {
+          "paper": "whose moment η₀ against the first Dirichlet eigenfunction, normalized to integral one, exceeds its eigenvalue λ = (π/L)²",
+          "from": "R",
+          "lean": [
+            {
+              "text": "(hlarge : (π / L) ^ 2 < ∫ x in interval L, eigenfunction L x * g x)",
+              "file": "Heat/Blowup.lean",
+              "line": 168
+            },
+            {
+              "text": "def eigenfunction (L : ℝ) (x : ℝ^1) : ℝ := π / (2 * L) * sin (π * x 0 / L)",
+              "file": "Heat/Blowup.lean",
+              "line": 84
+            }
+          ],
+          "grade": "Same",
+          "why": "$\\eta_0 = \\int_0^L w\\,g$ with $w(x) = \\frac{\\pi}{2L} \\sin(\\pi x/L)$, as the book writes it. The file proves that this $w$ is an eigenfunction for $(\\pi/L)^2$, vanishes at the two ends and has integral one (`laplacian_eigenfunction`, `eigenfunction_eq_zero_of_mem_frontier`, `integral_eigenfunction`, lines 133 to 144).",
+          "cited": [
+            {
+              "file": "Heat/Blowup.lean",
+              "line": 133,
+              "text": "theorem laplacian_eigenfunction (hL : L ≠ 0) (x : ℝ^1) :"
+            },
+            {
+              "file": "Heat/Blowup.lean",
+              "line": 144,
+              "text": "theorem integral_eigenfunction (hL : 0 < L) : ∫ x in interval L, eigenfunction L x = 1 := by"
+            }
+          ]
+        },
+        {
+          "paper": "`Heat.lifespan_le` bounds the lifespan by λ⁻¹ log(η₀/(η₀ − λ))",
+          "from": "R",
+          "lean": [
+            {
+              "text": "{T : ℝ} {u : ℝ → ℝ^1 → ℝ} (hu : IsInteriorDirichletSquareSolution (interval L) T g u) :",
+              "file": "Heat/Blowup.lean",
+              "line": 206
+            },
+            {
+              "text": "T ≤ ((π / L) ^ 2)⁻¹ * log ((∫ x in interval L, eigenfunction L x * g x) / ((∫ x in interval L, eigenfunction L x * g x) - (π / L) ^ 2))",
+              "file": "Heat/Blowup.lean",
+              "line": 207
+            }
+          ],
+          "grade": "Same",
+          "why": "For every solution on $[0, T]$, under the same three hypotheses (lines 204 and 205).",
+          "cited": [
+            {
+              "file": "Heat/Blowup.lean",
+              "line": 204,
+              "text": "theorem lifespan_le (hL : 0 < L) (hg : ∀ x ∈ interval L, 0 ≤ g x)"
+            },
+            {
+              "file": "Heat/Blowup.lean",
+              "line": 205,
+              "text": "(hlarge : (π / L) ^ 2 < ∫ x in interval L, eigenfunction L x * g x)"
+            }
+          ]
+        }
+      ],
+      "verdict": "The same as the statement of the ladder text, one clause in a different form: Lean excludes solutions on arbitrarily long intervals, which is equivalent to excluding a solution for all time. The source is our own text, and no published statement is compared.",
+      "notes": [
+        "Uniqueness in the class, used in the third row. Let $u$ and $v$ be solutions on $[0, T]$ from the same $g$. Their difference $w$ is continuous on $[0, T] \\times [0, L]$, vanishes for $t = 0$ and at the two ends, and solves $w_t - w_{xx} = (u + v)\\,w$ inside, where $u + v$ is bounded. Take $k > \\sup |u + v|$ and $z = e^{-kt} w$, so that $z_t - z_{xx} = (u + v - k)\\,z$. On $[0, T'] \\times [0, L]$ with $T' < T$ a positive maximum of $z$ would lie at a point with $0 < t \\le T'$ and $0 < x < L$, where $z_t \\ge 0$ and $z_{xx} \\le 0$, while the right side is negative. So $z \\le 0$, and $z \\ge 0$ in the same way. Hence $w = 0$ for $t < T$, and at $t = T$ by continuity."
+      ]
+    }
+  ],
+  "verdict": "Same as our ladder text: no global solution on an interval from a large nonnegative datum, with the bound on the lifespan. No published statement is compared."
+}

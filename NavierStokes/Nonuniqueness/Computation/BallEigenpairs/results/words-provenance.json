@@ -1,0 +1,115 @@
+{
+  "repository": "this repository",
+  "commit": null,
+  "sourceSHA256": {
+    "eig-besselbasis.mat": "057b877b26730a442eca7ac27d87112efae5a832ca2e3f57ad61e6e1c5d6f2b7"
+  },
+  "encoding": "16 lowercase big-endian hex digits per binary64 word, row-major",
+  "source": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/results/eig-besselbasis.mat",
+  "license": "Computed in this repository from the pinned source files bessel_zeros.mat and approx_Q.mat of the upstream repository, which are embedded with the project owner's approval",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/BallEigenpairs/words.py",
+    "sha256": "141f2627de3845d5de451677e3e609eec18c987b84fe2e551f35280bed4daca3"
+  },
+  "kind": "ball-eigenvectors",
+  "trust": "Literal inputs only; no eigenvalue, orthogonality or capture bound",
+  "grid": {
+    "file": "grid.json",
+    "precision": 96,
+    "entries": "decimal strings n with word value n / 2^precision",
+    "sha256": "86ff9221a763d105b7ae57d7d8ab014ac6aa74b17b01e8aaed9558774c4925e3"
+  },
+  "arrays": {
+    "eig_val_even": {
+      "shape": [
+        19,
+        1
+      ],
+      "words": 19,
+      "hexSHA256": "705e659ee25b0453a80c94725e172eeba615021289dbe76b37e1fcfbff40151d",
+      "rationalSHA256": "8fd6aed593a4cc58c477f7bea33da42c304160021aad4a34e384a43b9d0ce68c"
+    },
+    "eig_vec_even": {
+      "shape": [
+        1257,
+        19
+      ],
+      "words": 23883,
+      "hexSHA256": "0cb7dfd7d3c6743154c3d480abb6ada0d39c19534a39443f356a9a2f7742d3f2",
+      "rationalSHA256": "c553483740caa00d635c979b01ec45f9480d7ac7408e1d66849b001159f79397"
+    },
+    "eig_val_odd": {
+      "shape": [
+        25,
+        1
+      ],
+      "words": 25,
+      "hexSHA256": "644c3283d551ec06bc310be9d2ffe17214cfb9e5b4f384052c52199ddceeca2e",
+      "rationalSHA256": "4c4710f5084bd75fba96a162616d50af5d219a456be46d763b09b951f0e2004c"
+    },
+    "eig_vec_odd": {
+      "shape": [
+        1260,
+        25
+      ],
+      "words": 31500,
+      "hexSHA256": "b42213df29508e31dfce24aa204919ab82f56613c7a4ae1567fd6c6c63f62c40",
+      "rationalSHA256": "c0b7fd2da1e6400cde8fc0a400b32f9ee7d4a15caaa98602db495c9cf33c5fe4"
+    }
+  },
+  "computation": {
+    "basis": "besselBasis 32 (PDE.Fluid.Stokes.Ball) at the roots of bessel_zeros.mat, in the order of the mode index of the eigenvector tables (even: meridional modes of even degree, then azimuthal modes of odd degree; odd: e_z, meridional modes of odd degree, then azimuthal modes of even degree)",
+    "problem": "A V = B V Lambda with A = <b_k, Q b_l> and B the energy Gram (1/4pi) int_B32 grad b_k : grad b_l + eta2 b_k . b_l, eta2 = 1/200 (Euclidean volume divided by 4 pi); V^T B V = I; eigenvalues in decreasing order, each the Rayleigh quotient of its stored column; each column has a positive entry of largest modulus; entries on the grid 2^-96",
+    "inputs": {
+      "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+      "commit": "615ee6f3eca3abad7b5814fe9334bcd80bea0328",
+      "sha256": {
+        "bessel_zeros.mat": "731f0c56ece56e736d5e16dd00c8503755cc22a1e86d47bb9ca59f038fb84a54",
+        "approx_Q.mat": "882268ff1c2453c5bb24651683bef0cce164c790a03efb25430e87dba98a4502"
+      }
+    },
+    "scripts": {
+      "besselbasis.py": "933f7d5cd2e238ef27f5490c9df748ab33eaab30c9d1f2a0c6716de9debf2b07",
+      "assemble.py": "fb4b5ff5a13254475889e445450e0ee5441cc1726495d0774cb23144860e7bb0",
+      "solve.py": "e9b919cbbd6a6d4160b7a16dc909f83cc166b2f69a448946b12e94350a3d800d",
+      "words.py": "141f2627de3845d5de451677e3e609eec18c987b84fe2e551f35280bed4daca3"
+    },
+    "quadrature": {
+      "reference_rule": "2400x1200",
+      "meaning": "Gauss-Legendre nodes in s = r/32 on [0, 1] x theta on [0, pi/2]",
+      "rules_compared": [
+        "500x260",
+        "800x420",
+        "1200x600",
+        "1600x800",
+        "2400x1200"
+      ]
+    },
+    "next_eigenvalues": {
+      "even": 0.43492614062126506,
+      "odd": 0.44346315134480746
+    }
+  },
+  "bounds": {
+    "eig_val_even": {
+      "max_abs_value": 11.727448917677009,
+      "min_value": 0.4486354573601001,
+      "max_numerator_bits": 100
+    },
+    "eig_vec_even": {
+      "max_abs_value": 5.006052314108297,
+      "min_value": -0.5656890388780571,
+      "max_numerator_bits": 99
+    },
+    "eig_val_odd": {
+      "max_abs_value": 42.872358375306796,
+      "min_value": 0.4786366560692343,
+      "max_numerator_bits": 102
+    },
+    "eig_vec_odd": {
+      "max_abs_value": 0.3045505227606965,
+      "min_value": -0.07314800003479097,
+      "max_numerator_bits": 95
+    }
+  }
+}

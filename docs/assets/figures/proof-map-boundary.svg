@@ -1,0 +1,1491 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 2770.50 1314.50" id="pm-boundary-parts" aria-labelledby="pm-boundary-parts-title pm-boundary-parts-desc" width="2771pt" height="1315pt">
+<title id="pm-boundary-parts-title">The boundary blow-up formalization: the theorems, the certificate bundle and the certified pieces (by part of the proof)</title><desc id="pm-boundary-parts-desc">Read from top to bottom. Solid arrows run from a declaration to one whose statement or proof names it, directly or through declarations that are not drawn; dashed blue arrows run from a certified piece to the field of the bundle it supplies, in full or in part, for the computed profile.</desc><style>text{font-family:"DejaVu Sans",system-ui,sans-serif}text.pm-sub{font-family:"DejaVu Sans Mono",ui-monospace,monospace}</style><g id="boundary-parts-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1296.5)">
+<g id="boundary-parts-clust1" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M223.5,-951C223.5,-951 1408.5,-951 1408.5,-951 1414.5,-951 1420.5,-957 1420.5,-963 1420.5,-963 1420.5,-1258.5 1420.5,-1258.5 1420.5,-1264.5 1414.5,-1270.5 1408.5,-1270.5 1408.5,-1270.5 223.5,-1270.5 223.5,-1270.5 217.5,-1270.5 211.5,-1264.5 211.5,-1258.5 211.5,-1258.5 211.5,-963 211.5,-963 211.5,-957 217.5,-951 223.5,-951" />
+<text text-anchor="middle" x="325" y="-1256.5" fill="#5a6058" style="font-size:12.5px">Certified for the computed profile</text>
+</g>
+<g id="boundary-parts-clust2" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1291.5,-770C1291.5,-770 1759.5,-770 1759.5,-770 1765.5,-770 1771.5,-776 1771.5,-782 1771.5,-782 1771.5,-912 1771.5,-912 1771.5,-918 1765.5,-924 1759.5,-924 1759.5,-924 1291.5,-924 1291.5,-924 1285.5,-924 1279.5,-918 1279.5,-912 1279.5,-912 1279.5,-782 1279.5,-782 1279.5,-776 1285.5,-770 1291.5,-770" />
+<text text-anchor="middle" x="1372" y="-910" fill="#5a6058" style="font-size:12.5px">Bundle: certificate families</text>
+</g>
+<g id="boundary-parts-clust3" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M225.5,-771.5C225.5,-771.5 657.5,-771.5 657.5,-771.5 663.5,-771.5 669.5,-777.5 669.5,-783.5 669.5,-783.5 669.5,-912 669.5,-912 669.5,-918 663.5,-924 657.5,-924 657.5,-924 225.5,-924 225.5,-924 219.5,-924 213.5,-918 213.5,-912 213.5,-912 213.5,-783.5 213.5,-783.5 213.5,-777.5 219.5,-771.5 225.5,-771.5" />
+<text text-anchor="middle" x="300.5" y="-910" fill="#5a6058" style="font-size:12.5px">Bundle: final inequalities</text>
+</g>
+<g id="boundary-parts-clust4" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M31.5,-508C31.5,-508 768.5,-508 768.5,-508 774.5,-508 780.5,-514 780.5,-520 780.5,-520 780.5,-731 780.5,-731 780.5,-737 774.5,-743 768.5,-743 768.5,-743 31.5,-743 31.5,-743 25.5,-743 19.5,-737 19.5,-731 19.5,-731 19.5,-520 19.5,-520 19.5,-514 25.5,-508 31.5,-508" />
+<text text-anchor="middle" x="166" y="-729" fill="#5a6058" style="font-size:12.5px">Bundle: links between tables and operators</text>
+</g>
+<g id="boundary-parts-clust5" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M2251.5,-508C2251.5,-508 2714.5,-508 2714.5,-508 2720.5,-508 2726.5,-514 2726.5,-520 2726.5,-520 2726.5,-650 2726.5,-650 2726.5,-656 2720.5,-662 2714.5,-662 2714.5,-662 2251.5,-662 2251.5,-662 2245.5,-662 2239.5,-656 2239.5,-650 2239.5,-650 2239.5,-520 2239.5,-520 2239.5,-514 2245.5,-508 2251.5,-508" />
+<text text-anchor="middle" x="2332" y="-648" fill="#5a6058" style="font-size:12.5px">Bundle: table comparisons</text>
+</g>
+<g id="boundary-parts-clust6" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1234.5,-508C1234.5,-508 1411.5,-508 1411.5,-508 1417.5,-508 1423.5,-514 1423.5,-520 1423.5,-520 1423.5,-729.5 1423.5,-729.5 1423.5,-735.5 1417.5,-741.5 1411.5,-741.5 1411.5,-741.5 1234.5,-741.5 1234.5,-741.5 1228.5,-741.5 1222.5,-735.5 1222.5,-729.5 1222.5,-729.5 1222.5,-520 1222.5,-520 1222.5,-514 1228.5,-508 1234.5,-508" />
+<text text-anchor="middle" x="1323" y="-727.5" fill="#5a6058" style="font-size:12.5px">Cylinder certificates for Euler</text>
+</g>
+<g id="boundary-parts-clust7" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M1067.5,-258C1067.5,-258 1595.5,-258 1595.5,-258 1601.5,-258 1607.5,-264 1607.5,-270 1607.5,-270 1607.5,-469 1607.5,-469 1607.5,-475 1601.5,-481 1595.5,-481 1595.5,-481 1067.5,-481 1067.5,-481 1061.5,-481 1055.5,-475 1055.5,-469 1055.5,-469 1055.5,-270 1055.5,-270 1055.5,-264 1061.5,-258 1067.5,-258" />
+<text text-anchor="middle" x="1127.5" y="-467" fill="#5a6058" style="font-size:12.5px">Boussinesq analysis</text>
+</g>
+<g id="boundary-parts-clust8" class="pm-part">
+<path fill="#f7f6f1" stroke="#e0ddd2" d="M504.5,-11C504.5,-11 1044.5,-11 1044.5,-11 1050.5,-11 1056.5,-17 1056.5,-23 1056.5,-23 1056.5,-219 1056.5,-219 1056.5,-225 1050.5,-231 1044.5,-231 1044.5,-231 504.5,-231 504.5,-231 498.5,-231 492.5,-225 492.5,-219 492.5,-219 492.5,-23 492.5,-23 492.5,-17 498.5,-11 504.5,-11" />
+<text text-anchor="middle" x="545" y="-217" fill="#5a6058" style="font-size:12.5px">Euler analysis</text>
+</g>
+
+<g id="boundary-parts-e-frozen-spec--residual-cells" class="pm-edge u8 d0" data-from="frozen-spec" data-to="residual-cells" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M937.5,-1194.2C937.5,-1194.2 937.5,-1092.7 937.5,-1092.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="939.4,-1092.7 937.5,-1087.2 935.6,-1092.7 939.4,-1092.7" />
+</g>
+
+<g id="boundary-parts-e-frozen-spec--approx-regular" class="pm-edge u11 d0" data-from="frozen-spec" data-to="approx-regular" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M866.3,-1222C852.7,-1222 842.8,-1222 842.8,-1222 842.8,-1222 842.8,-1013.3 842.8,-1013.3" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="844.8,-1013.3 842.8,-1007.8 840.9,-1013.3 844.8,-1013.3" />
+</g>
+
+<g id="boundary-parts-e-frozen-spec--poisson-strain" class="pm-edge u3 u12 u16 d0" data-from="frozen-spec" data-to="poisson-strain" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1018.5,-1194C1018.5,-1194 1018.5,-1169.6 1018.5,-1169.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1020.4,-1169.6 1018.5,-1164.1 1016.6,-1169.6 1020.4,-1169.6" />
+</g>
+
+<g id="boundary-parts-s-frozen-spec--b-blowup" class="pm-supply" data-supplies="frozen-spec b-blowup" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M866.4,-1208C855.6,-1208 848.2,-1208 848.2,-1208 848.2,-1208 848.2,-1037 848.2,-1037 848.2,-1037 989.8,-1037 989.8,-1037 989.8,-1037 989.8,-296 989.8,-296 989.8,-296 1061.8,-296 1061.8,-296" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1061.8,-298.1 1067.8,-296 1061.8,-293.9 1061.8,-298.1" />
+</g>
+
+<g id="boundary-parts-s-frozen-spec--e-blowup" class="pm-supply" data-supplies="frozen-spec e-blowup" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1028.7,-1215C1165.6,-1215 1427.8,-1215 1427.8,-1215 1427.8,-1215 1427.8,-958 1427.8,-958 1427.8,-958 873.6,-958 873.6,-958 873.6,-958 873.6,-65.3 873.6,-65.3" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="875.7,-65.3 873.6,-59.3 871.5,-65.3 875.7,-65.3" />
+</g>
+
+
+<g id="boundary-parts-s-rate-pos--e-blowup" class="pm-supply" data-supplies="rate-pos e-blowup" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1408.2,-1133C1414.2,-1133 1417.9,-1133 1417.9,-1133 1417.9,-1133 1417.9,-954 1417.9,-954 1417.9,-954 1060.9,-954 1060.9,-954 1060.9,-954 1060.9,-55 1060.9,-55 1060.9,-55 880.7,-55 880.7,-55" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="880.7,-52.9 874.7,-55 880.7,-57.1 880.7,-52.9" />
+</g>
+
+
+
+<g id="boundary-parts-s-sharp-cert--f-sharp" class="pm-supply" data-supplies="sharp-cert f-sharp" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M789.5,-1041.5C789.5,-979 789.5,-805 789.5,-805 789.5,-805 1285.9,-805 1285.9,-805" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1285.9,-807.1 1291.9,-805 1285.9,-802.9 1285.9,-807.1" />
+</g>
+
+
+
+<g id="boundary-parts-s-scalar-cert--f-scalar" class="pm-supply" data-supplies="scalar-cert f-scalar" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1207.2,-1041.5C1207.2,-1030.7 1207.2,-1020 1207.2,-1020 1207.2,-1020 1566.8,-1020 1566.8,-1020 1566.8,-1020 1566.8,-894.5 1566.8,-894.5" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1568.8,-894.5 1566.8,-888.5 1564.7,-894.5 1568.8,-894.5" />
+</g>
+
+
+
+<g id="boundary-parts-s-profile-point--f-profilePoint" class="pm-supply" data-supplies="profile-point f-profilePoint" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1408.2,-1063C1704.2,-1063 2693,-1063 2693,-1063 2693,-1063 2693,-563.5 2693,-563.5" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="2695.1,-563.5 2693,-557.5 2690.9,-563.5 2695.1,-563.5" />
+</g>
+
+
+<g id="boundary-parts-e-damping--holder-damping" class="pm-edge u7 d5" data-from="damping" data-to="holder-damping" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M317.5,-1118.2C317.5,-1118.2 317.5,-1092.6 317.5,-1092.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="319.4,-1092.6 317.5,-1087.1 315.6,-1092.6 319.4,-1092.6" />
+</g>
+
+<g id="boundary-parts-s-damping--f-box" class="pm-supply" data-supplies="damping f-box" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M223.3,-1140C211.1,-1140 202.8,-1140 202.8,-1140 202.8,-1140 202.8,-870 202.8,-870 202.8,-870 219.9,-870 219.9,-870" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="219.9,-872.1 225.9,-870 219.9,-867.9 219.9,-872.1" />
+</g>
+
+<g id="boundary-parts-e-velocity-rows--holder-damping" class="pm-edge u7 d6" data-from="velocity-rows" data-to="holder-damping" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M436.8,-1118.5C436.8,-1095.6 436.8,-1063 436.8,-1063 436.8,-1063 417.2,-1063 417.2,-1063" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="417.2,-1061.1 411.8,-1063 417.2,-1064.9 417.2,-1061.1" />
+</g>
+
+
+<g id="boundary-parts-s-holder-damping--f-box" class="pm-supply" data-supplies="holder-damping f-box" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M223.1,-1063C216.9,-1063 213.1,-1063 213.1,-1063 213.1,-1063 213.1,-880 213.1,-880 213.1,-880 219.7,-880 219.7,-880" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="219.7,-882.1 225.7,-880 219.7,-877.9 219.7,-882.1" />
+</g>
+
+
+
+<g id="boundary-parts-s-residual-cells--f-residual" class="pm-supply" data-supplies="residual-cells f-residual" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1027,-1040C1027,-1036.5 1027,-1034 1027,-1034 1027,-1034 1724,-1034 1724,-1034 1724,-1034 1724,-894.6 1724,-894.6" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1726.1,-894.6 1724,-888.6 1721.9,-894.6 1726.1,-894.6" />
+</g>
+
+
+
+<g id="boundary-parts-s-plateau--f-nonlocalBound" class="pm-supply" data-supplies="plateau f-nonlocalBound" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M483.4,-1041.5C483.4,-1034.7 483.4,-1029 483.4,-1029 483.4,-1029 65,-1029 65,-1029 65,-1029 65,-713.8 65,-713.8" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="67.1,-713.8 65,-707.8 62.9,-713.8 67.1,-713.8" />
+</g>
+
+
+<g id="boundary-parts-s-approx-plateau--f-nonlocalBound" class="pm-supply" data-supplies="approx-plateau f-nonlocalBound" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M634.2,-968.4C634.2,-930.9 634.2,-848 634.2,-848 634.2,-848 98.5,-848 98.5,-848 98.5,-848 98.5,-713.7 98.5,-713.7" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="100.6,-713.7 98.5,-707.7 96.4,-713.7 100.6,-713.7" />
+</g>
+
+
+<g id="boundary-parts-s-approx-regular--f-approximation" class="pm-supply" data-supplies="approx-regular f-approximation" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M817.8,-965.3C817.8,-912 817.8,-777 817.8,-777 817.8,-777 308,-777 308,-777 308,-777 308,-565.3 308,-565.3" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="310.1,-565.3 308,-559.3 305.9,-565.3 310.1,-565.3" />
+</g>
+
+
+<g id="boundary-parts-e-poisson-strain--scalar-cert" class="pm-edge u3 d0 d12" data-from="poisson-strain" data-to="scalar-cert" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1122.2,-1117C1122.2,-1117 1122.2,-1091.1 1122.2,-1091.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1124.2,-1091.1 1122.2,-1085.6 1120.3,-1091.1 1124.2,-1091.1" />
+</g>
+
+<g id="boundary-parts-e-poisson-strain--far-damping" class="pm-edge u16 d0 d12" data-from="poisson-strain" data-to="far-damping" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1047,-1116.8C1047,-1083.2 1047,-1026 1047,-1026 1047,-1026 558.1,-1026 558.1,-1026 558.1,-1026 558.1,-1014.1 558.1,-1014.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="560,-1014.1 558.1,-1008.6 556.2,-1014.1 560,-1014.1" />
+</g>
+
+<g id="boundary-parts-s-poisson-strain--f-poissonError" class="pm-supply" data-supplies="poisson-strain f-poissonError" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1052.5,-1116.7C1052.5,-1082.4 1052.5,-1023 1052.5,-1023 1052.5,-1023 985.6,-1023 985.6,-1023 985.6,-1023 985.6,-663 985.6,-663 985.6,-663 470.8,-663 470.8,-663 470.8,-663 470.8,-563.7 470.8,-563.7" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="472.9,-563.7 470.8,-557.7 468.7,-563.7 472.9,-563.7" />
+</g>
+
+<g id="boundary-parts-s-cutoff-strain--f-strain" class="pm-supply" data-supplies="cutoff-strain f-strain" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1009.6,-962.6C1009.6,-907.3 1009.6,-775 1009.6,-775 1009.6,-775 453.5,-775 453.5,-775 453.5,-775 453.5,-632.6 453.5,-632.6" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="455.6,-632.6 453.5,-626.6 451.4,-632.6 455.6,-632.6" />
+</g>
+
+
+<g id="boundary-parts-s-weight-ratio--f-separatedPair" class="pm-supply" data-supplies="weight-ratio f-separatedPair" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M378.2,-964.2C378.2,-920.1 378.2,-826 378.2,-826 378.2,-826 522,-826 522,-826 522,-826 522,-825.4 522,-825.4" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="524.1,-825.6 522,-819.6 519.9,-825.6 524.1,-825.6" />
+</g>
+
+
+<g id="boundary-parts-s-velocity-small--f-velocity" class="pm-supply" data-supplies="velocity-small f-velocity" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M1322.8,-964.4C1322.8,-964.4 1322.8,-896.2 1322.8,-896.2" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1324.9,-896.2 1322.8,-890.2 1320.7,-896.2 1324.9,-896.2" />
+</g>
+
+
+<g id="boundary-parts-s-far-damping--f-farDampingMargin-pos" class="pm-supply" data-supplies="far-damping f-farDampingMargin-pos" aria-hidden="true">
+<path fill="none" stroke="#5f86ad" stroke-width="1.1" stroke-dasharray="5,2" d="M551.8,-964.3C551.8,-933.7 551.8,-882 551.8,-882 551.8,-882 1243.6,-882 1243.6,-882 1243.6,-882 1243.6,-713.6 1243.6,-713.6" />
+<polygon fill="#5f86ad" stroke="#5f86ad" stroke-width="1.1" points="1245.7,-713.6 1243.6,-707.6 1241.5,-713.6 1245.7,-713.6" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-scalar--lifespan" class="pm-edge u52 u54 u55 u57 d17" data-from="f-scalar" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1589,-852.3C1589,-820.2 1589,-757 1589,-757 1589,-757 1404,-757 1404,-757 1404,-757 1404,-452.6 1404,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1405.9,-452.6 1404,-447.1 1402.1,-452.6 1405.9,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-scalar--near" class="pm-edge u53 u54 u55 u57 d17" data-from="f-scalar" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1592,-852.3C1592,-852.3 1592,-452.6 1592,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1593.9,-452.6 1592,-447.1 1590.1,-452.6 1593.9,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-scalar--closing" class="pm-edge u61 u62 u64 d17" data-from="f-scalar" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1590.5,-852.4C1590.5,-778.2 1590.5,-501 1590.5,-501 1590.5,-501 428.8,-501 428.8,-501 428.8,-501 428.8,-122 428.8,-122 428.8,-122 498.9,-122 498.9,-122" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-123.9 504.4,-122 498.9,-120.1 498.9,-123.9" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-residual--lifespan" class="pm-edge u52 u54 u55 u57 d18" data-from="f-residual" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1653,-888.9C1653,-899.2 1653,-910 1653,-910 1653,-910 1452.3,-910 1452.3,-910 1452.3,-910 1452.3,-720 1452.3,-720 1452.3,-720 1408,-720 1408,-720 1408,-720 1408,-452.6 1408,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1409.9,-452.6 1408,-447.1 1406.1,-452.6 1409.9,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-residual--thm5" class="pm-edge u62 d18" data-from="f-residual" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1674.3,-852.2C1674.3,-842.7 1674.3,-833 1674.3,-833 1674.3,-833 1059.5,-833 1059.5,-833 1059.5,-833 1059.5,-86 1059.5,-86 1059.5,-86 546.5,-86 546.5,-86 546.5,-86 546.5,-64.5 546.5,-64.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="548.4,-64.5 546.5,-59 544.6,-64.5 548.4,-64.5" />
+</g>
+
+<g id="boundary-parts-e-f-residual--e-blowup" class="pm-edge u64 d18" data-from="f-residual" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1702.7,-852.1C1702.7,-841.8 1702.7,-831 1702.7,-831 1702.7,-831 1062.3,-831 1062.3,-831 1062.3,-831 1062.3,-51 1062.3,-51 1062.3,-51 880.3,-51 880.3,-51" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.3,-49.1 874.8,-51 880.3,-52.9 880.3,-49.1" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-velocity--lifespan" class="pm-edge u52 u54 u55 u57 d19" data-from="f-velocity" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1447.8,-861C1449.1,-861 1449.9,-861 1449.9,-861 1449.9,-861 1449.9,-770 1449.9,-770 1449.9,-770 1400,-770 1400,-770 1400,-770 1400,-452.9 1400,-452.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1401.9,-452.9 1400,-447.4 1398.1,-452.9 1401.9,-452.9" />
+</g>
+
+<g id="boundary-parts-e-f-velocity--near" class="pm-edge u53 u54 u55 u57 d19" data-from="f-velocity" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1447.8,-870C1452.1,-870 1454.7,-870 1454.7,-870 1454.7,-870 1454.7,-452.6 1454.7,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1456.6,-452.6 1454.7,-447.1 1452.8,-452.6 1456.6,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-velocity--fr-vorticity" class="pm-edge u59 u61 u62 u64 d19" data-from="f-velocity" data-to="fr-vorticity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1305.5,-870C1201.8,-870 1021.2,-870 1021.2,-870 1021.2,-870 1021.2,-202.6 1021.2,-202.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1023.2,-202.6 1021.2,-197.1 1019.3,-202.6 1023.2,-202.6" />
+</g>
+
+
+<g id="boundary-parts-e-f-spaceTime--lifespan" class="pm-edge u52 u54 u55 u57 d20" data-from="f-spaceTime" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1634.7,-781.9C1634.7,-768.8 1634.7,-754 1634.7,-754 1634.7,-754 1406,-754 1406,-754 1406,-754 1406,-452.9 1406,-452.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1407.9,-452.9 1406,-447.4 1404.1,-452.9 1407.9,-452.9" />
+</g>
+
+<g id="boundary-parts-e-f-spaceTime--near" class="pm-edge u53 u54 u55 u57 d20" data-from="f-spaceTime" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1603.2,-801C1597.3,-801 1593.5,-801 1593.5,-801 1593.5,-801 1593.5,-452.6 1593.5,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1595.4,-452.6 1593.5,-447.1 1591.6,-452.6 1595.4,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-spaceTime--jet" class="pm-edge u58 u61 u62 u64 d20" data-from="f-spaceTime" data-to="jet" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1612.8,-821C1612.8,-829.7 1612.8,-838 1612.8,-838 1612.8,-838 838.2,-838 838.2,-838 838.2,-838 838.2,-202.8 838.2,-202.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="840.1,-202.8 838.2,-197.3 836.2,-202.8 840.1,-202.8" />
+</g>
+
+<g id="boundary-parts-e-f-spaceTime--fr-vorticity" class="pm-edge u59 u61 u62 u64 d20" data-from="f-spaceTime" data-to="fr-vorticity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1728.3,-781.8C1728.3,-675.6 1728.3,-177 1728.3,-177 1728.3,-177 1050.2,-177 1050.2,-177" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1050.2,-175.1 1044.7,-177 1050.2,-178.9 1050.2,-175.1" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-coefficient-ge--lifespan" class="pm-edge u52 u54 u55 u57 d22" data-from="f-coefficient-ge" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1510.7,-783.2C1510.7,-771.7 1510.7,-759 1510.7,-759 1510.7,-759 1402,-759 1402,-759 1402,-759 1402,-452.7 1402,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1403.9,-452.7 1402,-447.2 1400.1,-452.7 1403.9,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-coefficient-ge--near" class="pm-edge u53 u54 u55 u57 d22" data-from="f-coefficient-ge" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1561.9,-783.5C1561.9,-783.5 1561.9,-452.6 1561.9,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1563.8,-452.6 1561.9,-447.1 1560,-452.6 1563.8,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-coefficient-ge--closing" class="pm-edge u61 u62 u64 d22" data-from="f-coefficient-ge" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1536.3,-783.3C1536.3,-718.5 1536.3,-503 1536.3,-503 1536.3,-503 411.5,-503 411.5,-503 411.5,-503 411.5,-118 411.5,-118 411.5,-118 498.9,-118 498.9,-118" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-119.9 504.4,-118 498.9,-116.1 498.9,-119.9" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-box--closing" class="pm-edge u61 u62 u64 d23" data-from="f-box" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M225.9,-860C137.5,-860 0,-860 0,-860 0,-860 0,-94 0,-94 0,-94 499,-94 499,-94" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="499,-95.9 504.5,-94 499,-92.1 499,-95.9" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-farField--lifespan" class="pm-edge u52 u54 u55 u57 d24" data-from="f-farField" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M508.5,-852.3C508.5,-822.4 508.5,-766 508.5,-766 508.5,-766 1398,-766 1398,-766 1398,-766 1398,-452.7 1398,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1399.9,-452.7 1398,-447.2 1396.1,-452.7 1399.9,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-farField--closing" class="pm-edge u61 u62 u64 d24" data-from="f-farField" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M530.2,-864C623.8,-864 776.1,-864 776.1,-864 776.1,-864 776.1,-493 776.1,-493 776.1,-493 678.5,-493 678.5,-493 678.5,-493 678.5,-119 678.5,-119 678.5,-119 677.9,-119 677.9,-119" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="678.1,-117.1 672.6,-119 678.1,-120.9 678.1,-117.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-separatedPair--closing" class="pm-edge u61 u62 u64 d25" data-from="f-separatedPair" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M628.5,-783.2C628.5,-729.8 628.5,-578 628.5,-578 628.5,-578 339.8,-578 339.8,-578 339.8,-578 339.8,-114 339.8,-114 339.8,-114 498.8,-114 498.8,-114" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-115.9 504.3,-114 498.8,-112.1 498.8,-115.9" />
+</g>
+
+
+<g id="boundary-parts-e-f-farPair--closing" class="pm-edge u61 u62 u64 d26" data-from="f-farPair" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M305.5,-783.4C305.5,-727.5 305.5,-561 305.5,-561 305.5,-561 329.2,-561 329.2,-561 329.2,-561 329.2,-106 329.2,-106 329.2,-106 498.8,-106 498.8,-106" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-107.9 504.3,-106 498.8,-104.1 498.8,-107.9" />
+</g>
+
+
+<g id="boundary-parts-e-f-stability-eq--closing" class="pm-edge u61 u62 u64 d27" data-from="f-stability-eq" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M401.5,-783.3C401.5,-780.8 401.5,-779 401.5,-779 401.5,-779 13.5,-779 13.5,-779 13.5,-779 13.5,-98 13.5,-98 13.5,-98 498.8,-98 498.8,-98" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-99.9 504.3,-98 498.8,-96.1 498.8,-99.9" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-forcing-nonneg--lifespan" class="pm-edge u52 u54 u55 u57 d28" data-from="f-forcing-nonneg" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M705.5,-669.6C705.5,-662.4 705.5,-656 705.5,-656 705.5,-656 1394.1,-656 1394.1,-656 1394.1,-656 1394.1,-452.9 1394.1,-452.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1396,-452.9 1394.1,-447.4 1392.2,-452.9 1396,-452.9" />
+</g>
+
+<g id="boundary-parts-e-f-forcing-nonneg--closing" class="pm-edge u61 u62 u64 d28" data-from="f-forcing-nonneg" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M768.1,-689C814.4,-689 868.4,-689 868.4,-689 868.4,-689 868.4,-148 868.4,-148 868.4,-148 560.5,-148 560.5,-148 560.5,-148 560.5,-132.4 560.5,-132.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="562.4,-132.4 560.5,-126.9 558.6,-132.4 562.4,-132.4" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-velocityGamma-le--lifespan" class="pm-edge u52 u54 u55 u57 d29" data-from="f-velocityGamma-le" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M269.8,-669.9C269.8,-657.9 269.8,-645 269.8,-645 269.8,-645 1386.4,-645 1386.4,-645 1386.4,-645 1386.4,-452.7 1386.4,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1388.3,-452.7 1386.4,-447.2 1384.5,-452.7 1388.3,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-velocityGamma-le--thm5" class="pm-edge u62 d29" data-from="f-velocityGamma-le" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M211.2,-669.7C211.2,-663.8 211.2,-659 211.2,-659 211.2,-659 9,-659 9,-659 9,-659 9,-32 9,-32 9,-32 498.9,-32 498.9,-32" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-33.9 504.4,-32 498.9,-30.1 498.9,-33.9" />
+</g>
+
+<g id="boundary-parts-e-f-velocityGamma-le--e-blowup" class="pm-edge u64 d29" data-from="f-velocityGamma-le" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M192.4,-709.2C192.4,-750.7 192.4,-843 192.4,-843 192.4,-843 871.9,-843 871.9,-843 871.9,-843 871.9,-64.8 871.9,-64.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="873.8,-64.8 871.9,-59.3 870,-64.8 873.8,-64.8" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-strainFreeGradient-bounded--lifespan" class="pm-edge u52 u54 u55 u57 d30" data-from="f-strainFreeGradient-bounded" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M417,-669.7C417,-659.4 417,-649 417,-649 417,-649 1390.2,-649 1390.2,-649 1390.2,-649 1390.2,-452.7 1390.2,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1392.2,-452.7 1390.2,-447.2 1388.3,-452.7 1392.2,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-strainFreeGradient-bounded--thm5" class="pm-edge u62 d30" data-from="f-strainFreeGradient-bounded" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M315.3,-683C313.8,-683 313,-683 313,-683 313,-683 313,-564 313,-564 313,-564 482.8,-564 482.8,-564 482.8,-564 482.8,-49 482.8,-49 482.8,-49 498.8,-49 498.8,-49" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-50.9 504.3,-49 498.8,-47.1 498.8,-50.9" />
+</g>
+
+<g id="boundary-parts-e-f-strainFreeGradient-bounded--e-blowup" class="pm-edge u64 d30" data-from="f-strainFreeGradient-bounded" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M417.5,-709C417.5,-730.2 417.5,-761 417.5,-761 417.5,-761 871,-761 871,-761 871,-761 871,-64.7 871,-64.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="872.9,-64.7 871,-59.2 869.1,-64.7 872.9,-64.7" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-velocityRemainder--lifespan" class="pm-edge u52 u54 u55 u57 d31" data-from="f-velocityRemainder" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M573.3,-671.2C573.3,-661.7 573.3,-652 573.3,-652 573.3,-652 1392.2,-652 1392.2,-652 1392.2,-652 1392.2,-452.5 1392.2,-452.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1394.1,-452.5 1392.2,-447 1390.2,-452.5 1394.1,-452.5" />
+</g>
+
+<g id="boundary-parts-e-f-velocityRemainder--thm5" class="pm-edge u62 d31" data-from="f-velocityRemainder" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M473.2,-671.5C473.2,-641.8 473.2,-586 473.2,-586 473.2,-586 485.1,-586 485.1,-586 485.1,-586 485.1,-52 485.1,-52 485.1,-52 498.9,-52 498.9,-52" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-53.9 504.4,-52 498.9,-50.1 498.9,-53.9" />
+</g>
+
+<g id="boundary-parts-e-f-velocityRemainder--e-blowup" class="pm-edge u64 d31" data-from="f-velocityRemainder" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M525.7,-671.3C525.7,-657.9 525.7,-642 525.7,-642 525.7,-642 870.1,-642 870.1,-642 870.1,-642 870.1,-64.8 870.1,-64.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="872,-64.8 870.1,-59.3 868.2,-64.8 872,-64.8" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-nonlocalBound--thm5" class="pm-edge u62 d32" data-from="f-nonlocalBound" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M31.4,-689C16.2,-689 4.5,-689 4.5,-689 4.5,-689 4.5,-29 4.5,-29 4.5,-29 498.9,-29 498.9,-29" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-30.9 504.4,-29 498.9,-27.1 498.9,-30.9" />
+</g>
+
+<g id="boundary-parts-e-f-nonlocalBound--e-blowup" class="pm-edge u64 d32" data-from="f-nonlocalBound" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M132,-707.8C132,-749 132,-846 132,-846 132,-846 872.8,-846 872.8,-846 872.8,-846 872.8,-64.8 872.8,-64.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="874.7,-64.8 872.8,-59.3 870.8,-64.8 874.7,-64.8" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-finiteRankNonlinear--thm5" class="pm-edge u62 d33" data-from="f-finiteRankNonlinear" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M489.6,-590.4C489.6,-495 489.6,-55 489.6,-55 489.6,-55 498.6,-55 498.6,-55" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.6,-56.9 504.1,-55 498.6,-53.1 498.6,-56.9" />
+</g>
+
+<g id="boundary-parts-e-f-finiteRankNonlinear--e-blowup" class="pm-edge u64 d33" data-from="f-finiteRankNonlinear" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M491.9,-590.3C491.9,-496.2 491.9,-70 491.9,-70 491.9,-70 799.8,-70 799.8,-70 799.8,-70 799.8,-64.7 799.8,-64.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="801.7,-64.7 799.8,-59.2 797.8,-64.7 801.7,-64.7" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-nonlinearHolder-box--thm5" class="pm-edge u62 d34" data-from="f-nonlinearHolder-box" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M36.2,-588.8C36.2,-488.1 36.2,-36 36.2,-36 36.2,-36 499,-36 499,-36" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="499,-37.9 504.5,-36 499,-34.1 499,-37.9" />
+</g>
+
+<g id="boundary-parts-e-f-nonlinearHolder-box--e-blowup" class="pm-edge u64 d34" data-from="f-nonlinearHolder-box" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M40.9,-588.7C40.9,-490.5 40.9,-61 40.9,-61 40.9,-61 714.8,-61 714.8,-61 714.8,-61 714.8,-60.8 714.8,-60.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="716.7,-64.7 714.8,-59.1 712.8,-64.7 716.7,-64.7" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-nonlinearHolder-separated--thm5" class="pm-edge u62 d35" data-from="f-nonlinearHolder-separated" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M202.1,-589C202.1,-489.4 202.1,-42 202.1,-42 202.1,-42 498.8,-42 498.8,-42" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-43.9 504.3,-42 498.8,-40.1 498.8,-43.9" />
+</g>
+
+<g id="boundary-parts-e-f-nonlinearHolder-separated--e-blowup" class="pm-edge u64 d35" data-from="f-nonlinearHolder-separated" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M206.2,-588.8C206.2,-491.4 206.2,-65 206.2,-65 206.2,-65 757.2,-65 757.2,-65 757.2,-65 757.2,-64.4 757.2,-64.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="759.2,-64.7 757.2,-59.2 755.3,-64.7 759.2,-64.7" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-nonlinearHolder-far--thm5" class="pm-edge u62 d36" data-from="f-nonlinearHolder-far" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M648.3,-588.9C648.3,-562.2 648.3,-518 648.3,-518 648.3,-518 682.5,-518 682.5,-518 682.5,-518 682.5,-47 682.5,-47 682.5,-47 681.9,-47 681.9,-47" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="682.2,-45.1 676.7,-47 682.2,-48.9 682.2,-45.1" />
+</g>
+
+<g id="boundary-parts-e-f-nonlinearHolder-far--e-blowup" class="pm-edge u64 d36" data-from="f-nonlinearHolder-far" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M768.3,-594C814.5,-594 869.2,-594 869.2,-594 869.2,-594 869.2,-64.6 869.2,-64.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="871.2,-64.6 869.2,-59.1 867.3,-64.6 871.2,-64.6" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-strain--lifespan" class="pm-edge u52 u54 u55 u57 d37" data-from="f-strain" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M337.2,-590.1C337.2,-558.4 337.2,-497 337.2,-497 337.2,-497 1307.1,-497 1307.1,-497 1307.1,-497 1307.1,-452.7 1307.1,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1309,-452.7 1307.1,-447.2 1305.2,-452.7 1309,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-strain--near" class="pm-edge u53 u54 u55 u57 d37" data-from="f-strain" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M421.8,-590.1C421.8,-579.8 421.8,-569 421.8,-569 421.8,-569 1439.8,-569 1439.8,-569 1439.8,-569 1439.8,-452.7 1439.8,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1441.7,-452.7 1439.8,-447.2 1437.8,-452.7 1441.7,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-strain--closing" class="pm-edge u61 u62 u64 d37" data-from="f-strain" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M334.5,-590.5C334.5,-501.1 334.5,-110 334.5,-110 334.5,-110 498.8,-110 498.8,-110" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-111.9 504.3,-110 498.8,-108.1 498.8,-111.9" />
+</g>
+
+
+<g id="boundary-parts-e-f-poissonError--lifespan" class="pm-edge u52 u54 u55 u57 d38" data-from="f-poissonError" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M463.2,-521.2C463.2,-510.1 463.2,-498 463.2,-498 463.2,-498 1326.4,-498 1326.4,-498 1326.4,-498 1326.4,-452.6 1326.4,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1328.3,-452.6 1326.4,-447.1 1324.5,-452.6 1328.3,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-poissonError--thm5" class="pm-edge u62 d38" data-from="f-poissonError" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M377,-521.3C377,-432.1 377,-45 377,-45 377,-45 498.8,-45 498.8,-45" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-46.9 504.3,-45 498.8,-43.1 498.8,-46.9" />
+</g>
+
+<g id="boundary-parts-e-f-poissonError--e-blowup" class="pm-edge u64 d38" data-from="f-poissonError" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M394.2,-521.3C394.2,-434.6 394.2,-68 394.2,-68 394.2,-68 778.5,-68 778.5,-68 778.5,-68 778.5,-64.7 778.5,-64.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="780.4,-64.7 778.5,-59.2 776.6,-64.7 780.4,-64.7" />
+</g>
+
+
+<g id="boundary-parts-e-f-localEvolution--thm5" class="pm-edge u62 d39" data-from="f-localEvolution" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M90.8,-519.9C90.8,-427.3 90.8,-39 90.8,-39 90.8,-39 498.8,-39 498.8,-39" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.8,-40.9 504.3,-39 498.8,-37.1 498.8,-40.9" />
+</g>
+
+<g id="boundary-parts-e-f-localEvolution--e-blowup" class="pm-edge u64 d39" data-from="f-localEvolution" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M126.5,-519.9C126.5,-430.3 126.5,-63 126.5,-63 126.5,-63 736,-63 736,-63 736,-63 736,-62.6 736,-62.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="737.9,-64.7 736,-59.2 734.1,-64.7 737.9,-64.7" />
+</g>
+
+
+<g id="boundary-parts-e-f-approximation--lifespan" class="pm-edge u52 u54 u55 u57 d40" data-from="f-approximation" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M292.1,-519.8C292.1,-508.3 292.1,-496 292.1,-496 292.1,-496 1287.7,-496 1287.7,-496 1287.7,-496 1287.7,-452.8 1287.7,-452.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1289.6,-452.8 1287.7,-447.3 1285.8,-452.8 1289.6,-452.8" />
+</g>
+
+<g id="boundary-parts-e-f-approximation--near" class="pm-edge u53 u54 u55 u57 d40" data-from="f-approximation" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M300.7,-520C300.7,-514.5 300.7,-510 300.7,-510 300.7,-510 1433.2,-510 1433.2,-510 1433.2,-510 1433.2,-452.6 1433.2,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1435.2,-452.6 1433.2,-447.1 1431.3,-452.6 1435.2,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-approximation--closing" class="pm-edge u61 u62 u64 d40" data-from="f-approximation" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M309.3,-519.9C309.3,-434.7 309.3,-102 309.3,-102 309.3,-102 498.9,-102 498.9,-102" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-103.9 504.4,-102 498.9,-100.1 498.9,-103.9" />
+</g>
+
+
+<g id="boundary-parts-e-f-separated--lifespan" class="pm-edge u52 u54 u55 u57 d41" data-from="f-separated" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M720.3,-521.2C720.3,-514.2 720.3,-508 720.3,-508 720.3,-508 1365.1,-508 1365.1,-508 1365.1,-508 1365.1,-452.9 1365.1,-452.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1367.1,-452.9 1365.1,-447.4 1363.2,-452.9 1367.1,-452.9" />
+</g>
+
+<g id="boundary-parts-e-f-separated--near" class="pm-edge u53 u54 u55 u57 d41" data-from="f-separated" data-to="near" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M736.2,-521.3C736.2,-515.7 736.2,-511 736.2,-511 736.2,-511 1436.5,-511 1436.5,-511 1436.5,-511 1436.5,-452.8 1436.5,-452.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1438.4,-452.8 1436.5,-447.3 1434.6,-452.8 1438.4,-452.8" />
+</g>
+
+<g id="boundary-parts-e-f-separated--jet" class="pm-edge u58 u61 u62 u64 d41" data-from="f-separated" data-to="jet" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M704.4,-521C704.4,-521 704.4,-202.7 704.4,-202.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="706.3,-202.7 704.4,-197.2 702.5,-202.7 706.3,-202.7" />
+</g>
+
+<g id="boundary-parts-e-f-separated--fr-vorticity" class="pm-edge u59 u61 u62 u64 d41" data-from="f-separated" data-to="fr-vorticity" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M768.2,-548C840.8,-548 954.8,-548 954.8,-548 954.8,-548 954.8,-202.7 954.8,-202.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="956.7,-202.7 954.8,-197.2 952.8,-202.7 956.7,-202.7" />
+</g>
+
+
+<g id="boundary-parts-e-f-poissonVelocity-ge--lifespan" class="pm-edge u52 u54 u55 u57 d42" data-from="f-poissonVelocity-ge" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M569.5,-521.4C569.5,-513.9 569.5,-507 569.5,-507 569.5,-507 1345.8,-507 1345.8,-507 1345.8,-507 1345.8,-452.6 1345.8,-452.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1347.7,-452.6 1345.8,-447.1 1343.9,-452.6 1347.7,-452.6" />
+</g>
+
+<g id="boundary-parts-e-f-poissonVelocity-ge--thm5" class="pm-edge u62 d42" data-from="f-poissonVelocity-ge" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M500.5,-521.2C500.5,-429.8 500.5,-26 500.5,-26 500.5,-26 500.9,-26 500.9,-26" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="498.9,-27.9 504.4,-26 498.9,-24.1 498.9,-27.9" />
+</g>
+
+<g id="boundary-parts-e-f-poissonVelocity-ge--e-blowup" class="pm-edge u64 d42" data-from="f-poissonVelocity-ge" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M502.5,-521.5C502.5,-435.5 502.5,-72 502.5,-72 502.5,-72 821,-72 821,-72 821,-72 821,-64.5 821,-64.5" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="822.9,-64.5 821,-59 819.1,-64.5 822.9,-64.5" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-residualOperator-ge--thm5" class="pm-edge u62 d43" data-from="f-residualOperator-ge" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2251.3,-600C2052,-600 1425.8,-600 1425.8,-600 1425.8,-600 1425.8,-84 1425.8,-84 1425.8,-84 567.5,-84 567.5,-84 567.5,-84 567.5,-65 567.5,-65" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="569.4,-65 567.5,-59.5 565.6,-65 569.4,-65" />
+</g>
+
+<g id="boundary-parts-e-f-residualOperator-ge--e-blowup" class="pm-edge u64 d43" data-from="f-residualOperator-ge" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2251.4,-605C2002.8,-605 1066.6,-605 1066.6,-605 1066.6,-605 1066.6,-47 1066.6,-47 1066.6,-47 880.1,-47 880.1,-47" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.1,-45.1 874.6,-47 880.1,-48.9 880.1,-45.1" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-holderResidualOperator-ge--thm5" class="pm-edge u62 d44" data-from="f-holderResidualOperator-ge" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2399.8,-588.7C2399.8,-492.6 2399.8,-79 2399.8,-79 2399.8,-79 609.5,-79 609.5,-79 609.5,-79 609.5,-64.6 609.5,-64.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="611.4,-64.6 609.5,-59.1 607.6,-64.6 611.4,-64.6" />
+</g>
+
+<g id="boundary-parts-e-f-holderResidualOperator-ge--e-blowup" class="pm-edge u64 d44" data-from="f-holderResidualOperator-ge" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2403.9,-588.9C2403.9,-488.8 2403.9,-39 2403.9,-39 2403.9,-39 880.2,-39 880.2,-39" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.2,-37.1 874.7,-39 880.2,-40.9 880.2,-37.1" />
+</g>
+
+
+
+<g id="boundary-parts-e-f-holderLocalResidual-ge--thm5" class="pm-edge u62 d45" data-from="f-holderLocalResidual-ge" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2561,-590.4C2561,-497.2 2561,-75 2561,-75 2561,-75 651.5,-75 651.5,-75 651.5,-75 651.5,-64.7 651.5,-64.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="653.4,-64.7 651.5,-59.2 649.6,-64.7 653.4,-64.7" />
+</g>
+
+<g id="boundary-parts-e-f-holderLocalResidual-ge--e-blowup" class="pm-edge u64 d45" data-from="f-holderLocalResidual-ge" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2565,-590.3C2565,-492.1 2565,-31 2565,-31 2565,-31 880.1,-31 880.1,-31" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.1,-29.1 874.6,-31 880.1,-32.9 880.1,-29.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-range-ge--lifespan" class="pm-edge u52 u54 u55 u57 d46" data-from="f-range-ge" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2251.5,-539C2038,-539 1410,-539 1410,-539 1410,-539 1410,-452.7 1410,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1411.9,-452.7 1410,-447.2 1408.1,-452.7 1411.9,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-range-ge--thm5" class="pm-edge u62 d46" data-from="f-range-ge" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2321.5,-519.8C2321.5,-432.3 2321.5,-82 2321.5,-82 2321.5,-82 588.5,-82 588.5,-82 588.5,-82 588.5,-64.6 588.5,-64.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="590.4,-64.6 588.5,-59.1 586.6,-64.6 590.4,-64.6" />
+</g>
+
+<g id="boundary-parts-e-f-range-ge--e-blowup" class="pm-edge u64 d46" data-from="f-range-ge" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2356.5,-519.7C2356.5,-427.4 2356.5,-43 2356.5,-43 2356.5,-43 880.1,-43 880.1,-43" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.1,-41.1 874.6,-43 880.1,-44.9 880.1,-41.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-profilePoint--b-blowup" class="pm-edge u57 d47" data-from="f-profilePoint" data-to="b-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2605.2,-521.2C2605.2,-482 2605.2,-393 2605.2,-393 2605.2,-393 1224.8,-393 1224.8,-393 1224.8,-393 1224.8,-315 1224.8,-315" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1226.7,-315 1224.8,-309.5 1222.8,-315 1226.7,-315" />
+</g>
+
+<g id="boundary-parts-e-f-profilePoint--e-blowup" class="pm-edge u64 d47" data-from="f-profilePoint" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2641.5,-521.3C2641.5,-430 2641.5,-27 2641.5,-27 2641.5,-27 880.2,-27 880.2,-27" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880.2,-25.1 874.7,-27 880.2,-28.9 880.2,-25.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-nonlinearTables--lifespan" class="pm-edge u52 u54 u55 u57 d48" data-from="f-nonlinearTables" data-to="lifespan" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2456.3,-519.7C2456.3,-501.7 2456.3,-478 2456.3,-478 2456.3,-478 1412,-478 1412,-478 1412,-478 1412,-452.7 1412,-452.7" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1413.9,-452.7 1412,-447.2 1410.1,-452.7 1413.9,-452.7" />
+</g>
+
+<g id="boundary-parts-e-f-nonlinearTables--thm5" class="pm-edge u62 d48" data-from="f-nonlinearTables" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2480.5,-519.9C2480.5,-431.9 2480.5,-77 2480.5,-77 2480.5,-77 630.5,-77 630.5,-77 630.5,-77 630.5,-64.9 630.5,-64.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="632.4,-64.9 630.5,-59.4 628.6,-64.9 632.4,-64.9" />
+</g>
+
+<g id="boundary-parts-e-f-nonlinearTables--e-blowup" class="pm-edge u64 d48" data-from="f-nonlinearTables" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M2504.7,-519.7C2504.7,-426.4 2504.7,-35 2504.7,-35 2504.7,-35 880,-35 880,-35" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="880,-33.1 874.5,-35 880,-36.9 880,-33.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-modeVorticity--closing" class="pm-edge u61 u62 u64 d49" data-from="f-modeVorticity" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1240.8,-519.9C1240.8,-438.7 1240.8,-133 1240.8,-133 1240.8,-133 644.5,-133 644.5,-133 644.5,-133 644.5,-132.1 644.5,-132.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="646.4,-132.1 644.5,-126.6 642.6,-132.1 646.4,-132.1" />
+</g>
+
+
+<g id="boundary-parts-e-f-farDampingMargin-pos--closing" class="pm-edge u61 u62 u64 d50" data-from="f-farDampingMargin-pos" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1234.8,-698C1161.2,-698 1063.7,-698 1063.7,-698 1063.7,-698 1063.7,-138 1063.7,-138 1063.7,-138 616.5,-138 616.5,-138 616.5,-138 616.5,-132.2 616.5,-132.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="618.4,-132.2 616.5,-126.7 614.6,-132.2 618.4,-132.2" />
+</g>
+
+
+<g id="boundary-parts-e-wellposed--thm4" class="pm-edge u54 u55 u57 d51" data-from="wellposed" data-to="thm4" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1227.5,-409.5C1227.5,-390.7 1227.5,-364 1227.5,-364 1227.5,-364 1240.6,-364 1240.6,-364" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1240.6,-365.9 1246.1,-364 1240.6,-362.1 1240.6,-365.9" />
+</g>
+
+<g id="boundary-parts-e-lifespan--thm4" class="pm-edge u54 u55 u57 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48 d52" data-from="lifespan" data-to="thm4" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1331.5,-407.9C1331.5,-407.9 1331.5,-382.4 1331.5,-382.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1333.4,-382.4 1331.5,-376.9 1329.6,-382.4 1333.4,-382.4" />
+</g>
+
+<g id="boundary-parts-e-near--thm4" class="pm-edge u54 u55 u57 d17 d19 d20 d22 d37 d40 d41 d53" data-from="near" data-to="thm4" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1485,-407.8C1485,-387.2 1485,-358 1485,-358 1485,-358 1422.3,-358 1422.3,-358" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1422.3,-356.1 1416.8,-358 1422.3,-359.9 1422.3,-356.1" />
+</g>
+
+<g id="boundary-parts-e-thm4--thm3" class="pm-edge u55 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48 d51 d52 d53 d54" data-from="thm4" data-to="thm3" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1334,-340.4C1334,-340.4 1334,-313.2 1334,-313.2" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1335.9,-313.2 1334,-307.8 1332.1,-313.2 1335.9,-313.2" />
+</g>
+
+<g id="boundary-parts-e-thm4--b-blowup" class="pm-edge u57 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48 d51 d52 d53 d54" data-from="thm4" data-to="b-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1246.1,-352C1236.6,-352 1230.2,-352 1230.2,-352 1230.2,-352 1230.2,-314.8 1230.2,-314.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1232.2,-314.8 1230.2,-309.3 1228.3,-314.8 1232.2,-314.8" />
+</g>
+
+
+<g id="boundary-parts-e-rescaled--b-blowup" class="pm-edge u57 d56" data-from="rescaled" data-to="b-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M1172.3,-338.9C1172.3,-338.9 1172.3,-314.9 1172.3,-314.9" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="1174.3,-314.9 1172.3,-309.4 1170.4,-314.9 1174.3,-314.9" />
+</g>
+
+
+<g id="boundary-parts-e-jet--closing" class="pm-edge u61 u62 u64 d20 d41 d58" data-from="jet" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M688.3,-177C687.1,-177 686.5,-177 686.5,-177 686.5,-177 686.5,-112 686.5,-112 686.5,-112 678.4,-112 678.4,-112" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="678.4,-110.1 672.9,-112 678.4,-113.9 678.4,-110.1" />
+</g>
+
+<g id="boundary-parts-e-fr-vorticity--closing" class="pm-edge u61 u62 u64 d19 d20 d41 d59" data-from="fr-vorticity" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M959.5,-157.8C959.5,-150.1 959.5,-143 959.5,-143 959.5,-143 588.5,-143 588.5,-143 588.5,-143 588.5,-132.1 588.5,-132.1" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="590.4,-132.1 588.5,-126.6 586.6,-132.1 590.4,-132.1" />
+</g>
+
+<g id="boundary-parts-e-wall-solution--closing" class="pm-edge u61 u62 u64 d60" data-from="wall-solution" data-to="closing" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M532.5,-157.9C532.5,-157.9 532.5,-132.4 532.5,-132.4" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="534.4,-132.4 532.5,-127 530.6,-132.4 534.4,-132.4" />
+</g>
+
+<g id="boundary-parts-e-closing--thm5" class="pm-edge u62 d17 d19 d20 d22 d23 d24 d25 d26 d27 d28 d37 d40 d41 d49 d50 d58 d59 d60 d61" data-from="closing" data-to="thm5" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M525.5,-90.4C525.5,-90.4 525.5,-64.6 525.5,-64.6" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="527.4,-64.6 525.5,-59.1 523.6,-64.6 527.4,-64.6" />
+</g>
+
+<g id="boundary-parts-e-closing--e-blowup" class="pm-edge u64 d17 d19 d20 d22 d23 d24 d25 d26 d27 d28 d37 d40 d41 d49 d50 d58 d59 d60 d61" data-from="closing" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M672.7,-97C677.5,-97 680.5,-97 680.5,-97 680.5,-97 680.5,-35 680.5,-35 680.5,-35 686.8,-35 686.8,-35" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="686.8,-36.9 692.3,-35 686.8,-33.1 686.8,-36.9" />
+</g>
+
+<g id="boundary-parts-e-wall-blowup--e-blowup" class="pm-edge u64 d63" data-from="wall-blowup" data-to="e-blowup" aria-hidden="true">
+<path fill="none" stroke="#a3ada6" stroke-width="0.95" d="M842.2,-89C842.2,-89 842.2,-64.8 842.2,-64.8" />
+<polygon fill="#a3ada6" stroke="#a3ada6" stroke-width="0.95" points="844.2,-64.8 842.2,-59.3 840.3,-64.8 844.2,-64.8" />
+</g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<g id="boundary-parts-n-frozen-spec" class="pm-node pm-s-proved pmn-frozen-spec u3 u8 u11 u12 u16" data-node="frozen-spec" data-status="proved" data-stage="pieces">
+<title>The structure of the computed profile
+Boussinesq.BoundaryBlowup.frozenProfile_spec
+theorem frozenProfile_spec : FrozenProfile.Spec frozenProfile
+The profile rebuilt from the stored binary64 words of Chen and Hou's data meets FrozenProfile.Spec: symmetry, regularity, far-field decay, the two stream functions and the jets at the origin.
+Proved in Lean. Its statement and proof reach 1,487 declarations before meeting another box (21,459 lines), 11 of them certified computations.</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1016.5,-1236.2C1016.5,-1236.2 878.5,-1236.2 878.5,-1236.2 872.5,-1236.2 866.5,-1230.2 866.5,-1224.2 866.5,-1224.2 866.5,-1206.2 866.5,-1206.2 866.5,-1200.2 872.5,-1194.2 878.5,-1194.2 878.5,-1194.2 1016.5,-1194.2 1016.5,-1194.2 1022.5,-1194.2 1028.5,-1200.2 1028.5,-1206.2 1028.5,-1206.2 1028.5,-1224.2 1028.5,-1224.2 1028.5,-1230.2 1022.5,-1236.2 1016.5,-1236.2" />
+<text text-anchor="middle" x="947.5" y="-1224.3" fill="#24302a" style="font-size:11.5px">The structure of the</text>
+<text text-anchor="middle" x="947.5" y="-1212.8" fill="#24302a" style="font-size:11.5px">computed profile</text>
+<text text-anchor="start" x="899.5" y="-1201.3" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="909.5" y="-1201.3" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="913.5" y="-1201.3" fill="#596159" style="font-size:8px" class="pm-sub">frozenProfile_spec</text>
+</g>
+
+<g id="boundary-parts-n-rate-pos" class="pm-node pm-s-proved pmn-rate-pos" data-node="rate-pos" data-status="proved" data-stage="pieces">
+<title>The spatial rate is positive
+Boussinesq.BoundaryBlowup.frozenProfile_spatialRate_pos
+theorem frozenProfile_spatialRate_pos : 0 &lt; frozenProfile.spatialRate
+c̄_l &gt; 0 for the computed profile, a hypothesis of the Euler theorem.
+Proved in Lean. Its statement and proof reach 323 declarations before meeting another box (1,733 lines), 8 of them certified computations.</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1396,-1161.5C1396,-1161.5 1259,-1161.5 1259,-1161.5 1253,-1161.5 1247,-1155.5 1247,-1149.5 1247,-1149.5 1247,-1131.5 1247,-1131.5 1247,-1125.5 1253,-1119.5 1259,-1119.5 1259,-1119.5 1396,-1119.5 1396,-1119.5 1402,-1119.5 1408,-1125.5 1408,-1131.5 1408,-1131.5 1408,-1149.5 1408,-1149.5 1408,-1155.5 1402,-1161.5 1396,-1161.5" />
+<text text-anchor="middle" x="1327.5" y="-1149.55" fill="#24302a" style="font-size:11.5px">The spatial rate is</text>
+<text text-anchor="middle" x="1327.5" y="-1138.05" fill="#24302a" style="font-size:11.5px">positive</text>
+<text text-anchor="start" x="1255" y="-1126.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="1265" y="-1126.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="1269" y="-1126.55" fill="#596159" style="font-size:8px" class="pm-sub">frozenProfile_spatialRate_pos</text>
+</g>
+
+<g id="boundary-parts-n-sharp-cert" class="pm-node pm-s-certificate pmn-sharp-cert" data-node="sharp-cert" data-status="certificate" data-stage="pieces">
+<title>Sharp Hölder constants
+Boussinesq.BoundaryBlowup.sharpConstants_certifiedSharpBudget
+theorem sharpConstants_certifiedSharpBudget : SharpConstants certifiedSharpBudget
+The constants 2.55, 4.26/π, 2.53, 1.55 and 2.60 of the Hölder estimates of Part I, Section 3.
+Certified computation. Its statement and proof reach 1,257 declarations before meeting another box (20,017 lines), 36 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M821.5,-1081.5C821.5,-1081.5 675.5,-1081.5 675.5,-1081.5 669.5,-1081.5 663.5,-1075.5 663.5,-1069.5 663.5,-1069.5 663.5,-1057.5 663.5,-1057.5 663.5,-1051.5 669.5,-1045.5 675.5,-1045.5 675.5,-1045.5 821.5,-1045.5 821.5,-1045.5 827.5,-1045.5 833.5,-1051.5 833.5,-1057.5 833.5,-1057.5 833.5,-1069.5 833.5,-1069.5 833.5,-1075.5 827.5,-1081.5 821.5,-1081.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M825.5,-1085.5C825.5,-1085.5 671.5,-1085.5 671.5,-1085.5 665.5,-1085.5 659.5,-1079.5 659.5,-1073.5 659.5,-1073.5 659.5,-1053.5 659.5,-1053.5 659.5,-1047.5 665.5,-1041.5 671.5,-1041.5 671.5,-1041.5 825.5,-1041.5 825.5,-1041.5 831.5,-1041.5 837.5,-1047.5 837.5,-1053.5 837.5,-1053.5 837.5,-1073.5 837.5,-1073.5 837.5,-1079.5 831.5,-1085.5 825.5,-1085.5" />
+<text text-anchor="middle" x="748.5" y="-1065.05" fill="#24302a" style="font-size:11.5px">Sharp Hölder constants</text>
+<text text-anchor="middle" x="748.5" y="-1056.35" fill="#596159" style="font-size:8px" class="pm-sub">sharpConstants_certifiedSharpBudg…</text>
+</g>
+
+<g id="boundary-parts-n-scalar-cert" class="pm-node pm-s-certificate pmn-scalar-cert d0 d12" data-node="scalar-cert" data-status="certificate" data-stage="pieces">
+<title>Scalar inequalities
+Boussinesq.BoundaryBlowup.frozenProfile_scalarCertificates
+theorem frozenProfile_scalarCertificates {rate strainDamping : ℝ} {b : ScalarBudget} (hrate : 0 &lt; rate) (hrate' : rate ≤ 1 / 2) (hγ : b.nonlinearMode = frozenNonlinearMode) (hc0 : b.strainCoupling 0 ≤ 47) (hc1 : b.strainCoupling 1 ≤ 30) (hcut0 : rate * energyThreshold &lt; -frozenProfile.numericalVort…
+The scalar certificates of the computed profile from the four strain inequalities, which wait for the velocity and mode tables; everything else in them is certified.
+Certified computation. Its statement and proof reach 1,434 declarations before meeting another box (20,182 lines), 9 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1211,-1081.5C1211,-1081.5 1074,-1081.5 1074,-1081.5 1068,-1081.5 1062,-1075.5 1062,-1069.5 1062,-1069.5 1062,-1057.5 1062,-1057.5 1062,-1051.5 1068,-1045.5 1074,-1045.5 1074,-1045.5 1211,-1045.5 1211,-1045.5 1217,-1045.5 1223,-1051.5 1223,-1057.5 1223,-1057.5 1223,-1069.5 1223,-1069.5 1223,-1075.5 1217,-1081.5 1211,-1081.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1215,-1085.5C1215,-1085.5 1070,-1085.5 1070,-1085.5 1064,-1085.5 1058,-1079.5 1058,-1073.5 1058,-1073.5 1058,-1053.5 1058,-1053.5 1058,-1047.5 1064,-1041.5 1070,-1041.5 1070,-1041.5 1215,-1041.5 1215,-1041.5 1221,-1041.5 1227,-1047.5 1227,-1053.5 1227,-1053.5 1227,-1073.5 1227,-1073.5 1227,-1079.5 1221,-1085.5 1215,-1085.5" />
+<text text-anchor="middle" x="1142.5" y="-1065.05" fill="#24302a" style="font-size:11.5px">Scalar inequalities</text>
+<text text-anchor="middle" x="1142.5" y="-1056.35" fill="#596159" style="font-size:8px" class="pm-sub">frozenProfile_scalarCertificates</text>
+</g>
+
+<g id="boundary-parts-n-profile-point" class="pm-node pm-s-certificate pmn-profile-point" data-node="profile-point" data-status="certificate" data-stage="pieces">
+<title>A point where |ω̄| &gt; 200 E_*
+Boussinesq.BoundaryBlowup.frozenProfile_profilePoint
+theorem frozenProfile_profilePoint : ∃ x ∈ upperHalfPlane, 200 * (energyThreshold : ℝ) &lt; |frozenProfile.vorticity x|
+ω̄(1/256, 1/512) &gt; 10⁻³.
+Certified computation. Its statement and proof reach 270 declarations before meeting another box (1,267 lines), 8 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1392,-1083C1392,-1083 1259,-1083 1259,-1083 1253,-1083 1247,-1077 1247,-1071 1247,-1071 1247,-1056 1247,-1056 1247,-1050 1253,-1044 1259,-1044 1259,-1044 1392,-1044 1392,-1044 1398,-1044 1404,-1050 1404,-1056 1404,-1056 1404,-1071 1404,-1071 1404,-1077 1398,-1083 1392,-1083" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1396,-1087C1396,-1087 1255,-1087 1255,-1087 1249,-1087 1243,-1081 1243,-1075 1243,-1075 1243,-1052 1243,-1052 1243,-1046 1249,-1040 1255,-1040 1255,-1040 1396,-1040 1396,-1040 1402,-1040 1408,-1046 1408,-1052 1408,-1052 1408,-1075 1408,-1075 1408,-1081 1402,-1087 1396,-1087" />
+<text text-anchor="middle" x="1325.5" y="-1070.8" fill="#24302a" style="font-size:11.5px">A point where |ω̄| &gt; 200</text>
+<text text-anchor="middle" x="1325.5" y="-1059.3" fill="#24302a" style="font-size:11.5px">E_*</text>
+<text text-anchor="middle" x="1325.5" y="-1050.6" fill="#596159" style="font-size:8px" class="pm-sub">frozenProfile_profilePoint</text>
+</g>
+
+<g id="boundary-parts-n-damping" class="pm-node pm-s-certificate pmn-damping u7" data-node="damping" data-status="certificate" data-stage="pieces">
+<title>Damping coefficients
+Boussinesq.BoundaryBlowup.Coefficients.DampingRows.Mesh.meshDampingBounds
+theorem meshDampingBounds : MeshDampingBounds fun p q k ↦ (bound p.val q.val k : ℝ)
+Damping bounds of all the weights of the energy on every cell of the 747 × 747 mesh.
+Certified computation. Its statement and proof reach 97,910 declarations before meeting another box (307,844 lines), 5,579 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M395.5,-1158.5C395.5,-1158.5 239.5,-1158.5 239.5,-1158.5 233.5,-1158.5 227.5,-1152.5 227.5,-1146.5 227.5,-1146.5 227.5,-1134.5 227.5,-1134.5 227.5,-1128.5 233.5,-1122.5 239.5,-1122.5 239.5,-1122.5 395.5,-1122.5 395.5,-1122.5 401.5,-1122.5 407.5,-1128.5 407.5,-1134.5 407.5,-1134.5 407.5,-1146.5 407.5,-1146.5 407.5,-1152.5 401.5,-1158.5 395.5,-1158.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M399.5,-1162.5C399.5,-1162.5 235.5,-1162.5 235.5,-1162.5 229.5,-1162.5 223.5,-1156.5 223.5,-1150.5 223.5,-1150.5 223.5,-1130.5 223.5,-1130.5 223.5,-1124.5 229.5,-1118.5 235.5,-1118.5 235.5,-1118.5 399.5,-1118.5 399.5,-1118.5 405.5,-1118.5 411.5,-1124.5 411.5,-1130.5 411.5,-1130.5 411.5,-1150.5 411.5,-1150.5 411.5,-1156.5 405.5,-1162.5 399.5,-1162.5" />
+<text text-anchor="middle" x="317.5" y="-1142.05" fill="#24302a" style="font-size:11.5px">Damping coefficients</text>
+<text text-anchor="middle" x="317.5" y="-1133.35" fill="#596159" style="font-size:8px" class="pm-sub">meshDampingBounds</text>
+</g>
+
+<g id="boundary-parts-n-velocity-rows" class="pm-node pm-s-certificate pmn-velocity-rows u7" data-node="velocity-rows" data-status="certificate" data-stage="pieces">
+<title>Velocity intervals
+Boussinesq.BoundaryBlowup.Coefficients.VelocityRows.Mesh.meshVelocityBounds
+theorem meshVelocityBounds : MeshVelocityBounds fun p q k u ↦ bound p q k u
+Interval bounds of the velocity of the numerical stream function and of its first derivatives on the whole mesh.
+Certified computation. Its statement and proof reach 80,803 declarations before meeting another box (251,018 lines), 10,579 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M599.5,-1158.5C599.5,-1158.5 443.5,-1158.5 443.5,-1158.5 437.5,-1158.5 431.5,-1152.5 431.5,-1146.5 431.5,-1146.5 431.5,-1134.5 431.5,-1134.5 431.5,-1128.5 437.5,-1122.5 443.5,-1122.5 443.5,-1122.5 599.5,-1122.5 599.5,-1122.5 605.5,-1122.5 611.5,-1128.5 611.5,-1134.5 611.5,-1134.5 611.5,-1146.5 611.5,-1146.5 611.5,-1152.5 605.5,-1158.5 599.5,-1158.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M603.5,-1162.5C603.5,-1162.5 439.5,-1162.5 439.5,-1162.5 433.5,-1162.5 427.5,-1156.5 427.5,-1150.5 427.5,-1150.5 427.5,-1130.5 427.5,-1130.5 427.5,-1124.5 433.5,-1118.5 439.5,-1118.5 439.5,-1118.5 603.5,-1118.5 603.5,-1118.5 609.5,-1118.5 615.5,-1124.5 615.5,-1130.5 615.5,-1130.5 615.5,-1150.5 615.5,-1150.5 615.5,-1156.5 609.5,-1162.5 603.5,-1162.5" />
+<text text-anchor="middle" x="521.5" y="-1142.05" fill="#24302a" style="font-size:11.5px">Velocity intervals</text>
+<text text-anchor="middle" x="521.5" y="-1133.35" fill="#596159" style="font-size:8px" class="pm-sub">meshVelocityBounds</text>
+</g>
+
+<g id="boundary-parts-n-holder-damping" class="pm-node pm-s-certificate pmn-holder-damping d5 d6" data-node="holder-damping" data-status="certificate" data-stage="pieces">
+<title>Hölder damping on the box
+Boussinesq.BoundaryBlowup.Coefficients.holderDampingCoefficient_le_dampHolderBox
+theorem holderDampingCoefficient_le_dampHolderBox (base : Fin 3 → ℝ^2 → ℝ^2 → Bool) (ρ : ℝ) : ∀ i x z, IsBoxPair (spatialKnot 747) ρ x z → x 0 ≤ z 0 → x ≠ z → frozenProfile.holderDampingCoefficient i (if base i x z then x else z) x z ≤ dampHolderBox base i x z
+The two-point damping table of the Hölder weights on the box of the mesh.
+Certified computation. Its statement and proof reach 36,970 declarations before meeting another box (118,618 lines), 124 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M395.5,-1083C395.5,-1083 239.5,-1083 239.5,-1083 233.5,-1083 227.5,-1077 227.5,-1071 227.5,-1071 227.5,-1056 227.5,-1056 227.5,-1050 233.5,-1044 239.5,-1044 239.5,-1044 395.5,-1044 395.5,-1044 401.5,-1044 407.5,-1050 407.5,-1056 407.5,-1056 407.5,-1071 407.5,-1071 407.5,-1077 401.5,-1083 395.5,-1083" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M399.5,-1087C399.5,-1087 235.5,-1087 235.5,-1087 229.5,-1087 223.5,-1081 223.5,-1075 223.5,-1075 223.5,-1052 223.5,-1052 223.5,-1046 229.5,-1040 235.5,-1040 235.5,-1040 399.5,-1040 399.5,-1040 405.5,-1040 411.5,-1046 411.5,-1052 411.5,-1052 411.5,-1075 411.5,-1075 411.5,-1081 405.5,-1087 399.5,-1087" />
+<text text-anchor="middle" x="317.5" y="-1070.8" fill="#24302a" style="font-size:11.5px">Hölder damping on the</text>
+<text text-anchor="middle" x="317.5" y="-1059.3" fill="#24302a" style="font-size:11.5px">box</text>
+<text text-anchor="middle" x="317.5" y="-1050.6" fill="#596159" style="font-size:8px" class="pm-sub">holderDampingCoefficient_le_dampH…</text>
+</g>
+
+<g id="boundary-parts-n-residual-cells" class="pm-node pm-s-certificate pmn-residual-cells d0" data-node="residual-cells" data-status="certificate" data-stage="pieces">
+<title>Residual budgets inside r = 10
+Boussinesq.BoundaryBlowup.LocalResidualCells.CrossingCoverage.weightedCellCovered
+theorem weightedCellCovered {p q : ℕ} (hp : p &lt; 747) (hq : q &lt; 747) (h0 : ¬(p = 0 ∧ q = 0)) (hr : knotQ p ^ 2 + knotQ q ^ 2 &lt; 100) : WeightedCellCovered p q
+Weighted bounds of the local residual on every mesh cell whose lower corner lies inside the circle of radius 10, except the cell at the origin, for the zero velocity approximation.
+Certified computation. Its statement and proof reach 37,973 declarations before meeting another box (215,991 lines), 13,201 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1025.5,-1083C1025.5,-1083 869.5,-1083 869.5,-1083 863.5,-1083 857.5,-1077 857.5,-1071 857.5,-1071 857.5,-1056 857.5,-1056 857.5,-1050 863.5,-1044 869.5,-1044 869.5,-1044 1025.5,-1044 1025.5,-1044 1031.5,-1044 1037.5,-1050 1037.5,-1056 1037.5,-1056 1037.5,-1071 1037.5,-1071 1037.5,-1077 1031.5,-1083 1025.5,-1083" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1029.5,-1087C1029.5,-1087 865.5,-1087 865.5,-1087 859.5,-1087 853.5,-1081 853.5,-1075 853.5,-1075 853.5,-1052 853.5,-1052 853.5,-1046 859.5,-1040 865.5,-1040 865.5,-1040 1029.5,-1040 1029.5,-1040 1035.5,-1040 1041.5,-1046 1041.5,-1052 1041.5,-1052 1041.5,-1075 1041.5,-1075 1041.5,-1081 1035.5,-1087 1029.5,-1087" />
+<text text-anchor="middle" x="947.5" y="-1070.8" fill="#24302a" style="font-size:11.5px">Residual budgets inside</text>
+<text text-anchor="middle" x="947.5" y="-1059.3" fill="#24302a" style="font-size:11.5px">r = 10</text>
+<text text-anchor="middle" x="947.5" y="-1050.6" fill="#596159" style="font-size:8px" class="pm-sub">weightedCellCovered</text>
+</g>
+
+<g id="boundary-parts-n-plateau" class="pm-node pm-s-certificate pmn-plateau" data-node="plateau" data-status="certificate" data-stage="pieces">
+<title>Nonlocal velocity terms
+Boussinesq.BoundaryBlowup.isNonlocalBound_plateauTable_of_isTruncatedStrainOn
+theorem isNonlocalBound_plateauTable_of_isTruncatedStrainOn {A : VelocityApproximation} {c : VelocityComponent → ℝ^2 → ℝ} (hc : A.IsRemainderBound c) (hA : A.IsTruncatedStrainOn plateauRadius plateauRegion) : frozenProfile.IsNonlocalBound A (frozenProfile.combinedNonlocalTable c plateauTableCells)
+A table of the nonlocal terms on the plateau cells far from the origin, for any velocity approximation that meets the far-field contract and has certified remainder bounds.
+Certified computation. Its statement and proof reach 6,240 declarations before meeting another box (106,843 lines), 1,004 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M609,-1081.5C609,-1081.5 462,-1081.5 462,-1081.5 456,-1081.5 450,-1075.5 450,-1069.5 450,-1069.5 450,-1057.5 450,-1057.5 450,-1051.5 456,-1045.5 462,-1045.5 462,-1045.5 609,-1045.5 609,-1045.5 615,-1045.5 621,-1051.5 621,-1057.5 621,-1057.5 621,-1069.5 621,-1069.5 621,-1075.5 615,-1081.5 609,-1081.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M613,-1085.5C613,-1085.5 458,-1085.5 458,-1085.5 452,-1085.5 446,-1079.5 446,-1073.5 446,-1073.5 446,-1053.5 446,-1053.5 446,-1047.5 452,-1041.5 458,-1041.5 458,-1041.5 613,-1041.5 613,-1041.5 619,-1041.5 625,-1047.5 625,-1053.5 625,-1053.5 625,-1073.5 625,-1073.5 625,-1079.5 619,-1085.5 613,-1085.5" />
+<text text-anchor="middle" x="535.5" y="-1065.05" fill="#24302a" style="font-size:11.5px">Nonlocal velocity terms</text>
+<text text-anchor="middle" x="535.5" y="-1056.35" fill="#596159" style="font-size:8px" class="pm-sub">isNonlocalBound_plateauTable_of_i…</text>
+</g>
+
+<g id="boundary-parts-n-approx-plateau" class="pm-node pm-s-proved pmn-approx-plateau" data-node="approx-plateau" data-status="proved" data-stage="pieces">
+<title>The far-field contract
+Boussinesq.BoundaryBlowup.VelocityApproximation.hasRemainderKernelOn_interpolation_plateau
+theorem VelocityApproximation.hasRemainderKernelOn_interpolation_plateau {s : ℝ → ℝ} (hs : IsTransition s) : (interpolation s).HasRemainderKernelOn plateauRemainderKernel plateauRegion
+The velocity approximation defined in Lean meets the far-field contract that the plateau table assumes.
+Proved in Lean. Its statement and proof reach 63 declarations before meeting another box (187 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M769.5,-1004.5C769.5,-1004.5 623.5,-1004.5 623.5,-1004.5 617.5,-1004.5 611.5,-998.5 611.5,-992.5 611.5,-992.5 611.5,-980.5 611.5,-980.5 611.5,-974.5 617.5,-968.5 623.5,-968.5 623.5,-968.5 769.5,-968.5 769.5,-968.5 775.5,-968.5 781.5,-974.5 781.5,-980.5 781.5,-980.5 781.5,-992.5 781.5,-992.5 781.5,-998.5 775.5,-1004.5 769.5,-1004.5" />
+<text text-anchor="middle" x="696.5" y="-988.05" fill="#24302a" style="font-size:11.5px">The far-field contract</text>
+<text text-anchor="middle" x="696.5" y="-979.35" fill="#596159" style="font-size:8px" class="pm-sub">hasRemainderKernelOn_interpolatio…</text>
+</g>
+
+<g id="boundary-parts-n-approx-regular" class="pm-node pm-s-proved pmn-approx-regular d0" data-node="approx-regular" data-status="proved" data-stage="pieces">
+<title>A regular velocity approximation
+Boussinesq.BoundaryBlowup.VelocityApproximation.isRegular_interpolation_frozenProfile
+theorem VelocityApproximation.isRegular_interpolation_frozenProfile : (interpolation PDE.Analysis.smoothstep).IsRegular frozenProfile
+The ranges of its modes vanish to third order at the origin and its mode fields are C² up to the wall, for the computed profile.
+Proved in Lean. Its statement and proof reach 211 declarations before meeting another box (776 lines), 6 of them certified computations.</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M969.5,-1007.5C969.5,-1007.5 809.5,-1007.5 809.5,-1007.5 803.5,-1007.5 797.5,-1001.5 797.5,-995.5 797.5,-995.5 797.5,-977.5 797.5,-977.5 797.5,-971.5 803.5,-965.5 809.5,-965.5 809.5,-965.5 969.5,-965.5 969.5,-965.5 975.5,-965.5 981.5,-971.5 981.5,-977.5 981.5,-977.5 981.5,-995.5 981.5,-995.5 981.5,-1001.5 975.5,-1007.5 969.5,-1007.5" />
+<text text-anchor="middle" x="889.5" y="-995.55" fill="#24302a" style="font-size:11.5px">A regular velocity</text>
+<text text-anchor="middle" x="889.5" y="-984.05" fill="#24302a" style="font-size:11.5px">approximation</text>
+<text text-anchor="start" x="805.5" y="-972.55" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="815.5" y="-972.55" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="819.5" y="-972.55" fill="#596159" style="font-size:8px" class="pm-sub">isRegular_interpolation_frozenPro…</text>
+</g>
+
+<g id="boundary-parts-n-poisson-strain" class="pm-node pm-s-certificate pmn-poisson-strain u3 u16 d0" data-node="poisson-strain" data-status="certificate" data-stage="pieces">
+<title>Strain of the Poisson error
+Boussinesq.BoundaryBlowup.abs_frozenProfile_poissonStrain_le
+theorem abs_frozenProfile_poissonStrain_le : |frozenProfile.poissonStrain| ≤ (frozenPoissonStrainBound : ℝ)
+|u_x(ε̄)(0)| ≤ 1.3 · 10⁻⁸ for the error of the numerical stream function of the computed profile.
+Certified computation. Its statement and proof reach 3,067 declarations before meeting another box (38,535 lines), 70 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1170.5,-1160C1170.5,-1160 1024.5,-1160 1024.5,-1160 1018.5,-1160 1012.5,-1154 1012.5,-1148 1012.5,-1148 1012.5,-1133 1012.5,-1133 1012.5,-1127 1018.5,-1121 1024.5,-1121 1024.5,-1121 1170.5,-1121 1170.5,-1121 1176.5,-1121 1182.5,-1127 1182.5,-1133 1182.5,-1133 1182.5,-1148 1182.5,-1148 1182.5,-1154 1176.5,-1160 1170.5,-1160" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1174.5,-1164C1174.5,-1164 1020.5,-1164 1020.5,-1164 1014.5,-1164 1008.5,-1158 1008.5,-1152 1008.5,-1152 1008.5,-1129 1008.5,-1129 1008.5,-1123 1014.5,-1117 1020.5,-1117 1020.5,-1117 1174.5,-1117 1174.5,-1117 1180.5,-1117 1186.5,-1123 1186.5,-1129 1186.5,-1129 1186.5,-1152 1186.5,-1152 1186.5,-1158 1180.5,-1164 1174.5,-1164" />
+<text text-anchor="middle" x="1097.5" y="-1147.8" fill="#24302a" style="font-size:11.5px">Strain of the Poisson</text>
+<text text-anchor="middle" x="1097.5" y="-1136.3" fill="#24302a" style="font-size:11.5px">error</text>
+<text text-anchor="middle" x="1097.5" y="-1127.6" fill="#596159" style="font-size:8px" class="pm-sub">abs_frozenProfile_poissonStrain_le</text>
+</g>
+
+<g id="boundary-parts-n-cutoff-strain" class="pm-node pm-s-certificate pmn-cutoff-strain" data-node="cutoff-strain" data-status="certificate" data-stage="pieces">
+<title>Cutoff part of the strain
+Boussinesq.BoundaryBlowup.cutoffStrainIntegral_le
+theorem cutoffStrainIntegral_le : ∫⁻ y in quadrant, ENNReal.ofReal (4 / Real.pi * ((1 - odeCutoff y) * strainKernel y) / strainWeight 0 y) ≤ ENNReal.ofReal (vorticityStrainScale - scalarScale 0)
+The cutoff part of (5.81), (4/π) ∫ (1 − χ) f_* / φ ≤ 15 over the quadrant.
+Certified computation. Its statement and proof reach 134 declarations before meeting another box (1,068 lines), 3 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1135,-1006C1135,-1006 1014,-1006 1014,-1006 1008,-1006 1002,-1000 1002,-994 1002,-994 1002,-979 1002,-979 1002,-973 1008,-967 1014,-967 1014,-967 1135,-967 1135,-967 1141,-967 1147,-973 1147,-979 1147,-979 1147,-994 1147,-994 1147,-1000 1141,-1006 1135,-1006" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1139,-1010C1139,-1010 1010,-1010 1010,-1010 1004,-1010 998,-1004 998,-998 998,-998 998,-975 998,-975 998,-969 1004,-963 1010,-963 1010,-963 1139,-963 1139,-963 1145,-963 1151,-969 1151,-975 1151,-975 1151,-998 1151,-998 1151,-1004 1145,-1010 1139,-1010" />
+<text text-anchor="middle" x="1074.5" y="-993.8" fill="#24302a" style="font-size:11.5px">Cutoff part of the</text>
+<text text-anchor="middle" x="1074.5" y="-982.3" fill="#24302a" style="font-size:11.5px">strain</text>
+<text text-anchor="middle" x="1074.5" y="-973.6" fill="#596159" style="font-size:8px" class="pm-sub">cutoffStrainIntegral_le</text>
+</g>
+
+<g id="boundary-parts-n-weight-ratio" class="pm-node pm-s-certificate pmn-weight-ratio" data-node="weight-ratio" data-status="certificate" data-stage="pieces">
+<title>Hölder weight ratios
+Boussinesq.BoundaryBlowup.holderWeightRatio_le_of_mem_boxRegion
+theorem holderWeightRatio_le_of_mem_boxRegion (j : Fin 3) : ∀ y ∈ boxRegion (spatialKnot 747), holderWeightRatio j y ≤ boxRatioBound j
+Bounds of the ratios ψⱼ/φⱼ of the Hölder weights on the box of the mesh.
+Certified computation. Its statement and proof reach 94 declarations before meeting another box (660 lines), 8 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M385.5,-1004.5C385.5,-1004.5 239.5,-1004.5 239.5,-1004.5 233.5,-1004.5 227.5,-998.5 227.5,-992.5 227.5,-992.5 227.5,-980.5 227.5,-980.5 227.5,-974.5 233.5,-968.5 239.5,-968.5 239.5,-968.5 385.5,-968.5 385.5,-968.5 391.5,-968.5 397.5,-974.5 397.5,-980.5 397.5,-980.5 397.5,-992.5 397.5,-992.5 397.5,-998.5 391.5,-1004.5 385.5,-1004.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M389.5,-1008.5C389.5,-1008.5 235.5,-1008.5 235.5,-1008.5 229.5,-1008.5 223.5,-1002.5 223.5,-996.5 223.5,-996.5 223.5,-976.5 223.5,-976.5 223.5,-970.5 229.5,-964.5 235.5,-964.5 235.5,-964.5 389.5,-964.5 389.5,-964.5 395.5,-964.5 401.5,-970.5 401.5,-976.5 401.5,-976.5 401.5,-996.5 401.5,-996.5 401.5,-1002.5 395.5,-1008.5 389.5,-1008.5" />
+<text text-anchor="middle" x="312.5" y="-988.05" fill="#24302a" style="font-size:11.5px">Hölder weight ratios</text>
+<text text-anchor="middle" x="312.5" y="-979.35" fill="#596159" style="font-size:8px" class="pm-sub">holderWeightRatio_le_of_mem_boxRe…</text>
+</g>
+
+<g id="boundary-parts-n-velocity-small" class="pm-node pm-s-certificate pmn-velocity-small" data-node="velocity-small" data-status="certificate" data-stage="pieces">
+<title>Singular velocity pieces
+Boussinesq.BoundaryBlowup.velocitySmallCertificates
+theorem velocitySmallCertificates {b : VelocitySmallBudget} (hb : b.Dominates certifiedVelocitySmallBudget) : VelocitySmallCertificates b
+The singular parts of the velocity bounds near the diagonal, for any budget above the certified values.
+Certified computation. Its statement and proof reach 671 declarations before meeting another box (5,810 lines), 6 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M1315.5,-1004.5C1315.5,-1004.5 1183.5,-1004.5 1183.5,-1004.5 1177.5,-1004.5 1171.5,-998.5 1171.5,-992.5 1171.5,-992.5 1171.5,-980.5 1171.5,-980.5 1171.5,-974.5 1177.5,-968.5 1183.5,-968.5 1183.5,-968.5 1315.5,-968.5 1315.5,-968.5 1321.5,-968.5 1327.5,-974.5 1327.5,-980.5 1327.5,-980.5 1327.5,-992.5 1327.5,-992.5 1327.5,-998.5 1321.5,-1004.5 1315.5,-1004.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M1319.5,-1008.5C1319.5,-1008.5 1179.5,-1008.5 1179.5,-1008.5 1173.5,-1008.5 1167.5,-1002.5 1167.5,-996.5 1167.5,-996.5 1167.5,-976.5 1167.5,-976.5 1167.5,-970.5 1173.5,-964.5 1179.5,-964.5 1179.5,-964.5 1319.5,-964.5 1319.5,-964.5 1325.5,-964.5 1331.5,-970.5 1331.5,-976.5 1331.5,-976.5 1331.5,-996.5 1331.5,-996.5 1331.5,-1002.5 1325.5,-1008.5 1319.5,-1008.5" />
+<text text-anchor="middle" x="1249.5" y="-988.05" fill="#24302a" style="font-size:11.5px">Singular velocity pieces</text>
+<text text-anchor="middle" x="1249.5" y="-979.35" fill="#596159" style="font-size:8px" class="pm-sub">velocitySmallCertificates</text>
+</g>
+
+<g id="boundary-parts-n-far-damping" class="pm-node pm-s-certificate pmn-far-damping d0 d12" data-node="far-damping" data-status="certificate" data-stage="pieces">
+<title>Far-field damping margin
+Euler.BoundaryBlowup.farDampingMargin_frozenProfile_pos
+theorem farDampingMargin_frozenProfile_pos : 0 &lt; farDampingMargin frozenProfile
+The damping margin of the Euler far field is positive, about 1.056.
+Certified computation. Its statement and proof reach 1,307 declarations before meeting another box (19,014 lines), 9 of them certified computations.</title>
+<path fill="#e3edf8" stroke="#386a9d" stroke-width="1.15" d="M579.5,-1004.5C579.5,-1004.5 433.5,-1004.5 433.5,-1004.5 427.5,-1004.5 421.5,-998.5 421.5,-992.5 421.5,-992.5 421.5,-980.5 421.5,-980.5 421.5,-974.5 427.5,-968.5 433.5,-968.5 433.5,-968.5 579.5,-968.5 579.5,-968.5 585.5,-968.5 591.5,-974.5 591.5,-980.5 591.5,-980.5 591.5,-992.5 591.5,-992.5 591.5,-998.5 585.5,-1004.5 579.5,-1004.5" />
+<path fill="none" stroke="#386a9d" stroke-width="1.15" d="M583.5,-1008.5C583.5,-1008.5 429.5,-1008.5 429.5,-1008.5 423.5,-1008.5 417.5,-1002.5 417.5,-996.5 417.5,-996.5 417.5,-976.5 417.5,-976.5 417.5,-970.5 423.5,-964.5 429.5,-964.5 429.5,-964.5 583.5,-964.5 583.5,-964.5 589.5,-964.5 595.5,-970.5 595.5,-976.5 595.5,-976.5 595.5,-996.5 595.5,-996.5 595.5,-1002.5 589.5,-1008.5 583.5,-1008.5" />
+<text text-anchor="middle" x="506.5" y="-988.05" fill="#24302a" style="font-size:11.5px">Far-field damping margin</text>
+<text text-anchor="middle" x="506.5" y="-979.35" fill="#596159" style="font-size:8px" class="pm-sub">farDampingMargin_frozenProfile_pos</text>
+</g>
+
+<g id="boundary-parts-n-f-scalar" class="pm-node pm-s-partial pmn-f-scalar u52 u53 u54 u55 u57 u61 u62 u64" data-node="f-scalar" data-status="partial" data-stage="families">
+<title>Scalar inequalities
+Boussinesq.BoundaryBlowup.Certificates.scalar
+scalar : ScalarCertificates P B.rate B.strainDamping B.scalar
+Rates, Taylor bounds at the origin, nonlinear-mode coefficients, couplings and strain inequalities.
+Field partly supplied. Its statement and proof reach 39 declarations before meeting another box (114 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M1589,-888.5C1589,-888.5 1476,-888.5 1476,-888.5 1470,-888.5 1464,-882.5 1464,-876.5 1464,-876.5 1464,-864.5 1464,-864.5 1464,-858.5 1470,-852.5 1476,-852.5 1476,-852.5 1589,-852.5 1589,-852.5 1595,-852.5 1601,-858.5 1601,-864.5 1601,-864.5 1601,-876.5 1601,-876.5 1601,-882.5 1595,-888.5 1589,-888.5" />
+<text text-anchor="middle" x="1532.5" y="-872.05" fill="#24302a" style="font-size:11.5px">Scalar inequalities</text>
+<text text-anchor="middle" x="1532.5" y="-863.35" fill="#596159" style="font-size:8px" class="pm-sub">scalar</text>
+</g>
+
+<g id="boundary-parts-n-f-residual" class="pm-node pm-s-partial pmn-f-residual u52 u54 u55 u57 u62 u64" data-node="f-residual" data-status="partial" data-stage="families">
+<title>Residual bounds
+Boussinesq.BoundaryBlowup.Certificates.residual
+residual : ResidualCertificates P D.approx B.residual
+Weighted bounds of the local residual and of the error of the numerical stream function.
+Field partly supplied. Its statement and proof reach 77 declarations before meeting another box (223 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M1747.5,-888.5C1747.5,-888.5 1629.5,-888.5 1629.5,-888.5 1623.5,-888.5 1617.5,-882.5 1617.5,-876.5 1617.5,-876.5 1617.5,-864.5 1617.5,-864.5 1617.5,-858.5 1623.5,-852.5 1629.5,-852.5 1629.5,-852.5 1747.5,-852.5 1747.5,-852.5 1753.5,-852.5 1759.5,-858.5 1759.5,-864.5 1759.5,-864.5 1759.5,-876.5 1759.5,-876.5 1759.5,-882.5 1753.5,-888.5 1747.5,-888.5" />
+<text text-anchor="middle" x="1688.5" y="-872.05" fill="#24302a" style="font-size:11.5px">Residual bounds</text>
+<text text-anchor="middle" x="1688.5" y="-863.35" fill="#596159" style="font-size:8px" class="pm-sub">residual</text>
+</g>
+
+<g id="boundary-parts-n-f-velocity" class="pm-node pm-s-partial pmn-f-velocity u52 u53 u54 u55 u57 u59 u61 u62 u64" data-node="f-velocity" data-status="partial" data-stage="families">
+<title>Velocity remainder bounds
+Boussinesq.BoundaryBlowup.Certificates.velocity
+velocity : VelocityCertificates D.approx B.velocity
+The bounds of the velocity remainder of Part II, Lemma 2.3.
+Field partly supplied. Its statement and proof reach 78 declarations before meeting another box (263 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M1435.5,-890C1435.5,-890 1317.5,-890 1317.5,-890 1311.5,-890 1305.5,-884 1305.5,-878 1305.5,-878 1305.5,-863 1305.5,-863 1305.5,-857 1311.5,-851 1317.5,-851 1317.5,-851 1435.5,-851 1435.5,-851 1441.5,-851 1447.5,-857 1447.5,-863 1447.5,-863 1447.5,-878 1447.5,-878 1447.5,-884 1441.5,-890 1435.5,-890" />
+<text text-anchor="middle" x="1376.5" y="-877.8" fill="#24302a" style="font-size:11.5px">Velocity remainder</text>
+<text text-anchor="middle" x="1376.5" y="-866.3" fill="#24302a" style="font-size:11.5px">bounds</text>
+<text text-anchor="middle" x="1376.5" y="-857.6" fill="#596159" style="font-size:8px" class="pm-sub">velocity</text>
+</g>
+
+<g id="boundary-parts-n-f-spaceTime" class="pm-node pm-s-open pmn-f-spaceTime u52 u53 u54 u55 u57 u58 u59 u61 u62 u64" data-node="f-spaceTime" data-status="open" data-stage="families">
+<title>Approximate space-time solutions
+Boussinesq.BoundaryBlowup.Certificates.spaceTime
+spaceTime : SpaceTimeCertificates P D B.strainDamping B.spaceTime
+The approximate solutions of the modes with their error bounds, Part II.
+Field not supplied yet. Its statement and proof reach 94 declarations before meeting another box (322 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M1747.5,-821C1747.5,-821 1615.5,-821 1615.5,-821 1609.5,-821 1603.5,-815 1603.5,-809 1603.5,-809 1603.5,-794 1603.5,-794 1603.5,-788 1609.5,-782 1615.5,-782 1615.5,-782 1747.5,-782 1747.5,-782 1753.5,-782 1759.5,-788 1759.5,-794 1759.5,-794 1759.5,-809 1759.5,-809 1759.5,-815 1753.5,-821 1747.5,-821" />
+<text text-anchor="middle" x="1681.5" y="-808.8" fill="#24302a" style="font-size:11.5px">Approximate space-time</text>
+<text text-anchor="middle" x="1681.5" y="-797.3" fill="#24302a" style="font-size:11.5px">solutions</text>
+<text text-anchor="middle" x="1681.5" y="-788.6" fill="#596159" style="font-size:8px" class="pm-sub">spaceTime</text>
+</g>
+
+<g id="boundary-parts-n-f-sharp" class="pm-node pm-s-supplied pmn-f-sharp" data-node="f-sharp" data-status="supplied" data-stage="families">
+<title>Sharp Hölder constants
+Boussinesq.BoundaryBlowup.Certificates.sharp
+sharp : SharpConstants B.sharp
+The constants of the Hölder estimates of Part I, Section 3.
+Field supplied. Its statement and proof reach 22 declarations before meeting another box (85 lines).</title>
+<path fill="#dcebf7" stroke="#386a9d" stroke-width="1.15" d="M1431,-819.5C1431,-819.5 1304,-819.5 1304,-819.5 1298,-819.5 1292,-813.5 1292,-807.5 1292,-807.5 1292,-795.5 1292,-795.5 1292,-789.5 1298,-783.5 1304,-783.5 1304,-783.5 1431,-783.5 1431,-783.5 1437,-783.5 1443,-789.5 1443,-795.5 1443,-795.5 1443,-807.5 1443,-807.5 1443,-813.5 1437,-819.5 1431,-819.5" />
+<text text-anchor="middle" x="1367.5" y="-803.05" fill="#24302a" style="font-size:11.5px">Sharp Hölder constants</text>
+<text text-anchor="middle" x="1367.5" y="-794.35" fill="#596159" style="font-size:8px" class="pm-sub">sharp</text>
+</g>
+
+<g id="boundary-parts-n-f-coefficient-ge" class="pm-node pm-s-open pmn-f-coefficient-ge u52 u53 u54 u55 u57 u61 u62 u64" data-node="f-coefficient-ge" data-status="open" data-stage="families">
+<title>Coefficient budgets
+Boussinesq.BoundaryBlowup.Certificates.coefficient_ge
+coefficient_ge : (∀ i, 0 ≤ B.velocity.functional i ∧
+The coefficient bounds of (D.18) dominate the bounds the analysis proves for the coefficients.
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M1575.5,-819.5C1575.5,-819.5 1471.5,-819.5 1471.5,-819.5 1465.5,-819.5 1459.5,-813.5 1459.5,-807.5 1459.5,-807.5 1459.5,-795.5 1459.5,-795.5 1459.5,-789.5 1465.5,-783.5 1471.5,-783.5 1471.5,-783.5 1575.5,-783.5 1575.5,-783.5 1581.5,-783.5 1587.5,-789.5 1587.5,-795.5 1587.5,-795.5 1587.5,-807.5 1587.5,-807.5 1587.5,-813.5 1581.5,-819.5 1575.5,-819.5" />
+<text text-anchor="middle" x="1523.5" y="-803.05" fill="#24302a" style="font-size:11.5px">Coefficient budgets</text>
+<text text-anchor="middle" x="1523.5" y="-794.35" fill="#596159" style="font-size:8px" class="pm-sub">coefficient_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-box" class="pm-node pm-s-partial pmn-f-box u61 u62 u64" data-node="f-box" data-status="partial" data-stage="final">
+<title>Final inequalities on the box
+Boussinesq.BoundaryBlowup.Certificates.box
+box : BoxCertificates P B.residual B.forcing D.approx B.velocity B.rate B.box (spatialKnot 747)
+(D.4), (D.6), (D.10) and (D.16) with their links, on the box of the mesh and its close pairs.
+Field partly supplied. Its statement and proof reach 143 declarations before meeting another box (457 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M359,-890C359,-890 238,-890 238,-890 232,-890 226,-884 226,-878 226,-878 226,-863 226,-863 226,-857 232,-851 238,-851 238,-851 359,-851 359,-851 365,-851 371,-857 371,-863 371,-863 371,-878 371,-878 371,-884 365,-890 359,-890" />
+<text text-anchor="middle" x="298.5" y="-877.8" fill="#24302a" style="font-size:11.5px">Final inequalities on</text>
+<text text-anchor="middle" x="298.5" y="-866.3" fill="#24302a" style="font-size:11.5px">the box</text>
+<text text-anchor="middle" x="298.5" y="-857.6" fill="#596159" style="font-size:8px" class="pm-sub">box</text>
+</g>
+
+<g id="boundary-parts-n-f-farField" class="pm-node pm-s-open pmn-f-farField u52 u54 u55 u57 u61 u62 u64" data-node="f-farField" data-status="open" data-stage="final">
+<title>Beyond the box
+Boussinesq.BoundaryBlowup.Certificates.farField
+farField : FarFieldCertificates P B.residual B.forcing B.farField B.rate (spatialKnot 747)
+The one-point final inequalities beyond the box.
+Field not supplied yet. Its statement and proof reach 95 declarations before meeting another box (264 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M518,-888.5C518,-888.5 399,-888.5 399,-888.5 393,-888.5 387,-882.5 387,-876.5 387,-876.5 387,-864.5 387,-864.5 387,-858.5 393,-852.5 399,-852.5 399,-852.5 518,-852.5 518,-852.5 524,-852.5 530,-858.5 530,-864.5 530,-864.5 530,-876.5 530,-876.5 530,-882.5 524,-888.5 518,-888.5" />
+<text text-anchor="middle" x="458.5" y="-872.05" fill="#24302a" style="font-size:11.5px">Beyond the box</text>
+<text text-anchor="middle" x="458.5" y="-863.35" fill="#596159" style="font-size:8px" class="pm-sub">farField</text>
+</g>
+
+<g id="boundary-parts-n-f-separatedPair" class="pm-node pm-s-partial pmn-f-separatedPair u61 u62 u64" data-node="f-separatedPair" data-status="partial" data-stage="final">
+<title>Separated pairs
+Boussinesq.BoundaryBlowup.Certificates.separatedPair
+separatedPair : SeparatedPairCertificates P D.approx B.velocity B.separatedPair B.rate
+The two-point final inequality on separated pairs.
+Field partly supplied. Its statement and proof reach 104 declarations before meeting another box (298 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M645,-819.5C645,-819.5 526,-819.5 526,-819.5 520,-819.5 514,-813.5 514,-807.5 514,-807.5 514,-795.5 514,-795.5 514,-789.5 520,-783.5 526,-783.5 526,-783.5 645,-783.5 645,-783.5 651,-783.5 657,-789.5 657,-795.5 657,-795.5 657,-807.5 657,-807.5 657,-813.5 651,-819.5 645,-819.5" />
+<text text-anchor="middle" x="585.5" y="-803.05" fill="#24302a" style="font-size:11.5px">Separated pairs</text>
+<text text-anchor="middle" x="585.5" y="-794.35" fill="#596159" style="font-size:8px" class="pm-sub">separatedPair</text>
+</g>
+
+<g id="boundary-parts-n-f-farPair" class="pm-node pm-s-open pmn-f-farPair u61 u62 u64" data-node="f-farPair" data-status="open" data-stage="final">
+<title>Far pairs
+Boussinesq.BoundaryBlowup.Certificates.farPair
+farPair : FarPairCertificates P D.approx B.velocity B.farPair B.rate (spatialKnot 729)
+The two-point final inequality on the pairs beyond the inner box.
+Field not supplied yet. Its statement and proof reach 101 declarations before meeting another box (309 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M357,-819.5C357,-819.5 238,-819.5 238,-819.5 232,-819.5 226,-813.5 226,-807.5 226,-807.5 226,-795.5 226,-795.5 226,-789.5 232,-783.5 238,-783.5 238,-783.5 357,-783.5 357,-783.5 363,-783.5 369,-789.5 369,-795.5 369,-795.5 369,-807.5 369,-807.5 369,-813.5 363,-819.5 357,-819.5" />
+<text text-anchor="middle" x="297.5" y="-803.05" fill="#24302a" style="font-size:11.5px">Far pairs</text>
+<text text-anchor="middle" x="297.5" y="-794.35" fill="#596159" style="font-size:8px" class="pm-sub">farPair</text>
+</g>
+
+<g id="boundary-parts-n-f-stability-eq" class="pm-node pm-s-open pmn-f-stability-eq u61 u62 u64" data-node="f-stability-eq" data-status="open" data-stage="final">
+<title>Glued tables
+Boussinesq.BoundaryBlowup.Certificates.stability_eq
+stability_eq : B.stability = B.box.glue P B.residual B.forcing D.approx B.velocity
+The tables of the whole quadrant are the box tables glued with the bound formulas.
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M485.5,-819.5C485.5,-819.5 397.5,-819.5 397.5,-819.5 391.5,-819.5 385.5,-813.5 385.5,-807.5 385.5,-807.5 385.5,-795.5 385.5,-795.5 385.5,-789.5 391.5,-783.5 397.5,-783.5 397.5,-783.5 485.5,-783.5 485.5,-783.5 491.5,-783.5 497.5,-789.5 497.5,-795.5 497.5,-795.5 497.5,-807.5 497.5,-807.5 497.5,-813.5 491.5,-819.5 485.5,-819.5" />
+<text text-anchor="middle" x="441.5" y="-803.05" fill="#24302a" style="font-size:11.5px">Glued tables</text>
+<text text-anchor="middle" x="441.5" y="-794.35" fill="#596159" style="font-size:8px" class="pm-sub">stability_eq</text>
+</g>
+
+<g id="boundary-parts-n-f-forcing-nonneg" class="pm-node pm-s-open pmn-f-forcing-nonneg u52 u54 u55 u57 u61 u62 u64" data-node="f-forcing-nonneg" data-status="open" data-stage="links">
+<title>Nonnegative forcing tables
+Boussinesq.BoundaryBlowup.Certificates.forcing_nonneg
+forcing_nonneg : B.forcing.Nonneg
+The forcing tables are nonnegative on the quadrant.
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M756,-709C756,-709 649,-709 649,-709 643,-709 637,-703 637,-697 637,-697 637,-682 637,-682 637,-676 643,-670 649,-670 649,-670 756,-670 756,-670 762,-670 768,-676 768,-682 768,-682 768,-697 768,-697 768,-703 762,-709 756,-709" />
+<text text-anchor="middle" x="702.5" y="-696.8" fill="#24302a" style="font-size:11.5px">Nonnegative forcing</text>
+<text text-anchor="middle" x="702.5" y="-685.3" fill="#24302a" style="font-size:11.5px">tables</text>
+<text text-anchor="middle" x="702.5" y="-676.6" fill="#596159" style="font-size:8px" class="pm-sub">forcing_nonneg</text>
+</g>
+
+<g id="boundary-parts-n-f-velocityGamma-le" class="pm-node pm-s-open pmn-f-velocityGamma-le u52 u54 u55 u57 u62 u64" data-node="f-velocityGamma-le" data-status="open" data-stage="links">
+<title>Velocity control parameters
+Boussinesq.BoundaryBlowup.Certificates.velocityGamma_le
+velocityGamma_le : B.velocity.gamma 0 ≤ 1 / holderCoupling ∧
+The parameters of the velocity control are small enough.
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (1 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M287,-709C287,-709 194,-709 194,-709 188,-709 182,-703 182,-697 182,-697 182,-682 182,-682 182,-676 188,-670 194,-670 194,-670 287,-670 287,-670 293,-670 299,-676 299,-682 299,-682 299,-697 299,-697 299,-703 293,-709 287,-709" />
+<text text-anchor="middle" x="240.5" y="-696.8" fill="#24302a" style="font-size:11.5px">Velocity control</text>
+<text text-anchor="middle" x="240.5" y="-685.3" fill="#24302a" style="font-size:11.5px">parameters</text>
+<text text-anchor="middle" x="240.5" y="-676.6" fill="#596159" style="font-size:8px" class="pm-sub">velocityGamma_le</text>
+</g>
+
+<g id="boundary-parts-n-f-strainFreeGradient-bounded" class="pm-node pm-s-open pmn-f-strainFreeGradient-bounded u52 u54 u55 u57 u62 u64" data-node="f-strainFreeGradient-bounded" data-status="open" data-stage="links">
+<title>Bounded strain-free gradient
+Boussinesq.BoundaryBlowup.Certificates.strainFreeGradient_bounded
+strainFreeGradient_bounded : ∃ M : ℝ, ∀ j, ∀ x ∈ quadrant, x 0 ≤ spatialKnot 747 →
+The tables of the strain-free gradient of the combined velocity are bounded on the box.
+Field not supplied yet. Its statement and proof reach 5 declarations before meeting another box (9 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M437.5,-709C437.5,-709 327.5,-709 327.5,-709 321.5,-709 315.5,-703 315.5,-697 315.5,-697 315.5,-682 315.5,-682 315.5,-676 321.5,-670 327.5,-670 327.5,-670 437.5,-670 437.5,-670 443.5,-670 449.5,-676 449.5,-682 449.5,-682 449.5,-697 449.5,-697 449.5,-703 443.5,-709 437.5,-709" />
+<text text-anchor="middle" x="382.5" y="-696.8" fill="#24302a" style="font-size:11.5px">Bounded strain-free</text>
+<text text-anchor="middle" x="382.5" y="-685.3" fill="#24302a" style="font-size:11.5px">gradient</text>
+<text text-anchor="middle" x="382.5" y="-676.6" fill="#596159" style="font-size:8px" class="pm-sub">strainFreeGradient_bounded</text>
+</g>
+
+<g id="boundary-parts-n-f-velocityRemainder" class="pm-node pm-s-open pmn-f-velocityRemainder u52 u54 u55 u57 u62 u64" data-node="f-velocityRemainder" data-status="open" data-stage="links">
+<title>Velocity remainder table
+Boussinesq.BoundaryBlowup.Certificates.velocityRemainder
+velocityRemainder : D.approx.IsRemainderBound B.forcing.vorticityVelocity
+A coefficient table bounds the velocity remainder, Part I (5.60) and (5.61).
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M609,-707.5C609,-707.5 478,-707.5 478,-707.5 472,-707.5 466,-701.5 466,-695.5 466,-695.5 466,-683.5 466,-683.5 466,-677.5 472,-671.5 478,-671.5 478,-671.5 609,-671.5 609,-671.5 615,-671.5 621,-677.5 621,-683.5 621,-683.5 621,-695.5 621,-695.5 621,-701.5 615,-707.5 609,-707.5" />
+<text text-anchor="middle" x="543.5" y="-691.05" fill="#24302a" style="font-size:11.5px">Velocity remainder table</text>
+<text text-anchor="middle" x="543.5" y="-682.35" fill="#596159" style="font-size:8px" class="pm-sub">velocityRemainder</text>
+</g>
+
+<g id="boundary-parts-n-f-nonlocalBound" class="pm-node pm-s-partial pmn-f-nonlocalBound u62 u64" data-node="f-nonlocalBound" data-status="partial" data-stage="links">
+<title>Nonlocal terms table
+Boussinesq.BoundaryBlowup.Certificates.nonlocalBound
+nonlocalBound : P.IsNonlocalBound D.approx B.forcing.vorticityNonlocal
+A table bounds the nonlocal parts of the decaying-weight bad terms.
+Field partly supplied. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M153.5,-707.5C153.5,-707.5 43.5,-707.5 43.5,-707.5 37.5,-707.5 31.5,-701.5 31.5,-695.5 31.5,-695.5 31.5,-683.5 31.5,-683.5 31.5,-677.5 37.5,-671.5 43.5,-671.5 43.5,-671.5 153.5,-671.5 153.5,-671.5 159.5,-671.5 165.5,-677.5 165.5,-683.5 165.5,-683.5 165.5,-695.5 165.5,-695.5 165.5,-701.5 159.5,-707.5 153.5,-707.5" />
+<text text-anchor="middle" x="98.5" y="-691.05" fill="#24302a" style="font-size:11.5px">Nonlocal terms table</text>
+<text text-anchor="middle" x="98.5" y="-682.35" fill="#596159" style="font-size:8px" class="pm-sub">nonlocalBound</text>
+</g>
+
+<g id="boundary-parts-n-f-finiteRankNonlinear" class="pm-node pm-s-open pmn-f-finiteRankNonlinear u62 u64" data-node="f-finiteRankNonlinear" data-status="open" data-stage="links">
+<title>Finite-rank nonlinearity
+Boussinesq.BoundaryBlowup.Certificates.finiteRankNonlinear
+finiteRankNonlinear : FiniteRankNonlinearCertificates P B.forcing B.finiteRankNonlinear
+A table dominates the finite-rank nonlinearity of (D.3).
+Field not supplied yet. Its statement and proof reach 27 declarations before meeting another box (82 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M615,-626.5C615,-626.5 490,-626.5 490,-626.5 484,-626.5 478,-620.5 478,-614.5 478,-614.5 478,-602.5 478,-602.5 478,-596.5 484,-590.5 490,-590.5 490,-590.5 615,-590.5 615,-590.5 621,-590.5 627,-596.5 627,-602.5 627,-602.5 627,-614.5 627,-614.5 627,-620.5 621,-626.5 615,-626.5" />
+<text text-anchor="middle" x="552.5" y="-610.05" fill="#24302a" style="font-size:11.5px">Finite-rank nonlinearity</text>
+<text text-anchor="middle" x="552.5" y="-601.35" fill="#596159" style="font-size:8px" class="pm-sub">finiteRankNonlinear</text>
+</g>
+
+<g id="boundary-parts-n-f-nonlinearHolder-box" class="pm-node pm-s-open pmn-f-nonlinearHolder-box u62 u64" data-node="f-nonlinearHolder-box" data-status="open" data-stage="links">
+<title>Nonlinear Hölder forcing, box
+Boussinesq.BoundaryBlowup.Certificates.nonlinearHolder_box
+nonlinearHolder_box : ∀ j x z, IsBoxPair (spatialKnot 747) B.separatedPair.separation x z →
+The bound of (D.14) on the box pairs.
+Field not supplied yet. Its statement and proof reach 7 declarations before meeting another box (13 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M145.5,-628C145.5,-628 43.5,-628 43.5,-628 37.5,-628 31.5,-622 31.5,-616 31.5,-616 31.5,-601 31.5,-601 31.5,-595 37.5,-589 43.5,-589 43.5,-589 145.5,-589 145.5,-589 151.5,-589 157.5,-595 157.5,-601 157.5,-601 157.5,-616 157.5,-616 157.5,-622 151.5,-628 145.5,-628" />
+<text text-anchor="middle" x="94.5" y="-615.8" fill="#24302a" style="font-size:11.5px">Nonlinear Hölder</text>
+<text text-anchor="middle" x="94.5" y="-604.3" fill="#24302a" style="font-size:11.5px">forcing, box</text>
+<text text-anchor="middle" x="94.5" y="-595.6" fill="#596159" style="font-size:8px" class="pm-sub">nonlinearHolder_box</text>
+</g>
+
+<g id="boundary-parts-n-f-nonlinearHolder-separated" class="pm-node pm-s-open pmn-f-nonlinearHolder-separated u62 u64" data-node="f-nonlinearHolder-separated" data-status="open" data-stage="links">
+<title>Nonlinear Hölder forcing, separated
+Boussinesq.BoundaryBlowup.Certificates.nonlinearHolder_separated
+nonlinearHolder_separated : ∀ j x z,
+The bound of (D.14) on the separated pairs.
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M291,-628C291,-628 186,-628 186,-628 180,-628 174,-622 174,-616 174,-616 174,-601 174,-601 174,-595 180,-589 186,-589 186,-589 291,-589 291,-589 297,-589 303,-595 303,-601 303,-601 303,-616 303,-616 303,-622 297,-628 291,-628" />
+<text text-anchor="middle" x="238.5" y="-615.8" fill="#24302a" style="font-size:11.5px">Nonlinear Hölder</text>
+<text text-anchor="middle" x="238.5" y="-604.3" fill="#24302a" style="font-size:11.5px">forcing, separated</text>
+<text text-anchor="middle" x="238.5" y="-595.6" fill="#596159" style="font-size:8px" class="pm-sub">nonlinearHolder_separated</text>
+</g>
+
+<g id="boundary-parts-n-f-nonlinearHolder-far" class="pm-node pm-s-open pmn-f-nonlinearHolder-far u62 u64" data-node="f-nonlinearHolder-far" data-status="open" data-stage="links">
+<title>Nonlinear Hölder forcing, far
+Boussinesq.BoundaryBlowup.Certificates.nonlinearHolder_far
+nonlinearHolder_far : ∀ j x z, x ∈ farRegion (spatialKnot 729) →
+The bound of (D.14) on the far pairs.
+Field not supplied yet. Its statement and proof reach 6 declarations before meeting another box (11 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M756,-628C756,-628 655,-628 655,-628 649,-628 643,-622 643,-616 643,-616 643,-601 643,-601 643,-595 649,-589 655,-589 655,-589 756,-589 756,-589 762,-589 768,-595 768,-601 768,-601 768,-616 768,-616 768,-622 762,-628 756,-628" />
+<text text-anchor="middle" x="705.5" y="-615.8" fill="#24302a" style="font-size:11.5px">Nonlinear Hölder</text>
+<text text-anchor="middle" x="705.5" y="-604.3" fill="#24302a" style="font-size:11.5px">forcing, far</text>
+<text text-anchor="middle" x="705.5" y="-595.6" fill="#596159" style="font-size:8px" class="pm-sub">nonlinearHolder_far</text>
+</g>
+
+<g id="boundary-parts-n-f-strain" class="pm-node pm-s-partial pmn-f-strain u52 u53 u54 u55 u57 u61 u62 u64" data-node="f-strain" data-status="partial" data-stage="links">
+<title>Strain budgets
+Boussinesq.BoundaryBlowup.Certificates.strain
+strain : StrainCertificates P D B.strainDamping B.scalar B.residual B.spaceTime B.forcing
+The scalar budgets dominate the integrals of (D.17) and the pointwise part of (5.81).
+Field partly supplied. Its statement and proof reach 82 declarations before meeting another box (255 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M449.5,-626.5C449.5,-626.5 331.5,-626.5 331.5,-626.5 325.5,-626.5 319.5,-620.5 319.5,-614.5 319.5,-614.5 319.5,-602.5 319.5,-602.5 319.5,-596.5 325.5,-590.5 331.5,-590.5 331.5,-590.5 449.5,-590.5 449.5,-590.5 455.5,-590.5 461.5,-596.5 461.5,-602.5 461.5,-602.5 461.5,-614.5 461.5,-614.5 461.5,-620.5 455.5,-626.5 449.5,-626.5" />
+<text text-anchor="middle" x="390.5" y="-610.05" fill="#24302a" style="font-size:11.5px">Strain budgets</text>
+<text text-anchor="middle" x="390.5" y="-601.35" fill="#596159" style="font-size:8px" class="pm-sub">strain</text>
+</g>
+
+<g id="boundary-parts-n-f-poissonError" class="pm-node pm-s-partial pmn-f-poissonError u52 u54 u55 u57 u62 u64" data-node="f-poissonError" data-status="partial" data-stage="links">
+<title>Poisson-error norms
+Boussinesq.BoundaryBlowup.Certificates.poissonError
+poissonError : PoissonErrorCertificates P D.approx B.velocity B.poissonError
+The localized norms of the Poisson error, Part II, Section 4.7.
+Field partly supplied. Its statement and proof reach 48 declarations before meeting another box (139 lines).</title>
+<path fill="#eef3f9" stroke="#5f86ad" stroke-width="1.15" stroke-dasharray="5,2" d="M468.5,-557.5C468.5,-557.5 354.5,-557.5 354.5,-557.5 348.5,-557.5 342.5,-551.5 342.5,-545.5 342.5,-545.5 342.5,-533.5 342.5,-533.5 342.5,-527.5 348.5,-521.5 354.5,-521.5 354.5,-521.5 468.5,-521.5 468.5,-521.5 474.5,-521.5 480.5,-527.5 480.5,-533.5 480.5,-533.5 480.5,-545.5 480.5,-545.5 480.5,-551.5 474.5,-557.5 468.5,-557.5" />
+<text text-anchor="middle" x="411.5" y="-541.05" fill="#24302a" style="font-size:11.5px">Poisson-error norms</text>
+<text text-anchor="middle" x="411.5" y="-532.35" fill="#596159" style="font-size:8px" class="pm-sub">poissonError</text>
+</g>
+
+<g id="boundary-parts-n-f-localEvolution" class="pm-node pm-s-open pmn-f-localEvolution u62 u64" data-node="f-localEvolution" data-status="open" data-stage="links">
+<title>Local residuals of the modes
+Boussinesq.BoundaryBlowup.Certificates.localEvolution
+localEvolution : LocalEvolutionCertificates P D B.localEvolution
+The local residuals of the modes, Part I (5.86).
+Field not supplied yet. Its statement and proof reach 91 declarations before meeting another box (298 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M186,-559C186,-559 67,-559 67,-559 61,-559 55,-553 55,-547 55,-547 55,-532 55,-532 55,-526 61,-520 67,-520 67,-520 186,-520 186,-520 192,-520 198,-526 198,-532 198,-532 198,-547 198,-547 198,-553 192,-559 186,-559" />
+<text text-anchor="middle" x="126.5" y="-546.8" fill="#24302a" style="font-size:11.5px">Local residuals of the</text>
+<text text-anchor="middle" x="126.5" y="-535.3" fill="#24302a" style="font-size:11.5px">modes</text>
+<text text-anchor="middle" x="126.5" y="-526.6" fill="#596159" style="font-size:8px" class="pm-sub">localEvolution</text>
+</g>
+
+<g id="boundary-parts-n-f-approximation" class="pm-node pm-s-supplied pmn-f-approximation u52 u53 u54 u55 u57 u61 u62 u64" data-node="f-approximation" data-status="supplied" data-stage="links">
+<title>Regular velocity approximation
+Boussinesq.BoundaryBlowup.Certificates.approximation
+approximation : D.approx.IsRegular P
+The ranges of the modes of the velocity approximation vanish to third order at the origin, and its mode fields are C² up to the wall.
+Field supplied. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#dcebf7" stroke="#386a9d" stroke-width="1.15" d="M314.5,-559C314.5,-559 226.5,-559 226.5,-559 220.5,-559 214.5,-553 214.5,-547 214.5,-547 214.5,-532 214.5,-532 214.5,-526 220.5,-520 226.5,-520 226.5,-520 314.5,-520 314.5,-520 320.5,-520 326.5,-526 326.5,-532 326.5,-532 326.5,-547 326.5,-547 326.5,-553 320.5,-559 314.5,-559" />
+<text text-anchor="middle" x="270.5" y="-546.8" fill="#24302a" style="font-size:11.5px">Regular velocity</text>
+<text text-anchor="middle" x="270.5" y="-535.3" fill="#24302a" style="font-size:11.5px">approximation</text>
+<text text-anchor="middle" x="270.5" y="-526.6" fill="#596159" style="font-size:8px" class="pm-sub">approximation</text>
+</g>
+
+<g id="boundary-parts-n-f-separated" class="pm-node pm-s-open pmn-f-separated u52 u53 u54 u55 u57 u58 u59 u61 u62 u64" data-node="f-separated" data-status="open" data-stage="links">
+<title>Separated modes
+Boussinesq.BoundaryBlowup.Certificates.separated
+separated : D.HasSeparatedModes
+The approximate space-time solutions have a separated representation.
+Field not supplied yet. Its statement and proof reach 0 declarations before meeting another box (0 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M756,-557.5C756,-557.5 663,-557.5 663,-557.5 657,-557.5 651,-551.5 651,-545.5 651,-545.5 651,-533.5 651,-533.5 651,-527.5 657,-521.5 663,-521.5 663,-521.5 756,-521.5 756,-521.5 762,-521.5 768,-527.5 768,-533.5 768,-533.5 768,-545.5 768,-545.5 768,-551.5 762,-557.5 756,-557.5" />
+<text text-anchor="middle" x="709.5" y="-541.05" fill="#24302a" style="font-size:11.5px">Separated modes</text>
+<text text-anchor="middle" x="709.5" y="-532.35" fill="#596159" style="font-size:8px" class="pm-sub">separated</text>
+</g>
+
+<g id="boundary-parts-n-f-poissonVelocity-ge" class="pm-node pm-s-open pmn-f-poissonVelocity-ge u52 u54 u55 u57 u62 u64" data-node="f-poissonVelocity-ge" data-status="open" data-stage="links">
+<title>Poisson-error velocity
+Boussinesq.BoundaryBlowup.Certificates.poissonVelocity_ge
+poissonVelocity_ge : ∀ f, ∀ x ∈ quadrant,
+The localized bound of the Poisson-error velocity is within its forcing table, Part I (5.95).
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (2 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M622.5,-557.5C622.5,-557.5 508.5,-557.5 508.5,-557.5 502.5,-557.5 496.5,-551.5 496.5,-545.5 496.5,-545.5 496.5,-533.5 496.5,-533.5 496.5,-527.5 502.5,-521.5 508.5,-521.5 508.5,-521.5 622.5,-521.5 622.5,-521.5 628.5,-521.5 634.5,-527.5 634.5,-533.5 634.5,-533.5 634.5,-545.5 634.5,-545.5 634.5,-551.5 628.5,-557.5 622.5,-557.5" />
+<text text-anchor="middle" x="565.5" y="-541.05" fill="#24302a" style="font-size:11.5px">Poisson-error velocity</text>
+<text text-anchor="middle" x="565.5" y="-532.35" fill="#596159" style="font-size:8px" class="pm-sub">poissonVelocity_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-residualOperator-ge" class="pm-node pm-s-open pmn-f-residualOperator-ge u62 u64" data-node="f-residualOperator-ge" data-status="open" data-stage="tables">
+<title>Residual operator, pointwise
+Boussinesq.BoundaryBlowup.Certificates.residualOperator_ge
+residualOperator_ge : ∀ j, ∀ x ∈ quadrant,
+The budget of the local residual operator is within its forcing table, Part I (5.89) and (5.101).
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (2 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M2359.5,-628C2359.5,-628 2263.5,-628 2263.5,-628 2257.5,-628 2251.5,-622 2251.5,-616 2251.5,-616 2251.5,-601 2251.5,-601 2251.5,-595 2257.5,-589 2263.5,-589 2263.5,-589 2359.5,-589 2359.5,-589 2365.5,-589 2371.5,-595 2371.5,-601 2371.5,-601 2371.5,-616 2371.5,-616 2371.5,-622 2365.5,-628 2359.5,-628" />
+<text text-anchor="middle" x="2311.5" y="-615.8" fill="#24302a" style="font-size:11.5px">Residual operator,</text>
+<text text-anchor="middle" x="2311.5" y="-604.3" fill="#24302a" style="font-size:11.5px">pointwise</text>
+<text text-anchor="middle" x="2311.5" y="-595.6" fill="#596159" style="font-size:8px" class="pm-sub">residualOperator_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-holderResidualOperator-ge" class="pm-node pm-s-open pmn-f-holderResidualOperator-ge u62 u64" data-node="f-holderResidualOperator-ge" data-status="open" data-stage="tables">
+<title>Residual operator, Hölder
+Boussinesq.BoundaryBlowup.Certificates.holderResidualOperator_ge
+holderResidualOperator_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
+The Hölder budget of the residual operator is within its piece of the nonlinear Hölder forcing.
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (2 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M2505,-628C2505,-628 2400,-628 2400,-628 2394,-628 2388,-622 2388,-616 2388,-616 2388,-601 2388,-601 2388,-595 2394,-589 2400,-589 2400,-589 2505,-589 2505,-589 2511,-589 2517,-595 2517,-601 2517,-601 2517,-616 2517,-616 2517,-622 2511,-628 2505,-628" />
+<text text-anchor="middle" x="2452.5" y="-615.8" fill="#24302a" style="font-size:11.5px">Residual operator,</text>
+<text text-anchor="middle" x="2452.5" y="-604.3" fill="#24302a" style="font-size:11.5px">Hölder</text>
+<text text-anchor="middle" x="2452.5" y="-595.6" fill="#596159" style="font-size:8px" class="pm-sub">holderResidualOperator_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-holderLocalResidual-ge" class="pm-node pm-s-open pmn-f-holderLocalResidual-ge u62 u64" data-node="f-holderLocalResidual-ge" data-status="open" data-stage="tables">
+<title>Local residual, Hölder
+Boussinesq.BoundaryBlowup.Certificates.holderLocalResidual_ge
+holderLocalResidual_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
+The Hölder budget of the local residual is within its piece of the nonlinear Hölder forcing.
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (2 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M2660,-626.5C2660,-626.5 2545,-626.5 2545,-626.5 2539,-626.5 2533,-620.5 2533,-614.5 2533,-614.5 2533,-602.5 2533,-602.5 2533,-596.5 2539,-590.5 2545,-590.5 2545,-590.5 2660,-590.5 2660,-590.5 2666,-590.5 2672,-596.5 2672,-602.5 2672,-602.5 2672,-614.5 2672,-614.5 2672,-620.5 2666,-626.5 2660,-626.5" />
+<text text-anchor="middle" x="2602.5" y="-610.05" fill="#24302a" style="font-size:11.5px">Local residual, Hölder</text>
+<text text-anchor="middle" x="2602.5" y="-601.35" fill="#596159" style="font-size:8px" class="pm-sub">holderLocalResidual_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-range-ge" class="pm-node pm-s-open pmn-f-range-ge u52 u54 u55 u57 u62 u64" data-node="f-range-ge" data-status="open" data-stage="tables">
+<title>Derivative budgets of the modes
+Boussinesq.BoundaryBlowup.Certificates.range_ge
+range_ge : ∀ j, ∀ x ∈ quadrant,
+The derivative budgets of the modes are within the tables of Ŵ₂ and its derivatives, Part I (5.89).
+Field not supplied yet. Its statement and proof reach 1 declarations before meeting another box (2 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M2379.5,-559C2379.5,-559 2263.5,-559 2263.5,-559 2257.5,-559 2251.5,-553 2251.5,-547 2251.5,-547 2251.5,-532 2251.5,-532 2251.5,-526 2257.5,-520 2263.5,-520 2263.5,-520 2379.5,-520 2379.5,-520 2385.5,-520 2391.5,-526 2391.5,-532 2391.5,-532 2391.5,-547 2391.5,-547 2391.5,-553 2385.5,-559 2379.5,-559" />
+<text text-anchor="middle" x="2321.5" y="-546.8" fill="#24302a" style="font-size:11.5px">Derivative budgets of</text>
+<text text-anchor="middle" x="2321.5" y="-535.3" fill="#24302a" style="font-size:11.5px">the modes</text>
+<text text-anchor="middle" x="2321.5" y="-526.6" fill="#596159" style="font-size:8px" class="pm-sub">range_ge</text>
+</g>
+
+<g id="boundary-parts-n-f-profilePoint" class="pm-node pm-s-supplied pmn-f-profilePoint u57 u64" data-node="f-profilePoint" data-status="supplied" data-stage="tables">
+<title>A point above 200 E_*
+Boussinesq.BoundaryBlowup.Certificates.profilePoint
+profilePoint : ∃ x ∈ upperHalfPlane, 200 * (energyThreshold : ℝ) &lt; |P.vorticity x|
+The vorticity of the profile exceeds 200 E_* somewhere.
+Field supplied. Its statement and proof reach 2 declarations before meeting another box (4 lines).</title>
+<path fill="#dcebf7" stroke="#386a9d" stroke-width="1.15" d="M2702,-557.5C2702,-557.5 2581,-557.5 2581,-557.5 2575,-557.5 2569,-551.5 2569,-545.5 2569,-545.5 2569,-533.5 2569,-533.5 2569,-527.5 2575,-521.5 2581,-521.5 2581,-521.5 2702,-521.5 2702,-521.5 2708,-521.5 2714,-527.5 2714,-533.5 2714,-533.5 2714,-545.5 2714,-545.5 2714,-551.5 2708,-557.5 2702,-557.5" />
+<text text-anchor="middle" x="2641.5" y="-541.05" fill="#24302a" style="font-size:11.5px">A point above 200 E_*</text>
+<text text-anchor="middle" x="2641.5" y="-532.35" fill="#596159" style="font-size:8px" class="pm-sub">profilePoint</text>
+</g>
+
+<g id="boundary-parts-n-f-nonlinearTables" class="pm-node pm-s-open pmn-f-nonlinearTables u52 u54 u55 u57 u62 u64" data-node="f-nonlinearTables" data-status="open" data-stage="tables">
+<title>Nonlinear tables as formulas
+Boussinesq.BoundaryBlowup.Certificates.nonlinearTables
+nonlinearTables : NonlinearTableCertificates P D B.velocity B.poissonError B.spaceTime B.forcing
+The nonlinear tables are bounded by their formulas, Supplementary material I, Sections 8.1 to 8.5.
+Field not supplied yet. Its statement and proof reach 127 declarations before meeting another box (462 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M2541,-559C2541,-559 2420,-559 2420,-559 2414,-559 2408,-553 2408,-547 2408,-547 2408,-532 2408,-532 2408,-526 2414,-520 2420,-520 2420,-520 2541,-520 2541,-520 2547,-520 2553,-526 2553,-532 2553,-532 2553,-547 2553,-547 2553,-553 2547,-559 2541,-559" />
+<text text-anchor="middle" x="2480.5" y="-546.8" fill="#24302a" style="font-size:11.5px">Nonlinear tables as</text>
+<text text-anchor="middle" x="2480.5" y="-535.3" fill="#24302a" style="font-size:11.5px">formulas</text>
+<text text-anchor="middle" x="2480.5" y="-526.6" fill="#596159" style="font-size:8px" class="pm-sub">nonlinearTables</text>
+</g>
+
+<g id="boundary-parts-n-f-modeVorticity" class="pm-node pm-s-open pmn-f-modeVorticity u61 u62 u64" data-node="f-modeVorticity" data-status="open" data-stage="cylinder">
+<title>Vorticity budgets of the modes
+Euler.BoundaryBlowup.CylinderCertificates.modeVorticity
+modeVorticity : ModeVorticityCertificates D b
+The time-integrated vorticity budgets of the modes in the weighted class, Part I (6.92).
+Field not supplied yet. Its statement and proof reach 30 declarations before meeting another box (96 lines).</title>
+<path fill="#ffffff" stroke="#b0563c" stroke-width="1.15" stroke-dasharray="5,2" d="M1372.5,-559C1372.5,-559 1246.5,-559 1246.5,-559 1240.5,-559 1234.5,-553 1234.5,-547 1234.5,-547 1234.5,-532 1234.5,-532 1234.5,-526 1240.5,-520 1246.5,-520 1246.5,-520 1372.5,-520 1372.5,-520 1378.5,-520 1384.5,-526 1384.5,-532 1384.5,-532 1384.5,-547 1384.5,-547 1384.5,-553 1378.5,-559 1372.5,-559" />
+<text text-anchor="middle" x="1309.5" y="-546.8" fill="#24302a" style="font-size:11.5px">Vorticity budgets of the</text>
+<text text-anchor="middle" x="1309.5" y="-535.3" fill="#24302a" style="font-size:11.5px">modes</text>
+<text text-anchor="middle" x="1309.5" y="-526.6" fill="#596159" style="font-size:8px" class="pm-sub">modeVorticity</text>
+</g>
+
+<g id="boundary-parts-n-f-farDampingMargin-pos" class="pm-node pm-s-supplied pmn-f-farDampingMargin-pos u61 u62 u64" data-node="f-farDampingMargin-pos" data-status="supplied" data-stage="cylinder">
+<title>Far-field damping margin
+Euler.BoundaryBlowup.CylinderCertificates.farDampingMargin_pos
+farDampingMargin_pos : 0 &lt; farDampingMargin P
+The far-field damping margin of (6.99) is positive.
+Field supplied. Its statement and proof reach 18 declarations before meeting another box (36 lines).</title>
+<path fill="#dcebf7" stroke="#386a9d" stroke-width="1.15" d="M1384,-707.5C1384,-707.5 1247,-707.5 1247,-707.5 1241,-707.5 1235,-701.5 1235,-695.5 1235,-695.5 1235,-683.5 1235,-683.5 1235,-677.5 1241,-671.5 1247,-671.5 1247,-671.5 1384,-671.5 1384,-671.5 1390,-671.5 1396,-677.5 1396,-683.5 1396,-683.5 1396,-695.5 1396,-695.5 1396,-701.5 1390,-707.5 1384,-707.5" />
+<text text-anchor="middle" x="1315.5" y="-691.05" fill="#24302a" style="font-size:11.5px">Far-field damping margin</text>
+<text text-anchor="middle" x="1315.5" y="-682.35" fill="#596159" style="font-size:8px" class="pm-sub">farDampingMargin_pos</text>
+</g>
+
+<g id="boundary-parts-n-wellposed" class="pm-node pm-s-proved pmn-wellposed u54 u55 u57" data-node="wellposed" data-status="proved" data-stage="boussinesq">
+<title>Local well-posedness
+Boussinesq.BoundaryBlowup.wellPosedness
+theorem wellPosedness : WellPosedness
+Existence for every order k ≥ 5, uniqueness among solutions with bounded supports, and the continuation criterion.
+Proved in Lean. Its statement and proof reach 2,195 declarations before meeting another box (33,799 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1221,-445.5C1221,-445.5 1080,-445.5 1080,-445.5 1074,-445.5 1068,-439.5 1068,-433.5 1068,-433.5 1068,-421.5 1068,-421.5 1068,-415.5 1074,-409.5 1080,-409.5 1080,-409.5 1221,-409.5 1221,-409.5 1227,-409.5 1233,-415.5 1233,-421.5 1233,-421.5 1233,-433.5 1233,-433.5 1233,-439.5 1227,-445.5 1221,-445.5" />
+<text text-anchor="middle" x="1150.5" y="-429.05" fill="#24302a" style="font-size:11.5px">Local well-posedness</text>
+<text text-anchor="middle" x="1150.5" y="-420.35" fill="#596159" style="font-size:8px" class="pm-sub">wellPosedness</text>
+</g>
+
+<g id="boundary-parts-n-lifespan" class="pm-node pm-s-proved pmn-lifespan u54 u55 u57 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48" data-node="lifespan" data-status="proved" data-stage="boussinesq">
+<title>The bootstrap closes for all time
+Boussinesq.BoundaryBlowup.IsAdmissibleHistory.lifeSpan_eq_top
+theorem IsAdmissibleHistory.lifeSpan_eq_top (hP : P.Spec) (C : Certificates P D B) (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ) (hcont : T ≠ ⊤ → continuationIntegral sol T = ⊤) : T = ⊤
+An admissible history whose continuation integral blows up at a finite time cannot exist, so it lives forever.
+Proved in Lean. Its statement and proof reach 2,422 declarations before meeting another box (33,583 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1402,-447C1402,-447 1261,-447 1261,-447 1255,-447 1249,-441 1249,-435 1249,-435 1249,-420 1249,-420 1249,-414 1255,-408 1261,-408 1261,-408 1402,-408 1402,-408 1408,-408 1414,-414 1414,-420 1414,-420 1414,-435 1414,-435 1414,-441 1408,-447 1402,-447" />
+<text text-anchor="middle" x="1331.5" y="-434.8" fill="#24302a" style="font-size:11.5px">The bootstrap closes for</text>
+<text text-anchor="middle" x="1331.5" y="-423.3" fill="#24302a" style="font-size:11.5px">all time</text>
+<text text-anchor="middle" x="1331.5" y="-414.6" fill="#596159" style="font-size:8px" class="pm-sub">lifeSpan_eq_top</text>
+</g>
+
+<g id="boundary-parts-n-near" class="pm-node pm-s-proved pmn-near u54 u55 u57 d17 d19 d20 d22 d37 d40 d41" data-node="near" data-status="proved" data-stage="boussinesq">
+<title>The solution stays near the profile
+Boussinesq.BoundaryBlowup.IsAdmissibleHistory.staysNearProfile
+theorem IsAdmissibleHistory.staysNearProfile (hP : P.Spec) (C : Certificates P D B) (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ) {W₁ : ℝ → PerturbationState} {t : ℝ} (ht : t ∈ lifeSpan T) (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) : StaysNearProfile P sol cω t
+While the split holds, ω, θ_x and θ_y stay within 200 E_* of the profile and the rates stay close.
+Proved in Lean. Its statement and proof reach 2,243 declarations before meeting another box (31,145 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1583,-447C1583,-447 1442,-447 1442,-447 1436,-447 1430,-441 1430,-435 1430,-435 1430,-420 1430,-420 1430,-414 1436,-408 1442,-408 1442,-408 1583,-408 1583,-408 1589,-408 1595,-414 1595,-420 1595,-420 1595,-435 1595,-435 1595,-441 1589,-447 1583,-447" />
+<text text-anchor="middle" x="1512.5" y="-434.8" fill="#24302a" style="font-size:11.5px">The solution stays near</text>
+<text text-anchor="middle" x="1512.5" y="-423.3" fill="#24302a" style="font-size:11.5px">the profile</text>
+<text text-anchor="middle" x="1512.5" y="-414.6" fill="#596159" style="font-size:8px" class="pm-sub">staysNearProfile</text>
+</g>
+
+<g id="boundary-parts-n-thm4" class="pm-node pm-s-proved pmn-thm4 u55 u57 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48 d51 d52 d53" data-node="thm4" data-status="proved" data-stage="boussinesq">
+<title>Theorem 4
+Boussinesq.BoundaryBlowup.finiteRankStability_of_certificates
+theorem finiteRankStability_of_certificates (hP : P.Spec) (C : Certificates P D B) : FiniteRankStability P D
+Part I, Theorem 4 from the bundle: global rescaled solutions near the profile, with the split W = W₁ + Ŵ₂ and E₄ &lt; E_* for all time.
+Proved in Lean. Its statement and proof reach 855 declarations before meeting another box (5,717 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1404.5,-376.5C1404.5,-376.5 1258.5,-376.5 1258.5,-376.5 1252.5,-376.5 1246.5,-370.5 1246.5,-364.5 1246.5,-364.5 1246.5,-352.5 1246.5,-352.5 1246.5,-346.5 1252.5,-340.5 1258.5,-340.5 1258.5,-340.5 1404.5,-340.5 1404.5,-340.5 1410.5,-340.5 1416.5,-346.5 1416.5,-352.5 1416.5,-352.5 1416.5,-364.5 1416.5,-364.5 1416.5,-370.5 1410.5,-376.5 1404.5,-376.5" />
+<text text-anchor="middle" x="1331.5" y="-360.05" fill="#24302a" style="font-size:11.5px">Theorem 4</text>
+<text text-anchor="middle" x="1331.5" y="-351.35" fill="#596159" style="font-size:8px" class="pm-sub">finiteRankStability_of_certificat…</text>
+</g>
+
+<g id="boundary-parts-n-thm3" class="pm-node pm-s-proved pmn-thm3 d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d48 d51 d52 d53 d54" data-node="thm3" data-status="proved" data-stage="boussinesq">
+<title>Theorem 3
+Boussinesq.BoundaryBlowup.nonlinearStability_of_certificates
+theorem nonlinearStability_of_certificates (hP : P.Spec) (C : Certificates P D B) : NonlinearStability P
+Part I, Theorem 3, the nonlinear stability of the profile, from Theorem 4.
+Proved in Lean. Its statement and proof reach 475 declarations before meeting another box (1,915 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1409.5,-307.5C1409.5,-307.5 1263.5,-307.5 1263.5,-307.5 1257.5,-307.5 1251.5,-301.5 1251.5,-295.5 1251.5,-295.5 1251.5,-283.5 1251.5,-283.5 1251.5,-277.5 1257.5,-271.5 1263.5,-271.5 1263.5,-271.5 1409.5,-271.5 1409.5,-271.5 1415.5,-271.5 1421.5,-277.5 1421.5,-283.5 1421.5,-283.5 1421.5,-295.5 1421.5,-295.5 1421.5,-301.5 1415.5,-307.5 1409.5,-307.5" />
+<text text-anchor="middle" x="1336.5" y="-291.05" fill="#24302a" style="font-size:11.5px">Theorem 3</text>
+<text text-anchor="middle" x="1336.5" y="-282.35" fill="#596159" style="font-size:8px" class="pm-sub">nonlinearStability_of_certificates</text>
+</g>
+
+<g id="boundary-parts-n-rescaled" class="pm-node pm-s-proved pmn-rescaled u57" data-node="rescaled" data-status="proved" data-stage="boussinesq">
+<title>From the rescaled solution to blow-up
+Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_rescaled
+theorem finiteTimeBlowup_of_rescaled {ω₀ θ₀ : ℝ^2 → ℝ} (hω₀ : ContDiff ℝ ∞ ω₀) (hθ₀ : ContDiff ℝ ∞ θ₀) (hω₀c : HasCompactSupport ω₀) (hθ₀c : HasCompactSupport θ₀) (hsym : IsSymmetricData ω₀ θ₀) (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hinit : HasInitialData sol ω₀ θ₀) (hcl : ∀…
+A global rescaled solution with c_ω below a negative number gives a physical solution that blows up at a finite time.
+Proved in Lean. Its statement and proof reach 228 declarations before meeting another box (2,558 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1210,-378C1210,-378 1085,-378 1085,-378 1079,-378 1073,-372 1073,-366 1073,-366 1073,-351 1073,-351 1073,-345 1079,-339 1085,-339 1085,-339 1210,-339 1210,-339 1216,-339 1222,-345 1222,-351 1222,-351 1222,-366 1222,-366 1222,-372 1216,-378 1210,-378" />
+<text text-anchor="middle" x="1147.5" y="-365.8" fill="#24302a" style="font-size:11.5px">From the rescaled</text>
+<text text-anchor="middle" x="1147.5" y="-354.3" fill="#24302a" style="font-size:11.5px">solution to blow-up</text>
+<text text-anchor="middle" x="1147.5" y="-345.6" fill="#596159" style="font-size:8px" class="pm-sub">finiteTimeBlowup_of_rescaled</text>
+</g>
+
+<g id="boundary-parts-n-b-blowup" class="pm-node pm-s-proved pmn-b-blowup d17 d18 d19 d20 d22 d24 d28 d29 d30 d31 d37 d38 d40 d41 d42 d46 d47 d48 d51 d52 d53 d54 d56 pm-main" data-node="b-blowup" data-status="proved" data-stage="boussinesq">
+<title>Theorem 1: Boussinesq blow-up
+Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_certificates
+theorem finiteTimeBlowup_of_certificates (hP : P.Spec) (C : Certificates P D B) : FiniteTimeBlowup
+Finite-time blow-up of 2D Boussinesq on the half-plane, from P.Spec and the bundle.
+Proved in Lean. Its statement and proof reach 1,218 declarations before meeting another box (14,023 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M1223,-309C1223,-309 1080,-309 1080,-309 1074,-309 1068,-303 1068,-297 1068,-297 1068,-282 1068,-282 1068,-276 1074,-270 1080,-270 1080,-270 1223,-270 1223,-270 1229,-270 1235,-276 1235,-282 1235,-282 1235,-297 1235,-297 1235,-303 1229,-309 1223,-309" />
+<text text-anchor="middle" x="1151.5" y="-296.8" fill="#24302a" style="font-size:11.5px;font-weight:bold">Theorem 1: Boussinesq</text>
+<text text-anchor="middle" x="1151.5" y="-285.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">blow-up</text>
+<text text-anchor="middle" x="1151.5" y="-276.6" fill="#596159" style="font-size:8px" class="pm-sub">finiteTimeBlowup_of_certificates</text>
+</g>
+
+<g id="boundary-parts-n-jet" class="pm-node pm-s-proved pmn-jet u61 u62 u64 d20 d41" data-node="jet" data-status="proved" data-stage="euler">
+<title>The jet identity of the residual
+Euler.BoundaryBlowup.residualJetIdentity_of_certificates
+theorem residualJetIdentity_of_certificates (hP : P.Spec) (C : Certificates P D B) {ν₂ ν₁ : ℝ} (hν₁ : 0 &lt; ν₁) : ResidualJetIdentity P D χ ν₂ ν₁
+The 3D residual near the ring agrees with the 2D one to the order the estimates need.
+Proved in Lean. Its statement and proof reach 1,932 declarations before meeting another box (26,996 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M846.5,-197C846.5,-197 700.5,-197 700.5,-197 694.5,-197 688.5,-191 688.5,-185 688.5,-185 688.5,-170 688.5,-170 688.5,-164 694.5,-158 700.5,-158 700.5,-158 846.5,-158 846.5,-158 852.5,-158 858.5,-164 858.5,-170 858.5,-170 858.5,-185 858.5,-185 858.5,-191 852.5,-197 846.5,-197" />
+<text text-anchor="middle" x="773.5" y="-184.8" fill="#24302a" style="font-size:11.5px">The jet identity of the</text>
+<text text-anchor="middle" x="773.5" y="-173.3" fill="#24302a" style="font-size:11.5px">residual</text>
+<text text-anchor="middle" x="773.5" y="-164.6" fill="#596159" style="font-size:8px" class="pm-sub">residualJetIdentity_of_certificat…</text>
+</g>
+
+<g id="boundary-parts-n-fr-vorticity" class="pm-node pm-s-proved pmn-fr-vorticity u61 u62 u64 d19 d20 d41" data-node="fr-vorticity" data-status="proved" data-stage="euler">
+<title>Vorticity of the finite-rank part
+Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates
+theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) : ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D χ ν₂ CV ν…
+The vorticity of the finite-rank correction stays within its budget in the 3D setting.
+Proved in Lean. Its statement and proof reach 2,399 declarations before meeting another box (34,440 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M1032.5,-197C1032.5,-197 886.5,-197 886.5,-197 880.5,-197 874.5,-191 874.5,-185 874.5,-185 874.5,-170 874.5,-170 874.5,-164 880.5,-158 886.5,-158 886.5,-158 1032.5,-158 1032.5,-158 1038.5,-158 1044.5,-164 1044.5,-170 1044.5,-170 1044.5,-185 1044.5,-185 1044.5,-191 1038.5,-197 1032.5,-197" />
+<text text-anchor="middle" x="959.5" y="-184.8" fill="#24302a" style="font-size:11.5px">Vorticity of the finite-</text>
+<text text-anchor="middle" x="959.5" y="-173.3" fill="#24302a" style="font-size:11.5px">rank part</text>
+<text text-anchor="middle" x="959.5" y="-164.6" fill="#596159" style="font-size:8px" class="pm-sub">finiteRankVorticityBound_of_certi…</text>
+</g>
+
+<g id="boundary-parts-n-wall-solution" class="pm-node pm-s-proved pmn-wall-solution u61 u62 u64" data-node="wall-solution" data-status="proved" data-stage="euler">
+<title>A global solution at the wall
+Euler.BoundaryBlowup.exists_isGlobalWallSolution
+theorem exists_isGlobalWallSolution {P : FrozenProfile} {D : FiniteRankData} (hP : P.Spec) (hcl : 0 &lt; P.spatialRate) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ C₂ ν₁ νR νG γ A δu : ℝ} (E : ClosingEstimates P D χ ν₂ ν₁) (hR : RateEstimate P D χ ν₂ C₂ νR γ) (hG : VelocityGrowth P D χ ν₂ νG A δu) (hA…
+The localized rescaled Euler system has a global solution near the profile.
+Proved in Lean. Its statement and proof reach 3,346 declarations before meeting another box (50,828 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M660.5,-197C660.5,-197 516.5,-197 516.5,-197 510.5,-197 504.5,-191 504.5,-185 504.5,-185 504.5,-170 504.5,-170 504.5,-164 510.5,-158 516.5,-158 516.5,-158 660.5,-158 660.5,-158 666.5,-158 672.5,-164 672.5,-170 672.5,-170 672.5,-185 672.5,-185 672.5,-191 666.5,-197 660.5,-197" />
+<text text-anchor="middle" x="588.5" y="-184.8" fill="#24302a" style="font-size:11.5px">A global solution at the</text>
+<text text-anchor="middle" x="588.5" y="-173.3" fill="#24302a" style="font-size:11.5px">wall</text>
+<text text-anchor="middle" x="588.5" y="-164.6" fill="#596159" style="font-size:8px" class="pm-sub">exists_isGlobalWallSolution</text>
+</g>
+
+<g id="boundary-parts-n-closing" class="pm-node pm-s-proved pmn-closing u62 u64 d17 d19 d20 d22 d23 d24 d25 d26 d27 d28 d37 d40 d41 d49 d50 d58 d59 d60" data-node="closing" data-status="proved" data-stage="euler">
+<title>Closing the 3D bootstrap
+Euler.BoundaryBlowup.exists_closing_of_certificates
+theorem exists_closing_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} (C : Certificates P D B) (hP : P.Spec) (hcl : 0 &lt; P.spatialRate) {bV : D.Mode → ℝ} (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ C₁ ν₁ γ : ℝ} (hν₂ : 0 &lt; ν₂) (hν₁ : 1 ≤ ν₁…
+The inner and outer bootstrap of the Euler argument close with the bundle and the cylinder certificates.
+Proved in Lean. Its statement and proof reach 3,913 declarations before meeting another box (59,442 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M660.5,-126.5C660.5,-126.5 516.5,-126.5 516.5,-126.5 510.5,-126.5 504.5,-120.5 504.5,-114.5 504.5,-114.5 504.5,-102.5 504.5,-102.5 504.5,-96.5 510.5,-90.5 516.5,-90.5 516.5,-90.5 660.5,-90.5 660.5,-90.5 666.5,-90.5 672.5,-96.5 672.5,-102.5 672.5,-102.5 672.5,-114.5 672.5,-114.5 672.5,-120.5 666.5,-126.5 660.5,-126.5" />
+<text text-anchor="middle" x="588.5" y="-110.05" fill="#24302a" style="font-size:11.5px">Closing the 3D bootstrap</text>
+<text text-anchor="middle" x="588.5" y="-101.35" fill="#596159" style="font-size:8px" class="pm-sub">exists_closing_of_certificates</text>
+</g>
+
+<g id="boundary-parts-n-thm5" class="pm-node pm-s-proved pmn-thm5 d17 d18 d19 d20 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32 d33 d34 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46 d48 d49 d50 d58 d59 d60 d61" data-node="thm5" data-status="proved" data-stage="euler">
+<title>Theorem 5
+Euler.BoundaryBlowup.stability_of_certificates
+theorem stability_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} (C : Certificates P D B) (hP : P.Spec) (hcl : 0 &lt; P.spatialRate) {bV : D.Mode → ℝ} (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ : ℝ} (hν₂ : 0 &lt; ν₂) : Stability P
+Part I, Theorem 5, the stability of the profile for 3D Euler near the wall.
+Proved in Lean. Its statement and proof reach 6,652 declarations before meeting another box (118,433 lines), 3 of them certified computations.</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M664.5,-59C664.5,-59 516.5,-59 516.5,-59 510.5,-59 504.5,-53 504.5,-47 504.5,-47 504.5,-35 504.5,-35 504.5,-29 510.5,-23 516.5,-23 516.5,-23 664.5,-23 664.5,-23 670.5,-23 676.5,-29 676.5,-35 676.5,-35 676.5,-47 676.5,-47 676.5,-53 670.5,-59 664.5,-59" />
+<text text-anchor="middle" x="590.5" y="-44.3" fill="#24302a" style="font-size:11.5px">Theorem 5</text>
+<text text-anchor="start" x="527" y="-32.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="537" y="-32.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="541" y="-32.8" fill="#596159" style="font-size:8px" class="pm-sub">stability_of_certificates</text>
+</g>
+
+<g id="boundary-parts-n-wall-blowup" class="pm-node pm-s-proved pmn-wall-blowup u64" data-node="wall-blowup" data-status="proved" data-stage="euler">
+<title>From the wall solution to blow-up
+Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution
+theorem finiteTimeBlowup_of_isGlobalWallSolution (h : IsGlobalWallSolution P χ ν C₀ ω₀ θ₀ Q v Tp J) (hχ : IsTruncationCutoff χ) (hcl : 0 ≤ P.spatialRate) (hC₀ν : C₀ * ν ≤ 1 / 16) (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) &lt; 0) {x : ℝ^2} (hx : 0 &lt; x 1) (hxν : ‖x‖ &lt; ν) (hxp : 200 * (energ…
+A global solution at the wall lifts back to the cylinder and blows up at a finite time.
+Proved in Lean. Its statement and proof reach 773 declarations before meeting another box (9,009 lines).</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="1.15" d="M851.5,-128C851.5,-128 705.5,-128 705.5,-128 699.5,-128 693.5,-122 693.5,-116 693.5,-116 693.5,-101 693.5,-101 693.5,-95 699.5,-89 705.5,-89 705.5,-89 851.5,-89 851.5,-89 857.5,-89 863.5,-95 863.5,-101 863.5,-101 863.5,-116 863.5,-116 863.5,-122 857.5,-128 851.5,-128" />
+<text text-anchor="middle" x="778.5" y="-115.8" fill="#24302a" style="font-size:11.5px">From the wall solution</text>
+<text text-anchor="middle" x="778.5" y="-104.3" fill="#24302a" style="font-size:11.5px">to blow-up</text>
+<text text-anchor="middle" x="778.5" y="-95.6" fill="#596159" style="font-size:8px" class="pm-sub">finiteTimeBlowup_of_isGlobalWallS…</text>
+</g>
+
+<g id="boundary-parts-n-e-blowup" class="pm-node pm-s-proved pmn-e-blowup d17 d18 d19 d20 d22 d23 d24 d25 d26 d27 d28 d29 d30 d31 d32 d33 d34 d35 d36 d37 d38 d39 d40 d41 d42 d43 d44 d45 d46 d47 d48 d49 d50 d58 d59 d60 d61 d63 pm-main" data-node="e-blowup" data-status="proved" data-stage="euler">
+<title>Theorem 2: Euler blow-up
+Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates
+theorem finiteTimeBlowup_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} (C : Certificates P D B) (hP : P.Spec) (hcl : 0 &lt; P.spatialRate) {bV : D.Mode → ℝ} (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ : ℝ} (hν₂ : 0 &lt; ν₂) : FiniteTimeBlowup
+Finite-time blow-up of 3D axisymmetric Euler in the cylinder, from the bundle, the cylinder certificates and c̄_l &gt; 0.
+Proved in Lean. Its statement and proof reach 6,650 declarations before meeting another box (119,594 lines), 3 of them certified computations.</title>
+<path fill="#e8f1eb" stroke="#3d7552" stroke-width="2.2" d="M862.5,-59C862.5,-59 704.5,-59 704.5,-59 698.5,-59 692.5,-53 692.5,-47 692.5,-47 692.5,-35 692.5,-35 692.5,-29 698.5,-23 704.5,-23 704.5,-23 862.5,-23 862.5,-23 868.5,-23 874.5,-29 874.5,-35 874.5,-35 874.5,-47 874.5,-47 874.5,-53 868.5,-59 862.5,-59" />
+<text text-anchor="middle" x="783.5" y="-44.3" fill="#24302a" style="font-size:11.5px;font-weight:bold">Theorem 2: Euler blow-up</text>
+<text text-anchor="start" x="704" y="-32.8" fill="#386a9d" style="font-size:11.5px" class="pm-badge">●</text>
+<text text-anchor="start" x="714" y="-32.8" fill="#24302a" style="font-size:11.5px"> </text>
+<text text-anchor="start" x="718" y="-32.8" fill="#596159" style="font-size:8px" class="pm-sub">finiteTimeBlowup_of_certificates</text>
+</g>
+
+
+
+
+</g>
+</svg>

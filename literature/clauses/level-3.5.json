@@ -1,0 +1,677 @@
+{
+  "level": 3.5,
+  "title": "The generalized Constantin–Lax–Majda model with half of the transport",
+  "summary": "Lushnikov, Silantyev and Siegel, Theorem 2",
+  "equation": "$\\omega_t + \\tfrac12\\,u\\,\\omega_x = u_x\\,\\omega$, $u_x = H\\omega$ on $\\mathbb{R}$, with $H$ the Hilbert transform. This is the equation (1) of the paper with $a = 1/2$.",
+  "sources": {
+    "lss": {
+      "name": "Lushnikov, Silantyev and Siegel",
+      "citation": "P. M. Lushnikov, D. A. Silantyev and M. Siegel, *Collapse vs. blow up and global existence in the generalized Constantin–Lax–Majda equation*, J. Nonlinear Sci. 31 (2021), article 82. Quoted from arXiv:2010.01201v2, whose numbering the module doc of `GeneralizedCLM.Blowup` follows.",
+      "pdf": "lushnikov-silantyev-siegel-2021",
+      "sha256": "d318f0741e7daf670af29ec49d11576e3a9da7ef2ee44610ea557c2166e7aeef"
+    },
+    "chen": {
+      "name": "Chen",
+      "citation": "J. Chen, *Singularity formation and global well-posedness for the generalized Constantin–Lax–Majda equation with dissipation*, Nonlinearity 33 (2020), no. 5, 2502. Quoted from arXiv:1908.09385v1.",
+      "pdf": "chen-2020",
+      "sha256": "80e3486ce344734a17b33c523e384069d0603a0649addf5fabbc631b13a92dfd"
+    }
+  },
+  "scope": "A family of explicit solutions with three parameters: for every $K > 0$ and all real $b_0$ and $x_0$, the vorticity $-2Ky/(y^2 + b^2)^2$ with $y = x - x_0$ and $b = (b_0^3 - 3Kt/8)^{1/3}$, at all times before $8b_0^3/(3K)$. This is the full parameter family of (33), (34), (37), (39) and of the first, complex expression of (38). The sheet does not compare the second expression of (38). `GeneralizedCLM.blowup` is the case $b_0 > 0$, from the datum at time $0$. The theorems say nothing about other data, and nothing about the model for $a \\ne 1/2$.",
+  "comparisons": [
+    {
+      "id": "theorem-2",
+      "heading": "Theorem 2 and its Lean statement",
+      "passages": [
+        {
+          "key": "T2",
+          "source": "lss",
+          "label": "Theorem 2",
+          "short": "Thm 2",
+          "pages": [
+            11
+          ],
+          "quote": "Eqs. (38) and (39) provide an exact solution of Eq. (1) for $a = 1/2$ for any value of the real constants $t_c$, $\\tilde v_c > 0$ and $x_0$."
+        },
+        {
+          "key": "E",
+          "source": "lss",
+          "label": "Equations (1) and (2)",
+          "short": "(1), (2)",
+          "pages": [
+            2
+          ],
+          "quote": "In this paper we investigate finite-time singularity formation in the generalized Constantin-Lax-Majda (CLM) equation [9, 12, 38] $\\omega_t = -a u \\omega_x + \\omega u_x$, $\\omega, x \\in \\mathbb{R}$, $t > 0$, $u_x = H\\omega$, $(1)$ which is a 1D model for the advection and stretching of vorticity in a 3D incompressible Euler fluid. Here $\\omega$ and $u$ are a scalar vorticity and velocity, respectively, $a \\in \\mathbb{R}$ is a parameter, and $H$ is the Hilbert transform, $H\\omega(x) := \\frac{1}{\\pi}\\,\\mathrm{p.v.}\\!\\int_{-\\infty}^{+\\infty} \\frac{\\omega(x')}{x - x'}\\,dx'$. $(2)$"
+        },
+        {
+          "key": "S",
+          "source": "lss",
+          "label": "Section 4, the solution (33), (34), (37)",
+          "short": "Sec. 4",
+          "pages": [
+            10,
+            11
+          ],
+          "quote": "In this section we look for the solution to Eq. (1) in the form (17) assuming that the l.s.t. are identically zero, i.e., $\\omega(x,t) = i\\tilde\\omega_{-2}(t)\\Big(\\frac{1}{[x - x_0 - i v_c(t)]^2} - \\frac{1}{[x - x_0 + i v_c(t)]^2}\\Big)$, $(33)$ where for generality we have also allowed a shift of the origin by introducing the arbitrary real constant $x_0$. Eq. (19) then becomes $u = \\tilde\\omega_{-2}(t)\\Big(\\frac{1}{x - x_0 - i v_c(t)} + \\frac{1}{x - x_0 + i v_c(t)}\\Big) = \\frac{2\\tilde\\omega_{-2}(t)(x - x_0)}{(x - x_0)^2 + v_c(t)^2}$. $(34)$ Plugging Eqs. (33) and (34) into Eq. (1), we find the latter equation is identically satisfied provided $\\frac{dv_c(t)}{dt} = -\\frac{\\tilde\\omega_{-2}(t)}{4 v_c(t)}$, $(35)$ and $\\frac{d\\tilde\\omega_{-2}(t)}{dt} = \\frac{\\tilde\\omega_{-2}^2(t)}{4 v_c^2(t)}$. $(36)$ Solving the system of ordinary differential equations (ODEs) (35) and (36) results in $v_c(t) = (t_c - t)^{1/3}\\tilde v_c$, $\\tilde\\omega_{-2}(t) = \\frac{4\\tilde v_c^2}{3(t_c - t)^{1/3}}$, $(37)$ where $\\tilde v_c > 0$ and $t_c$ are two arbitrary real constants. Assuming the initial condition is given at $t = 0$ and that $t_c > 0$, we obtain that $t = t_c$ is the time of singularity formation."
+        },
+        {
+          "key": "F",
+          "source": "lss",
+          "label": "Section 4, the self-similar form: the first expression of (38), and (39)",
+          "short": "(38), (39)",
+          "pages": [
+            11
+          ],
+          "quote": "One can rewrite the solution (33), (37) in the self-similar form as follows $\\omega(x,t) = \\frac{1}{t_c - t}\\,\\frac{4 i \\tilde v_c^2}{3}\\Big(\\frac{1}{[\\xi - i\\tilde v_c]^2} - \\frac{1}{[\\xi + i\\tilde v_c]^2}\\Big)$ [...] $(38)$ where $\\xi := \\frac{x - x_0}{(t_c - t)^{1/3}}$ $(39)$ is the self-similar variable."
+        }
+      ],
+      "lean": [
+        {
+          "name": "GeneralizedCLM.isClassicalSolutionOn_translate",
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 268
+        },
+        {
+          "name": "GeneralizedCLM.hasHilbertPV_translate",
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 277
+        }
+      ],
+      "rows": [
+        {
+          "paper": "$\\omega_t = -a u \\omega_x + \\omega u_x$",
+          "from": "E",
+          "also": [
+            {
+              "paper": "provide an exact solution of Eq. (1) for $a = 1/2$",
+              "from": "T2"
+            }
+          ],
+          "lean": [
+            {
+              "text": "DeGregorio.IsClassicalSolutionOn (1 / 2) ((fields K b₀).translate x₀) (Iio (8 * b₀ ^ 3 / (3 * K)))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 269
+            },
+            {
+              "text": "deriv (fields.vorticity x) t + a * fields.velocity x t * deriv (fun y ↦ fields.vorticity y t) x = deriv (fun y ↦ fields.velocity y t) x * fields.vorticity x t",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 102,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "vorticity_differentiableAt {x t : ℝ} (ht : t ∈ times) : DifferentiableAt ℝ (Function.uncurry fields.vorticity) (x, t)",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 68,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "velocity_differentiableAt {x t : ℝ} (ht : t ∈ times) : DifferentiableAt ℝ (fun y ↦ fields.velocity y t) x",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 71,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "LeanPDE's classical solution of $\\omega_t + a\\,u\\,\\omega_x = u_x\\,\\omega$ with $a = 1/2$, on the set of times $t < 8b_0^3/(3K)$: the vorticity is differentiable in $(x, t)$ and the velocity in $x$, and the equation holds at every point. The paper writes the transport term on the right. It does not define an exact solution; Lean's is a classical one, with the fields differentiable where the equation needs it and (1) at every point."
+        },
+        {
+          "paper": "$H$ is the Hilbert transform, $H\\omega(x) := \\frac{1}{\\pi}\\,\\mathrm{p.v.}\\!\\int_{-\\infty}^{+\\infty} \\frac{\\omega(x')}{x - x'}\\,dx'$",
+          "from": "E",
+          "also": [
+            {
+              "paper": "$u_x = H\\omega$",
+              "from": "E"
+            }
+          ],
+          "lean": [
+            {
+              "text": "HasHilbertPV (fun y ↦ ((fields K b₀).translate x₀).vorticity y t) x (deriv (fun y ↦ ((fields K b₀).translate x₀).velocity y t) x)",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 278
+            },
+            {
+              "text": "(∀ ε > 0, IntegrableOn (fun t ↦ f (x - t) / t) {t : ℝ | ε < |t|}) ∧ Tendsto (hilbertTruncation f x) (𝓝[>] 0) (𝓝 h)",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+              "line": 37,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "Real.pi⁻¹ * ∫ t in {t : ℝ | ε < |t|}, f (x - t) / t",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+              "line": 33,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "IsHilbertPair (fun x ↦ fields.vorticity x t) (deriv (fun x ↦ fields.velocity x t))",
+              "file": "PDE/Fluid/DeGregorio/Model.lean",
+              "line": 110,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "At every time $t < 8b_0^3/(3K)$ and every point $x$ the velocity gradient is the principal value (2) of the vorticity: the integrals of $\\omega(x - s)/s$ over $|s| > \\varepsilon$, which are the integrals of $\\omega(y)/(x - y)$ over $|x - y| > \\varepsilon$ (`hilbertTruncation_eq_integral`, `PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean:59`), exist, and $1/\\pi$ times them tends to $u_x(x, t)$ as $\\varepsilon \\to 0$. The solution class of the row above also has the relation in LeanPDE's own form, `IsHilbertPair`: the two functions represent an $L^2$ class and its image under the Fourier multiplier $-i\\,\\mathrm{sgn}\\,\\xi$, an almost-everywhere statement.",
+          "cited": [
+            {
+              "file": "PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+              "line": 59,
+              "text": "theorem hilbertTruncation_eq_integral (f : ℝ → ℝ) (x ε : ℝ) :",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "$u = \\tilde\\omega_{-2}(t)\\Big(\\frac{1}{x - x_0 - i v_c(t)} + \\frac{1}{x - x_0 + i v_c(t)}\\Big) = \\frac{2\\tilde\\omega_{-2}(t)(x - x_0)}{(x - x_0)^2 + v_c(t)^2}$",
+          "from": "S",
+          "also": [
+            {
+              "paper": "$\\omega(x,t) = i\\tilde\\omega_{-2}(t)\\Big(\\frac{1}{[x - x_0 - i v_c(t)]^2} - \\frac{1}{[x - x_0 + i v_c(t)]^2}\\Big)$",
+              "from": "S"
+            }
+          ],
+          "lean": [
+            {
+              "text": "-(2 * K * x) / (x ^ 2 + height K b₀ t ^ 2) ^ 2",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 151
+            },
+            {
+              "text": "K * x / (height K b₀ t * (x ^ 2 + height K b₀ t ^ 2))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 155
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The two terms of (33) add up to $-4\\,\\tilde\\omega_{-2}\\,v_c\\,y/(y^2 + v_c^2)^2$ with $y = x - x_0$ (an evaluation on paper). With $v_c = b$, the height of line 147, and $\\tilde\\omega_{-2} = K/(2b)$ this is the Lean vorticity $-2Ky/(y^2 + b^2)^2$, and (34) is the Lean velocity $Ky/(b\\,(y^2 + b^2))$. The next row has the two substitutions, and the row after it the shift by $x_0$.",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 147,
+              "text": "(b₀ ^ 3 - 3 * K * t / 8) ^ (1 / 3 : ℝ)"
+            }
+          ]
+        },
+        {
+          "paper": "$v_c(t) = (t_c - t)^{1/3}\\tilde v_c$, $\\tilde\\omega_{-2}(t) = \\frac{4\\tilde v_c^2}{3(t_c - t)^{1/3}}$",
+          "from": "S",
+          "also": [
+            {
+              "paper": "$\\tilde v_c > 0$",
+              "from": "T2"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(b₀ ^ 3 - 3 * K * t / 8) ^ (1 / 3 : ℝ)",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 147
+            },
+            {
+              "text": "theorem isClassicalSolutionOn_translate (hK : 0 < K) (x₀ : ℝ) :",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 268
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Put $K = 8\\tilde v_c^3/3$ and $b_0^3 = \\tilde v_c^3\\,t_c$. Then $b^3 = b_0^3 - 3Kt/8 = \\tilde v_c^3\\,(t_c - t)$, so the height $b$ is $v_c$ of (37), and $K/(2b)$ is $\\tilde\\omega_{-2}$ of (37). The map $\\tilde v_c \\mapsto K$ is a bijection of the positive numbers, so $\\tilde v_c > 0$ is the hypothesis `hK`. For $t < t_c$ the base of the real power is positive (`cube_pos`, line 167), so the power is the cube root.",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 167,
+              "text": "theorem cube_pos (hK : 0 < K) (ht : t < 8 * b₀ ^ 3 / (3 * K)) : 0 < b₀ ^ 3 - 3 * K * t / 8 := by"
+            }
+          ]
+        },
+        {
+          "paper": "the arbitrary real constant $x_0$",
+          "from": "S",
+          "also": [
+            {
+              "paper": "and $x_0$",
+              "from": "T2"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(x₀ : ℝ)",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 268
+            },
+            {
+              "text": "⟨fun x t ↦ fields.vorticity (x - x₀) t, fun x t ↦ fields.velocity (x - x₀) t⟩",
+              "file": "PDE/Fluid/DeGregorio/Translation.lean",
+              "line": 53,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "Every real $x_0$: the fields are those of the two rows above at $x - x_0$."
+        },
+        {
+          "paper": "for any value of the real constants $t_c$",
+          "from": "T2",
+          "also": [
+            {
+              "paper": "$\\tilde v_c > 0$ and $t_c$ are two arbitrary real constants",
+              "from": "S"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(Iio (8 * b₀ ^ 3 / (3 * K)))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 270
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "With the substitutions above, $t_c = 8b_0^3/(3K)$. The theorem has no hypothesis on $b_0$, which line 142 binds as a real number, and $8b_0^3/(3K)$ takes every real value; $b_0$ is negative when $t_c$ is. Lean asserts the solution at all times $t < t_c$, negative times included. The paper names no set of times in Theorem 2. Its (1) is written for $t > 0$, and its Remark 3 and the sentence after (37) speak of $t < t_c$, where $v_c$ of (37) is positive. For $t_c \\le 0$ no time is both positive and before $t_c$, so we read the theorem for all $t < t_c$ and do not count the negative times as a gain.",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 142,
+              "text": "variable {K b₀ x t : ℝ}"
+            }
+          ]
+        },
+        {
+          "paper": "$\\omega(x,t) = \\frac{1}{t_c - t}\\,\\frac{4 i \\tilde v_c^2}{3}\\Big(\\frac{1}{[\\xi - i\\tilde v_c]^2} - \\frac{1}{[\\xi + i\\tilde v_c]^2}\\Big)$",
+          "from": "F",
+          "also": [
+            {
+              "paper": "$\\xi := \\frac{x - x_0}{(t_c - t)^{1/3}}$",
+              "from": "F"
+            }
+          ],
+          "lean": [
+            {
+              "text": "vorticity K b₀ x t = (8 * b₀ ^ 3 / (3 * K) - t)⁻¹ * profile K (x / (8 * b₀ ^ 3 / (3 * K) - t) ^ (1 / 3 : ℝ))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 332
+            },
+            {
+              "text": "-(2 * K * ξ) / (ξ ^ 2 + ((3 * K / 8) ^ (1 / 3 : ℝ)) ^ 2) ^ 2",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 164
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The passage gives the solution in a self-similar form, and Lean gives it as the fields of the rows above. `vorticity_eq_profile` (line 331) says that their vorticity is $(t_c - t)^{-1}\\,\\Omega(\\xi)$ for $t < t_c$, where $\\Omega$ is `profile K`, that is $-2K\\xi/(\\xi^2 + \\beta^2)^2$ with $\\beta = (3K/8)^{1/3} = \\tilde v_c$. This is the first, complex expression of (38), in the variable (39), with its two terms added up as in the third row (an evaluation on paper). The second expression of (38) is not compared. The Lean identity is at $x_0 = 0$; for another centre, replace $x$ by $x - x_0$, as `Fields.translate` does. For $t_c > 0$ the identity with $x_0$ is a clause of `GeneralizedCLM.blowup` (second table).",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 331,
+              "text": "theorem vorticity_eq_profile (hK : 0 < K) (ht : t < 8 * b₀ ^ 3 / (3 * K)) :"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The two theorems of this table are not in `axioms.txt`. `GeneralizedCLM.blowup` is proved from them (lines 387 and 401), so the three axioms of its line, printed with the second table, are all that they depend on."
+      ],
+      "cited": [
+        {
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 387,
+          "text": "refine ⟨isClassicalSolutionOn_translate hK x₀, fun x ↦ ?_, fun t ↦ ?_, fun t ht ↦ ?_, hT, ?_⟩"
+        },
+        {
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 401,
+          "text": "refine ⟨hasHilbertPV_translate hK x₀ ht, hmax, ?_,"
+        }
+      ],
+      "verdict": "The same solution as in Theorem 2, with the Hilbert transform (2) at every point. The comparison covers the full parameter family of (33), (34), (37), (39) and the first, complex expression of (38). It does not compare the second expression of (38). Four rows are in a different form: Lean writes the solution with the real constants $K = 8\\tilde v_c^3/3$ and $b_0$, where $b_0^3 = \\tilde v_c^3\\,t_c$, in place of $\\tilde v_c$ and $t_c$, and as real fractions in place of the complex terms of (33) and (38)."
+    },
+    {
+      "id": "blowup",
+      "heading": "The singularity at $t_c > 0$, Remark 3 and `GeneralizedCLM.blowup`",
+      "passages": [
+        {
+          "key": "T2",
+          "source": "lss",
+          "label": "Theorem 2",
+          "short": "Thm 2",
+          "pages": [
+            11
+          ],
+          "quote": "Eqs. (38) and (39) provide an exact solution of Eq. (1) for $a = 1/2$ for any value of the real constants $t_c$, $\\tilde v_c > 0$ and $x_0$."
+        },
+        {
+          "key": "S",
+          "source": "lss",
+          "label": "Section 4, the solution (33), (34), (37)",
+          "short": "Sec. 4",
+          "pages": [
+            10,
+            11
+          ],
+          "quote": "In this section we look for the solution to Eq. (1) in the form (17) assuming that the l.s.t. are identically zero, i.e., $\\omega(x,t) = i\\tilde\\omega_{-2}(t)\\Big(\\frac{1}{[x - x_0 - i v_c(t)]^2} - \\frac{1}{[x - x_0 + i v_c(t)]^2}\\Big)$, $(33)$ where for generality we have also allowed a shift of the origin by introducing the arbitrary real constant $x_0$. Eq. (19) then becomes $u = \\tilde\\omega_{-2}(t)\\Big(\\frac{1}{x - x_0 - i v_c(t)} + \\frac{1}{x - x_0 + i v_c(t)}\\Big) = \\frac{2\\tilde\\omega_{-2}(t)(x - x_0)}{(x - x_0)^2 + v_c(t)^2}$. $(34)$ Plugging Eqs. (33) and (34) into Eq. (1), we find the latter equation is identically satisfied provided $\\frac{dv_c(t)}{dt} = -\\frac{\\tilde\\omega_{-2}(t)}{4 v_c(t)}$, $(35)$ and $\\frac{d\\tilde\\omega_{-2}(t)}{dt} = \\frac{\\tilde\\omega_{-2}^2(t)}{4 v_c^2(t)}$. $(36)$ Solving the system of ordinary differential equations (ODEs) (35) and (36) results in $v_c(t) = (t_c - t)^{1/3}\\tilde v_c$, $\\tilde\\omega_{-2}(t) = \\frac{4\\tilde v_c^2}{3(t_c - t)^{1/3}}$, $(37)$ where $\\tilde v_c > 0$ and $t_c$ are two arbitrary real constants. Assuming the initial condition is given at $t = 0$ and that $t_c > 0$, we obtain that $t = t_c$ is the time of singularity formation."
+        },
+        {
+          "key": "A",
+          "source": "lss",
+          "label": "Section 4, after (37)",
+          "short": "Sec. 4",
+          "pages": [
+            11
+          ],
+          "quote": "The spatial extent of the solution shrinks while the maximum amplitude increases until the singularity is reached at $t = t_c$."
+        },
+        {
+          "key": "R3",
+          "source": "lss",
+          "label": "Remark 3, its first sentence",
+          "short": "Rem 3",
+          "pages": [
+            11
+          ],
+          "quote": "The decay of $u(x, t)$ in Eq. (34) as $x \\to \\pm\\infty$ ensures that the kinetic energy (10) has a finite value for $t < t_c$."
+        },
+        {
+          "key": "K",
+          "source": "lss",
+          "label": "The kinetic energy (10)",
+          "short": "(10)",
+          "pages": [
+            6
+          ],
+          "quote": "the kinetic energy on the infinite line $x \\in \\mathbb{R}$, $E_K := \\int_{-\\infty}^{\\infty} u^2(x,t)\\,dx$, $(10)$"
+        }
+      ],
+      "lean": [
+        {
+          "name": "GeneralizedCLM.blowup",
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 368,
+          "axioms": true
+        }
+      ],
+      "rows": [
+        {
+          "paper": "for any value of the real constants $t_c$, $\\tilde v_c > 0$ and $x_0$",
+          "from": "T2",
+          "lean": [
+            {
+              "text": "theorem blowup {K b₀ : ℝ} (hK : 0 < K) (hb₀ : 0 < b₀) (x₀ : ℝ) :",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 368
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "This theorem takes $b_0 > 0$, that is $t_c = 8b_0^3/(3K) > 0$: the case in which the paper speaks of a singularity (third row). The solution for every real $t_c$ is the pair of theorems of the first table, from which this one is proved. The omission is one of this statement, not of the library."
+        },
+        {
+          "paper": "Eqs. (38) and (39) provide an exact solution of Eq. (1) for $a = 1/2$",
+          "from": "T2",
+          "lean": [
+            {
+              "text": "let T := 8 * b₀ ^ 3 / (3 * K)",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 369
+            },
+            {
+              "text": "let F := (fields K b₀).translate x₀",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 371
+            },
+            {
+              "text": "DeGregorio.IsClassicalSolutionOn (1 / 2) F (Iio T) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 372
+            },
+            {
+              "text": "(∀ x, HasHilbertPV (fun y ↦ F.vorticity y t) x (deriv (fun y ↦ F.velocity y t) x)) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 376
+            },
+            {
+              "text": "∀ x, F.vorticity x t = (T - t)⁻¹ * profile K ((x - x₀) / (T - t) ^ (1 / 3 : ℝ))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 381
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The solution of the first table with $t_c = T$: a classical solution at all times before $T$, with $u_x = H\\omega$ as a principal value at every point for $t < T$ (its first two rows). The self-similar form of the vorticity is a clause here, with the centre $x_0$ and with $\\Omega$ = `profile K`: it is (39) with the first, complex expression of (38) (its last row, for the evaluation). The second expression of (38) is not compared."
+        },
+        {
+          "paper": "Assuming the initial condition is given at $t = 0$ and that $t_c > 0$",
+          "from": "S",
+          "lean": [
+            {
+              "text": "(hb₀ : 0 < b₀)",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 368
+            },
+            {
+              "text": "(∀ x, F.vorticity x 0 = -(2 * K * (x - x₀)) / ((x - x₀) ^ 2 + b₀ ^ 2) ^ 2) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 373
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "$t_c > 0$ is $b_0 > 0$, since $t_c = 8b_0^3/(3K)$ and $K > 0$. Lean states the datum: the vorticity at time $0$, which is (33) with $v_c(0) = b_0$ and $\\tilde\\omega_{-2}(0) = K/(2b_0)$."
+        },
+        {
+          "paper": "we obtain that $t = t_c$ is the time of singularity formation",
+          "from": "S",
+          "also": [
+            {
+              "paper": "the maximum amplitude increases until the singularity is reached at $t = t_c$",
+              "from": "A"
+            }
+          ],
+          "lean": [
+            {
+              "text": "let w := NonlinearHeat.odeSolution 2 (3 * K / (8 * b₀ ^ 3))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 370
+            },
+            {
+              "text": "IsGreatest (range fun x ↦ |F.vorticity x t|) (√3 * w t) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 377
+            },
+            {
+              "text": "T = NonlinearHeat.odeBlowUpTime 2 (3 * K / (8 * b₀ ^ 3)) ∧ Tendsto w (𝓝[<] T) atTop",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 383
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The quoted sentences do not give a rate, but the self-similar form (38), (39) gives the scaling with the inverse of the remaining time, $1/(t_c - t)$. Lean says: for $t < T$ the largest value of $|\\omega(\\cdot, t)|$ is $\\sqrt3\\,w(t)$ and it is attained, and $w(t) \\to \\infty$ as $t \\to T$ from below. So the vorticity is unbounded as $t \\to t_c$, while the solution is classical at every earlier time (line 372). Here $w(t) = 1/(T - t)$, the solution of $w' = w^2$ of level 0 (`odeSolution_two` in LeanPDE's `PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean`). The constant $\\sqrt3$ is not in the paper. It comes from the first expression of (38) by an evaluation: the largest absolute value of $\\Omega$ is $\\sqrt3$. So we do not grade it as a gain.",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 372,
+              "text": "DeGregorio.IsClassicalSolutionOn (1 / 2) F (Iio T) ∧"
+            }
+          ]
+        },
+        {
+          "paper": "The spatial extent of the solution shrinks",
+          "from": "A",
+          "lean": [
+            {
+              "text": "∀ x, F.vorticity x t = (T - t)⁻¹ * profile K ((x - x₀) / (T - t) ^ (1 / 3 : ℝ))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 381
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "For every member of the family and every $t < T$ the vorticity is $(T - t)^{-1}\\,\\Omega(\\xi)$ with the one profile $\\Omega$ = `profile K` and $\\xi = (x - x_0)/(T - t)^{1/3}$. A fixed value of $\\xi$ is the point $x - x_0 = (T - t)^{1/3}\\,\\xi$, so the length scale of the solution is $(T - t)^{1/3}$, which tends to zero as $t \\to T$. This is an argument on paper. It reads the spatial extent as this length scale; it is not a claim of compact support."
+        },
+        {
+          "lean": [
+            {
+              "text": "(∀ t, F.velocity x₀ t = 0) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 374
+            },
+            {
+              "text": "deriv (fun x ↦ F.velocity x t) x₀ = 8 / 3 * w t ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 378
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "Two extra conclusions: the velocity vanishes at the centre $x_0$, and for $t < T$ the velocity gradient there is $\\frac{8}{3}\\,w(t)$. Both follow from (34) and (37) by evaluation, which the paper does not carry out. The first clause is stated at every real $t$, because the fields are total functions; the theorem asserts a solution for $t < T$ only (line 372).",
+          "cited": [
+            {
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 372,
+              "text": "DeGregorio.IsClassicalSolutionOn (1 / 2) F (Iio T) ∧"
+            }
+          ]
+        },
+        {
+          "paper": "the kinetic energy (10) has a finite value for $t < t_c$",
+          "from": "R3",
+          "also": [
+            {
+              "paper": "the kinetic energy on the infinite line $x \\in \\mathbb{R}$, $E_K := \\int_{-\\infty}^{\\infty} u^2(x,t)\\,dx$, $(10)$",
+              "from": "K"
+            }
+          ],
+          "lean": [
+            {
+              "text": "Integrable (fun x ↦ F.velocity x t ^ 2) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 379
+            }
+          ],
+          "grade": "Same",
+          "why": "For $t < T$ the square of the velocity is integrable over the line, so the integral (10) is finite."
+        },
+        {
+          "lean": [
+            {
+              "text": "∫ x, F.velocity x t ^ 2 = 4 * Real.pi * K / 3 * w t ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 380
+            }
+          ],
+          "grade": "Not in the paper",
+          "why": "An extra conclusion: the value of the kinetic energy, $\\frac{4\\pi K}{3}\\,w(t)$ for $t < T$. Remark 3 says that it is finite."
+        }
+      ],
+      "verdict": "Theorem 2 for $t_c > 0$, in the form that the first table compares, with the datum at time $0$, the sentence on the extent and the amplitude of the solution, and Remark 3. Less in Lean: the constant $t_c$ is positive here, and the first table has every real $t_c$. The theorem adds the size of the maximum of $|\\omega|$, of the velocity gradient at the centre and of the kinetic energy, each a multiple of $w(t) = 1/(T - t)$."
+    },
+    {
+      "id": "chen",
+      "heading": "Chen's self-similar solution (2.2) and `GeneralizedCLM.profile_sqrt`",
+      "passages": [
+        {
+          "key": "C",
+          "source": "chen",
+          "label": "Section 2, equation (2.2)",
+          "short": "Chen (2.2)",
+          "pages": [
+            4
+          ],
+          "quote": "Consider an ansatz of self-similar solution $\\omega = (T - t)^{c_\\omega}\\,\\Omega\\big(\\frac{x}{(T - t)^{c_l}}\\big)$. For $a = 1/2$, Plugging this ansatz in (2.1) with $\\nu = 0$ yields $(c_l x + \\frac{1}{2} U)\\Omega_x = (c_\\omega + U_x)\\Omega$, where $U_x = H\\Omega$. Surprisingly, it has the following analytic self-similar solution $(2.2)$ $\\Omega = \\frac{-2bx}{(x^2 + b^2)^2}$, $U_x = \\frac{b^2 - x^2}{(b^2 + x^2)^2}$, $U = \\frac{x}{b^2 + x^2}$, $c_l = \\frac{1}{3}$, $c_\\omega = -1$, where $b = \\sqrt{3/8}$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "GeneralizedCLM.profile_sqrt",
+          "file": "GeneralizedCLM/Blowup.lean",
+          "line": 353
+        }
+      ],
+      "rows": [
+        {
+          "paper": "$\\Omega = \\frac{-2bx}{(x^2 + b^2)^2}$",
+          "from": "C",
+          "also": [
+            {
+              "paper": "where $b = \\sqrt{3/8}$",
+              "from": "C"
+            }
+          ],
+          "lean": [
+            {
+              "text": "profile (√(3 / 8)) ξ = -(2 * √(3 / 8) * ξ) / (ξ ^ 2 + √(3 / 8) ^ 2) ^ 2",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 354
+            },
+            {
+              "text": "-(2 * K * ξ) / (ξ ^ 2 + ((3 * K / 8) ^ (1 / 3 : ℝ)) ^ 2) ^ 2",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 164
+            }
+          ],
+          "grade": "Same",
+          "why": "The profile of the member $K = \\sqrt{3/8}$ is $\\Omega$ of (2.2) with $b = \\sqrt{3/8}$: there $(3K/8)^{1/3} = K$."
+        },
+        {
+          "paper": "$\\omega = (T - t)^{c_\\omega}\\,\\Omega\\big(\\frac{x}{(T - t)^{c_l}}\\big)$",
+          "from": "C",
+          "also": [
+            {
+              "paper": "$c_l = \\frac{1}{3}$, $c_\\omega = -1$",
+              "from": "C"
+            }
+          ],
+          "lean": [
+            {
+              "text": "∀ x, F.vorticity x t = (T - t)⁻¹ * profile K ((x - x₀) / (T - t) ^ (1 / 3 : ℝ))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 381
+            }
+          ],
+          "grade": "Same",
+          "why": "The clause of `GeneralizedCLM.blowup` at $K = \\sqrt{3/8}$ and $x_0 = 0$, for $t < T$: the exponents are $c_\\omega = -1$ and $c_l = 1/3$. Its time $T = 8b_0^3/(3K)$ takes every positive value as $b_0$ does. The other members $K > 0$ are the scales $\\tilde v_c$ of Theorem 2 (first table)."
+        },
+        {
+          "paper": "$U_x = \\frac{b^2 - x^2}{(b^2 + x^2)^2}$",
+          "from": "C",
+          "also": [
+            {
+              "paper": "where $U_x = H\\Omega$",
+              "from": "C"
+            }
+          ],
+          "lean": [
+            {
+              "text": "HasHilbertPV (fun y ↦ -(2 * ε * y) / (ε ^ 2 + y ^ 2) ^ 2) x ((ε ^ 2 - x ^ 2) / (ε ^ 2 + x ^ 2) ^ 2)",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson/Derivative.lean",
+              "line": 109,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "LeanPDE's `hasHilbertPV_deriv_poisson` at $\\varepsilon = b$: for every $\\varepsilon > 0$ and every real $x$ the principal value of $-2\\varepsilon y/(\\varepsilon^2 + y^2)^2$ at $x$ is $(\\varepsilon^2 - x^2)/(\\varepsilon^2 + x^2)^2$. The proof of the level takes it at the height $b(t)$, with the factor $K/b$."
+        },
+        {
+          "paper": "$U = \\frac{x}{b^2 + x^2}$",
+          "from": "C",
+          "also": [
+            {
+              "paper": "$(c_l x + \\frac{1}{2} U)\\Omega_x = (c_\\omega + U_x)\\Omega$, where $U_x = H\\Omega$",
+              "from": "C"
+            }
+          ],
+          "lean": [
+            {
+              "text": "K * x / (height K b₀ t * (x ^ 2 + height K b₀ t ^ 2))",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 155
+            },
+            {
+              "text": "DeGregorio.IsClassicalSolutionOn (1 / 2) F (Iio T) ∧",
+              "file": "GeneralizedCLM/Blowup.lean",
+              "line": 372
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "No Lean clause states the velocity in self-similar variables or the equation of the profile. Both follow from the clauses, by an argument on paper. With $\\tau = T - t$ and $\\xi = x/\\tau^{1/3}$ the height is $b = \\beta\\,\\tau^{1/3}$, $\\beta = (3K/8)^{1/3}$, so the Lean velocity is $\\tau^{-2/3}\\,(K/\\beta)\\,\\xi/(\\xi^2 + \\beta^2)$, which at $K = \\beta = \\sqrt{3/8}$ is $\\tau^{c_\\omega + c_l}\\,U(\\xi)$. Putting this and the self-similar vorticity into the equation, which the fields solve at every point for $t < T$, gives the equation of the profile."
+        }
+      ],
+      "notes": [
+        "`GeneralizedCLM.profile_sqrt` is not in `axioms.txt`. It is an identity of real numbers that `GeneralizedCLM.blowup` does not use."
+      ],
+      "verdict": "The self-similar solution (2.2) is the member $K = \\sqrt{3/8}$, $x_0 = 0$ of the Lean family: the same profile, exponents and relation $U_x = H\\Omega$, and the velocity and the equation of the profile by an evaluation on paper."
+    }
+  ],
+  "verdict": "Lean states and proves the solution of Theorem 2, with the Hilbert transform (2) at every point, in other constants. The comparison covers the full parameter family of (33), (34), (37), (39) and the first, complex expression of (38). It does not compare the second expression of (38). `GeneralizedCLM.blowup` is the case $t_c > 0$ (Less in Lean in that one clause) with Remark 3, and adds the exact size of the vorticity, of the velocity gradient at the centre and of the kinetic energy. Chen's solution (2.2) is the member $K = \\sqrt{3/8}$."
+}

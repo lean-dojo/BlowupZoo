@@ -1,0 +1,22 @@
+{
+  "c08.towerstate": {
+    "label": "tower state",
+    "text": "The vector that the tower equation moves: the stirrer angle $\\psi$, the base vorticity amplitude $\\Omega_0$, and for each layer of the frame its phase polynomial of degree $M$, its transport Jacobian $Y$ and its amplitude propagator $\\hat Y$. Every layer, background and velocity is computed from the path of this vector."
+  },
+  "c08.volterrafield": {
+    "label": "Volterra field",
+    "text": "A right side $G(t,f)$ that reads a whole path $f$ up to time $t$. It must be bounded by $M$, continuous in $t$, and Lipschitz with constant $L$ in the supremum of $f$ over the times since the start. Such fields have local solutions, unique solutions and extensions, as for ordinary differential equations."
+  },
+  "c08.steeringlaw": {
+    "label": "steering law",
+    "text": "A rule that gives the stirring rate $\\psi'$ from the time, the tower state and the velocity gradients of the layers at the origin. The basic law freezes the direction of the parent's wave vector, and the stage law adds the ramp, coast, over-tilt and hold of chapter 05."
+  },
+  "c08.rawpiece": {
+    "label": "raw piece",
+    "text": "A piece of the layer recipe computed from bare kinematic data, a phase path and two propagator families, without the proofs that they solve their equations. When the data do solve them, the raw pieces are the pieces of chapter 07."
+  },
+  "c08.parity": {
+    "label": "parity",
+    "text": "The symmetry $x\\mapsto-x$ under which every temperature and velocity in the tower is odd and every vorticity is even. It makes the full velocity vanish at the origin at all times, so the origin is a fixed fluid point, and it keeps every even degree coefficient of every phase at zero."
+  }
+}

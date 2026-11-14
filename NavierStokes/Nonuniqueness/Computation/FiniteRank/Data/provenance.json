@@ -1,0 +1,1712 @@
+{
+ "kind": "finite-rank fields on the frozen candidate",
+ "trust": "Untrusted float64 least-squares solutions rounded to dyadic grids; literal inputs only, no residual bound",
+ "candidate": {
+  "file": "UP-refined-1200x150.mat",
+  "sha256": "430817ea3004b719828910f637e7d3d599943ea711eabb0daf0296050ba8b74b",
+  "words": {
+   "directory": "RefinedProfile/Data",
+   "provenanceSHA256": "fdb2d384cd7a3704404df35314e3c64587d030a2ffc35a456a8d3e32848f9e41",
+   "hexSHA256": {
+    "u1": "ad2f039203754868912a1bf04d346ff7e84e367c57aacb79b7471bbb41aee9c6",
+    "u2": "8643445cbea3393da4f755b6fb873c3b0f78a4ba30e9a87b21fdb7c555ee65c3",
+    "u3": "57a1e722b5430f2dc0e092971fef0883c52190a34d2a0b034b835892e8e972a2",
+    "p": "0783471ceb7fb256c25f87852c8261338dca9dee0887d27fd36a6124a9f62d23"
+   }
+  }
+ },
+ "ballFrame": "lean",
+ "ballEigenpairs": {
+  "file": "eig-besselbasis.mat",
+  "sha256": "057b877b26730a442eca7ac27d87112efae5a832ca2e3f57ad61e6e1c5d6f2b7"
+ },
+ "sourceSHA256": {
+  "UP.mat": "c654a7f3ae86446e705d16ac925087c23fa6ca38931b9034770023b5de50bba3",
+  "eig.mat": "10e6cd12b1d8632e89597e161a5b0fec7bf8f57ac2bf893049a55f408459cd8b",
+  "bessel_zeros.mat": "731f0c56ece56e736d5e16dd00c8503755cc22a1e86d47bb9ca59f038fb84a54",
+  "approx_Q.mat": "882268ff1c2453c5bb24651683bef0cce164c790a03efb25430e87dba98a4502"
+ },
+ "format": "Coefficient arrays of the finite-rank fields as integer numerators on dyadic grids.\n\nA stored field consists of the radial array u1, the swirl array u3 and the pressure array p,\neach of shape M x L (radial index m, angular index l) and each on its own dyadic grid: the\ncoefficient (m, l) of array A is n / 2^P_A with an integer numerator n. The polar array u2 is\nnot stored; it is the polar overwrite of u1 (`Spectral/spectral_basis.polar_from_radial`), an\nexact rational map of the stored numerators that the reconstruction recomputes.\n\nOne JSON file per field, written without spaces:\n  {\"boundarySet\": B, \"shape\": [M, L], \"precision\": {\"u1\": P1, \"u3\": P3, \"p\": Pp},\n   \"u1\": [n_00, n_01, ..., n_0(L-1), n_10, ...], \"u3\": [...], \"p\": [...]}\nwith JSON integers in row-major order. The digest of an array is the SHA-256 of its numerators\nas decimal lines (\"n\\n\" per entry, row-major), independent of the JSON formatting.",
+ "families": {
+  "even": {
+   "boundarySet": 3,
+   "count": 19,
+   "directory": "Even",
+   "shape": [
+    300,
+    150
+   ],
+   "precision": "per field (fields.jNN.arrays.*.precision)",
+   "bytes": 8596656,
+   "layout": {
+    "u1": "sin(2(m+1) beta) P_(2l+2)(cos theta)",
+    "u2": "polar overwrite of u1 (not stored): u2[:, l] = -(D u1[:, l]) / ((2l+2)(2l+3)), D = div_matrix(M, '00') ((M+1) x M), basis sin(2(m+1) beta) sin(theta) P'_(2l+2)(cos theta)",
+    "u3": "sin(2(m+1) beta) sin((2l+1) theta)",
+    "p": "cos((2m+1) beta) cos(2l theta)"
+   },
+   "equation": "lfs(phi_j) = -Q psi_j - e_j: least-squares solution in the code-weighted L2 norm, lfs(phi) = Ubar.grad phi + phi.grad Ubar - lin(phi, p) the coercive linearization at the candidate (Spectral/operators.py, stored pressure sign), psi_j = sum_i V_ij b_i with V the eigenvectors of eig-besselbasis.mat over besselBasis 32 evaluated at x / 32 (rho = r / 32), e_j the residual",
+   "index": "j = 0..m-1 follows the eigenvalue order of the eigenpairs of eig-besselbasis.mat (decreasing)",
+   "solves": {
+    "solve-even-0of2.npz": "3f071d7998c79b4c2569a1af3fd8d5316c53ab6e4c8e7f4bde279d5a1273fb13",
+    "solve-even-1of2.npz": "c65ac5c9fc128ad1031128b21cbe0a9bb12025c7d8356206265383513ed4085a"
+   },
+   "solver": [
+    {
+     "stage": "solve-even",
+     "indices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+     ],
+     "iterations": 171,
+     "solve_grid": [
+      500,
+      350,
+      451
+     ],
+     "space": [
+      300,
+      150
+     ],
+     "merge_low": 1,
+     "boundary_set": 3,
+     "seconds": 499.7
+    },
+    {
+     "stage": "solve-even",
+     "indices": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+     ],
+     "iterations": 172,
+     "solve_grid": [
+      500,
+      350,
+      451
+     ],
+     "space": [
+      300,
+      150
+     ],
+     "merge_low": 1,
+     "boundary_set": 3,
+     "seconds": 457.5
+    }
+   ],
+   "fields": {
+    "j00": {
+     "file": "j00.json",
+     "sha256": "4e013d112f49f89b44695d12517f34e7c0b24020e958b936071044cfddfa4689",
+     "bytes": 491616,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 33,
+       "numeratorSHA256": "9434b1e50b258bf4135a15dc0f5cbb50e3c7b31f4d67c44f2d0339b319cdfc9c",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 2848
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "594c57ecc5b6bfe85e3eaeb32abba9dc816e1818689819d97bc01ab1a586f92b",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 5308
+      },
+      "p": {
+       "precision": 29,
+       "numeratorSHA256": "2e16c4621c5324a7574809fb2f9aef3289682f902e8146d86c187d7b7c129272",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 8475
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 5.820666767385583e-11,
+      "u3": 1.4551605409014666e-11,
+      "p": 9.312330330090125e-10
+     }
+    },
+    "j01": {
+     "file": "j01.json",
+     "sha256": "877c1eea1749b01f71b33b3eb29ef82de3e2d4502c69488da3c7b89393a226bb",
+     "bytes": 445739,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 34,
+       "numeratorSHA256": "221dd4342ebcd733bead52d07477f27a8a5de304f91d581ce9e8d04a855c7ca5",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 1898
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "a160433fd74b6b93a4f5bb19a7a120997ac50def14780177411a439198ffd2e5",
+       "maxNumeratorBits": 25,
+       "zeroEntries": 21344
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "1fa3ee3553072b40eef8b09028cda16424bfc30933f17e18c47e325161e3deed",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 8954
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 2.9101837359876095e-11,
+      "u3": 2.910314568555597e-11,
+      "p": 4.6564583286947163e-10
+     }
+    },
+    "j02": {
+     "file": "j02.json",
+     "sha256": "27930e0254f179b9abbebd9819cca984a17ca0e88dcea73209f611be00e1494f",
+     "bytes": 429995,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 34,
+       "numeratorSHA256": "513122bb0d2eab89f56a1d0ab8ea950bd46b91c4031fe88a8c634f030aba41ad",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 2796
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "5f04133ef8abf51bf95b2feccf31a9bf5ec327afd69a2ae11acc7b472ffb43bc",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 20637
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "752936a04984a5ff1b552da8f17e48c5271735cc7ed07639f543b4a05290d466",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 11533
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 2.910373680239711e-11,
+      "u3": 1.4551398890256698e-11,
+      "p": 4.6564956423635096e-10
+     }
+    },
+    "j03": {
+     "file": "j03.json",
+     "sha256": "51425ceb723063628ee047fad28008ea4d679084d7716e831fa00752b75b0ab7",
+     "bytes": 474599,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "b29e89db257ee297e8ab7535e545977cefb8a9f3abf218a5e91b5248a1af4f59",
+       "maxNumeratorBits": 30,
+       "zeroEntries": 1324
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "91f8e50413a6f10ca68501024490b183cff05a8afbe0fa6588412baad6db703e",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 9747
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "63ecfc432107591efc99f523e890dc37396d54ad321fc062ff73a7b5fa42892b",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 7352
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.455167224396927e-11,
+      "u3": 1.455150346219235e-11,
+      "p": 2.328287306577813e-10
+     }
+    },
+    "j04": {
+     "file": "j04.json",
+     "sha256": "ab0e59a62eb83d5fae74501b79812f267305e5e3c6ae1a6057a4e5d1c119f578",
+     "bytes": 482774,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "4ba88b73b5e8a45947ea0c45fc13449d127de30ccf3a1c8e2b7c8fbeaa207de6",
+       "maxNumeratorBits": 30,
+       "zeroEntries": 1659
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "82df7f5f04ecc7d10a5c2e8bc496270df79aabe9b97d544a4e112fd767f1d06c",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 5959
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "3f70947fc90717763e8e8ef9dbd69fbaa2a8198f34a50852bc7a1f0fea2112c6",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 5231
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.45514904393321e-11,
+      "u3": 7.2756496048633266e-12,
+      "p": 2.328279252125551e-10
+     }
+    },
+    "j05": {
+     "file": "j05.json",
+     "sha256": "7b44c651252996d4e59df0e31f81696ad166d474e2379418013897a10f1c1041",
+     "bytes": 450594,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "c2e5eb04c4a7fdef893c727ecba252d9187eb3ea325765d675c7496a5b153a1b",
+       "maxNumeratorBits": 30,
+       "zeroEntries": 2752
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "55b607da28241cfdbe05c54e3db843681a2f177164e7b812a7c8876fe1d15159",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 18796
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "f466cfd545421c66c9c0973f0a08bdb21cc6d6f80383e72f6ae7107afa0f4533",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 7972
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551598357421184e-11,
+      "u3": 1.4551301722031958e-11,
+      "p": 2.3282969154484414e-10
+     }
+    },
+    "j06": {
+     "file": "j06.json",
+     "sha256": "90def387f95e59bee53684073b24bb77d8d368dd167965f34751edefa1e87afb",
+     "bytes": 452801,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "d0d9e3dc76b0961f9c633fd72c8c2a876070ba9ffe291e786860808357c6de8a",
+       "maxNumeratorBits": 30,
+       "zeroEntries": 2786
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "e4961d5465276c016d433768b4328036c2431f768fa59a0efe75fe7dec303e95",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 16608
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "591277a877b58864964d48eb4562a4dc098c636ea89c58e2487084354ec3a6b8",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 7871
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551842806995578e-11,
+      "u3": 1.4551311592414869e-11,
+      "p": 2.3282868619058644e-10
+     }
+    },
+    "j07": {
+     "file": "j07.json",
+     "sha256": "811b912f11f65da8b8b66e6fdb9de284e31a8190f7ef892d29bf53fda2ec013b",
+     "bytes": 453066,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "0e6d6f389e14323c02164dcdd62cb3cc9c6c999e235e9e76dadc6522244b9e3c",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 2224
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "67182849ff9d7b7dc4be0583c00d8e9a8f3dfdeaf3b559e4119551420756d496",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 16902
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "f3737857ed041019aa631a4de5c2a4ea1c0e63b0fac0f30ec33cacd3381bed46",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 7303
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4550646133751527e-11,
+      "u3": 1.4550912754216795e-11,
+      "p": 2.3282805764031968e-10
+     }
+    },
+    "j08": {
+     "file": "j08.json",
+     "sha256": "c89f454a0ceef41eddf6e0bed71d72603519dfa61249cd68a56dbf55448894a1",
+     "bytes": 439906,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "23ad88730b9a93fd490279bc3cc502cc86d058dcb5f2c28ebb7eb672e11191ab",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 3729
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "2aeb611123fc858190e6a36ca745870363a06f0597be1e0233de3709b1c46de0",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 20705
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "1f1f03fbea502c8ff3e1a701bbeaa2c7ee7c034fc9bc3a45c63d410009571ba0",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 11108
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551781380324835e-11,
+      "u3": 1.4551857799810754e-11,
+      "p": 2.3282988837237825e-10
+     }
+    },
+    "j09": {
+     "file": "j09.json",
+     "sha256": "0c0bd985e7f9300a167e0ddff61ad935f095bdf7f3ef12ae785a04344d8d646e",
+     "bytes": 443397,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "29b17d8595ad88d69ef8507ea15cd83f2c457c0bf6c61cd28ed9e738d4b64c75",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 1788
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "5bd4e9e08f4e14bd294b342968ca83ab415fd6341fd0a45a2a9d3e168af3caeb",
+       "maxNumeratorBits": 25,
+       "zeroEntries": 22812
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "968834d4a57bd732b4f5137eb3a4075604b2b52fa55adb04ace4386958cf5fbb",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 10504
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551768676972769e-11,
+      "u3": 1.4551283916814978e-11,
+      "p": 2.3282709476094108e-10
+     }
+    },
+    "j10": {
+     "file": "j10.json",
+     "sha256": "ddc66c0740a6a02dcbedf07bdda995b2b434c0facae9dd2dae75f68e8844e969",
+     "bytes": 450379,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "82f0b4b0bd215eda9862310bdc5fba19c18f77b62bd140cbaf8ee6cd4f435796",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 1614
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "1d0f57288bf37347fa62f121dd3fd1ca156d32acb224caf985b200b156be9beb",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 13479
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "038629d00b618beb5053dbf97f419e3d0a5b8f72e502f1ad9664d859b5eab832",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 9683
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551289047402133e-11,
+      "u3": 7.275940032128291e-12,
+      "p": 2.3282298107615801e-10
+     }
+    },
+    "j11": {
+     "file": "j11.json",
+     "sha256": "ed13e6b31fe5a9cd9d3f18434b41525d5bf451b97140c660ba958ba4c379b079",
+     "bytes": 450809,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "35f210e18345c85c6b6941b5731831d6975142909ab2687b46b0505419d9072d",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 2833
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "64277ee24c064daeba387f08d0806378282c696116c654de5edfa316f0c28528",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 11855
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "5d63eb5e2033f97e786d30774d3757f8d253d089f9a48d89c2515dbeaf8dc23c",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 10132
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551804462682285e-11,
+      "u3": 7.275949365077126e-12,
+      "p": 2.3280428197418932e-10
+     }
+    },
+    "j12": {
+     "file": "j12.json",
+     "sha256": "70fbffb34dcbdbddea6429178f660aba8c14b767128d29ad446822df44d50b50",
+     "bytes": 437123,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "95b11969d286434169c4eeaef0a7ee672ab4caf79f2b13d37c2edead1c70cb57",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 2547
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "a8d1626008c02b57c06dc07b8847e8ef00d543a4563f2ed119a162154da01560",
+       "maxNumeratorBits": 25,
+       "zeroEntries": 21523
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "85b55b74a29f9967ef1b5b258507dd4d855ca69d94d1c720b3b579d75ba56f3a",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 12059
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551886812052598e-11,
+      "u3": 1.4551450998407582e-11,
+      "p": 2.3282017515222076e-10
+     }
+    },
+    "j13": {
+     "file": "j13.json",
+     "sha256": "68e91d27fd0ee7fe94b458faee3dd441e6faac7c4d3e0306b6c6dfe195d1d526",
+     "bytes": 462428,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "a2a8dd95d79238bd8fccc69a09d4146e07b847d0152f6f48b8ab5c294ff20cfa",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 2295
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "6f874f7c55c1c98d5268d28dc4399dc24fdb7a1788cb60796db61d22e0ad3100",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 7356
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "8bd5216d124a760fd0e6ad2075a5593f9475e818bd0282a9aebc253ccdd9eaa4",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 7586
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551727551591057e-11,
+      "u3": 7.275849551601896e-12,
+      "p": 2.3282588799017999e-10
+     }
+    },
+    "j14": {
+     "file": "j14.json",
+     "sha256": "a6679de9d537f860ac4146a75c8d403bc256933f841cacbcef1016dad0f9043c",
+     "bytes": 442182,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "1aa5293b7e73e21b70f4e2b42429b65e77187f766f3aef78c592f2aa3bbeae49",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 1988
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "e405fd94290dd5ec8cedf9ace32d4f01279932f250906f0115d99b0e06698265",
+       "maxNumeratorBits": 25,
+       "zeroEntries": 20293
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "80dd59377abec9f54ecf769da8af7e2be7a9533553e1af3487a012eab3056e6d",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 10163
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551789027233974e-11,
+      "u3": 1.4551236663708301e-11,
+      "p": 2.3282685204081643e-10
+     }
+    },
+    "j15": {
+     "file": "j15.json",
+     "sha256": "d93071d640c62d55887bf75f8ad8ff4429cf051ac9e57104760e024042ae1814",
+     "bytes": 450389,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "b767f75ff15837b20231ca544ffee4a9d9d2d0ba2a8a29c3326a6b4e43edec69",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 2851
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "6e809467708c88d883fb0807ea494bf8d296bcca5a1dbc9cb1b8e457dd86057b",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 11841
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "4266af56da7d3a66b4b837da0e050083f7bbeb3b45a4897130e2a54e9042ba51",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 9263
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551741412123878e-11,
+      "u3": 7.275558081229341e-12,
+      "p": 2.32829549867095e-10
+     }
+    },
+    "j16": {
+     "file": "j16.json",
+     "sha256": "8da56c671dfd9e7ddbf87a34bdae6e4dce6c5faaaeb4fe16a5a6bcacb693a348",
+     "bytes": 449107,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "6cad4208f9306e70e85a63029887023a33d0bc4aa463ee70e9ce81ed9a2f21fe",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 3453
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "cd05055c6228600494b71dc73b840164a3f1e5231f055f5415b694b29ba178bf",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 11136
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "cbbf8925f7e7ce4440755ccbed0ffd655a4bb925b0c720162ea680d0ef0d27d9",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 9001
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551556069664593e-11,
+      "u3": 7.275782906378939e-12,
+      "p": 2.3282892693549149e-10
+     }
+    },
+    "j17": {
+     "file": "j17.json",
+     "sha256": "535d313bb42ba681fc1dad9ef497bf125da71c9c1e67515aa7e6b54b30e51b4b",
+     "bytes": 446162,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "eee8b3cc0ee12aa4ccfd0b0f1bcb4289afe2760e0fa2e56ce98b1d93d7dd18a3",
+       "maxNumeratorBits": 27,
+       "zeroEntries": 2753
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "4884adac081c16ed54b9e74fff126851ff02e78b824e753a1d3d59a12bc2245f",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 11136
+      },
+      "p": {
+       "precision": 32,
+       "numeratorSHA256": "d20175411456128abf9650f2842af80da079582239518d6e0ed7fd347db839f6",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 7989
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551834766673155e-11,
+      "u3": 7.275644526948681e-12,
+      "p": 1.1640965477814398e-10
+     }
+    },
+    "j18": {
+     "file": "j18.json",
+     "sha256": "2417d76482e7b729678bab89ee28350119f9acaffa52ae3e377ce5659e26ae59",
+     "bytes": 443590,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "53a880d642c879f0eec86d15ccbddc06ea7412b2baff706157e01b01d096624c",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 3581
+      },
+      "u3": {
+       "precision": 36,
+       "numeratorSHA256": "d9fcbce13ad424ada1fb10c17c8a5f0013ebfd7704f7e2002841749e4aa8d0b0",
+       "maxNumeratorBits": 25,
+       "zeroEntries": 13381
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "aa30e60c45dfd96b4b6cdfa4fcad3222b92b6dc6bd0809b51d6b0c965f8521ef",
+       "maxNumeratorBits": 26,
+       "zeroEntries": 10227
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.4551615321419612e-11,
+      "u3": 7.275693960612733e-12,
+      "p": 2.3282435266605168e-10
+     }
+    }
+   }
+  },
+  "odd": {
+   "boundarySet": 4,
+   "count": 25,
+   "directory": "Odd",
+   "shape": [
+    300,
+    150
+   ],
+   "precision": "per field (fields.jNN.arrays.*.precision)",
+   "bytes": 12949316,
+   "layout": {
+    "u1": "R_(m,l)(beta) P_(2l+1)(cos theta) with R_(m,0) = cos((2m+1) beta) and, for l >= 1, R_(m,l) = cos((2m+1) beta) - cos((2m+3) beta) = 2 sin(beta) sin(2(m+1) beta)",
+    "u2": "polar overwrite of u1 (not stored): u2[:, l] = -(D_l u1[:, l]) / ((2l+1)(2l+2)), D_0 = div_matrix(M, '10'), D_l = div_matrix(M, '1d') for l >= 1 ((M+1) x M), basis R_(m,l)(beta) sin(theta) P'_(2l+1)(cos theta), m = 0..M",
+    "u3": "(cos((2m+1) beta) - cos((2m+3) beta)) sin(2(l+1) theta)",
+    "p": "sin(2(m+1) beta) cos((2l+1) theta)"
+   },
+   "equation": "lfs(phi_j) = -Q psi_j - e_j: least-squares solution in the code-weighted L2 norm, lfs(phi) = Ubar.grad phi + phi.grad Ubar - lin(phi, p) the coercive linearization at the candidate (Spectral/operators.py, stored pressure sign), psi_j = sum_i V_ij b_i with V the eigenvectors of eig-besselbasis.mat over besselBasis 32 evaluated at x / 32 (rho = r / 32), e_j the residual",
+   "index": "j = 0..m-1 follows the eigenvalue order of the eigenpairs of eig-besselbasis.mat (decreasing)",
+   "solves": {
+    "solve-odd-0of2.npz": "a60b83257570e0cff7d1c7dcbd346f83bb4bad24a07cf6b6884ac53b96d379f1",
+    "solve-odd-1of2.npz": "628837ed565ff3e13e2cccc9cc1e3b1d6402ea44902c6cf1864098612e1a5406"
+   },
+   "solver": [
+    {
+     "stage": "solve-odd",
+     "indices": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+     ],
+     "iterations": 164,
+     "solve_grid": [
+      500,
+      350,
+      451
+     ],
+     "space": [
+      300,
+      150
+     ],
+     "merge_low": 8,
+     "boundary_set": 4,
+     "seconds": 606.7
+    },
+    {
+     "stage": "solve-odd",
+     "indices": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+     ],
+     "iterations": 159,
+     "solve_grid": [
+      500,
+      350,
+      451
+     ],
+     "space": [
+      300,
+      150
+     ],
+     "merge_low": 8,
+     "boundary_set": 4,
+     "seconds": 552.1
+    }
+   ],
+   "fields": {
+    "j00": {
+     "file": "j00.json",
+     "sha256": "164824d53f627035e6e981ff1ba27d4f9e2f150b4aaaf5f9600b83e26ecfaf4f",
+     "bytes": 530774,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 34,
+       "numeratorSHA256": "c69db6ed63a4c42a010d34d60a14920f0c8d3e00336b7d7c70162b33303aec95",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 845
+      },
+      "u3": {
+       "precision": 32,
+       "numeratorSHA256": "c09d4ee929eed8046c4c599a425047f59f80d37304f8499a799de27eeec82b55",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 20577
+      },
+      "p": {
+       "precision": 28,
+       "numeratorSHA256": "31c210efcf656acf948827cf9e38cf63a5d0c298d88920991ee108be4615241e",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 11179
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 2.9103303304084914e-11,
+      "u3": 1.1641416229304013e-10,
+      "p": 1.8625961782229171e-09
+     }
+    },
+    "j01": {
+     "file": "j01.json",
+     "sha256": "11212f79ef298e344d2be10af7610be82f572ee3e319263a2f55425c579f73a7",
+     "bytes": 557098,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 35,
+       "numeratorSHA256": "a35ce5543a04568618ba90ce681dbc264be301edb750adde975fbe14cbf53a55",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 514
+      },
+      "u3": {
+       "precision": 33,
+       "numeratorSHA256": "b145302225cae3d11badb8a51af713ec53eb0dcd4e1958483dedcadcdfcdf1ef",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 18412
+      },
+      "p": {
+       "precision": 29,
+       "numeratorSHA256": "f60e97d3b676fecfbc622b4fcb36bc45d9c13ef3bf12e4ca7e8032d44f50098c",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 7839
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 1.455029900291898e-11,
+      "u3": 5.820723641443556e-11,
+      "p": 9.313222126756194e-10
+     }
+    },
+    "j02": {
+     "file": "j02.json",
+     "sha256": "c33c59977b0faf333f923465088accb9dbb3ee13fc7ba696438996c001493bf1",
+     "bytes": 551312,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "894c6762342dcabc87e3536e3b143d1310bc58bcddffc38b757528bc96606055",
+       "maxNumeratorBits": 38,
+       "zeroEntries": 320
+      },
+      "u3": {
+       "precision": 33,
+       "numeratorSHA256": "4462ddea06b49d767a41fc3424b101af217acab3ff647fd6cb13b9bbccca1901",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 20500
+      },
+      "p": {
+       "precision": 29,
+       "numeratorSHA256": "a0984004e26a9b99e52bd9db7f0d8843575dafbb493d25f7497dd07fedf256d0",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 11584
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.275736717548854e-12,
+      "u3": 5.820747787817801e-11,
+      "p": 9.313082830419116e-10
+     }
+    },
+    "j03": {
+     "file": "j03.json",
+     "sha256": "825bf36c84c821f6296739ddfb3a5ffc74134b60ecda34f0de3c68e1ddffe5be",
+     "bytes": 549657,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "af524be1a220b7b6f374df59b0c697c152fc4b8323a1f6458f90390f2dd33942",
+       "maxNumeratorBits": 38,
+       "zeroEntries": 471
+      },
+      "u3": {
+       "precision": 33,
+       "numeratorSHA256": "cf3046fb1f1586fbf2202b49985503177f8bb31abceb3809c527519e4c897b89",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 20896
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "020dbdab7b5a5a4d39d5e6494049fccc0e6e2eec3b5b97a5a8525232d26ecb26",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 9992
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.275919493634173e-12,
+      "u3": 5.8206506664523046e-11,
+      "p": 4.656600684585228e-10
+     }
+    },
+    "j04": {
+     "file": "j04.json",
+     "sha256": "8afdbf840697b741b09086031c475753b9306ca7d51d6e5b27e522d528df0902",
+     "bytes": 536277,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "7f04ab8c3b4f256575a4b7c0abeac370ee237b68fa8181f00cca53013e7ffaa3",
+       "maxNumeratorBits": 38,
+       "zeroEntries": 701
+      },
+      "u3": {
+       "precision": 33,
+       "numeratorSHA256": "11f2593d9d3ab201c69d2f7cf88cbf117550c0a5faf3085ec563bc5a3b0da9d1",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 21546
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "db85968382fb40a850c11530eecedeb83940cc863f68aa524ab66d8b46f1b31d",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 13135
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.275937438668174e-12,
+      "u3": 5.8205326371061075e-11,
+      "p": 4.656591956968174e-10
+     }
+    },
+    "j05": {
+     "file": "j05.json",
+     "sha256": "2a889f276208beb7b5401d7b20cc295d71389194f1da736c9db3fb95b16475ba",
+     "bytes": 529027,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "2a126cf5fcb83fbc73e4c85a3f678b33d8416fe12c5984fe5b158aeab135e824",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 1523
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "9533c111aa766c543852d71b39642b5abb3a154edc2ec924f45eabfffc2ebb54",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 19689
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "c542d6b5c7f6c163e6f425c57a9200034393b535e95caf12c55db6b18d0e1c2f",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 14143
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.2759168318882405e-12,
+      "u3": 2.9100525403841977e-11,
+      "p": 4.656487129236887e-10
+     }
+    },
+    "j06": {
+     "file": "j06.json",
+     "sha256": "59cd61dc5f0ddee33cca57664e1585cda5a9fcc4bbcc3bc1ef2fdfd947eb1064",
+     "bytes": 528729,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "94dd99e4ea9c07a1720acb41db5a9343bcd0035f015bbdb4d18e15c7ab1d2b34",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 791
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "fe750ecf801312391e99a0a17807ba495ab83607e824c2a81e7b793e6ca63d0b",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 21018
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "7ec2eb28e50c8cc7e89f7b0c2a88fe30f2df58f6c44813759c258cc1014aa54e",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 14422
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.275944149747696e-12,
+      "u3": 2.9103177232232612e-11,
+      "p": 4.6565841555549965e-10
+     }
+    },
+    "j07": {
+     "file": "j07.json",
+     "sha256": "3c8238b147dd6adeb92c349c8d42b9e60c4e22b55a0e37ba5a44d50a39ffd0e5",
+     "bytes": 558017,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "2b916d23aac5c6e3911215b6365bb1e916041088e02d87878b869d10476b12a7",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 178
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "badac4b7f02a7f1ff1282528910d850b71341bf147375efaed1484304614c097",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 8449
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "0671788059e11929ea4cfa22e019df8fcbc7fc6b8fcf5d34014ebd7c9ba47387",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 6151
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.637863468533517e-12,
+      "u3": 1.4551817255445703e-11,
+      "p": 2.3281682802581288e-10
+     }
+    },
+    "j08": {
+     "file": "j08.json",
+     "sha256": "9bb7aa3c00f4336d00990aad7b11b55354451ed0af7fe6b188f3b0b6dee8ffcb",
+     "bytes": 526300,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 36,
+       "numeratorSHA256": "fcc7f35a4c35f47c82cae1f8398f2c4b797fbbab2176ea1fc1cda33a99e7e306",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 624
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "3296e26636f978ec9b1d2838555058ac3624e2579b8746f0e91a66df20e83565",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 19241
+      },
+      "p": {
+       "precision": 30,
+       "numeratorSHA256": "4e7bd8179573e70f6c5e4930cb8cdeb6ea6b9b9683a960f6d6cf717c2623b126",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 12064
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 7.2757681430775205e-12,
+      "u3": 2.9102489192094774e-11,
+      "p": 4.656231801649216e-10
+     }
+    },
+    "j09": {
+     "file": "j09.json",
+     "sha256": "a1e88fb6c26d0b2f4c2c72810bc9ed3f9467b06183c6287e332e69481a2f402f",
+     "bytes": 544368,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "2ea39a14820431660323de039a5a152b4f2fcff6732cc44b7958bf58fa270661",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 228
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "49a64a46344b3e3c7f609d7784ade04eb16dfbbcc6087565fc8800a895cfc39b",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 20876
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "e77464ef1b3b8c0b5aa767622166147bcc6245279b9bfc539bca9f8a9d3d0853",
+       "maxNumeratorBits": 34,
+       "zeroEntries": 8732
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6378527482798095e-12,
+      "u3": 2.910351010209679e-11,
+      "p": 2.3282768271663765e-10
+     }
+    },
+    "j10": {
+     "file": "j10.json",
+     "sha256": "6999a2fa2dc743f15cdf12e5bd0b47d197041f0db1f2cf6d109c6b9483879053",
+     "bytes": 534940,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "2af6c62e9e32bd546fd8e9a033aac30838e840ef9d0eba49ddc2f815eb4ec9f4",
+       "maxNumeratorBits": 37,
+       "zeroEntries": 258
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "792407ae6f27b5ec4c5b12dcac88d9b185d120a07729a1cad0650cf15f751165",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 21209
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "c2a69b6983aa4e0946711a7fa1b2269e689a3d243df8bed53ea95de1aa304350",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 9250
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6377675922443453e-12,
+      "u3": 2.9101925662809473e-11,
+      "p": 2.328264124058137e-10
+     }
+    },
+    "j11": {
+     "file": "j11.json",
+     "sha256": "940f6e9ec2efdae05a1ca6c5d3bad0a1a50caf6e754976fd58ff526420cf438b",
+     "bytes": 519963,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "c31784d76d76965ff22b5b879423eeb3811647d9f5fc5707c1bba714dacaf28d",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 621
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "ee2689bfae5b0a00d7c7017a55cccff7714efa2bb4feb9c0dcfd5d63f874000e",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 21535
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "718f84a23e94fe0aa656b94a3819ff4382407ec656d24db47b3f49c0cf9c2b8e",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 7287
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379760205961715e-12,
+      "u3": 2.9102254202517496e-11,
+      "p": 2.3282540946347916e-10
+     }
+    },
+    "j12": {
+     "file": "j12.json",
+     "sha256": "f9e499fa5176f344c700c74fcd9368efe2b0d70f60121b510b249507898d2e5e",
+     "bytes": 527420,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "8197d9c8f25901abeeb17e80666cd7a0b04c47d2b4a62b2688fa44be79a22016",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 378
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "48db8cd399487c5e051b891e6545b4dfdcb7f76e12a53b6787b327ad4bcd46cc",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 22308
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "176235fda00c7c094ffe4115baaee7970132b4799a38ebc7db8d84838c3103f4",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 9010
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.63797829368295e-12,
+      "u3": 2.9102796982701857e-11,
+      "p": 2.328255598747756e-10
+     }
+    },
+    "j13": {
+     "file": "j13.json",
+     "sha256": "c5cc552a26231737108f7a16031bcd8b8cb49f01b95accb39f0670234ba0f338",
+     "bytes": 497608,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "a67c73b0d3da26c310f1058716941753ef5c7d7b0b54055ee7f294ec9bd3f6e5",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 2174
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "0d1f591305dd63e864e9519966eddc367c990343f4acad422ed6d163ef7126b9",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 23855
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "f26d5d5249517acc95a41e05c839a5441d241e2775feba35c8ae9919ef3b66b7",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 13607
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379727806990257e-12,
+      "u3": 2.9100061434878043e-11,
+      "p": 2.3282649177018304e-10
+     }
+    },
+    "j14": {
+     "file": "j14.json",
+     "sha256": "0e93bde7fcefe8baeee506f8028917c1dec291c8c42cafc9538b623f787d74a7",
+     "bytes": 509413,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "265b69d3dfda1df973a34a8454e9372f0aec55d41dc25ea46ad1022dcf1b3060",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 863
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "a18ab3ea65f6396e09c24fc0a31348cabd766fe10212c6548ada4f499b7bc760",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 23625
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "4aea1e93d64db8c50db293270d41396b87d59152caa9e77595611a20f5cf4daa",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 13015
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.637944793636683e-12,
+      "u3": 2.9103596190396262e-11,
+      "p": 2.328260237152003e-10
+     }
+    },
+    "j15": {
+     "file": "j15.json",
+     "sha256": "038c2cd08845414f78c8bddb44b6a6f3802a527d2facb9880d002f722fb0a291",
+     "bytes": 466061,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "94ec236ac29c14cbb772cb0389d1814db3d4d74449948e5f2caaa58aa1c07be3",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 952
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "4227c1edc43541587d0ff9592a324a4d4c713337d17b6b326281a4cc59fbe105",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 25839
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "f47478b136fff16fa3ff010577252698a285ab8977772f38e701933c590484cf",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 12439
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379779589610195e-12,
+      "u3": 2.9103748668220022e-11,
+      "p": 2.3281113008614984e-10
+     }
+    },
+    "j16": {
+     "file": "j16.json",
+     "sha256": "b6251359b19e73d4cc305ea46ef7284db445388060e77ceae14e34d00a249a84",
+     "bytes": 522273,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "350cd7081abd4167e8d72748522ed7277b94ca5f9d80a61675e7c3ab691e9812",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 509
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "5e4e6f77b6f0f14346705431ff388439efd788e347be23f82ff1ebe24d496804",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 18247
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "00517e8b49bd62f421a6166e6e043a979cfb12b2250474faebb57da11862716c",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 12887
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6378241638486153e-12,
+      "u3": 1.4551243750303575e-11,
+      "p": 2.3282953044989132e-10
+     }
+    },
+    "j17": {
+     "file": "j17.json",
+     "sha256": "51e82bd5be3788343e9cc2455ff75cdff4566197a93fec191754710e3d4cfb85",
+     "bytes": 487517,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "e0a5d150eafe329090a5bbcfd0e903749fd3509019bdd745c74df1d69e024681",
+       "maxNumeratorBits": 35,
+       "zeroEntries": 1214
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "d40cf5f3167ca7354b690f98f054b4220a185305261ef2c5d243e57a7889d577",
+       "maxNumeratorBits": 31,
+       "zeroEntries": 24051
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "e8f9ef35c1c11d5ad5312ea0338258de48a4c4475918984bc63e02f60d828ecd",
+       "maxNumeratorBits": 31,
+       "zeroEntries": 13394
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.637936134726912e-12,
+      "u3": 2.9103353399556875e-11,
+      "p": 2.3282882413120584e-10
+     }
+    },
+    "j18": {
+     "file": "j18.json",
+     "sha256": "920f6f5a88182b827903666005311d89822ede1b533287dbacaab201bfa99904",
+     "bytes": 511988,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "2ca15e74221ceccf38dea200e16241c7597a4de028be3e981e7e83974b92f331",
+       "maxNumeratorBits": 35,
+       "zeroEntries": 628
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "42f50aaff86a09ba6808e0a69ae01393fcba714cfc01d53fe561bdb9f7835bf9",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 16877
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "2fa2a76fe5532c731552c79f0cc82c0f55e8615395c81139011c76f2e243ffa4",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 11312
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379575720551863e-12,
+      "u3": 1.4551853940489604e-11,
+      "p": 2.3281966031730603e-10
+     }
+    },
+    "j19": {
+     "file": "j19.json",
+     "sha256": "e2cbeae9aca69cb12036072cb72b138ebc5bda11c807ba74e5d99487b70a174e",
+     "bytes": 508400,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "b1e10955635b8005296ea81ce5cdbe9417717a6741672ec6e211bd615e41211b",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 545
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "f8f7abb578afe9f6697808817943a6d09c304f6ac5e4ee1720047d30281ee23f",
+       "maxNumeratorBits": 31,
+       "zeroEntries": 23369
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "957da5ae6bbf4f62cb64f589a1ea47beb1bd5ae9861e5b2a0a12702ebdf9920b",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 11359
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379216891189808e-12,
+      "u3": 2.9103761338769618e-11,
+      "p": 2.3281125270514295e-10
+     }
+    },
+    "j20": {
+     "file": "j20.json",
+     "sha256": "5dc2c078b11dd344ab56cd7b5766e3d7e76033aad274de5ed4f45b2d90682828",
+     "bytes": 471015,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "05721c712724982eabdc970d581a06d8100447bdd981055e7353cbc50e3715a7",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 1321
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "bc8eb9410e6932305538483f3847169fb23aaa7575b55ced66a4f95a0497c9e4",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 24358
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "2330a03d8ad91ede13f55037e73665fdb931c5145782df5edb4bd08817465b00",
+       "maxNumeratorBits": 30,
+       "zeroEntries": 13593
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.637937570937809e-12,
+      "u3": 2.9103361438073666e-11,
+      "p": 2.328246641182479e-10
+     }
+    },
+    "j21": {
+     "file": "j21.json",
+     "sha256": "91d7ba5f26c2318fdc5c5fbf96fda14c1696172bbd11db681b9a690695de91ee",
+     "bytes": 518163,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "b0303b90f9c92079b57250ae25baecc08b4d6221380e8c65bc7da8d813669999",
+       "maxNumeratorBits": 36,
+       "zeroEntries": 500
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "33f64df9ba3a8926f0c8e57f2d4768fd5d7a897099c7e533671a0555d9922c53",
+       "maxNumeratorBits": 33,
+       "zeroEntries": 18185
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "8ec7333cc31d04d48df03c089a5b1cb5af692b68a9c3126e158eb5cb974508ee",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 11677
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6378790479931452e-12,
+      "u3": 1.4551398026705714e-11,
+      "p": 2.3282999201395938e-10
+     }
+    },
+    "j22": {
+     "file": "j22.json",
+     "sha256": "9ea6c1aff8466880c4a571e3060d50f80cfc069d09420fa33245ccbed175bf4a",
+     "bytes": 467990,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "591341d62ed764df4d44635622bade2f2bf0b70bdbd74e76a031d26d25d0efd5",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 872
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "0935e7e27fb4cb402deba219024860fa50713cd74002ee631ccac176b879df4d",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 26529
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "7d0b2fdd251d1889a27d079a3dffcb022f588222c353877e3ff92a475f7a78ce",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 14324
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6379701550896675e-12,
+      "u3": 2.909911205162274e-11,
+      "p": 2.3282761268158225e-10
+     }
+    },
+    "j23": {
+     "file": "j23.json",
+     "sha256": "10cf057bafe710b064994709f413f5eba01fe24ff8afb9631e47b05dce21f7f0",
+     "bytes": 513649,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "74d7340db110e7e7adab7e94df1156909c642f58ae191a9fd70953c411c2c748",
+       "maxNumeratorBits": 35,
+       "zeroEntries": 461
+      },
+      "u3": {
+       "precision": 35,
+       "numeratorSHA256": "9d65bcc96470352ed83379a0864b78516896cdf8fa5806446ec367d8a16a2342",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 18037
+      },
+      "p": {
+       "precision": 31,
+       "numeratorSHA256": "59fbf6fcd76c1ad25360a9dd3a0384bb8ce91d8a30d5b661d4baa83f1feb886e",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 11408
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.637766513576916e-12,
+      "u3": 1.4551661597344321e-11,
+      "p": 2.3282821597386726e-10
+     }
+    },
+    "j24": {
+     "file": "j24.json",
+     "sha256": "7d2e0aa0fab62740944dff60c5ab0b31702898e1a5b7d9443a71c4dd5e1508f0",
+     "bytes": 481357,
+     "shape": [
+      300,
+      150
+     ],
+     "arrays": {
+      "u1": {
+       "precision": 37,
+       "numeratorSHA256": "52fd81e6645dd442a2135cee929cc56afbd7e7bf1f5a42ae609fa60fc21aed6c",
+       "maxNumeratorBits": 32,
+       "zeroEntries": 369
+      },
+      "u3": {
+       "precision": 34,
+       "numeratorSHA256": "2497a5e070b5e5f3d8e3c1b445b6a3a76014c37c0e734c51a2930e7c1995e092",
+       "maxNumeratorBits": 28,
+       "zeroEntries": 25566
+      },
+      "p": {
+       "precision": 32,
+       "numeratorSHA256": "2bfd76522fa806c87c4445c91ae2f6c6da834dfbff9a3491eef627f447abcb01",
+       "maxNumeratorBits": 29,
+       "zeroEntries": 6556
+      }
+     },
+     "maxRoundingChange": {
+      "u1": 3.6376822896559994e-12,
+      "u3": 2.910293678310302e-11,
+      "p": 1.1641407641668191e-10
+     }
+    }
+   }
+  }
+ },
+ "scripts": {
+  "ball_input.py": "ec34c048930e3a24f0163e91d21ce044003e21d223a4e4b311a2aeef35bc92e6",
+  "dual_solver.py": "a31774c72f2ac2e0b6e496c6cbcc349f9b5bd2a9c2e57994801d952bd4377051",
+  "energy_space.py": "48b283a5fb6ce4564ea931d4e867f6a1af3bbaf5f513ccb1db5a8ee1d355700d",
+  "field_words.py": "41a13de444db90ae6999ba4289e38ac70cf410c4823b6f41771820bf70ad77cc",
+  "finite-rank-fields.py": "424420c2e7e46fa0b59900da1f3183edf6505e2e178535a67bef469116489f0a",
+  "Spectral/ball_modes.py": "48966612e24f2f1c6d940c9dbf8fd6cb44d01cfc20e44c9127340c247cf9cbc6",
+  "Spectral/ddarith.py": "2718effe5df06535f63cbdb3080189ab24da0cd628b2e60632571402e3656c8a",
+  "Spectral/lsq_solver.py": "0afaf917ba2d25307197de8c12686cda667be9809f76670b9eddac1d1ae6d846",
+  "Spectral/operators.py": "e9beda21c7451aedb4823a0b314740f671f26056137a4f7ce2497c7f78825ed2",
+  "Spectral/quadrature.py": "98853195579b1f9b19396e3409ab181c3ad4be63eff86ab1965775bf5fbc4644",
+  "Spectral/spectral_basis.py": "7480b4102ec8e55743eb2dcaca5617e8739e9f4a533034d6b96b31085c8fb694",
+  "Spectral/validate-spectral-solver.py": "e38731c405b165ee234a301e93ebd1e31594f4351a84513f37a19c179480a50d"
+ }
+}

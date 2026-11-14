@@ -1,0 +1,102 @@
+{
+  "source_commit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+  "source_repository": "https://github.com/Robertboy18/BlowupZoo",
+  "leanpde_commit": "a76a3f90bb54d8a3a419593417c0e31df60ea346",
+  "leanpde_repository": "https://github.com/Robertboy18/PDEAtlas",
+  "leancas_commit": "7e2b59f2a42cad9fff2ed591a385cff410542ce2",
+  "leancas_repository": "https://github.com/Robertboy18/SymLean",
+  "reader_date": "2026-10-19",
+  "verification_record_date": "2026-10-09",
+  "source_paths": {
+    "BlowupZoo": [
+      "DeGregorio/Blowup.lean",
+      "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral.lean",
+      "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/CurvatureVariation.lean",
+      "DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral/Kernel.lean",
+      "DeGregorio/Certificates/Residual/Canonical/LeftNormalizedIntegral.lean",
+      "DeGregorio/Certificates/Residual/Canonical/RightNormalizedIntegral/ModelIntegral/Canonical.lean",
+      "DeGregorio/Certificates/Residual/Convolution/DerivativeIntegral.lean",
+      "DeGregorio/Certificates/Residual/Convolution/GlobalRemainder.lean",
+      "DeGregorio/Certificates/Residual/Convolution/LeftDerivativeQuadrature.lean",
+      "DeGregorio/Certificates/ScalarClosure.lean",
+      "DeGregorio/Certificates/SlopeResidual/Global.lean",
+      "DeGregorio/Dynamics/Continuation/Extension.lean",
+      "DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+      "DeGregorio/Dynamics/Continuation/Maximal.lean",
+      "DeGregorio/Dynamics/Continuation/PhysicalAssembly.lean",
+      "DeGregorio/Dynamics/Convergence/Stationary.lean",
+      "DeGregorio/Dynamics/Convergence/Weighted.lean",
+      "DeGregorio/Dynamics/Physical/Clock.lean",
+      "DeGregorio/Dynamics/Physical/Convergence.lean",
+      "DeGregorio/LinearStability/Energy.lean",
+      "DeGregorio/LinearStability/VelocityMoments.lean",
+      "DeGregorio/Profiles/Approximation/Error.lean",
+      "DeGregorio/Profiles/Reconstruction/Spline.lean",
+      "DeGregorio/Stability/Bootstrap/H1Bound.lean",
+      "DeGregorio/Stability/Forcing/Energy.lean",
+      "DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/TraceBudget.lean",
+      "DeGregorio/Stability/Nonlocal/Canonical/Profile.lean",
+      "DeGregorio/Stability/Refined/Canonical/Certificate.lean",
+      "DeGregorio/Stability/Refined/Canonical/GramBounds.lean",
+      "DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Canonical.lean"
+    ],
+    "LeanPDE": [
+      "PDE/Analysis/Approximation/Splines/HermiteResidual.lean",
+      "PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+      "PDE/Analysis/LinearAlgebra/WeightedGram.lean",
+      "PDE/Analysis/Stability/EnergyBarrier.lean",
+      "PDE/Fluid/DeGregorio/DynamicRescaling/Limit/Normalization.lean",
+      "PDE/Fluid/DeGregorio/DynamicRescaling/Reconstruction.lean",
+      "PDE/Fluid/DeGregorio/DynamicRescaling/TimeDerivative.lean"
+    ],
+    "LeanCAS": [
+      "CAS/Calculus/Euclidean.lean",
+      "CAS/Continuum/Interval/Rational/TranslatedLogPanel.lean",
+      "CAS/Expr/Syntax.lean",
+      "CAS/Integration/Planner.lean",
+      "CAS/Numerics/Json.lean",
+      "CAS/Numerics/Tactic.lean"
+    ]
+  },
+  "manuscript_sha256": "d486331b4aecf701456edf42a70dd1364bc9089a3a74acaa545b64d9c43bf04a",
+  "description": "Website exposition derived locally; original manuscript files are neither modified nor packaged.",
+  "verification_status_sha256": "9783d4cf9389f3421b94a6e4d91ac3704d0b3e620bbf1749511fa47bff703304",
+  "exposition_revision": "Expanded supported-H² continuation and explicit weighted-to-H¹ estimate; original-paper correspondence; unified notation; archived historical verification evidence; exact energy-barrier illustration; appendix and introductory cleanup. Conclusion, rotatable space-time illustration, and source-extracted Lean module import network. Removed repeated interface commentary and navigation prompts; selection details appear on request. Moved declaration index and reproduction commands to a separate reproducibility record; retained weighted-identity proofs as Appendix A. Moved verification history out of the mathematical paper to the reproducibility record; Related work and Conclusion are sections 7 and 8. Moved the five-stage proof roadmap directly after the main theorem, followed by the default 3D space-time view; clarified headings and renumbered introductory sections and equations. Source excerpts, module maps and the float witness now read BlowupZoo 3184dbc1, LeanPDE a76a3f90, the LeanPDE version BlowupZoo builds against, and SymLean 7e2b59f2, the computer algebra system that this LeanPDE builds on.",
+  "brand_asset_paths": [
+    "Blueprint/Assets/Brand/logo-light.webp",
+    "Blueprint/Assets/Brand/logo-dark.webp",
+    "Blueprint/Assets/Brand/favicon.png"
+  ],
+  "author": {
+    "name": "Robert Joseph George",
+    "affiliation": "California Institute of Technology",
+    "source": "Author-supplied name and affiliation"
+  },
+  "visualization": {
+    "data_source": "DeGregorio/Certificates/SlopeResidual/candidates.json",
+    "source_commit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+    "display": "Selected stored smoothed nodal values, odd reflection and a polyline; illustrative constant-rate rescaling, not a PDE simulation.",
+    "space_time": "Orthographic view of the same selected nodal samples and illustrative constant-rate rescaling; physical and rescaled time slices, not a PDE simulation."
+  },
+  "verification_archive": {
+    "manifest": "assets/verification/manifest.json",
+    "recorded_build_head": "cfc2667ef4f43b2e95c7b7f36a7e3e23a2fda1a0",
+    "scope": "Original 9 October run records of an earlier LeanPDE working tree, not a verification of the current source revisions."
+  },
+  "module_network": {
+    "root": "DeGregorio.Blowup",
+    "source_commit": "3184dbc1318e8333c657c0eaf5c1c14e4e41e9a3",
+    "leanpde_commit": "a76a3f90bb54d8a3a419593417c0e31df60ea346",
+    "leancas_commit": "7e2b59f2a42cad9fff2ed591a385cff410542ce2",
+    "local_modules": 1510,
+    "blowupzoo_modules": 656,
+    "leanpde_modules": 585,
+    "leancas_modules": 269,
+    "local_imports": 3597,
+    "external_boundary_modules": 290,
+    "logical_layers": 89,
+    "extraction": "Pinned Git blobs; Lean import headers; no compiler or theorem dependency tracing.",
+    "layout": "Radial shortest import paths, retaining all local import edges.",
+    "verification_scope": "Source structure only; historical run evidence is recorded separately."
+  }
+}

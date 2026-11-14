@@ -1,0 +1,174 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+import NavierStokes.Iteration.Mixed.CandidateAssembly
+import NavierStokes.Waves.Physical.Particular
+
+/-!
+# Finite background bounds from the raw increments
+
+Proposition 9.9 bounds the fixed background and initialization by
+`C_m q^(-K_m) (1 + |log q|)^(P_m)` and each later correction by Lemma 9.8.
+The raw-stage interface starts at index one, so the bound for the
+initialized stage is a separate hypothesis. Together with the raw increment
+bounds it controls every finite prefix with one derivative-loss function,
+independent of the number of stages.
+
+## Main definitions
+
+* `stageVelocity`: the velocity of one stage.
+* `initialBackgroundLoss`: the loss of the prefixes starting from the initialized stage.
+
+## Main results
+
+* `mixed_background_from_initial`: the bounds control every finite mixed prefix.
+
+## References
+
+* OpenAI, *Finite time blowup for Navier–Stokes*,
+  [PDF](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
+  The proof of Proposition 9.9, Step 1: the bounds for the fixed background and initialization;
+  Lemma 9.8: the finite partial sums, with `K_m` independent of `j`.
+-/
+
+noncomputable section
+
+namespace NavierStokes.MixedFiniteBackground
+
+open Set Filter DiagonalResidual ProblemStatement
+open scoped ContDiff Topology BigOperators
+
+section General
+
+variable {D V : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- The raw stage bounds give each positive stage a jet rate. -/
+private theorem raw_jetRate {l : Filter D} {q : D → ℝ} {A : ℕ → D → V}
+    {g L : ℕ → ℝ} {C : ℕ → ℕ → ℝ} {S : Set D}
+    (hraw : CutStageEstimates.RawStageBounds q A g L C (fun _ _ ↦ 0) S)
+    (hS : ∀ᶠ x in l, x ∈ S) (hq : ∀ᶠ x in l, 0 < q x ∧ q x ≤ 1)
+    {j : ℕ} (hj : 1 ≤ j) (m : ℕ) :
+    JetRate l q (A j) m (g j - L m) := by
+  refine ⟨max (C j m) 0, le_max_right _ _, ?_⟩
+  filter_upwards [hS, hq] with x hx hqx
+  have hb : ‖iteratedFDeriv ℝ m (A j) x‖ ≤ C j m * q x ^ (g j - L m) := by
+    simpa only [Real.rpow_zero, mul_one] using hraw j hj m x hx hqx.2
+  exact hb.trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
+    (Real.rpow_nonneg hqx.1.le _))
+
+omit [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedSpace ℝ V] in
+/-- A prefix of length `N + 1` is the prefix of length `N` plus stage `N`. -/
+private theorem uncutPrefix_succ (A : ℕ → D → V) (N : ℕ) :
+    DiagonalJetBounds.uncutPrefix A (N + 1) =
+      fun x ↦ DiagonalJetBounds.uncutPrefix A N x + A N x := by
+  funext x
+  exact Finset.sum_range_succ (fun j ↦ A j x) N
+
+/-- A nonempty prefix has the jet rate of its stages when stage zero and every positive stage have
+it. -/
+private theorem nonemptyPrefix_jetRate {l : Filter D} {q : D → ℝ} {A : ℕ → D → V}
+    {U : Set D} {m : ℕ} {r : ℝ}
+    (hU : IsOpen U) (hlU : ∀ᶠ x in l, x ∈ U)
+    (hA : ∀ j, ContDiffOn ℝ ∞ (A j) U)
+    (hzero : JetRate l q (A 0) m r)
+    (hpos : ∀ j, 1 ≤ j → JetRate l q (A j) m r) (J : ℕ) :
+    JetRate l q (DiagonalJetBounds.uncutPrefix A (J + 1)) m r := by
+  induction J with
+  | zero =>
+    have he : DiagonalJetBounds.uncutPrefix A (0 + 1) = A 0 := by
+      funext x
+      simp [DiagonalJetBounds.uncutPrefix]
+    rw [he]
+    exact hzero
+  | succ J ih =>
+    rw [show J.succ + 1 = (J + 1) + 1 from rfl, uncutPrefix_succ]
+    exact ih.add (hpos (J + 1) (by omega)) hU hlU
+      (ContDiffOn.sum (fun j _ ↦ hA j)) (hA (J + 1))
+
+end General
+
+/-- The velocity of stage `j`: the curl of its potential plus its direct part. -/
+noncomputable def stageVelocity (A B : ℕ → VelocityField) (j : ℕ) : VelocityField :=
+  fun x ↦ SpatialCurl.spatialCurl (A j) x + B j x
+
+/-- The uncut velocity with no positive stage is the velocity of stage zero. -/
+theorem uncutVelocity_zero (A B : ℕ → VelocityField) :
+    MixedDiagonalResidual.uncutVelocity A B 0 = stageVelocity A B 0 := by
+  have hA : DiagonalJetBounds.uncutPrefix A (0 + 1) = A 0 := by
+    funext x
+    simp [DiagonalJetBounds.uncutPrefix]
+  have hB : DiagonalJetBounds.uncutPrefix B (0 + 1) = B 0 := by
+    funext x
+    simp [DiagonalJetBounds.uncutPrefix]
+  funext x
+  change SpatialCurl.spatialCurl (DiagonalJetBounds.uncutPrefix A (0 + 1)) x +
+    DiagonalJetBounds.uncutPrefix B (0 + 1) x =
+    SpatialCurl.spatialCurl (A 0) x + B 0 x
+  rw [hA, hB]
+
+/-- The uncut velocity is the prefix sum of the stage velocities on an open set of smoothness. -/
+private theorem uncutVelocity_eq_stagePrefix {U : Set SpaceTime} (hU : IsOpen U)
+    (A B : ℕ → VelocityField) (hA : ∀ j, ContDiffOn ℝ ∞ (A j) U) (J : ℕ) :
+    EqOn (MixedDiagonalResidual.uncutVelocity A B J)
+      (DiagonalJetBounds.uncutPrefix (stageVelocity A B) (J + 1)) U := by
+  intro x hx
+  have hcurl := PhysicalParticularWave.spatialCurl_finset_sum (Finset.range (J + 1)) A
+    (fun j _ ↦ (hA j).contDiffAt (hU.mem_nhds hx) |>.differentiableAt (by simp))
+  change SpatialCurl.spatialCurl (fun w ↦ ∑ i ∈ Finset.range (J + 1), A i w) x +
+    (∑ i ∈ Finset.range (J + 1), B i x) =
+    ∑ i ∈ Finset.range (J + 1), (SpatialCurl.spatialCurl (A i) x + B i x)
+  rw [hcurl]
+  rw [Finset.sum_add_distrib]
+
+/-- The loss `max (Lzero m) (max (LA (m + 1)) (LB m))` of the prefixes that start from the
+initialized stage. -/
+noncomputable def initialBackgroundLoss (Lzero LA LB : ℕ → ℝ) (m : ℕ) : ℝ :=
+  max (Lzero m) (max (LA (m + 1)) (LB m))
+
+/-- The initialized stage bound and the raw increment bounds control every finite mixed prefix. -/
+theorem mixed_background_from_initial {l : Filter SpaceTime} {q : SpaceTime → ℝ}
+    {A B : ℕ → VelocityField} {g LA LB Lzero : ℕ → ℝ}
+    {CA CB : ℕ → ℕ → ℝ} {U S : Set SpaceTime}
+    (hU : IsOpen U) (hlU : ∀ᶠ x in l, x ∈ U)
+    (hS : ∀ᶠ x in l, x ∈ S) (hq : ∀ᶠ x in l, 0 < q x ∧ q x ≤ 1)
+    (hA : ∀ j, ContDiffOn ℝ ∞ (A j) U)
+    (hB : ∀ j, ContDiffOn ℝ ∞ (B j) U)
+    (hrawA : CutStageEstimates.RawStageBounds q A g LA CA (fun _ _ ↦ 0) S)
+    (hrawB : CutStageEstimates.RawStageBounds q B g LB CB (fun _ _ ↦ 0) S)
+    (hg : ∀ j, 1 ≤ j → 0 ≤ g j)
+    (hzero : ∀ m, JetRate l q (MixedDiagonalResidual.uncutVelocity A B 0) m (-Lzero m))
+    (J m : ℕ) :
+    JetRate l q (MixedDiagonalResidual.uncutVelocity A B J) m
+      (-initialBackgroundLoss Lzero LA LB m) := by
+  have hLzero : Lzero m ≤ initialBackgroundLoss Lzero LA LB m := le_max_left _ _
+  have hLA : LA (m + 1) ≤ initialBackgroundLoss Lzero LA LB m :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  have hLB : LB m ≤ initialBackgroundLoss Lzero LA LB m :=
+    (le_max_right _ _).trans (le_max_right _ _)
+  have hcurl (j : ℕ) : ContDiffOn ℝ ∞ (SpatialCurl.spatialCurl (A j)) U := by
+    intro x hx
+    exact (SpatialCurl.contDiffAt_spatialCurl ((hA j).contDiffAt (hU.mem_nhds hx))
+      (by simp)).contDiffWithinAt
+  have hstage (j : ℕ) : ContDiffOn ℝ ∞ (stageVelocity A B j) U :=
+    (hcurl j).add (hB j)
+  have hinit : JetRate l q (stageVelocity A B 0) m
+      (-initialBackgroundLoss Lzero LA LB m) := by
+    have hz := (hzero m).weaken hq (neg_le_neg hLzero)
+    rwa [uncutVelocity_zero] at hz
+  have hpos (j : ℕ) (hj : 1 ≤ j) : JetRate l q (stageVelocity A B j) m
+      (-initialBackgroundLoss Lzero LA LB m) := by
+    have hgain := hg j hj
+    have ha := ((raw_jetRate hrawA hS hq hj (m + 1)).spatialCurl hU hlU (hA j)).weaken hq
+      (show -initialBackgroundLoss Lzero LA LB m ≤ g j - LA (m + 1) by linarith)
+    have hb := (raw_jetRate hrawB hS hq hj m).weaken hq
+      (show -initialBackgroundLoss Lzero LA LB m ≤ g j - LB m by linarith)
+    exact ha.add hb hU hlU (hcurl j) (hB j)
+  exact (nonemptyPrefix_jetRate hU hlU hstage hinit hpos J).congr_on hU hlU
+    (uncutVelocity_eq_stagePrefix hU A B hA J).symm
+
+end NavierStokes.MixedFiniteBackground

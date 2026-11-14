@@ -1,0 +1,32 @@
+{
+  "id": "library",
+  "title": "The analysis underneath",
+  "chapter": "the-analysis-underneath",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.Lit.potential_theory_R2",
+      "title": "The five facts of planar potential theory"
+    },
+    "BoussinesqBlowup.PotentialTheoryR2",
+    "BoussinesqBlowup.Lit.newtonian",
+    "BoussinesqBlowup.Lit.schauder",
+    "BoussinesqBlowup.Lit.harmonicInterior",
+    "BoussinesqBlowup.Lit.weyl",
+    "BoussinesqBlowup.Lit.sobolevEmbedding",
+    {
+      "name": "BoussinesqBlowup.Lit.bogovskii_annulus_R2",
+      "title": "A Bogovskii operator on every annulus"
+    },
+    "BoussinesqBlowup.BogovskiiAnnulusR2",
+    "BoussinesqBlowup.Lit.div_bogPiece",
+    "BoussinesqBlowup.Lit.CalderonZygmund.cotlarStein",
+    "BoussinesqBlowup.Lit.CalderonZygmund.marcinkiewicz_weak11_strong",
+    "BoussinesqBlowup.Lit.CalderonZygmund.eLpNorm_fderiv_bogOp_le",
+    "BoussinesqBlowup.Analysis.IsSeedProfile",
+    "BoussinesqBlowup.Analysis.Pres",
+    "BoussinesqBlowup.Analysis.abs_iteratedPartialDeriv_comp_clm_le",
+    "BoussinesqBlowup.Kit.ode_exists_global",
+    "BoussinesqBlowup.Kit.volterra_exists_local"
+  ]
+}

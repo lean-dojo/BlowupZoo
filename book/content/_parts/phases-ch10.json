@@ -1,0 +1,14 @@
+{
+  "id": "force",
+  "title": "A force that stays smooth",
+  "chapter": "a-force-that-stays-smooth",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero",
+      "title": "The layer parameter tends to zero"
+    },
+    "BoussinesqBlowup.CurlInversion.recOp",
+    "BoussinesqBlowup.SolutionConstruction.Tstar_le"
+  ]
+}

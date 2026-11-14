@@ -1,0 +1,726 @@
+{
+  "level": 4.5,
+  "title": "The Hou–Luo model on the circle",
+  "summary": "Choi, Hou, Kiselev, Luo, Šverák and Yao, Theorem 2.1, the periodic case",
+  "equation": "$\\omega_t + u\\,\\omega_x = \\theta_x$, $\\theta_t + u\\,\\theta_x = 0$, $u_x = H\\omega$, for a vorticity $\\omega$ and a temperature $\\theta$ of period $L$ in $x$, with $H$ the periodic Hilbert transform. These are (1.7a), (1.7b) and (1.1) of the paper, with the velocity of its (4.1).",
+  "sources": {
+    "chkly": {
+      "name": "Choi, Hou, Kiselev, Luo, Šverák and Yao",
+      "citation": "K. Choi, T. Y. Hou, A. Kiselev, G. Luo, V. Šverák and Y. Yao, *On the finite-time blowup of a one-dimensional model for the three-dimensional axisymmetric Euler equations*, Comm. Pure Appl. Math. 70 (2017), no. 11, 2218–2243. Quoted from arXiv:1407.4776v2, whose title has \"a 1D model for the 3D\" and whose numbering the module docs of `HouLuo` follow.",
+      "pdf": "choi-hou-kiselev-luo-sverak-yao-2017",
+      "sha256": "0efca44aead7c07b914aad11ba73fe35f0c8b73e09313fda5cf347357febc0bc"
+    }
+  },
+  "scope": "All the data of Section 4 of the paper, in the periodic case. For every period $L > 0$, `HouLuo.blowup` and `HouLuo.lifespan_lt` are for every pair $\\omega_0$, $\\theta_0$ with $\\omega_0$ and $\\theta_{0x}$ odd and nonnegative on $[0, L/2]$ and $I_0 > 0$, where $I_0$ is the integral $I$ of Section 4 at time zero. They exclude global solutions and bound the lifespan, and they do not state that a solution exists. `HouLuo.exists_blowup` is an existence statement for the data: one smooth pair for each $L$. Nothing is stated on the real line.",
+  "comparisons": [
+    {
+      "id": "theorem-2.1",
+      "heading": "Theorem 2.1 in the periodic case and `HouLuo.exists_blowup`",
+      "passages": [
+        {
+          "key": "T",
+          "source": "chkly",
+          "label": "Theorem 2.1",
+          "short": "Thm 2.1",
+          "pages": [
+            7
+          ],
+          "quote": "Both in the periodic case ($x \\in S^1$) and in the real-line case ($x \\in \\mathbb{R}$) with compactly supported initial data $(\\theta_{0x}, \\omega_0)$, one can find smooth initial conditions such that the HL-model cannot have a smooth global solution starting from those data."
+        },
+        {
+          "key": "M",
+          "source": "chkly",
+          "label": "The model: (1.1), (1.7a) and (1.7b)",
+          "short": "(1.1), (1.7)",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "The Biot-Savart law will be taken as $(1.1)$ $u_x = H\\omega$, where $H$ is the Hilbert transform. [...] In this paper we will mostly study the model obtained from (1.1) and (1.2) by adding an additional variable $\\theta = \\theta(x, t)$ [...] and considering equations $(1.7a)$ $\\omega_t + u\\omega_x = \\theta_x$, $(1.7b)$ $\\theta_t + u\\theta_x = 0$."
+        },
+        {
+          "key": "H",
+          "source": "chkly",
+          "label": "Section 4, the periodic Hilbert transform and (4.1)",
+          "short": "(4.1)",
+          "pages": [
+            14
+          ],
+          "quote": "Now $u_x$ is the (periodic) Hilbert transform of $\\omega$, namely $u_x(x) = \\frac{1}{L}\\,\\mathrm{P.V.}\\!\\int_0^L \\omega(y)\\cot\\big[\\mu(x-y)\\big]\\,dy =: H\\omega(x)$, $\\mu := \\pi/L$. As a result, the nonlocal velocity $u$ is defined by: $(4.1)$ $u(x) = Q\\omega(x) := \\frac{1}{\\pi}\\int_0^L \\omega(y)\\log\\big|\\sin[\\mu(x-y)]\\big|\\,dy$."
+        }
+      ],
+      "lean": [
+        {
+          "name": "HouLuo.exists_blowup",
+          "file": "HouLuo/Blowup.lean",
+          "line": 311,
+          "axioms": true
+        },
+        {
+          "name": "HouLuo.IsSolution",
+          "file": "HouLuo/Model.lean",
+          "line": 61
+        }
+      ],
+      "rows": [
+        {
+          "paper": "in the periodic case ($x \\in S^1$)",
+          "from": "T",
+          "lean": [
+            {
+              "text": "theorem exists_blowup (hL : 0 < L) :",
+              "file": "HouLuo/Blowup.lean",
+              "line": 311
+            },
+            {
+              "text": "periodic_vorticity : ∀ t ∈ Icc 0 T, Function.Periodic (ω · t) L",
+              "file": "HouLuo/Model.lean",
+              "line": 67
+            },
+            {
+              "text": "periodic_temperature : ∀ t ∈ Icc 0 T, Function.Periodic (θ · t) L",
+              "file": "HouLuo/Model.lean",
+              "line": 69
+            }
+          ],
+          "grade": "Same",
+          "why": "For every period $L > 0$. Functions on the circle of length $L$ are functions on the line of period $L$ in $x$: the data (next row but one) and, at every time, the two fields of a solution."
+        },
+        {
+          "paper": "and in the real-line case ($x \\in \\mathbb{R}$) with compactly supported initial data $(\\theta_{0x}, \\omega_0)$",
+          "from": "T",
+          "grade": "Not in Lean",
+          "why": "The case of the real line, Section 3 of the paper, is not formalized."
+        },
+        {
+          "paper": "one can find smooth initial conditions",
+          "from": "T",
+          "lean": [
+            {
+              "text": "∃ ω₀ θ₀ : ℝ → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ω₀.Periodic L ∧ θ₀.Periodic L ∧",
+              "file": "HouLuo/Blowup.lean",
+              "line": 312
+            }
+          ],
+          "grade": "Same",
+          "why": "A vorticity and a temperature that are smooth and of period $L$; `∞` is the order $C^\\infty$, a notation of line 164. The proof takes $\\sin(2\\pi x/L)$ and $1 - \\cos(2\\pi x/L)$ (`sine_blowup`, line 269).",
+          "cited": [
+            {
+              "file": "HouLuo/Blowup.lean",
+              "line": 164,
+              "text": "local notation \"∞\" => ((⊤ : ℕ∞) : WithTop ℕ∞)"
+            },
+            {
+              "file": "HouLuo/Blowup.lean",
+              "line": 269,
+              "text": "theorem sine_blowup (hL : 0 < L) (hA : 0 ≤ A) (hB : 0 < B) :"
+            }
+          ]
+        },
+        {
+          "paper": "$\\omega_t + u\\omega_x = \\theta_x$",
+          "from": "M",
+          "also": [
+            {
+              "paper": "$\\theta_t + u\\theta_x = 0$",
+              "from": "M"
+            }
+          ],
+          "lean": [
+            {
+              "text": "vorticity_eq : ∀ x, ∀ t ∈ Ioo 0 T, deriv (ω x) t + logSinePotential L (ω · t) x * deriv (ω · t) x = deriv (θ · t) x",
+              "file": "HouLuo/Model.lean",
+              "line": 71
+            },
+            {
+              "text": "temperature_eq : ∀ x, ∀ t ∈ Ioo 0 T, deriv (θ x) t + logSinePotential L (ω · t) x * deriv (θ · t) x = 0",
+              "file": "HouLuo/Model.lean",
+              "line": 74
+            }
+          ],
+          "grade": "Same",
+          "why": "The two equations at every point $x$ and every time $0 < t < T$, with the velocity of the next row. The class asks nothing of the equations at the two end times."
+        },
+        {
+          "paper": "the nonlocal velocity $u$ is defined by: $(4.1)$ $u(x) = Q\\omega(x) := \\frac{1}{\\pi}\\int_0^L \\omega(y)\\log\\big|\\sin[\\mu(x-y)]\\big|\\,dy$",
+          "from": "H",
+          "lean": [
+            {
+              "text": "π⁻¹ * ∫ y in (0 : ℝ)..L, f y * log |sin (π * (x - y) / L)|",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 112,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same",
+          "why": "The velocity of a solution is LeanPDE's `logSinePotential L` of $\\omega(\\cdot, t)$, which is (4.1) with $\\mu = \\pi/L$."
+        },
+        {
+          "paper": "Now $u_x$ is the (periodic) Hilbert transform of $\\omega$, namely $u_x(x) = \\frac{1}{L}\\,\\mathrm{P.V.}\\!\\int_0^L \\omega(y)\\cot\\big[\\mu(x-y)\\big]\\,dy =: H\\omega(x)$, $\\mu := \\pi/L$",
+          "from": "H",
+          "also": [
+            {
+              "paper": "$u_x = H\\omega$",
+              "from": "M"
+            }
+          ],
+          "lean": [
+            {
+              "text": "theorem hasDerivAt_logSinePotential (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L)",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 232,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "(x : ℝ) : HasDerivAt (logSinePotential L f) (logSinePotential L (deriv f) x) x",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 233,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n = -Complex.I * (n.sign : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n",
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+              "line": 308,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "No clause of the class states $u_x = H\\omega$: the velocity is given by (4.1), as in the paper, and the relation is two theorems of LeanPDE. For $\\omega$ of class $C^1$ and of period $L$ the velocity is differentiable, its derivative is the potential of $\\omega_x$, and the Fourier coefficients of that derivative on $[0, L]$ are $-i\\,\\mathrm{sgn}\\,n$ times those of $\\omega$ (`fourierCoeffOn_logSinePotential_deriv`). This multiplier is the periodic Hilbert transform. The principal value formula of the passage is not formalized. It follows from the first theorem by an argument on paper. For $f$ of class $C^1$ and of period $L$ put $q(s) = \\log|\\sin(\\pi s/L)|$. The derivative of the potential is $u'(x) = \\pi^{-1}\\int_0^L f'(x - s)\\,q(s)\\,ds$ (the first theorem, in the form of `logSinePotential_eq_integral_sub`, `PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean:165`). Integration by parts on $[\\varepsilon, L - \\varepsilon]$ turns $\\pi^{-1}\\int_\\varepsilon^{L-\\varepsilon} f'(x - s)\\,q(s)\\,ds$ into $L^{-1}\\int_\\varepsilon^{L-\\varepsilon} f(x - s)\\cot(\\pi s/L)\\,ds$ plus the boundary term $-\\pi^{-1}q(\\varepsilon)\\,(f(x + \\varepsilon) - f(x - \\varepsilon))$, which is $O(\\varepsilon\\,|\\log\\varepsilon|)$. As $\\varepsilon \\to 0$ the first integral tends to $u'(x)$ and the boundary term to zero. So $u'(x)$ is the limit of $L^{-1}\\int_\\varepsilon^{L-\\varepsilon} f(x - s)\\cot(\\pi s/L)\\,ds$, which is the periodic principal value of the passage, with $y = x - s$.",
+          "cited": [
+            {
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 165,
+              "text": "theorem logSinePotential_eq_integral_sub (hper : f.Periodic L) (x : ℝ) :",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "cannot have a smooth global solution starting from those data",
+          "from": "T",
+          "lean": [
+            {
+              "text": "¬ ∃ ω θ : ℝ → ℝ → ℝ, (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x)",
+              "file": "HouLuo/Blowup.lean",
+              "line": 313
+            },
+            {
+              "text": "contDiffOn_vorticity : ContDiffOn ℝ 1 (Function.uncurry ω) (univ ×ˢ Icc 0 T)",
+              "file": "HouLuo/Model.lean",
+              "line": 63
+            },
+            {
+              "text": "contDiffOn_temperature : ContDiffOn ℝ 2 (Function.uncurry θ) (univ ×ˢ Icc 0 T)",
+              "file": "HouLuo/Model.lean",
+              "line": 65
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "Lean excludes every pair of fields that solves the model on $[0, T]$ for every $T > 0$ and has the data at $t = 0$, where a solution has $\\omega$ of class $C^1$ and $\\theta$ of class $C^2$ on the closed slab $\\mathbb{R} \\times [0, T]$. A smooth global solution is such a pair, so it is excluded, as the theorem says. Lean also excludes the global solutions that are only $C^1$ and $C^2$, of which the theorem says nothing. This wider conclusion is a statement of the library, proved by the argument of Section 4. It is not a statement of the paper."
+        }
+      ],
+      "verdict": "The periodic case of Theorem 2.1, with a stronger conclusion: no global solution in the class $C^1 \\times C^2$, where the paper has no smooth one. Not in Lean: the case of the real line. The relation $u_x = H\\omega$ is proved as a Fourier multiplier, and the principal value formula is not formalized: it follows by an argument on paper (sixth row)."
+    },
+    {
+      "id": "section-4",
+      "heading": "Section 4: the data and the conclusion, `HouLuo.blowup` and `HouLuo.lifespan_lt`",
+      "passages": [
+        {
+          "key": "T",
+          "source": "chkly",
+          "label": "Theorem 2.1",
+          "short": "Thm 2.1",
+          "pages": [
+            7
+          ],
+          "quote": "Both in the periodic case ($x \\in S^1$) and in the real-line case ($x \\in \\mathbb{R}$) with compactly supported initial data $(\\theta_{0x}, \\omega_0)$, one can find smooth initial conditions such that the HL-model cannot have a smooth global solution starting from those data."
+        },
+        {
+          "key": "D",
+          "source": "chkly",
+          "label": "Section 4, the data",
+          "short": "Sec. 4",
+          "pages": [
+            14
+          ],
+          "quote": "In this section, we consider smooth odd periodic initial data $\\theta_{0x}$, $\\omega_0$ with period $L$. [...] In addition, we suppose $\\theta_{0x}, \\omega_0 \\ge 0$ on $[0, \\frac12 L]$. [...] Lastly, since (1.7) is invariant under a constant shift $\\theta \\to \\theta + \\mathrm{const}$, we may assume $\\theta_0(0) = 0$."
+        },
+        {
+          "key": "I",
+          "source": "chkly",
+          "label": "Section 4, the integral",
+          "short": "Sec. 4",
+          "pages": [
+            15
+          ],
+          "quote": "It considers the integral $I(t) := \\int_0^{L/2} \\theta(x,t)\\cot(\\mu x)\\,dx$ and shows that it must blow up in finite time if $I(0) > 0$. As will be shown below, this implies the blowup of the HL-model."
+        },
+        {
+          "key": "Q",
+          "source": "chkly",
+          "label": "The proof of Theorem 2.1, the two inequalities and (4.9)",
+          "short": "Proof",
+          "pages": [
+            18
+          ],
+          "quote": "According to our choice of the initial data and the properties of the kernel $K(x,y)$ as proved in Lemma 4.1(a)–(b), we have $\\theta_x, \\omega \\ge 0$ on $[0, \\frac12 L]$, $K \\ge 0$ for $y < x$, and $K \\ge 2$ for $y > x$. Thus $\\frac{d}{dt}I(t) \\ge \\frac{2}{\\pi}\\int_0^{L/2}\\theta_x(x)\\int_x^{L/2}\\omega(y)\\cot(\\mu y)\\,dy\\,dx = \\frac{2}{\\pi}\\int_0^{L/2}\\theta(x)\\,\\omega(x)\\cot(\\mu x)\\,dx =: J(t)$. [...] Finally we have $\\frac{dJ}{dt} \\ge \\frac{2}{L^2}I^2$, implying $(4.9)$ $\\frac{d}{dt}I(t) \\ge J(0) + c_0\\int_0^t I(t)^2\\,dt \\ge c_0\\int_0^t I(t)^2\\,dt$, $c_0 = \\frac{2}{L^2}$, From this inequality finite time blow up can be inferred in a standard way. We sketch one such argument below."
+        }
+      ],
+      "lean": [
+        {
+          "name": "HouLuo.blowup",
+          "file": "HouLuo/Blowup.lean",
+          "line": 207,
+          "axioms": true
+        },
+        {
+          "name": "HouLuo.lifespan_lt",
+          "file": "HouLuo/Blowup.lean",
+          "line": 181,
+          "axioms": true
+        },
+        {
+          "name": "HouLuo.moment",
+          "file": "HouLuo/Functional.lean",
+          "line": 104
+        }
+      ],
+      "rows": [
+        {
+          "paper": "we consider smooth odd periodic initial data $\\theta_{0x}$, $\\omega_0$ with period $L$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "theorem blowup (hL : 0 < L) (hω : ω₀.Odd) (hθ : (deriv θ₀).Odd)",
+              "file": "HouLuo/Blowup.lean",
+              "line": 207
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "The two oddness hypotheses are those of the paper. The theorem has no hypothesis of regularity or of period on the data. The data of a solution of the class are its values at $t = 0$, so they are $C^1$, $C^2$ and of period $L$; for other data no solution exists and the theorem says nothing. For smooth data of period $L$ this is the clause of the paper. The data that are $C^1$ and $C^2$ and not smooth go with the larger class of solutions, which the last row grades. We do not count them twice, so this row is not Better in Lean."
+        },
+        {
+          "paper": "we suppose $\\theta_{0x}, \\omega_0 \\ge 0$ on $[0, \\frac12 L]$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "(hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω₀ x) (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv θ₀ x)",
+              "file": "HouLuo/Blowup.lean",
+              "line": 208
+            }
+          ],
+          "grade": "Same",
+          "why": "The two sign conditions on the half period."
+        },
+        {
+          "paper": "we may assume $\\theta_0(0) = 0$",
+          "from": "D",
+          "lean": [
+            {
+              "text": "def moment (L : ℝ) (g : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..(L / 2), (g x - g 0) * cot (π * x / L)",
+              "file": "HouLuo/Functional.lean",
+              "line": 104
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean does not normalize the temperature. `moment` subtracts $\\theta_0(0)$: it is the integral $I$ of the next row for the shifted temperature $\\theta - \\theta(0)$, by the invariance that the passage names."
+        },
+        {
+          "paper": "It considers the integral $I(t) := \\int_0^{L/2} \\theta(x,t)\\cot(\\mu x)\\,dx$",
+          "from": "I",
+          "also": [
+            {
+              "paper": "if $I(0) > 0$",
+              "from": "I"
+            }
+          ],
+          "lean": [
+            {
+              "text": "(hI : 0 < moment L θ₀) :",
+              "file": "HouLuo/Blowup.lean",
+              "line": 209
+            }
+          ],
+          "grade": "Same",
+          "why": "The hypothesis $I(0) > 0$, with $I$ of the row above and $\\mu = \\pi/L$."
+        },
+        {
+          "paper": "shows that it must blow up in finite time if $I(0) > 0$",
+          "from": "I",
+          "also": [
+            {
+              "paper": "$(4.9)$ $\\frac{d}{dt}I(t) \\ge J(0) + c_0\\int_0^t I(t)^2\\,dt \\ge c_0\\int_0^t I(t)^2\\,dt$, $c_0 = \\frac{2}{L^2}$, From this inequality finite time blow up can be inferred in a standard way. We sketch one such argument below.",
+              "from": "Q"
+            }
+          ],
+          "lean": [
+            {
+              "text": "theorem lifespan_lt (hL : 0 < L) (h : IsSolution L T ω θ) (hω : (ω · 0).Odd)",
+              "file": "HouLuo/Blowup.lean",
+              "line": 181
+            },
+            {
+              "text": "(hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv (θ · 0) x) (hI : 0 < moment L (θ · 0)) :",
+              "file": "HouLuo/Blowup.lean",
+              "line": 183
+            },
+            {
+              "text": "T < 2 * L * √(√3 / moment L (θ · 0))",
+              "file": "HouLuo/Blowup.lean",
+              "line": 184
+            },
+            {
+              "text": "(hI_deriv : ∀ t ∈ Ioo t₀ T, J t ≤ deriv I t)",
+              "file": "PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticSystem.lean",
+              "line": 217,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "(hJ_deriv : ∀ t ∈ Ioo t₀ T, c * I t ^ 2 ≤ deriv J t) :",
+              "file": "PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticSystem.lean",
+              "line": 218,
+              "repo": "LeanPDE"
+            },
+            {
+              "text": "T < t₀ + √(8 * √3 / (c * I t₀))",
+              "file": "PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticSystem.lean",
+              "line": 219,
+              "repo": "LeanPDE"
+            }
+          ],
+          "grade": "Less in Lean",
+          "why": "The words of the paper are about the integral: $I(t)$ must blow up in finite time. Lean does not state that $I(t)$ diverges at a finite maximal time. For every solution on $[0, T]$ with the data of Section 4 it proves $T < 2L\\sqrt{\\sqrt3/I_0}$, with $I_0$ = `moment L` of the datum (`HouLuo.lifespan_lt`); on $[0, T]$ the integral of a solution of the class is finite (first note below). The explicit bound on the duration is an additional conclusion: the theorem of the paper states no time, and the sketch after (4.9) states no bound. Lean proves it from the two inequalities behind (4.9), $I' \\ge J$ and $J' \\ge (2/L^2)\\,I^2$ (third table), by a comparison lemma of LeanPDE, `right_endpoint_lt_of_deriv_ge`, with $c = 2/L^2$ and $t_0 = 0$. The constant is not optimal."
+        },
+        {
+          "paper": "As will be shown below, this implies the blowup of the HL-model.",
+          "from": "I",
+          "also": [
+            {
+              "paper": "cannot have a smooth global solution starting from those data",
+              "from": "T"
+            }
+          ],
+          "lean": [
+            {
+              "text": "¬ ∃ ω θ : ℝ → ℝ → ℝ, (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x)",
+              "file": "HouLuo/Blowup.lean",
+              "line": 210
+            }
+          ],
+          "grade": "Better in Lean",
+          "why": "No global solution of the class from these data: the gain of the last row of the first table, a class of solutions that contains the smooth ones, now for all the data of Section 4. It follows from the bound of the row above at a time $T$ beyond the bound."
+        }
+      ],
+      "notes": [
+        "The paper passes from the blowup of $I$ to that of the solution on page 17, by its condition (2.11) of Beale–Kato–Majda type. The library has no such criterion, and its statement does not need one: on $[0, T]$ the integral $I$ of a solution of the class is finite and continuous (`IsSolution.continuousOn_moment`, `HouLuo/Functional.lean:441`), and the comparison of the fifth row bounds $T$.",
+        "Neither the paper nor the library proves that a solution exists for a positive time. Section 2.1 of the paper says that it should be clear that the system is locally well-posed for $(\\theta_{0x}, \\omega_0) \\in H^s \\times H^s$, $s > \\frac12$, calls these issues relatively standard and does not study them. The only solution that the library exhibits is the constant one (`isSolution_const`, `HouLuo/Model.lean:79`)."
+      ],
+      "cited": [
+        {
+          "file": "HouLuo/Functional.lean",
+          "line": 441,
+          "text": "theorem continuousOn_moment (h : IsSolution L T ω θ) (hL : 0 < L) (hT : 0 < T)"
+        },
+        {
+          "file": "HouLuo/Model.lean",
+          "line": 79,
+          "text": "theorem isSolution_const (L T c : ℝ) : IsSolution L T (fun _ _ ↦ 0) (fun _ _ ↦ c) where"
+        }
+      ],
+      "verdict": "For all the data of Section 4, Lean excludes the global solutions of the class $C^1 \\times C^2$ and bounds the duration of a solution. Better in Lean: the class contains the smooth solutions. Less in Lean: the divergence of $I$ that the paper states is not a clause."
+    },
+    {
+      "id": "steps",
+      "heading": "The steps of Section 4: Lemma 4.1, Lemma 4.2 and the two inequalities",
+      "passages": [
+        {
+          "key": "L1",
+          "source": "chkly",
+          "label": "Lemma 4.1",
+          "short": "Lem 4.1",
+          "pages": [
+            15
+          ],
+          "quote": "Let $\\omega$ be periodic with period $L$ and odd at $x = 0$ and let $u = Q\\omega$ be as defined by (4.1). Then for any $x \\in [0, \\frac12 L]$, $(4.2)$ $u(x)\\cot(\\mu x) = -\\frac{1}{\\pi}\\int_0^{L/2} K(x,y)\\,\\omega(y)\\cot(\\mu y)\\,dy$, where $(4.3)$ $K(x,y) = s\\log\\big|\\frac{s+1}{s-1}\\big|$ with $s = s(x,y) = \\frac{\\tan(\\mu y)}{\\tan(\\mu x)}$. Furthermore, the kernel $K(x,y)$ has the following properties: (a) $K(x,y) \\ge 0$ for all $x, y \\in (0, \\frac12 L)$ with $x \\ne y$; (b) $K(x,y) \\ge 2$ and $K_x(x,y) \\ge 0$ for all $0 < x < y < \\frac12 L$; (c) $K(x,y) \\ge 2s^2$ and $K_x(x,y) \\le 0$ for all $0 < y < x < \\frac12 L$."
+        },
+        {
+          "key": "L2",
+          "source": "chkly",
+          "label": "Lemma 4.2",
+          "short": "Lem 4.2",
+          "pages": [
+            16
+          ],
+          "quote": "Let the assumptions in Lemma 4.1 be satisfied and assume in addition that $\\omega \\ge 0$ on $[0, \\frac12 L]$. Then for any $a \\in [0, \\frac12 L]$, $(4.5)$ $\\int_a^{L/2} \\omega(x)\\,\\big[u(x)\\cot(\\mu x)\\big]_x\\,dx \\ge 0$."
+        },
+        {
+          "key": "V",
+          "source": "chkly",
+          "label": "Section 4, the assumptions at later times",
+          "short": "Sec. 4",
+          "pages": [
+            14
+          ],
+          "quote": "Thanks to transport structure of (1.7), the evolution preserves the assumptions as long as the solution exists. That is, $\\theta_x$, $\\omega$, $u$ stay odd at $x = 0$ and $\\frac12 L$ with period $L$, $\\theta(0) = 0$, and $\\theta_x, \\omega, (-u) \\ge 0$ on $[0, \\frac12 L]$."
+        },
+        {
+          "key": "Q",
+          "source": "chkly",
+          "label": "The proof of Theorem 2.1, the two inequalities and (4.9)",
+          "short": "Proof",
+          "pages": [
+            18
+          ],
+          "quote": "According to our choice of the initial data and the properties of the kernel $K(x,y)$ as proved in Lemma 4.1(a)–(b), we have $\\theta_x, \\omega \\ge 0$ on $[0, \\frac12 L]$, $K \\ge 0$ for $y < x$, and $K \\ge 2$ for $y > x$. Thus $\\frac{d}{dt}I(t) \\ge \\frac{2}{\\pi}\\int_0^{L/2}\\theta_x(x)\\int_x^{L/2}\\omega(y)\\cot(\\mu y)\\,dy\\,dx = \\frac{2}{\\pi}\\int_0^{L/2}\\theta(x)\\,\\omega(x)\\cot(\\mu x)\\,dx =: J(t)$. [...] Finally we have $\\frac{dJ}{dt} \\ge \\frac{2}{L^2}I^2$, implying $(4.9)$ $\\frac{d}{dt}I(t) \\ge J(0) + c_0\\int_0^t I(t)^2\\,dt \\ge c_0\\int_0^t I(t)^2\\,dt$, $c_0 = \\frac{2}{L^2}$, From this inequality finite time blow up can be inferred in a standard way. We sketch one such argument below."
+        }
+      ],
+      "lean": [
+        {
+          "name": "HouLuo.velocity_mul_cot",
+          "file": "HouLuo/Representation.lean",
+          "line": 99
+        },
+        {
+          "name": "HouLuo.form_nonneg_Icc",
+          "file": "HouLuo/Form.lean",
+          "line": 376
+        },
+        {
+          "name": "HouLuo.IsSolution.isAdmissible",
+          "file": "HouLuo/Symmetry.lean",
+          "line": 151
+        },
+        {
+          "name": "HouLuo.IsSolution.mixedMoment_le_deriv_moment",
+          "file": "HouLuo/Functional.lean",
+          "line": 501
+        },
+        {
+          "name": "HouLuo.IsSolution.le_deriv_mixedMoment",
+          "file": "HouLuo/Functional.lean",
+          "line": 550
+        }
+      ],
+      "rows": [
+        {
+          "paper": "Then for any $x \\in [0, \\frac12 L]$, $(4.2)$ $u(x)\\cot(\\mu x) = -\\frac{1}{\\pi}\\int_0^{L/2} K(x,y)\\,\\omega(y)\\cot(\\mu y)\\,dy$, where $(4.3)$ $K(x,y) = s\\log\\big|\\frac{s+1}{s-1}\\big|$ with $s = s(x,y) = \\frac{\\tan(\\mu y)}{\\tan(\\mu x)}$",
+          "from": "L1",
+          "also": [
+            {
+              "paper": "Let $\\omega$ be periodic with period $L$ and odd at $x = 0$ and let $u = Q\\omega$ be as defined by (4.1)",
+              "from": "L1"
+            }
+          ],
+          "lean": [
+            {
+              "text": "theorem velocity_mul_cot (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L) (hodd : f.Odd)",
+              "file": "HouLuo/Representation.lean",
+              "line": 99
+            },
+            {
+              "text": "{x : ℝ} (hx : x ∈ Ioo 0 (L / 2)) :",
+              "file": "HouLuo/Representation.lean",
+              "line": 100
+            },
+            {
+              "text": "logSinePotential L f x * cot (π * x / L) = -(π⁻¹ * ∫ y in (0 : ℝ)..(L / 2), kernel (tan (π * y / L) / tan (π * x / L)) * (f y * cot (π * y / L)))",
+              "file": "HouLuo/Representation.lean",
+              "line": 101
+            },
+            {
+              "text": "def kernel (s : ℝ) : ℝ := s * log |(s + 1) / (s - 1)|",
+              "file": "HouLuo/Kernel.lean",
+              "line": 71
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Formula (4.2) with the kernel (4.3), for a continuous odd $\\omega$ of period $L$; in Section 4 the vorticity is smooth. Lean states it for $0 < x < \\frac12 L$. At the two end points the formula of the paper has $\\cot 0$ or $\\tan\\frac{\\pi}{2}$, which are not numbers, so it can only be read there as a limit. For the smooth vorticities of Section 4 the potential is differentiable and odd (LeanPDE's `hasDerivAt_logSinePotential` and `odd_logSinePotential`, `PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean:232` and `:284`). Thus $u(0) = 0$, and $u(x)\\cot(\\mu x)$ tends to $u'(0)/\\mu$ at zero and to zero at $\\frac12 L$. The identity inside the half period gives the same one-sided limits to its right-hand side. This is an argument on paper about the limits at the end points.",
+          "cited": [
+            {
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 232,
+              "text": "theorem hasDerivAt_logSinePotential (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L)",
+              "repo": "LeanPDE"
+            },
+            {
+              "file": "PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+              "line": 284,
+              "text": "theorem odd_logSinePotential (hper : f.Periodic L) (hodd : f.Odd) :",
+              "repo": "LeanPDE"
+            }
+          ]
+        },
+        {
+          "paper": "(a) $K(x,y) \\ge 0$ for all $x, y \\in (0, \\frac12 L)$ with $x \\ne y$; (b) $K(x,y) \\ge 2$ and $K_x(x,y) \\ge 0$ for all $0 < x < y < \\frac12 L$; (c) $K(x,y) \\ge 2s^2$ and $K_x(x,y) \\le 0$ for all $0 < y < x < \\frac12 L$",
+          "from": "L1",
+          "lean": [
+            {
+              "text": "theorem kernel_nonneg {s : ℝ} (hs : 0 ≤ s) : 0 ≤ kernel s := by",
+              "file": "HouLuo/Kernel.lean",
+              "line": 124
+            },
+            {
+              "text": "theorem two_le_kernel {s : ℝ} (hs : 1 < s) : 2 ≤ kernel s := by",
+              "file": "HouLuo/Kernel.lean",
+              "line": 115
+            },
+            {
+              "text": "theorem two_mul_sq_le_kernel {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) : 2 * s ^ 2 ≤ kernel s :=",
+              "file": "HouLuo/Kernel.lean",
+              "line": 110
+            },
+            {
+              "text": "theorem monotoneOn_kernel : MonotoneOn kernel (Ico 0 1) := by",
+              "file": "HouLuo/Kernel.lean",
+              "line": 132
+            },
+            {
+              "text": "theorem antitoneOn_kernel : AntitoneOn kernel (Ioi 1) := by",
+              "file": "HouLuo/Kernel.lean",
+              "line": 215
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "Lean states the properties for the function $s \\mapsto s\\log|(s+1)/(s-1)|$ of one variable. For $x$, $y$ inside the half period, $s = \\tan(\\mu y)/\\tan(\\mu x)$ is positive, decreases in $x$, and is above $1$ for $x < y$ and below $1$ for $y < x$. So the three bounds are (a), (b) and (c), and the kernel, nondecreasing in $s$ on $[0, 1)$ and nonincreasing on $(1, \\infty)$, has $K_x \\le 0$ for $y < x$ and $K_x \\ge 0$ for $x < y$ (the chain rule, on paper)."
+        },
+        {
+          "paper": "Then for any $a \\in [0, \\frac12 L]$, $(4.5)$ $\\int_a^{L/2} \\omega(x)\\,\\big[u(x)\\cot(\\mu x)\\big]_x\\,dx \\ge 0$",
+          "from": "L2",
+          "also": [
+            {
+              "paper": "Let the assumptions in Lemma 4.1 be satisfied and assume in addition that $\\omega \\ge 0$ on $[0, \\frac12 L]$",
+              "from": "L2"
+            }
+          ],
+          "lean": [
+            {
+              "text": "theorem form_nonneg_Icc (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hodd : f.Odd)",
+              "file": "HouLuo/Form.lean",
+              "line": 376
+            },
+            {
+              "text": "(hpos : ∀ x ∈ Icc 0 (L / 2), 0 ≤ f x) {a : ℝ} (ha : a ∈ Icc 0 (L / 2)) :",
+              "file": "HouLuo/Form.lean",
+              "line": 377
+            },
+            {
+              "text": "0 ≤ ∫ x in a..(L / 2), f x * deriv (fun y ↦ logSinePotential L f y * cot (π * y / L)) x",
+              "file": "HouLuo/Form.lean",
+              "line": 378
+            }
+          ],
+          "grade": "Same",
+          "why": "Lemma 4.2 for a vorticity of class $C^1$, odd, of period $L$ and nonnegative on the half period, and every $a \\in [0, \\frac12 L]$. The lemma does not name the regularity of $\\omega$; in Section 4 it is smooth."
+        },
+        {
+          "paper": "That is, $\\theta_x$, $\\omega$, $u$ stay odd at $x = 0$ and $\\frac12 L$ with period $L$, $\\theta(0) = 0$, and $\\theta_x, \\omega, (-u) \\ge 0$ on $[0, \\frac12 L]$",
+          "from": "V",
+          "lean": [
+            {
+              "text": "theorem isAdmissible (h : IsSolution L T ω θ) (hL : 0 < L)",
+              "file": "HouLuo/Symmetry.lean",
+              "line": 151
+            },
+            {
+              "text": "(h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Icc 0 T) :",
+              "file": "HouLuo/Symmetry.lean",
+              "line": 152
+            },
+            {
+              "text": "IsAdmissible L (ω · t) (θ · t)",
+              "file": "HouLuo/Symmetry.lean",
+              "line": 153
+            },
+            {
+              "text": "structure IsAdmissible (L : ℝ) (f g : ℝ → ℝ) : Prop where",
+              "file": "HouLuo/Symmetry.lean",
+              "line": 58
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "`IsAdmissible` says that the vorticity is odd, the temperature even, and $\\omega \\ge 0$, $\\theta_x \\ge 0$ on $[0, \\frac12 L]$. A solution of the class keeps these at every time of $[0, T]$. The rest of the passage follows. The period is a clause of the class, and an odd function of period $L$ is odd at $\\frac12 L$. The derivative of an even temperature is odd. The velocity of such a vorticity has period $L$, is odd, and is nonpositive on the half period (LeanPDE's `periodic_logSinePotential` and `odd_logSinePotential`, and `velocity_nonpos`, `HouLuo/Representation.lean:200`). In place of $\\theta(0) = 0$, the temperature keeps its value at $x = 0$ (`IsSolution.temperature_zero`, `HouLuo/Symmetry.lean:202`).",
+          "cited": [
+            {
+              "file": "HouLuo/Representation.lean",
+              "line": 200,
+              "text": "theorem velocity_nonpos (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L) (hodd : f.Odd)"
+            },
+            {
+              "file": "HouLuo/Symmetry.lean",
+              "line": 202,
+              "text": "theorem temperature_zero (h : IsSolution L T ω θ) (hL : 0 < L)"
+            }
+          ]
+        },
+        {
+          "paper": "$\\frac{d}{dt}I(t) \\ge \\frac{2}{\\pi}\\int_0^{L/2}\\theta_x(x)\\int_x^{L/2}\\omega(y)\\cot(\\mu y)\\,dy\\,dx = \\frac{2}{\\pi}\\int_0^{L/2}\\theta(x)\\,\\omega(x)\\cot(\\mu x)\\,dx =: J(t)$",
+          "from": "Q",
+          "lean": [
+            {
+              "text": "theorem mixedMoment_le_deriv_moment (h : IsSolution L T ω θ) (hL : 0 < L)",
+              "file": "HouLuo/Functional.lean",
+              "line": 501
+            },
+            {
+              "text": "(h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :",
+              "file": "HouLuo/Functional.lean",
+              "line": 502
+            },
+            {
+              "text": "mixedMoment L (ω · t) (θ · t) ≤ deriv (fun s ↦ moment L (θ · s)) t",
+              "file": "HouLuo/Functional.lean",
+              "line": 503
+            },
+            {
+              "text": "2 / π * ∫ x in (0 : ℝ)..(L / 2), (g x - g 0) * f x * cot (π * x / L)",
+              "file": "HouLuo/Functional.lean",
+              "line": 109
+            }
+          ],
+          "grade": "Same, different form",
+          "why": "$I' \\ge J$ at every time $0 < t < T$ of a solution from data of the class `IsAdmissible`, with $J$ = `mixedMoment`, which has $\\theta - \\theta(0)$ where the paper has normalized $\\theta(0) = 0$. The quote has a middle member, a double integral, which is no clause of the Lean theorem. Its identity with $J$ follows on paper by Fubini's theorem and the fundamental theorem of calculus: with $a = \\frac12 L$, $\\int_0^a \\theta_x(x)\\int_x^a \\omega(y)\\cot(\\mu y)\\,dy\\,dx = \\int_0^a (\\theta(y) - \\theta(0))\\,\\omega(y)\\cot(\\mu y)\\,dy$. The integrands are bounded: $\\omega$ is smooth and odd, so $\\omega(y)\\cot(\\mu y)$ is bounded on the half period."
+        },
+        {
+          "paper": "Finally we have $\\frac{dJ}{dt} \\ge \\frac{2}{L^2}I^2$",
+          "from": "Q",
+          "lean": [
+            {
+              "text": "theorem le_deriv_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L)",
+              "file": "HouLuo/Functional.lean",
+              "line": 550
+            },
+            {
+              "text": "2 / L ^ 2 * moment L (θ · t) ^ 2 ≤ deriv (fun s ↦ mixedMoment L (ω · s) (θ · s)) t",
+              "file": "HouLuo/Functional.lean",
+              "line": 552
+            }
+          ],
+          "grade": "Same",
+          "why": "$J' \\ge (2/L^2)\\,I^2$ at every time $0 < t < T$, under the hypotheses of the row above."
+        }
+      ],
+      "notes": [
+        "The theorems of this table are not in `axioms.txt`, and the sheet prints no axioms for them. `HouLuo.lifespan_lt`, whose axioms the second table prints, is proved from the two inequalities (`HouLuo/Blowup.lean:195` and `:196`). The Lean proof of the second inequality uses Lemma 4.2 with a monotone weight, `HouLuo.form_nonneg` (`HouLuo/Form.lean:263`), at the weight $\\theta - \\theta(0)$, which is (4.8) of the paper; `HouLuo.form_nonneg_Icc` is its case of the indicator of $[a, \\frac12 L]$."
+      ],
+      "cited": [
+        {
+          "file": "HouLuo/Blowup.lean",
+          "line": 195,
+          "text": "(fun t ht ↦ h.mixedMoment_le_deriv_moment hL h₀ ht)"
+        },
+        {
+          "file": "HouLuo/Blowup.lean",
+          "line": 196,
+          "text": "(fun t ht ↦ h.le_deriv_mixedMoment hL h₀ ht)"
+        },
+        {
+          "file": "HouLuo/Form.lean",
+          "line": 263,
+          "text": "theorem form_nonneg (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hodd : f.Odd)"
+        }
+      ],
+      "verdict": "The two lemmas and the two inequalities of the proof, as the paper states them, four rows in a different form: (4.2) inside the half period, the kernel as a function of $s$, the preserved assumptions spread over four theorems, and the first inequality without its middle member."
+    }
+  ],
+  "verdict": "Lean states and proves the periodic case of Theorem 2.1, for all the data of Section 4, with a wider conclusion: no global solution with $\\omega \\in C^1$ and $\\theta \\in C^2$. The wider conclusion is a statement of the library, proved by the argument of the paper. The paper says that the integral $I$ diverges in finite time. Lean does not state this; it bounds the duration of a solution (Less in Lean). Not in Lean: the case of the real line. The relation $u_x = H\\omega$ is proved as a Fourier multiplier."
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.EulerBlowup",
+  "solution_module": "EulerBlowup.Solution",
+  "theorem_names": [
+    "euler_smooth_force_blowup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

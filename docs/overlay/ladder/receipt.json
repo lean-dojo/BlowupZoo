@@ -1,0 +1,545 @@
+{
+  "annotations": {
+    "directory": "annotations",
+    "files": [
+      {
+        "bytes": 3297,
+        "path": "chen-hou-huang-2021/criterion-4.48/1-energySquared_le_of_error_sq_lt.json",
+        "sha256": "69fa425070ea382cc8663a7420a823b00d8154cceb7a3915cd4df763d736b4a0"
+      },
+      {
+        "bytes": 3547,
+        "path": "chen-hou-huang-2021/definition-1.1/1-IsAsymptoticallySelfSimilarSingularity.json",
+        "sha256": "4050f07d823cb5456eff5eeba18b2c3c0b7e9cc173ee528fe5711416a6783ec0"
+      },
+      {
+        "bytes": 3265,
+        "path": "chen-hou-huang-2021/definition-1.1/2-IsExpandingAsymptoticallySelfSimilarSingularity.json",
+        "sha256": "fc1013e95682863e092564e306198c843417a1799d34ce7fa818d3e1d979db95"
+      },
+      {
+        "bytes": 3053,
+        "path": "chen-hou-huang-2021/equation-1.3/1-IsClassicalSolutionOn.json",
+        "sha256": "473c3246bab7dfdd1686d77326854f86f66acd8425cdf62736a3e310abd6a2ed"
+      },
+      {
+        "bytes": 2845,
+        "path": "chen-hou-huang-2021/equation-1.4/1-IsSelfSimilarProfile.json",
+        "sha256": "d79acbfbb4ad6a621528acbe5404ef2b2bc041b38a6439d5e77739a4ae5f7a2c"
+      },
+      {
+        "bytes": 3886,
+        "path": "chen-hou-huang-2021/equation-1.5/1-expandingSelfSimilarFields_solves_ae.json",
+        "sha256": "d207dd2a7da287cecf53a0b9718cd73cb94d6594983f8042477bd747c7cfa620"
+      },
+      {
+        "bytes": 3019,
+        "path": "chen-hou-huang-2021/equation-1.5/2-scalingExponent.json",
+        "sha256": "a400f31a55122a0cb0f93977d349df03650ae9cc5cc04ff4d2d75f4b02d0dffc"
+      },
+      {
+        "bytes": 3163,
+        "path": "chen-hou-huang-2021/equation-1.5/3-deGregorio_blowup_extended.json",
+        "sha256": "0a1104fb3835d897504c9dd22aa464477205e82092b5eb36be143ba01dfe3ad1"
+      },
+      {
+        "bytes": 2700,
+        "path": "chen-hou-huang-2021/equation-4.37/1-derivativeEnergyWeight.json",
+        "sha256": "ece517ff7a22c215856debba864146ed08cc6d2ad9e6ac6efb36008605f7e247"
+      },
+      {
+        "bytes": 3311,
+        "path": "chen-hou-huang-2021/equation-4.6/1-energyWeight.json",
+        "sha256": "b88afadb2f87c243baa5c17700a6eb93482b1157b09116663632c71340c41a5a"
+      },
+      {
+        "bytes": 3032,
+        "path": "chen-hou-huang-2021/equation-4.6/2-convergenceWeight.json",
+        "sha256": "286b615c5ef974fbc43cdd2f0c260ad7841a187337373dcf33a32e762c72a852"
+      },
+      {
+        "bytes": 3281,
+        "path": "chen-hou-huang-2021/equations-3.1-3.3/1-dynamicallyRescaledFields.json",
+        "sha256": "54f572de269648d18f7fd1f241d48f09e03847ec9befe201111258a9fcca1289"
+      },
+      {
+        "bytes": 3738,
+        "path": "chen-hou-huang-2021/estimate-4.35/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
+        "sha256": "2087bb7ed5e0af07db24bd90ae7545710734b832a5acfe7698155880910a5d58"
+      },
+      {
+        "bytes": 5187,
+        "path": "chen-hou-huang-2021/lemma-10.1/1-comparisonPhi_le_weight.json",
+        "sha256": "8170eddba442699240d6d0045b2e1bee5e6c664b35ee4767f6adcdd3b344feab"
+      },
+      {
+        "bytes": 2579,
+        "path": "chen-hou-huang-2021/remark-1.3/1-deGregorio_blowup_extended.json",
+        "sha256": "003980a2e40e89b435655f7592a68d4791a21d1af6fc5e0aab752870b65ed137"
+      },
+      {
+        "bytes": 2711,
+        "path": "chen-hou-huang-2021/remark-1.4/1-deGregorio_blowup_extended.json",
+        "sha256": "5c8de39cb88d9918bb869efdab86b6fd3d99c17c11c2e1675231e9cc58be0af1"
+      },
+      {
+        "bytes": 3677,
+        "path": "chen-hou-huang-2021/section-3.3/1-exists_nonzero_stationary_limit_of_energy_bound.json",
+        "sha256": "ee9ed30ae9f0a7fd3fd3eb48afcede941df44535ad7d3a7cb204a03d2a91439e"
+      },
+      {
+        "bytes": 2979,
+        "path": "chen-hou-huang-2021/section-4.3-f/1-norm_pairedCorrection_le_sqrt_sqrt.json",
+        "sha256": "4c6f89d951b362ce9cd766efd28cb19c665a9c446fed4f1fef9820662c27a154"
+      },
+      {
+        "bytes": 2777,
+        "path": "chen-hou-huang-2021/theorem-1-profile/1-HasH1Derivative.json",
+        "sha256": "3c72b088bbb203b600d30b643bc73bfc05df93e86b7fd668f35d6b778e6770cc"
+      },
+      {
+        "bytes": 3814,
+        "path": "chen-hou-huang-2021/theorem-1-solution/1-IsClassicalSolution.json",
+        "sha256": "1d56b8ca23cce9804ef0cd9df50fbf63bdfb5d1ef11a8693aeca4a63169d848a"
+      },
+      {
+        "bytes": 4268,
+        "path": "chen-hou-huang-2021/theorem-1-solution/2-IsClassicalSolutionFrom.json",
+        "sha256": "495f76d5f838987f0a44c63e2668b6f0cfd6b8a7629f521b7679471b151fab7f"
+      },
+      {
+        "bytes": 4439,
+        "path": "chen-hou-huang-2021/theorem-1/1-deGregorio_blowup.json",
+        "sha256": "15f0f3d6179d29466ada9e86f250ba065ef6efa04d45bfbb864eff9562f49762"
+      },
+      {
+        "bytes": 5118,
+        "path": "chen-hou-huang-2021/theorem-1/2-deGregorio_blowup_extended.json",
+        "sha256": "889d4ad344ffd9c90c7ea0d1e598b1bc87e10af0217af49adb51e3b3a061f55d"
+      },
+      {
+        "bytes": 4849,
+        "path": "chen-hou-huang-2021/theorem-1/3-blowup.json",
+        "sha256": "d0422d0958583aa40377bd398e258f7904b6ee596ae3dcf3bad04b0c61437bf0"
+      },
+      {
+        "bytes": 4866,
+        "path": "chen-hou-huang-2021/theorem-1/4-blowup_unique.json",
+        "sha256": "ac58aff72b7f0e80d7e54433a283ee74a0ec09b27c9d895914d9a24d965f913f"
+      },
+      {
+        "bytes": 3469,
+        "path": "fefferman-clay/condition-4/1-InitialVelocityConditionDecay.json",
+        "sha256": "f08c80c259e0c53354e4533301dbcce441d7e1b288bfb663f4cb8f3e59fa0d6b"
+      },
+      {
+        "bytes": 2634,
+        "path": "fefferman-clay/condition-5/1-ForceConditionDecay.json",
+        "sha256": "ead9b0165ddb3e188f1c96b2b1ab8b33b5f1129bdca60c309b6a5a008c24b31f"
+      },
+      {
+        "bytes": 4700,
+        "path": "fefferman-clay/condition-7/1-NavierStokesExistenceAndSmoothnessRn.json",
+        "sha256": "e3480841fa604dc7b50925dd9100adbdb42d877aa304da905ee8bc51b16ebba2"
+      },
+      {
+        "bytes": 4666,
+        "path": "fefferman-clay/conditions-10-11/1-NavierStokesExistenceAndSmoothnessPeriodic.json",
+        "sha256": "2dfc95a87c00cddf2346a6bf0e13eea46dcb73cfe837cec9d647d64f4e4910f0"
+      },
+      {
+        "bytes": 4763,
+        "path": "fefferman-clay/conditions-8-9/1-InitialVelocityConditionPeriodic.json",
+        "sha256": "287eefceaca39afe16b5a79371910fbd7753e87ce4cae37aa8ad76cc3fa2ed5b"
+      },
+      {
+        "bytes": 4284,
+        "path": "fefferman-clay/equations-1-3/1-NavierStokesExistenceAndSmoothness.json",
+        "sha256": "fbd8fb08e5dc9d0c397ef215e8d6eb3d448e9d353a9cd2f050ab4e85a98c29a2"
+      },
+      {
+        "bytes": 1477,
+        "path": "fefferman-clay/statement-a/1.json",
+        "sha256": "dd61815d7dc97ac7eeaf0ef1fc5550ae46ad69eeafe48f4810b41b0ab8a8271e"
+      },
+      {
+        "bytes": 1483,
+        "path": "fefferman-clay/statement-b/1.json",
+        "sha256": "0e2404cfa145ce5d2ffaca393aa13744068db3bab288d4b9768153bd43482dd7"
+      },
+      {
+        "bytes": 2421,
+        "path": "fefferman-clay/statement-c/1-navier_stokes_breakdown_R3.json",
+        "sha256": "c7a694013a430d1b3c3f5a598f6e66c439200cde474722bf40df5488e32769b8"
+      },
+      {
+        "bytes": 3494,
+        "path": "fefferman-clay/statement-d/1-navier_stokes_breakdown_periodic.json",
+        "sha256": "3ac61a48a238693e4a9d0cd19de1306ec35a7c5b31392889a1c3ac4d794a7ee9"
+      },
+      {
+        "bytes": 2940,
+        "path": "fluid-blowup-ladder/level-0-lean/1-blowup.json",
+        "sha256": "a7e323dac7a64e6ea094aaae3f850ab8436dea290db7f71acc93b32cee02aac9"
+      },
+      {
+        "bytes": 2426,
+        "path": "fluid-blowup-ladder/level-0-text/1-blowup.json",
+        "sha256": "5051ead5a3c453eae9bdd583109306bbb6961c121cfb7d30360bac82f77f9180"
+      },
+      {
+        "bytes": 2313,
+        "path": "fluid-blowup-ladder/level-0/1-blowup.json",
+        "sha256": "2ea88ae9bb6b7ccf6872f7fced40caa2f02c6140641be47fe20dcd3b0bfc8c4b"
+      },
+      {
+        "bytes": 2990,
+        "path": "fluid-blowup-ladder/level-1-text/1-gradient_blowup.json",
+        "sha256": "133e1a1ea2d4843daf9a6d4f9148ab90dbed5cf5dea0e9c09cb496b8526d97a0"
+      },
+      {
+        "bytes": 2966,
+        "path": "fluid-blowup-ladder/level-1/1-gradient_blowup.json",
+        "sha256": "b8059c980461369a77bf60938f9c2319957dc36b9283a68ed365d8ee983fcd5d"
+      },
+      {
+        "bytes": 2627,
+        "path": "fluid-blowup-ladder/level-2-lean/1-lifespan_le.json",
+        "sha256": "4c56a56848deac489a3f569abbd212135a08317ede2918d609c1611c8168bae8"
+      },
+      {
+        "bytes": 3146,
+        "path": "fluid-blowup-ladder/level-2-text/1-blowup.json",
+        "sha256": "3f8792baa1e182ff7f23233d6de0fa3a5350d61394ed5ae0818b953dd482a4a8"
+      },
+      {
+        "bytes": 2503,
+        "path": "fluid-blowup-ladder/level-2.5-lean-lifespan/1-lifespan_le.json",
+        "sha256": "4434835fa83e816648f816d60cd0ae351d6eab5c5981f55235d246e30b9b5a4a"
+      },
+      {
+        "bytes": 2285,
+        "path": "fluid-blowup-ladder/level-2.5-lean-smooth-bump/1-smoothBump_levine_unbounded_le_one.json",
+        "sha256": "d2fc0614fae0752e729a9cfed213b57b34494538d9ea798bb43ec97309225754"
+      },
+      {
+        "bytes": 2418,
+        "path": "fluid-blowup-ladder/level-2.5-text-john/1-john.json",
+        "sha256": "0024d07b7f7eae50d812b1219cac59355071350e3c8791c6ac9c9f74b17b3e5f"
+      },
+      {
+        "bytes": 2129,
+        "path": "fluid-blowup-ladder/level-2.5-text-levine/1-levine.json",
+        "sha256": "ad8cdbb78650d8b7b0c8b182776e78756c1133919bb3e37d28df6a08c7114acb"
+      },
+      {
+        "bytes": 4178,
+        "path": "fluid-blowup-ladder/level-2.5-text-unbounded/1-levine_unbounded.json",
+        "sha256": "4d55026cf6cfa33117b8a6fb9b38dea3c9fcaff74879328d3ba19312d78d843c"
+      },
+      {
+        "bytes": 7038,
+        "path": "fluid-blowup-ladder/level-2.5/1-levine.json",
+        "sha256": "052b6b0ba6ea60d2d13d31fcb8ffe611d1521233d8e02970e0b9a8b640fcebfa"
+      },
+      {
+        "bytes": 3315,
+        "path": "fluid-blowup-ladder/level-2/1-blowup.json",
+        "sha256": "de5f7e3bc62b349b8285e50e720f99b2e0e7bb28c3795d619fb67cff151c0665"
+      },
+      {
+        "bytes": 2648,
+        "path": "fluid-blowup-ladder/level-3-text/1-blowup.json",
+        "sha256": "32ae14553b1eb070168fac2ea68840109ec074459dfd90de111abfb73c80ace5"
+      },
+      {
+        "bytes": 4873,
+        "path": "fluid-blowup-ladder/level-3.5-lean/1-blowup.json",
+        "sha256": "863483461a68c176f336c149826e292222dd64bcbf8cb315ab343578cae958d8"
+      },
+      {
+        "bytes": 2979,
+        "path": "fluid-blowup-ladder/level-3.5-text/1-blowup.json",
+        "sha256": "110ca9c8ea93d659fdd15652d01aa06b5c5e753c9d89720af4d39e66bee30e92"
+      },
+      {
+        "bytes": 3139,
+        "path": "fluid-blowup-ladder/level-3.5/1-blowup.json",
+        "sha256": "f9dbbdd04fe9dcb4ecc2025c6b749373d1f2428f1009c397823e2f6a0a3e44c7"
+      },
+      {
+        "bytes": 2528,
+        "path": "fluid-blowup-ladder/level-3/1-blowup.json",
+        "sha256": "f4b4fe9aefd0a62b53980fcd50f974cbce74bdad45ce905e175c8cdab5699e70"
+      },
+      {
+        "bytes": 2848,
+        "path": "fluid-blowup-ladder/level-4-lean/1-deGregorio_blowup.json",
+        "sha256": "14d6447441c1532b0a9e4e5cb51b5fb0f8df85c57c83ea0db9aa2c1abae3bd49"
+      },
+      {
+        "bytes": 2471,
+        "path": "fluid-blowup-ladder/level-4.5-lean-lifespan/1-lifespan_lt.json",
+        "sha256": "c6bc1d6b1e1a312810dd91876e4a89704806ccded6e1e9984879b1cbc0455531"
+      },
+      {
+        "bytes": 2576,
+        "path": "fluid-blowup-ladder/level-4.5-lean/1-blowup.json",
+        "sha256": "c4e04a013bf3120fbef0bc68e520c7a5c6b2a5dfb708eb5f2ce579cdec2b6afc"
+      },
+      {
+        "bytes": 2917,
+        "path": "fluid-blowup-ladder/level-4.5-text-exists/1-exists_blowup.json",
+        "sha256": "6131efeb87a8ebab31ab38cbe42493d1be3ca940c9f95a53a57e3e05fa872ad7"
+      },
+      {
+        "bytes": 1974,
+        "path": "fluid-blowup-ladder/level-4.5-text/1-blowup.json",
+        "sha256": "f008525ae7e368ce62f0d91bfc814f5580fd0e3b3f6d283ea51e9a5c1eddde52"
+      },
+      {
+        "bytes": 5797,
+        "path": "fluid-blowup-ladder/level-4.5/1-blowup.json",
+        "sha256": "4809464ada2cff67f1cd419b1a08220ae5fe77f24f1b9cef829341cf2762b419"
+      },
+      {
+        "bytes": 2879,
+        "path": "fluid-blowup-ladder/level-4/1-blowup.json",
+        "sha256": "f0bac18e62c11b130860eec2513bfe75e5cfb00d570d66727318fe3170ac330a"
+      },
+      {
+        "bytes": 2091,
+        "path": "fluid-blowup-ladder/level-5-lean-affine-core/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "c9fd520e8cdc6295125fdde77cc7c7ccb45dbb1a506e6dfdb94df7c4a0f48aa4"
+      },
+      {
+        "bytes": 4341,
+        "path": "fluid-blowup-ladder/level-5-lean-boussinesq/1-boussinesq_smooth_force_blowup.json",
+        "sha256": "ad12a163a6652d1e1514fee614df686cf89dc24699d0ec2f895404c44732fcba"
+      },
+      {
+        "bytes": 4069,
+        "path": "fluid-blowup-ladder/level-5/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "11b8797a7cea4bed86c6765f8da2453a1b3efa1715fa65c6bd1b1a68d53cb078"
+      },
+      {
+        "bytes": 3924,
+        "path": "fluid-blowup-ladder/level-6-lean-forced-euler/1-euler_smooth_force_blowup.json",
+        "sha256": "09e1ea4fadafc77eacaa4715efbae88033d0e291084c71541a52f26973f09c23"
+      },
+      {
+        "bytes": 4328,
+        "path": "fluid-blowup-ladder/level-6-lean-unforced-euler/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "86e56b74d3a0c49e74738abfbcb5eb5d58900e27d11d96e760db1f3fe740b88e"
+      },
+      {
+        "bytes": 4690,
+        "path": "fluid-blowup-ladder/level-6/1-euler_smooth_force_blowup.json",
+        "sha256": "9fe29c38f39b2e9c96c7806f4b74ac09cc2b92d17648b0e4770371b7a039e962"
+      },
+      {
+        "bytes": 2847,
+        "path": "fluid-blowup-ladder/level-7-lean-torus/1-navier_stokes_breakdown_periodic.json",
+        "sha256": "90007c0910521396ef006e26b120ea4405f536e9c1e5be950b3fa6622043c5b5"
+      },
+      {
+        "bytes": 2819,
+        "path": "fluid-blowup-ladder/level-7-lean-whole-space/1-navier_stokes_breakdown_R3.json",
+        "sha256": "2bc7d503896b0c2f6e7951b2bb6f555e5d738819a9e9adf4a1c10fa6cf83f2b2"
+      },
+      {
+        "bytes": 3068,
+        "path": "fluid-blowup-ladder/level-7/1-navier_stokes_breakdown_R3.json",
+        "sha256": "df3965bf035b976872e4b0b900cfdedc6127321d1ec37d9e78627c465d59ac45"
+      },
+      {
+        "bytes": 2142,
+        "path": "fluid-blowup-ladder/level-8/1-nonuniqueness.json",
+        "sha256": "fca5e16c21437b0f54523208ab19f69289f48cfec735f99dcbdcc81e042819c7"
+      },
+      {
+        "bytes": 2694,
+        "path": "hou-wang-yang-2026/definition-1-energy-inequality/1-IsSolution.json",
+        "sha256": "d6249ba95b1c6b997b424202c4af3ca5aeac45e3e58ac8fd641d8330683f675c"
+      },
+      {
+        "bytes": 4708,
+        "path": "hou-wang-yang-2026/definition-1/1-IsSolution.json",
+        "sha256": "bbb1239ce986084ab2501794b4fc01e0cb4685fed4edea4115fd5480d9061915"
+      },
+      {
+        "bytes": 5635,
+        "path": "hou-wang-yang-2026/proposition-1/1-exactProfile_spec.json",
+        "sha256": "e2cbee9e101b607c334c59025415bc3ff982883d6f47b2625778be8094b69bb1"
+      },
+      {
+        "bytes": 4305,
+        "path": "hou-wang-yang-2026/remark-1/1-IsSuitable.json",
+        "sha256": "43db9ffac5c84b755e2d35342cc85fd42609625e2bfbb7a2b270e89fff20dcec"
+      },
+      {
+        "bytes": 3204,
+        "path": "hou-wang-yang-2026/theorem-1/1-nonuniqueness.json",
+        "sha256": "138a6c92f2b2d2e31afabf4018b14bf93032161479b43031cd9f43683c944ade"
+      },
+      {
+        "bytes": 3318,
+        "path": "hou-wang-yang-2026/theorem-1/2-of_unstableProfile.json",
+        "sha256": "057b8188ec0e21b38e9b8afb6c2c40cf9159c3dc0b54db23a322e38ab6e4014f"
+      },
+      {
+        "bytes": 2870,
+        "path": "hou-wang-yang-2026/theorem-2/1-theorem2.json",
+        "sha256": "3284373830283c1d6d8796457671f96a63070d3231aca145e3e0f84aa1e2b5bd"
+      },
+      {
+        "bytes": 3449,
+        "path": "openai-euler-2026/theorem-1.1/1-initialDatum_blowup.json",
+        "sha256": "39a00ab83ae47e96f8704b2f9840880cbe2c67d65ad7a9a92915173d98cdf00b"
+      },
+      {
+        "bytes": 3843,
+        "path": "openai-euler-2026/theorem-1.1/2-exists_compact_smooth_euler_singularity.json",
+        "sha256": "dd1376a66f7875d186486423f27ec3e2e126af8f02d5e9ad0390bc93a63cf3c9"
+      },
+      {
+        "bytes": 2988,
+        "path": "openai-euler-2026/theorem-1.1/3-euler_breakdown_R3.json",
+        "sha256": "b6ded5e2b87c2b579b3f9c62162062a953b5c2097000567b5d9ba1626a22e7ff"
+      },
+      {
+        "bytes": 2438,
+        "path": "openai-navier-stokes-2026/alternative-c/1-navier_stokes_breakdown_R3.json",
+        "sha256": "55c6099e85644fe6ce0d3fc19ec4428f0cb900ae28123cc682b245f990bd175a"
+      },
+      {
+        "bytes": 2473,
+        "path": "openai-navier-stokes-2026/alternative-d/1-navier_stokes_breakdown_periodic.json",
+        "sha256": "573abb43eded2eaa8c9f03f167f351e9280543688b16628d99e5c1050a0c3f1c"
+      },
+      {
+        "bytes": 2387,
+        "path": "openai-navier-stokes-2026/corollary-10.6/1-periodic_corollary.json",
+        "sha256": "823da9d2225411d1af5e5655b35bda51321740bac92ac3d3d1f13097d430a04c"
+      },
+      {
+        "bytes": 2320,
+        "path": "openai-navier-stokes-2026/theorem-1.1/1-theorem_1_1.json",
+        "sha256": "b33339a5392a44f87b2a01030959735ae6c08cab23420cbaf6660d70277ae825"
+      }
+    ]
+  },
+  "files": [
+    {
+      "bytes": 4986,
+      "path": "GENERATED.json",
+      "sha256": "57e856313a64ebae1cb272c8b69bd07d9574368094a1e6690a2bba2f2a225c9f"
+    },
+    {
+      "bytes": 225752,
+      "path": "annotations.bundle.json",
+      "sha256": "7e834a5d08be92c7072630f37400bfa1c0ca23e6c7ad3ca36dc97296eefda1af"
+    },
+    {
+      "bytes": 918534,
+      "path": "fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879"
+    },
+    {
+      "bytes": 721,
+      "path": "overlay.config.json",
+      "sha256": "c5af18a1135eca6936cf4d32184f083a7f31da09bc709b2ce6b0d6206eb18633"
+    },
+    {
+      "bytes": 1107,
+      "path": "vendor/katex/LICENSE",
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "bytes": 493,
+      "path": "vendor/katex/README.md",
+      "sha256": "2e2b60e1f93a18e1881be2e213ae36a92302dee75712536cecbb226a8be13390"
+    },
+    {
+      "bytes": 603305,
+      "path": "vendor/katex/katex.mjs",
+      "sha256": "5f0c3749f8b28ce1a63b68de34d3950bb4aa1a9e0130865e4b09ecc9a250c8b7"
+    },
+    {
+      "bytes": 10174,
+      "path": "vendor/pdfjs/LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "bytes": 2269,
+      "path": "vendor/pdfjs/PINNED.md",
+      "sha256": "fe251b44aeba59dfcf860877949bf74d3f7ce59e6d9eb08ce92b3b341ee70191"
+    },
+    {
+      "bytes": 512483,
+      "path": "vendor/pdfjs/pdf.min.mjs",
+      "sha256": "9fab0c910bf1484835c5c2aeb68f7eb3dfce7f9eb435a004526c5af86d70890c"
+    },
+    {
+      "bytes": 1312452,
+      "path": "vendor/pdfjs/pdf.worker.min.mjs",
+      "sha256": "bc0d1b88ea0b66196b1d36a58ac243c6d92adfe725624e2a9fdd381bdf8ef434"
+    },
+    {
+      "bytes": 91,
+      "path": "verso.json",
+      "sha256": "f3532ab62c95bc05d4282e9b1e9c035f097a419e7118065c19507719255d66a8"
+    },
+    {
+      "bytes": 13514,
+      "path": "viewer/index.html",
+      "sha256": "c79cdebc7f78d9962adbcf895238ad872e4f85c510e9918973e2b86f93f49405"
+    },
+    {
+      "bytes": 65094,
+      "path": "viewer/viewer-core.js",
+      "sha256": "08695c6a7f3bfdacf05508b13b7e9db55d29a18d709b9b6934d4271abc1378ee"
+    },
+    {
+      "bytes": 4008,
+      "path": "viewer/viewer-layout.js",
+      "sha256": "d32c779f81b15685388d90d983709ab6737982eed35818779666cbe5712f1b45"
+    },
+    {
+      "bytes": 2687,
+      "path": "viewer/viewer-math.js",
+      "sha256": "ef0fc8e4283e134628ab94a1bf9ad17eea0c04bf8acdf91eabba5753ffc73266"
+    },
+    {
+      "bytes": 3888,
+      "path": "viewer/viewer-search.js",
+      "sha256": "ce9c6a0dafef98986f26545c1bfec467dc41cb8bcdebcd7b41be64b62dad028c"
+    },
+    {
+      "bytes": 39607,
+      "path": "viewer/viewer.css",
+      "sha256": "b22d4ba21a1d8a8467bab92a550965bd15b463a4d6c5f022b1e8bd9ac7f79e65"
+    },
+    {
+      "bytes": 95969,
+      "path": "viewer/viewer.js",
+      "sha256": "2e803cad637f548a4fa998b649781295e803285e8a9f7db67688449e83058c5a"
+    }
+  ],
+  "index": {
+    "bytes": 1640,
+    "href": "viewer/index.html",
+    "marker": "<!-- formal-companion-overlay-link -->",
+    "path": "ladder/index.html",
+    "sha256": "e44618c43dadf250554c87a873f49d459b409c33e4f84d8c05cd2c8fa780b4e9"
+  },
+  "mount": "ladder",
+  "schema": "formal-companion/overlay-site-receipt",
+  "schema_version": 1,
+  "source_id": "fluid-blowup-ladder",
+  "verso": {
+    "source": "none",
+    "statements": 0,
+    "targets": 67
+  }
+}

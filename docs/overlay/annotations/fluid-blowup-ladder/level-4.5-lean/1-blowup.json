@@ -1,0 +1,67 @@
+{
+  "id": "ladder:level-4.5-lean",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: The statement as chapter 34 quotes it from HouLuo/Blowup.lean.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.098631, 0.747708, 0.71464, 0.090876]
+      },
+      "title": "Level 4.5 in Lean",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.098631, 0.747708, 0.280108, 0.747708, 0.280108, 0.763109, 0.098631, 0.763109],
+            [0.098631, 0.762803, 0.629994, 0.762803, 0.629994, 0.778204, 0.098631, 0.778204],
+            [0.131953, 0.777899, 0.813258, 0.777899, 0.813258, 0.7933, 0.131953, 0.7933],
+            [0.131953, 0.792994, 0.338417, 0.792994, 0.338417, 0.808394, 0.131953, 0.808394],
+            [0.131953, 0.808088, 0.305102, 0.808088, 0.305102, 0.823489, 0.131953, 0.823489],
+            [0.148614, 0.823183, 0.813271, 0.823183, 0.813271, 0.838584, 0.148614, 0.838584]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hL : 0 < L) (hω : ω₀.Odd) (hθ : (deriv θ₀).Odd)\n    (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω₀ x) (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv θ₀ x)\n    (hI : 0 < moment L θ₀) :\n    ¬ ∃ ω θ : ℝ → ℝ → ℝ,\n      (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x) := by",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    }
+  ]
+}

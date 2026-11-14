@@ -1,0 +1,58 @@
+{
+  "c01.classical-solution": {
+    "label": "classical solution",
+    "text": "Fields that are $C^\\infty$ in time and space on $[0,T)\\times\\mathbb R^2$ and satisfy the equations at every point, with a divergence-free, square integrable velocity. Nothing is asked at $t=T$ itself."
+  },
+  "c01.lipschitz-class": {
+    "label": "Lipschitz class",
+    "text": "Pairs $(\\theta,u)$ on $[0,T']$ that are locally Lipschitz, with bounded $L^2$ norms and bounded spatial derivatives, solving the temperature equation almost everywhere and the momentum equation in weak form. The uniqueness clauses compare solutions in this class."
+  },
+  "c01.weak-form": {
+    "label": "weak form",
+    "text": "The momentum equation multiplied by a smooth, compactly supported, divergence-free test field $\\varphi$ and integrated by parts, so that every derivative falls on $\\varphi$. The pressure term becomes $-\\iint p\\,\\nabla\\cdot\\varphi=0$ and drops out."
+  },
+  "c01.smooth-force": {
+    "label": "smooth force",
+    "text": "A force that is $C^\\infty$ on $[0,T)$ times space, vanishes outside one fixed ball at all times, and has its $k$-th derivative bounded on all of $[0,T)$ for each $k$. Every derivative then extends continuously to $t=T$."
+  },
+  "c01.bkm-integral": {
+    "label": "Beale, Kato and Majda integral",
+    "text": "The time integral $\\int_0^T\\|\\omega(t)\\|_\\infty\\,dt$ of the largest vorticity. Beale, Kato and Majda proved that a smooth Euler solution for which it is finite continues past $T$."
+  },
+  "c01.comparator": {
+    "label": "Comparator",
+    "text": "A program of the Lean FRO that checks a solution module against a separately written challenge module: same theorem type over the same definitions, only permitted axioms, and a replay of the proof in Lean's kernel."
+  },
+  "c01.viscosity": {
+    "label": "viscosity",
+    "text": "The coefficient $\\nu>0$ of internal friction. The term $\\nu\\Delta u$ drags each parcel toward the mean velocity of its neighbours and smooths the flow."
+  },
+  "c01.divfree": {
+    "label": "divergence-free",
+    "text": "The condition $\\nabla\\cdot u=0$: as much fluid leaves any small region as enters it, so parcels keep their volume."
+  },
+  "c01.multiindex": {
+    "label": "multi-index",
+    "text": "A triple $\\alpha=(\\alpha_1,\\alpha_2,\\alpha_3)$ of nonnegative integers, and $\\partial_x^\\alpha$ differentiates $\\alpha_i$ times in the $i$th coordinate."
+  },
+  "c01.frechet": {
+    "label": "Fréchet derivative",
+    "text": "The derivative of a map between normed spaces as a linear map. Its $m$th iterate is a multilinear map that takes $m$ directions and returns the $m$th directional derivative."
+  },
+  "c01.weakstrong": {
+    "label": "weak-strong uniqueness",
+    "text": "The principle that a smooth solution with finite energy is the only solution in a larger class with the same data and force, as long as it exists. Here it forces any competitor to agree with the constructed flow before $t=1$."
+  },
+  "c01.lifespan": {
+    "label": "maximal lifespan",
+    "text": "The largest $T^*$ such that the solution from a given datum stays smooth on $[0,T^*)$. It depends on the solution class, which is why the Lean statement fixes one."
+  },
+  "c01.vorticity": {
+    "label": "vorticity",
+    "text": "The curl of the velocity, $\\omega=\\operatorname{curl}u$, which measures local spin. Its largest value at each time enters the Beale, Kato and Majda criterion."
+  },
+  "c01.esssup": {
+    "label": "essential suprema",
+    "text": "The essential supremum of $|f|$ is the least bound that holds outside a set of volume zero. For continuous functions it equals the ordinary supremum."
+  }
+}

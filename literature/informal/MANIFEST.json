@@ -1,0 +1,22 @@
+{
+  "generator": "scripts/informal_proofs.py",
+  "tools": {
+    "pandoc": "pandoc 3.9",
+    "lualatex": "LuaHBTeX, Version 1.13.0 (TeX Live 2021)",
+    "dot": "dot - graphviz version 2.44.0 (0)"
+  },
+  "proofs": {
+    "openai-euler": {
+      "file": "openai-euler.pdf",
+      "pages": 77,
+      "sha256": "93917281d9d819e5c2d767c3efd2a23254cbfec1dd9654cd2a2370a854f013f2",
+      "text_sha256": "84b4bdb9f38ca3b23a6fcf9294b551218ecb1a4bcaa85511720cf55d4d623276"
+    },
+    "openai-navier-stokes": {
+      "file": "openai-navier-stokes.pdf",
+      "pages": 113,
+      "sha256": "fea485a77114176ff97e0903c111c5e32f061c54b0b7ce686395cddd1c619585",
+      "text_sha256": "dc7169358bd313460868324809937ae6ce2aab4abd5681d55e24a744aec2034d"
+    }
+  }
+}

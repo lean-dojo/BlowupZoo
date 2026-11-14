@@ -1,0 +1,68 @@
+{
+  "webSourceCommit": "c8e689f2f09a836fca9119fd35854c1792e4747d",
+  "recordedRunDate": "2026-10-09",
+  "nativeBuildRecordedHead": "cfc2667ef4f43b2e95c7b7f36a7e3e23a2fda1a0",
+  "nativeBuildModules": 6571,
+  "nativeBuildRequestElapsedSeconds": 4744.0,
+  "scope": "Historical run records, not a fresh build of the later web source snapshot. The native request records its HEAD; no clean-worktree equivalence is asserted.",
+  "files": [
+    {
+      "file": "native-build-request.json",
+      "originalPath": "_out/cas-refinement/full-build-request.json",
+      "bytes": 257,
+      "sha256": "01adf1a64f626765d5eb8b4d54838303125b3de260d992e8b3b20ee1cb13fb3f",
+      "copy": "byte-for-byte"
+    },
+    {
+      "file": "native-build.log.txt",
+      "originalPath": "_out/cas-refinement/full-build/ready-queue.log",
+      "bytes": 1927675,
+      "sha256": "b0af9ce93f5538e8af6c4b5d42fe0d84aed0cef4ea8ceaa3c01e3b395d4b5ff3",
+      "copy": "byte-for-byte"
+    },
+    {
+      "file": "native-build-plan.json",
+      "originalPath": "_out/cas-refinement/full-build/ready-queue-plan.json",
+      "bytes": 1947311,
+      "sha256": "3e09ffe9b8bff0a1cb691f25d55237ffb7b0cf5d72f12ee153febce0766c3fe1",
+      "copy": "the recorded file with its two absolute paths (cwd, output) made relative to the checkout"
+    },
+    {
+      "file": "comparator-results.json",
+      "originalPath": "_out/afm-research/comparator/results.json",
+      "bytes": 2713,
+      "sha256": "9dbc39f98eed8b0920747fef3bae5174392bc842e285c2e5b0165e1fcbbd5d10",
+      "copy": "byte-for-byte"
+    },
+    {
+      "file": "analytic-replay.log.txt",
+      "originalPath": "_out/afm-research/comparator/kernel-full-subset/command.log",
+      "bytes": 1347,
+      "sha256": "5392f81cbd4ff14ca126a904faacb09741997b8abea95881a4120ff5c2da93db",
+      "copy": "byte-for-byte"
+    },
+    {
+      "file": "canonical-native.log.txt",
+      "originalPath": "_out/afm-research/comparator/canonical-native/command.log",
+      "bytes": 1137,
+      "sha256": "5213a787ce727789778b9a69f83f4008e1127f65ff7ec05145bb9220034e5c19",
+      "copy": "byte-for-byte"
+    },
+    {
+      "file": "analytic-config.json",
+      "originalPath": "Verification/Comparator/kernel.json",
+      "sourceCommit": "c8e689f2f09a836fca9119fd35854c1792e4747d",
+      "bytes": 403,
+      "sha256": "0b1a480b71287fbb2bc7e47aa48b57f4d9b4eabd74fbfefb5cca8c198138b238",
+      "copy": "byte-for-byte; matches recorded fixture hash"
+    },
+    {
+      "file": "canonical-config.json",
+      "originalPath": "Verification/Comparator/canonical.json",
+      "sourceCommit": "c8e689f2f09a836fca9119fd35854c1792e4747d",
+      "bytes": 223,
+      "sha256": "4a60184ba10570cf5b13721cfd3bac34684653178894aaa05d9c07369d9c12d4",
+      "copy": "byte-for-byte; matches recorded fixture hash"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time blow-up for the planar inviscid Boussinesq equations with smooth force — Lean 4 formalisation"
+  description: >-
+    For every buoyancy constant κ > 0 there exist a time T > 0, smooth forces f_θ, f_u on [0, T) × ℝ² with every
+    mixed space–time derivative bounded up to T and support in a fixed ball, and a classical solution (θ, u, p) of
+    the planar inviscid Boussinesq system with those forces, odd under x ↦ −x at every time, whose initial
+    temperature and velocity are smooth, compactly supported and of finite energy, such that the temperature stays
+    uniformly bounded while ‖∇θ(t, ·)‖_∞ → +∞ as t ↑ T, the vorticity ω = ∂₁u₂ − ∂₂u₁ is unbounded near T in the
+    limsup sense, and such that for every T′ < T the solution lies in the finite-energy Lipschitz class on [0, T′]
+    and is unique there among solutions in that class with the same data and forces. The proof is complete Lean 4
+    over Mathlib and LeanPDE, with no sorry and no axiom beyond propext, Classical.choice and Quot.sound; one step evaluates
+    interval-arithmetic certificates over exact rational and fixed-point tables inside the kernel (decide;
+    native_decide is not used). The formal statement certifies blow-up and no particular rate.
+  authors:
+    - "Levent Alpöge"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Levent Alpöge"
+
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q35", "35B44", "76B03"]
+
+sources:
+  - title: "Accompanying manuscript (title to be determined)"
+    authors: ["Levent Alpöge", "Tristan Buckmaster"]
+    type: original-proof
+    relationship: other
+    note: >-
+      Manuscript in preparation (2026) presenting the result; its title is not yet fixed. The formal proof makes
+      every constant explicit and certifies the resulting inequalities inside the Lean kernel.
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  # Counts for the proof development; the deliberate sorry of the statement file, which states the theorem with a
+  # placeholder proof by design, is excluded.
+  scope: >-
+    A complete Lean 4 proof over Mathlib and LeanPDE of the single proposition stated in the Mathlib-only module
+    ComparatorChallenges/BoussinesqBlowup.lean, checked by comparator against that statement with the three standard
+    axioms permitted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: boussinesq_smooth_force_blowup
+      file: ComparatorChallenges/BoussinesqBlowup.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: ComparatorChallenges/BoussinesqBlowup.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: [Claude]
+  notes: "All Lean code, including the certificate generators and the statement layer, was written by Claude (Anthropic) under human direction."
+
+fidelity:
+  divergences: >-
+    The certified proposition asserts, for every κ > 0, finite-time blow-up of the temperature gradient, uniform
+    boundedness of the temperature itself, unboundedness of the vorticity near T, oddness of the solution and the
+    forces, finite energy, class membership and uniqueness. No sup-norm appears literally in the Lean statement:
+    unboundedness of the gradient is rendered as a minorant g(t) → +∞ attained at some point x at each instant, and
+    the vorticity assertion as a limsup statement — for every M, frequently as t ↑ T there is a point x with
+    |ω(t, x)| ≥ M — not as a limit. No rate of blow-up is certified, and the buoyancy constant κ is universally
+    quantified over κ > 0 rather than fixed. Uniqueness is stated within the finite-energy Lipschitz class, the
+    temperature equation holding almost everywhere and the momentum equation in pressure-free weak form against all
+    competitors in that class.
+
+review:
+  status: unreviewed
+  notes: "To be confirmed at release: the responsible maintainer, Levent Alpöge (an author of the accompanying manuscript), will read the challenge module Challenge.lean at the released revision — its definition layer and the statement boussinesq_smooth_force_blowup — and confirm that it states the manuscript's blow-up theorem in the form given in project.description and fidelity.divergences; until then this file records no review."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: >-
+        Finite-time blow-up for the planar inviscid Boussinesq equations, for every positive buoyancy constant,
+        driven by smooth, compactly supported forces whose mixed derivatives of every order stay bounded up to the
+        blow-up time: the temperature stays bounded while its gradient becomes unbounded as t ↑ T and the vorticity
+        is unbounded near T, within the finite-energy Lipschitz uniqueness class.
+      lean: boussinesq_smooth_force_blowup
+      module: ComparatorChallenges.BoussinesqBlowup
+      status: proved
+
+acknowledgements: "Built on Lean 4, Mathlib and LeanPDE."

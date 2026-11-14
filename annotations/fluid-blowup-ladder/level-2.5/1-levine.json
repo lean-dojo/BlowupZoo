@@ -1,0 +1,180 @@
+{
+  "id": "ladder:level-2.5",
+  "kind": "theorem",
+  "note": "The README's statement of level 2.5 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.136789, 0.451636, 0.767738, 0.188994]
+      },
+      "title": "Level 2.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.139328, 0.451636, 0.904527, 0.451636, 0.904527, 0.474649, 0.139328, 0.474649],
+            [0.139328, 0.466806, 0.901764, 0.466806, 0.901764, 0.489681, 0.139328, 0.489681],
+            [0.139328, 0.4819, 0.901355, 0.4819, 0.901355, 0.504775, 0.139328, 0.504775],
+            [0.136789, 0.496995, 0.901359, 0.496995, 0.901359, 0.51987, 0.136789, 0.51987],
+            [0.139328, 0.512091, 0.901357, 0.512091, 0.901357, 0.534966, 0.139328, 0.534966],
+            [0.139328, 0.527186, 0.901365, 0.527186, 0.901365, 0.550061, 0.139328, 0.550061],
+            [0.139328, 0.54228, 0.90136, 0.54228, 0.90136, 0.565156, 0.139328, 0.565156],
+            [0.139328, 0.557375, 0.901355, 0.557375, 0.901355, 0.58025, 0.139328, 0.58025],
+            [0.139328, 0.57247, 0.901689, 0.57247, 0.901689, 0.595345, 0.139328, 0.595345],
+            [0.139328, 0.587565, 0.901368, 0.587565, 0.901368, 0.61044, 0.139328, 0.61044],
+            [0.139328, 0.60266, 0.90137, 0.60266, 0.90137, 0.625536, 0.139328, 0.625536],
+            [0.138515, 0.617755, 0.892152, 0.617755, 0.892152, 0.64063, 0.138515, 0.64063]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) :\n    BddAbove (existenceTimes (fun z ↦ -(|z| ^ (p - 1) * z)) g h) := by",
+            "line": 385
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L385"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}\n    {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :\n    T ≤ 2 * (∫ x, g x ^ 2) / ((p - 1) * ∫ x, g x * h x) := by",
+            "line": 397
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L397"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.john",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.john",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem john (hp : 1 < p) (hp' : p < 1 + √2) {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ 3 g)\n    (hh : ContDiff ℝ 2 h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (hG : 0 ≤ ∫ x, g x) (hH : 0 < ∫ x, h x) :\n    BddAbove (existenceTimes (fun z ↦ -|z| ^ p) g h) := by",
+            "line": 442
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L442"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)\n    (hh : ContDiff ℝ (⊤ : ℕ∞) h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (hE : energy 3 g h < 0) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) g h T u := by",
+            "line": 480
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L480"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.john_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.john_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem john_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hh : ContDiff ℝ (⊤ : ℕ∞) h)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hG : 0 ≤ ∫ x, g x)\n    (hH : 0 < ∫ x, h x) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 2) g h T u := by",
+            "line": 524
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L524"
+          }
+        }
+      }
+    }
+  ]
+}

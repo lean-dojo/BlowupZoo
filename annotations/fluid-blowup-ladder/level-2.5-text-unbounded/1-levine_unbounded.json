@@ -1,0 +1,116 @@
+{
+  "id": "ladder:level-2.5-text-unbounded",
+  "kind": "theorem",
+  "note": "Chapter 34 states the two theorems of level 2.5 on unbounded solutions in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.098631, 0.874369, 0.803328, 0.054231]
+      },
+      "title": "Level 2.5, chapter 34, unbounded solutions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.751055, 0.874369, 0.901361, 0.874369, 0.901361, 0.897244, 0.751055, 0.897244],
+            [0.098631, 0.889464, 0.901365, 0.889464, 0.901365, 0.912339, 0.098631, 0.912339],
+            [0.098631, 0.904558, 0.901959, 0.904558, 0.901959, 0.9286, 0.098631, 0.9286]
+          ]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "../../../.lake/overlay-pdf/fluid-blowup-ladder.pdf",
+      "sha256": "24d383f11d436a5822a493ee745582b3c08b59942c80f0491fed3a33dedf2879",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 8"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.096725, 0.074618, 0.804644, 0.037969]
+      },
+      "title": "Level 2.5, chapter 34, unbounded solutions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 918534,
+          "physical_page_count": 31,
+          "quads": [
+            [0.096725, 0.074618, 0.901369, 0.074618, 0.901369, 0.098659, 0.096725, 0.098659],
+            [0.098631, 0.089712, 0.339565, 0.089712, 0.339565, 0.112587, 0.098631, 0.112587]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)\n    (hh : ContDiff ℝ (⊤ : ℕ∞) h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (hE : energy 3 g h < 0) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) g h T u := by",
+            "line": 480
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L480"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/Robertboy18/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.john_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.john_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem john_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hh : ContDiff ℝ (⊤ : ℕ∞) h)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hG : 0 ≤ ∫ x, g x)\n    (hH : 0 < ∫ x, h x) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 2) g h T u := by",
+            "line": 524
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/Robertboy18/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L524"
+          }
+        }
+      }
+    }
+  ]
+}

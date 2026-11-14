@@ -1,0 +1,30 @@
+{
+  "c03.oddness": {
+    "label": "oddness",
+    "text": "A field $f$ is odd when $f(-x)=-f(x)$ for every $x$. The theorems ask the temperature, the velocity and both forces to be odd at every time. Derivatives alternate: the gradient of an odd function is even and its second derivatives are odd again."
+  },
+  "c03.stagnation-point": {
+    "label": "stagnation point",
+    "text": "A point where the velocity is zero. An odd velocity vanishes at the origin, so the origin is a stagnation point for all time and the fluid parcel there never moves."
+  },
+  "c03.torque-law": {
+    "label": "torque law",
+    "text": "At the pinned origin the vorticity changes only through buoyancy and the force: $\\frac{d}{dt}\\omega(t,0)=\\kappa\\,\\partial_0\\theta(t,0)+F_\\omega(t,0)$. A horizontal temperature gradient spins the fluid, a vertical one does not."
+  },
+  "c03.plane-wave-layer": {
+    "label": "plane-wave layer",
+    "text": "The fields $\\theta=\\Theta\\sin(\\xi\\cdot x)$, $\\omega=\\Omega\\cos(\\xi\\cdot x)$ and $u=(\\Omega\\sin(\\xi\\cdot x)/|\\xi|^2)J\\xi$. Its velocity runs along the stripes, so it carries neither its own temperature nor its own vorticity, and on an affine temperature and a linear flow it is an exact solution."
+  },
+  "c03.wave-vector": {
+    "label": "wave vector",
+    "text": "The vector $\\xi$ in the phase $\\xi\\cdot x$ of a plane wave. It points across the stripes, its length is the frequency, and a linear flow $Dx$ carries it by $\\xi'=-D^{\\mathsf T}\\xi$, the same law as the temperature gradient at the origin."
+  },
+  "c03.stirrer": {
+    "label": "stirrer",
+    "text": "The velocity $\\psi'(t)\\nabla^\\perp H$ with $H$ smooth, radial, compactly supported and equal to $|x|^2/2$ on the disc of radius 2. Near the origin it is a rigid rotation at angular speed $\\psi'$, and its angle $\\psi$ is the control that sets the tilt."
+  },
+  "c03.kappa-rescaling": {
+    "label": "rescaling in κ",
+    "text": "Multiplying the temperature and the heat source by $c=\\kappa'/\\kappa$ turns a solution for the buoyancy constant $\\kappa'$ into one for $\\kappa$, with the same velocity, pressure, force on the velocity, time and space. The staircase heights are multiplied by $c$ too."
+  }
+}

@@ -1,0 +1,4 @@
+/* Boundary blow-up reader. Static figures only; the shared figure styles come from nonuniqueness.css. */
+.bb-sketch img{display:block;width:100%;height:auto;background:#fffdf6;border:1px solid var(--line);padding:4px;box-sizing:border-box}
+.bb-sketch figcaption a{font:12px var(--ui);margin-left:4px;white-space:nowrap}
+.bb-number-table td{font-variant-numeric:tabular-nums}

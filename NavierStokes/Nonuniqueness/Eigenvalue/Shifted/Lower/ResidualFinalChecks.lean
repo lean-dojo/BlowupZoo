@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 LeanPDE Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: LeanPDE Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Lower.ResidualGrams
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Lower.ResidualFinalData
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualGramFinal
+
+/-!
+# The final checks of the residual Gram enclosure of the lower family
+
+The Gram enclosures of the lower family with the final parameters (`ResidualFinalData`) as a
+`Shifted.ResidualCertificate family`, and the kernel checks of its diagonal bounds and entry errors
+(`residualCertificate_checked`). Written by `Computation/Shifted/residual-final.py`.
+-/
+
+@[expose] public noncomputable section
+
+namespace NavierStokes.Nonuniqueness.Shifted.Lower
+
+/-- **The residual certificate of the family.** -/
+def residualCertificate : ResidualCertificate family :=
+  { residualGrams with
+    tLits := finalTLits
+    tpLits := finalTpLits
+    diagLits := finalDiagLits
+    errLits := finalErrLits }
+
+/-- The final parameters pass their rational checks. -/
+theorem residualCertificate_checked : residualCertificate.Checked :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+end NavierStokes.Nonuniqueness.Shifted.Lower

@@ -1,0 +1,442 @@
+{
+  "dg-current": {
+    "name": "DeGregorio.blowup",
+    "path": "DeGregorio/Outline.lean",
+    "line": 234,
+    "code": "theorem _root_.DeGregorio.blowup :\n    ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (∀ t ∈ Ico 0 p.duration,\n        (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n        (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t) ∧\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) ∧\n        (fun x ↦ physical.vorticity x 0) = p.datum ∧\n        (fun x ↦ physical.velocity x 0) = hilbertPVVelocity p.datum ∧\n        ContDiff ℝ ∞ (fun x ↦ physical.vorticity x 0) ∧\n        HasCompactSupport (fun x ↦ physical.vorticity x 0) ∧\n        (∀ x, ContinuousWithinAt (Function.uncurry physical.vorticity)\n          (univ ×ˢ Ici 0) (x, 0)) ∧\n        ContDiffOn ℝ 1 (Function.uncurry physical.vorticity) (univ ×ˢ Ico 0 data.lifetime) ∧\n        ∀ x, HasDerivWithinAt (physical.vorticity x)\n          (deriv (fun y ↦ physical.velocity y 0) x * p.datum x -\n            physical.velocity x 0 * deriv p.datum x) (Ici 0) 0 := by\n  have hforcing := canonical_forcing_energy_le.trans_lt stabilityBudget_valid.forcing_lt\n  obtain ⟨p⟩ := exists_normalized_local_trajectory_below_threshold\n  obtain ⟨g, hagree⟩ := p.exists_global_of_fixed_profile_bounds le_rfl\n    Stability.Nonlocal.Canonical.profileCertificate.toNonlocalCertificate\n    Stability.Refined.Canonical.refined_certificate hforcing\n  obtain ⟨hblowup, hw, hu, hsmooth, hcompact, htrace⟩ :=\n    p.physical_stationary_blowup g le_rfl Stability.Nonlocal.Canonical.profileCertificate\n      Stability.Refined.Canonical.refined_certificate hforcing\n  have hrate : ∀ τ ∈ Ici (0 : ℝ), g.forwardRate τ ≤ -(67 / 100) := fun _ hτ ↦\n    p.forwardRate_le g hτ\n  obtain ⟨hC1, hinitial⟩ := p.physical_initial_regularity g (by norm_num) hrate\n  exact ⟨p, g, hagree, hblowup, hw, hu, hsmooth, hcompact, htrace, hC1, hinitial⟩",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Outline.lean#L234"
+  },
+  "ns-main": {
+    "name": "NavierStokes.nonuniqueness",
+    "path": "NavierStokes/Nonuniqueness.lean",
+    "line": 249,
+    "code": "theorem _root_.NavierStokes.nonuniqueness : Statement :=\n  Statement.of_unstableProfile unstableProfile",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L249"
+  },
+  "ns-bundle": {
+    "name": "NonuniquenessCertificates",
+    "path": "NavierStokes/Nonuniqueness.lean",
+    "line": 124,
+    "code": "structure NonuniquenessCertificates {N K : ℕ} (F : Fin 19 → DecayingCoefficients N K) :\n    Prop where\n  /-- The finite-rank fields have positive compactification scale. -/\n  scale_pos : ∀ j, 0 < (F j).scale\n  /-- The profile certificates of the fields. -/\n  profile : ProfileCertificates F\n  /-- The `L²` map norm `G^U` of the finite-rank reconstruction. -/\n  norm_massCLM_le : ∀ g : M, ‖Stationary.massCLM (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n    (F j).velocityH1 (scale_pos j))‖ ≤ (Frozen.mapNorm : ℝ) * ‖g‖\n  /-- The pointwise map norm `G^U_∞` of the finite-rank reconstruction. -/\n  norm_representative_le : ∀ g : M, ∀ᵐ x ∂volume, ‖Stationary.representative (∑ j,\n    ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (scale_pos j)) x‖ ≤\n      (Frozen.pointwiseMapNorm : ℝ) * ‖g‖\n  /-- The pointwise gradient map norm `G^U_∇` of the finite-rank reconstruction. -/\n  gradientNorm_le : ∀ g : M, ∀ᵐ x ∂volume, gradientNorm (∑ j,\n    ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (scale_pos j)) x ≤\n      (Frozen.gradientMapNorm : ℝ) * ‖g‖\n  /-- Given a split of the exact correction, the exact profile has an unstable eigenvalue with\n  an odd axisymmetric eigenfunction. -/\n  exists_unstable_eigen : (∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) →\n    ∃ μ : ℝ, 0 < μ ∧ ∃ v : H, v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧\n      IsOddAxisymmetric (Stationary.representative v) ∧ WeakEigenEquation exactProfile μ v",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L124"
+  },
+  "ns-profile": {
+    "name": "profileCertificates",
+    "path": "NavierStokes/Nonuniqueness/Proposition1.lean",
+    "line": 60,
+    "code": "theorem profileCertificates : ProfileCertificates frozenEvenFields where\n  residual_energy := SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le\n  fluid_compensation := SpectralProfile.frozen_fluid_compensation\n  even_capture := inferInstance\n  even_operator := EvenOp.even_operator_frozenEvenFields\n  even_interaction := EvenInteraction.even_interaction_frozenEvenFields\n  even_residual_gram := Ball.evenTab_residual_gram",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean#L60"
+  },
+  "ns-split": {
+    "name": "exists_isExactCorrectionSplit",
+    "path": "NavierStokes/Nonuniqueness/Proposition1.lean",
+    "line": 70,
+    "code": "theorem exists_isExactCorrectionSplit : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂ :=\n  exists_isExactCorrectionSplit_of_certificates frozenEvenFields frozenEvenFields_scale_pos\n    profileCertificates EvenMass.frozenEvenFields_norm_massCLM_le\n    EvenSup.frozenEvenFields_norm_representative_le EvenGrad.frozenEvenFields_gradientNorm_le",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean#L70"
+  },
+  "ns-theorem2": {
+    "name": "theorem2",
+    "path": "NavierStokes/Nonuniqueness.lean",
+    "line": 238,
+    "code": "theorem theorem2 :\n    Theorem2 frozenCandidate.cartesianVelocity Frozen.r0 Frozen.r1\n      ((Frozen.mapNorm : ℝ) * Frozen.r0) ((Frozen.pointwiseMapNorm : ℝ) * Frozen.r0)\n      ((Frozen.gradientMapNorm : ℝ) * Frozen.r0) :=\n  theorem2_of_certificates nonuniquenessCertificates",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L238"
+  },
+  "ns-smooth": {
+    "name": "smoothExactProfile_spec",
+    "path": "NavierStokes/Nonuniqueness/Proposition1.lean",
+    "line": 97,
+    "code": "theorem smoothExactProfile_spec :\n    ContDiff ℝ (⊤ : ℕ∞) smoothExactProfile ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (smoothExactProfile - referenceField)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure smoothExactProfile) ∧\n      ∀ x, stationaryVelocityOperator smoothExactProfile x +\n        gradient (rieszPressure smoothExactProfile) x = 0 :=\n  smoothExactProfile_spec_of_exists exists_isExactCorrectionSplit",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean#L97"
+  },
+  "ns-smooth-exists": {
+    "name": "smoothExactProfile_spec_of_exists",
+    "path": "NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+    "line": 95,
+    "code": "theorem smoothExactProfile_spec_of_exists (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) :\n    ContDiff ℝ (⊤ : ℕ∞) smoothExactProfile ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (smoothExactProfile - referenceField)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure smoothExactProfile) ∧\n      ∀ x, stationaryVelocityOperator smoothExactProfile x +\n        gradient (rieszPressure smoothExactProfile) x = 0 := by\n  obtain ⟨U, hU, hUae, hU2, hP, heq, -⟩ := exists_smooth_exactProfile_of_exists h\n  rw [show smoothExactProfile = U from continuousRepresentative_eq hU.continuous hUae]\n  exact ⟨hU, hU2, hP, heq⟩",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean#L95"
+  },
+  "ns-data": {
+    "name": "frozenCandidate",
+    "path": "NavierStokes/Nonuniqueness/Profile/FrozenCandidate.lean",
+    "line": 41,
+    "code": "abbrev frozenCandidate : CandidateCoefficients 1200 150 := refinedCandidate\n\n/-- The frozen candidate is the refined candidate. -/\ntheorem frozenCandidate_eq : frozenCandidate = refinedCandidate := rfl",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenCandidate.lean#L41"
+  },
+  "ns-residual": {
+    "name": "SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert",
+    "path": "NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+    "line": 186,
+    "code": "theorem SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert :\n    (∫⁻ x, ENNReal.ofReal (‖frozenStationaryResidual x‖ ^ 2)) ≤\n      ENNReal.ofReal ((Frozen.epsU : ℝ) ^ 2) :=\n  lintegral_sq_frozenStationaryResidual_le_of_energy (by\n    rw [frozenCandidate_eq]\n    exact SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean#L186"
+  },
+  "ns-budget": {
+    "name": "budget",
+    "path": "NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+    "line": 216,
+    "code": "theorem budget :\n    (epsU : ℝ) + (Real.sqrt gram * operatorNorm + gram * interactionNorm) * (r0 : ℝ) ^ 2 ≤\n      massCoercivity * r0 := by\n  have h : (epsU : ℝ) + (sqrtGram * operatorNorm + gram * interactionNorm) * (r0 : ℝ) ^ 2 ≤\n      massCoercivity * r0 := by\n    norm_num [epsU, sqrtGram, operatorNorm, gram, interactionNorm, r0, massCoercivity]\n  refine le_trans ?_ h\n  gcongr\n  all_goals first | exact sqrt_gram_le | norm_num [operatorNorm]",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean#L216"
+  },
+  "ns-gradient-budget": {
+    "name": "gradient_budget",
+    "path": "NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+    "line": 227,
+    "code": "theorem gradient_budget :\n    (massCoercivity : ℝ) * (r0 : ℝ) ^ 2 ≤ 4 * gradientCoercivity * (r1 : ℝ) ^ 2 := by\n  norm_num [massCoercivity, r0, gradientCoercivity, r1]",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean#L227"
+  },
+  "ns-determinant-margin": {
+    "name": "determinant_margin_pos",
+    "path": "NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+    "line": 237,
+    "code": "theorem determinant_margin_pos {δ t : ℝ} (hδ : δ ≤ detResidualMax) (ht : t ≤ tGMax) :\n    0 < (oddCapture : ℝ) - δ - epsDet * t := by\n  have h : (0 : ℝ) < oddCapture - detResidualMax - epsDet * tGMax := by\n    norm_num [oddCapture, m1Odd, k5, lambdaQ, deltaQ, eta2, besselCut, ballRadius, k6Odd,\n      eps4Odd, detResidualMax, epsDet, tGMax]\n  have hε : (0 : ℝ) ≤ epsDet := by norm_num [epsDet]\n  nlinarith [mul_le_mul_of_nonneg_left ht hε]",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean#L237"
+  },
+  "ns-eigen": {
+    "name": "exists_unstable_eigen_of_certificates",
+    "path": "NavierStokes/Nonuniqueness/Eigenvalue/UnstableEigenvalue.lean",
+    "line": 254,
+    "code": "theorem exists_unstable_eigen_of_certificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L)\n    (σ : Fin 25 → ℝ) [hcert : EigenvalueCertificates B σ] :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3)), v ≠ 0 ∧\n      Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v := by\n  have := hcert.odd_capture\n  have hB := hcert.scale_eq\n  obtain ⟨p, hres⟩ := hcert.residual\n  have hTc : ∀ ψ ∈ oddTests.carrier, IsSolenoidalTestField ψ ∧ IsOddAxisymmetric ψ :=\n    fun ψ hψ ↦ oddTests_mem hψ\n  exact exists_unstable_eigen_of_fields oddTests (fun _ ↦ mem_oddSolenoidalTestSpace_iff)\n    (fun v hv ↦ (mem_space_oddSolenoidalTestSpace_iff v).mp hv) frozenLinfty_ae\n    (oddTests.weightedLinearization energyWeight_pos frozenLinfty) (fun _ _ ↦ rfl)\n    (capture_weightedGraphDomain oddTests hcert.fluid_compensation hTc)\n    (fun μ hμ f ↦ exists_weightedLinearization_add_eq oddTests hcert.fluid_compensation hTc μ hμ f)\n    hcert.exact_split (determinantField B hB σ) (determinantField_mem B hB σ) hcert.amplification\n    (determinantResidual B σ p) (memLp_determinantResidual B hB σ p)\n    (weightedLinearization_determinantField B hB σ p) hres hcert.det_neg",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/UnstableEigenvalue.lean#L254"
+  },
+  "ns-determinant": {
+    "name": "frozen_det_neg_of_ball",
+    "path": "NavierStokes/Nonuniqueness/Eigenvalue/CoordinateField.lean",
+    "line": 157,
+    "code": "theorem frozen_det_neg_of_ball {X₀ Lf U Pf : Fin 25 → Fin 25 → ℤ} {a b c' : ℕ} {f p ε : ℚ}\n    (hcheck : detSignCheck X₀ Lf U Pf a b c' f p ε = true)\n    {Lc : Fin 25 → Fin 25 → ℝ} {εL : ℝ}\n    (hL : ∀ i j, |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪Determinant.compensatedOddEigenfunction publishedCompensation i x,\n          (frozenOddFields j).cartesianVelocity x⟫) - Lc i j| ≤ εL)\n    (hfit : ∀ i j, max |((ampKLo i j : ℚ) : ℝ) * Lc i j - ((X₀ i j : ℝ) / 2 ^ a -\n        (if i = j then 1 else 0))| |((ampKHi i j : ℚ) : ℝ) * Lc i j - ((X₀ i j : ℝ) / 2 ^ a -\n          (if i = j then 1 else 0))| + ((ampKHi i j : ℚ) : ℝ) * εL ≤ (ε : ℝ)) :\n    (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField memLp_oddDualField\n      (determinantField frozenOddFields frozenOddFields_scale_eq oddDualWeight)).det < 0 :=\n  det_neg_of_ball frozenOddFields frozenOddFields_scale_eq zero_le_one\n    (fun j ↦ by rw [Rat.cast_one, one_mul]) hcheck hL fun i j ↦ by\n      simpa only [one_mul] using hfit i j",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/CoordinateField.lean#L157"
+  },
+  "ns-eigen-certificates": {
+    "name": "frozenEigenvalueCertificates",
+    "path": "NavierStokes/Nonuniqueness/Eigenvalue/FrozenCertificates.lean",
+    "line": 74,
+    "code": "instance frozenEigenvalueCertificates : EigenvalueCertificates frozenOddFields oddDualWeight :=\n  frozenEigenvalueCertificates_of_ball exists_isExactCorrectionSplit\n    (y := fun a ↦ oddTabY a a) (e := fun a ↦ oddTabE a a) (fun a ↦ oddTab_hy a) oddTab_hsum\n    det_sign_check velCross_hL det_hfit",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenCertificates.lean#L74"
+  },
+  "ns-eigen-location": {
+    "name": "exists_unstable_eigen_mem_Ioo",
+    "path": "NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueEnclosure.lean",
+    "line": 83,
+    "code": "theorem exists_unstable_eigen_mem_Ioo :\n    ∃ μ ∈ Set.Ioo (21 / 200 : ℝ) (3 / 25), ∃ v : H, v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v :=\n  exists_unstable_eigen_mem_Ioo_of_fields (by norm_num) (by norm_num)\n    Shifted.Lower.family.frozenField Shifted.Lower.family.frozenField_scale_eq\n    (fun j ↦ 4 * oddDualWeight j)\n    Shifted.Upper.family.frozenField Shifted.Upper.family.frozenField_scale_eq\n    (fun j ↦ 4 * oddDualWeight j)\n    (by norm_num [Shifted.Lower.resDelta]) (by norm_num [Shifted.Upper.resDelta])\n    Shifted.Lower.amplification Shifted.Upper.amplification\n    Shifted.Lower.residual_le Shifted.Upper.residual_le\n    (by rw [oddCapture_eq]; norm_num [epsSharp, Shifted.Lower.resDelta])\n    (by rw [oddCapture_eq]; norm_num [epsSharp, Shifted.Upper.resDelta])\n    (mul_neg_of_neg_of_pos Shifted.Lower.det_neg Shifted.Upper.det_pos)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueEnclosure.lean#L83"
+  },
+  "ns-eigen-bracket": {
+    "name": "exists_unstable_eigen_mem_Ioo_of_fields",
+    "path": "NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueBracket.lean",
+    "line": 348,
+    "code": "theorem exists_unstable_eigen_mem_Ioo_of_fields {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)\n    {M₁ L₁ M₂ L₂ : ℕ} (A : Fin 25 → OddCoefficients M₁ L₁)\n    (hA : ∀ j, (A j).scale = frozenCandidate.scale) (σA : Fin 25 → ℝ)\n    (B : Fin 25 → OddCoefficients M₂ L₂)\n    (hB : ∀ j, (B j).scale = frozenCandidate.scale) (σB : Fin 25 → ℝ)\n    {δa ta δb tb : ℝ} (hδa : 0 ≤ δa) (hδb : 0 ≤ δb)\n    (htGa : ∀ h : oddTests.weighted Frozen.energyWeight,\n      ‖h + reconstruction (determinantField A hA σA) (oddCoordinates oddTests energyWeight_pos h)‖ ≤\n        ta * ‖h‖)\n    (htGb : ∀ h : oddTests.weighted Frozen.energyWeight,\n      ‖h + reconstruction (determinantField B hB σB) (oddCoordinates oddTests energyWeight_pos h)‖ ≤\n        tb * ‖h‖)\n    (hresa : ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n      |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n          (massField (shiftedResidual A σA a p j) (memLp_shiftedResidual A hA σA a p j) -\n            massField (oddDualField j) (memLp_oddDualField j)),\n        oddTests.weightedMass energyWeight_pos x⟫| ≤ δa * ‖h‖ * ‖x‖)\n    (hresb : ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n      |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n          (massField (shiftedResidual B σB b p j) (memLp_shiftedResidual B hB σB b p j) -\n            massField (oddDualField j) (memLp_oddDualField j)),\n        oddTests.weightedMass energyWeight_pos x⟫| ≤ δb * ‖h‖ * ‖x‖)\n    (hβa : 0 < (Frozen.oddCapture : ℝ) - δa - epsSharp * ta)\n    (hβb : 0 < (Frozen.oddCapture : ℝ) - δb - epsSharp * tb)\n    (hdet : (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField\n        memLp_oddDualField (determinantField A hA σA)).det *\n      (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField\n        memLp_oddDualField (determinantField B hB σB)).det < 0) :\n    ∃ μ ∈ Set.Ioo a b, ∃ v : H, v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v := by\n  have hTc : ∀ ψ ∈ oddTests.carrier, IsSolenoidalTestField ψ ∧ IsOddAxisymmetric ψ :=\n    fun ψ hψ ↦ oddTests_mem hψ\n  obtain ⟨pa, hpa⟩ := hresa\n  obtain ⟨pb, hpb⟩ := hresb\n  have hcap := capture_weightedGraphDomain oddTests frozen_fluid_compensation hTc\n  have hsolve := exists_weightedLinearization_add_eq oddTests frozen_fluid_compensation hTc\n  have hra := norm_shifted_reconstruction_sub_le A hA σA a pa hδa hpa\n  have hrb := norm_shifted_reconstruction_sub_le B hB σB b pb hδb hpb\n  have hΛa := Determinant.coordinateMatrix_eq oddTests energyWeight_pos oddDualField\n    memLp_oddDualField (determinantField A hA σA)\n  have hΛb := Determinant.coordinateMatrix_eq oddTests energyWeight_pos oddDualField\n    memLp_oddDualField (determinantField B hB σB)\n  exact exists_unstable_eigen_mem_Ioo_of_reconstructions oddTests\n    (fun _ ↦ mem_oddSolenoidalTestSpace_iff)\n    (fun v hv ↦ (mem_space_oddSolenoidalTestSpace_iff v).mp hv) frozenLinfty_ae\n    (oddTests.weightedLinearization energyWeight_pos frozenLinfty) (fun _ _ ↦ rfl) hcap hsolve\n    exists_isExactCorrectionSplit ha hab _ _ _ _ hra hrb htGa htGb hβa hβb hΛa hΛb hdet",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueBracket.lean#L348"
+  },
+  "ns-unstable": {
+    "name": "unstableProfile",
+    "path": "NavierStokes/Nonuniqueness.lean",
+    "line": 232,
+    "code": "def unstableProfile : UnstableProfile :=\n  unstableProfileOfCertificates nonuniquenessCertificates",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean#L232"
+  },
+  "ns-general": {
+    "name": "of_unstableProfile",
+    "path": "NavierStokes/Nonuniqueness/Statement/OfUnstableProfile.lean",
+    "line": 97,
+    "code": "theorem of_unstableProfile (D : UnstableProfile) : Statement := by\n  -- The threshold gives one radius and one datum for the entire family.\n  set R := D.ancientThreshold\n  have hR : D.ancientThreshold ≤ R := le_rfl\n  have hR0 : 0 < R := lt_of_lt_of_le one_pos D.one_le_ancientThreshold\n  have hhom : ∀ x (c : ℝ), 0 < c → ‖c • x‖⁻¹ • D.A (c • x) = c⁻¹ • (‖x‖⁻¹ • D.A x) :=\n    fun x _ hc ↦ D.farField_smul x hc\n  have hsmooth : ∀ x : ℝ^3, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) (fun y ↦ ‖y‖⁻¹ • D.A y) x :=\n    fun _ hx ↦ D.contDiffAt_farField hx\n  have hu₀ := distributionallyDivergenceFree_localizedDatum hR0 hhom hsmooth\n    D.datum_divergenceFree\n  -- Classical energy bounds and the common strong trace supply the Leray–Hopf objects.\n  have hsol (s : Icc (0 : ℝ) 1) : ∃ sol : SuitableLerayHopfSolution\n      (unforcedProblem (localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) hu₀),\n      sol.u = physicalVelocity D R s ∧ sol.p = physicalPressure D R s ∧ (sol.T : ℝ) = 1 := by\n    have h := physical_classical hR s.2 hu₀\n    exact suitableLerayHopf_of_classical hu₀ _ _ 1 (fun z hz ↦ ⟨(h z hz).1, (h z hz).2.1⟩)\n      (fun z hz ↦ (h z hz).2.2.2) (fun z hz ↦ (h z hz).2.2.1)\n      (physical_classicalEnergyClass hR s.2)\n      (fun x ↦ physicalVelocity_timeSpaceCons_of_nonpos D R s le_rfl x) (physical_trace hR0)\n  choose sol hu hp hT using hsol\n  -- Distinctness is detected by the time-one slices, which are well defined in L².\n  have hslice (s : Icc (0 : ℝ) 1) :\n      ((sol s).toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution\n        |>.velocityL2Slice 1 : ℝ^3 → ℝ^3) =ᵐ[volume]\n        IncompressibleFlow.velocitySlice (physicalVelocity D R s) 1 := by\n    rw [← hu s]\n    exact WeakSolution.velocityL2Slice_apply_ae _\n      (show (1 : ℝ) ∈ Icc 0 ((sol s).T : ℝ) by rw [hT s]; exact right_mem_Icc.mpr zero_le_one)\n  have hreg (s : Icc (0 : ℝ) 1) (z) (hz : z ∈ finiteTimeDomain 3 1) :\n      ContDiffAt ℝ (⊤ : ℕ∞) (sol s).u z ∧ ContDiffAt ℝ (⊤ : ℕ∞) (sol s).p z := by\n    rw [hu s, hp s]\n    exact ⟨(physical_classical hR s.2 hu₀ z hz).1, (physical_classical hR s.2 hu₀ z hz).2.1⟩\n  -- Translate the family into the paper's solution classes, retaining the endpoint claims.\n  unfold Statement\n  refine ⟨_, hasCompactSupport_localizedDatum hR0,\n    isDivergenceFree_of_distributionallyDivergenceFree hu₀,\n    fun x hx ↦ (contDiffAt_localizedDatum (hsmooth x hx)).contDiffWithinAt,\n    fun q hq ↦ D.memLp_localizedDatum hR0 hq, fun n ↦ velocity (sol (parameter n)),\n    fun n ↦ pressure (sol (parameter n)), fun n ↦ gradient (sol (parameter n)),\n    fun n ↦ ⟨isSolution (fun z hz ↦ (hreg _ z hz).1) (hT _),\n      isSuitable (fun z hz ↦ (hreg _ z hz).1) (fun z hz ↦ (hreg _ z hz).2) (hT _), ?_,\n      fun q s hq2 hs1 hqs ↦ ?_⟩, fun m n hmn hae ↦ hmn (parameter_injective ?_)⟩\n  · change ContDiffOn ℝ ∞ (fun p : ℝ × ℝ^3 ↦ (sol (parameter n)).u (timeSpaceCons p.1 p.2)) _\n    rw [hu]\n    exact contDiffOn_physicalVelocity_Ioc D hR (parameter n).2\n  · refine lt_of_le_of_lt (eLpNorm_mono_measure _\n      (Measure.restrict_mono Ioo_subset_Ioc_self le_rfl)) ?_\n    change eLpNorm (fun t ↦ eLpNorm (IncompressibleFlow.velocitySlice\n      (sol (parameter n)).u t) q volume) s _ < ⊤\n    rw [hu]\n    exact eLpNorm_eLpNorm_velocitySlice_lt_top D _ hR0 hq2 hs1 hqs\n  · have h1 := velocityL2Slice_one_eq_of_ae_eq (hT _) (hT _) hae\n    have h2 := hslice (parameter m)\n    rw [h1] at h2\n    exact Subtype.ext (eq_of_velocitySlice_physicalVelocity_one_ae_eq hR (parameter m).2\n      (parameter n).2 (h2.symm.trans (hslice (parameter n))))",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/OfUnstableProfile.lean#L97"
+  },
+  "ns-endpoint": {
+    "name": "eLpNorm_eLpNorm_velocitySlice_lt_top",
+    "path": "NavierStokes/Nonuniqueness/EndpointIntegrability.lean",
+    "line": 89,
+    "code": "theorem eLpNorm_eLpNorm_velocitySlice_lt_top (hR : 0 < R) {q r : ℝ≥0∞} (hq : 2 ≤ q)\n    (hr : 1 ≤ r) (hqr : 1 < 3 / q + 2 / r) :\n    eLpNorm (fun t ↦ eLpNorm (IncompressibleFlow.velocitySlice (physicalVelocity D R s) t) q\n      volume) r (volume.restrict (Ioc 0 1)) < ⊤ := by\n  have hq0 : q ≠ 0 := (lt_of_lt_of_le (by norm_num) hq).ne'\n  have hq1 : 1 ≤ q := le_trans (by norm_num) hq\n  by_cases hrt : r = ⊤\n  · subst hrt\n    have h3 : 1 < 3 / q := by simpa using hqr\n    have hqt : q ≠ ⊤ := by\n      rintro rfl\n      simp at h3\n    have hq3 : q < 3 := by\n      rwa [ENNReal.lt_div_iff_mul_lt (Or.inl hq0) (Or.inl hqt), one_mul] at h3\n    obtain ⟨A, B, hA, hB, hbound⟩ := exists_eLpNorm_velocitySlice_le_rpow D s hR hq1 hq3 le_rfl hq\n    have hqr' : q.toReal < 3 := by\n      have := ENNReal.toReal_strict_mono (by norm_num) hq3\n      simpa using this\n    have hq2 : 2 ≤ q.toReal := by\n      have := ENNReal.toReal_mono hqt hq\n      simpa using this\n    have ha : 0 ≤ (3 * q⁻¹.toReal - 1) / 2 := by\n      rw [ENNReal.toReal_inv]\n      have : 1 ≤ 3 * q.toReal⁻¹ := by\n        rw [← div_eq_mul_inv, le_div_iff₀ (by linarith)]\n        linarith\n      linarith\n    refine lt_of_le_of_lt ?_ (ENNReal.ofReal_lt_top (r := A + B))\n    rw [eLpNorm_exponent_top (aestronglyMeasurable_eLpNorm_velocitySlice D s hR hq)]\n    refine essSup_le_of_ae_le _ ?_\n    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht\n    rw [enorm_eq_self]\n    refine (hbound t ht).trans (ENNReal.ofReal_le_ofReal ?_)\n    simp only [sub_self, zero_div, Real.rpow_zero, mul_one]\n    have h1 : t ^ ((3 * q⁻¹.toReal - 1) / 2) ≤ 1 := Real.rpow_le_one ht.1.le ht.2 ha\n    nlinarith\n  · have hr0 : r ≠ 0 := (lt_of_lt_of_le zero_lt_one hr).ne'\n    set rr := r.toReal with hrr\n    have hrr1 : 1 ≤ rr := by\n      have := ENNReal.toReal_mono hrt hr\n      simpa using this\n    set q' := q⁻¹.toReal with hq'\n    have hq'0 : 0 ≤ q' := ENNReal.toReal_nonneg\n    -- the exponent condition in real numbers\n    have hθ : 1 < 3 * q' + 2 / rr := by\n      have hqi : q⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.mpr hq0\n      have hri : r⁻¹ ≠ ⊤ := ENNReal.inv_ne_top.mpr hr0\n      have hsum : 3 / q + 2 / r ≠ ⊤ := by\n        rw [div_eq_mul_inv, div_eq_mul_inv]\n        exact ENNReal.add_ne_top.mpr ⟨ENNReal.mul_ne_top (by norm_num) hqi,\n          ENNReal.mul_ne_top (by norm_num) hri⟩\n      have h := (ENNReal.toReal_lt_toReal ENNReal.one_ne_top hsum).mpr hqr\n      rw [div_eq_mul_inv, div_eq_mul_inv, ENNReal.toReal_add (ENNReal.mul_ne_top (by norm_num)\n        hqi) (ENNReal.mul_ne_top (by norm_num) hri), ENNReal.toReal_mul, ENNReal.toReal_mul,\n        ENNReal.toReal_inv r] at h\n      simpa [hq', hrr, div_eq_mul_inv] using h\n    set θ := 3 * q' + 2 / rr with hθdef\n    have hθ0 : 0 < θ := by linarith\n    have h3θ : 3 / θ < 3 := by\n      rw [div_lt_iff₀ hθ0]\n      linarith\n    -- the auxiliary exponent `p`\n    set m : ℝ := if q = ⊤ then 3 else min q.toReal 3 with hm\n    have hm3 : m ≤ 3 := by\n      rw [hm]\n      split_ifs\n      · exact le_rfl\n      · exact min_le_right _ _\n    have hθm : 3 / θ < m := by\n      rw [hm]\n      split_ifs with hqt\n      · exact h3θ\n      · refine lt_min ?_ h3θ\n        have hqpos : 0 < q.toReal := ENNReal.toReal_pos hq0 hqt\n        have hq'eq : q' = q.toReal⁻¹ := by rw [hq', ENNReal.toReal_inv]\n        rw [div_lt_iff₀ hθ0]\n        have h2r : 0 < 2 / rr := by positivity\n        have : 3 < q.toReal * (3 * q') + q.toReal * (2 / rr) := by\n          rw [hq'eq, mul_comm 3, ← mul_assoc, mul_inv_cancel₀ hqpos.ne', one_mul]\n          nlinarith\n        nlinarith\n    set pr : ℝ := max 1 ((3 / θ + m) / 2) with hpr\n    have hpr1 : 1 ≤ pr := le_max_left _ _\n    have hpr0 : 0 < pr := by linarith\n    have hpr3 : pr < 3 := max_lt (by norm_num) (by linarith)\n    have hprθ : 3 / θ < pr := lt_of_lt_of_le (by linarith) (le_max_right _ _)\n    set p := ENNReal.ofReal pr with hp\n    have hp1 : 1 ≤ p := by\n      rw [hp, ← ENNReal.ofReal_one]\n      exact ENNReal.ofReal_le_ofReal hpr1\n    have hp3 : p < 3 := by\n      rw [hp, ← ENNReal.ofReal_ofNat 3]\n      exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr hpr3\n    have hpq : p ≤ q := by\n      by_cases hqt : q = ⊤\n      · rw [hqt]\n        exact le_top\n      · rw [hp, ← ENNReal.ofReal_toReal hqt]\n        refine ENNReal.ofReal_le_ofReal (max_le ?_ ?_)\n        · have := ENNReal.toReal_mono hqt hq1\n          simpa using this\n        · have hmq : m ≤ q.toReal := by\n            simp only [hm, hqt, ↓reduceIte]\n            exact min_le_left _ _\n          linarith\n    have hpinv : p⁻¹.toReal = pr⁻¹ := by\n      rw [hp, ENNReal.toReal_inv, ENNReal.toReal_ofReal hpr0.le]\n    obtain ⟨A, B, hA, hB, hbound⟩ := exists_eLpNorm_velocitySlice_le_rpow D s hR hp1 hp3 hpq hq\n    -- both powers lie in `Lʳ((0, 1])`\n    have hrr0 : 0 < rr := by linarith\n    have ha : -1 < (3 * q' - 1) / 2 * rr := by\n      have h1 : (3 * q' + 2 / rr) * rr = 3 * q' * rr + 2 := by\n        field_simp\n      nlinarith\n    have hb : -1 < (3 * q' - 3 * pr⁻¹) / 2 * rr := by\n      have h1 : (3 * q' + 2 / rr) * rr = 3 * q' * rr + 2 := by\n        field_simp\n      have h2 : 3 * pr⁻¹ < θ := by\n        rw [← div_eq_mul_inv, div_lt_iff₀ hpr0]\n        rw [div_lt_iff₀ hθ0] at hprθ\n        linarith\n      nlinarith\n    have hg : MemLp (fun t : ℝ ↦ A * t ^ ((3 * q' - 1) / 2) + B * t ^ ((3 * q' - 3 * pr⁻¹) / 2))\n        r (volume.restrict (Ioc 0 1)) := by\n      rw [← ENNReal.ofReal_toReal hrt]\n      exact ((memLp_rpow_Ioc hrr0 ha).const_mul A).add ((memLp_rpow_Ioc hrr0 hb).const_mul B)\n    refine lt_of_le_of_lt (eLpNorm_mono_enorm_ae\n      (aestronglyMeasurable_eLpNorm_velocitySlice D s hR hq) ?_) hg.eLpNorm_lt_top\n    filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht\n    rw [enorm_eq_self, Real.enorm_eq_ofReal (add_nonneg\n      (mul_nonneg hA (Real.rpow_nonneg ht.1.le _)) (mul_nonneg hB (Real.rpow_nonneg ht.1.le _)))]\n    have h := hbound t ht\n    rw [hpinv] at h\n    exact h",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/EndpointIntegrability.lean#L89"
+  },
+  "ns-terminal": {
+    "name": "contDiffOn_physicalVelocity_Ioc",
+    "path": "NavierStokes/Nonuniqueness/TerminalRegularity.lean",
+    "line": 490,
+    "code": "theorem contDiffOn_physicalVelocity_Ioc (D : UnstableProfile) {R s : ℝ}\n    (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ContDiffOn ℝ (⊤ : ℕ∞)\n      (fun p : ℝ × ℝ^3 ↦ physicalVelocity D R s (PDE.Common.timeSpaceCons p.1 p.2))\n      (Ioc 0 1 ×ˢ univ) := by\n  have hR0 : 0 < R := lt_of_lt_of_le one_pos (D.one_le_ancientThreshold.trans hR)\n  have hsub : Ioc (0 : ℝ) 1 ×ˢ (univ : Set (ℝ^3)) ⊆ {p | 0 < p.1} := fun p hp ↦ hp.1.1\n  have hΦ := (((contDiffOn_profileField D).mono hsub).sub\n    ((contDiffOn_gaussianFlow_localizationRemainder D hR0).mono hsub)).add\n    (contDiffOn_physicalCorrectionField_Ioc hR hs)\n  refine hΦ.congr fun p hp ↦ ?_\n  exact physicalVelocity_timeSpaceCons_eq D R s hp.1.1 p.2",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/TerminalRegularity.lean#L490"
+  },
+  "ns-distinct": {
+    "name": "velocityL2Slice_one_eq_of_ae_eq",
+    "path": "NavierStokes/Nonuniqueness/Statement/Distinct.lean",
+    "line": 54,
+    "code": "theorem velocityL2Slice_one_eq_of_ae_eq\n    {sol sol' : SuitableLerayHopfSolution (unforcedProblem u₀ hu₀)} (hT : (sol.T : ℝ) = 1)\n    (hT' : (sol'.T : ℝ) = 1)\n    (h : uncurry (velocity sol) =ᵐ[volume.restrict (Ioo 0 1 ×ˢ univ)]\n      uncurry (velocity sol')) :\n    WeakSolution.velocityL2Slice\n        sol.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution 1 =\n      WeakSolution.velocityL2Slice\n        sol'.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution 1 := by\n  set ws := sol.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution\n  set ws' := sol'.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution\n  rw [volume_restrict_Ioo_prod] at h\n  have hae := Measure.ae_ae_of_ae_prod h\n  -- the slices agree at almost every time of `(0, 1)`\n  have hS : ∀ᵐ t ∂volume.restrict (Ioo (0 : ℝ) 1),\n      t ∈ {t | ws.velocityWeakL2Slice t = ws'.velocityWeakL2Slice t} := by\n    filter_upwards [hae, ae_restrict_mem measurableSet_Ioo] with t ht ht1\n    have htT : t ∈ Icc 0 (ws.T : ℝ) := by\n      change t ∈ Icc 0 (sol.T : ℝ)\n      rw [hT]\n      exact ⟨ht1.1.le, ht1.2.le⟩\n    have htT' : t ∈ Icc 0 (ws'.T : ℝ) := by\n      change t ∈ Icc 0 (sol'.T : ℝ)\n      rw [hT']\n      exact ⟨ht1.1.le, ht1.2.le⟩\n    change toWeakSpace ℝ _ (ws.velocityL2Slice t) = toWeakSpace ℝ _ (ws'.velocityL2Slice t)\n    congr 1\n    refine Lp.ext ?_\n    filter_upwards [ws.velocityL2Slice_apply_ae htT, ws'.velocityL2Slice_apply_ae htT', ht]\n      with x h1 h2 h3\n    rw [h1, h2]\n    exact h3\n  -- weak continuity on `[0, 1]` extends the equality to `t = 1`\n  have hc := sol.toLerayHopfSolution.velocityWeakL2Slice_continuousOn\n  have hc' := sol'.toLerayHopfSolution.velocityWeakL2Slice_continuousOn\n  have hsub : insert 1 (Ioo 0 1 ∩ {t | ws.velocityWeakL2Slice t = ws'.velocityWeakL2Slice t}) ⊆\n      Icc 0 (1 : ℝ) := insert_subset (right_mem_Icc.mpr zero_le_one)\n    fun t ht ↦ ⟨ht.1.1.le, ht.1.2.le⟩\n  have hT1 : (ws.T : ℝ) = 1 := hT\n  have hT1' : (ws'.T : ℝ) = 1 := hT'\n  rw [hT1] at hc\n  rw [hT1'] at hc'\n  have heq := Set.EqOn.of_subset_closure (fun t ht ↦ ht.2) (hc.mono hsub) (hc'.mono hsub)\n    (subset_insert _ _) (insert_subset (one_mem_closure_of_ae hS) subset_closure)\n    (mem_insert 1 _)\n  exact (toWeakSpace ℝ _).injective heq",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/Distinct.lean#L54"
+  },
+  "ns-statement": {
+    "name": "Statement",
+    "path": "NavierStokes/Nonuniqueness/Statement.lean",
+    "line": 139,
+    "code": "def Statement : Prop :=\n  ∃ u₀ : ℝ³ → ℝ³, HasCompactSupport u₀ ∧ LerayHopf.IsDivergenceFree u₀ ∧ ContDiffOn ℝ ∞ u₀ {0}ᶜ ∧\n    (∀ q : ℝ≥0∞, q < 3 → MemLp u₀ q) ∧\n    ∃ (u : ℕ → ℝ → ℝ³ → ℝ³) (p : ℕ → ℝ → ℝ³ → ℝ) (G : ℕ → ℝ → ℝ³ → Fin 3 → ℝ³),\n      (∀ n, LerayHopf.IsSolution 1 u₀ (u n) (G n) ∧ LerayHopf.IsSuitable 1 (u n) (p n) (G n) ∧\n        ContDiffOn ℝ ∞ (uncurry (u n)) (Ioc 0 1 ×ˢ univ) ∧\n        ∀ q s : ℝ≥0∞, 2 ≤ q → 1 ≤ s → 1 < 3 / q + 2 / s →\n          eLpNorm (fun t => eLpNorm (u n t) q volume) s (volume.restrict (Ioo 0 1)) < ⊤) ∧\n      Pairwise fun m n =>\n        ¬ uncurry (u m) =ᵐ[volume.restrict (Ioo 0 1 ×ˢ univ)] uncurry (u n)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean#L139"
+  },
+  "ns-compact-residual": {
+    "name": "refinedCandidate_compactifiedResidualEnergy_le",
+    "path": "NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+    "line": 132,
+    "code": "theorem refinedCandidate_compactifiedResidualEnergy_le :\n    refinedCandidate.compactifiedResidualEnergy ≤\n      ENNReal.ofReal (Nonuniqueness.Frozen.residualEnergyBound : ℝ) := by\n  have hν : ∀ t < 26, (residualFactorTable (rowArray 1200 refinedRadialRow)\n      (rowArray (1200 + 1) refinedPolarRow) (rowArray 1200 refinedSwirlRow)\n      (rowArray 1200 refinedPressureRow) t).2.2.l1Norm ≤ refinedν t := fun t ht ↦\n    (l1Norm_residualFactorTable_le ht).trans (div_le_div_of_nonneg_right\n      (by exact_mod_cast forall_of_rangeAll (show RangeAll _ 0 (12 + 14) from rangeAll_append\n        (rangeAll_append (rangeAll_append refinedNormBounds_range0 refinedNormBounds_range1)\n          (rangeAll_append refinedNormBounds_range2 refinedNormBounds_range3))\n        (rangeAll_append (rangeAll_append refinedNormBounds_range4 refinedNormBounds_range5)\n          (rangeAll_append refinedNormBounds_range6\n            (rangeAll_append refinedNormBounds_range7 refinedNormBounds_range8)))) ⟨t, ht⟩)\n      (by positivity))\n  have hΔ : ∀ t < 26, ∀ (ΔR ΔS ΔA : Fin 1200 → Fin 150 → ℚ)\n      (ΔP : Fin (1200 + 1) → Fin 150 → ℚ),\n      (∀ m l, |(ΔR m l : ℝ)| ≤ 1 / 2 ^ 120) →\n      (∀ m l, |(ΔP m l : ℝ)| ≤ ((1200 : ℕ) + 3) / 2 ^ 120) →\n      (∀ m l, |(ΔS m l : ℝ)| ≤ 1 / 2 ^ 120) → (∀ m l, |(ΔA m l : ℝ)| ≤ 1 / 2 ^ 120) →\n      (residualFactorTable ΔR ΔP ΔS ΔA t).2.2.l1Norm ≤ refinedνΔ t := by\n    intro t ht ΔR ΔS ΔA ΔP hR hP hS hA\n    refine (l1Norm_residualFactorTable_delta_le hR (by simpa using hP) hS hA ht).trans ?_\n    have hη : 0 ≤ residualNormEta (1 / 2 ^ 120) ((1200 + 3) / 2 ^ 120) (1 / 2 ^ 120)\n        (1 / 2 ^ 120) t := by\n      unfold residualNormEta\n      split_ifs <;> positivity\n    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left\n      (by exact_mod_cast forall_of_rangeAll refinedDeltaBounds_check ⟨t, ht⟩) hη) (by positivity)\n  refine compactifiedResidualEnergy_le_of_residualRowChecks refinedCandidate refinedCandidate_scale\n    (N := 2406) (lit := trigTableLiteral2406) (by norm_num) (words := trigTableWords2406)\n    trigTableWords2406_eq_ofPacked trigTableWords2406_eq (by norm_num) (by norm_num)\n    packedRows_refinedRadialRow packedRows_refinedPolarRow packedRows_refinedSwirlRow\n    packedRows_refinedPressureRow (aR := fun m l ↦ publishedCoefficient refinedRadialWords m l)\n    (aS := fun m l ↦ publishedCoefficient refinedSwirlWords m l)\n    (aP := fun m l ↦ publishedCoefficient refinedPressureWords m l) rfl rfl rfl\n    abs_refinedRadial_sub_rowArray_le abs_refinedSwirl_sub_rowArray_le\n    abs_refinedPressure_sub_rowArray_le refinedPolarRows_stencil refinedν refinedνΔ hν hΔ\n    (δ := 14 / 10 ^ 14) (by norm_num) refinedPairPolyErr_le refinedRowBound\n    (fun j hj ↦ refinedResidualRows_check ⟨j, by omega⟩) refinedRowBound_sum le_rfl ?_\n  refine (residualEnergy_final_le (q := 349046 / 10 ^ 14) (by norm_num) ?_ (by norm_num)).trans ?_\n  · have hnat : 3141593 * refinedRowBoundTotal * (10 ^ 14) ^ 2 ≤\n        349046 ^ 2 * (4000000 * 2406 * (612 * 2 ^ 100 * (968 * 2 ^ 674) ^ 2)) := by\n      decide +kernel\n    rw [div_le_iff₀ (by positivity), div_pow, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]\n    exact_mod_cast hnat\n  · norm_num [Nonuniqueness.Frozen.residualEnergyBound, Nonuniqueness.Frozen.epsU]",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean#L132"
+  },
+  "ns-residual-pairing": {
+    "name": "abs_integral_inner_frozenStationaryResidual_le",
+    "path": "NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+    "line": 202,
+    "code": "theorem abs_integral_inner_frozenStationaryResidual_le {Ω : Set (ℝ^3)}\n    (v : H¹₀(Ω; ℝ^3)) :\n    |∫ x in Ω, ⟪frozenStationaryResidual x,\n        (ZeroBoundaryVectorSpace.toLp v : ℝ^3 → ℝ^3) x⟫_ℝ| ≤\n      (Frozen.epsU : ℝ) * ‖ZeroBoundaryVectorSpace.toLp v‖ :=\n  abs_integral_inner_frozenStationaryResidual_le_of_lintegral\n    SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert v",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean#L202"
+  },
+  "ns-young-split": {
+    "name": "integral_norm_sq_sub_le_young",
+    "path": "NavierStokes/Nonuniqueness/Correction/FiniteRankReductions.lean",
+    "line": 71,
+    "code": "theorem integral_norm_sq_sub_le_young {a q P : ℝ^3 → ℝ^3} (ha : MemLp a 2 volume)\n    (hq : MemLp q 2 volume) (hP : MemLp P 2 volume) {t : ℝ} (ht : 0 < t) :\n    ∫ x, ‖a x - q x‖ ^ 2 ≤\n      (1 + t) * (∫ x, ‖a x - P x‖ ^ 2) + (1 + 1 / t) * ∫ x, ‖q x - P x‖ ^ 2 := by\n  have i1 : Integrable (fun x ↦ ‖a x - P x‖ ^ 2) volume :=\n    (memLp_two_iff_integrable_sq_norm (ha.sub hP).aestronglyMeasurable).mp (ha.sub hP)\n  have i2 : Integrable (fun x ↦ ‖q x - P x‖ ^ 2) volume :=\n    (memLp_two_iff_integrable_sq_norm (hq.sub hP).aestronglyMeasurable).mp (hq.sub hP)\n  have hsplit : ∫ x, ((1 + t) * ‖a x - P x‖ ^ 2 + (1 + 1 / t) * ‖q x - P x‖ ^ 2) =\n      (1 + t) * (∫ x, ‖a x - P x‖ ^ 2) + (1 + 1 / t) * ∫ x, ‖q x - P x‖ ^ 2 := by\n    rw [integral_add (i1.const_mul _) (i2.const_mul _), integral_const_mul, integral_const_mul]\n  rw [← hsplit]\n  refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _)\n    ((i1.const_mul _).add (i2.const_mul _)) (Filter.Eventually.of_forall fun x ↦ ?_)\n  have e : a x - q x = (a x - P x) - (q x - P x) := by abel\n  change ‖a x - q x‖ ^ 2 ≤ (1 + t) * ‖a x - P x‖ ^ 2 + (1 + 1 / t) * ‖q x - P x‖ ^ 2\n  rw [e]\n  exact norm_sub_sq_le_young _ _ ht",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/FiniteRankReductions.lean#L71"
+  },
+  "ns-residual-gram": {
+    "name": "integral_norm_sq_sum_smul_le",
+    "path": "NavierStokes/Nonuniqueness/Correction/FiniteRankReductions.lean",
+    "line": 46,
+    "code": "theorem integral_norm_sq_sum_smul_le {n : ℕ} (r : Fin n → ℝ^3 → ℝ^3)\n    (hr : ∀ j, MemLp (r j) 2 volume) (c : Fin n → ℝ) :\n    ∫ x, ‖∑ j, c j • r j x‖ ^ 2 ≤ (∑ j, c j ^ 2) * ∑ j, ∫ x, ‖r j x‖ ^ 2 := by\n  have hint : ∀ j, Integrable (fun x ↦ ‖r j x‖ ^ 2) volume := fun j ↦\n    (memLp_two_iff_integrable_sq_norm (hr j).aestronglyMeasurable).mp (hr j)\n  have hpt : ∀ x, ‖∑ j, c j • r j x‖ ^ 2 ≤ (∑ j, c j ^ 2) * ∑ j, ‖r j x‖ ^ 2 := by\n    intro x\n    calc ‖∑ j, c j • r j x‖ ^ 2 ≤ (∑ j, |c j| * ‖r j x‖) ^ 2 := by\n          gcongr\n          refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun j _ ↦ ?_))\n          rw [norm_smul, Real.norm_eq_abs]\n      _ ≤ (∑ j, |c j| ^ 2) * ∑ j, ‖r j x‖ ^ 2 := Finset.sum_mul_sq_le_sq_mul_sq _ _ _\n      _ = (∑ j, c j ^ 2) * ∑ j, ‖r j x‖ ^ 2 := by simp only [sq_abs]\n  have hsum : Integrable (fun x ↦ (∑ j, c j ^ 2) * ∑ j, ‖r j x‖ ^ 2) volume :=\n    (integrable_finsetSum _ fun j _ ↦ hint j).const_mul _\n  have hmeas : AEStronglyMeasurable (fun x ↦ ‖∑ j, c j • r j x‖ ^ 2) volume :=\n    ((Finset.aestronglyMeasurable_fun_sum _ fun j _ ↦\n      ((hr j).aestronglyMeasurable.const_smul (c j))).norm.pow 2)\n  calc ∫ x, ‖∑ j, c j • r j x‖ ^ 2 ≤ ∫ x, (∑ j, c j ^ 2) * ∑ j, ‖r j x‖ ^ 2 :=\n        integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ ↦ sq_nonneg _) hsum\n          (Filter.Eventually.of_forall hpt)\n    _ = (∑ j, c j ^ 2) * ∑ j, ∫ x, ‖r j x‖ ^ 2 := by\n        rw [integral_const_mul, integral_finsetSum _ fun j _ ↦ hint j]",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/FiniteRankReductions.lean#L46"
+  },
+  "ns-form-coercive": {
+    "name": "profileForm_coercive",
+    "path": "NavierStokes/Nonuniqueness/Correction/BallCorrection.lean",
+    "line": 283,
+    "code": "theorem profileForm_coercive (F : Fin 19 → DecayingCoefficients M L)\n    (hF : ∀ j, 0 < (F j).scale) (h : ProfileCertificates F) {ρ : ℝ} (hρ : 32 ≤ ρ)\n    (u : Vb ρ) (hu : u ∈ Nonuniqueness.evenSector ρ) :\n    (Frozen.massCoercivity : ℝ) *\n        ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n      (Frozen.gradientCoercivity : ℝ) *\n        ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 ≤\n      profileForm F hF ρ u u := by\n  have := h.even_capture\n  have hprincipal := frozen_similarityPrincipalForm_lower_bound isOpen_ball isBounded_ball\n    h.fluid_compensation (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))\n  have hcapture := even_capture_of_certificates ρ hρ ⟨u, hu⟩\n  simp only [← evenCompensatedEigenfunction_apply, ← ballPairing_evenCompensatedEigenfunctionL2]\n    at hcapture\n  have hc : ∀ j, (evenCaptureEigenvalue j)⁻¹ *\n      ballPairing ρ (evenCompensatedEigenfunctionL2 j) u =\n        ⟪ballCaptureCoordinates ρ j, solenoidalMassCoordinates u⟫ :=\n    fun j ↦ (inner_ballCaptureCoordinates_eq_ballPairing ρ j u).symm\n  have hbessel : ∑ j, ((evenCaptureEigenvalue j)⁻¹ *\n      ballPairing ρ (evenCompensatedEigenfunctionL2 j) u) ^ 2 ≤\n        (Frozen.gram : ℝ) *\n          ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 := by\n    simp only [hc]\n    have := PDE.Analysis.sum_sq_inner_le_of_gram_le (ballCaptureCoordinates ρ)\n      (by norm_num [Frozen.gram]) (dotProduct_gram_ballCaptureCoordinates_le ρ)\n      (solenoidalMassCoordinates u)\n    rwa [norm_solenoidalMassCoordinates] at this\n  have hres := abs_sum_mul_ballPairing_evenFieldResidualL2_le F hF h ρ u\n    (fun j ↦ (evenCaptureEigenvalue j)⁻¹ *\n      ballPairing ρ (evenCompensatedEigenfunctionL2 j) u) hbessel\n  have ha := Frozen.cast_massCoercivity_le\n  have hb := Frozen.cast_gradientCoercivity_le\n  have hη : (Frozen.eta1 : ℝ) = 199 / 1000 := by norm_num [Frozen.eta1]\n  rw [← cast_m2Even, hη] at ha\n  rw [← cast_m1Even] at hb\n  rw [profileForm_apply_self_eq]\n  beta_reduce at hres\n  exact le_sub_add_of_coercive hprincipal hcapture hres ha hb (sq_nonneg _) (sq_nonneg _)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/BallCorrection.lean#L283"
+  },
+  "ns-ball-correction": {
+    "name": "exists_ball_correction_of_certificates",
+    "path": "NavierStokes/Nonuniqueness/Correction/BallCorrection.lean",
+    "line": 393,
+    "code": "theorem exists_ball_correction_of_certificates (F : Fin 19 → DecayingCoefficients M L)\n    (hF : ∀ j, 0 < (F j).scale) (h : ProfileCertificates F) (ρ : ℝ) (hρ : 32 ≤ ρ) :\n    ∃ u ∈ Nonuniqueness.evenSector ρ,\n      ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ≤ (Frozen.r0 : ℝ) ∧\n      ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ≤ (Frozen.r1 : ℝ) ∧\n      ∀ v ∈ Nonuniqueness.evenSector ρ,\n        profileForm F hF ρ u v +\n          IncompressibleFlow.l4Convection (ballL4Inclusion ρ)\n            (ballAdvectingField F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) (v : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) +\n          ContinuousLinearMap.transportPairing\n            (ballAdvectingField F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (ballCorrectionGradient F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (solenoidalL4Embedding (ballL4Inclusion ρ) v) =\n          -∫ x in ball (0 : ℝ^3) ρ, ⟪frozenStationaryResidual x,\n            (ZeroBoundaryVectorSpace.toLp (v : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) : ℝ^3 → ℝ^3) x⟫ := by\n  -- the finite-rank fields as `H¹` fields of the ball\n  choose φH1 hφH1 using fun j i ↦ exists_sobolev_rows_of_locallyLipschitz (p := 2)\n    (locallyLipschitz_cartesianVelocity_component (F j) i) (isOpen_ball (x := (0 : ℝ^3)) (ε := ρ))\n    isBounded_ball\n  have hφdiv (j : Fin 19) : negativeDivergence (φH1 j) = 0 := by\n    apply Lp.ext\n    filter_upwards [negativeDivergence_ae (φH1 j),\n      ae_all_iff.mpr fun i ↦ hφH1 j i (singleDerivIndex 3 i),\n      ae_restrict_of_ae (volume.ae_ne (0 : ℝ^3)),\n      Lp.coeFn_zero ℝ 2 (domainMeasure 3 (ball (0 : ℝ^3) ρ))] with x hneg hrow hx hz\n    rw [hneg, hz]\n    simp only [wkpCoordinateCLM_apply]\n    simp only [hrow, firstOrderRows_singleDerivIndex]\n    change -PDE.divergence (F j).cartesianVelocity x = 0\n    rw [(F j).divergence_cartesianVelocity hx, neg_zero]\n  have hφbase (j : Fin 19) (i : Fin 3) :\n      (wkpBaseCoordinateCLM (φH1 j i) : ℝ^3 → ℝ) =ᵐ[domainMeasure 3 (ball (0 : ℝ^3) ρ)]\n        fun x ↦ (F j).cartesianVelocity x i := by\n    simpa only [wkpBaseCoordinateCLM_apply, firstOrderRows_baseIndex] using\n      hφH1 j i (baseIndex 3 1)\n  -- the advecting fields\n  let c : (Vb ρ) → Fin 19 → ℝ := fun u j ↦\n    ⟪ballCaptureCoordinates ρ j, solenoidalMassCoordinates u⟫\n  let adv : (Vb ρ) → Fin 3 → H¹(ball (0 : ℝ^3) ρ) := fun u i ↦\n    ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i : H¹(ball (0 : ℝ^3) ρ)) + ∑ j, c u j • φH1 j i\n  have hadv_ae (u : Vb ρ) (i : Fin 3) :\n      (wkpBaseCoordinateCLM (adv u i) : ℝ^3 → ℝ) =ᵐ[domainMeasure 3 (ball (0 : ℝ^3) ρ)]\n        fun x ↦ baseCoordCLM ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i) x +\n          ∑ j, c u j * (F j).cartesianVelocity x i := by\n    simp only [adv, map_add, map_sum, map_smul]\n    filter_upwards [Lp.coeFn_add (wkpBaseCoordinateCLM\n        ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i : H¹(ball (0 : ℝ^3) ρ)))\n        (∑ j, c u j • wkpBaseCoordinateCLM (φH1 j i)),\n      Lp.coeFn_fun_finsetSum Finset.univ fun j ↦ c u j • wkpBaseCoordinateCLM (φH1 j i),\n      ae_all_iff.mpr fun j ↦ Lp.coeFn_smul (c u j) (wkpBaseCoordinateCLM (φH1 j i)),\n      ae_all_iff.mpr fun j ↦ hφbase j i] with x hadd hsum hsmul hφ\n    rw [hadd, Pi.add_apply, hsum]\n    congr 1\n    refine Finset.sum_congr rfl fun j _ ↦ ?_\n    rw [hsmul j, Pi.smul_apply, hφ j, smul_eq_mul]\n  have hadv (u : Vb ρ) : negativeDivergence (adv u) = 0 := by\n    have hu : negativeDivergence\n        (fun i ↦ ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i : H¹(ball (0 : ℝ^3) ρ))) = 0 := by\n      change -(∑ i, derivCoordCLM i ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i)) = 0\n      rw [← ZeroBoundaryVectorSpace.divergence_apply]\n      simpa only [neg_zero] using congrArg Neg.neg\n        (show ZeroBoundaryVectorSpace.divergence (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) = 0 from\n          u.property)\n    have hsplit : negativeDivergence (adv u) = negativeDivergence\n        (fun i ↦ ((u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) i : H¹(ball (0 : ℝ^3) ρ))) +\n          ∑ j, c u j • negativeDivergence (φH1 j) := by\n      simp only [adv, negativeDivergence, map_add, map_sum, map_smul, Finset.sum_add_distrib,\n        neg_add, Finset.smul_sum, smul_neg, Finset.sum_neg_distrib]\n      rw [Finset.sum_comm]\n    rw [hsplit, hu, zero_add]\n    exact Finset.sum_eq_zero fun j _ ↦ by rw [hφdiv j, smul_zero]\n  -- the bounds of the finite-rank fields on the ball\n  obtain ⟨A, hA, hAsum⟩ := h.even_operator\n  have hoperator : ∑ j, ‖ContinuousLinearMap.l2MatrixTransport (ballFieldGradient F ρ ∞ j)‖ ^ 2 ≤\n      (Frozen.operatorNorm : ℝ) ^ 2 :=\n    le_trans (Finset.sum_le_sum fun j _ ↦ pow_le_pow_left₀ (norm_nonneg _)\n      (norm_l2MatrixTransport_ballFieldGradient_le F ρ j (hA j)) 2) hAsum\n  have hinteraction : ∑ i, ∑ j, ‖ContinuousLinearMap.l2MatrixTransport\n      (ballFieldGradient F ρ ∞ j) (ballFieldCoordinates F ρ 2 i)‖ ^ 2 ≤\n        (Frozen.interactionNorm : ℝ) ^ 2 :=\n    le_trans (Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦\n      norm_sq_l2MatrixTransport_ballFieldCoordinates_le F hF ρ i j) h.even_interaction\n  have := h.even_capture\n  obtain ⟨u, hu, h₀, h₁, heq⟩ := exists_solenoidal_transport_correction_of_finiteRank_on\n    (Nonuniqueness.evenSector ρ) (Nonuniqueness.evenSector_isClosed ρ) (ballL4Inclusion ρ)\n    (h10L4Inclusion_ae (by norm_num) (by norm_num) isOpen_ball isBounded_ball)\n    (h10L4Inclusion_injective (by norm_num) (by norm_num) isOpen_ball isBounded_ball)\n    (h10L4Inclusion_isCompactOperator (by norm_num) (by norm_num) isOpen_ball isBounded_ball)\n    (profileForm F hF ρ) (ballAdvectingField F ρ) (ballCorrectionGradient F ρ) adv\n    (fun u _ i ↦ (ballAdvectingField_solenoidalL4Embedding_ae F ρ u i).trans (hadv_ae u i).symm)\n    (fun u _ ↦ hadv u) (ballCaptureCoordinates ρ) (ballFieldCoordinates F ρ 2)\n    (ballFieldGradient F ρ 2) (ballFieldGradient F ρ ∞)\n    (fun u _ i ↦ (ballAdvectingField_solenoidalL4Embedding_ae F ρ u i).trans\n      (solenoidalMassCoordinates_add_sum_ae F ρ u i).symm)\n    (fun u _ ↦ by\n      rw [ballCorrectionGradient_apply]\n      simp only [ballCapturePairing_solenoidalL4Embedding])\n    (fun j ki ↦ (ballFieldGradient_ae F ρ 2 j ki).trans (ballFieldGradient_ae F ρ ∞ j ki).symm)\n    (ballResidualLoad ρ) (a := Frozen.massCoercivity) (b := Frozen.gradientCoercivity)\n    (r₀ := Frozen.r0) (r₁ := Frozen.r1) (ε := Frozen.epsU) (g := Frozen.gram)\n    (A := Frozen.operatorNorm) (I := Frozen.interactionNorm)\n    (by norm_num [Frozen.massCoercivity]) (by norm_num [Frozen.gradientCoercivity])\n    (by norm_num [Frozen.r0]) (by norm_num [Frozen.r1]) (by norm_num [Frozen.gram])\n    (by norm_num [Frozen.operatorNorm]) (by norm_num [Frozen.interactionNorm])\n    (dotProduct_gram_ballCaptureCoordinates_le ρ) hoperator hinteraction\n    (fun u hu ↦ profileForm_coercive F hF h hρ u hu)\n    (fun v _ ↦ by\n      rw [ballResidualLoad_apply, abs_neg]\n      exact abs_integral_inner_frozenStationaryResidual_le_of_lintegral\n        (lintegral_sq_frozenStationaryResidual_le_of_energy h.residual_energy) _)\n    Frozen.budget Frozen.gradient_budget\n  refine ⟨u, hu, h₀, h₁, fun v hv ↦ ?_⟩\n  rw [← ballResidualLoad_apply]\n  exact heq v hv",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/BallCorrection.lean#L393"
+  },
+  "ns-solution-definition": {
+    "name": "IsSolution",
+    "path": "NavierStokes/Nonuniqueness/Statement.lean",
+    "line": 79,
+    "code": "structure IsSolution (T : ℝ) (u₀ : ℝ³ → ℝ³) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) :\n    Prop where\n  /-- The initial condition of (1.1), `u(0, ·) = u₀`. -/\n  initialValue : u 0 =ᵐ[volume] u₀\n  /-- `u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable : AEStronglyMeasurable (uncurry u) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- `∇u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable_gradient :\n    AEStronglyMeasurable (uncurry G) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- `u(t) ∈ L²_σ` for almost every `t`; the `L^∞` bound in time is the energy inequality. -/\n  memLp_two : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), MemLp (u t) 2\n  /-- `u(t)` is divergence-free for almost every `t`. -/\n  divergenceFree : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), IsDivergenceFree (u t)\n  /-- `u(t) ∈ H¹` with weak gradient `G t` for almost every `t`; the `L²` bound in time is the\n  energy inequality. -/\n  weakGradient : IsWeakGradient T u G\n  /-- Property 1, the weak form of (1.1) against divergence-free test fields `v` vanishing near\n  `t = T`: `−∫₀^T ⟨u, ∂ₜv⟩ + ∫₀^T ⟨∇u, ∇v⟩ + ∫₀^T ⟨u·∇u, v⟩ = ⟨u₀, v(0, ·)⟩`. -/\n  weakForm : ∀ v : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry v) → HasCompactSupport (uncurry v) →\n    tsupport (uncurry v) ⊆ Iio T ×ˢ univ → (∀ t x, divergence (v t) x = 0) →\n    -(∫ t in Ioo 0 T, ∫ x, inner ℝ (u t x) (deriv (fun s => v s x) t)) +\n        (∫ t in Ioo 0 T, ∫ x, ∑ j, inner ℝ (G t x j) (partialDeriv j (v t) x)) +\n        (∫ t in Ioo 0 T, ∫ x, inner ℝ (∑ j, u t x j • G t x j) (v t x)) =\n      ∫ x, inner ℝ (u₀ x) (v 0 x)\n  /-- Property 2, the energy inequality `½‖u(t)‖² + ∫₀^t ‖∇u‖² ≤ ½‖u₀‖²` at every `t ∈ [0, T)`. -/\n  energyInequality : ∀ t ∈ Ico 0 T,\n    2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤\n      2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean#L79"
+  },
+  "ns-suitability-definition": {
+    "name": "IsSuitable",
+    "path": "NavierStokes/Nonuniqueness/Statement.lean",
+    "line": 109,
+    "code": "structure IsSuitable (T : ℝ) (u : ℝ → ℝ³ → ℝ³) (p : ℝ → ℝ³ → ℝ) (G : ℝ → ℝ³ → Fin 3 → ℝ³) :\n    Prop where\n  /-- `p ∈ L^{3/2}` on every compact subset of `(0, T) × ℝ³`. -/\n  memLp_pressure : ∀ K : Set (ℝ × ℝ³), IsCompact K → K ⊆ Ioo 0 T ×ˢ univ →\n    MemLp (uncurry p) (3 / 2) (volume.restrict K)\n  /-- `(u, p)` solves (1.1) in the sense of distributions on `(0, T) × ℝ³`:\n  `∫∫ −⟨u, ∂ₜw⟩ + ⟨∇u, ∇w⟩ + ⟨u·∇u, w⟩ − p div w = 0` for every smooth compactly supported `w`. -/\n  navierStokes : ∀ w : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry w) → HasCompactSupport (uncurry w) →\n    tsupport (uncurry w) ⊆ Ioo 0 T ×ˢ univ →\n    ∫ z : ℝ × ℝ³, (-inner ℝ (u z.1 z.2) (deriv (fun s => w s z.2) z.1) +\n        ∑ j, inner ℝ (G z.1 z.2 j) (partialDeriv j (w z.1) z.2) +\n        inner ℝ (∑ j, u z.1 z.2 j • G z.1 z.2 j) (w z.1 z.2) -\n        p z.1 z.2 * divergence (w z.1) z.2) = 0\n  /-- The local energy inequality (1.2), `(∂ₜ − Δ)½|u|² + |∇u|² + div((½|u|² + p)u) ≤ 0`, tested\n  against every nonnegative smooth `φ` with compact support in `(0, T) × ℝ³`:\n  `∫∫ |∇u|² φ ≤ ∫∫ ½|u|² (∂ₜφ + Δφ) + (½|u|² + p) u·∇φ`. -/\n  localEnergyInequality : ∀ φ : ℝ → ℝ³ → ℝ, ContDiff ℝ ∞ (uncurry φ) →\n    HasCompactSupport (uncurry φ) → tsupport (uncurry φ) ⊆ Ioo 0 T ×ˢ univ → (∀ t x, 0 ≤ φ t x) →\n    ∫ z : ℝ × ℝ³, (∑ j, ‖G z.1 z.2 j‖ ^ 2) * φ z.1 z.2 ≤\n      ∫ z : ℝ × ℝ³, (2⁻¹ * ‖u z.1 z.2‖ ^ 2 * (deriv (fun s => φ s z.2) z.1 + Δ (φ z.1) z.2) +\n        (2⁻¹ * ‖u z.1 z.2‖ ^ 2 + p z.1 z.2) * fderiv ℝ (φ z.1) z.2 (u z.1 z.2))",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean#L109"
+  },
+  "ns-gradient-definition": {
+    "name": "IsWeakGradient",
+    "path": "NavierStokes/Nonuniqueness/Statement.lean",
+    "line": 73,
+    "code": "def IsWeakGradient (T : ℝ) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) : Prop :=\n  ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), ∀ φ : ℝ³ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n    ∀ j : Fin 3, ∫ x, φ x • G t x j = -∫ x, partialDeriv j φ x • u t x",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean#L73"
+  },
+  "dg-classical-definition": {
+    "name": "IsClassicalSolution",
+    "path": "DeGregorio/Comparator/Definitions.lean",
+    "line": 55,
+    "code": "structure IsClassicalSolution (T : ℝ) (w : ℝ → ℝ → ℝ) : Prop where\n  regular : ContDiffOn ℝ 1 (Function.uncurry w) (univ ×ˢ Ico 0 T)\n  compact_support : ∀ t ∈ Ico 0 T, HasCompactSupport (w · t)\n  equation : ∃ u ux : ℝ → ℝ → ℝ,\n    (∀ t ∈ Ico 0 T, ∀ x, HasHilbertTransformAt (w · t) x (ux x t)) ∧\n    (∀ t ∈ Ico 0 T, u 0 t = 0 ∧ ∀ x, HasDerivAt (u · t) (ux x t) x) ∧\n    (∀ t ∈ Ico 0 T, ∀ x,\n      derivWithin (w x ·) (Ici 0) t + u x t * deriv (w · t) x = ux x t * w x t)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean#L55"
+  },
+  "dg-convergence-definition": {
+    "name": "IsAsymptoticallySelfSimilarSingularity",
+    "path": "DeGregorio/Comparator/Definitions.lean",
+    "line": 110,
+    "code": "structure IsAsymptoticallySelfSimilarSingularity (T : ℝ) (w : ℝ → ℝ → ℝ) (Ω : ℝ → ℝ)\n    (cl cω : ℝ) : Prop where\n  blowup : ∀ M : ℝ, ∀ᶠ t in 𝓝[<] T, ∃ x, M < |w x t|\n  profile : IsSelfSimilarProfile Ω cl cω\n  profile_ne_zero : ¬ Ω =ᵐ[volume] 0\n  cω_neg : cω < 0\n  converges : ∃ Cω Cl : ℝ → ℝ, (∀ t ∈ Ico 0 T, 0 < Cω t ∧ 0 < Cl t) ∧\n    Tendsto\n      (fun t ↦ ∫⁻ x, ENNReal.ofReal (convergenceWeight x * (Cω t * w (Cl t * x) t - Ω x) ^ 2))\n      (𝓝[<] T) (𝓝 0)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean#L110"
+  },
+  "dg-comparator-solution": {
+    "name": "deGregorio_blowup",
+    "path": "DeGregorio/Comparator/Solution.lean",
+    "line": 414,
+    "code": "theorem deGregorio_blowup :\n    ∃ w₀ : ℝ → ℝ, ContDiff ℝ ∞ w₀ ∧ HasCompactSupport w₀ ∧\n      ∃ T > 0, ∃ w : ℝ → ℝ → ℝ, IsClassicalSolution T w ∧ (∀ x, w x 0 = w₀ x) ∧\n        ∃ Ω : ℝ → ℝ, ∃ cl cω : ℝ,\n          IsExpandingAsymptoticallySelfSimilarSingularity T w Ω cl cω ∧\n          scalingExponent cl cω = -1 ∧ HasCompactSupport Ω ∧ ∃ Ω', HasH1Derivative Ω Ω' := by\n  obtain ⟨p, g, h⟩ := DeGregorio.blowup\n  dsimp only at h\n  obtain ⟨-, ⟨blow⟩, hw0, -, -, -, -, hC1, hinit⟩ := h\n  obtain ⟨hclassical, hsingular, hH1⟩ := solution_of_blowup p g blow hw0 hC1 hinit\n  exact ⟨p.datum, p.smooth, p.compact, _, blow.lifetime_pos, _, hclassical,\n    fun x ↦ congrFun hw0 x, _, blow.rate, blow.rate, hsingular, blow.similarity_exponent,\n    blow.compact_profile, _, hH1⟩",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean#L414"
+  },
+  "dg-weight-bridge": {
+    "name": "tendsto_lintegral_weight_of_odd",
+    "path": "DeGregorio/Comparator/Solution.lean",
+    "line": 69,
+    "code": "theorem tendsto_lintegral_weight_of_odd {ι : Type*} {l : Filter ι} {D : ι → ℝ → ℝ}\n    {φ : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hφm : Measurable φ)\n    (hφ : ∀ x ∈ Ioo (0 : ℝ) 10, c / x ^ 4 ≤ φ x)\n    (hgood : ∀ᶠ i in l, Measurable (D i) ∧ ∀ x, D i (-x) = -D i x)\n    (hL2 : Tendsto (fun i ↦ ∫⁻ x, ENNReal.ofReal (D i x ^ 2)) l (𝓝 0))\n    (hW : Tendsto (fun i ↦ ∫⁻ x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * φ x)) l (𝓝 0)) :\n    Tendsto (fun i ↦ ∫⁻ x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2)) l (𝓝 0) := by\n  set K : ℝ≥0∞ := 2 * ENNReal.ofReal (1 / c) with hK\n  have hc' : 0 ≤ 1 / c := (one_div_pos.mpr hc).le\n  have hbound : ∀ i, Measurable (D i) → (∀ x, D i (-x) = -D i x) →\n      ∫⁻ x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2) ≤\n        2 * (∫⁻ x, ENNReal.ofReal (D i x ^ 2)) +\n          K * ∫⁻ x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * φ x) := by\n    intro i hmeas hi\n    set W := ∫⁻ x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * φ x) with hWdef\n    set F : ℝ → ℝ≥0∞ := fun x ↦ ENNReal.ofReal (D i x ^ 2) with hFdef\n    set G : ℝ → ℝ≥0∞ := fun x ↦ ENNReal.ofReal (D i x ^ 2 / x ^ 4) with hGdef\n    have hFm : Measurable F := ENNReal.measurable_ofReal.comp (hmeas.pow_const 2)\n    have hGm : Measurable G := ENNReal.measurable_ofReal.comp\n      ((hmeas.pow_const 2).div (measurable_id.pow_const 4))\n    have hsplit : (fun x ↦ ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2)) =\n        fun x ↦ F x + G x := by\n      funext x\n      simp only [hFdef, hGdef]\n      rw [← ENNReal.ofReal_add (sq_nonneg _) (div_nonneg (sq_nonneg _) (by positivity))]\n      congr 1\n      ring\n    have hGeven : ∀ x, G (-x) = G x := by\n      intro x\n      simp only [hGdef]\n      congr 1\n      rw [hi x]\n      ring\n    have hout : ∫⁻ x in (Ioo (-1 : ℝ) 1)ᶜ, G x ≤ ∫⁻ x, F x := by\n      refine (setLIntegral_mono hFm fun x hx ↦ ?_).trans (setLIntegral_le_lintegral _ _)\n      simp only [hFdef, hGdef]\n      apply ENNReal.ofReal_le_ofReal\n      have h1 : 1 ≤ |x| := by\n        by_contra hlt\n        exact hx (abs_lt.mp (not_le.mp hlt))\n      have h4 : 1 ≤ x ^ 4 := by\n        have h := one_le_pow₀ (n := 4) h1\n        rwa [pow_abs, abs_of_nonneg (by positivity)] at h\n      exact div_le_self (sq_nonneg _) h4\n    have hpos : ∫⁻ x in Ioo (0 : ℝ) 1, G x ≤ ENNReal.ofReal (1 / c) * W := by\n      calc ∫⁻ x in Ioo (0 : ℝ) 1, G x\n          ≤ ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (1 / c) *\n              ENNReal.ofReal (D i x ^ 2 * φ x) := by\n            refine setLIntegral_mono' measurableSet_Ioo fun x hx ↦ ?_\n            simp only [hGdef]\n            rw [← ENNReal.ofReal_mul hc']\n            apply ENNReal.ofReal_le_ofReal\n            have hx10 : x ∈ Ioo (0 : ℝ) 10 := ⟨hx.1, by linarith [hx.2]⟩\n            have hx4 : 0 < x ^ 4 := by have := hx.1; positivity\n            have hφx := hφ x hx10\n            rw [div_le_iff₀ hx4] at hφx\n            rw [div_le_iff₀ hx4]\n            have hD := sq_nonneg (D i x)\n            calc D i x ^ 2 = 1 / c * (D i x ^ 2 * c) := by field_simp\n              _ ≤ 1 / c * (D i x ^ 2 * (φ x * x ^ 4)) := by gcongr\n              _ = 1 / c * (D i x ^ 2 * φ x) * x ^ 4 := by ring\n        _ = ENNReal.ofReal (1 / c) *\n              ∫⁻ x in Ioo (0 : ℝ) 1, ENNReal.ofReal (D i x ^ 2 * φ x) :=\n            lintegral_const_mul _ (ENNReal.measurable_ofReal.comp\n              ((hmeas.pow_const 2).mul hφm))\n        _ ≤ ENNReal.ofReal (1 / c) * W := by\n            gcongr\n            exact lintegral_mono_set (Ioo_subset_Ioo_right (by norm_num))\n    have hneg : ∫⁻ x in Ioo (-1 : ℝ) 0, G x = ∫⁻ x in Ioo (0 : ℝ) 1, G x := by\n      have h := (Measure.measurePreserving_neg (volume : Measure ℝ)).setLIntegral_comp_preimage\n        (measurableSet_Ioo (a := (-1 : ℝ)) (b := 0)) hGm\n      have hpre : (Neg.neg ⁻¹' Ioo (-1 : ℝ) 0) = Ioo 0 1 := by\n        ext x\n        simp only [mem_preimage, mem_Ioo]\n        constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]\n      rw [hpre] at h\n      simp only [hGeven] at h\n      exact h.symm\n    have hin : ∫⁻ x in Ioo (-1 : ℝ) 1, G x ≤\n        (∫⁻ x in Ioo (-1 : ℝ) 0, G x) + ∫⁻ x in Ioo (0 : ℝ) 1, G x := by\n      have hsub : Ioo (-1 : ℝ) 1 ⊆ Ioo (-1 : ℝ) 0 ∪ Ico 0 1 := by\n        intro x hx\n        rcases lt_or_ge x 0 with h | h\n        · exact Or.inl ⟨hx.1, h⟩\n        · exact Or.inr ⟨h, hx.2⟩\n      calc ∫⁻ x in Ioo (-1 : ℝ) 1, G x\n          ≤ ∫⁻ x in Ioo (-1 : ℝ) 0 ∪ Ico 0 1, G x := lintegral_mono_set hsub\n        _ ≤ (∫⁻ x in Ioo (-1 : ℝ) 0, G x) + ∫⁻ x in Ico (0 : ℝ) 1, G x :=\n            lintegral_union_le _ _ _\n        _ = (∫⁻ x in Ioo (-1 : ℝ) 0, G x) + ∫⁻ x in Ioo (0 : ℝ) 1, G x := by\n            rw [setLIntegral_congr (Ioo_ae_eq_Ico (μ := volume)).symm]\n    have hI : ∫⁻ x in Ioo (-1 : ℝ) 1, G x ≤ 2 * (ENNReal.ofReal (1 / c) * W) := by\n      refine hin.trans ?_\n      rw [hneg, ← two_mul]\n      gcongr\n    have e1 : ∫⁻ x, ENNReal.ofReal ((1 + 1 / x ^ 4) * D i x ^ 2) =\n        (∫⁻ x, F x) + ((∫⁻ x in Ioo (-1 : ℝ) 1, G x) + ∫⁻ x in (Ioo (-1 : ℝ) 1)ᶜ, G x) := by\n      rw [hsplit, lintegral_add_left hFm, lintegral_add_compl _ measurableSet_Ioo]\n    rw [e1]\n    calc (∫⁻ x, F x) + ((∫⁻ x in Ioo (-1 : ℝ) 1, G x) + ∫⁻ x in (Ioo (-1 : ℝ) 1)ᶜ, G x)\n        ≤ (∫⁻ x, F x) + (2 * (ENNReal.ofReal (1 / c) * W) + ∫⁻ x, F x) :=\n          add_le_add le_rfl (add_le_add hI hout)\n      _ = 2 * (∫⁻ x, F x) + K * W := by rw [hK]; ring\n  have hlim : Tendsto (fun i ↦ 2 * (∫⁻ x, ENNReal.ofReal (D i x ^ 2)) +\n      K * ∫⁻ x in Ioo 0 10, ENNReal.ofReal (D i x ^ 2 * φ x)) l (𝓝 0) := by\n    have h1 := ENNReal.Tendsto.const_mul (a := 2) hL2 (Or.inr (by norm_num))\n    have h2 := ENNReal.Tendsto.const_mul (a := K) hW (Or.inr (by\n      rw [hK]; exact ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top))\n    simpa only [mul_zero, add_zero] using h1.add h2\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim\n    (Eventually.of_forall fun _ ↦ zero_le) ?_\n  filter_upwards [hgood] with i hi\n  exact hbound i hi.1 hi.2",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/BlowupZoo",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/BlowupZoo/blob/main/DeGregorio/Comparator/Solution.lean#L69"
+  },
+  "ns-det-criterion": {
+    "name": "exists_pos_kernel_of_det_neg",
+    "path": "PDE/Analysis/Operator/FiniteRankDeterminant.lean",
+    "line": 673,
+    "code": "theorem exists_pos_kernel_of_det_neg (D : Submodule ℝ E)\n    (L Lstar : D →ₗ[ℝ] StrongDual ℝ E) (J : E →L[ℝ] StrongDual ℝ E)\n    (ℓ : E →L[ℝ] EuclideanSpace ℝ (Fin m)) (Φ : EuclideanSpace ℝ (Fin m) →L[ℝ] E)\n    (hΦ : ∀ q, Φ q ∈ D) {θ δ ε tG cF : ℝ}\n    (hcapture : ∀ h : D, (1 - θ) * ‖(h : E)‖ ^ 2 ≤ L h h + ‖ℓ h‖ ^ 2)\n    (hres : ∀ h, ‖L ⟨Φ (ℓ h), hΦ (ℓ h)⟩ - coordTranspose ℓ (ℓ h)‖ ≤ δ * ‖h‖)\n    (htG : ∀ h, ‖h + Φ (ℓ h)‖ ≤ tG * ‖h‖)\n    (C : E →L[ℝ] StrongDual ℝ E) (hC : ∀ h : D, Lstar h = L h + C h) (hCnorm : ‖C‖ ≤ ε)\n    (hJ : ∀ h, 0 ≤ J h h) (hJℓ : ∀ h, ‖ℓ h‖ ^ 2 ≤ cF * J h h)\n    (hsolveL : ∀ μ : ℝ, 0 ≤ μ → ∀ f, ∃ h : D, L h + coordTranspose ℓ (ℓ h) + μ • J h = f)\n    (hκ : 0 < 1 - θ - ε) (hβ : 0 < 1 - θ - δ - ε * tG)\n    {Λ : Matrix (Fin m) (Fin m) ℝ} (hΛ : ∀ i j, Λ i j = ℓ (Φ (EuclideanSpace.single j 1)) i)\n    (hdet : (1 + Λ).det < 0) :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ h : D, (h : E) ≠ 0 ∧ Lstar h + μ • J h = 0 := by\n  obtain ⟨μ, hμ, h, hh⟩ := exists_kernel_of_det_neg D L Lstar J ℓ Φ hΦ hcapture hres htG C hC\n    hCnorm hJ hJℓ hsolveL hκ hβ hΛ hdet\n  exact ⟨μ, hμ.1, h, hh⟩",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Analysis/Operator/FiniteRankDeterminant.lean#L673"
+  },
+  "ns-localization-formula": {
+    "name": "localizedDatum",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+    "line": 261,
+    "code": "def localizedDatum (u : ℝ^3 → ℝ^3) (R : ℝ) (x : ℝ^3) : ℝ^3 :=\n  localizationCutoff R x • u x + localizationCorrection u R x",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean#L261"
+  },
+  "ns-localization-divergence": {
+    "name": "distributionallyDivergenceFree_localizedDatum",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+    "line": 458,
+    "code": "theorem distributionallyDivergenceFree_localizedDatum (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x)\n    (hdiv : IncompressibleFlow.DistributionallyDivergenceFree u) :\n    IncompressibleFlow.DistributionallyDivergenceFree (localizedDatum u R) := by\n  have h : localizedDatum u R = u - localizationRemainder u R := funext fun y ↦\n    eq_sub_of_add_eq (localizedDatum_add_localizationRemainder u R y)\n  rw [h]\n  exact hdiv.sub (distributionallyDivergenceFree_localizationRemainder hR hhom hu hdiv)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean#L458"
+  },
+  "ns-ancient-budgets": {
+    "name": "ancientCorrection_budgets",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean",
+    "line": 251,
+    "code": "theorem ancientCorrection_budgets (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ‖D.dichotomy.b (s * D.ancientAmplitude)‖ +\n        (D.ancientGreenConstant * Real.exp (D.dichotomy.η * 0)) *\n          (‖cutoffForcingPath D R D.dichotomy.η‖ +\n            ‖cutoffCoefficientPath D R D.dichotomy.η‖ * D.ancientRadius +\n            ‖-convection‖ * D.ancientRadius ^ 2) ≤ D.ancientRadius ∧\n      (D.ancientGreenConstant * Real.exp (D.dichotomy.η * 0)) *\n          (‖cutoffCoefficientPath D R D.dichotomy.η‖ +\n            2 * ‖-convection‖ * D.ancientRadius) < 1 := by\n  have hR1 : 1 ≤ R := D.one_le_ancientThreshold.trans hR\n  have hρ := D.rpow_neg_quarter_le_inv_ancientThresholdBase hR\n  have hCF := cutoffForcingConstant_nonneg D 2\n  have hCL := cutoffCoefficientConstant_nonneg D 2\n  have hB : ‖-convection‖ = ‖convection‖ := norm_neg convection\n  refine ancient_budgets_of_le D.ancientGreenConstant_nonneg (norm_nonneg (-convection)) hCF hCL\n    (by rw [hB]; rfl) rfl (norm_b_ancientAmplitude_le hs)\n    ((norm_cutoffForcingPath_le D D.dichotomy.η_le hR1).trans\n      (mul_le_mul_of_nonneg_left hρ hCF))\n    ((norm_cutoffCoefficientPath_le D D.dichotomy.η_le (one_pos.trans_le hR1)).trans\n      (mul_le_mul_of_nonneg_left hρ hCL))",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean#L251"
+  },
+  "ns-ancient-family": {
+    "name": "exists_ancient_family",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean",
+    "line": 311,
+    "code": "theorem exists_ancient_family (D : UnstableProfile) :\n    ∃ R₀ c₀ r : ℝ, 0 < c₀ ∧ ∀ R ≥ R₀, ∀ s ∈ Icc (0 : ℝ) 1,\n      ∃! u : Iic (0 : ℝ) →ᵇ VectorH 3 3, ‖u‖ ≤ r ∧\n        u = D.dichotomy.b (s * c₀) +\n          mixedDuhamelOperatorOfJoint (a := 0) (α := 1 / 2) (β := 2 * D.dichotomy.η)\n            (by norm_num) D.dichotomy.ω_lt (by linarith [D.dichotomy.η_pos])\n            (by linarith [D.dichotomy.η_pos]) D.dichotomy.η_le_κ D.dichotomy.Ms_nonneg\n            D.dichotomy.Mu_nonneg D.dichotomy.continuousOn_Ks D.dichotomy.continuous_Ku\n            D.dichotomy.norm_Ks_le D.dichotomy.norm_Ku_le\n            (fullPathForcing (cutoffCoefficientPath D R D.dichotomy.η) (-convection)\n              (cutoffForcingPath D R D.dichotomy.η) u) ∧\n        D.dichotomy.P (u ⟨0, self_mem_Iic⟩) = (s * c₀) • D.dichotomy.e := by\n  refine ⟨D.ancientThreshold, D.ancientAmplitude, D.ancientRadius, D.ancientAmplitude_pos,\n    fun R hR s hs ↦ ?_⟩\n  obtain ⟨u, ⟨hu, hfix⟩, huniq⟩ := existsUnique_ancientCorrection D R s hR hs\n  exact ⟨u, ⟨hu, hfix, projection_terminal_of_fixedPoint D R hfix⟩,\n    fun v ⟨hv, hvfix, _⟩ ↦ huniq v ⟨hv, hvfix⟩⟩",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean#L311"
+  },
+  "ns-terminal-coordinate": {
+    "name": "projection_ancientCorrection_terminal",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean",
+    "line": 361,
+    "code": "theorem projection_ancientCorrection_terminal (hR : D.ancientThreshold ≤ R)\n    (hs : s ∈ Icc (0 : ℝ) 1) :\n    D.dichotomy.P (ancientCorrection D R s ⟨0, self_mem_Iic⟩) =\n      (s * D.ancientAmplitude) • D.dichotomy.e :=\n  projection_terminal_of_fixedPoint D R (ancientCorrection_spec hR hs).2",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean#L361"
+  },
+  "ns-physical-trace": {
+    "name": "physical_trace",
+    "path": "PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean",
+    "line": 138,
+    "code": "theorem physical_trace (hR : 0 < R) :\n    Tendsto (fun t ↦ eLpNorm (velocitySlice (physicalVelocity D R s) t -\n      localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) 2 volume) (𝓝[>] 0) (𝓝 0) := by\n  set u := localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R\n  set V := D.U - gaussianFlow 1 fun x ↦ ‖x‖⁻¹ • D.A x\n  set H : ℝ → ℝ^3 → ℝ^3 := fun τ ↦ gaussianFlow 1 fun x ↦ Real.exp (τ / 2) •\n    u (Real.exp (τ / 2) • x)\n  set dil : ℝ → (ℝ^3 → ℝ^3) → ℝ^3 → ℝ^3 := fun σ f x ↦\n    Real.exp (σ / 2) • f (Real.exp (σ / 2) • x)\n  obtain ⟨hV2, -⟩ := D.memLp_sub_gaussianFlow_farField\n  obtain ⟨K, hK0, hK⟩ := exists_eLpNorm_correctionField_le D\n  have hu2 : MemLp u 2 volume := D.memLp_localizedDatum hR (by norm_num)\n  -- the decomposition\n  have hsplit {t : ℝ} (ht : 0 < t) :\n      velocitySlice (physicalVelocity D R s) t - u =\n        dil (-Real.log t) V + (gaussianFlow t u - u) +\n          dil (-Real.log t) (correctionField D R s (Real.log t)) := by\n    rw [velocitySlice_physicalVelocity_eq D R s ht]\n    funext x\n    have hW : similarityVelocity D R s (Real.log t) =\n        V + H (Real.log t) + correctionField D R s (Real.log t) := by\n      rw [similarityVelocity, profile_add_cutoffField]\n    have hH := dilate_gaussianFlow_localizedDatum D R ht x\n    simp only [dil, Pi.sub_apply, Pi.add_apply, hW, smul_add] at hH ⊢\n    rw [hH]\n    abel\n  -- the factor `t^{1/4}`\n  have hfac : Tendsto (fun t ↦ ENNReal.ofReal (Real.exp (-Real.log t / 2 *\n      (1 - Module.finrank ℝ (ℝ^3) * (2 : ℝ≥0∞)⁻¹.toReal)))) (𝓝[>] 0) (𝓝 0) := by\n    have hlim : Tendsto (fun t ↦ -Real.log t / 2 *\n        (1 - Module.finrank ℝ (ℝ^3) * (2 : ℝ≥0∞)⁻¹.toReal)) (𝓝[>] 0) atBot := by\n      have hc : (1 - (Module.finrank ℝ (ℝ^3) : ℝ) * (2 : ℝ≥0∞)⁻¹.toReal) = -(1 / 2) := by\n        simp [finrank_euclideanSpace]\n        norm_num\n      rw [hc]\n      have h := Real.tendsto_log_nhdsGT_zero.atBot_mul_const (r := 1 / 4) (by norm_num)\n      refine h.congr fun t ↦ ?_\n      ring\n    simpa using ENNReal.tendsto_ofReal (Real.tendsto_exp_atBot.comp hlim)\n  have h₁ : Tendsto (fun t ↦ eLpNorm (dil (-Real.log t) V) 2 volume) (𝓝[>] 0) (𝓝 0) := by\n    have h := ENNReal.Tendsto.mul_const hfac (Or.inr hV2.eLpNorm_ne_top)\n    rw [zero_mul] at h\n    exact h.congr fun t ↦ (eLpNorm_dilate hV2.aestronglyMeasurable (-Real.log t)).symm\n  have h₂ := tendsto_eLpNorm_gaussianFlow_sub_self hu2\n  have h₃ : Tendsto (fun t ↦ eLpNorm (dil (-Real.log t)\n      (correctionField D R s (Real.log t))) 2 volume) (𝓝[>] 0) (𝓝 0) := by\n    have hb := ENNReal.Tendsto.mul_const hfac (b := ENNReal.ofReal (K * ‖ancientCorrection D R s‖))\n      (Or.inr ENNReal.ofReal_ne_top)\n    rw [zero_mul] at hb\n    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hb\n      (Eventually.of_forall fun _ ↦ zero_le) ?_\n    filter_upwards [Ioo_mem_nhdsGT (one_pos : (0 : ℝ) < 1)] with t ht\n    have hτ : Real.log t ≤ 0 := Real.log_nonpos ht.1.le ht.2.le\n    rw [eLpNorm_dilate (hK R s le_rfl (Real.log t) 0).1.aestronglyMeasurable]\n    refine mul_le_mul_right ((hK R s le_rfl (Real.log t) 0).2.1.trans\n      (ENNReal.ofReal_le_ofReal ?_)) _\n    refine mul_le_mul_of_nonneg_left ((norm_ancientLift_le _ _ _).trans ?_) hK0\n    exact mul_le_of_le_one_right (norm_nonneg _)\n      (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonneg_of_nonpos D.dichotomy.η_pos.le hτ))\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds\n    (by simpa using (h₁.add h₂).add h₃) (Eventually.of_forall fun _ ↦ zero_le) ?_\n  filter_upwards [self_mem_nhdsWithin] with t ht\n  rw [hsplit ht]\n  exact (eLpNorm_add_le one_le_two).trans (add_le_add (eLpNorm_add_le one_le_two) le_rfl)",
+    "revision": "main",
+    "repository": "https://github.com/Robertboy18/PDEAtlas",
+    "status": "Lean declaration with its hypotheses",
+    "url": "https://github.com/Robertboy18/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean#L138"
+  }
+}

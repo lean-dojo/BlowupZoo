@@ -1,0 +1,27 @@
+{
+  "id": "mechanism",
+  "title": "How buoyancy grows a gradient",
+  "chapter": "how-buoyancy-grows-a-gradient",
+  "part": "alpoge-buckmaster",
+  "nodes": [
+    {
+      "name": "BoussinesqBlowup.Layer.U_apply_zero",
+      "title": "An odd background velocity vanishes at the origin"
+    },
+    "BoussinesqBlowup.Layer.uFr",
+    "BoussinesqBlowup.Layer.pCoef",
+    "BoussinesqBlowup.Layer.inner_uFr_G",
+    "BoussinesqBlowup.Layer.ampGen",
+    {
+      "name": "BoussinesqBlowup.Tower.classMGradient",
+      "title": "The velocity gradient at the origin: a rigid rotation plus one shear per layer"
+    },
+    "BoussinesqBlowup.Layer.IsSteeringProfile",
+    "BoussinesqBlowup.Tower.TowerData.uSt",
+    "BoussinesqBlowup.TowerEstimates.TowerData.steering_site_gradient",
+    {
+      "name": "BoussinesqBlowup.boussinesq_rescale",
+      "title": "Moving the Boussinesq statement from one buoyancy constant to another"
+    }
+  ]
+}

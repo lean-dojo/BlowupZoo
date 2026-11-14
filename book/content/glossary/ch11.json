@@ -1,0 +1,22 @@
+{
+  "c11.readout": {
+    "label": "readout",
+    "text": "The step from the amplitudes and shears that the tower controls to pointwise statements about the solution: a large gradient at some point at every time, and a large vorticity at the origin at the parking times."
+  },
+  "c11.parked": {
+    "label": "parked site",
+    "text": "The origin as seen from a parked layer. There the gradient of layer $m$ is its amplitude times its wave vector, $\\Theta_m\\xi_m$, up to a relative error $N_m^{-\\beta_m}\\le10^{-4}$."
+  },
+  "c11.node": {
+    "label": "node",
+    "text": "The origin, the centre of every layer. Oddness makes the velocity vanish there at all times, and the vorticity is read there at the parking times."
+  },
+  "c11.twopoint": {
+    "label": "two-point argument",
+    "text": "Compare the gradient at the origin with the gradient at $x_h=\\pi\\xi/|\\xi|^2$, half a wavelength along the growing wave. The growing gradient changes sign between the two points, the parked one hardly moves, so the two sizes add up to at least $1.97$ times the parked amplitude."
+  },
+  "c11.staircase": {
+    "label": "staircase",
+    "text": "Times $0=t_0<t_1<\\dots$ increasing to $T$, with positive heights $A_n$ such that for every $q$ eventually $A_{n+1}\\ge q^nA_n$. The stage of a time $\\tau$ is the last $n$ with $t_n\\le\\tau$."
+  }
+}

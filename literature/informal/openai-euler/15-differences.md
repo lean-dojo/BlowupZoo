@@ -1,0 +1,34 @@
+# Where the Lean proof takes another route than the paper
+
+The Lean proof follows the paper section by section. Its intermediate statements are those of
+the paper, or parts and special cases of them: the appendix compares them clause by clause and
+says where Lean states less. This section is about something else, the places where the argument
+or the form of a statement is not the one of the paper. Three of them are steps that the library
+proves in two
+ways: the default route, which Sections 4 to 9 describe, and the route of the paper, kept in the
+library `EulerOriginal` in the folder `Euler/Original/`, which is built only on request. For these
+the table names the theorem of the original route.
+
+| Step | In the paper | In the Lean proof | Theorem of the original route |
+|:-----------|:----------------------|:----------------------|:----------------------|
+| Lemma 3.2, both inverses ([§](04-mean.md), [§](05-transverse.md)) | The derivative bounds are proved for the forms (3.21) and (3.27), which contain the pressure Hessian $H$, from Gevrey bounds for $F$, $F_t$, $F_{tt}$, $M$ and $H$. | The Jacobi equation $F_{tt} = -HF$ and one integration by parts in time remove $H$ from both forms. The bounds need Gevrey bounds for $F$ and $F_t$ only; the pointwise bound $H \le K_+ I$ is still used, for coercivity. | [`Euler.Original.mean_grade_profile_bounds`](../../../Euler/Original/Mean.lean#L381 "outside"), [`Euler.Original.transverse_corrector_time_bound`](../../../Euler/Original/Transverse.lean#L313 "outside"). They are the original statements, over budgets that also bound the derivatives of $H$. |
+| Lemma 3.3, existence of the viscous correction ([§](07-correction.md)) | Heat maximal regularity gives one more derivative in $L^2$ in time and justifies the energy identity. The limit $\nu \to 0$ is taken along a subsequence, by compactness. | The viscous equation is solved one Sobolev order higher, by a continuation argument that uses a tame bound on the source. The viscous corrections are Cauchy in $\nu$, so no subsequence is needed. The lemma is proved at each finite Sobolev order and the orders are assembled by uniqueness. | [`Euler.Original.exists_global_gevrey_correction`](../../../Euler/Original/Correction/Drift/Global/GevreyCorrection.lean#L131 "outside"), the same proposition as the default theorem. |
+| The scalar estimates of §4.4 and §4.5 ([§](09-amplification.md)) | Three arguments: growth up to $x = 1$, a reciprocal variable beyond it, and a reduction-of-order integral for the relative propagator. | One Liouville normal form, $w_{\theta\theta} = \kappa w$ with $2 \le \kappa \le 2 + \beta/2$ on a bounded clock, and the Sturm comparison theorems of LeanPDE. | [`Euler.Original.exists_geometry`](../../../Euler/Original/Amplification.lean#L379 "outside"), the same proposition as the default theorem. |
+| The shifts of Lemma 3.2 ([§](04-mean.md), [§](05-transverse.md), [§](06-expansion.md)) | Each inverse is allowed ten shifts, and constant factors are absorbed into the shifts that are not spent. | Each inverse spends two to four shifts, and the constant factors are explicit amplitudes of a budget that is fixed before the force. The expansion keeps the shifts of the paper, and a spare shift absorbs the amplitudes. | |
+| The smallness condition of Proposition 4.1 ([§](09-amplification.md)) | $e_* \Theta^{60} \le x_{\mathrm{prev}}^{-10}$, with unspecified constants, and an interval that extends at most $\Theta^{-60}$ units of $\tau$ past the target. | $10^6 K e \, \Theta^{40} \le 1$ with explicit $K$ and $e$, an interval that extends at most one unit of $\tau$ past the target, and $b_0 = 1/4$. | |
+| The label bound (3.15) and (3.16) ([§](03-setting.md), [§](08-packet.md)) | For every $n$, the sum over the words of length $n$ of the suprema over time, with the three fields $X - \mathrm{id}$, $X_t$, $X_{tt}$ in one norm. | For every $n$ and every time, the sum over the words, for each field by itself. The form of the paper implies this one with the same constant, and this one gives the form of the paper with $3K$ in place of $K$. Each stage assumes the bound of its parent and proves the bound of its child in this form. | |
+| The curl formula (3.18) ([§](08-packet.md)) | For $t_0 = 0$ and $L = 0$ the initial oscillatory increment is written as a curl. | Not stated. The iteration uses the supports, the bounds (3.17) and the vanishing of the mean increment. | |
+| The choice of scales ([§](10-iteration.md)) | The constants $D_0, D_k, J, x_0$ are chosen in order, and the inequalities of §5.5 are verified for them. | A record holds the constants with all the inequalities that the stages use, and a theorem shows that a record exists. No constant is evaluated. | |
+| Non-persistence ([§](11-limit.md)) | Assumes $T_*(u_0) > T_\infty$ and compares on $[0, t_j]$; concludes $T_* \le T_\infty$. | Assumes an evolution on $[0, S_{\mathrm{base}}]$ and compares each stage on its own horizon; concludes $T_* \le S_{\mathrm{base}}$. The same comparison on the horizon of a stage gives $T_* \le S_{j-1}$ for every $j$, which Section 13 uses. | |
+| The base flow and $T_* > 0$ ([§](10-iteration.md), [§](11-limit.md), [§](12-continuation.md)) | Both from local existence for smooth data. | The base flow is the correction of Section 7 for small data, rescaled in time. $T_* > 0$ comes from the limit of the stage solutions on a common interval. | |
+| The step at the end time ([§](12-continuation.md)) | The solution is restarted at a time close to $T_*$ with a uniform local time. | A bound on the gradient integral gives an evolution on the closed interval $[0, T_*]$, as a limit of rescaled solutions $c \, u(c t, x)$, and local existence at $T_*$ continues it. | |
+| Local existence ([§](12-continuation.md)) | Truncation to frequencies $\lvert\xi\rvert \le N$. | Regularization by smoothing operators that preserve divergence-free fields. | |
+| The logarithmic bound (6.7) ([§](12-continuation.md)) | A split of the Biot–Savart kernel into three regions. | A split in the time of the heat semigroup. | |
+| The statement ([§](13-statement.md)) | Theorem 1.1, for the maximal smooth solution. | The two conclusions in a named Sobolev class, the first for the $C^1$ norm, with $T_* \le 1$, the energy bound, the bounds before $T_*$, and the absence of a global solution in a wider class, which needs the argument of Section 13. | |
+
+For the first three rows the main README of the repository has the sizes of the two routes, and
+`scripts/PrintAxiomsOriginal.lean` prints the axioms of the four original theorems.
+
+**Paper.** [Lemma 3.2, p. 17](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=17);
+[Lemma 3.3, p. 24](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=24);
+[§4.4 and §4.5, pp. 40–42](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf#page=40).

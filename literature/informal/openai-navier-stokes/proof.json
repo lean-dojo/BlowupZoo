@@ -1,0 +1,70 @@
+{
+  "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words",
+  "subtitle": "Theorem 1.1 and Corollary 10.6 of the Navier–Stokes paper, step by step, with the Lean declarations of BlowupZoo that prove each step",
+  "source": {
+    "name": "the Navier–Stokes paper",
+    "citation": "OpenAI, *Finite time blowup for Navier–Stokes* (2026), https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+    "pdf": "openai-navier-stokes-2026",
+    "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+    "pages": 166,
+    "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+  },
+  "arrows": [
+    [
+      "03-profile.md",
+      "04-base.md"
+    ],
+    [
+      "03-profile.md",
+      "06-waves.md"
+    ],
+    [
+      "04-base.md",
+      "06-waves.md"
+    ],
+    [
+      "05-torus.md",
+      "06-waves.md"
+    ],
+    [
+      "05-torus.md",
+      "07-mean.md"
+    ],
+    [
+      "06-waves.md",
+      "07-mean.md"
+    ],
+    [
+      "04-base.md",
+      "08-cycle.md"
+    ],
+    [
+      "06-waves.md",
+      "08-cycle.md"
+    ],
+    [
+      "07-mean.md",
+      "08-cycle.md"
+    ],
+    [
+      "08-cycle.md",
+      "09-force.md"
+    ],
+    [
+      "09-force.md",
+      "10-uniqueness.md"
+    ],
+    [
+      "09-force.md",
+      "11-viscosity.md"
+    ],
+    [
+      "10-uniqueness.md",
+      "11-viscosity.md"
+    ],
+    [
+      "11-viscosity.md",
+      "12-statement.md"
+    ]
+  ]
+}
