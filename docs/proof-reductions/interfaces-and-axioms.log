@@ -1,0 +1,31 @@
+'Euler.PacketGrowth.scalarODE_propagator_le_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.PacketGrowth.scalarODE_relative_propagator_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.PacketGrowth.scalarODE_propagator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.PacketGrowth.scalarODE_relative_propagator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_reference_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_bound_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_difference_bound_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_difference_bound_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Euler.PacketPerturbation.scalarODE_perturbed_difference_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouLuo.ScalarComparison.right_endpoint_lt_arctan_of_deriv_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HouLuo.lifespan_lt_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouLuo.lifespan_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouLuo.blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouLuo.sine_lifespan_lt_one_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HouLuo.exists_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.MomentRepair.exists_unique_exact_covariance_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

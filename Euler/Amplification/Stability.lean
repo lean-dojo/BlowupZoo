@@ -48,8 +48,8 @@ the scaled numerator `J/V`.
   labels of a packet (`physical_family_amplification_and_size`).
 * `Stability/Neighbor/` (`Controlled`, `Physical`, `Stability`): the relative estimate (4.28) for
   neighboring labels, whose initial data differ from the central ones by at most `e`.
-* `Euler.Amplification.Stability.Perturbation`: Duhamel's formula relative to the growing solution,
-  the scalar form of (4.28).
+* `Euler.Amplification.Stability.ReferencePerturbation`: comparison after division by a positive
+  solution, the stronger scalar estimates and the compatibility form of (4.28).
 * `Euler.Amplification.Stability.Propagator`: the propagator bound `40Θ⁸ F(t)/F(s)` for velocity
   states close to the ideal system.
 * `Euler.Amplification.Growth.NormalForm`: the scalar inputs, proved in the Liouville normal form

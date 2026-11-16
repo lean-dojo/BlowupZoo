@@ -7,7 +7,7 @@ This file has been modified from its original form in NavierStokesAndEuler
 -/
 module
 
-import Euler.Amplification.Stability.Perturbation
+import Euler.Amplification.Stability.ReferencePerturbation
 import Euler.Analysis.Calculus.ClosedIntervalDerivativeExtension
 
 public import Euler.Amplification.Frame.Bridge

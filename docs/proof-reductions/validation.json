@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "recorded_utc": "2026-11-16T02:48:37.033167+00:00",
+  "source_base": "0964eac2dfb8a882a8a3f864e754890eb3904c89",
+  "exact_local_baseline": "ae20b8a7fce66f59e300e577a7d0645d923d4bdf",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "certificate_profile": "kernel (repository default)",
+  "strict_options": [
+    "autoImplicit=false",
+    "relaxedAutoImplicit=false",
+    "warningAsError=true",
+    "weak.linter.mathlibStandardSet=true"
+  ],
+  "diagnostic_fixture_exception": "linter.hashCommand is disabled in proof-tests/ReductionChecks.lean solely to permit the axiom-printing diagnostics.",
+  "checked_targets": [
+    "HouLuo",
+    "Euler.Amplification.Stability",
+    "Euler.Amplification.Stability.Propagator",
+    "Euler.Amplification.Frame.RaySystem",
+    "Euler.Amplification.Stability.Neighbor.Stability",
+    "Euler.Amplification.Stability.Perturbation",
+    "NavierStokes.Analysis.Moments.ExactStressCorrection"
+  ],
+  "final_check": {
+    "status": "passed",
+    "checks": [
+      {
+        "check": "build",
+        "exit_code": 0,
+        "seconds": 85.83,
+        "log": "build.log"
+      },
+      {
+        "check": "interfaces-and-axioms",
+        "exit_code": 0,
+        "seconds": 20.41,
+        "log": "interfaces-and-axioms.log"
+      }
+    ],
+    "axiom_reports": 17,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "full_hou_luo_target": true,
+    "full_euler_target": false,
+    "full_navier_stokes_target": false,
+    "comparator_run": false
+  },
+  "timing_note": "Final incremental rebuild after implementation and exact-baseline normalization; these times are not a clean-build benchmark.",
+  "interface_evidence": "interface-compatibility.json",
+  "baseline_evidence": "exact-baseline-audit.json",
+  "metrics_evidence": "import-closure-metrics.json",
+  "package_revisions": {
+    "Comparator": "e3dcf3083fc53d44b27a4431fabf7d43181583f5",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "LeanPDE": "64eb0329c66b121bf37cba88e58f1506b99002a2",
+    "SymLean": "51d3837e2b4652b7a1cfbb9f8b8faf5d4d6dea30",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "floatlib": "acba2057e452f32f4ed4f06bb0adbeda5342ba92",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "checked_source_sha256": {
+    "Euler/Amplification/Frame/RaySystem.lean": "1adfa24a1efc4aacee094ab284fd175d2bc22a9adbca272c1afed1337694552a",
+    "Euler/Amplification/Growth/Companion.lean": "c8ba7fafeae5d3cb520fad482388e3666f6cbf15aa2119d53bd2bd003a4d82cf",
+    "Euler/Amplification/Growth/NormalForm.lean": "b364864a226da99306083a213f378cdb9b4ae30cec63f7baa20d20bb727e902e",
+    "Euler/Amplification/Growth/PositiveReference.lean": "3d174be41bbe69905eaba79af53c937083dc4d672ce872f7d2555922ff16610f",
+    "Euler/Amplification/Growth/QuadraticWeight.lean": "ac1134a8743a295a4fe01e28891628e6f891958b5ad7aadb75a4d22b4b9494bd",
+    "Euler/Amplification/Growth/ReferenceBounds.lean": "0d5b25f860d61b4f609d3432d319f911779289800ed2d52abd3e468204808863",
+    "Euler/Amplification/Stability.lean": "301904a23f46132056e3bfef1b62bcb99db5eae6e706bac12d131e8b94ce82e8",
+    "Euler/Amplification/Stability/Cooperative.lean": "1bb5fbe9a32d1f8e6cb3a7afed9bb9738536271d3476364631e05cbd9a1fe5d9",
+    "Euler/Amplification/Stability/KernelFormulas.lean": "cb15b1237685a9758581c2f3908a26d615324ac554e3c3638ddbc4b72aa2d8be",
+    "Euler/Amplification/Stability/Neighbor/Stability.lean": "1ba427d6789efb1973d47a16d742f0fb3c4efd358f0555e06258572dcd265dd1",
+    "Euler/Amplification/Stability/Perturbation.lean": "559185c09e373c6d854411a56ed36347887e6c3a372da642d63e7ed366c9f2bb",
+    "Euler/Amplification/Stability/Propagator.lean": "9831bb97d483edbaf5f7ecb27a2a591f6d8d07173e1c0182f8767ede4a44805e",
+    "Euler/Amplification/Stability/ReferencePerturbation.lean": "3c2cb42dc3e61de1961ff3ba823e581f3943dfc7e9913e36ad8a52cd66d4e7a1",
+    "HouLuo/ArctanComparison.lean": "3f338d1f6b6e00294bb101269c70a1ec6b2b8f1773ad613220bf314fb8d174a8",
+    "HouLuo/Blowup.lean": "28015d73aee557be806ff8a3486a3a8ac2bef9fa6ca30f4cd73323e59475f168",
+    "NavierStokes/Analysis/Moments/ExactStressCorrection.lean": "a575238c49ccecf6a6520e274ba297b6cdac6c160de61b5541f7aafdb848d785",
+    "proof-tests/ReductionChecks.lean": "c0b78d6dc330d800fdb5b63aecc2ef81e67e3c48c5139e509f67b621f1abc16e",
+    "scripts/ParseLeanImports.lean": "dd37e2d7e190c0944d2106bb975ee0e0d371d300aa965054e7ba5eef538708b3",
+    "scripts/check_proof_reductions.py": "85c1cf361b8e19be1390d3b506ebefc52be84cfba9c95e0260c9d9a142354d82",
+    "scripts/measure_import_closure.py": "85b383e3993b7c8f9bc335329812002da1b300486dc93f70a052a080352adeca"
+  },
+  "not_checked": [
+    "complete Euler target",
+    "complete NavierStokes target",
+    "Comparator rerun"
+  ],
+  "reproduce": [
+    "python3 scripts/check_proof_reductions.py",
+    "lake env python3 scripts/measure_import_closure.py"
+  ]
+}

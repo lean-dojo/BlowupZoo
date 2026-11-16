@@ -1,0 +1,75 @@
+{
+  "baseline_commit": "0964eac2dfb8a882a8a3f864e754890eb3904c89",
+  "euler_public_headers": {
+    "baseline": "0964eac2dfb8a882a8a3f864e754890eb3904c89",
+    "method": "exact original public declaration header equality, excluding proof bodies; whitespace unchanged",
+    "count": 8,
+    "declarations": {
+      "integral_absorb": {
+        "preserved": true,
+        "kind": "theorem"
+      },
+      "forced_variation_of_constants": {
+        "preserved": true,
+        "kind": "theorem"
+      },
+      "kernel11": {
+        "preserved": true,
+        "kind": "def"
+      },
+      "kernel12": {
+        "preserved": true,
+        "kind": "def"
+      },
+      "kernel21": {
+        "preserved": true,
+        "kind": "def"
+      },
+      "kernel22": {
+        "preserved": true,
+        "kind": "def"
+      },
+      "scalarODE_perturbed_bound": {
+        "preserved": true,
+        "kind": "theorem"
+      },
+      "scalarODE_perturbed_difference_bound": {
+        "preserved": true,
+        "kind": "theorem"
+      }
+    }
+  },
+  "hou_luo_public_headers": {
+    "existing_headers": {
+      "IsSolution.isAdmissible_zero": true,
+      "lifespan_lt": true,
+      "blowup": true,
+      "one_sub_cos_mul_cot": true,
+      "moment_one_sub_cos": true,
+      "sine_data": true,
+      "sine_blowup": true,
+      "sine_lifespan_lt": true,
+      "sine_lifespan_lt_one": true,
+      "exists_blowup": true
+    },
+    "new_theorems": [
+      "lifespan_lt_arctan",
+      "sine_lifespan_lt_arctan",
+      "sine_lifespan_lt_one_arctan"
+    ]
+  },
+  "exact_euler_type_checks": {
+    "fixture": "proof-tests/ReductionChecks.lean",
+    "count": 6,
+    "checked_through": "Euler.Amplification.Stability.Perturbation",
+    "declarations": [
+      "Euler.PacketGrowth.scalarODE_propagator_le",
+      "Euler.PacketGrowth.scalarODE_relative_propagator",
+      "Euler.PacketPerturbation.integral_absorb",
+      "Euler.PacketPerturbation.forced_variation_of_constants",
+      "Euler.PacketPerturbation.scalarODE_perturbed_bound",
+      "Euler.PacketPerturbation.scalarODE_perturbed_difference_bound"
+    ],
+    "note": "Unused bound-variable names have underscore prefixes; the expected types are alpha-equivalent to the baseline signatures."
+  }
+}

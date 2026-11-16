@@ -1,0 +1,314 @@
+{
+  "upstream_commit": "0964eac2dfb8a882a8a3f864e754890eb3904c89",
+  "old_local_baseline": "8b30a40fbd19cbc56cf626656383c68be87e90c2",
+  "new_local_baseline": "ae20b8a7fce66f59e300e577a7d0645d923d4bdf",
+  "baseline_tree": "fc44ba44754541943c1db0f9c97d3f9efd5dcab4",
+  "tracked_files_audited": 43,
+  "directory_metadata_files_checked": 43,
+  "all_blob_hashes_match": true,
+  "all_byte_sizes_match": true,
+  "untouched_worktree_files_normalized": [
+    ".gitignore",
+    "Core/Numerics/CertifiedBounds.lean",
+    "HouLuo/Convolution.lean",
+    "HouLuo/Form.lean",
+    "HouLuo/Functional.lean",
+    "HouLuo/HalfPeriod.lean",
+    "HouLuo/Kernel.lean",
+    "HouLuo/Model.lean",
+    "HouLuo/Regularity.lean",
+    "HouLuo/Representation.lean",
+    "HouLuo/Symmetry.lean",
+    "HouLuo/Uniqueness.lean",
+    "LICENSE",
+    "lake-manifest.json",
+    "lakefile.lean",
+    "lean-toolchain"
+  ],
+  "implementation_modified_paths_preserved": [
+    "Euler/Amplification/Frame/RaySystem.lean",
+    "Euler/Amplification/Growth/NormalForm.lean",
+    "Euler/Amplification/Stability.lean",
+    "Euler/Amplification/Stability/Neighbor/Stability.lean",
+    "Euler/Amplification/Stability/Perturbation.lean",
+    "Euler/Amplification/Stability/Propagator.lean",
+    "HouLuo/Blowup.lean",
+    "book/content/chapters/30-amplification-and-transfer.md"
+  ],
+  "head_and_index_updated": true,
+  "method": "Connector fetch_file content was encoded as UTF-8; Git blob SHA-1 and byte length were computed and compared to independently retrieved GitHub directory API SHA/size metadata at the pinned commit. A temporary Git index constructed the exact partial baseline; mixed reset preserved implementation working files.",
+  "baseline_differences": "19 files each had exactly one extra trailing newline in the old hydrated baseline; no non-whitespace difference was found.",
+  "pinned_files": [
+    {
+      "path": ".gitignore",
+      "sha": "c339a657c12846ca96111149ffad063fba8d05c6",
+      "size": 50
+    },
+    {
+      "path": "Core/Numerics/CertifiedBounds.lean",
+      "sha": "6c479b039a7020a344529833b172cd3d1da64fd5",
+      "size": 2796
+    },
+    {
+      "path": "Euler/Amplification/Frame/Bridge.lean",
+      "sha": "f75a2962f5ce88524ec6cfd35917e713ed01ebba",
+      "size": 5441
+    },
+    {
+      "path": "Euler/Amplification/Frame/Moving/Frame.lean",
+      "sha": "41cda1e9728a04653f212b03aa341c543313c9e2",
+      "size": 9986
+    },
+    {
+      "path": "Euler/Amplification/Frame/Moving/Ray.lean",
+      "sha": "1ccf389469ff4dbdd4a386c0e20f80420efbb2b3",
+      "size": 3957
+    },
+    {
+      "path": "Euler/Amplification/Frame/Moving/Velocity.lean",
+      "sha": "893d12c60c3391dd5a13dddf5ac7412c3cb24e5c",
+      "size": 8228
+    },
+    {
+      "path": "Euler/Amplification/Frame/OrientedCoordinates.lean",
+      "sha": "a310e185b324441b88edd5aff59901e762451586",
+      "size": 5712
+    },
+    {
+      "path": "Euler/Amplification/Frame/RaySystem.lean",
+      "sha": "9fde2833d2f21cd49b2d36973e57d14f5dc00c60",
+      "size": 50652
+    },
+    {
+      "path": "Euler/Amplification/Frame/Scaled/Ray.lean",
+      "sha": "d815a518e102316372be79af01768c7169886298",
+      "size": 4475
+    },
+    {
+      "path": "Euler/Amplification/Frame/Scaled/Velocity/Algebra.lean",
+      "sha": "9265d606d2eb0da047355400beac6fb6a0a37424",
+      "size": 5854
+    },
+    {
+      "path": "Euler/Amplification/Frame/Scaled/Velocity/Basic.lean",
+      "sha": "1da34b58220a839e7a10e1df64dc10727bf26761",
+      "size": 9131
+    },
+    {
+      "path": "Euler/Amplification/Growth/NormalForm.lean",
+      "sha": "cec199f35f1133ed9380b6e07cc8688b555377d9",
+      "size": 53366
+    },
+    {
+      "path": "Euler/Amplification/NextFrame.lean",
+      "sha": "114e3e92f37e6cc8f9295a2143f87ff2a64d3a3c",
+      "size": 14656
+    },
+    {
+      "path": "Euler/Amplification/NextFrame/PhysicalVectors.lean",
+      "sha": "817f379ebca332f442f25cc5709b8a27db150f22",
+      "size": 4978
+    },
+    {
+      "path": "Euler/Amplification/NextFrame/Quantitative.lean",
+      "sha": "01b0e95c4cba01bc5975e20df5e8f481e5cf3a56",
+      "size": 11900
+    },
+    {
+      "path": "Euler/Amplification/NextFrame/Renewal.lean",
+      "sha": "f61bd8adce938780594b3e88da850cb925e61b1f",
+      "size": 26054
+    },
+    {
+      "path": "Euler/Amplification/NextFrame/Size.lean",
+      "sha": "54c22818f5902bc11ddeb168a7fa70b10ba98350",
+      "size": 8612
+    },
+    {
+      "path": "Euler/Amplification/Stability.lean",
+      "sha": "bf4bf0fe3113e7858fd011d6fc93955352ab13ae",
+      "size": 11388
+    },
+    {
+      "path": "Euler/Amplification/Stability/Consequences.lean",
+      "sha": "83be877003e7bd15c6530e57e885a665d217ab65",
+      "size": 23109
+    },
+    {
+      "path": "Euler/Amplification/Stability/Neighbor/Stability.lean",
+      "sha": "076b622056ea4668a0e1caf208ec3ade6f08a9d3",
+      "size": 6984
+    },
+    {
+      "path": "Euler/Amplification/Stability/Perturbation.lean",
+      "sha": "615ce858d5e97dcb8cd473da51e1aff346940d2a",
+      "size": 31934
+    },
+    {
+      "path": "Euler/Amplification/Stability/Propagator.lean",
+      "sha": "8c5b0cce09370af27c64a05a6999d14f54d18965",
+      "size": 6400
+    },
+    {
+      "path": "Euler/Analysis/Calculus/ClosedIntervalDerivativeExtension.lean",
+      "sha": "239e004a2eb3125079bd86409bcc3f7f0160f759",
+      "size": 4811
+    },
+    {
+      "path": "Euler/Packets/Field/Geometry/CrossProduct.lean",
+      "sha": "4171fe12414ecbf3ff38cd3e01731b14b0c45628",
+      "size": 4019
+    },
+    {
+      "path": "Euler/Packets/Potential/Multiplier.lean",
+      "sha": "0699d769df8bb17c400ab17fbc7cd9b69dccf8e6",
+      "size": 4705
+    },
+    {
+      "path": "Euler/Packets/Primary/Construction/NormalizedPrimary.lean",
+      "sha": "97ce89bbde9c2cec2dadfa49e1e0b6271e87803c",
+      "size": 4888
+    },
+    {
+      "path": "HouLuo/Blowup.lean",
+      "sha": "6ae7d3bf93cfd0f080d8b8dd17283777a504d054",
+      "size": 19371
+    },
+    {
+      "path": "HouLuo/Convolution.lean",
+      "sha": "45c210f7f444c0e03344b40f8878c392fdb7b805",
+      "size": 29284
+    },
+    {
+      "path": "HouLuo/Form.lean",
+      "sha": "4d947046c10be07d374f1d308ef510539486ac8b",
+      "size": 21162
+    },
+    {
+      "path": "HouLuo/Functional.lean",
+      "sha": "050f1b6bbb04f71f36c500fcfc95a40d91acda47",
+      "size": 33458
+    },
+    {
+      "path": "HouLuo/HalfPeriod.lean",
+      "sha": "5567fef8b154d94fbf21c377d7e116d5fb53e3b1",
+      "size": 10924
+    },
+    {
+      "path": "HouLuo/Kernel.lean",
+      "sha": "350fd583a96bec9dbd25693741669806fe46ebdc",
+      "size": 10887
+    },
+    {
+      "path": "HouLuo/Model.lean",
+      "sha": "f71300d08f956404b5efab6819b64278a0cf17d6",
+      "size": 4455
+    },
+    {
+      "path": "HouLuo/Regularity.lean",
+      "sha": "d45ba795d3f804281c0fa715bc217a013c91d025",
+      "size": 10607
+    },
+    {
+      "path": "HouLuo/Representation.lean",
+      "sha": "1cba1cf61823ca54f62a81e9fa05288eb69acf00",
+      "size": 11841
+    },
+    {
+      "path": "HouLuo/Symmetry.lean",
+      "sha": "b5d9b4855636db0c1b5ebab9b0b2c096db88c134",
+      "size": 10856
+    },
+    {
+      "path": "HouLuo/Uniqueness.lean",
+      "sha": "0de3a0aabac0752a3bb2da14a8418b3aeae29642",
+      "size": 19989
+    },
+    {
+      "path": "LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "NavierStokes/Analysis/Moments/Repair.lean",
+      "sha": "95c79cf1b22730cc58e692b32b2611642ff20915",
+      "size": 6576
+    },
+    {
+      "path": "book/content/chapters/30-amplification-and-transfer.md",
+      "sha": "b906eb670bf54f2906512550d5cda8fbdc2781f5",
+      "size": 52906
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "d2c2983c897ea716bdd9a5033d35ccbb619d1edc",
+      "size": 4714
+    },
+    {
+      "path": "lakefile.lean",
+      "sha": "d3b14ff5a70c759c093c5af8a4bc6f4c634a935a",
+      "size": 16778
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "size": 25
+    }
+  ],
+  "authorized_current_eof_cleanup": [
+    {
+      "path": "Euler/Amplification/Growth/NormalForm.lean",
+      "bytes_removed": 1,
+      "before_sha256": "2eddf269a62c8243c29b790c8b0ccd274096190193c2be26ec465f75bda49d3e",
+      "after_sha256": "b364864a226da99306083a213f378cdb9b4ae30cec63f7baa20d20bb727e902e",
+      "kind": "authorized removal of one extra blank line at EOF; all Lean code preserved"
+    },
+    {
+      "path": "HouLuo/Blowup.lean",
+      "bytes_removed": 1,
+      "before_sha256": "297c6a4c1216819e71dc3171d31c38b69f68a1bb88ab8363538b15eb1372e72b",
+      "after_sha256": "28015d73aee557be806ff8a3486a3a8ac2bef9fa6ca30f4cd73323e59475f168",
+      "kind": "authorized removal of one extra blank line at EOF; all Lean code preserved"
+    }
+  ],
+  "preservation_check_before_authorized_cleanup": true,
+  "preservation_note": "All implementation bytes were preserved while repairing the baseline. The separately listed current-file EOF cleanup was subsequently authorized; it removes no code.",
+  "new_implementation_paths_absent_at_upstream": [
+    {
+      "path": "Euler/Amplification/Growth/Companion.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Growth/PositiveReference.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Growth/QuadraticWeight.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Growth/ReferenceBounds.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Stability/Cooperative.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Stability/KernelFormulas.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "Euler/Amplification/Stability/ReferencePerturbation.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "HouLuo/ArctanComparison.lean",
+      "absent_at_upstream": true
+    },
+    {
+      "path": "NavierStokes/Analysis/Moments/ExactStressCorrection.lean",
+      "absent_at_upstream": true
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "baseline_used": "ae20b8a7fce66f59e300e577a7d0645d923d4bdf",
+  "baseline_upstream": "0964eac2dfb8a882a8a3f864e754890eb3904c89",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "method": {
+    "imports": "Actual Lean4.35.0 Lean.Elab.parseImports module-header parser; body strings ignored",
+    "external_boundaries": [
+      "Init",
+      "Lean",
+      "Mathlib",
+      "Std"
+    ],
+    "physical_lines": "Python str.splitlines(): all physical source lines including blanks/comments",
+    "code_lines": "Nonblank lines after nested comment removal outside ordinary/raw strings and character literals; interpolation expressions lexed as Lean code",
+    "limitations": "Static source import closure, not theorem-term dependency size, proof complexity, execution time, or entire project size. Boundary modules not expanded or counted."
+  },
+  "package_revisions": {
+    "Comparator": "e3dcf3083fc53d44b27a4431fabf7d43181583f5",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "LeanPDE": "64eb0329c66b121bf37cba88e58f1506b99002a2",
+    "SymLean": "51d3837e2b4652b7a1cfbb9f8b8faf5d4d6dea30",
+    "lean4export": "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe",
+    "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+    "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "floatlib": "acba2057e452f32f4ed4f06bb0adbeda5342ba92",
+    "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+  },
+  "targets": [
+    {
+      "target": "HouLuo.Blowup",
+      "baseline": {
+        "module_count": 298,
+        "physical_lines": 74562,
+        "code_lines": 44700
+      },
+      "current": {
+        "module_count": 296,
+        "physical_lines": 74056,
+        "code_lines": 44441
+      },
+      "delta": {
+        "module_count": -2,
+        "physical_lines": -506,
+        "code_lines": -259
+      },
+      "source_inventory_sha256": {
+        "baseline": "6168370d325d905afe42097a3553e284dd7c9e5c185a01687ccea3bf7c8586d0",
+        "current": "110afb5c056b79aa4fd09853dcbad8c9d4699470c0ff104cef00df2476032a74"
+      },
+      "removed": {
+        "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticGrowth": {
+          "physical_lines": 241,
+          "code_lines": 155
+        },
+        "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticSystem": {
+          "physical_lines": 250,
+          "code_lines": 167
+        },
+        "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory": {
+          "physical_lines": 278,
+          "code_lines": 150
+        }
+      },
+      "added": {
+        "HouLuo.ArctanComparison": {
+          "physical_lines": 218,
+          "code_lines": 181
+        }
+      },
+      "changed_deltas": {
+        "HouLuo.Blowup": {
+          "physical_lines": 45,
+          "code_lines": 32
+        }
+      },
+      "unresolved_nonexternal_modules": {
+        "baseline": [],
+        "current": []
+      }
+    },
+    {
+      "target": "Euler.Amplification.Stability",
+      "baseline": {
+        "module_count": 300,
+        "physical_lines": 78047,
+        "code_lines": 47241
+      },
+      "current": {
+        "module_count": 305,
+        "physical_lines": 78660,
+        "code_lines": 47749
+      },
+      "delta": {
+        "module_count": 5,
+        "physical_lines": 613,
+        "code_lines": 508
+      },
+      "source_inventory_sha256": {
+        "baseline": "188b74e08749db840ca3bc8395ceee067f5949e5e02b4310e67c76bb9e922f37",
+        "current": "b8ca8f1899ccb12e5b0524bdabbcfa6901619e496200d2ad77768169729c84e9"
+      },
+      "removed": {
+        "Euler.Amplification.Stability.Perturbation": {
+          "physical_lines": 628,
+          "code_lines": 525
+        }
+      },
+      "added": {
+        "Euler.Amplification.Growth.Companion": {
+          "physical_lines": 125,
+          "code_lines": 100
+        },
+        "Euler.Amplification.Growth.PositiveReference": {
+          "physical_lines": 160,
+          "code_lines": 123
+        },
+        "Euler.Amplification.Growth.QuadraticWeight": {
+          "physical_lines": 41,
+          "code_lines": 23
+        },
+        "Euler.Amplification.Growth.ReferenceBounds": {
+          "physical_lines": 224,
+          "code_lines": 187
+        },
+        "Euler.Amplification.Stability.Cooperative": {
+          "physical_lines": 181,
+          "code_lines": 144
+        },
+        "Euler.Amplification.Stability.ReferencePerturbation": {
+          "physical_lines": 439,
+          "code_lines": 393
+        }
+      },
+      "changed_deltas": {
+        "Euler.Amplification.Frame.RaySystem": {
+          "physical_lines": 0,
+          "code_lines": 0
+        },
+        "Euler.Amplification.Growth.NormalForm": {
+          "physical_lines": 71,
+          "code_lines": 63
+        },
+        "Euler.Amplification.Stability": {
+          "physical_lines": 0,
+          "code_lines": 0
+        }
+      },
+      "unresolved_nonexternal_modules": {
+        "baseline": [],
+        "current": []
+      }
+    }
+  ],
+  "repository_lean_diff": {
+    "scope": "All changed/new repository .lean files, including implementation, compatibility, tests, and tooling",
+    "git_added_lines": 2091,
+    "git_deleted_lines": 814,
+    "physical_line_delta": 1277,
+    "code_line_delta": 1006
+  }
+}

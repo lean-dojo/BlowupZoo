@@ -10,6 +10,8 @@ module
 public import CAS.CEGA
 public import CAS.IntegrationTactic
 public import PDE.Analysis.ODE.SturmComparison
+public import Euler.Amplification.Growth.ReferenceBounds
+public import Euler.Amplification.Growth.QuadraticWeight
 public import Mathlib.Tactic.Inclusion.Extension.Core.Core
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
 import Core.Numerics.CertifiedBounds
@@ -26,12 +28,12 @@ The scalar estimates of §4.4 and §4.5 of the Euler paper, for the flux equatio
 `w' = ρ p`, `p' = ρ κ w`, `ρ = D^{-1/2}`, `κ = 2 + ε⁴τ²/(1 + ε⁴τ⁴)`,
 
 so in the clock `θ(τ) = ∫₀^τ D^{-1/2}` the equation is `w_θθ = κ w` with `2 ≤ κ ≤ 2 + ε²/2` on the
-whole half line `τ ≥ 0` (`solves_normalForm`). The clock is bounded, `θ ≤ 3/ε`. Each estimate
-below is an instance of the comparison theorems of `PDE.Analysis.ODE.Sturm`, with the rates `√2` and
-`√(2 + ε²/2)` (and `√2 m(1)²` on `[0, 1]` for the slope comparison), for every initial slope
-`λ ≥ 0`. Positivity, monotonicity and uniqueness hold for every real `ε`; the quantitative
-estimates assume `0 < ε ≤ 1/4`. There is no case distinction at `x = ετ = 1`, no reciprocal
-coordinate and no reduction-of-order integral.
+whole half line `τ ≥ 0` (`solves_normalForm`). Amplification and direction estimates use the
+comparison theorems of `PDE.Analysis.ODE.Sturm`, with rates `√2` and `√(2 + ε²/2)`. Relative
+propagation instead uses exact contraction after division by a positive solution. Reduction of
+order constructs that reference from the existing zero-slope solution; the relative estimate
+uses no bound on the clock. Positivity, monotonicity and uniqueness hold for every real `ε`;
+the quantitative estimates assume `0 < ε ≤ 1/4`.
 
 ## Main definitions
 
@@ -50,9 +52,11 @@ coordinate and no reduction-of-order integral.
 * `Euler.PacketGrowth.scalarODE_slope_uniform_lower_rational`: `V_λ ≥ 0.6257391613 (1 + λ) V₀`
   after scaled time one, the bound (4.26).
 * `Euler.PacketGrowth.scalarODE_eq_of_initial`: uniqueness.
-* `Euler.PacketGrowth.scalarODE_propagator_le`: the relative propagator bound
-  `‖Φ₀(t,s)‖ ≤ 12 √(1 + ε⁴s⁴) V₀(t)/V₀(s)`, and its form `20 Θ⁸ V₀(t)/V₀(s)` of §4.5,
-  `scalarODE_relative_propagator`.
+* `Euler.PacketGrowth.scalarODE_propagator_le_positive`: the relative propagator bound
+  with coefficient `(11/2) √(1 + ε⁴s⁴)`.
+* `Euler.PacketGrowth.scalarODE_relative_propagator_quadratic`: the stronger horizon loss
+  `6 Θ² V₀(t)/V₀(s)`. The previous constant-12 and power-eight theorem statements remain as
+  compatibility corollaries.
 
 ## References
 
@@ -127,6 +131,13 @@ theorem weight_le_weight (ε : ℝ) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
 theorem sqrt_eq_weight_sq (ε t : ℝ) : √(1 + (ε ^ 2 * t ^ 2) ^ 2) = weight ε t ^ 2 := by
   rw [← weight_pow_four, show weight ε t ^ 4 = (weight ε t ^ 2) ^ 2 by ring,
     sqrt_sq (by positivity)]
+
+/-- The square of the Liouville weight has only quadratic horizon growth. -/
+theorem weight_sq_le_quadratic {ε Θ t : ℝ}
+    (hε : 0 ≤ ε) (hεsmall : ε ≤ 1 / 4) (hΘ : 1 ≤ Θ)
+    (ht : 0 ≤ t) (htΘ : t ≤ Θ) : weight ε t ^ 2 ≤ (17 / 16) * Θ ^ 2 := by
+  rw [← sqrt_eq_weight_sq]
+  exact sqrt_flux_le_quadratic hε hεsmall hΘ ht htΘ
 
 /-- `m' = ε⁴t³/m³`. -/
 theorem hasDerivAt_weight (ε t : ℝ) :
@@ -298,11 +309,21 @@ theorem upperRate_sub_le (ε : ℝ) : upperRate ε - √2 ≤ ε ^ 2 / 4 := by
 /-! ### The normal form -/
 
 /-- The normal-form amplitude `w = m V`. -/
-def amplitude (ε : ℝ) (V : ℝ → ℝ) (t : ℝ) : ℝ := weight ε t * V t
+@[expose] def amplitude (ε : ℝ) (V : ℝ → ℝ) (t : ℝ) : ℝ := weight ε t * V t
+
+/-- The explicit amplitude formula, available across module boundaries. -/
+theorem amplitude_eq (ε : ℝ) (V : ℝ → ℝ) (t : ℝ) :
+    amplitude ε V t = weight ε t * V t := rfl
 
 /-- The normal-form momentum `p = ((1 + ε⁴t⁴) V' + ε⁴t³ V)/m`. -/
-def momentum (ε : ℝ) (V V₁ : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def momentum (ε : ℝ) (V V₁ : ℝ → ℝ) (t : ℝ) : ℝ :=
   ((1 + (ε ^ 2 * t ^ 2) ^ 2) * V₁ t + ε ^ 4 * t ^ 3 * V t) / weight ε t
+
+/-- The momentum formula in terms of the fourth power of the weight. -/
+theorem momentum_eq (ε : ℝ) (V V₁ : ℝ → ℝ) (t : ℝ) :
+    momentum ε V V₁ t =
+      (weight ε t ^ 4 * V₁ t + ε ^ 4 * t ^ 3 * V t) / weight ε t := by
+  rw [momentum, weight_pow_four]
 
 /-- `w(0) = V(0)`. -/
 theorem amplitude_zero (ε : ℝ) (V : ℝ → ℝ) : amplitude ε V 0 = V 0 := by
@@ -332,6 +353,31 @@ theorem solves_normalForm {ε a b : ℝ} {V V₁ : ℝ → ℝ}
     have hcube : HasDerivAt (fun s : ℝ ↦ ε ^ 4 * s ^ 3) (3 * ε ^ 4 * t ^ 2) t := by cas
     refine (((hflux t ht).add (hcube.mul (hV t ht))).div (hasDerivAt_weight ε t)
       hm.ne').congr_deriv ?_
+    simp only [Pi.add_apply, Pi.mul_apply]
+    rw [stiffness_eq, rate, amplitude, ← weight_pow_four]
+    field_simp
+    ring
+
+/-- The Liouville substitution with independent forcing in both scalar
+state equations. This is the exact convention used in perturbation theory. -/
+theorem forced_normalForm {ε t : ℝ} {Y Y₁ : ℝ → ℝ} {f g : ℝ}
+    (hY : HasDerivAt Y (Y₁ t + f) t)
+    (hflux : HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Y₁ s)
+      (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * Y t +
+        (1 + (ε ^ 2 * t ^ 2) ^ 2) * g) t) :
+    HasDerivAt (amplitude ε Y)
+      (rate ε t * momentum ε Y Y₁ t + weight ε t * f) t ∧
+    HasDerivAt (momentum ε Y Y₁)
+      (rate ε t * stiffness ε t * amplitude ε Y t +
+        (ε ^ 4 * t ^ 3 / weight ε t * f + weight ε t ^ 3 * g)) t := by
+  have hm := weight_pos ε t
+  constructor
+  · apply ((hasDerivAt_weight ε t).mul hY).congr_deriv
+    rw [rate, momentum, ← weight_pow_four]
+    field_simp
+    ring
+  · have hcube : HasDerivAt (fun s : ℝ ↦ ε ^ 4 * s ^ 3) (3 * ε ^ 4 * t ^ 2) t := by cas
+    apply (((hflux.add (hcube.mul hY)).div (hasDerivAt_weight ε t) hm.ne')).congr_deriv
     simp only [Pi.add_apply, Pi.mul_apply]
     rw [stiffness_eq, rate, amplitude, ← weight_pow_four]
     field_simp
@@ -843,63 +889,132 @@ theorem scalarODE_slope_uniform_lower_rational {lam : ℝ} (hε : 0 < ε) (hεsm
 
 end Pair
 
-/-- The inverse Liouville substitution: the state `(A, B) = (Y, Y')` is bounded by the
-normal-form state `(m A, q)`, `q m = m⁴ B + c A`, with `m ≥ 1`, `0 ≤ 4c ≤ m⁴` and `1 ≤ h ≤ 3/2`. -/
-private theorem state_le_normalForm {m c h A B q : ℝ} (hm : 1 ≤ m) (hc0 : 0 ≤ c)
-    (hc : 4 * c ≤ m ^ 4) (hh1 : 1 ≤ h) (hh : h ≤ 3 / 2) (hq : q * m = m ^ 4 * B + c * A) :
-    (|A| + |B|) ^ 2 * m ^ 2 ≤ 9 * ((m * A) ^ 2 + (q / h) ^ 2) := by
-  have hm0 : 0 < m := lt_of_lt_of_le one_pos hm
-  have hqh : 4 * q ^ 2 ≤ 9 * (q / h) ^ 2 := by
-    rw [div_pow, mul_div_assoc', le_div_iff₀ (by positivity)]
-    nlinarith [sq_nonneg q, mul_le_mul hh hh (by linarith) (by norm_num : (0 : ℝ) ≤ 3 / 2)]
-  have hab : (|A| + |B|) ^ 2 ≤ 2 * A ^ 2 + 2 * B ^ 2 := by
-    nlinarith [sq_nonneg (|A| - |B|), sq_abs A, sq_abs B]
-  -- `m⁸ B² = (q m - c A)² ≤ 2 q² m² + 2 c² A²`, with `m² ≤ m⁶` and `16 c² ≤ m⁸`.
-  have hX : m ^ 8 * B ^ 2 ≤ 2 * q ^ 2 * m ^ 6 + m ^ 8 * A ^ 2 / 8 := by
-    have h1 : m ^ 8 * B ^ 2 = (q * m - c * A) ^ 2 := by
-      rw [hq]
-      ring
-    have h2 : (q * m - c * A) ^ 2 ≤ 2 * q ^ 2 * m ^ 2 + 2 * c ^ 2 * A ^ 2 := by
-      nlinarith [sq_nonneg (q * m + c * A)]
-    have h3 : m ^ 2 ≤ m ^ 6 := pow_le_pow_right₀ hm (by norm_num)
-    have h4 : 16 * c ^ 2 ≤ m ^ 8 := by nlinarith [mul_le_mul hc hc (by positivity) (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 2 * q ^ 2),
-      mul_le_mul_of_nonneg_right h4 (sq_nonneg A)]
-  have hm6 : 0 < m ^ 6 := by positivity
-  have hB : 2 * (m ^ 2 * B ^ 2) ≤ 4 * q ^ 2 + m ^ 2 * A ^ 2 / 4 := by
-    refine le_of_mul_le_mul_left ?_ hm6
-    nlinarith
-  nlinarith [mul_le_mul_of_nonneg_right hab (sq_nonneg m), sq_nonneg (m * A)]
+/-- The normal-form coefficients lie strictly between the constant ratio
+barriers one and three halves in the actual small-parameter range. -/
+theorem stiffness_between_reference_barriers {ε : ℝ}
+    (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (t : ℝ) :
+    (1 : ℝ) ^ 2 < stiffness ε t ∧ stiffness ε t < (3 / 2 : ℝ) ^ 2 := by
+  have he2 : ε ^ 2 ≤ (1 / 4 : ℝ) ^ 2 := pow_le_pow_left₀ hε.le hεsmall 2
+  constructor
+  · linarith [two_le_stiffness ε t]
+  · nlinarith [stiffness_le ε t]
 
-/-- The Liouville substitution: the normal-form state `(m A, q)`, `q m = m⁴ B + c A`, is bounded
-by the state `(A, B)`, with `m ≥ 1`, `0 ≤ 4c ≤ m⁴` and `h ≥ 1`. -/
-private theorem normalForm_le_state {m c h A B q : ℝ} (hm : 1 ≤ m) (hc0 : 0 ≤ c)
-    (hc : 4 * c ≤ m ^ 4) (hh1 : 1 ≤ h) (hq : q * m = m ^ 4 * B + c * A) :
-    (m * A) ^ 2 + (q / h) ^ 2 ≤ 2 * m ^ 6 * (|A| + |B|) ^ 2 := by
-  have hm0 : 0 < m := lt_of_lt_of_le one_pos hm
-  have hqh : (q / h) ^ 2 ≤ q ^ 2 := by
-    rw [div_pow, div_le_iff₀ (by positivity)]
-    nlinarith [sq_nonneg q, mul_le_mul hh1 hh1 zero_le_one (by linarith)]
-  have hab : A ^ 2 + B ^ 2 ≤ (|A| + |B|) ^ 2 := by
-    nlinarith [mul_nonneg (abs_nonneg A) (abs_nonneg B), sq_abs A, sq_abs B]
-  have h1 : q ^ 2 * m ^ 2 ≤ 2 * m ^ 8 * B ^ 2 + 2 * c ^ 2 * A ^ 2 := by
-    have : q ^ 2 * m ^ 2 = (m ^ 4 * B + c * A) ^ 2 := by
-      rw [← hq]
-      ring
-    nlinarith [sq_nonneg (m ^ 4 * B - c * A)]
-  have h4 : 16 * c ^ 2 ≤ m ^ 8 := by nlinarith [mul_le_mul hc hc (by positivity) (by positivity)]
-  have h2 : q ^ 2 ≤ 2 * m ^ 6 * B ^ 2 + m ^ 6 * A ^ 2 / 8 := by
-    refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℝ) < m ^ 2)
-    nlinarith [mul_le_mul_of_nonneg_right h4 (sq_nonneg A)]
-  have h3 : m ^ 2 ≤ m ^ 6 := pow_le_pow_right₀ hm (by norm_num)
-  nlinarith [mul_le_mul_of_nonneg_right h3 (sq_nonneg A),
-    mul_le_mul_of_nonneg_left hab (by positivity : (0 : ℝ) ≤ 2 * m ^ 6)]
+/-- A uniformly balanced normal-form reference is available from the
+zero-slope scalar solution alone; no second-solution hypothesis is added. -/
+theorem scalarODE_exists_balanced_reference
+    {ε : ℝ} {U U₁ : ℝ → ℝ}
+    (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4)
+    (hU : ∀ t, 0 ≤ t → HasDerivAt U (U₁ t) t)
+    (hfluxU : ∀ t, 0 ≤ t →
+      HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s)
+        (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t)
+    (hU0 : U 0 = 1) (hU₁0 : U₁ 0 = 0) :
+    ∃ W P : ℝ → ℝ,
+      (∀ t, 0 ≤ t → HasDerivAt W (rate ε t * P t) t) ∧
+      (∀ t, 0 ≤ t → HasDerivAt P (rate ε t * stiffness ε t * W t) t) ∧
+      ∀ t, 0 ≤ t →
+        0 < W t ∧ W t ≤ P t ∧ P t ≤ (3 / 2) * W t ∧
+          amplitude ε U t ≤ W t ∧ W t ≤ 2 * amplitude ε U t := by
+  have hsol : ∀ T : ℝ,
+      Solves (rate ε) (stiffness ε) (amplitude ε U) (momentum ε U U₁) 0 T :=
+    fun T ↦ solves_normalForm (fun t ht ↦ hU t ht.1) (fun t ht ↦ hfluxU t ht.1)
+  exact exists_balanced_reference (continuous_rate ε) (fun t _ ↦ rate_pos ε t)
+    (fun t _ ↦ stiffness_between_reference_barriers hε hεsmall t)
+    (fun t ht ↦ (hsol t).fst t ⟨ht, le_rfl⟩)
+    (fun t ht ↦ (hsol t).snd t ⟨ht, le_rfl⟩)
+    (fun t _ ↦ hasDerivAt_clock ε t)
+    (fun t ht ↦ (normalForm_pos hU hfluxU hU0 hU₁0.ge t ht).1)
+    (by simpa only [amplitude_zero] using hU0)
+    (by simpa only [momentum_zero] using hU₁0)
 
-/-- **Relative propagator of (4.21).** An arbitrary solution `Y` on `[a, b]` grows at most like
-the zero-slope solution `U`, with the loss `12 √(1 + ε⁴a⁴)`:
-`|Y b| + |Y' b| ≤ 12 √(1 + ε⁴a⁴) (U b/U a) (|Y a| + |Y' a|)`. In the normal form the squared norm
-of `Y` grows at most like `exp (2 hi Δθ)`, the reference amplitude at least like `cosh (√2 Δθ)`,
-and `(hi - √2) Δθ ≤ (ε²/4)(3/ε)`. -/
+/-- Positive-reference propagation improves the relative coefficient from
+12 to 11/2, without comparing two exponential rates or bounding the clock. -/
+theorem scalarODE_propagator_le_positive
+    {ε a b : ℝ} {U U₁ Y Y₁ : ℝ → ℝ}
+    (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (ha : 0 ≤ a) (hab : a ≤ b)
+    (hU : ∀ t, 0 ≤ t → HasDerivAt U (U₁ t) t)
+    (hfluxU : ∀ t, 0 ≤ t →
+      HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s)
+        (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t)
+    (hU0 : U 0 = 1) (hU₁0 : U₁ 0 = 0)
+    (hY : ∀ t ∈ Icc a b, HasDerivAt Y (Y₁ t) t)
+    (hfluxY : ∀ t ∈ Icc a b,
+      HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Y₁ s)
+        (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * Y t) t) :
+    |Y b| + |Y₁ b| ≤ (11 / 2) * √(1 + (ε ^ 2 * a ^ 2) ^ 2) *
+      (U b / U a) * (|Y a| + |Y₁ a|) := by
+  obtain ⟨W, P, hW, hP, hbounds⟩ :=
+    scalarODE_exists_balanced_reference hε hεsmall hU hfluxU hU0 hU₁0
+  have hb0 := ha.trans hab
+  have hma := weight_pos ε a
+  have hmb := weight_pos ε b
+  have hUa := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge a ha
+  have hUb := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge b hb0
+  have hWa := (hbounds a ha).1
+  have hWb := (hbounds b hb0).1
+  let N := |Y a| + |Y₁ a|
+  let M := weight ε a ^ 3 * N / W a
+  have hN : 0 ≤ N := by dsimp [N]; positivity
+  have hM : 0 ≤ M := by dsimp [M]; positivity
+  have hMW : M * W a = weight ε a ^ 3 * N := div_mul_cancel₀ _ hWa.ne'
+  have hda : 4 * (ε ^ 4 * a ^ 3) ≤ weight ε a ^ 4 :=
+    (four_mul_le_weight_pow hε hεsmall ha).trans (weight_pow_four ε a).ge
+  have hdb : 4 * (ε ^ 4 * b ^ 3) ≤ weight ε b ^ 4 :=
+    (four_mul_le_weight_pow hε hεsmall hb0).trans (weight_pow_four ε b).ge
+  have hinit := normalForm_components_le_state (Y := Y a) (Y₁ := Y₁ a)
+    (one_le_weight ε a) (by positivity : 0 ≤ ε ^ 4 * a ^ 3)
+    (by nlinarith [show 0 ≤ ε ^ 4 * a ^ 3 by positivity])
+  have href : Solves (rate ε) (stiffness ε) W P a b :=
+    ⟨fun t ht ↦ hW t (ha.trans ht.1), fun t ht ↦ hP t (ha.trans ht.1)⟩
+  have hprop := href.abs_le_mul_of_initial_le (solves_normalForm hY hfluxY)
+    (fun t _ ↦ (rate_pos ε t).le)
+    (fun t _ ↦ (by norm_num : (0 : ℝ) ≤ 2).trans (two_le_stiffness ε t))
+    (fun t ht ↦ (hbounds t (ha.trans ht.1)).1)
+    (fun t ht ↦ (hbounds t (ha.trans ht.1)).1.trans_le (hbounds t (ha.trans ht.1)).2.1)
+    (show |amplitude ε Y a| ≤ M * W a by
+      rw [hMW]
+      exact hinit.1)
+    (show |momentum ε Y Y₁ a| ≤ M * P a by
+      have hi : |momentum ε Y Y₁ a| ≤ M * W a := by
+        rw [hMW, momentum, ← weight_pow_four]
+        exact hinit.2
+      exact hi.trans (mul_le_mul_of_nonneg_left (hbounds a ha).2.1 hM)) b ⟨hab, le_rfl⟩
+  let H := M * W b / weight ε b
+  have hH : 0 ≤ H := by dsimp [H]; positivity
+  have hmH : weight ε b * H = M * W b := by dsimp [H]; field_simp
+  have hstate : |Y b| + |Y₁ b| ≤ (11 / 4) * H := by
+    apply state_le_normalForm_components (one_le_weight ε b)
+      (by positivity : 0 ≤ ε ^ 4 * b ^ 3) hdb hH
+    · rw [hmH]
+      exact hprop.1
+    · have hh := hprop.2.trans
+        (mul_le_mul_of_nonneg_left (hbounds b hb0).2.2.1 hM)
+      change |(weight ε b ^ 4 * Y₁ b + ε ^ 4 * b ^ 3 * Y b) / weight ε b| ≤
+        (3 / 2) * weight ε b * H
+      dsimp [momentum] at hh
+      rw [← weight_pow_four] at hh
+      nlinarith [hmH]
+  have hMle : M ≤ weight ε a ^ 2 * N / U a := by
+    have hmUa : 0 < weight ε a * U a := mul_pos hma hUa
+    have hh := div_le_div_of_nonneg_left (mul_nonneg (pow_pos hma 3).le hN)
+      hmUa (hbounds a ha).2.2.2.1
+    have heq : weight ε a ^ 3 * N / (weight ε a * U a) =
+        weight ε a ^ 2 * N / U a := by field_simp
+    exact hh.trans_eq heq
+  have hWle : W b / weight ε b ≤ 2 * U b := by
+    apply (div_le_iff₀ hmb).mpr
+    have hh := (hbounds b hb0).2.2.2.2
+    simpa only [amplitude, mul_assoc, mul_comm, mul_left_comm] using hh
+  have hHle : H ≤ 2 * weight ε a ^ 2 * (U b / U a) * N := by
+    calc H = M * (W b / weight ε b) := by dsimp [H]; ring
+      _ ≤ M * (2 * U b) := mul_le_mul_of_nonneg_left hWle hM
+      _ ≤ (weight ε a ^ 2 * N / U a) * (2 * U b) :=
+        mul_le_mul_of_nonneg_right hMle (by positivity)
+      _ = _ := by ring
+  rw [sqrt_eq_weight_sq]
+  exact hstate.trans (by nlinarith [hHle])
+
+/-- Compatibility form of the positive-reference propagator bound. -/
 theorem scalarODE_propagator_le
     {ε a b : ℝ} {U U₁ Y Y₁ : ℝ → ℝ}
     (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (ha : 0 ≤ a) (hab : a ≤ b)
@@ -913,85 +1028,48 @@ theorem scalarODE_propagator_le
       HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Y₁ s)
         (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * Y t) t) :
     |Y b| + |Y₁ b| ≤ 12 * √(1 + (ε ^ 2 * a ^ 2) ^ 2) * (U b / U a) * (|Y a| + |Y₁ a|) := by
-  have hb0 : 0 ≤ b := ha.trans hab
-  have hUpos := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge
-  have hSU : Solves (rate ε) (stiffness ε) (amplitude ε U) (momentum ε U U₁) a b :=
-    solves_normalForm (fun t ht ↦ hU t (ha.trans ht.1)) (fun t ht ↦ hfluxU t (ha.trans ht.1))
-  obtain ⟨hwa, hpa⟩ := normalForm_pos hU hfluxU hU0 hU₁0.ge a ha
-  have hhi := sqrt_two_le_upperRate ε
-  have hhi1 : 1 ≤ upperRate ε := by linarith [seven_fifths_le_sqrt_two]
-  have hhi32 := upperRate_le (ε := ε) (by nlinarith)
-  have hrel := hSU.relative_energy_le (solves_normalForm hY hfluxY) (clock_on ε a b)
-    (rate_on ε a b) (stiffness_on ε a b) (by linarith) hwa hpa b ⟨hab, le_rfl⟩
-  have hexp : exp (2 * (upperRate ε - √2) * (clock ε b - clock ε a)) ≤ 2 := by
-    have hΔ : clock ε b - clock ε a ≤ 3 / ε := by
-      linarith [clock_le_three_div hε hb0, clock_nonneg ε ha]
-    have harg : 2 * (upperRate ε - √2) * (clock ε b - clock ε a) ≤ 3 / 8 := by
-      have h1 : (upperRate ε - √2) * (clock ε b - clock ε a) ≤ ε ^ 2 / 4 * (3 / ε) :=
-        mul_le_mul (upperRate_sub_le ε) hΔ (sub_nonneg.mpr (clock_mono ε hab)) (by positivity)
-      have h2 : ε ^ 2 / 4 * (3 / ε) = 3 * ε / 4 := by
-        field_simp
-      linarith
-    have h3 : exp (3 / 8 : ℝ) ≤ 2 := by
-      have h1 : exp (3 / 8 : ℝ) * exp (-(3 / 8)) = 1 := by
-        rw [← exp_add]
-        norm_num
-      nlinarith [add_one_le_exp (-(3 / 8 : ℝ)), exp_pos (3 / 8 : ℝ)]
-    exact (exp_le_exp.mpr harg).trans h3
-  -- Both conversions between `(Y, Y')` and the normal form.
-  have hqa : momentum ε Y Y₁ a * weight ε a =
-      weight ε a ^ 4 * Y₁ a + ε ^ 4 * a ^ 3 * Y a := by
-    rw [momentum, div_mul_cancel₀ _ (weight_pos ε a).ne', weight_pow_four]
-  have hqb : momentum ε Y Y₁ b * weight ε b =
-      weight ε b ^ 4 * Y₁ b + ε ^ 4 * b ^ 3 * Y b := by
-    rw [momentum, div_mul_cancel₀ _ (weight_pos ε b).ne', weight_pow_four]
-  have hca : 4 * (ε ^ 4 * a ^ 3) ≤ weight ε a ^ 4 :=
-    (four_mul_le_weight_pow hε hεsmall ha).trans (weight_pow_four ε a).ge
-  have hcb : 4 * (ε ^ 4 * b ^ 3) ≤ weight ε b ^ 4 :=
-    (four_mul_le_weight_pow hε hεsmall hb0).trans (weight_pow_four ε b).ge
-  have hback := state_le_normalForm (one_le_weight ε b) (by positivity) hcb hhi1 hhi32 hqb
-  have hfwd := normalForm_le_state (one_le_weight ε a) (by positivity) hca hhi1 hqa
-  simp only [amplitude] at hrel
-  have hma := weight_pos ε a
-  have hmb := weight_pos ε b
-  have hUa := hUpos a ha
-  have hUb := hUpos b hb0
-  obtain ⟨S, hS⟩ : ∃ S, S = |Y b| + |Y₁ b| := ⟨_, rfl⟩
-  obtain ⟨N, hN⟩ : ∃ N, N = |Y a| + |Y₁ a| := ⟨_, rfl⟩
-  obtain ⟨Eb, hEb⟩ :
-      ∃ E, E = (weight ε b * Y b) ^ 2 + (momentum ε Y Y₁ b / upperRate ε) ^ 2 := ⟨_, rfl⟩
-  obtain ⟨Ea, hEa⟩ :
-      ∃ E, E = (weight ε a * Y a) ^ 2 + (momentum ε Y Y₁ a / upperRate ε) ^ 2 := ⟨_, rfl⟩
-  obtain ⟨g, hg⟩ : ∃ g, g = (weight ε b * U b / (weight ε a * U a)) ^ 2 := ⟨_, rfl⟩
-  have hS0 : 0 ≤ S := hS ▸ by positivity
-  have hN0 : 0 ≤ N := hN ▸ by positivity
-  have hEa0 : 0 ≤ Ea := hEa ▸ by positivity
-  have hg0 : 0 ≤ g := hg ▸ sq_nonneg _
-  have hgw : g * weight ε a ^ 6 = weight ε b ^ 2 * (U b / U a) ^ 2 * weight ε a ^ 4 := by
-    rw [hg]
-    field_simp
-  rw [← hS, ← hEb] at hback
-  rw [← hN, ← hEa] at hfwd
-  rw [← hEb, ← hEa, ← hg] at hrel
-  rw [← hS, ← hN]
-  -- Collect: `S² ≤ 144 m(a)⁴ (U b/U a)² N²`.
-  have h1 : Eb ≤ 8 * (g * Ea) := by
-    linarith only [hrel, mul_le_mul_of_nonneg_right hexp (mul_nonneg hg0 hEa0)]
-  have h2 : g * Ea ≤ g * (2 * weight ε a ^ 6 * N ^ 2) := mul_le_mul_of_nonneg_left hfwd hg0
-  have hsq : S ^ 2 ≤ 144 * weight ε a ^ 4 * (U b / U a) ^ 2 * N ^ 2 := by
-    refine le_of_mul_le_mul_right ?_ (pow_pos hmb 2)
-    have h3 : g * (2 * weight ε a ^ 6 * N ^ 2) =
-        2 * (weight ε b ^ 2 * (U b / U a) ^ 2 * weight ε a ^ 4) * N ^ 2 := by
-      rw [← hgw]
-      ring
-    linarith only [hback, h1, h2, h3]
-  refine (sq_le_sq₀ hS0 (by positivity)).mp (hsq.trans (le_of_eq ?_))
-  rw [sqrt_eq_weight_sq]
-  ring
+  have hpos := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge
+  have hUa := hpos a ha
+  have hUb := hpos b (ha.trans hab)
+  refine (scalarODE_propagator_le_positive hε hεsmall ha hab hU hfluxU hU0 hU₁0
+    hY hfluxY).trans ?_
+  gcongr
+  norm_num
 
-/-- The ideal scalar propagator has only a polynomial loss relative to the zero-slope growing
-solution. This is the reference propagator estimate `‖Φ0(t,s)‖ ≤ C Θ^8 V0(t)/V0(s)` of §4.5, with
-the explicit constant `20`: the form of `scalarODE_propagator_le` that the Duhamel estimates use. -/
+/-- The positive-reference propagator has a quadratic horizon loss, with
+constant six. All hypotheses match the original relative estimate. -/
+theorem scalarODE_relative_propagator_quadratic
+    {ε Θ a b : ℝ} {U U₁ Y Y₁ : ℝ → ℝ}
+    (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (hΘ : 1 ≤ Θ)
+    (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ Θ)
+    (hU : ∀ t, 0 ≤ t → HasDerivAt U (U₁ t) t)
+    (hfluxU : ∀ t, 0 ≤ t →
+      HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s)
+        (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t)
+    (hU0 : U 0 = 1) (hU₁0 : U₁ 0 = 0)
+    (hY : ∀ t ∈ Icc a b, HasDerivAt Y (Y₁ t) t)
+    (hfluxY : ∀ t ∈ Icc a b,
+      HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Y₁ s)
+        (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * Y t) t) :
+    |Y b| + |Y₁ b| ≤ 6 * Θ ^ 2 * (U b / U a) * (|Y a| + |Y₁ a|) := by
+  have hUpos := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge
+  have hfac : 0 ≤ U b / U a * (|Y a| + |Y₁ a|) :=
+    mul_nonneg (div_nonneg (hUpos b (ha.trans hab)).le (hUpos a ha).le) (by positivity)
+  have hsqrt := sqrt_flux_le_quadratic hε.le hεsmall hΘ ha (hab.trans hb)
+  have hroot : (11 / 2) * √(1 + (ε ^ 2 * a ^ 2) ^ 2) ≤ 6 * Θ ^ 2 := by
+    nlinarith [sq_nonneg Θ]
+  calc |Y b| + |Y₁ b|
+      ≤ (11 / 2) * √(1 + (ε ^ 2 * a ^ 2) ^ 2) *
+          (U b / U a * (|Y a| + |Y₁ a|)) := by
+        rw [← mul_assoc]
+        exact scalarODE_propagator_le_positive hε hεsmall ha hab
+          hU hfluxU hU0 hU₁0 hY hfluxY
+    _ ≤ 6 * Θ ^ 2 * (U b / U a * (|Y a| + |Y₁ a|)) :=
+        mul_le_mul_of_nonneg_right hroot hfac
+    _ = _ := by ring
+
+/-- The original power-eight interface, retained as a compatibility
+corollary of the stronger quadratic estimate. -/
 theorem scalarODE_relative_propagator
     {ε Θ a b : ℝ} {U U₁ Y Y₁ : ℝ → ℝ}
     (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (hΘ : 1 ≤ Θ)
@@ -1009,22 +1087,15 @@ theorem scalarODE_relative_propagator
   have hUpos := scalarODE_global_positive hU hfluxU hU0 hU₁0.ge
   have hfac : 0 ≤ U b / U a * (|Y a| + |Y₁ a|) :=
     mul_nonneg (div_nonneg (hUpos b (ha.trans hab)).le (hUpos a ha).le) (by positivity)
-  -- `√(1 + ε⁴a⁴) ≤ 1 + ε⁴a⁴ ≤ 1 + Θ⁴/256`.
-  have hroot : 12 * √(1 + (ε ^ 2 * a ^ 2) ^ 2) ≤ 20 * Θ ^ 8 := by
-    have hD : 1 ≤ 1 + (ε ^ 2 * a ^ 2) ^ 2 := le_add_of_nonneg_right (sq_nonneg _)
-    have ha4 : a ^ 4 ≤ Θ ^ 4 := pow_le_pow_left₀ ha (hab.trans hb) 4
-    have hΘ4 : Θ ^ 4 ≤ Θ ^ 8 := pow_le_pow_right₀ hΘ (by norm_num)
-    have hΘ1 : 1 ≤ Θ ^ 4 := one_le_pow₀ hΘ
-    have hε4 : ε ^ 4 ≤ 1 / 256 := (pow_le_pow_left₀ hε.le hεsmall 4).trans (by norm_num)
-    have h5 : ε ^ 4 * a ^ 4 ≤ 1 / 256 * Θ ^ 4 :=
-      mul_le_mul hε4 ha4 (by positivity) (by norm_num)
-    linarith only [sqrt_le_self_iff.mpr (Or.inr hD), h5, hΘ4, hΘ1,
-      show (ε ^ 2 * a ^ 2) ^ 2 = ε ^ 4 * a ^ 4 by ring]
+  have hpow : Θ ^ 2 ≤ Θ ^ 8 := pow_le_pow_right₀ hΘ (by norm_num)
+  have hcoef : 6 * Θ ^ 2 ≤ 20 * Θ ^ 8 := by nlinarith [sq_nonneg Θ]
   calc |Y b| + |Y₁ b|
-      ≤ 12 * √(1 + (ε ^ 2 * a ^ 2) ^ 2) * (U b / U a * (|Y a| + |Y₁ a|)) := by
+      ≤ 6 * Θ ^ 2 * (U b / U a * (|Y a| + |Y₁ a|)) := by
         rw [← mul_assoc]
-        exact scalarODE_propagator_le hε hεsmall ha hab hU hfluxU hU0 hU₁0 hY hfluxY
-    _ ≤ 20 * Θ ^ 8 * (U b / U a * (|Y a| + |Y₁ a|)) := mul_le_mul_of_nonneg_right hroot hfac
+        exact scalarODE_relative_propagator_quadratic hε hεsmall hΘ ha hab hb
+          hU hfluxU hU0 hU₁0 hY hfluxY
+    _ ≤ 20 * Θ ^ 8 * (U b / U a * (|Y a| + |Y₁ a|)) :=
+        mul_le_mul_of_nonneg_right hcoef hfac
     _ = _ := by ring
 
 end Euler.PacketGrowth

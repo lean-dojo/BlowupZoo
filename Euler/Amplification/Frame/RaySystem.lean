@@ -8,7 +8,7 @@ This file has been modified from its original form in NavierStokesAndEuler
 module
 
 import PDE.Analysis.Scalar.ElementaryBounds
-import Euler.Amplification.Stability.Perturbation
+import Euler.Amplification.Stability.ReferencePerturbation
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Mul

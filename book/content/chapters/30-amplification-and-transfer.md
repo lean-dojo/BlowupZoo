@@ -435,7 +435,7 @@ In Figure 30.3 the integrand and its lower bound nearly coincide, and every rati
 
 ### The propagator in units of V_0
 
-The ideal two-component propagator satisfies $\|\Phi_0(t,s)\|\le C\Theta^8V_0(t)/V_0(s)$, by the formula (4.27) below. Rescaled by $V_0$, the exact system is a perturbation of relative size $Ce_*\Theta^{21}\ll1$, so a Neumann series bounds its propagator by twice the ideal one. For the primary data this gives
+The paper's ideal two-component propagator estimate is $\|\Phi_0(t,s)\|\le C\Theta^8V_0(t)/V_0(s)$, by the formula (4.27) below. The current Lean proof has the stronger positive-reference estimate described after this calculation; the old bounds remain compatibility statements for the geometric consumers. In the paper's calculation, rescaling by $V_0$ makes the exact system a perturbation of relative size $Ce_*\Theta^{21}\ll1$, so a Neumann series bounds its propagator by twice the ideal one. For the primary data this gives
 $$
 |U-U_\lambda|+|V-V_\lambda|\le Ce_*\Theta^{29}(1+\lambda)V_0(t). \tag{4.28}
 $$
@@ -447,7 +447,7 @@ Before $x=1$, $V_0$ is increasing, and afterwards $xV_0$ is. So $V_0(s)/V_0(u)\l
 $$
 Y(t)=\frac{V_0(t)}{V_0(s)}\Big[Y(s)+D(s)\big(Y'(s)-l_0(s)Y(s)\big)\int_s^t\frac{(V_0(s)/V_0(u))^2}{D(u)}\,du\Big]. \tag{4.27}
 $$
-The integral is at most $C\Theta^3$ and $D(s)\le C\Theta^4$. Differentiating adds at most $C\Theta^6(|Y(s)|+|Y'(s)|)$, and $(U,V)=(-Y',Y)$ gives the bound on $\Phi_0$. The Lean identity behind (4.27), with forcing in both components, is [[Euler.PacketPerturbation.forced_variation_of_constants]]. Lean proves the bound on $\Phi_0$ itself in the normal form, where the squared norm of an arbitrary solution grows at most like $e^{2h\Delta\theta}$ and the reference amplitude at least like $\cosh(\sqrt2\,\Delta\theta)$. [[Euler.PacketGrowth.scalarODE_propagator_le]] gives $|Y(b)|+|Y'(b)|\le12\sqrt{D(a)}\,\big(V_0(b)/V_0(a)\big)\big(|Y(a)|+|Y'(a)|\big)$ for every solution $Y$ on $[a,b]$, and [[Euler.PacketGrowth.scalarODE_relative_propagator]] restates it with the constant $20\Theta^8$ that the Duhamel estimates below use.
+The integral is at most $C\Theta^3$ and $D(s)\le C\Theta^4$. Differentiating adds at most $C\Theta^6(|Y(s)|+|Y'(s)|)$, and $(U,V)=(-Y',Y)$ gives the bound on $\Phi_0$. The identity behind (4.27), with forcing in both components, remains available as [[Euler.PacketPerturbation.forced_variation_of_constants]] through the compatibility module `Euler.Amplification.Stability.Perturbation`. The active stability modules use `ReferencePerturbation` directly. The statements [[Euler.PacketGrowth.scalarODE_propagator_le]] and [[Euler.PacketGrowth.scalarODE_relative_propagator]] retain their factors $12\sqrt{D(a)}$ and $20\Theta^8$, but now follow from the stronger positive-reference theorem.
 
 Rescale, $\tilde\Phi(t,s)=V_0(s)\Phi(t,s)/V_0(t)$. Duhamel's formula
 $$
@@ -458,6 +458,38 @@ has an integral operator of norm $Ce_*\Theta^{8+12+1}=Ce_*\Theta^{21}\ll1$ in th
 The scalar form is [[Euler.PacketPerturbation.scalarODE_perturbed_difference_bound]]: for a forcing of size $\delta(|Y|+|Y'|)$ with $20\Theta^8\delta(b-a)\le1/2$, the distance to the ideal solution is at most $20\Theta^8$ times the initial distance plus $800\delta\Theta^{17}$ times the initial size, both multiplied by the growth $U(t)/U(a)$. For a neighbouring label, [[Euler.PacketMovingFrame.controlled_neighbor_relative_error_within]] inserts the forcing $200000e\Theta^{12}(|U|+|V|)$ from the ray estimate and obtains the state error $4\cdot10^8e\Theta^{29}(1+\lambda)V_0$. This consumer retains the coarser reduction-integral bound $0.625739$, and dividing by it gives [[Euler.PacketMovingFrame.neighborStabilityConstant]], $4\cdot10^8\cdot10^6/625739\approx6.4\cdot10^8$.
 
 :::
+
+### The positive-reference proof in the current implementation
+
+The normal form already has nonnegative off-diagonal coefficients:
+$$
+w'=\rho p,\qquad p'=\rho\kappa w,\qquad \rho\ge0,\quad 2\le\kappa\le9/4.
+$$
+Construct its solution $(W,P)$ with initial data $(1,1)$ from the existing zero-slope solution. Reduction of order supplies the unit-slope companion, so the theorem needs no extra existence hypothesis. The reference satisfies $1\le P/W\le3/2$, and its scalar amplitude $V_+$ obeys $V_0\le V_+\le2V_0$. The companion comparison still uses a Wronskian identity; it does not require an upper bound on the total elapsed clock.
+
+For any homogeneous solution put $r=w/W$ and $s=p/P$. Their equations become
+$$
+r'=\rho\frac PW(s-r),\qquad s'=\rho\kappa\frac WP(r-s).
+$$
+Thus $\max(|r|,|s|)$ cannot increase: at any extremal signed component, the coupling points inward. In Lean this follows from the existing positivity theorem by comparing both signs of the solution with a slightly larger multiple of the reference. Converting back to the physical scalar state gives
+$$
+|Y(b)|+|Y_1(b)|\le\frac{11}{2}\sqrt{D(a)}\,
+\frac{V_0(b)}{V_0(a)}\bigl(|Y(a)|+|Y_1(a)|\bigr).
+$$
+This is [[Euler.PacketGrowth.scalarODE_propagator_le_positive]]. Since $\sqrt{D(a)}\le(17/16)\Theta^2$, [[Euler.PacketGrowth.scalarODE_relative_propagator_quadratic]] gives the factor $6\Theta^2$.
+
+For the forced equations $Y'=Y_1+f$ and $(DY_1)'=2(1-\beta^2t^2)Y+Dg$, assume $|f|+|g|\le\delta(|Y|+|Y_1|)$. The normalized forcing is at most $(11/4)\delta\sqrt D$ times the normalized state. The one-sided maximum-norm comparison in `Euler.Amplification.Stability.Cooperative` handles ties without assuming that a maximum is differentiable. Gronwall then gives growth and difference estimates while preserving the original smallness condition $20\Theta^8\delta(b-a)\le1/2$.
+
+Writing $S_Y=|Y|+|Y_1|$, the strengthened difference estimate is
+$$
+S_{Y-Z}(t)\le\frac{V_0(t)}{V_0(a)}
+\left(6\Theta^2S_{Y-Z}(a)+36\delta\Theta^5S_Y(a)\right).
+$$
+At $a=0$ it improves to
+$$
+S_{Y-Z}(t)\le V_0(t)\left(6S_{Y-Z}(0)+33\delta\Theta^3S_Y(0)\right).
+$$
+These are [[Euler.PacketPerturbation.scalarODE_perturbed_difference_bound_quadratic]] and [[Euler.PacketPerturbation.scalarODE_perturbed_difference_bound_zero]]. With the neighbor forcing $\delta=O(e\Theta^{12})$, the latter makes an $O(e\Theta^{15})$ scalar error available. The existing geometry records continue to expose their coarser $\Theta^{29}$ estimate through compatibility theorems; the full frame, pressure and stage budgets have not been changed.
 
 ### The pressure sign
 
