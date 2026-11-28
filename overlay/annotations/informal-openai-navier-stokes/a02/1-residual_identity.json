@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-navier-stokes:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 35,
+        "rect": [0.117158, 0.795658, 0.348099, 0.026576]
+      },
+      "title": "Statement A.2: Proposition 5.5: the base flow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.795658, 0.157411, 0.795658, 0.157411, 0.822234, 0.117158, 0.822234],
+            [0.17041, 0.795658, 0.465257, 0.795658, 0.465257, 0.822234, 0.17041, 0.822234]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.residual_identity",
+        "module": "NavierStokes.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.residual_identity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem residual_identity (upper : ℝ) (B : ℕ) (z : ProblemStatement.SpaceTime) :\n    ProblemStatement.navierStokesResidual (velocity H v upper B) (pressure H v upper B) z.1 z.2 =\n      stressForce H v upper B z + error H v upper B z :=",
+            "line": 479
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Base.lean",
+            "fragment": "L479"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.error_jetRate",
+        "module": "NavierStokes.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.error_jetRate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem error_jetRate (upper : ℝ) (B : ℕ) {l : Filter ProblemStatement.SpaceTime} {radius : ℝ}\n    (P : BaseResidual.PhysicalApproach l F.data.h 0 radius) (hr : radius ≤ boxRadius W upper)\n    (m : ℕ) (n : ℝ) (hn : 0 ≤ n) :\n    DiagonalResidual.JetRate l (fun z ↦ (cartesianChart F.data.h z).1) (error H v upper B) m n :=",
+            "line": 487
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Base.lean",
+            "fragment": "L487"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.weighted_jets",
+        "module": "NavierStokes.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.weighted_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weighted_jets (upper : ℝ) (B m : ℕ) :\n    ∃ D : ℝ, 0 < D ∧ ∃ N : ℕ, ∀ q : ℝ, 0 < q → q ≤ 1 → ∀ w ∈ annulus W,\n      ‖blownJet m (fun y ↦ normalizedStress H v upper B y -\n        BaseResidual.stressPair (coefficients H v) 0 y.2) (q, w)‖ ≤\n        D * q ^ F.data.h * weight W w * (edgeDistance W w)⁻¹ ^ N := by",
+            "line": 532
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Base.lean",
+            "fragment": "L532"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.exterior_fields_eq_heat",
+        "module": "NavierStokes.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.exterior_fields_eq_heat",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exterior_fields_eq_heat (upper : ℝ) (B : ℕ) :\n    EqOn (velocity H v upper B)\n        (BaseExterior.heatVelocity (BaseExterior.nominalHeatNormalization W) F.data.h)\n      (BaseExterior.cartesianExterior F.data.h (BaseExterior.nominalExteriorRadius W)) ∧\n    EqOn (pressure H v upper B)\n        (BaseExterior.heatPressureField (BaseExterior.nominalHeatNormalization W) F.data.h)\n      (BaseExterior.cartesianExterior F.data.h (BaseExterior.nominalExteriorRadius W)) :=",
+            "line": 637
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Base.lean",
+            "fragment": "L637"
+          }
+        }
+      }
+    }
+  ]
+}

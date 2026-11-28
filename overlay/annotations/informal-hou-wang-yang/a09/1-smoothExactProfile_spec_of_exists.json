@@ -1,0 +1,116 @@
+{
+  "id": "informal-hou-wang-yang:a09",
+  "kind": "lemma",
+  "note": "Statement A.9 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.117158, 0.348534, 0.54698, 0.026576]
+      },
+      "title": "Statement A.9: Propositions 3 and 4: smoothness and the far field",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.348534, 0.157411, 0.348534, 0.157411, 0.37511, 0.117158, 0.37511],
+            [0.17041, 0.348534, 0.664138, 0.348534, 0.664138, 0.37511, 0.17041, 0.37511]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.smoothExactProfile_spec_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.smoothExactProfile_spec_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothExactProfile_spec_of_exists (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) :\n    ContDiff ℝ (⊤ : ℕ∞) smoothExactProfile ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (smoothExactProfile - referenceField)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure smoothExactProfile) ∧\n      ∀ x, stationaryVelocityOperator smoothExactProfile x +\n        gradient (rieszPressure smoothExactProfile) x = 0 := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_nearField_memLp",
+        "module": "NavierStokes.Nonuniqueness.ExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_nearField_memLp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_nearField_memLp :\n    MemLp (fun ξ ↦ exactProfile ξ - (1 - unitCutoff ξ) • (‖ξ‖⁻¹ • angularDatum ξ)) 2 volume := by",
+            "line": 393
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
+            "fragment": "L393"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.tendsto_iteratedFDeriv_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.tendsto_iteratedFDeriv_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_iteratedFDeriv_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) (k : ℕ) :\n    Tendsto (iteratedFDeriv ℝ k smoothExactProfile) (cocompact (ℝ^3)) (𝓝 0) := by",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    }
+  ]
+}

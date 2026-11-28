@@ -1,0 +1,2270 @@
+{
+  "annotations": {
+    "directory": "annotations",
+    "files": [
+      {
+        "bytes": 3554,
+        "path": "alpoge-buckmaster-navier-stokes-2026/adjoint-fields/1-IsExtendedCertificate.json",
+        "sha256": "b0a98728173ad95ca913d20881483dde5dd3635c80e478dd1f710c9a18633bdb"
+      },
+      {
+        "bytes": 10211,
+        "path": "alpoge-buckmaster-navier-stokes-2026/appendix-b/1-CellSystemCondition.json",
+        "sha256": "7df4fd491c74b5c7a4ec82714703bab3502c9191ae2d88e626e3700d5856890e"
+      },
+      {
+        "bytes": 11228,
+        "path": "alpoge-buckmaster-navier-stokes-2026/certificate-definition/1-ExtendedCertificateData.json",
+        "sha256": "f739800bd245c23539507bc8b27f6508e934380f11950b53974f465d41652c0c"
+      },
+      {
+        "bytes": 10474,
+        "path": "alpoge-buckmaster-navier-stokes-2026/certificate/1-CellSystemCondition.json",
+        "sha256": "147c6a8bb6b3527a75e62329ae6f2b1db703789d73f73ecd3a87599e49a3e0f6"
+      },
+      {
+        "bytes": 3872,
+        "path": "alpoge-buckmaster-navier-stokes-2026/clay/1-ClayBreakdown.json",
+        "sha256": "497a068467895e83ddd146be41a1a4ff3a39a86a1c32bc6cd006f4afbff28687"
+      },
+      {
+        "bytes": 4089,
+        "path": "alpoge-buckmaster-navier-stokes-2026/clay/2-clay_of_cellSystem.json",
+        "sha256": "02bc0d214b512e2cb650f4a351e5e332b572277a7a5edce39720f65cc6308b17"
+      },
+      {
+        "bytes": 3597,
+        "path": "alpoge-buckmaster-navier-stokes-2026/constants/1-c1_floor.json",
+        "sha256": "29736946d096e17faebc3966244fad95921170a1a544dcf51a5a65e7aed7560e"
+      },
+      {
+        "bytes": 7446,
+        "path": "alpoge-buckmaster-navier-stokes-2026/constants/2-c0_claim.json",
+        "sha256": "659b0f2ee25745f0383e311dfe3e62ee0b3ceb95343335357ff278b21831c1f1"
+      },
+      {
+        "bytes": 3171,
+        "path": "alpoge-buckmaster-navier-stokes-2026/corollary-7.2/1-breakdown_of_extendedCertificate.json",
+        "sha256": "635b89016e2019a15466eae79bd4b090da950503e30ccdf920cf35370ce6890d"
+      },
+      {
+        "bytes": 6709,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-1.1/1-IsSmoothSolution.json",
+        "sha256": "a12d608dc966d8b322a87d03d64f193ed3fc28a07d508c3a9b88edeae5081920"
+      },
+      {
+        "bytes": 3090,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-2.4/1-IsMildOn.json",
+        "sha256": "d44ee2f4d6c9af7c0d6d6f69281559fcca36ac634f938f055f7c62785be407bc"
+      },
+      {
+        "bytes": 4212,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.10/1-defect.json",
+        "sha256": "2c235195a1542472d5c987ce120fe413274f7e2479fea6ac846dfa3af157abc2"
+      },
+      {
+        "bytes": 3604,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.14/1-IsExtendedCertificate.json",
+        "sha256": "3687a4a707f1207b16e2fd1b711e15f99ae6e4a860fd3e8b51cd8c31f3293b15"
+      },
+      {
+        "bytes": 4811,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.17/1-IsExtendedCertificate.json",
+        "sha256": "adbe3b706a4b95d8017d213384f8e6d007a88ed6e3d551182f60f9773dd80568"
+      },
+      {
+        "bytes": 4833,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.18/1-IsExtendedCertificate.json",
+        "sha256": "6ddab07fb7ec0191837392711f68d89cabfe0688865397e2e71c0c7ab2cf49f5"
+      },
+      {
+        "bytes": 4406,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.19/1-IsExtendedCertificate.json",
+        "sha256": "cccb9a99002b2cdec9646915b8e7083789b825a46719d19e0124062e9c6fa01f"
+      },
+      {
+        "bytes": 4563,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.21/1-transferLoss.json",
+        "sha256": "0e1d9d420db9627745960944f307289c03f10d1527aee0130fabcf085ce19bbd"
+      },
+      {
+        "bytes": 6868,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.22/1-IsExtendedCertificate.json",
+        "sha256": "40adc1ce88e08dc0e6733205e4c1ac2e057fa99fb9ce3d4a80b431adfa57d006"
+      },
+      {
+        "bytes": 3980,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.23/1-IsExtendedCertificate.json",
+        "sha256": "23f8be9269498cdf628c94d5c0c01e01d48fa4ff3f019e4d2b0baabafe5f4cfb"
+      },
+      {
+        "bytes": 3148,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.24/1-IsExtendedCertificate.json",
+        "sha256": "903e2b6dbe1d21e52d55490c360420b7b9ecfa7f729cf7a809b3c6614700d568"
+      },
+      {
+        "bytes": 2964,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.25/1-IsExtendedCertificate.json",
+        "sha256": "f9a6328f872c83b331e30b55b4d06285f5a11075e4d560c6138150f580a9d7c5"
+      },
+      {
+        "bytes": 4746,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.28/1-IsExtendedCertificate.json",
+        "sha256": "041a13a3a08e7fe790aed39656d75d07dd983177982aaed19c102a18a8bb5731"
+      },
+      {
+        "bytes": 4368,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.29/1-params.json",
+        "sha256": "857e047f58061ab900e0e25529ea7d0c71cbec356152cb38fac9c6f45df0215d"
+      },
+      {
+        "bytes": 3707,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.32/1-IsExtendedCertificate.json",
+        "sha256": "95365b98b384aaa0d644802630bccde820c388108117239375b557752980e8fb"
+      },
+      {
+        "bytes": 4610,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.33/1-IsExtendedCertificate.json",
+        "sha256": "f81af7892a1a8d30359b5aea0667b0c910795d46b4dac692eea88be85d17eeb1"
+      },
+      {
+        "bytes": 3168,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.34/1-IsExtendedCertificate.json",
+        "sha256": "1775584873d865030c7c6908d01b208a2077945941fccb2eb3e06bba75d5a090"
+      },
+      {
+        "bytes": 3149,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.35/1-IsExtendedCertificate.json",
+        "sha256": "bfd497692e9ce280f9c9256d743c2adfebed80d95d2b98550bc22fdce9ef7f33"
+      },
+      {
+        "bytes": 3468,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.36/1-IsExtendedCertificate.json",
+        "sha256": "bdc0bd38cfbb9b5e7fa7f96ad0b4747f11fefa1c71fe2648875280d779d37546"
+      },
+      {
+        "bytes": 2843,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.37/1-IsExtendedCertificate.json",
+        "sha256": "fed014d7a79ebe7cb5c2b121dc3102afd77b07d4ea3317ef85894900ed0191bf"
+      },
+      {
+        "bytes": 4935,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.4/1-IsPerturbation.json",
+        "sha256": "30e4fd3e4ec9bd67cbda4fd2774b8a75aeac544b4a61bc27f1507c6a30a4cd72"
+      },
+      {
+        "bytes": 3099,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.7/1-IsExtendedCertificate.json",
+        "sha256": "1e4d931cc5200c9bca455994ba0cbaafd54a7bba6313281128d00d1eba86f010"
+      },
+      {
+        "bytes": 3435,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.8/1-IsExtendedCertificate.json",
+        "sha256": "641a4be2766990ce4b89984dcfba0dafb2b013d0b85604cb4011b0fad1f8dd26"
+      },
+      {
+        "bytes": 4554,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-7.9/1-IsExtendedCertificate.json",
+        "sha256": "0cbd78ad0a13c4a16ab0b47e4763c3b0e5ac11168d0ac063b1970f0b66dd89e8"
+      },
+      {
+        "bytes": 3478,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-b.19/1-CellSystemCondition.json",
+        "sha256": "23d88e0169f4f9794ea12609fe409f6fb0419b9173b9abb970702a0638dae5b5"
+      },
+      {
+        "bytes": 3280,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equation-b.22/1-CellSystemCondition.json",
+        "sha256": "158633cd124b67b4be20b084494bbd47be67d5005e9e6e53dc7792f655d710a0"
+      },
+      {
+        "bytes": 3555,
+        "path": "alpoge-buckmaster-navier-stokes-2026/equations-7.26-7.27/1-IsExtendedCertificate.json",
+        "sha256": "8b8dc4a28258e15098d961d6c82e7fa1ed8be037ed0d8c8b8b00d45fcf222ae5"
+      },
+      {
+        "bytes": 4705,
+        "path": "alpoge-buckmaster-navier-stokes-2026/formal-cell-system/1-breakdown_of_cellSystem.json",
+        "sha256": "f55be3966b76fcc1fd9319f7d494711aef05166066c22a54a1649620493ea193"
+      },
+      {
+        "bytes": 5638,
+        "path": "alpoge-buckmaster-navier-stokes-2026/formal-theorem-1.1/1-breakdown_on_space.json",
+        "sha256": "0027b52a1142f59432eb64176bbb6465ffd58ee99e1e3b886921cc2413954c43"
+      },
+      {
+        "bytes": 3319,
+        "path": "alpoge-buckmaster-navier-stokes-2026/formal-theorem-7.1/1-extended_certificate_orbit.json",
+        "sha256": "8970edd8f5d240ea1e445c8738e73e4b8404f962948382dce9fbc10fa4457dbe"
+      },
+      {
+        "bytes": 3285,
+        "path": "alpoge-buckmaster-navier-stokes-2026/formal-theorem-7.1/2-certificate_orbit.json",
+        "sha256": "434530c1a18544755588ed422a7636bdd306ed95fcb612fc142ad379b3da6319"
+      },
+      {
+        "bytes": 4372,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-2.3-torus/1-smoothPeriodicIsMild.json",
+        "sha256": "1753c56a6460625404b6337e80504095f51593872e5c7222f9f515ff0633dab2"
+      },
+      {
+        "bytes": 4769,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-2.3/1-MildRegular.json",
+        "sha256": "d252da8bbe2e0a35e0b48808f4780e34ab020ce7dc842374cb44058959f881cc"
+      },
+      {
+        "bytes": 4778,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-3.1/1-bilin_holds.json",
+        "sha256": "0dacdcb48e12f26832242f29b3657c4f30107c8117e85e31555b94713f60b8d4"
+      },
+      {
+        "bytes": 3010,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-3.2/1-bilinCompact_holds.json",
+        "sha256": "52476cd0b75d3319071c80c863f84a64687d759eb17780259132636078c40c34"
+      },
+      {
+        "bytes": 3035,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-3.5/1-eq_of_isMildOnIcc.json",
+        "sha256": "28d12bc5fd583160cd41e106b92134d52c64f1c4f4a56f4c51c3a797fe39b8ae"
+      },
+      {
+        "bytes": 2882,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-3.6/1-mild_holds.json",
+        "sha256": "a1553e362ee3d290908eedd6015a862b23d8d8e516baab7494efefb8ccf1e097"
+      },
+      {
+        "bytes": 3318,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-4.4/1-monodromy.json",
+        "sha256": "952438a076cf54773e0b058a8aede70d4e270d0cbad7f3d3f2d89dde7546e309"
+      },
+      {
+        "bytes": 4846,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-4.5/1-DichotomyHolds.json",
+        "sha256": "b949d2410f56a238c42b3afe357fbd18ba2d05ce50b6abe13a9e367a7d94dc30"
+      },
+      {
+        "bytes": 3066,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-4.8/1-contraction.json",
+        "sha256": "01cc08a30f97d89e09f428e9664b2ef72f94f1f45eb42cbd33d5f5489d840f42"
+      },
+      {
+        "bytes": 3267,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-6.1/1-heatDivFreeComparison.json",
+        "sha256": "b1112ceb013fa73af14810f64946dcded13a4252a2bf4d49dbfb72ddc9daee41"
+      },
+      {
+        "bytes": 2996,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-6.2/1-approxResidualSmall.json",
+        "sha256": "ea51ae0b7e762f08ee8d437e35d2b77398b6032af460ad1b4733df9bcd5f20c0"
+      },
+      {
+        "bytes": 4670,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-6.3/1-comparisonSmall.json",
+        "sha256": "eadc54d96041ece8bcf35f5accdfbd155836448d3efa2c722f716943d3e04497"
+      },
+      {
+        "bytes": 2929,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-7.4/1-freeEnergyLocalHolds_of.json",
+        "sha256": "479238e279616dba49a3deb0cb1b5a5526bec80d0512813f0814800c9da3fa5e"
+      },
+      {
+        "bytes": 2885,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-7.6/1-productBoundHolds_of.json",
+        "sha256": "886684c31f7362b90531708b73091de83ea3e5ea70d1abcdf6764289890aa091"
+      },
+      {
+        "bytes": 3229,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-7.7/1-extendedConvectionCompactHolds_of.json",
+        "sha256": "cc8e08b191ff251e43a81705f0c287f2818216fdb5b19b253cb21f8b105daec3"
+      },
+      {
+        "bytes": 4640,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.10/1-adjointQuadraticBridge_of.json",
+        "sha256": "d380db8b2384998266500a54a8c881af22795a1fe0508f6c5eec61a914257ce4"
+      },
+      {
+        "bytes": 4593,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.10/2-CellSystemCondition.json",
+        "sha256": "65542685dc692b9b489a8f1584a351e23aa163749763531cba440096fc202c0f"
+      },
+      {
+        "bytes": 3866,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.12/1-adjointDefectBridge_of_pieces.json",
+        "sha256": "09626fd3a8f8a75d1648357ad1bc62ea330b40d73e1217272f17bc59c61e64be"
+      },
+      {
+        "bytes": 3769,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.12/2-CellSystemCondition.json",
+        "sha256": "c2c95fa3351f94a564d9845e17670da2e72ab90b825d00177ac715308b6c33c2"
+      },
+      {
+        "bytes": 4930,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.13/1-offsetClause_holds_of.json",
+        "sha256": "837cff4f44aa2f1f415ec8a6f194654a452b6a43bea5ed55eae569d95ff80fdd"
+      },
+      {
+        "bytes": 4878,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.13/2-CellSystemCondition.json",
+        "sha256": "1faee7ca27118e8015f9ac29e27a7bd567aa399ae25aca6e3f8a5c9ff54a9c14"
+      },
+      {
+        "bytes": 4158,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.2/1-extendedCoerciveClause_of_pieceData.json",
+        "sha256": "1d28a3791502f0c811d20680e1ab019d838d2247b5afd0a4b0f21bdfa92414c7"
+      },
+      {
+        "bytes": 2792,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.3/1-modeDensityBridge_closed.json",
+        "sha256": "d3e5cf6ab88da2a4e37afc422fb84a5e04f91e20c819cade60e3cc29b5f1e424"
+      },
+      {
+        "bytes": 3000,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.7/1-signedTreeLowerBound.json",
+        "sha256": "fea71c9d370792cf4aca571e6cc1e77b0eff7a2c60ad4b760cf11028e0e0e6d1"
+      },
+      {
+        "bytes": 7220,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.9/1-gapTransferBridgeHolds_proof.json",
+        "sha256": "af49dc8e8f16b1bd16678b22486f767c778a71cf1fbcea4e0f17515981df3acd"
+      },
+      {
+        "bytes": 5705,
+        "path": "alpoge-buckmaster-navier-stokes-2026/lemma-b.9/2-CellSystemCondition.json",
+        "sha256": "97c503607eb64e7b560c022ec60f17b0fddcdf24ac392945fff100427ac645db"
+      },
+      {
+        "bytes": 2756,
+        "path": "alpoge-buckmaster-navier-stokes-2026/matrix-v/1-IsExtendedCertificate.json",
+        "sha256": "2611215747769dbe42d149eae3ef082ec0180c89d252a5f27b39f3aff809332c"
+      },
+      {
+        "bytes": 5065,
+        "path": "alpoge-buckmaster-navier-stokes-2026/profile/1-PeriodicSimilarityProfileExists.json",
+        "sha256": "1ddf193e804d28cfbb068b02161e220f26b62d39b9340c023bee54fd686ae6de"
+      },
+      {
+        "bytes": 4672,
+        "path": "alpoge-buckmaster-navier-stokes-2026/profile/2-SimilarityResidual.json",
+        "sha256": "c74cc849648daaf182f91414cc13f65ad37b2028f732ae870cdf8d8bf21a871b"
+      },
+      {
+        "bytes": 5423,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-2.1/1-TransferHolds.json",
+        "sha256": "496768303927dfe9c5d3cad94606049200814a8d2bdb68f29223e8ab3bafe930"
+      },
+      {
+        "bytes": 4556,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-2.1/2-exists_blowup_datum.json",
+        "sha256": "6ac9a46ba189d88488a1796b8f699d3295c1e7a5f02399e99576f0779023e8c8"
+      },
+      {
+        "bytes": 5311,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-2.2/1-TorusBlowup.json",
+        "sha256": "dccb610f241d22e6809e0aa441d40f97e332d6051020f11cd8fdb83e9eb0daa0"
+      },
+      {
+        "bytes": 3215,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-4.1/1-profileOrbit_holds.json",
+        "sha256": "5dee2d7e169c1e32d1169cafb84a4d7c72f8793ce504cb50407a6bab9bc53fd4"
+      },
+      {
+        "bytes": 2973,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-4.3/1-periodicInverse.json",
+        "sha256": "9046ddfa1b72409e6fb97840b6ed14e72be82d69b6b838b5a57ba6b9b96bf1ca"
+      },
+      {
+        "bytes": 5686,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-7.10/1-extendedHeldExistsUniqueHolds_of.json",
+        "sha256": "81c00ab0338072e1bd5160edfd649a0e604067e6ede4ec3d2755fcc38a89f425"
+      },
+      {
+        "bytes": 3246,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-7.11/1-periodicLerayProfileExists_of_weak.json",
+        "sha256": "767bd0b6d22d229b588d288217d961e002ac930651f3e7e0fb2200bb5e4f7842"
+      },
+      {
+        "bytes": 2917,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-7.5/1-freeInvHolds_of.json",
+        "sha256": "29762b4b094d9ab78dcddbf618529876e75f3ecdf9e814c22a38357ee0b5bad5"
+      },
+      {
+        "bytes": 3122,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-7.8/1-extendedBorderedInvertibleHolds_of.json",
+        "sha256": "be89abc225ab35c0ac69dac07f4b40420e3179f6981bb4655e272f9565201968"
+      },
+      {
+        "bytes": 3316,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-7.9/1-extendedSupBoundHolds_of.json",
+        "sha256": "4f366aeeb73ff1f33478c5003efd5ef7788c83c940ff7df99b258db4cc94392b"
+      },
+      {
+        "bytes": 4530,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.1/1-pieceMultiplierDensityWeak.json",
+        "sha256": "e9f816765b7e509c8fdc1fa8edebfeb274bb2f08386dec94ae41342a6156ed2c"
+      },
+      {
+        "bytes": 4094,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.14/1-extendedCertificate_of_cellSystem.json",
+        "sha256": "6f4d20910010a31495860ff5c9d49da490c4cdba2d47544c075258b103273436"
+      },
+      {
+        "bytes": 4933,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.14/2-isExtendedCertificate_of_parts.json",
+        "sha256": "36786cf9d630408eec92fc198d814e252264732b147643ef32f8783ada27b0f9"
+      },
+      {
+        "bytes": 4154,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.4/1-cellFormAssembly_closed.json",
+        "sha256": "95ab5190f443113c4809296a34dc424c737424d13ae0c41fb5d74f6284b297a3"
+      },
+      {
+        "bytes": 4490,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.8/1-rowRestClause_of_cellHypothesis.json",
+        "sha256": "d1b94e405615f068f16487194b5435761ed207c06c8b581a025ed701d840b772"
+      },
+      {
+        "bytes": 5122,
+        "path": "alpoge-buckmaster-navier-stokes-2026/proposition-b.8/2-CellSystemCondition.json",
+        "sha256": "13738e8a7b836ea0a3b9dc1ce67e53d2183d1148f896a5d5e67bfe75295e0e5c"
+      },
+      {
+        "bytes": 3554,
+        "path": "alpoge-buckmaster-navier-stokes-2026/remark-1.2/1-PeriodicSimilarityProfileExists.json",
+        "sha256": "eee1fec9a7aaec8b81f6bd977824dbfd8756521d0238c6757fe7ee1bbb4c124b"
+      },
+      {
+        "bytes": 3449,
+        "path": "alpoge-buckmaster-navier-stokes-2026/remark-1.2/2-farFieldDecay_holds.json",
+        "sha256": "765224c5df25719776082c51424e9875233a50bc58860a91ab39747851aa9fa1"
+      },
+      {
+        "bytes": 4581,
+        "path": "alpoge-buckmaster-navier-stokes-2026/section-3.4/1-MildFramework.json",
+        "sha256": "5956b5c20cac508097776fc426843b6232cefca0e58035cebd5a03e07acf87ad"
+      },
+      {
+        "bytes": 3804,
+        "path": "alpoge-buckmaster-navier-stokes-2026/section-b.1/1-CellSystemCondition.json",
+        "sha256": "8251f0e77797b529826747b8b46bac71ad984dad7ce808e3db5c7cb1f425ac5f"
+      },
+      {
+        "bytes": 4379,
+        "path": "alpoge-buckmaster-navier-stokes-2026/section-b.1/2-CellLayerData.json",
+        "sha256": "79ef5b33b71ba01fd49c710d034b9d0971d2d4b1440b50403ebcdc6fa5a43f43"
+      },
+      {
+        "bytes": 2669,
+        "path": "alpoge-buckmaster-navier-stokes-2026/stability/1.json",
+        "sha256": "7a52d3b3de73daaae7480e0afeb388fe9c7f372e184d84de509eff7b97fe3534"
+      },
+      {
+        "bytes": 5546,
+        "path": "alpoge-buckmaster-navier-stokes-2026/theorem-1.1/1-breakdown_on_space.json",
+        "sha256": "70b0a043517ba478bb565668fe073096f79833d57336e15ce5efb419d1a08599"
+      },
+      {
+        "bytes": 5546,
+        "path": "alpoge-buckmaster-navier-stokes-2026/theorem-1.1/2-breakdown_on_torus.json",
+        "sha256": "8881a84d96b1caadea0d8177b4262eab81117d06d7334ee066c7ea21aa13c32d"
+      },
+      {
+        "bytes": 3147,
+        "path": "alpoge-buckmaster-navier-stokes-2026/theorem-7.1/1-extended_certificate_orbit.json",
+        "sha256": "1cf6a5c7b4a3c82401aa945b70362b820b5c10b9cf76f5671426abd7800550d9"
+      },
+      {
+        "bytes": 3885,
+        "path": "chen-hou-2022-part1/assumption-1-prime/1-IsSupportSmall.json",
+        "sha256": "0586f2c23524825fa3486f2356fe1e0ea5c2b5ff2e4c4cbdce910c9f705ca02a"
+      },
+      {
+        "bytes": 2944,
+        "path": "chen-hou-2022-part1/assumption-1/1-IsSupportSmall.json",
+        "sha256": "c2b6bc4cb8c96daa52af3f2f497224de5f85f8025d4904705a9ca7035b35c5fd"
+      },
+      {
+        "bytes": 3050,
+        "path": "chen-hou-2022-part1/assumption-2/1-IsOutgoing.json",
+        "sha256": "cb1d3b521f7e880bf662ab497725fe514d4a02e911f8622db938d9912ebcca32"
+      },
+      {
+        "bytes": 4004,
+        "path": "chen-hou-2022-part1/assumption-3/1-exists_closing_of_certificates.json",
+        "sha256": "bee8302edbe3864ca5f7c28348199616d5935628d39393857fdead616707613d"
+      },
+      {
+        "bytes": 2772,
+        "path": "chen-hou-2022-part1/bootstrap-5.122/1-energy_lt.json",
+        "sha256": "b3e9ab21d0b9ac9fe2f0e49777661c18513ae95e174b87bb114e720a63f9033f"
+      },
+      {
+        "bytes": 4567,
+        "path": "chen-hou-2022-part1/bound-6.92/1-CylinderCertificates.json",
+        "sha256": "bed4c2059f40048923b26c8040f1c9594dba6e82d4571d5ef29ba99f4a4adadb"
+      },
+      {
+        "bytes": 2858,
+        "path": "chen-hou-2022-part1/closeness-5.123/1-staysNearProfile.json",
+        "sha256": "f0d197c75a0d5f4dd28dd956e999f5f477d0f79a29fabb11438a160579ab489c"
+      },
+      {
+        "bytes": 6524,
+        "path": "chen-hou-2022-part1/conditions-4.22/1-SpaceTimeSpec.json",
+        "sha256": "4133000fc017af8bdef7f98f8e44f291afb74a1192ecdff25dfffafa5387d450"
+      },
+      {
+        "bytes": 4351,
+        "path": "chen-hou-2022-part1/decomposition-4.21/1-exists_finiteRank_split.json",
+        "sha256": "967354a18deb1967e1b4d8415bc4c9fab548cf84dbf1d8e6e8d30febe39afe97"
+      },
+      {
+        "bytes": 2940,
+        "path": "chen-hou-2022-part1/definition-6.2/1-supportSize.json",
+        "sha256": "267674b9994de88c1a768be6e8f5d58d680cecb52522440ed889531933746e24"
+      },
+      {
+        "bytes": 4072,
+        "path": "chen-hou-2022-part1/energy-5.80/1-scalarEnergy.json",
+        "sha256": "83b92a848dbd44907d9dfd6d841e26fc3eeeb0680cd1686ee84eee61cb1c1aaf"
+      },
+      {
+        "bytes": 5035,
+        "path": "chen-hou-2022-part1/equation-2.18/1-vorticityResidual.json",
+        "sha256": "df9912697258f0c387ab0c82e95e4d22b111fa6e5efff7a7b9b5e53c79b85b12"
+      },
+      {
+        "bytes": 2925,
+        "path": "chen-hou-2022-part1/equation-4.19/1-finiteRankPart.json",
+        "sha256": "46f73ee897df647da00937967801836d006993e1615d85107cc9f6208ca92f44"
+      },
+      {
+        "bytes": 3353,
+        "path": "chen-hou-2022-part1/equations-2.3/1-IsClassicalVorticityStreamSolutionOn.json",
+        "sha256": "d34b9ebe051ef90f621fc42ac3bbb6c2627b9343fa9fb1042153f7b9a7fe8c20"
+      },
+      {
+        "bytes": 4291,
+        "path": "chen-hou-2022-part1/equations-2.8-2.9/1-IsNormalizedRescaledSolutionOn.json",
+        "sha256": "24514c2f3ffc5a4ed973da5d45fb21f56090969b80a808ddb701cf5e3d8ad4c2"
+      },
+      {
+        "bytes": 6352,
+        "path": "chen-hou-2022-part1/equations-6.2-6.4/1-IsClassicalAxisymmetricSolutionOn.json",
+        "sha256": "9f422c21da6a89a40fc15f52d507a04cde815b8ffdcfb59222cc3f254099ad59"
+      },
+      {
+        "bytes": 3557,
+        "path": "chen-hou-2022-part1/inequalities-d.17/1-ScalarInequalities.json",
+        "sha256": "981b2e1921452e7655866c4b58d88699a2bb531199ee0c259fe866014bc6f691"
+      },
+      {
+        "bytes": 3542,
+        "path": "chen-hou-2022-part1/inequalities-taylor/1-ScalarInequalities.json",
+        "sha256": "8266379c340c147066b42c929c05ef8127b9227294569f361f3ebd9b7a50cc4c"
+      },
+      {
+        "bytes": 2665,
+        "path": "chen-hou-2022-part1/inequality-5.73a/1-ScalarInequalities.json",
+        "sha256": "645260ed57f3ba92da24c978e07f3a098610c6a68474031974770fab13b7a460"
+      },
+      {
+        "bytes": 4498,
+        "path": "chen-hou-2022-part1/inequality-5.83/1-ScalarInequalities.json",
+        "sha256": "ec555d8e0ddf87df72243ec4339b0b7bad3815836cb27258602a012c9f00e0fd"
+      },
+      {
+        "bytes": 4582,
+        "path": "chen-hou-2022-part1/inequality-d.10/1-BoxCertificates.json",
+        "sha256": "ae8c0990758dedc87927eac1c5818f6908e2998b820b0dc9a8dc255bdb42cd89"
+      },
+      {
+        "bytes": 5318,
+        "path": "chen-hou-2022-part1/inequality-d.16/1-BoxCertificates.json",
+        "sha256": "2353ddb611287227ce149c31118a991923ae7cfb8b8663fe3da82af5f97c2a8e"
+      },
+      {
+        "bytes": 2606,
+        "path": "chen-hou-2022-part1/inequality-d.18/1-SpaceTimeBounds.json",
+        "sha256": "e9b20477ee246523bf983757e6af55236877cbbe9f5e6b4a3f4c2dd71d9d7203"
+      },
+      {
+        "bytes": 4656,
+        "path": "chen-hou-2022-part1/inequality-d.4/1-BoxCertificates.json",
+        "sha256": "760c4df39ee6dedc440f61d76290db1c389b1819f426386f5c1c01a84344108f"
+      },
+      {
+        "bytes": 3786,
+        "path": "chen-hou-2022-part1/inequality-d.6/1-BoxCertificates.json",
+        "sha256": "43457d4e4d481518d6a1af54a22cec13e283f713f247a6d2b3b2e340e0249ffa"
+      },
+      {
+        "bytes": 2878,
+        "path": "chen-hou-2022-part1/inequality-strain/1-ScalarInequalities.json",
+        "sha256": "6576bd42ce4bf6aac931169589ddc313c2a8d76f89ea1292b970ad9c5770fd33"
+      },
+      {
+        "bytes": 5356,
+        "path": "chen-hou-2022-part1/lemma-2.4/1-solvesAlongPaths_weightedDifference.json",
+        "sha256": "7d6c352d4b78c303b062239ea77d739cb90d50657ce0b322aafb6b86258add26"
+      },
+      {
+        "bytes": 5129,
+        "path": "chen-hou-2022-part1/lemma-2.4/2-solvesAlongPaths_holder.json",
+        "sha256": "ce4f71798a2782b9ac5c2b55db1933274af06cfd38f9f13b74784bcffb6f0a2e"
+      },
+      {
+        "bytes": 7368,
+        "path": "chen-hou-2022-part1/lemma-4.7/1-tendsto_iteratedFDeriv_finiteRankRemainder.json",
+        "sha256": "797813c027883fc13c0040ea5f165b66abb5d5628d54b1ab752cb17aad18e346"
+      },
+      {
+        "bytes": 3616,
+        "path": "chen-hou-2022-part1/lemma-6.1/1-abs_le_two_mul_integral_logKernel.json",
+        "sha256": "f339a3424ec75dba4e608e66262437a0b7a6af68e3b2c4cf57770721181f0cb4"
+      },
+      {
+        "bytes": 4198,
+        "path": "chen-hou-2022-part1/lemma-6.11/1-exists_hessian_expansion.json",
+        "sha256": "408d89ec9040a4a09834c6da5f9f80caa745fc2e321f362eecec0c58abe2b1b6"
+      },
+      {
+        "bytes": 3139,
+        "path": "chen-hou-2022-part1/lemma-6.12/1-exists_abs_correctedHessian_sub_le.json",
+        "sha256": "9245fb14a8b9cc411a1b59a2369bd70e01b9cb0e08c084471cc6336b74ecb1a3"
+      },
+      {
+        "bytes": 3560,
+        "path": "chen-hou-2022-part1/lemma-6.4/1-abs_rescaledStream_le.json",
+        "sha256": "fc473a6f702d0c8dd7c90e455938c01187b51d05b138add4b55125d615ed8b56"
+      },
+      {
+        "bytes": 7743,
+        "path": "chen-hou-2022-part1/lemma-6.5/1-exists_norm_fderiv_greenPotential_le.json",
+        "sha256": "21e991f6401c66007fde19b387ab21ec4c3144473095d4b68466fe35350fa4cc"
+      },
+      {
+        "bytes": 6009,
+        "path": "chen-hou-2022-part1/lemma-a.1/1-le_exp_mul_of_damping_dominates.json",
+        "sha256": "facb662f77f4df4308b3c16e6c8bc4d15e01ccc410551c76c74898874702eda4"
+      },
+      {
+        "bytes": 6784,
+        "path": "chen-hou-2022-part1/lemma-a.2/1-bootstrap_le_max.json",
+        "sha256": "9ac382ab14bda1c8841b8e096e76021c0bae87f25d7e740917689dff06f6377d"
+      },
+      {
+        "bytes": 5267,
+        "path": "chen-hou-2022-part1/local-theory-4.47/1-wellPosedness.json",
+        "sha256": "70f2013f366fe0afc616eee8f7485744380b3dc0b9fed2483dcc1da5c39f81be"
+      },
+      {
+        "bytes": 4069,
+        "path": "chen-hou-2022-part1/proposition-6.15/1-outerEstimate_of_characteristics.json",
+        "sha256": "9763069dd4d6a629e6dd44dcbff90982a9370bccb182b6dec7c56f6d3a7be27a"
+      },
+      {
+        "bytes": 4107,
+        "path": "chen-hou-2022-part1/proposition-6.6/1-exists_norm_fderiv_weightedStream_le.json",
+        "sha256": "cf0237af95e375b7965366fcc8f4d7276a2ac488985b3d3ec14604a3e91d9dfe"
+      },
+      {
+        "bytes": 4729,
+        "path": "chen-hou-2022-part1/proposition-6.7/1-exists_hessian_localizedStream_sub_le.json",
+        "sha256": "ad374c14e156bf9ccc081617c8c24500cc74e44532ffec427d154a459345a54e"
+      },
+      {
+        "bytes": 3717,
+        "path": "chen-hou-2022-part1/proposition-6.8/1-exists_weightedStream_sub_mixed_le.json",
+        "sha256": "01b369b05b4e32fbd64d8b24f69e1a9f3e4c90758f805e128946e21e94a6131d"
+      },
+      {
+        "bytes": 4075,
+        "path": "chen-hou-2022-part1/proposition-6.9/1-exists_correctedSource_le.json",
+        "sha256": "6de0b1d451b91974ccb7a70f41b28995b480386c2e20e2786542951f4f452f8e"
+      },
+      {
+        "bytes": 5724,
+        "path": "chen-hou-2022-part1/rescaling-argument/1-blowup_of_rescaled_bounds.json",
+        "sha256": "0738e191f6a213094a9aadcd428642024679b3f052bed436568b2b0e6cc1cff0"
+      },
+      {
+        "bytes": 3906,
+        "path": "chen-hou-2022-part1/section-2.4-decay/1-Spec.json",
+        "sha256": "3a47af23350e764471fe1b1a25c32754a480bdeb4eda435e4e90a7abe397a247"
+      },
+      {
+        "bytes": 4771,
+        "path": "chen-hou-2022-part1/section-2.4-regularity/1-Spec.json",
+        "sha256": "4f42bbae78d272e36ee40df03178a0fd64deae47f62b15c652921fc88812e7ac"
+      },
+      {
+        "bytes": 4063,
+        "path": "chen-hou-2022-part1/section-3/1-VelocityEstimates.json",
+        "sha256": "70f7947c2d0189c758d44a2accc132b82b5bd93ec492c9c3b7e5e8ae0ddbb011"
+      },
+      {
+        "bytes": 3688,
+        "path": "chen-hou-2022-part1/section-6.5-blowup/1-finiteTimeBlowup_of_isGlobalWallSolution.json",
+        "sha256": "5ad2a351d1a793b552bcdb53b9202182f067b0e56218fb5a0189433f67eca8be"
+      },
+      {
+        "bytes": 4338,
+        "path": "chen-hou-2022-part1/section-6.5-data/1-exists_smooth_admissibleData.json",
+        "sha256": "0f28e54a7cbedc2ef73c4457d6774e7fa1aa8a42f0be5fdf730b0548495ae0b9"
+      },
+      {
+        "bytes": 2966,
+        "path": "chen-hou-2022-part1/symmetry/1-IsSymmetricData.json",
+        "sha256": "7297efa29b0a5ec26fe69ea5af3ddf70c988fc82b2501db00a0c89d538d84864"
+      },
+      {
+        "bytes": 5355,
+        "path": "chen-hou-2022-part1/theorem-1/1-blowupFromBounds.json",
+        "sha256": "7df085e55cf533ef0cc64facbd0085ec43583c77fe9b240bdb82dce321c799ae"
+      },
+      {
+        "bytes": 5143,
+        "path": "chen-hou-2022-part1/theorem-1/2-FiniteTimeBlowup.json",
+        "sha256": "56bb51233f2fb50208558f0129a8c5eba6c96f06ece8a12b7fbdfad6721abdbe"
+      },
+      {
+        "bytes": 5151,
+        "path": "chen-hou-2022-part1/theorem-2/1-blowupFromBounds.json",
+        "sha256": "8ebc666a5045d57aa3d6aefc3a664b4cc818485a807e8f21fb57240c8b971b4e"
+      },
+      {
+        "bytes": 4855,
+        "path": "chen-hou-2022-part1/theorem-2/2-FiniteTimeBlowup.json",
+        "sha256": "33c0cbb3f497678774539bf9d7e63ed60b9f424750740678b8e4e99cce185abb"
+      },
+      {
+        "bytes": 5288,
+        "path": "chen-hou-2022-part1/theorem-3/1-stabilityFromBounds.json",
+        "sha256": "2ca6e5f23ffcd5c9db7d81286b529bbec859ffea97df0057d44931d0290766ff"
+      },
+      {
+        "bytes": 4836,
+        "path": "chen-hou-2022-part1/theorem-3/2-NonlinearStability.json",
+        "sha256": "45dfd9561569d174db295edfec5ea77f8151e7345bec04cd7642a682339a8390"
+      },
+      {
+        "bytes": 5257,
+        "path": "chen-hou-2022-part1/theorem-4/1-finiteRankStabilityFromBounds.json",
+        "sha256": "3cbe24bc94e28b42db03dc92f9a4bbbcee9a24e2435aaca7f62d4562cdce5c92"
+      },
+      {
+        "bytes": 4957,
+        "path": "chen-hou-2022-part1/theorem-4/2-FiniteRankStability.json",
+        "sha256": "d91a493fc19a78703ea9c7f1a0e8e52bd016d0bac1472c8265056f5d4a6feea8"
+      },
+      {
+        "bytes": 5479,
+        "path": "chen-hou-2022-part1/theorem-5/1-stabilityFromBounds.json",
+        "sha256": "7a7ea12accf7ac475ea9ebb25085000a88b98b79f37114b087dddaa9417c4a73"
+      },
+      {
+        "bytes": 6198,
+        "path": "chen-hou-2022-part1/theorem-5/2-Stability.json",
+        "sha256": "42e113bb63c59439f9377ece7b549ae82c75de465121cb1142b2287fe24adc77"
+      },
+      {
+        "bytes": 2667,
+        "path": "chen-hou-2022-part1/threshold-5.121/1-energyThreshold.json",
+        "sha256": "ac630da1fda57e13e8a7b8d2cc9a5d5faae424812e82632aa84b624203f7be14"
+      },
+      {
+        "bytes": 4395,
+        "path": "chen-hou-2022-part2/appendix-c.4/1-ResidualCertificates.json",
+        "sha256": "4a01e79157c121c8f30347c6d04154acc747dc72171e1211fc6d2f575b0a6ea9"
+      },
+      {
+        "bytes": 3309,
+        "path": "chen-hou-2022-part2/correction-3.16/1-SpaceTimeSpec.json",
+        "sha256": "ff70847a9b897ba2650c5209802774c9428ba7a5c5b096f001a842c456733391"
+      },
+      {
+        "bytes": 3530,
+        "path": "chen-hou-2022-part2/decomposition-c.19/1-poissonErrorMixed.json",
+        "sha256": "c0e99f26c390ef249668c6cc70365b3ad972d6870851508da88221da1307e4e7"
+      },
+      {
+        "bytes": 5949,
+        "path": "chen-hou-2022-part2/lemma-2.1/1-bootstrap_le_max.json",
+        "sha256": "d108a86d985caacbc974900d56851ab3f990d7c8cc60598aeaaa0fb918de0419"
+      },
+      {
+        "bytes": 8367,
+        "path": "chen-hou-2022-part2/lemma-2.2/1-FrozenProfile.json",
+        "sha256": "90271d64a3c88e35652dd39a7237fbdd278ef48a93177a8300cd6672b3024e1f"
+      },
+      {
+        "bytes": 4863,
+        "path": "chen-hou-2022-part2/lemma-2.2/2-ResidualCertificates.json",
+        "sha256": "5b31cdcfd76c553fd1a56f0630b9f0fb3d1fdd65784f79a56edb74a36259c90b"
+      },
+      {
+        "bytes": 4047,
+        "path": "chen-hou-2022-part2/lemma-2.3-estimate-2.18/1-VelocityCertificates.json",
+        "sha256": "24a36160f8e113471e3ed7cac26df2f328d108e0a7154a6ff5873e08d4f1b74d"
+      },
+      {
+        "bytes": 4097,
+        "path": "chen-hou-2022-part2/lemma-2.3-localized/1-VelocityCertificates.json",
+        "sha256": "9553d6558616a88991c628acf0202614ff9614307281770d629328f4f959e328"
+      },
+      {
+        "bytes": 11046,
+        "path": "chen-hou-2022-part2/lemma-2.3/1-VelocityCertificates.json",
+        "sha256": "8485649524fc7fd802b3ec78733189537f92b30418010ba88aa33fff49587958"
+      },
+      {
+        "bytes": 14527,
+        "path": "chen-hou-2022-part2/lemma-2.4/1-FiniteRankData.json",
+        "sha256": "0d43efe391ac2f3fde0da4d710bcc62ee2e7c47e98ba044126d97bde4d7976fc"
+      },
+      {
+        "bytes": 4749,
+        "path": "chen-hou-2022-part2/lemma-2.4/2-exists_finiteRank_split.json",
+        "sha256": "ba943b041d366a5154ef66592746680ffe213b1a73650c834b24acb7ae8f19ab"
+      },
+      {
+        "bytes": 7796,
+        "path": "chen-hou-2022-part2/lemma-2.5/1-NumericalBounds.json",
+        "sha256": "3a6ee9c640f6ca8783fd9f1967aa2db4510f536f01518ab5738602ae63fde0fd"
+      },
+      {
+        "bytes": 2851,
+        "path": "chen-hou-2022-part2/lemma-2.5/2-stabilityFromBounds.json",
+        "sha256": "f8da2af4e4c0adde81b60d6eefc2ebe346337e83c222902d1b2a4e3d756bc8c7"
+      },
+      {
+        "bytes": 5169,
+        "path": "chen-hou-2022-part2/section-3.5/1-SpaceTimeSpec.json",
+        "sha256": "77438e0f4b0af00a2dc19ef3cc419b9593c03bdb5e9a7adf781d3c410dda32ea"
+      },
+      {
+        "bytes": 7225,
+        "path": "chen-hou-2022-part2/section-4.7/1-PoissonErrorCertificates.json",
+        "sha256": "c1567a72da9bbe545d4a1503860956c00c38aa125e99b108213e5bbed070ee45"
+      },
+      {
+        "bytes": 4216,
+        "path": "chen-hou-2022-part2/theorem-1/1-blowupFromBounds.json",
+        "sha256": "a316646a507f362994940c03a9a0309f20b5e84589e713c236e156de26054794"
+      },
+      {
+        "bytes": 4257,
+        "path": "chen-hou-2022-part2/theorem-2/1-blowupFromBounds.json",
+        "sha256": "48bbc48c90019a61b3a07de6d11e0291da51e82c2dfb9c1f34737ed59e6fbc20"
+      },
+      {
+        "bytes": 4403,
+        "path": "chen-hou-2022-part2/theorem-3/1-stabilityFromBounds.json",
+        "sha256": "d8297e4664e33858dcde5fe98f5e919ca8d4527847a4f3816924204eb695dc08"
+      },
+      {
+        "bytes": 3293,
+        "path": "chen-hou-huang-2021/criterion-4.48/1-energySquared_le_of_error_sq_lt.json",
+        "sha256": "52716541ff2b5b3d0a22a5b736b60ffc7c9d4e6a2a8347c904ee91d702112813"
+      },
+      {
+        "bytes": 3543,
+        "path": "chen-hou-huang-2021/definition-1.1/1-IsAsymptoticallySelfSimilarSingularity.json",
+        "sha256": "8d7b38a2fc56c3c75c5d870087aa8e588ae534e265919d17163c1ff8d178781c"
+      },
+      {
+        "bytes": 3261,
+        "path": "chen-hou-huang-2021/definition-1.1/2-IsExpandingAsymptoticallySelfSimilarSingularity.json",
+        "sha256": "96213d9b03451bbecc74bd704cd6b1df2de433b0ff175ec921a4d2199a33c17b"
+      },
+      {
+        "bytes": 3049,
+        "path": "chen-hou-huang-2021/equation-1.3/1-IsClassicalSolutionOn.json",
+        "sha256": "dbc89b99e895ce06ab683133acff12649f0f705be924f9f776ccc0518021e573"
+      },
+      {
+        "bytes": 2841,
+        "path": "chen-hou-huang-2021/equation-1.4/1-IsSelfSimilarProfile.json",
+        "sha256": "58f344cfd45dc45d8f6bbf482698b6a24b8e7b44999c01228e88d530e7f8fbfc"
+      },
+      {
+        "bytes": 3882,
+        "path": "chen-hou-huang-2021/equation-1.5/1-expandingSelfSimilarFields_solves_ae.json",
+        "sha256": "b5ef756548eba8e26b500e91ae6ef70611528fb8e8ea65cd0f7c3932a9df1dc4"
+      },
+      {
+        "bytes": 3015,
+        "path": "chen-hou-huang-2021/equation-1.5/2-scalingExponent.json",
+        "sha256": "beea1eedd35cf5c9df374b5abfd8c4896dc00fc059d85c9f6c2b37011d1b2f48"
+      },
+      {
+        "bytes": 3159,
+        "path": "chen-hou-huang-2021/equation-1.5/3-deGregorio_blowup_extended.json",
+        "sha256": "b49e39f91822c18178aa57c5d1a0a85582d1abdf11a3e665f8bc5cdf6f835255"
+      },
+      {
+        "bytes": 2696,
+        "path": "chen-hou-huang-2021/equation-4.37/1-derivativeEnergyWeight.json",
+        "sha256": "f26a51dba1cde55c8b4591f0c459f15494ca772e225856202025edc9d7ea744a"
+      },
+      {
+        "bytes": 3307,
+        "path": "chen-hou-huang-2021/equation-4.6/1-energyWeight.json",
+        "sha256": "58b39e36775c08043c02d5f2102c07d4ed6b8fe5b53c353dda1c8b9701b53e4d"
+      },
+      {
+        "bytes": 3028,
+        "path": "chen-hou-huang-2021/equation-4.6/2-convergenceWeight.json",
+        "sha256": "7b7d03378e5e0fd3be9cd08dc48c2d765f798bef470518ac394b870c49fd5c1c"
+      },
+      {
+        "bytes": 3277,
+        "path": "chen-hou-huang-2021/equations-3.1-3.3/1-dynamicallyRescaledFields.json",
+        "sha256": "3589dd96ab9001ed0a85da68186462ec0f87be1dbbf1c69b227bac14164349de"
+      },
+      {
+        "bytes": 3734,
+        "path": "chen-hou-huang-2021/estimate-4.35/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
+        "sha256": "c846881a124494474466df7f8eb98494ccb14662866603e41482f6a3412f1344"
+      },
+      {
+        "bytes": 5175,
+        "path": "chen-hou-huang-2021/lemma-10.1/1-comparisonPhi_le_weight.json",
+        "sha256": "82fa33fc2943db7d5c056fe86055dc02baead4d270dc3c9dac356c7132b6641a"
+      },
+      {
+        "bytes": 2575,
+        "path": "chen-hou-huang-2021/remark-1.3/1-deGregorio_blowup_extended.json",
+        "sha256": "2e9ab74abc9f9c68f38bd6528aace522f42f89be3e657712c57127436e26988d"
+      },
+      {
+        "bytes": 2707,
+        "path": "chen-hou-huang-2021/remark-1.4/1-deGregorio_blowup_extended.json",
+        "sha256": "56778dd2e283a83d6df83f9d425b5b70334b1433a8383fe6ae9bcfd941f151c7"
+      },
+      {
+        "bytes": 3673,
+        "path": "chen-hou-huang-2021/section-3.3/1-exists_nonzero_stationary_limit_of_energy_bound.json",
+        "sha256": "d525ae278d17ed14a31096f352c96899e9c588ed1076df1023dc12a28419ba77"
+      },
+      {
+        "bytes": 2975,
+        "path": "chen-hou-huang-2021/section-4.3-f/1-norm_pairedCorrection_le_sqrt_sqrt.json",
+        "sha256": "f819e88aa9b9370d6d28f16d7d65edaa5af8907a8312a8e912f1b2de18dc5bd5"
+      },
+      {
+        "bytes": 2773,
+        "path": "chen-hou-huang-2021/theorem-1-profile/1-HasH1Derivative.json",
+        "sha256": "2fe6fbb296d362499dc7c272ab89a878736912c91010aa48c481cf922c119080"
+      },
+      {
+        "bytes": 3810,
+        "path": "chen-hou-huang-2021/theorem-1-solution/1-IsClassicalSolution.json",
+        "sha256": "07db7bd875a2e357f963443a52be29248042886ec4329b53c14baf3192d9cfe2"
+      },
+      {
+        "bytes": 4264,
+        "path": "chen-hou-huang-2021/theorem-1-solution/2-IsClassicalSolutionFrom.json",
+        "sha256": "f58efca800942aadb1c52edb3c18c6626178508552b54b94480a75a199b9b8b3"
+      },
+      {
+        "bytes": 4659,
+        "path": "chen-hou-huang-2021/theorem-1/1-deGregorio_blowup.json",
+        "sha256": "90aa35fd02017ee4cd8b7c2c3436224a2bfa7296c028e2add8ecaca266d3f0e0"
+      },
+      {
+        "bytes": 5338,
+        "path": "chen-hou-huang-2021/theorem-1/2-deGregorio_blowup_extended.json",
+        "sha256": "ac3a5a6ebbeaa517edd3eeb573a078cc8c4c2f929850efa5a370f6d998035644"
+      },
+      {
+        "bytes": 5069,
+        "path": "chen-hou-huang-2021/theorem-1/3-blowup.json",
+        "sha256": "5cdf1b71bda12b9bd470126c1b11b9d5fa5461f954054c5ef79fc7f9cb18d3d9"
+      },
+      {
+        "bytes": 5086,
+        "path": "chen-hou-huang-2021/theorem-1/4-blowup_unique.json",
+        "sha256": "a3eaa1470b4c96589ef04ee1db9e305ae347cbd2c91e079c22ffc2923fcfe7a9"
+      },
+      {
+        "bytes": 3465,
+        "path": "fefferman-clay/condition-4/1-InitialVelocityConditionDecay.json",
+        "sha256": "a63dda1dc6bbc0d37d83ffb82d69fbf5180263aabe91b06a3fbca12f652c3414"
+      },
+      {
+        "bytes": 2630,
+        "path": "fefferman-clay/condition-5/1-ForceConditionDecay.json",
+        "sha256": "92d0678950b6ebc55bc15c7eaf94d93136c5e1d9e5946289785e879126f98d86"
+      },
+      {
+        "bytes": 4696,
+        "path": "fefferman-clay/condition-7/1-NavierStokesExistenceAndSmoothnessRn.json",
+        "sha256": "8dd72494c1c71b9fcd93384895f1e25450e59a83b9f6c032a66c35bcebbb8c0d"
+      },
+      {
+        "bytes": 4662,
+        "path": "fefferman-clay/conditions-10-11/1-NavierStokesExistenceAndSmoothnessPeriodic.json",
+        "sha256": "066b06fbaee71269ba462d4bde59f90bb32d2e42437addfe6876f15658c49ded"
+      },
+      {
+        "bytes": 4755,
+        "path": "fefferman-clay/conditions-8-9/1-InitialVelocityConditionPeriodic.json",
+        "sha256": "aeb5c6dd75d6c741fdf94771ae8a502d45ce3f608603d2b4a99ad77557ffe12d"
+      },
+      {
+        "bytes": 4280,
+        "path": "fefferman-clay/equations-1-3/1-NavierStokesExistenceAndSmoothness.json",
+        "sha256": "731a4ba86f64e2740c8b3398f0560d8ae04e7e1168b0290daca91c328466b2b7"
+      },
+      {
+        "bytes": 1482,
+        "path": "fefferman-clay/statement-a/1.json",
+        "sha256": "02b303ce80c7b5438e124dbf733646e5a842ccdd219b32331f3420f89cdc3ec7"
+      },
+      {
+        "bytes": 1488,
+        "path": "fefferman-clay/statement-b/1.json",
+        "sha256": "318cf1855b77ea1ce5b352654b16918b20c2aaf6262ff34701ca4935b815efea"
+      },
+      {
+        "bytes": 2426,
+        "path": "fefferman-clay/statement-c/1-navier_stokes_breakdown_R3.json",
+        "sha256": "9319d3d6d582655ebfa6f70bc2a3d4149d073a2f4b6b1d97c579679edfdb07f4"
+      },
+      {
+        "bytes": 3499,
+        "path": "fefferman-clay/statement-d/1-navier_stokes_breakdown_periodic.json",
+        "sha256": "b7666366845977da7b943f35b4198a8c22fe674574144c60e9c547938123b9ab"
+      },
+      {
+        "bytes": 2512,
+        "path": "fluid-blowup-ladder/level-0-text/1-blowup.json",
+        "sha256": "74886ae3dc0c22c59fea8863d6c5464deecaab6cc0ad69d13e9ca604ca73d395"
+      },
+      {
+        "bytes": 2503,
+        "path": "fluid-blowup-ladder/level-0/1-blowup.json",
+        "sha256": "c119b7cbcd17461ec6c625d5692561205aa2b7e91a253d90f13edd35f620f01d"
+      },
+      {
+        "bytes": 2978,
+        "path": "fluid-blowup-ladder/level-1-text/1-gradient_blowup.json",
+        "sha256": "a815513a22a93ef1e00efce87bf1b58e78ced281e3a81b05054e233028fbaca2"
+      },
+      {
+        "bytes": 2972,
+        "path": "fluid-blowup-ladder/level-1/1-gradient_blowup.json",
+        "sha256": "dc662e65fff03800daeed2a82ba4caf41f66ca88680c4f8f1e577b32ae642878"
+      },
+      {
+        "bytes": 3230,
+        "path": "fluid-blowup-ladder/level-2-text/1-blowup.json",
+        "sha256": "dad8b5187357cf69429d55c95413fcc285603884c112d9ee874a2867327e025e"
+      },
+      {
+        "bytes": 2226,
+        "path": "fluid-blowup-ladder/level-2.5-text-john/1-john.json",
+        "sha256": "11a34165c300c1a0e6fc56cb116dd7b24dc9ec7fa51c7d194fba697b4bea6486"
+      },
+      {
+        "bytes": 2120,
+        "path": "fluid-blowup-ladder/level-2.5-text-levine/1-levine.json",
+        "sha256": "c5e7ff074e6346a3ad7e29fd85c0e5d6311a08172d7ecbc4b86989d0c00a74fa"
+      },
+      {
+        "bytes": 2171,
+        "path": "fluid-blowup-ladder/level-2.5-text-lifespan/1-lifespan_le.json",
+        "sha256": "2f83db02e2b1ee56d390f1fed6737674392ec41a156850110cb29b5dac82db9e"
+      },
+      {
+        "bytes": 3329,
+        "path": "fluid-blowup-ladder/level-2.5-text-unbounded/1-levine_unbounded.json",
+        "sha256": "faed4b5401185ab34773aa2bedbf246cedbb5a398dcdc5f314dd6de80ea58aa2"
+      },
+      {
+        "bytes": 6752,
+        "path": "fluid-blowup-ladder/level-2.5/1-levine.json",
+        "sha256": "033de9b80adab4d70a75335e8d33c77a87f73b20a2cffa534812443e985cfe51"
+      },
+      {
+        "bytes": 3313,
+        "path": "fluid-blowup-ladder/level-2/1-blowup.json",
+        "sha256": "9175b5c24647431ec48ec97293055683a283e2adb31551da9a6376649fa63cd5"
+      },
+      {
+        "bytes": 2638,
+        "path": "fluid-blowup-ladder/level-3-text/1-blowup.json",
+        "sha256": "1031267c0de90eb550c7469fed1332b278517844bb749fcda1f2fa6f526152a2"
+      },
+      {
+        "bytes": 2971,
+        "path": "fluid-blowup-ladder/level-3.5-text/1-blowup.json",
+        "sha256": "414d0cbb6b332bb2d58f119946c3189f34f0ad606e8b011bf623b738743d0399"
+      },
+      {
+        "bytes": 2862,
+        "path": "fluid-blowup-ladder/level-3.5/1-blowup.json",
+        "sha256": "e3fef0dfc397e22ae1214267eb0f988524acd8723d15f39db2aa4f22b93d9f88"
+      },
+      {
+        "bytes": 2625,
+        "path": "fluid-blowup-ladder/level-3/1-blowup.json",
+        "sha256": "74b3be31a50b6ac43d2d5da225c5938c5df05c34c46a2f64198812fbe1bf1d5c"
+      },
+      {
+        "bytes": 3476,
+        "path": "fluid-blowup-ladder/level-4-text/1-blowup.json",
+        "sha256": "de8c153d2b048a7a1991c7eb4e9fb04c4272fdf7b9f9d025960e54ec15c2969e"
+      },
+      {
+        "bytes": 3379,
+        "path": "fluid-blowup-ladder/level-4.5-text-exists/1-blowup.json",
+        "sha256": "03cf2ef6aedfabf1af8182372fef488c47c56d3433f0ad5d447048d13f379fc7"
+      },
+      {
+        "bytes": 2137,
+        "path": "fluid-blowup-ladder/level-4.5-text-lifespan/1-lifespan_lt.json",
+        "sha256": "9692ab5b1855a184d38e68a60dabab5d2108d15133379b4c2ce1b09f8b60eb18"
+      },
+      {
+        "bytes": 4612,
+        "path": "fluid-blowup-ladder/level-4.5/1-blowup.json",
+        "sha256": "9f0711c577ccf1406760cddbe1fa0b5fe1486932d1ba83375fa9af5f6084902a"
+      },
+      {
+        "bytes": 2978,
+        "path": "fluid-blowup-ladder/level-4/1-blowup.json",
+        "sha256": "0aa562493d100aafa7c6ec121792e86626538ce19cd2ab3d12cd38ffe5d2c9e8"
+      },
+      {
+        "bytes": 3157,
+        "path": "fluid-blowup-ladder/level-5-text-boussinesq/1-boussinesq_smooth_force_blowup.json",
+        "sha256": "c094974467ea5073abe99457a0ab3a9c327c5bf1fdb2b862c30cc8a01df1ae54"
+      },
+      {
+        "bytes": 2254,
+        "path": "fluid-blowup-ladder/level-5-text-explicit-datum/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "b2238096cc363227b0cf02ef3fa90fb0653c56bc42e64400d048799bd1c3187a"
+      },
+      {
+        "bytes": 4249,
+        "path": "fluid-blowup-ladder/level-5/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "32569752629be8c67bc24c397d532476e0ea962680d3d47d925e77d59d78647f"
+      },
+      {
+        "bytes": 3214,
+        "path": "fluid-blowup-ladder/level-6-text-forced-euler/1-euler_smooth_force_blowup.json",
+        "sha256": "75da4d4e5a5e6cf5d02da1411b31326a997e07137c27d197dd8fda88e49e62d5"
+      },
+      {
+        "bytes": 5199,
+        "path": "fluid-blowup-ladder/level-6-text-unforced-euler/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "f98a62b52b971bf284389fb608d4cf2a99aa3dd980618c7f0a5cbb02e1568d54"
+      },
+      {
+        "bytes": 2143,
+        "path": "fluid-blowup-ladder/level-6-torus/1-theorem11.json",
+        "sha256": "2a744f85d507bc52212b0f970287d4c6a214c96b741ada7a5129f0395783b846"
+      },
+      {
+        "bytes": 4649,
+        "path": "fluid-blowup-ladder/level-6-unforced/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "08b0aa7c662fc7d89d3c3ed110a13b59307098911de8684ade564a1569b89385"
+      },
+      {
+        "bytes": 4652,
+        "path": "fluid-blowup-ladder/level-6.5/1-stabilityFromBounds.json",
+        "sha256": "1b9b786963f02d268f54a7d76bf0801de19c0c551cb10b596c24bf7a9d5ef710"
+      },
+      {
+        "bytes": 3393,
+        "path": "fluid-blowup-ladder/level-6/1-euler_smooth_force_blowup.json",
+        "sha256": "162a3f6f0e9a5ef68dad7284c87d9530747fc0d4cdd43437ca3561f4c7e7aa98"
+      },
+      {
+        "bytes": 3350,
+        "path": "fluid-blowup-ladder/level-7-text-torus/1-periodic_corollary.json",
+        "sha256": "43d4cf918feb17c9cfe5f34d189c2ab94af6cdcdb2ab8628aaa5a1f12a137655"
+      },
+      {
+        "bytes": 4368,
+        "path": "fluid-blowup-ladder/level-7-text-whole-space/1-theorem_1_1.json",
+        "sha256": "44f112208633b152f048bcf038bba688bcd2631d61fdc922981bc2faa0d6620f"
+      },
+      {
+        "bytes": 5382,
+        "path": "fluid-blowup-ladder/level-7/1-theorem_1_1.json",
+        "sha256": "727f302b6eb30ac036e60283f7dc1f8b160632c7d9fc75ad71956821678cf8d9"
+      },
+      {
+        "bytes": 2154,
+        "path": "fluid-blowup-ladder/level-8/1-nonuniqueness.json",
+        "sha256": "8af80cc47b902428d5663de6af18980a208d1f87d75c3b96e4bf6802e16d2839"
+      },
+      {
+        "bytes": 5048,
+        "path": "fluid-blowup-ladder/level-9/1-breakdown_of_extendedCertificate.json",
+        "sha256": "199a73a350e0e544990ca2bbef7c7f2cf00374f9c7a519ee738e5dbdc4fa31bb"
+      },
+      {
+        "bytes": 2691,
+        "path": "hou-wang-yang-2026/definition-1-energy-inequality/1-IsSolution.json",
+        "sha256": "396a888c097dea979d5f1435911731fdd52c45473a3940d8cfa55f23c31ab014"
+      },
+      {
+        "bytes": 5951,
+        "path": "hou-wang-yang-2026/definition-1/1-IsLerayHopf.json",
+        "sha256": "bdad92c8710fb1869ea3c3971e9bb1b31e27a952d58d6ab9db5e7ff5529e078c"
+      },
+      {
+        "bytes": 5348,
+        "path": "hou-wang-yang-2026/definition-1/2-IsSolution.json",
+        "sha256": "bd18742004a80f932e54f8106c09eade90de68fd1b617a2cc8ec88f68d02ba48"
+      },
+      {
+        "bytes": 4306,
+        "path": "hou-wang-yang-2026/proposition-1/1-exactProfile_spec.json",
+        "sha256": "dabbbcabec0a93e3bd7b26f2398f8c4d3c4e3380905e4a9faa833a9e3cdb23c5"
+      },
+      {
+        "bytes": 4304,
+        "path": "hou-wang-yang-2026/remark-1/1-IsSuitable.json",
+        "sha256": "b25e9220f2b7c44a38ac579ff702634d3c7b618d7600ed00f73d271e7034ccb7"
+      },
+      {
+        "bytes": 4173,
+        "path": "hou-wang-yang-2026/theorem-1/1-theorem1.json",
+        "sha256": "d974093e58ebf6dbce9ad125dbc5eb98eeaf9833c97f9d4ef6b58dc1d8a2389c"
+      },
+      {
+        "bytes": 4088,
+        "path": "hou-wang-yang-2026/theorem-1/2-nonuniqueness.json",
+        "sha256": "951c136ad25bfed0eb25ef592cb8132eb5943dc7bfbdf451ea8576cc7adde86c"
+      },
+      {
+        "bytes": 4202,
+        "path": "hou-wang-yang-2026/theorem-1/3-of_unstableProfile.json",
+        "sha256": "b17f1854aa44daea575f1c5406420896cdb9cdd6fbc9174c8ba6cf1b78122e34"
+      },
+      {
+        "bytes": 3084,
+        "path": "hou-wang-yang-2026/theorem-2/1-theorem2.json",
+        "sha256": "a2ecd4ed666f773b50fdd3f36ef5efb6e034df5436d35a16f20a872e9108420b"
+      },
+      {
+        "bytes": 7767,
+        "path": "informal-alpoge-buckmaster-navier-stokes/a01/1-breakdown_on_space.json",
+        "sha256": "2055f2be76ac33f2d0236e70a626bfe9218850b158fad79ad30aca254b671616"
+      },
+      {
+        "bytes": 6825,
+        "path": "informal-alpoge-buckmaster-navier-stokes/a02/1-ExtendedCertificateHypothesis.json",
+        "sha256": "668e06d3d3ae8b123ba4eaafc7b7ca1139fd4faa352ac3b529a18b5609927ce9"
+      },
+      {
+        "bytes": 4764,
+        "path": "informal-alpoge-buckmaster-navier-stokes/a03/1-extendedCertificate_of_cell_system_condition.json",
+        "sha256": "591856d0e8a492d2194fc0e64408c6e076c9d0cb8214d8239a9f6bd961054294"
+      },
+      {
+        "bytes": 8762,
+        "path": "informal-alpoge-buckmaster-navier-stokes/a04/1-ClayBreakdown.json",
+        "sha256": "5e9aab63bb4413f353923f7de9e2517e984edaff3c8f7b786462e799e2bf7a4f"
+      },
+      {
+        "bytes": 4476,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s01/1-breakdown_of_extendedCertificate.json",
+        "sha256": "c619c820c4125cc82b88776d071ae9f8e7bd853ebce6e4ef8676da1823df6841"
+      },
+      {
+        "bytes": 19913,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s03/1-MildFramework.json",
+        "sha256": "15ca978f122b6d1347614a20a5830df588306449b7b219c62bce97f0bb9ea69b"
+      },
+      {
+        "bytes": 15151,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s04/1-IsSimilarityProfile.json",
+        "sha256": "2bb969b5fd04bdd2cce138bb2020b4dbf4aa192e507bb12cd6a77ac39f2801c9"
+      },
+      {
+        "bytes": 24588,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s05/1-DichotomyHolds.json",
+        "sha256": "569cf6e7b2ace47ba49e0edecd16a7d3ff4c7532819ec5b0aca20ee492a18335"
+      },
+      {
+        "bytes": 25896,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s06/1-exists_blowup_datum.json",
+        "sha256": "383047dca1f7bb389e7ab1598bbc56fdb20310202e00e7f3c24b607c0bf4e7ed"
+      },
+      {
+        "bytes": 22240,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s07/1-V.json",
+        "sha256": "d451927b5128b1625ee3d92875f6e54aaeb0274308bf02a9af433014054fcf37"
+      },
+      {
+        "bytes": 20926,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s08/1-WeakPeriodicSimilarityProfileExists.json",
+        "sha256": "fc31496ad0416e450323a4418ad80e279e24cd440a6b44e62efe3f552ee64d2c"
+      },
+      {
+        "bytes": 32633,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s09/1-IsPerturbation.json",
+        "sha256": "7ee5ab6143e9d7f38c92799467f297f66b48f3d5366754185f89f41e89647bd5"
+      },
+      {
+        "bytes": 30294,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s10/1-pieceMultiplierDensityWeakHolds_proof.json",
+        "sha256": "8b1c6af428ea40668f19d4399972529202c7c915913d3d493f4de9d2f7dde66d"
+      },
+      {
+        "bytes": 30279,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s11/1-IsSmoothSolution.json",
+        "sha256": "d1fd153ef3f2f047a38a855f2f5a2d9dbb94a3d223188ebba11a0ab3bb7f6e9e"
+      },
+      {
+        "bytes": 31376,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s12/1-ExtendedCertificateData.json",
+        "sha256": "e5c37e80e8cec522e4e465dceb937ad70c233e5033fe2276ffc6da0886d8a417"
+      },
+      {
+        "bytes": 9058,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s13/1-inverseSquareBound.json",
+        "sha256": "110fdf2b4e04e0029800c8e09d0f6c9574014ae66f45c4752aa18704a02addcf"
+      },
+      {
+        "bytes": 10817,
+        "path": "informal-alpoge-buckmaster-navier-stokes/s14/1-secondPartialDeriv_eq_iteratedFDeriv_apply.json",
+        "sha256": "a0b71ccf26c19bc69b7ff7bed00c683a073b676a56f06b68822c2b19bddac498"
+      },
+      {
+        "bytes": 6883,
+        "path": "informal-chen-hou-boundary/a01/1-StabilityFromBounds.json",
+        "sha256": "a24c93875fc6e752fce8c2a57fa0fd7631cafcdf5dd3b04ebcde5f690624634c"
+      },
+      {
+        "bytes": 3963,
+        "path": "informal-chen-hou-boundary/a02/1-FiniteRankStabilityFromBounds.json",
+        "sha256": "c0439bf2853544c9dfccc26e6f0fe0131fe9ade8edd9c57690fc2301a7770241"
+      },
+      {
+        "bytes": 3870,
+        "path": "informal-chen-hou-boundary/a03/1-BlowupFromBounds.json",
+        "sha256": "b8383e47f9e6526d3453c02bf58bef2752dcd80a05389d0ce137104c7d296ac4"
+      },
+      {
+        "bytes": 9554,
+        "path": "informal-chen-hou-boundary/a04/1-StabilityFromBounds.json",
+        "sha256": "e445dba5bd2841dac81c8f5bcb67b41ae2449c26f2f74ddfa54d7699bfb97d54"
+      },
+      {
+        "bytes": 3842,
+        "path": "informal-chen-hou-boundary/a05/1-BlowupFromBounds.json",
+        "sha256": "db52fef213215642b3e18fc08c27e223c922cbcff34105306f304a2a6d13e445"
+      },
+      {
+        "bytes": 5522,
+        "path": "informal-chen-hou-boundary/s01/1-stabilityFromBounds.json",
+        "sha256": "4688d9f3eacfa4ecdc49c089120019b2da09a52b836309d77c64be49269e51f4"
+      },
+      {
+        "bytes": 20136,
+        "path": "informal-chen-hou-boundary/s03/1-IsHalfPlaneStream.json",
+        "sha256": "a296e8eb388da58c27ecaa56df32373246e53ae00da02b5385caefe95bf9f46f"
+      },
+      {
+        "bytes": 85034,
+        "path": "informal-chen-hou-boundary/s04/1-FiniteRankData.json",
+        "sha256": "9ff91b31a6556b7ae7e1489d19c5b06f5a4ef7c7d84537ca3d109e34c98cdc5c"
+      },
+      {
+        "bytes": 33142,
+        "path": "informal-chen-hou-boundary/s05/1-eqOn.json",
+        "sha256": "ff636017aa5547214c527034fa6ce97a4d949c96015cdf0098929d55a4a88775"
+      },
+      {
+        "bytes": 43308,
+        "path": "informal-chen-hou-boundary/s06/1-linearizedOperator.json",
+        "sha256": "de77dd26cae8e121f51ccbd9d6785dddaee2c8f55be98b00f7fa1e67abef6c72"
+      },
+      {
+        "bytes": 20534,
+        "path": "informal-chen-hou-boundary/s07/1-EnergyComponent.json",
+        "sha256": "1301f3106368a053da435b184c632c2632107f64c4c3b3206ce109e9ef493b65"
+      },
+      {
+        "bytes": 42000,
+        "path": "informal-chen-hou-boundary/s08/1-bootstrap_lt_of_budget_of_pos.json",
+        "sha256": "66da54eb658312166c094049832ce99e37012ae6e432405be4cd5ac26d7bc170"
+      },
+      {
+        "bytes": 25596,
+        "path": "informal-chen-hou-boundary/s09/1-IsAdmissibleHistory.json",
+        "sha256": "54f981d206afc13fe5798814e1749252dc3d0db3808fa1d643707a43b618dfa4"
+      },
+      {
+        "bytes": 26780,
+        "path": "informal-chen-hou-boundary/s10/1-exists_profile_extensions.json",
+        "sha256": "2adb9ab49abf8744d6caa2a1c0a28ae87c16e98fd653b92ff07b728982b33c42"
+      },
+      {
+        "bytes": 35697,
+        "path": "informal-chen-hou-boundary/s11/1-rescaledVelocity.json",
+        "sha256": "154c5c438b828e851b67effe2ec0e2bcdea8398efbe88b31835d36bf171a4257"
+      },
+      {
+        "bytes": 36551,
+        "path": "informal-chen-hou-boundary/s12/1-laplacian_mul_integratingFactor.json",
+        "sha256": "8cf4e74b89d6bbfd98b55c9a564546e80b5db79e9074cc0926445f2ee61450f1"
+      },
+      {
+        "bytes": 33448,
+        "path": "informal-chen-hou-boundary/s13/1-IsTruncationCutoff.json",
+        "sha256": "bbd350327327611f7e69192141f9c80c326a63516f4c0dac23ff5620d714c1d1"
+      },
+      {
+        "bytes": 27797,
+        "path": "informal-chen-hou-boundary/s14/1-modifiedEnergy.json",
+        "sha256": "69f141093be171f6c053b64d9505181d7f31bbeb533816488c673d010ab109aa"
+      },
+      {
+        "bytes": 29936,
+        "path": "informal-chen-hou-boundary/s15/1-exists_smooth_admissibleData.json",
+        "sha256": "5fe19ed20ed8ae7987e1f14d17ee75bcadb87f2168c545cb22c239fcdc96fa30"
+      },
+      {
+        "bytes": 35649,
+        "path": "informal-chen-hou-boundary/s16/1-exists_maximalSolutionOf.json",
+        "sha256": "740203792125c97814cfe708f2b77e8ebd8ec397be5f32da5c95cc3899f7a410"
+      },
+      {
+        "bytes": 8707,
+        "path": "informal-de-gregorio/a01/1-blowup.json",
+        "sha256": "def7145439fbeb881ba6a550124fef8420717229183d045d198e6f42b9a573d0"
+      },
+      {
+        "bytes": 5770,
+        "path": "informal-de-gregorio/a02/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
+        "sha256": "9589ff8491f7317f08c6eb98cf1729b9d51b5e6456c07984c6b7a39eec739d20"
+      },
+      {
+        "bytes": 6074,
+        "path": "informal-de-gregorio/a03/1-derivativeLinearProduction_le_refined.json",
+        "sha256": "74b515af1625320c51b3fce77281b4400f48cd6b6d1440948abf3f46be186e91"
+      },
+      {
+        "bytes": 4594,
+        "path": "informal-de-gregorio/a04/1-canonical_forcing_energy_le.json",
+        "sha256": "30953f1c4afb7da0ba0afcadc639fb2cc22756a211cf083f948ccb9992d6347e"
+      },
+      {
+        "bytes": 3529,
+        "path": "informal-de-gregorio/a05/1-weightedEnergyProduction_le.json",
+        "sha256": "a861a6f3b59dee4e46a944c231b9f8af2761768a5cc196d8485d1dd640d8eaaa"
+      },
+      {
+        "bytes": 3683,
+        "path": "informal-de-gregorio/a06/1-global_weightedEnergySquared_le_threshold.json",
+        "sha256": "a8e66969367492a896e0354ec379df4f4bc6fa8bdd7532b68a9ad7de5df77a22"
+      },
+      {
+        "bytes": 3417,
+        "path": "informal-de-gregorio/a07/1-energy_le_exp.json",
+        "sha256": "3de68501c109d1936ffa1d1b2640f80956aaae169b8eec8dd9429eaaef666d73"
+      },
+      {
+        "bytes": 5466,
+        "path": "informal-de-gregorio/a09/1-exists_global_of_fixed_profile_bounds.json",
+        "sha256": "ccfdd1d4d6738b06b08971a0e71ce01240697b610273232121e7bff36c8a4c4a"
+      },
+      {
+        "bytes": 2793,
+        "path": "informal-de-gregorio/s01/1-blowup.json",
+        "sha256": "7a37b551050da4f2105bed7ab1b691ebf5f82330cdc99f5a6e75cd3f7e03a9c8"
+      },
+      {
+        "bytes": 20283,
+        "path": "informal-de-gregorio/s03/1-stage_matches.json",
+        "sha256": "c74c381861c7cfbaab2d08883e1838a43d4e6f2f5937faf8f9ba7a57ea74abb7"
+      },
+      {
+        "bytes": 18514,
+        "path": "informal-de-gregorio/s04/1-energyWeight.json",
+        "sha256": "921d856fb4abf64850b9da582c81b83fcd1ff7c3d705ffa408ed855a913535a1"
+      },
+      {
+        "bytes": 35994,
+        "path": "informal-de-gregorio/s05/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
+        "sha256": "0225f65af60d8102db1ae1847f68284077896cf4f89fcb63c7bec8fcd6fa65b9"
+      },
+      {
+        "bytes": 28504,
+        "path": "informal-de-gregorio/s06/1-derivativeLinearProduction_le_refined.json",
+        "sha256": "69170297f2e0bee59c3720498e276752114b6c7651582f7802d2182ddb13d957"
+      },
+      {
+        "bytes": 22330,
+        "path": "informal-de-gregorio/s07/1-canonical_forcing_energy_le.json",
+        "sha256": "ffa9f1a5e129373efff59249d95d148fe0c3c28dded9c5c3617b419795c8337b"
+      },
+      {
+        "bytes": 22191,
+        "path": "informal-de-gregorio/s08/1-weightedEnergyProduction_le.json",
+        "sha256": "c059e4ac22c71ba9a1b062f3f946830ae3b882ee34087799b03a9753587ab097"
+      },
+      {
+        "bytes": 42021,
+        "path": "informal-de-gregorio/s09/1-exists_global_of_fixed_profile_bounds.json",
+        "sha256": "1429ac1481ac851e113130b33f643ec4149d001de163a949e0e13e69cc52b718"
+      },
+      {
+        "bytes": 27213,
+        "path": "informal-de-gregorio/s10/1-energy_le_exp.json",
+        "sha256": "e354c0c1c5ea681c4383fd8fc66d8ff16297f23439890d436bc81082b3b1fdb1"
+      },
+      {
+        "bytes": 26595,
+        "path": "informal-de-gregorio/s11/1-forwardRate_le.json",
+        "sha256": "7ca6c5d94828f760fc964753db12d98022d920bd88fe87d8be65eee270008c4b"
+      },
+      {
+        "bytes": 35074,
+        "path": "informal-de-gregorio/s13/1-hilbertTransform.json",
+        "sha256": "6151b9962ce0fa4a60e989547436199845da097908981e37a4ea601d0c7e9832"
+      },
+      {
+        "bytes": 7065,
+        "path": "informal-hou-luo/a01/1-velocity_mul_cot.json",
+        "sha256": "37422b2356864ac5cb8e9bf6f2174f33b118fe226633101c1a4433b495088276"
+      },
+      {
+        "bytes": 3307,
+        "path": "informal-hou-luo/a02/1-form_nonneg.json",
+        "sha256": "d0a156aa7e89cc4639f02a87098407b9ff576eb46c8e8834320e74a5c0caaad6"
+      },
+      {
+        "bytes": 5160,
+        "path": "informal-hou-luo/a03/1-IsAdmissible.json",
+        "sha256": "3f91bd81f203d25bf4c39f2a874c143cfba77449f30cb2d915416449cd84314f"
+      },
+      {
+        "bytes": 2163,
+        "path": "informal-hou-luo/a04/1-eq_of_initial_eq.json",
+        "sha256": "d6e0be8121c698e97624a1375f774340043eade1597f10f70a6fa528f9c32b92"
+      },
+      {
+        "bytes": 4970,
+        "path": "informal-hou-luo/a05/1-moment.json",
+        "sha256": "8e5f04eff1c2d5361c7750d935b8e7cc412e32d81920389d65b88cc00d8a85fc"
+      },
+      {
+        "bytes": 3440,
+        "path": "informal-hou-luo/a06/1-hasDerivAt_mixedMoment.json",
+        "sha256": "7b2a7ce4c5efc1d7b52dae432d05dbd95ca39d9a1ebec101e114af1f489a5dea"
+      },
+      {
+        "bytes": 2497,
+        "path": "informal-hou-luo/a07/1-right_endpoint_lt_arctan_of_deriv_ge.json",
+        "sha256": "d96eeb5e6f96035d1cef2a731a292ed9e07605d80249572d03db6d6be45c7e92"
+      },
+      {
+        "bytes": 4291,
+        "path": "informal-hou-luo/s01/1-lifespan_lt.json",
+        "sha256": "b88f82cb5abb70edaed507fd213506af91ab1999a1ad33d5c373cb1d4b7127a4"
+      },
+      {
+        "bytes": 18702,
+        "path": "informal-hou-luo/s03/1-logSinePotential.json",
+        "sha256": "21c2252e5b8c886f6ea42dbdaaadf35a4a1c1d8fe4a95cda7e52167436210b8b"
+      },
+      {
+        "bytes": 14505,
+        "path": "informal-hou-luo/s04/1-IsAdmissible.json",
+        "sha256": "522c8969c1dcfc6bbe08e60f762323d74d81a8ea232ae8c6ea2c2af3dcc4fc8d"
+      },
+      {
+        "bytes": 16309,
+        "path": "informal-hou-luo/s05/1-kernel.json",
+        "sha256": "283ef2b591af1fcbf52417b70831065ec168a89fb21ddd1bfd2b7afdc1256fa9"
+      },
+      {
+        "bytes": 18361,
+        "path": "informal-hou-luo/s06/1-form_nonneg.json",
+        "sha256": "c8b7f4f074b2d7b21c18b1f6cd5b2d54cb26c12b6f5820b0bbc6fff4f4741ce7"
+      },
+      {
+        "bytes": 18475,
+        "path": "informal-hou-luo/s07/1-moment.json",
+        "sha256": "1d9c0cf7694915758cb18246c173b857613703efb4d8e8dc71cfb7a683523eb7"
+      },
+      {
+        "bytes": 10686,
+        "path": "informal-hou-luo/s08/1-right_endpoint_lt_arctan_of_deriv_ge.json",
+        "sha256": "ccc2e4e6627dc25be09c8ba7077bd62d450631fe142da6126fc7f209c464c3ea"
+      },
+      {
+        "bytes": 5908,
+        "path": "informal-hou-luo/s09/1-le_gronwallBound_of_deriv_le_interior.json",
+        "sha256": "1e29b513d4bb9450c5e7bd6aa1edc2bc0b69b410cd70de39d66cfa8f7c97c993"
+      },
+      {
+        "bytes": 2134,
+        "path": "informal-hou-wang-yang/a01/1-of_unstableProfile.json",
+        "sha256": "52e71e0b01bd5879b7e5f7f4d4b807cded8cf5a3f03ae321ca4766921bded728"
+      },
+      {
+        "bytes": 5856,
+        "path": "informal-hou-wang-yang/a04/1-refinedCandidate_compactifiedResidualEnergy_le.json",
+        "sha256": "21f78c3f34ae8819858ff86fcda72a430948cade8e1350639ad1dc5e076b90f4"
+      },
+      {
+        "bytes": 5557,
+        "path": "informal-hou-wang-yang/a05/1-frozen_fluid_compensation.json",
+        "sha256": "eb148971e8a34216f5fdd1e0b5d0a2368f11c950da1dd583e6869b5783ddfa54"
+      },
+      {
+        "bytes": 2921,
+        "path": "informal-hou-wang-yang/a06/1-even_capture_of_certificates.json",
+        "sha256": "a42c84310bd0fc39f2e72ba732d2d0b2a9f48a407acbc16310d258e64ea7d9ec"
+      },
+      {
+        "bytes": 5915,
+        "path": "informal-hou-wang-yang/a07/1-ProfileCertificates.json",
+        "sha256": "24d182b7605bafcf9e23979dcc88695447883f757d6b4f6f810ddae11efe8630"
+      },
+      {
+        "bytes": 4369,
+        "path": "informal-hou-wang-yang/a08/1-exists_isExactCorrectionSplit.json",
+        "sha256": "19676ef1b0d27d6976ce78a541cb006346212b4efd6ee5abbdd268c8172486bc"
+      },
+      {
+        "bytes": 4651,
+        "path": "informal-hou-wang-yang/a09/1-smoothExactProfile_spec_of_exists.json",
+        "sha256": "c9348e1e0792d6313688e8004047b7bffd7fb595a2eb96a12ec79946795288c9"
+      },
+      {
+        "bytes": 5741,
+        "path": "informal-hou-wang-yang/a11/1-exists_unstable_eigen_of_certificates.json",
+        "sha256": "ee81ea09a132b93d161fdba90923154bd1505883f3cc19ddc557b526c22a4a6f"
+      },
+      {
+        "bytes": 4258,
+        "path": "informal-hou-wang-yang/a12/1-Theorem2.json",
+        "sha256": "abb2785402eef43422c3a20695236102966a977b05372250ebc5261cd22789e5"
+      },
+      {
+        "bytes": 2347,
+        "path": "informal-hou-wang-yang/a13/1-exists_unstable_eigen_mem_Ioo.json",
+        "sha256": "61188adfc4ea0c226affb555e68e4c944f2da7064283477c8911deb35165904c"
+      },
+      {
+        "bytes": 2874,
+        "path": "informal-hou-wang-yang/s01/1-theorem1.json",
+        "sha256": "c7a8102539541046e420c32bb6a5000199741fa334e42aeed4b491208877ef60"
+      },
+      {
+        "bytes": 10958,
+        "path": "informal-hou-wang-yang/s03/1-profileSemigroup.json",
+        "sha256": "a5bed6899235edfc88b0949f18fa248f504b1d11b7ced571a44be6e1aaa84a48"
+      },
+      {
+        "bytes": 13810,
+        "path": "informal-hou-wang-yang/s04/1-distributionallyDivergenceFree_localizedDatum.json",
+        "sha256": "3d1a3b68488a2df824ea1bed2bd0cf9d01720dffaddc3a3dda584538fe41fca6"
+      },
+      {
+        "bytes": 23984,
+        "path": "informal-hou-wang-yang/s05/1-exists_correctionLift.json",
+        "sha256": "02eb665ae9dc61004569b16fdf780df4fedd58908d1db1a28cabd52e33719c91"
+      },
+      {
+        "bytes": 12407,
+        "path": "informal-hou-wang-yang/s06/1-divergence_cartesianVelocity.json",
+        "sha256": "8b664a2859a3cc782f11beda715be3940a88f43896afcbfe373f81f5694ce939"
+      },
+      {
+        "bytes": 12403,
+        "path": "informal-hou-wang-yang/s07/1-frozen_fluid_compensation.json",
+        "sha256": "6bfd30f4be7f42ded15c7e8b0f577731a39857e08efb593eb17c28f8a80701fc"
+      },
+      {
+        "bytes": 28023,
+        "path": "informal-hou-wang-yang/s08/1-mode_stokes_eigen.json",
+        "sha256": "591b38f7af7f2d7bb74dfba9402e10b3a36a31bef769c7cba4ae7ff860929d5e"
+      },
+      {
+        "bytes": 16993,
+        "path": "informal-hou-wang-yang/s09/1-divergence_cartesianVelocity.json",
+        "sha256": "2a3e68b3b3c19c3e0ea3ac8d14e9db17b9e56031332b206ddb5c740e1f391110"
+      },
+      {
+        "bytes": 19366,
+        "path": "informal-hou-wang-yang/s10/1-frozen_similarityPrincipalForm_lower_bound.json",
+        "sha256": "c51ac5fedace9826187ff887f59d0c9a7409df9017798bbdab23b078cb79f996"
+      },
+      {
+        "bytes": 23430,
+        "path": "informal-hou-wang-yang/s11/1-exists_exactProfile_ae_eq_referenceField_add.json",
+        "sha256": "0ab682524f07a1416d957e4cd78d5d2c24b07fe576cf1cc080d1012fc67b8af7"
+      },
+      {
+        "bytes": 53191,
+        "path": "informal-hou-wang-yang/s12/1-exists_kernel_of_det_neg.json",
+        "sha256": "509646dc67894abef8616d29cf3a9614d798897e47763268d43fde9520cfbf95"
+      },
+      {
+        "bytes": 5495,
+        "path": "informal-hou-wang-yang/s13/1-nonuniquenessCertificates.json",
+        "sha256": "d9a9eecb8c8de775bcd9a550f31f651fe65cc5de027edd9cc6639e4fbed8584e"
+      },
+      {
+        "bytes": 4062,
+        "path": "informal-hou-wang-yang/s14/1-integral_integral_sum_sq_mul_sin_eq_rule.json",
+        "sha256": "b7cc2e27a11afd7f4f750d94370341cecc9bc7cbef5d5bc747d5f5453991b850"
+      },
+      {
+        "bytes": 5347,
+        "path": "informal-hou-wang-yang/s15/1-exists_unstable_eigen_mem_Ioo_of_fields.json",
+        "sha256": "0e4b61f7609e7b358f8c9bb6e2e07b3ac60b226cc44aacadd591bdb6e3cdac5e"
+      },
+      {
+        "bytes": 6144,
+        "path": "informal-hou-wang-yang/s16/1-h10L4Inclusion_isCompactOperator.json",
+        "sha256": "b157931f8e15f03fd00b49bc5c68deb5f810489e6e53af18e67cdb1ae23b90d2"
+      },
+      {
+        "bytes": 2814,
+        "path": "informal-openai-euler/a01/1-path_envelope_bounds.json",
+        "sha256": "9cf7d2e4f1c058072e14f763c4476fb06b3881d263ab52ce854980c0f565f1f1"
+      },
+      {
+        "bytes": 3260,
+        "path": "informal-openai-euler/a02/1-velocity_bound.json",
+        "sha256": "43210754d50d0e2c4d3f8960fd4897ef254672cd128b78800d38d5fdd9a5a40f"
+      },
+      {
+        "bytes": 3192,
+        "path": "informal-openai-euler/a03/1-exists_inviscid_correction.json",
+        "sha256": "e5d321344a39dbe1e4841c185617df5b4c883bdf9d25e87a657c36a0b35f238a"
+      },
+      {
+        "bytes": 3059,
+        "path": "informal-openai-euler/a04/1-joined_uniform_child.json",
+        "sha256": "5369bbb0afba3decb6a85235dcc8729e5d8df242c70908a81d15c6ab6bf43828"
+      },
+      {
+        "bytes": 2645,
+        "path": "informal-openai-euler/a05/1-initial_bounds.json",
+        "sha256": "526e8c1f5e39b9c3b40f50992e770f4623de3fe719ea6635f28f30de1f744b44"
+      },
+      {
+        "bytes": 8736,
+        "path": "informal-openai-euler/a06/1-exists_geometry.json",
+        "sha256": "db9447cd51f7bc90d0ded9ea6fbc115e0cdc40a4e17736799a9a91a217b9024f"
+      },
+      {
+        "bytes": 5409,
+        "path": "informal-openai-euler/a07/1-exists_scales.json",
+        "sha256": "8deca1f6d1324b0945d4d389a6f6ac4f02e6ced59239fb6196b9974118d8ec64"
+      },
+      {
+        "bytes": 7021,
+        "path": "informal-openai-euler/a08/1-Stage.json",
+        "sha256": "9d7398d821f7d8cc2d767013bc468a9bba06317cae313d79734aacc897bd6cd7"
+      },
+      {
+        "bytes": 4778,
+        "path": "informal-openai-euler/a09/1-initialDatum.json",
+        "sha256": "a97af42704e0e663937fcdd48f4fece50735ab9a8fd176f8027e727664d65313"
+      },
+      {
+        "bytes": 3877,
+        "path": "informal-openai-euler/a10/1-initialDatum_local.json",
+        "sha256": "f358e61f0b185308f32b5aa79a641f538119ea54fb8b1f35fe6a67c105f9ecb9"
+      },
+      {
+        "bytes": 4355,
+        "path": "informal-openai-euler/a11/1-maximalGradientNorm_limsup.json",
+        "sha256": "3f805b3070271bfdf6383da61dddfe5f7a88e39df0030eeb32c1dd024f7e93ad"
+      },
+      {
+        "bytes": 2552,
+        "path": "informal-openai-euler/a12/1-initialDatum_blowup.json",
+        "sha256": "43fec62e7df37a249f260ddcea4705866ef3036ddda29dc3afc2fd9781b4d442"
+      },
+      {
+        "bytes": 5534,
+        "path": "informal-openai-euler/a13/1-maximal_sobolev_existence_iff.json",
+        "sha256": "50abc29d468a6b213557e68d3e882478b03ae9c44047890e24bf88dfc8fcfbac"
+      },
+      {
+        "bytes": 4392,
+        "path": "informal-openai-euler/s01/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "157b8288cd080097d77272b0925d36333c5aa5cf25e63a72812cff67e0f80b64"
+      },
+      {
+        "bytes": 13513,
+        "path": "informal-openai-euler/s03/1-Parent.json",
+        "sha256": "23998da7f7a57cf818ed66b01ea2aec7ed2f6ead6d8ce0d4b0f4217065241c36"
+      },
+      {
+        "bytes": 19398,
+        "path": "informal-openai-euler/s04/1-path_envelope_bounds.json",
+        "sha256": "fad8778bd29849909aa531a164b7c6da04a3fe319c895b59e78102f072bad899"
+      },
+      {
+        "bytes": 22433,
+        "path": "informal-openai-euler/s05/1-velocity_bound.json",
+        "sha256": "cf890634e58e0d6e20c0745ea9a1aafcbaf44c310ca7e1ed48b30fe3e78db547"
+      },
+      {
+        "bytes": 14897,
+        "path": "informal-openai-euler/s06/1-profiles.json",
+        "sha256": "365568b253c61d259a8831c293909f6f4fe2ad082f81b2b88dbe9df34117221c"
+      },
+      {
+        "bytes": 29966,
+        "path": "informal-openai-euler/s07/1-exists_inviscid_correction.json",
+        "sha256": "88379f5bb344f35c4247fc5542383d18bbe7ffa1f0f2cd567372d447ea11d25d"
+      },
+      {
+        "bytes": 25880,
+        "path": "informal-openai-euler/s08/1-joined_uniform_child.json",
+        "sha256": "5e629594b12a6dd91a5fc3e48deba03e367f71e717f45f7cf8737c2b8a98a499"
+      },
+      {
+        "bytes": 38046,
+        "path": "informal-openai-euler/s09/1-exists_geometry.json",
+        "sha256": "0d016f00ff2196ef6927c6488e560902d628c56aa22854e218f2f2a754047d32"
+      },
+      {
+        "bytes": 22905,
+        "path": "informal-openai-euler/s10/1-exists_scales.json",
+        "sha256": "6032f473da73a14def2875083c7693d296c695752a11f826da99ee5b4904f163"
+      },
+      {
+        "bytes": 14472,
+        "path": "informal-openai-euler/s11/1-initialDatum.json",
+        "sha256": "eecc508eaea5c33b57e982724881dba0acbab7f09ac9f98faf6fc1cfb5b3b5f3"
+      },
+      {
+        "bytes": 24425,
+        "path": "informal-openai-euler/s12/1-Evolution.json",
+        "sha256": "80641f07f82ccb673c86b23292bfe71b6288dab11d97d0be7af87a340f447275"
+      },
+      {
+        "bytes": 31169,
+        "path": "informal-openai-euler/s13/1-maximalVelocityExtension.json",
+        "sha256": "b8b48f7c3866af86b50efbe9cb6344cbec90b322e62d9e3cb6755f54539b3fe5"
+      },
+      {
+        "bytes": 7924,
+        "path": "informal-openai-euler/s14/1-coerciveInverse.json",
+        "sha256": "0feaeb566af573884a301286b0cf96991fb3b411e0bae80bdc52f08e167077cd"
+      },
+      {
+        "bytes": 6189,
+        "path": "informal-openai-navier-stokes/a01/1-nonempty_profileData.json",
+        "sha256": "4e65cd430f9096685d360011876b38bde1a6bd705b1efe08af5a35cf4058c7e9"
+      },
+      {
+        "bytes": 5815,
+        "path": "informal-openai-navier-stokes/a02/1-residual_identity.json",
+        "sha256": "636904ace103f690a5809ccef5867c90c55651d4c437828cf8c8bf47d6cf47e7"
+      },
+      {
+        "bytes": 6490,
+        "path": "informal-openai-navier-stokes/a03/1-exists_slotSystem.json",
+        "sha256": "2266a8b1b82382ebfe7755b48712e1297d300874b86b0d478086539379f763de"
+      },
+      {
+        "bytes": 5929,
+        "path": "informal-openai-navier-stokes/a04/1-primary_bounds.json",
+        "sha256": "f8233e53fbcbcaa74ffc081c634c79fedf2705ceb341f6a07cfb45229e0c52b1"
+      },
+      {
+        "bytes": 6952,
+        "path": "informal-openai-navier-stokes/a05/1-wave_covariance.json",
+        "sha256": "2b99e4d9ee0ff1b3717b8daa99184b16c71011ae2fb850ceac76f9225eecd1b5"
+      },
+      {
+        "bytes": 6119,
+        "path": "informal-openai-navier-stokes/a06/1-FiveRows.json",
+        "sha256": "a3805a145ce5eeeaae53dee21e3b9fd4f814e472bed8810ed2bca57060e4c2c8"
+      },
+      {
+        "bytes": 5443,
+        "path": "informal-openai-navier-stokes/a07/1-step.json",
+        "sha256": "02b9b102f06016642fbf37da2c8bed0c5bb5e1ef384148d4a7c74691f444f180"
+      },
+      {
+        "bytes": 6925,
+        "path": "informal-openai-navier-stokes/a08/1-exists_gapped_witness_of_finite_stages.json",
+        "sha256": "418ede02262cedc3bdf86bcb80e6f8d731b262eb18e200ef93946f9f4f4a9354"
+      },
+      {
+        "bytes": 4179,
+        "path": "informal-openai-navier-stokes/a09/1-selected_candidate_one_with_initial_rest.json",
+        "sha256": "705e325fa90cec2cb2b062823c5659faa1264a477e65d62b4385b1df755dc5d0"
+      },
+      {
+        "bytes": 4468,
+        "path": "informal-openai-navier-stokes/a10/1-candidate_unique_on_Icc.json",
+        "sha256": "39179fba3d0602b6c7cddf14151546db63332404002a69265b94d73c7e76144a"
+      },
+      {
+        "bytes": 5562,
+        "path": "informal-openai-navier-stokes/a11/1-compressedCandidate.json",
+        "sha256": "c90b9d667cdfaac9e14b6810bd537370d91cc68a7fe5d51eda622d01fecdb039"
+      },
+      {
+        "bytes": 3899,
+        "path": "informal-openai-navier-stokes/a12/1-comparator_of_breakdown.json",
+        "sha256": "ad9daca4212d1ae5bedaad5de377d1a8ba43dc8440c0532e58c7993190969a25"
+      },
+      {
+        "bytes": 5409,
+        "path": "informal-openai-navier-stokes/s01/1-navier_stokes_breakdown_R3.json",
+        "sha256": "8ebb4b3da05206f37ef5f3254fa5298d8bcc9ab7fc89b2cb02bd8cbdaed88111"
+      },
+      {
+        "bytes": 40110,
+        "path": "informal-openai-navier-stokes/s03/1-nonempty_profileData.json",
+        "sha256": "5d319d1552eb59183f23de80fefa20110fa54991318703f3a41055f5b6474b17"
+      },
+      {
+        "bytes": 23989,
+        "path": "informal-openai-navier-stokes/s04/1-velocity.json",
+        "sha256": "22707c8761bad2ea1f980012f5ab7c652a6c769787e246eb408ce55bbc6a9588"
+      },
+      {
+        "bytes": 28707,
+        "path": "informal-openai-navier-stokes/s05/1-exists_slotSystem.json",
+        "sha256": "eea9efacb720913deec3eeac7a20564ff50c1b37acec03a92adc60fe5cc56d76"
+      },
+      {
+        "bytes": 39531,
+        "path": "informal-openai-navier-stokes/s06/1-phaseNormal_estimates.json",
+        "sha256": "8fcc7b2b07d8a0e0f28826f61050d73a54de0a4d982afc979f3553625e0d7f21"
+      },
+      {
+        "bytes": 26726,
+        "path": "informal-openai-navier-stokes/s07/1-avg_nonlinearField.json",
+        "sha256": "7e621eb3d094558da35ab0503cdc8933f392fc8d5ad44e644484b88fb760772b"
+      },
+      {
+        "bytes": 35779,
+        "path": "informal-openai-navier-stokes/s08/1-CycleAnalyticInvariant.json",
+        "sha256": "390ca3e42b55003e95dd33074814fb0fa675c79ea1b0ebdd2cf3d1687ed1ffb1"
+      },
+      {
+        "bytes": 22190,
+        "path": "informal-openai-navier-stokes/s09/1-spatialCutoff.json",
+        "sha256": "c8f46f33c6df0de1df6bd6b57687a5bb970a7230cc04a7e96b526926e1ac3d20"
+      },
+      {
+        "bytes": 38246,
+        "path": "informal-openai-navier-stokes/s10/1-classical_uniqueness_on_Icc.json",
+        "sha256": "6a48cb5e8bf39106fefa02547408ad87ded5c95bf362d396f267baf89aefd466"
+      },
+      {
+        "bytes": 19947,
+        "path": "informal-openai-navier-stokes/s11/1-rescale_residual.json",
+        "sha256": "e73020487f775be3689494a1570430f72f54e52d57180223ffb3b0e23e5eacb7"
+      },
+      {
+        "bytes": 22186,
+        "path": "informal-openai-navier-stokes/s12/1-CandidateProperties.json",
+        "sha256": "4a0b989a326921a53c04325bb80da8cf9b727f6854e80437ef0f0bf7880e1f18"
+      },
+      {
+        "bytes": 13582,
+        "path": "informal-openai-navier-stokes/s13/1-exists_diagonal_scales.json",
+        "sha256": "160f3c701a9a5b7f9f4bb406b9641a991a1f43e17440c53a07ee4402b317df13"
+      },
+      {
+        "bytes": 2636,
+        "path": "informal-torus-euler/a01/1-paperLemma13_slowOrders.json",
+        "sha256": "93d677987b2855f63561904312b2c49e54ddd8426de0e8b842ff5604dc291196"
+      },
+      {
+        "bytes": 2978,
+        "path": "informal-torus-euler/a02/1-exactWave.json",
+        "sha256": "ea230d43695bac1936d0e0a3ec7b97d3f57b91aa37cf3fc499c75214b93970d0"
+      },
+      {
+        "bytes": 2845,
+        "path": "informal-torus-euler/a03/1-finiteReturn.json",
+        "sha256": "b02b01fc78ac9ab4f03dec70582ee4f7970c2d9f93158a4c5cb56aae52e16aa4"
+      },
+      {
+        "bytes": 2605,
+        "path": "informal-torus-euler/a04/1-paperLemma31_waveProfile.json",
+        "sha256": "1e8d14ecacb15a7529e2720b7153e040250b47b4f3f6fcc536ef441e9e95c769"
+      },
+      {
+        "bytes": 7643,
+        "path": "informal-torus-euler/a05/1-paper_mean_inverse.json",
+        "sha256": "1fa0c18c0c1900a66829b96c6dac4b9b59a1be8dbd5284d70bff4dfe1a3b7fa6"
+      },
+      {
+        "bytes": 2771,
+        "path": "informal-torus-euler/a06/1-paper_hierarchy_identity.json",
+        "sha256": "acb1c79c4444dc9ba297eada2a02d8fb913f4b9e4fc2ab8c0945d2c2bd9c52c8"
+      },
+      {
+        "bytes": 2976,
+        "path": "informal-torus-euler/a07/1-exists_paper_hierarchy_depth_of_cutoff.json",
+        "sha256": "dae34f4524d2473a0d38b3d46b19eb4a0e7a277f1e36cd12a755b0f1bebb31dc"
+      },
+      {
+        "bytes": 5784,
+        "path": "informal-torus-euler/a08/1-paperProposition511_physicalCutoff.json",
+        "sha256": "54d9426e2a59db94976f46843ad7d2785012a27870a93117d120c0463f09de4b"
+      },
+      {
+        "bytes": 3906,
+        "path": "informal-torus-euler/a09/1-paperLemma61_firstWave.json",
+        "sha256": "e58b07042384875800f57fad34a7c8ed32c3adf6d381f532b9c65bc691babd92"
+      },
+      {
+        "bytes": 6847,
+        "path": "informal-torus-euler/a10/1-paperTheorem71.json",
+        "sha256": "ffb4ef2c509fd26732bca666745c43196726f50f9b5fba90c1edb3f6ed99a9ab"
+      },
+      {
+        "bytes": 3492,
+        "path": "informal-torus-euler/a11/1-paper_section_8_of_inductiveEulerStages.json",
+        "sha256": "1d89c15240e990423e10c559d0b3790b031a5b938c8235e5bb00d66fe9ee212d"
+      },
+      {
+        "bytes": 3180,
+        "path": "informal-torus-euler/a12/1-PaperTerminalTime.json",
+        "sha256": "6ea8e9079ae07ddbda31e40fa1245134930e664d801f2db38ef756b41c03c4bf"
+      },
+      {
+        "bytes": 3251,
+        "path": "informal-torus-euler/a13/1-PaperTerminalOffOrigin.json",
+        "sha256": "71db77dd25a0414b4512d198772017fd484e77f12c4ae6704802eba84c5999cc"
+      },
+      {
+        "bytes": 4679,
+        "path": "informal-torus-euler/a14/1-auxiliaryTerminalSmoothness.json",
+        "sha256": "9e44845c0bb07693033ca7383bad5a92245bfa9defb5bcfbb8ddf0a01b4f7496"
+      },
+      {
+        "bytes": 2811,
+        "path": "informal-torus-euler/s01/1-theorem11.json",
+        "sha256": "8930e99643ff4328dc809a61f0683df73b3aaa1c034a96f5a42055cd89d2c9d0"
+      },
+      {
+        "bytes": 15502,
+        "path": "informal-torus-euler/s03/1-exactWave.json",
+        "sha256": "c3188701d30f5e3147187d1a74f7a7de3f3aaf0438c9cd83969832968c66e403"
+      },
+      {
+        "bytes": 31823,
+        "path": "informal-torus-euler/s04/1-additiveComparison.json",
+        "sha256": "ff66f077d64e530fe8349a2b79839597805e478f16258bdd95b036ba013f6df1"
+      },
+      {
+        "bytes": 22361,
+        "path": "informal-torus-euler/s05/1-paperLemma31_waveProfile.json",
+        "sha256": "fba3aa8dc8808e030564d7db9e48d08d362cf76295e652a2f9d3175debbf6b5b"
+      },
+      {
+        "bytes": 38473,
+        "path": "informal-torus-euler/s06/1-paper_mean_hardy.json",
+        "sha256": "54e9b67e33b309681329ef803123e6154be2a3889454ef09bba0ad692ea054f9"
+      },
+      {
+        "bytes": 56217,
+        "path": "informal-torus-euler/s07/1-paperProposition51_parentCoefficients.json",
+        "sha256": "b9ec1d2a6adf748cd5b3945b297889d1c883b550229d013aff20004c1b37d33c"
+      },
+      {
+        "bytes": 31581,
+        "path": "informal-torus-euler/s08/1-paperProposition511_physicalCutoff.json",
+        "sha256": "6d8f7dfa4e4ac33a19aa17dbece21dd9fd5b93dfa48817474bc4b35f27fc2851"
+      },
+      {
+        "bytes": 34596,
+        "path": "informal-torus-euler/s09/1-paperLemma61_firstWave.json",
+        "sha256": "70d7b9e9a622cb7f7376b512ef8f4443df8df7e84cdbda8301f7cd22c6a6e6fb"
+      },
+      {
+        "bytes": 26944,
+        "path": "informal-torus-euler/s10/1-paperLemma13_slowOrders.json",
+        "sha256": "d37f98141c0fccef0adbcb27d151ce58b1806c32e70d728c4c140b60974eddac"
+      },
+      {
+        "bytes": 85298,
+        "path": "informal-torus-euler/s11/1-paperTheorem71.json",
+        "sha256": "854401441b2fd7223e329826563a17c459d4021a43905686ca040bac8a02eab6"
+      },
+      {
+        "bytes": 58917,
+        "path": "informal-torus-euler/s12/1-paper_proposition_8_1.json",
+        "sha256": "33feb794ac725329e6e70b942fad385966aa109ab96202eb4fad23254ff9470d"
+      },
+      {
+        "bytes": 46869,
+        "path": "informal-torus-euler/s13/1-auxiliaryLemma12.json",
+        "sha256": "33a56f030f1655b0d57b59c70fd50067e452e4187a4f29540e30a6b2018c1567"
+      },
+      {
+        "bytes": 14058,
+        "path": "informal-torus-euler/s14/1-Theorem11.json",
+        "sha256": "978fe293821c955629404d9dc45017162df5d5c5c0bf3609afd34bc7468ae67d"
+      },
+      {
+        "bytes": 3451,
+        "path": "openai-euler-2026/theorem-1.1/1-initialDatum_blowup.json",
+        "sha256": "959290ff5ff9673cab4c46be834ef3501041982757f72e31969062c0c565d51a"
+      },
+      {
+        "bytes": 3845,
+        "path": "openai-euler-2026/theorem-1.1/2-exists_compact_smooth_euler_singularity.json",
+        "sha256": "ec7635e56c5ee2a1a231074303db1c2c047508a7a6b7c7a643ec2f4176c0735c"
+      },
+      {
+        "bytes": 2990,
+        "path": "openai-euler-2026/theorem-1.1/3-euler_breakdown_R3.json",
+        "sha256": "a1016e87ec46cc1b1acd28d0f67da3ed7a2b72de2876f65afc8af5f28fa8b368"
+      },
+      {
+        "bytes": 2443,
+        "path": "openai-navier-stokes-2026/alternative-c/1-navier_stokes_breakdown_R3.json",
+        "sha256": "90f80dd6c8637b24b4a85dbebedd65e0723533feb3442b082f20ff5abf562b07"
+      },
+      {
+        "bytes": 2469,
+        "path": "openai-navier-stokes-2026/alternative-d/1-navier_stokes_breakdown_periodic.json",
+        "sha256": "a4818fe645335564e007536ca902f9423e64a7f4cfd63065245e73cb4e3f1c7e"
+      },
+      {
+        "bytes": 2383,
+        "path": "openai-navier-stokes-2026/corollary-10.6/1-periodic_corollary.json",
+        "sha256": "5f9d633592574c90e669f2671c3d043cee4a323faefef9df0aaa43f5937dfc87"
+      },
+      {
+        "bytes": 2316,
+        "path": "openai-navier-stokes-2026/theorem-1.1/1-theorem_1_1.json",
+        "sha256": "cb5482ccd8288497e43d57fb5615ce39f27c4e08fcef57d9dc5781f3043b44b7"
+      }
+    ]
+  },
+  "files": [
+    {
+      "bytes": 4987,
+      "path": "GENERATED.json",
+      "sha256": "f2b5514e37d504513f50e1e98c17d0107ae08a29dd8206bd670fb413d5d2c204"
+    },
+    {
+      "bytes": 3102643,
+      "path": "annotations.bundle.json",
+      "sha256": "64b65ca0430f5c00b3946555560995cc019c3f841e9795f204985c043eca26b9"
+    },
+    {
+      "bytes": 318132,
+      "path": "informal-chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2"
+    },
+    {
+      "bytes": 786,
+      "path": "overlay.config.json",
+      "sha256": "132cf4ecdc90dae1224cf201568047d1d554e2e9df88c95b3ae2200f0b324e0b"
+    },
+    {
+      "bytes": 1107,
+      "path": "vendor/katex/LICENSE",
+      "sha256": "766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3"
+    },
+    {
+      "bytes": 493,
+      "path": "vendor/katex/README.md",
+      "sha256": "2e2b60e1f93a18e1881be2e213ae36a92302dee75712536cecbb226a8be13390"
+    },
+    {
+      "bytes": 603305,
+      "path": "vendor/katex/katex.mjs",
+      "sha256": "5f0c3749f8b28ce1a63b68de34d3950bb4aa1a9e0130865e4b09ecc9a250c8b7"
+    },
+    {
+      "bytes": 10174,
+      "path": "vendor/pdfjs/LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "bytes": 2269,
+      "path": "vendor/pdfjs/PINNED.md",
+      "sha256": "fe251b44aeba59dfcf860877949bf74d3f7ce59e6d9eb08ce92b3b341ee70191"
+    },
+    {
+      "bytes": 512483,
+      "path": "vendor/pdfjs/pdf.min.mjs",
+      "sha256": "9fab0c910bf1484835c5c2aeb68f7eb3dfce7f9eb435a004526c5af86d70890c"
+    },
+    {
+      "bytes": 1312452,
+      "path": "vendor/pdfjs/pdf.worker.min.mjs",
+      "sha256": "bc0d1b88ea0b66196b1d36a58ac243c6d92adfe725624e2a9fdd381bdf8ef434"
+    },
+    {
+      "bytes": 91,
+      "path": "verso.json",
+      "sha256": "f3532ab62c95bc05d4282e9b1e9c035f097a419e7118065c19507719255d66a8"
+    },
+    {
+      "bytes": 13514,
+      "path": "viewer/index.html",
+      "sha256": "c79cdebc7f78d9962adbcf895238ad872e4f85c510e9918973e2b86f93f49405"
+    },
+    {
+      "bytes": 65094,
+      "path": "viewer/viewer-core.js",
+      "sha256": "08695c6a7f3bfdacf05508b13b7e9db55d29a18d709b9b6934d4271abc1378ee"
+    },
+    {
+      "bytes": 4008,
+      "path": "viewer/viewer-layout.js",
+      "sha256": "d32c779f81b15685388d90d983709ab6737982eed35818779666cbe5712f1b45"
+    },
+    {
+      "bytes": 2687,
+      "path": "viewer/viewer-math.js",
+      "sha256": "ef0fc8e4283e134628ab94a1bf9ad17eea0c04bf8acdf91eabba5753ffc73266"
+    },
+    {
+      "bytes": 3888,
+      "path": "viewer/viewer-search.js",
+      "sha256": "ce9c6a0dafef98986f26545c1bfec467dc41cb8bcdebcd7b41be64b62dad028c"
+    },
+    {
+      "bytes": 39607,
+      "path": "viewer/viewer.css",
+      "sha256": "b22d4ba21a1d8a8467bab92a550965bd15b463a4d6c5f022b1e8bd9ac7f79e65"
+    },
+    {
+      "bytes": 95969,
+      "path": "viewer/viewer.js",
+      "sha256": "2e803cad637f548a4fa998b649781295e803285e8a9f7db67688449e83058c5a"
+    }
+  ],
+  "index": {
+    "bytes": 2821,
+    "href": "viewer/index.html",
+    "marker": "<!-- formal-companion-overlay-link -->",
+    "path": "informal-chen-hou-boundary/index.html",
+    "sha256": "4a540334bb1ccfc7b06f1fbf44baccf79aab92d9ab14e4b4db358f21f021fb81"
+  },
+  "mount": "informal-chen-hou-boundary",
+  "schema": "formal-companion/overlay-site-receipt",
+  "schema_version": 1,
+  "source_id": "informal-chen-hou-boundary",
+  "verso": {
+    "source": "none",
+    "statements": 0,
+    "targets": 1904
+  }
+}

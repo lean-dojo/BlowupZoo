@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:proposition-4.1",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "Close match: In self-similar time: a profile gives, in every realization, an orbit, a continuous curve w that is not identically zero, with w(s + P) = ρ(w(s)) for the isometry ρ of the space that R induces, and that satisfies Duhamel's formula of the flow in self-similar variables between any two times (MildFramework.IsOrbit). In the variables (t, x) this is u* with the relation (4.2); the orbit is given for every real s, that is, for every t < 1.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.132026, 0.143158, 0.73595, 0.052975]
+      },
+      "title": "Proposition 4.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.143158, 0.867975, 0.143158, 0.867975, 0.163427, 0.132026, 0.163427],
+            [0.132026, 0.159512, 0.867976, 0.159512, 0.867976, 0.18256, 0.132026, 0.18256],
+            [0.132026, 0.17892, 0.624756, 0.17892, 0.624756, 0.196133, 0.132026, 0.196133]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.profileOrbit_holds",
+        "module": "NavierStokes.Unforced.Profile.Orbit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.profileOrbit_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileOrbit_holds : ProfileOrbitHolds :=",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Orbit.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "informal-hou-wang-yang:a05",
+  "kind": "lemma",
+  "note": "Statement A.5 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 26,
+        "rect": [0.117158, 0.695717, 0.23599, 0.026576]
+      },
+      "title": "Statement A.5: The compensation",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.695717, 0.157411, 0.695717, 0.157411, 0.722293, 0.117158, 0.722293],
+            [0.17041, 0.695717, 0.353148, 0.695717, 0.353148, 0.722293, 0.17041, 0.722293]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.frozen_fluid_compensation",
+        "module": "NavierStokes.Nonuniqueness.Profile.FluidCompensation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.frozen_fluid_compensation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozen_fluid_compensation (x : ℝ^3) (hx : x ≠ 0) (v : ℝ^3) :\n    -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n      ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n        publishedCompensation.cartesianOperator x v, v⟫ := by",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FluidCompensation.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CompensationCoefficients.cartesianOperator_eq_zero_of_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.CartesianCompensation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CompensationCoefficients.cartesianOperator_eq_zero_of_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CompensationCoefficients.cartesianOperator_eq_zero_of_le {M L : ℕ}\n    (Q : CompensationCoefficients M L) {x : ℝ^3} (hx : 32 ≤ ‖x‖) :\n    Q.cartesianOperator x = 0 := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/CartesianCompensation.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.publishedCompensation_quadForm_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.CompensationMaximum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.publishedCompensation_quadForm_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem publishedCompensation_quadForm_le (x v : ℝ^3) :\n    ⟪publishedCompensation.cartesianOperator x v, v⟫_ℝ ≤ (9 / 2 : ℝ) * ‖v‖ ^ 2 := by",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/CompensationMaximum.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.publishedCompensation_quadForm_ge",
+        "module": "NavierStokes.Nonuniqueness.Profile.CompensationMinimum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.publishedCompensation_quadForm_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem publishedCompensation_quadForm_ge (x v : ℝ^3) :\n    -(Nonuniqueness.Frozen.deltaQ : ℝ) * ‖v‖ ^ 2 ≤\n      ⟪publishedCompensation.cartesianOperator x v, v⟫_ℝ := by",
+            "line": 1215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/CompensationMinimum.lean",
+            "fragment": "L1215"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ch2:lemma-2.3:localized",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "The localized form with the weight φ_elli as fields of the hypothesis: the sup norms of ωφ_elli over the regions D_j, each with its table, and the Hölder control over the singular region D_S.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.178104, 0.750465, 0.489166, 0.017629]
+      },
+      "title": "Part II, Lemma 2.3: the localized estimates",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [390, 410]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  localSup : ∀ (f : VelocityComponent) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ∑ j, ENNReal.ofReal (b.localSup f j x) *\n          supNormOn (b.region j x) (fun y ↦ ω y * ellipticWeight y) +\n        ENNReal.ofReal (b.localSupSingular f x) *\n          velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.singularRegion x)\n  /-- The localized Hölder bound with the weight `φ_elli`, with the sup norms over the regions\n  `D_j(x, z)` and the Hölder seminorms over the singular region `D_S(x, z)`. Part II, Lemma 2.3,\n  localized form, second line, and Section 4.7. -/\n  localHolder : ∀ (f : VelocityComponent) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ∑ j, ENNReal.ofReal (b.localHolder f i j x z) *\n            supNormOn (b.holderRegion j x z) (fun y ↦ ω y * ellipticWeight y) +\n          ENNReal.ofReal (b.localHolderSingular f i x z) *\n            velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.holderSingularRegion x z)",
+            "line": 390
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L390-L410"
+          }
+        }
+      }
+    }
+  ]
+}

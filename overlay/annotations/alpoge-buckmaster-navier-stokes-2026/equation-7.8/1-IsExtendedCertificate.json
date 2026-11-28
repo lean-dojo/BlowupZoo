@@ -1,0 +1,84 @@
+{
+  "id": "ab-ns:equation-7.8",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Narrower: The two bounds of (7.8) for every α ∈ K, with one constant C_a (the field decay of the data), and a third bound, |H_α(θ, y)| ≤ C_a(1 + |y|)⁻³, for the weak second derivative H_α.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 31,
+        "rect": [0.132025, 0.402445, 0.735945, 0.06129]
+      },
+      "title": "The bounds of the approximate profiles, (7.8)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.402445, 0.86797, 0.402445, 0.86797, 0.424786, 0.132025, 0.424786],
+            [0.132025, 0.418797, 0.495522, 0.418797, 0.495522, 0.440601, 0.132025, 0.440601],
+            [0.132025, 0.443837, 0.175202, 0.443837, 0.175202, 0.46105, 0.132025, 0.46105],
+            [0.258242, 0.440093, 0.47653, 0.440093, 0.47653, 0.463735, 0.258242, 0.463735],
+            [0.508614, 0.440093, 0.741757, 0.440093, 0.741757, 0.463735, 0.508614, 0.463735]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [299, 301]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  profile_decay : ∀ q ∈ d.params, ∀ σ y, ‖d.profile q σ y‖ ≤ d.decay / (1 + ‖y‖) ∧\n    ‖fderiv ℝ (d.profile q σ) y‖ ≤ d.decay / (1 + ‖y‖) ^ 2 ∧\n    ‖d.profileSecondDeriv q σ y‖ ≤ d.decay / (1 + ‖y‖) ^ 3",
+            "line": 299
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L299-L301"
+          }
+        }
+      }
+    }
+  ]
+}

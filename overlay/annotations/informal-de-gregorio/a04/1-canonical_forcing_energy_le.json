@@ -1,0 +1,116 @@
+{
+  "id": "informal-de-gregorio:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 29,
+        "rect": [0.117158, 0.351804, 0.444522, 0.026576]
+      },
+      "title": "Statement A.4: The residual: the five integrals of (9.13)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.351804, 0.157411, 0.351804, 0.157411, 0.37838, 0.117158, 0.37838],
+            [0.17041, 0.351804, 0.56168, 0.351804, 0.56168, 0.37838, 0.17041, 0.37838]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.canonical_forcing_energy_le",
+        "module": "DeGregorio.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.canonical_forcing_energy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem canonical_forcing_energy_le :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (stationaryResidual 1 c₀ c₀ f₀ u₀) ≤ forcingEnergyUpper := by",
+            "line": 197
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Outline.lean",
+            "fragment": "L197"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.weightedEnergySquared_canonicalResidual_le_of_integral_bounds",
+        "module": "DeGregorio.Stability.Forcing.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.weightedEnergySquared_canonicalResidual_le_of_integral_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergySquared_canonicalResidual_le_of_integral_bounds\n    {B₁ B₂ B₃ B₄ B₅ : ℝ}\n    (h₁ : (∫ x in (0 : ℝ)..5, F x ^ 2 / x ^ 4) ≤ B₁)\n    (h₂ : (∫ x in (5 : ℝ)..10, F x ^ 2 / (x - 10) ^ 2) ≤ B₂)\n    (h₃ : (∫ x in (0 : ℝ)..10, F x ^ 2) ≤ B₃)\n    (h₄ : (∫ x in (0 : ℝ)..5, D x ^ 2 / x ^ 2) ≤ B₄)\n    (h₅ : (∫ x in (0 : ℝ)..10, D x ^ 2) ≤ B₅) :\n    weightedEnergySquared originCutoff rightCutoff f₀ F ≤\n      Certificates.forcingIntegralBudget B₁ B₂ B₃ B₄ B₅ := by",
+            "line": 364
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/Energy.lean",
+            "fragment": "L364"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.forcingIntegralBudget",
+        "module": "DeGregorio.Certificates.ScalarClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.forcingIntegralBudget",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def forcingIntegralBudget (B₁ B₂ B₃ B₄ B₅ : ℝ) : ℝ :=\n  (7 / 4) * B₁ + (143 / 1200) * B₂ + (1 / 400) * B₃ +\n    energyMix * ((49 / 16) * B₄ + (49 / 400) * B₅)",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    }
+  ]
+}

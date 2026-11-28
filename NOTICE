@@ -1,0 +1,36 @@
+The website of BlowupZoo, https://lean-dojo.github.io/BlowupZoo/, built from https://github.com/lean-dojo/BlowupZoo.
+The NOTICE of the library is on its main branch. This file covers the texts, fonts and scripts of the site.
+
+ladder/informalizations/ladder.pdf is our own text, "The blowup ladder, levels 0 to 9". The statement sheets in
+sheets/ and the informalizations in ladder/informalizations/ quote the theorem statements of the cited papers with
+their pages. These texts are distributed under the Apache License, Version 2.0.
+
+This site contains fonts that are subsets of third-party fonts, in assets/fonts/. Each is under its own license,
+and assets/fonts/LICENSE.txt names the font that each file is cut from and has the full text of each
+license:
+
+- TeX Gyre Pagella 2.501 and TeX Gyre Pagella Math 1.632 (https://www.gust.org.pl/projects/e-foundry/tex-gyre),
+  Copyright 2006-2018 B. Jackowski, J. M. Nowacki and others, on behalf of the TeX users groups, GUST Font License:
+  serif-*.woff2 and math.woff2.
+- Source Sans Pro 3.006 (https://github.com/adobe-fonts/source-sans), Copyright 2010-2020 Adobe, SIL Open Font
+  License, Version 1.1: sans-*.woff2.
+- DejaVu Sans and DejaVu Sans Mono 2.37 (https://dejavu-fonts.github.io), Copyright 2003 Bitstream, Inc. and 2006
+  Tavmjong Bah, with changes in the public domain, DejaVu Fonts License: symbols.woff2 and mono-regular.woff2.
+
+A subset keeps the outlines of its font and carries the name of its role on the site in place of the name of the
+font, as these licenses ask of a changed copy.
+
+The IBM Plex Sans web fonts in assets/plex/ are distributed under the SIL Open Font License 1.1. The OFL.txt file next to the fonts records the copyright and license.
+
+The pages of the site use two more works of others, unchanged, in assets/interactive-proof/vendor/. KaTeX 0.19.1 (https://github.com/KaTeX/KaTeX) typesets the formulas: Copyright
+2013-2020 Khan Academy and other contributors, MIT License (katex/LICENSE). Its fonts, the 20 faces in katex/fonts/,
+state their own terms in the font files: Copyright 2009-2010 Design Science, Inc. and 2014-2018 Khan Academy, SIL Open
+Font License, Version 1.1. The STIX Two Text fonts 2.13 (https://github.com/stipub/stixfonts) are the text face of the
+pages: Copyright 2001-2021 The STIX Fonts Project Authors, SIL Open Font License, Version 1.1 (stix/OFL.txt). The
+README.md of that folder records where the files were fetched from and the checksums of the script, the style sheet,
+the four STIX fonts and the two licence files.
+
+The PDF viewer of the pages in overlay/ uses PDF.js (https://github.com/mozilla/pdf.js), unchanged, in
+overlay/*/vendor/pdfjs/: Copyright Mozilla Foundation, Apache License, Version 2.0 (the LICENSE file next to it),
+with KaTeX in overlay/*/vendor/katex/ as above. The paper of Hou, Wang and Yang in overlay/ is the file of arXiv,
+unchanged, which its authors distribute under the Creative Commons Attribution 4.0 International license.

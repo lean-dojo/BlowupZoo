@@ -1,0 +1,549 @@
+{
+  "id": "informal-openai-euler:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Keeping the oscillation transverse: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116498, 0.558839, 0.434676, 0.060402]
+      },
+      "title": "Section 5: Keeping the oscillation transverse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.558839, 0.551174, 0.558839, 0.551174, 0.58972, 0.153798, 0.58972],
+            [0.116498, 0.594672, 0.359216, 0.594672, 0.359216, 0.619241, 0.116498, 0.619241]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.velocity_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.velocity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_bound (n : ℕ) :\n    block directions q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (velocityPath τ hτ hτT B G))) n 0 ≤\n        (L.velocityCost*A)*majorant L.R (d+3) n :=",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.derivative_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.derivative_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem derivative_bound (n : ℕ) :\n    block directions q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (derivativePath τ hτ hτT B G))) n 0 ≤\n        (L.derivativeCost*A)*majorant L.R (d+3) n :=",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.pressure_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.pressure_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressure_bound (n : ℕ) :\n    block standardDirection q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (pressurePath τ hτ hτT B G))) n 0 ≤\n        (L.pressureAmplitude (P := P) N*A)*majorant L.R (d+3) n := by",
+            "line": 272
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L272"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.pressure_gradient_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.pressure_gradient_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressure_gradient_bound (n : ℕ) :\n    block standardDirection q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (scalarGradientField τ hτ hτT B G).path)) n 0 ≤\n        (3*L.pressureAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+            "line": 292
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L292"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.corrector_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.corrector_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem corrector_bound (n : ℕ) :\n    block standardDirection q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (correctorPath τ hτ hτT B G))) n 0 ≤\n        (L.correctorAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+            "line": 303
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L303"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.corrector_time_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.corrector_time_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem corrector_time_bound (n : ℕ) :\n    block standardDirection q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (correctorTimePath τ hτ hτT B G))) n 0 ≤\n        (L.correctorTimeAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+            "line": 320
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L320"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketForward.Budget.velocity_bound",
+        "module": "Euler.Transverse.Packets.Forward.FullBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketForward.Budget.velocity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_bound (n : ℕ) :\n    block directions q (fun a ↦ pathTranslate P a\n      (normalize L.g L.positive (G.fullVelocityPath I))) n 0 ≤\n        (L.velocityCost*A)*majorant L.R (d+1) n :=",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Forward/FullBounds.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketPrimary.Budget.velocity_bound",
+        "module": "Euler.Transverse.Packets.Primary.Bounds.FullBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketPrimary.Budget.velocity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_bound (n : ℕ) :\n    block directions q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (velocityPath τ hτ hτT B Y))) n 0 ≤\n        (H.velocityCost*A)*majorant L.R (d+3) n :=",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Primary/Bounds/FullBounds.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseFixedSpaceInverse.fixedFrameOperator_coercive",
+        "module": "Euler.Transverse.Fixed.SpaceInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseFixedSpaceInverse.fixedFrameOperator_coercive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fixedFrameOperator_coercive (v : zeroTraceDerivatives (U := U) T hT) :\n    fixedCoercivity T Q Q₁ c * ‖v‖^2 ≤ ⟪fixedFrameOperator T hT Q Q₁ H v, v⟫_ℝ := by",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Fixed/SpaceInverse.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseFixedSpaceInverse.fixedFrameSolver",
+        "module": "Euler.Transverse.Fixed.SpaceInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseFixedSpaceInverse.fixedFrameSolver",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def fixedFrameSolver : TimeLp T E →L[ℝ] zeroTraceDerivatives (U := U) T hT :=\n  (coerciveInverse (fixedFrameOperator T hT Q Q₁ H) (fixedCoercivity T Q Q₁ c)\n    (fixedCoercivity_pos T hT Q Q₁ c hc)\n    (fixedFrameOperator_coercive T hT Q Q₁ H c hc hQ hd K hK hH hsmall)).comp\n      (-(fixedFramePrimitive T hT Q Q₁).adjoint)",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Fixed/SpaceInverse.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseFixedSpaceInverse.fixedFrameOperator_eq_momentum",
+        "module": "Euler.Transverse.Fixed.SpaceInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseFixedSpaceInverse.fixedFrameOperator_eq_momentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fixedFrameOperator_eq_momentum (Q₂ : C(Icc (0 : ℝ) T, U →L[ℝ] E))\n    (hd₁ : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT Q₁) (Q₂ t) (Icc (0 : ℝ) T) t)\n    (hframe : ∀ t, Q₂ t = -((H t).comp (Q t))) :\n    fixedFrameOperator T hT Q Q₁ H = momentumOperator T hT Q Q₁ := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Fixed/SpaceInverse.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseStrongEquation.exists_strong_of_weak_momentum",
+        "module": "Euler.Transverse.Strong.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseStrongEquation.exists_strong_of_weak_momentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_strong_of_weak_momentum (hTpos : 0 < T)\n    (H : C(Icc (0 : ℝ) T, E →L[ℝ] E)) (u f : TimeLp T E)\n    (huRange : ∀ t : Icc (0 : ℝ) T, ∃ x : U, Q t x = realPrimitive T u t)\n    (hframe : ∀ t, Q₂ t = -((H t).comp (Q t)))\n    (hweak : ∀ v : TimeLp T U, initialTrace T hT v = 0 →\n      ⟪momentum T hT Q u, v⟫_ℝ =\n        -⟪momentumForcing T hT Q Q₁ H u f, primitiveTimeLp T hT v⟫_ℝ) :\n    ∃ v : ℝ → U,\n      AbsolutelyContinuousOnInterval (coordinatePrimitive T hT Q c hc hQ u) 0 T ∧\n      AbsolutelyContinuousOnInterval v 0 T ∧\n      (coordinateDerivative T hT Q Q₁ c hc hQ u : ℝ → U) =ᵐ[timeMeasure T] v ∧\n      (∀ᵐ t ∂timeMeasure T, HasDerivAt (coordinatePrimitive T hT Q c hc hQ u) (v t) t) ∧\n      (∀ᵐ t ∂timeMeasure T,\n        HasDerivAt v (coordinateSecondDerivative T hT Q Q₁ Q₂ c hc hQ H u f t) t) ∧\n  …",
+            "line": 229,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Strong/Equation.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseNormalResidual.physical_velocity_balance",
+        "module": "Euler.Transverse.Strong.NormalResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseNormalResidual.physical_velocity_balance",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_velocity_balance (Q Q₁ : U →L[ℝ] E) (M : E →L[ℝ] E)\n    (m : E) (hm : m ≠ 0)\n    (hTangent : ∀ x, ⟪m, Q x⟫_ℝ = 0)\n    (hRange : ∀ η, ⟪m, η⟫_ℝ = 0 → ∃ x : U, Q x = η)\n    (hflow : Q₁ = M.comp Q) (v a : U) (f : E)\n    (heq : gram Q a = Q.adjoint (f - (2 : ℝ) • Q₁ v)) :\n    (Q₁ v + Q a) + M (Q v) +\n      ((⟪m, f⟫_ℝ - 2 * ⟪m, M (Q v)⟫_ℝ) / ‖m‖ ^ 2) • m = f := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Strong/NormalResidual.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseForwardInverse.generator",
+        "module": "Euler.Transverse.Forward.Inverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseForwardInverse.generator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def generator : C(Icc (0 : ℝ) T, V →L[ℝ] V) :=\n  ⟨fun t ↦ (-2 : ℝ) • (gramInversePath T Q c hc hQ t).comp ((Q t).adjoint.comp (Q₁ t)),\n    ((gramInversePath T Q c hc hQ).continuous.clm_comp\n      ((adjointPath T Q).continuous.clm_comp Q₁.continuous)).const_smul (-2 : ℝ)⟩",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Forward/Inverse.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.equation",
+        "module": "Euler.Transverse.Packets.Joined.Fields.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem equation (t : Icc (0 : ℝ) D.T) (x : ℝ^3) (θ : ℝ) :\n    vectorDerivative τ hτ hτT B G (t,(x,θ))+\n      D.strain (t,(x,θ)) (vector τ hτ hτT B G (t,(x,θ)))+\n      deriv (fun s ↦ scalar τ hτ hτT B G (t, (x, s))) θ • D.normalField (t, (x, θ)) =\n        raw (t, (x, θ)) := by",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Joined/Fields/Equation.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.vector_tangent",
+        "module": "Euler.Transverse.Packets.Joined.Provider"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.vector_tangent",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vector_tangent (t : Set.Icc (0 : ℝ) D.T) (x : ℝ^3) (θ : ℝ) :\n    ⟪D.normalField (t,(x,θ)),vector τ hτ hτT B G (t,(x,θ))⟫_ℝ = 0 := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Joined/Provider.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.velocityPath_supported",
+        "module": "Euler.Transverse.Packets.Joined.Support"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.velocityPath_supported",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocityPath_supported (t : Icc (0 : ℝ) D.T) :\n    velocityPath τ hτ hτT B G t ∈ Supported P ℝ^3 D.support D.support_measurable :=",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Joined/Support.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.velocityPath_mean_zero",
+        "module": "Euler.Transverse.Packets.Joined.Support"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.velocityPath_mean_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocityPath_mean_zero (t : Icc (0 : ℝ) D.T) : average P (velocityPath τ hτ hτT B G t) =\n    0 := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Joined/Support.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketEndpoint.velocityPath",
+        "module": "Euler.Transverse.Packets.Matching.Endpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketEndpoint.velocityPath",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def velocityPath : C(Icc (0 : ℝ) D.T,CylinderL2 P ℝ^3) :=\n  B.coefficients.endpointVelocity P (Y.value : CylinderL2 P U)",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Packets/Matching/Endpoint.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    }
+  ]
+}

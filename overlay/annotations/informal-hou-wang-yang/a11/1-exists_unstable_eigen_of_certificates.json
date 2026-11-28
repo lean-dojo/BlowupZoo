@@ -1,0 +1,89 @@
+{
+  "id": "informal-hou-wang-yang:a11",
+  "kind": "lemma",
+  "note": "Statement A.11 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.117158, 0.738927, 0.429949, 0.026576]
+      },
+      "title": "Statement A.11: Proposition 2: the unstable eigenpair",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.738927, 0.168409, 0.738927, 0.168409, 0.765503, 0.117158, 0.765503],
+            [0.181408, 0.738927, 0.547107, 0.738927, 0.547107, 0.765503, 0.181408, 0.765503]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.UnstableEigenvalue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_eigen_of_certificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L)\n    (σ : Fin 25 → ℝ) [hcert : EigenvalueCertificates B σ] :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3)), v ≠ 0 ∧\n      Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v := by",
+            "line": 254
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/UnstableEigenvalue.lean",
+            "fragment": "L254"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.EigenvalueCertificates",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.EigenvalueCertificates",
+            "kind": "class"
+          },
+          "snippet": {
+            "text": "class EigenvalueCertificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L) (σ : Fin 25 → ℝ) :\n    Prop where\n  /-- The finite certificates of the odd capture estimate on the ball. -/\n  odd_capture : OddCaptureCertificate\n  /-- The fluid compensation inequality `⟨(∇Ū + Q) v, v⟩ ≥ -η₁ ‖v‖²` off the origin. -/\n  fluid_compensation : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n    ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n      publishedCompensation.cartesianOperator x v, v⟫\n  /-- A split of the exact correction with the radii and the finite-rank map bounds. -/\n  exact_split : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂\n  /-- The odd fields have the scale of the frozen candidate. -/\n  scale_eq : ∀ j, (B j).scale = frozenCandidate.scale\n  /-- The amplification bound `‖h + Φ ℓ h‖ ≤ t_G ‖h‖`, `t_G = 1200`. -/\n  amplification : ∀ h : oddTests.weighted Frozen.energyWeight,\n    ‖h + reconstruction (determinantField B scale_eq σ)\n      (oddCoordinates oddTests energyWeight_pos h)‖ ≤ Frozen.tGMax * ‖h‖\n  /-- The residual bound `‖L Φ ℓ h - ℓ†ℓ h‖ ≤ δ ‖h‖`, `δ = 1/100`, in the form of the `L²`\n  representers: with the strong residuals `Sⱼ` of the fields (for some multiple `p` of the stored\n  pressures) and the dual fields `gⱼ`, the pairing with `∑ⱼ (ℓ h)ⱼ (Sⱼ - gⱼ)` has norm at most\n  `δ ‖h‖` on the odd energy space. -/\n  residual : ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n    |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n        (massField (determinantResidual B σ p j) (memLp_determinantResidual B scale_eq σ p j) -\n          massField (oddDualField j) (memLp_oddDualField j)),\n      oddTests.weightedMass energyWeight_pos x⟫| ≤ Frozen.detResidualMax * ‖h‖ * ‖x‖\n  /-- The determinant `det (1 + Λ) < 0` for `Λᵢⱼ = ℓᵢ(φ⁰ⱼ)`, written `¬ 0 ≤ det (1 + Λ)`: the kernel\n  puts the type of each field in weak head normal form, which for `<` on `ℝ` does not finish here\n  once every body is visible, as in leanchecker's replay; `¬` gives a function type at once. -/\n  det_neg : ¬ 0 ≤ (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField\n    memLp_oddDualField (determinantField B scale_eq σ)).det",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Certificates.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,767 @@
+{
+  "id": "informal-de-gregorio:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, What the transport damps: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.117158, 0.195624, 0.354549, 0.060402]
+      },
+      "title": "Section 5: What the transport damps",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.195624, 0.471707, 0.195624, 0.471707, 0.226505, 0.153798, 0.226505],
+            [0.117158, 0.231458, 0.386452, 0.231458, 0.386452, 0.256026, 0.117158, 0.256026]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace",
+        "module": "DeGregorio.LinearStability.Nonlocal.Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace\n    (hL : 0 < L) (homega : LipschitzWith K omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hregular : ContDiffAt ℝ 2 omega 0) (hderivzero : deriv omega 0 = 0)\n    (hpartition : ∀ x ∈ Ioo 0 L, chiOrigin x + chiRight x = 1)\n    (hprofile : ∀ x ∈ Ioo 0 L,\n      profileCombination L chiOrigin chiRight omegaBar omegaBarX x < 0)\n    (hG0 : MemLp (fun x ↦ x ^ 3 * omegaBarX x * chiOrigin x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 L)))\n    (hG1 : MemLp (fun x ↦ (x - L) ^ 2 * omegaBarX x * chiRight x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 L)))\n    (hreserve : ∀ x ∈ Ioo 0 L, 0 ≤ ℛ x)\n    (hW : ∀ᵐ x ∂volume.restrict (Ioo 0 L), 0 < ℛ x * φ x)\n    (hn : ∀ i, MemLp\n  …",
+            "line": 501,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Nonlocal/Coercivity.lean",
+            "fragment": "L501"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_linearizedTransport_mul_eq",
+        "module": "DeGregorio.LinearStability.Evolution.TimeDecay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_linearizedTransport_mul_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_linearizedTransport_mul_eq :\n    (∫ x in Ioo 0 L, linearizedTransport 1 c c d d ω u q v x * (q x * φ x)) =\n      (∫ x in Ioo 0 L, dampingCoefficient c c u (deriv u) φ φX x *\n        q x ^ 2 * φ x) + interactionTerm L d d v (deriv v) ω (deriv ω) q φ := by",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Evolution/TimeDecay.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.dampingTerm_eq_integral_dampingCoefficient",
+        "module": "DeGregorio.LinearStability.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.dampingTerm_eq_integral_dampingCoefficient",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dampingTerm_eq_integral_dampingCoefficient\n    {L cEll cOmega : ℝ} {ubar ubarX omega omegaX phi phiX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hubar : ∀ x ∈ Ioo 0 L, HasDerivAt ubar (ubarX x) x)\n    (homega : ∀ x ∈ Ioo 0 L, HasDerivAt omega (omegaX x) x)\n    (hphi : ∀ x ∈ Ioo 0 L, HasDerivAt phi (phiX x) x)\n    (hphi_ne : ∀ x ∈ Ioo 0 L, phi x ≠ 0)\n    (hderivativeTerm :\n      IntegrableOn\n        (fun x ↦\n          transportWeightDerivative cEll ubar ubarX phi phiX x * omega x ^ 2)\n        (Ioo 0 L))\n    (htransportTerm :\n      IntegrableOn\n  …",
+            "line": 217,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Energy.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.dampingCoefficient",
+        "module": "DeGregorio.LinearStability.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.dampingCoefficient",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dampingCoefficient (cEll cOmega : ℝ)\n    (ubar ubarX phi phiX : ℝ → ℝ) (x : ℝ) : ℝ :=\n  transportWeightDerivative cEll ubar ubarX phi phiX x / (2 * phi x) +\n    (cOmega + ubarX x)",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Energy.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.interactionIntegrand_eq_interior_moments_cancellation",
+        "module": "DeGregorio.LinearStability.Nonlocal.Interaction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.interactionIntegrand_eq_interior_moments_cancellation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interactionIntegrand_eq_interior_moments_cancellation\n    (hx : x ∈ Ioo 0 L) (huL : u L = -c * L)\n    (hpartition : chiOrigin x + chiRight x = 1)\n    (hprofile : profileCombination L chiOrigin chiRight omegaBar omegaBarX x ≠ 0) :\n    interactionCoefficient c c u uX omegaBar omegaBarX x * (omega x * phi x) =\n      originInteriorIntegrand u uX omegaBarX omega phi chiOrigin x +\n      rightInteriorIntegrand L u uX omegaBarX omega phi chiRight x +\n      boundaryMomentDensity L c uX omegaBarX chiOrigin chiRight phi omega x +\n      momentCancellationDensity L c uX omega x := by",
+            "line": 289
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Nonlocal/Interaction.lean",
+            "fragment": "L289"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_momentCancellationDensity",
+        "module": "DeGregorio.LinearStability.Nonlocal.Interaction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_momentCancellationDensity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_momentCancellationDensity {L c : ℝ} {omega u : ℝ → ℝ} {K : ℝ≥0}\n    (omegaBarX chiOrigin chiRight phi : ℝ → ℝ)\n    (hL : 0 < L) (homega : LipschitzWith K omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hsecond : MemLp (fun x ↦ omega x / x ^ 2) 2 (volume : Measure ℝ))\n    (hu : ∀ x, HasDerivAt u (hilbertPV omega x) x) (hu0 : u 0 = 0) (huL : u L = -c * L)\n    (hn : ∀ i, IntegrableOn\n      (fun x ↦ numerators L omegaBarX chiOrigin chiRight phi i x * omega x) (Ioo 0 L)) :\n    IntegrableOn (momentCancellationDensity L c (hilbertPV omega) omega) (Ioo 0 L) ∧\n      (∫ x in Ioo 0 L, momentCancellationDensity L c (hilbertPV omega) omega x) =\n        a3 L * (c + hilbertPV omega L) ^ 2 := by",
+            "line": 355
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Nonlocal/Interaction.lean",
+            "fragment": "L355"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_Ioo_hilbertPV_sub_zero_mul_div_cube",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeightedCancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_Ioo_hilbertPV_sub_zero_mul_div_cube",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_Ioo_hilbertPV_sub_zero_mul_div_cube {f : ℝ → ℝ} {K : ℝ≥0} {L : ℝ}\n    (hf : LipschitzWith K f) (hc : HasCompactSupport f) (hodd : Function.Odd f)\n    (hsupport : ∀ y, L ≤ y → f y = 0)\n    (hsecondLp : MemLp (fun x ↦ f x / x ^ 2) 2 (volume : Measure ℝ)) :\n    (∫ x in Ioo 0 L, (hilbertPV f x - hilbertPV f 0) * f x / x ^ 3) = 0 := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeightedCancellation.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_Ioo_hilbertPV_sub_zero_mul_div_id",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeightedCancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_Ioo_hilbertPV_sub_zero_mul_div_id",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_Ioo_hilbertPV_sub_zero_mul_div_id {f : ℝ → ℝ} {K : ℝ≥0} {L : ℝ}\n    (hf : LipschitzWith K f) (hc : HasCompactSupport f) (hodd : Function.Odd f)\n    (hsupport : ∀ y, L ≤ y → f y = 0) :\n    (∫ x in Ioo 0 L, (hilbertPV f x - hilbertPV f 0) * f x / x) =\n      Real.pi / 4 * hilbertPV f 0 ^ 2 := by",
+            "line": 216
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeightedCancellation.lean",
+            "fragment": "L216"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_Ioo_endpoint_boundary_cancellation",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.EndpointCancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_Ioo_endpoint_boundary_cancellation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_Ioo_endpoint_boundary_cancellation {f : ℝ → ℝ} {K : ℝ≥0} {L : ℝ}\n    (hL : 0 < L) (hf : LipschitzWith K f) (hc : HasCompactSupport f)\n    (hodd : Function.Odd f) (hsupport : ∀ y, L ≤ y → f y = 0) (c : ℝ) :\n    (∫ x in Ioo 0 L, ((c + hilbertPV f x) * f x) * (-2 * x / (L ^ 2 - x ^ 2))) =\n      -Real.pi * c * hilbertPV f L - Real.pi / 2 * hilbertPV f L ^ 2 := by",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/EndpointCancellation.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_originInteriorCoefficient_sq",
+        "module": "DeGregorio.LinearStability.Estimates.Hardy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_originInteriorCoefficient_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_originInteriorCoefficient_sq\n    {L c : ℝ} {u uX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hu : ∀ x ∈ Ioo 0 L, HasDerivAt u (uX x) x)\n    (huL : u L = -c * L)\n    (hA : MemLp (fun x ↦ (uX x - uX 0) / x ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ (u x - uX 0 * x) / x ^ 3) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto (fun x ↦ (u x - uX 0 * x) ^ 2 / x ^ 5)\n      (𝓝[>] 0) (𝓝 0))\n    (hright : Tendsto u (𝓝[<] L) (𝓝 (u L))) :\n    (∫ x in Ioo 0 L, originInteriorCoefficient u uX x ^ 2) =\n      (1 / 25 : ℝ) * (∫ x in Ioo 0 L, ((uX x - uX 0) / x ^ 2) ^ 2) -\n        (c + uX 0) ^ 2 / (5 * L ^ 3) := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/Hardy.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_rightInteriorCoefficient_sq",
+        "module": "DeGregorio.LinearStability.Estimates.Hardy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_rightInteriorCoefficient_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_rightInteriorCoefficient_sq\n    {L c : ℝ} {u uX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hu : ∀ x ∈ Ioo 0 L, HasDerivAt u (uX x) x)\n    (huL : u L = -c * L)\n    (hA : MemLp (fun x ↦ (uX x - uX L) / (x - L)) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ (u x - u L - uX L * (x - L)) / (x - L) ^ 2)\n      2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto u (𝓝[>] 0) (𝓝 0)) :\n    (∫ x in Ioo 0 L, rightInteriorCoefficient L u uX x ^ 2) =\n      (1 / 9 : ℝ) * (∫ x in Ioo 0 L, ((uX x - uX L) / (x - L)) ^ 2) -\n        (c + uX L) ^ 2 / (3 * L) := by",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/Hardy.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.interior_interaction_le",
+        "module": "DeGregorio.LinearStability.Nonlocal.Interaction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.interior_interaction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interior_interaction_le {L c : ℝ} {omega u : ℝ → ℝ} {K : ℝ≥0}\n    {omegaBarX chiOrigin chiRight phi : ℝ → ℝ}\n    (hL : 0 < L) (homega : LipschitzWith K omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hsecond : MemLp (fun x ↦ omega x / x ^ 2) 2 (volume : Measure ℝ))\n    (hu : ∀ x, HasDerivAt u (hilbertPV omega x) x) (hu0 : u 0 = 0)\n    (huL : u L = -c * L) (hHardy : InteractionHardyDomain L u (hilbertPV omega))\n    (hphi : ∀ x ∈ Ioo 0 L, phi x ≠ 0)\n    (hG0 : MemLp (fun x ↦ x ^ 3 * omegaBarX x * chiOrigin x * phi x * omega x)\n      2 (volume.restrict (Ioo 0 L)))\n    (hG1 : MemLp (fun x ↦ (x - L) ^ 2 * omegaBarX x * chiRight x * phi x * omega x)\n      2 (volume.restrict (Ioo 0 L))) :\n    (∫ x in Ioo 0 L,\n      originInteriorIntegrand u (hilbertPV omega) omegaBarX omega phi chiOrigin x) +\n  …",
+            "line": 128,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Nonlocal/Interaction.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.interiorInteractionCoefficient",
+        "module": "DeGregorio.LinearStability.Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.interiorInteractionCoefficient",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def interiorInteractionCoefficient\n    (L : ℝ) (omegaBarX chiOrigin chiRight phi : ℝ → ℝ) (x : ℝ) : ℝ :=\n  ((1 / 6 : ℝ) / x ^ 4 + (7 / 1250 : ℝ) / (x - L) ^ 2 +\n      (7 / 1250 : ℝ) / (x + L) ^ 2) / phi x +\n    (x ^ 3 * omegaBarX x * chiOrigin x) ^ 2 * phi x / (100 * (1 / 6 : ℝ)) +\n    ((x - L) ^ 2 * omegaBarX x * chiRight x) ^ 2 * phi x /\n      (36 * (7 / 1250 : ℝ))",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Coercivity.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.interactionReserve",
+        "module": "DeGregorio.LinearStability.Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.interactionReserve",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def interactionReserve (L cEll cOmega : ℝ)\n    (ubar ubarX omegaBarX chiOrigin chiRight phi phiX : ℝ → ℝ) (x : ℝ) : ℝ :=\n  -dampingCoefficient cEll cOmega ubar ubarX phi phiX x -\n    interiorInteractionCoefficient L omegaBarX chiOrigin chiRight phi x - 3 / 10",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Coercivity.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.VelocityMoments.numerators",
+        "module": "DeGregorio.LinearStability.VelocityMoments"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.VelocityMoments.numerators",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def numerators (L : ℝ) (omegaBarX chiOrigin chiRight phi : ℝ → ℝ) :\n    Fin 3 × Bool → ℝ → ℝ :=\n  fun i ↦ if i.2 then\n    ![g1 omegaBarX chiOrigin phi, g2 L omegaBarX chiOrigin chiRight phi,\n      g3 L omegaBarX chiRight phi] i.1\n  else ![g0, gc L, gL L] i.1",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/VelocityMoments.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.VelocityMoments.coefficient_moments_of_lipschitzWith",
+        "module": "DeGregorio.LinearStability.VelocityMoments.Lipschitz"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.VelocityMoments.coefficient_moments_of_lipschitzWith",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem coefficient_moments_of_lipschitzWith {L : ℝ} {omega u uX : ℝ → ℝ} {K : ℝ≥0}\n    (hL : 0 < L) (homega : LipschitzWith K omega)\n    (hodd : Function.Odd omega)\n    (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hPV : ∀ x, uX x = hilbertPV omega x)\n    (hu : ∀ x, HasDerivAt u (uX x) x) (hu0 : u 0 = 0) :\n    (∫ x in Ioo 0 L, g0 x * omega x) = uX 0 ∧\n      (∫ x in Ioo 0 L, gc L x * omega x) = -u L / L ∧\n      (∫ x in Ioo 0 L, gL L x * omega x) = uX L := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/VelocityMoments/Lipschitz.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.pairedCorrection",
+        "module": "PDE.Analysis.LinearAlgebra.GramFourthPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.pairedCorrection",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def pairedCorrection (v : ι → E) (σ : ι → ι) : E →L[ℝ] E :=\n  (1 / 2 : ℝ) • pairedRankOne v σ",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.norm_pairedCorrection_lt_one_of_trace_lt_sixteen",
+        "module": "PDE.Analysis.LinearAlgebra.GramFourthPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.norm_pairedCorrection_lt_one_of_trace_lt_sixteen",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_pairedCorrection_lt_one_of_trace_lt_sixteen\n    (v : ι → E) {σ : ι → ι} (hσ : Function.Involutive σ)\n    (htrace : Matrix.trace (pairedGram v σ ^ 4) < 16) :\n    ‖pairedCorrection v σ‖ < 1 := by",
+            "line": 279
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+            "fragment": "L279"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.exists_abs_three_moment_products_le_of_trace_lt_sixteen",
+        "module": "PDE.Analysis.LinearAlgebra.WeightedGram"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.exists_abs_three_moment_products_le_of_trace_lt_sixteen",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_three_moment_products_le_of_trace_lt_sixteen\n    {W : α → ℝ} {n : Fin 3 × Bool → α → ℝ}\n    (hW : ∀ᵐ x ∂μ, 0 < W x)\n    (hn : ∀ i, MemLp (fun x ↦ n i x / √(W x)) 2 μ)\n    (htrace : Matrix.trace (pairedMomentMatrix μ W n momentPairSwap ^ 4) < 16) :\n    ∃ C : ℝ, 0 ≤ C ∧ C < 1 ∧ ∀ omega : α → ℝ,\n      MemLp (fun x ↦ omega x * √(W x)) 2 μ →\n        |∑ i : Fin 3, (∫ x, n (i, false) x * omega x ∂μ) *\n            (∫ x, n (i, true) x * omega x ∂μ)| ≤\n          C * ∫ x, omega x ^ 2 * W x ∂μ := by",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/WeightedGram.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.profileCertificate",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.profileCertificate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def profileCertificate :\n    TimeDerivative.Coercivity.ProfileCertificate\n      (-interpolatedVelocity exactSlopes 10 / 10) :=\n  GramIntegration.profileCertificateOfIntegralBoxes\n    GramIntegration.RegularCells.regularIntegralBox_mem\n    GramIntegration.matrixTraceFourth_lt_sixteen",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/Profile.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.ReserveCells.reserve_pos",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.ReserveCells.Global"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.ReserveCells.reserve_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem reserve_pos {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 10) : 0 < R₀ x := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/ReserveCells/Global.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.tendsto_interactionReserve_origin",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.ReserveTraces"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.tendsto_interactionReserve_origin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_interactionReserve_origin :\n    Tendsto R₀ (𝓝[>] 0)\n      (𝓝 ((c₀ + deriv u₀ 0) / 2 + (2 / 15) * exactSlopes 0 - 3 / 10)) := by",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/ReserveTraces.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.tendsto_interactionReserve_left",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.ReserveTraces"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.tendsto_interactionReserve_left",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_interactionReserve_left :\n    Tendsto R₀ (𝓝[<] 10)\n      (𝓝 (-(c₀ + deriv u₀ 10) / 2 -\n        (14 / 15) * exactSlopes (Fin.last 8000) - 3 / 10)) := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/ReserveTraces.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.memLp_normalized_numerators",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.Certificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.memLp_normalized_numerators",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_normalized_numerators (i : Fin 3 × Bool) :\n    MemLp (fun x ↦ n₀ i x / √(R₀ x * φ x)) 2 (volume.restrict (Ioo 0 10)) :=",
+            "line": 54
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/Certificate.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.RegularCells.regularIntegralBox_mem",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.RegularCells.Integral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.RegularCells.regularIntegralBox_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem regularIntegralBox_mem (j k : Fin 3 × Bool) :\n    (regularIntegralBox j k).MemReal\n      (∫ x in (1 / 50 : ℝ)..(7999 / 800 : ℝ), gramDensity j k x) := by",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/RegularCells/Integral.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.matrixTraceFourth_lt_sixteen",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.TraceBudget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.matrixTraceFourth_lt_sixteen",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem matrixTraceFourth_lt_sixteen :\n    (matrixTraceFourth (pairedIntegralBox regularIntegralBox)).hi < 16 := by",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/TraceBudget.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.fourthTrace_lt_of_integral_boxes",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.Trace"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.GramIntegration.fourthTrace_lt_of_integral_boxes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourthTrace_lt_of_integral_boxes\n    {regular : Matrix (Fin 3 × Bool) (Fin 3 × Bool) RationalInterval}\n    (hregular : ∀ i j, (regular i j).MemReal\n      (∫ x in (1 / 50 : ℝ)..(7999 / 800 : ℝ), gramDensity i j x))\n    (htrace : (matrixTraceFourth (pairedIntegralBox regular)).hi < 16) :\n    Matrix.trace (pairedMomentMatrix (volume.restrict (Ioo 0 10))\n      (fun x ↦ R₀ x * φ x) n₀ momentPairSwap ^ 4) < 16 := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/GramIntegration/Trace.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    }
+  ]
+}

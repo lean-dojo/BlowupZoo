@@ -1,0 +1,575 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, Why the whole-space flow cannot stay smooth: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.117158, 0.728276, 0.579259, 0.060403]
+      },
+      "title": "Section 6: Why the whole-space flow cannot stay smooth",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.728276, 0.696417, 0.728276, 0.696417, 0.759157, 0.153798, 0.759157],
+            [0.117158, 0.76411, 0.241958, 0.76411, 0.241958, 0.788679, 0.117158, 0.788679]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.exists_blowup_datum",
+        "module": "NavierStokes.Unforced.Uniqueness.Restrict"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.exists_blowup_datum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_blowup_datum (hT : TransferHolds) (hP : ProfileOrbitHolds)\n    {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (Rlz : Realization X) (hW : PeriodicSimilarityProfileExists) :\n    ∃ φ, IsTestField φ ∧ ∃ (u w : ℝ → X) (P : ℝ) (R : Space ≃ₗᵢ[ℝ] Space) (C κ : ℝ),\n      Rlz.F.IsMildOn u 0 1 ∧ u 0 = Rlz.embed φ ∧ Rlz.F.IsOrbit (Rlz.rot R) w P ∧ 0 < κ ∧\n      ∀ t ∈ Ico (0 : ℝ) 1, ‖Rlz.F.D (1 - t) (u t) - w (-Real.log (1 - t))‖ ≤ C * (1 - t) ^ κ := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Restrict.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildRegular",
+        "module": "NavierStokes.Unforced.Uniqueness.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildRegular",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def MildRegular {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (Rlz : Realization X) (vel : X →L[ℝ] Lp (α := Space) Space 6) : Prop :=\n  ∀ φ, IsTestField φ → ∀ (u : ℝ → X) (T : ℝ), 0 < T → Rlz.F.IsMildOnIcc u 0 T → u 0 = Rlz.embed φ →\n    ∃ (U : ℝ → Space → Space) (P : ℝ → Space → ℝ), IsSolutionOn T U P ∧ U 0 = φ ∧\n      EnergyBoundedOn T U ∧ GradientBoundedOn T U ∧\n      ∀ t ∈ Icc 0 T, (vel (u t) : Space → Space) =ᵐ[volume] U t",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Basic.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.exists_local_varConst",
+        "module": "NavierStokes.Unforced.Uniqueness.RegLocal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.exists_local_varConst",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_local_varConst (m : ℕ) (hm : 3 ≤ m) (R : ℝ) : ∃ δ : ℝ, 0 < δ ∧\n    ∀ (a : ℝ) (F₀ : Space → Coef), AEStronglyMeasurable F₀ volume → IsSolenoidalSymbol F₀ →\n      hsNormSq m F₀ ≤ ENNReal.ofReal R →\n      ∃ F : ℝ → Space → Coef, F a = F₀ ∧ IsHsCurve m F a (a + δ) ∧\n        IsVarConstSymbol F a (a + δ) ∧ ∀ t ∈ Icc a (a + δ), IsSolenoidalSymbol (F t) := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegLocal.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.hsNormSq_apriori",
+        "module": "NavierStokes.Unforced.Uniqueness.RegApriori"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.hsNormSq_apriori",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hsNormSq_apriori (m : ℕ) (hm : 3 ≤ m) (M T B₀ : ℝ) : ∃ B : ℝ, ∀ T' ∈ Icc 0 T,\n    ∀ F : ℝ → Space → Coef, IsHsCurve m F 0 T' → IsVarConstSymbol F 0 T' →\n      (∀ t ∈ Icc 0 T', IsSolenoidalSymbol (F t)) → hsNormSq m (F 0) ≤ ENNReal.ofReal B₀ →\n      (∀ t ∈ Icc 0 T', homNormSq 1 (F t) ≤ ENNReal.ofReal M) →\n      ∀ t ∈ Icc 0 T', hsNormSq m (F t) ≤ ENNReal.ofReal B := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegApriori.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.exists_symbolFlow_of_homBound",
+        "module": "NavierStokes.Unforced.Uniqueness.RegGlueAux"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.exists_symbolFlow_of_homBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_symbolFlow_of_homBound {F₀ : Space → Coef}\n    (hm0 : AEStronglyMeasurable F₀ volume) (hs0 : IsSolenoidalSymbol F₀)\n    (hf0 : hsNormSq 3 F₀ < ⊤) {T M : ℝ} (hT : 0 < T)\n    (hH : ∀ s ∈ Icc 0 T, ∀ F, IsSymbolFlow 3 F F₀ s → ∀ t ∈ Icc 0 s,\n      homNormSq 1 (F t) ≤ ENNReal.ofReal M) :\n    ∃ F, IsSymbolFlow 3 F F₀ T := by",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegGlueAux.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.isHsCurve_of_persist",
+        "module": "NavierStokes.Unforced.Uniqueness.RegPersist"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.isHsCurve_of_persist",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHsCurve_of_persist {m : ℕ} (hm : 3 ≤ m) {F : ℝ → Space → Coef} {a b : ℝ}\n    (h3 : IsHsCurve 3 F a b) (hd : IsVarConstSymbol F a b)\n    (hs : ∀ t ∈ Icc a b, IsSolenoidalSymbol (F t)) (h0 : hsNormSq m (F a) < ⊤) :\n    IsHsCurve m F a b := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegPersist.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework.eq_of_isMildOnIcc",
+        "module": "NavierStokes.Unforced.Uniqueness.MildUnique"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework.eq_of_isMildOnIcc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem MildFramework.eq_of_isMildOnIcc {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] (F : MildFramework X) {C : ℝ}\n    (hK : ∀ τ, 0 < τ → ‖F.K τ‖ ≤ C * τ ^ (-(3 / 4 : ℝ))) {u v : ℝ → X} {a b : ℝ}\n    (hu : F.IsMildOnIcc u a b) (hv : F.IsMildOnIcc v a b) (h : u a = v a) :\n    ∀ t ∈ Icc a b, u t = v t := by",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/MildUnique.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.isSolutionOn_physField",
+        "module": "NavierStokes.Unforced.Uniqueness.RegPhys"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.isSolutionOn_physField",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSolutionOn_physField {T : ℝ} (hT : 0 < T) {F : ℝ → Space → Coef}\n    (hF : ∀ m, IsHsCurve m F 0 T) (hd : IsVarConstSymbol F 0 T)\n    (hs : ∀ t ∈ Icc 0 T, IsSolenoidalSymbol (F t)) :\n    IsSolutionOn T (fun t => physField (F t)) (fun t => physScalar (pressureSymbol (F t))) := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegPhys.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SmoothFlow.mildRegular_of_freq",
+        "module": "NavierStokes.Unforced.Uniqueness.RegGlue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SmoothFlow.mildRegular_of_freq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mildRegular_of_freq (Rlz : Realization X) (hG : ∀ t, Rlz.F.G t = heatX t)\n    (hK : ∀ τ, Rlz.F.K τ = bilinX τ) (hE : ∀ f, Rlz.embed f = embedX f) (hH : HeatSemigroup)\n    (hR : FieldOpRealized) (hH1 : H1Consistency) (hB : BilinH1Formula) (hBE : BilinExists)\n    (hBB : BilinBound) : MildRegular Rlz velocity := by",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegGlue.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.mildRegular_realization",
+        "module": "NavierStokes.Unforced.Uniqueness.Space"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.mildRegular_realization",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mildRegular_realization : MildRegular Freq.realization Freq.velocity :=",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Space.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.hasDerivAt_cutoffEnergy",
+        "module": "NavierStokes.Unforced.Uniqueness.LocalEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.hasDerivAt_cutoffEnergy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_cutoffEnergy {T : ℝ} {u v : ℝ → Space → Space} {p q : ℝ → Space → ℝ}\n    (hu : IsSolutionOn T u p) (hv : IsSolutionOn T v q) {r : ℝ} (hr : 0 < r) {t : ℝ}\n    (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun τ => cutoffEnergy r (v τ - u τ))\n      (-cutoffDissipation r (v t - u t)\n        + (1 / 2) * (∫ x, ‖v t x - u t x‖ ^ 2 * FundSol.scalarSumSecondPartials (cutoffPow r) x)\n        + (1 / 2) * (∫ x, ‖v t x - u t x‖ ^ 2 * inner ℝ (v t x) (gradientAt (cutoffPow r) x))\n        - (∫ x, cutoffPow r x * inner ℝ (v t x - u t x) (fderiv ℝ (u t) x (v t x - u t x)))\n        - (∫ x, inner ℝ (gradientAt (q t) x - gradientAt (p t) x)\n            (cutoffPow r x • (v t x - u t x)))) t := by",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/LocalEnergy.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.pressureDefect_eq_zero",
+        "module": "NavierStokes.Unforced.Uniqueness.PressureIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.pressureDefect_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressureDefect_eq_zero {T : ℝ} {v : ℝ → Space → Space} {q : ℝ → Space → ℝ}\n    (hv : IsSolutionOn T v q) (hE : EnergyBoundedOn T v) {t : ℝ} (ht : t ∈ Ioo 0 T)\n    {ϕ : Space → Space} (hϕ : ContDiff ℝ ∞ ϕ) (hc : HasCompactSupport ϕ) :\n    pressureDefect v q t ϕ = 0 := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/PressureIdentity.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.integral_pressure_difference",
+        "module": "NavierStokes.Unforced.Uniqueness.PressureReplace"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.integral_pressure_difference",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_pressure_difference {T : ℝ} {u v : ℝ → Space → Space} {p q : ℝ → Space → ℝ}\n    (hu : IsSolutionOn T u p) (hv : IsSolutionOn T v q) (hEu : EnergyBoundedOn T u)\n    (hEv : EnergyBoundedOn T v) {r : ℝ} (hr : 0 < r) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    (∫ x, inner ℝ (gradientAt (q t) x - gradientAt (p t) x) (cutoffPow r x • (v t x - u t x))) =\n      stressPairing (v t - u t) (v t - u t) (FundSol.potential (cutoffSource r (v t - u t)))\n      + stressPairing (u t) (v t - u t) (FundSol.potential (cutoffSource r (v t - u t)))\n      + stressPairing (v t - u t) (u t) (FundSol.potential (cutoffSource r (v t - u t))) := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/PressureReplace.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.differenceRHS_le",
+        "module": "NavierStokes.Unforced.Uniqueness.DifferenceEstimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.differenceRHS_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem differenceRHS_le : ∃ K : ℝ, ∀ (A U₀ U₁ : ℝ) (u w : Space → Space),\n    IsDifferenceData A U₀ U₁ u w → ∀ r : ℝ, 1 ≤ r →\n      differenceRHS r u w ≤ 2 * U₁ * cutoffEnergy r w + K * (1 + U₀) * (A ^ 2 + A ^ 6) / r :=",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/DifferenceEstimate.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.eq_of_isSolutionOn",
+        "module": "NavierStokes.Unforced.Uniqueness.SmoothUniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.eq_of_isSolutionOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_of_isSolutionOn {T : ℝ} {u v : ℝ → Space → Space} {p q : ℝ → Space → ℝ}\n    (hu : IsSolutionOn T u p) (hv : IsSolutionOn T v q) (hEu : EnergyBoundedOn T u)\n    (hEv : EnergyBoundedOn T v) (hB : GradientBoundedOn T u) (h0 : u 0 = v 0) :\n    ∀ t ∈ Icc 0 T, u t = v t := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/SmoothUniqueness.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.agree_of_mildRegular",
+        "module": "NavierStokes.Unforced.Uniqueness.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.agree_of_mildRegular",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem agree_of_mildRegular {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] {Rlz : Realization X} {vel : X →L[ℝ] Lp (α := Space) Space 6}\n    (hR : MildRegular Rlz vel) {φ : Space → Space} (hφ : IsTestField φ) {u : ℝ → X}\n    (hu : Rlz.F.IsMildOn u 0 1) (hu0 : u 0 = Rlz.embed φ) {v : ℝ → Space → Space}\n    {q : ℝ → Space → ℝ} (hv : IsSmoothSolution 1 φ v q) (hE : HasBoundedEnergy v) :\n    ∀ t ∈ Ico (0 : ℝ) 1, (vel (u t) : Space → Space) =ᵐ[volume] v t := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Blowup.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.false_of_orbit_rate",
+        "module": "NavierStokes.Unforced.Uniqueness.LocalBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.false_of_orbit_rate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem false_of_orbit_rate {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] {Rlz : Realization X} {vel : X →L[ℝ] Lp (α := Space) Space 6}\n    (hF : FieldReading Rlz vel) {R : Space ≃ₗᵢ[ℝ] Space} {w : ℝ → X} {P : ℝ}\n    (hw : Rlz.F.IsOrbit (Rlz.rot R) w P) {u : ℝ → X} {C κ : ℝ} (hκ : 0 < κ)\n    (hrate : ∀ t ∈ Ico (0 : ℝ) 1,\n      ‖Rlz.F.D (1 - t) (u t) - w (-Real.log (1 - t))‖ ≤ C * (1 - t) ^ κ)\n    {v : ℝ → Space → Space}\n    (hv : ContinuousOn (fun z : ℝ × Space => v z.1 z.2) (Icc 0 1 ×ˢ univ))\n    (hagree : ∀ t ∈ Ico (0 : ℝ) 1, (vel (u t) : Space → Space) =ᵐ[volume] v t) : False := by",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/LocalBlowup.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.noBoundedSmoothSolution_of_exports",
+        "module": "NavierStokes.Unforced.Uniqueness.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.noBoundedSmoothSolution_of_exports",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem noBoundedSmoothSolution_of_exports (hT : TransferHolds) (hP : ProfileOrbitHolds)\n    {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (Rlz : Realization X) (vel : X →L[ℝ] Lp (α := Space) Space 6) (hF : FieldReading Rlz vel)\n    (hR : MildRegular Rlz vel) (hW : PeriodicSimilarityProfileExists) :\n    ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧ HasCompactSupport u₀ ∧\n      (∀ x, divergenceAt u₀ x = 0) ∧ NoBoundedSmoothSolution 1 u₀ := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Blowup.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdownOnSpace_of_unit_viscosity",
+        "module": "NavierStokes.Unforced.Uniqueness.Scaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdownOnSpace_of_unit_viscosity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnSpace_of_unit_viscosity\n    (h : ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧ HasCompactSupport u₀ ∧\n      (∀ x, divergenceAt u₀ x = 0) ∧ NoBoundedSmoothSolution 1 u₀) :\n    BreakdownOnSpace := by",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Scaling.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdownOnSpace_of_profile",
+        "module": "NavierStokes.Unforced.Uniqueness.Space"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdownOnSpace_of_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnSpace_of_profile : PeriodicSimilarityProfileExists → BreakdownOnSpace :=",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Space.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    }
+  ]
+}

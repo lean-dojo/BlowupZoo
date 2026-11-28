@@ -1,0 +1,522 @@
+{
+  "id": "informal-de-gregorio:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, How far the spline is from steady: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.117158, 0.73519, 0.428976, 0.060403]
+      },
+      "title": "Section 7: How far the spline is from steady",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.73519, 0.546134, 0.73519, 0.546134, 0.766071, 0.153798, 0.766071],
+            [0.117158, 0.771025, 0.354076, 0.771025, 0.354076, 0.795593, 0.117158, 0.795593]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.canonical_forcing_energy_le",
+        "module": "DeGregorio.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.canonical_forcing_energy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem canonical_forcing_energy_le :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (stationaryResidual 1 c₀ c₀ f₀ u₀) ≤ forcingEnergyUpper := by",
+            "line": 197
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Outline.lean",
+            "fragment": "L197"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.weightedEnergySquared_canonicalResidual_le_of_integral_bounds",
+        "module": "DeGregorio.Stability.Forcing.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.weightedEnergySquared_canonicalResidual_le_of_integral_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergySquared_canonicalResidual_le_of_integral_bounds\n    {B₁ B₂ B₃ B₄ B₅ : ℝ}\n    (h₁ : (∫ x in (0 : ℝ)..5, F x ^ 2 / x ^ 4) ≤ B₁)\n    (h₂ : (∫ x in (5 : ℝ)..10, F x ^ 2 / (x - 10) ^ 2) ≤ B₂)\n    (h₃ : (∫ x in (0 : ℝ)..10, F x ^ 2) ≤ B₃)\n    (h₄ : (∫ x in (0 : ℝ)..5, D x ^ 2 / x ^ 2) ≤ B₄)\n    (h₅ : (∫ x in (0 : ℝ)..10, D x ^ 2) ≤ B₅) :\n    weightedEnergySquared originCutoff rightCutoff f₀ F ≤\n      Certificates.forcingIntegralBudget B₁ B₂ B₃ B₄ B₅ := by",
+            "line": 364
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/Energy.lean",
+            "fragment": "L364"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Forcing.WeightBounds.energyWeight_le_left",
+        "module": "DeGregorio.Stability.Forcing.WeightBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Forcing.WeightBounds.energyWeight_le_left",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energyWeight_le_left {x : ℝ} (hx : x ∈ Ioo 0 5) :\n    φ x ≤ (7 / 4 : ℝ) / x ^ 4 + 1 / 400 := by",
+            "line": 449
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/WeightBounds.lean",
+            "fragment": "L449"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Forcing.WeightBounds.energyWeight_le_right",
+        "module": "DeGregorio.Stability.Forcing.WeightBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Forcing.WeightBounds.energyWeight_le_right",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energyWeight_le_right {x : ℝ} (hx : x ∈ Ioo 5 10) :\n    φ x ≤ (143 / 1200 : ℝ) / (10 - x) ^ 2 := by",
+            "line": 467
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/WeightBounds.lean",
+            "fragment": "L467"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.weightedEnergyIntegrable_stationaryResidual",
+        "module": "DeGregorio.Stability.Forcing.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.weightedEnergyIntegrable_stationaryResidual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergyIntegrable_stationaryResidual :\n    WeightedEnergyIntegrable originCutoff rightCutoff f₀\n      (stationaryResidual 1 (-u₀ 10 / 10) (-u₀ 10 / 10) f₀ u₀) := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Forcing/Energy.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.integral_canonicalResidual_leftWeighted_sq_le",
+        "module": "DeGregorio.Certificates.Residual.Canonical.LeftNormalizedIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.integral_canonicalResidual_leftWeighted_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_canonicalResidual_leftWeighted_sq_le :\n    (∫ x in (0 : ℝ)..5, canonicalResidual x ^ 2 / x ^ 4) ≤ leftResidualIntegralUpper := by",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftNormalizedIntegral.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.RightNormalizedIntegral.integral_canonical_sq_le",
+        "module": "DeGregorio.Certificates.Residual.Canonical.RightNormalizedIntegral.ModelIntegral.Canonical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.RightNormalizedIntegral.integral_canonical_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_canonical_sq_le :\n    (∫ x in (5 : ℝ)..10, canonicalResidual x ^ 2 / (x - 10) ^ 2) ≤ rightResidualIntegralUpper := by",
+            "line": 28
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/RightNormalizedIntegral/ModelIntegral/Canonical.lean",
+            "fragment": "L28"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidual_sq_le",
+        "module": "DeGregorio.Certificates.Residual.Convolution.GlobalRemainder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidual_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_canonicalResidual_sq_le :\n    (∫ x in (0 : ℝ)..10, canonicalResidual x ^ 2) ≤ residualIntegralUpper :=",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Convolution/GlobalRemainder.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_leftWeighted_sq_le",
+        "module": "DeGregorio.Certificates.Residual.Canonical.LeftDerivativeIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_leftWeighted_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_canonicalResidualDeriv_leftWeighted_sq_le :\n    (∫ x in (0 : ℝ)..5, canonicalResidualDeriv x ^ 2 / x ^ 2) ≤ leftDerivativeIntegralUpper :=",
+            "line": 38
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/LeftDerivativeIntegral.lean",
+            "fragment": "L38"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_sq_le",
+        "module": "DeGregorio.Certificates.Residual.Convolution.DerivativeIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.Convolution.integral_canonicalResidualDeriv_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_canonicalResidualDeriv_sq_le :\n    (∫ x in (0 : ℝ)..10, canonicalResidualDeriv x ^ 2) ≤ derivativeIntegralUpper := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Convolution/DerivativeIntegral.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.interpolatedVelocity_eq_panels",
+        "module": "DeGregorio.Certificates.Residual.Panels.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.interpolatedVelocity_eq_panels",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interpolatedVelocity_eq_panels (slopes : Fin 8001 → ℝ) (x : ℝ) :\n    interpolatedVelocity slopes x =\n      Real.pi⁻¹ * ∑ i : Fin 8000,\n        (polynomialLogPanel (profilePanel slopes i)\n            (referenceMesh.panelLeft i) (referenceMesh.panelRight i) x -\n          polynomialLogPanel (profilePanel slopes i)\n            (referenceMesh.panelLeft i) (referenceMesh.panelRight i) (-x)) := by",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Panels/Velocity.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.hilbertPV_interpolatedProfile_eq_panels",
+        "module": "DeGregorio.Certificates.Residual.Panels.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.hilbertPV_interpolatedProfile_eq_panels",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertPV_interpolatedProfile_eq_panels (slopes : Fin 8001 → ℝ) (x : ℝ) :\n    hilbertPV (interpolatedProfile slopes) x =\n      Real.pi⁻¹ * ∑ i : Fin 8000,\n        (polynomialLogPanel (profilePanel slopes i).derivative\n            (referenceMesh.panelLeft i) (referenceMesh.panelRight i) x +\n          polynomialLogPanel (profilePanel slopes i).derivative\n            (referenceMesh.panelLeft i) (referenceMesh.panelRight i) (-x)) := by",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Panels/Velocity.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.hasDerivAt_hilbertPV_interpolatedProfile",
+        "module": "DeGregorio.Certificates.Residual.Panels.Curvature"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.hasDerivAt_hilbertPV_interpolatedProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_hilbertPV_interpolatedProfile (slopes : Fin 8001 → ℝ) (x : ℝ)\n    (hx : ∀ k, x ≠ referenceMesh.knot k) (hneg : ∀ k, -x ≠ referenceMesh.knot k) :\n    HasDerivAt (hilbertPV (interpolatedProfile slopes))\n      (Real.pi⁻¹ *\n        ((∑ i : Fin 8000,\n            (polynomialLogPanel (profilePanel slopes i).derivative.derivative\n                (referenceMesh.panelLeft i) (referenceMesh.panelRight i) x -\n              polynomialLogPanel (profilePanel slopes i).derivative.derivative\n                (referenceMesh.panelLeft i) (referenceMesh.panelRight i) (-x))) +\n          slopes (Fin.last 8000) * (Real.log (x + 10) - Real.log (x - 10)))) x := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Panels/Curvature.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.LogTable.logData_sound",
+        "module": "DeGregorio.Certificates.Residual.LogTable.Table"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.LogTable.logData_sound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logData_sound (i : Fin 16000) :\n    (storedMidpointLogTable logData i).MemReal\n      (Real.log (midpointLogArgument i)) :=",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/LogTable/Table.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.candidateNormalization_mem",
+        "module": "DeGregorio.Certificates.Residual.Normalization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.candidateNormalization_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem candidateNormalization_mem :\n    candidateNormalization ∈\n      Icc (-699137110468373 / 10 ^ 15 : ℝ) (-699137110468372 / 10 ^ 15 : ℝ) := by",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Normalization.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.Residual.abs_canonicalResidual_sub_candidate_le",
+        "module": "DeGregorio.Certificates.Residual.Canonical.UniformTransfer"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.Residual.abs_canonicalResidual_sub_candidate_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_canonicalResidual_sub_candidate_le (i : Fin 8000) {x : ℝ}\n    (hx : x ∈ Ioo (referenceMesh.panelLeft i) (referenceMesh.panelRight i)) :\n    |canonicalResidual x - candidatePanelResidual i x| ≤ 1 / 10 ^ 12 := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/Residual/Canonical/UniformTransfer.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.residual_pairing_le",
+        "module": "DeGregorio.LinearStability.Estimates.WeightedBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.residual_pairing_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem residual_pairing_le\n    {L μ : ℝ} {F FX omega omegaX phi psi : ℝ → ℝ}\n    (hμ : 0 ≤ μ)\n    (hphi : ∀ x ∈ Ioo 0 L, 0 ≤ phi x)\n    (hpsi : ∀ x ∈ Ioo 0 L, 0 ≤ psi x)\n    (hF : MemLp (fun x ↦ F x * √(phi x)) 2 (volume.restrict (Ioo 0 L)))\n    (hFX : MemLp (fun x ↦ FX x * √(psi x)) 2 (volume.restrict (Ioo 0 L)))\n    (homega : MemLp (fun x ↦ omega x * √(phi x)) 2 (volume.restrict (Ioo 0 L)))\n    (homegaX : MemLp (fun x ↦ omegaX x * √(psi x)) 2 (volume.restrict (Ioo 0 L))) :\n    |(∫ x in Ioo 0 L, F x * omega x * phi x) +\n        μ * ∫ x in Ioo 0 L, FX x * omegaX x * psi x| ≤\n      √((∫ x in Ioo 0 L, F x ^ 2 * phi x) +\n          μ * ∫ x in Ioo 0 L, FX x ^ 2 * psi x) *\n        √((∫ x in Ioo 0 L, omega x ^ 2 * phi x) +\n  …",
+            "line": 154,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/WeightedBounds.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.stabilityBudget_valid",
+        "module": "DeGregorio.Certificates.ScalarClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.stabilityBudget_valid",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stabilityBudget_valid : stabilityBudget.IsValid := by",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    }
+  ]
+}

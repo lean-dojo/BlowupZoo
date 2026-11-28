@@ -1,0 +1,552 @@
+{
+  "id": "informal-de-gregorio:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Why the shape comes to rest: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.117158, 0.418022, 0.393931, 0.060403]
+      },
+      "title": "Section 10: Why the shape comes to rest",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.166995, 0.418022, 0.511089, 0.418022, 0.511089, 0.448903, 0.166995, 0.448903],
+            [0.117158, 0.453857, 0.350458, 0.453857, 0.350458, 0.478425, 0.117158, 0.478425]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_le_exp\n    {g : ℝ → ℝ → ℝ} {a b : ℝ}\n    (profile : ProfileCertificate (-(interpolatedVelocity exactSlopes) 10 / 10))\n    (evolution : ∀ s ∈ Icc a b, LocalEvolution g s)\n    (slice : ∀ s ∈ Ico a b, SpatialSlice g s) :\n    ∀ s ∈ Icc a b,\n      energy g s ≤ energy g a * Real.exp (-(1 / 125 : ℝ) * (s - a)) :=",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Canonical.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.energy",
+        "module": "DeGregorio.Stability.TimeDerivative.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.energy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energy (g : ℝ → ℝ → ℝ) (t : ℝ) : ℝ :=\n  ∫ x in Ioo 0 10, deriv (g x) t ^ 2 * weight x",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Trajectory.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.LocalEvolution.hasDerivAt_energy",
+        "module": "DeGregorio.Stability.TimeDerivative.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.LocalEvolution.hasDerivAt_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalEvolution.hasDerivAt_energy (evolution : LocalEvolution g t) :\n    HasDerivAt (energy g)\n      (2 * ∫ x in Ioo 0 10, deriv (g x) t *\n        timeTransportProduction 1 (actualFields g) (actualRate g) (actualRate g) x t *\n          weight x) t := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Trajectory.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.ProfileCertificate.integral_linearized_le",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.ProfileCertificate.integral_linearized_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ProfileCertificate.integral_linearized_le\n    {cBar d : ℝ} {q v : ℝ → ℝ} (cert : ProfileCertificate cBar)\n    (hq : ContDiff ℝ 1 q) (hodd : Function.Odd q)\n    (hsupport : ∀ x, 10 ≤ x → q x = 0)\n    (hpair : IsHilbertPair q (deriv v)) (hvX : Continuous (deriv v))\n    (hv : ∀ x, HasDerivAt v (deriv v x) x) (hv0 : v 0 = 0)\n    (hnormal : d * 10 + v 10 = 0)\n    (henergy : IntegrableOn (fun x ↦ q x ^ 2 * weight x) (Ioo 0 10))\n    (htransport : TransportIBPDomain 10 cBar u₀ q weight (deriv weight)) :\n    (∫ x in Ioo 0 10, linearizedTransport 1 cBar cBar d d f₀ u₀ q v x *\n      q x * weight x) ≤ -(3 / 10 : ℝ) * ∫ x in Ioo 0 10, q x ^ 2 * weight x := by",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/Profile.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_perturbation_damping_le_of_velocity_bound",
+        "module": "DeGregorio.LinearStability.Estimates.PerturbationDamping"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_perturbation_damping_le_of_velocity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_perturbation_damping_le_of_velocity_bound\n    {u q φ : ℝ → ℝ} {L c B U : ℝ}\n    (hL : 0 < L) (hB : 0 ≤ B) (hU : 0 ≤ U)\n    (hu : ∀ x, HasDerivAt u (deriv u x) x)\n    (hvelocity : ∀ x ∈ Icc 0 L, |deriv u x| ≤ U)\n    (hu0 : u 0 = 0) (hnormal : c * L + u L = 0)\n    (hφm : Measurable φ) (hφ : ∀ x ∈ Ioo 0 L, 0 < φ x)\n    (hweight : ∀ x ∈ Ioo 0 L, min x (L - x) * |deriv φ x| ≤ B * φ x)\n    (hq : IntegrableOn (fun x ↦ q x ^ 2 * φ x) (Ioo 0 L)) :\n    (∫ x in Ioo 0 L, dampingCoefficient c c u (deriv u) φ (deriv φ) x *\n      q x ^ 2 * φ x) ≤\n        (nonlinearTransportConstant B + 2) * U * ∫ x in Ioo 0 L, q x ^ 2 * φ x := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/PerturbationDamping.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.TimeMomentCertificate.integral_interaction_le",
+        "module": "DeGregorio.LinearStability.Estimates.MomentCertificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.TimeMomentCertificate.integral_interaction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_interaction_le\n    (hbackground : (∫ x in Ioo 0 L, ω x ^ 2 * φ x) ≤ E ^ 2)\n    (hbackgroundX : (∫ x in Ioo 0 L, ωX x ^ 2 * σ x) ≤ E ^ 2) :\n    (∫ x in Ioo 0 L, interactionCoefficient d d v vX ω ωX x * q x * φ x) ≤\n      E * cert.bound * ∫ x in Ioo 0 L, q x ^ 2 * φ x := by",
+            "line": 334
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/MomentCertificate.lean",
+            "fragment": "L334"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Majorant.coefficientMajorant_le",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Majorant"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Majorant.coefficientMajorant_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem coefficientMajorant_le {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    coefficientMajorant x ≤ (canonicalMomentParameters.budget : ℝ) := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Majorant.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Moments.moment_integral_bounds",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Moments.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Moments.moment_integral_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem moment_integral_bounds : MomentIntegralBounds :=",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Moments/Bounds.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.OriginFloor.comparisonPhi_le_weight",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.OriginFloor"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.OriginFloor.comparisonPhi_le_weight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparisonPhi_le_weight {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    comparisonPhi x ≤ weight x := by",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/OriginFloor.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.EndpointFloor.endpointPhi_le_weight",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.EndpointFloor"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.EndpointFloor.endpointPhi_le_weight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpointPhi_le_weight {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    endpointPhi x ≤ weight x := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/EndpointFloor.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp_on_Ici",
+        "module": "DeGregorio.Stability.TimeDerivative.CanonicalConvergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp_on_Ici",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_le_exp_on_Ici\n    {g : ℝ → ℝ → ℝ} {a : ℝ}\n    (profile : ProfileCertificate c₀)\n    (evolution : ∀ t ∈ Ici a, LocalEvolution g t)\n    (slice : ∀ t ∈ Ici a, SpatialSlice g t) :\n    ∀ t ∈ Ici a, energy g t ≤\n      energy g a * Real.exp (-(2 * (1 / 250 : ℝ)) * (t - a)) := by",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/CanonicalConvergence.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound",
+        "module": "DeGregorio.Dynamics.Convergence.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_nonzero_stationary_limit_of_energy_bound\n    {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields cl cw times)\n    {a δ : ℝ} (hδ : 0 < δ) (htimes : Ici a ⊆ times)\n    (evolution : ∀ t ∈ Ici a, LocalEvolution fields.vorticity t)\n    (slice : ∀ t ∈ Ici a, SpatialSlice fields.vorticity t)\n    (hnormalized : ∀ t ∈ Ici a, fields.velocity 0 t = 0)\n    (hcl : ∀ t ∈ Ici a, cl t = -fields.velocity 10 t / 10)\n    (hcw : ∀ t ∈ Ici a, cw t = cl t)\n    (henergy : ∀ t ∈ Ici a, energy fields.vorticity t ≤\n      energy fields.vorticity a * Real.exp (-(2 * δ) * (t - a))) :\n    ∃ (F : W^{1,2}(ℝ^1)) (c : ℝ) (u : ℝ → ℝ),\n      ‖F‖ ≤ ‖interpolatedProfileH1 exactSlopes‖ +\n        (√(1300 : ℝ) + √(500000 / 97 : ℝ)) * Certificates.energyThreshold ∧\n  …",
+            "line": 72,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Assembly.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.exists_weightedPerturbation_limit_on_Ici_of_energy_bound",
+        "module": "DeGregorio.Dynamics.Convergence.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.exists_weightedPerturbation_limit_on_Ici_of_energy_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_weightedPerturbation_limit_on_Ici_of_energy_bound\n    {a δ : ℝ} (hfinite : ∀ t ∈ Ici a, MemLp (weightedPerturbation g t) 2 ν)\n    (hδ : 0 < δ) (evolution : ∀ t ∈ Ici a, LocalEvolution g t)\n    (henergy : ∀ t ∈ Ici a,\n      energy g t ≤ energy g a * Real.exp (-(2 * δ) * (t - a))) :\n    ∃ limit : Lp ℝ 2 ν,\n      Tendsto (fun t ↦ (hfinite (max a t) (le_max_left _ _)).toLp\n        (weightedPerturbation g (max a t))) atTop (𝓝 limit) := by",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Trajectory.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.exists_limit_of_hasDerivAt_norm_sq_le_exp",
+        "module": "PDE.Analysis.Evolution.Time.ExponentialConvergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.exists_limit_of_hasDerivAt_norm_sq_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_limit_of_hasDerivAt_norm_sq_le_exp\n    {u v : ℝ → E} {a b C δ : ℝ} (hδ : 0 < δ) (hC : 0 ≤ C)\n    (hderiv : ∀ t ∈ Ici b, HasDerivAt u (v t) t)\n    (hmeas : AEStronglyMeasurable v (volume.restrict (Ioi b)))\n    (hbound : ∀ t ∈ Ioi b,\n      ‖v t‖ ^ 2 ≤ C * Real.exp (-(2 * δ) * (t - a))) :\n    ∃ limit : E, Tendsto u atTop (𝓝 limit) ∧\n      ∀ t ∈ Ici b, ‖limit - u t‖ ≤ √C * Real.exp (-δ * (t - a)) / δ := by",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/ExponentialConvergence.lean",
+            "fragment": "L68"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.cauchy_vorticity_of_weightedPerturbation_tendsto",
+        "module": "DeGregorio.Dynamics.Convergence.Unweighted"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.cauchy_vorticity_of_weightedPerturbation_tendsto",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem cauchy_vorticity_of_weightedPerturbation_tendsto\n    {g : ℝ → ℝ → ℝ} {ι : Type*} {l : Filter ι} [l.NeBot] {τ : ι → ℝ}\n    {v : ι → Lp ℝ 2 (volume : Measure ℝ)}\n    (hrep : ∀ i, (v i : ℝ → ℝ) =ᵐ[volume] (fun x ↦ g x (τ i)))\n    (hfinite : ∀ i, MemLp (weightedPerturbation g (τ i)) 2 ν)\n    {weightedLimit : Lp ℝ 2 ν}\n    (hweighted : Tendsto (fun i ↦ (hfinite i).toLp (weightedPerturbation g (τ i)))\n      l (𝓝 weightedLimit))\n    (hodd : ∀ᶠ i in l, Function.Odd (fun x ↦ g x (τ i)))\n    (hsupport : ∀ᶠ i in l, ∀ x, 10 ≤ x → g x (τ i) = 0) :\n    Cauchy (map v l) := by",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Convergence/Unweighted.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_normalized_stationary_limit_of_bounded_h1",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Limit.Normalization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_normalized_stationary_limit_of_bounded_h1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_normalized_stationary_limit_of_bounded_h1\n    {a L : ℝ} {fields : Fields} {cl cw : ℝ → ℝ} {times : Set ℝ}\n    (hsol : IsClassicalRescaledSolutionOn a fields cl cw times)\n    {ι : Type*} {l : Filter ι} [l.NeBot]\n    {τ : ι → ℝ} (hτ : ∀ n, τ n ∈ times)\n    {f : ι → W^{1,2}((Set.univ : Set (ℝ^1)))} {F : W^{1,2}((Set.univ : Set (ℝ^1)))}\n    (hrep : ∀ n, realLineRepresentative (f n) = fun x ↦ fields.vorticity x (τ n))\n    (hnormalized : ∀ n, fields.velocity 0 (τ n) = 0)\n    (hcl : ∀ n, cl (τ n) = -fields.velocity L (τ n) / L)\n    (hcw : ∀ n, cw (τ n) = cl (τ n))\n    {B : ℝ} (hbound : ∀ n, ‖f n‖ ≤ B)\n    (ht : ∀ n, MemLp (fun x ↦ deriv (fields.vorticity x) (τ n)) 2 volume)\n    (hf : Tendsto (fun n ↦ realLineCoordinateCLM (baseIndex 1 1) (f n)) l\n      (𝓝 (realLineCoordinateCLM (baseIndex 1 1) F)))\n  …",
+            "line": 159,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Limit/Normalization.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.ae_stationary_transport_of_strong_weak_L2_limits",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Limit.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.ae_stationary_transport_of_strong_weak_L2_limits",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ae_stationary_transport_of_strong_weak_L2_limits\n    {ι : Type*} {l : Filter ι} [l.NeBot]\n    {f h w g : ι → Lp ℝ 2 (volume : Measure ℝ)}\n    {F H G : Lp ℝ 2 (volume : Measure ℝ)}\n    {cl cw : ι → ℝ} {CL CW a R : ℝ}\n    (hf : Tendsto f l (𝓝 F))\n    (hh : Tendsto h l (𝓝 H))\n    (hw : Tendsto w l (𝓝 0))\n    (hg : Tendsto (fun i ↦ toWeakSpace ℝ (Lp ℝ 2 volume) (g i)) l\n      (𝓝 (toWeakSpace ℝ (Lp ℝ 2 volume) G)))\n    (hbound : ∀ i, ‖g i‖ ≤ R)\n    (hcl : Tendsto cl l (𝓝 CL))\n    (hcw : Tendsto cw l (𝓝 CW))\n    (heq : ∀ i, ∀ᵐ x ∂volume,\n  …",
+            "line": 76,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Limit/Transport.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.first_value_le_neg_of_weighted_L2_limit",
+        "module": "DeGregorio.Profiles.Perturbations.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.first_value_le_neg_of_weighted_L2_limit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem first_value_le_neg_of_weighted_L2_limit\n    {ι : Type*} {l : Filter ι} [l.NeBot]\n    {f : ι → W^{1,2}(ℝ^1)} {F : W^{1,2}(ℝ^1)} {B : ℝ}\n    (hbound : ∀ n, ‖f n‖ ≤ B)\n    (hf : Tendsto (fun n ↦ realLineCoordinateCLM (baseIndex 1 1) (f n)) l\n      (𝓝 (realLineCoordinateCLM (baseIndex 1 1) F)))\n    (hzero : ∀ᶠ n in l, realLineRepresentative (f n) 0 = 0)\n    (hfloor : ∀ x ∈ Ioo (0 : ℝ) 10, comparisonPsi x ≤ ψ x)\n    (henergy : ∀ᶠ n in l, IntegrableOn\n      (fun x ↦ (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x -\n        deriv f₀ x) ^ 2 * ψ x) (Ioo 0 10))\n    (hweighted : ∀ᶠ n in l, (∫ x in Ioo 0 10,\n      (realLineCoordinateCLM (singleDerivIndex 1 0) (f n) x -\n        deriv f₀ x) ^ 2 * ψ x) ≤ 97 / 100) :\n  …",
+            "line": 293,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Energy.lean",
+            "fragment": "L293"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.interpolatedProfile_first_value",
+        "module": "DeGregorio.Profiles.Perturbations.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.interpolatedProfile_first_value",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem interpolatedProfile_first_value (slopes : Fin 8001 → ℝ) :\n    interpolatedProfile slopes (1 / 800) =\n      (-5764596871675169 : ℝ) / 4611686018427387904 := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Energy.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    }
+  ]
+}

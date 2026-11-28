@@ -1,0 +1,225 @@
+{
+  "id": "informal-hou-wang-yang:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Which modes can we follow backwards?: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116498, 0.565146, 0.504508, 0.060403]
+      },
+      "title": "Section 3: Which modes can we follow backwards?",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.565146, 0.621006, 0.565146, 0.621006, 0.596027, 0.153798, 0.596027],
+            [0.116498, 0.60098, 0.370598, 0.60098, 0.370598, 0.625549, 0.116498, 0.625549]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Selfsimilar.profileSemigroup",
+        "module": "PDE.Fluid.NavierStokes.Selfsimilar.ProfileSemigroupSobolev"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Selfsimilar.profileSemigroup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def profileSemigroup (k : ℕ) (b : Fin 3 → DerivLp 3 ∞ Set.univ)\n    (c : Fin 3 → Fin 3 → DerivLp 3 ∞ Set.univ) (hk : ProfileCoefficientBounds k b c) :\n    StronglyContinuousSemigroup (VectorH 3 k) :=\n  transportSemigroup hk.transport",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Selfsimilar/ProfileSemigroupSobolev.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Selfsimilar.norm_profileGain_le",
+        "module": "PDE.Fluid.NavierStokes.Selfsimilar.ProfileSemigroupSobolev"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Selfsimilar.norm_profileGain_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_profileGain_le {t : ℝ} (ht : 0 < t) :\n    ‖profileGain k b c hk t‖ ≤ transportGainConstant hk.transport * t ^ (-(1 / 2 : ℝ)) *\n      Real.exp (transportWeight hk.transport * t) :=",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Selfsimilar/ProfileSemigroupSobolev.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.UnstableProfile.exists_profileSemigroup_eigenvector",
+        "module": "PDE.Fluid.NavierStokes.Selfsimilar.ProfileEigen"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.UnstableProfile.exists_profileSemigroup_eigenvector",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileSemigroup_eigenvector (D : UnstableProfile)\n    (hk : ProfileCoefficientBounds 0 D.transportCoefficients D.stretchingCoefficients) :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ u : VectorH 3 0, u ≠ 0 ∧ leraySobolev 3 0 u = u ∧\n      ∀ t : ℝ≥0, profileSemigroup0 D.transportCoefficients D.stretchingCoefficients hk t u =\n        Real.exp (μ * t) • u := by",
+            "line": 210
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Selfsimilar/ProfileEigen.lean",
+            "fragment": "L210"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.UnstableProfile.isCompactOperator_profileSemigroup_sub",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.ProfileCoefficients"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.UnstableProfile.isCompactOperator_profileSemigroup_sub",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isCompactOperator_profileSemigroup_sub\n    (hk : Selfsimilar.ProfileCoefficientBounds 0 D.transportCoefficients\n      D.stretchingCoefficients) :\n    IsCompactOperator\n      (Selfsimilar.profileSemigroup0 D.transportCoefficients D.stretchingCoefficients hk 1 -\n        HeatEquation.WholeSpace.vectorSelfsimilarHeatSemigroup 3 0 1) :=",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/ProfileCoefficients.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.exists_unstable_splitting_of_linearIsometryEquiv",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.exists_unstable_splitting_of_linearIsometryEquiv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_splitting_of_linearIsometryEquiv (φ : E ≃ₗᵢ[ℝ] H) {C q ν ω₁ ω₂ : ℝ}\n    {v : E} (T T₀ K : E →L[ℝ] E)\n    (hT : T = T₀ + K) (hK : IsCompactOperator K) (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n)\n    (hv : v ≠ 0) (hν : 1 < ν) (hTv : T v = ν • v) (hω : Real.log q < ω₁) (hω₁₂ : ω₁ < ω₂)\n    (hω₂ : ω₂ ≤ Real.log ν) :\n    ∃ (P : E →L[ℝ] E) (ω : ℝ), ω₁ < ω ∧ ω < ω₂ ∧ IsIdempotentElem P ∧\n      FiniteDimensional ℝ (LinearMap.range P.toLinearMap) ∧ P v = v ∧\n      (∀ S : E →L[ℝ] E, Commute S T → Commute S P) ∧\n      (∃ M ω' : ℝ, 0 ≤ M ∧ ω' < ω ∧ ∀ n : ℕ, ‖T ^ n * (1 - P)‖ ≤ M * Real.exp (ω' * n)) ∧\n      ∃ W : E →L[ℝ] E, T * W = P ∧ W * T = P ∧ P * W = W ∧ W * P = W ∧\n        (∀ S : E →L[ℝ] E, Commute S T → Commute S W) ∧\n        ∃ M ω'' : ℝ, 0 ≤ M ∧ ω < ω'' ∧ ∀ n : ℕ, ‖W ^ n * P‖ ≤ M * Real.exp (-(ω'' * n)) := by",
+            "line": 281
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L281"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.UnstableProfile.exists_profileSemigroup_splitting",
+        "module": "PDE.Fluid.NavierStokes.Selfsimilar.ProfileDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.UnstableProfile.exists_profileSemigroup_splitting",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileSemigroup_splitting :\n    ∃ (μ η : ℝ) (u : VectorH 3 0) (P₀ W₀ : VectorH 3 0 →L[ℝ] VectorH 3 0),\n      0 < η ∧ η < 1 / 16 ∧ η < μ ∧ u ≠ 0 ∧\n      (∀ t : ℝ≥0, profileSemigroup 0 D.transportCoefficients D.stretchingCoefficients\n        (D.profileCoefficientBounds 0) t u = Real.exp (μ * t) • u) ∧\n      P₀ u = u ∧ IsIdempotentElem P₀ ∧ FiniteDimensional ℝ (LinearMap.range P₀.toLinearMap) ∧\n      (∀ t, Commute (profileSemigroup 0 D.transportCoefficients D.stretchingCoefficients\n        (D.profileCoefficientBounds 0) t) P₀) ∧\n      (∀ t, Commute (profileSemigroup 0 D.transportCoefficients D.stretchingCoefficients\n        (D.profileCoefficientBounds 0) t) W₀) ∧\n      profileSemigroup 0 D.transportCoefficients D.stretchingCoefficients\n        (D.profileCoefficientBounds 0) 1 * W₀ = P₀ ∧ P₀ * W₀ = W₀ ∧\n      (∀ y, leraySobolev 3 0 (P₀ y) = P₀ y) ∧\n      (∃ M ω' : ℝ, 0 ≤ M ∧ 0 ≤ ω' ∧ ω' < η ∧ ∀ n : ℕ,\n  …",
+            "line": 61,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Selfsimilar/ProfileDichotomy.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.UnstableProfile.dichotomy",
+        "module": "PDE.Fluid.NavierStokes.Selfsimilar.ProfileDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.UnstableProfile.dichotomy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dichotomy : ProfileDichotomy D.transportCoefficients D.stretchingCoefficients\n    (D.profileCoefficientBounds 2) (D.profileCoefficientBounds 3) :=\n  Classical.choice D.nonempty_profileDichotomy",
+            "line": 393
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Selfsimilar/ProfileDichotomy.lean",
+            "fragment": "L393"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ab-ns:equation-7.34",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: |V_j·β^a(α) − ⟨F^a_α, ψ_{α,j}⟩_H − (Y(α)(ℓ̄(α) − ℓ(W^a_α)))_j − d_j α_j| ≤ o_j for every j ∈ J and α ∈ K (adjustedMultiplier), with the gap of the target values in place of the paper's ℓ̄(α), as in (7.24).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.132025, 0.511719, 0.47072, 0.025073]
+      },
+      "title": "The offsets, (7.34)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.294382, 0.511719, 0.589687, 0.511719, 0.589687, 0.534748, 0.294382, 0.534748],
+            [0.590613, 0.522805, 0.602745, 0.522805, 0.602745, 0.536792, 0.590613, 0.536792],
+            [0.132025, 0.514849, 0.184115, 0.514849, 0.184115, 0.532062, 0.132025, 0.532062]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [469, 470]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  adjoint_offset : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params,\n    |d.adjustedMultiplier q j - d.scale j * q j| ≤ d.adjointOffset j",
+            "line": 469
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L469-L470"
+          }
+        }
+      }
+    }
+  ]
+}

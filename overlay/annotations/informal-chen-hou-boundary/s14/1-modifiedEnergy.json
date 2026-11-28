@@ -1,0 +1,552 @@
+{
+  "id": "informal-chen-hou-boundary:s14",
+  "kind": "proof",
+  "note": "Section 14 of the proof in words, How much curvature the damping tolerates: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.117158, 0.616269, 0.559568, 0.060402]
+      },
+      "title": "Section 14: How much curvature the damping tolerates",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.166995, 0.616269, 0.676726, 0.616269, 0.676726, 0.64715, 0.166995, 0.64715],
+            [0.117158, 0.652103, 0.39924, 0.652103, 0.39924, 0.676671, 0.117158, 0.676671]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.modifiedEnergy",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.modifiedEnergy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def modifiedEnergy (ν : ℝ) (f : PerturbationState) : ℝ≥0∞ :=\n  max (max (⨆ i : Fin 2, weightedNorm (f.component (Fin.castLE (by norm_num) i))\n      (decayWeight (Fin.castLE (by norm_num) i)))\n    (⨆ i : Fin 2, ENNReal.ofReal (growScale (Fin.castLE (by norm_num) i)) *\n      weightedNorm (f.component (Fin.castLE (by norm_num) i))\n        (growWeight (Fin.castLE (by norm_num) i))))\n  (max (max (ENNReal.ofReal (√2 / holderCoupling) * weightedNorm f.omega axisWeight)\n      (max (weightedNorm f.xi (modifiedDecayWeight ν))\n        (ENNReal.ofReal (growScale 2) * weightedNorm f.xi (modifiedGrowWeight ν))))\n    (max (⨆ i : Fin 3, ENNReal.ofReal (holderScale i) * weightedHolder i (f.component i))\n      (scalarEnergy f f)))",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.SplitHistory.IsBootstrapHistory",
+        "module": "Euler.BoundaryBlowup.Stability.SplitHistory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.SplitHistory.IsBootstrapHistory",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsBootstrapHistory (ν₂ δ : ℝ) : Prop extends S.IsSupportedHistory P D χ ν ν₂ δ where\n  /-- Assumption 2 on the horizon. -/\n  outgoing : ∀ t ∈ Icc 0 S.horizon, S.IsOutgoing ν t",
+            "line": 270
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitHistory.lean",
+            "fragment": "L270"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.SplitHistory.IsComparisonPoint.weightedForcing_eq",
+        "module": "Euler.BoundaryBlowup.Stability.ForcingComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.SplitHistory.IsComparisonPoint.weightedForcing_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsComparisonPoint.weightedForcing_eq (hP : P.Spec)\n    (h : S.IsComparisonPoint P D χ ν ψ t x) {ρ : ℝ^2 → ℝ} (hρ : ρ x ≠ 0) (i : Fin 3) :\n    S.weightedForcing P D χ ν ρ i x t =\n      P.weightedForcing D.approx (S.remainder t) (S.perturbation P χ ν t)\n          (S.finiteRankPart P D χ ν t) (residualOperator P D (S.coefficient P D χ ν) t)\n          (fun y ↦ ψ y - S.modeStream t y) ψ ρ i x +\n        ρ x * (S.comparisonForcing P D χ ν ψ t).component i x +\n        (S.remainder t).component i x * fderiv ℝ ρ x (S.velocityDifference P ψ t x) := by",
+            "line": 847
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ForcingComparison.lean",
+            "fragment": "L847"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_innerComparisons",
+        "module": "Euler.BoundaryBlowup.Stability.InnerInputs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_innerComparisons",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_innerComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D b) (hγ : γ ≤ 1 / 32) :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ InnerComparisons P D B χ ν₂ K ν₁ γ := by",
+            "line": 214
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/InnerInputs.lean",
+            "fragment": "L214"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_twoPointFar",
+        "module": "Euler.BoundaryBlowup.Stability.FarXiForcing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_twoPointFar",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_twoPointFar {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b)\n    {χ : ℝ → ℝ} {ν₂ : ℝ} :\n    ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,\n        IsHalfPlaneStream (S.remainder t).omega ψ₁ →\n        IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j, j ≠ 0 →\n        ∀ q ∈ (EnergyComponent.holder j).domain,\n          (‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) →\n          ν / 2 ≤ max ‖q.1‖ ‖q.2‖ →\n          (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤\n            B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-farPairExponent)) := by",
+            "line": 830
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarXiForcing.lean",
+            "fragment": "L830"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_bootstrapEstimates",
+        "module": "Euler.BoundaryBlowup.Stability.InnerInputs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_bootstrapEstimates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_bootstrapEstimates (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D b) (hγ0 : 0 < γ) (hγf : γ ≤ farPairExponent) :\n    ∃ C₁ ν₁, 1 ≤ ν₁ ∧ BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ := by",
+            "line": 594
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/InnerInputs.lean",
+            "fragment": "L594"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
+        "module": "Euler.BoundaryBlowup.Stability.FiniteRankVorticity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :\n    ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D χ ν₂ CV ν₁' := by",
+            "line": 635
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankVorticity.lean",
+            "fragment": "L635"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_rateEstimate",
+        "module": "Euler.BoundaryBlowup.Stability.Rate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_rateEstimate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_rateEstimate (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ CV ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)\n    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) :\n    ∃ C₂ ν₁', ν₁ ≤ ν₁' ∧ RateEstimate P D χ ν₂ C₂ ν₁' γ := by",
+            "line": 644
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Rate.lean",
+            "fragment": "L644"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.outerCharacteristics",
+        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.outerCharacteristics",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem outerCharacteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) {ν₂ ν₁ : ℝ} (hν₁ : 4 * b.support < ν₁)\n    (hν₁0 : 0 < ν₁) : OuterCharacteristics P D χ ν₂ ν₁ := by",
+            "line": 447
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "fragment": "L447"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
+        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem outerEstimate_of_characteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) {ν₂ CV C₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ : 0 < γ)\n    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁)\n    (hR : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)\n    (hcl : 0 ≤ P.spatialRate) :\n    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D χ ν₂ CG (farDampingMargin P / 2) ν₁' := by",
+            "line": 514
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "fragment": "L514"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.farDampingMargin_pos",
+        "module": "Euler.BoundaryBlowup.Stability.NonlinearStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.farDampingMargin_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem farDampingMargin_pos (hP : P.Spec) (C : Certificates P D B) : 0 < farDampingMargin P := by",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/NonlinearStability.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_closingEstimates",
+        "module": "Euler.BoundaryBlowup.Stability.SplitConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_closingEstimates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_closingEstimates (hP : P.Spec) (C : Certificates P D B) {ν₂ : ℝ} :\n    ∃ ν₁ : ℝ, 1 ≤ ν₁ ∧ ClosingEstimates P D χ ν₂ ν₁ := by",
+            "line": 815
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitConstruction.lean",
+            "fragment": "L815"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_velocityGrowth",
+        "module": "Euler.BoundaryBlowup.Stability.SublinearVelocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_velocityGrowth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_velocityGrowth (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :\n    ∃ A ν₁', 0 ≤ A ∧ ν₁ ≤ ν₁' ∧ VelocityGrowth P D χ ν₂ ν₁' A (1 / 32) := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SublinearVelocity.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.forall_isSupportSmall_and_isOutgoing",
+        "module": "Euler.BoundaryBlowup.Stability.Persistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.forall_isSupportSmall_and_isOutgoing",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forall_isSupportSmall_and_isOutgoing (hadm : S.IsAdmissible P χ ν S₀ k α ω₀ θ₀ T)\n    (E : ClosingEstimates P D χ ν₂ ν₁) (hν : ν₁ ≤ ν) (hδ : δ ≤ ν₁⁻¹)\n    (hG : VelocityGrowth P D χ ν₂ νG A δu) (hGν : νG ≤ ν) (hGδ : δ ≤ νG⁻¹)\n    (hboot : ∀ S' : SplitHistory, S'.IsBootstrapHistory P D χ ν ν₂ δ →\n      ∀ t ∈ Icc 0 S'.horizon, S'.energy P χ ν t < ENNReal.ofReal energyThreshold ∧\n        ∀ k, |S'.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k)\n    (hcont : ∀ S' : SplitHistory, S'.IsBootstrapHistory P D χ ν ν₂ δ →\n      ContinuousOn (S'.energy P χ ν) (Icc 0 S'.horizon))\n    (hsupp0 : ν ≤ S.support 0)\n    (hm : 0 < min δ (min ν₂ (1 / 4 ^ 6)))\n    (hzero : S.scale 0 * (1 + S.support 0) ≤ min δ (min ν₂ (1 / 4 ^ 6)) / 2)\n    (hcontrol : ∀ t₀ ∈ lifeSpan T, (∀ t ∈ Ico 0 t₀, S.IsSupportSmall ν₂ δ t) →\n      (∀ t ∈ Ico 0 t₀, S.HasVelocityGrowth A δu t) →\n      ∀ t ∈ Ico 0 t₀, S.scale t * (1 + S.support t) ≤ min δ (min ν₂ (1 / 4 ^ 6)) / 2)\n  …",
+            "line": 166,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Persistence.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_finiteRankBound",
+        "module": "Euler.BoundaryBlowup.Stability.FiniteRankBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_finiteRankBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_finiteRankBound (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ C₃ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)\n    (hγ : 0 < γ) (hR : ResidualJetEstimate P D χ ν₂ C₃ ν₁ γ) :\n    ∃ ν₁', ν₁ ≤ ν₁' ∧ FiniteRankBound P D χ ν₂ ν₁' := by",
+            "line": 528
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankBounds.lean",
+            "fragment": "L528"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsWallNormalizationSetting.eq_top_of_forall_near",
+        "module": "Euler.BoundaryBlowup.Stability.GlobalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsWallNormalizationSetting.eq_top_of_forall_near",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_top_of_forall_near {P : FrozenProfile} (hP : P.Spec) {χ : ℝ → ℝ}\n    (hχ : IsTruncationCutoff χ) {ν : ℝ} (hν : 0 < ν) {T : ℝ≥0∞}\n    (hlife : lifeSpan T = wallRescaledTimes Q J ∩ Ici 0)\n    (hcont : T ≠ ⊤ → ∀ M ρ : ℝ, ρ < 1 / 16 → ¬ ∀ σ ∈ lifeSpan T,\n      |(wallRescaling Q J C₀).spatialRate σ| ≤ M ∧ |(wallRescaling Q J C₀).vorticityRate σ| ≤ M ∧\n      (∀ x ∈ upperHalfPlane ∩\n          Metric.ball (0 : ℝ^2) (1 / (4 * (wallRescaling Q J C₀).spatialScale σ)),\n        ‖fderiv ℝ (rescaledVelocity ((wallRescaling Q J C₀).spatialScale σ) (fun q ↦\n          (wallRescaledSolution Q J C₀).streamFunction q σ)) x‖ ≤ M) ∧\n      (∀ x ∈ upperHalfPlane,\n        ‖fderiv ℝ (fun y ↦ (wallRescaledSolution Q J C₀).temperature y σ) x‖ ≤ M) ∧\n      IsWallSupportedAt (wallRescaledSolution Q J C₀)\n        (ρ / (wallRescaling Q J C₀).spatialScale σ) σ)\n    (hcl : ∀ σ ∈ lifeSpan T, (wallRescaling Q J C₀).spatialRate σ = P.spatialRate)\n  …",
+            "line": 87,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/GlobalExistence.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isGlobalWallSolution",
+        "module": "Euler.BoundaryBlowup.Stability.Closing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isGlobalWallSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isGlobalWallSolution {P : FrozenProfile} {D : FiniteRankData}\n    (hP : P.Spec) (hcl : 0 < P.spatialRate) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ)\n    {ν₂ C₂ ν₁ νR νG γ A δu : ℝ} (E : ClosingEstimates P D χ ν₂ ν₁)\n    (hR : RateEstimate P D χ ν₂ C₂ νR γ) (hG : VelocityGrowth P D χ ν₂ νG A δu) (hA : 0 ≤ A)\n    (hδu : δu ∈ Ioo 0 1) (hF : FiniteRankBound P D χ ν₂ νG)\n    (hLip : FiniteRankLipschitz P D χ ν₂ νG)\n    {ν δ : ℝ} (hν : ν₁ ≤ ν) (hν2 : 2 ≤ ν) (hδν : δ ≤ ν₁⁻¹) (hRν : νR ≤ ν) (hRδ : δ ≤ νR⁻¹)\n    (hGν : νG ≤ ν) (hGδ : δ ≤ νG⁻¹)\n    (hEc : ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →\n      ContinuousOn (S.energy P χ ν) (Icc 0 S.horizon))\n    (hboot : ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon,\n      S.energy P χ ν t < ENNReal.ofReal energyThreshold ∧\n        ∀ k, |S.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k)\n    (hout : A * ν ^ (1 - δu) ≤ P.spatialRate * ν / 4)\n  …",
+            "line": 220,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "fragment": "L220"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_closing_of_certificates",
+        "module": "Euler.BoundaryBlowup.Stability.Closing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_closing_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_closing_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (C : Certificates P D B) (hP : P.Spec) {bV : D.Mode → ℝ}\n    (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ}\n    (hχ : IsTruncationCutoff χ) {ν₂ C₁ ν₁ γ : ℝ} (hν₂ : 0 < ν₂) (hν₁ : 1 ≤ ν₁)\n    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (H : BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ)\n    (E : ClosingEstimates P D χ ν₂ ν₁) :\n    ∃ ν₀ : ℝ, 2 ≤ ν₀ ∧ ∀ ν, ν₀ ≤ ν → ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧ 32 * ε * S₀ ≤ 1 ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n  …",
+            "line": 558,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "fragment": "L558"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.stability_of_certificates",
+        "module": "Euler.BoundaryBlowup.Stability.Closing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.stability_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stability_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (C : Certificates P D B) (hP : P.Spec) {bV : D.Mode → ℝ}\n    (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ : ℝ}\n    (hν₂ : 0 < ν₂) : Stability P := by",
+            "line": 672
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "fragment": "L672"
+          }
+        }
+      }
+    }
+  ]
+}

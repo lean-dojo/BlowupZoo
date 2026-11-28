@@ -1,0 +1,90 @@
+{
+  "id": "ch1:theorem-1",
+  "kind": "theorem",
+  "relation": "hasPart",
+  "note": "Boussinesq.BoundaryBlowup.blowupFromBounds, Boussinesq.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 1 as an implication: for every profile, finite-rank data and budgets with the four hypotheses P.Spec, D.Spec P B, VelocityEstimates P D B and NumericalBounds P D B, blowupFromBounds proves the proposition FiniteTimeBlowup. The hypotheses state, in the form the Lean proof uses, the properties of the profile, the velocity estimates of Part II, Lemma 2.3, and the inequalities of Part I, Appendix D and of Part II, which the papers establish with computer assistance for their profile. Lean proves them for no profile, so it does not prove Theorem 1. The sentences on near self-similarity and stability are Theorems 3 and 4, stabilityFromBounds and finiteRankStabilityFromBounds. Boussinesq.BoundaryBlowup.FiniteTimeBlowup (in part): The first sentence of Theorem 1 as a proposition: smooth, compactly supported data with the symmetry (Sym), a time T > 0 and a classical solution on [0, T) whose velocity is in L² of the half-plane, whose vorticity is bounded and whose fields are smooth up to the boundary at every t < T, and the supremum of |ω(t)| over the half-plane tends to infinity as t → T⁻. One datum stands for the family of data, and the singularity is read as the unbounded vorticity. Lean proves the proposition only under the hypotheses of blowupFromBounds.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.155556, 0.310292, 0.688895, 0.108421]
+      },
+      "title": "Part I, Theorem 1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.310292, 0.844443, 0.310292, 0.844443, 0.326512, 0.155556, 0.326512],
+            [0.155556, 0.325388, 0.844451, 0.325388, 0.844451, 0.342763, 0.155556, 0.342763],
+            [0.155556, 0.339778, 0.844451, 0.339778, 0.844451, 0.357857, 0.155556, 0.357857],
+            [0.155556, 0.355577, 0.844445, 0.355577, 0.844445, 0.371798, 0.155556, 0.371798],
+            [0.155556, 0.370672, 0.844447, 0.370672, 0.844447, 0.386892, 0.155556, 0.386892],
+            [0.155556, 0.385766, 0.84444, 0.385766, 0.84444, 0.401987, 0.155556, 0.401987],
+            [0.155556, 0.399393, 0.786476, 0.399393, 0.786476, 0.418713, 0.155556, 0.418713]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteTimeBlowup",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteTimeBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ ω₀ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport ω₀ ∧\n    HasCompactSupport θ₀ ∧ IsSymmetricData ω₀ θ₀ ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ sol : VorticityStreamFields,\n      IsClassicalVorticityStreamSolutionOn sol (Ico 0 T) ∧ HasInitialData sol ω₀ θ₀ ∧\n      (∀ t ∈ Ico 0 T,\n        MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane) ∧\n        supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) < ⊤ ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1}) ∧\n      Tendsto (fun t ↦ supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t)) (𝓝[<] T) (𝓝 ⊤)",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    }
+  ]
+}

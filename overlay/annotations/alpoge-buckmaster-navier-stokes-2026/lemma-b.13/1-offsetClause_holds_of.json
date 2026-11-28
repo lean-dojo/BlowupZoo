@@ -1,0 +1,115 @@
+{
+  "id": "ab-ns:lemma-b.13",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Breakdown.CellReduction.Instantiation.offsetClause_holds_of (related): The clause adjoint_offset, which is (7.34), from an offset expansion entry: the pairing of the residual with ψ_j is split at a radius, the part inside the ball is a polynomial of degree two in α, and the bound follows on the parameter set. It assumes three statements that other modules prove. Breakdown.CellLayerSystem.CellSystemCondition (in part): The hypothesis of the lemma as a field of a cell system: 1/S(α) and β^a(α) are affine in α on K; for every j ∈ J the numbers of the entry enclose the coefficients of the expansion in α of V_j·β^a(α) − ⟨F^a_α, ψ_j⟩, with the pairing over one period and the ball |y| ≤ r_χ; one number bounds the residual and one ψ_j outside the ball; and o_j is the sum (B.59) that these numbers give.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 69,
+        "rect": [0.132026, 0.145554, 0.735956, 0.023007]
+      },
+      "title": "Lemma B.13",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 69,
+        "rect": [0.524919, 0.335847, 0.279589, 0.018054]
+      },
+      "title": "Lemma B.13",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellReduction.Instantiation.offsetClause_holds_of",
+        "module": "NavierStokes.Unforced.CellReduction.InstOffsetClause"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellReduction.Instantiation.offsetClause_holds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem offsetClause_holds_of (hStep : StepPhaseHolds) (hPR : PressureFieldRegularHolds)\n    (hBall : OffsetBallIdentityHolds) : OffsetClauseHolds := by",
+            "line": 320
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/InstOffsetClause.lean",
+            "fragment": "L320"
+          }
+        }
+      }
+    }
+  ]
+}

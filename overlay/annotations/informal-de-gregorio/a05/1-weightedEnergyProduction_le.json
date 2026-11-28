@@ -1,0 +1,89 @@
+{
+  "id": "informal-de-gregorio:a05",
+  "kind": "lemma",
+  "note": "Statement A.5 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 31,
+        "rect": [0.117158, 0.32086, 0.510998, 0.026576]
+      },
+      "title": "Statement A.5: The energy inequality and the condition (4.48)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.32086, 0.157411, 0.32086, 0.157411, 0.347436, 0.117158, 0.347436],
+            [0.17041, 0.32086, 0.628156, 0.32086, 0.628156, 0.347436, 0.17041, 0.347436]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.SpatialNonlinear.weightedEnergyProduction_le",
+        "module": "DeGregorio.Stability.SpatialNonlinear.Production"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.SpatialNonlinear.weightedEnergyProduction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergyProduction_le {error : ℝ}\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x)\n    (herror : √(weightedEnergySquared originCutoff rightCutoff f₀ F) ≤ error) :\n    weightedEnergyProduction originCutoff rightCutoff f₀ q c₀ c u₀ u ≤\n      -(energyDecay / 2) * E² + nonlinearCoefficient * E ^ 3 + error * E :=",
+            "line": 258
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/SpatialNonlinear/Production.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.weightedEnergySquared",
+        "module": "DeGregorio.Stability.EnergyEstimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.weightedEnergySquared",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def weightedEnergySquared : ℝ :=\n  E₀ + energyMix * E₁",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EnergyEstimate.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    }
+  ]
+}

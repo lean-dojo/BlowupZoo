@@ -1,0 +1,602 @@
+{
+  "id": "informal-torus-euler:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Choosing the wavelengths and the times: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.11625, 0.537776, 0.523884, 0.060402]
+      },
+      "title": "Section 10: Choosing the wavelengths and the times",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.166995, 0.537776, 0.640134, 0.537776, 0.640134, 0.568657, 0.166995, 0.568657],
+            [0.11625, 0.573609, 0.37325, 0.573609, 0.37325, 0.598178, 0.11625, 0.598178]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemma13_slowOrders",
+        "module": "Euler.Torus.Paper.ParameterAndLaunchStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemma13_slowOrders",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma13_slowOrders (b : ℕ) (B freq : ℕ → ℝ) (q : ℕ → ℕ)\n    (hb : 1 ≤ b) (hq : q 1 = 1) (hInitial : B 1 ≤ freq 0)\n    (hFrequency : ∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1)))\n    (hMaximum : ∀ i,\n      IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2)))\n    (hPositive : ∀ s, 1 ≤ s → 0 < B s)\n    (hFloor : ∀ s, 1 ≤ s → 4 * (frequencyExponent b (s + 1) : ℝ) ^ 3 ≤ Real.log (B s)) :\n    (∀ i, q (i + 1) ≤ q (i + 2) ∧ q (i + 2) ≤ q (i + 1) + 1) ∧\n      Tendsto q atTop atTop ∧ ∀ i, 4 * Real.log (freq (i + 3)) ≤ (Real.log (freq i)) ^ 2 := by",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParameterAndLaunchStatements.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencyExponent",
+        "module": "Euler.Torus.Schedule.FrequencySchedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencyExponent",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def frequencyExponent (b s : ℕ) : ℕ :=\n  320 * b * (s + 1)",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencySchedule.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_exists",
+        "module": "Euler.Torus.Schedule.Existence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_exists (b : ℕ) (B : ℕ → ℝ) (N : ℝ)\n    (hb : 1 ≤ b) (hN : 1 ≤ N) (hInit : B 1 ≤ N) :\n    ∃ (q : ℕ → ℕ) (freq : ℕ → ℝ), q 1 = 1 ∧ freq 0 = N ∧\n      (∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1))) ∧\n      (∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2))) := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/Existence.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_order_steps",
+        "module": "Euler.Torus.Schedule.FrequencySchedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_order_steps",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_order_steps (B freq : ℕ → ℝ) (q : ℕ → ℕ)\n    (hqInit : q 1 = 1) (hInit : B 1 ≤ freq 0) (hFreqMono : Monotone freq)\n    (hMax : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2)))\n    (i : ℕ) : q (i + 1) ≤ q (i + 2) ∧ q (i + 2) ≤ q (i + 1) + 1 := by",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencySchedule.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_frequency_tendsto_atTop",
+        "module": "Euler.Torus.Schedule.Growth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_frequency_tendsto_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_frequency_tendsto_atTop (b : ℕ) (q : ℕ → ℕ) (freq : ℕ → ℝ)\n    (hb : 1 ≤ b) (hInit : 1 < freq 0)\n    (hFreq : ∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1))) :\n    Tendsto freq atTop atTop := by",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/Growth.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_order_tendsto_atTop",
+        "module": "Euler.Torus.Schedule.Growth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_order_tendsto_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_order_tendsto_atTop (B freq : ℕ → ℝ) (q : ℕ → ℕ)\n    (hqInit : q 1 = 1) (hInit : B 1 ≤ freq 0) (hFreqMono : Monotone freq)\n    (hFreqGrowth : Tendsto freq atTop atTop)\n    (hMax : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2))) :\n    Tendsto q atTop atTop := by",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/Growth.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_three_log_steps",
+        "module": "Euler.Torus.Schedule.FrequencySchedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_three_log_steps",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_three_log_steps (b : ℕ) (q : ℕ → ℕ) (freq L : ℕ → ℝ)\n    (hFreq : ∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1)))\n    (hL : ∀ i, L i = 4 * Real.log (freq (i + 1))) (i : ℕ) :\n    L (i + 2) =\n      4 * (frequencyExponent b (q (i + 1)) : ℝ) *\n        (frequencyExponent b (q (i + 2)) : ℝ) *\n        (frequencyExponent b (q (i + 3)) : ℝ) * Real.log (freq i) := by",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencySchedule.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_log_bound_of_maxima",
+        "module": "Euler.Torus.Schedule.FrequencySchedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_log_bound_of_maxima",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_log_bound_of_maxima (b : ℕ) (q : ℕ → ℕ) (B freq L : ℕ → ℝ)\n    (hb : 1 ≤ b) (hqInit : q 1 = 1) (hInit : B 1 ≤ freq 0)\n    (hFreq : ∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1)))\n    (hL : ∀ i, L i = 4 * Real.log (freq (i + 1)))\n    (hMax : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2)))\n    (hBPos : ∀ s, 1 ≤ s → 0 < B s)\n    (hFloor : ∀ s, 1 ≤ s → 4 * (frequencyExponent b (s + 1) : ℝ) ^ 3 ≤ Real.log (B s))\n    (i : ℕ) : L (i + 2) ≤ (Real.log (freq i)) ^ 2 := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencySchedule.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.fixedOrderThreshold",
+        "module": "Euler.Torus.Schedule.ThresholdSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.fixedOrderThreshold",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def fixedOrderThreshold {ι : Type*} [Fintype ι]\n    (b : ℕ) (cost : ι → ℕ → ℕ → ℝ) (s : ℕ) : ℝ :=\n  max (Real.exp (4 * (frequencyExponent b (s + 1) : ℝ) ^ 3)) (fixedOrderCostSum b cost s)",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ThresholdSelection.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_frequencySchedule_with_fixedOrderCosts",
+        "module": "Euler.Torus.Schedule.ThresholdSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_frequencySchedule_with_fixedOrderCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_frequencySchedule_with_fixedOrderCosts {ι : Type*} [Fintype ι]\n    (b : ℕ) (cost : ι → ℕ → ℕ → ℝ) (N : ℝ)\n    (hb : 1 ≤ b) (hN : fixedOrderThreshold b cost 1 ≤ N) :\n    ∃ (q : ℕ → ℕ) (freq : ℕ → ℝ),\n      q 1 = 1 ∧ freq 0 = N ∧\n      (∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1))) ∧\n      (∀ i, IsGreatest\n        {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ fixedOrderThreshold b cost s ≤ freq i} (q (i + 2))) ∧\n      Tendsto freq atTop atTop ∧ Tendsto q atTop atTop ∧\n      (∀ i, q (i + 1) ≤ q (i + 2) ∧ q (i + 2) ≤ q (i + 1) + 1) ∧\n      (∀ i, 4 * Real.log (freq (i + 3)) ≤ (Real.log (freq i)) ^ 2) ∧\n      ∀ i k m p, m ≤ 7 * frequencyExponent b (q (i + 2)) →\n        p ≤ 7 * frequencyExponent b (q (i + 2)) → |cost k m p| ≤ freq i := by",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ThresholdSelection.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.inductionHalfLength",
+        "module": "Euler.Torus.Schedule.InductionBudget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.inductionHalfLength",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def inductionHalfLength (freq : ℕ → ℝ) (i : ℕ) : ℝ :=\n  freq i ^ (-1 / 8 : ℝ) * (4 * Real.log (freq (i + 3))) ^ 3",
+            "line": 237
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionBudget.lean",
+            "fragment": "L237"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_halfLength_bounds",
+        "module": "Euler.Torus.Schedule.InductionBudget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_halfLength_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_halfLength_bounds :\n    ∃ N₀ : ℝ, ∀ (b : ℕ) (q : ℕ → ℕ) (B freq : ℕ → ℝ),\n      1 ≤ b → q 1 = 1 → B 1 ≤ freq 0 → N₀ ≤ freq 0 →\n      (∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1))) →\n      (∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2))) →\n      (∀ s, 1 ≤ s → 0 < B s) →\n      (∀ s, 1 ≤ s → 4 * (frequencyExponent b (s + 1) : ℝ) ^ 3 ≤ Real.log (B s)) →\n      ∀ i, 0 < inductionHalfLength freq i ∧\n        inductionHalfLength freq i ≤ freq i ^ (-1 / 16 : ℝ) ∧\n        4 * inductionHalfLength freq (i + 1) ≤ inductionHalfLength freq i := by",
+            "line": 259
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionBudget.lean",
+            "fragment": "L259"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.activationTimes_converge",
+        "module": "Euler.Torus.Schedule.ActivationTimes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.activationTimes_converge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem activationTimes_converge {t τ : ℕ → ℝ} (ht0 : 0 ≤ t 0)\n    (hτ : ∀ j, 0 < τ j) (hquarter : ∀ j, 4 * τ (j + 1) ≤ τ j)\n    (hstep : ∀ j, 0 ≤ t (j + 1) - t j ∧ t (j + 1) - t j ≤ τ j)\n    (hlater : ∀ j, ∃ k, t j < t k) :\n    ∃ T : ℝ, 0 < T ∧ Tendsto t atTop (𝓝 T) ∧\n      ∀ j, 0 < T - t j ∧ T - t j ≤ (4 / 3 : ℝ) * τ j ∧ T < t j + 2 * τ j := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ActivationTimes.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.couplingRatioOfGain",
+        "module": "Euler.Torus.Schedule.InductionScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.couplingRatioOfGain",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def couplingRatioOfGain (L : ℝ) : ℝ := (L ^ 2)⁻¹",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionScales.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_gain_ratio",
+        "module": "Euler.Torus.Schedule.InductionScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_gain_ratio",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_gain_ratio\n    (b : ℕ) (q : ℕ → ℕ) (freq L : ℕ → ℝ) (i : ℕ)\n    (hb : 1 ≤ b) (hq : 1 ≤ q (i + 2)) (hpos : 1 < freq (i + 1))\n    (hfreq : freq (i + 2) = freq (i + 1) ^ frequencyExponent b (q (i + 2)))\n    (hL : ∀ j, L j = 4 * Real.log (freq (j + 1))) :\n    L (i + 1) / L i = (frequencyExponent b (q (i + 2)) : ℝ) ∧ 640 * L i ≤ L (i + 1) := by",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionScales.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.couplingRatioOfGain_step",
+        "module": "Euler.Torus.Schedule.InductionScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.couplingRatioOfGain_step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem couplingRatioOfGain_step {L LNext : ℝ} (hL : 0 < L) (hstep : 640 * L ≤ LNext) :\n    couplingRatioOfGain LNext =\n        (L / LNext) ^ 2 * couplingRatioOfGain L ∧\n      couplingRatioOfGain LNext ≤ couplingRatioOfGain L / 32 ∧\n      (couplingRatioOfGain L * couplingRatioOfGain LNext) ^ (-1 / 2 : ℝ) =\n        L * LNext ∧ L * LNext ≤ LNext ^ 2 := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionScales.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.firstCoupling_pi_bounds",
+        "module": "Euler.Torus.Schedule.InductionScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.firstCoupling_pi_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem firstCoupling_pi_bounds\n    (ν ε : ℕ → ℝ) (hν : ∀ i, 0 < ν i) (hε : ∀ i, 0 ≤ ε i)\n    (hratio : ∀ i, ε (i + 1) ≤ ε i / 32)\n    (hlocal : ∀ i, |Real.log (ν (i + 1) / ν i)| ≤ 2 * ε i)\n    (hstart : ν 0 = 2 * Real.pi) (hsmall : 4 * ε 0 ≤ Real.log 2) (n : ℕ) :\n    Real.pi ≤ ν n ∧ ν n ≤ 4 * Real.pi := by",
+            "line": 251
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionScales.lean",
+            "fragment": "L251"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_residual_exponent",
+        "module": "Euler.Torus.Schedule.FrequencyLattice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_residual_exponent",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_residual_exponent {freq : ℝ} (hfreq : 0 ≤ freq) (b qNext : ℕ) :\n    freq ^ (-2 * ((6 * frequencyExponent b qNext : ℕ) : ℝ) / 3) =\n      (freq ^ frequencyExponent b qNext) ^ (-4 : ℝ) := by",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencyLattice.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_step_constant_budget",
+        "module": "Euler.Torus.Schedule.ThresholdSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_step_constant_budget",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_step_constant_budget {μ B : ℝ} {b q : ℕ}\n    (hb : 1 ≤ b) (hμ : 1 ≤ μ) (hB : B ≤ μ) :\n    let D := μ ^ 9\n    let freq := μ ^ frequencyExponent b q\n    B * D ^ b ≤ μ ^ (10 * b) ∧\n      μ ^ (10 * b) ≤ freq ^ (1 / 32 : ℝ) ∧\n      (B * D ^ b) * μ ≤ freq ^ (1 / 16 : ℝ) := by",
+            "line": 220
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ThresholdSelection.lean",
+            "fragment": "L220"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_tail_absorption",
+        "module": "Euler.Torus.Schedule.FrequencyLattice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_tail_absorption",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_tail_absorption {μ : ℝ} {b q qNext : ℕ}\n    (hμ : 2 ≤ μ) (hb : 1 ≤ b) :\n    let freq := μ ^ frequencyExponent b q\n    let P := 6 * frequencyExponent b qNext\n    9 * μ * freq ^ (5 * (2 - (P : ℝ)) + 4 * ((P : ℝ) + 1)) ≤\n      (freq ^ frequencyExponent b qNext) ^ (-5 : ℝ) := by",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/FrequencyLattice.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_induction_amplification_step_comparison",
+        "module": "Euler.Torus.Schedule.InductionAmplificationSmallness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_induction_amplification_step_comparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_induction_amplification_step_comparison (C₀ : ℕ) (A c C : ℝ)\n    (hA : 0 ≤ A) (hc : 0 < c) (hC : 0 ≤ C) :\n    ∃ N₀ : ℝ, 1 < N₀ ∧\n      ∀ {old μ ν r L LNext B Bt E δ : ℝ} {b q : ℕ},\n        N₀ ≤ μ → 1 ≤ b → 1 ≤ old → μ = old ^ frequencyExponent b q →\n        1 ≤ ν → c * μ ^ (1 / 8 : ℝ) ≤ r → r ≤ C * μ ^ (1 / 8 : ℝ) * L →\n        Real.log μ ≤ L → L ≤ LNext → LNext ≤ (Real.log μ) ^ 2 →\n        0 ≤ B → B ≤ old ^ 9 → Bt ≤ old ^ 18 → E ≤ μ ^ (-1 / 4 : ℝ) → 0 ≤ δ →\n        let halfTime := μ ^ (-1 / 8 : ℝ) * LNext ^ 3\n        let T := 2 * r * halfTime\n        let ε := couplingRatioOfGain L\n        δ ≤ A * (2 * halfTime * (B ^ 2 + Bt) / (ν * ε) + B / r + E / ν) →\n        2 ≤ T ∧ (C₀ : ℝ) * ε ≤ 1 ∧ (C₀ : ℝ) * T ^ C₀ * δ ≤ ε := by",
+            "line": 374
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/InductionAmplificationSmallness.lean",
+            "fragment": "L374"
+          }
+        }
+      }
+    }
+  ]
+}

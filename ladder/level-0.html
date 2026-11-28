@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="For p &gt; 1 and u₀ &gt; 0 the solution of u′ = u^p from u₀ is u(t) = ((p − 1)(T − t))^(−1/(p−1)) with T = u₀^(1−p)/(p − 1), and it tends to infinity as t increases to T. Every solution with this initial value on a closed interval [0, T′] has T′ &lt; T and agrees with this formula there." name="description"/>
+<title>Level 0: An ordinary differential equation · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Level 0: An ordinary differential equation · BlowupZoo" property="og:title"/>
+<meta content="For p &gt; 1 and u₀ &gt; 0 the solution of u′ = u^p from u₀ is u(t) = ((p − 1)(T − t))^(−1/(p−1)) with T = u₀^(1−p)/(p − 1), and it tends to infinity as t increases to T. Every solution with this initial value on a closed interval [0, T′] has T′ &lt; T and agrees with this formula there." property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link href="../assets/constants/graph.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html">The zoo</a><a href="../ladder/index.html" aria-current="page">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The ladder</a> · <a href="index.html#ladder-power-ode">Level 0 in the index</a></p>
+<h1>Level 0. An ordinary differential equation</h1>
+<p class="note"><a href="../sheets/level-0.pdf">Statement sheet (PDF)</a> · <a href="../overlay/fluid-blowup-ladder/viewer/index.html#page=2">Read the paper with the Lean side by side</a> · <a href="../overlay/fluid-blowup-ladder/viewer/index.html#page=5">Read the ladder notes with the Lean side by side</a></p>
+<p class="lead">For <span class="tex"><span data-latex="p &gt; 1"><i>p</i> &gt; 1</span></span> and <span class="tex"><span data-latex="u_0 &gt; 0"><i>u</i><sub>0</sub> &gt; 0</span></span> the solution of <span class="tex"><span data-latex="u&#x27; = u^p"><i>u</i>′ = <i>u</i><sup><i>p</i></sup></span></span> from <span class="tex"><span data-latex="u_0"><i>u</i><sub>0</sub></span></span> is <span class="tex"><span data-latex="u(t) = ((p-1)(T-t))^{-1/(p-1)}"><i>u</i>(<i>t</i>) = ((<i>p</i> − 1)(<i>T</i> − <i>t</i>))<sup>−1/(<i>p</i>−1)</sup></span></span> with <span class="tex"><span data-latex="T = u_0^{1-p}/(p-1)"><i>T</i> = <i>u</i><sub>0</sub><sup>1−<i>p</i></sup>/(<i>p</i> − 1)</span></span>, and it tends to infinity as <span class="tex"><span data-latex="t"><i>t</i></span></span> increases to <span class="tex"><span data-latex="T"><i>T</i></span></span>. Every solution with this initial value on a closed interval <span class="tex"><span data-latex="[0, T&#x27;]">[0, <i>T</i>′]</span></span> has <span class="tex"><span data-latex="T&#x27; &lt; T"><i>T</i>′ &lt; <i>T</i></span></span> and agrees with this formula there.</p>
+<div class="equation"><span class="tex"><span data-latex="u&#x27; = u^p, \qquad u(0) = u_0" data-display="true"><i>u</i>′ = <i>u</i><sup><i>p</i></sup>,   <i>u</i>(0) = <i>u</i><sub>0</sub></span></span></div>
+<p class="note">The entry of the zoo: <a href="../zoo/power-ode.html">The equation <span class="tex"><span data-latex="u&#x27; = u^p"><i>u</i>′ = <i>u</i><sup><i>p</i></sup></span></span>: blowup at an exact time</a>, classical.</p>
+<p><button class="btn cw-open" type="button" data-cw-row="power-ode" data-cw-paper="" aria-haspopup="dialog" aria-controls="cw-dialog">Vary constants</button></p>
+<h2 id="informalization-power-ode">Informalization</h2>
+<p>Separate variables and integrate. The inverse power of the solution decreases linearly to zero, so the solution itself goes to infinity at a finite time. The explicit formula also gives uniqueness up to that time.</p>
+<p>See the ladder notes, <a href="informalizations/ladder.pdf#page=5">page 5</a>.</p>
+<h2 id="lean">Lean statements and code</h2>
+<div class="statement"><p class="statement-head"><code>PowerODE.<wbr/>blowup</code><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean#L65">PowerODE/<wbr/>Blowup.<wbr/>lean:65</a></p><pre tabindex="0"><code class="language-lean"><span class="lean-keyword">theorem</span> blowup (hp : <span class="lean-number">1</span> <span class="lean-operator">&lt;</span> p) (hu₀ : <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> u₀) :
+    <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> odeBlowUpTime p u₀ <span class="lean-operator">∧</span> odeSolution p u₀ <span class="lean-number">0</span> <span class="lean-operator">=</span> u₀ <span class="lean-operator">∧</span>
+      (<span class="lean-operator">∀</span> t <span class="lean-operator">&lt;</span> odeBlowUpTime p u₀, HasDerivAt (odeSolution p u₀) (odeSolution p u₀ t <span class="lean-operator">^</span> p) t) <span class="lean-operator">∧</span>
+      NormBlowsUpAt (odeSolution p u₀) (odeBlowUpTime p u₀) <span class="lean-operator">∧</span>
+      <span class="lean-operator">∀</span> ⦃T : ℝ⦄ ⦃u : ℝ <span class="lean-operator">→</span> ℝ⦄, <span class="lean-number">0</span> <span class="lean-operator">≤</span> T <span class="lean-operator">→</span> u <span class="lean-number">0</span> <span class="lean-operator">=</span> u₀ <span class="lean-operator">→</span> ContinuousOn u (Icc <span class="lean-number">0</span> T) <span class="lean-operator">→</span>
+        (<span class="lean-operator">∀</span> t <span class="lean-operator">∈</span> Ico <span class="lean-number">0</span> T, HasDerivWithinAt u (u t <span class="lean-operator">^</span> p) (Ici t) t) <span class="lean-operator">→</span>
+        T <span class="lean-operator">&lt;</span> odeBlowUpTime p u₀ <span class="lean-operator">∧</span> EqOn u (odeSolution p u₀) (Icc <span class="lean-number">0</span> T)</code></pre></div>
+<dl class="facts"><dt>Lean theorem</dt><dd><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean#L65"><code>PowerODE.<wbr/>blowup</code></a></dd><dt>Lean proof</dt><dd>written here, one of the seven model problems</dd><dt>Lines by place</dt><dd>14 in <code>PowerODE/</code> and 176 in PDEAtlas</dd><dt>Certified computations</dt><dd>none</dd><dt>Size</dt><dd>19 declarations, 190 lines of Lean</dd><dt>Build</dt><dd>1 module, 7.3 s of recorded build time</dd><dt>Constants</dt><dd><a href="../constants/index.html#family-power-ode">8 constants and 1 condition</a><small>The numbers of its proofs, with their best values and whether Lean proves them.</small></dd><dt>On the map</dt><dd><a href="../map/index.html#row-power-ode">See its folder and what its main theorem reaches</a></dd></dl>
+<dialog id="cw-dialog" aria-labelledby="cw-dialog-title"><header><h2 id="cw-dialog-title">Vary the constants</h2><form method="dialog"><button class="btn">Close</button></form></header><section id="what-if" aria-label="Constant dependencies" data-up="../" data-proof="" hidden>
+<div class="cw-papers" id="cw-papers" role="group" aria-label="Choose a paper" hidden></div>
+<div class="cw-paper-links"><strong id="cw-context"></strong><div id="cw-paper-links"></div></div>
+<label id="cw-picker">Bound to explore <select id="cw-pick" aria-describedby="cw-guide-explanation"></select></label><div id="cw-guide" class="cw-guide" hidden></div><details id="cw-advanced"><summary>Enter a custom value</summary><form class="cw-controls" id="cw-form"><label>New value <input id="cw-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="cw-said"/></label><button type="submit" id="cw-apply">Apply</button></form></details>
+<div class="cw-summary" id="cw-summary" hidden><p id="cw-said" role="status"></p></div>
+
+<div class="cw-workspace"><div class="cw-diagram"><div class="cw-scroll" id="cw-scroll" role="region" aria-label="Downstream graph" tabindex="0"><div id="cw-graph"></div></div><div class="cw-pan" id="cw-pan" hidden><button id="cw-pan-back" type="button" aria-label="Scroll graph left">Left</button> <button id="cw-pan-forward" type="button" aria-label="Scroll graph right">Right</button></div></div><details id="cw-bound-details"><summary>Formulas and Lean sources</summary><aside class="cw-inspector" id="cw-inspector" aria-label="Selected bound"></aside></details></div></section></dialog>
+<script defer src="../assets/constants/data.js"></script>
+<script defer src="../assets/constants/constants.js"></script>
+<nav class="pager" aria-label="The page before and the page after"><span></span><a class="next" href="level-1.html"><span>Level 1</span>Burgers' equation</a></nav>
+</main>
+
+</body>
+</html>

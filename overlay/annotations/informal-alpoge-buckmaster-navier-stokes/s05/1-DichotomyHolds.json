@@ -1,0 +1,656 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Tuning the initial datum: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116498, 0.513623, 0.427283, 0.060403]
+      },
+      "title": "Section 5: Tuning the initial datum",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.513623, 0.445734, 0.513623, 0.445734, 0.544504, 0.153798, 0.544504],
+            [0.116498, 0.549458, 0.543781, 0.549458, 0.543781, 0.574026, 0.116498, 0.574026]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.DichotomyHolds",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.DichotomyHolds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def DichotomyHolds : Prop :=\n  ∀ (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (T₀ C : X →L[ℝ] X) (b α β : ℝ), 0 ≤ b → b ≤ α → α < β → ‖T₀‖ ≤ b → IsCompactOperator C →\n    ∃ (r₁ r₂ K : ℝ) (Pu : X →L[ℝ] X),\n      α < r₁ ∧ r₁ < r₂ ∧ r₂ < β ∧ 0 < K ∧\n      Pu * Pu = Pu ∧ Pu * (T₀ + C) = (T₀ + C) * Pu ∧\n      FiniteDimensional ℝ (LinearMap.range (Pu : X →ₗ[ℝ] X)) ∧\n      (∀ n : ℕ, ‖(T₀ + C) ^ n * (1 - Pu)‖ ≤ K * r₁ ^ n) ∧\n      (∀ n : ℕ, ∀ x, ‖Pu x‖ ≤ K * r₂⁻¹ ^ n * ‖((T₀ + C) ^ n) (Pu x)‖) ∧\n      (∀ y ∈ LinearMap.range (Pu : X →ₗ[ℝ] X),\n        ∃ x ∈ LinearMap.range (Pu : X →ₗ[ℝ] X), (T₀ + C) x = y)",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.TransferHolds",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.TransferHolds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def TransferHolds : Prop :=\n  ∀ (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (F : MildFramework X) (ρ : X ≃ₗᵢ[ℝ] X), F.Commutes ρ →\n    ∀ (w : ℝ → X) (P : ℝ), F.IsOrbit ρ w P →\n    ∀ (C' : Submodule ℝ X), Dense (C' : Set X) → ∀ ε : ℝ, 0 < ε →\n    ∃ u : ℝ → X, u 0 ∈ C' ∧ ‖u 0 - w 0‖ < ε ∧ F.IsMildOn u 0 1 ∧\n      ∃ C κ : ℝ, 0 < κ ∧ ∀ t ∈ Ico (0 : ℝ) 1,\n        ‖F.D (1 - t) (u t) - w (-log (1 - t))‖ ≤ C * (1 - t) ^ κ",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.dichotomyHolds",
+        "module": "NavierStokes.Unforced.Spectral.RealDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.dichotomyHolds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dichotomyHolds : DichotomyHolds := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Spectral/RealDichotomy.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.hasEigenvalue_of_mem_spectrum_of_pow_bound",
+        "module": "PDE.Analysis.Spectral.CompactPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.hasEigenvalue_of_mem_spectrum_of_pow_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasEigenvalue_of_mem_spectrum_of_pow_bound {T T₀ K : X →L[𝕜] X} (hT : T = T₀ + K)\n    (hK : IsCompactOperator K) {C q : ℝ} (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n) (hq : 0 ≤ q)\n    {z : 𝕜} (hz : q < ‖z‖) (hzσ : z ∈ spectrum 𝕜 T) :\n    Module.End.HasEigenvalue (T : Module.End 𝕜 X) z := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/CompactPerturbation.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.finite_spectrum_norm_ge_of_pow_bound",
+        "module": "PDE.Analysis.Spectral.CompactPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.finite_spectrum_norm_ge_of_pow_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finite_spectrum_norm_ge_of_pow_bound {T T₀ K : X →L[𝕜] X} (hT : T = T₀ + K)\n    (hK : IsCompactOperator K) {C q q' : ℝ} (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n) (hq : 0 ≤ q)\n    (hqq' : q < q') : {z : 𝕜 | z ∈ spectrum 𝕜 T ∧ q' ≤ ‖z‖}.Finite :=",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/CompactPerturbation.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.exists_radius_notMem_spectrum_of_pow_bound",
+        "module": "PDE.Analysis.Spectral.CompactPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.exists_radius_notMem_spectrum_of_pow_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_radius_notMem_spectrum_of_pow_bound {T T₀ K : X →L[𝕜] X} (hT : T = T₀ + K)\n    (hK : IsCompactOperator K) {C q : ℝ} (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n) (hq : 0 ≤ q)\n    {a b : ℝ} (hqa : q < a) (hab : a < b) :\n    ∃ r, a < r ∧ r < b ∧ ∀ z : 𝕜, ‖z‖ = r → z ∉ spectrum 𝕜 T := by",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/CompactPerturbation.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.unstableProjection",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.unstableProjection",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def unstableProjection (T : H →L[ℝ] H) (r : ℝ) : H →L[ℝ] H :=\n  realOp (1 - rieszInner (complexify T) r)",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.unstableInverse",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.unstableInverse",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def unstableInverse (T : H →L[ℝ] H) (r : ℝ) : H →L[ℝ] H :=\n  realOp (rieszOuterInverse (complexify T) r)",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.exists_norm_pow_mul_one_sub_unstableProjection_le",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.exists_norm_pow_mul_one_sub_unstableProjection_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_pow_mul_one_sub_unstableProjection_le (hr : 0 < r)\n    (hfree : ∀ z : ℂ, ‖z‖ = r → z ∉ spectrum ℂ (complexify T)) :\n    ∃ ρ C : ℝ, 0 < ρ ∧ ρ < r ∧ 0 ≤ C ∧\n      ∀ n : ℕ, ‖T ^ n * (1 - unstableProjection T r)‖ ≤ C * ρ ^ n := by",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.exists_norm_unstableInverse_pow_mul_le",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.exists_norm_unstableInverse_pow_mul_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_unstableInverse_pow_mul_le (hr : 0 < r)\n    (hfree : ∀ z : ℂ, ‖z‖ = r → z ∉ spectrum ℂ (complexify T)) :\n    ∃ ρ C : ℝ, r < ρ ∧ 0 ≤ C ∧\n      ∀ n : ℕ, ‖unstableInverse T r ^ n * unstableProjection T r‖ ≤ C * (ρ ^ n)⁻¹ := by",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Spectral.finiteDimensional_range_unstableProjection",
+        "module": "PDE.Analysis.Spectral.UnstableSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Spectral.finiteDimensional_range_unstableProjection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteDimensional_range_unstableProjection {T₀ K : H →L[ℝ] H} (hT : T = T₀ + K)\n    (hK : IsCompactOperator K) {C q : ℝ} (hq : 0 ≤ q) (hqr : q < r)\n    (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n)\n    (hfree : ∀ z : ℂ, ‖z‖ = r → z ∉ spectrum ℂ (complexify T)) :\n    FiniteDimensional ℝ (LinearMap.range (unstableProjection T r).toLinearMap) := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.pieceOperator",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.pieceOperator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pieceOperator : PieceOperatorStatement := pieceOperator_of varConstIntegral",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.profilePiece",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.profilePiece",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profilePiece : ProfilePieceStatement := profilePiece_of orbitPhysical",
+            "line": 134
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.monodromy",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.monodromy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem monodromy : MonodromyStatement := monodromy_of pieceOperator compactPiece profilePiece",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.discreteDichotomy",
+        "module": "NavierStokes.Unforced.Transfer.DiscreteDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.discreteDichotomy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem discreteDichotomy : DiscreteDichotomyStatement := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/DiscreteDichotomy.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.periodicInverse",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.periodicInverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodicInverse : PeriodicInverseStatement := periodicInverse_of discreteDichotomy",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.exists_section",
+        "module": "NavierStokes.Unforced.Transfer.Section"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.exists_section",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_section : SectionStatement := by",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Section.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.stepData",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.stepData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stepData (hD : DichotomyHolds) : StepDataStatement :=",
+            "line": 170
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L170"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.contraction",
+        "module": "NavierStokes.Unforced.Transfer.Contraction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.contraction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contraction : ContractionStatement := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Contraction.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.piecePerturbation",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.piecePerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem piecePerturbation : PiecePerturbationStatement :=",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.glue",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.glue",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem glue : GlueStatement := glue_of scale concat shift",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.transferHolds_of",
+        "module": "NavierStokes.Unforced.Transfer.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.transferHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transferHolds_of (h1 : StepDataStatement) (h2 : ContractionStatement)\n    (h3 : PiecePerturbationStatement) (h4 : ProfilePieceStatement) (h5 : GlueStatement) :\n    TransferHolds := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Main.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.transferHolds_of_dichotomy",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.transferHolds_of_dichotomy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transferHolds_of_dichotomy (hD : DichotomyHolds) : TransferHolds :=",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    }
+  ]
+}

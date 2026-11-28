@@ -1,0 +1,81 @@
+{
+  "id": "ch2:appendix-c.4",
+  "kind": "proof_step",
+  "relation": "hasPart",
+  "note": "The bounds of the local residual F̄_loc,i of (C.20) in the weights φᵢ, φ_{g,i} and φ₄ and in the weighted Hölder seminorm, and of ‖ε̄₁φ_elli‖, as tables of a hypothesis, a field of NumericalBounds. Lean proves them for no profile.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 71,
+        "rect": [0.158496, 0.733949, 0.300553, 0.01763]
+      },
+      "title": "Part II, Appendix C.4: the residual error",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ResidualCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ResidualCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ResidualCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : ResidualBudget) : Prop where\n  /-- At every point of the quadrant the local residual times the decaying weight is within the\n  table: `|F̄_loc,i φᵢ| ≤ bᵢ`. The residual `F̄_loc,i` is that of Part I (5.100), and the bound\n  enters the nonlinear terms of (D.3). -/\n  decay : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * decayWeight i x ≤ b.decay i x\n  /-- At every point of the quadrant the local residual times the growing weight is within the\n  table: `|F̄_loc,i φ_{g,i}| ≤ bᵢ`. It enters the nonlinear terms of Part I (D.9), where the paper\n  writes it as `(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`. -/\n  grow : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * growWeight i x ≤ b.grow i x\n  /-- At every point of the quadrant the vorticity component of the local residual times the axis\n  weight is within the table: `|F̄_loc,1 φ₄| ≤ b`. It enters the nonlinear term of Part I (D.5),\n  where the paper writes it as `(φ₄/φ₁) |F̄_loc,1 φ₁|`. -/\n  axis : ∀ x ∈ quadrant, |(P.localResidual A).omega x| * axisWeight x ≤ b.axis x\n  /-- The weighted Hölder seminorm of the local residual over the quadrant is within the budget:\n  `[F̄_loc,i ψᵢ]_{C^{1/2}_{gᵢ}} ≤ bᵢ`. It enters the last term of Part I (D.14a). -/\n  holder : ∀ i, weightedHolder i ((P.localResidual A).component i) ≤ ENNReal.ofReal (b.holder i)\n  /-- The weighted sup norm of `ε̄₁` over the quadrant is within the budget: `‖ε̄₁ φ_elli‖ ≤ b`. Its\n  finiteness makes the velocity estimates of Part II, Lemma 2.3 with the weight `φ_elli` applicable\n  to `ε̄₁`, Part I, Section 5.8. -/\n  poissonNorm : weightedNorm P.poissonErrorRemainder ellipticWeight ≤ ENNReal.ofReal b.poissonNorm",
+            "line": 260
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L260"
+          }
+        }
+      }
+    }
+  ]
+}

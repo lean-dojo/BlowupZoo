@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "hou-wang-yang-2026",
+  "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+  "lede": "T. Y. Hou, Y. Wang and C. Yang, arXiv:2509.25116v3. CC BY 4.0; the file of arXiv, unchanged. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-hou-wang-yang-2026",
+  "pdf": {
+    "file_name": "hou-wang-yang-2026.pdf",
+    "publish": {
+      "license": "CC-BY-4.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "hou-wang-yang-2026/index.html",
+    "mount": "hou-wang-yang-2026",
+    "link_text": "Open the annotated PDF"
+  }
+}

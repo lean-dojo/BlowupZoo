@@ -1,0 +1,764 @@
+{
+  "id": "informal-de-gregorio:s13",
+  "kind": "proof",
+  "note": "Section 13 of the proof in words, Why the endpoint cancellations work: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.117158, 0.29954, 0.487533, 0.060403]
+      },
+      "title": "Section 13: Why the endpoint cancellations work",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.166995, 0.29954, 0.604691, 0.29954, 0.604691, 0.330421, 0.166995, 0.330421],
+            [0.117158, 0.335374, 0.400807, 0.335374, 0.400807, 0.359943, 0.117158, 0.359943]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertTransform : ComplexL2 →ₗᵢ[ℂ] ComplexL2 :=\n  (Lp.fourierTransformₗᵢ ℝ ℂ).symm.toLinearIsometry.comp\n    (hilbertMultiplier.comp (Lp.fourierTransformₗᵢ ℝ ℂ).toLinearIsometry)",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.norm_hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.norm_hilbertTransform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_hilbertTransform (f : ComplexL2) :\n    ‖hilbertTransform f‖ = ‖f‖ :=",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsHilbertPair (ω v : ℝ → ℝ) : Prop :=\n  ∃ f : ComplexL2,\n    (fun x ↦ (ω x : ℂ)) =ᵐ[volume] f ∧\n      (fun x ↦ (v x : ℂ)) =ᵐ[volume] hilbertTransform f",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertPV (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  limUnder (𝓝[>] 0) (hilbertTruncation f x)",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPVVelocity",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPVVelocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertPVVelocity (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  ∫ y in (0 : ℝ)..x, hilbertPV f y",
+            "line": 30
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Velocity.lean",
+            "fragment": "L30"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralL2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt {f : ℝ → ℝ}\n    (hf : Integrable f) (hdiff : ∀ᵐ x, DifferentiableAt ℝ f x)\n    (F : ComplexL2) (hF : (fun x ↦ (f x : ℂ)) =ᵐ[volume] F) :\n    (fun x ↦ (hilbertPV f x : ℂ)) =ᵐ[volume] hilbertTransform F := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralL2.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.of_lipschitzWith_compactSupport",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.of_lipschitzWith_compactSupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.of_lipschitzWith_compactSupport {omega : ℝ → ℝ} {K : ℝ≥0}\n    (hlip : LipschitzWith K omega) (hsupp : HasCompactSupport omega) :\n    IsHilbertPair omega (hilbertPV omega) := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/PrincipalValue.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_hilbertPVVelocity_of_lipschitzWith_compactSupport",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_hilbertPVVelocity_of_lipschitzWith_compactSupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_hilbertPVVelocity_of_lipschitzWith_compactSupport {f : ℝ → ℝ}\n    {K : ℝ≥0} (hf : LipschitzWith K f) (hsupp : HasCompactSupport f) (x : ℝ) :\n    HasDerivAt (hilbertPVVelocity f) (hilbertPV f x) x :=",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Velocity.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.velocity_eq_log_potential_of_lipschitzWith",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.LogPotential.Lipschitz"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.velocity_eq_log_potential_of_lipschitzWith",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_eq_log_potential_of_lipschitzWith {f u : ℝ → ℝ} {K : ℝ≥0}\n    (hf : LipschitzWith K f) (hcompact : HasCompactSupport f)\n    (hodd : Function.Odd f) (hu : ∀ x, HasDerivAt u (hilbertPV f x) x)\n    (hu0 : u 0 = 0) (x : ℝ) :\n    u x = Real.pi⁻¹ * ∫ y, Real.log (x - y) * f y := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/LogPotential/Lipschitz.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV_div_id",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Cancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV_div_id",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertPV_div_id {f : ℝ → ℝ} {x h : ℝ}\n    (hpv : HasHilbertPV f x h) (hf : Integrable (fun y ↦ f y / y)) (hx : x ≠ 0) :\n    hilbertPV (fun y ↦ f y / y) x = (hilbertPV f x - hilbertPV f 0) / x := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Cancellation.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_Ioo_derivative_hilbert_weight_eq_zero",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.DerivativeCancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_Ioo_derivative_hilbert_weight_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_Ioo_derivative_hilbert_weight_eq_zero\n    {L : ℝ} {omega f v : ℝ → ℝ}\n    (hL : 0 < L) (hpair : IsHilbertPair f v) (hf : Integrable f)\n    (hd : ∀ᵐ x, DifferentiableAt ℝ f x) (heven : Function.Even f)\n    (hsupport : ∀ x, L ≤ x → f x = 0)\n    (hq : Integrable (fun x ↦ f x / x)) (hq2 : MemLp (fun x ↦ f x / x) 2 volume)\n    (hm : Integrable (fun x ↦ x * f x)) (hm2 : MemLp (fun x ↦ x * f x) 2 volume)\n    (homega : ContinuousOn omega (Icc 0 L))\n    (hderiv : ∀ x ∈ Ioo 0 L, HasDerivAt omega (f x) x)\n    (hzero : omega 0 = 0) (hzeroL : omega L = 0) :\n    (∫ x in Ioo 0 L, v x * f x * (1 / x - x / L ^ 2)) = 0 := by",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/DerivativeCancellation.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.integral_mul_skew",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.integral_mul_skew",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.integral_mul_skew {f g Hf Hg : ℝ → ℝ}\n    (hf : IsHilbertPair f Hf) (hg : IsHilbertPair g Hg) :\n    (∫ x, Hf x * g x) = -∫ x, f x * Hg x := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.integral_sq_Ioo_le",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.integral_sq_Ioo_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.integral_sq_Ioo_le (h : IsHilbertPair omega v)\n    {L : ℝ} (homega : Function.Odd omega) (hv : Function.Even v)\n    (hsupport : ∀ x, L ≤ x → omega x = 0) :\n    (∫ x in Ioo 0 L, v x ^ 2) ≤ ∫ x in Ioo 0 L, omega x ^ 2 := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Hardy.integral_origin_square_completion",
+        "module": "PDE.Spaces.Sobolev.Inequalities.Hardy.SingularInterval"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Hardy.integral_origin_square_completion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_origin_square_completion\n    {L vL : ℝ} {v vX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hv : ∀ x ∈ Ioo 0 L, HasDerivAt v (vX x) x)\n    (hA : MemLp (fun x ↦ vX x / x ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ v x / x ^ 3) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto (fun x ↦ v x ^ 2 / x ^ 5) (𝓝[>] 0) (𝓝 0))\n    (hright : Tendsto v (𝓝[<] L) (𝓝 vL)) :\n    (∫ x in Ioo 0 L, (vX x / x ^ 2 / 5 - v x / x ^ 3) ^ 2) =\n      (1 / 25 : ℝ) * (∫ x in Ioo 0 L, (vX x / x ^ 2) ^ 2) -\n        vL ^ 2 / (5 * L ^ 5) := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/Hardy/SingularInterval.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Hardy.integral_right_square_completion",
+        "module": "PDE.Spaces.Sobolev.Inequalities.Hardy.SingularInterval"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Hardy.integral_right_square_completion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_right_square_completion\n    {L v₀ : ℝ} {v vX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hv : ∀ x ∈ Ioo 0 L, HasDerivAt v (vX x) x)\n    (hA : MemLp (fun x ↦ vX x / (x - L)) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ v x / (x - L) ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto v (𝓝[>] 0) (𝓝 v₀))\n    (hright : Tendsto (fun x ↦ v x ^ 2 / (x - L) ^ 3) (𝓝[<] L) (𝓝 0)) :\n    (∫ x in Ioo 0 L, (vX x / (x - L) / 3 - v x / (x - L) ^ 2) ^ 2) =\n      (1 / 9 : ℝ) * (∫ x in Ioo 0 L, (vX x / (x - L)) ^ 2) -\n        v₀ ^ 2 / (3 * L ^ 3) := by",
+            "line": 177
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/Hardy/SingularInterval.lean",
+            "fragment": "L177"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Hardy.integral_weighted_hardy_four_ninths",
+        "module": "PDE.Spaces.Sobolev.Inequalities.Hardy.SingularInterval"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Hardy.integral_weighted_hardy_four_ninths",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_weighted_hardy_four_ninths\n    {L vL : ℝ} {v vX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hv : ∀ x ∈ Ioo 0 L, HasDerivAt v (vX x) x)\n    (hA : MemLp (fun x ↦ vX x / x) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ v x / x ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto (fun x ↦ v x ^ 2 / x ^ 3) (𝓝[>] 0) (𝓝 0))\n    (hright : Tendsto v (𝓝[<] L) (𝓝 vL)) :\n    (∫ x in Ioo 0 L, v x ^ 2 / x ^ 4) ≤\n      (4 / 9 : ℝ) * (∫ x in Ioo 0 L, vX x ^ 2 / x ^ 2) -\n        2 * vL ^ 2 / (3 * L ^ 3) := by",
+            "line": 297
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/Hardy/SingularInterval.lean",
+            "fragment": "L297"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Hardy.integral_weighted_hardy_four_twentyfifths",
+        "module": "PDE.Spaces.Sobolev.Inequalities.Hardy.BoundarySquares"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Hardy.integral_weighted_hardy_four_twentyfifths",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_weighted_hardy_four_twentyfifths\n    {L vL : ℝ} {v vX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hv : ∀ x ∈ Ioo 0 L, HasDerivAt v (vX x) x)\n    (hA : MemLp (fun x ↦ vX x / x ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ v x / x ^ 3) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto (fun x ↦ v x ^ 2 / x ^ 5) (𝓝[>] 0) (𝓝 0))\n    (hright : Tendsto v (𝓝[<] L) (𝓝 vL)) :\n    (∫ x in Ioo 0 L, (v x / x ^ 3) ^ 2) ≤\n      (4 / 25 : ℝ) * (∫ x in Ioo 0 L, (vX x / x ^ 2) ^ 2) -\n        2 * vL ^ 2 / (5 * L ^ 5) := by",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/Hardy/BoundarySquares.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Hardy.integral_weighted_hardy_right_four_ninths",
+        "module": "PDE.Spaces.Sobolev.Inequalities.Hardy.BoundarySquares"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Hardy.integral_weighted_hardy_right_four_ninths",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_weighted_hardy_right_four_ninths\n    {L v0 : ℝ} {v vX : ℝ → ℝ}\n    (hL : 0 < L)\n    (hv : ∀ x ∈ Ioo 0 L, HasDerivAt v (vX x) x)\n    (hA : MemLp (fun x ↦ vX x / (x - L)) 2 (volume.restrict (Ioo 0 L)))\n    (hB : MemLp (fun x ↦ v x / (x - L) ^ 2) 2 (volume.restrict (Ioo 0 L)))\n    (hleft : Tendsto v (𝓝[>] 0) (𝓝 v0))\n    (hright : Tendsto (fun x ↦ v x ^ 2 / (x - L) ^ 3) (𝓝[<] L) (𝓝 0)) :\n    (∫ x in Ioo 0 L, (v x / (x - L) ^ 2) ^ 2) ≤\n      (4 / 9 : ℝ) * (∫ x in Ioo 0 L, (vX x / (x - L)) ^ 2) -\n        2 * v0 ^ 2 / (3 * L ^ 3) := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/Hardy/BoundarySquares.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.WeightedEndpoint.mixed_sq_le_energy",
+        "module": "PDE.Spaces.Sobolev.Inequalities.WeightedEndpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.WeightedEndpoint.mixed_sq_le_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mixed_sq_le_energy\n    {q φ σ ξ₀ ξL : ℝ → ℝ} {L x α₀ αL : ℝ}\n    (hx : x ∈ Ioo 0 L) (hα₀ : 0 < α₀) (hαL : 0 < αL)\n    (hq : ∀ y ∈ Ioo 0 L, HasDerivAt q (deriv q y) y)\n    (hξ₀ : ∀ y ∈ Ioo 0 L, HasDerivAt ξ₀ (deriv ξ₀ y) y)\n    (hξL : ∀ y ∈ Ioo 0 L, HasDerivAt ξL (deriv ξL y) y)\n    (hσ : ∀ y ∈ Ioo 0 L, 0 < σ y)\n    (hleft : ∀ y ∈ Ioo 0 L, ξ₀ y ^ 2 ≤ α₀ * σ y * (α₀ * φ y - deriv ξ₀ y))\n    (hright : ∀ y ∈ Ioo 0 L, ξL y ^ 2 ≤ αL * σ y * (αL * φ y + deriv ξL y))\n    (hflux₀ : Tendsto (fun y ↦ ξ₀ y * q y ^ 2) (𝓝[>] 0) (𝓝 0))\n    (hfluxL : Tendsto (fun y ↦ ξL y * q y ^ 2) (𝓝[<] L) (𝓝 0))\n    (he : IntegrableOn (fun y ↦ q y ^ 2 * φ y + deriv q y ^ 2 * σ y) (Ioo 0 L)) :\n    (ξ₀ x / α₀ + ξL x / αL) * q x ^ 2 ≤\n      ∫ y in Ioo 0 L, q y ^ 2 * φ y + deriv q y ^ 2 * σ y := by",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Inequalities/WeightedEndpoint.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalSolutionOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalSolutionOn (a : ℝ) (fields : Fields) (times : Set ℝ) : Prop where\n  /-- The fields are differentiable where required. -/\n  regularity : HasClassicalRegularityOn fields times\n  /-- Vorticity evolves by transport and stretching. -/\n  transport : SatisfiesTransportEquationOn a fields times\n  /-- The velocity derivative is the Hilbert transform of vorticity. -/\n  biotSavart : SatisfiesBiotSavartOn fields times",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalRescaledSolutionOn\n    (a : ℝ) (fields : Fields) (spatialRate vorticityRate : ℝ → ℝ)\n    (times : Set ℝ) : Prop where\n  /-- Derivatives used in the equation exist. -/\n  regularity : HasClassicalRegularityOn fields times\n  /-- The rescaled vorticity transport equation. -/\n  transport : SatisfiesRescaledTransportEquationOn a fields spatialRate vorticityRate times\n  /-- The unchanged Biot–Savart equation, interpreted in complex `L²`. -/\n  biotSavart : SatisfiesBiotSavartOn fields times",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.DynamicRescalingData.ofRates",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Scales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.DynamicRescalingData.ofRates",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ofRates (cl cw : ℝ → ℝ) : DynamicRescalingData where\n  vorticityScale τ := Real.exp (∫ s in (0 : ℝ)..τ, cw s)\n  spatialScale τ := Real.exp (-(∫ s in (0 : ℝ)..τ, cl s))\n  physicalTime τ := ∫ s in (0 : ℝ)..τ, Real.exp (∫ r in (0 : ℝ)..s, cw r)\n  vorticityRate := cw\n  spatialRate := cl",
+            "line": 30
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Scales.lean",
+            "fragment": "L30"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.physicallyReconstructedFields",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Reconstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.physicallyReconstructedFields",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def physicallyReconstructedFields (data : DynamicRescalingData) (fields : Fields) : Fields where\n  vorticity x t :=\n    (data.vorticityScale (data.rescaledTime t))⁻¹ *\n      fields.vorticity (x / data.spatialScale (data.rescaledTime t)) (data.rescaledTime t)\n  velocity x t :=\n    data.spatialScale (data.rescaledTime t) / data.vorticityScale (data.rescaledTime t) *\n      fields.velocity (x / data.spatialScale (data.rescaledTime t)) (data.rescaledTime t)",
+            "line": 35
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Reconstruction.lean",
+            "fragment": "L35"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.linearizedTransport",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Stationary"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.linearizedTransport",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def linearizedTransport\n    (a spatialRateBar vorticityRateBar spatialRate vorticityRate : ℝ)\n    (ωBar uBar ω u : ℝ → ℝ) (x : ℝ) : ℝ :=\n  -(spatialRateBar * x + a * uBar x) * deriv ω x +\n    (vorticityRateBar + deriv uBar x) * ω x +\n      (vorticityRate + deriv u x) * ωBar x -\n        (spatialRate * x + a * u x) * deriv ωBar x",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Stationary.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.stationaryResidual_add",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.Stationary"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.stationaryResidual_add",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stationaryResidual_add\n    (a spatialRateBar vorticityRateBar spatialRate vorticityRate : ℝ)\n    (ωBar uBar ω u : ℝ → ℝ) (x : ℝ)\n    (hωBar : DifferentiableAt ℝ ωBar x) (huBar : DifferentiableAt ℝ uBar x)\n    (hω : DifferentiableAt ℝ ω x) (hu : DifferentiableAt ℝ u x) :\n    stationaryResidual a (spatialRateBar + spatialRate) (vorticityRateBar + vorticityRate)\n        (fun y ↦ ωBar y + ω y) (fun y ↦ uBar y + u y) x =\n      stationaryResidual a spatialRateBar vorticityRateBar ωBar uBar x +\n        linearizedTransport a spatialRateBar vorticityRateBar spatialRate vorticityRate\n          ωBar uBar ω u x +\n        stationaryResidual a spatialRate vorticityRate ω u x := by",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/Stationary.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "CAS.Splines.eval_nonneg_of_bernstein_identity",
+        "module": "PDE.Analysis.Approximation.Splines.NonnegativeBernsteinCertificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "CAS.Splines.eval_nonneg_of_bernstein_identity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eval_nonneg_of_bernstein_identity {p : ℝ[X]} {a b : ℝ} (hab : a < b)\n    (n : ℕ) (controls : Fin (n + 1) → ℝ)\n    (hidentity : p.comp (C a + C (b - a) * X) =\n      ∑ i : Fin (n + 1), C (controls i) * bernsteinPolynomial ℝ n i)\n    (hcontrols : ∀ i, 0 ≤ controls i) {x : ℝ} (hx : x ∈ Icc a b) :\n    0 ≤ p.eval x := by",
+            "line": 30
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/NonnegativeBernsteinCertificate.lean",
+            "fragment": "L30"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "CAS.Numerics.norm_sub_le_of_integer_rows",
+        "module": "PDE.Numerics.Certificates.LinearSystem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "CAS.Numerics.norm_sub_le_of_integer_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_sub_le_of_integer_rows {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℝ) (margin : ι → ℝ)\n    (b exact approximate : ι → ℝ) (hexact : A.mulVec exact = b)\n    (D B : ℕ) (hD : 0 < D) (numerator integerMargin : ι → ℤ) (scale : ι → ℝ)\n    (hscale : ∀ i, 0 < scale i) (hpositive : ∀ i, 0 < margin i)\n    (hmargin : ∀ i, margin i ≤ ‖A i i‖ - ∑ j ∈ Finset.univ.erase i, ‖A i j‖)\n    (hmarginDecode : ∀ i, margin i = (integerMargin i : ℝ) / scale i)\n    (hdecode : ∀ i, A.mulVec approximate i - b i = (numerator i : ℝ) / D / scale i)\n    (hrows : ∀ i, |numerator i| ≤ integerMargin i * B) :\n    ‖approximate - exact‖ ≤ (B : ℝ) / D := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Numerics/Certificates/LinearSystem.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "id": "informal-openai-navier-stokes:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Every viscosity, and the torus: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.11625, 0.083773, 0.40098, 0.060402]
+      },
+      "title": "Section 11: Every viscosity, and the torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.166995, 0.083773, 0.51723, 0.083773, 0.51723, 0.114654, 0.166995, 0.114654],
+            [0.11625, 0.119607, 0.384085, 0.119607, 0.384085, 0.144175, 0.11625, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ViscosityScaling.rescale_residual",
+        "module": "NavierStokes.R3.Scaling.Viscosity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ViscosityScaling.rescale_residual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rescale_residual (μ a : ℝ) (ha : a ≠ 0) (u : VelocityField)\n    (p : PressureField) (t : ℝ) (x : ℝ^3) :\n    ProblemStatement.navierStokesResidual (a ^ 2 * μ)\n      (rescale a a⁻¹ u) (rescale (a ^ 2) a⁻¹ p) t x =\n      a • ProblemStatement.navierStokesResidual μ u p t (a⁻¹ • x) := by",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ProblemStatement.UniformFiniteEnergy.spatial_smul",
+        "module": "NavierStokes.R3.Scaling.Viscosity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ProblemStatement.UniformFiniteEnergy.spatial_smul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem UniformFiniteEnergy.spatial_smul {times : Set ℝ} {u : VelocityField}\n    (hu : UniformFiniteEnergy times u) (a b : ℝ) (hb : b ≠ 0) :\n    UniformFiniteEnergy times (fun z ↦ a • u (z.1, b • z.2)) := by",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ViscosityScaling.candidate_at_viscosity",
+        "module": "NavierStokes.R3.Scaling.Viscosity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ViscosityScaling.candidate_at_viscosity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem candidate_at_viscosity {u f : VelocityField} {p : PressureField}\n    {K : Set ℝ^3} (h : ProblemStatement.CandidateProperties 1 u p f K)\n    {ν : ℝ} (hν : 0 < ν) :\n    ProblemStatement.CandidateProperties ν (scaledVelocity ν u) (scaledPressure ν p)\n      (scaledVelocity ν f) ((fun x : ℝ^3 ↦ Real.sqrt ν • x) '' K) := by",
+            "line": 278
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean",
+            "fragment": "L278"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ViscosityScaling.normalizedGlobalSolution",
+        "module": "NavierStokes.R3.Scaling.Viscosity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ViscosityScaling.normalizedGlobalSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def normalizedGlobalSolution {ν : ℝ} (hν : 0 < ν) {f : VelocityField}\n    (h : ProblemStatement.GlobalFiniteEnergySolution ν (scaledVelocity ν f)) :\n    ProblemStatement.GlobalFiniteEnergySolution 1 f := by\n  have hs : Real.sqrt ν ≠ 0 := (Real.sqrt_pos.mpr hν).ne'\n  have hcoef : (Real.sqrt ν)⁻¹ ^ 2 * ν = 1 := by grind\n  have hforce : rescale (Real.sqrt ν)⁻¹ ((Real.sqrt ν)⁻¹)⁻¹ (scaledVelocity ν f) = f := by\n    funext z\n    simp [scaledVelocity, rescale, smul_smul, hs]\n  simpa only [hcoef, hforce] using\n    rescaleGlobalSolution h (Real.sqrt ν)⁻¹ (inv_ne_zero hs)",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Scaling/Viscosity.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.exists_compression_scale",
+        "module": "NavierStokes.Periodic.Paper.ScalingSupport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.exists_compression_scale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_compression_scale {ν : ℝ} {u f : VelocityField}\n    {p : PressureField} {K : Set ℝ^3}\n    (hc : NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K) :\n    ∃ l : ℝ, 1 < l ∧\n      (fun y : ℝ^3 ↦ l⁻¹ • y) '' K ⊆ fundamentalInterior ∧\n      (∀ t < (1 : ℝ), ∀ x : ℝ^3,\n        NavierStokesR3.ParabolicScaling.velocity l u (t, x) ≠ 0 →\n          ∀ i, |x i| ≤ 1 / 4) ∧\n      (∀ t < (1 : ℝ), ∀ x : ℝ^3,\n        NavierStokesR3.ParabolicScaling.pressure l p (t, x) ≠ 0 →\n          ∀ i, |x i| ≤ 1 / 4) ∧\n      SupportedInCube (1 / 4) (NavierStokesR3.ParabolicScaling.force l f) := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/ScalingSupport.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ParabolicScaling.compressedCandidate",
+        "module": "NavierStokes.Periodic.Periodize.Parabolic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ParabolicScaling.compressedCandidate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem compressedCandidate {ν : ℝ} {u f : VelocityField} {p : PressureField} {K : Set ℝ^3}\n    (hc : ProblemStatement.CandidateProperties ν u p f K)\n    (hrest : ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3, u (t, x) = 0 ∧ p (t, x) = 0)\n    {l : ℝ} (hl : 1 < l) :\n    ProblemStatement.CandidateProperties ν (velocity l u) (pressure l p) (force l f)\n      ((fun x : ℝ^3 ↦ l⁻¹ • x) '' K) := by",
+            "line": 169
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Periodize/Parabolic.lean",
+            "fragment": "L169"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicLocalization.navier_stokes_periodize",
+        "module": "NavierStokes.Periodic.Periodize.PDE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicLocalization.navier_stokes_periodize",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_periodize {r ν : ℝ} {u f : VelocityField} {p : PressureField}\n    {times : Set ℝ} (hu : SupportedInCube r u) (hp : SupportedInCube r p)\n    (hf : SupportedInCube r f) (hr : r < 1 / 2)\n    (hNS : ∀ t ∈ times, ∀ x : ℝ^3,\n      NavierStokesR3.ProblemStatement.navierStokesResidual ν u p t x = f (t, x)) :\n    ∀ t ∈ times, ∀ x : ℝ^3,\n      NavierStokesR3.ProblemStatement.navierStokesResidual ν\n        (periodize u) (periodize p) t x = periodize f (t, x) := by",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Periodize/PDE.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.of_compact_candidate",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.of_compact_candidate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem of_compact_candidate {ν : ℝ} {u f : VelocityField} {p : PressureField}\n    {K : Set ℝ^3} (h : NavierStokesR3.ProblemStatement.CandidateProperties ν u p f K)\n    (hK : K ⊆ fundamentalInterior)\n    (hu : ∀ t < (1 : ℝ), ∀ x : ℝ^3, u (t, x) ≠ 0 → ∀ i, |x i| ≤ 1 / 4)\n    (hp : ∀ t < (1 : ℝ), ∀ x : ℝ^3, p (t, x) ≠ 0 → ∀ i, |x i| ≤ 1 / 4)\n    (hf : SupportedInCube (1 / 4) f) :\n    CandidateProperties ν (periodize (beforeOne u)) (periodize (beforeOne p))\n      (periodize f) K := by",
+            "line": 244
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicUniqueness.energy_balance",
+        "module": "NavierStokes.Analysis.Periodic.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicUniqueness.energy_balance",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_balance {u v : VelocityField} {p q : PressureField} {t : ℝ}\n    (hu : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ u (t, x)))\n    (hv : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ v (t, x)))\n    (hp : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ p (t, x)))\n    (hq : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ q (t, x)))\n    (hpu : UnitPeriods (fun x : ℝ^3 ↦ u (t, x)))\n    (hpv : UnitPeriods (fun x : ℝ^3 ↦ v (t, x)))\n    (hpp : UnitPeriods (fun x : ℝ^3 ↦ p (t, x)))\n    (hpq : UnitPeriods (fun x : ℝ^3 ↦ q (t, x)))\n    (hdu : ∀ x, spatialDivergence u t x = 0)\n    (hdv : ∀ x, spatialDivergence v t x = 0)\n    (htu : ∀ x, DifferentiableAt ℝ (fun s : ℝ ↦ u (s, x)) t)\n    (htv : ∀ x, DifferentiableAt ℝ (fun s : ℝ ↦ v (s, x)) t)\n    (hNS : ∀ x, navierStokesResidual u p t x = navierStokesResidual v q t x) :\n  …",
+            "line": 397,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Periodic/Uniqueness.lean",
+            "fragment": "L397"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicUniqueness.classical_uniqueness_on_Icc",
+        "module": "NavierStokes.Analysis.Periodic.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicUniqueness.classical_uniqueness_on_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_uniqueness_on_Icc {a b : ℝ}\n    {u v : VelocityField} {p q : PressureField} {f : VelocityField}\n    (hu : ContDiffOn ℝ ∞ u (slab a b))\n    (hv : ContDiffOn ℝ ∞ v (slab a b))\n    (hp : ContDiffOn ℝ ∞ p (slab a b))\n    (hq : ContDiffOn ℝ ∞ q (slab a b))\n    (hpu : UnitSpatialPeriodsOn (Icc a b) u)\n    (hpv : UnitSpatialPeriodsOn (Icc a b) v)\n    (hpp : UnitSpatialPeriodsOn (Icc a b) p)\n    (hpq : UnitSpatialPeriodsOn (Icc a b) q)\n    (hdu : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, spatialDivergence u t x = 0)\n    (hdv : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, spatialDivergence v t x = 0)\n    (hNSu : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, navierStokesResidual u p t x = f (t, x))\n    (hNSv : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, navierStokesResidual v q t x = f (t, x))\n  …",
+            "line": 472,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Periodic/Uniqueness.lean",
+            "fragment": "L472"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicViscosityUniqueness.classical_uniqueness_on_Icc",
+        "module": "NavierStokes.Periodic.Viscosity.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicViscosityUniqueness.classical_uniqueness_on_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_uniqueness_on_Icc {ν a b : ℝ} (hν : 0 < ν)\n    {u v : VelocityField} {p q : PressureField} {f : VelocityField}\n    (hu : ContDiffOn ℝ ∞ u (slab a b))\n    (hv : ContDiffOn ℝ ∞ v (slab a b))\n    (hp : ContDiffOn ℝ ∞ p (slab a b))\n    (hq : ContDiffOn ℝ ∞ q (slab a b))\n    (hpu : UnitSpatialPeriodsOn (Icc a b) u)\n    (hpv : UnitSpatialPeriodsOn (Icc a b) v)\n    (hpp : UnitSpatialPeriodsOn (Icc a b) p)\n    (hpq : UnitSpatialPeriodsOn (Icc a b) q)\n    (hdu : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, spatialDivergence u t x = 0)\n    (hdv : ∀ t ∈ Ioo a b, ∀ x : ℝ^3, spatialDivergence v t x = 0)\n    (hNSu : ∀ t ∈ Ioo a b, ∀ x : ℝ^3,\n      NavierStokesR3.ProblemStatement.navierStokesResidual ν u p t x = f (t, x))\n  …",
+            "line": 90,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Viscosity/Uniqueness.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MaximalLifespan.unbounded_excludes_continuous_extension",
+        "module": "NavierStokes.Iteration.Candidate.MaximalLifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MaximalLifespan.unbounded_excludes_continuous_extension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem unbounded_excludes_continuous_extension {u v : VelocityField}\n    (h : SpeedUnboundedAtOne u)\n    (hv : ContinuousOn v (Icc (0 : ℝ) 1 ×ˢ (univ : Set ℝ^3)))\n    (hpv : UnitSpatialPeriodsOn (Icc (0 : ℝ) 1) v)\n    (hagrees : VelocityAgreesOn 1 u v) : False := by",
+            "line": 159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/MaximalLifespan.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.CandidateProperties.no_global_solution",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.CandidateProperties.no_global_solution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateProperties.no_global_solution {ν : ℝ} {u f : VelocityField}\n    {p : PressureField} {K : Set ℝ^3} (h : CandidateProperties ν u p f K)\n    (hν : 0 < ν) : ¬ Nonempty (GlobalSmoothSolution ν f) := by",
+            "line": 202
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L202"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.periodic_corollary",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodic_corollary : breakdownStatement := by",
+            "line": 307
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L307"
+          }
+        }
+      }
+    }
+  ]
+}

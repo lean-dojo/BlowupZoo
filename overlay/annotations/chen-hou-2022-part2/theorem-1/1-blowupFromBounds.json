@@ -1,0 +1,117 @@
+{
+  "id": "ch2:theorem-1",
+  "kind": "theorem",
+  "relation": "narrowMatch",
+  "note": "Narrower: Part II restates Theorem 1 of Part I. Lean proves its blowup claim from the four hypotheses, which it proves for no profile; the sentences on near self-similarity and stability are stabilityFromBounds and finiteRankStabilityFromBounds.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.158495, 0.250919, 0.68309, 0.109565]
+      },
+      "title": "Part II, Theorem 1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158497, 0.250919, 0.841478, 0.250919, 0.841478, 0.268549, 0.158497, 0.268549],
+            [0.158496, 0.266071, 0.841436, 0.266071, 0.841436, 0.284575, 0.158496, 0.284575],
+            [0.158496, 0.281222, 0.841585, 0.281222, 0.841585, 0.299726, 0.158496, 0.299726],
+            [0.158496, 0.296222, 0.841436, 0.296222, 0.841436, 0.314727, 0.158496, 0.314727],
+            [0.158496, 0.311374, 0.841474, 0.311374, 0.841474, 0.329003, 0.158496, 0.329003],
+            [0.158496, 0.326374, 0.841477, 0.326374, 0.841477, 0.344003, 0.158496, 0.344003],
+            [0.158495, 0.340089, 0.753346, 0.340089, 0.753346, 0.360484, 0.158495, 0.360484]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.blowupFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.blowupFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowupFromBounds : BlowupFromBounds :=",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BlowupFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BlowupFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → FiniteTimeBlowup",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    }
+  ]
+}

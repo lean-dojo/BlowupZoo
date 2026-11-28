@@ -1,0 +1,197 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:a01",
+  "kind": "lemma",
+  "note": "Statement A.1 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 19,
+        "rect": [0.117158, 0.087206, 0.431062, 0.026576]
+      },
+      "title": "Statement A.1: Theorem 1.1: from a profile to blowup",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.117158, 0.087206, 0.157411, 0.087206, 0.157411, 0.113782, 0.117158, 0.113782],
+            [0.17041, 0.087206, 0.54822, 0.087206, 0.54822, 0.113782, 0.17041, 0.113782]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdown_on_space",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdown_on_space",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_on_space (h : PeriodicSimilarityProfileExists) : BreakdownOnSpace :=",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdown_on_torus",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdown_on_torus",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_on_torus (h : PeriodicSimilarityProfileExists) : BreakdownOnTorus :=",
+            "line": 230
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L230"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SimilarityResidual",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SimilarityResidual",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SimilarityResidual (W : ℝ → Space → Space) (q : ℝ → Space → ℝ) (s : ℝ) (y : Space) : Space :=\n  deriv (fun σ => W σ y) s + (1 / 2 : ℝ) • W s y + (1 / 2 : ℝ) • fderiv ℝ (W s) y y\n    - sumSecondPartialsAt (W s) y + advectionAt (W s) y + gradientAt (q s) y",
+            "line": 264
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L264"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.PeriodicSimilarityProfileExists",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.PeriodicSimilarityProfileExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PeriodicSimilarityProfileExists : Prop :=\n  ∃ (W : ℝ → Space → Space) (q : ℝ → Space → ℝ) (P : ℝ) (R : Space ≃ₗᵢ[ℝ] Space) (C : ℝ),\n    0 < P ∧\n    ContDiff ℝ ∞ (fun z : ℝ × Space => W z.1 z.2) ∧\n    ContDiff ℝ ∞ (fun z : ℝ × Space => q z.1 z.2) ∧\n    (∀ s y, SimilarityResidual W q s y = 0) ∧\n    (∀ s y, divergenceAt (W s) y = 0) ∧\n    (∀ s y, W (s + P) y = R (W s (R.symm y))) ∧\n    (∃ s y, W s y ≠ 0) ∧\n    (∀ s y, ∀ j ≤ 2, ‖iteratedFDeriv ℝ j (W s) y‖ ≤ C / (1 + ‖y‖) ^ (j + 1)) ∧\n    (∀ s y, ‖fderiv ℝ (q s) y‖ ≤ C / (1 + ‖y‖) ^ 3)",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.BreakdownOnSpace",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.BreakdownOnSpace",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BreakdownOnSpace : Prop :=\n  ∀ ν > 0, ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧ HasCompactSupport u₀ ∧\n    (∀ x, divergenceAt u₀ x = 0) ∧\n    ¬ ∃ (u : ℝ → Space → Space) (p : ℝ → Space → ℝ), IsSmoothSolution ν u₀ u p ∧\n      ∃ C : ℝ, ∀ t ≥ 0, ∫⁻ x, ENNReal.ofReal (‖u t x‖ ^ 2) ≤ ENNReal.ofReal C",
+            "line": 224
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L224"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.BreakdownOnTorus",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.BreakdownOnTorus",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BreakdownOnTorus : Prop :=\n  ∀ ν > 0, ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧\n    (∀ i x, u₀ (x + unitVector i) = u₀ x) ∧ (∀ x, divergenceAt u₀ x = 0) ∧\n    ¬ ∃ (u : ℝ → Space → Space) (p : ℝ → Space → ℝ), IsSmoothSolution ν u₀ u p ∧\n      ∀ t ≥ 0, ∀ i x, u t (x + unitVector i) = u t x",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:lemma-7.4",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: The energy identity (7.42) of the free problem between two times: for every period P > 0 and every right-hand side f there is a continuous function of period one that is the square of the gradient norm of the free solution almost everywhere and satisfies the identity. It assumes four statements on the free problem that other modules prove.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 36,
+        "rect": [0.132026, 0.506812, 0.438042, 0.019522]
+      },
+      "title": "Lemma 7.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.freeEnergyLocalHolds_of",
+        "module": "NavierStokes.Unforced.Cert.FreeEnergyLocal"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.freeEnergyLocalHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem freeEnergyLocalHolds_of (hb : PropagatorBoundHolds) (hg : GradInvHolds)\n    (hgc : GraphClosedHolds) (h : FreeInvHolds) : FreeEnergyLocalHolds :=",
+            "line": 678
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/FreeEnergyLocal.lean",
+            "fragment": "L678"
+          }
+        }
+      }
+    }
+  ]
+}

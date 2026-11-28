@@ -1,0 +1,127 @@
+{
+  "id": "clay:conditions-10-11",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: The erratum's condition p(x + e_j, t) = p(x, t) is required of the pressure of a solution, as in Formal Conjectures.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.209429, 0.328873, 0.54941, 0.13678]
+      },
+      "title": "Equations (1), (2), (3)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.209437, 0.198398, 0.580624, 0.082358]
+      },
+      "title": "Conditions (10) and (11)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.146641, 0.110617, 0.683471, 0.046875]
+      },
+      "title": "Errata: the periodic pressure",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic",
+        "module": "NavierStokes.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessPeriodic",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NavierStokesExistenceAndSmoothnessPeriodic\n    (nu : ℝ) (u₀ : ℝ^n → ℝ^n) (f : ℝ^n → ℝ → ℝ^n)\n    (v : ℝ^n → ℝ → ℝ^n) (p : ℝ^n → ℝ → ℝ) : Prop\n  extends NavierStokesExistenceAndSmoothness nu u₀ f v p where\n  /-- The velocity is 1-periodic in space for all times $t \\ge 0$ (condition 10). -/\n  isOnePeriodic_velocity : ∀ t ≥ 0, IsOnePeriodic (v · t)\n  /-- The pressure is 1-periodic in space for all times $t \\ge 0$ (official problem statement). -/\n  isOnePeriodic_pressure : ∀ t ≥ 0, IsOnePeriodic (p · t)",
+            "line": 238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Definitions.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    }
+  ]
+}

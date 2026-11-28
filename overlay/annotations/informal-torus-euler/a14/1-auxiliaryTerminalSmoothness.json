@@ -1,0 +1,116 @@
+{
+  "id": "informal-torus-euler:a14",
+  "kind": "lemma",
+  "note": "Statement A.14 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 43,
+        "rect": [0.117158, 0.540869, 0.632483, 0.026576]
+      },
+      "title": "Statement A.14: The auxiliary theorem: smoothness through the final time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.540869, 0.168409, 0.540869, 0.168409, 0.567445, 0.117158, 0.567445],
+            [0.181408, 0.540869, 0.749641, 0.540869, 0.749641, 0.567445, 0.181408, 0.567445]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryTerminalSmoothness",
+        "module": "Euler.Torus.Terminal.AuxiliaryTerminalSmoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryTerminalSmoothness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryTerminalSmoothness : AuxiliaryTerminalSmoothness := by",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryTerminalSmoothness.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.AuxiliaryTerminalSmoothness",
+        "module": "Euler.Torus.Terminal.AuxiliaryAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.AuxiliaryTerminalSmoothness",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def AuxiliaryTerminalSmoothness : Prop :=\n  ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n    Monotone threshold ∧ ∀ N ≥ N₁,\n    ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P),\n      P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n      let s := c.construction.stages\n      (∀ q, ∃ ψ : ℕ, ∀ᶠ n in atTop, s.StageTimeBounds q ψ n) ∧\n      s.HasTerminalMixedIncrementBounds ∧\n      ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n        0 < T ∧ Tendsto s.activation atTop (𝓝 T) ∧ (∀ j, T < s.slab j) ∧\n        EulerSingularityWitness (u 0) T u p ∧ HasSmoothOffOriginExtension T u",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryAssembly.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HasSmoothOffOriginExtension",
+        "module": "Euler.Torus.Terminal.SeeleyExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HasSmoothOffOriginExtension",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasSmoothOffOriginExtension (T : ℝ) (u : Velocity) : Prop :=\n  ∃ g : Velocity,\n    ContDiffOn ℝ ∞ (Function.uncurry g) (univ ×ˢ offOrigin) ∧\n    (∀ t, SpatiallyPeriodic (g t)) ∧\n    EqOn (Function.uncurry g) (Function.uncurry u) (Ico 0 T ×ˢ offOrigin)",
+            "line": 267
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/SeeleyExtension.lean",
+            "fragment": "L267"
+          }
+        }
+      }
+    }
+  ]
+}

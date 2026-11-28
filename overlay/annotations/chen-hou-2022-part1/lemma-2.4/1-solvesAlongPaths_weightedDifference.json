@@ -1,0 +1,95 @@
+{
+  "id": "ch1:lemma-2.4",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference (close match): For a field b tangent to the boundary, a solution of (2.56) in differential form with right time derivatives, a differentiable nonzero φ and a gap weight g with a right derivative along curves, the weighted difference F solves (2.57) in characteristic form on the pairs of distinct points of an orthant: along the backward characteristics of (b(x), b(z)), its right derivative is the right side of (2.57). Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder (narrower): Lemma 2.4 for the components W₁ᵢ of the energy with the weights ψᵢ and gᵢ of (C.1), on the quadrant.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.155556, 0.734213, 0.68889, 0.12786]
+      },
+      "title": "Part I, Lemma 2.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.734213, 0.43187, 0.734213, 0.43187, 0.750434, 0.155556, 0.750434],
+            [0.344609, 0.754548, 0.579756, 0.754548, 0.579756, 0.772627, 0.344609, 0.772627],
+            [0.592576, 0.752677, 0.65539, 0.752677, 0.65539, 0.773851, 0.592576, 0.773851],
+            [0.796307, 0.755252, 0.844445, 0.755252, 0.844445, 0.771473, 0.796307, 0.771473],
+            [0.155556, 0.774906, 0.844446, 0.774906, 0.844446, 0.794227, 0.155556, 0.794227],
+            [0.155556, 0.791947, 0.281915, 0.791947, 0.281915, 0.808168, 0.155556, 0.808168],
+            [0.696304, 0.809625, 0.745791, 0.809625, 0.745791, 0.82655, 0.696304, 0.82655],
+            [0.741216, 0.816264, 0.843434, 0.816264, 0.843434, 0.837438, 0.741216, 0.837438],
+            [0.156565, 0.818135, 0.697272, 0.818135, 0.697272, 0.837023, 0.156565, 0.837023],
+            [0.712458, 0.827468, 0.729643, 0.827468, 0.729643, 0.843689, 0.712458, 0.843689],
+            [0.155556, 0.845852, 0.260277, 0.845852, 0.260277, 0.862073, 0.155556, 0.862073]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference",
+        "module": "PDE.Hyperbolic.Transport.WeightedDifference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsTangentLipschitzField.solvesAlongPaths_weightedDifference {ι : Type*} [Fintype ι]\n    {S : Set ι} {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {t₀ T : ℝ} {K : ℝ≥0}\n    (hb : IsTangentLipschitzField S b t₀ T K) {f c R : EuclideanSpace ℝ ι → ℝ → ℝ}\n    {f' : EuclideanSpace ℝ ι → ℝ → EuclideanSpace ℝ ι × ℝ →L[ℝ] ℝ}\n    {φ g : EuclideanSpace ℝ ι → ℝ} {φ' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] ℝ}\n    {r : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι → ℝ}\n    (hfcont : ContinuousOn (Function.uncurry f) (openOrthant S ×ˢ Icc t₀ T))\n    (hf : ∀ t ∈ Ico t₀ T, ∀ p ∈ openOrthant S,\n      HasFDerivWithinAt (Function.uncurry f) (f' p t) (openOrthant S ×ˢ Ici t) (p, t))\n    (heq : ∀ t ∈ Ico t₀ T, ∀ p ∈ openOrthant S, f' p t (b t p, 1) = c p t * f p t + R p t)\n    (hφ : ∀ p ∈ openOrthant S, HasFDerivAt φ (φ' p) p) (hφ0 : ∀ p ∈ openOrthant S, φ p ≠ 0)\n    (hgcont : ContinuousOn g {h | h ≠ 0})\n    (hg : ∀ (h : ℝ → EuclideanSpace ℝ ι) (δ : EuclideanSpace ℝ ι) (s : ℝ), HasDerivAt h δ s →\n      h s ≠ 0 → HasDerivWithinAt (fun s ↦ g (h s)) (r (h s) δ * g (h s)) (Ici s) s) :\n  …",
+            "line": 160,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/WeightedDifference.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    }
+  ]
+}

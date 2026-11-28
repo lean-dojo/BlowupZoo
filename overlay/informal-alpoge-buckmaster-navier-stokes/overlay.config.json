@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "informal-alpoge-buckmaster-navier-stokes",
+  "title": "Conditional breakdown for the unforced Navier–Stokes equations",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-informal-alpoge-buckmaster-navier-stokes",
+  "pdf": {
+    "file_name": "informal-alpoge-buckmaster-navier-stokes.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "informal-alpoge-buckmaster-navier-stokes/index.html",
+    "mount": "informal-alpoge-buckmaster-navier-stokes",
+    "link_text": "Open the annotated PDF"
+  }
+}

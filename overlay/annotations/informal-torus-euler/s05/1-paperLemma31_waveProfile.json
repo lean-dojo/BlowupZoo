@@ -1,0 +1,548 @@
+{
+  "id": "informal-torus-euler:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Confining the wave to a few particles: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.11625, 0.74424, 0.473602, 0.060403]
+      },
+      "title": "Section 5: Confining the wave to a few particles",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.74424, 0.589852, 0.74424, 0.589852, 0.775121, 0.153798, 0.775121],
+            [0.11625, 0.780075, 0.362859, 0.780075, 0.362859, 0.804643, 0.11625, 0.804643]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemma31_waveProfile",
+        "module": "Euler.Torus.Paper.ParameterAndLaunchStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemma31_waveProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma31_waveProfile :\n    ∃ (F P : ℝ → ℝ → ℝ) (C : ℝ), 0 < C ∧\n      (∀ h, 0 < h → h ≤ 1 →\n        ContDiff ℝ ∞ (F h) ∧ Function.Odd (F h) ∧ Function.Periodic (F h) 1 ∧\n        ContDiff ℝ ∞ (P h) ∧ Function.Periodic (P h) 1 ∧ phaseMean (P h) = 0 ∧\n        (∀ s, HasDerivAt (P h) (F h s) s) ∧ deriv (F h) 0 = 1 ∧\n        ∀ s, -C * h ≤ deriv (F h) s ∧ deriv (F h) s ≤ 1 ∧ ‖F h s‖ ≤ C * h) ∧\n      ∀ j : ℕ, 2 ≤ j → ∃ Cj : ℝ, 0 < Cj ∧ ∀ h, 0 < h → h ≤ 1 → ∀ s,\n        ‖iteratedDeriv j (F h) s‖ ≤ Cj * h ^ (1 - (j : ℤ)) := by",
+            "line": 157
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParameterAndLaunchStatements.lean",
+            "fragment": "L157"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsLabelFlowOn",
+        "module": "Euler.Torus.Flow.TorusLabelFlow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsLabelFlowOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsLabelFlowOn (U : Velocity) (X : ℝ → Velocity) (I : Set ℝ) : Prop where\n  initial (s : ℝ) (hs : s ∈ I) (a : Vec3) : X s s a = a\n  trajectory (s : ℝ) (hs : s ∈ I) (a : Vec3) (t : ℝ) (ht : t ∈ I) :\n    HasDerivWithinAt (fun r => X s r a) (U t (X s t a)) I t",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/TorusLabelFlow.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsLabelFlowOn.labelDerivative_evolves",
+        "module": "Euler.Torus.Flow.LabelFlowGeometry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsLabelFlowOn.labelDerivative_evolves",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsLabelFlowOn.labelDerivative_evolves (hX : IsLabelFlowOn U X (Icc l r))\n    (hlr : l < r) (hU : ContDiffOn ℝ 2 (Function.uncurry U) (Icc l r ×ˢ (univ : Set Vec3)))\n    (hper : ∀ u ∈ Icc l r, SpatiallyPeriodic (U u)) (hs : s ∈ Icc l r) (a : Vec3) :\n    fderiv ℝ (X s s) a = .id ℝ Vec3 ∧\n      ∀ t ∈ Icc l r, HasDerivWithinAt (fun u => fderiv ℝ (X s u) a)\n        ((fderiv ℝ (U t) (X s t a)).comp (fderiv ℝ (X s t) a)) (Icc l r) t := by",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/LabelFlowGeometry.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsLabelFlowOn.det_labelDerivative",
+        "module": "Euler.Torus.Flow.LabelFlowGeometry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsLabelFlowOn.det_labelDerivative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsLabelFlowOn.det_labelDerivative (hX : IsLabelFlowOn U X (Icc l r))\n    (hlr : l < r) (hU : ContDiffOn ℝ 2 (Function.uncurry U) (Icc l r ×ˢ (univ : Set Vec3)))\n    (hper : ∀ u ∈ Icc l r, SpatiallyPeriodic (U u))\n    (hdiv : ∀ u ∈ Icc l r, ∀ x, divergence (U u) x = 0)\n    (hs : s ∈ Icc l r) (ht : t ∈ Icc l r) (a : Vec3) :\n    LinearMap.det (fderiv ℝ (X s t) a).toLinearMap = 1 := by",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/LabelFlowGeometry.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.labelWaveVector",
+        "module": "Euler.Torus.Flow.LabelFlowGeometry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.labelWaveVector",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def labelWaveVector (X : ℝ → Velocity) (s : ℝ) (a k : Vec3) (t : ℝ) : Vec3 :=\n  (fderiv ℝ (X t s) (X s t a)).adjoint k",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/LabelFlowGeometry.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsLabelFlowOn.hasGradientAt_labelPhase",
+        "module": "Euler.Torus.Flow.LabelFlowGeometry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsLabelFlowOn.hasGradientAt_labelPhase",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsLabelFlowOn.hasGradientAt_labelPhase (hX : IsLabelFlowOn U X (Icc l r))\n    (hlr : l < r) (hU : ContDiffOn ℝ 2 (Function.uncurry U) (Icc l r ×ˢ (univ : Set Vec3)))\n    (hper : ∀ u ∈ Icc l r, SpatiallyPeriodic (U u)) (hs : s ∈ Icc l r) (ht : t ∈ Icc l r)\n    (a k : Vec3) :\n    HasGradientAt (fun y => ⟪k, X t s y⟫_ℝ) (labelWaveVector X s a k t) (X s t a) :=",
+            "line": 296
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/LabelFlowGeometry.lean",
+            "fragment": "L296"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsLabelFlowOn.hasDerivWithinAt_labelWaveVector",
+        "module": "Euler.Torus.Flow.LabelFlowGeometry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsLabelFlowOn.hasDerivWithinAt_labelWaveVector",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsLabelFlowOn.hasDerivWithinAt_labelWaveVector (hX : IsLabelFlowOn U X (Icc l r))\n    (hlr : l < r) (hU : ContDiffOn ℝ 2 (Function.uncurry U) (Icc l r ×ˢ (univ : Set Vec3)))\n    (hper : ∀ u ∈ Icc l r, SpatiallyPeriodic (U u)) (hs : s ∈ Icc l r) (ht : t ∈ Icc l r)\n    (a k : Vec3) :\n    HasDerivWithinAt (labelWaveVector X s a k)\n      (-((fderiv ℝ (U t) (X s t a)).adjoint (labelWaveVector X s a k t))) (Icc l r) t := by",
+            "line": 313
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/LabelFlowGeometry.lean",
+            "fragment": "L313"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.transportedProfile",
+        "module": "Euler.Torus.Flow.TransportedPhase"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.transportedProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def transportedProfile (A : Velocity) (k : Vec3) (f : ℝ → Vec3 → ℝ → E)\n    (t : ℝ) (x : Vec3) : E :=\n  f t (A t x) ⟪k, A t x⟫_ℝ",
+            "line": 130
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/TransportedPhase.lean",
+            "fragment": "L130"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.transportedProfile_chainRule",
+        "module": "Euler.Torus.Flow.TransportedPhase"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.transportedProfile_chainRule",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transportedProfile_chainRule {I : Set ℝ} {t : ℝ} {x k u At : Vec3}\n    {A : Velocity} {f : ℝ → Vec3 → ℝ → E} {Ax : Vec3 →L[ℝ] Vec3}\n    {ft fs : E} {fa : Vec3 →L[ℝ] E}\n    (ht : t ∈ I) (hI : UniqueDiffWithinAt ℝ I t)\n    (hA : HasFDerivWithinAt (Function.uncurry A) ((toSpanSingleton ℝ At).coprod Ax)\n      (I ×ˢ univ) (t, x))\n    (hf : HasFDerivWithinAt (fun p : ℝ × Vec3 × ℝ => f p.1 p.2.1 p.2.2)\n      ((toSpanSingleton ℝ ft).coprod (fa.coprod (toSpanSingleton ℝ fs)))\n      (I ×ˢ univ) (t, A t x, ⟪k, A t x⟫_ℝ))\n    (htransport : At + Ax u = 0) :\n    HasFDerivAt (transportedProfile A k f t)\n      (fa.comp Ax + (innerSL ℝ (Ax.adjoint k)).smulRight fs) x ∧\n    derivWithin (fun r => transportedProfile A k f r x) I t +\n      fderiv ℝ (transportedProfile A k f t) x u = ft := by",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/TransportedPhase.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.divergence_piola",
+        "module": "Euler.Torus.Flow.Piola"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.divergence_piola",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem divergence_piola {X Y v : Vec3 → Vec3} {F : Vec3 → Vec3 →L[ℝ] Vec3}\n    {DF : Vec3 →L[ℝ] Vec3 →L[ℝ] Vec3} {G Dv : Vec3 →L[ℝ] Vec3} {a : Vec3}\n    (hX : HasFDerivAt X (F a) a) (hF : HasFDerivAt F DF a)\n    (hsym : ∀ w z : Vec3, DF w z = DF z w)\n    (hY : HasFDerivAt Y G (X a)) (hYX : Y ∘ X =ᶠ[𝓝 a] id)\n    (hdet : ∀ᶠ b in 𝓝 a, LinearMap.det (F b).toLinearMap = 1)\n    (hv : HasFDerivAt v Dv a) :\n    divergence (fun x => F (Y x) (v (Y x))) (X a) = divergence v a := by",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/Piola.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiff_periodizeCentered",
+        "module": "Euler.Torus.Flow.WaveDivergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiff_periodizeCentered",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_periodizeCentered {f : Vec3 → E} {m : WithTop ℕ∞} {δ : ℝ}\n    (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) (hreg : ContDiff ℝ m f)\n    (hf : ∀ x, (∃ i : Fin 3, 1 / 2 - δ < |x i|) → f x = 0) :\n    ContDiff ℝ m (periodizeCentered f) := by",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/WaveDivergence.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.phaseMean",
+        "module": "Euler.Torus.Phase.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.phaseMean",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def phaseMean (f : ℝ → E) : E :=\n  ∫ s in (0 : ℝ)..1, f s",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/Calculus.lean",
+            "fragment": "L104"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.phasePrimitive",
+        "module": "Euler.Torus.Phase.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.phasePrimitive",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def phasePrimitive (f : ℝ → E) : ℝ → E :=\n  phaseOscillation (fun s => ∫ σ in (0 : ℝ)..s, f σ)",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/Calculus.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.wavePotential",
+        "module": "Euler.Torus.Phase.WaveCompletion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.wavePotential",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def wavePotential (κ : ℝ³) (V : ℝ → ℝ³) : ℝ → ℝ³ :=\n  phasePrimitive (fun s => (-(‖κ‖ ^ 2)⁻¹) • cross3 κ (V s))",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/WaveCompletion.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.wavePotential_fast_curl",
+        "module": "Euler.Torus.Phase.WaveCompletion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.wavePotential_fast_curl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem wavePotential_fast_curl {κ : ℝ³} {V : ℝ → ℝ³} (hκ : κ ≠ 0) (hV : Continuous V)\n    (htrans : ∀ s, ⟪κ, V s⟫_ℝ = 0) (s : ℝ) :\n    cross3 κ (deriv (wavePotential κ V) s) = V s := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/WaveCompletion.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.waveCorrection_longitudinal",
+        "module": "Euler.Torus.Phase.WaveCompletion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.waveCorrection_longitudinal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem waveCorrection_longitudinal {κ : ℝ³} {C : ℝ → ℝ³} {divV : ℝ → ℝ}\n    (hderiv : ∀ s, HasDerivAt (fun r => ⟪κ, C r⟫_ℝ) (-divV s) s)\n    (hdiv : Continuous divV) (hmean : phaseMean (fun s => ⟪κ, C s⟫_ℝ) = 0) (s : ℝ) :\n    ⟪κ, C s⟫_ℝ = -phasePrimitive divV s := by",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/WaveCompletion.lean",
+            "fragment": "L176"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.waveProfile",
+        "module": "Euler.Torus.Phase.WaveProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.waveProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def waveProfile (h s : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..s, waveSlope h t",
+            "line": 293
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/WaveProfile.lean",
+            "fragment": "L293"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.wavePressurePrimitive",
+        "module": "Euler.Torus.Phase.WaveProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.wavePressurePrimitive",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def wavePressurePrimitive (h : ℝ) : ℝ → ℝ :=\n  phasePrimitive (waveProfile h)",
+            "line": 300
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/WaveProfile.lean",
+            "fragment": "L300"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiffOn_flatActivation_smul",
+        "module": "Euler.Torus.Phase.LocalizedPhaseBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiffOn_flatActivation_smul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_flatActivation_smul {a b : ℝ} {χ : ℝ → ℝ} {g : ℝ × V → F}\n    (hab : a < b) (hχ : ContDiff ℝ ∞ χ) (hflat : ∀ t ≤ a, χ t = 0)\n    (hg : ContDiffOn ℝ ∞ g (Icc a b ×ˢ univ)) :\n    ContDiffOn ℝ ∞ (fun z : ℝ × V => χ z.1 • g z) (Iic b ×ˢ univ) := by",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Phase/LocalizedPhaseBounds.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    }
+  ]
+}

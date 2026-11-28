@@ -1,0 +1,279 @@
+{
+  "id": "informal-hou-wang-yang:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, An approximate stationary flow: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.161408, 0.411169, 0.060403]
+      },
+      "title": "Section 6: An approximate stationary flow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.161408, 0.527685, 0.161408, 0.527685, 0.192289, 0.153798, 0.192289],
+            [0.116516, 0.197243, 0.328905, 0.197243, 0.328905, 0.221811, 0.116516, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.divergence_cartesianVelocity",
+        "module": "NavierStokes.Nonuniqueness.Profile.CartesianReconstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.divergence_cartesianVelocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.divergence_cartesianVelocity {M L : ℕ}\n    (B : CandidateCoefficients M L) {x : ℝ^3} (hx : x ≠ 0) :\n    PDE.divergence B.cartesianVelocity x = 0 := by",
+            "line": 169
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/CartesianReconstruction.lean",
+            "fragment": "L169"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.isEvenAxisymmetric_cartesianVelocity",
+        "module": "NavierStokes.Nonuniqueness.Profile.CandidateSymmetry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.isEvenAxisymmetric_cartesianVelocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.isEvenAxisymmetric_cartesianVelocity :\n    Nonuniqueness.IsEvenAxisymmetric B.cartesianVelocity :=",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/CandidateSymmetry.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.hasSymbolDecay_cartesianVelocity_sub_farField",
+        "module": "NavierStokes.Nonuniqueness.Profile.FarField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.hasSymbolDecay_cartesianVelocity_sub_farField",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.hasSymbolDecay_cartesianVelocity_sub_farField\n    (B : CandidateCoefficients M L) (hscale : 0 < B.scale) :\n    HasSymbolDecay (-3) (fun x ↦ B.cartesianVelocity x - ‖x‖⁻¹ • B.angularDatum x) := by",
+            "line": 255
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FarField.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.distributionallyDivergenceFree_farField",
+        "module": "NavierStokes.Nonuniqueness.Profile.FarField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.distributionallyDivergenceFree_farField",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.distributionallyDivergenceFree_farField\n    (B : CandidateCoefficients M L) (hscale : 0 < B.scale) :\n    IncompressibleFlow.DistributionallyDivergenceFree (fun x ↦ ‖x‖⁻¹ • B.angularDatum x) := by",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FarField.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.integral_weakProfileDensity_cartesianVelocity",
+        "module": "NavierStokes.Nonuniqueness.Profile.WeakResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.integral_weakProfileDensity_cartesianVelocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.integral_weakProfileDensity_cartesianVelocity\n    (hscale : 0 < B.scale) {φ : ℝ^3 → ℝ^3} (hφ : IsSolenoidalTestField φ) :\n    ∫ x, weakProfileDensity B.cartesianVelocity φ x = ∫ x, ⟪B.stationaryResidual x, φ x⟫ := by",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/WeakResidual.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.compactifiedResidualEnergy_eq_residualNodeSum",
+        "module": "NavierStokes.Nonuniqueness.Profile.ResidualNodes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.compactifiedResidualEnergy_eq_residualNodeSum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem compactifiedResidualEnergy_eq_residualNodeSum (hs : 0 < B.scale) {N P : ℕ}\n    (hN : 4 * M + 10 < 2 * N) (hP : 0 < P) (hLP : 4 * L + 10 ≤ P) :\n    B.compactifiedResidualEnergy = ENNReal.ofReal (4 * Real.pi * B.residualNodeSum N P) := by",
+            "line": 130
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/ResidualNodes.lean",
+            "fragment": "L130"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.refinedResidualRows_check",
+        "module": "NavierStokes.Nonuniqueness.Profile.Certificates.RefinedResidualRows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.refinedResidualRows_check",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem refinedResidualRows_check : ∀ j : Fin (2406 + 1), refinedResidualRowCheck j = true := by",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/Certificates/RefinedResidualRows.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.compactifiedResidualEnergy_le_of_residualRowChecks",
+        "module": "NavierStokes.Nonuniqueness.Profile.ResidualChain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.compactifiedResidualEnergy_le_of_residualRowChecks",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem compactifiedResidualEnergy_le_of_residualRowChecks (B : CandidateCoefficients M 150)\n    (hs : B.scale = 22) {N lit : ℕ} (hN : 4 * M + 10 < 2 * N)\n    {words : Binary64WordTree (2 * (4 * N + 1))}\n    (hlit : words = Binary64WordTree.ofPacked 64 (2 * (4 * N + 1)) lit)\n    (hwords : ∀ k, pairedWordEntry words k = trigTable N 62 k) (hM : M < 2 ^ 14)\n    (hRb : (M + 1) * ((2 * M + 1) ^ 2 * 2 ^ 63) < 2 ^ 98) {radRow polRow swRow prRow : ℕ → ℕ}\n    (hrad : PackedRows M radRow) (hpol : PackedRows (M + 1) polRow) (hsw : PackedRows M swRow)\n    (hpr : PackedRows M prRow) {aR aS aP : Fin M → Fin 150 → ℚ}\n    (hR : B.radial = fun m l ↦ (aR m l : ℝ)) (hS : B.swirl = fun m l ↦ (aS m l : ℝ))\n    (hP : B.pressure = fun m l ↦ (aP m l : ℝ))\n    (hRr : ∀ m l, |(aR m l : ℝ) - (rowArray M radRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hSr : ∀ m l, |(aS m l : ℝ) - (rowArray M swRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hPr : ∀ m l, |(aP m l : ℝ) - (rowArray M prRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hstencil : ∀ m : Fin (M + 1), polarStencilCheck 224 224 M 150 radRow polRow m = true)\n  …",
+            "line": 331,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/ResidualChain.lean",
+            "fragment": "L331"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.RefinedResidualEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem refinedCandidate_compactifiedResidualEnergy_le :\n    refinedCandidate.compactifiedResidualEnergy ≤\n      ENNReal.ofReal (Nonuniqueness.Frozen.residualEnergyBound : ℝ) := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    }
+  ]
+}

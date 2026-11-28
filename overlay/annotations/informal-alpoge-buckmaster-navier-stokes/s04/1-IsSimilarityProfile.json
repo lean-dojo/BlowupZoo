@@ -1,0 +1,440 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, From a profile to an orbit: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116516, 0.707973, 0.340751, 0.060403]
+      },
+      "title": "Section 4: From a profile to an orbit",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.707973, 0.457267, 0.707973, 0.457267, 0.738854, 0.153798, 0.738854],
+            [0.116516, 0.743807, 0.346478, 0.743807, 0.346478, 0.768376, 0.116516, 0.768376]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsSimilarityProfile",
+        "module": "NavierStokes.Unforced.Profile.StatementsSlice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsSimilarityProfile",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSimilarityProfile (W : ℝ → Space → Space) (q : ℝ → Space → ℝ) (C : ℝ) : Prop where\n  smooth : ContDiff ℝ ∞ (fun z : ℝ × Space => W z.1 z.2)\n  smooth_pressure : ContDiff ℝ ∞ (fun z : ℝ × Space => q z.1 z.2)\n  residual : ∀ s y, SimilarityResidual W q s y = 0\n  div : ∀ s y, divergenceAt (W s) y = 0\n  decay : ∀ s y, ∀ j ≤ 2, ‖iteratedFDeriv ℝ j (W s) y‖ ≤ C / (1 + ‖y‖) ^ (j + 1)\n  decay_pressure : ∀ s y, ‖fderiv ℝ (q s) y‖ ≤ C / (1 + ‖y‖) ^ 3",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/StatementsSlice.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalField",
+        "module": "NavierStokes.Unforced.Profile.StatementsPhysical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalField",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def physicalField (W : ℝ → Space → Space) (s₀ t : ℝ) : Space → Space :=\n  dilateField ((1 - t)⁻¹) (W (physicalTime s₀ t))",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/StatementsPhysical.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.sliceDecay_holds",
+        "module": "NavierStokes.Unforced.Profile.Slice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.sliceDecay_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sliceDecay_holds : SliceDecay := by",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Slice.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.similarityDerivBound_holds",
+        "module": "NavierStokes.Unforced.Profile.Slice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.similarityDerivBound_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem similarityDerivBound_holds : SimilarityDerivBound := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Slice.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.sliceGradientContinuous_holds",
+        "module": "NavierStokes.Unforced.Profile.SliceContinuity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.sliceGradientContinuous_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sliceGradientContinuous_holds : SliceGradientContinuous := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/SliceContinuity.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalMomentum_holds",
+        "module": "NavierStokes.Unforced.Profile.Momentum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalMomentum_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalMomentum_holds (htime : PhysicalTimeDeriv) (hcalc : DilateCalculus)\n    (hgrad : GradientScale) : PhysicalMomentum := by",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Momentum.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalDifference_holds",
+        "module": "NavierStokes.Unforced.Profile.Difference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalDifference_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalDifference_holds (htime : PhysicalTimeDeriv) (hbound : SimilarityDerivBound) :\n    PhysicalDifference := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Difference.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalWeak_holds",
+        "module": "NavierStokes.Unforced.Profile.Weak"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalWeak_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalWeak_holds (hpd : PhysicalPairingDeriv) (hssp : SumSecondPartialsPairing)\n    (hzero : GradientPairingZero) : PhysicalWeak := by",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Weak.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalMild_holds",
+        "module": "NavierStokes.Unforced.Profile.Mild"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalMild_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalMild_holds (hdil : DecayFieldDilate) (hslice : SliceDecay) (hl2 : PhysicalL2)\n    (hweak : PhysicalWeak) (hjoint : DilateJointContinuous) : PhysicalMild := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Mild.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.physicalMild_unconditional",
+        "module": "NavierStokes.Unforced.Profile.Orbit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.physicalMild_unconditional",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalMild_unconditional : PhysicalMild :=",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Orbit.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.kernelDilate_holds",
+        "module": "NavierStokes.Unforced.Profile.FrameAlgebra"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.kernelDilate_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernelDilate_holds : KernelDilate := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/FrameAlgebra.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.flowOfMild_holds",
+        "module": "NavierStokes.Unforced.Profile.FlowMild"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.flowOfMild_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem flowOfMild_holds (hker : KernelDilate) (hcov : ExpChangeOfVariables) : FlowOfMild := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/FlowMild.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.flowOfMild_unconditional",
+        "module": "NavierStokes.Unforced.Profile.Orbit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.flowOfMild_unconditional",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem flowOfMild_unconditional : FlowOfMild :=",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Orbit.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.embeddedProfileOrbit_holds",
+        "module": "NavierStokes.Unforced.Profile.Orbit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.embeddedProfileOrbit_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem embeddedProfileOrbit_holds : EmbeddedProfileOrbit :=",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Orbit.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.profileOrbit_holds",
+        "module": "NavierStokes.Unforced.Profile.Orbit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.profileOrbit_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileOrbit_holds : ProfileOrbitHolds :=",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Profile/Orbit.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    }
+  ]
+}

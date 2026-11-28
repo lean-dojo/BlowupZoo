@@ -1,0 +1,109 @@
+{
+  "id": "ab-ns:equation-7.9",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: b_* ≥ 0; each b_i is measurable, of period one in θ and Γ-invariant almost everywhere; and Σᵢ ‖bᵢ‖²_H ≤ b_*², with the norms as integrals of nonnegative functions over one period and ℝ³.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 31,
+        "rect": [0.132025, 0.465073, 0.735949, 0.035752]
+      },
+      "title": "The forcing fields, (7.9)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.151559, 0.465073, 0.867974, 0.465073, 0.867974, 0.484472, 0.151559, 0.484472],
+            [0.132025, 0.481426, 0.564137, 0.481426, 0.564137, 0.500825, 0.132025, 0.500825]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [261, 261]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  actuatorBound_nonneg : 0 ≤ d.actuatorBound",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [330, 339]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  actuator_measurable : ∀ i, AEStronglyMeasurable (fun z : ℝ × Space => d.actuator i z.1 z.2) volume\n  /-- Each forcing field `b_i` has period `1` in `θ`. -/\n  actuator_periodic : ∀ i, IsTimePeriodic (d.actuator i)\n  /-- Each forcing field has the symmetries of `Γ`: `b_i(θ + θ₀, R y) = R b_i(θ, y)` for almost\n  every `(θ, y)` and every `(R, θ₀) ∈ Γ`. -/\n  actuator_invariant : ∀ i, ∀ γ ∈ d.symmetries, ∀ᵐ z : ℝ × Space,\n    d.actuator i (z.1 + γ.2) (γ.1 z.2) = γ.1 (d.actuator i z.1 z.2)\n  /-- The forcing fields are bounded in `H`: `∑_i ‖b_i‖_H^2 ≤ b_*^2`. -/\n  actuator_norm : ∑ i, periodLIntegral (fun σ y => ‖d.actuator i σ y‖ ^ 2) ≤\n    ENNReal.ofReal (d.actuatorBound ^ 2)",
+            "line": 330
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L330-L339"
+          }
+        }
+      }
+    }
+  ]
+}

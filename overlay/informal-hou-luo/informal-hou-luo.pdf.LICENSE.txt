@@ -1,0 +1,12 @@
+informal-hou-luo.pdf
+
+"Finite-time blowup for the Hou–Luo model on the circle" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/hou-luo.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+193501 bytes, sha256 3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf.
+
+SPDX-License-Identifier: Apache-2.0

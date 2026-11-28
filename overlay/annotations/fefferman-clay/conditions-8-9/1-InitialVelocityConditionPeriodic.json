@@ -1,0 +1,124 @@
+{
+  "id": "clay:conditions-8-9",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: (8) and (9) together, with the smoothness of u° and f that (D) assumes and the divergence-free datum.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.209436, 0.784318, 0.60921, 0.05037]
+      },
+      "title": "Condition (8)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.209436, 0.137259, 0.56025, 0.056326]
+      },
+      "title": "Condition (9)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.InitialVelocityConditionPeriodic",
+        "module": "NavierStokes.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.InitialVelocityConditionPeriodic",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InitialVelocityConditionPeriodic (u₀ : ℝ^n → ℝ^n) : Prop extends\n    InitialVelocityCondition u₀ where\n  /-- The initial velocity is 1-periodic in each direction (condition 8, part 1). -/\n  isOnePeriodic : IsOnePeriodic u₀",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Definitions.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.ForceConditionPeriodic",
+        "module": "NavierStokes.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.ForceConditionPeriodic",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ForceConditionPeriodic (f : ℝ^n → ℝ → ℝ^n) : Prop extends ForceCondition f where\n  /-- The force is 1-periodic in space for all times $t \\ge 0$ (condition 8, part 1). -/\n  isOnePeriodic : ∀ t ≥ 0, IsOnePeriodic (f · t)\n  /-- All joint space-time derivative tensors decay rapidly in time (condition 9).\n  The decay constant is uniform in space and nonnegative time, but may depend\n  on the derivative order and decay exponent. -/\n  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,\n    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + t) ^ K",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Definitions.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    }
+  ]
+}

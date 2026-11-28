@@ -1,0 +1,954 @@
+{
+  "id": "informal-torus-euler:s13",
+  "kind": "proof",
+  "note": "Section 13 of the proof in words, Smoothness through the final time away from the origin: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.116498, 0.469345, 0.706878, 0.060402]
+      },
+      "title": "Section 13: Smoothness through the final time away from the origin",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.166995, 0.469345, 0.823376, 0.469345, 0.823376, 0.500226, 0.166995, 0.500226],
+            [0.116498, 0.505179, 0.351619, 0.505179, 0.351619, 0.529747, 0.116498, 0.529747]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryLemma12",
+        "module": "Euler.Torus.Paper.AuxiliaryStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryLemma12",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryLemma12 :\n    ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n      Monotone threshold ∧ ∀ N ≥ N₁,\n      ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P),\n        P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n        let s := c.construction.stages\n        s.HasTerminalMixedIncrementBounds ∧ ∀ q m : ℕ, ∀ᶠ n in atTop,\n          let T := s.slab (n + 1)\n          ContinuousOnSlabInSpatialNorm T (spatialHolderHalfNorm m) (slabTimeJet 0 T q\n            (fun r x => s.velocity (n + 1) r x - s.velocity n r x - s.oscillation (n + 1) r x)) := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AuxiliaryStatements.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryLemma13",
+        "module": "Euler.Torus.Paper.AuxiliaryStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryLemma13",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryLemma13 :\n    ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n      Monotone threshold ∧ ∀ N ≥ N₁,\n      ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P),\n        P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n        let s := c.construction.stages\n        ∀ q, ∃ ψ : ℕ, ∀ᶠ n in atTop,\n          s.StageTimeBounds q ψ n ∧ ∀ i ≤ q,\n            let T := s.slab n\n            ContinuousOnSlabInSpatialNorm T spatialSupNorm (slabTimeJet 0 T i (s.velocity n)) ∧\n              ContinuousOnSlabInSpatialNorm T spatialSupNorm (slabTimeJet 0 T i (s.residual n)) := by",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AuxiliaryStatements.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.stageTimeBounds_supNorm",
+        "module": "Euler.Torus.Paper.AuxiliaryStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.stageTimeBounds_supNorm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem InductiveEulerStages.stageTimeBounds_supNorm (s : InductiveEulerStages) {q ψ n : ℕ}\n    (hBound : s.StageTimeBounds q ψ n) (i : ℕ) (hi : i ≤ q) (t : ℝ) (ht : t ∈ Icc 0 (s.slab n)) :\n    spatialSupNorm (slabTimeJet 0 (s.slab n) i (s.velocity n) t) ≤ s.frequency n ^ ψ ∧\n      spatialSupNorm (slabTimeJet 0 (s.slab n) i (s.residual n) t) ≤ s.frequency (n + 1) ^ (-(5 / 2) : ℝ) :=",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AuxiliaryStatements.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.AuxiliaryTerminalSmoothness",
+        "module": "Euler.Torus.Terminal.AuxiliaryAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.AuxiliaryTerminalSmoothness",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def AuxiliaryTerminalSmoothness : Prop :=\n  ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n    Monotone threshold ∧ ∀ N ≥ N₁,\n    ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P),\n      P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n      let s := c.construction.stages\n      (∀ q, ∃ ψ : ℕ, ∀ᶠ n in atTop, s.StageTimeBounds q ψ n) ∧\n      s.HasTerminalMixedIncrementBounds ∧\n      ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n        0 < T ∧ Tendsto s.activation atTop (𝓝 T) ∧ (∀ j, T < s.slab j) ∧\n        EulerSingularityWitness (u 0) T u p ∧ HasSmoothOffOriginExtension T u",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryAssembly.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HasSmoothOffOriginExtension",
+        "module": "Euler.Torus.Terminal.SeeleyExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HasSmoothOffOriginExtension",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasSmoothOffOriginExtension (T : ℝ) (u : Velocity) : Prop :=\n  ∃ g : Velocity,\n    ContDiffOn ℝ ∞ (Function.uncurry g) (univ ×ˢ offOrigin) ∧\n    (∀ t, SpatiallyPeriodic (g t)) ∧\n    EqOn (Function.uncurry g) (Function.uncurry u) (Ico 0 T ×ˢ offOrigin)",
+            "line": 267
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/SeeleyExtension.lean",
+            "fragment": "L267"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.slabTimeJet",
+        "module": "Euler.Torus.Terminal.TimeJet"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.slabTimeJet",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "noncomputable abbrev slabTimeJet (a b : ℝ) (q : ℕ) (f : ℝ → Vec3 → E) (t : ℝ) (x : Vec3) :=\n  iteratedDerivWithin q (fun r => f r x) (Icc a b) t",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/TimeJet.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.StageTimeBounds",
+        "module": "Euler.Torus.Terminal.StageTimeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.StageTimeBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def StageTimeBounds (q ψ n : ℕ) : Prop :=\n  ∀ i ≤ q, ∀ t ∈ Icc 0 (s.slab n), ∀ x,\n    ‖slabTimeJet 0 (s.slab n) i (s.velocity n) t x‖ ≤ s.frequency n ^ ψ ∧\n      ‖slabTimeJet 0 (s.slab n) i (s.residual n) t x‖ ≤ s.frequency (n + 1) ^ (-(5 / 2) : ℝ)",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageTimeBounds.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.StageMixedIncrementBound",
+        "module": "Euler.Torus.Terminal.StageTimeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.StageMixedIncrementBound",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def StageMixedIncrementBound (q m n : ℕ) : Prop :=\n  ∀ t ∈ Icc 0 (s.slab (n + 1)),\n    let v := slabTimeJet 0 (s.slab (n + 1)) q\n      (fun r x => s.velocity (n + 1) r x - s.velocity n r x - s.oscillation (n + 1) r x) t\n    SpatialHolderHalf m v ∧ spatialHolderHalfNorm m v ≤ (s.frequency (n + 1))⁻¹",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageTimeBounds.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.HasTerminalMixedIncrementBounds",
+        "module": "Euler.Torus.Terminal.MixedLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.HasTerminalMixedIncrementBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasTerminalMixedIncrementBounds (s : InductiveEulerStages) : Prop :=\n  ∀ q m : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc 0 (s.slab (n + 1)),\n    let v (x : Vec3) := iteratedDerivWithin q\n      (fun r => s.velocity (n + 1) r x - s.velocity n r x - s.oscillation (n + 1) r x)\n      (Icc 0 (s.slab (n + 1))) t\n    SpatialHolderHalf m v ∧ spatialHolderHalfNorm m v ≤ (s.frequency (n + 1))⁻¹",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/MixedLimits.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.TerminalTimeStep",
+        "module": "Euler.Torus.Terminal.StageTimeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.TerminalTimeStep",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TerminalTimeStep : Prop where\n  time : ∀ q ψ, ∃ Ψ : ℕ, ∀ᶠ n in atTop,\n    s.StageTimeBounds q ψ n → s.StageTimeBounds (q + 1) Ψ (n + 1)\n  increment : ∀ q m ψ, ∀ᶠ n in atTop,\n    s.StageTimeBounds q ψ n → s.StageMixedIncrementBound (q + 1) m n",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageTimeBounds.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.terminalTimeBounds_of_step",
+        "module": "Euler.Torus.Terminal.StageTimeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.terminalTimeBounds_of_step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminalTimeBounds_of_step (hfreq : ∀ n, 1 ≤ s.frequency n)\n    (horder : Tendsto s.order atTop atTop) (step : s.TerminalTimeStep) :\n    (∀ q, ∃ ψ : ℕ, ∀ᶠ n in atTop, s.StageTimeBounds q ψ n) ∧\n      s.HasTerminalMixedIncrementBounds := by",
+            "line": 210
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageTimeBounds.lean",
+            "fragment": "L210"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStage.slabTimeJet_succ_stage_eq",
+        "module": "Euler.Torus.Terminal.ParentTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStage.slabTimeJet_succ_stage_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem slabTimeJet_succ_stage_eq (s : InductiveEulerStage P n activation) (hS : 0 < S)\n    (q : ℕ) {t : ℝ} (ht : t ∈ Icc 0 S) (x : Vec3) :\n    slabTimeJet 0 S (q + 1) s.velocity t x = slabTimeJet 0 S q s.residual t x -\n      periodicLerayHolderLift (slabTimeJet 0 S q (slabAdvection s.velocity s.velocity) t) x := by",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/ParentTime.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.timeJetSeminorm",
+        "module": "Euler.Torus.Terminal.TimeJetNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.timeJetSeminorm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def timeJetSeminorm (hT : 0 < T) (q : ℕ) (N : Seminorm ℝ (HierarchyTwistedProfile T k E)) :\n    Seminorm ℝ (HierarchyTwistedProfile T k E) :=\n  Seminorm.of (fun f => ∑ i ∈ range (q + 1), terminalTimeJetWeight T i * N (timeJet hT i f))\n    (fun f g => by\n      simp only [map_add, ← sum_add_distrib, ← mul_add]\n      exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (map_add_le_add N _ _)\n        (terminalTimeJetWeight_pos hT i).le)\n    (fun c f => by\n      simp only [map_smul, map_smul_eq_mul, mul_sum]\n      apply sum_congr rfl\n      intro i _\n      rw [mul_left_comm])",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/TimeJetNorms.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.terminalTimeConvolution_le",
+        "module": "Euler.Torus.Terminal.TimeJetNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.terminalTimeConvolution_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminalTimeConvolution_le {T : ℝ} (hT : 0 < T) (q : ℕ) {u v : ℕ → ℝ}\n    (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ v i) :\n    (∑ n ∈ range (q + 1), terminalTimeJetWeight T n *\n      (∑ i ∈ range (n + 1), (n.choose i : ℝ) * (u i * v (n - i)))) ≤\n      (∑ i ∈ range (q + 1), terminalTimeJetWeight T i * u i) *\n        (∑ j ∈ range (q + 1), terminalTimeJetWeight T j * v j) := by",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/TimeJetNorms.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.selectedMean_timeJetSeminorm_le_of_holderCaps",
+        "module": "Euler.Torus.Terminal.MeanGain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.selectedMean_timeJetSeminorm_le_of_holderCaps",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem selectedMean_timeJetSeminorm_le_of_holderCaps {T D ℓ h Ccoef Csrc Kcost Z : ℝ}\n    {k : Vec3} {G M : HierarchyTwistedProfile T k Coeff}\n    {κ force : HierarchyTwistedProfile T k Vec3} {hT : 0 < T} {d : MeanCoefficients G M}\n    (r : MeanResult hT G M κ force d) (hT₁ : T ≤ 1) (hD : 1 ≤ D) (hℓ : 0 < ℓ)\n    (hForce : (twistedHierarchyOperators hT G M κ).average force = force)\n    (n q p : ℕ)\n    (rec : EndpointPhysicalMeanRecovery hT D d.strain_bound d.deformation d.strain\n      (fun t x => force.val.val.val (t, x, 0)) r.rawVelocity)\n    (inverse : TerminalMeanParentInverseData rec p)\n    (hCoef : 0 ≤ Ccoef) (hSrc : 0 ≤ Csrc) (hKcost : 0 ≤ Kcost) (hZ : 0 ≤ Z)\n    (hK0 : ∀ w, 1 ≤ w.length → w.length ≤ n → ∀ t ∈ Icc 0 T,\n      D ^ p * (ℓ ^ w.length * (2 * ‖Leray‖ * ‖rec.jets.kinetic.curve w t‖)) ≤ Kcost)\n    (hBaseK : ∀ w, 1 ≤ w.length → w.length ≤ n →\n      D ^ p * (ℓ ^ w.length * endpointPhysicalCoefficientWordNorm T rec.jets.kinetic.curve\n  …",
+            "line": 131,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/MeanGain.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.TransverseResult.timeJet_bound",
+        "module": "Euler.Torus.Terminal.TransverseTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.TransverseResult.timeJet_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem TransverseResult.timeJet_bound {G M : MP} {κ F : VP} (r : TransverseResult hT G M κ F)\n    {d : TransverseCoefficients M κ} {freq C₀ C : ℝ} (hf : 0 < freq)\n    (c : TransverseTimeCoefficients d freq) (hC₀ : 0 ≤ C₀) (hC : 0 ≤ C)\n    (hBase : Wv r.output.V ≤ C₀ * Wv F)\n    (hA : timeJetSeminorm hT q N[Vec3 →L[ℝ] Vec3] c.velocity ≤ C)\n    (hB : timeJetSeminorm hT q N[Vec3 →L[ℝ] Vec3] c.source ≤ C)\n    (hP : timeJetSeminorm hT q N[Vec3 →L[ℝ] ℝ] c.pressureVelocity ≤ C)\n    (hQ : timeJetSeminorm hT q N[Vec3 →L[ℝ] ℝ] c.pressureSource ≤ C) :\n    JV[q] r.output.V + freq * JP[q] r.output.p ≤\n      transverseTimeCost T n q C₀ C * JV[q] F := by",
+            "line": 356
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/TransverseTime.lean",
+            "fragment": "L356"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledEulerConstruction.exists_scheduledProfileBounds",
+        "module": "Euler.Torus.Terminal.ScheduledProfileBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledEulerConstruction.exists_scheduledProfileBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_scheduledProfileBounds (strength : ℝ) (hStrength : 2 ≤ strength) :\n    ∃ (a₀ : ℕ) (N : ℝ), 16 ≤ a₀ ∧ Real.exp 1 ≤ N ∧\n      ∀ (a q A : ℕ), a₀ ≤ a → ∃ (e : ℕ) (K : ℕ → ℝ),\n        (∀ H, 1 ≤ K H) ∧ Monotone K ∧\n        ∀ {P : InductiveEulerParameters} (c : ScheduledEulerConstruction P) (j H : ℕ),\n          c.radiusExponent = a → N ≤ P.frequency 0 → P.strengthConstant = strength →\n          c.construction.stages.StageTimeBounds q A (j+1) →\n          ((P.frequency (j+1) ^ (9 : ℕ)) ^ e)^6 * P.frequency (j+2)^(-1 / 12 : ℝ) ≤ 1 →\n          c.ScheduledMixedProfileBounds j (q+1) H (K H) ((P.frequency (j+1) ^ (9 : ℕ)) ^ e) := by",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/ScheduledProfileBounds.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledEulerConstruction.TerminalGraphStep",
+        "module": "Euler.Torus.Terminal.StageFromGraph"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledEulerConstruction.TerminalGraphStep",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TerminalGraphStep : Prop where\n  approximate : ∀ q A : ℕ, ∃ e : ℕ, ∀ᶠ n in atTop,\n    c.construction.stages.StageTimeBounds q A (n + 1) → c.ApproximationTimeBounds (q + 1) e n\n  mean : ∀ q m A : ℕ, ∀ᶠ n in atTop,\n    c.construction.stages.StageTimeBounds q A (n + 1) → c.MeanTimeBound (q + 1) m n",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageFromGraph.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledEulerConstruction.terminalGraphStep_of_parentPowers",
+        "module": "Euler.Torus.Terminal.GraphAbsorption"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledEulerConstruction.terminalGraphStep_of_parentPowers",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminalGraphStep_of_parentPowers\n    (approx : ∀ q A, ∃ B : ℕ, ∀ᶠ n in atTop, c.construction.stages.StageTimeBounds q A (n + 1) →\n      c.PolynomialApproximationTimeBounds (q + 1) B n)\n    (mean : ∀ q m A, ∃ B : ℕ, ∀ᶠ n in atTop, c.construction.stages.StageTimeBounds q A (n + 1) →\n      c.PolynomialMeanTimeBound (q + 1) m B n) :\n    c.TerminalGraphStep := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/GraphAbsorption.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.TruncatedChildStage.slabTimeJet_residual_eq",
+        "module": "Euler.Torus.Terminal.TimeCutoffResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.TruncatedChildStage.slabTimeJet_residual_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem TruncatedChildStage.slabTimeJet_residual_eq {T Λ : ℝ} {ψ : Vec3 → ℝ} {V RV : Velocity}\n    (s : TruncatedChildStage T Λ ψ V RV) (hT : 0 < T)\n    (hV : ContDiffOn ℝ ∞ (Function.uncurry V) (Slab(T)))\n    (hRV : ContDiffOn ℝ ∞ (Function.uncurry RV) (Slab(T)))\n    (g gR : ℕ → ℝ → C(Labels, Vec3))\n    (hg : ∀ j t, t ∈ Icc 0 T → ∀ x, g j t (toUnitTorus x) = slabTimeJet 0 T j V t x)\n    (hgR : ∀ j t, t ∈ Icc 0 T → ∀ x, gR j t (toUnitTorus x) = slabTimeJet 0 T j RV t x)\n    (q : ℕ) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    slabTimeJet 0 T q s.residual t = periodicLerayHolderLift\n      (terminalCutoffVector ψ Λ (gR q t) +\n        momentumTensorDivergence ∘ fderiv ℝ\n          (∑ j ∈ Finset.range (q + 1), q.choose j • terminalCutoffStress ψ Λ (g j t) (g (q - j) t))) := by",
+            "line": 270
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/TimeCutoffResidual.lean",
+            "fragment": "L270"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledEulerConstruction.exists_terminalCutoffCosts",
+        "module": "Euler.Torus.Terminal.StageFromGraph"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledEulerConstruction.exists_terminalCutoffCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_terminalCutoffCosts :\n    ∃ cutoffCost : Bool → ℕ → ℕ → ℕ → ℝ,\n      ∀ {P : InductiveEulerParameters} (c : ScheduledEulerConstruction P) (reserve : ℕ → ℕ → ℕ),\n      TerminalCostBounds P cutoffCost reserve → c.TerminalGraphStep →\n      c.construction.stages.TerminalTimeStep := by",
+            "line": 197
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/StageFromGraph.lean",
+            "fragment": "L197"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.TerminalCostBounds",
+        "module": "Euler.Torus.Terminal.AuxiliaryAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.TerminalCostBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def TerminalCostBounds {κ : Type*} (P : InductiveEulerParameters)\n    (cost : κ → ℕ → ℕ → ℕ → ℝ) (reserve : ℕ → ℕ → ℕ) : Prop :=\n  ∀ i j q m d, let S := 7 * frequencyExponent P.exponentParameter (P.order (i + 2))\n    q ≤ S → m ≤ S + reserve q d → d ≤ S → |cost j q m d| ≤ P.frequency i",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryAssembly.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.exists_of_inductiveStepCosts_withTerminal",
+        "module": "Euler.Torus.Terminal.ScheduleCosts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.exists_of_inductiveStepCosts_withTerminal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_of_inductiveStepCosts_withTerminal {ι κ : Type*} [Fintype ι] [Fintype κ]\n    (cost : StepCosts ι) (terminal : κ → ℕ → ℕ → ℕ → ℝ) (reserve : ℕ → ℕ → ℕ)\n    (a p r power b comparison : ℕ) (strength cutoffConstant initialFloor : ℝ)\n    (hb : stepExponentFloor a p r power ≤ b) (hComparison : 240 ≤ comparison)\n    (hStrength : 2 ≤ strength) (hGamma : ∀ depth, 1 ≤ cost.step depth) :\n    ∃ N₁ : ℝ, ∀ N ≥ N₁, ∃ P : InductiveEulerParameters,\n      P.exponentParameter = b ∧ P.comparisonConstant = comparison ∧ P.strengthConstant = strength ∧\n      P.threshold = fixedOrderThreshold b (cost.withTerminal terminal reserve).table ∧\n      P.frequency 0 = N ∧ initialFloor ≤ P.frequency 0 ∧ Real.exp 4 ≤ P.frequency 0 ∧\n      P.LifetimeBounds ∧ (∀ i, P.StepNumericalBudget i a p r power cutoffConstant cost) ∧\n      ∀ i j q m d, let S := 7 * frequencyExponent b (P.order (i + 2))\n        q ≤ S → m ≤ S + reserve q d → d ≤ S → |terminal j q m d| ≤ P.frequency i := by",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/ScheduleCosts.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiffOn_closure_of_uniform_jets",
+        "module": "Euler.Torus.Terminal.MixedLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiffOn_closure_of_uniform_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_closure_of_uniform_jets\n    {s : Set E} (hs : IsOpen s) (hconv : Convex ℝ s)\n    (hunique : UniqueDiffOn ℝ (closure s))\n    {U : ℕ → E → F} {u : E → F} {p : E → FormalMultilinearSeries ℝ E F}\n    (hU : ∀ j, ContDiffOn ℝ ∞ (U j) (closure s))\n    (hu : TendstoUniformlyOn U u atTop (closure s))\n    (hp : ∀ k : ℕ, TendstoUniformlyOn\n      (fun j => iteratedFDerivWithin ℝ k (U j) (closure s)) (fun x => p x k) atTop (closure s)) :\n    ContDiffOn ℝ ∞ u (closure s) ∧\n      ∀ k : ℕ, EqOn (iteratedFDerivWithin ℝ k u (closure s)) (fun x => p x k) (closure s) := by",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/MixedLimits.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiffOn_closure_of_summable_jet_increments",
+        "module": "Euler.Torus.Terminal.MixedLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiffOn_closure_of_summable_jet_increments",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_closure_of_summable_jet_increments [CompleteSpace F]\n    {s : Set E} (hs : IsOpen s) (hconv : Convex ℝ s)\n    (hunique : UniqueDiffOn ℝ (closure s))\n    {U : ℕ → E → F} {u : E → F}\n    (hU : ∀ j, ContDiffOn ℝ ∞ (U j) (closure s))\n    (hu : TendstoUniformlyOn U u atTop (closure s))\n    (hinc : ∀ k : ℕ, ∃ b : ℕ → ℝ, Summable b ∧ ∀ᶠ j in atTop, ∀ z ∈ closure s,\n      dist (iteratedFDerivWithin ℝ k (U j) (closure s) z)\n        (iteratedFDerivWithin ℝ k (U (j + 1)) (closure s) z) ≤ b j) :\n    ContDiffOn ℝ ∞ u (closure s) ∧ ∀ k : ℕ, TendstoUniformlyOn\n      (fun j => iteratedFDerivWithin ℝ k (U j) (closure s))\n      (iteratedFDerivWithin ℝ k u (closure s)) atTop (closure s) := by",
+            "line": 210
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/MixedLimits.lean",
+            "fragment": "L210"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.terminal_contDiffOn_of_mixed_increment_bounds",
+        "module": "Euler.Torus.Terminal.MixedStageLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.terminal_contDiffOn_of_mixed_increment_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminal_contDiffOn_of_mixed_increment_bounds (s : InductiveEulerStages)\n    {T : ℝ} (hT : 0 < T) (hSlab : ∀ j, T ≤ s.slab j)\n    (hSlabDecrease : ∀ j, s.slab (j + 1) ≤ s.slab j)\n    (hInit : 2 ≤ s.frequency 0) (hSquare : ∀ j, s.frequency j ^ 2 ≤ s.frequency (j + 1))\n    (hBounds : s.HasTerminalMixedIncrementBounds)\n    {u : Velocity} (hLimit : TendstoUniformlyOn (fun j => Function.uncurry (s.velocity j))\n      (Function.uncurry u) atTop (Icc 0 T ×ˢ (univ : Set Vec3))) :\n    ContDiffOn ℝ ∞ (Function.uncurry u) (Icc 0 T ×ˢ offOrigin) := by",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/MixedStageLimits.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_terminalBorelExtension",
+        "module": "Euler.Torus.Terminal.BorelSeries"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_terminalBorelExtension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_terminalBorelExtension (a : ℕ → E → F)\n    (ha : ∀ n, ContDiff ℝ ∞ (a n)) (hSupport : ∀ n, HasCompactSupport (a n)) :\n    ∃ G : ℝ × E → F, ContDiff ℝ ∞ G ∧\n      ∀ n (x : E), iteratedDeriv n (fun t : ℝ => G (t, x)) 0 = a n x := by",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/BorelSeries.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiffOn_terminalPiecewise_of_timeJets",
+        "module": "Euler.Torus.Terminal.BoundaryJetGlue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiffOn_terminalPiecewise_of_timeJets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_terminalPiecewise_of_timeJets {E G : Type u}\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G]\n    {a : ℝ} (ha : a < 0) {O : Set E} (hO : IsOpen O) {f g : ℝ × E → G}\n    (hf : ContDiffOn ℝ ∞ f (Icc a 0 ×ˢ O)) (hg : ContDiffOn ℝ ∞ g (Ici 0 ×ˢ O))\n    (hjets : ∀ x ∈ O, ∀ n : ℕ,\n      iteratedFDerivWithin ℝ n f (Icc a 0 ×ˢ O) (0, x) (fun _ => ((1 : ℝ), (0 : E))) =\n        iteratedFDerivWithin ℝ n g (Ici 0 ×ˢ O) (0, x) (fun _ => ((1 : ℝ), (0 : E)))) :\n    ContDiffOn ℝ ∞ (fun z : ℝ × E => if z.1 ≤ 0 then f z else g z) (Ioi a ×ˢ O) :=",
+            "line": 397
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/BoundaryJetGlue.lean",
+            "fragment": "L397"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_contDiffOn_extension_of_local",
+        "module": "Euler.Torus.Terminal.ExtensionPartition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_contDiffOn_extension_of_local",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_contDiffOn_extension_of_local {D A : Set E} {f : E → F}\n    (hD : IsOpen D)\n    (hlocal : ∀ x ∈ D, ∃ (W : Set E) (g : E → F), IsOpen W ∧ x ∈ W ∧\n      ContDiffOn ℝ ∞ g W ∧ EqOn g f (A ∩ W)) :\n    ∃ g : E → F, ContDiffOn ℝ ∞ g D ∧ EqOn g f (A ∩ D) := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/ExtensionPartition.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_smoothExtensionOfClosedTimeSlab",
+        "module": "Euler.Torus.Terminal.SeeleyExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_smoothExtensionOfClosedTimeSlab",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smoothExtensionOfClosedTimeSlab {a T : ℝ} (ha : a < T)\n    {O : Set E} (hO : IsOpen O) {f : ℝ × E → F} (hf : ContDiffOn ℝ ∞ f (Icc a T ×ˢ O)) :\n    ∃ g : ℝ × E → F, ContDiffOn ℝ ∞ g (univ ×ˢ O) ∧ EqOn g f (Icc a T ×ˢ O) := by",
+            "line": 222
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/SeeleyExtension.lean",
+            "fragment": "L222"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_spatiallyPeriodic_contDiffOn_extension",
+        "module": "Euler.Torus.Terminal.PeriodicExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_spatiallyPeriodic_contDiffOn_extension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_spatiallyPeriodic_contDiffOn_extension\n    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n    {J A : Set ℝ} (hJ : IsOpen J) {f g : ℝ × Vec3 → F}\n    (hg : ContDiffOn ℝ ∞ g (J ×ˢ offOrigin))\n    (hagree : EqOn g f (A ×ˢ offOrigin))\n    (hf : ∀ t ∈ A, SpatiallyPeriodic (fun x => f (t, x))) :\n    ∃ G : ℝ × Vec3 → F, ContDiffOn ℝ ∞ G (J ×ˢ offOrigin) ∧\n      EqOn G f (A ×ˢ offOrigin) ∧ ∀ t, SpatiallyPeriodic (fun x => G (t, x)) := by",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/PeriodicExtension.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution.hasSmoothOffOriginExtension",
+        "module": "Euler.Torus.Terminal.SeeleyExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution.hasSmoothOffOriginExtension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsEulerSolution.hasSmoothOffOriginExtension {T : ℝ} {u : Velocity} {p : Pressure}\n    (hEuler : IsEulerSolution T u p)\n    (hu : ContDiffOn ℝ ∞ (Function.uncurry u) (Icc 0 T ×ˢ offOrigin)) :\n    HasSmoothOffOriginExtension T u := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/SeeleyExtension.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryTerminalSmoothness_of_localTimeStep",
+        "module": "Euler.Torus.Terminal.AuxiliaryAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryTerminalSmoothness_of_localTimeStep",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryTerminalSmoothness_of_localTimeStep\n    {κ : Type*} [Finite κ] (cost : ℕ → κ → ℕ → ℕ → ℕ → ℝ) (reserve : ℕ → ℕ → ℕ)\n    (Naux : ℝ) (radiusFloor : ℕ)\n    (steps : ∀ {P : InductiveEulerParameters} (c : ScheduledEulerConstruction P),\n      Naux ≤ P.frequency 0 → radiusFloor ≤ c.radiusExponent → P.strengthConstant = 18 * Real.exp 3 →\n      TerminalCostBounds P (cost c.radiusExponent) reserve → c.construction.stages.TerminalTimeStep) :\n    AuxiliaryTerminalSmoothness := by",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryAssembly.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryTerminalSmoothness_of_graphStep",
+        "module": "Euler.Torus.Terminal.GraphSchedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryTerminalSmoothness_of_graphStep",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryTerminalSmoothness_of_graphStep\n    {κ : Type*} [Finite κ] (cost : ℕ → κ → ℕ → ℕ → ℕ → ℕ → ℝ) (reserve : ℕ → ℕ → ℕ)\n    (Naux : ℝ) (radiusFloor : ℕ)\n    (graph : ∀ {P : InductiveEulerParameters} (c : ScheduledEulerConstruction P),\n      Naux ≤ P.frequency 0 → radiusFloor ≤ c.radiusExponent → P.strengthConstant = 18 * Real.exp 3 →\n      TerminalGraphCostBounds P (cost c.radiusExponent) reserve → c.TerminalGraphStep) :\n    AuxiliaryTerminalSmoothness := by",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/GraphSchedule.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    }
+  ]
+}

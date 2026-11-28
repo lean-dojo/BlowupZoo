@@ -1,0 +1,88 @@
+{
+  "id": "chh:section-4.3-f",
+  "kind": "proof_step",
+  "relation": "broadMatch",
+  "note": "C_opt ≤ (tr X⁴)^(1/4) / 2, the bound (4.36) with p = 4, for any finite family in a real inner product space and any involution σ, with no orthonormal basis. The bound is on the operator norm of M_s, which is at least its largest eigenvalue. norm_pairedCorrection_lt_one_of_trace_lt_sixteen turns tr X⁴ < 16 into C_opt < 1.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 26,
+        "rect": [0.158495, 0.476828, 0.683178, 0.438808]
+      },
+      "title": "Section 4.3, step (f): the bound (4.36) on C_opt",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.norm_pairedCorrection_le_sqrt_sqrt",
+        "module": "PDE.Analysis.LinearAlgebra.GramFourthPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.norm_pairedCorrection_le_sqrt_sqrt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_pairedCorrection_le_sqrt_sqrt (v : ι → E) {σ : ι → ι}\n    (hσ : Function.Involutive σ) :\n    ‖pairedCorrection v σ‖ ≤\n      √(√(Matrix.trace (pairedGram v σ ^ 4))) / 2 := by",
+            "line": 263
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/GramFourthPower.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    }
+  ]
+}

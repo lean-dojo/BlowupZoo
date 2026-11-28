@@ -1,0 +1,308 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, What is still needed for an example: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.11625, 0.559915, 0.469758, 0.060401]
+      },
+      "title": "Section 12: What is still needed for an example",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.166995, 0.559915, 0.586008, 0.559915, 0.586008, 0.590796, 0.166995, 0.590796],
+            [0.11625, 0.595748, 0.422087, 0.595748, 0.422087, 0.620316, 0.11625, 0.620316]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateData",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ExtendedCertificateData (k : ℕ) where\n  symmetries : Set Symmetry\n  period : (Fin k → ℝ) → ℝ\n  profile : (Fin k → ℝ) → ℝ → Space → Space\n  profileSecondDeriv : (Fin k → ℝ) → ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)\n  pressureGrad : (Fin k → ℝ) → ℝ → Space → Space\n  multiplier : (Fin k → ℝ) → Fin k → ℝ\n  target : (Fin k → ℝ) → Fin k → ℝ\n  actuator : Fin k → ℝ → Space → Space\n  pin : Fin k → ℝ → Space → (Space →L[ℝ] Space)\n  multiplierWeight : ℝ\n  model : (Fin k → ℝ) → ℝ → Space → Space\n  gapSize : ℝ\n  formShift : ℝ\n  rowCount : ℕ\n  rowField : Fin rowCount → ℝ → Space → Space\n  rowWeight : Fin rowCount → ℝ\n  rowBound : ℝ\n  weight : ℝ\n  weightFn : Space → ℝ\n  weightMax : ℝ\n  coerciveL2 : ℝ\n  coercivePin : ℝ\n  coerciveTotal : ℝ\n  decay : ℝ\n  periodMax : ℝ\n  twist : ℕ\n  actuatorBound : ℝ\n  modelFormBound : ℝ\n  formBound : ℝ\n  defectBound : (Fin k → ℝ) → ℝ\n  defectRowBound : (Fin k → ℝ) → ℝ\n  defectMax : ℝ\n  sizeBound : ℝ\n  supBound : ℝ\n  frame : Matrix (Fin k) (Fin k) ℝ\n  scale : Fin k → ℝ\n  radius : Fin k → ℝ\n  stiffRadius : ℝ\n  adjointSet : Finset (Fin k)\n  adjoint : Fin k → (Fin k → ℝ) → ℝ → Space → Space\n  coupling : (Fin k → ℝ) → Matrix (Fin k) (Fin k) ℝ\n  adjointDefect : Fin k → ℝ\n  adjointL2 : Fin k → ℝ\n  adjointQuad : Fin k → ℝ\n  adjointOffset : Fin k → ℝ\n  stiffNorm : ℝ\n  stiffOffset : ℝ",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsExtendedCertificate {k : ℕ} (d : ExtendedCertificateData k) : Prop where\n  /-- The radii of the parameter set are nonnegative: `ϱ_j ≥ 0` for every `j ∈ J`. -/\n  radius_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.radius j\n  /-- The radius of the parameter set in the coordinates outside `J` is nonnegative: `ϱ_* ≥ 0`. -/\n  stiffRadius_nonneg : 0 ≤ d.stiffRadius\n  /-- The scales of the parameter set are not zero: `d_j ≠ 0` for every `j`. -/\n  scale_ne_zero : ∀ j, d.scale j ≠ 0\n  /-- The lower bound of the weight is positive: `w_* > 0`. -/\n  weight_pos : 0 < d.weight\n  /-- The weight `w` is a measurable function on `ℝ³`. -/\n  weightFn_measurable : Measurable d.weightFn\n  /-- The weight is bounded below: `w(y) ≥ w_*` at every point `y`. -/\n  weightFn_lower : ∀ y, d.weight ≤ d.weightFn y\n  /-- The weight is bounded above: `w(y) ≤ w_max` at every point `y`. -/\n  weightFn_upper : ∀ y, d.weightFn y ≤ d.weightMax\n  /-- The weight is invariant under the symmetries: `w(R y) = w(y)` for every `(R, θ₀) ∈ Γ` and\n  every point `y`. -/\n  weightFn_invariant : ∀ γ ∈ d.symmetries, ∀ y, d.weightFn (γ.1 y) = d.weightFn y\n  /-- The weight `ω` of the coefficients of the force in the norm of a pair `(v, β)` is positive:\n  `ω > 0`. -/\n  multiplierWeight_pos : 0 < d.multiplierWeight\n  /-- The constant `c_1` of the coercive estimate is nonnegative: `c_1 ≥ 0`. -/\n  coerciveL2_nonneg : 0 ≤ d.coerciveL2\n  /-- The constant `c_2` of the constraint term of the coercive estimate is nonnegative:\n  `c_2 ≥ 0`. -/\n  coercivePin_nonneg : 0 ≤ d.coercivePin\n  /-- The bound `c_0` of the seminorm `[F]` is nonnegative: `c_0 ≥ 0`. -/\n  rowBound_nonneg : 0 ≤ d.rowBound\n  /-- The constant `c_r` of the distance between the reference profile and the approximate profile\n  is nonnegative: `c_r ≥ 0`. -/\n  gapSize_nonneg : 0 ≤ d.gapSize\n  /-- The constant of the shift of the frozen quadratic form is nonnegative: `c_3'' ≥ 0`. -/\n  formShift_nonneg : 0 ≤ d.formShift\n  /-- The loss in the passage from the reference profile to the approximate profile is less than\n  one: `ϑ = (c_1 + c_0) c_r < 1`. -/\n  transfer_lt : d.transferLoss < 1\n  /-- The constant `c_L` dominates the constants of the coercive estimate after this loss:\n  `c_1 + c_0 ≤ (1 - ϑ) c_L`. -/\n  coerciveTotal_ge : d.coerciveL2 + d.rowBound ≤ (1 - d.transferLoss) * d.coerciveTotal\n  /-- The constant `c_L` is positive: `c_L > 0`. -/\n  coerciveTotal_pos : 0 < d.coerciveTotal\n  /-- The bound `b_*` of the forcing fields is nonnegative: `b_* ≥ 0`. -/\n  actuatorBound_nonneg : 0 ≤ d.actuatorBound\n  /-- The constant of the frozen quadratic form of the reference profile is nonnegative:\n  `c_3' ≥ 0`. -/\n  modelFormBound_nonneg : 0 ≤ d.modelFormBound\n  /-- The constant `c_3` of the frozen quadratic form of the approximate profile dominates the\n  constants of the reference profile and of the shift: `c_3' + c_3'' ≤ c_3`. -/\n  formBound_ge : d.modelFormBound + d.formShift ≤ d.formBound\n  /-- The size `ε` of the perturbation is nonnegative: `ε ≥ 0`. -/\n  sizeBound_nonneg : 0 ≤ d.sizeBound\n  /-- The bound `M` for the supremum in time of the perturbation is positive: `M > 0`. -/\n  supBound_pos : 0 < d.supBound\n  /-- The period `S` is a continuous function on the parameter set `K`. -/\n  period_continuous : ContinuousOn d.period d.params\n  /-- The period is positive: `S(α) > 0` for every `α ∈ K`. -/\n  period_pos : ∀ q ∈ d.params, 0 < d.period q\n  /-- The period is bounded: `S(α) ≤ S_max` for every `α ∈ K`. -/\n  period_le : ∀ q ∈ d.params, d.period q ≤ d.periodMax\n  /-- The integer `m` is positive: `m > 0`. -/\n  …",
+            "line": 219,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateHypothesis",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateHypothesis",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ExtendedCertificateHypothesis : Prop :=\n  ∃ (k : ℕ) (d : ExtendedCertificateData k), IsExtendedCertificate d",
+            "line": 498
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L498"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertificateData",
+        "module": "NavierStokes.Unforced.Cert.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertificateData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CertificateData (k : ℕ) where\n  symmetries : Set Symmetry\n  center : Fin k → ℝ\n  radius : Fin k → ℝ\n  period : (Fin k → ℝ) → ℝ\n  profile : (Fin k → ℝ) → ℝ → Space → Space\n  pressure : (Fin k → ℝ) → ℝ → Space → ℝ\n  multiplier : (Fin k → ℝ) → Fin k → ℝ\n  target : (Fin k → ℝ) → Fin k → ℝ\n  actuator : Fin k → ℝ → Space → Space\n  pin : Fin k → ℝ → Space → (Space →L[ℝ] Space)\n  slope : Matrix (Fin k) (Fin k) ℝ\n  slopeInverse : Matrix (Fin k) (Fin k) ℝ\n  slopeOffset : Fin k → ℝ\n  defectBound : (Fin k → ℝ) → ℝ\n  defectBallBound : (Fin k → ℝ) → ℝ\n  weight : ℝ\n  weightFn : Space → ℝ\n  weightMax : ℝ\n  coerciveL2 : ℝ\n  coerciveBall : ℝ\n  coercivePin : ℝ\n  coerciveTotal : ℝ\n  ballRadius : ℝ\n  decay : ℝ\n  periodMax : ℝ\n  twist : ℕ\n  actuatorBound : ℝ\n  formBound : ℝ\n  defectMax : ℝ\n  sizeBound : ℝ\n  supBound : ℝ",
+            "line": 222
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Statement.lean",
+            "fragment": "L222"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.CellLayerData",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.CellLayerData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CellLayerData (k : ℕ) (C : Type) (nE nM : ℕ) where\n  cert : ExtendedCertificateData k\n  pieces : (Fin k → ℝ) → PieceWeights C nE nM\n  bounds : (Fin k → ℝ) → HarmonicBounds\n  given : ℝ → Space → Space\n  givenHess : ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)\n  givenLabels : Finset (ℤ × ℤ)\n  azimuthOrder : ℕ\n  mesh : CellMesh\n  rows : RowValues mesh.count cert.rowCount\n  model : ModelPolys mesh.count\n  modelErrors : Fin mesh.count → ModelErrors\n  charges : Option (Fin mesh.count) → ModeCharges\n  pinValues : Fin k → CellMatField mesh.count\n  actuatorValues : Fin k → CellVecField mesh.count\n  coercivity : ℝ\n  formCoercivity : ℝ\n  pinWeight : ℝ",
+            "line": 1242
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L1242"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.CellHypothesis",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.CellHypothesis",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CellHypothesis (D : CellLayerData k C nE nM) (X : Instance.InstanceData k C nE nM)\n    (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R) (e : ℝ) : Prop where\n  instance_entry : Instance.IsInstanceEntry D X\n  cell_conditions : CellCalculus.CellCalculusConditions D R\n  tree_conditions : TreeConditionsGiven D R T\n  pair_surrogate : ∃ ePair : Fin D.mesh.count → ℝ, InstancePair.IsPairSurrogate D R X.actuatorModes ePair ∧\n    ∑ K, R.kappaCost K + ∑ K, ePair K ≤ e\n  credit_evaluations : CreditEval.CreditEvalConditions D R\n  kappaCost_nonneg : ∀ K, 0 ≤ R.kappaCost K\n  continuum_conditions_given : ContinuumConditionsGiven D X\n  bound_valueSets : ∃ B : GivenShape.BoundValuesEntry D, GivenShape.IsBoundValuesEntry D B\n  given_shape : ∃ (F : GivenShape.GivenShapeEntry k) (S : GivenShape.ScaledJetData) (Hs : ℝ),\n    GivenShape.IsScaledJetEntry D X F S ∧ GivenShape.ActuatorSupportFacts D F Hs\n  rowWeightMax_eq : X.rowWeightMax = 400 * (1 + 2 ^ (-18 : ℤ))\n  mesh_valid : IsCellMesh D.mesh\n  azimuth_ge : 3 ≤ D.azimuthOrder\n  box_uniform : IsBoxUniform D\n  weightFn_eq : D.cert.weightFn = fun _ => 39 / 50\n  coercivity_eq : D.coercivity = 3 / 50\n  pinWeight_eq : D.pinWeight = 1000\n  mode_class : Bridge.IsModeClass D.cert.symmetries D.azimuthOrder",
+            "line": 4558
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L4558"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CertificateClauses",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CertificateClauses",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CertificateClauses {k : ℕ} (d : ExtendedCertificateData k) : Prop where\n  radius_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.radius j\n  stiffRadius_nonneg : 0 ≤ d.stiffRadius\n  scale_ne_zero : ∀ j, d.scale j ≠ 0\n  weight_le_weightMax : d.weight ≤ d.weightMax\n  multiplierWeight_pos : 0 < d.multiplierWeight\n  coerciveL2_nonneg : 0 ≤ d.coerciveL2\n  coercivePin_nonneg : 0 ≤ d.coercivePin\n  rowBound_nonneg : 0 ≤ d.rowBound\n  gapSize_nonneg : 0 ≤ d.gapSize\n  formShift_nonneg : 0 ≤ d.formShift\n  transfer_lt : d.transferLoss < 1\n  coerciveTotal_ge : d.coerciveL2 + d.rowBound ≤ (1 - d.transferLoss) * d.coerciveTotal\n  coerciveTotal_pos : 0 < d.coerciveTotal\n  actuatorBound_nonneg : 0 ≤ d.actuatorBound\n  modelFormBound_nonneg : 0 ≤ d.modelFormBound\n  formBound_ge : d.modelFormBound + d.formShift ≤ d.formBound\n  sizeBound_nonneg : 0 ≤ d.sizeBound\n  supBound_pos : 0 < d.supBound\n  period_le : ∀ q ∈ d.params, d.period q ≤ d.periodMax\n  twist_pos : 0 < d.twist\n  twist_mem : d.twist = 1 ∨ (d.twist = 2 ∧ ∃ Q, (Q, (1 / 2 : ℝ)) ∈ d.symmetries)\n  actuator_norm : ∑ i, periodLIntegral (fun σ y => ‖d.actuator i σ y‖ ^ 2) ≤\n    ENNReal.ofReal (d.actuatorBound ^ 2)\n  defect_nonneg : ∀ q ∈ d.params, 0 ≤ d.defectBound q ∧ 0 ≤ d.defectRowBound q\n  defect_l2 : ∀ q ∈ d.params,\n    periodLIntegral (fun σ y => ‖d.defect q σ y‖ ^ 2) ≤ ENNReal.ofReal (d.defectBound q ^ 2)\n  defect_rows : ∀ q ∈ d.params, d.rows (d.defect q) ≤ d.defectRowBound q\n  defect_le : ∀ q ∈ d.params, d.defectBound q ≤ d.defectMax\n  size : ∀ q ∈ d.params, d.coerciveL2 * d.defectBound q + d.defectRowBound q\n    + d.coercivePin * vecNorm (d.targetGap q) ≤ (1 - d.transferLoss) * d.sizeBound\n  small_first : 2 * d.coerciveTotal * supBoundFactor d.weight * d.supBound < 1\n  small_second : 4 * d.sizeBound ^ 2 * ((1 / d.weight + 2 * (d.periodMax / d.twist) * d.formBound)\n      + 2 * (d.periodMax / d.twist) * (d.actuatorBound / d.multiplierWeight)\n      + 2 * (d.periodMax / d.twist) / d.coerciveTotal) ≤ d.supBound ^ 2\n  small_third : 4 * (1 / d.weight + 2 * (d.periodMax / d.twist) * d.formBound) * d.sizeBound ^ 2\n    + 4 * (d.periodMax / d.twist) * d.sizeBound * (d.defectMax\n      + 2 * supBoundFactor d.weight * d.sizeBound * d.supBound\n      + 2 * (d.actuatorBound / d.multiplierWeight) * d.sizeBound) ≤ d.supBound ^ 2\n  frame_unit : IsUnit d.frame\n  adjoint_l2 : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params, ∀ σ,\n    ∫⁻ y, ENNReal.ofReal (‖d.adjoint j q σ y‖ ^ 2) ≤ ENNReal.ofReal (d.adjointL2 j ^ 2)\n  adjointL2_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.adjointL2 j\n  adjointDefect_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.adjointDefect j\n  adjointQuad_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.adjointQuad j\n  adjoint_inclusion : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params,\n    d.adjointQuad j * (2 * d.sizeBound) ^ 2 + 2 * d.sizeBound * Real.sqrt (d.adjointDefect j ^ 2\n      + (vecNorm (d.actuatorAdjointError q j) / d.multiplierWeight) ^ 2) + d.adjointOffset j ≤\n      |d.scale j| * d.radius j\n  stiffNorm_nonneg : 0 ≤ d.stiffNorm\n  stiff_norm : ∀ x : Fin k → ℝ, ∑ j ∈ d.adjointSetᶜ, (∑ i, d.frame i j * x i) ^ 2 ≤\n    d.stiffNorm ^ 2 * ∑ i, x i ^ 2\n  stiff_offset : ∀ q ∈ d.params, Real.sqrt (∑ j ∈ d.adjointSetᶜ,\n    (∑ i, d.frame i j * d.multiplier q i - d.scale j * q j) ^ 2) ≤ d.stiffOffset\n  stiff_inclusion : 2 * d.sizeBound * d.stiffNorm / d.multiplierWeight + d.stiffOffset ≤ d.stiffRadius\n  nontrivial : ∀ q ∈ d.params, 4 * d.sizeBound ^ 2 / d.weight <\n    (periodLIntegral (fun σ y => matSq (fderiv ℝ (d.profile q σ) y))).toReal",
+            "line": 6298
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6298"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CellSystemCondition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k) : Prop where\n  /-- The cell hypothesis for `D`, `X`, `R` and `T`, with the error number `n_b` (`N.globalError`).\n  It has seventeen parts. The fields `e_a` of `D.cert` come by orthonormalization from fields that\n  polynomials on the cells define, with weights `τ_a` that `c_0` bounds, and the constraint fields\n  are given by polynomials on the cells. For every `α ∈ K` the weights of the multiplier\n  (`D.pieces`) are those that splines and step functions on a chart define, the harmonics of the\n  forcing fields lie in a range that the sets of harmonics of these weights avoid, and every\n  symmetry of `Γ` is composed of two generating symmetries and a shift of the time by an integer.\n  The conditions of the cell calculus hold in every cell. The tree of matrices passes the node\n  conditions and the pivot count. The pair profiles of the cells are the harmonics of the constraint\n  fields and, up to errors that are charged, of the gradients of the forcing fields; the costs of\n  the cells are nonnegative and, with these errors, sum to at most `n_b`. The rectangles near the\n  plane `y₃ = 0` satisfy their conditions. For every `α ∈ K` the weights are admissible with some\n  three numbers, the bounds are invariant under the rotations about the `y₃` axis and have the\n  reflection symmetry of the data, and the coefficients of the quadratic form of the modes have\n  lower bounds. The bounds, the reference field and the forcing fields have the prescribed form, and\n  the mesh is valid and covers a square outside which the forcing fields vanish. For every `α ∈ K`\n  the reference profile is `D.given`, and the weights and the bounds do not depend on `α` except for\n  the rotation rates of the weights. The order `κ` of the rotational symmetry (`D.azimuthOrder`) is\n  at least `3`, and `Γ` contains the rotation by `π/κ` about the `y₃` axis with the time shift `1/2`\n  and the rotation by `π` about the `y₁` axis with no time shift. Four constants are fixed:\n  `w = 39/50` at every point, `3/50` (`D.coercivity`), `1000` (`D.pinWeight`) and\n  `400 (1 + 2^{-18})` (`X.rowWeightMax`). -/\n  cell : CellHypothesis D X R T N.globalError\n  /-- For every `α ∈ K` the period is positive: `S(α) > 0`. The weight is a positive constant:\n  `w(y) = w_*` at every point and `w_* > 0`. For every `α ∈ K` the finite set of harmonics of the\n  bounds for the reference field contains zero and the set `D.givenLabels`, the harmonics given for\n  the reference field, and it is closed under negation and under the change of sign of the azimuthal\n  number. -/\n  shape_valueSets : GivenShape.ShapeValuesFacts D\n  /-- The conditions on the cell-layer entries `Y`, with the error number `n_b` (`N.globalError`).\n  For every cell: the comparison of the matrix of the cell with explicit forms on the vectors that\n  the rows reach, the conditions on the potential and pairing forms and on the row functionals, the\n  elimination of the band harmonics, and the tail budgets of the resolved harmonics. The harmonics\n  that a cell does not resolve and the complement of the cells are covered by regions with scalar\n  conditions, which hold at every point or, for a region that reaches infinity, between four numbers\n  that bound the coefficients on it. Bounds for the reference field hold on the complement of the\n  cells, where the constant of the stretching bound is at least `(7/2)^{1/2}`. The rows express the\n  unknowns of the cells through the global unknowns, with the bound for the global matrix. The\n  matrices and the rows of the cells vanish on the gauge directions of the pressure. -/\n  entry_conditions : CellLayerEntryConditions D R T N.globalError Y\n  /-- For every `α ∈ K` the weights of the multiplier (`D.pieces`) are admissible with the numbers\n  `n_λ` (`N.epsSup`), `n_{∇λ}` (`N.epsGradSup`) and `n_μ` (`N.ratio`). The bounds for the reference\n  field `D.given` and the transport bounds hold at every time and point. Each frequency in a\n  rotating frame is bounded below by a positive number on its set of harmonics. The coefficient of\n  the gradient of the curl of a mode in the quadratic form is nonnegative. At every point the sum of\n  the weights `λ_p` is at most `n_λ`, the sum of the norms of their gradients is at most `n_{∇λ}`,\n  and for every harmonic the square of the sum of its weights `μ_p` is at most `n_μ` times their sum\n  weighted by the frequencies. The number `n_μ` is nonnegative. -/\n  enclosure_numbers : ∀ q ∈ D.cert.params, InstanceSplit.EnclosureAdmissibleClauses (D.pieces q) (D.cert.period q)\n    (D.bounds q) D.given D.givenHess N.epsSup N.epsGradSup N.ratio\n  /-- The constant `c_1` of the coercive estimate is large enough:\n  `((1 + n_λ + n_{∇λ} / w_*^{1/2})^2 / c + n_μ / c_μ)^{1/2} / c^{1/2} ≤ c_1`, where `c` is\n  `D.coercivity` and `c_μ` is the constant of the weights `D.pieces` at the parameter zero. -/\n  coerciveL2_ge : Real.sqrt ((1 + N.epsSup + N.epsGradSup / Real.sqrt D.cert.weight) ^ 2 / D.coercivity\n    + N.ratio / (D.pieces 0).cμ) / Real.sqrt D.coercivity ≤ D.cert.coerciveL2\n  /-- The constant `c_2` of the coercive estimate is large enough: `(p / c)^{1/2} ≤ c_2`, where `p`\n  is `D.pinWeight` and `c` is `D.coercivity`. -/\n  …",
+            "line": 6424,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6424"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsCertificate",
+        "module": "NavierStokes.Unforced.Cert.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsCertificate {k : ℕ} (d : CertificateData k) : Prop where\n  /-- The half-widths of the box `K` of parameters are nonnegative: `ϱ_i ≥ 0` for every `i`. -/\n  radius_nonneg : ∀ i, 0 ≤ d.radius i\n  /-- The lower bound of the weight is positive: `w_* > 0`. -/\n  weight_pos : 0 < d.weight\n  /-- The weight `w` is a measurable function on `ℝ³`. -/\n  weightFn_measurable : Measurable d.weightFn\n  /-- The weight is bounded below: `w(y) ≥ w_*` at every point `y`. -/\n  weightFn_lower : ∀ y, d.weight ≤ d.weightFn y\n  /-- The weight is bounded above: `w(y) ≤ w_max` at every point `y`. -/\n  weightFn_upper : ∀ y, d.weightFn y ≤ d.weightMax\n  /-- The weight is invariant under the symmetries: `w(R y) = w(y)` for every `(R, θ₀) ∈ Γ` and\n  every point `y`. -/\n  weightFn_invariant : ∀ γ ∈ d.symmetries, ∀ y, d.weightFn (γ.1 y) = d.weightFn y\n  /-- The constant `c_1` of the coercive estimate is nonnegative: `c_1 ≥ 0`. -/\n  coerciveL2_nonneg : 0 ≤ d.coerciveL2\n  /-- The constant `c_b` of the ball term of the coercive estimate is nonnegative: `c_b ≥ 0`. -/\n  coerciveBall_nonneg : 0 ≤ d.coerciveBall\n  /-- The constant `c_2` of the constraint term of the coercive estimate is nonnegative:\n  `c_2 ≥ 0`. -/\n  coercivePin_nonneg : 0 ≤ d.coercivePin\n  /-- The constant `c_L` dominates the first two constants of the coercive estimate:\n  `c_1 + c_b ≤ c_L`. -/\n  coerciveTotal_ge : d.coerciveL2 + d.coerciveBall ≤ d.coerciveTotal\n  /-- The constant `c_L` is positive: `c_L > 0`. -/\n  coerciveTotal_pos : 0 < d.coerciveTotal\n  /-- The bound `b_*` of the forcing fields is nonnegative: `b_* ≥ 0`. -/\n  actuatorBound_nonneg : 0 ≤ d.actuatorBound\n  /-- The constant `c_3` of the frozen quadratic form is nonnegative: `c_3 ≥ 0`. -/\n  formBound_nonneg : 0 ≤ d.formBound\n  /-- The size `ε` of the perturbation is nonnegative: `ε ≥ 0`. -/\n  sizeBound_nonneg : 0 ≤ d.sizeBound\n  /-- The bound `M` for the supremum in time of the perturbation is positive: `M > 0`. -/\n  supBound_pos : 0 < d.supBound\n  /-- The period `S` is a continuous function on the box `K`. -/\n  period_continuous : ContinuousOn d.period d.box\n  /-- The period is positive: `S(α) > 0` for every `α ∈ K`. -/\n  period_pos : ∀ p ∈ d.box, 0 < d.period p\n  /-- The period is bounded: `S(α) ≤ S_max` for every `α ∈ K`. -/\n  period_le : ∀ p ∈ d.box, d.period p ≤ d.periodMax\n  /-- The integer `m` is positive: `m > 0`. -/\n  twist_pos : 0 < d.twist\n  /-- Either `m = 1`, or `m = 2` and `Γ` contains a pair `(R, 1/2)`, a symmetry that shifts the time\n  by half a period. -/\n  twist_mem : d.twist = 1 ∨ (d.twist = 2 ∧ ∃ Q, (Q, (1 / 2 : ℝ)) ∈ d.symmetries)\n  /-- The coefficients `β^a` of the force are a continuous function of the parameter on `K`. -/\n  multiplier_continuous : ContinuousOn d.multiplier d.box\n  /-- The target values `ℓ̄` of the constraints are a continuous function of the parameter on\n  `K`. -/\n  target_continuous : ContinuousOn d.target d.box\n  /-- The approximate profile `W^a_α(θ, y)` is twice continuously differentiable as a function of\n  `(α, θ, y)` on `ℝ^k × ℝ × ℝ³`. -/\n  profile_smooth : ContDiff ℝ 2 (fun q : (Fin k → ℝ) × ℝ × Space => d.profile q.1 q.2.1 q.2.2)\n  /-- For every parameter `α`, in the box or not, `W^a_α` has period `1` in the time `θ`. -/\n  profile_periodic : ∀ p, IsTimePeriodic (d.profile p)\n  /-- The approximate profile is divergence free: `div W^a_α(θ) = 0` at every point, for every\n  `α ∈ K` and every time `θ`. -/\n  profile_divergence : ∀ p ∈ d.box, ∀ σ y, divergenceAt (d.profile p σ) y = 0\n  /-- The approximate profile and its first two derivatives in `y` decay:\n  `|∇^j W^a_α(θ, y)| ≤ C_a (1 + |y|)^{-1-j}` for `j = 0, 1, 2`, every `α ∈ K` and every `(θ, y)`. -/\n  …",
+            "line": 268,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Statement.lean",
+            "fragment": "L268"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertificateHypothesis",
+        "module": "NavierStokes.Unforced.Cert.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertificateHypothesis",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def CertificateHypothesis : Prop := ∃ (k : ℕ) (d : CertificateData k), IsCertificate d",
+            "line": 429
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Statement.lean",
+            "fragment": "L429"
+          }
+        }
+      }
+    }
+  ]
+}

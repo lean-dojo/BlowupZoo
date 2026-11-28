@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:lemma-b.3",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: Under symmetry and admissibility hypotheses on the data, for every perturbation the integrals of the positive and of the negative part of the density over a period and ℝ³ are 4π times the corresponding forms on the half plane: (B.23) for the two parts separately.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 56,
+        "rect": [0.132026, 0.813343, 0.630898, 0.020269]
+      },
+      "title": "Lemma B.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.modeDensityBridge_closed",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerJunctions"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.modeDensityBridge_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem modeDensityBridge_closed : Bridge.ModeDensityBridgeHolds :=",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerJunctions.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    }
+  ]
+}

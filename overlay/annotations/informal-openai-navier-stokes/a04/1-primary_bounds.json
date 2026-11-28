@@ -1,0 +1,144 @@
+{
+  "id": "informal-openai-navier-stokes:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 42,
+        "rect": [0.117158, 0.63559, 0.269003, 0.026575]
+      },
+      "title": "Statement A.4: Lemma 7.4: the pulse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.63559, 0.157411, 0.63559, 0.157411, 0.662165, 0.117158, 0.662165],
+            [0.17041, 0.63559, 0.386161, 0.63559, 0.386161, 0.662165, 0.17041, 0.662165]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.primary_bounds",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.primary_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem primary_bounds (hab : a ≤ b) (d : FrameData Q) (P : Q × ℝ → ℝ)\n    {U : Set Q} (hA : ContinuousOn (d.coefficient 1) (U ×ˢ Icc a b))\n    {p : Q} (hp : p ∈ U) {S C D L lammin : ℝ}\n    (hlammin : 0 < lammin) (hC : 0 ≤ C) (hD : 0 ≤ D) (hS : 0 < S)\n    (hlarge : 2 * GrowingMode.coneConstant lammin C ≤ S) (hslot : b - a ≤ L * S)\n    (referenceDamping : ℝ → ℝ)\n    (hlam : ∀ v ∈ Icc a b, lammin ≤ d.eigenvalue (p, v))\n    (herr : ∀ v ∈ Icc a b,\n      |d.error11 (p, v)| ≤ C / S ∧ |d.error12 (p, v)| ≤ C / S ∧\n      |d.error21 (p, v)| ≤ C / S ∧ |d.error22 (p, v)| ≤ C / S)\n    (hν : ∀ v ∈ Icc a b, |d.viscosity (p, v) - referenceDamping v| ≤ D / S)\n    (hPpos : ∀ v ∈ Icc a b, 0 < P (p, v))\n    (hP : ∀ v ∈ Icc a b, HasDerivAt (fun t ↦ P (p, t))\n      ((d.eigenvalue (p, v) - referenceDamping v) * P (p, v)) v) :\n  …",
+            "line": 431,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L431"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.primary",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.primary",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def primary (hab : a ≤ b) (d : FrameData Q) (P : Q × ℝ → ℝ) (p : Q) : ℝ → State :=\n  solution hab d 1 (primarySeed a P) (fun _ ↦ 0) p",
+            "line": 416
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L416"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.radialPrimary",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.radialPrimary",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def radialPrimary (hab : a ≤ b) (d : FrameData Q) (P : Q × ℝ → ℝ)\n    (p : Q) (v : ℝ) : ℝ := primary hab d P p v 0 + primary hab d P p v 1",
+            "line": 420
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L420"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.transversePrimary",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.transversePrimary",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def transversePrimary (hab : a ≤ b) (d : FrameData Q) (P : Q × ℝ → ℝ)\n    (p : Q) (v : ℝ) : ℝ :=\n  d.eigenvector (p, v) * (primary hab d P p v 0 - primary hab d P p v 1)",
+            "line": 424
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L424"
+          }
+        }
+      }
+    }
+  ]
+}

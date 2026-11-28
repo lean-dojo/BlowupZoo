@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="The model couples a vorticity ω to a transported temperature θ through ωₜ + u ωₓ = θₓ, with uₓ the periodic Hilbert transform of ω. Smooth data of period L with ω₀ and θ₀ₓ odd and nonnegative on [0, L/2] and I₀ &gt; 0 have no smooth solution for all time. The Lean theorem excludes more, every…" name="description"/>
+<title>Level 4.5: The Hou–Luo model on the circle · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Level 4.5: The Hou–Luo model on the circle · BlowupZoo" property="og:title"/>
+<meta content="The model couples a vorticity ω to a transported temperature θ through ωₜ + u ωₓ = θₓ, with uₓ the periodic Hilbert transform of ω. Smooth data of period L with ω₀ and θ₀ₓ odd and nonnegative on [0, L/2] and I₀ &gt; 0 have no smooth solution for all time. The Lean theorem excludes more, every…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link href="../assets/constants/graph.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html">The zoo</a><a href="../ladder/index.html" aria-current="page">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The ladder</a> · <a href="index.html#ladder-hou-luo">Level 4.5 in the index</a></p>
+<h1>Level 4.5. The Hou–Luo model on the circle</h1>
+<p class="note"><a href="../sheets/level-4.5.pdf">Statement sheet (PDF)</a> · <a href="../overlay/informal-hou-luo/viewer/index.html">Read the proof in words with the Lean side by side</a> · <a href="../overlay/fluid-blowup-ladder/viewer/index.html#page=8">Read the ladder notes with the Lean side by side</a></p>
+<p class="lead">The model couples a vorticity <span class="tex"><span data-latex="\omega"><i>ω</i></span></span> to a transported temperature <span class="tex"><span data-latex="\theta"><i>θ</i></span></span> through <span class="tex"><span data-latex="\omega_t + u\,\omega_x = \theta_x"><i>ω</i><sub><i>t</i></sub> + <i>u</i> <i>ω</i><sub><i>x</i></sub> = <i>θ</i><sub><i>x</i></sub></span></span>, with <span class="tex"><span data-latex="u_x"><i>u</i><sub><i>x</i></sub></span></span> the periodic Hilbert transform of <span class="tex"><span data-latex="\omega"><i>ω</i></span></span>. Smooth data of period <span class="tex"><span data-latex="L"><i>L</i></span></span> with <span class="tex"><span data-latex="\omega_0"><i>ω</i><sub>0</sub></span></span> and <span class="tex"><span data-latex="\theta_{0x}"><i>θ</i><sub>0<i>x</i></sub></span></span> odd and nonnegative on <span class="tex"><span data-latex="[0, L/2]">[0, <i>L</i>/2]</span></span> and <span class="tex"><span data-latex="I_0 &gt; 0"><i>I</i><sub>0</sub> &gt; 0</span></span> have no smooth solution for all time. The Lean theorem excludes more, every global solution with <span class="tex"><span data-latex="\omega"><i>ω</i></span></span> of class <span class="tex"><span data-latex="C^1"><i>C</i><sup>1</sup></span></span> and <span class="tex"><span data-latex="\theta"><i>θ</i></span></span> of class <span class="tex"><span data-latex="C^2"><i>C</i><sup>2</sup></span></span>, and bounds the lifespan: a solution on <span class="tex"><span data-latex="[0, T]">[0, <i>T</i>]</span></span> has <span class="tex"><span data-latex="T &lt; \pi L/\sqrt{2 I_0}"><i>T</i> &lt; <i>πL</i>/√<span class="radicand">2<i>I</i><sub>0</sub></span></span></span>.</p>
+<div class="equation"><span class="tex"><span data-latex="\omega_t + u\,\omega_x = \theta_x, \qquad \theta_t + u\,\theta_x = 0, \qquad u_x = H\omega" data-display="true"><i>ω</i><sub><i>t</i></sub> + <i>u</i> <i>ω</i><sub><i>x</i></sub> = <i>θ</i><sub><i>x</i></sub>,   <i>θ</i><sub><i>t</i></sub> + <i>u</i> <i>θ</i><sub><i>x</i></sub> = 0,   <i>u</i><sub><i>x</i></sub> = <i>Hω</i></span></span></div>
+<p class="note">The entry of the zoo: <a href="../zoo/hou-luo-1d.html">Hou–Luo model on the circle: no global smooth solution</a>, Choi et al., 2017; first appeared 2014.</p>
+<p><button class="btn cw-open" type="button" data-cw-row="hou-luo" data-cw-paper="" aria-haspopup="dialog" aria-controls="cw-dialog">Vary constants</button></p>
+<h2 id="informalization-hou-luo">Informalization</h2>
+<p>Here the transported temperature drives vorticity through its spatial derivative. The sign conditions on the data let two weighted moments control one another. Their differential inequalities force breakdown in finite time and give the stated lifespan bound.</p>
+<p><a href="informalizations/hou-luo.pdf#page=1">Read the informalization (PDF)</a> <span class="note">19 pages</span></p>
+<p><a href="../proofs/hou-luo/index.html">Open the proof graph</a> <span class="note">the same proof as a tree, step by step, down to the Lean declarations</span></p>
+<details class="informal-outline"><summary>Sections</summary><ol class="outline"><li><a href="informalizations/hou-luo.pdf#page=1">The theorems</a></li><li><a href="informalizations/hou-luo.pdf#page=2">The strategy</a></li><li><a href="informalizations/hou-luo.pdf#page=4">How vorticity sets the velocity</a></li><li><a href="informalizations/hou-luo.pdf#page=5">Why the half period stays closed</a></li><li><a href="informalizations/hou-luo.pdf#page=6">How strongly does the fluid move inwards?</a></li><li><a href="informalizations/hou-luo.pdf#page=6">Why transport cannot cancel the growth</a></li><li><a href="informalizations/hou-luo.pdf#page=8">How fast the two moments grow</a></li><li><a href="informalizations/hou-luo.pdf#page=9">The lifespan</a></li><li><a href="informalizations/hou-luo.pdf#page=10">The constant in the velocity estimate</a></li></ol></details>
+<h2 id="lean">Lean statements and code</h2>
+<div class="statement"><p class="statement-head"><code>HouLuo.<wbr/>blowup</code><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean#L291">HouLuo/<wbr/>Blowup.<wbr/>lean:291</a></p><pre tabindex="0"><code class="language-lean"><span class="lean-keyword">theorem</span> blowup (hL : <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> L) (hω : ω₀.Odd) (hθ : (deriv θ₀).Odd)
+    (hω₀ : <span class="lean-operator">∀</span> x <span class="lean-operator">∈</span> Icc <span class="lean-number">0</span> (L <span class="lean-operator">/</span> <span class="lean-number">2</span>), <span class="lean-number">0</span> <span class="lean-operator">≤</span> ω₀ x) (hθ₀ : <span class="lean-operator">∀</span> x <span class="lean-operator">∈</span> Icc <span class="lean-number">0</span> (L <span class="lean-operator">/</span> <span class="lean-number">2</span>), <span class="lean-number">0</span> <span class="lean-operator">≤</span> deriv θ₀ x)
+    (hI : <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> moment L θ₀) :
+    <span class="lean-operator">¬</span> <span class="lean-operator">∃</span> ω θ : ℝ <span class="lean-operator">→</span> ℝ <span class="lean-operator">→</span> ℝ,
+      (<span class="lean-operator">∀</span> T <span class="lean-operator">&gt;</span> <span class="lean-number">0</span>, IsSolution L T ω θ) <span class="lean-operator">∧</span> (<span class="lean-operator">∀</span> x, ω x <span class="lean-number">0</span> <span class="lean-operator">=</span> ω₀ x) <span class="lean-operator">∧</span> (<span class="lean-operator">∀</span> x, θ x <span class="lean-number">0</span> <span class="lean-operator">=</span> θ₀ x)</code></pre></div>
+<dl class="facts"><dt>Lean theorems</dt><dd><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean#L291"><code>HouLuo.<wbr/>blowup</code></a>, <a href="https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean#L261"><code>HouLuo.<wbr/>lifespan_<wbr/>lt</code></a>, <a href="https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean#L396"><code>HouLuo.<wbr/>exists_<wbr/>blowup</code></a></dd><dt>Lean proof</dt><dd>written here, one of the seven model problems</dd><dt>Lines by place</dt><dd>2,287 in <code>HouLuo/</code>, 1,116 in PDEAtlas, 10,681 in SymLean and 4,165 in FloatLib</dd><dt>Certified computations</dt><dd>6: 1 by <code>cega</code> and 5 by <code>decide +kernel</code>, all inside the libraries</dd><dt>Size</dt><dd>1,673 declarations, 18,249 lines of Lean; 6 certified computations</dd><dt>Build</dt><dd>12 modules, 3 min of recorded build time</dd><dt>Constants</dt><dd><a href="../constants/index.html#family-hou-luo">5 constants and 1 condition</a><small>The numbers of its proofs, with their best values and whether Lean proves them.</small></dd><dt>On the map</dt><dd><a href="../map/index.html#row-hou-luo">See its folder and what its main theorems reach</a></dd></dl>
+<dialog id="cw-dialog" aria-labelledby="cw-dialog-title"><header><h2 id="cw-dialog-title">Vary the constants</h2><form method="dialog"><button class="btn">Close</button></form></header><section id="what-if" aria-label="Constant dependencies" data-up="../" data-proof="" hidden>
+<div class="cw-papers" id="cw-papers" role="group" aria-label="Choose a paper" hidden></div>
+<div class="cw-paper-links"><strong id="cw-context"></strong><div id="cw-paper-links"></div></div>
+<label id="cw-picker">Bound to explore <select id="cw-pick" aria-describedby="cw-guide-explanation"></select></label><div id="cw-guide" class="cw-guide" hidden></div><details id="cw-advanced"><summary>Enter a custom value</summary><form class="cw-controls" id="cw-form"><label>New value <input id="cw-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="cw-said"/></label><button type="submit" id="cw-apply">Apply</button></form></details>
+<div class="cw-summary" id="cw-summary" hidden><p id="cw-said" role="status"></p></div>
+
+<div class="cw-workspace"><div class="cw-diagram"><div class="cw-scroll" id="cw-scroll" role="region" aria-label="Downstream graph" tabindex="0"><div id="cw-graph"></div></div><div class="cw-pan" id="cw-pan" hidden><button id="cw-pan-back" type="button" aria-label="Scroll graph left">Left</button> <button id="cw-pan-forward" type="button" aria-label="Scroll graph right">Right</button></div></div><details id="cw-bound-details"><summary>Formulas and Lean sources</summary><aside class="cw-inspector" id="cw-inspector" aria-label="Selected bound"></aside></details></div></section></dialog>
+<script defer src="../assets/constants/data.js"></script>
+<script defer src="../assets/constants/constants.js"></script>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="level-4.html"><span>Level 4</span>The De Gregorio model</a><a class="next" href="level-5.html"><span>Level 5</span>The forced Boussinesq system in the plane</a></nav>
+</main>
+
+</body>
+</html>

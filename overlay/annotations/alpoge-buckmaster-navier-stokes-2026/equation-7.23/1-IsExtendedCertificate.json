@@ -1,0 +1,83 @@
+{
+  "id": "ab-ns:equation-7.23",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: δ(α) ≥ 0, δ₀(α) ≥ 0, ‖F^a_α‖²_H ≤ δ(α)², [F^a_α] ≤ δ₀(α) and δ(α) ≤ δ_max for every α ∈ K, for the residual F^a_α of ExtendedCertificateData.defect.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 33,
+        "rect": [0.132025, 0.466853, 0.735955, 0.058328]
+      },
+      "title": "The bounds of the residual, (7.23)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.381182, 0.466853, 0.86798, 0.466853, 0.86798, 0.484066, 0.381182, 0.484066],
+            [0.132025, 0.483138, 0.44094, 0.483138, 0.44094, 0.50042, 0.132025, 0.50042],
+            [0.340025, 0.502152, 0.519847, 0.502152, 0.519847, 0.525181, 0.340025, 0.525181],
+            [0.551933, 0.502152, 0.659975, 0.502152, 0.659975, 0.525181, 0.551933, 0.525181]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [400, 410]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  defect_nonneg : ∀ q ∈ d.params, 0 ≤ d.defectBound q ∧ 0 ≤ d.defectRowBound q\n  /-- The residual of the approximate profile is bounded in `H`: `‖F^a_α‖_H^2 ≤ δ(α)^2` for every\n  `α ∈ K`. Here `F^a_α = T_{S(α)} W^a_α + (W^a_α·∇)W^a_α + ∑_i β^a_i(α) b_i + g_α`, computed at\n  every point with the trace of `H_α` as the Laplacian (`ExtendedCertificateData.defect`). -/\n  defect_l2 : ∀ q ∈ d.params,\n    periodLIntegral (fun σ y => ‖d.defect q σ y‖ ^ 2) ≤ ENNReal.ofReal (d.defectBound q ^ 2)\n  /-- The seminorm of the residual is bounded: `[F^a_α] ≤ δ_0(α)` for every `α ∈ K`. -/\n  defect_rows : ∀ q ∈ d.params, d.rows (d.defect q) ≤ d.defectRowBound q\n  /-- The bound of the residual is bounded on the parameter set: `δ(α) ≤ δ_max` for every\n  `α ∈ K`. -/\n  defect_le : ∀ q ∈ d.params, d.defectBound q ≤ d.defectMax",
+            "line": 400
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L400-L410"
+          }
+        }
+      }
+    }
+  ]
+}

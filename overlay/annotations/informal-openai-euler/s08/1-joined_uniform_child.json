@@ -1,0 +1,417 @@
+{
+  "id": "informal-openai-euler:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, What one exact wave does to the fluid: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.116516, 0.508591, 0.489323, 0.060403]
+      },
+      "title": "Section 8: What one exact wave does to the fluid",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.508591, 0.605839, 0.508591, 0.605839, 0.539472, 0.153798, 0.539472],
+            [0.116516, 0.544426, 0.38738, 0.544426, 0.38738, 0.568994, 0.116516, 0.568994]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.LabelData.joined_uniform_child",
+        "module": "Euler.Packets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.LabelData.joined_uniform_child",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem joined_uniform_child :\n    ∃ (hn : 1 ≤ truncation k)\n      (Q : Budget period A.T_pos\n        (initializedCorrectionData (A.meanData H) (A.transverseData m hm R S hS)\n          rfl τ hτ hτT (A.historyOn H m hm R S hS τ hτ hτT) δ hδ ξ hs α\n          (A.sourceAgreement m hm R S hS H) (truncation k) hn k hk.four))\n      (G : Euler.PhysicalGraphFlowBounds.Data period A.T)\n      (hgraph : ∀ t z, graphConstraint k m (G.A.field t z)=0),\n      G.A=Q.liftedPacketCoefficient period\n        (initializedNormalizedField (A.meanData H) (A.transverseData m hm R S hS)\n          rfl τ hτ hτT (A.historyOn H m hm R S hS τ hτ hτT) δ hδ ξ hs α (truncation k) k) ∧\n      (∀ (t : Icc (0 : ℝ) A.T) (x : ℝ^3),\n        ‖fderiv ℝ (initializedExactPhysicalVelocity (A.meanData H)\n          (A.transverseData m hm R S hS) rfl τ hτ hτT (A.historyOn H m hm R S hS τ hτ hτT)\n  …",
+            "line": 294,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets.lean",
+            "fragment": "L294"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.LabelData.forward_uniform_child",
+        "module": "Euler.Packets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.LabelData.forward_uniform_child",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forward_uniform_child :\n    ∃ (hn : 1 ≤ truncation k)\n      (Q : Budget period A.T_pos\n        (forwardInitializedCorrectionData (A.meanData H) (A.transverseData m hm R S hS)\n          rfl δ hδ ξ hs α (A.sourceAgreement m hm R S hS H) (truncation k) hn k hk.four))\n      (G : Euler.PhysicalGraphFlowBounds.Data period A.T)\n      (hgraph : ∀ t z, graphConstraint k m (G.A.field t z)=0),\n      G.A=Q.liftedPacketCoefficient period\n        (forwardInitializedNormalizedField (A.meanData H) (A.transverseData m hm R S hS)\n          rfl δ hδ ξ hs α (truncation k) k) ∧\n      (∀ (t : Icc (0 : ℝ) A.T) (x : ℝ^3),\n        ‖fderiv ℝ (forwardInitializedExactPhysicalVelocity (A.meanData H)\n          (A.transverseData m hm R S hS) rfl δ hδ ξ hs α\n          (A.sourceAgreement m hm R S hS H) (truncation k) hn k hk.four Q t (I.normalized t)) x-\n  …",
+            "line": 394,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets.lean",
+            "fragment": "L394"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketTerminalDatum.initializedExactPhysicalVelocity_global_gradient_error",
+        "module": "Euler.Packets.Exact.Global.Shear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketTerminalDatum.initializedExactPhysicalVelocity_global_gradient_error",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initializedExactPhysicalVelocity_global_gradient_error\n    (Cagree : SourceCoefficientAgreement M D) (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (hk : 4 ≤ k)\n    (Q : Budget period D.T_pos\n      (initializedCorrectionData M D hTime τ hτ hτT B δ hδ ξ hs α Cagree N hN k hk))\n    (hbase : tailBase P.joined.R P.scales.H0 P.coefficients.termCost N ≤ k ^ (1 / 100 : ℝ))\n    (t : Icc (0 : ℝ) D.T) (Y : ℝ^3 → ℝ^3) (x : ℝ^3)\n    (hY : HasFDerivAt Y (D.FInv.field t (Y x)) x) :\n    ‖fderiv ℝ (initializedExactPhysicalVelocity M D hTime τ hτ hτT B δ hδ ξ hs α\n      Cagree N hN k hk Q t Y) x -\n      (α*deriv (profile δ) (k*⟪D.m₀, Y x⟫_ℝ)) •\n        rankOne ℝ (canonicalVelocity τ hτ hτT B ξ hs t (Y x)) (D.normal.field t (Y x))‖ ≤\n      initializedGlobalShearCost P.joined.R P.scales.H0 P.normal.C/k +\n        ‖fderiv ℝ (fun y ↦ k⁻¹ • D.F.field t (Y y)\n          (Q.pointField period t (cylinderGraph period k D.m₀ (Y y)))) x‖ :=",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Exact/Global/Shear.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketTerminalDatum.initializedExactPhysicalPressure_hessian_error",
+        "module": "Euler.Packets.Exact.PressureError"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketTerminalDatum.initializedExactPhysicalPressure_hessian_error",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initializedExactPhysicalPressure_hessian_error\n    (hbase : tailBase P.joined.R P.scales.H0 P.coefficients.termCost N ≤ k ^ (1 / 100 : ℝ))\n    (hdet : ∀ t x, (Euler.PacketPiola.operatorMatrix (D.F.field t x)).det = 1)\n    (t : Icc (0 : ℝ) D.T) (x : ℝ^3) :\n    ‖fderiv ℝ (∇ (initializedExactPhysicalPressure M D hTime τ hτ hτT B δ hδ ξ hs α\n      Cagree N hN k hk Q t (Y t))) x -\n      (Euler.PacketPrimaryPressure.coefficient τ hτ hτT B ξ hs α t (Y t x) *\n        deriv (profile δ) (k*⟪D.m₀, Y t x⟫_ℝ)) •\n      rankOne ℝ (D.normal.field t (Y t x)) (D.normal.field t (Y t x))‖ ≤\n        initializedPressureHessianCost P.normal P.joined.R P.scales.H0 P.joined.Rc P.joined.C₀/k +\n          ‖fderiv ℝ (∇ (Q.physicalPotential D period k Y t)) x‖ := by",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Exact/PressureError.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketSourceFrequency.liftedAmplitude_small_of_costs",
+        "module": "Euler.Packets.Scales.Uniform.FrequencyMargin"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketSourceFrequency.liftedAmplitude_small_of_costs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem liftedAmplitude_small_of_costs (C E R T k : ℝ) (hk : 1 ≤ k)\n    (hR : 0 ≤ R) (hT : 0 ≤ T) (hC : C ≤ smallPower k) (hE : E ≤ smallPower k)\n    (hRw : R ≤ smallPower k) (hTw : T ≤ smallPower k)\n    (hd : delta (expansion k) ≤ k ^ (-(3 : ℝ))) (hroot : 16 ≤ k ^ (1 / 4 : ℝ)) :\n    liftedAmplitude C E k ≤ 2*k^(-(1/2 : ℝ)) ∧\n    liftedAmplitude C E k*R*T ≤ 1/8 := by",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Scales/Uniform/FrequencyMargin.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PhysicalGraphFlowBounds.Data",
+        "module": "Euler.Analysis.Physical.Graph.FlowBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PhysicalGraphFlowBounds.Data",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Data (P T : ℝ) [Fact (0 < P)] where\n  /-- The horizon is nonnegative. -/\n  time_nonneg : 0 ≤ T\n  /-- The lifted velocity on the cover, on `[0,T]`. -/\n  A : SmoothTimeField (Icc (0 : ℝ) T) LiftTangent LiftTangent\n  /-- The time derivative of the lifted velocity. -/\n  A₁ : SmoothTimeField (Icc (0 : ℝ) T) LiftTangent LiftTangent\n  /-- `A₁` is the time derivative of `A`. -/\n  time_derivative : SmoothTimeField.TimeDerivative T time_nonneg A A₁\n  /-- The lifted velocity is `P`-periodic in the angle. -/\n  periodic : ∀ (c : AddSubgroup.zmultiples P) t z, A.field t (z.1, (c : ℝ) + z.2) = A.field t z\n  /-- The time derivative is `P`-periodic in the angle. -/\n  periodic_time : ∀ (c : AddSubgroup.zmultiples P) t z,\n    A₁.field t (z.1, (c : ℝ) + z.2) = A₁.field t z\n  /-- The lifted velocity is divergence free. -/\n  divergence : ∀ t z,\n    LinearMap.trace ℝ LiftTangent\n      (fderiv ℝ (A.field t : LiftTangent → LiftTangent) z).toLinearMap = 0\n  /-- The amplitude of the Gevrey sup bound on `A`. -/\n  B : ℝ\n  /-- The radius of the Gevrey sup bound on `A`. -/\n  R : ℝ\n  /-- The amplitude of the L² jet bound on `A`. -/\n  C : ℝ\n  /-- The radius of the L² jet bound on `A`. -/\n  S : ℝ\n  /-- The amplitude of the L² jet bound on `A₁`. -/\n  C₁ : ℝ\n  /-- The radius of the L² jet bound on `A₁`. -/\n  S₁ : ℝ\n  /-- The sup amplitude is nonnegative. -/\n  B_nonneg : 0 ≤ B\n  /-- The sup radius is positive. -/\n  R_pos : 0 < R\n  /-- The L² amplitude of `A` is nonnegative. -/\n  C_nonneg : 0 ≤ C\n  /-- The L² radius of `A` is nonnegative. -/\n  S_nonneg : 0 ≤ S\n  /-- The L² amplitude of `A₁` is nonnegative. -/\n  C₁_nonneg : 0 ≤ C₁\n  /-- The L² radius of `A₁` is nonnegative. -/\n  S₁_nonneg : 0 ≤ S₁\n  /-- The short-time condition `B R T ≤ 1/8`. -/\n  small : B * R * T ≤ 1 / 8\n  /-- The Gevrey sup bound `‖Aⁿ‖ ≤ B Rⁿ (n!)²`. -/\n  sup_bound : ∀ n,\n    letI : NormedAddCommGroup (LiftTangent →ᵇ (LiftTangent [×n]→L[ℝ] LiftTangent)) :=\n      inferInstance\n    ‖A.jet n‖ ≤ B * R ^ n * (n.factorial : ℝ) ^ 2\n  /-- The jets of `A` are square integrable on one period. -/\n  integrable : ∀ t n,\n    MemLp (fun q ↦ jetSeries P (A.field t : LiftTangent → LiftTangent) q n) 2 (liftMeasure P)\n  /-- The L² jet bound `C Sⁿ (n!)²` on `A` over one period. -/\n  lp_bound : ∀ t n,\n    (eLpNorm (fun q ↦ jetSeries P (A.field t : LiftTangent → LiftTangent) q n) 2\n      (liftMeasure P)).toReal ≤\n      C * S ^ n * (n.factorial : ℝ) ^ 2\n  /-- The jets of `A₁` are square integrable on one period. -/\n  integrable_time : ∀ t n,\n    MemLp (fun q ↦ jetSeries P (A₁.field t : LiftTangent → LiftTangent) q n) 2 (liftMeasure P)\n  …",
+            "line": 90,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Analysis/Physical/Graph/FlowBounds.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.Parent.child",
+        "module": "Euler.Packets.Child.Physical.Parent"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.Parent.child",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def child : Euler.ParentPacketFrames.Parent where\n  T := A.T\n  T_pos := A.T_pos\n  ell := nextEll\n  ell_pos := hnext\n  ell_le_one := hnext1\n  displacement := Euler.ChildParticleTime.displacement A.displacement\n    (G.physicalDisplacementCoefficient k m A.ell)\n  velocity := Euler.ChildParticleTime.velocity A.displacement A.velocity\n    (G.physicalDisplacementCoefficient k m A.ell) (G.physicalVelocityCoefficient k m A.ell)\n  acceleration := Euler.ChildParticleTime.acceleration A.displacement A.velocity A.acceleration\n    (G.physicalDisplacementCoefficient k m A.ell) (G.physicalVelocityCoefficient k m A.ell)\n    (G.physicalAccelerationCoefficient k m A.ell)\n  displacement_time := Euler.ChildParticleTime.displacement_time A.displacement_time\n    (G.physicalDisplacementCoefficient_time k m A.ell)\n  velocity_time := Euler.ChildParticleTime.velocity_time A.displacement_time A.velocity_time\n    (G.physicalDisplacementCoefficient_time k m A.ell)\n    (G.physicalVelocityCoefficient_time k m A.ell)\n  initial := by exact G.childDisplacementCoefficient_zero k m A.ell A.displacement A.initial\n  determinant t x := by\n    rw [operatorMatrix_det]\n    exact G.childDisplacementCoefficient_det_one k m A.ell hgraph A.ell_pos\n      A.displacement A.displacement_det_one t (nextEll • x)",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Child/Physical/Parent.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PhysicalChildFields.exists_source_child_fields",
+        "module": "Euler.Packets.Child.Physical.SourceBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PhysicalChildFields.exists_source_child_fields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_source_child_fields (q : ℕ) (hk : 69 ≤ k) (hKk : K ≤ k)\n    (hbig : 2 + 45 * embeddingCost ≤ k) (hcost : fixedCost q ≤ k)\n    (hb : ∀ t : Icc (0 : ℝ) T,\n      (G.displacementField k m ell hell t).HasJetBound k (k^2) ∧\n      (G.velocityField k m ell hell t).HasJetBound k (k^2) ∧\n      (G.accelerationFieldL2 k m ell hell t).HasJetBound k (k^2) ∧\n      HasSupBound (G.displacementField k m ell hell t).field k (k^2) ∧\n      HasSupBound (G.velocityField k m ell hell t).field k (k^2)) :\n    ∃ E : Icc (0 : ℝ) T → Euler.ChildParticleFieldBounds.Data,\n      (∀ t, (E t).parentDisplacement=D t ∧ (E t).parentVelocity=V t ∧ (E t).parentAcceleration=W t ∧\n        (E t).displacement=G.displacementField k m ell hell t ∧\n        (E t).velocity=G.velocityField k m ell hell t ∧\n        (E t).acceleration=G.accelerationFieldL2 k m ell hell t ∧\n        (E t).inner=(flowData T G.time_nonneg (physicalCoefficient k m T G.A ell)).forward t) ∧\n  …",
+            "line": 179,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Child/Physical/SourceBound.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.LabelData.child",
+        "module": "Euler.Packets.Parent.Data.LabelData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.LabelData.child",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def child (K : ℝ) (hK : 1 ≤ K)\n    (hb : ∀ t n,\n      classicalBlockSize basisVector 6 (E t).childDisplacement.toLp\n      (E t).childDisplacement.translation_contDiff n +\n      classicalBlockSize basisVector 6 (E t).childVelocity.toLp\n      (E t).childVelocity.translation_contDiff n +\n      classicalBlockSize basisVector 6 (E t).childAcceleration.toLp\n      (E t).childAcceleration.translation_contDiff n ≤\n        K ^ (n + 1) * (n.factorial : ℝ) ^ 2) :\n    LabelData (G.child B k m hgraph nextEll hnext hnext1) := by\n  have hmatch := G.child_fields_match B k m hgraph nextEll hnext hnext1 E\n    (fun t x ↦ by rw [hD]; exact L.displacement_match t x)\n    (fun t x ↦ by rw [hV]; exact L.velocity_match t x)\n    (fun t x ↦ by rw [hW]; exact L.acceleration_match t x) hd hv hw\n  exact {\n    K := K\n    K_one := hK\n    displacement := fun t ↦ (E t).childDisplacement\n    velocity := fun t ↦ (E t).childVelocity\n    acceleration := fun t ↦ (E t).childAcceleration\n    displacement_match := fun t x ↦ (hmatch t x).1\n    velocity_match := fun t x ↦ (hmatch t x).2.1\n    acceleration_match := fun t x ↦ (hmatch t x).2.2\n    displacement_bound := fun t n ↦ by\n      have h1 := block_nonneg (E t).childVelocity n\n      have h2 := block_nonneg (E t).childAcceleration n\n      linarith [hb t n]\n    velocity_bound := fun t n ↦ by\n      have h1 := block_nonneg (E t).childDisplacement n\n      have h2 := block_nonneg (E t).childAcceleration n\n      linarith [hb t n]\n    acceleration_bound := fun t n ↦ by\n      have h1 := block_nonneg (E t).childDisplacement n\n      have h2 := block_nonneg (E t).childVelocity n\n      linarith [hb t n] }",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Parent/Data/LabelData.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInitial.Input.initial_bounds",
+        "module": "Euler.Construction.Stage.InitialInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInitial.Input.initial_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initial_bounds (x : ℝ) (hσ : A.frame.sigma * x ≤ 2) (k : ℝ)\n    (hk : 4 ≤ k) (hfrequency : A.FrequencyGuard k) (s : ℕ) :\n    derivativeSum s (A.high k) ≤\n      (A.parent.ell⁻¹) ^ s * k ^ s *\n        (Euler.PacketInitialAmplitude.constant * Euler.PacketInitialCost.sourceConstant s *\n          A.parameterSize ^\n            (Euler.PacketInitialAmplitude.degree + Euler.PacketInitialCost.sourcePower s)) *\n        Real.exp (-x / 8) ∧\n    derivativeSum s (A.mean k) ≤\n      (A.parent.ell⁻¹) ^ s / k ^ 2 * (Euler.PacketInitialCost.sourceConstant s *\n        A.parameterSize ^ Euler.PacketInitialCost.sourcePower s) :=",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/InitialInput.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInitial.Input.sameQ_initial",
+        "module": "Euler.Construction.Stage.InitialInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInitial.Input.sameQ_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sameQ_initial (k : ℝ) (hk : 4 ≤ k) (hn : 1 ≤ truncation k)\n    (Q : Budget period A.data.T_pos\n      (initializedCorrectionData A.meanData A.data rfl A.historyTime A.history_pos A.history_lt\n        A.history\n        A.geometry.δ A.delta_pos A.terminal A.cutoff_support A.alpha A.agreement\n            (truncation k) hn k hk)) :\n    scale A.parent.ell\n      (initializedExactPhysicalVelocity A.meanData A.data rfl A.historyTime A.history_pos\n        A.history_lt\n        A.history A.geometry.δ A.delta_pos A.terminal A.cutoff_support A.alpha A.agreement\n        (truncation k) hn k hk Q ⟨0, le_rfl, A.data.T_pos.le⟩ id)=A.high k+A.mean k :=",
+            "line": 266
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/InitialInput.lean",
+            "fragment": "L266"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketTerminalDatum.initializedInitialHigh_support",
+        "module": "Euler.Packets.Initialized.Initial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketTerminalDatum.initializedInitialHigh_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initializedInitialHigh_support\n    (hS : D.support ⊆ Metric.closedBall 0 (1 / 2 : ℝ)) (N : ℕ) (k : ℝ) :\n    tsupport (initializedInitialHigh M D τ hτ hτT B δ hδ ξ hs α N k) ⊆\n      Metric.closedBall 0 (M.ℓ/2) := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Initialized/Initial.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketTerminalDatum.initializedInitialMean_support",
+        "module": "Euler.Packets.Initialized.Initial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketTerminalDatum.initializedInitialMean_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initializedInitialMean_support (N : ℕ) (k : ℝ) :\n    tsupport (initializedInitialMean M D τ hτ hτT B δ hδ ξ hs α N k) ⊆\n      Metric.closedBall 0 2 := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Initialized/Initial.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketTerminalDatum.forwardInitializedInitialMean_zero",
+        "module": "Euler.Packets.Forward.InitialSupport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketTerminalDatum.forwardInitializedInitialMean_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem forwardInitializedInitialMean_zero (hL : M.L = 0) (N : ℕ) (k : ℝ) :\n    forwardInitializedInitialMean M D δ hδ ξ hs α N k = 0 := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Forward/InitialSupport.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    }
+  ]
+}

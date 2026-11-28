@@ -1,0 +1,70 @@
+{
+  "id": "openai-ns:theorem-1.1",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: Its statement is NavierStokesR3.ProblemStatement.breakdownStatement. The force is smooth on spacetime with compact support in t > 0, the equation is imposed for 0 < t < 1 and the datum at t = 0, and lim sup ‖u(t)‖_∞ = ∞ is written as unbounded speed at points near t = 1, which is the same for continuous fields supported in K.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "citation": {
+        "id": "openai-navier-stokes-2026",
+        "type": "report",
+        "title": "Finite time blowup for Navier–Stokes",
+        "author": [
+          {
+            "literal": "OpenAI"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026]
+          ]
+        },
+        "URL": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.135096, 0.656301, 0.731447, 0.164572]
+      },
+      "title": "Theorem 1.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "openai-navier-stokes-2026",
+          "bytes": 2959204,
+          "physical_page_count": 166
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.theorem_1_1",
+        "module": "NavierStokes.R3.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.theorem_1_1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem_1_1 : ProblemStatement.breakdownStatement := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Theorem.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    }
+  ]
+}

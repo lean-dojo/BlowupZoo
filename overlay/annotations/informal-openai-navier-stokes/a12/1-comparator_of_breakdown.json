@@ -1,0 +1,89 @@
+{
+  "id": "informal-openai-navier-stokes:a12",
+  "kind": "lemma",
+  "note": "Statement A.12 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 68,
+        "rect": [0.117158, 0.370862, 0.414555, 0.026576]
+      },
+      "title": "Statement A.12: The passage to the Clay statements",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.370862, 0.168409, 0.370862, 0.168409, 0.397438, 0.117158, 0.397438],
+            [0.181408, 0.370862, 0.531713, 0.370862, 0.531713, 0.397438, 0.181408, 0.397438]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.comparator_of_breakdown",
+        "module": "NavierStokes.Comparator.Bridge.Paper"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.comparator_of_breakdown",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparator_of_breakdown {ν : ℝ}\n    {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set Space}\n    (h : CandidateProperties ν u p f K)\n    (hglobal : ¬ Nonempty (GlobalFiniteEnergySolution ν f)) :\n    ∃ (u₀ : Space → Space) (f : Space → ℝ → Space),\n      NavierStokes.Comparator.InitialVelocityConditionDecay u₀ ∧\n      NavierStokes.Comparator.ForceConditionDecay f ∧\n      ¬ (∃ v p, NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn ν u₀ f v p) := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.option_D_of_paper_candidate",
+        "module": "NavierStokes.Periodic.Paper.Comparator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.option_D_of_paper_candidate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem option_D_of_paper_candidate {ν : ℝ}\n    {u f : VelocityField} {p : PressureField} {K : Set ℝ^3}\n    (h : PeriodicPaper.CandidateProperties ν u p f K)\n    (hno : ¬ Nonempty (PeriodicPaper.GlobalSmoothSolution ν f)) :\n    ∃ (u₀ : ℝ^3 → ℝ^3) (g : ℝ^3 → ℝ → ℝ^3),\n      Comparator.InitialVelocityConditionPeriodic u₀ ∧ Comparator.ForceConditionPeriodic g ∧\n      ¬ (∃ v q, Comparator.NavierStokesExistenceAndSmoothnessPeriodic ν u₀ g v q) :=",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Comparator.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    }
+  ]
+}

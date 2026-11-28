@@ -1,0 +1,694 @@
+{
+  "id": "informal-openai-euler:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Why the growing wave can start another: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116498, 0.617401, 0.517096, 0.060403]
+      },
+      "title": "Section 9: Why the growing wave can start another",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.617401, 0.633594, 0.617401, 0.633594, 0.648282, 0.153798, 0.648282],
+            [0.116498, 0.653235, 0.332663, 0.653235, 0.332663, 0.677804, 0.116498, 0.677804]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+        "module": "Euler.Amplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PhysicalGeometryData.exists_geometry {α : Type*} (D : PhysicalGeometryData α) :\n    ∃ F F₁ Z Z₁ : ℝ → ℝ, PhysicalGeometryConclusion D F F₁ Z Z₁ := by",
+            "line": 379
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification.lean",
+            "fragment": "L379"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+        "module": "Euler.Amplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PhysicalGeometryConclusion.next_frame\n    {α : Type*} {D : PhysicalGeometryData α} {F F₁ Z Z₁ : ℝ → ℝ}\n    (J : PhysicalGeometryConclusion D F F₁ Z Z₁) :\n    |D.nextCoupling / D.a - 1| ≤ D.y ^ 4 + D.σ ^ 2 * D.y ^ 2 + 8 * D.σ * D.y ^ 3 +\n      30000000 * neighborStabilityConstant * D.error * D.Θ ^ 40 ∧\n    |(D.y⁻¹) ^ 2 * D.nextTilt - 1| ≤\n      1500 * D.σ + 30000000 * neighborStabilityConstant * D.error * D.Θ ^ 40 := by",
+            "line": 327
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification.lean",
+            "fragment": "L327"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketActivationHistory.exists_activated_primary",
+        "module": "Euler.Amplification.Activation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketActivationHistory.exists_activated_primary",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_activated_primary\n    (m v : ℝ → ℝ^3) (hm : m τ ≠ 0) (hv : v τ ≠ 0) (hmv : ⟪m τ, v τ⟫_ℝ = 0)\n    (hchoice : D.m₀ = activationDirection (D.deformationEquiv ⟨τ, hτ.le, hτT.le⟩ 0)\n      (cross (unit (m τ)) (unit (v τ))))\n    (hHs : ∀ t, (B.H.field t 0).IsSymmetric)\n    (h CM CH ζ a ε : ℝ) (hh : 0 < h) (hLayer : 1 ≤ h * τ)\n    (hCM : 0 ≤ CM) (hCH : 0 ≤ CH) (hζ : 0 ≤ ζ) (hε : 0 < ε)\n    (hM : ∀ t : Icc (0 : ℝ) τ, ‖(D.initial τ hτ hτT.le).M.field t 0‖ ≤ CM*h)\n    (hHnorm : ‖B.coefficients.labelHessian 0‖ ≤ CH*h^2)\n    (hζsmall : 16*(activationConstant CM CH+1)*ζ ≤ 1)\n    (hB : ‖D.M.field ⟨τ, hτ.le, hτT.le⟩ 0-\n      h • rankOne ℝ (unit (v τ)) (unit (m τ))‖ ≤ ζ*h)\n    (hBpp : ⟪D.M.field ⟨τ, hτ.le, hτT.le⟩ 0 (unit (m τ)), unit (m τ)⟫_ℝ < 0) :\n    let s₀ := activationRayScale (D.deformationEquiv ⟨τ, hτ.le, hτT.le⟩ 0)\n  …",
+            "line": 79,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Activation.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseEndpointEnergy.dirichletToNeumann",
+        "module": "Euler.Transverse.Endpoint.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseEndpointEnergy.dirichletToNeumann",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def dirichletToNeumann (L : U →L[ℝ] TimeLp T E) : U →L[ℝ] U :=\n  endpointOperator (transverseDerivatives T hT m) (energyOperator T hT H)\n    (1 / 2) (by norm_num) (energyOperator_coercive T hT H K hK hH hsmall) L",
+            "line": 149
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Endpoint/Energy.lean",
+            "fragment": "L149"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseEndpointEnergy.dirichletToNeumann_positive",
+        "module": "Euler.Transverse.Endpoint.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseEndpointEnergy.dirichletToNeumann_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dirichletToNeumann_positive (hHs : ∀ t, (H t).IsSymmetric)\n    (L : U →L[ℝ] TimeLp T E) :\n    (dirichletToNeumann T hT m H K hK hH hsmall L).IsPositive :=",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Endpoint/Energy.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseEndpointVelocity.dirichletToNeumann_eq_terminal_velocity",
+        "module": "Euler.Transverse.Endpoint.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseEndpointVelocity.dirichletToNeumann_eq_terminal_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dirichletToNeumann_eq_terminal_velocity (hTpos : 0 < T)\n    (m : Icc (0 : ℝ) T → E) (hm : ∀ t x, ⟪m t, Q t x⟫_ℝ = 0)\n    (hRange : ∀ t η, ⟪m t, η⟫_ℝ = 0 → ∃ x : U, Q t x = η)\n    (K : ℝ) (hK : 0 ≤ K) (hH : ∀ t x, ⟪H t x, x⟫_ℝ ≤ K * ‖x‖ ^ 2)\n    (hsmall : K * (T ^ 2 / 2) ≤ 1 / 2)\n    (L : V →L[ℝ] TimeLp T E) (R : V →L[ℝ] E)\n    (hL : ∀ Y t, ⟪m t, initialPrimitive T hT (L Y) t⟫_ℝ = 0)\n    (hLT : ∀ Y, initialPrimitive T hT (L Y) ⟨T, hT, le_rfl⟩ = R Y) (Y : V) :\n    dirichletToNeumann T hT m H K hK hH hsmall L Y =\n      R.adjoint (physicalVelocityPath T hT Q Q₁ c hc hQ H\n        (endpointDerivative T hT m H K hK hH hsmall L Y) T) := by",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Endpoint/Velocity.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseActivationTrial.activation_endpoint_norm",
+        "module": "Euler.Transverse.Activation.Trial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseActivationTrial.activation_endpoint_norm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem activation_endpoint_norm\n    (h : ℝ) (hh : 0 < h) (hLayer : 1 ≤ h * T)\n    (hR : ‖R‖ ≤ 1) (CM CH : ℝ) (hCM : 0 ≤ CM) (hCH : 0 ≤ CH)\n    (M : Icc (0 : ℝ) T → E →L[ℝ] E)\n    (hRay : ∀ t, m₁ t = -(M t).adjoint (m t)) (hM : ∀ t, ‖M t‖ ≤ CM * h)\n    (H : C(Icc (0 : ℝ) T, E →L[ℝ] E)) (hHs : ∀ t, (H t).IsSymmetric)\n    (hHnorm : ‖H‖ ≤ CH * h ^ 2)\n    (K : ℝ) (hK : 0 ≤ K) (hH : ∀ t x, ⟪H t x, x⟫_ℝ ≤ K * ‖x‖ ^ 2)\n    (hsmall : K * (T ^ 2 / 2) ≤ 1 / 2) :\n    ‖dirichletToNeumann T hT (fun t ↦ m t) H K hK hH hsmall\n      (activationTrial T hT m m₁ hne R h)‖ ≤ (4 + 64 * CM ^ 2 + 2 * CH) * h := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Activation/Trial.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransverseActivationSelection.exists_activation_endpoint",
+        "module": "Euler.Transverse.Activation.Selection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransverseActivationSelection.exists_activation_endpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_activation_endpoint\n    (T : ℝ) (hT : 0 < T)\n    (Q Q₁ : C(Icc (0 : ℝ) T, U →L[ℝ] E))\n    (c : ℝ) (hc : 0 < c) (hQ : ∀ t x, c * ‖x‖ ^ 2 ≤ ‖Q t x‖ ^ 2)\n    (hdQ : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT.le Q) (Q₁ t) (Icc (0 : ℝ) T) t)\n    (m m₁ : C(Icc (0 : ℝ) T, E)) (hne : ∀ t, m t ≠ 0)\n    (hdm : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT.le m) (m₁ t) (Icc (0 : ℝ) T) t)\n    (hm : ∀ t x, ⟪m t, Q t x⟫_ℝ = 0)\n    (hRange : ∀ t η, ⟪m t, η⟫_ℝ = 0 → ∃ x : U, Q t x = η)\n    (R : V →ₗᵢ[ℝ] E) (hR : ∀ Y, ⟪m ⟨T, hT.le, le_rfl⟩, R Y⟫_ℝ = 0)\n    (H : C(Icc (0 : ℝ) T, E →L[ℝ] E)) (hHs : ∀ t, (H t).IsSymmetric)\n    (K : ℝ) (hK : 0 ≤ K) (hH : ∀ t x, ⟪H t x, x⟫_ℝ ≤ K * ‖x‖ ^ 2)\n  …",
+            "line": 106,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse/Activation/Selection.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_scaled_system",
+        "module": "Euler.Amplification.Frame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_scaled_system",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_scaled_system\n    {B B₁ M E : ℝ → ℝ^3 →L[ℝ] ℝ^3} {m v r w : ℝ → ℝ^3}\n    {c s₀ t₀ a ε σ Θ T G d : ℝ} {S : Set ℝ}\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hT0 : 0 < T) (hT : T ≤ Θ)\n    (ha : 1 / 2 ≤ a) (hε : 0 < ε) (hΘ : 1 ≤ Θ) (hG : 1 ≤ G) (hd : 0 ≤ d)\n    (hs₀ : s₀ ≠ 0)\n    (hsmall : 1600 * (16 * (ε * Θ * (4 * G) ^ 2 + d)) * Θ ^ 5 ≤ 1)\n    (hmap : MapsTo (physicalTime t₀ a ε) (Icc 0 Θ) S)\n    (hMc : ContinuousOn M S)\n    (hBd : ∀ t ∈ S, HasDerivWithinAt B (B₁ t) S t)\n    (hmd : ∀ t ∈ S, HasDerivWithinAt m (-(B t).adjoint (m t)) S t)\n    (hvd : ∀ t ∈ S, HasDerivWithinAt v (-(B t) (v t) +\n      (2 * ⟪m t, (B t) (v t)⟫_ℝ / ‖m t‖ ^ 2) • m t) S t)\n    (hrd : ∀ t ∈ S, HasDerivWithinAt r (-(M t).adjoint (r t)) S t)\n  …",
+            "line": 221,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Frame.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_family_amplification_and_size",
+        "module": "Euler.Amplification.Stability.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_family_amplification_and_size",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_family_amplification_and_size {α : Type*} (center : α)\n    {B B₁ : ℝ → ℝ^3 →L[ℝ] ℝ^3} {M E : α → ℝ → ℝ^3 →L[ℝ] ℝ^3}\n    {m v : ℝ → ℝ^3} {r w : α → ℝ → ℝ^3}\n    {c s₀ t₀ a ε σ Θ T G d lam : ℝ} {S : Set ℝ}\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hT0 : 1 ≤ T) (hT : T ≤ Θ)\n    (ha : 1 / 2 ≤ a) (hε : 0 < ε) (hG : 1 ≤ G) (hd : 0 ≤ d)\n    (hs₀ : 0 < s₀) (hlam : 0 ≤ lam)\n    (hsmall : 1000000 * neighborStabilityConstant * (16 * (ε * Θ * (4 * G) ^ 2 + d)) * Θ ^ 40 ≤ 1)\n    (hmap : MapsTo (physicalTime t₀ a ε) (Icc 0 Θ) S)\n    (hMc : ∀ ξ, ContinuousOn (M ξ) S)\n    (hBd : ∀ t ∈ S, HasDerivWithinAt B (B₁ t) S t)\n    (hmd : ∀ t ∈ S, HasDerivWithinAt m (-(B t).adjoint (m t)) S t)\n    (hvd : ∀ t ∈ S, HasDerivWithinAt v (-(B t) (v t) +\n      (2 * ⟪m t, (B t) (v t)⟫_ℝ / ‖m t‖ ^ 2) • m t) S t)\n  …",
+            "line": 63,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Stability/Family.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_pressure_positive",
+        "module": "Euler.Amplification.Stability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_pressure_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_pressure_positive (M : ℝ^3 →L[ℝ] ℝ^3) (m v r w : ℝ → ℝ^3)\n    {s₀ t₀ a ε τ σ Θ K e : ℝ} {Z Z₁ : ℝ → ℝ}\n    (ha : 0 < a) (hs₀ : 0 < s₀) (hε : 0 < ε)\n    (hm : m (physicalTime t₀ a ε τ) ≠ 0) (hv : v (physicalTime t₀ a ε τ) ≠ 0)\n    (hmv : ⟪m (physicalTime t₀ a ε τ), v (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hrw : ⟪r (physicalTime t₀ a ε τ), w (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hV : 0 < scaledVelocity m v w t₀ a ε τ 1)\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hK : 1 ≤ K) (he : 0 ≤ e)\n    (hσΘ : 1 ≤ σ * Θ) (hτ : 1 ≤ τ) (hτΘ : τ ≤ Θ) (hsmall : 1000000 * K * e * Θ ^ 40 ≤ 1)\n    (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n      (2 * (1 - σ ^ 2 * (σ ^ 2 * t ^ 2)) * Z t) t)\n    (hZ0 : Z 0 = 1) (hZ₁0 : 0 ≤ Z₁ 0)\n    (hP : |scaledRay m v r s₀ t₀ a ε τ 0 - σ ^ 2 * τ ^ 2| ≤ 800 * e * Θ ^ 5)\n  …",
+            "line": 159,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Stability.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_frame_renewal",
+        "module": "Euler.Amplification.NextFrame.PhysicalVectors"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_frame_renewal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_frame_renewal (M : ℝ^3 →L[ℝ] ℝ^3) (m v r w : ℝ → ℝ^3)\n    {s₀ t₀ a ε σ y Θ K e : ℝ} {Z Z₁ : ℝ → ℝ}\n    (ha : a ≠ 0) (hs₀ : 0 < s₀) (hε : 0 < ε)\n    (hm : m (physicalTime t₀ a ε (y⁻¹ / σ)) ≠ 0)\n    (hv : v (physicalTime t₀ a ε (y⁻¹ / σ)) ≠ 0)\n    (hmv : ⟪m (physicalTime t₀ a ε (y⁻¹ / σ)), v (physicalTime t₀ a ε (y⁻¹ / σ))⟫_ℝ = 0)\n    (hrw : ⟪r (physicalTime t₀ a ε (y⁻¹ / σ)), w (physicalTime t₀ a ε (y⁻¹ / σ))⟫_ℝ = 0)\n    (hV : 0 < scaledVelocity m v w t₀ a ε (y⁻¹ / σ) 1)\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hy : 0 < y) (hysmall : y ≤ 1 / 2)\n    (hΘ : 1 ≤ Θ) (hK : 1 ≤ K) (hεe : ε ≤ e)\n    (htΘ : y⁻¹ / σ ≤ Θ) (hsmall : 1000000 * K * e * Θ ^ 40 ≤ 1)\n    (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n      (2 * (1 - σ ^ 2 * (σ ^ 2 * t ^ 2)) * Z t) t)\n  …",
+            "line": 54,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/NextFrame/PhysicalVectors.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_target_compression",
+        "module": "Euler.Amplification.NextFrame.Compression"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_target_compression",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_target_compression (B M E : ℝ^3 →L[ℝ] ℝ^3) (h : ℝ) (m v r : ℝ → ℝ^3)\n    {s₀ t₀ a ε τ β Θ K e : ℝ} (hs₀ : s₀ ≠ 0) (hε : 0 < ε)\n    (hm : m (physicalTime t₀ a ε τ) ≠ 0) (hv : v (physicalTime t₀ a ε τ) ≠ 0)\n    (hmv : ⟪m (physicalTime t₀ a ε τ), v (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hparent : M = B + h • rankOne ℝ (unit (v (physicalTime t₀ a ε τ)))\n      (unit (m (physicalTime t₀ a ε τ))) + E)\n    (hβ : 0 < β) (hβupper : β ≤ 1) (hτ : 0 < τ) (hτΘ : τ ≤ Θ)\n    (hΘ : 1 ≤ Θ) (hK : 1 ≤ K) (hεe : ε ≤ e) (hh : 0 ≤ h)\n    (hsmall : 1000000 * K * e * Θ ^ 40 ≤ 1) (hscale : 1 ≤ β * τ ^ 2)\n    (hP : |scaledRay m v r s₀ t₀ a ε τ 0 - β * τ ^ 2| ≤ 800 * e * Θ ^ 5)\n    (hQ : |scaledRay m v r s₀ t₀ a ε τ 1 + 2 * β * τ| ≤ 800 * e * Θ ^ 5)\n    (hN : |scaledRay m v r s₀ t₀ a ε τ 2 - 1| ≤ 800 * e * Θ ^ 5) :\n    normalizedCoupling M (r (physicalTime t₀ a ε τ)) (r (physicalTime t₀ a ε τ)) ≤\n      -(h*ε)/(10*τ)+3*(‖B‖+‖E‖) ∧\n  …",
+            "line": 108,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/NextFrame/Compression.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_target_exponential_lower",
+        "module": "Euler.Amplification.Growth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_target_exponential_lower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_target_exponential_lower (m v r w : ℝ → ℝ^3)\n    {s₀ t₀ a ε σ T Θ : ℝ} {Z Z₁ : ℝ → ℝ}\n    (hs₀ : 0 < s₀) (hε : ε ≠ 0) (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4)\n    (hTtarget : 1 / σ ≤ T) (hTΘ : T ≤ Θ)\n    (hm : m (physicalTime t₀ a ε T) ≠ 0) (hv : v (physicalTime t₀ a ε T) ≠ 0)\n    (hmv : ⟪m (physicalTime t₀ a ε T), v (physicalTime t₀ a ε T)⟫_ℝ = 0)\n    (hN : 1 / 2 ≤ scaledRay m v r s₀ t₀ a ε T 2)\n    (hV : |scaledVelocity m v w t₀ a ε T 1 / Z T - 1| ≤ 1 / 2)\n    (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n      (2 * (1 - σ ^ 2 * (σ ^ 2 * t ^ 2)) * Z t) t)\n    (hZ0 : Z 0 = 1) (hZ₁0 : 0 ≤ Z₁ 0) :\n    0 < ‖r (physicalTime t₀ a ε T)‖*‖w (physicalTime t₀ a ε T)‖ ∧\n      s₀*exp (1/(4*σ)) ≤ 4*Θ*(‖r (physicalTime t₀ a ε T)‖*‖w (physicalTime t₀ a ε T)‖) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Growth.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_horizon_size_bound",
+        "module": "Euler.Amplification.NextFrame.Sizes.HorizonSize"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_horizon_size_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_horizon_size_bound {α : Type*} (center : α)\n    (m v r w : α → ℝ → ℝ^3) {s₀ t₀ a ε T H Θ K e σ : ℝ} {Z Z₁ : ℝ → ℝ}\n    (hs₀ : 0 < s₀) (hε : 0 < ε) (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4)\n    (hT : 1 ≤ T) (hTH : T ≤ H) (hHΘ : H ≤ Θ) (hshort : H - T ≤ 1)\n    (hK : 1 ≤ K) (hεe : ε ≤ e)\n    (hsmall : 1000000 * K * e * Θ ^ 40 ≤ 1)\n    (hm : ∀ ξ τ, τ ∈ Icc 1 H → m ξ (physicalTime t₀ a ε τ) ≠ 0)\n    (hv : ∀ ξ τ, τ ∈ Icc 1 H → v ξ (physicalTime t₀ a ε τ) ≠ 0)\n    (hmv : ∀ ξ τ, τ ∈ Icc 1 H →\n      ⟪m ξ (physicalTime t₀ a ε τ), v ξ (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hrw : ∀ ξ τ, τ ∈ Icc 1 H →\n      ⟪r ξ (physicalTime t₀ a ε τ), w ξ (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n  …",
+            "line": 118,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/NextFrame/Sizes/HorizonSize.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.early_physical_size_suppression",
+        "module": "Euler.Amplification.Stability.EarlyPhysical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.early_physical_size_suppression",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem early_physical_size_suppression {α : Type*} (center : α)\n    (m v : ℝ → ℝ^3) (r w : α → ℝ → ℝ^3)\n    {s₀ t₀ a ε σ Θ T lam δ ρ : ℝ} {F F₁ Z Z₁ : ℝ → ℝ}\n    (hs₀ : 0 < s₀) (hε : 0 < ε) (hε1 : ε ≤ 1)\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hΘ : 1 ≤ Θ) (hT : T ≤ Θ)\n    (hTtarget : 1 / σ ≤ T) (hlam : 0 ≤ lam) (hδ : 0 ≤ δ) (hδsmall : 2 * (1000000 / 625739) * δ ≤ 1)\n    (hρ0 : 0 ≤ ρ) (hρ : ρ ≤ 1 / 2)\n    (hm : ∀ τ ∈ Icc 0 T, m (physicalTime t₀ a ε τ) ≠ 0)\n    (hv : ∀ τ ∈ Icc 0 T, v (physicalTime t₀ a ε τ) ≠ 0)\n    (hmv : ∀ τ ∈ Icc 0 T, ⟪m (physicalTime t₀ a ε τ), v (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hrw : ∀ ξ τ, τ ∈ Icc 0 T → ⟪r ξ (physicalTime t₀ a ε τ), w ξ (physicalTime t₀ a ε τ)⟫_ℝ = 0)\n    (hP : ∀ ξ τ, τ ∈ Icc 0 T → |scaledRay m v (r ξ) s₀ t₀ a ε τ 0 - σ ^ 2 * τ ^ 2| ≤ ρ)\n    (hQ : ∀ ξ τ, τ ∈ Icc 0 T → |scaledRay m v (r ξ) s₀ t₀ a ε τ 1 - (-2 * σ ^ 2 * τ)| ≤ ρ)\n    (hN : ∀ ξ τ, τ ∈ Icc 0 T → |scaledRay m v (r ξ) s₀ t₀ a ε τ 2 - 1| ≤ ρ)\n  …",
+            "line": 83,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Stability/EarlyPhysical.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.physical_tangent_propagator",
+        "module": "Euler.Amplification.NextFrame.Propagator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.physical_tangent_propagator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_tangent_propagator\n    {B B₁ M E : ℝ → ℝ^3 →L[ℝ] ℝ^3} {m v r w : ℝ → ℝ^3}\n    {c s₀ t₀ a ε σ Θ T G d : ℝ} {S : Set ℝ}\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hT0 : 0 < T) (hT : T ≤ Θ)\n    (ha : 1 / 2 ≤ a) (hε : 0 < ε) (hΘ : 1 ≤ Θ) (hG : 1 ≤ G) (hd : 0 ≤ d)\n    (hs₀ : s₀ ≠ 0)\n    (hsmall : 8000000 * (16 * (ε * Θ * (4 * G) ^ 2 + d)) * Θ ^ 21 ≤ 1)\n    (hmap : MapsTo (physicalTime t₀ a ε) (Icc 0 Θ) S)\n    (hMc : ContinuousOn M S)\n    (hBd : ∀ t ∈ S, HasDerivWithinAt B (B₁ t) S t)\n    (hmd : ∀ t ∈ S, HasDerivWithinAt m (-(B t).adjoint (m t)) S t)\n    (hvd : ∀ t ∈ S, HasDerivWithinAt v (-(B t) (v t) +\n      (2 * ⟪m t, (B t) (v t)⟫_ℝ / ‖m t‖ ^ 2) • m t) S t)\n    (hrd : ∀ t ∈ S, HasDerivWithinAt r (-(M t).adjoint (r t)) S t)\n  …",
+            "line": 208,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/NextFrame/Propagator.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.primaryAmplitude_profile_bound",
+        "module": "Euler.Amplification.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.primaryAmplitude_profile_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem primaryAmplitude_profile_bound (r w : ℝ → ℝ^3)\n    {δ hchild s₀ σ T H targetTime : ℝ} {Z Z₁ : ℝ → ℝ}\n    (hδ : 0 ≤ δ) (hh : 0 ≤ hchild) (hs₀ : 0 < s₀)\n    (hσ : 0 < σ) (hσsmall : σ ≤ 1 / 4) (hT : 1 ≤ T) (hshort : H - T ≤ 1)\n    (hZ : ∀ t, 0 ≤ t → HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (σ ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n      (2 * (1 - σ ^ 2 * (σ ^ 2 * t ^ 2)) * Z t) t)\n    (hZ0 : Z 0 = 1) (hZ₁0 : 0 ≤ Z₁ 0)\n    (hlower : s₀ * idealPrimarySize σ Z T / 4 ≤ ‖r targetTime‖ * ‖w targetTime‖) :\n    ∀ τ ∈ Icc 0 H, primaryAmplitude δ hchild r w targetTime*Z τ ≤ 8*exp 6*δ*hchild/s₀ := by",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Statement.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketGrowth.solves_normalForm",
+        "module": "Euler.Amplification.Growth.NormalForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketGrowth.solves_normalForm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem solves_normalForm {ε a b : ℝ} {V V₁ : ℝ → ℝ}\n    (hV : ∀ t ∈ Icc a b, HasDerivAt V (V₁ t) t)\n    (hflux : ∀ t ∈ Icc a b, HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * V₁ s)\n      (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * V t) t) :\n    Solves (rate ε) (stiffness ε) (amplitude ε V) (momentum ε V V₁) a b := by",
+            "line": 349
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Growth/NormalForm.lean",
+            "fragment": "L349"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketGrowth.scalarODE_exp_le",
+        "module": "Euler.Amplification.Growth.NormalForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketGrowth.scalarODE_exp_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem scalarODE_exp_le (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) {T : ℝ} (hT : 1 / ε ≤ T) :\n    exp (1 / (4 * ε)) ≤ ε * T * V T := by",
+            "line": 463
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Growth/NormalForm.lean",
+            "fragment": "L463"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketGrowth.scalarODE_direction",
+        "module": "Euler.Amplification.Growth.NormalForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketGrowth.scalarODE_direction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem scalarODE_direction (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) {y : ℝ} (hy : 0 < y)\n    (hy1 : y ≤ 1) :\n    0 ≤ (V₁ (y⁻¹ / ε) / V (y⁻¹ / ε) + ε * y) / y ^ 2 ∧\n      (V₁ (y⁻¹ / ε) / V (y⁻¹ / ε) + ε * y) / y ^ 2 ≤ 4 ∧\n      |((V₁ (y⁻¹ / ε) / V (y⁻¹ / ε) + ε * y) / y ^ 2) ^ 2 - 2 / (1 + y ^ 4)| ≤ 360 * ε := by",
+            "line": 552
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Growth/NormalForm.lean",
+            "fragment": "L552"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketPerturbation.scalarODE_perturbed_sub_le",
+        "module": "Euler.Amplification.Stability.Perturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketPerturbation.scalarODE_perturbed_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem scalarODE_perturbed_sub_le\n    {ε Θ a b δ : ℝ} {U U₁ Y Y₁ Z Z₁ f g : ℝ → ℝ}\n    (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4) (hΘ : 1 ≤ Θ)\n    (ha : 0 ≤ a) (hb : b ≤ Θ) (hδ : 0 ≤ δ)\n    (hsmall : 3 * δ * Θ ^ 2 * (b - a) ≤ 1 / 2)\n    (hU : ∀ t, 0 ≤ t → HasDerivAt U (U₁ t) t)\n    (hfluxU : ∀ t, 0 ≤ t → HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * U₁ s)\n      (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * U t) t)\n    (hU0 : U 0 = 1) (hU₁0 : 0 ≤ U₁ 0)\n    (hY : ∀ t ∈ Icc a b, HasDerivAt Y (Y₁ t + f t) t)\n    (hfluxY : ∀ t ∈ Icc a b, HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Y₁ s)\n      (2 * (1 - ε ^ 2 * (ε ^ 2 * t ^ 2)) * Y t + (1 + (ε ^ 2 * t ^ 2) ^ 2) * g t) t)\n    (hZ : ∀ t ∈ Icc a b, HasDerivAt Z (Z₁ t) t)\n    (hfluxZ : ∀ t ∈ Icc a b, HasDerivAt (fun s ↦ (1 + (ε ^ 2 * s ^ 2) ^ 2) * Z₁ s)\n  …",
+            "line": 152,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Stability/Perturbation.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketGrowth.scalarODE_slope_uniform_lower_rational",
+        "module": "Euler.Amplification.Growth.NormalForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketGrowth.scalarODE_slope_uniform_lower_rational",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem scalarODE_slope_uniform_lower_rational {lam : ℝ} (hε : 0 < ε) (hεsmall : ε ≤ 1 / 4)\n    (hlam : 0 ≤ lam) (hF0 : F 0 = 1) (hF₁0 : F₁ 0 = 0) (hZ0 : Z 0 = 1) (hZ₁0 : Z₁ 0 = lam) :\n    ∀ t, 1 ≤ t → ((6257391613 / 10000000000) * (1 + lam)) * F t ≤ Z t := by",
+            "line": 831
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification/Growth/NormalForm.lean",
+            "fragment": "L831"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Core.CertifiedBounds.euler_reduction_integral_lower",
+        "module": "Core.Numerics.CertifiedBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Core.CertifiedBounds.euler_reduction_integral_lower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem euler_reduction_integral_lower :\n    (6257391613 / 10000000000 : ℝ) <\n      (256 / 257) * Real.tanh (Real.sqrt 2) / Real.sqrt 2 := by",
+            "line": 35
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Core/Numerics/CertifiedBounds.lean",
+            "fragment": "L35"
+          }
+        }
+      }
+    }
+  ]
+}

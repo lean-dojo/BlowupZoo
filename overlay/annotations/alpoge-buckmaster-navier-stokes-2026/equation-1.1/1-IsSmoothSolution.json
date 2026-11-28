@@ -1,0 +1,126 @@
+{
+  "id": "ab-ns:equation-1.1",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: The equations with a viscosity ν in place of one, and a smooth solution in the case T = ∞: the velocity and the pressure are smooth on [0, ∞) × ℝ³, up to t = 0, u(0, ·) = u₀, and the two equations hold at every point and every time t > 0; at t = 0 they follow by continuity. The paper takes ν = 1 and passes to every viscosity by the scaling it states after (1.1), and the theorems of the library are stated for every ν > 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.132026, 0.673912, 0.696072, 0.043078]
+      },
+      "title": "The equations (1.1)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.673912, 0.828098, 0.673912, 0.828098, 0.695716, 0.15156, 0.695716],
+            [0.132026, 0.69843, 0.175204, 0.69843, 0.175204, 0.715643, 0.132026, 0.715643],
+            [0.33549, 0.69759, 0.550678, 0.69759, 0.550678, 0.71699, 0.33549, 0.71699],
+            [0.582763, 0.698361, 0.664511, 0.698361, 0.664511, 0.715643, 0.582763, 0.715643]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.132026, 0.721161, 0.73595, 0.053707]
+      },
+      "title": "A smooth solution of (1.1)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.291946, 0.721161, 0.867975, 0.721161, 0.867975, 0.742965, 0.291946, 0.742965],
+            [0.132026, 0.737513, 0.867976, 0.737513, 0.867976, 0.759317, 0.132026, 0.759317],
+            [0.132026, 0.755469, 0.233483, 0.755469, 0.233483, 0.774868, 0.132026, 0.774868]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsSmoothSolution",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsSmoothSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSmoothSolution (ν : ℝ) (u₀ : Space → Space)\n    (u : ℝ → Space → Space) (p : ℝ → Space → ℝ) : Prop where\n  /-- The velocity is smooth on the closed half-space of time: `(t, x) ↦ u(t, x)` is `C^∞` on\n  `[0, ∞) × ℝ³`, jointly in `(t, x)`. In `ContDiffOn ℝ ∞` the sign `∞` means derivatives of all\n  finite orders, not real-analyticity. The derivatives are taken within the set, so at `t = 0`\n  they are one-sided in time. -/\n  smooth_velocity : ContDiffOn ℝ ∞ (fun z : ℝ × Space => u z.1 z.2) (Set.Ici 0 ×ˢ Set.univ)\n  /-- The pressure is smooth on the closed half-space of time: `(t, x) ↦ p(t, x)` is `C^∞` on\n  `[0, ∞) × ℝ³`, in the same sense as the velocity. Nothing else is asked of the pressure: no\n  decay, no periodicity and no normalization. -/\n  smooth_pressure : ContDiffOn ℝ ∞ (fun z : ℝ × Space => p z.1 z.2) (Set.Ici 0 ×ˢ Set.univ)\n  /-- The initial condition: `u(0, x) = u₀(x)` at every point `x`. -/\n  initial : ∀ x, u 0 x = u₀ x\n  /-- The momentum equation `∂ₜu + (u·∇)u = νΔu − ∇p` at every time `t > 0` and every point `x`.\n  It is asked at positive times only, not at `t = 0`. At these times the fields are smooth near\n  `(t, x)`, so the derivative in time and the derivatives in space are the usual ones. -/\n  momentum : ∀ t > 0, ∀ x,\n    deriv (fun τ => u τ x) t + advectionAt (u t) x = ν • sumSecondPartialsAt (u t) x - gradientAt (p t) x\n  /-- Incompressibility: `div u(t, x) = 0` at every time `t > 0` and every point `x`. It is\n  asked at positive times only, not at `t = 0`. -/\n  incompressible : ∀ t > 0, ∀ x, divergenceAt (u t) x = 0",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    }
+  ]
+}

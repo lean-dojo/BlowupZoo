@@ -1,0 +1,151 @@
+{
+  "id": "ab-ns:certificate-definition",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Narrower: The data of a certificate in its second form, 47 fields, and its 82 conditions. The authors say that this form asks at least as much as the definition of Section 7; they compared the two by reading, and no Lean theorem states the comparison. Among the differences: the approximate profile is continuously differentiable in (α, θ, y) with a weak second derivative bounded by C_a(1 + |y|)⁻³, the weight is invariant under the isometries of Γ, the fields e_k are orthonormal with weights τ_k ≤ c₀², (7.22) is split at the reference profile, and the residual is one explicit field. ExtendedCertificateHypothesis says that such data exist.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.132026, 0.836617, 0.735949, 0.033567]
+      },
+      "title": "A certificate, Subsection 7.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.836617, 0.867972, 0.836617, 0.867972, 0.85383, 0.15156, 0.85383],
+            [0.132026, 0.85213, 0.867975, 0.85213, 0.867975, 0.870184, 0.132026, 0.870184]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 35,
+        "rect": [0.132026, 0.105108, 0.735957, 0.033567]
+      },
+      "title": "A certificate, Subsection 7.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.105108, 0.867983, 0.105108, 0.867983, 0.122321, 0.132026, 0.122321],
+            [0.132026, 0.121393, 0.653975, 0.121393, 0.653975, 0.138675, 0.132026, 0.138675]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateData",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ExtendedCertificateData (k : ℕ) where\n  symmetries : Set Symmetry\n  period : (Fin k → ℝ) → ℝ\n  profile : (Fin k → ℝ) → ℝ → Space → Space\n  profileSecondDeriv : (Fin k → ℝ) → ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)\n  pressureGrad : (Fin k → ℝ) → ℝ → Space → Space\n  multiplier : (Fin k → ℝ) → Fin k → ℝ\n  target : (Fin k → ℝ) → Fin k → ℝ\n  actuator : Fin k → ℝ → Space → Space\n  pin : Fin k → ℝ → Space → (Space →L[ℝ] Space)\n  multiplierWeight : ℝ\n  model : (Fin k → ℝ) → ℝ → Space → Space\n  gapSize : ℝ\n  formShift : ℝ\n  rowCount : ℕ\n  rowField : Fin rowCount → ℝ → Space → Space\n  rowWeight : Fin rowCount → ℝ\n  rowBound : ℝ\n  weight : ℝ\n  weightFn : Space → ℝ\n  weightMax : ℝ\n  coerciveL2 : ℝ\n  coercivePin : ℝ\n  coerciveTotal : ℝ\n  decay : ℝ\n  periodMax : ℝ\n  twist : ℕ\n  actuatorBound : ℝ\n  modelFormBound : ℝ\n  formBound : ℝ\n  defectBound : (Fin k → ℝ) → ℝ\n  defectRowBound : (Fin k → ℝ) → ℝ\n  defectMax : ℝ\n  sizeBound : ℝ\n  supBound : ℝ\n  frame : Matrix (Fin k) (Fin k) ℝ\n  scale : Fin k → ℝ\n  radius : Fin k → ℝ\n  stiffRadius : ℝ\n  adjointSet : Finset (Fin k)\n  adjoint : Fin k → (Fin k → ℝ) → ℝ → Space → Space\n  coupling : (Fin k → ℝ) → Matrix (Fin k) (Fin k) ℝ\n  adjointDefect : Fin k → ℝ\n  adjointL2 : Fin k → ℝ\n  adjointQuad : Fin k → ℝ\n  adjointOffset : Fin k → ℝ\n  stiffNorm : ℝ\n  stiffOffset : ℝ",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsExtendedCertificate {k : ℕ} (d : ExtendedCertificateData k) : Prop where\n  /-- The radii of the parameter set are nonnegative: `ϱ_j ≥ 0` for every `j ∈ J`. -/\n  radius_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.radius j\n  /-- The radius of the parameter set in the coordinates outside `J` is nonnegative: `ϱ_* ≥ 0`. -/\n  stiffRadius_nonneg : 0 ≤ d.stiffRadius\n  /-- The scales of the parameter set are not zero: `d_j ≠ 0` for every `j`. -/\n  scale_ne_zero : ∀ j, d.scale j ≠ 0\n  /-- The lower bound of the weight is positive: `w_* > 0`. -/\n  weight_pos : 0 < d.weight\n  /-- The weight `w` is a measurable function on `ℝ³`. -/\n  weightFn_measurable : Measurable d.weightFn\n  /-- The weight is bounded below: `w(y) ≥ w_*` at every point `y`. -/\n  weightFn_lower : ∀ y, d.weight ≤ d.weightFn y\n  /-- The weight is bounded above: `w(y) ≤ w_max` at every point `y`. -/\n  weightFn_upper : ∀ y, d.weightFn y ≤ d.weightMax\n  /-- The weight is invariant under the symmetries: `w(R y) = w(y)` for every `(R, θ₀) ∈ Γ` and\n  every point `y`. -/\n  weightFn_invariant : ∀ γ ∈ d.symmetries, ∀ y, d.weightFn (γ.1 y) = d.weightFn y\n  /-- The weight `ω` of the coefficients of the force in the norm of a pair `(v, β)` is positive:\n  `ω > 0`. -/\n  multiplierWeight_pos : 0 < d.multiplierWeight\n  /-- The constant `c_1` of the coercive estimate is nonnegative: `c_1 ≥ 0`. -/\n  coerciveL2_nonneg : 0 ≤ d.coerciveL2\n  /-- The constant `c_2` of the constraint term of the coercive estimate is nonnegative:\n  `c_2 ≥ 0`. -/\n  coercivePin_nonneg : 0 ≤ d.coercivePin\n  /-- The bound `c_0` of the seminorm `[F]` is nonnegative: `c_0 ≥ 0`. -/\n  rowBound_nonneg : 0 ≤ d.rowBound\n  /-- The constant `c_r` of the distance between the reference profile and the approximate profile\n  is nonnegative: `c_r ≥ 0`. -/\n  gapSize_nonneg : 0 ≤ d.gapSize\n  /-- The constant of the shift of the frozen quadratic form is nonnegative: `c_3'' ≥ 0`. -/\n  formShift_nonneg : 0 ≤ d.formShift\n  /-- The loss in the passage from the reference profile to the approximate profile is less than\n  one: `ϑ = (c_1 + c_0) c_r < 1`. -/\n  transfer_lt : d.transferLoss < 1\n  /-- The constant `c_L` dominates the constants of the coercive estimate after this loss:\n  `c_1 + c_0 ≤ (1 - ϑ) c_L`. -/\n  coerciveTotal_ge : d.coerciveL2 + d.rowBound ≤ (1 - d.transferLoss) * d.coerciveTotal\n  /-- The constant `c_L` is positive: `c_L > 0`. -/\n  coerciveTotal_pos : 0 < d.coerciveTotal\n  /-- The bound `b_*` of the forcing fields is nonnegative: `b_* ≥ 0`. -/\n  actuatorBound_nonneg : 0 ≤ d.actuatorBound\n  /-- The constant of the frozen quadratic form of the reference profile is nonnegative:\n  `c_3' ≥ 0`. -/\n  modelFormBound_nonneg : 0 ≤ d.modelFormBound\n  /-- The constant `c_3` of the frozen quadratic form of the approximate profile dominates the\n  constants of the reference profile and of the shift: `c_3' + c_3'' ≤ c_3`. -/\n  formBound_ge : d.modelFormBound + d.formShift ≤ d.formBound\n  /-- The size `ε` of the perturbation is nonnegative: `ε ≥ 0`. -/\n  sizeBound_nonneg : 0 ≤ d.sizeBound\n  /-- The bound `M` for the supremum in time of the perturbation is positive: `M > 0`. -/\n  supBound_pos : 0 < d.supBound\n  /-- The period `S` is a continuous function on the parameter set `K`. -/\n  period_continuous : ContinuousOn d.period d.params\n  /-- The period is positive: `S(α) > 0` for every `α ∈ K`. -/\n  period_pos : ∀ q ∈ d.params, 0 < d.period q\n  /-- The period is bounded: `S(α) ≤ S_max` for every `α ∈ K`. -/\n  period_le : ∀ q ∈ d.params, d.period q ≤ d.periodMax\n  /-- The integer `m` is positive: `m > 0`. -/\n  …",
+            "line": 219,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    }
+  ]
+}

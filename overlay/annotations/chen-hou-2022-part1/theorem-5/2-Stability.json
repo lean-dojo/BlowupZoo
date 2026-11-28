@@ -1,0 +1,95 @@
+{
+  "id": "ch1:theorem-5",
+  "kind": "theorem",
+  "relation": "hasPart",
+  "note": "Euler.BoundaryBlowup.stabilityFromBounds, Euler.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 5 for every profile, finite-rank data, budgets and numbers bV with the five hypotheses, in the form Stability P. Lean proves the hypotheses for no profile. The last sentence, the blowup, is Euler.BoundaryBlowup.blowupFromBounds. Euler.BoundaryBlowup.Stability (in part): Theorem 5 as Lean states it: a truncation cutoff and ν ≥ 1 such that for every bound S₀ ≥ ν of the support there is ε > 0, and data that vanish outside the radius S₀, whose support reaches the radius ν, with ∂_y θ₀(0, y) = 0 for y < ν/2, θ₀ the square of an even function of the same class and E_in,m < E*, have for every initial scale C_l(0) in (0, ε) a solution for all rescaled times with c_l = c̄_l, the three differences from the truncated profile below 200 E* on the rescaled domain, and |c_ω(t) − c̄_ω| < 100 E* with the rate c̄_ω of the two-dimensional profile. The bound of |u_x(t, 0) − ū_x(0)| is not stated.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 96,
+        "rect": [0.155556, 0.66474, 0.688924, 0.194524]
+      },
+      "title": "Part I, Theorem 5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.66474, 0.844437, 0.66474, 0.844437, 0.682116, 0.155556, 0.682116],
+            [0.155556, 0.679835, 0.843629, 0.679835, 0.843629, 0.697211, 0.155556, 0.697211],
+            [0.155556, 0.692492, 0.844444, 0.692492, 0.844444, 0.712307, 0.155556, 0.712307],
+            [0.155556, 0.710026, 0.844449, 0.710026, 0.844449, 0.727401, 0.155556, 0.727401],
+            [0.155556, 0.723176, 0.844444, 0.723176, 0.844444, 0.742496, 0.155556, 0.742496],
+            [0.155556, 0.739511, 0.676617, 0.739511, 0.676617, 0.757592, 0.155556, 0.757592],
+            [0.175092, 0.755311, 0.84444, 0.755311, 0.84444, 0.771531, 0.175092, 0.771531],
+            [0.155556, 0.76815, 0.515614, 0.76815, 0.515614, 0.787781, 0.155556, 0.787781],
+            [0.155556, 0.790813, 0.84448, 0.790813, 0.84448, 0.808893, 0.155556, 0.808893],
+            [0.155556, 0.812148, 0.844438, 0.812148, 0.844438, 0.830228, 0.155556, 0.830228],
+            [0.155556, 0.825508, 0.844444, 0.825508, 0.844444, 0.846545, 0.155556, 0.846545],
+            [0.155556, 0.843043, 0.82787, 0.843043, 0.82787, 0.859264, 0.155556, 0.859264]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.Stability",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.Stability",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def Stability (P : FrozenProfile) : Prop :=\n  ∃ (χ : ℝ → ℝ) (ν : ℝ), IsTruncationCutoff χ ∧ 1 ≤ ν ∧\n    ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n        ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε →\n          ∃ (sol : VorticityStreamFields) (scale cl cω cθ : ℝ → ℝ),\n            IsRescaledSolutionOn sol scale cl cω cθ (Ici 0) ∧ scale 0 = C₀ ∧\n            HasInitialData sol ω₀ θ₀ ∧\n            ∀ t, 0 ≤ t → cl t = P.spatialRate ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ sol.vorticity x t - (truncatedProfile P χ ν).1 x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(0 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(0 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(1 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(1 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              |cω t - P.vorticityRate| < 100 * (energyThreshold : ℝ)",
+            "line": 398
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L398"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="The Euler equations have the form ∂ₜω + ℒᵤω = 0, u = δAω when ω is the vorticity 2-form, ℒᵤ the Lie derivative, δ the codifferential and A the operator of order −2 built from the inverse of the Hodge Laplacian. Tao constructs other operators A of order −2, for which the system keeps the…" name="description"/>
+<title>Generalised Euler equations with a modified vector potential operator: finite-time blowup · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Generalised Euler equations with a modified vector potential operator: finite-time blowup · The zoo · BlowupZoo" property="og:title"/>
+<meta content="The Euler equations have the form ∂ₜω + ℒᵤω = 0, u = δAω when ω is the vorticity 2-form, ℒᵤ the Lie derivative, δ the codifferential and A the operator of order −2 built from the inverse of the Hodge Laplacian. Tao constructs other operators A of order −2, for which the system keeps the…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-euler.html">Euler and Boussinesq equations</a></p>
+<h1>Generalised Euler equations with a modified vector potential operator: finite-time blowup</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> finite-time blowup</span><span>not formalized</span><span>Tao, 2016</span></p>
+<p class="lead">The Euler equations have the form <span class="tex"><span data-latex="\partial_t\omega + \mathcal{L}_u\omega = 0">∂<sub><i>t</i></sub><i>ω</i> + ℒ<sub><i>u</i></sub><i>ω</i> = 0</span></span>, <span class="tex"><span data-latex="u = \delta A\omega"><i>u</i> = <i>δAω</i></span></span> when <span class="tex"><span data-latex="\omega"><i>ω</i></span></span> is the vorticity 2-form, <span class="tex"><span data-latex="\mathcal{L}_u">ℒ<sub><i>u</i></sub></span></span> the Lie derivative, <span class="tex"><span data-latex="\delta"><i>δ</i></span></span> the codifferential and <span class="tex"><span data-latex="A"><i>A</i></span></span> the operator of order <span class="tex"><span data-latex="-2">−2</span></span> built from the inverse of the Hodge Laplacian. Tao constructs other operators <span class="tex"><span data-latex="A"><i>A</i></span></span> of order <span class="tex"><span data-latex="-2">−2</span></span>, for which the system keeps the Lagrangian structure, most conservation laws and the local existence theory, and smooth compactly supported data for which no solution exists in the natural class up to time <span class="tex"><span data-latex="1">1</span></span>. One construction on <span class="tex"><span data-latex="\mathbb{R}^3">ℝ<sup>3</sup></span></span> has an operator that is not self-adjoint and a blowup that is stable under perturbation of the data; two others, on <span class="tex"><span data-latex="\mathbb{R}^2\times\mathbb{R}/\mathbb{Z}">ℝ<sup>2</sup> × ℝ/ℤ</span></span> and on <span class="tex"><span data-latex="\mathbb{R}^3">ℝ<sup>3</sup></span></span>, have self-adjoint operators that are positive definite, with quadratic form within a factor <span class="tex"><span data-latex="1\pm\epsilon">1 ± <i>ϵ</i></span></span> of the squared <span class="tex"><span data-latex="\dot{H}^{-1}"><i>Ḣ</i><sup>−1</sup></span></span> norm.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\partial_t\omega + \mathcal{L}_u\omega = 0, " data-display="true">∂<sub><i>t</i></sub><i>ω</i> + ℒ<sub><i>u</i></sub><i>ω</i> = 0,</span></span><span class="tex"><span data-latex=" u = \delta A\omega" data-display="true"><i>u</i> = <i>δAω</i></span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd>3</dd><dt>Domain</dt><dd><span class="tex"><span data-latex="\mathbb{R}^3">ℝ<sup>3</sup></span></span>; <span class="tex"><span data-latex="\mathbb{R}^2\times\mathbb{R}/\mathbb{Z}">ℝ<sup>2</sup> × ℝ/ℤ</span></span> in one of the three constructions</dd><dt>Boundary</dt><dd>none</dd><dt>Force</dt><dd>none</dd><dt>Dissipation</dt><dd>none</dd><dt>Data</dt><dd>smooth, compactly supported vorticity (a closed 2-form)</dd><dt>Kind</dt><dd>finite-time blowup<small>A theorem: a solution stops being regular, or stops existing, at a finite time.</small></dd><dt>Scope</dt><dd>one example<small>An existence statement: one datum, one solution or one computation.</small></dd><dt>Singularity</dt><dd>The expected geometry is a neck pinch of the vortex lines at a point, or on a line in the construction that is invariant in one direction; the proofs are by contradiction and do not establish it (footnote 8 of the paper).</dd><dt>Method</dt><dd>other<small>The operator is designed so that the velocity keeps transporting vorticity toward a point; conservation of circulation gives the velocity near that point. The self-adjoint examples use fields invariant in one direction, which reduce to an active scalar equation of quasi-geostrophic type in two dimensions.</small></dd><dt>Year</dt><dd>2016</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: the vorticity formulation with differential forms and Lie derivatives, the class of operators of order <span class="tex"><span data-latex="-2">−2</span></span> with its local theory, and the Kelvin circulation theorem. PDEAtlas has the vorticity 2-form with its transport equation in coordinates, and nothing else of this formulation.</p>
+<p class="note"><a href="../open/index.html#open-euler-lagrangian-modification">An open entry</a> of priority 1.</p>
+<p>These are not solutions of the Euler equations. The abstract draws the consequence: a proof of global regularity for the true equations must use a property that the generalised equations do not share, beyond energy conservation, the circulation theorem and function space estimates for the vector potential operator.</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">model of</span><a href="euler-unforced.html">Unforced 3D Euler: blowup from smooth compactly supported data</a><span class="note">The generalised equations keep the vorticity transport of the 3D Euler equations and change the law that gives the velocity from the vorticity.</span></li></ul>
+<p class="note"><a href="index.html#zoo-euler-lagrangian-modification">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>T. Tao, <em>Finite time blowup for Lagrangian modifications of the three-dimensional Euler equation</em>, Ann. PDE 2 (2016), no. 2, Paper No. 9. <a href="https://arxiv.org/abs/1606.08481v2">arXiv:1606.08481v2</a>. <a href="https://doi.org/10.1007/s40818-016-0019-z">doi:10.1007/s40818-016-0019-z</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="euler-holder-solution-map.html"><span>Before in the family</span>3D Euler: the solution map is not continuous in <span class="tex"><span data-latex="C^{1,\alpha}"><i>C</i><sup>1,<i>α</i></sup></span></span>, but is in the little Hölder space</a><a class="next" href="boussinesq-hyperbolic-model.html"><span>After in the family</span>Hyperbolic Boussinesq model in a quadrant: finite-time blowup from smooth data</a></nav>
+</main>
+
+</body>
+</html>

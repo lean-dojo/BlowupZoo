@@ -1,0 +1,62 @@
+{
+  "id": "ladder:level-2.5-text-lifespan",
+  "kind": "theorem",
+  "note": "Chapter 34 states the lifespan bound of level 2.5 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.098631, 0.539429, 0.802733, 0.03797]
+      },
+      "title": "Level 2.5, chapter 34, the lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.733749, 0.539429, 0.901364, 0.539429, 0.901364, 0.562305, 0.733749, 0.562305],
+            [0.098631, 0.554524, 0.487711, 0.554524, 0.487711, 0.577399, 0.098631, 0.577399]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}\n    {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :\n    T ≤ 2 * (∫ x, g x ^ 2) / ((p - 1) * ∫ x, g x * h x) := by",
+            "line": 438
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L438"
+          }
+        }
+      }
+    }
+  ]
+}

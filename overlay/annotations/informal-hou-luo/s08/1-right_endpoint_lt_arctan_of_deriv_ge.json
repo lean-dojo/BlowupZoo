@@ -1,0 +1,278 @@
+{
+  "id": "informal-hou-luo:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The lifespan: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.117158, 0.083773, 0.315355, 0.060402]
+      },
+      "title": "Section 8: The lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.083773, 0.301428, 0.083773, 0.301428, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.432513, 0.119607, 0.432513, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticSystem.right_endpoint_lt_arctan_of_deriv_ge",
+        "module": "HouLuo.ArctanComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticSystem.right_endpoint_lt_arctan_of_deriv_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_lt_arctan_of_deriv_ge {I J : ℝ → ℝ} {c t₀ T : ℝ} (hc : 0 < c)\n    (hI₀ : 0 < I t₀) (hJ₀ : 0 ≤ J t₀)\n    (hI_cont : ContinuousOn I (Icc t₀ T)) (hJ_cont : ContinuousOn J (Icc t₀ T))\n    (hI_diff : DifferentiableOn ℝ I (Ioo t₀ T)) (hJ_diff : DifferentiableOn ℝ J (Ioo t₀ T))\n    (hI_deriv : ∀ t ∈ Ioo t₀ T, J t ≤ deriv I t)\n    (hJ_deriv : ∀ t ∈ Ioo t₀ T, c * I t ^ 2 ≤ deriv J t) :\n    T < t₀ + π / √(c * I t₀) := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/ArctanComparison.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.isAdmissible_zero",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.isAdmissible_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsSolution.isAdmissible_zero (h : IsSolution L T ω θ) (hT : 0 < T)\n    (hω : (ω · 0).Odd) (hθ : (deriv (θ · 0)).Odd) (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω x 0)\n    (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv (θ · 0) x) : IsAdmissible L (ω · 0) (θ · 0) :=",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.sine_data",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.sine_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_data (hL : 0 < L) (hA : 0 ≤ A) (B : ℝ) (hB : 0 ≤ B) :\n    (fun x ↦ A * sin (2 * π * x / L)).Odd ∧\n      (deriv fun x ↦ B * (1 - cos (2 * π * x / L))).Odd ∧\n      (∀ x ∈ Icc 0 (L / 2), 0 ≤ A * sin (2 * π * x / L)) ∧\n      ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv (fun x ↦ B * (1 - cos (2 * π * x / L))) x := by",
+            "line": 327
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L327"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.one_sub_cos_mul_cot",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.one_sub_cos_mul_cot",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_sub_cos_mul_cot (a : ℝ) : (1 - cos (2 * a)) * cot a = sin (2 * a) := by",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.moment_one_sub_cos",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.moment_one_sub_cos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem moment_one_sub_cos (hL : 0 < L) (B : ℝ) :\n    moment L (fun x ↦ B * (1 - cos (2 * π * x / L))) = B * L / π := by",
+            "line": 309
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L309"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.sine_blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.sine_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_blowup (hL : 0 < L) (hA : 0 ≤ A) (hB : 0 < B) :\n    ¬ ∃ ω θ : ℝ → ℝ → ℝ, (∀ T > 0, IsSolution L T ω θ) ∧\n      (∀ x, ω x 0 = A * sin (2 * π * x / L)) ∧ (∀ x, θ x 0 = B * (1 - cos (2 * π * x / L))) := by",
+            "line": 349
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L349"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.sine_lifespan_lt",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.sine_lifespan_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_lifespan_lt (hL : 0 < L) (hA : 0 ≤ A) (hB : 0 < B) (h : IsSolution L T ω θ)\n    (hω : ∀ x, ω x 0 = A * sin (2 * π * x / L))\n    (hθ : ∀ x, θ x 0 = B * (1 - cos (2 * π * x / L))) : T < π * L / √(2 * (B * L / π)) :=",
+            "line": 377
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L377"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.sine_lifespan_lt_one",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.sine_lifespan_lt_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_lifespan_lt_one (h : IsSolution 1 T ω θ) (hω : ∀ x, ω x 0 = sin (2 * π * x))\n    (hθ : ∀ x, θ x 0 = 1 - cos (2 * π * x)) : T < 3.94 := by",
+            "line": 385
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L385"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticSystem.right_endpoint_lt_of_deriv_ge",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticSystem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticSystem.right_endpoint_lt_of_deriv_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_lt_of_deriv_ge {I J : ℝ → ℝ} {c t₀ T : ℝ} (hc : 0 < c)\n    (hI₀ : 0 < I t₀) (hJ₀ : 0 ≤ J t₀)\n    (hI_cont : ContinuousOn I (Icc t₀ T)) (hJ_cont : ContinuousOn J (Icc t₀ T))\n    (hI_diff : DifferentiableOn ℝ I (Ioo t₀ T)) (hJ_diff : DifferentiableOn ℝ J (Ioo t₀ T))\n    (hI_deriv : ∀ t ∈ Ioo t₀ T, J t ≤ deriv I t)\n    (hJ_deriv : ∀ t ∈ Ioo t₀ T, c * I t ^ 2 ≤ deriv J t) :\n    T < t₀ + √(8 * √3 / (c * I t₀)) := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticSystem.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    }
+  ]
+}

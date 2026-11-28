@@ -1,0 +1,89 @@
+{
+  "id": "informal-torus-euler:a11",
+  "kind": "lemma",
+  "note": "Statement A.11 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 41,
+        "rect": [0.117158, 0.312436, 0.642251, 0.026575]
+      },
+      "title": "Statement A.11: Proposition 8.2: the velocity and the vorticity at the origin",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.312436, 0.168409, 0.312436, 0.168409, 0.339011, 0.117158, 0.339011],
+            [0.181408, 0.312436, 0.759409, 0.312436, 0.759409, 0.339011, 0.181408, 0.339011]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_section_8_of_inductiveEulerStages",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_section_8_of_inductiveEulerStages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_section_8_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 →\n      ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n        0 < T ∧ (∀ j, T < s.slab j) ∧ Tendsto s.activation atTop (𝓝 T) ∧\n        PaperLimitAgreement s T u p ∧ PaperTerminalVelocityCurl T u ∧\n        PaperTerminalTime T u p ∧ PaperTerminalOffOrigin T u := by",
+            "line": 238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalVelocityCurl",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalVelocityCurl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalVelocityCurl (T : ℝ) (u : Velocity) : Prop :=\n  (∃ C : ℝ, ∀ t ∈ Ico 0 T, torusLInf (u t) ≤ ENNReal.ofReal C) ∧\n    Tendsto (fun t => ‖curl (u t) 0‖) (𝓝[Ico 0 T] T) atTop",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    }
+  ]
+}

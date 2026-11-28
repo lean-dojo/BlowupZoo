@@ -1,0 +1,147 @@
+{
+  "id": "ladder:level-7",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states level 7 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.098013, 0.516659, 0.806523, 0.09835]
+      },
+      "title": "Level 7",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.098013, 0.516659, 0.901378, 0.516659, 0.901378, 0.539534, 0.098013, 0.539534],
+            [0.098631, 0.531754, 0.901798, 0.531754, 0.901798, 0.554629, 0.098631, 0.554629],
+            [0.098631, 0.546849, 0.901794, 0.546849, 0.901794, 0.569724, 0.098631, 0.569724],
+            [0.098631, 0.561943, 0.901362, 0.561943, 0.901362, 0.584818, 0.098631, 0.584818],
+            [0.098631, 0.577039, 0.904536, 0.577039, 0.904536, 0.599914, 0.098631, 0.599914],
+            [0.098044, 0.592134, 0.699294, 0.592134, 0.699294, 0.615009, 0.098044, 0.615009]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.theorem_1_1",
+        "module": "NavierStokes.R3.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.theorem_1_1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem_1_1 : ProblemStatement.breakdownStatement := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Theorem.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.periodic_corollary",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodic_corollary : breakdownStatement := by",
+            "line": 307
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L307"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p) := by",
+            "line": 45
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L45"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

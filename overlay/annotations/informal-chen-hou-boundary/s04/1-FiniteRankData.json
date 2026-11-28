@@ -1,0 +1,634 @@
+{
+  "id": "informal-chen-hou-boundary:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, What the profile must supply: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116498, 0.63361, 0.385777, 0.060402]
+      },
+      "title": "Section 4: What the profile must supply",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.63361, 0.502275, 0.63361, 0.502275, 0.664491, 0.153798, 0.664491],
+            [0.116498, 0.669444, 0.349307, 0.669444, 0.349307, 0.694012, 0.116498, 0.694012]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FiniteRankData where\n  /-- The velocity approximation, Part I Section 4.3 and Appendix C.2. -/\n  approx : VelocityApproximation\n  /-- The numerical part of the approximate solution of each mode, used on `[0, T_m)`. -/\n  raw : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → PerturbationState\n  /-- The stream functions of the vorticity components of the numerical parts. -/\n  rawStream : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → ℝ^2 → ℝ\n  /-- The analytic correction of each mode, defined for all times. -/\n  tail : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → PerturbationState\n  /-- The stream functions of the vorticity components of the corrections. -/\n  tailStream : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → ℝ^2 → ℝ\n  /-- The stopping times `T_m` of the numerical parts, Part II Section 3.5. -/\n  stoppingTime : Option (Fin approx.rank) ⊕ Fin 3 → ℝ",
+            "line": 315
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "fragment": "L315"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.VelocityApproximation",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.VelocityApproximation",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure VelocityApproximation where\n  /-- The number of functionals. -/\n  rank : ℕ\n  /-- The linear functionals `aᵢ` of the vorticity. -/\n  functional : Fin rank → (ℝ^2 → ℝ) →ₗ[ℝ] ℝ\n  /-- The field multiplying `aᵢ` in the approximation of each velocity quantity. -/\n  mode : Fin rank → VelocityComponent → ℝ^2 → ℝ",
+            "line": 340
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Velocity.lean",
+            "fragment": "L340"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteRankPart",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteRankPart",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def finiteRankPart (P : FrozenProfile) (D : FiniteRankData)\n    (W₁ W : ℝ → PerturbationState) (t : ℝ) : PerturbationState :=\n  D.duhamelSum (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t",
+            "line": 386
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "fragment": "L386"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Budgets",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Budgets",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Budgets (D : FiniteRankData) where\n  /-- The stability rate `λ > 0` of the final inequalities. -/\n  rate : ℝ\n  /-- The damping `λ̄_{c_ω}` of the strain of the strain mode, Part I, Appendix D.1. -/\n  strainDamping : ℝ\n  /-- The scalar budgets. -/\n  scalar : ScalarBudget\n  /-- The residual budgets. -/\n  residual : ResidualBudget\n  /-- The velocity budgets. -/\n  velocity : VelocityBudget D.approx\n  /-- The space-time budgets. -/\n  spaceTime : SpaceTimeBudget D\n  /-- The coefficient tables of the final inequalities on the whole quadrant. -/\n  stability : StabilityTables\n  /-- The coefficient tables of the final inequalities on the box `[0, Y]²`, `Y = boxEdge`, and on\n  its pairs at distance below the separation of `separatedPair`. -/\n  box : StabilityTables\n  /-- The numbers of the far-field certificate of the points beyond the box. -/\n  farField : FarFieldBudget\n  /-- The numbers and tables of the separated pairs, Supplementary material I, Section 8.8. -/\n  separatedPair : SeparatedPairBudget\n  /-- The numbers of the pairs beyond the inner box `[0, Y₂]²`, `Y₂ = innerEdge`, Supplementary\n  material I, Section 8.7. -/\n  farPair : FarPairBudget\n  /-- The tables of the forcing of the modified system (5.103), shared by the decaying-weight,\n  growing-weight and strain links. -/\n  forcing : ForcingBudget\n  /-- The localized norms of the Poisson error for the regions of the velocity budget. -/\n  poissonError : PoissonErrorBudget velocity\n  /-- The budgets of the local residuals of the modes. -/\n  localEvolution : LocalEvolutionBudget D\n  /-- The tables of the inputs of the finite-rank nonlinearity `N_{Ŵ₂}`. -/\n  finiteRankNonlinear : FiniteRankNonlinearBudget\n  /-- The tables of the pieces of the nonlinear Hölder forcing (D.14). -/\n  nonlinearHolder : NonlinearHolderBudget\n  /-- The tables of the finite-mode velocity and the segment maxima of the nonlinear tables. -/\n  nonlinearTables : NonlinearTableBudget\n  /-- The edge `Y` of the box `[0, Y]²` on which the final inequalities are checked cell by cell;\n  beyond it the far-field inequalities apply. For the mesh of the paper it is the last knot\n  `y_{N-1} > 10^{15}`, Supplementary material I, Section 8. The analysis uses no property of this\n  number. -/\n  boxEdge : ℝ\n  /-- The edge `Y₂` of the inner box `[0, Y₂]²` of the separated pairs, Supplementary material I,\n  Sections 8.7 and 8.8. For the mesh of the paper it is the knot `y_{N₂-1} > 10^{12}` with\n  `N₂ = 730`, (8.4). The analysis uses no property of this number. -/\n  innerEdge : ℝ",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SpaceTimeSpec (P : FrozenProfile) (D : FiniteRankData) (b : SpaceTimeBudget D) :\n    Prop where\n  /-- Each component of `F̂_m(t)` vanishes to second order at the origin: `F̂_m(t) = O(|x|²)`.\n  Part I (4.22a). -/\n  vanishes : ∀ m t j, 0 ≤ t → VanishesToOrder 2 ((D.solution m t).component j)\n  /-- The components `ω̂` and `η̂` of `F̂_m(t)` are odd in `x₁`. Part I (4.22a). -/\n  odd : ∀ m t, 0 ≤ t →\n    IsTangentiallyOdd (D.solution m t).omega ∧ IsTangentiallyOdd (D.solution m t).eta\n  /-- The component `ξ̂` of `F̂_m(t)` is even in `x₁` and vanishes on the vertical axis. Part I\n  (4.22a). -/\n  even : ∀ m t, 0 ≤ t → IsTangentiallyEven (D.solution m t).xi ∧\n    ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → (D.solution m t).xi x = 0\n  /-- At time zero the approximate solution differs from the range of its mode by a function that\n  vanishes to third order at the origin: `F̂_m(0) - F̄_m = O(|x|³)`. Part I (4.22b). -/\n  initial_vanishes : ∀ m j, VanishesToOrder 3 ((D.solution m 0 - D.range P m).component j)\n  /-- The residual vanishes to third order at the origin, `(∂_t - 𝓛) F̂_m = O(|x|³)`, at every\n  positive time other than the stopping time and finitely many times. Part I (4.22b). At the knots\n  of the interpolation in time (Part II, Section 3.4) the time derivative need not exist, and the\n  residual built from `deriv` is not the residual of either piece there. -/\n  residual_vanishes : ∃ K : Finset ℝ, ∀ m t j, 0 < t → t ≠ D.stoppingTime m → t ∉ K →\n    VanishesToOrder 3\n      ((P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j)\n  /-- Each component of `F̂_m(t)` is `C⁴` with a Lipschitz fourth derivative: `F̂_m(t) ∈ C^{4,1}`.\n  Part I (4.22c). -/\n  regular : ∀ m t j, 0 ≤ t → ContDiff ℝ 4 ((D.solution m t).component j) ∧\n    ∃ K, LipschitzWith K (iteratedFDeriv ℝ 4 ((D.solution m t).component j))\n  /-- The support size satisfies `L₂ < 10¹⁶`, and on the closed upper half-plane `F̂_m(t)` vanishes\n  outside `[-L₂, L₂] × [0, L₂]`. Part I (4.22c), which prints `L₂ < 10¹⁶`. -/\n  support : b.support < 10 ^ 16 ∧ ∀ m t j x, 0 ≤ t → 0 ≤ x 1 →\n    (b.support < |x 0| ∨ b.support < x 1) → (D.solution m t).component j x = 0\n  /-- The stream functions carried by the data are the half-plane stream functions of the vorticity\n  components `ω̂_m(t)`. The paper works with numerical stream functions and bounds their Poisson\n  error, Part I (5.84); here the stream functions are exact, so that error is zero. -/\n  stream : ∀ m t, 0 ≤ t →\n    IsHalfPlaneStream (D.solution m t).omega (D.solutionStream m t)\n  /-- At each point, `t ↦ F̂_m(t, x)` is the integral from zero of its time derivative plus the jump\n  `F̂_m(T_m) - F̂_m(T_m⁻)` after the stopping time: the weak form of `∂_t F̂_m`. The cubic\n  interpolants in time are only Lipschitz at the block boundaries (Part II, Section 3.4), so `F̂_m`\n  need not be differentiable there. The jump is the atom at the stopping time in Part II\n  (3.35)-(3.36). -/\n  hasDerivWithJump : ∀ m j (x : ℝ^2), PDE.Analysis.Evolution.HasDerivWithJump\n    (fun t ↦ (D.solution m t).component j x)\n    (fun t ↦ deriv (fun s ↦ (D.solution m s).component j x) t) (D.stoppingTime m)\n    ((D.jump m).component j x)\n  /-- At each point, the residual `(∂_t - 𝓛) F̂_m(t, x)` is integrable in time on every `[0, T]`, so\n  that the time integrals of the residual operator, Part I (4.20), are defined. -/\n  integrableOn_evolutionResidual : ∀ m j (x : ℝ^2) T, MeasureTheory.IntegrableOn\n    (fun t ↦ (P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j x)\n    (Icc 0 T)",
+            "line": 477
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L477"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure VelocityCertificates (A : VelocityApproximation) (b : VelocityBudget A) : Prop where\n  /-- Each functional of the velocity approximation is bounded by the vorticity part of the energy:\n  `|aᵢ(ω)| ≤ cᵢ E₃(ω, 0, 0)` for every `ω` odd in `x₁` of finite energy. In particular it depends\n  only on the values of `ω` on the quadrant. Part I (5.65)-(5.66); (4.65) is the qualitative\n  form. -/\n  functional_le : ∀ (i : Fin A.rank) (ω : ℝ^2 → ℝ), IsTangentiallyOdd ω →\n    energy₃ ⟨ω, 0, 0⟩ < ⊤ →\n    ENNReal.ofReal |A.functional i ω| ≤ ENNReal.ofReal (b.functional i) * energy₃ ⟨ω, 0, 0⟩\n  /-- The weighted sup bound of the remainder `f_A = f̃ - f̂`, for every `ω` odd in `x₁` with finite\n  control and every weight `φ` among `φ₁`, `φ_{g,1}`, `φ_elli`:\n  `|ρ_f f_A(x)| ≤ C_{f,∞}(x, φ) max(‖ω φ‖, s_f max_j γ_j [ω ψ₁]_{C^{1/2}_{x_j}(ℝ²₊)})`. Part II\n  (2.18), first line. -/\n  sup : ∀ (f : VelocityComponent) (k : Fin 3) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ENNReal.ofReal (b.sup f k x) *\n        velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane\n  /-- The weighted directional Hölder bound of the remainder, for every `ω` odd in `x₁` with finite\n  control and every pair of the quadrant with `x_{3-i} = z_{3-i}`:\n  `|δ(ψ_f f_A, x, z)| / |x - z|^{1/2} ≤ C_{f,i}(x, z, φ) max(…)`, with the control of `sup`. Part II\n  (2.18), second line. -/\n  holder : ∀ (f : VelocityComponent) (k : Fin 3) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ENNReal.ofReal (b.holder f k i x z) *\n          velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane\n  /-- The localized sup bound with the weight `φ_elli`: the global norm is replaced by the sup norms\n  `‖ω φ_elli‖_{L^∞(D_j(x))}` over the regions, each with its table, plus the Hölder seminorms over\n  the singular region `D_S(x)`. Part II, Lemma 2.3, localized form, first line, and Section 4.7. -/\n  localSup : ∀ (f : VelocityComponent) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ∑ j, ENNReal.ofReal (b.localSup f j x) *\n          supNormOn (b.region j x) (fun y ↦ ω y * ellipticWeight y) +\n        ENNReal.ofReal (b.localSupSingular f x) *\n          velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.singularRegion x)\n  /-- The localized Hölder bound with the weight `φ_elli`, with the sup norms over the regions\n  `D_j(x, z)` and the Hölder seminorms over the singular region `D_S(x, z)`. Part II, Lemma 2.3,\n  localized form, second line, and Section 4.7. -/\n  localHolder : ∀ (f : VelocityComponent) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ∑ j, ENNReal.ofReal (b.localHolder f i j x z) *\n            supNormOn (b.holderRegion j x z) (fun y ↦ ω y * ellipticWeight y) +\n          ENNReal.ofReal (b.localHolderSingular f i x z) *\n            velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.holderSingularRegion x z)",
+            "line": 357
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L357"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NumericalBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NumericalBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NumericalBounds (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop where\n  /-- The scalar inequalities of Part I, Appendix D.1. -/\n  scalar : ScalarCertificates P B.rate B.strainDamping B.scalar\n  /-- The weighted bounds of the local residual of the profile and of the Poisson error. -/\n  residual : ResidualCertificates P D.approx B.residual\n  /-- The bounds of the approximate space-time solutions, Part I (4.20) and Part II, Section 3. -/\n  spaceTimeBounds : SpaceTimeBounds P D B.strainDamping B.spaceTime\n  /-- The coefficient budgets `c_m` of the modes dominate the constants that the analysis proves for\n  the coefficients under `E₄ < E_*`: for a functional of the velocity approximation the constant\n  `cᵢ` of `VelocityCertificates.functional_le`, which is nonnegative; for the strain mode `μ₅`; for\n  the nonlinear modes the coefficients `γ_k` of the scalar inequalities. The `c_m` are the constants\n  of `|b_m| ≤ c_m E_*`, Part I (5.88), and enter (D.18) (`SpaceTimeBounds.finiteRankPart_lt`).\n  The paper prints `μ₅ = 76`, Part I (5.81), and the coefficients `5 μ₆`, `10 μ₆` of the nonlinear\n  modes, (5.82); the budgets of the nonlinear modes may be smaller, down to `γ_k`. -/\n  coefficient_ge : (∀ i, 0 ≤ B.velocity.functional i ∧\n      B.velocity.functional i ≤ B.spaceTime.coefficient (.inl (some i))) ∧\n    (vorticityStrainScale : ℝ) ≤ B.spaceTime.coefficient (.inl none) ∧\n    ∀ k, B.scalar.nonlinearMode k ≤ B.spaceTime.coefficient (.inr k)\n  /-- The final inequalities (D.4), (D.6), (D.10), (D.16) and the links (D.2), (D.3), (D.5), (D.7),\n  (D.9), (D.12), (D.13), (D.15) of their tables, on the box `[0, Y]²` and on its ordered pairs at\n  distance below the separation `ρ`. Part I, Appendix D.1. For the mesh of the paper `Y` is the last\n  knot `y_{N-1} > 10^{15}` and `ρ = R₁ = 5000`, Supplementary material I (8.4). -/\n  box : BoxCertificates P B.residual B.forcing D.approx B.velocity B.rate B.box B.boxEdge\n    B.separatedPair.separation\n  /-- The one-point final inequalities (D.4), (D.6), (D.10) beyond the box, from finitely many\n  far-field numbers. Supplementary material I, Section 8.6. The paper prints their limits (D.11) and\n  no values. -/\n  farField : FarFieldCertificates P B.residual B.forcing B.farField B.rate B.boxEdge\n  /-- The two-point final inequality (D.16) on the pairs at distance at least `ρ` with one point in\n  the inner box `[0, Y₂]²`. Supplementary material I, Section 8.8. The paper takes `ρ = R₁ = 5000`\n  and `Y₂ = y_{N₂-1}` with `N₂ = 730`, (8.4). -/\n  separatedPair : SeparatedPairCertificates P D.approx B.velocity B.separatedPair B.rate\n    B.boxEdge B.innerEdge\n  /-- The two-point final inequality (D.16) on the pairs with both points outside the inner box\n  `[0, Y₂]²`. Supplementary material I, Section 8.7. The paper prints `y_{N₂-1} > 10^{12}`,\n  Section 8, case (b). -/\n  farPair : FarPairCertificates P D.approx B.velocity B.farPair B.rate B.innerEdge\n  /-- The tables of the forcing budget are nonnegative at every point of the quadrant. The papers do\n  not state it: each table bounds an absolute value. -/\n  forcing_nonneg : B.forcing.Nonneg\n  /-- The parameters `γ₁`, `γ₂` of the velocity control are at most `1/τ₁` and `g₁(0, 1)/τ₁`. Then\n  the control of Part II, Lemma 2.3 with the weight `φ₁` is at most `E₁`, by\n  `[ω₁ ψ₁]_{C_x^{1/2}} ≤ τ₁ E₁` and `[ω₁ ψ₁]_{C_y^{1/2}} ≤ τ₁ g₁(0, 1)⁻¹ E₁`, Part I (5.26). The\n  paper prints `τ₁ = 5`, Part I (C.5). -/\n  velocityGamma_le : B.velocity.gamma 0 ≤ 1 / holderCoupling ∧\n    B.velocity.gamma 1 ≤ holderGap 0 (EuclideanSpace.single 1 1) / holderCoupling\n  /-- At every point of the quadrant the table of `|N_{Ŵ₂,i} φᵢ|` dominates the bound of the\n  finite-rank nonlinearity from the tables of its inputs. Part I (D.3), lines 5-7. The paper prints\n  no table. -/\n  finiteRankNonlinear : FiniteRankNonlinearCertificates P B.forcing B.finiteRankNonlinear\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the box at distance below the\n  separation, the sum of the tables of the pieces of the nonlinear two-point forcing, with the bound\n  of the gap-rate change, is at most the nonlinear two-point table of the box. Part I (D.14a). The\n  paper prints no table. -/\n  nonlinearHolder_box : ∀ j x z, IsBoxPair B.boxEdge B.separatedPair.separation x z →\n    x 0 ≤ z 0 → x ≠ z → B.nonlinearHolder.bound j x z ≤ B.box.nonlinearHolder j x z\n  /-- For every ordered separated pair (distance at least the separation, one point in the inner\n  box), the same sum is at most `μ_{h,j} gⱼ(x - z) (N(x) + N(z)) + Θⱼ E_*`, from the per-point table\n  `N` and the bound `Θⱼ` of the gap-rate change. Part I (D.15), second and third lines;\n  Supplementary material I, Section 8.8. The paper prints no table. -/\n  …",
+            "line": 258,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ScalarInequalities (n : ScalarData) (rate strainDamping : ℝ) (b : ScalarBudget) :\n    Prop where\n  /-- The stability rate `λ` is positive. It is the common margin `λ E_*` of the final inequalities\n  of Part I, (D.4), (D.6), (D.10), (D.16) and (D.17), which hold for some `λ > 0`. The paper prints\n  no value of `λ`. -/\n  rate_pos : 0 < rate\n  /-- The rate `c̄_ω` of the profile stays negative after adding the bound `100 E_*` of the\n  perturbation of `c_ω`: `c̄_ω + 100 E_* < 0`. This makes the physical blowup time finite, Part I,\n  Theorem 4 and (5.123). The paper prints `c̄_ω ≈ -1.02942517`, Part I (2.14). -/\n  vorticityRate_add_lt : n.vorticityRate + 100 * (energyThreshold : ℝ) < 0\n  /-- In the ODE for the Taylor coefficient `ω_xy(0)`, Part I (5.79), the damping exceeds the\n  forcing by the margin `λ E_*`: `(2 c̄_l - c̄_ω) E_* - μ₈⁻¹((μ₇ + μ₆ |ω̄_xy(0)|) E_* + μ₆ μ₈ E_*² +\n  |∂_xy F̄₁(0)|) > λ E_*`. Part I, Appendix D.1.3, unnumbered display after (D.17), first line. The\n  paper prints `c̄_l ≈ 3.00649798` and `c̄_ω ≈ -1.02942517`, (2.14). -/\n  taylor_omega : rate * energyThreshold <\n    (2 * n.spatialRate - n.vorticityRate) * energyThreshold -\n      ((scalarScale 4 + scalarScale 2 * |n.vorticityMixed|) * energyThreshold +\n        scalarScale 2 * scalarScale 5 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualOmega|) / scalarScale 5\n  /-- In the ODE for the Taylor coefficient `θ_xxy(0)`, Part I (5.79), the damping exceeds the\n  forcing by the margin `λ E_*`: `(3 c̄_l / 2 - c̄_ω) E_* - μ₇⁻¹(μ₆ |θ̄_xxy(0)| E_* + μ₆ μ₇ E_*² +\n  |∂_xy F̄₂(0)|) > λ E_*`. Part I, Appendix D.1.3, unnumbered display after (D.17), second line. -/\n  taylor_theta : rate * energyThreshold <\n    (3 * n.spatialRate / 2 - n.vorticityRate) * energyThreshold -\n      (scalarScale 2 * |n.etaMixed| * energyThreshold +\n        scalarScale 2 * scalarScale 4 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualEta|) / scalarScale 4\n  /-- The coefficient `a_{nl,1} = c_ω ω_xy(0) + ∂_xy F̄₁(0)` of the first nonlinear mode is below\n  `γ₀ E_*` under `E₄ ≤ E_*`: since `|c_ω| ≤ μ₆ E_*` and `|ω_xy(0)| ≤ μ₈ E_*`, it suffices that\n  `μ₈ μ₆ E_*² + |∂_xy F̄₁(0)| < γ₀ E_*`. Part I (5.83), first line, in a sharper form: the paper\n  prints `μ₈ μ₆ E_* + |∂_xy F̄₁(0)| < 5 μ₆ E_*`. The coefficient `γ₀` is a number of the budget and\n  enters (D.18) through the coefficient budgets of the modes. -/\n  nonlinearMode_omega : scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualOmega| < b.nonlinearMode 0 * energyThreshold\n  /-- The coefficient `a_{nl,2} = c_ω η_xy(0) + ∂_xy F̄₂(0)` of the second nonlinear mode is below\n  `γ₁ E_*` under `E₄ ≤ E_*`, with `|η_xy(0)| = |θ_xxy(0)| ≤ μ₇ E_*`:\n  `μ₇ μ₆ E_*² + |∂_xy F̄₂(0)| < γ₁ E_*`. Part I (5.83), second line, in a sharper form: the paper\n  prints `μ₇ μ₆ E_* + |∂_xy F̄₂(0)| < 10 μ₆ E_*`. -/\n  nonlinearMode_theta : scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualEta| < b.nonlinearMode 1 * energyThreshold\n  /-- The coefficient `a_{nl,3} = c_ω ξ_xx(0) + ∂_xx F̄₃(0)` of the third nonlinear mode is below\n  `γ₂ E_*` under `E₄ ≤ E_*`, with `ξ_xx(0) = η_xy(0)`: `μ₇ μ₆ E_*² + |∂_xx F̄₃(0)| < γ₂ E_*`.\n  Part I, Appendix C.2.1 merges this mode with the second one. For a profile with\n  `FrozenProfile.Spec`, `∂_xx F̄₃(0) = ∂_xy F̄₂(0)`\n  (`FrozenProfile.Spec.xxDerivAtOrigin_residual_xi`), so the left side is the one of\n  `nonlinearMode_theta`. -/\n  nonlinearMode_xi : scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualXi| < b.nonlinearMode 2 * energyThreshold\n  /-- The coefficients `γ_k` are at most the coefficients `5 μ₆`, `10 μ₆`, `10 μ₆` that the paper\n  prints for the nonlinear modes, Part I (5.82)-(5.83). The Euler bootstrap (6.91) is stated with\n  the printed coefficients, and this keeps its gap `FrozenProfile.nonlinearModeGap` positive. -/\n  nonlinearMode_le : ∀ k, b.nonlinearMode k ≤ ![5, 10, 10] k * scalarScale 2\n  /-- In the ODE for `c_ω(ω₁ χ_ode)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-c̄_ω^N E_* - μ₅₁⁻¹(Γ₀ + N₀ + μ₅₂ E_*) > λ E_*`, where `Γ₀` and `N₀` are the budgets of the\n  linear part `(4/π) |⟨Γ_{1,M}, χ_ode f_*⟩|` and of the nonlinear part `N(c_ω(ω₁ χ_ode))`. Part I\n  (D.17), first line. -/\n  strain_omega_cutoff : rate * energyThreshold < -n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 0 + b.strainNonlinear 0 + scalarScale 1 * energyThreshold) / scalarScale 0\n  /-- In the ODE for `c_ω(η₁ χ_ode)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-2 c̄_ω^N E_* - μ₅₂⁻¹(Γ₁ + N₁) > λ E_*`, where `Γ₁` and `N₁` are the budgets of\n  …",
+            "line": 144,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.StrainBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.StrainBudget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.StrainBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StrainBounds (P : FrozenProfile) (D : FiniteRankData) (strainDamping : ℝ)\n    (b : ScalarBudget) (r : ResidualBudget) (st : SpaceTimeBudget D) (bf : ForcingBudget) :\n    Prop where\n  /-- The four linear budgets `Γ_k` are nonnegative. They are the numbers of Part I (D.17) and of\n  the condition for `c_ω(ω)` after it. The paper prints no values. -/\n  strainLinear_nonneg : ∀ k, 0 ≤ b.strainLinear k\n  /-- The four nonlinear budgets `N_k` are nonnegative. They are the numbers of Part I (D.17) and of\n  the condition for `c_ω(ω)` after it. The paper prints no values. -/\n  strainNonlinear_nonneg : ∀ k, 0 ≤ b.strainNonlinear k\n  /-- For each of the four strain functionals the budget `Γ_k` bounds the linear forcing at the\n  level `E_*`: `4/π` times the integral over the quadrant of the divergence term against\n  `E_*/φ_{M,j}` and of the terms with the velocity remainder against `q f_*`. Part I,\n  Appendix D.1.3, the linear estimates before (D.17). The paper prints no values. -/\n  linear_le : ∀ k, ∫⁻ y in quadrant, ENNReal.ofReal (P.strainLinearIntegrand bf k y) ≤\n    ENNReal.ofReal (b.strainLinear k)\n  /-- For each of the four strain functionals the budget `N_k` bounds the nonlinear forcing at the\n  level `E_*`: `γ_k (μ₆ E_* + |u_x(ε̄)(0)|) E_*` plus `4/π` times the integral over the quadrant of\n  the transport of `q f_*` by `U` and of the tables of the local residual, of `N_{Ŵ₂}` and of\n  `R_loc`. Part I, Appendix D.1.3, the nonlinear estimates before (D.17), with (5.112). The paper\n  prints `γ = (μ₅₁, μ₅₂)` for `q = χ_ode` and `(μ₅, μ₆₂)` for `q = 1`, with `μ₅₁ = 61`, `μ₅₂ = 15`,\n  `μ₅ = 76`, `μ₆₂ = 35.88`, Part I (C.5). -/\n  nonlinear_le : ∀ k, ENNReal.ofReal (strainEnergyScale k *\n      (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) +\n      ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand r bf k y) ≤\n    ENNReal.ofReal (b.strainNonlinear k)\n  /-- The part of `c_ω(ω₁)` near the origin, where `1 - χ_ode` does not vanish, is bounded pointwise\n  through `|ω₁| ≤ E₃/φ_{M,1}`: `(4/π) ∫ (1 - χ_ode) f_* / φ_{M,1} ≤ μ₅ - μ₅₁`. With\n  `|c_ω(ω₁ χ_ode)| ≤ μ₅₁ E₄` this gives `|c_ω(ω₁)| ≤ μ₅ E₄`, Part I (5.70) and (5.81). The paper\n  prints `μ₅ = 76` and `μ₅₁ = 61`, Part I (C.5), so the right side is `15`; it does not print the\n  value of the integral. -/\n  cutoff_le : ∫⁻ y in quadrant, ENNReal.ofReal\n      (4 / Real.pi * ((1 - odeCutoff y) * strainKernel y) / strainWeight 0 y) ≤\n    ENNReal.ofReal (vorticityStrainScale - scalarScale 0)\n  /-- The budgets of the time integrals `∫ |∂_t c_ω(ω̂_m) - λ̄ c_ω(ω̂_m)| dt` of the modes are\n  nonnegative. They enter the bound of `N_{Ŵ₂,ode}`, Part I, Appendix D.1.3. The paper prints no\n  values. -/\n  strainDefect_nonneg : ∀ m, 0 ≤ st.strainDefect m\n  /-- The budget `N_{Ŵ₂,ode}` of the inequality for `c_ω(ω)` is at least `E_*` times the sum over\n  the modes of the coefficient bounds `c_m` times the strain budgets of the mode: the initial value\n  `|c_ω(ω̂_m(0))|` (all modes but the strain mode), the stopping jump and the time integral of\n  `|∂_t c_ω(ω̂_m) - λ̄ c_ω(ω̂_m)|`; plus `μ₅ E_* |c̄_ω^N + c_ω(ω̂_strain(0)) - λ̄|` for the\n  difference between the damping `λ̄` of the budget and the rate of the strain mode. Part I,\n  Appendix D.1.3, the bound of `N_{Ŵ₂,ode}`, with `|aᵢ| ≤ cᵢ E_*`, (5.88). The paper prints\n  `μ₅ = 76`, Part I (5.81), and `c_ω(F̂_{1,1}(0)) ≈ -2.5`, Section 5.6.2. -/\n  finiteRank_le : energyThreshold * (∑ m ∈ Finset.univ.erase (.inl none),\n      st.coefficient m * st.strainInitial m +\n    ∑ m, st.coefficient m * (st.strainJump m + st.strainDefect m) +\n    vorticityStrainScale * |P.numericalVorticityRate +\n      strainAtOrigin (D.solution (.inl none) 0).omega - strainDamping|) ≤\n    b.strainFiniteRank",
+            "line": 199
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/StrainBudget.lean",
+            "fragment": "L199"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ResidualCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ResidualCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ResidualCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : ResidualBudget) : Prop where\n  /-- At every point of the quadrant the local residual times the decaying weight is within the\n  table: `|F̄_loc,i φᵢ| ≤ bᵢ`. The residual `F̄_loc,i` is that of Part I (5.100), and the bound\n  enters the nonlinear terms of (D.3). -/\n  decay : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * decayWeight i x ≤ b.decay i x\n  /-- At every point of the quadrant the local residual times the growing weight is within the\n  table: `|F̄_loc,i φ_{g,i}| ≤ bᵢ`. It enters the nonlinear terms of Part I (D.9), where the paper\n  writes it as `(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`. -/\n  grow : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * growWeight i x ≤ b.grow i x\n  /-- At every point of the quadrant the vorticity component of the local residual times the axis\n  weight is within the table: `|F̄_loc,1 φ₄| ≤ b`. It enters the nonlinear term of Part I (D.5),\n  where the paper writes it as `(φ₄/φ₁) |F̄_loc,1 φ₁|`. -/\n  axis : ∀ x ∈ quadrant, |(P.localResidual A).omega x| * axisWeight x ≤ b.axis x\n  /-- The weighted Hölder seminorm of the local residual over the quadrant is within the budget:\n  `[F̄_loc,i ψᵢ]_{C^{1/2}_{gᵢ}} ≤ bᵢ`. It enters the last term of Part I (D.14a). -/\n  holder : ∀ i, weightedHolder i ((P.localResidual A).component i) ≤ ENNReal.ofReal (b.holder i)\n  /-- The weighted sup norm of `ε̄₁` over the quadrant is within the budget: `‖ε̄₁ φ_elli‖ ≤ b`. Its\n  finiteness makes the velocity estimates of Part II, Lemma 2.3 with the weight `φ_elli` applicable\n  to `ε̄₁`, Part I, Section 5.8. -/\n  poissonNorm : weightedNorm P.poissonErrorRemainder ellipticWeight ≤ ENNReal.ofReal b.poissonNorm",
+            "line": 260
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L260"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SpaceTimeBounds (P : FrozenProfile) (D : FiniteRankData) (strainDamping : ℝ)\n    (b : SpaceTimeBudget D) : Prop where\n  /-- The stopping time `T_m` of the numerical part of each approximate solution is positive.\n  Part II, Section 3.5, where the stopping times are at most `12`. -/\n  stoppingTime_pos : ∀ m, 0 < D.stoppingTime m\n  /-- The initial mismatch `F̂_m(0) - F̄_m` is within its budget in the three norms `‖· φ_j‖`,\n  `‖· φ_{g,j}‖` and `[· ψ_j]_{g_j}` of each component. It is the first term of the residual\n  operator, Part I (4.20) and Part II (3.36). -/\n  initial_le : ∀ m n j,\n    modeNorm n j ((D.solution m 0 - D.range P m).component j) ≤ ENNReal.ofReal (b.initial m n j)\n  /-- The jump `F̂_m(T_m) - F̂_m(T_m⁻)` at the stopping time is within its budget in the three norms\n  of each component. Part II (3.35)-(3.36), the term at the stopping time. -/\n  jump_le : ∀ m n j, modeNorm n j ((D.jump m).component j) ≤ ENNReal.ofReal (b.jump m n j)\n  /-- At every point `x` of the quadrant, the time integral over `(0, ∞)` of the norm of the `k`-th\n  derivative of each component of `F̂_m(t)` at `x` is within the table, for `k ≤ 2`. Part I (5.86)\n  and (5.89), where the paper tracks the derivatives up to order five. -/\n  derivative_le : ∀ m j (k : Fin 3), ∀ x ∈ quadrant,\n    ∫⁻ t in Ioi 0, ‖iteratedFDeriv ℝ k ((D.solution m t).component j) x‖ₑ ≤\n      ENNReal.ofReal (b.derivative m j k x)\n  /-- The strain functionals of the modes are within their budgets: `|c_ω(ω̂_m(0))|`, `|c_ω|` of the\n  vorticity component of the jump, and the time integral of `|∂_t c_ω(ω̂_m) - λ̄_{c_ω} c_ω(ω̂_m)|`.\n  These are the three terms of the bound of `N_{Ŵ₂,ode}`, Part I, Appendix D.1.3, after (D.17), from\n  the ODE (5.78). -/\n  strain_le : ∀ m, |strainAtOrigin (D.solution m 0).omega| ≤ b.strainInitial m ∧\n    |strainAtOrigin (D.jump m).omega| ≤ b.strainJump m ∧\n    ∫⁻ t in Ioi 0, ‖deriv (fun s ↦ strainAtOrigin (D.solution m s).omega) t -\n        strainDamping * strainAtOrigin (D.solution m t).omega‖ₑ ≤\n      ENNReal.ofReal (b.strainDefect m)\n  /-- The derivative budgets are nonnegative, so that their sums in Part I (D.18) bound the sums of\n  the time integrals they bound. -/\n  derivative_nonneg : ∀ m j k x, 0 ≤ b.derivative m j k x\n  /-- At every point of the quadrant, the time integral of the size of each first coordinate\n  derivative `∂ₗF̂_{m,j}(t, x)` is within a nonnegative table. Part I (5.89) bounds each `∂ₓᵏ∂ᵧˡŴ₂`\n  separately. The directional budgets matter at the axis `x₁ = 0`, where the decaying weights grow\n  like `|x₁|^{-1/2}`: the components of the modes are odd in `x₁` or vanish on the axis, so\n  `∂ᵧF̂_{m,j}` vanishes there, while the full gradient of `ω̂_m` and `η̂_m` need not, and the table\n  of `|∂ᵧŴ₂ⱼ|` multiplies `|Ṽ| φⱼ` in (D.3). Near the axis\n  `|∂ᵧF̂_{m,j}(t, x₁, x₂)| ≤ x₁ sup_{0 ≤ u ≤ x₁} |∂ₓ∂ᵧF̂_{m,j}(t, u, x₂)|` gives budgets that vanish\n  linearly there. -/\n  partialDerivative_le : ∀ m j l, ∀ x ∈ quadrant,\n    ∫⁻ t in Ioi 0, ‖(∂[l] ((D.solution m t).component j)) x‖ₑ ≤\n        ENNReal.ofReal (b.partialDerivative m j l x) ∧ 0 ≤ b.partialDerivative m j l x\n  /-- The finite-rank part stays below `100 E_*`: with `|a_m| ≤ c_m E_*`, Part I (5.88), the sum\n  `∑_m c_m ∫₀^∞ |F̂_{m,j}(t, x)| dt` of the budgets is below `100` at every point of the quadrant.\n  Part I (D.18), which states `|Ŵ₂ᵢ| < 100 E₄ < 100 E_*`. -/\n  finiteRankPart_lt : ∀ j, ∀ x ∈ quadrant, ∑ m, b.coefficient m * b.derivative m j 0 x < 100",
+            "line": 531
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L531"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.PoissonErrorCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.PoissonErrorCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.PoissonErrorCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PoissonErrorCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : VelocityBudget A) (e : PoissonErrorBudget b) : Prop where\n  /-- Two numbers bound the Hölder seminorms of exponent `1/2` of `ε̄₁ ψ₁` in the directions `x₁`\n  and `x₂` over the upper half-plane. So the control of `ε̄₁` in Part II, Lemma 2.3 is finite; the\n  lemma is applied to `ε̄₁` in Part I (5.94). The paper prints no values. -/\n  holder : ∀ j : Fin 2, HolderSpace.directionalSeminorm j (1 / 2) upperHalfPlane\n    (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y) ≤ ENNReal.ofReal (e.holder j)\n  /-- At every point `x` of the quadrant and for every region `D_j(x)` of the localized sup\n  estimate, a table bounds the sup norm of `ε̄₁ φ_elli` on `D_j(x)`. Part II, Lemma 2.3 in the\n  localized form of Section 4.7. Part II, Figure 4 plots piecewise bounds of `ε̄₁` in this weight;\n  the paper prints no values. -/\n  region : ∀ j, ∀ x ∈ quadrant,\n    supNormOn (b.region j x) (fun y ↦ P.poissonErrorRemainder y * ellipticWeight y) ≤\n      ENNReal.ofReal (e.region j x)\n  /-- At every point `x` of the quadrant a table bounds the Hölder control of `ε̄₁ ψ₁` on the\n  singular region `D_S(x)`: the larger of the two directional seminorms of exponent `1/2`, weighted\n  by `γ₁`, `γ₂`. Part II, Lemma 2.3 in the localized form of Section 4.7. The paper prints no\n  values. -/\n  singular : ∀ x ∈ quadrant,\n    (⨆ j : Fin 2, ENNReal.ofReal (b.gamma j) * HolderSpace.directionalSeminorm j (1 / 2)\n      (b.singularRegion x) (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y)) ≤\n      ENNReal.ofReal (e.singular x)\n  /-- For every pair of points `x`, `z` of the quadrant and every region `D_j(x, z)` of the\n  localized Hölder estimate, a table bounds the sup norm of `ε̄₁ φ_elli` on `D_j(x, z)`. Part II,\n  Lemma 2.3 in the localized form of Section 4.7. The paper prints no values. -/\n  holderRegion : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant,\n    supNormOn (b.holderRegion j x z) (fun y ↦ P.poissonErrorRemainder y * ellipticWeight y) ≤\n      ENNReal.ofReal (e.holderRegion j x z)\n  /-- For every pair of points `x`, `z` of the quadrant a table bounds the Hölder control of\n  `ε̄₁ ψ₁` on the singular region `D_S(x, z)`. Part II, Lemma 2.3 in the localized form of\n  Section 4.7. The paper prints no values. -/\n  holderSingular : ∀ x ∈ quadrant, ∀ z ∈ quadrant,\n    (⨆ j : Fin 2, ENNReal.ofReal (b.gamma j) * HolderSpace.directionalSeminorm j (1 / 2)\n      (b.holderSingularRegion x z) (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y)) ≤\n      ENNReal.ofReal (e.holderSingular x z)\n  /-- Numbers bound the values `|aᵢ(ε̄₁)|` of the linear functionals of the velocity approximation\n  on `ε̄₁`. They enter the finite-mode part of the combined velocity, Part I (5.92a). The paper uses\n  fewer than `50` such integrals, Part I, Section 5.8, and prints no values. -/\n  functional : ∀ i, |A.functional i P.poissonErrorRemainder| ≤ e.functional i\n  /-- A number bounds the mixed second derivative of the Poisson error at the origin:\n  `|ε̄_xy(0)| ≤ e`. It is the coefficient of the explicit part `ε̄₂ = ε̄_xy(0) Δ((x y³/6) χ_ε̄)` and\n  of its velocity, Part I (5.91) and Part II (C.19). The paper prints no value. -/\n  mixed : |mixedDerivAtOrigin P.poissonError| ≤ e.mixed",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/PoissonErrorCertificates.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.LocalEvolutionBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.LocalEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.LocalEvolutionBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LocalEvolutionBounds (P : FrozenProfile) (D : FiniteRankData)\n    (b : LocalEvolutionBudget D) : Prop where\n  /-- For every mode, component and norm of the energy (the sup norms with `φⱼ` and `φ_{g,j}` and\n  the Hölder seminorm with `ψⱼ` and `gⱼ`), the time integral over `(0, ∞)` of the norm of the local\n  residual of the mode is at most its budget. These are the time integrals of Part I (5.86) that\n  bound `R_loc` in (5.89) and (5.101); Part II, (3.36) and Section 3.6. The paper prints the\n  resulting bounds `|R_loc,1 φ₁| ≤ 0.008 E₄` and `|R_loc,2 φ₂| ≤ 0.009 E₄` for `|x| ≤ 10⁴`, Part I,\n  Section 5.8, and no budget per mode. -/\n  residual_le : ∀ m n j,\n    ∫⁻ t in Ioi 0, modeNorm n j\n        ((P.localEvolutionResidual (D.solution m) (D.solutionStream m) t).component j) ≤\n      ENNReal.ofReal (b.residual m n j)\n  /-- For every mode, component and order `k ≤ 2`, at every point of the quadrant the time integral\n  over `(0, ∞)` of the `k`-th derivative of the local residual of the mode is at most a table. These\n  are the integrals of Part I (5.86) that bound the derivatives of `R_loc` in the first line of\n  (5.89), `k + ℓ ≤ 2`. The paper prints no table. -/\n  derivative_le : ∀ m j (k : Fin 3), ∀ x ∈ quadrant,\n    ∫⁻ t in Ioi 0, ‖iteratedFDeriv ℝ k\n        ((P.localEvolutionResidual (D.solution m) (D.solutionStream m) t).component j) x‖ₑ ≤\n      ENNReal.ofReal (b.derivative m j k x)\n  /-- For every mode, component and order `k ≤ 2`, at every point of the quadrant the `k`-th\n  derivative of the initial mismatch `F̂_m(0) - F̄_m` is at most a table. The paper absorbs the\n  initial error in the residual `R_num`, Part I (5.85) and Part II (3.36). The paper prints no\n  table. -/\n  initialDerivative_le : ∀ m j (k : Fin 3), ∀ x ∈ quadrant,\n    ‖iteratedFDeriv ℝ k ((D.solution m 0 - D.range P m).component j) x‖ₑ ≤\n      ENNReal.ofReal (b.initialDerivative m j k x)\n  /-- For every mode, component and order `k ≤ 2`, at every point of the quadrant the `k`-th\n  derivative of the stopping jump `F̂_m(T_m) - F̂_m(T_m⁻)` is at most a table. The paper treats the\n  term at the stopping time as part of the residual `R_num`, Part II (3.36). The paper prints no\n  table. -/\n  jumpDerivative_le : ∀ m j (k : Fin 3), ∀ x ∈ quadrant,\n    ‖iteratedFDeriv ℝ k ((D.jump m).component j) x‖ₑ ≤ ENNReal.ofReal (b.jumpDerivative m j k x)",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/LocalEvolution.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.BoxCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BoxCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure BoxCertificates (P : FrozenProfile) (br : ResidualBudget) (bf : ForcingBudget)\n    (A : VelocityApproximation) (v : VelocityBudget A) (rate : ℝ) (b : StabilityTables)\n    (Y ρ : ℝ) : Prop where\n  /-- At every point of the box the table `dampDecay` bounds the damping coefficient of the `i`-th\n  equation in the decaying weight from above: `d^num_{i,L}(φᵢ) ≤ dampDecay`. The coefficient is that\n  of Part I (5.105) and enters (D.4). The paper prints no table. -/\n  dampDecay_le : ∀ i, ∀ x ∈ boxRegion Y,\n    P.dampingCoefficient i (decayWeight i) x ≤ b.dampDecay i x\n  /-- At every point of the box the table `dampAxis` bounds the damping coefficient of the vorticity\n  equation in the axis weight `φ₄ = ψ₁ |x₁|^{-1/2}` from above: `d^num_{1,L}(φ₄) ≤ dampAxis`. The\n  coefficient is that of Part I (5.105) and enters (D.6). The paper prints no table. -/\n  dampAxis_le : ∀ x ∈ boxRegion Y, P.dampingCoefficient 0 axisWeight x ≤ b.dampAxis x\n  /-- At every point of the box the table `dampGrow` bounds the damping coefficient of the `i`-th\n  equation in the growing weight from above: `d^num_{i,L}(φ_{g,i}) ≤ dampGrow`. The coefficient is\n  that of Part I (5.105) and enters (D.10). The paper prints no table. -/\n  dampGrow_le : ∀ i, ∀ x ∈ boxRegion Y,\n    P.dampingCoefficient i (growWeight i) x ≤ b.dampGrow i x\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the box at distance below `ρ`, the\n  table `dampHolder` bounds the two-point damping from above: the damping coefficient of the Hölder\n  weight `ψᵢ` at the base point (`x` or `z`, as the table `basePoint` says) plus the rate of the gap\n  weight `gᵢ` along the numerical transport `c̄_l x + ū^N`. Part I, Lemma 2.4 and the first line of\n  (D.12). The paper prints no table; it takes `ρ = R₁ = 5000`, Supplementary material I (8.4). -/\n  dampHolder_le : ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n    P.holderDampingCoefficient i (if b.basePoint i x z then x else z) x z ≤ b.dampHolder i x z\n  /-- The final inequality of the sup estimate with the decaying weights, at every point of the box:\n  `λ E_* ≤ -dampDecay E_* - linearDecay - nonlinearDecay`. Part I (D.4), over the tables. The paper\n  prints `E_* = 5 · 10⁻⁶`, Part I (5.121), and no value of `λ`. -/\n  decay : ∀ i, ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampDecay i x * energyThreshold - b.linearDecay i x - b.nonlinearDecay i x\n  /-- The final inequality of the sup estimate of `ω₁` in the axis weight `φ₄`, at every point of\n  the box: `λ E_* ≤ -dampAxis E_* - (√2/τ₁) (linearAxis + nonlinearAxis)`. Part I (D.6), over the\n  tables. The paper prints `τ₁ = 5`, Part I (C.5), and states that this estimate has a stability\n  margin of at least `1.5 E_*`, Appendix D.1. -/\n  axis : ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampAxis x * energyThreshold -\n      √2 / holderCoupling * (b.linearAxis x + b.nonlinearAxis x)\n  /-- The final inequality of the sup estimate with the growing weights, at every point of the box:\n  `λ E_* ≤ -dampGrow E_* - μ_{g,i} (linearGrow + nonlinearGrow)`. Part I (D.10), over the tables.\n  The paper prints `μ_g = (τ₂ μ₄, τ₂, τ₂)` with `τ₂ = 0.23` and `μ₄ = 0.065`, Part I (C.5). -/\n  grow : ∀ i, ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampGrow i x * energyThreshold - growScale i * (b.linearGrow i x + b.nonlinearGrow i x)\n  /-- The final inequality of the Hölder estimate, for every ordered pair `x₁ ≤ z₁` of distinct\n  points of the box at distance below `ρ`:\n  `λ E_* ≤ -dampHolder E_* - linearHolder - nonlinearHolder`. Part I (D.16), over the tables. The\n  change of the gap rate by the perturbation velocity, which (D.16) has inside the damping\n  `d_{gᵢ,U}`, is part of the nonlinear table. The paper prints no table. -/\n  holder : ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n    rate * energyThreshold ≤\n      -b.dampHolder i x z * energyThreshold - b.linearHolder i x z - b.nonlinearHolder i x z\n  /-- One number `offDiagonalBound` bounds the sums `linear + nonlinear` of the tables: at every\n  point of the box for the decaying, growing and axis tables, and at every ordered box pair for the\n  Hölder tables. This is the second inequality of (A.11) in Part I, Lemma A.2, which the paper calls\n  only qualitative. The paper prints no value. -/\n  bounded : (∀ i, ∀ x ∈ boxRegion Y,\n      b.linearDecay i x + b.nonlinearDecay i x ≤ b.offDiagonalBound ∧\n      b.linearGrow i x + b.nonlinearGrow i x ≤ b.offDiagonalBound) ∧\n    (∀ x ∈ boxRegion Y, b.linearAxis x + b.nonlinearAxis x ≤ b.offDiagonalBound) ∧\n    ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n      b.linearHolder i x z + b.nonlinearHolder i x z ≤ b.offDiagonalBound\n  /-- At every point of the box the table `linearDecay` dominates the bound of the weighted bad term\n  …",
+            "line": 96,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/BoxCertificates.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.FarFieldCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FarFieldCertificates (P : FrozenProfile) (br : ResidualBudget) (bf : ForcingBudget)\n    (b : FarFieldBudget) (rate Y : ℝ) : Prop where\n  /-- The edge `Y` of the box is at least `2^{45}`. Beyond this radius the bounds of the ratios of\n  the weights that the far-field argument uses hold; the threshold belongs to the formalization. The\n  paper works beyond the last knot of the mesh, `y_{N-1} > 10^{15}`, Supplementary material I\n  (8.4). -/\n  radius : 2 ^ 45 ≤ Y\n  /-- The rate `c̄_l` of the profile is nonnegative. The paper prints `c̄_l ≈ 3.00649798`, Part I\n  (2.14). -/\n  spatialRate_nonneg : 0 ≤ P.spatialRate\n  /-- At every point beyond the box five numbers bound the profile velocity: `|ū^N₁/x₁|`,\n  `|v̄^N|/|x|`, `|ū^N_x|`, `|v̄^N_x|` and `|ū^N_y|`. Supplementary material I, (8.52) and (8.58).\n  The paper prints no values. -/\n  velocity : ∀ x ∈ farRegion Y,\n    |P.numericalVelocity x 0 / x 0| ≤ b.velocityRatio ∧\n      |P.numericalVelocity x 1| / ‖x‖ ≤ b.velocityRadial ∧\n      |P.numericalVelocityDeriv 0 0 x| ≤ b.velocityStrain ∧\n      |P.numericalVelocityDeriv 0 1 x| ≤ b.velocityShear 0 ∧\n      |P.numericalVelocityDeriv 1 0 x| ≤ b.velocityShear 1\n  /-- At every point beyond the box, numbers bound the nonlocal parts of the linear bounds (D.2),\n  (D.5) and (D.7) at the level `E_*`: the terms with the velocity remainder, in each decaying\n  weight, in the axis weight and in each growing weight. Supplementary material I, Section 8.6. The\n  paper prints no values. -/\n  nonlocal : ∀ x ∈ farRegion Y,\n    (∀ i, P.badTermBound (decayWeight i) 0 (bf.remainderBound energyThreshold x) i x ≤\n      b.decayNonlocal i) ∧\n    P.badTermBound axisWeight 0 (bf.remainderBound energyThreshold x) 0 x ≤ b.axisNonlocal ∧\n    ∀ i, P.badTermBound (growWeight i) 0 (bf.remainderBound energyThreshold x) i x ≤\n      b.growNonlocal i\n  /-- At every point beyond the box, numbers bound the tables of `|U/x₁|`, `|V/x₂|` and of\n  `|U_x - U_x(0)|`, `|V_x|`, `|U_y|` for the combined velocity `U = u(ω + ε̄)`. Part I (5.107) and\n  (5.115); Supplementary material I, Section 8.6. The paper prints no values. -/\n  forcing : ∀ x ∈ farRegion Y,\n    (∀ j, bf.transportRatio j x ≤ b.transportRatio j) ∧\n      ∀ j, bf.strainFreeGradient j x ≤ b.strainFreeGradient j\n  /-- At every point beyond the box, numbers bound the residual and finite-rank parts of the\n  nonlinear bounds (D.3), (D.5) and (D.9): the tables of `|N_{Ŵ₂,i} φᵢ|`, `|F̄_loc,i φᵢ|` and\n  `|R_loc,i φᵢ|`, with the ratios `φ₄/φ₁` and `φ_{g,i}/φᵢ` in the axis and growing versions.\n  Supplementary material I, Section 8.6. The ratios are unbounded there (like `|x|^{11/48}` for\n  `i = 1` and `|x|^{1/3}/3` near the axis), so the bounds are finite only for tables that decay. The\n  table of `R_loc` is bounded below pointwise (`NumericalBounds.residualOperator_ge`) by the time\n  integrals of the residuals of the modes and by their initial mismatches and jumps, which decay\n  with the profile beyond the supports of the modes; the finite-rank table can be chosen zero beyond\n  those supports and the cutoff of the nonlinear ranges. The paper prints no values. -/\n  remainder : ∀ x ∈ farRegion Y,\n    (∀ i, bf.finiteRankNonlinear i x + br.decay i x + bf.residualOperator i x ≤\n      b.decayRemainder i) ∧\n    br.axis x + axisWeight x / decayWeight 0 x *\n        (bf.finiteRankNonlinear 0 x + bf.residualOperator 0 x) ≤ b.axisRemainder ∧\n    ∀ i, growWeight i x / decayWeight i x *\n        (bf.finiteRankNonlinear i x + bf.residualOperator i x) + br.grow i x ≤ b.growRemainder i\n  /-- The final inequality (D.4) with the far-field numbers, for each component:\n  `λ E_* ≤ -d E_* - L - NF`, where `d` bounds the damping from the largest degree of `φᵢ` and the\n  bounds of the profile velocity, and `L`, `NF` are the far-field bounds of the linear and nonlinear\n  terms. Part I (D.4) and its limit (D.11); Supplementary material I, (8.57) and (8.58). The paper\n  prints no value of the margin. -/\n  decay : ∀ i, rate * energyThreshold ≤ -b.decayDamping P i * energyThreshold -\n    b.linearDecay energyThreshold i - b.nonlinearDecay P.strainBound energyThreshold i\n  /-- The final inequality (D.6) with the far-field numbers, for the axis weight `φ₄`. Part I (D.6);\n  Supplementary material I, Section 8.6. The paper prints no inequality of this form. -/\n  …",
+            "line": 257,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FarFieldCertificates.lean",
+            "fragment": "L257"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SeparatedPairCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (v : VelocityBudget A) (b : SeparatedPairBudget) (rate Y Y₂ : ℝ) : Prop where\n  /-- The separation `ρ` is positive. The paper takes `ρ = R₁ = 5000`, Supplementary material I\n  (8.4). -/\n  separation_pos : 0 < b.separation\n  /-- A point within distance `ρ` of the inner box `[0, Y₂]²` lies in the box `[0, Y]²`:\n  `Y₂ + ρ ≤ Y`. Then the pairs at distance below `ρ` with a point in the inner box are box pairs. In\n  the paper `Y₂ = y_{N₂-1}` and `Y = y_{N-1}` with `N = 748`, `N₂ = 730`, Supplementary material I\n  (8.4). -/\n  cover : Y₂ + b.separation ≤ Y\n  /-- The edge of the box exceeds `√2` times the edge of the inner box, `√2 Y₂ < Y`, so that the\n  factor `Y/(Y - √2 Y₂)` of Supplementary material I (8.67) is defined. The paper prints\n  `y_{N-1} > 10^{15}`, (8.4), and `y_{N₂-1} > 10^{12}`, Section 8, case (b). -/\n  farFactor_pos : √2 * Y₂ < Y\n  /-- The edge of the inner box is nonnegative: `Y₂ ≥ 0`. The paper prints `y_{N₂-1} > 10^{12}`,\n  Supplementary material I, Section 8, case (b). -/\n  inner_nonneg : 0 ≤ Y₂\n  /-- On the separated pairs one number `Λ` bounds the difference quotients of both components of\n  the profile velocity: `|ū^N_k(x) - ū^N_k(z)| ≤ Λ |x - z|`. Supplementary material I (8.68). The\n  paper prints no value. -/\n  velocityLipschitz : ∀ x z, IsSeparatedPair b.separation Y₂ x z → ∀ k,\n    |P.numericalVelocity x k - P.numericalVelocity z k| ≤ b.velocityLipschitz * ‖x - z‖\n  /-- The per-point table `N` of the nonlinear terms is nonnegative at every point of the quadrant.\n  The papers do not state it: the table bounds absolute values, as in the second line of Part I\n  (D.15). -/\n  nonneg : ∀ j, ∀ y ∈ quadrant, 0 ≤ b.nonlinearPoint j y\n  /-- At every point of the box three numbers per component bound the per-point quantities: the\n  total `S + N + D Q E_*` of the sup bounds of the linear and nonlinear terms and of the damping\n  gap, the ratio `Q = ψⱼ/φⱼ`, and the damping gap `D = |d^num_{j,L}(ψⱼ) - d_{j,M}|`. This is the\n  bound of `B̃_{ad,i}` on `[0, y_{N-1}]²` in Supplementary material I, Section 8.8, with `d_{j,M}`\n  of (8.64). The paper prints no values. -/\n  box : ∀ j, ∀ y ∈ boxRegion Y, b.pointTotal P A v j y ≤ b.boxPoint j ∧\n    holderWeightRatio j y ≤ b.boxRatio j ∧ P.holderDampingGap j y ≤ b.boxDampingGap j\n  /-- At every point beyond the box five numbers per component bound the per-point quantities: the\n  total `S + N + D Q E_*`, the ratio `Q` and the total `S + N` without the damping gap, each divided\n  by `|y|^{1/2}`, the damping `d^num_{j,L}(ψⱼ)` and the damping gap `D`. This is the bound of\n  `|B̃_{ad,i}(z)|/|z|^{1/2}` for `|z| ≥ y_{N-1}` in Supplementary material I, Section 8.8. The paper\n  prints no values. -/\n  far : ∀ j, ∀ y ∈ farRegion Y, b.pointTotal P A v j y / √‖y‖ ≤ b.farPoint j ∧\n    holderWeightRatio j y / √‖y‖ ≤ b.farRatio j ∧ b.baseTotal P A v j y / √‖y‖ ≤ b.farBase j ∧\n    P.dampingCoefficient j (holderWeight j) y ≤ b.farDamping j ∧\n    P.holderDampingGap j y ≤ b.farDampingGap j\n  /-- At every base point `p` of the box, the final inequality (D.16) for all separated partners:\n  the damping of `ψⱼ` at `p` and the bound `-c̄_l/2 + (K₁ + K₂) Λ` of the gap rate leave the margin\n  `λ E_*` after the sup bounds of the forcing at `p` and at the partner, the cross term of the\n  damping gap, and the bound `Θⱼ E_*` of the change of the gap rate by the perturbation velocity.\n  Part I (D.15) and (D.16); Supplementary material I, (8.65)-(8.69). The paper prints no inequality\n  of this form. -/\n  boxCondition : ∀ j, ∀ p ∈ boxRegion Y, b.BoxCondition P A v rate Y Y₂ j p\n  /-- The same inequality for a base point beyond the box, whose partner then lies in the inner box:\n  one inequality per component between the far-field numbers, with the factor `Y/(Y - √2 Y₂)` of\n  Supplementary material I (8.67). The paper prints no values. -/\n  farCondition : ∀ j, b.FarCondition P rate Y Y₂ j",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FarPairCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FarPairCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FarPairCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (v : VelocityBudget A) (b : FarPairBudget) (rate Y₂ : ℝ) : Prop where\n  /-- The rate `c̄_l` of the profile is nonnegative. The paper prints `c̄_l ≈ 3.00649798`, Part I\n  (2.14). -/\n  spatialRate_nonneg : 0 ≤ P.spatialRate\n  /-- At every point outside the inner box three numbers bound `|ū^N₁/x₁|`, `|v̄^N|/|x|` and\n  `|ū^N_x|`. Supplementary material I, (8.52) and Section 8.7.3. The paper prints no values. -/\n  velocity : ∀ x ∈ farRegion Y₂,\n    |P.numericalVelocity x 0 / x 0| ≤ b.velocityRatio ∧\n      |P.numericalVelocity x 1| / ‖x‖ ≤ b.velocityRadial ∧\n      |P.numericalVelocityDeriv 0 0 x| ≤ b.velocityStrain\n  /-- At every point outside the inner box both components of the profile velocity are\n  differentiable and one number bounds their four coordinate derivatives. It bounds the gap rate of\n  the numerical transport, `d_{gᵢ,lin}` in Supplementary material I, Section 8.7.3. The paper prints\n  no value. -/\n  velocityGradient : ∀ x ∈ farRegion Y₂, ∀ k : Fin 2,\n    DifferentiableAt ℝ (fun y ↦ P.numericalVelocity y k) x ∧\n      ∀ i : Fin 2, |(∂[i] (fun y ↦ P.numericalVelocity y k)) x| ≤ b.velocityGradient\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant outside the inner box and\n  for either base point, one number per component bounds the linear two-point coefficient at the\n  level `E_*`. Part I (D.12), (D.13) and the first line of (D.15); Supplementary material I,\n  Sections 8.7.1-8.7.3. The paper prints no values. -/\n  linear : ∀ j, ∀ x ∈ farRegion Y₂, ∀ z ∈ farRegion Y₂, x 0 ≤ z 0 → x ≠ z → ∀ base,\n    P.linearHolderBound A v j base x z energyThreshold ≤ b.linear j\n  /-- The final inequality (D.16) with the far-field numbers, for each component: the damping\n  `d_{j,M} = a_{n,j} c̄_l + cⱼ c̄_ω^N`, `c = (1, 2, 2)`, of `ψⱼ` and the bound of the gap rate,\n  `-c̄_l/2` up to the velocity gradient, leave the margin `λ E_*` after the linear and nonlinear\n  far-pair numbers. Part I (D.16); Supplementary material I, (8.60) and (8.64). The paper prints no\n  value of the margin. -/\n  holder : ∀ j, rate * energyThreshold ≤ -(b.damping P j + b.gapDamping P j) * energyThreshold -\n    b.linear j - b.nonlinear j",
+            "line": 341
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NonlinearTableCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.NonlinearTables"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NonlinearTableCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)\n    (v : VelocityBudget D.approx) (e : PoissonErrorBudget v) (st : SpaceTimeBudget D)\n    (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (bh : NonlinearHolderBudget)\n    (bn : NonlinearTableBudget) : Prop where\n  /-- At every point of the quadrant and for each velocity quantity `f`, the table `finiteVelocity`\n  is nonnegative and dominates the velocity of the finite-rank part:\n  `∑_m c_m E_* ∫₀^∞ |ũ_f(Ψ̂_m(τ))(x)| dτ`, the coefficient-weighted time integrals of the\n  strain-free velocity of the stream functions of the modes. This bounds the term `ũ(-Δφ̂^N)` of\n  `U_FM` in Part I (5.92a), with (5.84), (5.86) and (5.88). The paper prints no table. -/\n  finiteVelocity_ge : ∀ f, ∀ x ∈ quadrant,\n    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *\n        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x| ≤\n      ENNReal.ofReal (bn.finiteVelocity f x) ∧ 0 ≤ bn.finiteVelocity f x\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table\n  `finiteVelocityIncrement` is nonnegative and dominates the same sum of time integrals for the\n  differences `ũ_f(Ψ̂_m(τ))(x) - ũ_f(Ψ̂_m(τ))(z)`. It bounds the increments of the term `ũ(-Δφ̂^N)`\n  of Part I (5.92a) in the two-point estimates (D.14). The paper prints no table. -/\n  finiteVelocityIncrement_ge : ∀ f, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *\n        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x -\n          strainFreeVelocity (D.solutionStream m τ) f z| ≤\n      ENNReal.ofReal (bn.finiteVelocityIncrement f x z) ∧ 0 ≤ bn.finiteVelocityIncrement f x z\n  /-- At every point of the quadrant the table `strainFlow` is nonnegative and dominates\n  `∑_m c_m E_* ∫₀^∞ |Ŵ_M(F̂_m(τ))ⱼ(x)| dτ`, the coefficient-weighted time integrals of the strain\n  flow `cⱼ F - x ∂ₓF + y ∂ᵧF - D²ⱼF(0) f_{χ,j}`, `c = (1, 1, 3)`, of the modes. This bounds\n  `|Ŵ_{2,j,M}|` of Part I (5.109b), with (5.88) and (5.89). The paper prints no table. -/\n  strainFlow_ge : ∀ j, ∀ x ∈ quadrant,\n    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *\n        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFlowScalar j ((D.solution m τ).component j) x| ≤\n      ENNReal.ofReal (bw.strainFlow j x) ∧ 0 ≤ bw.strainFlow j x\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table\n  `strainFlowIncrement` is nonnegative and dominates the same sum of time integrals for the\n  differences of the strain flow of the modes times the Hölder weight `ψⱼ`. This bounds\n  `δ(ψⱼ Ŵ_{2,j,M})` in the second line of Part I (D.14d). The paper prints no table. -/\n  strainFlowIncrement_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *\n        ∫⁻ τ in Ioi 0, ENNReal.ofReal\n          |strainFlowScalar j ((D.solution m τ).component j) x * holderWeight j x -\n            strainFlowScalar j ((D.solution m τ).component j) z * holderWeight j z| ≤\n      ENNReal.ofReal (bn.strainFlowIncrement j x z) ∧ 0 ≤ bn.strainFlowIncrement j x z\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table `gradientMax`\n  bounds the three gradient tables of the combined velocity at every point of the segment from `x`\n  to `z`. No equation of the paper: the increments of `Ũ` and `Ṽ` are bounded by the mean value\n  theorem with these maxima. -/\n  gradientMax_ge : ∀ k, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    ∀ y ∈ segment ℝ x z, bf.strainFreeGradient k y ≤ bn.gradientMax k x z\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table `derivativeMax`\n  bounds, at every point of the segment from `x` to `z`, `E_* ∑_m c_m` times the time-integrated\n  derivative budgets of the modes of orders one and two: the bounds of `∇Ŵ₂` and `∇²Ŵ₂` of the\n  second line of Part I (5.89). The paper prints no table. -/\n  derivativeMax_ge : ∀ j n, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    ∀ y ∈ segment ℝ x z,\n      energyThreshold * ∑ m, st.coefficient m * st.derivative m j (![1, 2] n) y ≤\n        bn.derivativeMax j n x z\n  /-- At every point of the quadrant the tables of `|U_x - U_x(0)|`, `|V_x|` and `|U_y|` dominate\n  the velocity envelope: the bound `(c_f E_* + C_ε̄,f)/ρ_f` of the remainder `U_A` and the bound of\n  the finite-mode part `U_FM`, from the modes of the approximation with the bounds of their\n  functionals, the velocity of `ε̄₂` and the velocity of the finite-rank part. Part I (5.92) and\n  (5.95). The paper prints no table. -/\n  strainFreeGradient_ge : ∀ k, ∀ x ∈ quadrant,\n  …",
+            "line": 405,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/NonlinearTables.lean",
+            "fragment": "L405"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.InequalityCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.InequalityCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InequalityCertificates (P : FrozenProfile) (rate : ℝ) (b : StabilityTables) :\n    Prop where\n  /-- The table bounds the damping coefficient of the decaying weights at every point of the\n  quadrant: `d^num_{i,L}(φᵢ) ≤ dampDecay`. The coefficient is that of Part I (5.105) and enters\n  (D.4). -/\n  dampDecay_le : ∀ i, ∀ x ∈ quadrant, P.dampingCoefficient i (decayWeight i) x ≤ b.dampDecay i x\n  /-- The table bounds the damping coefficient of the axis weight at every point of the quadrant:\n  `d^num_{1,L}(φ₄) ≤ dampAxis`. The coefficient is that of Part I (5.105) and enters (D.6). -/\n  dampAxis_le : ∀ x ∈ quadrant, P.dampingCoefficient 0 axisWeight x ≤ b.dampAxis x\n  /-- The table bounds the damping coefficient of the growing weights at every point of the\n  quadrant: `d^num_{i,L}(φ_{g,i}) ≤ dampGrow`. The coefficient is that of Part I (5.105) and enters\n  (D.10). -/\n  dampGrow_le : ∀ i, ∀ x ∈ quadrant, P.dampingCoefficient i (growWeight i) x ≤ b.dampGrow i x\n  /-- The table bounds the two-point damping coefficient `d^num_{i,L}(ψᵢ)(p) + d_{gᵢ}(x, z)` at\n  every ordered pair `x₁ ≤ z₁` of the quadrant, with the base point `p` chosen by the tables.\n  Part I, Lemma 2.4 and the damping term of (D.16). -/\n  dampHolder_le : ∀ i, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    P.holderDampingCoefficient i (if b.basePoint i x z then x else z) x z ≤ b.dampHolder i x z\n  /-- The stability condition of the decaying weights at every point of the quadrant:\n  `-d E_* - Lᵢ(φᵢ) - NFᵢ(φᵢ) ≥ λ E_*`. Part I (D.4). -/\n  decay : ∀ i, ∀ x ∈ quadrant, rate * energyThreshold ≤\n    -b.dampDecay i x * energyThreshold - b.linearDecay i x - b.nonlinearDecay i x\n  /-- The stability condition of the axis weight at every point of the quadrant:\n  `-d E_* - (√2/τ₁)(L₁(φ₄) + NF₁(φ₄)) ≥ λ E_*`. Part I (D.6). -/\n  axis : ∀ x ∈ quadrant, rate * energyThreshold ≤\n    -b.dampAxis x * energyThreshold -\n      √2 / holderCoupling * (b.linearAxis x + b.nonlinearAxis x)\n  /-- The stability condition of the growing weights at every point of the quadrant:\n  `-d E_* - μ_{g,i}(Lᵢ(φ_{g,i}) + NFᵢ(φ_{g,i})) ≥ λ E_*`. Part I (D.10). -/\n  grow : ∀ i, ∀ x ∈ quadrant, rate * energyThreshold ≤\n    -b.dampGrow i x * energyThreshold - growScale i * (b.linearGrow i x + b.nonlinearGrow i x)\n  /-- The stability condition of the Hölder seminorms at every ordered pair `x₁ ≤ z₁`, `x ≠ z` of\n  the quadrant: `-d E_* - L - NF ≥ λ E_*`. Part I (D.16). -/\n  holder : ∀ i, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n    rate * energyThreshold ≤\n      -b.dampHolder i x z * energyThreshold - b.linearHolder i x z - b.nonlinearHolder i x z\n  /-- The sums of the linear and nonlinear tables are bounded by one number `M`, at every point and\n  at every ordered pair. Part I, Lemma A.2, second line of (A.11), which the paper calls only\n  qualitative. -/\n  bounded : (∀ i, ∀ x ∈ quadrant, b.linearDecay i x + b.nonlinearDecay i x ≤ b.offDiagonalBound ∧\n      b.linearGrow i x + b.nonlinearGrow i x ≤ b.offDiagonalBound) ∧\n    (∀ x ∈ quadrant, b.linearAxis x + b.nonlinearAxis x ≤ b.offDiagonalBound) ∧\n    ∀ i, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n      b.linearHolder i x z + b.nonlinearHolder i x z ≤ b.offDiagonalBound",
+            "line": 688
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L688"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Certificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Certificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Certificates (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop\n    extends D.Spec P B, VelocityEstimates P D B, NumericalBounds P D B",
+            "line": 424
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L424"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.CylinderCertificates",
+        "module": "Euler.BoundaryBlowup.Stability.NonlinearStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.CylinderCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CylinderCertificates (P : FrozenProfile) (D : FiniteRankData) (b : D.Mode → ℝ) :\n    Prop where\n  /-- The time-integrated bounds of the vorticities of the approximate space-time solutions of the\n  modes in the weighted class, with the budgets `b`. They give the bound of the vorticity of `Ŵ₂`\n  that Part I takes from (6.92). The paper prints no constants. -/\n  modeVorticity : ModeVorticityCertificates D b\n  /-- The rate `c̄_l` of the profile is positive. The paper prints `c̄_l ≈ 3.00649798`, Part I\n  (2.14), and uses `c̄_l > 2` to control the support and the flow through `|x| = ν/2`, (6.115). -/\n  spatialRate_pos : 0 < P.spatialRate",
+            "line": 199
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/NonlinearStability.lean",
+            "fragment": "L199"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.ModeVorticityCertificates",
+        "module": "Euler.BoundaryBlowup.Stability.FiniteRankVorticity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.ModeVorticityCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ModeVorticityCertificates (D : FiniteRankData) (b : D.Mode → ℝ) : Prop where\n  /-- **The budgets are nonnegative**: `0 ≤ b_m` for every mode `m`. -/\n  nonneg : ∀ m, 0 ≤ b m\n  /-- **The time-integrated weighted norm of the vorticity of each mode is at most its budget**:\n  `∫₀^∞ ‖w₂ ω̂_m(τ)‖_{X₁} dτ ≤ b_m` for every mode `m`. Here `ω̂_m(τ)` is the vorticity of the\n  approximate space-time solution `F̂_m(τ)` of the mode, `w₂(x) = |x|²/(1 + |x|²)`, and\n  `‖f‖_{X₁}` (`sourceNorm`) is the largest of the weighted sup norms `‖f φ₁‖`, `‖f φ_{g,1}‖` and\n  the weighted Hölder seminorm `[f ψ₁]_{g₁}`. With coefficients bounded by `A_m` it gives\n  `‖w₂ ω̂₂(t)‖_{X₁} ≤ ∑_m A_m b_m` for the finite-rank part, the bound that Part I takes from\n  (6.92). The paper prints no value for this integral. -/\n  sourceNorm_le : ∀ m, ∫⁻ τ in Ioi 0,\n      sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (D.solution m τ).omega x) ≤\n    ENNReal.ofReal (b m)\n  /-- **The time-integrated values of the vorticity of each mode grow at most linearly**:\n  `∫₀^∞ |ω̂_m(τ, y)| dτ ≤ b_m |y|` for every mode `m` and every point `y` of the open upper\n  half-plane. With coefficients bounded by `A_m` it gives `|ω̂₂(t, y)| ≤ (∑_m A_m b_m) |y|` for\n  the finite-rank part, the pointwise part of the weighted class that Part I takes from (6.92).\n  The paper prints no value for this integral. -/\n  abs_le : ∀ m (y : ℝ^2), 0 < y 1 →\n    ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).omega y| ≤ ENNReal.ofReal (b m * ‖y‖)",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankVorticity.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    }
+  ]
+}

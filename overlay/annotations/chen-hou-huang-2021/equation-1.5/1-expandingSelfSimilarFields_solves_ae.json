@@ -1,0 +1,87 @@
+{
+  "id": "chh:equation-1.5",
+  "relation": "narrowMatch",
+  "note": "DeGregorio.expandingSelfSimilarFields_solves_ae (narrower): The case c_l = c_ω = c < 0, so γ = −1. For a profile and velocity that are differentiable almost everywhere, solve (1.4) almost everywhere and have U_x = HΩ, the fields of (1.5) solve the transport equation almost everywhere in x, and u_x = Hω, at every time t < T. DeGregorioBlowup.scalingExponent (in part): The scaling exponent γ = −c_l / c_ω. DeGregorioBlowup.deGregorio_blowup_extended (related): These lines state that the solution of Theorem 1 has the form (1.5) up to o(1/(T − t)), uniformly in x.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.158497, 0.625568, 0.683218, 0.091769]
+      },
+      "title": "The self-similar solution (1.5)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.expandingSelfSimilarFields_solves_ae",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling.SelfSimilar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.expandingSelfSimilarFields_solves_ae",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem expandingSelfSimilarFields_solves_ae\n    {F U : ℝ → ℝ} {a c T : ℝ} (hc : c < 0)\n    (hF : ∀ᵐ x ∂volume, DifferentiableAt ℝ F x)\n    (hU : ∀ᵐ x ∂volume, DifferentiableAt ℝ U x)\n    (hstationary : ∀ᵐ x ∂volume, stationaryResidual a c c F U x = 0)\n    (hpair : IsHilbertPair F (deriv U)) {t : ℝ} (ht : t < T) :\n    (∀ᵐ x ∂volume,\n      DifferentiableAt ℝ ((expandingSelfSimilarFields F U c T).vorticity x) t ∧\n      DifferentiableAt ℝ (fun y ↦ (expandingSelfSimilarFields F U c T).vorticity y t) x ∧\n      DifferentiableAt ℝ (fun y ↦ (expandingSelfSimilarFields F U c T).velocity y t) x ∧\n      transportResidual a (expandingSelfSimilarFields F U c T) x t = 0) ∧\n    IsHilbertPair (fun x ↦ (expandingSelfSimilarFields F U c T).vorticity x t)\n      (deriv (fun x ↦ (expandingSelfSimilarFields F U c T).velocity x t)) := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling/SelfSimilar.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    }
+  ]
+}

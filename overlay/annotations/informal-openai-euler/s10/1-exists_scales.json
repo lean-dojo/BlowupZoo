@@ -1,0 +1,495 @@
+{
+  "id": "informal-openai-euler:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Fitting infinitely many shears into finite time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.11625, 0.083773, 0.58087, 0.060402]
+      },
+      "title": "Section 10: Fitting infinitely many shears into finite time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.166995, 0.083773, 0.69712, 0.083773, 0.69712, 0.114654, 0.166995, 0.114654],
+            [0.11625, 0.119607, 0.381722, 0.119607, 0.381722, 0.144175, 0.11625, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInductionScales.exists_scales",
+        "module": "Euler.Construction.Scales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInductionScales.exists_scales",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_scales (c B : ℝ) (hc : 0 ≤ c) : Nonempty (Scales c B) := by",
+            "line": 221
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Scales.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.constructionScales",
+        "module": "Euler.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.constructionScales",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def constructionScales : ConstructionScales :=\n  Classical.choice (exists_scales (requiredExponent : ℝ)\n    (commonThreshold gradientConstant hessianConstant) (Nat.cast_nonneg _))",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BaseDatum.velocity",
+        "module": "Euler.Construction.Base.Euler.Data.Datum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BaseDatum.velocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def velocity (L : ℝ^3 →L[ℝ] ℝ^3) : ℝ^3 → ℝ^3 := curl (potential L)",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Base/Euler/Data/Datum.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BaseDatum.velocity_fderiv_plateau",
+        "module": "Euler.Construction.Base.Euler.Data.Datum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BaseDatum.velocity_fderiv_plateau",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_fderiv_plateau (L : ℝ^3 →L[ℝ] ℝ^3)\n    (hL : LinearMap.trace ℝ ℝ^3 L.toLinearMap = 0) (x : ℝ^3) (hx : ‖x‖ < 1) :\n    fderiv ℝ (velocity L) x=L := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Base/Euler/Data/Datum.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BaseDatum.solutionLabelData",
+        "module": "Euler.Construction.Base.Euler.Data.Input"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BaseDatum.solutionLabelData",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def solutionLabelData : LabelData (solutionParent β hβ ell hell hell1) :=\n  Euler.Static.baseLabelData 1 (field (linear β)) uniformL2Amplitude uniformRadius\n    uniformL2Amplitude_nonneg (by norm_num [uniformRadius]) (field_uniform_jet β hβ)\n    (velocity_divergence (linear β)) ell hell hell1",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Base/Euler/Data/Input.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BaseDatum.exists_firstPacketChoice",
+        "module": "Euler.Construction.Base.FirstPacket.Choice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BaseDatum.exists_firstPacketChoice",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_firstPacketChoice (hδ1 : δ ≤ 1) (hh : 0 < hchild)\n    (hfrequency : Euler.PacketInitializedOutputCost.uniformConstant *\n      (profileEnvelope (firstParameterSize T δ hchild)) ^\n        Euler.PacketInitializedOutputCost.uniformPower ≤\n        smallPower k)\n    (hKk : solutionLabelConstant ≤ k) (hinv : ell⁻¹ ≤ k ^ (3 / 4 : ℝ)) :\n    Nonempty\n    (FirstPacketChoice β hβ ell hell hell1 T hT hTB δ hδ hchild k hk nextEll hnext hnext1) := by",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Base/FirstPacket/Choice.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInductionScales.Scales.firstStage",
+        "module": "Euler.Construction.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInductionScales.Scales.firstStage",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def firstStage : Stage S 0 := by\n  let F := S.first.packet S.one_le_J\n  let P := F.initialFrame firstNormal firstNormal_unit firstFrame support compact\n  have hparam := F.initialFrame_parameters firstNormal firstNormal_unit firstFrame support compact\n  have hcost := F.initialFrame_costs firstNormal firstNormal_unit firstFrame support compact\n  have hlow := S.first.lowBounds_values S.one_le_J\n  have hbounds := initial_bounds (S.X^1000) (initialError S.D S.X)\n    (one_le_pow₀ S.one_le_X) S.first.error_small\n  have htilt : P.sigma^2*S.X^2=1 := by\n    rw [show P.sigma=sqrt (S.X^(-2 : ℝ)) from hparam.2.1,\n      sq_sqrt (rpow_nonneg S.x_pos.le _),rpow_neg S.x_pos.le]\n    norm_num only [rpow_ofNat]\n    exact inv_mul_cancel₀ (pow_ne_zero _ S.x_pos.ne')\n  refine {\n    parent := S.first.parent S.one_le_J\n    state := S.first.state S.one_le_J\n    low := S.first.lowBounds S.one_le_J\n    time := 0\n    time_nonneg := le_rfl\n    time_zero := fun _ ↦ rfl\n    time_lower := fun h ↦ (h rfl).elim\n    horizon_eq := ?_\n    horizon_le := le_rfl\n    scale_eq := rfl\n    label_eq := S.first.state_label S.one_le_J\n    gradient_bound := ?_\n    hessian_bound := ?_\n    exterior_bound := ?_\n    core_bound := ?_\n    pressure_bound := ?_\n    boundary_eq := rfl\n    radius_eq := hlow.2.2.1\n    frame := P\n    frame_shear := hparam.2.2\n    frame_bound := ?_\n    frame_error := ?_\n    coupling_error := ?_\n    tilt_lower := ?_\n    tilt_upper := ?_\n    compression := fun h ↦ (h rfl).elim }\n  · change baseHorizon S.J S.X=0+2*timeWidth S.J S.X 0\n    rw [zero_add,baseHorizon_eq_timeWidth S.J S.x_pos]\n  · intro t x\n    have h := (F.physical_bounds S.first.spike_le_one S.first.shear_pos.le t x).1\n    dsimp only [FirstScaleGuards.state, previousShear]\n    exact h.trans hbounds.1\n  · intro t x\n    have h := (F.physical_bounds S.first.spike_le_one S.first.shear_pos.le t x).2\n    dsimp only [FirstScaleGuards.state, previousShear, olderShear]\n    simpa only [mul_one] using h.trans hbounds.2\n  · rw [hlow.1]\n    simp only [sum_range_zero,add_zero,le_refl]\n  · rw [hlow.2.1]\n    simpa only [sum_range_zero,add_zero] using hbounds.1\n  · rw [hlow.2.2.2]\n    simp only [sum_range_zero,add_zero,le_refl]\n  · change P.G ≤ frameConstant*(1+1)\n    rw [show P.G=1+initialCoefficientCost from hcost.1]\n    have hf := Euler.PacketFirstLowBounds.firstRatio_pos\n    have hm := gradient_properties.2.1\n  …",
+            "line": 61,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Base.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.forwardGuards",
+        "module": "Euler.Construction.Stage.Guards"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.forwardGuards",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def forwardGuards : ForwardGuards P.forwardFrame :=\n  P.restrictedState.labels.forwardGeometryGuardsOfStage P.forwardNormal P.forwardNormal_unit\n    (LinearIsometryEquiv.refl ℝ (referencePlane P.forwardNormal)) support compact P.forwardFrame\n    S.J S.D 4 (q : ℝ) S.X (fun _ ↦ P.frame.a) (fun _ ↦ P.frame.sigma^2) 0\n    frameConstant frame_properties.1 P.source_stage P.coupling_bounds.1 P.forwardFrame_a\n    (P.forwardFrame_shear.trans P.frame_shear)\n    (P.forwardFrame_sigma.trans (sqrt_sq P.sigma_nonneg).symm)\n    (P.forwardFrame_horizon.trans P.restrictedFrame_horizon)\n    (P.forwardFrame_G.le.trans P.frame_bound) (P.forwardFrame_error.le.trans P.frame_error)\n    1 (spike S.J S.X 0) (shear S.J S.X 0) zero_le_one (S.spike_pos 0).le\n    (zero_le_one.trans (S.one_le_shear 0)) (P.forward_neighbor hq hB)\n        P.zeroFrame.forward_normal_choice",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/Guards.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.joinedGuards",
+        "module": "Euler.Construction.Stage.Guards"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.joinedGuards",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def joinedGuards : Guards (P.time_pos hn) P.time_lt_nextHorizon (P.joinedFrame hn)\n    (P.joinedHistory hn) :=\n  P.restrictedState.labels.geometryGuardsOfStage\n    (P.joinedNormal hn) (P.joinedNormal_unit hn)\n    (LinearIsometryEquiv.refl ℝ (referencePlane (P.joinedNormal hn))) support compact\n    P.restrictedLow P.time (P.time_pos hn) P.time_lt_nextHorizon (P.joinedFrame hn)\n    (fun t x ↦ P.restrictedState.evolution.pressure (t, x))\n        P.restrictedState.evolution.pressure_smooth\n    (by\n      intro t x\n      rw [P.restrictedState.evolution.pressure_gradient]\n      exact P.restrictedState.evolution.acceleration_match t x)\n    S.J S.D 4 (q : ℝ) S.X (fun _ ↦ P.frame.a) (fun _ ↦ P.frame.sigma^2) n S.x_pos\n    frameConstant frame_properties.1 P.source_stage P.coupling_bounds.1 (P.joinedFrame_a hn)\n    ((P.joinedFrame_shear hn).trans P.frame_shear)\n    ((P.joinedFrame_sigma hn).trans (sqrt_sq P.sigma_nonneg).symm)\n    ((P.joinedFrame_horizon hn).trans P.restrictedFrame_horizon)\n    ((P.joinedFrame_G hn).le.trans P.frame_bound) ((P.joinedFrame_error hn).le.trans P.frame_error)\n    gradientConstant hessianConstant activationMargin 1 (spike S.J S.X n) (shear S.J S.X n)\n    gradient_nonneg hessian_nonneg activationMargin_pos.le zero_le_one (S.spike_pos n).le\n    (zero_le_one.trans (S.one_le_shear n)) (P.joined_neighbor hn hq hB)\n    (P.restrictedFrame.activation_normal_choice (P.time_pos hn) P.time_lt_nextHorizon)\n    (P.one_le_previousShear_mul_time hn) (P.joined_history_strain hn) (P.joined_history_hessian hn)\n    activationMargin_small (S.activation_small hn) (P.compression hn)",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/Guards.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.exists_geometryForwardChoice",
+        "module": "Euler.Construction.Parent.Geometry.ForwardChoice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.exists_geometryForwardChoice",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_geometryForwardChoice\n    (hfrequency : I.FrequencyGuard k) (hK : I.label.K ≤ k)\n    (hell : I.parent.ell⁻¹ ≤ k ^ (3 / 4 : ℝ)) :\n    Nonempty (GeometryForwardChoice I S k hk nextEll hnext hnext1) := by",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Parent/Geometry/ForwardChoice.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.exists_geometryJoinedChoice",
+        "module": "Euler.Construction.Parent.Geometry.JoinedChoice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.exists_geometryJoinedChoice",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_geometryJoinedChoice\n    (hfrequency : I.FrequencyGuard k) (hK : I.label.K ≤ k)\n    (hell : I.parent.ell⁻¹ ≤ k ^ (3 / 4 : ℝ)) :\n    Nonempty (GeometryJoinedChoice I S k hk nextEll hnext hnext1) := by",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Parent/Geometry/JoinedChoice.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.forwardNext",
+        "module": "Euler.Construction.Stage.Successor.Forward"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.forwardNext",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def forwardNext : Stage S 1 :=\n  StageTransition.nextStage\n    P\n    (P.forwardChild hq hB)\n    (P.envelope_forwardChild hq hB)\n    (P.forwardRenewalWitness hq hB)",
+            "line": 239
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/Successor/Forward.lean",
+            "fragment": "L239"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.joinedNext",
+        "module": "Euler.Construction.Stage.Successor.Joined"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.joinedNext",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def joinedNext : Stage S (n + 1) :=\n  StageTransition.nextStage\n    P\n    (P.joinedChild hn hq hB)\n    (P.joinedEnvelope hn hq hB)\n    (P.joinedRenewalWitness hn hq hB)",
+            "line": 256
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/Successor/Joined.lean",
+            "fragment": "L256"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.stages_time",
+        "module": "Euler.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.stages_time",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stages_time (n : ℕ) :\n    (stages S hq hB (n+1)).time=(stages S hq hB n).nextTime :=",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.stages_initial_step",
+        "module": "Euler.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.stages_initial_step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stages_initial_step (n : ℕ) (hn : n ≠ 0) :\n    (fun x ↦ (stages S hq hB (n+1)).state.evolution.velocity (0, x)) =\n      (fun x ↦ (stages S hq hB n).state.evolution.velocity (0, x))+\n      (((stages S hq hB n).joinedInput hn hq hB).high (frequency S.J S.X n)+\n        ((stages S hq hB n).joinedInput hn hq hB).mean (frequency S.J S.X n)) := by",
+            "line": 177
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction.lean",
+            "fragment": "L177"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.gradient_lower",
+        "module": "Euler.Construction.Stage.Growth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.gradient_lower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_lower (hn : n ≠ 0) : previousShear S.J S.X n/2 ≤ P.activationGradient := by",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/Growth.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.packets_gradient_atTop",
+        "module": "Euler.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.packets_gradient_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem packets_gradient_atTop :\n    Tendsto (fun n ↦ (packets n).activationGradient) atTop atTop := Stage.gradient_atTop packets",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:lemma-4.8",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: For the quadratic problem on sequences of pieces: given 0 < θ ≤ 1, a bounded bilinear N and a bounded right inverse R of the linear problem, there are ϱ₀ > 0 and C₁ such that for every ξ with ‖ξ‖ ≤ ϱ₀ some e with ‖e‖ ≤ C₁‖ξ‖ and a bounded z solve the problem with the right side θⁿ N(z(n), z(n)) and the datum J e + ξ. As in the lemma, the proof is a contraction.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 22,
+        "rect": [0.132026, 0.394082, 0.735957, 0.037844]
+      },
+      "title": "Lemma 4.8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.248745, 0.394082, 0.867983, 0.394082, 0.867983, 0.418191, 0.248745, 0.418191],
+            [0.132026, 0.413232, 0.541822, 0.413232, 0.541822, 0.431926, 0.132026, 0.431926]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.contraction",
+        "module": "NavierStokes.Unforced.Transfer.Contraction"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.contraction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contraction : ContractionStatement := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Contraction.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    }
+  ]
+}

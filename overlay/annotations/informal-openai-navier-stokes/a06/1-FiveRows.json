@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-navier-stokes:a06",
+  "kind": "lemma",
+  "note": "Statement A.6 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 48,
+        "rect": [0.117158, 0.686669, 0.436551, 0.026576]
+      },
+      "title": "Statement A.6: Lemma 8.7: the five moment equations",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.686669, 0.157411, 0.686669, 0.157411, 0.713245, 0.117158, 0.713245],
+            [0.17041, 0.686669, 0.553709, 0.686669, 0.553709, 0.713245, 0.17041, 0.713245]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.FiveRowRank.FiveRows",
+        "module": "NavierStokes.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.FiveRowRank.FiveRows",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def FiveRows (V G : ℝ → ℝ) (d : Debt) (dv ga : ℝ → ℝ) : Prop :=\n  (∫ R, R ^ (2 : ℕ) * dv R) = 0 ∧\n  (∫ R, R * ga R) = 0 ∧\n  (∫ R, (2 * V R / R) * dv R) = -(d 0) ∧\n  (∫ R, R ^ (2 : ℕ) * (G R * dv R + V R * ga R)) = -(d 1) ∧\n  (∫ R, 2 * R * G R * ga R - R * V R * dv R) = -(d 2)",
+            "line": 361
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean.lean",
+            "fragment": "L361"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.FiveRowRank.five_rows",
+        "module": "NavierStokes.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.FiveRowRank.five_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem five_rows (lam C a b : ℝ) (d : Debt) (hlam : 0 < lam) (hC : C ≠ 0)\n    (ha : 0 < a) (hab : a < b) :\n    FiveRows (background lam C) (fun _ ↦ 0) d\n      (deltaV lam C a b d) (gamma lam C a b d) := by",
+            "line": 371
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean.lean",
+            "fragment": "L371"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MeanRankUpdate.physical_five_rows",
+        "module": "NavierStokes.Mean.Updates.RankScaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MeanRankUpdate.physical_five_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_five_rows {lam C a b ell U : ℝ} (hlam : 0 < lam) (hC : C ≠ 0)\n    (ha : 0 < a) (hab : a < b) (hell : 0 < ell) (hU : U ≠ 0) (d : Debt) :\n    FiveRowRank.FiveRows (background lam C ell U) (fun _ ↦ 0) d\n      (angularIncrement lam C a b ell U d) (desiredAxialIncrement lam C a b ell U d) := by",
+            "line": 149
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/RankScaling.lean",
+            "fragment": "L149"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MeanRankUpdate.meanClass_chartAngular_chartAxial",
+        "module": "NavierStokes.Mean.Updates.RankUpdate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MeanRankUpdate.meanClass_chartAngular_chartAxial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanClass_chartAngular_chartAxial (s : WeightedClasses.StripData ChartPoint)\n    {coord A B lam a b qlo qhi rlo rhi α : ℝ} (hc : 0 < coord) (hc1 : coord < 1)\n    (ha : 0 < a) (hab : a < b) (hB : B ≠ 0) (hqlo : 0 < qlo)\n    (hT : ∀ p ∈ s.domain, chartInput p ∈ PhysicalCoordinateBounds.positiveTime)\n    (hq : ∀ p ∈ s.domain, chartQ coord p ∈ Icc qlo qhi)\n    (hR : ∀ p ∈ s.domain, p.1 ∈ Icc rlo rhi)\n    (hz : ∃ δ : ℝ, 0 < δ ∧ ∀ p ∈ s.domain, p ∈ supportBand a b qlo qhi → δ ≤ s.zeta p)\n    {d : ℕ → ChartPoint → Debt} (hd : WeightedClasses.UnweightedClass s α d) :\n    WeightedClasses.MeanClass s α (fun n ↦ chartAngular coord A B lam a b (d n)) ∧\n      WeightedClasses.MeanClass s α (fun n ↦ chartAxial coord A B lam a b (d n)) := by",
+            "line": 326
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/RankUpdate.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    }
+  ]
+}

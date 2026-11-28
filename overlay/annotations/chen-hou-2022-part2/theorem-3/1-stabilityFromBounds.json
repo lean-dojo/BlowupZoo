@@ -1,0 +1,118 @@
+{
+  "id": "ch2:theorem-3",
+  "kind": "theorem",
+  "relation": "narrowMatch",
+  "note": "Narrower: Theorem 3 for every profile, finite-rank data and budgets with the four hypotheses, which Lean proves for no profile. The data are also of class C^{k,α} and C^{k+1,α} with k ≥ 5, compactly supported and zero on the axis in θ, and the energy E is E₄. The last sentence, the blowup, is blowupFromBounds.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.158495, 0.324859, 0.683089, 0.123236]
+      },
+      "title": "Part II, Theorem 3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158496, 0.324859, 0.841584, 0.324859, 0.841584, 0.343363, 0.158496, 0.343363],
+            [0.158496, 0.338119, 0.841386, 0.338119, 0.841386, 0.366571, 0.158496, 0.366571],
+            [0.158496, 0.354885, 0.603697, 0.354885, 0.603697, 0.381722, 0.158496, 0.381722],
+            [0.158496, 0.377612, 0.559149, 0.377612, 0.559149, 0.40445, 0.158496, 0.40445],
+            [0.572025, 0.377612, 0.832874, 0.377612, 0.832874, 0.40445, 0.572025, 0.40445],
+            [0.158496, 0.398422, 0.841389, 0.398422, 0.841389, 0.426874, 0.158496, 0.426874],
+            [0.158495, 0.415188, 0.841539, 0.415188, 0.841539, 0.442026, 0.158495, 0.442026],
+            [0.158495, 0.430465, 0.431189, 0.430465, 0.431189, 0.448095, 0.158495, 0.448095]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.StabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.StabilityFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → NonlinearStability P",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    }
+  ]
+}

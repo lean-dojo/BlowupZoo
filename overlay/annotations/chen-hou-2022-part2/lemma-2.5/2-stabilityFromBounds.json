@@ -1,0 +1,85 @@
+{
+  "id": "ch2:lemma-2.5",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Boussinesq.BoundaryBlowup.NumericalBounds (in part): The first clause as the hypothesis NumericalBounds P D B: the inequalities of Part I, Appendix D and of Part II over tables, at E* = 5 · 10⁻⁶. Lean proves them for no profile. Boussinesq.BoundaryBlowup.stabilityFromBounds (related): The second clause: in Lean, Theorem 3 follows from the hypotheses.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.158496, 0.39827, 0.682852, 0.034673]
+      },
+      "title": "Part II, Lemma 2.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158497, 0.39827, 0.841348, 0.39827, 0.841348, 0.426722, 0.158497, 0.426722],
+            [0.158496, 0.415313, 0.684327, 0.415313, 0.684327, 0.432943, 0.158496, 0.432943]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    }
+  ]
+}

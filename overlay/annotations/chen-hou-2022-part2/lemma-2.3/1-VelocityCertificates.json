@@ -1,0 +1,128 @@
+{
+  "id": "ch2:lemma-2.3",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "In part: The estimates of Lemma 2.3 for a given velocity approximation and given tables, as the first field of the hypothesis VelocityEstimates P D B. Lean asks for no bound on the rank and proves no instance. Part II proves the estimates in its Section 4, with the sharp Hölder estimates of Part I, Section 3.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.158496, 0.540794, 0.731046, 0.373967]
+      },
+      "title": "Part II, Lemma 2.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158497, 0.540794, 0.84154, 0.540794, 0.84154, 0.567632, 0.158497, 0.567632],
+            [0.291045, 0.554733, 0.841146, 0.554733, 0.841146, 0.606717, 0.291045, 0.606717],
+            [0.158496, 0.557916, 0.321301, 0.557916, 0.321301, 0.584753, 0.158496, 0.584753],
+            [0.158497, 0.570871, 0.716007, 0.570871, 0.716007, 0.599905, 0.158497, 0.599905],
+            [0.689478, 0.573344, 0.825721, 0.573344, 0.825721, 0.593363, 0.689478, 0.593363],
+            [0.275359, 0.59198, 0.79562, 0.59198, 0.79562, 0.621874, 0.275359, 0.621874],
+            [0.633398, 0.606022, 0.672693, 0.606022, 0.672693, 0.619878, 0.633398, 0.619878],
+            [0.158497, 0.616677, 0.206839, 0.616677, 0.206839, 0.634307, 0.158497, 0.634307],
+            [0.72183, 0.603144, 0.784036, 0.603144, 0.784036, 0.619704, 0.72183, 0.619704],
+            [0.240653, 0.62001, 0.379933, 0.62001, 0.379933, 0.649904, 0.240653, 0.649904],
+            [0.37987, 0.631552, 0.802875, 0.631552, 0.802875, 0.658389, 0.37987, 0.658389],
+            [0.738497, 0.642909, 0.756289, 0.642909, 0.756289, 0.656219, 0.738497, 0.656219],
+            [0.770458, 0.644273, 0.782528, 0.644273, 0.782528, 0.655613, 0.770458, 0.655613],
+            [0.640458, 0.642537, 0.679752, 0.642537, 0.679752, 0.656393, 0.640458, 0.656393],
+            [0.273595, 0.63981, 0.346419, 0.63981, 0.346419, 0.667177, 0.273595, 0.667177],
+            [0.158497, 0.659707, 0.841153, 0.659707, 0.841153, 0.678212, 0.158497, 0.678212],
+            [0.158497, 0.674859, 0.841406, 0.674859, 0.841406, 0.693363, 0.158497, 0.693363],
+            [0.158496, 0.689733, 0.841407, 0.689733, 0.841407, 0.716571, 0.158496, 0.716571],
+            [0.158497, 0.70501, 0.84154, 0.70501, 0.84154, 0.72264, 0.158497, 0.72264],
+            [0.158497, 0.717689, 0.742085, 0.717689, 0.742085, 0.739201, 0.158497, 0.739201],
+            [0.715556, 0.720313, 0.841436, 0.720313, 0.841436, 0.740333, 0.715556, 0.740333],
+            [0.158497, 0.735188, 0.807857, 0.735188, 0.807857, 0.762025, 0.158497, 0.762025],
+            [0.178104, 0.750188, 0.860231, 0.750188, 0.860231, 0.777025, 0.178104, 0.777025],
+            [0.674968, 0.763598, 0.701125, 0.763598, 0.701125, 0.777454, 0.674968, 0.777454],
+            [0.170262, 0.76481, 0.196791, 0.76481, 0.196791, 0.778666, 0.170262, 0.778666],
+            [0.470066, 0.765392, 0.489569, 0.765392, 0.489569, 0.785596, 0.470066, 0.785596],
+            [0.158497, 0.76481, 0.299144, 0.76481, 0.299144, 0.793844, 0.158497, 0.793844],
+            [0.489281, 0.767283, 0.841418, 0.767283, 0.841418, 0.786067, 0.489281, 0.786067],
+            [0.282615, 0.767283, 0.476495, 0.767283, 0.476495, 0.787303, 0.282615, 0.787303],
+            [0.316732, 0.778218, 0.346775, 0.778218, 0.346775, 0.830201, 0.316732, 0.830201],
+            [0.343007, 0.790465, 0.875228, 0.790465, 0.875228, 0.812734, 0.343007, 0.812734],
+            [0.195163, 0.787132, 0.318857, 0.787132, 0.318857, 0.817026, 0.195163, 0.817026],
+            [0.325556, 0.808144, 0.33747, 0.808144, 0.33747, 0.822, 0.325556, 0.822],
+            [0.711634, 0.801477, 0.749164, 0.801477, 0.749164, 0.815333, 0.711634, 0.815333],
+            [0.809478, 0.801545, 0.826391, 0.801545, 0.826391, 0.815158, 0.809478, 0.815158],
+            [0.160458, 0.821551, 0.346775, 0.821551, 0.346775, 0.873534, 0.160458, 0.873534],
+            [0.343007, 0.833798, 0.889542, 0.833798, 0.889542, 0.856067, 0.343007, 0.856067],
+            [0.299674, 0.833521, 0.318858, 0.833521, 0.318858, 0.860359, 0.299674, 0.860359],
+            [0.823595, 0.844879, 0.841388, 0.844879, 0.841388, 0.858188, 0.823595, 0.858188],
+            [0.725948, 0.844961, 0.763478, 0.844961, 0.763478, 0.858817, 0.725948, 0.858817],
+            [0.193203, 0.841931, 0.266027, 0.841931, 0.266027, 0.869298, 0.193203, 0.869298],
+            [0.325556, 0.851477, 0.33747, 0.851477, 0.33747, 0.865333, 0.325556, 0.865333],
+            [0.158497, 0.86698, 0.841584, 0.86698, 0.841584, 0.885484, 0.158497, 0.885484],
+            [0.158498, 0.881703, 0.841588, 0.881703, 0.841588, 0.908541, 0.158498, 0.908541],
+            [0.158499, 0.897131, 0.235114, 0.897131, 0.235114, 0.914761, 0.158499, 0.914761]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.VelocityCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure VelocityCertificates (A : VelocityApproximation) (b : VelocityBudget A) : Prop where\n  /-- Each functional of the velocity approximation is bounded by the vorticity part of the energy:\n  `|aᵢ(ω)| ≤ cᵢ E₃(ω, 0, 0)` for every `ω` odd in `x₁` of finite energy. In particular it depends\n  only on the values of `ω` on the quadrant. Part I (5.65)-(5.66); (4.65) is the qualitative\n  form. -/\n  functional_le : ∀ (i : Fin A.rank) (ω : ℝ^2 → ℝ), IsTangentiallyOdd ω →\n    energy₃ ⟨ω, 0, 0⟩ < ⊤ →\n    ENNReal.ofReal |A.functional i ω| ≤ ENNReal.ofReal (b.functional i) * energy₃ ⟨ω, 0, 0⟩\n  /-- The weighted sup bound of the remainder `f_A = f̃ - f̂`, for every `ω` odd in `x₁` with finite\n  control and every weight `φ` among `φ₁`, `φ_{g,1}`, `φ_elli`:\n  `|ρ_f f_A(x)| ≤ C_{f,∞}(x, φ) max(‖ω φ‖, s_f max_j γ_j [ω ψ₁]_{C^{1/2}_{x_j}(ℝ²₊)})`. Part II\n  (2.18), first line. -/\n  sup : ∀ (f : VelocityComponent) (k : Fin 3) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ENNReal.ofReal (b.sup f k x) *\n        velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane\n  /-- The weighted directional Hölder bound of the remainder, for every `ω` odd in `x₁` with finite\n  control and every pair of the quadrant with `x_{3-i} = z_{3-i}`:\n  `|δ(ψ_f f_A, x, z)| / |x - z|^{1/2} ≤ C_{f,i}(x, z, φ) max(…)`, with the control of `sup`. Part II\n  (2.18), second line. -/\n  holder : ∀ (f : VelocityComponent) (k : Fin 3) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ENNReal.ofReal (b.holder f k i x z) *\n          velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane\n  /-- The localized sup bound with the weight `φ_elli`: the global norm is replaced by the sup norms\n  `‖ω φ_elli‖_{L^∞(D_j(x))}` over the regions, each with its table, plus the Hölder seminorms over\n  the singular region `D_S(x)`. Part II, Lemma 2.3, localized form, first line, and Section 4.7. -/\n  localSup : ∀ (f : VelocityComponent) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ∑ j, ENNReal.ofReal (b.localSup f j x) *\n          supNormOn (b.region j x) (fun y ↦ ω y * ellipticWeight y) +\n        ENNReal.ofReal (b.localSupSingular f x) *\n          velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.singularRegion x)\n  /-- The localized Hölder bound with the weight `φ_elli`, with the sup norms over the regions\n  `D_j(x, z)` and the Hölder seminorms over the singular region `D_S(x, z)`. Part II, Lemma 2.3,\n  localized form, second line, and Section 4.7. -/\n  localHolder : ∀ (f : VelocityComponent) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch ellipticWeight ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ∑ j, ENNReal.ofReal (b.localHolder f i j x z) *\n            supNormOn (b.holderRegion j x z) (fun y ↦ ω y * ellipticWeight y) +\n          ENNReal.ofReal (b.localHolderSingular f i x z) *\n            velocityControl b.gamma f.holderSwitch 0 ω ∅ (b.holderSingularRegion x z)",
+            "line": 357
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L357"
+          }
+        }
+      }
+    }
+  ]
+}

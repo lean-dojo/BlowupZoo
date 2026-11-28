@@ -1,0 +1,83 @@
+{
+  "id": "ab-ns:proposition-2.1",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Breakdown.TransferHolds, Breakdown.transferHolds_of_dichotomy (related): The transfer theorem, in every setting of MildFramework: for every isometry ρ that commutes with the setting, every orbit w, every dense subspace C′ and every ε > 0, a mild solution u on [0, 1) with u(0) ∈ C′, ‖u(0) − w(0)‖ < ε and ‖D(1 − t) u(t) − w(−log(1 − t))‖ ≤ C(1 − t)^κ for some κ > 0. This is the second bound of (2.5) in self-similar variables, for one datum near the orbit; the bounds of the norm in (2.5) and the statement for every w₀ of a ball are not part of it. transferHolds_of_dichotomy proves it from the spectral dichotomy. Breakdown.exists_blowup_datum (related): In a realization: a test field φ, a mild solution u on [0, 1) whose datum is the embedding of φ, and an orbit w of the profile, with the rate of convergence of the transfer theorem. The datum comes from the dense subspace of the embedded test fields, not from the cutoff of Lemma 5.1, and the statement names no space E. It assumes TransferHolds and ProfileOrbitHolds, which Lean proves.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.132025, 0.308258, 0.735949, 0.072125]
+      },
+      "title": "Proposition 2.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.308258, 0.867974, 0.308258, 0.867974, 0.331306, 0.132026, 0.331306],
+            [0.833163, 0.324924, 0.853536, 0.324924, 0.853536, 0.339474, 0.833163, 0.339474],
+            [0.132025, 0.325113, 0.867094, 0.325113, 0.867094, 0.349222, 0.132025, 0.349222],
+            [0.132025, 0.344632, 0.866948, 0.344632, 0.866948, 0.366249, 0.132025, 0.366249],
+            [0.132026, 0.360984, 0.684809, 0.360984, 0.684809, 0.380383, 0.132026, 0.380383]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.exists_blowup_datum",
+        "module": "NavierStokes.Unforced.Uniqueness.Restrict"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.exists_blowup_datum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_blowup_datum (hT : TransferHolds) (hP : ProfileOrbitHolds)\n    {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (Rlz : Realization X) (hW : PeriodicSimilarityProfileExists) :\n    ∃ φ, IsTestField φ ∧ ∃ (u w : ℝ → X) (P : ℝ) (R : Space ≃ₗᵢ[ℝ] Space) (C κ : ℝ),\n      Rlz.F.IsMildOn u 0 1 ∧ u 0 = Rlz.embed φ ∧ Rlz.F.IsOrbit (Rlz.rot R) w P ∧ 0 < κ ∧\n      ∀ t ∈ Ico (0 : ℝ) 1, ‖Rlz.F.D (1 - t) (u t) - w (-Real.log (1 - t))‖ ≤ C * (1 - t) ^ κ := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/Restrict.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    }
+  ]
+}

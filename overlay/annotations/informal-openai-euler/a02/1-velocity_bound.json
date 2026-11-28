@@ -1,0 +1,89 @@
+{
+  "id": "informal-openai-euler:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 23,
+        "rect": [0.117158, 0.158324, 0.42065, 0.026576]
+      },
+      "title": "Statement A.2: Lemma 3.2(b): the transverse inverse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.158324, 0.157411, 0.158324, 0.157411, 0.1849, 0.117158, 0.1849],
+            [0.17041, 0.158324, 0.537808, 0.158324, 0.537808, 0.1849, 0.17041, 0.1849]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.velocity_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.velocity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_bound (n : ℕ) :\n    block directions q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (velocityPath τ hτ hτT B G))) n 0 ≤\n        (L.velocityCost*A)*majorant L.R (d+3) n :=",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.corrector_time_bound",
+        "module": "Euler.Transverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.corrector_time_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem corrector_time_bound (n : ℕ) :\n    block standardDirection q (fun a ↦ pathTranslate P a\n      (normalize L.fullProfile L.fullProfile_pos (correctorTimePath τ hτ hτT B G))) n 0 ≤\n        (L.correctorTimeAmplitude (P := P) N*A)*majorant L.R (d+4) n := by",
+            "line": 320
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Transverse.lean",
+            "fragment": "L320"
+          }
+        }
+      }
+    }
+  ]
+}

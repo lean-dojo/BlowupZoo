@@ -1,0 +1,467 @@
+{
+  "id": "informal-de-gregorio:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, An energy adapted to the two endpoints: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116516, 0.161408, 0.512952, 0.060403]
+      },
+      "title": "Section 4: An energy adapted to the two endpoints",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.161408, 0.629468, 0.161408, 0.629468, 0.192289, 0.153798, 0.192289],
+            [0.116516, 0.197243, 0.383237, 0.197243, 0.383237, 0.221811, 0.116516, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.energyWeight",
+        "module": "DeGregorio.LinearStability.Weight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.energyWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energyWeight (L e f : ℝ)\n    (chiOrigin chiRight omegaBar omegaBarX : ℝ → ℝ) (x : ℝ) : ℝ :=\n  singularKernel L e f x *\n    (profileCombination L chiOrigin chiRight omegaBar omegaBarX x)⁻¹",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Weight.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.singularKernel",
+        "module": "DeGregorio.LinearStability.Weight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.singularKernel",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def singularKernel (L e f x : ℝ) : ℝ :=\n  -x ^ (-3 : ℤ) - e * x ^ (-1 : ℤ) -\n    f * (2 * x / (L ^ 2 - x ^ 2))",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Weight.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.profileCombination",
+        "module": "DeGregorio.LinearStability.Weight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.profileCombination",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def profileCombination (L : ℝ) (chiOrigin chiRight omegaBar omegaBarX : ℝ → ℝ)\n    (x : ℝ) : ℝ :=\n  chiOrigin x * originProfileFactor omegaBar omegaBarX x +\n    chiRight x * rightProfileFactor L omegaBar omegaBarX x",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Weight.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.derivativeEnergyWeight",
+        "module": "DeGregorio.LinearStability.Estimates.HigherOrder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.derivativeEnergyWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def derivativeEnergyWeight (L : ℝ) (omegaBar : ℝ → ℝ) (x : ℝ) : ℝ :=\n  -(omegaBar x)⁻¹ * (1 / x - x / L ^ 2)",
+            "line": 51
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/HigherOrder.lean",
+            "fragment": "L51"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.originCutoff",
+        "module": "DeGregorio.Profiles.EnergyWeights.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.originCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def originCutoff (x : ℝ) : ℝ :=\n  expNegInvGlue (6 - x) / (expNegInvGlue (x - 4) + expNegInvGlue (6 - x))",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/EnergyWeights/Definitions.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.weightedEnergySquared",
+        "module": "DeGregorio.Stability.EnergyEstimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.weightedEnergySquared",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def weightedEnergySquared : ℝ :=\n  E₀ + energyMix * E₁",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EnergyEstimate.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.WeightedEnergyIntegrable",
+        "module": "DeGregorio.Stability.SmoothInitialization.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.WeightedEnergyIntegrable",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure WeightedEnergyIntegrable (chiOrigin chiRight f q : ℝ → ℝ) : Prop where\n  /-- Integrability of the vorticity energy density. -/\n  vorticity : IntegrableOn (fun x ↦ q x ^ 2 *\n    energyWeight 10 (1 / 200) (1 / 250) chiOrigin chiRight f (deriv f) x) (Ioo 0 10)\n  /-- Integrability of the derivative energy density. -/\n  derivative : IntegrableOn (fun x ↦ deriv q x ^ 2 *\n    derivativeEnergyWeight 10 f x) (Ioo 0 10)",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/SmoothInitialization/Energy.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.tendsto_pow_four_mul_energyWeight_exactSlopes_origin",
+        "module": "DeGregorio.Profiles.EnergyWeights.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.tendsto_pow_four_mul_energyWeight_exactSlopes_origin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_pow_four_mul_energyWeight_exactSlopes_origin :\n    Tendsto (fun x ↦ x ^ 4 * φ x) (𝓝[>] 0) (𝓝 (-5 / (4 * exactSlopes 0))) := by",
+            "line": 273
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/EnergyWeights/Profile.lean",
+            "fragment": "L273"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.tendsto_sq_mul_energyWeight_exactSlopes_left",
+        "module": "DeGregorio.Profiles.EnergyWeights.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.tendsto_sq_mul_energyWeight_exactSlopes_left",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_sq_mul_energyWeight_exactSlopes_left :\n    Tendsto (fun x ↦ (10 - x) ^ 2 * φ x) (𝓝[<] 10)\n      (𝓝 (3 / (500 * exactSlopes (Fin.last 8000)))) := by",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/EnergyWeights/Profile.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.comparisonPsi_le_derivativeEnergyWeight_exactSlopes",
+        "module": "DeGregorio.Certificates.PsiFloor.Conclusion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.comparisonPsi_le_derivativeEnergyWeight_exactSlopes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparisonPsi_le_derivativeEnergyWeight_exactSlopes {x : ℝ}\n    (hx : x ∈ Ioo (0 : ℝ) 10) :\n    comparisonPsi x ≤\n      _root_.DeGregorio.LinearStability.derivativeEnergyWeight 10\n        (interpolatedProfile exactSlopes) x := by",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/PsiFloor/Conclusion.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeCoercivity.one_div_650_le_weight",
+        "module": "DeGregorio.Certificates.WeightFloor"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeCoercivity.one_div_650_le_weight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_div_650_le_weight {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    (1 / 650 : ℝ) ≤ weight x := by",
+            "line": 214
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/WeightFloor.lean",
+            "fragment": "L214"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.norm_le_of_weightedEnergySquared",
+        "module": "DeGregorio.Profiles.Perturbations.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.norm_le_of_weightedEnergySquared",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_le_of_weightedEnergySquared\n    (U : W^{1,2}(ℝ^1)) {g : ℝ → ℝ} {E : ℝ}\n    (hrep : realLineRepresentative U = g)\n    (hg : ContDiff ℝ 1 g) (hgodd : Function.Odd g) (hgsupport : ∀ x, 10 ≤ x → g x = 0)\n    (hE : 0 ≤ E)\n    (hspatial : WeightedEnergyIntegrable originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x))\n    (henergy : weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g x - f₀ x) ≤ E ^ 2) :\n    ‖U‖ ≤ ‖interpolatedProfileH1 exactSlopes‖ +\n      (√(1300 : ℝ) + √(500000 / 97 : ℝ)) * E := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Energy.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.logBound_energyWeight_exactSlopes_four",
+        "module": "DeGregorio.Profiles.NonlinearWeightBounds.Transition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.logBound_energyWeight_exactSlopes_four",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logBound_energyWeight_exactSlopes_four {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    min x (10 - x) * |deriv φ x| ≤ 4 * φ x := by",
+            "line": 569
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/NonlinearWeightBounds/Transition.lean",
+            "fragment": "L569"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.logBound_derivativeEnergyWeight_exactSlopes_three",
+        "module": "DeGregorio.Profiles.NonlinearWeightBounds.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.logBound_derivativeEnergyWeight_exactSlopes_three",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logBound_derivativeEnergyWeight_exactSlopes_three {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    min x (10 - x) * |deriv ψ x| ≤ 3 * ψ x := by",
+            "line": 341
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/NonlinearWeightBounds/Derivative.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.sq_mul_derivativeEnergyWeight_exactSlopes_le",
+        "module": "DeGregorio.Profiles.NonlinearWeightBounds.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.sq_mul_derivativeEnergyWeight_exactSlopes_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sq_mul_derivativeEnergyWeight_exactSlopes_le {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    x ^ 2 * ψ x ≤ (49 / 16 : ℝ) := by",
+            "line": 359
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/NonlinearWeightBounds/Derivative.lean",
+            "fragment": "L359"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.exists_smooth_initialization",
+        "module": "DeGregorio.Profiles.Initialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.exists_smooth_initialization",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smooth_initialization {ε : ℝ} (hε : 0 < ε) :\n    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧\n      (∀ x, g (-x) = -g x) ∧ tsupport g ⊆ Ioo (-10) 10 ∧\n      g =ᶠ[𝓝 0] (((referenceInput exactSlopes).polynomialData referenceMesh).piece 0).eval ∧\n      deriv g 0 = deriv f 0 ∧\n      deriv (fun x ↦ g x - f x) 0 = 0 ∧\n      (∀ r : ℝ≥0∞, MemLp (fun x ↦ (g x - f x) / x ^ 2) r volume) ∧\n      WeightedEnergyIntegrable originCutoff rightCutoff f (fun x ↦ g x - f x) ∧\n      weightedEnergySquared originCutoff rightCutoff f (fun x ↦ g x - f x) < ε :=",
+            "line": 316
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Initialization.lean",
+            "fragment": "L316"
+          }
+        }
+      }
+    }
+  ]
+}

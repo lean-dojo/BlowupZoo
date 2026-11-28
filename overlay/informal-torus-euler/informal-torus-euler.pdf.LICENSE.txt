@@ -1,0 +1,12 @@
+informal-torus-euler.pdf
+
+"Finite-time blowup for the Euler equations on the torus" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/torus-euler.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+399561 bytes, sha256 5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01.
+
+SPDX-License-Identifier: Apache-2.0

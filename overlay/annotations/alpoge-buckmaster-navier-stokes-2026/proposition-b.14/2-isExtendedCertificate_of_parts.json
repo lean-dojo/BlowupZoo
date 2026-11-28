@@ -1,0 +1,83 @@
+{
+  "id": "ab-ns:proposition-b.14",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "NavierStokes.Unforced.extendedCertificate_of_cellSystem (close match): From data of the seven kinds with the fifteen conditions of CellSystemCondition, a certificate in the Lean form exists (ExtendedCertificateHypothesis). The certificate has the form IsExtendedCertificate, not that of Section 7, and the statement keeps only that one exists. Forty of its 82 conditions are conditions of the cell system as they stand, and the other 42, among them the six estimates for every field of a class, are derived, as in the proof of the proposition. Breakdown.CellLayerSystem.isExtendedCertificate_of_parts (close match): The data of the proposition themselves: for data with CellSystemCondition there is a number b such that the certificate data of the cell layer, with b as the decay constant of the approximate profiles, satisfy IsExtendedCertificate. It assumes ten bridge statements that the modules of the cell reduction prove. In the data the target values are those of the approximate profile, which is the paper's ℓ̄ ≡ 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 69,
+        "rect": [0.132026, 0.812059, 0.735954, 0.083281]
+      },
+      "title": "Proposition B.14",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.812059, 0.867977, 0.812059, 0.867977, 0.829272, 0.132026, 0.829272],
+            [0.132026, 0.828411, 0.86798, 0.828411, 0.86798, 0.845624, 0.132026, 0.845624],
+            [0.132026, 0.842323, 0.867975, 0.842323, 0.867975, 0.864663, 0.132026, 0.864663],
+            [0.132026, 0.85814, 0.867973, 0.85814, 0.867973, 0.881673, 0.132026, 0.881673],
+            [0.132026, 0.878127, 0.698636, 0.878127, 0.698636, 0.89534, 0.132026, 0.89534]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.isExtendedCertificate_of_parts",
+        "module": "NavierStokes.Unforced.CellReduction.CellLayerBreakdownCompose"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.isExtendedCertificate_of_parts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isExtendedCertificate_of_parts (hI : CellReduction.Instantiation.InstantiationHolds) (hO : CellReduction.Instantiation.OffsetClauseHolds)\n    (hG : CertReduction.GapTransferBridgeHolds) (hF : CertReduction.FormShiftBridgeHolds) (hM : CertReduction.FrozenFormBridgeHolds)\n    (hQ : CertReduction.AdjointQuadraticBridgeHolds) (hA : AdjointDefect.AdjointDefectBridgeHolds)\n    (hAS : CellReduction.Instantiation.AdjointStructureHolds) (hSm : CertReduction.SmoothShiftPiecesHolds)\n    (hPN : PotentialShape.PotentialPieces)\n    {D : CellLayerData k C nE nM} {X : Instance.InstanceData k C nE nM}\n    {R : CellCalculus.CellCalculusEntry D} {T : TreeEntry D R} {Y : CellLayerEntries D R T} {N : CoerciveNumbers}\n    {B : ReductionEntries k} (h : CellSystemCondition D X R T Y N B) :\n    ∃ b : ℝ, IsExtendedCertificate ({ D.cert with decay := b } : ExtendedCertificateData k) := by",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/CellLayerBreakdownCompose.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    }
+  ]
+}

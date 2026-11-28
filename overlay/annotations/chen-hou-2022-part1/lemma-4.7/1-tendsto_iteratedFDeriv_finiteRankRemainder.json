@@ -1,0 +1,129 @@
+{
+  "id": "ch1:lemma-4.7",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "In part: Two claims of (4.61a) along a normalized solution on [0, t₀]: ∇ʲW₁(t, 0) = 0 for j ≤ 2, and |W₁(t, x)| ≤ C min(x₁|x|², 1) on the quadrant with one constant. The solution class, with continuous spatial jets from local well-posedness, takes the place of (4.60). W₁ ∈ C^{2,1} and (4.61b) are not stated by these theorems.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 54,
+        "rect": [0.155556, 0.26348, 0.688894, 0.177765]
+      },
+      "title": "Part I, Lemma 4.7",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.26348, 0.844445, 0.26348, 0.844445, 0.282802, 0.155556, 0.282802],
+            [0.155556, 0.279017, 0.81682, 0.279017, 0.81682, 0.298338, 0.155556, 0.298338],
+            [0.411304, 0.300073, 0.433611, 0.300073, 0.433611, 0.315672, 0.411304, 0.315672],
+            [0.353492, 0.303773, 0.646515, 0.303773, 0.646515, 0.324438, 0.353492, 0.324438],
+            [0.796304, 0.304477, 0.844442, 0.304477, 0.844442, 0.320698, 0.796304, 0.320698],
+            [0.155556, 0.324375, 0.419623, 0.324375, 0.419623, 0.3413, 0.155556, 0.3413],
+            [0.222304, 0.343008, 0.324934, 0.343008, 0.324934, 0.362957, 0.222304, 0.362957],
+            [0.337753, 0.343008, 0.496912, 0.343008, 0.496912, 0.362957, 0.337753, 0.362957],
+            [0.509731, 0.343008, 0.72796, 0.343008, 0.72796, 0.363765, 0.509731, 0.363765],
+            [0.788167, 0.345582, 0.844445, 0.345582, 0.844445, 0.361803, 0.788167, 0.361803],
+            [0.155556, 0.367308, 0.84363, 0.367308, 0.84363, 0.384683, 0.155556, 0.384683],
+            [0.155556, 0.382403, 0.33744, 0.382403, 0.33744, 0.398623, 0.155556, 0.398623],
+            [0.263964, 0.399838, 0.444547, 0.399838, 0.444547, 0.421088, 0.263964, 0.421088],
+            [0.457366, 0.399838, 0.676709, 0.399838, 0.676709, 0.421088, 0.457366, 0.421088],
+            [0.689528, 0.402201, 0.73603, 0.402201, 0.73603, 0.419126, 0.689528, 0.419126],
+            [0.787267, 0.402905, 0.84445, 0.402905, 0.84445, 0.419126, 0.787267, 0.419126],
+            [0.155556, 0.423409, 0.601541, 0.423409, 0.601541, 0.441245, 0.155556, 0.441245]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.tendsto_iteratedFDeriv_finiteRankRemainder",
+        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.tendsto_iteratedFDeriv_finiteRankRemainder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.SeparatedSolution)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
+            "line": 993,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "fragment": "L993"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_abs_finiteRankRemainder_le_of_normalizedSolution",
+        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_abs_finiteRankRemainder_le_of_normalizedSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution (hP : P.Spec)\n    (R : D.SeparatedSolution) (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
+            "line": 1293,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "fragment": "L1293"
+          }
+        }
+      }
+    }
+  ]
+}

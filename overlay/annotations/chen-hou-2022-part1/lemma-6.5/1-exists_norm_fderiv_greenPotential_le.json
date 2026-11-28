@@ -1,0 +1,154 @@
+{
+  "id": "ch1:lemma-6.5",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: (6.23a), (6.23b) and (6.23c) for the half-plane Green potential φ of a continuous, compactly supported f that is odd in x, with constants that depend only on α and β. Continuity and compact support replace the Hölder classes C^{1,γ} and C^{2,γ} of the paper, and (6.23c) holds for every α > 2.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 98,
+        "rect": [0.155556, 0.326113, 0.688895, 0.184646]
+      },
+      "title": "Part I, Lemma 6.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.326113, 0.471129, 0.326113, 0.471129, 0.347058, 0.155556, 0.347058],
+            [0.4546, 0.328875, 0.844451, 0.328875, 0.844451, 0.347718, 0.4546, 0.347718],
+            [0.155556, 0.343265, 0.480727, 0.343265, 0.480727, 0.36019, 0.155556, 0.36019],
+            [0.342832, 0.361897, 0.657168, 0.361897, 0.657168, 0.383148, 0.342832, 0.383148],
+            [0.155556, 0.38495, 0.338714, 0.38495, 0.338714, 0.401875, 0.155556, 0.401875],
+            [0.333342, 0.383707, 0.357072, 0.383707, 0.357072, 0.396577, 0.333342, 0.396577],
+            [0.357874, 0.385654, 0.485547, 0.385654, 0.485547, 0.401875, 0.357874, 0.401875],
+            [0.484828, 0.383398, 0.504343, 0.383398, 0.504343, 0.396268, 0.484828, 0.396268],
+            [0.788171, 0.364965, 0.844448, 0.364965, 0.844448, 0.381185, 0.788171, 0.381185],
+            [0.503631, 0.385654, 0.565915, 0.385654, 0.565915, 0.401875, 0.503631, 0.401875],
+            [0.305154, 0.40358, 0.694847, 0.40358, 0.694847, 0.424831, 0.305154, 0.424831],
+            [0.331381, 0.425078, 0.694847, 0.425078, 0.694847, 0.446329, 0.331381, 0.446329],
+            [0.787261, 0.417466, 0.844444, 0.417466, 0.844444, 0.433687, 0.787261, 0.433687],
+            [0.155556, 0.448138, 0.545298, 0.448138, 0.545298, 0.466304, 0.155556, 0.466304],
+            [0.314381, 0.468011, 0.685619, 0.468011, 0.685619, 0.489261, 0.314381, 0.489261],
+            [0.340608, 0.489508, 0.685619, 0.489508, 0.685619, 0.510759, 0.340608, 0.510759],
+            [0.78907, 0.481896, 0.844442, 0.481896, 0.844442, 0.498117, 0.78907, 0.498117]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IncompressibleFlow.exists_norm_fderiv_greenPotential_le",
+        "module": "PDE.Fluid.Incompressible.HalfPlane.WeightedStreamBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IncompressibleFlow.exists_norm_fderiv_greenPotential_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_fderiv_greenPotential_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : ℝ^2 → ℝ) (M : ℝ), Continuous f → HasCompactSupport f →\n      (∀ y : ℝ^2, 0 < y 1 → f (𝐑 0 y) = -f y) →\n      (∀ y : ℝ^2, 0 < y 1 → |f y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n      ∀ x : ℝ^2, ‖fderiv ℝ (halfSpaceGreenPotential f) x‖ ≤\n        C * M * min ‖x‖ (‖x‖ ^ (1 - β)) := by",
+            "line": 973
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Incompressible/HalfPlane/WeightedStreamBounds.lean",
+            "fragment": "L973"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IncompressibleFlow.exists_greenPotential_sub_mixed_le",
+        "module": "PDE.Fluid.Incompressible.HalfPlane.WeightedStreamBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IncompressibleFlow.exists_greenPotential_sub_mixed_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_greenPotential_sub_mixed_le {α β : ℝ} (hα : 0 < α) (hα2 : α < 2) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : ℝ^2 → ℝ) (M : ℝ), Continuous f → HasCompactSupport f →\n      (∀ y : ℝ^2, 0 < y 1 → f (𝐑 0 y) = -f y) →\n      (∀ y : ℝ^2, 0 < y 1 → |f y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) → ∀ x : ℝ^2,\n        ‖fderiv ℝ (fun y ↦ halfSpaceGreenPotential f y - mixedCoefficient f * (y 0 * y 1)) x‖ ≤\n            C * M * ‖x‖ ^ (1 + α) ∧\n          |halfSpaceGreenPotential f x - mixedCoefficient f * (x 0 * x 1)| ≤\n            C * M * ‖x‖ ^ (2 + α) := by",
+            "line": 1037
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Incompressible/HalfPlane/WeightedStreamBounds.lean",
+            "fragment": "L1037"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IncompressibleFlow.exists_greenPotential_sub_mixed_le_of_two_lt",
+        "module": "PDE.Fluid.Incompressible.HalfPlane.WeightedStreamBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IncompressibleFlow.exists_greenPotential_sub_mixed_le_of_two_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_greenPotential_sub_mixed_le_of_two_lt {α β : ℝ} (hα : 2 < α) (hβ : 0 < β) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : ℝ^2 → ℝ) (M : ℝ), Continuous f → HasCompactSupport f →\n      (∀ y : ℝ^2, 0 < y 1 → f (𝐑 0 y) = -f y) →\n      (∀ y : ℝ^2, 0 < y 1 → |f y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) → ∀ x : ℝ^2,\n        ‖fderiv ℝ (fun y ↦ halfSpaceGreenPotential f y - mixedCoefficient f * (y 0 * y 1)) x‖ ≤\n            C * M * ‖x‖ ^ 3 ∧\n          |halfSpaceGreenPotential f x - mixedCoefficient f * (x 0 * x 1)| ≤ C * M * ‖x‖ ^ 4 := by",
+            "line": 1071
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Incompressible/HalfPlane/WeightedStreamBounds.lean",
+            "fragment": "L1071"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "ab-ns:lemma-6.3",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: The approximate right inverse on the torus, in two steps. For every δ > 0 there is T₀ > 0 such that for 0 < T < T₀ the reduced operators of the linearized problems on the torus and on ℝ³ differ by at most δ in norm (comparisonSmall, from 18 statements that other modules prove). A right inverse then passes between two operators of the form chainOp whose reduced operators are within δ, with 4δ(1 + K_f‖B‖(1 + ‖R_r‖)) ≤ 1 (shellInverseTransfer). This rests on Breakdown.Periodic.RightInversePerturb, by which an operator A′ with ‖A′ − A‖K ≤ ½ near an operator A with a right inverse of norm at most K has a right inverse of norm at most 2K, the Neumann series of Subsection 6.4. The statements are in a small time T where the paper uses a large period L, with T = L⁻².",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 28,
+        "rect": [0.132025, 0.184111, 0.735949, 0.019466]
+      },
+      "title": "Lemma 6.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.comparisonSmall",
+        "module": "NavierStokes.Unforced.Torus.CompareFinal"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.comparisonSmall",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparisonSmall (hHLC : HeatDivFreeComparison) (hFHC : FreeHeatComparison)\n    (hRB : R3LambdaBound) (hTB : TorusLambdaBound) (hRR : RestrictR3Bound) (hTN : TransplantNorm)\n    (hS : SeqOpSpec) (hV : PieceConvSpec) (hC : PieceCompSpec) (hO : OperatorNormBounds)\n    (hP : PieceOperatorStatement) (hFR : Freq.FieldOpRealized) (hH : Freq.HeatSemigroup)\n    (hD : Freq.DilationAlgebra) (hVD : Freq.VelocityDilate) (hG : Freq.GradSixDecay) (hE : Freq.EmbedNorm)\n    (hED : Freq.EmbedDilate) : ComparisonSmall :=",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/CompareFinal.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.shellInverseTransfer",
+        "module": "NavierStokes.Unforced.Torus.InverseAlgebra"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.shellInverseTransfer",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem shellInverseTransfer (hP : RightInversePerturb) : ShellInverseTransfer := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/InverseAlgebra.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:proposition-7.8",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: For a certificate brought to its normal form, with the multiplier weight one and the reference profile equal to the approximate profile: the bordered operator, the map (7.53) in the representation of the library, has a bounded right inverse on the pairs whose first component is symmetric, which keeps the symmetry, and is injective on such pairs. It assumes four statements that other modules prove.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 40,
+        "rect": [0.132026, 0.104268, 0.432248, 0.018053]
+      },
+      "title": "Proposition 7.8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedBorderedInvertibleHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedBorderedInvertible"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedBorderedInvertibleHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedBorderedInvertibleHolds_of (h1 : ExtendedConvectionCompactHolds)\n    (h2 : ExtendedCoerciveBorderedHolds) (h3 : ExtendedInvarianceHolds)\n    (h4 : FreeEquivariantHolds) : ExtendedBorderedInvertibleHolds := by",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedBorderedInvertible.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    }
+  ]
+}

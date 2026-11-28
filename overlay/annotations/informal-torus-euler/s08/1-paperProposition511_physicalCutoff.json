@@ -1,0 +1,605 @@
+{
+  "id": "informal-torus-euler:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, Removing the highest frequencies: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.11625, 0.315377, 0.432814, 0.060403]
+      },
+      "title": "Section 8: Removing the highest frequencies",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.315377, 0.549064, 0.315377, 0.549064, 0.346258, 0.153798, 0.346258],
+            [0.11625, 0.351211, 0.370824, 0.351211, 0.370824, 0.37578, 0.11625, 0.37578]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperProposition511_physicalCutoff",
+        "module": "Euler.Torus.Paper.PhysicalCutoff"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperProposition511_physicalCutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperProposition511_physicalCutoff {ψ : Vec3 → ℝ}\n    (hEven : Function.Even ψ) (hSupport : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0)\n    (hSmooth : ContDiff ℝ ∞ ψ) (hUnit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ P : ℕ, 2 ≤ P → ∃ K : ℝ, 0 ≤ K ∧\n      ∀ {T Λ stepBound : ℝ} {V RV : Velocity} {pU : Pressure}\n        (_hT : 0 < T) (_hΛ : 1 ≤ Λ) (approximatePressure : ℝ → EndpointSmoothPotential),\n        ContDiffOn ℝ ∞ (Function.uncurry V) Lift(T) →\n        ContDiffOn ℝ ∞ (Function.uncurry RV) Lift(T) →\n        (∀ t ∈ Slab(T), SpatiallyPeriodic (V t)) →\n        (∀ t ∈ Slab(T), SpatiallyPeriodic (RV t)) →\n        (∀ t ∈ Slab(T), Function.Odd (V t)) →\n        (∀ t ∈ Slab(T), ∀ x, divergence (V t) x = 0) →\n        (∀ t ∈ Slab(T), ∀ x, momentumResidual (Slab(T)) V (fun r => (approximatePressure r).lift) t x = RV t x) →\n        (∀ t ∈ Slab(T), ContDiff ℝ 2 (pU t)) →\n  …",
+            "line": 204,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalCutoff.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.periodicPoissonPressure_unique",
+        "module": "Euler.Torus.Paper.PhysicalCutoff"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.periodicPoissonPressure_unique",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodicPoissonPressure_unique {p q : Vec3 → ℝ}\n    (hp : ContDiff ℝ ∞ p) (hq : ContDiff ℝ ∞ q)\n    (hpper : SpatiallyPeriodic p) (hqper : SpatiallyPeriodic q)\n    (hpmean : (∫ x in centeredCell, p x) = 0) (hqmean : (∫ x in centeredCell, q x) = 0)\n    (hEq : ∀ x, divergence (gradient p) x = divergence (gradient q) x) : p = q := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalCutoff.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaB1_cutoff_support_parity",
+        "module": "Euler.Torus.Paper.AppendixB"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaB1_cutoff_support_parity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaB1_cutoff_support_parity (g : C(Labels, E))\n    (heven : Function.Even ψ) :\n    (∀ k ∉ frequencyBand (2 * Λ), mFourierCoeff (smoothFourierCutoff ψ Λ g) k = 0) ∧\n      ∀ c : ℝ, (∀ x, g (-x) = c • g x) →\n        ∀ z, smoothFourierCutoff ψ Λ g (-z) = c • smoothFourierCutoff ψ Λ g z := by",
+            "line": 253
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixB.lean",
+            "fragment": "L253"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaB1_bernstein",
+        "module": "Euler.Torus.Paper.AppendixB"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaB1_bernstein",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaB1_bernstein (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1)\n    (m : ℕ) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ {Λ : ℝ}, 1 ≤ Λ → ∀ g : C(Labels, E),\n      (∀ k, 4 * Λ < ‖latticeVector k‖ → mFourierCoeff g k = 0) →\n      (∑ β : Fin m → Fin 3, ⨆ x : Vec3,\n        ‖iteratedFDeriv ℝ m (fun z => g (toUnitTorus z)) x\n          (fun i => EuclideanSpace.single (β i) 1)‖) ≤\n        C * Λ ^ m * ‖g‖ := by",
+            "line": 272
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixB.lean",
+            "fragment": "L272"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaB1_cutoff_tail",
+        "module": "Euler.Torus.Paper.AppendixB"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaB1_cutoff_tail",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaB1_cutoff_tail (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) (M : ℕ) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ {Λ : ℝ}, 1 ≤ Λ → ∀ (g : C(Labels, E)) {s : ℕ}, s ≤ M →\n      SpatialHolderHalf M (fun x => g (toUnitTorus x)) →\n      let f : Vec3 → E := fun x => g (toUnitTorus x)\n      let R : Vec3 → E := fun x => f x - smoothFourierCutoff ψ Λ g (toUnitTorus x)\n      SpatialHolderHalf s R ∧ spatialHolderHalfNorm s R ≤ C * Λ ^ ((s : ℤ) - M) * spatialHolderHalfNorm M f := by",
+            "line": 296
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixB.lean",
+            "fragment": "L296"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.smoothFourierCutoff",
+        "module": "Euler.Torus.Fourier.TorusFourier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.smoothFourierCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def smoothFourierCutoff (ψ : Vec3 → ℝ) (Λ : ℝ) (g : UnitAddTorus (Fin 3) → E) :\n    UnitAddTorus (Fin 3) → E :=\n  finiteFourierSum (frequencyBand (2 * Λ))\n    (fun k => ψ (Λ⁻¹ • latticeVector k) • mFourierCoeff g k)",
+            "line": 443
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/TorusFourier.lean",
+            "fragment": "L443"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.realVectorFourierCutoff",
+        "module": "Euler.Torus.Fourier.PhysicalCutoffEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.realVectorFourierCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def realVectorFourierCutoff (ψ : Vec3 → ℝ) (Λ : ℝ)\n    (g : C(UnitAddTorus (Fin 3), Vec3)) (z : UnitAddTorus (Fin 3)) : Vec3 :=\n  periodicRealPartVector (smoothFourierCutoff ψ Λ (complexifyCutoffInput g) z)",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/PhysicalCutoffEstimates.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.liftConvolution_cutoffSchwartzKernel",
+        "module": "Euler.Torus.Fourier.CutoffBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.liftConvolution_cutoffSchwartzKernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem liftConvolution_cutoffSchwartzKernel\n    {ψ : Vec3 → ℝ} (hψ : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0) (hs : ContDiff ℝ ∞ ψ)\n    {Λ : ℝ} (hΛ : 0 < Λ) (g : C(UnitAddTorus (Fin 3), E)) (x : Vec3) :\n    liftConvolution (scaledLiftKernel Λ (cutoffSchwartzKernel hψ hs))\n      (fun z => g (toUnitTorus z)) x = smoothFourierCutoff ψ Λ g (toUnitTorus x) := by",
+            "line": 492
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/CutoffBounds.lean",
+            "fragment": "L492"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.bernstein_lift_of_band",
+        "module": "Euler.Torus.Fourier.CutoffBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.bernstein_lift_of_band",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bernstein_lift_of_band\n    {ψ : Vec3 → ℝ} (hψ : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0) (hs : ContDiff ℝ ∞ ψ)\n    (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) {Λ : ℝ} (hΛ : 0 < Λ)\n    (g : C(UnitAddTorus (Fin 3), E))\n    (hband : ∀ k, 4 * Λ < ‖latticeVector k‖ → mFourierCoeff g k = 0)\n    {j : ℕ} (v : Fin j → Vec3) (x : Vec3) :\n    ‖iteratedFDeriv ℝ j (fun z => g (toUnitTorus z)) x v‖ ≤\n      (4 * Λ) ^ j * (∫ y, ‖iteratedFDeriv ℝ j\n        (cutoffSchwartzKernel hψ hs : Vec3 → ℂ) y v‖) * ‖g‖ := by",
+            "line": 598
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/CutoffBounds.lean",
+            "fragment": "L598"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.SpatialHolderHalf",
+        "module": "Euler.Torus.Fourier.HolderTail"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.SpatialHolderHalf",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SpatialHolderHalf (m : ℕ) (f : Vec3 → E) : Prop :=\n  ContDiff ℝ m f ∧ ∀ j ≤ m,\n    BddAbove (range (fun x => ‖iteratedFDeriv ℝ j f x‖)) ∧\n    BddAbove (range (spatialHolderHalfQuotient (iteratedFDeriv ℝ j f)))",
+            "line": 159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/HolderTail.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.spatialHolderHalfNorm",
+        "module": "Euler.Torus.Fourier.HolderTail"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.spatialHolderHalfNorm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def spatialHolderHalfNorm (m : ℕ) (f : Vec3 → E) : ℝ :=\n  ∑ j ∈ Finset.range (m + 1), (spatialSupNorm (iteratedFDeriv ℝ j f) +\n    spatialHolderHalfSeminorm (iteratedFDeriv ℝ j f))",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/HolderTail.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.spatialHolderHalfNorm_cutoffTail",
+        "module": "Euler.Torus.Fourier.HolderTail"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.spatialHolderHalfNorm_cutoffTail",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatialHolderHalfNorm_cutoffTail\n    {ψ : Vec3 → ℝ} (hψ : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0) (hs : ContDiff ℝ ∞ ψ)\n    (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) {Λ : ℝ} (hΛ : 0 < Λ)\n    (g : C(UnitAddTorus (Fin 3), E)) {M s : ℕ} (hsM : s ≤ M)\n    (hf : SpatialHolderHalf M (fun x => g (toUnitTorus x))) :\n    let f : Vec3 → E := fun x => g (toUnitTorus x)\n    let R : Vec3 → E := f - fun x => smoothFourierCutoff ψ Λ g (toUnitTorus x)\n    SpatialHolderHalf s R ∧\n      spatialHolderHalfNorm s R ≤ cutoffHolderTailUniformConstant (cutoffSchwartzKernel hψ hs) M *\n        Λ ^ ((s : ℤ) - M) * spatialHolderHalfNorm M f := by",
+            "line": 448
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/HolderTail.lean",
+            "fragment": "L448"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_truncatedParent_T1",
+        "module": "Euler.Torus.Fourier.TruncatedParentAdmissibility"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_truncatedParent_T1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_truncatedParent_T1\n    {a b : ℝ} (hab : a < b) {V : Velocity}\n    (hV : ContDiffOn ℝ ∞ (Function.uncurry V) (Icc a b ×ˢ (univ : Set Vec3)))\n    (hper : ∀ t ∈ Icc a b, SpatiallyPeriodic (V t))\n    (hodd : ∀ t ∈ Icc a b, Function.Odd (V t))\n    (hdiv : ∀ t ∈ Icc a b, ∀ x, divergence (V t) x = 0)\n    {ψ : Vec3 → ℝ} (hψ : Function.Even ψ) (Λ : ℝ) :\n    ∃ g : ℝ → C(CTorus, Vec3), (∀ t ∈ Icc a b, ∀ x, g t (toUnitTorus x) = V t x) ∧\n      let u : Velocity := fun t x => realVectorFourierCutoff ψ Λ (g t) (toUnitTorus x)\n      ContDiffOn ℝ ∞ (Function.uncurry u) (Icc a b ×ˢ univ) ∧\n        ∀ t ∈ Icc a b, SpatiallyPeriodic (u t) ∧ Function.Odd (u t) ∧\n          (∀ x, divergence (u t) x = 0) ∧\n          ∀ k ∉ frequencyBand (2 * Λ),\n            mFourierCoeff (fun z => periodicComplexifyVector (realVectorFourierCutoff ψ Λ (g t) z)) k\n  …",
+            "line": 523,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/TruncatedParentAdmissibility.lean",
+            "fragment": "L523"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.closedSlabLerayMomentum",
+        "module": "Euler.Torus.Fourier.TruncatedParentProjectedMomentum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.closedSlabLerayMomentum",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def closedSlabLerayMomentum (a b : ℝ) (u : Velocity) (t : ℝ) : Vec3 → Vec3 :=\n  periodicLerayHolderLift (fun x => derivWithin (fun r => u r x) (Icc a b) t + fderiv ℝ (u t) x (u t x))",
+            "line": 404
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/TruncatedParentProjectedMomentum.lean",
+            "fragment": "L404"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.closedSlabLerayMomentum_realFourierCutoff",
+        "module": "Euler.Torus.Fourier.TruncatedParentProjectedMomentum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.closedSlabLerayMomentum_realFourierCutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem closedSlabLerayMomentum_realFourierCutoff\n    {a b : ℝ} (hab : a < b) {V RV : Velocity} (pressure : ℝ → EndpointSmoothPotential)\n    (hV : ContDiffOn ℝ ∞ (Function.uncurry V) (Icc a b ×ˢ (univ : Set Vec3)))\n    (hVper : ∀ t ∈ Icc a b, SpatiallyPeriodic (V t))\n    (hVdiv : ∀ t ∈ Icc a b, ∀ x, divergence (V t) x = 0)\n    (hMom : ∀ t ∈ Icc a b, ∀ x, derivWithin (fun r => V r x) (Icc a b) t +\n      fderiv ℝ (V t) x (V t x) + gradient (pressure t).lift x = RV t x)\n    (gV gRV : ℝ → C(Labels, Vec3))\n    (hgV : ∀ t ∈ Icc a b, ∀ x, gV t (toUnitTorus x) = V t x)\n    (hgRV : ∀ t ∈ Icc a b, ∀ x, gRV t (toUnitTorus x) = RV t x)\n    {ψ : Vec3 → ℝ} (hEven : Function.Even ψ) (Λ : ℝ) :\n    let u : Velocity := fun t x => realVectorFourierCutoff ψ Λ (gV t) (toUnitTorus x)\n    ∀ t ∈ Icc a b, closedSlabLerayMomentum a b u t =\n      truncatedEulerProjectedResidual periodicLerayHolderLift ψ Λ (gV t) (gRV t) := by",
+            "line": 421
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/TruncatedParentProjectedMomentum.lean",
+            "fragment": "L421"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.periodicLerayHolderLift_holder_one",
+        "module": "Euler.Torus.Fourier.PeriodicLerayHolderLift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.periodicLerayHolderLift_holder_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodicLerayHolderLift_holder_one (f : Vec3 → Vec3) (hfper : SpatiallyPeriodic f)\n    (hf : SpatialHolderHalf 1 f) : SpatialHolderHalf 1 (periodicLerayHolderLift f) ∧\n      spatialHolderHalfNorm 1 (periodicLerayHolderLift f) ≤\n        (2 * Real.sqrt 2 * ‖endpointStrongSpatialLeray‖) * spatialHolderHalfNorm 1 f :=",
+            "line": 546
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/PeriodicLerayHolderLift.lean",
+            "fragment": "L546"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.truncatedEulerProjectedResidual_holder_bound",
+        "module": "Euler.Torus.Fourier.TruncatedParentResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.truncatedEulerProjectedResidual_holder_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem truncatedEulerProjectedResidual_holder_bound\n    (proj : (Vec3 → Vec3) → (Vec3 → Vec3)) {Cproj : ℝ} (hCproj : 0 ≤ Cproj)\n    (hproj : ∀ f : Vec3 → Vec3, SpatiallyPeriodic f → SpatialHolderHalf 1 f →\n      SpatialHolderHalf 1 (proj f) ∧ spatialHolderHalfNorm 1 (proj f) ≤ Cproj * spatialHolderHalfNorm 1 f)\n    {ψ : Vec3 → ℝ} (hψ : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0) (hs : ContDiff ℝ ∞ ψ)\n    (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) (P : ℕ) (hP : 2 ≤ P) :\n    let Cr := 4 * Cproj * (2 * (((1 : ℕ) : ℝ) + 1) *\n      (1 + cutoffHolderTailUniformConstant (cutoffSchwartzKernel hψ hs) 1))\n    ∃ Ct : ℝ, 0 ≤ Ct ∧\n      ∀ (Λ : ℝ), 1 ≤ Λ → ∀ gV gRV : C(UnitAddTorus (Fin 3), Vec3),\n      SpatialHolderHalf P (fun x => gV (toUnitTorus x)) →\n      SpatialHolderHalf 1 (fun x => gRV (toUnitTorus x)) →\n      let V := fun x => gV (toUnitTorus x)\n      let v := (fun x => realVectorFourierCutoff ψ Λ gV (toUnitTorus x)) - V\n  …",
+            "line": 810,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/TruncatedParentResidual.lean",
+            "fragment": "L810"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.norm_cutoffPressureHessian_of_periodicPoisson_le",
+        "module": "Euler.Torus.Fourier.PressureHessianMultiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.norm_cutoffPressureHessian_of_periodicPoisson_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_cutoffPressureHessian_of_periodicPoisson_le\n    (U V D DR H : HalfHolder Labels RealOp) (hD : D = U - V)\n    {pLift : Vec3 → ℝ} (hp : ContDiff ℝ 2 pLift) (hper : SpatiallyPeriodic pLift)\n    (p : C(Labels, ℝ)) (hpRep : ∀ x, p (toUnitTorus x) = pLift x)\n    (hH : ∀ x, HalfHolder.eval (toUnitTorus x) H = fderiv ℝ (gradient pLift) x)\n    (hpoisson : ∀ x, HalfHolder.eval (toUnitTorus x) (cutoffPressureDifferenceSource U V DR) =\n      divergence (gradient pLift) x) :\n    ‖H‖ ≤ ‖pressureHessianMultiplier‖ * (6 * ‖D‖ * (‖U‖ + ‖V‖) + 3 * ‖DR‖) := by",
+            "line": 852
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Fourier/PressureHessianMultiplier.lean",
+            "fragment": "L852"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.TruncatedChildStage",
+        "module": "Euler.Torus.Induction.TruncatedChildStage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.TruncatedChildStage",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TruncatedChildStage (T Λ : ℝ) (ψ : Vec3 → ℝ)\n    (V RV : Velocity) where\n  approximateTorus : ℝ → C(Labels, Vec3)\n  approximateResidualTorus : ℝ → C(Labels, Vec3)\n  torusVelocity : ℝ → C(Labels, Vec3)\n  pressure : Pressure\n  approximate_rep : ∀ t ∈ Icc 0 T, ∀ x, approximateTorus t (toUnitTorus x) = V t x\n  approximateResidual_rep : ∀ t ∈ Icc 0 T, ∀ x,\n    approximateResidualTorus t (toUnitTorus x) = RV t x\n  cutoff : ∀ t z, torusVelocity t z = realVectorFourierCutoff ψ Λ (approximateTorus t) z\n  smooth_velocity : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => torusVelocity z.1 (toUnitTorus z.2))\n    (Icc 0 T ×ˢ (univ : Set Vec3))\n  odd_velocity : ∀ t ∈ Icc 0 T, Function.Odd (fun x => torusVelocity t (toUnitTorus x))\n  divergence_free : ∀ t ∈ Icc 0 T, ∀ x, divergence (fun y => torusVelocity t (toUnitTorus y)) x = 0\n  velocity_band : ∀ t ∈ Icc 0 T, RealTorusFourierBand (2 * Λ) (torusVelocity t)\n  smooth_pressure : ContDiffOn ℝ ∞ (Function.uncurry pressure) (Icc 0 T ×ˢ (univ : Set Vec3))\n  periodic_pressure : ∀ t ∈ Icc 0 T, SpatiallyPeriodic (pressure t)\n  mean_zero_pressure : ∀ t ∈ Icc 0 T, (∫ x in centeredCell, pressure t x) = 0\n  poisson : ∀ t ∈ Icc 0 T, ∀ x, divergence (gradient (pressure t)) x =\n    -LinearMap.trace ℝ Vec3 ((fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x).comp\n      (fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x)).toLinearMap\n  projected_eq : ∀ t ∈ Icc 0 T,\n    momentumResidual (Icc 0 T) (fun r x => torusVelocity r (toUnitTorus x)) pressure t =\n      closedSlabLerayMomentum 0 T (fun r x => torusVelocity r (toUnitTorus x)) t\n  residual_cutoff : ∀ t ∈ Icc 0 T,\n    momentumResidual (Icc 0 T) (fun r x => torusVelocity r (toUnitTorus x)) pressure t =\n      truncatedEulerProjectedResidual periodicLerayHolderLift ψ Λ\n        (approximateTorus t) (approximateResidualTorus t)",
+            "line": 334
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/TruncatedChildStage.lean",
+            "fragment": "L334"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.nonempty_truncatedChildStage",
+        "module": "Euler.Torus.Induction.TruncatedChildStage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.nonempty_truncatedChildStage",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonempty_truncatedChildStage {T Λ : ℝ} (hT : 0 < T)\n    {V RV : Velocity} (approximatePressure : ℝ → EndpointSmoothPotential)\n    (hV : ContDiffOn ℝ ∞ (Function.uncurry V) (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hRV : ContDiffOn ℝ ∞ (Function.uncurry RV) (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hVper : ∀ t ∈ Icc 0 T, SpatiallyPeriodic (V t))\n    (hRVper : ∀ t ∈ Icc 0 T, SpatiallyPeriodic (RV t))\n    (hVodd : ∀ t ∈ Icc 0 T, Function.Odd (V t))\n    (hVdiv : ∀ t ∈ Icc 0 T, ∀ x, divergence (V t) x = 0)\n    (hMom : ∀ t ∈ Icc 0 T, ∀ x, derivWithin (fun r => V r x) (Icc 0 T) t +\n      fderiv ℝ (V t) x (V t x) + gradient (approximatePressure t).lift x = RV t x)\n    {ψ : Vec3 → ℝ} (hEven : Function.Even ψ) :\n    Nonempty (TruncatedChildStage T Λ ψ V RV) := by",
+            "line": 547
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/TruncatedChildStage.lean",
+            "fragment": "L547"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.TruncatedChildStage.exists_cutoffBounds",
+        "module": "Euler.Torus.Induction.TruncatedChildStage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.TruncatedChildStage.exists_cutoffBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_cutoffBounds\n    {ψ : Vec3 → ℝ} (hψ : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0) (hs : ContDiff ℝ ∞ ψ)\n    (hunit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ P : ℕ, 2 ≤ P → ∃ K : ℝ, 0 ≤ K ∧\n      ∀ {T Λ : ℝ}, 0 < T → 1 ≤ Λ → ∀ {V RV : Velocity}\n      (s : TruncatedChildStage T Λ ψ V RV) (approximatePressure : ℝ → EndpointSmoothPotential),\n      ContDiffOn ℝ ∞ (Function.uncurry V) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n      ContDiffOn ℝ ∞ (Function.uncurry RV) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n      (∀ t ∈ Icc 0 T, ∀ x, divergence (V t) x = 0) →\n      (∀ t ∈ Icc 0 T, ∀ x, derivWithin (fun r => V r x) (Icc 0 T) t +\n        fderiv ℝ (V t) x (V t x) + gradient (approximatePressure t).lift x = RV t x) →\n      s.CutoffBounds approximatePressure P C K := by",
+            "line": 707
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/TruncatedChildStage.lean",
+            "fragment": "L707"
+          }
+        }
+      }
+    }
+  ]
+}

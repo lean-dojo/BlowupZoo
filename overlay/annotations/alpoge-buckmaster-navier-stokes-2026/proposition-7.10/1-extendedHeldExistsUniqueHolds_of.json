@@ -1,0 +1,135 @@
+{
+  "id": "ab-ns:proposition-7.10",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: Lean splits the fixed point in two. At each parameter of a certificate in normal form the contraction principle gives exactly one solution of the problem with the force (extendedHeldExistsUniqueHolds_of), and Brouwer's fixed point theorem on the compact convex parameter set gives a parameter at which the force vanishes, β^a(α) + β = 0 (extendedExistsZeroHeldHolds_of, convexCompactFixedPoint). The paper applies the Schauder–Tychonoff theorem to the parameter and the quadratic term together.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 42,
+        "rect": [0.132026, 0.176204, 0.735949, 0.037529]
+      },
+      "title": "Proposition 7.10",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.177856, 0.645765, 0.177856, 0.645765, 0.19975, 0.132026, 0.19975],
+            [0.64432, 0.176204, 0.867975, 0.176204, 0.867975, 0.198058, 0.64432, 0.198058],
+            [0.132026, 0.196451, 0.251619, 0.196451, 0.251619, 0.213733, 0.132026, 0.213733]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedHeldExistsUniqueHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedHeldExistsUnique"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedHeldExistsUniqueHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedHeldExistsUniqueHolds_of (h1 : ContractionFixedPointHolds)\n    (h2 : ExtendedHeldMetricHolds) (h3 : ExtendedHeldMapsToHolds)\n    (h4 : ExtendedHeldContractsHolds) (h5 : ExtendedBorderedInvertibleHolds)\n    (h6 : FreeEquivariantHolds) (h7 : ExtendedInvarianceHolds) :\n    ExtendedHeldExistsUniqueHolds := by",
+            "line": 248
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedHeldExistsUnique.lean",
+            "fragment": "L248"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedExistsZeroHeldHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedExistsZeroHeld"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedExistsZeroHeldHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedExistsZeroHeldHolds_of (h1 : ExtendedHeldExistsUniqueHolds)\n    (h2 : ExtendedMultiplierContinuityHolds) (h3 : ExtendedAdjointEnclosureHolds)\n    (h4 : ExtendedStiffEnclosureHolds) (h5 : Held.TestSetZeroStatement) :\n    ExtendedExistsZeroHeldHolds := by",
+            "line": 166
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedExistsZeroHeld.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Held.convexCompactFixedPoint",
+        "module": "NavierStokes.Unforced.Held.ConvexCompactFixedPoint"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Held.convexCompactFixedPoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem convexCompactFixedPoint : ConvexCompactFixedPointStatement := by",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Held/ConvexCompactFixedPoint.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    }
+  ]
+}

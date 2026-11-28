@@ -1,0 +1,89 @@
+{
+  "id": "informal-torus-euler:a13",
+  "kind": "lemma",
+  "note": "Statement A.13 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 42,
+        "rect": [0.117158, 0.698105, 0.533169, 0.026576]
+      },
+      "title": "Statement A.13: Proposition 8.4: the limits away from the origin",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.698105, 0.168409, 0.698105, 0.168409, 0.724681, 0.117158, 0.724681],
+            [0.181408, 0.698105, 0.650327, 0.698105, 0.650327, 0.724681, 0.181408, 0.724681]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalOffOrigin",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalOffOrigin",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalOffOrigin (T : ℝ) (u : Velocity) : Prop :=\n  HasOffOriginLimits T u ∧ HasOffOriginLimits T (timeDerivative T u)",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HasOffOriginLimits",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HasOffOriginLimits",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasOffOriginLimits (T : ℝ) (f : Velocity) : Prop :=\n  ∀ K : Set Vec3, IsCompact K → K ⊆ offOrigin → ∀ m : ℕ,\n    ∃ (U : Set Vec3) (g : Vec3 → Vec3),\n      IsOpen U ∧ K ⊆ U ∧ U ⊆ offOrigin ∧ ContDiffOn ℝ m g U ∧\n        ∀ j ≤ m, TendstoUniformlyOn\n          (fun t => iteratedFDeriv ℝ j (f t)) (iteratedFDeriv ℝ j g) (𝓝[Ico 0 T] T) K",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    }
+  ]
+}

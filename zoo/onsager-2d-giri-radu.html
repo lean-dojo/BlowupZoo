@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="For every 0 ≤ γ &lt; 1/3 there are weak solutions of the Euler equations on the torus 𝕋² that are not identically zero, have compact support in time, and have velocity in C^γ(ℝₜ × 𝕋²ₓ). Such a solution does not conserve the kinetic energy, and it is a second solution with zero data. Extended…" name="description"/>
+<title>2D Euler: Hölder solutions below 1/3 with compact support in time · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="2D Euler: Hölder solutions below 1/3 with compact support in time · The zoo · BlowupZoo" property="og:title"/>
+<meta content="For every 0 ≤ γ &lt; 1/3 there are weak solutions of the Euler equations on the torus 𝕋² that are not identically zero, have compact support in time, and have velocity in C^γ(ℝₜ × 𝕋²ₓ). Such a solution does not conserve the kinetic energy, and it is a second solution with zero data. Extended…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-nonuniqueness.html">Nonuniqueness of weak solutions</a></p>
+<h1>2D Euler: Hölder solutions below <span class="tex"><span data-latex="1/3">1/3</span></span> with compact support in time</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> nonuniqueness</span><span>not formalized</span><span>Giri and Radu, 2024; first appeared 2023</span></p>
+<p class="lead">For every <span class="tex"><span data-latex="0 \le \gamma &lt; 1/3">0 ≤ <i>γ</i> &lt; 1/3</span></span> there are weak solutions of the Euler equations on the torus <span class="tex"><span data-latex="\mathbb{T}^2">𝕋<sup>2</sup></span></span> that are not identically zero, have compact support in time, and have velocity in <span class="tex"><span data-latex="C^{\gamma}(\mathbb{R}_t \times \mathbb{T}^2_x)"><i>C</i><sup><i>γ</i></sup>(ℝ<sub><i>t</i></sub> × 𝕋<sup>2</sup><sub><i>x</i></sub>)</span></span>. Such a solution does not conserve the kinetic energy, and it is a second solution with zero data. Extended trivially in further variables it gives non-conservative solutions in every dimension <span class="tex"><span data-latex="d \ge 2"><i>d</i> ≥ 2</span></span>.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\partial_t u + \nabla\cdot(u\otimes u) + \nabla p = 0, " data-display="true">∂<sub><i>t</i></sub><i>u</i> + ∇ · (<i>u</i> ⊗ <i>u</i>) + ∇<i>p</i> = 0,</span></span><span class="tex"><span data-latex=" \nabla\cdot u = 0" data-display="true">∇ · <i>u</i> = 0</span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd>2</dd><dt>Domain</dt><dd>the torus <span class="tex"><span data-latex="\mathbb{T}^2">𝕋<sup>2</sup></span></span></dd><dt>Boundary</dt><dd>none</dd><dt>Force</dt><dd>none</dd><dt>Dissipation</dt><dd>none</dd><dt>Data</dt><dd>zero data: weak solutions with velocity in <span class="tex"><span data-latex="C^{\gamma}(\mathbb{R}_t \times \mathbb{T}^2_x)"><i>C</i><sup><i>γ</i></sup>(ℝ<sub><i>t</i></sub> × 𝕋<sup>2</sup><sub><i>x</i></sub>)</span></span>, <span class="tex"><span data-latex="\gamma &lt; 1/3"><i>γ</i> &lt; 1/3</span></span>, and compact support in time</dd><dt>Kind</dt><dd>nonuniqueness<small>A theorem: more than one solution of the stated class from the same data, or a flexibility theorem of convex integration, such as a solution with a prescribed energy profile.</small></dd><dt>Scope</dt><dd>one example<small>An existence statement: one datum, one solution or one computation.</small></dd><dt>Method</dt><dd>convex integration<small>A Nash iteration combined with a Newton iteration: part of the perturbation solves the linearized Euler equations with a force that oscillates in time. This removes the interaction between different directions, which Mikado flows cannot avoid in the plane.</small></dd><dt>Year</dt><dd>2023</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: Hölder spaces on the torus, well-posedness and estimates for the linearized Euler equations (the Newton steps), and the Nash iteration with its transport and commutator estimates; PDEAtlas has weak Euler solutions on <span class="tex"><span data-latex="\mathbb{R}^n">ℝ<sup><i>n</i></sup></span></span> only, no 2D Euler theory in the plane or on the torus, and no convex integration.</p>
+<p class="note"><a href="../open/index.html#open-onsager-2d-giri-radu">An open entry</a> of priority 3.</p>
+<p>The authors remark that, under natural assumptions, these solutions cannot be vanishing viscosity limits of Navier–Stokes solutions, since such limits conserve the energy in two dimensions.</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">see also</span><a href="euler-h-principle-strong-subsolutions.html">Euler on <span class="tex"><span data-latex="\mathbb{T}^2">𝕋<sup>2</sup></span></span>, <span class="tex"><span data-latex="\mathbb{T}^3">𝕋<sup>3</sup></span></span>: Hölder solutions (exponent below <span class="tex"><span data-latex="1/10">1/10</span></span>) near any strong subsolution</a><span class="note">Choffrut's theorem covers <span class="tex"><span data-latex="d = 2"><i>d</i> = 2</span></span> with Hölder exponents below <span class="tex"><span data-latex="1/10">1/10</span></span> and a prescribed energy; Giri and Radu reach every exponent below <span class="tex"><span data-latex="1/3">1/3</span></span> on <span class="tex"><span data-latex="\mathbb{T}^2">𝕋<sup>2</sup></span></span>, for solutions with compact support in time.</span></li><li><span class="type">extends</span><a href="onsager-isett.html">3D Euler: Hölder solutions below <span class="tex"><span data-latex="1/3">1/3</span></span> with compact support in time (Onsager)</a><span class="note">The same statement in two dimensions, which the proof with Mikado flows had left open.</span></li><li><span class="type">its method is used by</span><a href="sqg-onsager-hamiltonian.html">SQG: weak solutions up to the Onsager threshold that do not conserve the Hamiltonian</a><span class="note">The Newton step before the Nash perturbation comes from the proof of the 2D Onsager theorem; both SQG proofs adapt it.</span></li></ul>
+<p class="note"><a href="index.html#zoo-onsager-2d-giri-radu">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>V. Giri and R.-O. Radu, <em>The Onsager conjecture in 2D: a Newton-Nash iteration</em>, Invent. Math. 238 (2024), no. 2, 691–768. <a href="https://arxiv.org/abs/2305.18105v2">arXiv:2305.18105v2</a>. <a href="https://doi.org/10.1007/s00222-024-01291-z">doi:10.1007/s00222-024-01291-z</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="ns-hyperdissipative-above-lions.html"><span>Before in the family</span>Hyperdissipative 3D Navier–Stokes, <span class="tex"><span data-latex="5/4 \le \alpha &lt; 2">5/4 ≤ <i>α</i> &lt; 2</span></span>: nonuniqueness in supercritical spaces</a><a class="next" href="euler-2d-hardy-vorticity.html"><span>After in the family</span>2D Euler: energy-dissipating solutions with vorticity in the Hardy space <span class="tex"><span data-latex="H^p"><i>H</i><sup><i>p</i></sup></span></span>, <span class="tex"><span data-latex="2/3 &lt; p &lt; 1">2/3 &lt; <i>p</i> &lt; 1</span></span></a></nav>
+</main>
+
+</body>
+</html>

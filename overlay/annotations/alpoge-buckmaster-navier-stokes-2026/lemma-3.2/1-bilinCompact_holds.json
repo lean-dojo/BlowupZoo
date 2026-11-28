@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:lemma-3.2",
+  "kind": "lemma",
+  "relation": "narrowMatch",
+  "note": "Narrower: For u in the span of the embedded test fields and τ > 0, the operator v ↦ bilinX τ u v on X is compact. The lemma states it for every u ∈ X, which follows by density, as its proof shows; the setting asks compactness on a dense set only.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.132026, 0.14515, 0.478621, 0.062207]
+      },
+      "title": "Lemma 3.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.14515, 0.610647, 0.14515, 0.610647, 0.163204, 0.132026, 0.163204],
+            [0.437549, 0.167226, 0.562452, 0.167226, 0.562452, 0.18528, 0.437549, 0.18528],
+            [0.132026, 0.190075, 0.27363, 0.190075, 0.27363, 0.207357, 0.132026, 0.207357]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.bilinCompact_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.bilinCompact_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bilinCompact_holds : BilinCompact :=",
+            "line": 255
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="The De Gregorio model on the line has infinitely many exactly self-similar solutions, distinct under rescaling, of the form ω = (T − t)⁻¹ Ω((T − t) x) with odd profiles Ω ∈ H¹(ℝ) supported in [−1, 1] (Theorem 1.1). Exactly one profile is negative on (0, 1): it is the leading eigenfunction of a…" name="description"/>
+<title>De Gregorio model on the line: infinitely many self-similar blowup profiles · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="De Gregorio model on the line: infinitely many self-similar blowup profiles · The zoo · BlowupZoo" property="og:title"/>
+<meta content="The De Gregorio model on the line has infinitely many exactly self-similar solutions, distinct under rescaling, of the form ω = (T − t)⁻¹ Ω((T − t) x) with odd profiles Ω ∈ H¹(ℝ) supported in [−1, 1] (Theorem 1.1). Exactly one profile is negative on (0, 1): it is the leading eigenfunction of a…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-vorticity-1d.html">One-dimensional models of the vorticity equation</a></p>
+<h1>De Gregorio model on the line: infinitely many self-similar blowup profiles</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> finite-time blowup</span><span>not formalized</span><span>Huang, Tong and Wei, 2023; first appeared 2022</span></p>
+<p class="lead">The De Gregorio model on the line has infinitely many exactly self-similar solutions, distinct under rescaling, of the form <span class="tex"><span data-latex="\omega = (T-t)^{-1}\,\Omega((T-t)\,x)"><i>ω</i> = (<i>T</i> − <i>t</i>)<sup>−1</sup> Ω((<i>T</i> − <i>t</i>) <i>x</i>)</span></span> with odd profiles <span class="tex"><span data-latex="\Omega \in H^1(\mathbb{R})">Ω ∈ <i>H</i><sup>1</sup>(ℝ)</span></span> supported in <span class="tex"><span data-latex="[-1, 1]">[−1, 1]</span></span> (Theorem 1.1). Exactly one profile is negative on <span class="tex"><span data-latex="(0,1)">(0, 1)</span></span>: it is the leading eigenfunction of a compact self-adjoint operator and coincides, up to rescaling, with the profile of Chen, Hou and Huang. A countable family consists of the eigenfunctions for positive eigenvalues of this operator, and an uncountable family solves piecewise eigenvalue problems for the same operator.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\omega_t + u\,\omega_x = u_x\,\omega, " data-display="true"><i>ω</i><sub><i>t</i></sub> + <i>u</i> <i>ω</i><sub><i>x</i></sub> = <i>u</i><sub><i>x</i></sub> <i>ω</i>,</span></span><span class="tex"><span data-latex=" u_x = H\omega, " data-display="true"><i>u</i><sub><i>x</i></sub> = <i>Hω</i>,</span></span><span class="tex"><span data-latex=" u(0) = 0" data-display="true"><i>u</i>(0) = 0</span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd>1</dd><dt>Domain</dt><dd>the real line</dd><dt>Boundary</dt><dd>none</dd><dt>Force</dt><dd>none</dd><dt>Dissipation</dt><dd>none</dd><dt>Data</dt><dd>odd self-similar profiles in <span class="tex"><span data-latex="H^1(\mathbb{R})"><i>H</i><sup>1</sup>(ℝ)</span></span> supported in <span class="tex"><span data-latex="[-1, 1]">[−1, 1]</span></span></dd><dt>Kind</dt><dd>finite-time blowup<small>A theorem: a solution stops being regular, or stops existing, at a finite time.</small></dd><dt>Scope</dt><dd>a family<small>An explicit family with parameters, or an open set of data.</small></dd><dt>Singularity</dt><dd>self-similar<small>Expanding, with <span class="tex"><span data-latex="c_l = c_\omega = -1"><i>c</i><sub><i>l</i></sub> = <i>c</i><sub><i>ω</i></sub> = −1</span></span>: the support of the solution is <span class="tex"><span data-latex="|x| \le 1/(T-t)">|<i>x</i>| ≤ 1/(<i>T</i> − <i>t</i>)</span></span>. The profiles of the basic class are smooth in the interior of <span class="tex"><span data-latex="[-1, 1]">[−1, 1]</span></span>.</small></dd><dt>Method</dt><dd>other<small>For <span class="tex"><span data-latex="c_l = c_\omega"><i>c</i><sub><i>l</i></sub> = <i>c</i><sub><i>ω</i></sub></span></span> the profile equation reduces to eigenvalue problems for a compact self-adjoint operator, built from <span class="tex"><span data-latex="(-\Delta)^{-1/2}">(−Δ)<sup>−1/2</sup></span></span>, on odd <span class="tex"><span data-latex="H^1"><i>H</i><sup>1</sup></span></span> functions supported in <span class="tex"><span data-latex="[-1, 1]">[−1, 1]</span></span>: a linear one for the basic class, and a piecewise, nonlinear one solved by a contraction near a sign-changing eigenfunction.</small></dd><dt>Year</dt><dd>2022</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: the logarithmic potential <span class="tex"><span data-latex="(-\Delta)^{-1/2}">(−Δ)<sup>−1/2</sup></span></span> on odd functions supported in <span class="tex"><span data-latex="[-1, 1]">[−1, 1]</span></span>, compactness and self-adjointness of the reduced operator, and the spectral theorem for compact self-adjoint operators; PDEAtlas has the logarithmic potential on the line as a primitive of the Hilbert transform, and the spectral theorem for compact self-adjoint operators, not the reduced operator.</p>
+<p class="note"><a href="../open/index.html#open-de-gregorio-line-profiles">An open entry</a> of priority 1.</p>
+<p>These are exact self-similar solutions with compactly supported profiles of class <span class="tex"><span data-latex="H^1"><i>H</i><sup>1</sup></span></span>, not solutions from smooth data. The existence of the one-signed profile is proved here without computer assistance. The paper says that Jia and Šverák found similar results independently. Its remark that global well-posedness on the circle was proved by Chen refers to a theorem for a class of odd data, not for all smooth data.</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">see also</span><a href="de-gregorio-line.html">De Gregorio model on the line: blowup from smooth data</a><span class="note">The leading eigenfunction is the profile that Chen, Hou and Huang obtained with computer assistance; here it is one of infinitely many.</span></li></ul>
+<p class="note"><a href="index.html#zoo-de-gregorio-line-profiles">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>D. Huang, J. Tong and D. Wei, <em>On self-similar finite-time blowups of the De Gregorio model on the real line</em>, Comm. Math. Phys. 402 (2023), no. 3, 2791–2829. <a href="https://arxiv.org/abs/2209.08232v2">arXiv:2209.08232v2</a>. <a href="https://doi.org/10.1007/s00220-023-04784-9">doi:10.1007/s00220-023-04784-9</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="gclm-dissipative-small-data.html"><span>Before in the family</span>Constantin–Lax–Majda family with dissipation, <span class="tex"><span data-latex="\sigma \ge 1"><i>σ</i> ≥ 1</span></span>: small data blow up on the line only</a><a class="next" href="gclm-holder-exact.html"><span>After in the family</span>Generalized Constantin–Lax–Majda model: exact self-similar Hölder blowup for small <span class="tex"><span data-latex="|a\alpha|">|<i>aα</i>|</span></span></a></nav>
+</main>
+
+</body>
+</html>

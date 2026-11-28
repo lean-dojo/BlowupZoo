@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-6-torus",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states the torus theorem of level 6 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.098044, 0.097845, 0.805576, 0.083254]
+      },
+      "title": "Level 6, on the torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.098631, 0.097845, 0.901361, 0.097845, 0.901361, 0.12072, 0.098631, 0.12072],
+            [0.098631, 0.11294, 0.90362, 0.11294, 0.90362, 0.135815, 0.098631, 0.135815],
+            [0.098044, 0.128034, 0.90136, 0.128034, 0.90136, 0.152077, 0.098044, 0.152077],
+            [0.098631, 0.143129, 0.901969, 0.143129, 0.901969, 0.166004, 0.098631, 0.166004],
+            [0.098631, 0.158224, 0.22379, 0.158224, 0.22379, 0.181099, 0.098631, 0.181099]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11",
+        "module": "Euler.Torus.Theorem11"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11 : Theorem11 :=",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Theorem11.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    }
+  ]
+}

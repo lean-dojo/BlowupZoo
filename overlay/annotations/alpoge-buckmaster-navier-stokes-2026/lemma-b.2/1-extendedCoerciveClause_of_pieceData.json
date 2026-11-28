@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:lemma-b.2",
+  "kind": "lemma",
+  "relation": "broadMatch",
+  "note": "Broader: From admissible weights for the reference profile, the remainder condition RowRestClause, which is (B.21) with constants c and t in place of 3/50 and 1000, and the inequalities of (B.22) in this form, the a priori estimate (7.18) of a certificate, for every α ∈ K, every perturbation, every β and every right-hand side. The data are those of a certificate in the Lean form, and IsExtendedCertificate is not assumed.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 56,
+        "rect": [0.132026, 0.393421, 0.735948, 0.037967]
+      },
+      "title": "Lemma B.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.393421, 0.867974, 0.393421, 0.867974, 0.413689, 0.132026, 0.413689],
+            [0.132026, 0.41276, 0.788995, 0.41276, 0.788995, 0.431388, 0.132026, 0.431388]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedCoerciveClause_of_pieceData {d : ExtendedCertificateData k}\n    (hrad : ∀ j ∈ d.adjointSet, 0 ≤ d.radius j)\n    (hwup : ∀ y, d.weightFn y ≤ d.weightMax)\n    (hactm : ∀ i, AEStronglyMeasurable (fun z : ℝ × Space => d.actuator i z.1 z.2) volume)\n    (hactp : ∀ i, IsTimePeriodic (d.actuator i))\n    (hnorm : ∑ i, periodLIntegral (fun σ y => ‖d.actuator i σ y‖ ^ 2) ≤\n      ENNReal.ofReal (d.actuatorBound ^ 2))\n    (HW : (Fin k → ℝ) → ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)) (D : (Fin k → ℝ) → ℝ)\n    (hmodel : ∀ q ∈ d.params, IsWeakSecondDerivState (d.model q) (HW q) (D q))\n    {C : Type} {nE nM : ℕ} (m : (Fin k → ℝ) → PieceWeights C nE nM)\n    (hs : (Fin k → ℝ) → HarmonicBounds)\n    {c cμ t epsSup epsGradSup ratio : ℝ}\n    (hc : ∀ q ∈ d.params, (m q).c = c) (hcμ : ∀ q ∈ d.params, (m q).cμ = cμ) (ht : 0 ≤ t)\n    (hm : ∀ q ∈ d.params, IsAdmissibleWeak (m q) (d.period q) (hs q) d.weightFn (d.model q) (HW q)\n  …",
+            "line": 782,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L782"
+          }
+        }
+      }
+    }
+  ]
+}

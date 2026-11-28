@@ -1,0 +1,89 @@
+{
+  "id": "ladder:level-4.5-text-exists",
+  "kind": "theorem",
+  "note": "Chapter 34 states in words that the sine data have no global solution of the class, the consequence of the lifespan bound, and the theorem of level 4.5 that has the form of the paper's Theorem 2.1.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.098631, 0.534548, 0.802726, 0.03797]
+      },
+      "title": "Level 4.5, chapter 34, the theorem of the paper",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.798049, 0.534548, 0.901357, 0.534548, 0.901357, 0.557423, 0.798049, 0.557423],
+            [0.098631, 0.549643, 0.875581, 0.549643, 0.875581, 0.572518, 0.098631, 0.572518]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hL : 0 < L) (hω : ω₀.Odd) (hθ : (deriv θ₀).Odd)\n    (hω₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ ω₀ x) (hθ₀ : ∀ x ∈ Icc 0 (L / 2), 0 ≤ deriv θ₀ x)\n    (hI : 0 < moment L θ₀) :\n    ¬ ∃ ω θ : ℝ → ℝ → ℝ,\n      (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x) :=",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.exists_blowup",
+        "module": "HouLuo.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.exists_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_blowup (hL : 0 < L) :\n    ∃ ω₀ θ₀ : ℝ → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ω₀.Periodic L ∧ θ₀.Periodic L ∧\n      ¬ ∃ ω θ : ℝ → ℝ → ℝ,\n        (∀ T > 0, IsSolution L T ω θ) ∧ (∀ x, ω x 0 = ω₀ x) ∧ (∀ x, θ x 0 = θ₀ x) := by",
+            "line": 396
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Blowup.lean",
+            "fragment": "L396"
+          }
+        }
+      }
+    }
+  ]
+}

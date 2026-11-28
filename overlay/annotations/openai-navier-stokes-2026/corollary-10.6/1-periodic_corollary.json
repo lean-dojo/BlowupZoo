@@ -1,0 +1,70 @@
+{
+  "id": "openai-ns:corollary-10.6",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "Close match: Its statement is NavierStokes.PeriodicPaper.breakdownStatement. Fields on the torus are periodic fields on ℝ³, and the supports are intersected with the closed cube. The corollary speaks of the solution, and the statement asserts that one with these properties exists; a competing global solution must have periodic velocity and pressure.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "citation": {
+        "id": "openai-navier-stokes-2026",
+        "type": "report",
+        "title": "Finite time blowup for Navier–Stokes",
+        "author": [
+          {
+            "literal": "OpenAI"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026]
+          ]
+        },
+        "URL": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+      },
+      "location": {
+        "page": 125,
+        "rect": [0.135685, 0.273154, 0.72863, 0.127249]
+      },
+      "title": "Corollary 10.6",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "openai-navier-stokes-2026",
+          "bytes": 2959204,
+          "physical_page_count": 166
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.periodic_corollary",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodic_corollary : breakdownStatement := by",
+            "line": 307
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L307"
+          }
+        }
+      }
+    }
+  ]
+}

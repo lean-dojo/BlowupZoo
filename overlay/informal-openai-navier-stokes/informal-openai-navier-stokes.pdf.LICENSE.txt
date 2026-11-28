@@ -1,0 +1,12 @@
+informal-openai-navier-stokes.pdf
+
+"Finite-time blowup for the forced Navier–Stokes equations: the proof in words" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/openai-navier-stokes.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+521955 bytes, sha256 95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d.
+
+SPDX-License-Identifier: Apache-2.0

@@ -1,0 +1,91 @@
+{
+  "id": "ch1:section-6.5:data",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "For a profile with P.Spec and c̄_l > 0, a truncation cutoff and ν ≥ 1: smooth data that vanish outside the radius 2ν, admissible for Theorem 5 with S₀ = 2ν, whose support reaches the radius ν, with a smooth square root of the temperature and E_in,m < E*.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 120,
+        "rect": [0.155556, 0.769562, 0.688889, 0.092356]
+      },
+      "title": "Part I, Section 6.5: the initial data",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.769562, 0.844437, 0.769562, 0.844437, 0.785783, 0.155556, 0.785783],
+            [0.155556, 0.78324, 0.844445, 0.78324, 0.844445, 0.803678, 0.155556, 0.803678],
+            [0.155556, 0.799208, 0.717114, 0.799208, 0.717114, 0.817966, 0.155556, 0.817966],
+            [0.171843, 0.818771, 0.324887, 0.818771, 0.324887, 0.840438, 0.171843, 0.840438],
+            [0.337348, 0.82184, 0.56171, 0.82184, 0.56171, 0.839215, 0.337348, 0.839215],
+            [0.574171, 0.818772, 0.668055, 0.818772, 0.668055, 0.83806, 0.574171, 0.83806],
+            [0.680516, 0.821135, 0.828151, 0.821135, 0.828151, 0.83806, 0.680516, 0.83806],
+            [0.155556, 0.841361, 0.558346, 0.841361, 0.558346, 0.861918, 0.155556, 0.861918]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_smooth_admissibleData",
+        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_smooth_admissibleData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)\n    (hχ : IsTruncationCutoff χ) (hν : 1 ≤ ν) :\n    ∃ ω₀ θ₀ a₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ContDiff ℝ ∞ a₀ ∧\n      (∀ x, ω₀ (coordinateReflection 0 x) = -ω₀ x) ∧\n      (∀ x, θ₀ (coordinateReflection 0 x) = θ₀ x) ∧\n      (∀ x, a₀ (coordinateReflection 0 x) = a₀ x) ∧\n      (∀ x : ℝ^2, 2 * ν ≤ ‖x‖ → ω₀ x = 0 ∧ θ₀ x = 0 ∧ a₀ x = 0) ∧\n      (∀ x : ℝ^2, θ₀ x = a₀ x ^ 2) ∧\n      (∀ (k : ℕ) (α : ℝ≥0), α ≤ 1 → IsAdmissibleData ν (2 * ν) k α ω₀ θ₀) ∧\n      (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) ∧\n      modifiedEnergy ν (PerturbationState.ofScalars\n          (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n          (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n        ENNReal.ofReal energyThreshold := by",
+            "line": 698
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L698"
+          }
+        }
+      }
+    }
+  ]
+}

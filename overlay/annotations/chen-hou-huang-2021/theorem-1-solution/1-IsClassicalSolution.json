@@ -1,0 +1,91 @@
+{
+  "id": "chh:theorem-1:solution",
+  "relation": "closeMatch",
+  "note": "DeGregorioBlowup.IsClassicalSolution (close match): Readings (R2) and (R3): the vorticity is C¹ in (x, t) on ℝ × [0, T) and compactly supported at every time, u_x = Hω holds at every point with H a principal value, u(0, t) = 0, and (1.3) holds at every point, with the right time derivative at t = 0. The class asks for no uniqueness. DeGregorioBlowup.IsClassicalSolutionFrom (close match): Reading (R9): the class of classical solutions from a datum in which deGregorio_blowup_extended proves the solution unique. On every [0, T′] with T′ < T the vorticity vanishes outside one bounded interval. The paper relies on standard local well-posedness and does not name a class.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/1905.06387v3",
+      "version": "v3",
+      "sha256": "e1c3108e031104063baaec79c78107f1d2938770334a963fe6a730027f553d6e",
+      "citation": {
+        "id": "chen-hou-huang-2021",
+        "type": "article-journal",
+        "title": "On the finite time blowup of the De Gregorio model for the 3D Euler equations",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Huang",
+            "given": "De"
+          }
+        ],
+        "container-title": "Communications on Pure and Applied Mathematics",
+        "volume": "74",
+        "issue": "6",
+        "page": "1282-1350",
+        "issued": {
+          "date-parts": [
+            [2021]
+          ]
+        },
+        "DOI": "10.1002/cpa.21991",
+        "URL": "https://arxiv.org/abs/1905.06387v3"
+      },
+      "identifiers": {
+        "arxiv": "1905.06387v3"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.158495, 0.168646, 0.68291, 0.032781]
+      },
+      "title": "Theorem 1: the solution of (1.3) with a = 1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-huang-2021",
+          "bytes": 1522650,
+          "physical_page_count": 86,
+          "quads": [
+            [0.62026, 0.168646, 0.841405, 0.168646, 0.841405, 0.186276, 0.62026, 0.186276],
+            [0.158495, 0.183798, 0.173171, 0.183798, 0.173171, 0.201427, 0.158495, 0.201427]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorioBlowup.IsClassicalSolution",
+        "module": "DeGregorio.Comparator.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorioBlowup.IsClassicalSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalSolution (T : ℝ) (w : ℝ → ℝ → ℝ) : Prop where\n  regular : ContDiffOn ℝ 1 (Function.uncurry w) (univ ×ˢ Ico 0 T)\n  compact_support : ∀ t ∈ Ico 0 T, HasCompactSupport (w · t)\n  equation : ∃ u ux : ℝ → ℝ → ℝ,\n    (∀ t ∈ Ico 0 T, ∀ x, HasHilbertTransformAt (w · t) x (ux x t)) ∧\n    (∀ t ∈ Ico 0 T, u 0 t = 0 ∧ ∀ x, HasDerivAt (u · t) (ux x t) x) ∧\n    (∀ t ∈ Ico 0 T, ∀ x,\n      derivWithin (w x ·) (Ici 0) t + u x t * deriv (w · t) x = ux x t * w x t)",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Comparator/Definitions.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    }
+  ]
+}

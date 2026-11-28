@@ -1,0 +1,876 @@
+{
+  "id": "informal-openai-navier-stokes:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The leading profile: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116498, 0.083773, 0.318869, 0.060402]
+      },
+      "title": "Section 3: The leading profile",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.083773, 0.377589, 0.083773, 0.377589, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.435367, 0.119607, 0.435367, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.nonempty_profileData",
+        "module": "NavierStokes.Profiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.nonempty_profileData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonempty_profileData : Nonempty ProfileData := by",
+            "line": 264
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles.lean",
+            "fragment": "L264"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SimilarityCoordinates.exists_positive_solution",
+        "module": "NavierStokes.Profiles.Similarity.Coordinates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SimilarityCoordinates.exists_positive_solution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_positive_solution {a τ : ℝ} (ha : 0 < a) (ha1 : a < 1)\n    (hτ : 0 < τ) (z : ℝ) : ∃ q : ℝ, 0 < q ∧ forwardScalar a z q = τ := by",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Similarity/Coordinates.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStress.radialDivergence_pullback",
+        "module": "NavierStokes.Profiles.Residual.Leading.Stress"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStress.radialDivergence_pullback",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialDivergence_pullback {h b : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)\n    (k : ℝ) {S : Field} {p : SimilarityProfile.PhysicalPoint} (hp : p.1 < 1)\n    (hS : DifferentiableAt ℝ S (inner h p)) :\n    radialDivergence k (pullback h b S) p = SimilarityProfile.q h p ^ (b - 1 / 2) *\n      (Real.sqrt (2 * (inner h p).1) * partialX S (inner h p) +\n        k * S (inner h p) / Real.sqrt (2 * (inner h p).1)) := by",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/Stress.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ProfileHistories.Profiles.angularLag_integrated",
+        "module": "NavierStokes.Profiles.Histories.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ProfileHistories.Profiles.angularLag_integrated",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem angularLag_integrated (h : ℝ) {p : Point} (hp : p ∈ D.carrier)\n    (hX : p.1 ≠ 0) (hH : P.H p ≠ 0) :\n    P.angularLag h p = -P.W h p +\n      ((1 - h) * P.I p - axialExponent h * p.2 * parameterPartial P.I p -\n        coordinateFactor p.2 * parameterPartial P.J p +\n          2 * (h - axialExponent h) * p.2 * P.J p) / (p.1 * P.H p) := by",
+            "line": 637
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Histories/Basic.lean",
+            "fragment": "L637"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ActivationStocks.profiles_stocks_congr",
+        "module": "NavierStokes.Profiles.Activation.Stocks"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ActivationStocks.profiles_stocks_congr",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profiles_stocks_congr {D E : RadialDomain} (P : Profiles D) (Q : Profiles E)\n    (h : ℝ) {J : Set ℝ} (hJ : IsOpen J) {X η : ℝ} (hη : η ∈ J)\n    (hp : (X, η) ∈ D.carrier) (hq : (X, η) ∈ E.carrier) (hX : 0 < X)\n    (hf : P.f (X, η) = Q.f (X, η)) (hfne : Q.f (X, η) ≠ 0)\n    (hu : P.U (X, η) = Q.U (X, η))\n    (hH : ∀ r ξ, ξ ∈ J → profileHistory P r (X, ξ) = profileHistory Q r (X, ξ)) :\n    profileStockOne P h (X, η) = profileStockOne Q h (X, η) ∧\n      profileStockTwo P h (X, η) = profileStockTwo Q h (X, η) := by",
+            "line": 722
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Activation/Stocks.lean",
+            "fragment": "L722"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ConeAlgebra.true_cone_iff",
+        "module": "NavierStokes.Profiles.Cone.Algebra"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ConeAlgebra.true_cone_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem true_cone_iff {P J v : ℝ} (hv : 2 < v) :\n    (2 < P ∧ v < coneBound P J) ↔\n      (v < P ∧ (v - 2) * J ^ 2 < 2 * (P - v) ^ 2) := by",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/Algebra.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+        "module": "NavierStokes.Profiles.Moments.ProfileMoments"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.FiveProfileMoments.exists_normalized_repair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_normalized_repair (P : PositiveInterval) (b : ℝ) (hb : GoodExponent b) :\n    ∃ (g : Coeff → Coeff) (ε C : ℝ), 0 < ε ∧ 0 < C ∧\n      ContDiffOn ℝ ∞ g (Metric.ball 0 ε) ∧ g 0 = 0 ∧\n      ∀ d ∈ Metric.ball (0 : Coeff) ε,\n        normalizedMap P b (g d) = d ∧ ‖g d‖ ≤ C * ‖d‖ ∧ ‖fderiv ℝ g d‖ ≤ C ∧\n        ∀ x : ℝ, 0 < x → 0 < x ^ b + e P (g d) x := by",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Moments/ProfileMoments.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PreparedOutgoing.exists_prepared",
+        "module": "NavierStokes.Profiles.Outgoing.PreparedOutgoing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PreparedOutgoing.exists_prepared",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_prepared : Nonempty PreparedProfile := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Outgoing/PreparedOutgoing.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.RadialHeatProfile.forward_radial_heat_equation",
+        "module": "NavierStokes.Profiles.Radial.HeatProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.RadialHeatProfile.forward_radial_heat_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forward_radial_heat_equation {a t r : ℝ} (ha : 1 < a) (ht : t < 1) (hr : 0 < r) :\n    deriv (fun t ↦ radialProfile a (1 - t) r) t =\n      iteratedDeriv 2 (radialProfile a (1 - t)) r + deriv (radialProfile a (1 - t)) r / r -\n        radialProfile a (1 - t) r / r ^ 2 := by",
+            "line": 530
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Radial/HeatProfile.lean",
+            "fragment": "L530"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TerminalCone.profile_cone_margin",
+        "module": "NavierStokes.Profiles.Terminal.Cone"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TerminalCone.profile_cone_margin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profile_cone_margin (d : OutgoingTail.TailData) (hsmall : SmallTail d)\n    {K δ eta : ℝ} (hK : 32 ≤ K) (hδ : 0 ≤ δ) (hδ' : δ ≤ 5 / 2)\n    (heta : eta ∈ Icc (-1 : ℝ) 1) :\n    2 + d.h < TerminalEdgeFactor.profileSpeed (TerminalPressure.releasedNormalization d K) d\n      (Real.log K - 1 / 5) (eta, δ) ∧\n    TerminalEdgeFactor.profileSpeed (TerminalPressure.releasedNormalization d K) d\n      (Real.log K - 1 / 5) (eta, δ) ≤ 2 + 2 * d.h ∧\n    3 / 2 ≤ TerminalEdgeFactor.profileConeGap (TerminalPressure.releasedNormalization d K) d\n      (Real.log K - 1 / 5) (eta, δ) := by",
+            "line": 381
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Terminal/Cone.lean",
+            "fragment": "L381"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AxisContraction.exists_controlled_profiles",
+        "module": "NavierStokes.Profiles.Axis.Natural.Bounds.Contraction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AxisContraction.exists_controlled_profiles",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_controlled_profiles\n    (I : AxisCoefficientSpace.Window) {ε : ℝ} (hε : 0 < ε)\n    (χ : AxisCoefficientSpace.AxisSpace I ε)\n    (d : AxisData (AxisCoefficientSpace.AxisSpace I ε))\n    (M : ℝ) (hM : 0 ≤ M) :\n    let O := coefficientOperators I hε\n    let S := AxisResolvent.naturalResolvent I hε χ\n    let Q := AxisResolvent.naturalOperator I hε χ\n    let x₀ := referencePair O d S\n    ∃ Λ₀ : ℝ, 0 < Λ₀ ∧ ∀ Λ : ℝ, Λ₀ ≤ Λ →\n      ∀ a : AxisCoefficientSpace.AxisSpace I ε, ‖a‖ ≤ M →\n      ∃ x : AxisCoefficientSpace.AxisSpace I ε × AxisCoefficientSpace.AxisSpace I ε,\n        ‖x - x₀‖ ≤ 1 ∧\n        ‖x - x₀‖ ≤ remainderBound O d S (‖x₀‖ + 1) M (by positivity) hM / (2 * Λ) ∧\n  …",
+            "line": 623,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Axis/Natural/Bounds/Contraction.lean",
+            "fragment": "L623"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NaturalEntrance.exists_entranceProfile",
+        "module": "NavierStokes.Profiles.Natural.Entrance"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NaturalEntrance.exists_entranceProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_entranceProfile {h j σ δ : ℝ} {P0 : ℝ → ℝ}\n    (d : AnalyticInputs h j σ P0) (hsmall : NaturalAxisRange.Parameters h j)\n    (hσ : 0 < σ) (hP0 : ContDiff ℝ ∞ P0) (hδ : 0 < δ)\n    (hcut : ∀ η ∈ Icc (-1 : ℝ) 1, |NaturalAxisData.Z h j P0 η| ≤ δ →\n      99 / 100 < NaturalAxisData.chi h j σ η) :\n    ∃ M : ℝ, 0 < M ∧ ∀ Λ : ℝ, M ≤ Λ → ∀ C : ℝ,\n      entranceNormalization d Λ δ ≤ C → Nonempty (EntranceProfile d Λ C) := by",
+            "line": 1109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Natural/Entrance.lean",
+            "fragment": "L1109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ActivationContinuation.exists_continuation",
+        "module": "NavierStokes.Profiles.Activation.Continuation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ActivationContinuation.exists_continuation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_continuation {h j σ ν : ℝ} {P0 : ℝ → ℝ}\n    (d : AnalyticInputs h j σ P0) (hsmall : NaturalAxisData.SmallParameters h j)\n    (hσ : 0 < σ) (hP0 : ContDiff ℝ ∞ P0) (hν : 0 < ν)\n    (hcut : ∀ η ∈ Icc (-1 : ℝ) 1, |NaturalAxisData.Z h j P0 η| ≤ ν →\n      99 / 100 < NaturalAxisData.chi h j σ η) :\n    ∃ M : ℝ, 1 ≤ M ∧ ∀ Λ : ℝ, ∀ hΛ : 0 < Λ, M ≤ Λ →\n      ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ C : ℝ, C0 ≤ C →\n        ∃ E : NaturalEntrance.EntranceProfile d Λ C,\n          ∀ N : ℕ, ∀ ε : ℝ, 0 < ε → Nonempty (ContinuationWitness E hΛ hsmall hP0 N ε) := by",
+            "line": 957
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Activation/Continuation.lean",
+            "fragment": "L957"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MatchingDebtBounds.exists_ordered_matching_continuation",
+        "module": "NavierStokes.Profiles.Matching.DebtBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MatchingDebtBounds.exists_ordered_matching_continuation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_ordered_matching_continuation (F : OutgoingProfile.Profile) (N : ℕ)\n    {rho : ℝ} (hrho : 0 < rho) (hradius : rho ≤ NominalProfile.resetSolver.radius) :\n    ∃ eps : ℝ, 0 < eps ∧ eps ≤ 1 ∧\n      ∀ j : ℝ, |j| ≤ eps → ∀ hj : NaturalAxisData.SmallParameters F.data.h j,\n      ∀ prep : NominalProfile.AxisPreparation F j,\n      ∀ nu : ℝ, 0 < nu →\n      (∀ eta ∈ Icc (-1 : ℝ) 1, |NaturalAxisData.Z F.data.h j F.axisDatum eta| ≤ nu →\n        99 / 100 < NaturalAxisData.chi F.data.h j prep.sigma eta) →\n      ∃ Λ0 : ℝ, 1 ≤ Λ0 ∧ ∀ Λ : ℝ, ∀ hΛ : 0 < Λ, Λ0 ≤ Λ →\n        ∃ T : ℝ, ∃ hT : 0 < T, ∃ C0 : ℝ, 1 ≤ C0 ∧ ∀ C : ℝ, C0 ≤ C →\n          ∃ hΛlarge : prep.scaleBound ≤ Λ,\n          ∃ hClarge : NaturalEntrance.entranceNormalization prep.inputs Λ prep.delta ≤ C,\n          ∃ E : NaturalEntrance.EntranceProfile prep.inputs Λ C,\n          ∀ J : ℕ, ∀ epsilon : ℝ, 0 < epsilon →\n  …",
+            "line": 767,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Matching/DebtBounds.lean",
+            "fragment": "L767"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalConeAssembly.exists_nominal_cone",
+        "module": "NavierStokes.Profiles.Cone.NominalAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalConeAssembly.exists_nominal_cone",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_nominal_cone :\n    ∃ (F : Profile) (W : NominalProfile.Witness F), Certificate W := by",
+            "line": 1404
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/NominalAssembly.lean",
+            "fragment": "L1404"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TrueConeLoop.exists_family_choices",
+        "module": "NavierStokes.Profiles.Cone.TrueLoop"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TrueConeLoop.exists_family_choices",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_family_choices {X : Type*} [TopologicalSpace X]\n    (a m p₁ p₂ : X → ℝ) {K B : Set X} (hK : IsCompact K) (hB : IsCompact B)\n    (ha : Continuous a) (hm : Continuous m) (hp₁ : Continuous p₁) (hp₂ : Continuous p₂)\n    (haK : ∀ x ∈ K, 0 < a x) (hPK : ∀ x ∈ K, 2 < p₁ x + p₂ x * m x)\n    (htrueB : ∀ x ∈ B, 2 < nominalSpeed (a x) (m x)) :\n    Nonempty (FamilyChoices a m p₁ p₂ K B) := by",
+            "line": 446
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/TrueLoop.lean",
+            "fragment": "L446"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TrueConeLoop.family_pointwise_properties",
+        "module": "NavierStokes.Profiles.Cone.TrueLoop"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TrueConeLoop.family_pointwise_properties",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem family_pointwise_properties (a m p₁ p₂ : E → ℝ) {K B : Set E}\n    (c : FamilyChoices a m p₁ p₂ K B)\n    (hrelaxed : ∀ x ∈ K, nominalSpeed (a x) (m x) <\n      coneBound (p₁ x + p₂ x * m x) (p₂ x - p₁ x * m x)) :\n    ∀ x ∈ K,\n      Function.Periodic (fun φ ↦ familyA a m p₂ c.d c.delta (ne_of_gt c.d_pos) c.delta_pos (x, φ))\n          1 ∧\n      Function.Periodic (fun φ ↦ familyC a m p₂ c.d c.delta (ne_of_gt c.d_pos) c.delta_pos (x, φ))\n          1 ∧\n      (∫ φ in (0 : ℝ)..1, familyA a m p₂ c.d c.delta (ne_of_gt c.d_pos) c.delta_pos (x, φ)) = a x ∧\n      (∫ φ in (0 : ℝ)..1, familyC a m p₂ c.d c.delta (ne_of_gt c.d_pos) c.delta_pos (x, φ)) =\n          a x * m x ∧\n      ∀ φ, InAdmissibleCone (p₁ x) (p₂ x)\n        (familyA a m p₂ c.d c.delta (ne_of_gt c.d_pos) c.delta_pos (x, φ))\n  …",
+            "line": 609,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Cone/TrueLoop.lean",
+            "fragment": "L609"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ModulatedCone.Repaired.exists_with_moment_repair",
+        "module": "NavierStokes.Profiles.Modulated.Cone"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ModulatedCone.Repaired.exists_with_moment_repair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_with_moment_repair {D D' : RadialDomain}\n    (W : Core.PositiveInterval) (r : TrueConeRealization a m p₁ p₂ K B) (f E U : Field)\n    (hK : IsCompact K) (hKW : ∀ p ∈ K, p.1 ∈ Icc W.left W.right)\n    (ha : ContDiff ℝ ∞ a) (hm : ContDiff ℝ ∞ m)\n    (hp₁ : ContDiff ℝ ∞ p₁) (hp₂ : ContDiff ℝ ∞ p₂)\n    (hf : ContDiff ℝ ∞ f) (hE : ContDiff ℝ ∞ E) (hU : ContDiff ℝ ∞ U)\n    (haK : ∀ p ∈ K, 0 < a p)\n    (S : Set Point) (hS : IsCompact S) (hSW : ∀ p ∈ S, W.right ≤ p.1)\n    (haNom : ∀ p ∈ K ∪ S, a p = angularShear E p)\n    (hbNom : ∀ p ∈ K ∪ S, a p * m p = signedAxialShear E U p)\n    (hrelaxed : ∀ p ∈ K, TrueConeLoop.nominalSpeed (a p) (m p) <\n      ConeAlgebra.coneBound (p₁ p + p₂ p * m p) (p₂ p - p₁ p * m p))\n    (hScone : ∀ p ∈ S, TrueConeLoop.InAdmissibleCone (p₁ p) (p₂ p) (a p) (a p * m p))\n    (P : ℝ → Profiles D) (Q : Profiles D')\n  …",
+            "line": 1119,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Modulated/Cone.lean",
+            "fragment": "L1119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.stress_zero_before",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.stress_zero_before",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stress_zero_before {p : Point} (hX : 0 ≤ p.1)\n    (hbefore : p.1 ≤ NominalConeAssembly.activeLeft W)\n    (hη : p.2 ∈ Icc (-1 : ℝ) 1) : stress v.profiles F.data.h p = 0 := by",
+            "line": 1045
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L1045"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.stress_zero_after",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.stress_zero_after",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stress_zero_after {p : Point} (hX : NominalConeAssembly.activeRight W ≤ p.1)\n    (hη : p.2 ∈ Icc (-1 : ℝ) 1) : stress v.profiles F.data.h p = 0 := by",
+            "line": 499
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L499"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.stress_ne_zero",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.stress_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stress_ne_zero (hcone : FullTrueCone v) {p : Point}\n    (hl : NominalConeAssembly.activeLeft W < p.1)\n    (hr : p.1 < NominalConeAssembly.activeRight W) (hη : p.2 ∈ Icc (-1 : ℝ) 1) :\n    stress v.profiles F.data.h p ≠ 0 := by",
+            "line": 531
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L531"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.closed_shear_positive",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.closed_shear_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem closed_shear_positive (hcone : FullTrueCone v) {eta y : ℝ}\n    (hη : eta ∈ Icc (-1 : ℝ) 1) (hy : y ∈ Icc (leftEdge W) (rightEdge W)) :\n    0 < logShearA v.profiles (eta, y) ∧ 2 < logSpeed v.profiles (eta, y) := by",
+            "line": 818
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L818"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.inner_direction_positive",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.inner_direction_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inner_direction_positive (hcone : FullTrueCone v) :\n    ∃ G : EdgeFactor (Icc (-1 : ℝ) 1) (W.controls.activationTime ^ 2)\n        (leftChart (leftEdge W) (logStress v.profiles F.data.h)),\n      (∀ eta ∈ Icc (-1 : ℝ) 1, 0 < (G.coefficient (eta, 0)).1) ∧\n      HasTrueDirectionCollar (Icc (-1 : ℝ) 1)\n        (leftChart (leftEdge W) (logStress v.profiles F.data.h)) G.coefficient\n        (leftChart (leftEdge W) (logSpeed v.profiles))\n        (leftChart (leftEdge W) (logSlope v.profiles)) G.width := by",
+            "line": 919
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L919"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.outer_direction_positive",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.outer_direction_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem outer_direction_positive :\n    ∃ G : EdgeFactor (Icc (-1 : ℝ) 1) 4\n        (rightChart (rightEdge W) (logStress v.profiles F.data.h)),\n      (∀ eta ∈ Icc (-1 : ℝ) 1, 0 < (G.coefficient (eta, 0)).1) ∧\n      HasTrueDirectionCollar (Icc (-1 : ℝ) 1)\n        (rightChart (rightEdge W) (logStress v.profiles F.data.h)) G.coefficient\n        (rightChart (rightEdge W) (logSpeed v.profiles))\n        (rightChart (rightEdge W) (logSlope v.profiles)) G.width := by",
+            "line": 940
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L940"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ModulatedProfileAssembly.Witness.fields_outside",
+        "module": "NavierStokes.Profiles.Modulated.ProfileAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ModulatedProfileAssembly.Witness.fields_outside",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fields_outside {p : Point} (hp : p.1 ∉ Ioo d.modulation.left (repairPatch W).right) :\n    v.profiles.f p = W.profiles.f p ∧ v.profiles.U p = W.profiles.U p := by",
+            "line": 696
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Modulated/ProfileAssembly.lean",
+            "fragment": "L696"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalProfile.Witness.five_moments",
+        "module": "NavierStokes.Profiles.Assembly.Nominal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalProfile.Witness.five_moments",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem five_moments {eta : ℝ} (hη : eta ∈ HeatedOutgoing.parameterDomain) :\n    FiveMomentCertificate W.U W.E (OutgoingDilation.powerH F W.controls.radius) (F.axisDatum eta)\n        eta := by",
+            "line": 804
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Assembly/Nominal.lean",
+            "fragment": "L804"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalProfile.Witness.pressure_canonical",
+        "module": "NavierStokes.Profiles.Assembly.Nominal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalProfile.Witness.pressure_canonical",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressure_canonical {X eta : ℝ} (hX : 0 ≤ X) (hη : eta ∈ HeatedOutgoing.parameterDomain) :\n    W.Pi (X, eta) = -(1 / 2 : ℝ) * ∫ x in Ioi X, W.E (x, eta) ^ 2 / x := by",
+            "line": 813
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Assembly/Nominal.lean",
+            "fragment": "L813"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalProfile.Witness.heat_agreement",
+        "module": "NavierStokes.Profiles.Assembly.Nominal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalProfile.Witness.heat_agreement",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heat_agreement {p : Point} (hX : W.controls.heatJoin < p.1)\n    (hη : p.2 ∈ HeatedOutgoing.parameterDomain) :\n    W.U p = HeatedOutgoing.U F W.controls.radius p ∧\n    W.E p = HeatedOutgoing.E F W.controls.radius W.heat.physical.coefficients p ∧\n    W.Pi p = HeatedOutgoing.Pi F W.controls.radius W.heat.physical.coefficients p := by",
+            "line": 837
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Assembly/Nominal.lean",
+            "fragment": "L837"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalProfile.Witness.seed_agreement",
+        "module": "NavierStokes.Profiles.Assembly.Nominal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalProfile.Witness.seed_agreement",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem seed_agreement {p : Point} (hX : 0 ≤ p.1) (hp : p.1 ≤ Xi) :\n    W.f p = W.controls.seedProfiles.f p ∧ W.U p = W.controls.seedProfiles.U p ∧\n      W.Pi p = W.controls.seedProfiles.pressure p := by",
+            "line": 829
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Assembly/Nominal.lean",
+            "fragment": "L829"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.NominalProfile.Controls.seed_activation",
+        "module": "NavierStokes.Profiles.Assembly.NominalSplice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.NominalProfile.Controls.seed_activation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem seed_activation {p : Point} (hη : p.2 ∈ ReferencePath.parameterInterval)\n    (hp : p.1 ≤ (4 / A.scale) * Real.exp c.referenceWidth) :\n    c.seedF p = StressActivation.FromReference.f A.referenceInput\n      c.activationTime c.kappa c.referenceWidth p ∧\n    c.seedU p = StressActivation.FromReference.U A.referenceInput\n      c.activationTime c.kappa c.referenceWidth p :=",
+            "line": 689
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Assembly/NominalSplice.lean",
+            "fragment": "L689"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.weighted_bounds",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.weighted_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weighted_bounds (hcone : FullTrueCone v) :\n    ActiveAnnulusWeight.WeightedBounds (Icc (-1 : ℝ) 1)\n      (W.controls.activationTime ^ 2) (leftEdge W) (rightEdge W)\n      (logStress v.profiles F.data.h) := by",
+            "line": 589
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L589"
+          }
+        }
+      }
+    }
+  ]
+}

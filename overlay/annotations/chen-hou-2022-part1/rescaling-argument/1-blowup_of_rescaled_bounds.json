@@ -1,0 +1,142 @@
+{
+  "id": "ch1:rescaling-argument",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Lean proves the rescaling argument for a rescaled solution that stays near the profile, under two inequalities that the paper does not display, both fields of NumericalBounds: c̄_ω + 100 E* < 0, and |ω̄(x)| > 200 E* at some point. The physical lifetime is then finite and the sup norm of the physical vorticity tends to infinity.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 93,
+        "rect": [0.155556, 0.743552, 0.688892, 0.031315]
+      },
+      "title": "Part I, from the stability estimates to finite time blowup",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.682232, 0.743552, 0.844448, 0.743552, 0.844448, 0.759772, 0.682232, 0.759772],
+            [0.155556, 0.758646, 0.767466, 0.758646, 0.767466, 0.774867, 0.155556, 0.774867]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup_of_rescaled_bounds (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0))\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (hprofile : ENNReal.ofReal (200 * energyThreshold) < supNormOn upperHalfPlane P.vorticity) :\n    0 < (blowupRescaling P cω).lifetime ∧\n      IsClassicalVorticityStreamSolutionOn\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero)\n        (Ico 0 (blowupRescaling P cω).lifetime) ∧\n      (∀ x, (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).vorticity x 0 =\n          sol.vorticity x 0 ∧\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).temperature x 0 =\n          sol.temperature x 0) ∧\n      (∀ t ∈ Ico 0 (blowupRescaling P cω).lifetime,\n  …",
+            "line": 161,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [153, 153]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  vorticityRate_add_lt : n.vorticityRate + 100 * (energyThreshold : ℝ) < 0",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NumericalBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle",
+        "lines": [411, 411]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NumericalBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  profilePoint : ∃ x ∈ upperHalfPlane, 200 * (energyThreshold : ℝ) < |P.vorticity x|",
+            "line": 411
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L411"
+          }
+        }
+      }
+    }
+  ]
+}

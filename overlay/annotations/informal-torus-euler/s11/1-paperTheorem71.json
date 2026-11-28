@@ -1,0 +1,1312 @@
+{
+  "id": "informal-torus-euler:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Passing the shear from one wave to the next: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116516, 0.479274, 0.571931, 0.060404]
+      },
+      "title": "Section 11: Passing the shear from one wave to the next",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.166995, 0.479274, 0.688447, 0.479274, 0.688447, 0.510155, 0.166995, 0.510155],
+            [0.116516, 0.515109, 0.342712, 0.515109, 0.342712, 0.539678, 0.116516, 0.539678]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperTheorem71",
+        "module": "Euler.Torus.Paper.SequenceStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperTheorem71",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperTheorem71 :\n    ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n      1 ≤ b ∧ Monotone threshold ∧ threshold 1 ≤ N₁ ∧\n      (∀ q ≥ 1, 0 < threshold q ∧\n        4 * (frequencyExponent b (q + 1) : ℝ) ^ 3 ≤ Real.log (threshold q)) ∧\n      ∀ N ≥ N₁, ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P) (T : ℝ),\n        P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n          P.strengthConstant = 18 * Real.exp 3 ∧ PaperTheorem71Conclusions c.construction T := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/SequenceStatements.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTheorem71Conclusions",
+        "module": "Euler.Torus.Paper.SequenceStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTheorem71Conclusions",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PaperTheorem71Conclusions (T : ℝ) : Prop where\n  startup :\n    U 0 = fun _ => stationaryShear (couplingRatioOfGain (4 * Real.log (freq 3)))\n  initial_activations : time 1 = 0 ∧ time 2 = 0\n  activation_strict : ∀ j : ℕ, time (j + 2) < time (j + 3)\n  stage_slab : S 0 = 1 ∧ ∀ j : ℕ,\n    S (j + 1) = time (j + 1) + 2 * (freq j ^ (-1 / 8 : ℝ) * (4 * Real.log (freq (j + 3))) ^ 3)\n  stage_regular : ∀ n : ℕ,\n    ContDiffOn ℝ ∞ (Function.uncurry (U n)) (Icc 0 (S n) ×ˢ (univ : Set Vec3)) ∧\n      IsLabelFlowOn (U n) (c.stage n).flow (Icc 0 (S n)) ∧\n      ∀ t ∈ Icc 0 (S n), SpatiallyPeriodic (U n t) ∧ Function.Odd (U n t) ∧\n        (∀ x, divergence (U n t) x = 0) ∧\n        RealTorusFourierBand (2 * freq n ^ 5) (c.stages.torusVelocity n t)\n  stage_size : ∀ n : ℕ, ∀ t ∈ Icc 0 (S n),\n    ‖c.stages.torusVelocity n t‖ ≤ freq n ∧\n      (∀ x, ‖c.stages.residual n t x‖ ≤ freq (n + 1) ^ (-3 : ℝ)) ∧\n      ∀ x : Vec3,\n        let F := fderiv ℝ ((c.stage n).flow 0 t) x\n        let G := fderiv ℝ ((c.stage n).flow t 0) ((c.stage n).flow 0 t x)\n        ‖F‖ ≤ freq n ∧ ‖G‖ ≤ freq n ∧\n          G.comp F = .id ℝ Vec3 ∧ F.comp G = .id ℝ Vec3\n  pressure_upper : ∀ n : ℕ, ∀ t ∈ Icc 0 (S n), ∀ x v : Vec3,\n    ⟪v, fderiv ℝ (gradient ((c.stage n).pressure t)) x v⟫_ℝ ≤\n      (∑ i ∈ Finset.range n, (freq i)⁻¹) * ‖v‖ ^ 2\n  central_gradient : ∀ j : ℕ, ∀ t ∈ Icc (time (j + 1)) (S (j + 1)),\n    fderiv ℝ (U (j + 1) t) 0 =\n      fderiv ℝ (U j t) 0 +\n        c.centralWaves.cutoff (j + 1) t •\n          (innerSL ℝ (c.centralWaves.waveVector (j + 1) t)).smulRight (c.centralWaves.amplitude (j + 1) t) +\n        c.centralWaves.error (j + 1) t ∧\n      ‖c.centralWaves.error (j + 1) t‖ ≤ freq (j + 1) ^ (-1 / 4 : ℝ)\n  crossing_window : ∀ j : ℕ,\n    0 ≤ time (j + 2) - time (j + 1) ∧\n      time (j + 2) - time (j + 1) ≤ inductionHalfLength freq j ∧\n      ∀ t ∈ Icc (time (j + 2)) (S (j + 1)), c.centralWaves.cutoff (j + 1) t = 1\n  strength_constant : 2 ≤ c.centralWaves.strengthConstant\n  crossing_values : ∀ j : ℕ,\n    let t := time (j + 2)\n    let E := frame (c.centralWaves.waveVector (j + 1)) (c.centralWaves.amplitude (j + 1)) t\n    let B := fderiv ℝ (U j t) (0 : Vec3)\n    let ν := entry E B 0 1\n    let η := entry E B 2 1\n    let σ := ‖c.centralWaves.amplitude (j + 1) t‖ * ‖c.centralWaves.waveVector (j + 1) t‖\n    η / ν = couplingRatioOfGain (4 * Real.log (freq (j + 3))) ∧\n      Real.pi ≤ ν ∧ ν ≤ 4 * Real.pi ∧\n      c.centralWaves.strengthConstant⁻¹ * freq (j + 1) ^ (1 / 4 : ℝ) ≤ σ ∧\n      σ ≤ c.centralWaves.strengthConstant * freq (j + 1) ^ (1 / 4 : ℝ) *\n        (4 * Real.log (freq (j + 3))) ^ 2\n  lifetime : 0 < T ∧ Tendsto time atTop (𝓝 T) ∧ ∀ j, T < S j\n  oscillation_support : ∀ j : ℕ, ∀ t ∈ Icc 0 (S (j + 1)), ∀ x,\n    O (j + 1) t x ≠ 0 → ∃ n : Fin 3 → ℤ, dist (latticeVector n) x ≤ (freq j)⁻¹\n  oscillation_small : ∀ j : ℕ, ∀ t ∈ Icc 0 (S (j + 1)), ∀ x,\n    ‖O (j + 1) t x‖ ≤ (freq (j + 1))⁻¹\n  increment : ∀ j m : ℕ, m ≤ c.stages.order (j + 1) → ∀ t ∈ Icc 0 (S (j + 1)),\n    let V := U (j + 1) t - U j t - O (j + 1) t\n    SpatialHolderHalf m V ∧ spatialHolderHalfNorm m V ≤ (freq (j + 1))⁻¹\n  oscillation_before_activation : ∀ j ≥ 2, ∀ t ∈ Icc 0 (time j), O j t = 0",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/SequenceStatements.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperTheorem71_of_construction",
+        "module": "Euler.Torus.Paper.SequenceStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperTheorem71_of_construction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperTheorem71_of_construction\n    (hFrequency : (4 : ℝ) ^ (16 : ℕ) ≤ P.frequency 0)\n    (hStartup : c.base.stationary.velocity =\n      fun _ => stationaryShear (couplingRatioOfGain (4 * Real.log (P.frequency 3)))) :\n    ∃ T : ℝ, PaperTheorem71Conclusions c T := by",
+            "line": 208
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/SequenceStatements.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerParameters where\n  exponentParameter : ℕ\n  threshold : ℕ → ℝ\n  order : ℕ → ℕ\n  frequency : ℕ → ℝ\n  exponentParameter_ge : 1 ≤ exponentParameter\n  initial_order : order 1 = 1\n  initial_threshold : threshold 1 ≤ frequency 0\n  frequency_step : ∀ i, frequency (i + 1) = frequency i ^ frequencyExponent exponentParameter (order (i + 1))\n  order_maximum : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ order (i + 1) + 1 ∧ threshold s ≤ frequency i}\n    (order (i + 2))\n  threshold_pos : ∀ s, 1 ≤ s → 0 < threshold s\n  threshold_floor : ∀ s, 1 ≤ s →\n    4 * (frequencyExponent exponentParameter (s + 1) : ℝ) ^ 3 ≤ Real.log (threshold s)\n  strengthConstant : ℝ\n  strengthConstant_ge : 2 ≤ strengthConstant\n  comparisonConstant : ℕ\n  comparisonConstant_ge : 240 ≤ comparisonConstant",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.LifetimeBounds",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.LifetimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LifetimeBounds (P : InductiveEulerParameters) : Prop where\n  first : inductionHalfLength P.frequency 0 ≤ 1 / 4\n  step : ∀ j, 0 < inductionHalfLength P.frequency j ∧\n    inductionHalfLength P.frequency j ≤ P.frequency j ^ (-1 / 16 : ℝ) ∧\n    4 * inductionHalfLength P.frequency (j + 1) ≤ inductionHalfLength P.frequency j",
+            "line": 219
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.exists_lifetime_threshold",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.exists_lifetime_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lifetime_threshold : ∃ N : ℝ, ∀ P : InductiveEulerParameters,\n    N ≤ P.frequency 0 → P.LifetimeBounds := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStage",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStage",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerStage (P : InductiveEulerParameters) (n : ℕ) (activation : ℝ) where\n  torusVelocity : ℝ → C(Labels, Vec3)\n  pressure : Pressure\n  flow : ℝ → Velocity\n  smooth_velocity : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => torusVelocity z.1 (toUnitTorus z.2))\n    (Icc 0 (P.slab n activation) ×ˢ (univ : Set Vec3))\n  odd_velocity : ∀ t ∈ Icc 0 (P.slab n activation), Function.Odd (fun x => torusVelocity t (toUnitTorus x))\n  divergence_free : ∀ t ∈ Icc 0 (P.slab n activation), ∀ x,\n    divergence (fun y => torusVelocity t (toUnitTorus y)) x = 0\n  velocity_band : ∀ t ∈ Icc 0 (P.slab n activation), RealTorusFourierBand (2 * P.frequency n ^ 5) (torusVelocity t)\n  velocity_bound : ∀ t ∈ Icc 0 (P.slab n activation), ‖torusVelocity t‖ ≤ P.frequency n\n  smooth_pressure : ContDiffOn ℝ ∞ (Function.uncurry pressure) (Icc 0 (P.slab n activation) ×ˢ (univ : Set Vec3))\n  periodic_pressure : ∀ t ∈ Icc 0 (P.slab n activation), SpatiallyPeriodic (pressure t)\n  mean_zero_pressure : ∀ t ∈ Icc 0 (P.slab n activation), (∫ x in centeredCell, pressure t x) = 0\n  poisson : ∀ t ∈ Icc 0 (P.slab n activation), ∀ x, divergence (gradient (pressure t)) x =\n    -LinearMap.trace ℝ Vec3 ((fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x).comp\n      (fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x)).toLinearMap\n  projected_eq : ∀ t ∈ Icc 0 (P.slab n activation),\n    momentumResidual (Icc 0 (P.slab n activation)) (fun r x => torusVelocity r (toUnitTorus x)) pressure t =\n      closedSlabLerayMomentum 0 (P.slab n activation) (fun r x => torusVelocity r (toUnitTorus x)) t\n  residual_bound : ∀ t ∈ Icc 0 (P.slab n activation), ∀ x,\n    ‖momentumResidual (Icc 0 (P.slab n activation)) (fun r y => torusVelocity r (toUnitTorus y)) pressure t x‖ ≤\n      ((P.frequency (n + 1))⁻¹)^3\n  deformation : DeformationOn (fun t x => torusVelocity t (toUnitTorus x)) flow (P.slab n activation) (P.frequency n)\n  pressure_hessian : ∀ t ∈ Icc 0 (P.slab n activation), ∀ x v : Vec3,\n    ⟪v, fderiv ℝ (gradient (pressure t)) x v⟫_ℝ ≤ (∑ i ∈ Finset.range n, (P.frequency i)⁻¹) * ‖v‖ ^ 2",
+            "line": 263
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerWave",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerWave",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerWave (P : InductiveEulerParameters) (n : ℕ)\n    {tOld t : ℝ} (parent : InductiveEulerStage P n tOld)\n    (child : InductiveEulerStage P (n + 1) t) (next : ℝ) where\n  oscillation : Velocity\n  waveVector : ℝ → Vec3\n  amplitude : ℝ → Vec3\n  cutoff : ℝ → ℝ\n  error : ℝ → Vec3 →L[ℝ] Vec3\n  center : CenterWaveOn (fun r => fderiv ℝ (parent.velocity r) 0) waveVector amplitude t\n    (P.slab (n + 1) t) (P.frequency n ^ 9)\n  activation_step : 0 ≤ next - t ∧ next - t ≤ inductionHalfLength P.frequency n\n  oscillation_bound : ∀ r ∈ Icc 0 (P.slab (n + 1) t), ∀ x, ‖oscillation r x‖ ≤ (P.frequency (n + 1))⁻¹\n  correction_bound : ∀ m ≤ P.order (n + 1), ∀ r ∈ Icc 0 (P.slab (n + 1) t),\n    let v := child.velocity r - parent.velocity r - oscillation r\n    SpatialHolderHalf m v ∧ spatialHolderHalfNorm m v ≤ (P.frequency (n + 1))⁻¹\n  oscillation_vanishes : 2 ≤ n + 1 → ∀ r ∈ Icc 0 t, oscillation r = 0\n  oscillation_support : ∀ r ∈ Icc 0 (P.slab (n + 1) t), ∀ x, oscillation r x ≠ 0 →\n    ∃ z : Fin 3 → ℤ, dist (latticeVector z) x ≤ (P.frequency n)⁻¹\n  gradient_split : ∀ r ∈ Icc t (P.slab (n + 1) t),\n    fderiv ℝ (child.velocity r) 0 = fderiv ℝ (parent.velocity r) 0 +\n      cutoff r • (innerSL ℝ (waveVector r)).smulRight (amplitude r) + error r\n  error_bound : ∀ r ∈ Icc t (P.slab (n + 1) t), ‖error r‖ ≤ P.frequency (n + 1) ^ (-1 / 4 : ℝ)\n  cutoff_complete : ∀ r ∈ Icc next (P.slab (n + 1) t), cutoff r = 1\n  strength_at_crossing :\n    P.strengthConstant⁻¹ * P.frequency (n + 1) ^ (1 / 4 : ℝ) ≤ ‖waveVector next‖ * ‖amplitude next‖ ∧\n    ‖waveVector next‖ * ‖amplitude next‖ ≤\n      P.strengthConstant * P.frequency (n + 1) ^ (1 / 4 : ℝ) * (4 * Real.log (P.frequency (n + 3))) ^ 2\n  coupling_at_crossing :\n    let ν := entry (frame waveVector amplitude next) (fderiv ℝ (parent.velocity next) 0) 0 1\n    Real.pi ≤ ν ∧ ν ≤ 4 * Real.pi\n  ratio_at_crossing :\n    let B := fderiv ℝ (parent.velocity next) 0\n    let E := frame waveVector amplitude next\n    entry E B 2 1 / entry E B 0 1 = couplingRatioOfGain (4 * Real.log (P.frequency (n + 3)))",
+            "line": 335
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerTip (P : InductiveEulerParameters) (n : ℕ) where\n  olderActivation : ℝ\n  activation : ℝ\n  nextActivation : ℝ\n  older : InductiveEulerStage P n olderActivation\n  parent : InductiveEulerStage P (n + 1) activation\n  wave : InductiveEulerWave P n older parent nextActivation\n  activation_nonnegative : 0 ≤ activation\n  slab_le_parent : P.slab (n + 1) activation ≤ P.slab n olderActivation",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerBase",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerBase",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerBase (P : InductiveEulerParameters) where\n  stationary : InductiveEulerStage P 0 0\n  first : InductiveEulerStage P 1 0\n  wave : InductiveEulerWave P 0 stationary first 0\n  initial_coupling :\n    entry (frame wave.waveVector wave.amplitude 0) (fderiv ℝ (stationary.velocity 0) 0) 0 1 = 2 * Real.pi",
+            "line": 419
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L419"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStep",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStep",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerStep {P : InductiveEulerParameters} {n : ℕ}\n    (p : InductiveEulerTip P n) where\n  physical : PhysicalAmplification (Icc p.nextActivation (P.slab (n + 2) p.nextActivation)) p.nextActivation\n  window : ℝ\n  crossing : physical.GrowingCrossing window (P.frequency (n + 2)) (P.frequency (n + 2) ^ (-3 / 4 : ℝ))\n    (couplingRatioOfGain (4 * Real.log (P.frequency (n + 4))))\n  child : InductiveEulerStage P (n + 2) p.nextActivation\n  wave : InductiveEulerWave P (n + 1) p.parent child crossing.crossing\n  physical_window : physical.clock window = P.slab (n + 2) p.nextActivation\n  window_ge : 2 ≤ window\n  preceding_vector : physical.kp = p.wave.waveVector\n  preceding_amplitude : physical.ap = p.wave.amplitude\n  older_gradient : ∀ t ∈ Icc p.nextActivation (P.slab (n + 2) p.nextActivation), physical.B t = fderiv ℝ (p.older.velocity t) 0\n  preceding_error : ∀ t ∈ Icc p.nextActivation (P.slab (n + 2) p.nextActivation), physical.E t = p.wave.error t\n  current_vector : crossing.waveVector = wave.waveVector\n  current_amplitude : crossing.amplitude = wave.amplitude\n  prescribed_ratio : physical.ratio = couplingRatioOfGain (4 * Real.log (P.frequency (n + 3)))\n  comparison_ratio : (P.comparisonConstant : ℝ) * physical.ratio ≤ 1\n  comparison_error : (P.comparisonConstant : ℝ) * window ^ P.comparisonConstant * physical.errorSize ≤ physical.ratio",
+            "line": 458
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L458"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerPrefix",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerPrefix",
+            "kind": "inductive"
+          },
+          "snippet": {
+            "text": "inductive InductiveEulerPrefix (P : InductiveEulerParameters) (h : P.LifetimeBounds) :\n    (n : ℕ) → InductiveEulerTip P n → Type where\n  | initial (base : InductiveEulerBase P) : InductiveEulerPrefix P h 0 (base.tip h)\n  | append {n : ℕ} {p : InductiveEulerTip P n} (prior : InductiveEulerPrefix P h n p)\n      (step : InductiveEulerStep p) : InductiveEulerPrefix P h (n + 1) (step.tip h)",
+            "line": 498
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L498"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerConstruction",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerConstruction",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerConstruction (P : InductiveEulerParameters) where\n  lifetime : P.LifetimeBounds\n  base : InductiveEulerBase P\n  successor : ∀ (n : ℕ) (p : InductiveEulerTip P n),\n    InductiveEulerPrefix P lifetime n p → InductiveEulerStep p",
+            "line": 696
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L696"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerPrefix.next_coupling_bounds",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerPrefix.next_coupling_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem next_coupling_bounds (hLarge : Real.exp 4 ≤ P.frequency 0)\n    {I : Set ℝ} {start window scale peak : ℝ} {w : PhysicalAmplification I start}\n    (d : w.GrowingCrossing window scale peak (scheduledCrossingRatio P.frequency (n + 1)))\n    (hfirst : w.firstCoupling = p.exitCoupling) (hratio : w.ratio = scheduledCrossingRatio P.frequency n) :\n    Real.pi ≤ w.physicalNu d.waveVector d.amplitude d.crossing ∧\n      w.physicalNu d.waveVector d.amplitude d.crossing ≤ 4 * Real.pi := by",
+            "line": 660
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L660"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerConstruction.stages",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerConstruction.stages",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stages : InductiveEulerStages where\n  -- the schedule\n  exponentParameter := P.exponentParameter\n  threshold := P.threshold\n  order := P.order\n  frequency := P.frequency\n  exponentParameter_ge := P.exponentParameter_ge\n  initial_order := P.initial_order\n  initial_threshold := P.initial_threshold\n  frequency_step := P.frequency_step\n  order_maximum := P.order_maximum\n  threshold_pos := P.threshold_pos\n  threshold_floor := P.threshold_floor\n  -- the activation times and the ends of the time slabs\n  activation := c.activation\n  slab := c.slab\n  activation_zero := c.activation_zero\n  first_activation := c.activation_one\n  second_activation := c.activation_two\n  slab_base := rfl\n  slab_step _ := rfl\n  activation_step n := (c.tip n).wave.activation_step\n  -- the fields of the stages, with (T1) and the bounds of (T2) for the velocity and the residual\n  torusVelocity n := (c.stage n).torusVelocity\n  residual n := (c.stage n).residual\n  oscillation := c.oscillation\n  smooth n := (c.stage n).smooth_velocity\n  odd n := (c.stage n).odd_velocity\n  divergence_free n := (c.stage n).divergence_free\n  velocity_bound n := (c.stage n).velocity_bound\n  velocity_band n := (c.stage n).velocity_band\n  projected_residual n t ht := ((c.stage n).projected_eq t ht).symm\n  residual_bound n := (c.stage n).residual_bound\n  -- the increments (7.4), from the waves\n  oscillation_bound n := (c.tip n).wave.oscillation_bound\n  correction_bound n m hm t ht := by\n    change SpatialHolderHalf m ((c.tip n).parent.velocity t - (c.stage n).velocity t -\n      (c.tip n).wave.oscillation t) ∧ spatialHolderHalfNorm m\n      ((c.tip n).parent.velocity t - (c.stage n).velocity t - (c.tip n).wave.oscillation t) ≤\n        (P.frequency (n + 1))⁻¹\n    rw [← c.older_velocity n]\n    exact (c.tip n).wave.correction_bound m hm t ht\n  oscillation_vanishes n hn := by\n    cases n with\n    | zero => omega\n    | succ j => exact (c.tip j).wave.oscillation_vanishes hn\n  oscillation_support n := (c.tip n).wave.oscillation_support",
+            "line": 798
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L798"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerConstruction.centralWaves",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerConstruction.centralWaves",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def centralWaves : InductiveEulerCentralWaves c.stages where\n  -- the waves at the origin, with the splitting (T4) and the values (7.3)\n  waveVector := c.waveVector\n  amplitude := c.amplitude\n  cutoff := c.cutoff\n  error := c.error\n  strengthConstant := P.strengthConstant\n  strengthConstant_ge := P.strengthConstant_ge\n  gradient_split n t ht := by\n    change fderiv ℝ ((c.tip n).parent.velocity t) 0 = fderiv ℝ ((c.stage n).velocity t) 0 +\n      (c.tip n).wave.cutoff t • (innerSL ℝ ((c.tip n).wave.waveVector t)).smulRight ((c.tip n).wave.amplitude t) +\n      (c.tip n).wave.error t\n    rw [← c.older_velocity n]\n    exact (c.tip n).wave.gradient_split t ht\n  error_bound n := (c.tip n).wave.error_bound\n  cutoff_complete n := (c.tip n).wave.cutoff_complete\n  strength_at_crossing n := (c.tip n).wave.strength_at_crossing\n  coupling_at_crossing n := by\n    change Real.pi ≤ entry (frame (c.tip n).wave.waveVector (c.tip n).wave.amplitude (c.tip n).nextActivation)\n      (fderiv ℝ ((c.stage n).velocity (c.tip n).nextActivation) 0) 0 1 ∧\n      entry (frame (c.tip n).wave.waveVector (c.tip n).wave.amplitude (c.tip n).nextActivation)\n        (fderiv ℝ ((c.stage n).velocity (c.tip n).nextActivation) 0) 0 1 ≤ 4 * Real.pi\n    rw [← c.older_velocity n]\n    exact (c.tip n).wave.coupling_at_crossing\n  -- the amplification data and the growing wave of each step, with their equations\n  comparisonConstant := P.comparisonConstant\n  comparisonConstant_ge := P.comparisonConstant_ge\n  window n := (c.selectedStep n).window\n  physical n := (c.selectedStep n).physical\n  crossing n := (c.selectedStep n).crossing\n  physical_window n := (c.selectedStep n).physical_window\n  window_ge n := (c.selectedStep n).window_ge\n  preceding_vector n := (c.selectedStep n).preceding_vector\n  preceding_amplitude n := (c.selectedStep n).preceding_amplitude\n  older_gradient n t ht := by\n    change (c.selectedStep n).physical.B t = fderiv ℝ ((c.stage n).velocity t) 0\n    rw [← c.older_velocity n]\n    exact (c.selectedStep n).older_gradient t ht\n  preceding_error n := (c.selectedStep n).preceding_error\n  current_vector n := (c.selectedStep n).current_vector\n  current_amplitude n := (c.selectedStep n).current_amplitude\n  crossing_time n := (c.activation_crossing n).symm\n  prescribed_ratio n := (c.selectedStep n).prescribed_ratio\n  comparison_ratio n := (c.selectedStep n).comparison_ratio\n  comparison_error n := (c.selectedStep n).comparison_error",
+            "line": 854
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L854"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.stationaryInductiveEulerStage",
+        "module": "Euler.Torus.Induction.StageConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.stationaryInductiveEulerStage",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stationaryInductiveEulerStage (P : InductiveEulerParameters)\n    (hs : |couplingRatioOfGain (4 * Real.log (P.frequency 3))| ≤ 1)\n    (hfreq : 1 + 4 * Real.pi ≤ P.frequency 0) : InductiveEulerStage P 0 0 := by\n  let s := couplingRatioOfGain (4 * Real.log (P.frequency 3))\n  have htwo : 2 ≤ P.frequency 0 := by linarith only [hfreq, Real.pi_gt_three]\n  have hfreq₁ : 0 ≤ P.frequency 1 := by\n    rw [P.frequency_step 0]\n    positivity\n  have hT1 := stationaryShear_base_T1 (s := s) (show 1 ≤ P.frequency 0 by linarith only [htwo])\n  have hvelocity : (fun (_ : ℝ) x => stationaryShearTorus s (toUnitTorus x)) =\n      (fun _ => stationaryShear s) := by\n    funext t x\n    exact stationaryShearTorus_lift s x\n  have hres (t : ℝ) : momentumResidual (Icc 0 1) (fun _ => stationaryShear s) (fun _ _ => 0) t = 0 :=\n    funext (stationaryShear_closed_residual s t)\n  refine {\n    torusVelocity := fun _ => stationaryShearTorus s\n    pressure := fun _ _ => 0\n    flow := fun r t => stationaryShearFlow s (t - r)\n    smooth_velocity := ?_\n    odd_velocity := ?_\n    divergence_free := ?_\n    velocity_band := ?_\n    velocity_bound := ?_\n    smooth_pressure := contDiffOn_const\n    periodic_pressure := fun _ _ _ _ => rfl\n    mean_zero_pressure := fun _ _ => integral_zero _ _\n    poisson := ?_\n    projected_eq := ?_\n    residual_bound := ?_\n    deformation := ?_\n    pressure_hessian := ?_ }\n  -- (T1): the shear is smooth, odd and divergence free\n  · change ContDiffOn ℝ ∞ (Function.uncurry (fun (_ : ℝ) x =>\n      stationaryShearTorus s (toUnitTorus x))) (Icc 0 1 ×ˢ (univ : Set Vec3))\n    rw [hvelocity]\n    exact hT1.1\n  · intro t _\n    simp only [stationaryShearTorus_lift]\n    exact odd_stationaryShear s\n  · intro t _ x\n    simp only [stationaryShearTorus_lift]\n    exact divergence_stationaryShear s x\n  -- (T1): its only Fourier modes are `±e₁`, which lie in the band\n  · intro t _ k hk\n    have hcomplex : (fun z => periodicComplexifyVector (stationaryShearTorus s z)) =\n        stationaryShearComplexTorus s := by\n      funext z\n      obtain ⟨x, rfl⟩ := toUnitTorus_surjective z\n      rw [stationaryShearTorus_lift, stationaryShearComplexTorus_lift]\n    rw [hcomplex]\n    exact hT1.2.2.2.2 k (fun hmem => (not_lt_of_ge ((mem_frequencyBand _ _).mp hmem)) hk)\n  -- (T2): the velocity is at most `2 ≤ λ₀`\n  · intro t _\n    apply (ContinuousMap.norm_le (stationaryShearTorus s) (by linarith only [htwo])).mpr\n    intro z\n    obtain ⟨x, rfl⟩ := toUnitTorus_surjective z\n    rw [stationaryShearTorus_lift]\n    exact (norm_stationaryShear_le hs x).trans htwo\n  -- the zero pressure solves the Poisson equation, and the residual and its projection vanish\n  …",
+            "line": 965,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StageConstruction.lean",
+            "fragment": "L965"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_parentVelocityJetBounds",
+        "module": "Euler.Torus.Induction.ParentVelocityEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_parentVelocityJetBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_parentVelocityJetBounds :\n    ∃ V : ℕ → ℝ, (∀ n, 0 ≤ V n) ∧\n      ∀ (g : C(Labels, Vec3)) {D : ℝ}, 1 ≤ D → RealTorusFourierBand (4 * D) g →\n        (∀ x, ‖fderiv ℝ (fun y => g (toUnitTorus y)) x‖ ≤ D) →\n        ∀ n k : ℕ, 1 ≤ k → k ≤ n → ∀ x,\n          ‖iteratedFDeriv ℝ k (fun y => g (toUnitTorus y)) x‖ ≤ V n * D ^ k := by",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ParentVelocityEstimates.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_parentDerivedLowBounds",
+        "module": "Euler.Torus.Induction.ParentVelocityEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_parentDerivedLowBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_parentDerivedLowBounds :\n    ∃ N : ℝ, 1 ≤ N ∧\n      ∀ {T freq freqnext : ℝ}, 0 < T → N ≤ freq → 1 ≤ freqnext →\n        ∀ (U R : ℝ → C(Labels, Vec3)) (A : ℝ → HalfHolder Labels Vec3),\n          let u : Velocity := fun t x => U t (toUnitTorus x)\n          ContDiffOn ℝ ∞ (Function.uncurry u) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n          (∀ t ∈ Icc 0 T, ‖U t‖ ≤ freq ∧ RealTorusFourierBand (2 * freq ^ 5) (U t)) →\n          (∀ t ∈ Icc 0 T, ‖R t‖ ≤ freqnext ^ (-3 : ℝ)) →\n          (∀ t ∈ Icc 0 T, ∀ x, HalfHolder.eval (toUnitTorus x) (A t) = fderiv ℝ (u t) x (u t x)) →\n          (∀ t ∈ Icc 0 T, ∀ x, HasDerivWithinAt (fun r => u r x)\n            (-HalfHolder.eval (toUnitTorus x) (endpointStrongSpatialLeray (A t)) +\n              R t (toUnitTorus x)) (Icc 0 T) t) →\n          ∀ t ∈ Icc 0 T, ∀ x : Vec3,\n            ‖fderiv ℝ (u t) x‖ ≤ freq ^ 9 ∧\n  …",
+            "line": 721,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ParentVelocityEstimates.lean",
+            "fragment": "L721"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveFirstWaveSelection",
+        "module": "Euler.Torus.Induction.FirstWaveSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveFirstWaveSelection",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveFirstWaveSelection (P : InductiveEulerParameters) (a : ℕ) where\n  exponent_ge : 6 ≤ a\n  time_pos : 0 < P.slab 1 0\n  time_le_one : P.slab 1 0 ≤ 1\n  base_size : 1 + 4 * Real.pi ≤ P.frequency 0\n  tilt_small : |P.firstWaveTilt| ≤ 1\n  gain_ge_one : 1 ≤ 4 * Real.log (P.frequency 3)\n  shear_small : P.slab 1 0 * ‖stationaryShearGradient P.firstWaveTilt‖ ≤ 1 / 8\n  origin : FirstWaveOrigin P.firstWaveTilt (P.slab 1 0) (P.frequency 1)\n  onSlab : (stationaryInductiveEulerStage P tilt_small base_size).OnSlab time_pos\n    (firstWaveLaunchCovector (P.frequency 1))",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/FirstWaveSelection.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_inductiveFirstWaveSelection_threshold",
+        "module": "Euler.Torus.Induction.FirstWaveSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_inductiveFirstWaveSelection_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductiveFirstWaveSelection_threshold :\n    ∃ N : ℝ, 4 ≤ N ∧ ∀ (P : InductiveEulerParameters), N ≤ P.frequency 0 →\n      P.LifetimeBounds → ∀ a : ℕ, 6 ≤ a → Nonempty (InductiveFirstWaveSelection P a) := by",
+            "line": 389
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/FirstWaveSelection.lean",
+            "fragment": "L389"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip.SelectedLaterInput",
+        "module": "Euler.Torus.Induction.LaterWaveSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip.SelectedLaterInput",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SelectedLaterInput (Cenv : ℝ) (a : ℕ) where\n  time_pos : 0 < T₊\n  time_le_one : T₊ ≤ 1\n  radiusExponent_ge_six : 6 ≤ a\n  parent_frequency_ge_four : 4 ≤ P.frequency (n + 1)\n  window : p.LaterWindow\n  selection : p.LaterSelection window\n  carrier_nonzero : p.laterCarrier selection ≠ 0\n  carrier_transport : EqOn (labelWaveVector p.parent.flow 0 0 (p.laterCarrier selection))\n    selection.crossing.waveVector A₊\n  carrier_bound : ‖p.laterCarrier selection‖ ≤ D₊ * λ₊\n  parent : p.parent.OnSlab time_pos (p.laterCarrier selection)\n  seed : SeedOn (fun t x => fderiv ℝ (p.parent.velocity t) (p.parent.flow 0 t x))\n    (fun t x => labelWaveVector p.parent.flow 0 x (p.laterCarrier selection) t)\n    selection.crossing.amplitude p.nextActivation T₊ (Radius(a)) D₊ (Slope(Cenv))\n  regularity : seed.HierarchyRegularity window.physical.rate Width\n  seed_even : ∀ t ∈ A₊, Function.Even (seed.amplitude t)",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/LaterWaveSelection.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip.exists_selectedLaterInput_threshold",
+        "module": "Euler.Torus.Induction.LaterWaveSelection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip.exists_selectedLaterInput_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_selectedLaterInput_threshold (C : ℝ) (hC : 2 ≤ C) :\n    ∃ (C₀ : ℕ) (N Cenv : ℝ) (A : ℕ), 240 ≤ C₀ ∧ 4 ≤ N ∧ 0 ≤ Cenv ∧ 6 ≤ A ∧\n      ∀ {P : InductiveEulerParameters} {n : ℕ} (p : InductiveEulerTip P n) {h : P.LifetimeBounds},\n        InductiveEulerPrefix P h n p → N ≤ P.frequency 0 → P.strengthConstant = C →\n        P.comparisonConstant = C₀ → ∀ a : ℕ, A ≤ a → Nonempty (p.SelectedLaterInput Cenv a) := by",
+            "line": 474
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/LaterWaveSelection.lean",
+            "fragment": "L474"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.stepDepth",
+        "module": "Euler.Torus.Induction.StepNumericalBudgets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.stepDepth",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stepDepth (P : InductiveEulerParameters) (i : ℕ) : ℕ :=\n  6 * frequencyExponent P.exponentParameter (P.order (i + 2))",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StepNumericalBudgets.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledPhysicalStage",
+        "module": "Euler.Torus.Induction.ScheduledPhysicalStage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledPhysicalStage",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ScheduledPhysicalStage (parent : InductiveEulerStage P i activationOld)\n    {geom : ParentGeometry hT parent.velocity parent.flow k}\n    (b : PhysicalApproximationData geom parent.pressure (P.stepDepth i))\n    (properties : PhysicalApproximationProperties b) (a : ℕ) where\n  symbol : Vec3 → ℝ\n  cutoff : TruncatedChildStage (P.slab (i + 1) activation)\n    ((P.frequency i ^ frequencyExponent P.exponentParameter (P.order (i + 1))) ^ 5)\n    symbol b.velocity b.residual\n  C : ℝ\n  K : ℝ\n  Cmean : ℝ\n  B : ℝ\n  Γ : ℝ\n  jetPower : ℕ\n  cutoffBounds : cutoff.CutoffBounds (b.potential properties) (P.stepDepth i) C K\n  bounds : PhysicalWaveApproximationBounds parent activation b.velocity b.residual\n    b.oscillation b.meanCorrection (b.potential properties) (Γ * D ^ P.exponentParameter) Cmean\n  cutoff_nonneg : 0 ≤ C\n  tail_nonneg : 0 ≤ K\n  tail_le_parent : K ≤ P.frequency i\n  mean_le_parent : Cmean ≤ P.frequency i\n  step_le_child : Γ * D ^ P.exponentParameter ≤ childFrequency ^ (1 / 32 : ℝ)\n  cutoff_le_next : max 2 ((2 * C) ^ (2 : ℕ)) ≤ P.frequency (i + 2)\n  parent_le_scale : P.frequency i ≤ D\n  radius_pos : 0 < r a\n  jet_nonneg : 0 ≤ B\n  radius_inv : (r a)⁻¹ ≤ D ^ a\n  carrier_le : ‖k‖ ≤ D * childFrequency\n  flow_exponent : max a 1 + (max a 1 + jetPower) + 1 ≤ P.exponentParameter\n  flow_constant : 1 + 40 * B ≤ Γ\n  jets : cutoff.PulledBackProfileJetBounds parent.flow b.profileVelocity childFrequency (r a) width B D jetPower\n  center : ∀ t ∈ Icc activation (P.slab (i + 1) activation),\n    ‖fderiv ℝ (b.oscillationRemainder t) 0‖ + ‖fderiv ℝ (b.meanCorrection t) 0‖ ≤\n      (Γ * D ^ P.exponentParameter) * childFrequency ^ (-5 / 12 : ℝ)",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ScheduledPhysicalStage.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PhysicalWaveApproximationBounds",
+        "module": "Euler.Torus.Induction.PhysicalWaveStageClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PhysicalWaveApproximationBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalWaveApproximationBounds\n    (parent : InductiveEulerStage P n activationOld) (activation : ℝ)\n    (V RV oscillation mean : Velocity) (approximatePressure : ℝ → EndpointSmoothPotential)\n    (Cstep Cmean : ℝ) : Prop where\n  velocity_size : ∀ t ∈ Icc 0 (P.slab (n + 1) activation),\n    1 + spatialHolderHalfNorm depth (V t) ≤ 3 * childFrequency ^ (2 * (depth + 1))\n  residual_size : ∀ t ∈ Icc 0 (P.slab (n + 1) activation),\n    spatialHolderHalfNorm 1 (RV t) ≤ nextFrequency ^ (-7 / 2 : ℝ)\n  oscillation_size : ∀ t ∈ Icc 0 (P.slab (n + 1) activation), ∀ x,\n    ‖oscillation t x‖ ≤ Cstep * childFrequency ^ (-5 / 4 : ℝ)\n  mean_size : ∀ m ≤ order, ∀ t ∈ Icc 0 (P.slab (n + 1) activation),\n    SpatialHolderHalf m (mean t) ∧\n      spatialHolderHalfNorm m (mean t) ≤\n        Cmean * (parentFrequency ^ 9) ^ (P.exponentParameter * (m + 2)) *\n          childFrequency ^ (-5 / 2 : ℝ)\n  pressure_upper : ∀ t ∈ Icc 0 (P.slab (n + 1) activation), ∀ x v : Vec3,\n    ⟪v, fderiv ℝ (gradient (approximatePressure t).lift) x v⟫_ℝ ≤\n      ⟪v, fderiv ℝ (gradient (parent.pressure t)) x v⟫_ℝ +\n        (Cstep * childFrequency ^ (-1 / 4 : ℝ)) * ‖v‖ ^ 2",
+            "line": 896
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/PhysicalWaveStageClosure.lean",
+            "fragment": "L896"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ChildFlow.DeformationOn",
+        "module": "Euler.Torus.Hierarchy.ChildFlow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ChildFlow.DeformationOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DeformationOn (u : Velocity) (Y : ℝ → Velocity) (T C : ℝ) : Prop where\n  flow : IsLabelFlowOn u Y (Icc 0 T)\n  lattice : ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ (n : Fin 3 → ℤ) x,\n    Y s t (x + latticeVector n) = Y s t x + latticeVector n\n  bounds : ∀ t ∈ Icc 0 T, (Function.LeftInverse (Y t 0) (Y 0 t) ∧\n      Function.RightInverse (Y t 0) (Y 0 t)) ∧\n    (∀ x, DifferentiableAt ℝ (Y 0 t) x ∧ ‖fderiv ℝ (Y 0 t) x‖ ≤ C) ∧\n    ∀ x, DifferentiableAt ℝ (Y t 0) x ∧ ‖fderiv ℝ (Y t 0) x‖ ≤ C",
+            "line": 564
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/ChildFlow.lean",
+            "fragment": "L564"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ChildFlow.exists_childFlow_of_scaled_bounds",
+        "module": "Euler.Torus.Hierarchy.ChildFlow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ChildFlow.exists_childFlow_of_scaled_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_childFlow_of_scaled_bounds\n    {U v : Velocity} {X : ℝ → Velocity} {W : ℝ → Vec3 → ℝ → Vec3}\n    {T D freq ell h B Γ : ℝ} {a p b : ℕ} {C : ℝ≥0} {k : Vec3}\n    (hT : 0 < T) (hT₁ : T ≤ 1)\n    (hX : IsLabelFlowOn U X (Icc 0 T))\n    (hU : ContDiffOn ℝ 2 (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hper : ∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t))\n    (hParent : ∀ t ∈ Icc 0 T, ∀ x : Vec3,\n      ‖fderiv ℝ (X 0 t) x‖ ≤ D ∧ ‖fderiv ℝ (X t 0) x‖ ≤ D)\n    (hD : 1 ≤ D) (hfreq : 1 ≤ freq) (hell : 0 < ell) (hB : 0 ≤ B)\n    (hellSize : ell⁻¹ ≤ D ^ a) (hh : h = freq ^ (-1 / 2 : ℝ))\n    (hk : ‖k‖ ≤ D * freq)\n    (hb : max a 1 + p + 1 ≤ b) (hΓ : 1 + 4 * B ≤ Γ)\n    (hsmall : Γ * D ^ b * freq ^ (-1 / 12 : ℝ) ≤ 1)\n  …",
+            "line": 607,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/ChildFlow.lean",
+            "fragment": "L607"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_child_velocity_increment",
+        "module": "Euler.Torus.Induction.ChildEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_child_velocity_increment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_child_velocity_increment\n    {μ Cmean : ℝ} {b q qNext m : ℕ} {child parent V osc mean tail : Vec3 → Vec3}\n    (hμ : 2 ≤ μ) (hb : 1 ≤ b) (hm : m ≤ q) (hq : q ≤ qNext) (hCmean : Cmean ≤ μ)\n    (hChild : child = V + tail) (hV : V = parent + osc + mean)\n    (hMean : SpatialHolderHalf m mean) (hTail : SpatialHolderHalf m tail)\n    (hMeanSize : spatialHolderHalfNorm m mean ≤ Cmean * (μ ^ 9) ^ (b * (m + 2)) *\n      (μ ^ frequencyExponent b q) ^ (-5 / 2 : ℝ))\n    (hTailSize : let freq := μ ^ frequencyExponent b q\n      let next := freq ^ frequencyExponent b qNext\n      spatialHolderHalfNorm m tail ≤ freq ^ (5 * m) * next ^ (-5 : ℝ)) :\n    SpatialHolderHalf m (child - parent - osc) ∧\n      spatialHolderHalfNorm m (child - parent - osc) ≤ (μ ^ frequencyExponent b q)⁻¹ := by",
+            "line": 469
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ChildEstimates.lean",
+            "fragment": "L469"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_child_T2",
+        "module": "Euler.Torus.Induction.ChildEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_child_T2",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_child_T2\n    {μ Cstep C : ℝ} {b q qNext : ℕ} {T : ℝ}\n    {parent child osc residual : Velocity} {Y : ℝ → Velocity}\n    (hμ : 2 ≤ μ) (hb : 1 ≤ b) (hC : 0 ≤ C)\n    (hCstep : Cstep ≤ (μ ^ frequencyExponent b q) ^ (1 / 32 : ℝ))\n    (hlarge : max 2 ((2 * C) ^ (2 : ℕ)) ≤ (μ ^ frequencyExponent b q) ^ frequencyExponent b qNext)\n    (hFlow : DeformationOn child Y T (Cstep * (μ ^ frequencyExponent b q) ^ (1 / 4 : ℝ)))\n    (hParent : ∀ t ∈ Icc 0 T, ∀ x, ‖parent t x‖ ≤ μ)\n    (hOsc : ∀ t ∈ Icc 0 T, ∀ x, ‖osc t x‖ ≤ Cstep * (μ ^ frequencyExponent b q) ^ (-5 / 4 : ℝ))\n    (hInc : ∀ t ∈ Icc 0 T, SpatialHolderHalf 0 (child t - parent t - osc t) ∧\n      spatialHolderHalfNorm 0 (child t - parent t - osc t) ≤ (μ ^ frequencyExponent b q)⁻¹)\n    (hResidual : let next := (μ ^ frequencyExponent b q) ^ frequencyExponent b qNext\n      ∀ t ∈ Icc 0 T, ∀ x, ‖residual t x‖ ≤ C * next ^ (-7 / 2 : ℝ) + next ^ (-5 : ℝ)) :\n    let freq := μ ^ frequencyExponent b q\n  …",
+            "line": 540,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ChildEstimates.lean",
+            "fragment": "L540"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_child_pressure_budget",
+        "module": "Euler.Torus.Induction.ChildEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_child_pressure_budget",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_child_pressure_budget\n    {μ Cstep C : ℝ} {b q qNext : ℕ} (hμ : 2 ≤ μ) (hb : 1 ≤ b) (hC : 0 ≤ C)\n    (hCstep : Cstep ≤ (μ ^ frequencyExponent b q) ^ (1 / 32 : ℝ))\n    (hlarge : max 2 ((2 * C) ^ (2 : ℕ)) ≤ (μ ^ frequencyExponent b q) ^ frequencyExponent b qNext) :\n    let freq := μ ^ frequencyExponent b q\n    let next := freq ^ frequencyExponent b qNext\n    Cstep * freq ^ (-1 / 4 : ℝ) + (C * next ^ (-7 / 2 : ℝ) + next ^ (-5 : ℝ)) ≤ μ⁻¹ := by",
+            "line": 243
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ChildEstimates.lean",
+            "fragment": "L243"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_child_T3",
+        "module": "Euler.Torus.Induction.ChildEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_child_T3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_child_T3\n    {freq : ℕ → ℝ} {Cstep C Sparent Schild : ℝ} {b q qNext j : ℕ}\n    {pParent pChild : Pressure}\n    (hμ : 2 ≤ freq j) (hb : 1 ≤ b) (hC : 0 ≤ C) (hS : Schild ≤ Sparent)\n    (hCstep : Cstep ≤ ((freq j) ^ frequencyExponent b q) ^ (1 / 32 : ℝ))\n    (hlarge : max 2 ((2 * C) ^ (2 : ℕ)) ≤ ((freq j) ^ frequencyExponent b q) ^ frequencyExponent b qNext)\n    (hParent : ∀ t ∈ Icc 0 Sparent, ∀ x v : Vec3,\n      ⟪v, fderiv ℝ (gradient (pParent t)) x v⟫_ℝ ≤\n        (∑ i ∈ Finset.range j, (freq i)⁻¹) * ‖v‖ ^ 2)\n    (hIncrement : let f := (freq j) ^ frequencyExponent b q\n      let next := f ^ frequencyExponent b qNext\n      ∀ t ∈ Icc 0 Schild, ∀ x v : Vec3,\n        ⟪v, fderiv ℝ (gradient (pChild t)) x v⟫_ℝ ≤\n          ⟪v, fderiv ℝ (gradient (pParent t)) x v⟫_ℝ +\n  …",
+            "line": 584,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ChildEstimates.lean",
+            "fragment": "L584"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_child_T4_center",
+        "module": "Euler.Torus.Induction.ChildEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_child_T4_center",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_child_T4_center\n    {I : Set ℝ} {t₀ μ T Ustar ratio half : ℝ}\n    {w : MovingWaveVector.PhysicalAmplification I t₀} {b q qNext : ℕ}\n    {parent V child tail : Velocity} {E : ℝ → Vec3 →L[ℝ] Vec3}\n    (d : w.GrowingCrossing T (μ ^ frequencyExponent b q) Ustar ratio)\n    (hμ : 2 ≤ μ) (hb : 1 ≤ b) (hhalf : d.crossing - t₀ ≤ half)\n    (hChild : ∀ t ∈ w.activeSlab T, child t = V t + tail t)\n    (hV : ∀ t ∈ w.activeSlab T, DifferentiableAt ℝ (V t) 0)\n    (hTail : let next := (μ ^ frequencyExponent b q) ^ frequencyExponent b qNext\n      ∀ t ∈ w.activeSlab T, SpatialHolderHalf 2 (tail t) ∧\n        spatialHolderHalfNorm 2 (tail t) ≤ next ^ (-5 : ℝ))\n    (hPre : ∀ t ∈ w.activeSlab T,\n      fderiv ℝ (V t) 0 = fderiv ℝ (parent t) 0 +\n        waveSwitch t₀ w.rate t • rankOne ℝ (d.amplitude t) (d.waveVector t) + E t ∧\n  …",
+            "line": 683,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ChildEstimates.lean",
+            "fragment": "L683"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_inductiveEulerChild_of_physicalCutoff",
+        "module": "Euler.Torus.Induction.PhysicalWaveStageClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_inductiveEulerChild_of_physicalCutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductiveEulerChild_of_physicalCutoff\n    (parent : InductiveEulerStage P n activationOld)\n    {V RV oscillation mean : Velocity} {ψ : Vec3 → ℝ}\n    (s : TruncatedChildStage Tchild (scheduledFrequency ^ 5) ψ V RV)\n    (approximatePressure : ℝ → EndpointSmoothPotential)\n    {C K Cstep Cmean : ℝ} {Y : ℝ → Velocity}\n    (hB : s.CutoffBounds approximatePressure depth C K)\n    (hApprox : PhysicalWaveApproximationBounds parent activation V RV oscillation mean\n      approximatePressure Cstep Cmean)\n    (hInitial : 2 ≤ P.frequency 0) (hSlab : Tchild ≤ Tparent)\n    (hC : 0 ≤ C) (hK : 0 ≤ K) (hKμ : K ≤ parentFrequency) (hMeanμ : Cmean ≤ parentFrequency)\n    (hCstep : Cstep ≤ childFrequency ^ (1 / 32 : ℝ))\n    (hLarge : max 2 ((2 * C) ^ (2 : ℕ)) ≤ nextFrequency)\n    (hV : ∀ t ∈ Icc 0 Tchild, SpatialHolderHalf depth (V t))\n  …",
+            "line": 953,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/PhysicalWaveStageClosure.lean",
+            "fragment": "L953"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveFirstWaveSelection.exists_base",
+        "module": "Euler.Torus.Induction.FirstStageAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveFirstWaveSelection.exists_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_base (hLife : P.LifetimeBounds)\n    (q : ScheduledPhysicalStage (activation := 0) d.parent d.approximation d.properties a) :\n    ∃ base : InductiveEulerBase P, base.first.velocity = q.cutoff.velocity ∧\n      base.first.pressure = q.cutoff.pressure ∧ base.stationary = d.parent ∧\n      base.wave.oscillation = d.approximation.oscillation := by",
+            "line": 260
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/FirstStageAssembly.lean",
+            "fragment": "L260"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_inductiveEulerStep",
+        "module": "Euler.Torus.Induction.LaterStageAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_inductiveEulerStep",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductiveEulerStep {hLife : P.LifetimeBounds}\n    (prior : InductiveEulerPrefix P hLife n tip)\n    (stage : ScheduledPhysicalStage tip.parent d.approximation d.properties a)\n    (hLarge : Real.exp 4 ≤ P.frequency 0) (hStrength : 18 * Real.exp 3 ≤ P.strengthConstant) :\n    ∃ step : InductiveEulerStep tip,\n      step.child.velocity = stage.cutoff.velocity ∧ step.child.pressure = stage.cutoff.pressure ∧\n      step.wave.oscillation = d.approximation.oscillation :=",
+            "line": 357
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/LaterStageAssembly.lean",
+            "fragment": "L357"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.StepNumericalBudget",
+        "module": "Euler.Torus.Induction.StepNumericalBudgets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.StepNumericalBudget",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StepNumericalBudget {ι : Type*} (P : InductiveEulerParameters) (i : ℕ)\n    (a p r absolutePower : ℕ) (cutoffConstant : ℝ) (cost : StepCosts ι) : Prop where\n  parent_ge_two : 2 ≤ P.frequency i\n  child_ge_two : 2 ≤ P.frequency (i + 1)\n  child_le_next : P.frequency (i + 1) ≤ P.frequency (i + 2)\n  order_le_next : P.order (i + 1) ≤ P.order (i + 2)\n  order_le_depth : max 2 (P.order (i + 1)) ≤ P.stepDepth i\n  depth_succ_le_threshold_order :\n    P.stepDepth i + 1 ≤ 7 * frequencyExponent P.exponentParameter (P.order (i + 2))\n  analytic_le : ∀ j m, m ≤ (P.stepDepth i + 1) + 3 * P.stepDepth i →\n    |cost.analytic j m (P.stepDepth i)| ≤ P.frequency i\n  cutoff_tail_le : cost.cutoffTail (P.stepDepth i) ≤ P.frequency i\n  cutoff_large : max 2 ((2 * cutoffConstant) ^ (2 : ℕ)) ≤ P.frequency (i + 2)\n  gamma_le : cost.step (P.stepDepth i) ≤ P.frequency i\n  mean_le : ∀ m ≤ P.stepDepth i + 1, cost.mean m (P.stepDepth i) ≤ P.frequency i\n  radius_exponent : a + 1 ≤ P.exponentParameter\n  profile_exponent : max a 1 + (max a 1 + p) + 1 ≤ P.exponentParameter\n  loss_exponent : 6 * r ≤ P.exponentParameter\n  absolute_exponent : absolutePower ≤ P.exponentParameter\n  coframe_dominates : P.frequency i ≤ P.frequency i ^ (9 : ℕ)\n  radius_pos : 0 < (((P.frequency i ^ (9 : ℕ)) ^ a)⁻¹)\n  radius_le_one : (((P.frequency i ^ (9 : ℕ)) ^ a)⁻¹) ≤ 1\n  phase_width_pos : 0 < P.frequency (i + 1) ^ (-1 / 2 : ℝ)\n  step_rate : cost.step (P.stepDepth i) * (P.frequency i ^ (9 : ℕ)) ^ P.exponentParameter ≤\n    P.frequency (i + 1) ^ (1 / 32 : ℝ)\n  step_rate_mul_parent :\n    (cost.step (P.stepDepth i) * (P.frequency i ^ (9 : ℕ)) ^ P.exponentParameter) * P.frequency i ≤\n      P.frequency (i + 1) ^ (1 / 16 : ℝ)\n  flow_small : (cost.step (P.stepDepth i) * (P.frequency i ^ (9 : ℕ)) ^ P.exponentParameter) *\n    P.frequency (i + 1) ^ (-1 / 12 : ℝ) ≤ 1\n  recurrence_small : (((P.frequency i ^ (9 : ℕ)) ^ r) ^ (6 : ℕ)) *\n    P.frequency (i + 1) ^ (-1 / 12 : ℝ) ≤ 1\n  mean_rate : ∀ m ≤ P.order (i + 1),\n    cost.mean m (P.stepDepth i) * (P.frequency i ^ (9 : ℕ)) ^ (P.exponentParameter * (m + 2)) ≤\n      P.frequency (i + 1) ^ (1 / 16 : ℝ)\n  full_wave_rate : ∀ C ≤ P.frequency i,\n    C * (P.frequency i ^ (9 : ℕ)) ^ (P.exponentParameter * (P.stepDepth i + 2)) ≤\n      P.frequency (i + 1) ^ (((P.stepDepth i : ℝ) + 2) / 32)\n  full_parent_rate : ∀ C ≤ P.frequency i,\n    C * P.frequency i ^ (5 * (P.stepDepth i + 1) + 1) ≤\n      P.frequency (i + 1) ^ (P.stepDepth i + 2)\n  cutoff_tail_rate : 9 * P.frequency i * P.frequency (i + 1) ^\n      (5 * (2 - (P.stepDepth i : ℝ)) + 4 * ((P.stepDepth i : ℝ) + 1)) ≤\n    P.frequency (i + 2) ^ (-5 : ℝ)\n  residual_rate : 2 * P.frequency (i + 1) ^ (2 + 1 / 16 : ℝ) *\n      P.frequency (i + 2) ^ (-4 : ℝ) ≤ P.frequency (i + 2) ^ (-7 / 2 : ℝ)",
+            "line": 192
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StepNumericalBudgets.lean",
+            "fragment": "L192"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerParameters.exists_of_inductiveStepCosts",
+        "module": "Euler.Torus.Induction.StepNumericalBudgets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerParameters.exists_of_inductiveStepCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_of_inductiveStepCosts {ι : Type*} [Fintype ι]\n    (cost : StepCosts ι) (a p r absolutePower b comparison : ℕ)\n    (strength cutoffConstant initialFloor : ℝ)\n    (hb : stepExponentFloor a p r absolutePower ≤ b)\n    (hComparison : 240 ≤ comparison) (hStrength : 2 ≤ strength)\n    (hGamma : ∀ depth, 1 ≤ cost.step depth) :\n    ∃ N₁ : ℝ, ∀ N ≥ N₁, ∃ P : InductiveEulerParameters,\n      P.exponentParameter = b ∧ P.comparisonConstant = comparison ∧ P.strengthConstant = strength ∧\n      P.threshold = fixedOrderThreshold b cost.table ∧ P.frequency 0 = N ∧\n      initialFloor ≤ P.frequency 0 ∧ Real.exp 4 ≤ P.frequency 0 ∧ P.LifetimeBounds ∧\n      ∀ i, P.StepNumericalBudget i a p r absolutePower cutoffConstant cost := by",
+            "line": 409
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/StepNumericalBudgets.lean",
+            "fragment": "L409"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ScheduledEulerConstruction",
+        "module": "Euler.Torus.Induction.ScheduledConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ScheduledEulerConstruction",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ScheduledEulerConstruction (P : InductiveEulerParameters) where\n  lifetime : P.LifetimeBounds\n  radiusExponent : ℕ\n  envelopeConstant : ℝ\n  base : ScheduledEulerBase P radiusExponent\n  successor : ∀ (n : ℕ) (tip : InductiveEulerTip P n),\n    InductiveEulerPrefix P lifetime n tip → ScheduledEulerStep tip envelopeConstant radiusExponent",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ScheduledConstruction.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.UniformPhysicalEstimates",
+        "module": "Euler.Torus.Induction.ScheduledConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.UniformPhysicalEstimates",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def UniformPhysicalEstimates (ι : Type*) : Prop :=\n  ∀ (C Cenv : ℝ) (aMin : ℕ), 2 ≤ C → 0 ≤ Cenv →\n    ∃ (a p r power : ℕ) (cutoffConstant initialFloor : ℝ) (cost : StepCosts ι),\n      aMin ≤ a ∧ (∀ depth, 1 ≤ cost.step depth) ∧\n      (∀ (P : InductiveEulerParameters), initialFloor ≤ P.frequency 0 →\n        P.strengthConstant = C → P.StepNumericalBudget 0 a p r power cutoffConstant cost →\n        ∀ d : InductiveFirstWaveSelection P a,\n        ∃ s : ScheduledPhysicalStage (activation := 0) d.parent d.approximation d.properties a,\n          s.symbol = dyadicMultiplierCutoff) ∧\n      (∀ {P : InductiveEulerParameters} {n : ℕ} {h : P.LifetimeBounds}\n        {tip : InductiveEulerTip P n}, InductiveEulerPrefix P h n tip →\n        initialFloor ≤ P.frequency 0 → P.strengthConstant = C →\n        P.StepNumericalBudget (n + 1) a p r power cutoffConstant cost →\n        ∀ d : tip.SelectedLaterInput Cenv a,\n        ∃ s : ScheduledPhysicalStage tip.parent d.approximation d.properties a,\n          s.symbol = dyadicMultiplierCutoff)",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ScheduledConstruction.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_scheduledEulerConstruction",
+        "module": "Euler.Torus.Induction.ScheduledConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_scheduledEulerConstruction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_scheduledEulerConstruction {ι : Type*} (hEstimates : UniformPhysicalEstimates ι)\n    (additional : ℕ → InductiveEulerParameters → Prop)\n    (schedule : ∀ (cost : StepCosts ι) (a p r power comparison : ℕ)\n      (strength cutoffConstant initialFloor : ℝ), 240 ≤ comparison → 2 ≤ strength →\n      (∀ depth, 1 ≤ cost.step depth) →\n      ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ), Monotone threshold ∧ ∀ N ≥ N₁,\n        ∃ P : InductiveEulerParameters, P.exponentParameter = b ∧ P.threshold = threshold ∧\n          P.frequency 0 = N ∧ P.comparisonConstant = comparison ∧\n          P.strengthConstant = strength ∧ initialFloor ≤ P.frequency 0 ∧\n          Real.exp 4 ≤ P.frequency 0 ∧ P.LifetimeBounds ∧\n          (∀ i, P.StepNumericalBudget i a p r power cutoffConstant cost) ∧ additional a P)\n    (N₀ : ℝ) (radiusFloor : ℕ) :\n    ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ), Monotone threshold ∧ ∀ N ≥ N₁,\n      ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P),\n  …",
+            "line": 289,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ScheduledConstruction.lean",
+            "fragment": "L289"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LaterPrimaryCosts",
+        "module": "Euler.Torus.Induction.UniformStageEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LaterPrimaryCosts",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LaterPrimaryCosts where\n  radiusFloor : ℕ\n  pressureCost : ℝ\n  pressurePower : ℕ → ℕ\n  activationCost : ℝ\n  pressure_nonneg : 0 ≤ pressureCost\n  activation_nonneg : 0 ≤ activationCost\n  pressure : ∀ {P : InductiveEulerParameters} {n : ℕ} {tip : InductiveEulerTip P n}\n    {Cenv : ℝ} {a : ℕ} (d : tip.SelectedLaterInput Cenv a), radiusFloor ≤ a →\n    ∀ t ∈ Icc 0 (P.slab (n + 2) tip.nextActivation), ∀ x v : Vec3,\n      ⟪v, fderiv ℝ (gradient (d.approximation.leadingPressure t)) x v⟫_ℝ ≤\n        (pressureCost * (P.frequency (n + 1) ^ (9 : ℕ)) ^ (pressurePower a) *\n          P.frequency (n + 2) ^ (-1 / 4 : ℝ)) * ‖v‖ ^ 2\n  activation : ∀ {P : InductiveEulerParameters} {n : ℕ} {tip : InductiveEulerTip P n}\n    {Cenv : ℝ} {a : ℕ} (d : tip.SelectedLaterInput Cenv a), radiusFloor ≤ a →\n    ∀ t ∈ Icc tip.nextActivation (P.slab (n + 2) tip.nextActivation), PhaseJetBound 2\n      (d.centerWeight t * (activationCost * (P.frequency (n + 1) ^ (9 : ℕ)) ^ (a + 27) *\n        P.frequency (n + 2) ^ (-5 / 4 : ℝ)))\n      (scaledPhaseProfile d.radius d.width (activationPrimary (h := d.width) d.seed d.parent.geometry.inverse t))",
+            "line": 149
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/UniformStageEstimates.lean",
+            "fragment": "L149"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_leading_pressure_hessian_bound",
+        "module": "Euler.Torus.Launch.LaterWavePrimaryPressureBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_leading_pressure_hessian_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_leading_pressure_hessian_bound :\n    ∃ (A : ℕ) (C : ℝ), 30 ≤ A ∧ 0 ≤ C ∧\n      ∀ {P : InductiveEulerParameters} {n : ℕ} {tip : InductiveEulerTip P n}\n        {Cenv : ℝ} {a : ℕ} (d : tip.SelectedLaterInput Cenv a), A ≤ a →\n        ∀ t ∈ Icc 0 (P.slab (n + 2) tip.nextActivation), ∀ x v : Vec3,\n        ⟪v, fderiv ℝ (gradient (d.approximation.leadingPressure t)) x v⟫_ℝ ≤\n          (C * (P.frequency (n + 1) ^ 9) ^ (2 * a + 74) * P.frequency (n + 2) ^ (-1 / 4 : ℝ)) * ‖v‖ ^ 2 := by",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/LaterWavePrimaryPressureBound.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_activationPrimary_phaseJetBound",
+        "module": "Euler.Torus.Induction.LaterActivationJetBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerTip.SelectedLaterInput.exists_activationPrimary_phaseJetBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_activationPrimary_phaseJetBound :\n    ∃ (A : ℕ) (C : ℝ), 30 ≤ A ∧ 0 ≤ C ∧\n      ∀ {P : InductiveEulerParameters} {n : ℕ} {p : InductiveEulerTip P n}\n        {Cenv : ℝ} {a : ℕ} (d : p.SelectedLaterInput Cenv a), A ≤ a →\n      ∀ t ∈ Icc p.nextActivation (P.slab (n + 2) p.nextActivation),\n        let D := P.frequency (n + 1) ^ 9\n        let freq := P.frequency (n + 2)\n        let γ := freq ^ (3 / 4 : ℝ) * ‖d.selection.crossing.amplitude t‖\n        PhaseJetBound 2 (γ * (C * D ^ (a + 27) * freq ^ (-5 / 4 : ℝ)))\n          (scaledPhaseProfile d.radius d.width\n            (PhysicalApproximationData.activationPrimary (h := d.width) d.seed d.parent.geometry.inverse t)) := by",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/LaterActivationJetBounds.lean",
+            "fragment": "L104"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.uniformPhysicalEstimates_of_laterPrimaryCosts",
+        "module": "Euler.Torus.Induction.UniformStageEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.uniformPhysicalEstimates_of_laterPrimaryCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniformPhysicalEstimates_of_laterPrimaryCosts (primary : LaterPrimaryCosts) : UniformPhysicalEstimates Unit := by",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/UniformStageEstimates.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11_of_uniformPhysicalEstimates",
+        "module": "Euler.Torus.Induction.ScheduledConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11_of_uniformPhysicalEstimates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11_of_uniformPhysicalEstimates {ι : Type*} [Finite ι]\n    (hEstimates : UniformPhysicalEstimates ι) : Theorem11 := by",
+            "line": 385
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/ScheduledConstruction.lean",
+            "fragment": "L385"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11_of_laterPrimaryCosts",
+        "module": "Euler.Torus.Induction.UniformStageEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11_of_laterPrimaryCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11_of_laterPrimaryCosts (primary : LaterPrimaryCosts) : Theorem11 :=",
+            "line": 392
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/UniformStageEstimates.lean",
+            "fragment": "L392"
+          }
+        }
+      }
+    }
+  ]
+}

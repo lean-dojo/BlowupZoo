@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:proposition-b.8",
+  "kind": "proposition",
+  "relation": "hasPart",
+  "note": "Breakdown.CertCell.rowRestClause_of_cellHypothesis (related): From the cell hypothesis, the conditions on the shapes and on the junctions of the cells, and fourteen statements that other modules prove: the remainder condition RowRestClause for the data of the cell layer, with the constants D.coercivity and D.pinWeight, which the cell hypothesis fixes at 3/50 and 1000. This is (B.21) with finite negative parts. Breakdown.CellLayerSystem.CellSystemCondition (in part): The conditions of the cells, of their complement and of the tree, as the fields cell, shape_valueSets and entry_conditions of a cell system: the cell calculus in every cell, the node conditions and the pivot count of the tree, the regions for the harmonics that a cell does not resolve and for the complement of the cells, and the rectangles near the plane y₃ = 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 63,
+        "rect": [0.132026, 0.620579, 0.735951, 0.033567]
+      },
+      "title": "Proposition B.8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.620579, 0.867977, 0.620579, 0.867977, 0.637792, 0.132026, 0.637792],
+            [0.132026, 0.633877, 0.780357, 0.633877, 0.780357, 0.654146, 0.132026, 0.654146]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs",
+        "lines": [6449, 6466]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  cell : CellHypothesis D X R T N.globalError\n  /-- For every `α ∈ K` the period is positive: `S(α) > 0`. The weight is a positive constant:\n  `w(y) = w_*` at every point and `w_* > 0`. For every `α ∈ K` the finite set of harmonics of the\n  bounds for the reference field contains zero and the set `D.givenLabels`, the harmonics given for\n  the reference field, and it is closed under negation and under the change of sign of the azimuthal\n  number. -/\n  shape_valueSets : GivenShape.ShapeValuesFacts D\n  /-- The conditions on the cell-layer entries `Y`, with the error number `n_b` (`N.globalError`).\n  For every cell: the comparison of the matrix of the cell with explicit forms on the vectors that\n  the rows reach, the conditions on the potential and pairing forms and on the row functionals, the\n  elimination of the band harmonics, and the tail budgets of the resolved harmonics. The harmonics\n  that a cell does not resolve and the complement of the cells are covered by regions with scalar\n  conditions, which hold at every point or, for a region that reaches infinity, between four numbers\n  that bound the coefficients on it. Bounds for the reference field hold on the complement of the\n  cells, where the constant of the stretching bound is at least `(7/2)^{1/2}`. The rows express the\n  unknowns of the cells through the global unknowns, with the bound for the global matrix. The\n  matrices and the rows of the cells vanish on the gauge directions of the pressure. -/\n  entry_conditions : CellLayerEntryConditions D R T N.globalError Y",
+            "line": 6449
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6449-L6466"
+          }
+        }
+      }
+    }
+  ]
+}

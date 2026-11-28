@@ -1,0 +1,413 @@
+{
+  "id": "informal-openai-navier-stokes:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, The two forced breakdown alternatives: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 21,
+        "rect": [0.117158, 0.332484, 0.507036, 0.060403]
+      },
+      "title": "Section 12: The two forced breakdown alternatives",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.166995, 0.332484, 0.624194, 0.332484, 0.624194, 0.363365, 0.166995, 0.363365],
+            [0.117158, 0.368319, 0.390222, 0.368319, 0.390222, 0.392887, 0.117158, 0.392887]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ProblemStatement.CandidateProperties",
+        "module": "NavierStokes.R3.ProblemStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ProblemStatement.CandidateProperties",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CandidateProperties (ν : ℝ) (u : VelocityField) (p : PressureField)\n    (f : VelocityField) (K : Set Space) : Prop where\n  velocity_smooth : ContDiffOn ℝ ∞ u preSingularDomain\n  pressure_smooth : ContDiffOn ℝ ∞ p preSingularDomain\n  support_compact : IsCompact K\n  velocity_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : Space ↦ u (t, x)) ⊆ K\n  pressure_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : Space ↦ p (t, x)) ⊆ K\n  force_smooth : ContDiff ℝ ∞ f\n  force_support : CompactPositiveTimeSupport f\n  zero_initial_velocity : ∀ x : Space, u (0, x) = 0\n  divergence_free : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : Space,\n    NavierStokes.ProblemStatement.spatialDivergence u t x = 0\n  navier_stokes : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x : Space,\n    navierStokesResidual ν u p t x = f (t, x)\n  energy_bounded : UniformFiniteEnergy (Ico 0 1) u\n  speed_unbounded : SpeedUnboundedAtOne u",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/ProblemStatement.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution",
+        "module": "NavierStokes.R3.ProblemStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ProblemStatement.GlobalFiniteEnergySolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GlobalFiniteEnergySolution (ν : ℝ) (f : VelocityField) where\n  /-- The velocity of the competing solution. -/\n  velocity : VelocityField\n  /-- The pressure of the competing solution. -/\n  pressure : PressureField\n  velocity_smooth : ContDiffOn ℝ ∞ velocity futureDomain\n  pressure_smooth : ContDiffOn ℝ ∞ pressure futureDomain\n  zero_initial_velocity : ∀ x : Space, velocity (0, x) = 0\n  divergence_free : ∀ t ∈ Ici (0 : ℝ), ∀ x : Space,\n    NavierStokes.ProblemStatement.spatialDivergence velocity t x = 0\n  navier_stokes : ∀ t ∈ Ioi (0 : ℝ), ∀ x : Space,\n    navierStokesResidual ν velocity pressure t x = f (t, x)\n  energy_bounded : UniformFiniteEnergy (Ici 0) velocity",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/ProblemStatement.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.CandidateProperties",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.CandidateProperties",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CandidateProperties (ν : ℝ) (u : VelocityField) (p : PressureField)\n    (f : VelocityField) (K : Set ℝ^3) : Prop where\n  /-- The candidate velocity is smooth before the singular time. -/\n  velocity_smooth : ContDiffOn ℝ ∞ u preSingularDomain\n  /-- The candidate pressure is smooth before the singular time. -/\n  pressure_smooth : ContDiffOn ℝ ∞ p preSingularDomain\n  /-- The forcing is smooth on all space-time. -/\n  force_smooth : ContDiff ℝ ∞ f\n  /-- The candidate velocity has unit spatial periods for `0 ≤ t < 1`. -/\n  velocity_periodic : UnitSpatialPeriodsOn (Ico 0 1) u\n  /-- The candidate pressure has unit spatial periods for `0 ≤ t < 1`. -/\n  pressure_periodic : UnitSpatialPeriodsOn (Ico 0 1) p\n  /-- The force has unit spatial periods for every nonnegative time. -/\n  force_periodic : UnitSpatialPeriodsOn (Ici 0) f\n  /-- The common support set inside the fundamental cube is compact. -/\n  support_compact : IsCompact K\n  /-- The common support set lies inside the fundamental cube interior. -/\n  support_interior : K ⊆ fundamentalInterior\n  /-- The candidate velocity support in the fundamental cube lies in `K`. -/\n  velocity_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : ℝ^3 ↦ u (t, x)) ∩ fundamentalCube ⊆ K\n  /-- The candidate pressure support in the fundamental cube lies in `K`. -/\n  pressure_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : ℝ^3 ↦ p (t, x)) ∩ fundamentalCube ⊆ K\n  /-- The candidate starts from rest. -/\n  zero_initial_velocity : ∀ x : ℝ^3, u (0, x) = 0\n  /-- The forcing has compact support in future time. -/\n  force_time_support : CompactFutureTimeSupport f\n  /-- The forcing vanishes at every nonpositive time. -/\n  force_zero_nonpos : ∀ t ≤ (0 : ℝ), ∀ x : ℝ^3, f (t, x) = 0\n  /-- The candidate velocity is divergence-free for `0 ≤ t < 1`. -/\n  divergence_free : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : ℝ^3,\n    spatialDivergence u t x = 0\n  /-- The forced Navier–Stokes equation holds for `0 < t < 1`. -/\n  navier_stokes : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x : ℝ^3,\n    NavierStokesR3.ProblemStatement.navierStokesResidual ν u p t x = f (t, x)\n  /-- The candidate speed is unbounded as time approaches one. -/\n  speed_unbounded : SpeedUnboundedAtOne u",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.GlobalSmoothSolution",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.GlobalSmoothSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GlobalSmoothSolution (ν : ℝ) (f : VelocityField) where\n  /-- The velocity field. -/\n  velocity : VelocityField\n  /-- The pressure field. -/\n  pressure : PressureField\n  /-- The competing velocity is smooth on the nonnegative-time domain. -/\n  velocity_smooth : ContDiffOn ℝ ∞ velocity futureDomain\n  /-- The competing pressure is smooth on the nonnegative-time domain. -/\n  pressure_smooth : ContDiffOn ℝ ∞ pressure futureDomain\n  /-- The competing velocity has unit spatial periods at nonnegative times. -/\n  velocity_periodic : UnitSpatialPeriodsOn (Ici 0) velocity\n  /-- The competing pressure has unit spatial periods at nonnegative times. -/\n  pressure_periodic : UnitSpatialPeriodsOn (Ici 0) pressure\n  /-- The competing solution starts from rest. -/\n  zero_initial_velocity : ∀ x : ℝ^3, velocity (0, x) = 0\n  /-- The competing velocity is divergence-free at every nonnegative time. -/\n  divergence_free : ∀ t ∈ Ici (0 : ℝ), ∀ x : ℝ^3,\n    spatialDivergence velocity t x = 0\n  /-- The competing solution obeys the forced equation at every positive time. -/\n  navier_stokes : ∀ t ∈ Ioi (0 : ℝ), ∀ x : ℝ^3,\n    NavierStokesR3.ProblemStatement.navierStokesResidual ν velocity pressure t x = f (t, x)",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.zero_initial_condition_decay",
+        "module": "NavierStokes.Comparator.Bridge.WholeSpace"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.zero_initial_condition_decay",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem zero_initial_condition_decay :\n    Comparator.InitialVelocityConditionDecay (fun _ : Space ↦ (0 : Space)) := by",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/WholeSpace.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.zero_initial_condition",
+        "module": "NavierStokes.Comparator.Bridge.Periodic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.zero_initial_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem zero_initial_condition :\n    Comparator.InitialVelocityConditionPeriodic (fun _ : Space ↦ (0 : Space)) := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Periodic.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.forceConditionDecay_of_compact",
+        "module": "NavierStokes.Comparator.Bridge.Paper"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.forceConditionDecay_of_compact",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forceConditionDecay_of_compact {f : VelocityField}\n    (hf : ContDiff ℝ ∞ f) (hs : HasCompactSupport f) :\n    NavierStokes.Comparator.ForceConditionDecay (toComparator f) := by",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.divergence_eq",
+        "module": "NavierStokes.Comparator.Bridge.Periodic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.divergence_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem divergence_eq (v : VelocityField) (t : ℝ) (x : Space) :\n    spatialDivergence v t x = Comparator.divergence (fun y ↦ v (t, y)) x := by",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Periodic.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.comparator_equation",
+        "module": "NavierStokes.Comparator.Bridge.Periodic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.comparator_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparator_equation {ν : ℝ} {u₀ : Space → Space} {f v : Space → ℝ → Space}\n    {p : Space → ℝ → ℝ}\n    (h : Comparator.NavierStokesExistenceAndSmoothness ν u₀ f v p)\n    {t : ℝ} (ht : 0 < t) (x : Space) :\n    temporalDerivative (fromComparator v) t x + advection (fromComparator v) t x -\n      ν • spatialLaplacian (fromComparator v) t x +\n      pressureGradient (fromComparator p) t x = f x t := by",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Periodic.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.comparator_of_breakdown",
+        "module": "NavierStokes.Comparator.Bridge.Paper"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.comparator_of_breakdown",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparator_of_breakdown {ν : ℝ}\n    {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set Space}\n    (h : CandidateProperties ν u p f K)\n    (hglobal : ¬ Nonempty (GlobalFiniteEnergySolution ν f)) :\n    ∃ (u₀ : Space → Space) (f : Space → ℝ → Space),\n      NavierStokes.Comparator.InitialVelocityConditionDecay u₀ ∧\n      NavierStokes.Comparator.ForceConditionDecay f ∧\n      ¬ (∃ v p, NavierStokes.Comparator.NavierStokesExistenceAndSmoothnessRn ν u₀ f v p) := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Paper.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateConsequences.futureJet_decay",
+        "module": "NavierStokes.Iteration.Candidate.Consequences"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateConsequences.futureJet_decay",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem futureJet_decay {f : SpaceTime → E}\n    (hf : ContDiffOn ℝ ∞ f futureDomain)\n    (hp : UnitSpatialPeriodsOn (Ici (0 : ℝ)) f)\n    (hs : ∃ T : ℝ, 0 ≤ T ∧ ∀ t : ℝ, T ≤ t → ∀ x : ℝ^3, f (t, x) = 0)\n    (m : ℕ) (K : ℝ) (hK : 0 ≤ K) :\n    ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ^3,\n      ‖futureJet f m (t, x)‖ ≤ C * (1 + t) ^ (-K) := by",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/Consequences.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.forceConditionPeriodic_of_decay",
+        "module": "NavierStokes.Comparator.Bridge.Periodic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.forceConditionPeriodic_of_decay",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forceConditionPeriodic_of_decay {f : VelocityField}\n    (hf : ContDiffOn ℝ ∞ f futureDomain)\n    (hp : UnitSpatialPeriodsOn (Ici 0) f)\n    (hd : ∀ m : ℕ, ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 < C ∧\n      ∀ t : ℝ, 0 ≤ t → ∀ x : Space,\n        ‖iteratedFDerivWithin ℝ m f futureDomain (t, x)‖ ≤ C * (1 + t) ^ (-K)) :\n    Comparator.ForceConditionPeriodic (toComparator f) := by",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Bridge/Periodic.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.periodicPaperSolutionOfComparator",
+        "module": "NavierStokes.Periodic.Solution.ComparatorSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.periodicPaperSolutionOfComparator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def periodicPaperSolutionOfComparator {ν : ℝ} {f : VelocityField}\n    {v : ℝ^3 → ℝ → ℝ^3} {p : ℝ^3 → ℝ → ℝ}\n    (h : Comparator.NavierStokesExistenceAndSmoothnessPeriodic ν (fun _ ↦ 0)\n      (toComparator f) v p) : PeriodicPaper.GlobalSmoothSolution ν f where\n  velocity := fromComparator v\n  pressure := fromComparator p\n  velocity_smooth := fromComparator_smooth h.velocity_smooth\n  pressure_smooth := fromComparator_smooth h.pressure_smooth\n  velocity_periodic := by\n    intro t ht x i\n    exact h.isOnePeriodic_velocity t ht x i\n  pressure_periodic := by\n    intro t ht x i\n    exact h.isOnePeriodic_pressure t ht x i\n  zero_initial_velocity := h.initial_condition\n  divergence_free := by\n    intro t ht x\n    rw [divergence_eq]\n    exact h.div_free x t ht\n  navier_stokes := by\n    intro t ht x\n    exact comparator_equation h.toNavierStokesExistenceAndSmoothness ht x",
+            "line": 26
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Solution/ComparatorSolution.lean",
+            "fragment": "L26"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ComparatorBridge.option_D_of_paper_candidate",
+        "module": "NavierStokes.Periodic.Paper.Comparator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ComparatorBridge.option_D_of_paper_candidate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem option_D_of_paper_candidate {ν : ℝ}\n    {u f : VelocityField} {p : PressureField} {K : Set ℝ^3}\n    (h : PeriodicPaper.CandidateProperties ν u p f K)\n    (hno : ¬ Nonempty (PeriodicPaper.GlobalSmoothSolution ν f)) :\n    ∃ (u₀ : ℝ^3 → ℝ^3) (g : ℝ^3 → ℝ → ℝ^3),\n      Comparator.InitialVelocityConditionPeriodic u₀ ∧ Comparator.ForceConditionPeriodic g ∧\n      ¬ (∃ v q, Comparator.NavierStokesExistenceAndSmoothnessPeriodic ν u₀ g v q) :=",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Comparator.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    }
+  ]
+}

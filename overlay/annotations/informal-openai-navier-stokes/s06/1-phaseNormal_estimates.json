@@ -1,0 +1,769 @@
+{
+  "id": "informal-openai-navier-stokes:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The waves: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.117158, 0.452238, 0.240007, 0.060402]
+      },
+      "title": "Section 6: The waves",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.452238, 0.28019, 0.452238, 0.28019, 0.483119, 0.153798, 0.483119],
+            [0.117158, 0.488071, 0.357165, 0.488071, 0.357165, 0.51264, 0.117158, 0.51264]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PhaseEstimates.phaseNormal_estimates",
+        "module": "NavierStokes.Waves.Phase.Estimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PhaseEstimates.phaseNormal_estimates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem phaseNormal_estimates\n    {F G F0 G0 : Slow → ℝ} {U : Set Slow} {q q0 : Slow}\n    {ε target pz v θ B sigma u L M S k : ℝ} {K : ℝ^2}\n    (hbase : LocalBaseBounds F G F0 G0 U M ε)\n    (hq : q ∈ U) (hq0 : q0 ∈ U) (hdiameter : ‖q - q0‖ ≤ 1 / S ^ 3)\n    (hR : q.1 ≠ 0) (hR0 : q0.1 ≠ 0)\n    (hg : shearVector F0 G0 q0 ≠ 0) (horth : ⟪K, shearVector F0 G0 q0⟫_ℝ = 0)\n    (hfreq : (!₂[target / q0.1, pz] : ℝ^2) =\n      representativeFrequency B sigma u L K (shearVector F0 G0 q0))\n    (hM : 1 ≤ M) (hS : 1 ≤ S) (hk : 1 ≤ k) (hε : 0 < ε)\n    (htarget : |target| ≤ M) (hpz : |pz| ≤ M) (hB : |B| ≤ M)\n    (hsigma : |sigma| = 1) (hu : |u| ≤ M) (hgi : 1 / ‖shearVector F0 G0 q0‖ ≤ M)\n    (hL : 1 / |L| ≤ M / S) (hv : |v| ≤ M * S)\n    (hRi : |1 / q.1| ≤ M) (hR0i : |1 / q0.1| ≤ M) :\n  …",
+            "line": 690,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Phase/Estimates.lean",
+            "fragment": "L690"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MovingFrameODE.modal_equations_iff",
+        "module": "NavierStokes.Waves.Phase.MovingFrame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MovingFrameODE.modal_equations_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem modal_equations_iff {h : ℝ} (hh : h ≠ 0)\n    (p q p' q' lam damping a b c rate fx fy : ℝ) :\n    (p' + q' = (a - damping) * (p + q) + (lam / h + b) * (h * (p - q)) + fx ∧\n      rate * h * (p - q) + h * (p' - q') =\n        (lam * h + c) * (p + q) - damping * (h * (p - q)) + fy) ↔\n    (p' = (lam - damping + modal11 a b c h rate) * p + modal12 a b c h rate * q +\n      (fx + fy / h) / 2 ∧\n     q' = modal21 a b c h rate * p + (-lam - damping + modal22 a b c h rate) * q +\n      (fx - fy / h) / 2) := by",
+            "line": 659
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Phase/MovingFrame.lean",
+            "fragment": "L659"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MovingFrameODE.modal_errors_le",
+        "module": "NavierStokes.Waves.Phase.MovingFrame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MovingFrameODE.modal_errors_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem modal_errors_le {a b c h rate H δ κ : ℝ}\n    (hH : 0 ≤ H)\n    (ha : |a| ≤ δ) (hb : |b| ≤ δ) (hc : |c| ≤ δ)\n    (hh : |h| ≤ H) (hhi : |1 / h| ≤ H) (hrate : |rate| ≤ κ) :\n    |modal11 a b c h rate| ≤ (1 + 2 * H) * δ + κ ∧\n    |modal12 a b c h rate| ≤ (1 + 2 * H) * δ + κ ∧\n    |modal21 a b c h rate| ≤ (1 + 2 * H) * δ + κ ∧\n    |modal22 a b c h rate| ≤ (1 + 2 * H) * δ + κ := by",
+            "line": 684
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Phase/MovingFrame.lean",
+            "fragment": "L684"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GaussianEnvelope.reference_gaussian_bounds",
+        "module": "NavierStokes.Profiles.Pulse.Envelope"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GaussianEnvelope.reference_gaussian_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem reference_gaussian_bounds {lam u ell time : ℝ}\n    (hlam : 0 < lam) (hell : 0 < ell) (ht : time ∈ Icc 0 ell) :\n    Real.exp (-(u * referenceMaxSlope lam u) * (time - ell / 2) ^ 2 / (2 * ell)) ≤\n        envelope (referenceRate lam u ell) (ell / 2) time ∧\n      envelope (referenceRate lam u ell) (ell / 2) time ≤\n        Real.exp (-(u * referenceMinSlope lam u) * (time - ell / 2) ^ 2 / (2 * ell)) := by",
+            "line": 252
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Pulse/Envelope.lean",
+            "fragment": "L252"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.solution_hasDerivAt",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.solution_hasDerivAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem solution_hasDerivAt (hab : a ≤ b) (d : FrameData Q) (j : ℤ)\n    (x₀ : Q → State) (f : Q × ℝ → ℝ^3) {U : Set Q}\n    (hA : ContinuousOn (d.coefficient j) (U ×ˢ Icc a b))\n    (hf : ContinuousOn (d.forcing f) (U ×ˢ Icc a b))\n    {p : Q} (hp : p ∈ U) {v : ℝ} (hv : v ∈ Icc a b) :\n    HasDerivAt (solution hab d j x₀ f p)\n      (d.coefficient j (p, v) (solution hab d j x₀ f p v) + d.forcing f (p, v)) v := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.FrameData.energy_bound",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.FrameData.energy_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FrameData.energy_bound {Q : Type} (d : FrameData Q) (z : Q × ℝ)\n    {j : ℤ} (hj : j ≠ 0) {referenceDamping C D S : ℝ}\n    (hlam : 0 ≤ d.eigenvalue z) (hν : 0 ≤ d.viscosity z)\n    (hνerr : referenceDamping - D / S ≤ d.viscosity z)\n    (herr : |d.error11 z| ≤ C / S ∧ |d.error12 z| ≤ C / S ∧\n      |d.error21 z| ≤ C / S ∧ |d.error22 z| ≤ C / S) (w : State) :\n    ⟪w, d.coefficient j z w⟫_ℝ ≤\n      (d.eigenvalue z - referenceDamping + (D + 4 * C) / S) * ‖w‖ ^ 2 := by",
+            "line": 390
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L390"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ParticularWaveBounds.copySolve_jet_bound_from_modal",
+        "module": "NavierStokes.Waves.Particular.Wave.Copy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ParticularWaveBounds.copySolve_jet_bound_from_modal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem copySolve_jet_bound_from_modal\n    (d : PrimaryODE.FrameData (P × ℝ)) (t : TangentData P ℝ^3)\n    (harmonic : ℤ) (g : Geometry) (copy : Frequency)\n    {L S K μ w : ℝ} (hL : 0 < L) (hS : 1 ≤ S) (hK : 1 ≤ K) (hμ : 0 ≤ μ) (hw : 0 ≤ w)\n    (hslot : L ≤ K * S) (hExp : Real.exp (μ * L) ≤ K)\n    (Ω : Set (P × Plane)) (I : Set ℝ) (hΩ : IsOpen Ω) (hI : IsOpen I) (hLI : Icc 0 L ⊆ I)\n    (bridge : PrimaryCopyBridge.Inputs d t harmonic g copy Ω 0 L)\n    (hA : ContDiffOn ℝ ∞ ((PrimaryCopyBridge.copyFrame d g copy).coefficient harmonic) (Ω ×ˢ I))\n    (hf : ContDiffOn ℝ ∞ ((PrimaryCopyBridge.copyFrame d g copy).forcing\n      (PrimaryCopyBridge.copySource t.source g copy)) (Ω ×ˢ I))\n    (hc : ∀ i : Fin 2, ContDiffOn ℝ ∞ (synthesisColumn (PrimaryCopyBridge.copyFrame d g copy) i)\n      (Ω ×ˢ I))\n    (W rate : ℝ → ℝ) (hW : ∀ v, 0 < W v) (hdW : ∀ v, HasDerivAt W (rate v * W v) v)\n    {p : P × Plane} (hp : p ∈ Ω) (heta : (g.coordinates copy p.2).2 ∈ Ioo 0 L)\n  …",
+            "line": 307,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Particular/Wave/Copy.lean",
+            "fragment": "L307"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedParticularControl.scaled_selected_copy_energy",
+        "module": "NavierStokes.Waves.Particular.Scaled.Control"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedParticularControl.scaled_selected_copy_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem scaled_selected_copy_energy\n    (F : PhaseConstruction D)\n    (φ : (Label × ℕ) → PhaseCalculus.Slow →L[ℝ] PhaseCalculus.Slow)\n    (rate normalScale : (Label × ℕ) → ℝ) (χ : P →L[ℝ] PhaseCalculus.Slow)\n    (g : Label → ℕ → Geometry) (l : Label) (n : ℕ) (k : Frequency)\n    (hrate : 0 < rate (l, n)) (x : P × Plane)\n    (hx : φ (l, n) (χ x.1) ∈ D.carrier (l, n))\n    {v : ℝ} (hv : v ∈ Icc 0 (F.L (l, n) / rate (l, n))) {j : ℤ} (hj : j ≠ 0)\n    (z : PrimaryODE.State) :\n    ⟪z, (PrimaryCopyBridge.copyFrame (nativeFrame\n        (scaledSelectedFrame F φ rate normalScale (l,n)) χ) (g l n) k).coefficient j (x,v) z⟫_ℝ ≤\n      (rate (l,n)*GaussianEnvelope.referenceRate (F.lam (l,n)) (F.u (l,n))\n          (F.L (l,n)) (rate (l,n)*v) +\n        rate (l,n)*((F.E+4*F.C)/D.scale (l,n)))*‖z‖^2 := by",
+            "line": 752
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Particular/Scaled/Control.lean",
+            "fragment": "L752"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryODE.primary_bounds",
+        "module": "NavierStokes.Waves.Primary.Dynamics.ODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryODE.primary_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem primary_bounds (hab : a ≤ b) (d : FrameData Q) (P : Q × ℝ → ℝ)\n    {U : Set Q} (hA : ContinuousOn (d.coefficient 1) (U ×ˢ Icc a b))\n    {p : Q} (hp : p ∈ U) {S C D L lammin : ℝ}\n    (hlammin : 0 < lammin) (hC : 0 ≤ C) (hD : 0 ≤ D) (hS : 0 < S)\n    (hlarge : 2 * GrowingMode.coneConstant lammin C ≤ S) (hslot : b - a ≤ L * S)\n    (referenceDamping : ℝ → ℝ)\n    (hlam : ∀ v ∈ Icc a b, lammin ≤ d.eigenvalue (p, v))\n    (herr : ∀ v ∈ Icc a b,\n      |d.error11 (p, v)| ≤ C / S ∧ |d.error12 (p, v)| ≤ C / S ∧\n      |d.error21 (p, v)| ≤ C / S ∧ |d.error22 (p, v)| ≤ C / S)\n    (hν : ∀ v ∈ Icc a b, |d.viscosity (p, v) - referenceDamping v| ≤ D / S)\n    (hPpos : ∀ v ∈ Icc a b, 0 < P (p, v))\n    (hP : ∀ v ∈ Icc a b, HasDerivAt (fun t ↦ P (p, t))\n      ((d.eigenvalue (p, v) - referenceDamping v) * P (p, v)) v) :\n  …",
+            "line": 431,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Dynamics/ODE.lean",
+            "fragment": "L431"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TorusAverages.primary_covariance_average",
+        "module": "NavierStokes.Torus.Averages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TorusAverages.primary_covariance_average",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem primary_covariance_average (vr vt center : Plane)\n    (hdet : vr.1 * vt.2 - vr.2 * vt.1 ≠ 0) (ci r0 : ℝ) (hci : 0 < ci)\n    {χ ψ x : ℝ → ℝ} {t : ℝ → Vec2}\n    (hχ : Continuous χ) (hψ : Continuous ψ) (hx : Continuous x) (ht : Continuous t)\n    (hcχ : HasCompactSupport χ) (hcψ : HasCompactSupport ψ) (i : Fin 2) (n : ℕ)\n    (phase : Plane → ℝ) (j : ℤ) (hj : j ≠ 0) :\n    let a := fun z ↦ periodize\n      (nativeField (slotChart vr vt hdet) center\n        (transverseStretch ci r0 (pulseProfile χ ψ x t i)))\n      (covering^[n] z)\n    squareAverage (fun z ↦ SmoothLoop.angularMean\n      (fun θ ↦ a z * Real.cos ((j : ℝ) * θ + phase z) ^ 2)) =\n      (|vr.1 * vt.2 - vr.2 * vt.1| / 2) * (∫ ξ : ℝ, χ ξ ^ 2) *\n        PulseCovariance.pulseColumn ci ψ x t i := by",
+            "line": 482
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Averages.lean",
+            "fragment": "L482"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.Pulse.wave_covariance",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.Pulse.wave_covariance",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Pulse.wave_covariance (P : Pulse) (vr vt center : Plane)\n    (hdet : vr.1 * vt.2 - vr.2 * vt.1 ≠ 0) (ci r : ℝ) (hci : 0 < ci) (hr : 0 < r)\n    (S : Set Plane) (hS : InjOn TorusAverages.quotientPoint S)\n    (hR : support (nativePulse vr vt center hdet ci r (P.radialProfile r)) ⊆ S)\n    (hT : ∀ i, support (nativePulse vr vt center hdet ci r (P.tangentProfile r i)) ⊆ S)\n    (a : ℝ) (n : ℕ) (phase : Plane → ℝ) (mode : ℤ) (hmode : mode ≠ 0) (i : Fin 2) :\n    doubleAverage (fun Y θ ↦\n      wave a n (nativePulse vr vt center hdet ci r (P.radialProfile r)) mode phase Y θ *\n      wave a n (nativePulse vr vt center hdet ci r (P.tangentProfile r i)) mode phase Y θ) =\n      a ^ 2 * nativePrefactor vr vt r * P.column ci i := by",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryTargetBounds.compact_model_data",
+        "module": "NavierStokes.Waves.Primary.Bounds.TargetBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryTargetBounds.compact_model_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem compact_model_data {M u eta : ℝ} (hM : 1 ≤ M) (hu : 0 < u) (heta : 0 < eta) :\n    (∀ i j, ContinuousOn (fun p : ModelPoint ↦ modelMatrix p.1 u p.2.1 i j) (modelSet M u eta)) ∧\n    (∀ i, ContinuousOn (fun p : ModelPoint ↦ p.2.2 i) (modelSet M u eta)) ∧\n    ∀ p ∈ modelSet M u eta,\n      SmoothCovariance.StrictCone (modelMatrix p.1 u p.2.1) (fun i ↦ p.2.2 i) := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Bounds/TargetBounds.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PrimaryTargetBounds.exists_constructed_bounds",
+        "module": "NavierStokes.Waves.Primary.Bounds.TargetBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PrimaryTargetBounds.exists_constructed_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_constructed_bounds (hcone : LeadingStressWeights.FullTrueCone v)\n    (upper : ℝ) (B : ℕ) (r0 : ℝ) (hr0 : 0 < r0)\n    (hbox : 2 * NominalConeAssembly.activeRight W ≤ AnnularSlowBase.boxRadius W upper)\n    (N0 : ℕ) (vr vt : NavierStokes.Plane) (hdet : vr.1 * vt.2 - vr.2 * vt.1 ≠ 0) :\n    ∃ a : Prepared H v upper B r0 N0, ∃ detGap entryBound inverseLower : ℝ,\n      0 < detGap ∧ 1 ≤ entryBound ∧ 0 < inverseLower ∧\n      ∀ (L : Index W a.N) (p : Slow),\n        p ∈ PositiveRepresentatives.positivePart (referenceSet W) →\n        p ∈ (domain W a.N).carrier L →\n        ZeroOrderBounds (Real.sqrt (ChartScales.S (BaseChartJets.cellBand L)))\n          detGap entryBound inverseLower (movingWeight W p)\n          (preparedCovariance H v a vr vt L p) (fun k ↦ leadingTarget v p k) := by",
+            "line": 913
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Primary/Bounds/TargetBounds.lean",
+            "fragment": "L913"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CorrectionInitialization.SelectedPrimary.sourcePair_strictCone",
+        "module": "NavierStokes.Iteration.Correction.Initialization.CommonWindow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CorrectionInitialization.SelectedPrimary.sourcePair_strictCone",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourcePair_strictCone (L : Label B N0) (p : PhaseCalculus.Slow)\n    (hp : p ∈ (PrimaryGeometryAssembly.domain nominal (choice B N0).prepared.N).carrier L)\n    (hK : p ∈ PositiveRepresentatives.positivePart\n      (AlignedProfileSpectralCone.referenceSet nominal))\n    (hw : 0 < PrimaryTargetBounds.movingWeight nominal p) :\n    SmoothCovariance.StrictCone (sourcePair L p hp).pairData.matrix\n      (fun k ↦ PrimaryTargetBounds.leadingTarget modulation p k) := by",
+            "line": 975
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Correction/Initialization/CommonWindow.lean",
+            "fragment": "L975"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SmoothCovariance.reconstruct_amplitudes",
+        "module": "NavierStokes.Analysis.Smooth.Covariance"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SmoothCovariance.reconstruct_amplitudes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem reconstruct_amplitudes {H : Mat2} {T : Vec2} (h : StrictCone H T) :\n    H.mulVec (fun i ↦ amplitudes H T i ^ 2) = T := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Smooth/Covariance.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.PairData.diagonal_covariance",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.PairData.diagonal_covariance",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PairData.diagonal_covariance {D h : ℝ} {vr vt : Plane} {sys : SlotSystem D h vr vt}\n    {U : UnsignedLabel} (P : PairData sys U) (hdet : vr.1 * vt.2 - vr.2 * vt.1 ≠ 0)\n    (outer ε : ℝ) (T : Vec2) (q : ℝ) (x : SlotColoring.Position) (j i : Fin 2) :\n    doubleAverage (fun Y θ ↦ P.radialWave hdet outer ε T q x j Y θ *\n      P.tangentWave hdet outer ε T q x j i Y θ) =\n      (outer * amplitude ε (mask D U q x) P.matrix T j) ^ 2 * P.matrix i j := by",
+            "line": 793
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L793"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.PairData.diagonal_pair_reconstruct",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.PairData.diagonal_pair_reconstruct",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PairData.diagonal_pair_reconstruct {D h : ℝ} {vr vt : Plane} {sys : SlotSystem D h vr vt}\n    {U : UnsignedLabel} (P : PairData sys U) (hdet : vr.1 * vt.2 - vr.2 * vt.1 ≠ 0)\n    (outer ε : ℝ) (hε : 0 ≤ ε) {T : Vec2} (hcone : SmoothCovariance.StrictCone P.matrix T)\n    (q : ℝ) (x : SlotColoring.Position) (i : Fin 2) :\n    (∑ j : Fin 2, doubleAverage (fun Y θ ↦ P.radialWave hdet outer ε T q x j Y θ *\n      P.tangentWave hdet outer ε T q x j i Y θ)) =\n      outer ^ 2 * ε * mask D U q x ^ 2 * T i := by",
+            "line": 812
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L812"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.physical_mask_tail_sum_sq",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.physical_mask_tail_sum_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_mask_tail_sum_sq (D : ℝ) (N : ℕ) {q : ℝ} (hq : 0 < q)\n    (hqN : q ≤ ChartScales.Q N) (x : SlotColoring.Position) :\n    (∑ᶠ U : UnsignedLabel, mask D (tailLabel N U) q x ^ 2) = 1 := by",
+            "line": 866
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L866"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SignedCovariance.cross_reconstruct",
+        "module": "NavierStokes.Waves.Signed.Mean.Covariance"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SignedCovariance.cross_reconstruct",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem cross_reconstruct (H : Mat2) (T R : Vec2)\n    (hcone : SmoothCovariance.StrictCone H T) :\n    H.mulVec (fun j ↦ 2 * SmoothCovariance.amplitudes H T j * increment H T R j) = R := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Signed/Mean/Covariance.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SignedCopyBounds.NativeCovariance.increment_jets",
+        "module": "NavierStokes.Waves.Signed.CopyBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SignedCopyBounds.NativeCovariance.increment_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem increment_jets {R : I → ℕ → D → Vec2} {β : ℝ}\n    (hR : ∀ a, LocalJets s (fun _ x ↦ s.zeta x) β K (fun n i x ↦ R i n x a)) (j : Fin 2) :\n    LocalJets s (fun _ x ↦ Real.sqrt (s.zeta x)) β K\n      (fun n i x ↦ SignedCovariance.increment (H i n x) (T i n x) (R i n x) j) := by",
+            "line": 488
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Signed/CopyBounds.lean",
+            "fragment": "L488"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalSignedRequest.normalizedRequest_class",
+        "module": "NavierStokes.Waves.Signed.Request"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalSignedRequest.normalizedRequest_class",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem normalizedRequest_class {coord : ℝ} (U : SlowRegion coord)\n    (P : SignedStressPrimitive.Patch) {cL cR : ℝ} (hcL : 0 < cL) (hcR : 0 < cR)\n    (ε L : ℕ → ℝ) (hε : ∀ n, 0 < ε n) (hεone : ∀ n, ε n ≤ 1) (hL : ∀ n, 1 ≤ L n)\n    (c : CorrectionState.Context Point) (u : CorrectionState.State Point) (α : ℝ)\n    (hθ : ∀ n, ContDiffOn ℝ ∞ (u.thetaResidual c n) (PhysicalMeanDomain.slowDomain U.carrier))\n    (hz : ∀ n, ContDiffOn ℝ ∞ (u.axialResidual c n) (PhysicalMeanDomain.slowDomain U.carrier))\n    (hsθ : ∀ n, MovingSupport P.a P.b coord U.carrier (u.thetaResidual c n))\n    (hsz : ∀ n, MovingSupport P.a P.b coord U.carrier (u.axialResidual c n))\n    (hcθ : MeanClass (movingStripData U P.a P.b cL cR P.a_pos hcL hcR ε L hε hεone hL) α\n      (u.thetaResidual c))\n    (hcz : MeanClass (movingStripData U P.a P.b cL cR P.a_pos hcL hcR ε L hε hεone hL) α\n      (u.axialResidual c)) :\n    ∀ i, MeanClass (movingStripData U P.a P.b cL cR P.a_pos hcL hcR ε L hε hεone hL) (α - 1)\n      (fun n x ↦ normalizedRequest\n  …",
+            "line": 624,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Signed/Request.lean",
+            "fragment": "L624"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CurlClassBounds.cylindricalCurl_vectorPotential",
+        "module": "NavierStokes.Waves.Curl.ClassBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CurlClassBounds.cylindricalCurl_vectorPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cylindricalCurl_vectorPotential {U : Set D} {R : D → ℝ} {Vr Vθ Vz : D → D}\n    (G : CylindricalGeometry U R Vr Vθ Vz) {K : ℝ} (hK : K ≠ 0)\n    {Φ : D → ℝ} {a : D → ComplexVector} (hΦ : ContDiffOn ℝ ∞ Φ U) (ha : ContDiffOn ℝ ∞ a U)\n    (hn : ∀ x ∈ U, HarmonicCalculus.phaseNormal R Vr Vθ Vz Φ x ≠ 0)\n    (ht : ∀ x ∈ U, HarmonicCalculus.normalDot (HarmonicCalculus.phaseNormal R Vr Vθ Vz Φ x) (a x) =\n      0)\n    {x : D} (hx : x ∈ U) :\n    cylindricalCurl R Vr Vθ Vz (vectorPotential K R Vr Vθ Vz Φ a) x =\n      HarmonicCalculus.vectorMode K Φ (realizedCoefficient K R Vr Vθ Vz Φ a) x := by",
+            "line": 477
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Curl/ClassBounds.lean",
+            "fragment": "L477"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CurlClassBounds.divergence_curl_zero",
+        "module": "NavierStokes.Waves.Curl.ClassBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CurlClassBounds.divergence_curl_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem divergence_curl_zero {U : Set D} {R : D → ℝ} {Vr Vθ Vz : D → D}\n    (G : CylindricalGeometry U R Vr Vθ Vz) {B : D → ComplexVector}\n    (hB : ContDiffOn ℝ ∞ B U) {x : D} (hx : x ∈ U) :\n    HarmonicCalculus.cylindricalDivergence R Vr Vθ Vz (cylindricalCurl R Vr Vθ Vz B) x = 0 := by",
+            "line": 359
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Curl/ClassBounds.lean",
+            "fragment": "L359"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CurlClassBounds.harmonic_inverse_bandBound",
+        "module": "NavierStokes.Waves.Curl.ClassBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CurlClassBounds.harmonic_inverse_bandBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem harmonic_inverse_bandBound (s : StripData D) (j : ℕ → ℤ) (hj : ∀ n, j n ≠ 0) :\n    BandBound s (1 / 2) (fun n ↦ 1 / (carrierFrequency s n * (j n : ℝ))) := by",
+            "line": 212
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Curl/ClassBounds.lean",
+            "fragment": "L212"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GaussianTailFlat.gaussian_beats_Q_power",
+        "module": "NavierStokes.Waves.Gaussian.TailFlat"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GaussianTailFlat.gaussian_beats_Q_power",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gaussian_beats_Q_power {c : ℝ} (hc : 0 < c) (p : ℕ) (N : ℝ) :\n    ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ,\n      (1 + ChartScales.S n) ^ p * Real.exp (-c * ChartScales.S n) ≤\n        C * ChartScales.Q n ^ N := by",
+            "line": 156
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Gaussian/TailFlat.lean",
+            "fragment": "L156"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LabelSumBounds.signedRemainder_exact",
+        "module": "NavierStokes.Waves.Physical.LabelSums"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LabelSumBounds.signedRemainder_exact",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem signedRemainder_exact (primary old tangent curl : Oscillation D)\n    (hp : AngularContinuous primary) (ho : AngularContinuous old)\n    (ht : AngularContinuous tangent) (hc : AngularContinuous curl) :\n    signedRemainder primary old tangent curl =\n      symmetricCovariance (old - primary) tangent + symmetricCovariance old curl +\n        bilinearCovariance (tangent + curl) (tangent + curl) := by",
+            "line": 532
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Physical/LabelSums.lean",
+            "fragment": "L532"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LabelSumBounds.SignedFamily.remainder_sum_mem",
+        "module": "NavierStokes.Waves.Physical.LabelSums"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LabelSumBounds.SignedFamily.remainder_sum_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SignedFamily.remainder_sum_mem {s : StripData D} {P : ι → ℕ → D → ℝ} {α δ β η γ : ℝ}\n    (f : SignedFamily s P α δ β η) (hβη : β ≤ η)\n    (hγd : γ ≤ δ + β) (hγc : γ ≤ α + η) (hγs : γ ≤ 2 * β)\n    {d h : ℝ} {vr vt : Plane}\n    {sys : PartitionedCovariance.SlotSystem d h vr vt}\n    (labels : ℕ → Finset ι) (label : ℕ → ι → SlotColoring.Label)\n    (hinj : ∀ n, Set.InjOn (label n) (labels n : Set ι))\n    (hlevel : ∀ n l, l ∈ labels n → 1 ≤ (label n l).1)\n    (χ : ℕ → D → WindowPoint) (hχ : ∀ n, ContinuousOn (χ n) s.domain)\n    (Y : ℕ → D → Plane)\n    (hp : SupportedOscillations sys label χ Y s.domain (fun l ↦ (f.primary l).oscillation))\n    (ho : SupportedOscillations sys label χ Y s.domain (fun l ↦ (f.old l).oscillation))\n    (ht : SupportedOscillations sys label χ Y s.domain (fun l ↦ (f.tangent l).oscillation))\n    (hc : SupportedOscillations sys label χ Y s.domain (fun l ↦ (f.curl l).oscillation))\n  …",
+            "line": 700,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Physical/LabelSums.lean",
+            "fragment": "L700"
+          }
+        }
+      }
+    }
+  ]
+}

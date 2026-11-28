@@ -1,0 +1,147 @@
+{
+  "id": "ab-ns:formal-theorem-1.1",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "Close match: The two theorems of the authors' main statement file, from a profile with the bounds of PeriodicSimilarityProfileExists. Readings: a smooth solution is smooth on [0, ∞) × ℝ³ and solves the equations at every t > 0 (IsSmoothSolution); bounded energy is a bound of ∫ |u(t, x)|² dx uniform in t ≥ 0, the integral of a nonnegative function, which is infinite when u(t) is not square integrable; on the torus only the velocity has to be periodic.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.349041, 0.882244, 0.518941, 0.017214]
+      },
+      "title": "Subsection 1.5: the formal Theorem 1.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.132026, 0.102666, 0.735954, 0.052361]
+      },
+      "title": "Subsection 1.5: the formal Theorem 1.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.102666, 0.867969, 0.102666, 0.867969, 0.12447, 0.132026, 0.12447],
+            [0.132026, 0.121462, 0.86798, 0.121462, 0.86798, 0.138675, 0.132026, 0.138675],
+            [0.132026, 0.137814, 0.715839, 0.137814, 0.715839, 0.155027, 0.132026, 0.155027]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdown_on_space",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdown_on_space",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_on_space (h : PeriodicSimilarityProfileExists) : BreakdownOnSpace :=",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdown_on_torus",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdown_on_torus",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_on_torus (h : PeriodicSimilarityProfileExists) : BreakdownOnTorus :=",
+            "line": 230
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L230"
+          }
+        }
+      }
+    }
+  ]
+}

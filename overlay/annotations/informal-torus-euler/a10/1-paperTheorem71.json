@@ -1,0 +1,89 @@
+{
+  "id": "informal-torus-euler:a10",
+  "kind": "lemma",
+  "note": "Statement A.10 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 38,
+        "rect": [0.117158, 0.141218, 0.418521, 0.026576]
+      },
+      "title": "Statement A.10: Theorem 7.1: the common sequence",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.141218, 0.168409, 0.141218, 0.168409, 0.167794, 0.117158, 0.167794],
+            [0.181408, 0.141218, 0.535679, 0.141218, 0.535679, 0.167794, 0.181408, 0.167794]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperTheorem71",
+        "module": "Euler.Torus.Paper.SequenceStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperTheorem71",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperTheorem71 :\n    ∃ (b : ℕ) (threshold : ℕ → ℝ) (N₁ : ℝ),\n      1 ≤ b ∧ Monotone threshold ∧ threshold 1 ≤ N₁ ∧\n      (∀ q ≥ 1, 0 < threshold q ∧\n        4 * (frequencyExponent b (q + 1) : ℝ) ^ 3 ≤ Real.log (threshold q)) ∧\n      ∀ N ≥ N₁, ∃ (P : InductiveEulerParameters) (c : ScheduledEulerConstruction P) (T : ℝ),\n        P.exponentParameter = b ∧ P.threshold = threshold ∧ P.frequency 0 = N ∧\n          P.strengthConstant = 18 * Real.exp 3 ∧ PaperTheorem71Conclusions c.construction T := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/SequenceStatements.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTheorem71Conclusions",
+        "module": "Euler.Torus.Paper.SequenceStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTheorem71Conclusions",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PaperTheorem71Conclusions (T : ℝ) : Prop where\n  startup :\n    U 0 = fun _ => stationaryShear (couplingRatioOfGain (4 * Real.log (freq 3)))\n  initial_activations : time 1 = 0 ∧ time 2 = 0\n  activation_strict : ∀ j : ℕ, time (j + 2) < time (j + 3)\n  stage_slab : S 0 = 1 ∧ ∀ j : ℕ,\n    S (j + 1) = time (j + 1) + 2 * (freq j ^ (-1 / 8 : ℝ) * (4 * Real.log (freq (j + 3))) ^ 3)\n  stage_regular : ∀ n : ℕ,\n    ContDiffOn ℝ ∞ (Function.uncurry (U n)) (Icc 0 (S n) ×ˢ (univ : Set Vec3)) ∧\n      IsLabelFlowOn (U n) (c.stage n).flow (Icc 0 (S n)) ∧\n      ∀ t ∈ Icc 0 (S n), SpatiallyPeriodic (U n t) ∧ Function.Odd (U n t) ∧\n        (∀ x, divergence (U n t) x = 0) ∧\n        RealTorusFourierBand (2 * freq n ^ 5) (c.stages.torusVelocity n t)\n  stage_size : ∀ n : ℕ, ∀ t ∈ Icc 0 (S n),\n    ‖c.stages.torusVelocity n t‖ ≤ freq n ∧\n      (∀ x, ‖c.stages.residual n t x‖ ≤ freq (n + 1) ^ (-3 : ℝ)) ∧\n      ∀ x : Vec3,\n        let F := fderiv ℝ ((c.stage n).flow 0 t) x\n        let G := fderiv ℝ ((c.stage n).flow t 0) ((c.stage n).flow 0 t x)\n        ‖F‖ ≤ freq n ∧ ‖G‖ ≤ freq n ∧\n          G.comp F = .id ℝ Vec3 ∧ F.comp G = .id ℝ Vec3\n  pressure_upper : ∀ n : ℕ, ∀ t ∈ Icc 0 (S n), ∀ x v : Vec3,\n    ⟪v, fderiv ℝ (gradient ((c.stage n).pressure t)) x v⟫_ℝ ≤\n      (∑ i ∈ Finset.range n, (freq i)⁻¹) * ‖v‖ ^ 2\n  central_gradient : ∀ j : ℕ, ∀ t ∈ Icc (time (j + 1)) (S (j + 1)),\n    fderiv ℝ (U (j + 1) t) 0 =\n      fderiv ℝ (U j t) 0 +\n        c.centralWaves.cutoff (j + 1) t •\n          (innerSL ℝ (c.centralWaves.waveVector (j + 1) t)).smulRight (c.centralWaves.amplitude (j + 1) t) +\n        c.centralWaves.error (j + 1) t ∧\n      ‖c.centralWaves.error (j + 1) t‖ ≤ freq (j + 1) ^ (-1 / 4 : ℝ)\n  crossing_window : ∀ j : ℕ,\n    0 ≤ time (j + 2) - time (j + 1) ∧\n      time (j + 2) - time (j + 1) ≤ inductionHalfLength freq j ∧\n      ∀ t ∈ Icc (time (j + 2)) (S (j + 1)), c.centralWaves.cutoff (j + 1) t = 1\n  strength_constant : 2 ≤ c.centralWaves.strengthConstant\n  crossing_values : ∀ j : ℕ,\n    let t := time (j + 2)\n    let E := frame (c.centralWaves.waveVector (j + 1)) (c.centralWaves.amplitude (j + 1)) t\n    let B := fderiv ℝ (U j t) (0 : Vec3)\n    let ν := entry E B 0 1\n    let η := entry E B 2 1\n    let σ := ‖c.centralWaves.amplitude (j + 1) t‖ * ‖c.centralWaves.waveVector (j + 1) t‖\n    η / ν = couplingRatioOfGain (4 * Real.log (freq (j + 3))) ∧\n      Real.pi ≤ ν ∧ ν ≤ 4 * Real.pi ∧\n      c.centralWaves.strengthConstant⁻¹ * freq (j + 1) ^ (1 / 4 : ℝ) ≤ σ ∧\n      σ ≤ c.centralWaves.strengthConstant * freq (j + 1) ^ (1 / 4 : ℝ) *\n        (4 * Real.log (freq (j + 3))) ^ 2\n  lifetime : 0 < T ∧ Tendsto time atTop (𝓝 T) ∧ ∀ j, T < S j\n  oscillation_support : ∀ j : ℕ, ∀ t ∈ Icc 0 (S (j + 1)), ∀ x,\n    O (j + 1) t x ≠ 0 → ∃ n : Fin 3 → ℤ, dist (latticeVector n) x ≤ (freq j)⁻¹\n  oscillation_small : ∀ j : ℕ, ∀ t ∈ Icc 0 (S (j + 1)), ∀ x,\n    ‖O (j + 1) t x‖ ≤ (freq (j + 1))⁻¹\n  increment : ∀ j m : ℕ, m ≤ c.stages.order (j + 1) → ∀ t ∈ Icc 0 (S (j + 1)),\n    let V := U (j + 1) t - U j t - O (j + 1) t\n    SpatialHolderHalf m V ∧ spatialHolderHalfNorm m V ≤ (freq (j + 1))⁻¹\n  oscillation_before_activation : ∀ j ≥ 2, ∀ t ∈ Icc 0 (time j), O j t = 0",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/SequenceStatements.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    }
+  ]
+}

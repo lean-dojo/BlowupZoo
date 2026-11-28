@@ -1,0 +1,92 @@
+{
+  "id": "ch1:proposition-6.15",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: The far-field estimate of ξ₁ in the form the bootstrap uses: along the paths that enter through the circle |x| = ν/2, the damping of the outer components is at least λ/2 and their forcing at most C_G ν^{−1/32}. The bound (6.93) itself is not stated; the bootstrap theorem modifiedEnergy₄_lt_of_certificates concludes from these inputs.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 115,
+        "rect": [0.155556, 0.710244, 0.688892, 0.087991]
+      },
+      "title": "Part I, Proposition 6.15",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.710244, 0.844448, 0.710244, 0.844448, 0.727619, 0.155556, 0.727619],
+            [0.435502, 0.722901, 0.458702, 0.722901, 0.458702, 0.736264, 0.435502, 0.736264],
+            [0.155556, 0.725451, 0.458027, 0.725451, 0.458027, 0.744999, 0.155556, 0.744999],
+            [0.452979, 0.726155, 0.75489, 0.726155, 0.75489, 0.742376, 0.452979, 0.742376],
+            [0.16918, 0.748958, 0.359089, 0.748958, 0.359089, 0.769965, 0.16918, 0.769965],
+            [0.370541, 0.749663, 0.401586, 0.749663, 0.401586, 0.765884, 0.370541, 0.765884],
+            [0.352549, 0.761793, 0.417205, 0.761793, 0.417205, 0.77884, 0.352549, 0.77884],
+            [0.41575, 0.746594, 0.844446, 0.746594, 0.844446, 0.769965, 0.41575, 0.769965],
+            [0.155556, 0.780475, 0.407762, 0.780475, 0.407762, 0.798235, 0.155556, 0.798235]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
+        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem outerEstimate_of_characteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) {ν₂ CV C₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ : 0 < γ)\n    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁)\n    (hR : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)\n    (hcl : 0 ≤ P.spatialRate) :\n    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D χ ν₂ CG (farDampingMargin P / 2) ν₁' := by",
+            "line": 514
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "fragment": "L514"
+          }
+        }
+      }
+    }
+  ]
+}

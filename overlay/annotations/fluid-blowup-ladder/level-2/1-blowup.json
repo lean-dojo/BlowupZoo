@@ -1,0 +1,91 @@
+{
+  "id": "ladder:level-2",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states level 2 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.098044, 0.336847, 0.803753, 0.069327]
+      },
+      "title": "Level 2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.098631, 0.336847, 0.901797, 0.336847, 0.901797, 0.36089, 0.098631, 0.36089],
+            [0.098044, 0.351942, 0.901368, 0.351942, 0.901368, 0.374817, 0.098044, 0.374817],
+            [0.098631, 0.367038, 0.901369, 0.367038, 0.901369, 0.391079, 0.098631, 0.391079],
+            [0.098631, 0.382133, 0.454388, 0.382133, 0.454388, 0.406174, 0.098631, 0.406174]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.blowup",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hL : 0 < L) (hg : ∀ x ∈ interval L, 0 ≤ g x)\n    (hlarge : (π / L) ^ 2 < ∫ x in interval L, eigenfunction L x * g x) :\n    ¬ ∀ T > 0, ∃ u, IsInteriorDirichletSquareSolution (interval L) T g u :=",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.lifespan_le",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le (hL : 0 < L) (hg : ∀ x ∈ interval L, 0 ≤ g x)\n    (hlarge : (π / L) ^ 2 < ∫ x in interval L, eigenfunction L x * g x)\n    {T : ℝ} {u : ℝ → ℝ^1 → ℝ} (hu : IsInteriorDirichletSquareSolution (interval L) T g u) :\n    T ≤ ((π / L) ^ 2)⁻¹ * log ((∫ x in interval L, eigenfunction L x * g x) /\n      ((∫ x in interval L, eigenfunction L x * g x) - (π / L) ^ 2)) :=",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    }
+  ]
+}

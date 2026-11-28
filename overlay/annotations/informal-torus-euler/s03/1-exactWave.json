@@ -1,0 +1,334 @@
+{
+  "id": "informal-torus-euler:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, A wave that does not advect itself: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.117158, 0.298269, 0.438751, 0.060402]
+      },
+      "title": "Section 3: A wave that does not advect itself",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.298269, 0.555909, 0.298269, 0.555909, 0.32915, 0.153798, 0.32915],
+            [0.117158, 0.334103, 0.418683, 0.334103, 0.418683, 0.358671, 0.117158, 0.358671]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.exactWave",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.exactWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactWave {J : Set ℝ} (hJ : J.OrdConnected) (hDiff : UniqueDiffOn ℝ J)\n    {F P : ℝ → ℝ} (hF : Differentiable ℝ F) (hP : ∀ z, HasDerivAt P (F z) z)\n    {D D' : ℝ → Vec3 →L[ℝ] Vec3} {k a : ℝ → Vec3}\n    (hD : ∀ t ∈ J, HasDerivWithinAt D (D' t) J t)\n    (hS : ∀ t ∈ J, IsSelfAdjoint (D' t + (D t).comp (D t)))\n    (htr : ∀ t ∈ J, LinearMap.trace ℝ Vec3 (D t).toLinearMap = 0)\n    (hWave : WaveOn J D k a) :\n    (∀ ⦃t₀ : ℝ⦄, t₀ ∈ J → k t₀ ≠ 0 → a t₀ ≠ 0 → ⟪k t₀, a t₀⟫_ℝ = 0 →\n      ∀ t ∈ J, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0) ∧\n    ((∀ t ∈ J, ⟪k t, a t⟫_ℝ = 0) → ∀ t ∈ J, ∀ x,\n      derivWithin (fun r => affineWaveVelocity F D k a r x) J t +\n        fderiv ℝ (affineWaveVelocity F D k a t) x (affineWaveVelocity F D k a t x) +\n        gradient (affineWavePressure P (D' t + (D t).comp (D t))\n          (affineWavePressureCoeff (D t) (k t) (a t)) (k t)) x = 0 ∧\n  …",
+            "line": 164,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.movingFrameDerivatives",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.movingFrameDerivatives",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem movingFrameDerivatives {J : Set ℝ} {B : ℝ → Vec3 →L[ℝ] Vec3} {k a : ℝ → Vec3}\n    (htr : ∀ t ∈ J, LinearMap.trace ℝ Vec3 (B t).toLinearMap = 0)\n    (hWave : WaveOn J B k a)\n    (hData : ∀ t ∈ J, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0) :\n    let e := frame k a\n    ∀ t ∈ J, Orthonormal ℝ (e t) ∧\n      HasDerivWithinAt (fun u => e u 0)\n        (-(entry (e t) (B t) 0 1) • e t 1 - entry (e t) (B t) 0 2 • e t 2) J t ∧\n      HasDerivWithinAt (fun u => e u 1)\n        (entry (e t) (B t) 0 1 • e t 0 - entry (e t) (B t) 2 1 • e t 2) J t ∧\n      HasDerivWithinAt (fun u => e u 2)\n        (entry (e t) (B t) 0 2 • e t 0 + entry (e t) (B t) 2 1 • e t 1) J t ∧\n      HasDerivWithinAt (fun u => Real.log (‖k u‖ * ‖a u‖)) (entry (e t) (B t) 2 2) J t := by",
+            "line": 199
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L199"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.affineWaveAmplitudeOperator",
+        "module": "Euler.Torus.Affine.Propagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.affineWaveAmplitudeOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def affineWaveAmplitudeOperator (D : E →L[ℝ] E) (k : E) : E →L[ℝ] E :=\n  -D + (2 / ‖k‖ ^ 2) • (InnerProductSpace.rankOne ℝ k k).comp D",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/Propagation.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hasDerivWithinAt_affineWavePairing_zero",
+        "module": "Euler.Torus.Affine.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hasDerivWithinAt_affineWavePairing_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivWithinAt_affineWavePairing_zero\n    (hk₀ : k t ≠ 0) (hk : HasDerivWithinAt k (-(D.adjoint (k t))) s t)\n    (ha : HasDerivWithinAt a\n      (-(D (a t)) + (2 * ⟪k t, D (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) s t) :\n    HasDerivWithinAt (fun τ => ⟪k τ, a τ⟫_ℝ) 0 s t := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/Identities.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.affineWave_propagation",
+        "module": "Euler.Torus.Affine.Propagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.affineWave_propagation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem affineWave_propagation {D : ℝ → E →L[ℝ] E} {k a : ℝ → E} {J : Set ℝ}\n    {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J) (hD : ContinuousOn D J)\n    (hk : ∀ t ∈ J, HasDerivWithinAt k (-((D t).adjoint (k t))) J t)\n    (ha : ∀ t ∈ J, HasDerivWithinAt a\n      (-((D t) (a t)) + (2 * ⟪k t, D t (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) J t)\n    (hk₀ : k t₀ ≠ 0) (ha₀ : a t₀ ≠ 0) (hperp₀ : ⟪k t₀, a t₀⟫_ℝ = 0) :\n    ∀ t ∈ J, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0 := by",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/Propagation.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.affineWave_exists_Icc",
+        "module": "Euler.Torus.Affine.Existence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.affineWave_exists_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem affineWave_exists_Icc {D : ℝ → E →L[ℝ] E} {l r t₀ : ℝ} {k₀ a₀ : E}\n    (ht₀ : t₀ ∈ Icc l r) (hD : ContinuousOn D (Icc l r))\n    (hk₀ : k₀ ≠ 0) (ha₀ : a₀ ≠ 0) (hperp₀ : ⟪k₀, a₀⟫_ℝ = 0) :\n    ∃ k a : ℝ → E, k t₀ = k₀ ∧ a t₀ = a₀ ∧\n      (∀ t ∈ Icc l r, HasDerivWithinAt k (-((D t).adjoint (k t))) (Icc l r) t) ∧\n      (∀ t ∈ Icc l r, HasDerivWithinAt a\n        (-((D t) (a t)) + (2 * ⟪k t, D t (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) (Icc l r) t) ∧\n      ∀ t ∈ Icc l r, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0 := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/Existence.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.linearODE_ne_zero_of_mem",
+        "module": "Euler.Torus.Affine.LinearFlow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.linearODE_ne_zero_of_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearODE_ne_zero_of_mem {A : ℝ → E →L[ℝ] E} {J : Set ℝ}\n    (hJ : J.OrdConnected) {t₀ : ℝ} (ht₀ : t₀ ∈ J) (hA : ContinuousOn A J)\n    {x : ℝ → E} (hx : ∀ t ∈ J, HasDerivWithinAt x (A t (x t)) J t)\n    (h₀ : x t₀ ≠ 0) : ∀ t ∈ J, x t ≠ 0 := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/LinearFlow.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.linearODE_unique_of_mem",
+        "module": "Euler.Torus.Affine.LinearFlow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.linearODE_unique_of_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearODE_unique_of_mem {A : ℝ → E →L[ℝ] E} {J : Set ℝ}\n    (hJ : J.OrdConnected) {t₀ : ℝ} (ht₀ : t₀ ∈ J) (hA : ContinuousOn A J)\n    {x y : ℝ → E} (hx : ∀ t ∈ J, HasDerivWithinAt x (A t (x t)) J t)\n    (hy : ∀ t ∈ J, HasDerivWithinAt y (A t (y t)) J t) (h₀ : x t₀ = y t₀) :\n    EqOn x y J := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/LinearFlow.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hasFDerivAt_planeWave",
+        "module": "Euler.Torus.Affine.Wave"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hasFDerivAt_planeWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasFDerivAt_planeWave (F : ℝ → ℝ) (a k x : EuclideanSpace ℝ (Fin 3))\n    (dF : ℝ) (hF : HasDerivAt F dF ⟪k, x⟫_ℝ) :\n    HasFDerivAt (fun y : EuclideanSpace ℝ (Fin 3) => F ⟪k, y⟫_ℝ • a)\n      ((dF • innerSL ℝ k).smulRight a) x := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/Wave.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.orthonormal_movingFrame",
+        "module": "Euler.Torus.Affine.MovingFrame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.orthonormal_movingFrame",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem orthonormal_movingFrame {k a : ℝ³} (hk : k ≠ 0) (ha : a ≠ 0)\n    (hperp : ⟪k, a⟫_ℝ = 0) :\n    Orthonormal ℝ ![normalize k, normalize a, cross3 (normalize k) (normalize a)] := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/MovingFrame.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hasDerivWithinAt_movingFrame",
+        "module": "Euler.Torus.Affine.MovingFrame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hasDerivWithinAt_movingFrame",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivWithinAt_movingFrame {k a : ℝ → ℝ³} {s : Set ℝ} {t : ℝ} (ht : t ∈ s)\n    (B : ℝ³ →L[ℝ] ℝ³) (htrace : LinearMap.trace ℝ ℝ³ B.toLinearMap = 0)\n    (hk₀ : k t ≠ 0) (ha₀ : a t ≠ 0) (hperp : ⟪k t, a t⟫_ℝ = 0)\n    (hk : HasDerivWithinAt k (-(B.adjoint (k t))) s t)\n    (ha : HasDerivWithinAt a\n      (-(B (a t)) + (2 * ⟪k t, B (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) s t) :\n    let E₁ := fun u => normalize (k u)\n    let E₂ := fun u => normalize (a u)\n    let E₃ := fun u => cross3 (E₁ u) (E₂ u)\n    let ν := ⟪E₁ t, B (E₂ t)⟫_ℝ\n    let γ := ⟪E₁ t, B (E₃ t)⟫_ℝ\n    let η := ⟪E₃ t, B (E₂ t)⟫_ℝ\n    HasDerivWithinAt E₁ ((-ν) • E₂ t - γ • E₃ t) s t ∧\n    HasDerivWithinAt E₂ (ν • E₁ t - η • E₃ t) s t ∧\n  …",
+            "line": 255,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Affine/MovingFrame.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    }
+  ]
+}

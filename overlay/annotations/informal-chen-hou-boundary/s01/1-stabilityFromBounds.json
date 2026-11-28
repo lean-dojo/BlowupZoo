@@ -1,0 +1,170 @@
+{
+  "id": "informal-chen-hou-boundary:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorems: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.116516, 0.083773, 0.214837, 0.060402]
+      },
+      "title": "Section 1: The theorems",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.083773, 0.319478, 0.083773, 0.319478, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.331353, 0.119607, 0.331353, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRankStabilityFromBounds : FiniteRankStabilityFromBounds :=",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.blowupFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.blowupFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowupFromBounds : BlowupFromBounds :=",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.stabilityFromBounds",
+        "module": "Euler.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.stabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Outline.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.blowupFromBounds",
+        "module": "Euler.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.blowupFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowupFromBounds : BlowupFromBounds :=",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Outline.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    }
+  ]
+}

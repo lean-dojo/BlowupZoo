@@ -1,0 +1,81 @@
+{
+  "id": "ch1:lemma-6.12",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: For a C¹ cutoff χ₀ equal to 1 near the origin and zero far from it, the C^{1/2} bound as a pointwise bound and a two-point bound of ψ₁ times the corrected Hessian, for every source with ‖Ω‖_{X₁} ≤ M.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 108,
+        "rect": [0.155556, 0.091529, 0.545555, 0.018079]
+      },
+      "title": "Part I, Lemma 6.12",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_abs_correctedHessian_sub_le",
+        "module": "Euler.BoundaryBlowup.Velocity.HessianHolder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_abs_correctedHessian_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ : 0 < ρ₀)\n    (h₁ : ∀ x : ℝ^2, ‖x‖ ≤ ρ₀ → χ₀ x = 1) (h₀ : ∀ x : ℝ^2, ρ₁ ≤ ‖x‖ → χ₀ x = 0) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M → ∀ k l : Fin 2,\n      (∀ x : ℝ^2, 0 < x 1 → holderWeight 0 x * |correctedHessian χ₀ Ω k l x| ≤ C * M) ∧\n      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 →\n        |holderWeight 0 x * correctedHessian χ₀ Ω k l x -\n            holderWeight 0 z * correctedHessian χ₀ Ω k l z| ≤\n          C * M * ‖x - z‖ ^ (1 / 2 : ℝ) := by",
+            "line": 513
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianHolder.lean",
+            "fragment": "L513"
+          }
+        }
+      }
+    }
+  ]
+}

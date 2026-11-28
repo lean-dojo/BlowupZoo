@@ -1,0 +1,89 @@
+{
+  "id": "informal-de-gregorio:a06",
+  "kind": "lemma",
+  "note": "Statement A.6 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.117158, 0.674458, 0.197702, 0.026576]
+      },
+      "title": "Statement A.6: The bootstrap",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.674458, 0.157411, 0.674458, 0.157411, 0.701034, 0.117158, 0.701034],
+            [0.17041, 0.674458, 0.31486, 0.674458, 0.31486, 0.701034, 0.17041, 0.701034]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.global_weightedEnergySquared_le_threshold",
+        "module": "DeGregorio.Dynamics.Continuation.GlobalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.global_weightedEnergySquared_le_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.global_weightedEnergySquared_le_threshold\n    {ε : ℝ} (p : LocalInitialization ε)\n    (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ < maxForcingEnergy)\n    {t : ℝ} (ht : 0 ≤ t) :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g.fields.vorticity x t - f₀ x) ≤ energyThreshold ^ 2 :=",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.energy_le",
+        "module": "DeGregorio.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.energy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.energy_le (p : LocalInitialization (energyThreshold ^ 2))\n    (g : GlobalNormalizedH2Trajectory p.datum) {s : ℝ} (hs : 0 ≤ s) :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g.fields.vorticity x s - f₀ x) ≤ energyThreshold ^ 2 :=",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Outline.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    }
+  ]
+}

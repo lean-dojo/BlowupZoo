@@ -1,0 +1,737 @@
+{
+  "id": "informal-chen-hou-boundary:s13",
+  "kind": "proof",
+  "note": "Section 13 of the proof in words, Cutting off the profile without losing the strain: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.116516, 0.50356, 0.604913, 0.060403]
+      },
+      "title": "Section 13: Cutting off the profile without losing the strain",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.166995, 0.50356, 0.721429, 0.50356, 0.721429, 0.534441, 0.166995, 0.534441],
+            [0.116516, 0.539395, 0.368333, 0.539395, 0.368333, 0.563963, 0.116516, 0.563963]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsTruncationCutoff",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsTruncationCutoff",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsTruncationCutoff (χ : ℝ → ℝ) : Prop where\n  /-- Smoothness. -/\n  contDiff : ContDiff ℝ ∞ χ\n  /-- Evenness. -/\n  even : ∀ z, χ (-z) = χ z\n  /-- Monotonicity in `|z|`. -/\n  antitoneOn : AntitoneOn χ (Ici 0)\n  /-- `χ̃ = 1` on `[-1, 1]`. -/\n  eq_one : ∀ z, |z| ≤ 1 → χ z = 1\n  /-- `χ̃ = 0` for `|z| ≥ 2`. -/\n  eq_zero : ∀ z, 2 ≤ |z| → χ z = 0\n  /-- Values in `[0, 1]`. -/\n  mem_Icc : ∀ z, χ z ∈ Icc 0 1",
+            "line": 318
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L318"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.stepCutoff",
+        "module": "Euler.BoundaryBlowup.Interfaces.TruncationCutoff"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.stepCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stepCutoff (z : ℝ) : ℝ :=\n  Real.smoothTransition (2 - z) * Real.smoothTransition (2 + z)",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/TruncationCutoff.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.isTruncationCutoff_stepCutoff",
+        "module": "Euler.BoundaryBlowup.Interfaces.TruncationCutoff"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.isTruncationCutoff_stepCutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isTruncationCutoff_stepCutoff : IsTruncationCutoff stepCutoff where",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/TruncationCutoff.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncatedProfile",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncatedProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def truncatedProfile (P : FrozenProfile) (χ : ℝ → ℝ) (ν : ℝ) : (ℝ^2 → ℝ) × (ℝ^2 → ℝ) :=\n  let cutoff : ℝ^2 → ℝ := fun x ↦ χ (‖x‖ / ν) ^ 2\n  let m : ℝ := 2 * ⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1}, |P.temperature x|\n  (fun x ↦ cutoff x * P.vorticity x, fun x ↦ cutoff x * (m + P.temperature x))",
+            "line": 336
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L336"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncatedProfile_fst_eq",
+        "module": "Euler.BoundaryBlowup.Stability.TruncatedProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncatedProfile_fst_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem truncatedProfile_fst_eq (hχ : IsTruncationCutoff χ) (hν : 0 < ν) {x : ℝ^2}\n    (hx : ‖x‖ ≤ ν) : (truncatedProfile P χ ν).1 x = P.vorticity x := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/TruncatedProfile.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncatedProfile_snd_eq",
+        "module": "Euler.BoundaryBlowup.Stability.TruncatedProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncatedProfile_snd_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem truncatedProfile_snd_eq (hχ : IsTruncationCutoff χ) (hν : 0 < ν) {x : ℝ^2}\n    (hx : ‖x‖ ≤ ν) : (truncatedProfile P χ ν).2 x = truncationLevel P ν + P.temperature x := by",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/TruncatedProfile.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncatedProfile_eq_zero",
+        "module": "Euler.BoundaryBlowup.Stability.TruncatedProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncatedProfile_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem truncatedProfile_eq_zero (hχ : IsTruncationCutoff χ) (hν : 0 < ν) {x : ℝ^2}\n    (hx : 2 * ν ≤ ‖x‖) :\n    (truncatedProfile P χ ν).1 x = 0 ∧ (truncatedProfile P χ ν).2 x = 0 := by",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/TruncatedProfile.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.contDiffOn_truncatedProfile",
+        "module": "Euler.BoundaryBlowup.Stability.HistoryRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.contDiffOn_truncatedProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_truncatedProfile (hP : P.Spec) (hχ : IsTruncationCutoff χ) :\n    ContDiffOn ℝ 4 (truncatedProfile P χ ν).1 {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ 4 (truncatedProfile P χ ν).2 {x | 0 ≤ x 1} := by",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/HistoryRegularity.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.jets_eq_of_modifiedEnergy_lt_top",
+        "module": "Euler.BoundaryBlowup.Stability.TruncatedProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.jets_eq_of_modifiedEnergy_lt_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem jets_eq_of_modifiedEnergy_lt_top (hP : P.Spec) (hχ : IsTruncationCutoff χ) (hν : 0 < ν)\n    (hω₀ : ContDiff ℝ 2 ω₀) (hθ₀ : ContDiff ℝ 3 θ₀)\n    (hE : modifiedEnergy ν (PerturbationState.ofScalars\n      (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n      (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) < ⊤) :\n    (∂[(0 : Fin 2)] ω₀) 0 = xDerivAtOrigin P.vorticity ∧\n      xxDerivAtOrigin θ₀ = xxDerivAtOrigin P.temperature := by",
+            "line": 243
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/TruncatedProfile.lean",
+            "fragment": "L243"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.spatialRate_eq_of_modifiedEnergy_lt_top",
+        "module": "Euler.BoundaryBlowup.Stability.TruncatedProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.spatialRate_eq_of_modifiedEnergy_lt_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatialRate_eq_of_modifiedEnergy_lt_top (hP : P.Spec) (hχ : IsTruncationCutoff χ)\n    (hν : 0 < ν) (hω₀ : ContDiff ℝ 2 ω₀) (hθ₀ : ContDiff ℝ 3 θ₀)\n    (hE : modifiedEnergy ν (PerturbationState.ofScalars\n      (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n      (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) < ⊤) :\n    2 * xxDerivAtOrigin θ₀ / (∂[(0 : Fin 2)] ω₀) 0 = P.spatialRate := by",
+            "line": 313
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/TruncatedProfile.lean",
+            "fragment": "L313"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_norm_iteratedFDeriv_truncatedProfile_le",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileDerivatives"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_norm_iteratedFDeriv_truncatedProfile_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_iteratedFDeriv_truncatedProfile_le (hP : P.Spec) (hχ : IsTruncationCutoff χ) :\n    ∃ K, 0 ≤ K ∧ ∀ ν : ℝ, 1 ≤ ν → ∀ x ∈ upperHalfPlane,\n      ContDiffAt ℝ 4 (truncatedProfile P χ ν).1 x ∧ ContDiffAt ℝ 4 (truncatedProfile P χ ν).2 x ∧\n      ∀ k : ℕ, 1 ≤ k → k ≤ 3 →\n        ‖iteratedFDeriv ℝ k (truncatedProfile P χ ν).1 x‖ ≤\n          K * (1 + ‖x‖) ^ (-(1 / 3 : ℝ) - k) ∧\n        ‖iteratedFDeriv ℝ k (truncatedProfile P χ ν).2 x‖ ≤\n          K * (1 + ‖x‖) ^ ((1 / 3 : ℝ) - k) := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileDerivatives.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_sourceNorm_truncatedProfile_le",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_sourceNorm_truncatedProfile_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_sourceNorm_truncatedProfile_le (hP : P.Spec) (hχ : IsTruncationCutoff χ) :\n    ∃ M, 0 ≤ M ∧ ∀ ν, 1 ≤ ν →\n      sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (truncatedProfile P χ ν).1 x) ≤\n          ENNReal.ofReal M ∧\n        ∀ y : ℝ^2, 0 ≤ y 1 → |(truncatedProfile P χ ν).1 y| ≤ M * ‖y‖ := by",
+            "line": 1050
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileBounds.lean",
+            "fragment": "L1050"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_sourceNorm_vorticity_sub_truncatedProfile_le",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_sourceNorm_vorticity_sub_truncatedProfile_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_sourceNorm_vorticity_sub_truncatedProfile_le (hP : P.Spec)\n    (hχ : IsTruncationCutoff χ) : ∃ C, 0 ≤ C ∧ ∀ ν, 1 ≤ ν →\n      sourceNorm (fun x ↦ P.vorticity x - (truncatedProfile P χ ν).1 x) ≤\n        ENNReal.ofReal (C * ν ^ (-(1 / 4) : ℝ)) := by",
+            "line": 1115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileBounds.lean",
+            "fragment": "L1115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_abs_strainAtOrigin_truncatedProfile_sub_le",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_abs_strainAtOrigin_truncatedProfile_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_strainAtOrigin_truncatedProfile_sub_le (hP : P.Spec)\n    (hχ : IsTruncationCutoff χ) : ∃ C, 0 ≤ C ∧ ∀ ν, 1 ≤ ν →\n      |strainAtOrigin (truncatedProfile P χ ν).1 - strainAtOrigin P.vorticity| ≤\n        C * ν ^ (-(1 / 3 : ℝ)) := by",
+            "line": 491
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileBounds.lean",
+            "fragment": "L491"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.partialDeriv_one_truncatedProfile_snd_eq_zero",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileDerivatives"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.partialDeriv_one_truncatedProfile_snd_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_one_truncatedProfile_snd_eq_zero (hP : P.Spec) (hχ : IsTruncationCutoff χ)\n    {ν : ℝ} (hν : 0 < ν) {x : ℝ^2} (hx0 : x 0 = 0) (hx1 : 0 < x 1) (hxν : ‖x‖ < ν) :\n    (∂[1] (truncatedProfile P χ ν).2) x = 0 := by",
+            "line": 521
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileDerivatives.lean",
+            "fragment": "L521"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isRescaledStream_truncatedProfile",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isRescaledStream_truncatedProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isRescaledStream_truncatedProfile (hP : P.Spec) (hχ : IsTruncationCutoff χ)\n    (hν : 0 < ν) {c : ℝ} (hc : 0 < c) (hcν : 8 * c * ν ≤ 1) :\n    ∃ φ : ℝ^2 → ℝ, IsRescaledStream c (truncatedProfile P χ ν).1 φ :=",
+            "line": 130
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileStream.lean",
+            "fragment": "L130"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.rescaledResidual",
+        "module": "Euler.BoundaryBlowup.Stability.Linearization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.rescaledResidual",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def rescaledResidual (P : FrozenProfile) (Q : (ℝ^2 → ℝ) × (ℝ^2 → ℝ)) (c : ℝ) (Ψ : ℝ^2 → ℝ) :\n    PerturbationState where\n  omega x :=\n    -advectiveDerivative (profileTransport P c Ψ) Q.1 x +\n        (∂[(0 : Fin 2)] Q.2) x / radius c x ^ 4 + profileVorticityRate P c Ψ * Q.1 x\n  eta := ∂[(0 : Fin 2)] (profileTemperatureResidual P Q c Ψ)\n  xi := ∂[(1 : Fin 2)] (profileTemperatureResidual P Q c Ψ)",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Linearization.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.rescaledResidual_sub_residual_eqOn",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.rescaledResidual_sub_residual_eqOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rescaledResidual_sub_residual_eqOn (hP : P.Spec) (hχ : IsTruncationCutoff χ)\n    (hν : 0 < ν) (hc : 0 < c) (hΨ : ContDiff ℝ 2 Ψ) (hcν : c * (2 * ν) < 1) (i : Fin 3) :\n    EqOn ((rescaledResidual P (truncatedProfile P χ ν) c Ψ - P.residual).component i)\n      ((residualTail P χ ν + residualLower P χ ν c Ψ).component i) upperHalfPlane := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualComparison.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.originJet_rescaledResidual_sub_residual",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.originJet_rescaledResidual_sub_residual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem originJet_rescaledResidual_sub_residual (hP : P.Spec) (hχ : IsTruncationCutoff χ)\n    (hν : 0 < ν) (hc : 0 < c) (hΨ : IsRescaledStream c (truncatedProfile P χ ν).1 Ψ)\n    (k : Fin 3) :\n    (rescaledResidual P (truncatedProfile P χ ν) c Ψ - P.residual).originJet k =\n      (rescaledStrain c Ψ - strainAtOrigin P.vorticity) * P.state.originJet k +\n        if k = 0 then 4 * c * xxDerivAtOrigin P.temperature else 0 := by",
+            "line": 332
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualComparison.lean",
+            "fragment": "L332"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isComponentBounded_residualTail",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualTail"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isComponentBounded_residualTail",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isComponentBounded_residualTail (hP : P.Spec) (hχ : IsTruncationCutoff χ) :\n    ∃ K, 0 ≤ K ∧ ∀ ν, 2 ≤ ν → ∀ i, IsComponentBounded ν i ((residualTail P χ ν).component i)\n      (K * ν ^ (-(1 / 6) : ℝ)) := by",
+            "line": 959
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualTail.lean",
+            "fragment": "L959"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isProfileVelocityExpansion",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileVelocityExpansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isProfileVelocityExpansion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isProfileVelocityExpansion (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ : ℝ} :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t →\n        IsProfileVelocityExpansion P (S.scale t) (S.profileStream t)\n          (K * (δ + ν ^ (-(1 / 4) : ℝ))) := by",
+            "line": 608
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileVelocityExpansion.lean",
+            "fragment": "L608"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isComponentBounded_residualNear_of_expansion",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualNear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isComponentBounded_residualNear_of_expansion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isComponentBounded_residualNear_of_expansion (hP : P.Spec)\n    (hχ : IsTruncationCutoff χ) :\n    ∃ C ν₀, 0 ≤ C ∧ 2 ≤ ν₀ ∧ ∀ ⦃ν c A : ℝ⦄ ⦃Ψ : ℝ^2 → ℝ⦄, ν₀ ≤ ν → 0 < c →\n      c * (2 * ν) ≤ 1 / 512 → IsRescaledStream c (truncatedProfile P χ ν).1 Ψ →\n      |rescaledStrain c Ψ - strainAtOrigin P.vorticity| ≤ A → c ≤ A →\n      IsProfileVelocityExpansion P c Ψ A → ∀ i,\n        IsComponentBounded ν i (fun x ↦ SobolevSpace.Approximation.radialCutoff (1 / 2) x *\n          (residualLowerCorrected P χ ν c Ψ).component i x) (C * A) := by",
+            "line": 344
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualNear.lean",
+            "fragment": "L344"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_profileVelocityComparison",
+        "module": "Euler.BoundaryBlowup.Stability.InnerComparisons"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_profileVelocityComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileVelocityComparison (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ γ : ℝ}\n    (hγ : γ ≤ 1 / 32) :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t →\n        (∀ x ∈ quadrant, ‖x‖ < cutoffRadius (S.scale t) 4 →\n          IsVelocityClose (rescaledVelocity (S.scale t) (S.profileStream t)) P.velocity\n            (K * (δ + ν ^ (-γ))) x) ∧\n        |profileVorticityRate P (S.scale t) (S.profileStream t) - P.vorticityRate| ≤\n          K * (δ + ν ^ (-γ)) := by",
+            "line": 931
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/InnerComparisons.lean",
+            "fragment": "L931"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_profileVelocityHolderComparison",
+        "module": "Euler.BoundaryBlowup.Stability.ProfileVelocityHolder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_profileVelocityHolderComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileVelocityHolderComparison (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ γ : ℝ}\n    (hγ : γ ≤ 1 / 4) :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t → ∀ x ∈ quadrant, ∀ z ∈ quadrant,\n        ‖x‖ ≤ S.activeRadius B t → ‖z‖ ≤ S.activeRadius B t →\n          IsVelocityHolderClose (rescaledVelocity (S.scale t) (S.profileStream t)) P.velocity\n            (K * (δ + ν ^ (-γ))) x z := by",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ProfileVelocityHolder.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isComponentBounded_residualFar",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualFar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isComponentBounded_residualFar",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isComponentBounded_residualFar (hP : P.Spec) {ν₂ γ : ℝ} (B : Budgets D)\n    (hγ : γ ≤ 1 / 32) :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t → ∀ i,\n        IsComponentBounded ν i (fun x ↦ (1 - radialCutoff (1 / 2) x) *\n          (residualLowerCorrected P χ ν (S.scale t) (S.profileStream t)).component i x)\n          (K * (δ + ν ^ (-γ))) := by",
+            "line": 648
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualFar.lean",
+            "fragment": "L648"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_residualComparison",
+        "module": "Euler.BoundaryBlowup.Stability.ResidualEstimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_residualComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_residualComparison (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ γ : ℝ} (B : Budgets D)\n    (hγ : γ ≤ 1 / 32) :\n    ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →\n      ∀ (S : SplitHistory) (t : ℝ), S.IsComparisonTime P D χ ν ν₂ δ t → ∀ i,\n        IsComponentBounded ν i\n          ((jetCorrected (rescaledResidual P (truncatedProfile P χ ν) (S.scale t)\n            (S.profileStream t) - P.residual)).component i)\n          (K * (δ + ν ^ (-γ))) := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ResidualEstimate.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    }
+  ]
+}

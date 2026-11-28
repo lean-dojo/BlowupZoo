@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:theorem-7.1",
+  "kind": "theorem",
+  "relation": "relatedMatch",
+  "note": "Related: From a certificate in the Lean form (ExtendedCertificateHypothesis), a weak profile exists, with some period and some linear isometry. The parameter α, the period S(α), the isometry I, the bounds (7.38) and the symmetries (7.39) are not stated. A profile follows from the weak profile (NavierStokes.Unforced.profile_of_weakProfile), and that statement does not say that the two fields are the same.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 35,
+        "rect": [0.132026, 0.218738, 0.735954, 0.034406]
+      },
+      "title": "Theorem 7.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.218738, 0.867975, 0.218738, 0.867975, 0.236791, 0.132026, 0.236791],
+            [0.132026, 0.235862, 0.86798, 0.235862, 0.86798, 0.253144, 0.132026, 0.253144]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.extended_certificate_orbit",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.extended_certificate_orbit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extended_certificate_orbit (h : ExtendedCertificateHypothesis) :\n    WeakPeriodicSimilarityProfileExists :=",
+            "line": 691
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L691"
+          }
+        }
+      }
+    }
+  ]
+}

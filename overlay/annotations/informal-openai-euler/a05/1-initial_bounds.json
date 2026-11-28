@@ -1,0 +1,62 @@
+{
+  "id": "informal-openai-euler:a05",
+  "kind": "lemma",
+  "note": "Statement A.5 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 30,
+        "rect": [0.117158, 0.087206, 0.508419, 0.026576]
+      },
+      "title": "Statement A.5: Proposition 3.1, Claim 3: the initial increment",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.087206, 0.157411, 0.087206, 0.157411, 0.113782, 0.117158, 0.113782],
+            [0.17041, 0.087206, 0.625577, 0.087206, 0.625577, 0.113782, 0.17041, 0.113782]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInitial.Input.initial_bounds",
+        "module": "Euler.Construction.Stage.InitialInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInitial.Input.initial_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initial_bounds (x : ℝ) (hσ : A.frame.sigma * x ≤ 2) (k : ℝ)\n    (hk : 4 ≤ k) (hfrequency : A.FrequencyGuard k) (s : ℕ) :\n    derivativeSum s (A.high k) ≤\n      (A.parent.ell⁻¹) ^ s * k ^ s *\n        (Euler.PacketInitialAmplitude.constant * Euler.PacketInitialCost.sourceConstant s *\n          A.parameterSize ^\n            (Euler.PacketInitialAmplitude.degree + Euler.PacketInitialCost.sourcePower s)) *\n        Real.exp (-x / 8) ∧\n    derivativeSum s (A.mean k) ≤\n      (A.parent.ell⁻¹) ^ s / k ^ 2 * (Euler.PacketInitialCost.sourceConstant s *\n        A.parameterSize ^ Euler.PacketInitialCost.sourcePower s) :=",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage/InitialInput.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    }
+  ]
+}

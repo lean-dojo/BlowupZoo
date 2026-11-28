@@ -1,0 +1,108 @@
+{
+  "id": "ch1:lemma-a.1",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: For finitely many components that solve their equations along characteristics on sets Dᵢ over [t₀, T], with E continuous as a hypothesis, where the paper notes that E is Lipschitz, and sup norms in [0, ∞]: (A.2) and (A.3) give E(t) ≤ e^{−λ(t − t₀)} E(t₀) on [t₀, T], for every real λ.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 126,
+        "rect": [0.155556, 0.447544, 0.688894, 0.193332]
+      },
+      "title": "Part I, Lemma A.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.447544, 0.761841, 0.447544, 0.761841, 0.468088, 0.155556, 0.468088],
+            [0.30733, 0.469164, 0.692666, 0.469164, 0.692666, 0.487244, 0.30733, 0.487244],
+            [0.800374, 0.469869, 0.844442, 0.469869, 0.844442, 0.486089, 0.800374, 0.486089],
+            [0.297456, 0.488302, 0.310481, 0.488302, 0.310481, 0.501172, 0.297456, 0.501172],
+            [0.155556, 0.489543, 0.84445, 0.489543, 0.84445, 0.50843, 0.155556, 0.50843],
+            [0.155556, 0.505342, 0.844445, 0.505342, 0.844445, 0.522718, 0.155556, 0.522718],
+            [0.447173, 0.523814, 0.477224, 0.523814, 0.477224, 0.536915, 0.447173, 0.536915],
+            [0.348057, 0.526833, 0.449188, 0.526833, 0.449188, 0.544913, 0.348057, 0.544913],
+            [0.494859, 0.526833, 0.651942, 0.526833, 0.651942, 0.544913, 0.494859, 0.544913],
+            [0.80038, 0.527538, 0.844448, 0.527538, 0.844448, 0.543759, 0.80038, 0.543759],
+            [0.470688, 0.537705, 0.497871, 0.537705, 0.497871, 0.550574, 0.470688, 0.550574],
+            [0.155556, 0.552068, 0.792056, 0.552068, 0.792056, 0.570149, 0.155556, 0.570149],
+            [0.322399, 0.571944, 0.352449, 0.571944, 0.352449, 0.585045, 0.322399, 0.585045],
+            [0.547387, 0.571944, 0.577438, 0.571944, 0.577438, 0.585045, 0.547387, 0.585045],
+            [0.233271, 0.574962, 0.325309, 0.574962, 0.325309, 0.593043, 0.233271, 0.593043],
+            [0.370083, 0.572411, 0.498035, 0.572411, 0.498035, 0.593043, 0.370083, 0.593043],
+            [0.595074, 0.572411, 0.643311, 0.572411, 0.643311, 0.593043, 0.595074, 0.593043],
+            [0.80038, 0.575667, 0.844448, 0.575667, 0.844448, 0.591887, 0.80038, 0.591887],
+            [0.474835, 0.574962, 0.534574, 0.574962, 0.534574, 0.594662, 0.474835, 0.594662],
+            [0.620111, 0.574962, 0.766724, 0.574962, 0.766724, 0.594662, 0.620111, 0.594662],
+            [0.345912, 0.585834, 0.373094, 0.585834, 0.373094, 0.598703, 0.345912, 0.598703],
+            [0.570902, 0.585834, 0.598085, 0.585834, 0.598085, 0.598703, 0.570902, 0.598703],
+            [0.155556, 0.599762, 0.792434, 0.599762, 0.792434, 0.619391, 0.155556, 0.619391],
+            [0.374949, 0.620433, 0.521352, 0.620433, 0.521352, 0.640876, 0.374949, 0.640876],
+            [0.534172, 0.6235, 0.625051, 0.6235, 0.625051, 0.640876, 0.534172, 0.640876]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.le_exp_mul_of_damping_dominates",
+        "module": "PDE.Hyperbolic.Transport.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.le_exp_mul_of_damping_dominates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_exp_mul_of_damping_dominates {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*}\n    {D : ∀ i, Set (X i)} {f a B : ∀ i, X i → ℝ → ℝ} {a₁ : ∀ i, ι → X i → ℝ → ℝ} {μ : ι → ℝ}\n    {E : ℝ → ℝ≥0∞} {t₀ T lam M : ℝ} (hμ : ∀ i, 0 < μ i)\n    (hsol : ∀ i, SolvesAlongPaths (D i) (a i) (B i) (f i) t₀ T)\n    (hE_eq : ∀ t ∈ Icc t₀ T, E t = ⨆ i, ⨆ p ∈ D i, ENNReal.ofReal (μ i * |f i p t|))\n    (hE : ContinuousOn E (Icc t₀ T))\n    (hB : ∀ t ∈ Icc t₀ T, ∀ i, ∀ p ∈ D i, ENNReal.ofReal |B i p t| ≤ ∑ j ∈ Finset.univ.erase i,\n      ENNReal.ofReal |a₁ i j p t| * ⨆ q ∈ D j, ENNReal.ofReal |f j q t|)\n    (hdiag : ∀ t ∈ Icc t₀ T, ∀ i, ∀ p ∈ D i, lam ≤ a i p t - ∑ j ∈ Finset.univ.erase i,\n      μ i / μ j * |a₁ i j p t|)\n    (hM : ∀ t ∈ Icc t₀ T, ∀ i, ∀ p ∈ D i, ∑ j ∈ Finset.univ.erase i, μ i / μ j * |a₁ i j p t| ≤ M)\n    (hM₀ : 0 ≤ M) :\n    ∀ t ∈ Icc t₀ T, E t ≤ ENNReal.ofReal (Real.exp (-lam * (t - t₀))) * E t₀ := by",
+            "line": 333
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/Bootstrap.lean",
+            "fragment": "L333"
+          }
+        }
+      }
+    }
+  ]
+}

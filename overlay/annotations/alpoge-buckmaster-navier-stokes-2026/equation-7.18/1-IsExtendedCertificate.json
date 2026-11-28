@@ -1,0 +1,110 @@
+{
+  "id": "ab-ns:equation-7.18",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: For every α ∈ K, every perturbation v (IsPerturbation, the class D^Γ_S(α)), every β ∈ ℝⁿ and every F ∈ H of period one that is equal modulo gradients to T_S(α) v + (W^r_α·∇)v + (v·∇)W^r_α + Σᵢ βᵢbᵢ: (‖v‖²_w + ω²|β|²)^(1/2) ≤ c₁‖F‖_H + [F] + c₂|ℓ(v)|. Lean asks c₂ ≥ 0, where the paper takes c₂ ∈ ℝ; a negative c₂ can be replaced by zero.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.132026, 0.739013, 0.519679, 0.041542]
+      },
+      "title": "The a priori estimate, (7.18)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.310326, 0.739013, 0.625489, 0.739013, 0.625489, 0.759215, 0.310326, 0.759215],
+            [0.132026, 0.761929, 0.184116, 0.761929, 0.184116, 0.779142, 0.132026, 0.779142],
+            [0.348296, 0.761089, 0.651705, 0.761089, 0.651705, 0.780555, 0.348296, 0.780555]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [241, 244]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  coerciveL2_nonneg : 0 ≤ d.coerciveL2\n  /-- The constant `c_2` of the constraint term of the coercive estimate is nonnegative:\n  `c_2 ≥ 0`. -/\n  coercivePin_nonneg : 0 ≤ d.coercivePin",
+            "line": 241
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L241-L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [383, 389]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  coercive : ∀ q ∈ d.params, ∀ v G H g, IsPerturbation d.symmetries (d.period q) v G H g →\n    ∀ (κ : Fin k → ℝ) (F : ℝ → Space → Space),\n      AEStronglyMeasurable (fun z : ℝ × Space => F z.1 z.2) volume → IsTimePeriodic F →\n      periodLIntegral (fun σ y => ‖F σ y‖ ^ 2) < ⊤ →\n      IsRightSide (d.model q) d.actuator κ v G g F →\n      Real.sqrt (weightedEnergy d.weightFn G H + d.multiplierWeight ^ 2 * ∑ i, κ i ^ 2) ≤\n        d.coerciveL2 * periodNorm F + d.rows F + d.coercivePin * vecNorm (fun i => pinValue (d.pin i) G)",
+            "line": 383
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L383-L389"
+          }
+        }
+      }
+    }
+  ]
+}

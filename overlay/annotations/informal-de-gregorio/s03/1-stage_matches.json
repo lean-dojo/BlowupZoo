@@ -1,0 +1,548 @@
+{
+  "id": "informal-de-gregorio:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The reference profile: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.11625, 0.083773, 0.283421, 0.060402]
+      },
+      "title": "Section 3: The reference profile",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.083773, 0.399671, 0.083773, 0.399671, 0.114654, 0.153798, 0.114654],
+            [0.11625, 0.119607, 0.330423, 0.119607, 0.330423, 0.144175, 0.11625, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.GlobalReplay.stage_matches",
+        "module": "DeGregorio.Profiles.Data.Replay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.GlobalReplay.stage_matches",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stage_matches (region : Fin 63) : ∀ k ≤ 30, (stage region k).Matches k := by",
+            "line": 462
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean",
+            "fragment": "L462"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.smoothProfile",
+        "module": "DeGregorio.Profiles.Data.Replay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.smoothProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def smoothProfile (input : Fin 8001 → Model FloatFormat.binary64)\n    (i : Fin 8001) : Model FloatFormat.binary64 :=\n  if hi : 0 < i.val ∧ i.val < 8000 then\n    let left : Fin 8001 := ⟨i.val - 1, by omega⟩\n    let right : Fin 8001 := ⟨i.val + 1, by omega⟩\n    Model.add\n      (Model.add (Model.div (input left) (Model.ofNatBits 0x4010000000000000))\n        (Model.mul (Model.ofNatBits 0x3fe0000000000000) (input i)))\n      (Model.mul (Model.ofNatBits 0x3fd0000000000000) (input right))\n  else input i",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.smoothedProfile",
+        "module": "DeGregorio.Profiles.Data.Replay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.smoothedProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def smoothedProfile : ℕ → Fin 8001 → Model FloatFormat.binary64\n  | 0 => normalizeProfile rawProfile\n  | k + 1 => smoothProfile (smoothedProfile k)",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Data/Replay.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.GlobalReplay.all_values_eq",
+        "module": "DeGregorio.Certificates.SlopeResidual.Global"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.GlobalReplay.all_values_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem all_values_eq (i : Fin 8001) :\n    Model.toReal (smoothedProfile 30 i) = certifiedValues i :=",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.GlobalReplay.interior_values_negative",
+        "module": "DeGregorio.Certificates.SlopeResidual.Global"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.GlobalReplay.interior_values_negative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interior_values_negative (i : Fin 8001) (hi : 0 < i.val ∧ i.val < 8000) :\n    Model.toReal (smoothedProfile 30 i) < 0 :=",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "CAS.Splines.HermiteSlopeSystem.existsUnique_conditions",
+        "module": "PDE.Analysis.Approximation.Splines.HermiteSystem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "CAS.Splines.HermiteSlopeSystem.existsUnique_conditions",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem existsUnique_conditions (mesh : StrictKnotMesh (n + 2))\n    (value : Fin (n + 3) → ℝ) (finalSlope : ℝ) :\n    ∃! slope, Conditions mesh value finalSlope slope := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Approximation/Splines/HermiteSystem.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.exactSlopes",
+        "module": "DeGregorio.Profiles.Reconstruction.Spline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.exactSlopes",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def exactSlopes : Fin 8001 → ℝ :=\n  HermiteSlopeSystem.slopes referenceMesh (fun i ↦ Model.toReal (smoothedProfile 30 i))\n    (HermiteSlopeSystem.backwardDifference\n      (fun i ↦ Model.toReal (smoothedProfile 30 i)) (1 / 800))",
+            "line": 256
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean",
+            "fragment": "L256"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.interpolatedProfile",
+        "module": "DeGregorio.Profiles.Reconstruction.Spline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.interpolatedProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def interpolatedProfile (slopes : Fin 8001 → ℝ) : ℝ → ℝ :=\n  (referenceInput slopes).compactOddProfile referenceMesh",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.interpolatedVelocity",
+        "module": "DeGregorio.Profiles.Reconstruction.Spline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.interpolatedVelocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def interpolatedVelocity (slopes : Fin 8001 → ℝ) : ℝ → ℝ :=\n  hilbertPVVelocity (interpolatedProfile slopes)",
+            "line": 197
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean",
+            "fragment": "L197"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.contDiffOn_two_interpolatedProfile_exactSlopes",
+        "module": "DeGregorio.Profiles.Reconstruction.Spline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.contDiffOn_two_interpolatedProfile_exactSlopes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_two_interpolatedProfile_exactSlopes :\n    ContDiffOn ℝ 2 (interpolatedProfile exactSlopes) (Ioo (-10) 10) :=",
+            "line": 292
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Spline.lean",
+            "fragment": "L292"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.exactSlopes_last_eq",
+        "module": "DeGregorio.Profiles.Reconstruction.Signs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.exactSlopes_last_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactSlopes_last_eq :\n    exactSlopes (Fin.last 8000) = 191226942908378975 / 288230376151711744 := by",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Signs.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.exactSlopes_zero_lt_neg_one_half",
+        "module": "DeGregorio.Profiles.Reconstruction.Signs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.exactSlopes_zero_lt_neg_one_half",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactSlopes_zero_lt_neg_one_half : exactSlopes 0 < -(1 / 2 : ℝ) := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Reconstruction/Signs.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.GlobalReplay.global_slope_error",
+        "module": "DeGregorio.Certificates.SlopeResidual.Global"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.GlobalReplay.global_slope_error",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem global_slope_error :\n    ‖candidateSlopes - exactSlopes‖ ≤ slopeError :=",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/SlopeResidual/Global.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.Approximation.abs_profileError_le",
+        "module": "DeGregorio.Profiles.Approximation.Error"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.Approximation.abs_profileError_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_profileError_le (x : ℝ) : |profileError x| ≤ slopeError / 400 := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.Approximation.abs_hilbert_error_le",
+        "module": "DeGregorio.Profiles.Approximation.Error"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.Approximation.abs_hilbert_error_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_hilbert_error_le {x : ℝ} (hx : |x| ≤ 10) :\n    |hilbertPV (interpolatedProfile exactSlopes) x -\n      hilbertPV (interpolatedProfile GlobalReplay.candidateSlopes) x| ≤ 3 * slopeError := by",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.Approximation.abs_normalization_error_le",
+        "module": "DeGregorio.Profiles.Approximation.Error"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.Approximation.abs_normalization_error_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_normalization_error_le :\n    |normalization exactSlopes - normalization GlobalReplay.candidateSlopes| ≤\n      3 * slopeError := by",
+            "line": 314
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean",
+            "fragment": "L314"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.Approximation.abs_transportError_le",
+        "module": "DeGregorio.Profiles.Approximation.Error"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.Approximation.abs_transportError_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_transportError_le {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 10) :\n    |transportError x| ≤ 6 * slopeError * min x (10 - x) := by",
+            "line": 400
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Approximation/Error.lean",
+            "fragment": "L400"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.interpolatedProfile_exactSlopes_neg",
+        "module": "DeGregorio.Certificates.ProfileFactors.Signs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.interpolatedProfile_exactSlopes_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interpolatedProfile_exactSlopes_neg {x : ℝ} (hx : x ∈ Set.Ioo (0 : ℝ) 10) :\n    interpolatedProfile exactSlopes x < 0 := by",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/ProfileFactors/Signs.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.profileCombination_exactSlopes_neg",
+        "module": "DeGregorio.Certificates.ProfileFactors.Signs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.profileCombination_exactSlopes_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileCombination_exactSlopes_neg {x : ℝ} (hx : x ∈ Set.Ioo (0 : ℝ) 10) :\n    _root_.DeGregorio.LinearStability.profileCombination 10 originCutoff rightCutoff\n      (interpolatedProfile exactSlopes) (deriv (interpolatedProfile exactSlopes)) x < 0 := by",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/ProfileFactors/Signs.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    }
+  ]
+}

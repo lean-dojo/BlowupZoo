@@ -1,0 +1,91 @@
+{
+  "id": "ab-ns:profile",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Breakdown.PeriodicSimilarityProfileExists (narrower): That a profile exists, the hypothesis of Breakdown.breakdown_on_space and Breakdown.breakdown_on_torus: smooth W and q on ℝ × ℝ³, a period P > 0, a linear isometry R and a constant C with the two equations of (1.2) at every (s, y), W(s + P, y) = R W(s, R⁻¹y), W not identically zero, and the bounds (1.3). Lean also asks |∇²W(s, y)| ≤ C(1 + |y|)⁻³ and |∇q(s, y)| ≤ C(1 + |y|)⁻³, so a profile in its sense is a profile of the paper with two more bounds (Remark 1.2). Breakdown.SimilarityResidual (in part): The left side ∂ₛW + ½W + ½(y·∇)W − ΔW + (W·∇)W + ∇q of the first equation of (1.2) at a point (s, y), with Δ and ∇ written as sums over the three coordinates.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.132026, 0.293166, 0.735949, 0.142549]
+      },
+      "title": "A profile, (1.2) and (1.3)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.751899, 0.293166, 0.867975, 0.293166, 0.867975, 0.310379, 0.751899, 0.310379],
+            [0.132026, 0.307077, 0.867971, 0.307077, 0.867971, 0.32888, 0.132026, 0.32888],
+            [0.132026, 0.32343, 0.50987, 0.32343, 0.50987, 0.345234, 0.132026, 0.345234],
+            [0.132026, 0.359223, 0.175204, 0.359223, 0.175204, 0.376436, 0.132026, 0.376436],
+            [0.219449, 0.344573, 0.657612, 0.344573, 0.657612, 0.368682, 0.219449, 0.368682],
+            [0.382758, 0.370424, 0.577353, 0.370424, 0.577353, 0.387706, 0.382758, 0.387706],
+            [0.570948, 0.366748, 0.595166, 0.366748, 0.595166, 0.381298, 0.570948, 0.381298],
+            [0.689696, 0.34737, 0.780552, 0.34737, 0.780552, 0.364652, 0.689696, 0.364652],
+            [0.589443, 0.370424, 0.617243, 0.370424, 0.617243, 0.387706, 0.589443, 0.387706],
+            [0.132026, 0.392051, 0.507622, 0.392051, 0.507622, 0.413855, 0.132026, 0.413855],
+            [0.132026, 0.41709, 0.175204, 0.41709, 0.175204, 0.434303, 0.132026, 0.434303],
+            [0.258698, 0.413345, 0.47653, 0.413345, 0.47653, 0.435715, 0.258698, 0.435715],
+            [0.508616, 0.413345, 0.741302, 0.413345, 0.741302, 0.435715, 0.508616, 0.435715]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.PeriodicSimilarityProfileExists",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.PeriodicSimilarityProfileExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PeriodicSimilarityProfileExists : Prop :=\n  ∃ (W : ℝ → Space → Space) (q : ℝ → Space → ℝ) (P : ℝ) (R : Space ≃ₗᵢ[ℝ] Space) (C : ℝ),\n    0 < P ∧\n    ContDiff ℝ ∞ (fun z : ℝ × Space => W z.1 z.2) ∧\n    ContDiff ℝ ∞ (fun z : ℝ × Space => q z.1 z.2) ∧\n    (∀ s y, SimilarityResidual W q s y = 0) ∧\n    (∀ s y, divergenceAt (W s) y = 0) ∧\n    (∀ s y, W (s + P) y = R (W s (R.symm y))) ∧\n    (∃ s y, W s y ≠ 0) ∧\n    (∀ s y, ∀ j ≤ 2, ‖iteratedFDeriv ℝ j (W s) y‖ ≤ C / (1 + ‖y‖) ^ (j + 1)) ∧\n    (∀ s y, ‖fderiv ℝ (q s) y‖ ≤ C / (1 + ‖y‖) ^ 3)",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    }
+  ]
+}

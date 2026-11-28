@@ -1,0 +1,69 @@
+{
+  "id": "openai-ns:alternative-c",
+  "relation": "exactMatch",
+  "note": "Exact match: Alternative (C) as the Comparator's Navier–Stokes challenge file states it, adapted from Formal Conjectures. The proof derives it from NavierStokesR3.theorem_1_1 with the zero datum.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "citation": {
+        "id": "openai-navier-stokes-2026",
+        "type": "report",
+        "title": "Finite time blowup for Navier–Stokes",
+        "author": [
+          {
+            "literal": "OpenAI"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026]
+          ]
+        },
+        "URL": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.155221, 0.822588, 0.245456, 0.018784]
+      },
+      "title": "Alternative (C) from Theorem 1.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "openai-navier-stokes-2026",
+          "bytes": 2959204,
+          "physical_page_count": 166
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_R3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_R3 (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p) := by",
+            "line": 45
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L45"
+          }
+        }
+      }
+    }
+  ]
+}

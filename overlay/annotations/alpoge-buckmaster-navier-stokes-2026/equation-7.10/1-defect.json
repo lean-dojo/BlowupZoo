@@ -1,0 +1,108 @@
+{
+  "id": "ab-ns:equation-7.10",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: The residual F^a_α is one explicit field, (1/S(α)) ∂θW^a_α + ½W^a_α + ½(y·∇)W^a_α − tr H_α + (W^a_α·∇)W^a_α + Σᵢ β^a_i(α) bᵢ + g_α at every point, where the field g_α of the data vanishes modulo gradients. The paper takes any field of H that is equal to the left-hand side of (7.10) modulo gradients.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 31,
+        "rect": [0.132025, 0.544221, 0.735952, 0.038743]
+      },
+      "title": "The residual, (7.10)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.544221, 0.867977, 0.544221, 0.867977, 0.566611, 0.132025, 0.566611],
+            [0.132025, 0.560623, 0.269822, 0.560623, 0.269822, 0.582964, 0.132025, 0.582964]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateData.defect",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateData.defect",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def defect (q : Fin k → ℝ) : ℝ → Space → Space :=\n  weakDefectField (d.period q) (d.profile q) (d.profileSecondDeriv q) (d.pressureGrad q) d.actuator\n    (d.multiplier q)",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [326, 327]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  pressureGrad_orthogonal : ∀ q ∈ d.params, ∀ φ, IsSpaceTimeTestField φ →\n    ∫ z : ℝ × Space, inner ℝ (d.pressureGrad q z.1 z.2) (φ z.1 z.2) = 0",
+            "line": 326
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L326-L327"
+          }
+        }
+      }
+    }
+  ]
+}

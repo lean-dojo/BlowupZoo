@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:proposition-4.3",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: On sequences of pieces of the orbit, with steps of a fraction of the period: if an idempotent Pu splits the period map as in the conclusion of DichotomyHolds, with rates r₁ < θ^k < r₂, a bounded operator sends each bounded sequence g to a pair (e, z) with e in the range of Pu and z(n) − A(n) z(n) − θ⁻¹ Γ(Ev(z(n − 1))) = g(n) for n ≥ 1. This is the right inverse R of (4.8) in the form of the library; the component e takes the place of γ ∈ E.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.132026, 0.368911, 0.644256, 0.024109]
+      },
+      "title": "Proposition 4.3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.periodicInverse",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.periodicInverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodicInverse : PeriodicInverseStatement := periodicInverse_of discreteDichotomy",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    }
+  ]
+}

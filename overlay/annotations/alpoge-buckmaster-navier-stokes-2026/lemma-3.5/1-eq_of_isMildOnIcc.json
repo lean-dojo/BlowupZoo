@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:lemma-3.5",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "In part: The uniqueness assertion: in a setting of MildFramework with ‖K(τ)‖ ≤ C τ^(−3/4) for every τ > 0, two mild solutions on [a, b] with the same value at a agree on [a, b]. The first assertion, (3.13), is not part of it.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.132025, 0.222518, 0.53682, 0.017282]
+      },
+      "title": "Lemma 3.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework.eq_of_isMildOnIcc",
+        "module": "NavierStokes.Unforced.Uniqueness.MildUnique"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework.eq_of_isMildOnIcc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem MildFramework.eq_of_isMildOnIcc {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] (F : MildFramework X) {C : ℝ}\n    (hK : ∀ τ, 0 < τ → ‖F.K τ‖ ≤ C * τ ^ (-(3 / 4 : ℝ))) {u v : ℝ → X} {a b : ℝ}\n    (hu : F.IsMildOnIcc u a b) (hv : F.IsMildOnIcc v a b) (h : u a = v a) :\n    ∀ t ∈ Icc a b, u t = v t := by",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/MildUnique.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    }
+  ]
+}

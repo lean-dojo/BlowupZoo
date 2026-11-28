@@ -1,0 +1,125 @@
+{
+  "id": "ch1:equations-6.2-6.4",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: The system in the coordinates (r, z) of a meridian plane for 0 < r < 1: r u^θ is transported, the equation of ω^θ/r has the source r⁻⁴ ∂_z((r u^θ)²), the elliptic equation (6.3) holds, φ̃ = 0 at r = 1 and at r = 0, and the fields have period 2 in z and are odd in r. The Cartesian equations are not stated.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 94,
+        "rect": [0.438012, 0.864852, 0.397988, 0.016221]
+      },
+      "title": "Part I, the axisymmetric Euler equations (6.2)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 95,
+        "rect": [0.155556, 0.144581, 0.688889, 0.01622]
+      },
+      "title": "Part I, the Biot-Savart law (6.3) and the boundary condition (6.4)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsClassicalAxisymmetricSolutionOn",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsClassicalAxisymmetricSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalAxisymmetricSolutionOn (F : AxisymmetricFields) (times : Set ℝ) :\n    Prop where\n  /-- The swirl and the vorticity are jointly `C¹` and the stream function is `C³` in space. -/\n  regularity : ContDiffOn ℝ 1 (fun pt : ℝ^2 × ℝ ↦ F.swirl pt.1 pt.2) (univ ×ˢ times) ∧\n    ContDiffOn ℝ 1 (fun pt : ℝ^2 × ℝ ↦ F.vorticity pt.1 pt.2) (univ ×ˢ times) ∧\n    ∀ t ∈ times, ContDiff ℝ 3 (fun p ↦ F.stream p t)\n  /-- The swirl and the vorticity are differentiable in time at the admitted times. -/\n  differentiableAt_time : ∀ (p : ℝ^2), ∀ t ∈ times,\n    DifferentiableAt ℝ (fun s ↦ F.swirl p s) t ∧ DifferentiableAt ℝ (fun s ↦ F.vorticity p s) t\n  /-- The regular axis: the swirl, the vorticity and the stream function are odd in `r`. -/\n  odd_radius : ∀ t ∈ times,\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.swirl p t) ∧\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.vorticity p t) ∧\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.stream p t)\n  /-- The angular momentum is transported. -/\n  swirl_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    deriv (fun s ↦ F.angularMomentum s p) t +\n      advectiveDerivative (F.meridionalVelocity t) (F.angularMomentum t) p = 0\n  /-- The scaled vorticity equation with the swirl source `r⁻⁴ ∂_z((r u^θ)²)`. -/\n  vorticity_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    deriv (fun s ↦ F.scaledVorticity s p) t +\n        advectiveDerivative (F.meridionalVelocity t) (F.scaledVorticity t) p =\n      (∂[(1 : Fin 2)] (fun q ↦ F.angularMomentum t q ^ 2)) p / p 0 ^ 4\n  /-- The elliptic equation `-(∂_rr + r⁻¹ ∂_r + ∂_zz) φ̃ + r⁻² φ̃ = ω^θ`. -/\n  stream_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    -(laplacian (fun q ↦ F.stream q t) p +\n        (∂[(0 : Fin 2)] (fun q ↦ F.stream q t)) p / p 0) + F.stream p t / p 0 ^ 2 =\n      F.vorticity p t\n  /-- No flow through the wall and a regular axis: `φ̃(1, z) = φ̃(0, z) = 0`. -/\n  stream_boundary : ∀ p : ℝ^2, ∀ t ∈ times, (p 0 = 1 ∨ p 0 = 0) → F.stream p t = 0\n  /-- Period `2` in `z`. -/\n  periodic : ∀ p : ℝ^2, ∀ t ∈ times,\n    F.swirl (p + EuclideanSpace.single 1 2) t = F.swirl p t ∧\n    F.vorticity (p + EuclideanSpace.single 1 2) t = F.vorticity p t ∧\n    F.stream (p + EuclideanSpace.single 1 2) t = F.stream p t",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    }
+  ]
+}

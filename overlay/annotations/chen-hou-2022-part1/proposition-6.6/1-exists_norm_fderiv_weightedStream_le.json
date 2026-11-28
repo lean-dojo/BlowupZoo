@@ -1,0 +1,90 @@
+{
+  "id": "ch1:proposition-6.6",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "Close match: There are ν < 1/32 and C such that for every rescaled stream function of a vorticity supported in the disk of radius S ≥ 1, with C_l(1 + S) < ν and |Ω†|(|y|^{−α} + |y|^β) ≤ M, |∇φ†(x)| ≤ CM min(|x|, |x|^{1−β}) on the half-disk of radius 2R₂, and (6.25) holds for 8S ≤ |x| ≤ R₁/2.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 99,
+        "rect": [0.155556, 0.274876, 0.688893, 0.085005]
+      },
+      "title": "Part I, Proposition 6.6",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.274876, 0.844449, 0.274876, 0.844449, 0.292956, 0.155556, 0.292956],
+            [0.365539, 0.288731, 0.378565, 0.288731, 0.378565, 0.301601, 0.365539, 0.301601],
+            [0.383051, 0.291064, 0.690809, 0.291064, 0.690809, 0.308441, 0.383051, 0.308441],
+            [0.155556, 0.291064, 0.381811, 0.291064, 0.381811, 0.310891, 0.155556, 0.310891],
+            [0.312531, 0.310743, 0.696289, 0.310743, 0.696289, 0.331995, 0.312531, 0.331995],
+            [0.303711, 0.324637, 0.357371, 0.324637, 0.357371, 0.338771, 0.303711, 0.338771],
+            [0.175092, 0.341801, 0.796472, 0.341801, 0.796472, 0.359881, 0.175092, 0.359881]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_norm_fderiv_weightedStream_le",
+        "module": "Euler.BoundaryBlowup.Localized.Gradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_norm_fderiv_weightedStream_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_fderiv_weightedStream_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 * cutoffRadius c 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤ C * M * min ‖x‖ (‖x‖ ^ (1 - β))) ∧\n        (∀ x : ℝ^2, 0 ≤ x 1 → 8 * S ≤ ‖x‖ → ‖x‖ ≤ cutoffRadius c 1 / 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤\n            C * M * (S ^ (3 - β) / ‖x‖ ^ 2 + ‖x‖ ^ (1 - β) * (c * S) ^ (2 - β))) := by",
+            "line": 767
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Gradient.lean",
+            "fragment": "L767"
+          }
+        }
+      }
+    }
+  ]
+}

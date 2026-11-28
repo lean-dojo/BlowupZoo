@@ -1,0 +1,117 @@
+{
+  "id": "ch2:theorem-2",
+  "kind": "theorem",
+  "relation": "narrowMatch",
+  "note": "Narrower: Part II restates Theorem 2 of Part I. Lean proves its blowup claim from the five hypotheses, which it proves for no profile. The Lean statement has u^θ₀ even and ω^θ₀ odd in z, as Theorem 2 of Part I has; this statement prints that both are odd in z.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.158495, 0.365188, 0.68306, 0.108664]
+      },
+      "title": "Part II, Theorem 2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158495, 0.365188, 0.841383, 0.365188, 0.841383, 0.392177, 0.158495, 0.392177],
+            [0.158495, 0.378901, 0.841539, 0.378901, 0.841539, 0.398397, 0.158495, 0.398397],
+            [0.158495, 0.395768, 0.841434, 0.395768, 0.841434, 0.413397, 0.158495, 0.413397],
+            [0.158497, 0.409204, 0.841555, 0.409204, 0.841555, 0.430636, 0.158497, 0.430636],
+            [0.158496, 0.424204, 0.841344, 0.424204, 0.841344, 0.445787, 0.158496, 0.445787],
+            [0.158495, 0.439356, 0.841545, 0.439356, 0.841545, 0.460939, 0.158495, 0.460939],
+            [0.158497, 0.456222, 0.697857, 0.456222, 0.697857, 0.473852, 0.158497, 0.473852]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.blowupFromBounds",
+        "module": "Euler.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.blowupFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowupFromBounds : BlowupFromBounds :=",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Outline.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.BlowupFromBounds",
+        "module": "Euler.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.BlowupFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (bV : D.Mode → ℝ),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P D bV → FiniteTimeBlowup",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Statement.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    }
+  ]
+}

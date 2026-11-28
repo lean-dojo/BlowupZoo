@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One initial velocity, infinitely many Navier–Stokes flows · Proof graph · BlowupZoo</title>
+<meta content="Follow the proof from the main theorem through the steps and Lean declarations." name="description"/>
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/interactive-proof/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/interactive-proof/graph.css">
+<link href="../../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="One initial velocity, infinitely many Navier–Stokes flows · Proof graph · BlowupZoo" property="og:title"/>
+<meta content="Follow the proof from the main theorem through the steps and Lean declarations." property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<link rel="stylesheet" href="../../assets/theme.css"/>
+<link rel="stylesheet" href="../../assets/constants/graph.css">
+</head>
+<body data-proof="hou-wang-yang">
+<header class="site-head"><a class="site-name" href="../../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../../assets/brand/blowupzoo-logo.png" data-dark-src="../../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../../zoo/index.html">The zoo</a><a href="../../ladder/index.html">The ladder</a><a href="../../proofs/index.html" aria-current="page">Proof graphs</a><a href="../../history/index.html">History</a></nav></header>
+<header class="bar">
+  <select id="proof" aria-label="Proof"></select>
+  <a class="overview" href="notes.html">Theorem and sources</a>
+  <a class="overview" href="../../map/index.html#row-navier-stokes-nonuniqueness">On the map</a>
+  <button class="btn cw-open" type="button" data-cw-row="navier-stokes-nonuniqueness" data-cw-paper="hou-wang-yang" aria-expanded="false" aria-controls="cw-dock">Vary constants</button>
+  <span class="grow"></span>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search steps and Lean names ( / )" autocomplete="off"
+           aria-label="Search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+    <ul id="results" class="results" role="listbox" hidden></ul>
+  </div>
+  <button id="tourbtn" class="btn" type="button">Tour</button>
+</header>
+<div class="chips" id="chips" role="toolbar" aria-label="Highlight"></div>
+<main>
+  <h1 class="graph-heading">One initial velocity, infinitely many Navier–Stokes flows</h1>
+  <figure class="fig">
+    <div id="view" class="view" tabindex="0" role="tree" aria-label="Proof graph">
+      <div id="world" class="world"><svg id="edges" class="edges" width="1" height="1" aria-hidden="true"></svg></div>
+      <section id="tour" class="tour" hidden aria-label="Tour" aria-live="polite"></section>
+      <div id="msg" class="msg">Loading the proof graph …</div>
+    </div>
+    <figcaption class="cap">
+      <span id="caption"></span>
+      <span class="tools">
+        <button id="zin" type="button">Zoom in</button>
+        <button id="zout" type="button">Zoom out</button>
+        <button id="zfit" type="button">Fit</button>
+        <button id="zexpand" type="button">Expand all</button>
+        <button id="zfold" type="button">Fold all</button>
+      </span>
+    </figcaption>
+  </figure>
+  <aside id="panel" class="panel" aria-label="Details" hidden></aside>
+  <section id="exp" class="exp" hidden aria-label="Thought experiments"></section>
+  <aside id="cw-dock" aria-labelledby="cw-dock-title" hidden><header><h2 id="cw-dock-title">Vary constants</h2><button class="btn" id="cw-close" type="button">Close</button></header><section id="what-if" aria-label="Constant dependencies" data-up="../../" data-proof="hou-wang-yang" hidden>
+<div class="cw-papers" id="cw-papers" role="group" aria-label="Choose a paper" hidden></div>
+
+<label id="cw-picker">Bound to explore <select id="cw-pick" aria-describedby="cw-guide-explanation"></select></label><div id="cw-guide" class="cw-guide" hidden></div><details id="cw-advanced"><summary>Enter a custom value</summary><form class="cw-controls" id="cw-form"><label>New value <input id="cw-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="cw-said"/></label><button type="submit" id="cw-apply">Apply</button></form></details>
+<div class="cw-summary" id="cw-summary" hidden><p id="cw-said" role="status"></p></div>
+<section id="cw-proof-impact" aria-label="Proof steps"></section>
+<div class="cw-workspace"><details id="cw-dependencies"><summary>Calculation graph</summary><div class="cw-diagram"><div class="cw-scroll" id="cw-scroll" role="region" aria-label="Downstream graph" tabindex="0"><div id="cw-graph"></div></div><div class="cw-pan" id="cw-pan" hidden><button id="cw-pan-back" type="button" aria-label="Scroll graph left">Left</button> <button id="cw-pan-forward" type="button" aria-label="Scroll graph right">Right</button></div></div></details><details id="cw-bound-details"><summary>Formulas and Lean sources</summary><aside class="cw-inspector" id="cw-inspector" aria-label="Selected bound"></aside></details></div></section></aside>
+</main>
+<noscript><a href="notes.html">Proof outline and Lean declarations</a></noscript>
+<script src="../../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script src="../../assets/interactive-proof/data/proofs.js"></script>
+<script src="../../assets/interactive-proof/data/hou-wang-yang.reading.js"></script>
+<script src="../../assets/interactive-proof/data/comparison-explanations.js"></script>
+<script src="../../assets/interactive-proof/graph.js"></script>
+<script defer src="../../assets/math.js"></script>
+<script defer src="../../assets/constants/data.js"></script>
+<script defer src="../../assets/constants/constants.js"></script>
+</body>
+</html>

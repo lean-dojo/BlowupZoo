@@ -1,0 +1,121 @@
+{
+  "id": "ch1:theorem-4",
+  "kind": "theorem",
+  "relation": "narrowMatch",
+  "note": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds, Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds (narrower): Theorem 4 for every profile P, finite-rank data D and budgets B with the four hypotheses, for compactly supported data. The part Ŵ₂ is built from the approximate space-time solutions of D, the split W = W₁ + Ŵ₂ holds for all t ≥ 0, and E₄(W₁(t), W(t)) < E*. Lean proves the hypotheses for no profile. The last sentence, the blowup, is blowupFromBounds. Boussinesq.BoundaryBlowup.FiniteRankStability (in part): The claims of Theorem 4 on the solution as a property of P and D: the solution of NonlinearStability P together with states W₁(t) such that the perturbation is W₁ + Ŵ₂ on the closed half-plane (IsFiniteRankSplit) and E₄(W₁(t), W(t)) < E* for every t ≥ 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 94,
+        "rect": [0.155556, 0.326341, 0.725958, 0.170176]
+      },
+      "title": "Part I, Theorem 4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.326341, 0.844443, 0.326341, 0.844443, 0.343717, 0.155556, 0.343717],
+            [0.155556, 0.338997, 0.84445, 0.338997, 0.84445, 0.358812, 0.155556, 0.358812],
+            [0.155556, 0.354585, 0.619296, 0.354585, 0.619296, 0.373906, 0.155556, 0.373906],
+            [0.372057, 0.376717, 0.644584, 0.376717, 0.644584, 0.394797, 0.372057, 0.394797],
+            [0.175092, 0.399284, 0.844452, 0.399284, 0.844452, 0.417364, 0.175092, 0.417364],
+            [0.401021, 0.422101, 0.636048, 0.422101, 0.636048, 0.439476, 0.401021, 0.439476],
+            [0.155556, 0.442047, 0.569037, 0.442047, 0.569037, 0.460127, 0.155556, 0.460127],
+            [0.581856, 0.442047, 0.711599, 0.442047, 0.711599, 0.460127, 0.581856, 0.460127],
+            [0.724418, 0.442047, 0.881514, 0.442047, 0.881514, 0.460127, 0.724418, 0.460127],
+            [0.175092, 0.462762, 0.844445, 0.462762, 0.844445, 0.483799, 0.175092, 0.483799],
+            [0.155556, 0.480297, 0.788168, 0.480297, 0.788168, 0.496517, 0.155556, 0.496517]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRankStabilityFromBounds : FiniteRankStabilityFromBounds :=",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FiniteRankStabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      FiniteRankStability P D",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    }
+  ]
+}

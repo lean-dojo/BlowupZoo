@@ -1,0 +1,524 @@
+{
+  "id": "informal-chen-hou-boundary:s15",
+  "kind": "proof",
+  "note": "Section 15 of the proof in words, Recovering swirl and vorticity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.117158, 0.083773, 0.404175, 0.060402]
+      },
+      "title": "Section 15: Recovering swirl and vorticity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.166995, 0.083773, 0.521333, 0.083773, 0.521333, 0.114654, 0.166995, 0.114654],
+            [0.117158, 0.119607, 0.39603, 0.119607, 0.39603, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_smooth_admissibleData",
+        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_smooth_admissibleData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)\n    (hχ : IsTruncationCutoff χ) (hν : 1 ≤ ν) :\n    ∃ ω₀ θ₀ a₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ContDiff ℝ ∞ a₀ ∧\n      (∀ x, ω₀ (coordinateReflection 0 x) = -ω₀ x) ∧\n      (∀ x, θ₀ (coordinateReflection 0 x) = θ₀ x) ∧\n      (∀ x, a₀ (coordinateReflection 0 x) = a₀ x) ∧\n      (∀ x : ℝ^2, 2 * ν ≤ ‖x‖ → ω₀ x = 0 ∧ θ₀ x = 0 ∧ a₀ x = 0) ∧\n      (∀ x : ℝ^2, θ₀ x = a₀ x ^ 2) ∧\n      (∀ (k : ℕ) (α : ℝ≥0), α ≤ 1 → IsAdmissibleData ν (2 * ν) k α ω₀ θ₀) ∧\n      (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) ∧\n      modifiedEnergy ν (PerturbationState.ofScalars\n          (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n          (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n        ENNReal.ofReal energyThreshold := by",
+            "line": 698
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L698"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncationLevel_pos",
+        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncationLevel_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem truncationLevel_pos (hP : P.Spec) (hcl : P.spatialRate ≠ 0) (hν : 0 < ν) :\n    0 < truncationLevel P ν := by",
+            "line": 420
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L420"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.isSmallState_of_cutoff",
+        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.isSmallState_of_cutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSmallState_of_cutoff (hχ : IsTruncationCutoff χ) (hν : 0 < ν) {Kc K₀ K₁ δ : ℝ}\n    (hKc : ∀ x, ‖x‖ * ‖fderiv ℝ (truncationCutoff χ ν) x‖ ≤ Kc)\n    (hK₀ : ∀ x ∈ upperHalfPlane, jetWeight (1 / 2) x * (4 * ‖x‖ *\n      |(∂[(0 : Fin 2)] (truncationCutoff χ ν)) x| + 2 * ‖x‖ ^ 2 *\n        ‖fderiv ℝ (∂[(0 : Fin 2)] (truncationCutoff χ ν)) x‖) ≤ K₀)\n    (hK₁ : ∀ x ∈ upperHalfPlane, jetWeight (1 / 2) x * (4 * ‖x‖ *\n      |(∂[(1 : Fin 2)] (truncationCutoff χ ν)) x| + 2 * ‖x‖ ^ 2 *\n        ‖fderiv ℝ (∂[(1 : Fin 2)] (truncationCutoff χ ν)) x‖) ≤ K₁)\n    (hK₀0 : 0 ≤ K₀) (hK₁0 : 0 ≤ K₁)\n    {g h : ℝ^2 → ℝ} (hg : ContDiff ℝ 4 g) (hh : ContDiff ℝ 4 h)\n    (hgj : IsSmallJet (1 / 4) δ g) (hh0 : IsSmallJet (1 / 2) δ (∂[(0 : Fin 2)] h))\n    (hh1 : IsSmallJet (1 / 2) δ (∂[(1 : Fin 2)] h)) (haxis : ∀ x : ℝ^2, x 0 = 0 → h x = 0)\n    (hgm : (∂[(0 : Fin 2)] (fun y ↦ (∂[(1 : Fin 2)] g) y)) 0 = 0)\n    (hhm : (∂[(0 : Fin 2)] (fun y ↦ (∂[(1 : Fin 2)] (fun w ↦ (∂[(0 : Fin 2)] h) w)) y)) 0 = 0)\n  …",
+            "line": 588,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L588"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution",
+        "module": "Euler.BoundaryBlowup.Stability.GlobalSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsGlobalWallSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsGlobalWallSolution (P : FrozenProfile) (χ : ℝ → ℝ) (ν C₀ : ℝ) (ω₀ θ₀ : ℝ^2 → ℝ)\n    (Q : VorticityStreamFields) (v : ℝ → ℝ^2 → ℝ^2) (Tp : ℝ≥0∞) (J : Set ℝ) : Prop where\n  /-- The setting of the normalized rescaling. -/\n  setting : IsWallNormalizationSetting Q v Tp J\n  /-- The initial scale is positive. -/\n  scale_pos : 0 < C₀\n  /-- The rescaled data. -/\n  initial : HasInitialData (wallRescaledSolution Q J C₀) ω₀ θ₀\n  /-- Every nonnegative time is a rescaled time. -/\n  global : ∀ σ, 0 ≤ σ → σ ∈ wallRescaledTimes Q J\n  /-- The dilation rate is `c̄_l`. -/\n  spatialRate : ∀ σ, 0 ≤ σ → (wallRescaling Q J C₀).spatialRate σ = P.spatialRate\n  /-- The vorticity rate stays within `100 E_*` of `c̄_ω`. -/\n  vorticityRate : ∀ σ, 0 ≤ σ →\n    |(wallRescaling Q J C₀).vorticityRate σ - P.vorticityRate| < 100 * (energyThreshold : ℝ)\n  /-- The vorticity stays within `200 E_*` of the truncated profile. -/\n  vorticity : ∀ σ, 0 ≤ σ →\n    supNormOn (rescaledDomain ((wallRescaling Q J C₀).spatialScale σ))\n        (fun x ↦ (wallRescaledSolution Q J C₀).vorticity x σ - (truncatedProfile P χ ν).1 x) <\n      ENNReal.ofReal (200 * energyThreshold)\n  /-- The horizontal temperature gradient stays within `200 E_*` of the truncated profile. -/\n  temperature_x : ∀ σ, 0 ≤ σ →\n    supNormOn (rescaledDomain ((wallRescaling Q J C₀).spatialScale σ))\n        (fun x ↦ (∂[(0 : Fin 2)] (fun y ↦ (wallRescaledSolution Q J C₀).temperature y σ)) x -\n          (∂[(0 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n      ENNReal.ofReal (200 * energyThreshold)\n  /-- The vertical temperature gradient stays within `200 E_*` of the truncated profile. -/\n  temperature_y : ∀ σ, 0 ≤ σ →\n    supNormOn (rescaledDomain ((wallRescaling Q J C₀).spatialScale σ))\n        (fun x ↦ (∂[(1 : Fin 2)] (fun y ↦ (wallRescaledSolution Q J C₀).temperature y σ)) x -\n          (∂[(1 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n      ENNReal.ofReal (200 * energyThreshold)\n  /-- Assumption 1: `C_l (1 + S) < 4⁻⁶`. -/\n  support : ∀ σ, 0 ≤ σ → (wallRescaling Q J C₀).spatialScale σ *\n    (1 + supportSize (wallRescaledSolution Q J C₀) 2 (wallRescaling Q J C₀).spatialScale σ) <\n      1 / 4 ^ 6",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/GlobalSolution.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution.eq_wallBlowupClock",
+        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsGlobalWallSolution.eq_wallBlowupClock",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_wallBlowupClock {σ : ℝ} (hσ : 0 ≤ σ) :\n    (wallRescaling Q J C₀).physicalTime σ = (wallBlowupClock P Q J C₀).physicalTime σ ∧\n      (wallRescaling Q J C₀).vorticityScale σ = (wallBlowupClock P Q J C₀).vorticityScale σ ∧\n      (wallRescaling Q J C₀).spatialScale σ = (wallBlowupClock P Q J C₀).spatialScale σ := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution.blowup",
+        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsGlobalWallSolution.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hχ : IsTruncationCutoff χ) (hcl : 0 ≤ P.spatialRate) (hC₀ν : C₀ * ν ≤ 1 / 16)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0) {x : ℝ^2} (hx : 0 < x 1)\n    (hxν : ‖x‖ < ν) (hxp : 200 * (energyThreshold : ℝ) < |P.vorticity x|) :\n    ∃ T : ℝ, 0 < T ∧ ENNReal.ofReal T ≤ Tp ∧ (∀ t ∈ Ico 0 T, t ∈ lifeSpan Tp) ∧\n      ∃ τ : ℝ → ℝ, (∀ t ∈ Ico 0 T, 0 ≤ τ t ∧ (wallRescaling Q J C₀).physicalTime (τ t) = t ∧\n        0 < ((wallRescaling Q J C₀).spatialScale (τ t) • x) 1 ∧\n        ‖(wallRescaling Q J C₀).spatialScale (τ t) • x‖ < 1 / 8 ∧\n        ((wallRescaling Q J C₀).vorticityScale (τ t))⁻¹ *\n            (|P.vorticity x| - 200 * energyThreshold) ≤\n          |Q.vorticity ((wallRescaling Q J C₀).spatialScale (τ t) • x) t|) ∧\n      Tendsto (fun t ↦ |Q.vorticity ((wallRescaling Q J C₀).spatialScale (τ t) • x) t|)\n        (𝓝[<] T) atTop := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.cellLift",
+        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.cellLift",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def cellLift (f : ℝ^2 → ℝ) (p : ℝ^2) : ℝ :=\n  periodizeZ two_pos (cellProfile 1 f) (p 0 ^ 2, p 1)",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.cellLift_eq",
+        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.cellLift_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cellLift_eq {f : ℝ^2 → ℝ} (hf : ∀ x : ℝ^2, 0 ≤ x 1 → 1 / 8 ≤ ‖x‖ → f x = 0)\n    {p : ℝ^2} (hp0 : 0 ≤ p 0) (hp1 : p 0 ≤ 1) (hz : |p 1| < 1) :\n    cellLift f p = f (WithLp.toLp 2 ![p 1, 1 - p 0]) := by",
+            "line": 312
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "fragment": "L312"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.cellLift_eq_zero",
+        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.cellLift_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cellLift_eq_zero {f : ℝ^2 → ℝ} (hf : ∀ x : ℝ^2, 0 ≤ x 1 → 1 / 8 ≤ ‖x‖ → f x = 0)\n    {p : ℝ^2} (hp0 : 0 ≤ p 0) (hp : p 0 < 7 / 8) : cellLift f p = 0 := by",
+            "line": 338
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "fragment": "L338"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_carriedSwirl",
+        "module": "Euler.BoundaryBlowup.Normalization.Swirl"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_carriedSwirl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_carriedSwirl {k : ℕ} {α : ℝ≥0} (hsol : IsWallSolutionOn P (lifeSpan T))\n    (hslices : HasWallSlicesOn k α P T) (hv : IsWallParticleField P v T) (hT : 0 < T)\n    (ha₀ : ContDiff ℝ 1 a₀) (hdata : ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x 0 = a₀ x ^ 2) :\n    ∃ a : ℝ^2 → ℝ → ℝ, (∀ x, a x 0 = a₀ x) ∧\n      (∀ t ∈ lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x t = a x t ^ 2) ∧\n      ContDiffOn ℝ 1 (fun p : ℝ^2 × ℝ ↦ a p.1 p.2) (univ ×ˢ lifeSpan T) ∧\n      (∀ t ∈ lifeSpan T, ContDiff ℝ 1 (fun x ↦ a x t)) ∧\n      ∀ t ∈ lifeSpan T, ∀ x, HasDerivAt (fun s ↦ a x s) (-(fderiv ℝ (fun y ↦ a y t) x) (v t x)) t :=",
+            "line": 333
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Normalization/Swirl.lean",
+            "fragment": "L333"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_physicalStream_of_hasWallSlicesOn",
+        "module": "Euler.BoundaryBlowup.LocalTheory.PhysicalStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_physicalStream_of_hasWallSlicesOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_physicalStream_of_hasWallSlicesOn {k n : ℕ} {α : ℝ≥0} {P : VorticityStreamFields}\n    {T : ℝ≥0∞} (hn : 2 ≤ n) (hk : 3 * n ≤ k) (hsol : IsWallSolutionOn P (lifeSpan T))\n    (hslices : HasWallSlicesOn k α P T) {t : ℝ} (ht : t ∈ lifeSpan T) :\n    ∃ φ : ℝ^2 → ℝ, ContDiff ℝ n φ ∧ (∀ p, φ (coordinateReflection 0 p) = -φ p) ∧\n      (∀ p, φ (axialReflection p) = -φ p) ∧\n      IsStreamFunction 2 (meridianVorticity (periodizeZ two_pos\n        (cellProfile 1 (weightedReflectionFun 1 (3 * n) (fun x ↦ P.vorticity x t))))) φ ∧\n      EqOn (fun x ↦ P.streamFunction x t) (fun x ↦ φ (physicalPoint 1 x))\n        (closedRescaledCell 1) := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/LocalTheory/PhysicalStream.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.rescaledVelocity_wallChart_eq",
+        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.rescaledVelocity_wallChart_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rescaledVelocity_wallChart_eq {φ ψ : ℝ^2 → ℝ} {d : ℝ} {p : ℝ^2}\n    (hφ : DifferentiableAt ℝ φ p)\n    (hψ : ψ =ᶠ[𝓝 (wallChart d p)] fun x ↦ φ (wallChartInverse d x)) :\n    rescaledVelocity 1 ψ (wallChart d p) = wallChartLinear (WithLp.toLp 2\n      ![-(∂[(1 : Fin 2)] φ) p, (∂[(0 : Fin 2)] φ) p + φ p / p 0]) := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.liftFields_swirl_equation",
+        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.liftFields_swirl_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem liftFields_swirl_equation (hslices : HasWallSlicesOn k α P Tp)\n    (hv : IsWallParticleField P v Tp)\n    (ha_sq : ∀ t ∈ lifeSpan Tp, ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x t = a x t ^ 2)\n    (ha_slice : ∀ t ∈ lifeSpan Tp, ContDiff ℝ 1 (fun x ↦ a x t))\n    (ha_deriv : ∀ t ∈ lifeSpan Tp, ∀ x,\n      HasDerivAt (fun s ↦ a x s) (-(fderiv ℝ (fun y ↦ a y t) x) (v t x)) t)\n    (hφ_diff : ∀ t ∈ lifeSpan Tp, Differentiable ℝ (φ t))\n    (hφ_per : ∀ t ∈ lifeSpan Tp, ∀ x, φ t (axialTranslate 2 x) = φ t x)\n    (hφ_eq : ∀ t ∈ lifeSpan Tp, EqOn (fun x ↦ P.streamFunction x t)\n      (fun x ↦ φ t (physicalPoint 1 x)) (closedRescaledCell 1))\n    {p : ℝ^2} (hp : p ∈ meridian) {t : ℝ} (ht : t ∈ lifeSpan Tp) :\n    deriv (fun s ↦ (liftFields P a φ).angularMomentum s p) t +\n      advectiveDerivative ((liftFields P a φ).meridionalVelocity t)\n        ((liftFields P a φ).angularMomentum t) p = 0 := by",
+            "line": 396
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "fragment": "L396"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.liftFields_vorticity_equation",
+        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.liftFields_vorticity_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem liftFields_vorticity_equation (hsol : IsWallSolutionOn P (lifeSpan Tp))\n    (hk : 2 ≤ k) (hslices : HasWallSlicesOn k α P Tp)\n    (ha_sq : ∀ t ∈ lifeSpan Tp, ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x t = a x t ^ 2)\n    (hφ_diff : ∀ t ∈ lifeSpan Tp, Differentiable ℝ (φ t))\n    (hφ_per : ∀ t ∈ lifeSpan Tp, ∀ x, φ t (axialTranslate 2 x) = φ t x)\n    (hφ_eq : ∀ t ∈ lifeSpan Tp, EqOn (fun x ↦ P.streamFunction x t)\n      (fun x ↦ φ t (physicalPoint 1 x)) (closedRescaledCell 1))\n    {p : ℝ^2} (hp : p ∈ meridian) {t : ℝ} (ht : t ∈ lifeSpan Tp) :\n    deriv (fun s ↦ (liftFields P a φ).scaledVorticity s p) t +\n        advectiveDerivative ((liftFields P a φ).meridionalVelocity t)\n          ((liftFields P a φ).scaledVorticity t) p =\n      (∂[(1 : Fin 2)] (fun q ↦ (liftFields P a φ).angularMomentum t q ^ 2)) p / p 0 ^ 4 := by",
+            "line": 475
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "fragment": "L475"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.isClassicalAxisymmetricSolutionOn_liftFields",
+        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.isClassicalAxisymmetricSolutionOn_liftFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isClassicalAxisymmetricSolutionOn_liftFields (hsol : IsWallSolutionOn P (lifeSpan Tp))\n    (hk : 2 ≤ k) (hslices : HasWallSlicesOn k α P Tp) (hv : IsWallParticleField P v Tp)\n    (ha_sq : ∀ t ∈ lifeSpan Tp, ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x t = a x t ^ 2)\n    (ha : ContDiffOn ℝ 1 (fun xt : ℝ^2 × ℝ ↦ a xt.1 xt.2) (univ ×ˢ lifeSpan Tp))\n    (ha_slice : ∀ t ∈ lifeSpan Tp, ContDiff ℝ 1 (fun x ↦ a x t))\n    (ha_deriv : ∀ t ∈ lifeSpan Tp, ∀ x,\n      HasDerivAt (fun s ↦ a x s) (-(fderiv ℝ (fun y ↦ a y t) x) (v t x)) t)\n    {n : ℕ}\n    (hφ : ∀ t ∈ lifeSpan Tp, ContDiff ℝ 3 (φ t) ∧\n      (∀ p, φ t (coordinateReflection 0 p) = -φ t p) ∧\n      IsStreamFunction 2 (meridianVorticity (periodizeZ two_pos (cellProfile 1\n        (weightedReflectionFun 1 n (fun x ↦ P.vorticity x t))))) (φ t) ∧\n      EqOn (fun x ↦ P.streamFunction x t) (fun x ↦ φ t (physicalPoint 1 x))\n        (closedRescaledCell 1)) :\n  …",
+            "line": 682,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "fragment": "L682"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_axisymmetricFields",
+        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_axisymmetricFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_axisymmetricFields {v : ℝ → ℝ^2 → ℝ^2} {Tp : ℝ≥0∞} {k : ℕ} {α : ℝ≥0}\n    (hk : 9 ≤ k) (hsol : IsWallSolutionOn P (lifeSpan Tp))\n    (hslices : HasWallSlicesOn k α P Tp) (hv : IsWallParticleField P v Tp) (hTp : 0 < Tp)\n    {ωp ap : ℝ^2 → ℝ} (hωp : ContDiff ℝ ∞ ωp) (hap : ContDiff ℝ ∞ ap)\n    (hωpodd : ∀ x, ωp (coordinateReflection 0 x) = -ωp x)\n    (hapeven : ∀ x, ap (coordinateReflection 0 x) = ap x)\n    (hsupp : ∀ x : ℝ^2, 1 / 16 ≤ ‖x‖ → ωp x = 0 ∧ ap x = 0)\n    (hinit : ∀ x : ℝ^2, 0 ≤ x 1 → P.vorticity x 0 = ωp x ∧ P.temperature x 0 = ap x ^ 2) :\n    ∃ (F : AxisymmetricFields) (u₀ ω₀ : ℝ^2 → ℝ),\n      IsClassicalAxisymmetricSolutionOn F (lifeSpan Tp) ∧\n      ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧\n      IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n      IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧\n      (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n  …",
+            "line": 763,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "fragment": "L763"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
+        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteTimeBlowup_of_isGlobalWallSolution (h : IsGlobalWallSolution P χ ν C₀ ω₀ θ₀ Q v Tp J)\n    (hχ : IsTruncationCutoff χ) (hcl : 0 ≤ P.spatialRate) (hC₀ν : C₀ * ν ≤ 1 / 16)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0) {x : ℝ^2} (hx : 0 < x 1)\n    (hxν : ‖x‖ < ν) (hxp : 200 * (energyThreshold : ℝ) < |P.vorticity x|)\n    {k : ℕ} {α : ℝ≥0} (hk : 9 ≤ k) (hslices : HasWallSlicesOn k α Q Tp)\n    {ωp ap : ℝ^2 → ℝ} (hωp : ContDiff ℝ ∞ ωp) (hap : ContDiff ℝ ∞ ap)\n    (hωpodd : ∀ y, ωp (PDE.Common.coordinateReflection 0 y) = -ωp y)\n    (hapeven : ∀ y, ap (PDE.Common.coordinateReflection 0 y) = ap y)\n    (hsupp : ∀ y : ℝ^2, 1 / 16 ≤ ‖y‖ → ωp y = 0 ∧ ap y = 0)\n    (hinit : ∀ y : ℝ^2, 0 ≤ y 1 → Q.vorticity y 0 = ωp y ∧ Q.temperature y 0 = ap y ^ 2) :\n    FiniteTimeBlowup := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+        "module": "Euler.BoundaryBlowup.Blowup.FiniteTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteTimeBlowup_of_certificates {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (C : Certificates P D B) (hP : P.Spec)\n    {bV : D.Mode → ℝ} (CC : CylinderCertificates P D bV)\n    {χ : ℝ → ℝ} (hχ : IsTruncationCutoff χ) {ν₂ : ℝ} (hν₂ : 0 < ν₂) : FiniteTimeBlowup := by",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/FiniteTime.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    }
+  ]
+}

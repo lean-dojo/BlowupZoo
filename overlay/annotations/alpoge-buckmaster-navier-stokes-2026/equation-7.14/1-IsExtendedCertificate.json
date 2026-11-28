@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:equation-7.14",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Narrower: w_* > 0, w measurable with w_* ≤ w ≤ w_max at every point, and ω > 0. Lean also asks that w be invariant under the isometries of Γ.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.132026, 0.335666, 0.735948, 0.037353]
+      },
+      "title": "The weight, (7.14)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.335666, 0.867974, 0.335666, 0.867974, 0.357469, 0.15156, 0.357469],
+            [0.132026, 0.35362, 0.60178, 0.35362, 0.60178, 0.373019, 0.132026, 0.373019]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [227, 239]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  weight_pos : 0 < d.weight\n  /-- The weight `w` is a measurable function on `ℝ³`. -/\n  weightFn_measurable : Measurable d.weightFn\n  /-- The weight is bounded below: `w(y) ≥ w_*` at every point `y`. -/\n  weightFn_lower : ∀ y, d.weight ≤ d.weightFn y\n  /-- The weight is bounded above: `w(y) ≤ w_max` at every point `y`. -/\n  weightFn_upper : ∀ y, d.weightFn y ≤ d.weightMax\n  /-- The weight is invariant under the symmetries: `w(R y) = w(y)` for every `(R, θ₀) ∈ Γ` and\n  every point `y`. -/\n  weightFn_invariant : ∀ γ ∈ d.symmetries, ∀ y, d.weightFn (γ.1 y) = d.weightFn y\n  /-- The weight `ω` of the coefficients of the force in the norm of a pair `(v, β)` is positive:\n  `ω > 0`. -/\n  multiplierWeight_pos : 0 < d.multiplierWeight",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L227-L239"
+          }
+        }
+      }
+    }
+  ]
+}

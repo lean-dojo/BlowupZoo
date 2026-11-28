@@ -1,0 +1,170 @@
+{
+  "id": "informal-chen-hou-boundary:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 29,
+        "rect": [0.117158, 0.265513, 0.622247, 0.026575]
+      },
+      "title": "Statement A.4: Theorem 5: stability of the truncated profile near the wall",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.117158, 0.265513, 0.157411, 0.265513, 0.157411, 0.292088, 0.117158, 0.292088],
+            [0.17041, 0.265513, 0.739405, 0.265513, 0.739405, 0.292088, 0.17041, 0.292088]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.StabilityFromBounds",
+        "module": "Euler.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.StabilityFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (bV : D.Mode → ℝ),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P D bV → Stability P",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Statement.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.Stability",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.Stability",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def Stability (P : FrozenProfile) : Prop :=\n  ∃ (χ : ℝ → ℝ) (ν : ℝ), IsTruncationCutoff χ ∧ 1 ≤ ν ∧\n    ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n        ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε →\n          ∃ (sol : VorticityStreamFields) (scale cl cω cθ : ℝ → ℝ),\n            IsRescaledSolutionOn sol scale cl cω cθ (Ici 0) ∧ scale 0 = C₀ ∧\n            HasInitialData sol ω₀ θ₀ ∧\n            ∀ t, 0 ≤ t → cl t = P.spatialRate ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ sol.vorticity x t - (truncatedProfile P χ ν).1 x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(0 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(0 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(1 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(1 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              |cω t - P.vorticityRate| < 100 * (energyThreshold : ℝ)",
+            "line": 398
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L398"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsAdmissibleData",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsAdmissibleData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsAdmissibleData (ν S₀ : ℝ) (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ) : Prop where\n  /-- `ω₀ ∈ C^{k,α}`. -/\n  vorticity_holder : IsHolderClass k α ω₀\n  /-- `θ₀ ∈ C^{k+1,α}`. -/\n  temperature_holder : IsHolderClass (k + 1) α θ₀\n  /-- `ω₀` is odd in `x`. -/\n  vorticity_odd : IsTangentiallyOdd ω₀\n  /-- `θ₀` is even in `x`. -/\n  temperature_even : IsTangentiallyEven θ₀\n  /-- `ν ≤ S₀`, and the data vanish outside the ball of radius `S₀`. -/\n  support : ν ≤ S₀ ∧ ∀ x : ℝ^2, 0 ≤ x 1 → S₀ ≤ ‖x‖ → ω₀ x = 0 ∧ θ₀ x = 0\n  /-- `∂_y θ₀(0, y) = 0` for `0 ≤ y < ν/2`. -/\n  temperature_axis : ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → x 1 < ν / 2 →\n    (∂[(1 : Fin 2)] θ₀) x = 0\n  /-- `θ₀ = a₀²` on the closed upper half-plane for some `a₀ ∈ C^{k+1,α}` even in `x`. -/\n  swirl : ∃ a₀ : ℝ^2 → ℝ, IsHolderClass (k + 1) α a₀ ∧ IsTangentiallyEven a₀ ∧\n    ∀ x : ℝ^2, 0 ≤ x 1 → θ₀ x = a₀ x ^ 2",
+            "line": 371
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L371"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.truncatedProfile",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.truncatedProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def truncatedProfile (P : FrozenProfile) (χ : ℝ → ℝ) (ν : ℝ) : (ℝ^2 → ℝ) × (ℝ^2 → ℝ) :=\n  let cutoff : ℝ^2 → ℝ := fun x ↦ χ (‖x‖ / ν) ^ 2\n  let m : ℝ := 2 * ⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1}, |P.temperature x|\n  (fun x ↦ cutoff x * P.vorticity x, fun x ↦ cutoff x * (m + P.temperature x))",
+            "line": 336
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L336"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.modifiedEnergy",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.modifiedEnergy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def modifiedEnergy (ν : ℝ) (f : PerturbationState) : ℝ≥0∞ :=\n  max (max (⨆ i : Fin 2, weightedNorm (f.component (Fin.castLE (by norm_num) i))\n      (decayWeight (Fin.castLE (by norm_num) i)))\n    (⨆ i : Fin 2, ENNReal.ofReal (growScale (Fin.castLE (by norm_num) i)) *\n      weightedNorm (f.component (Fin.castLE (by norm_num) i))\n        (growWeight (Fin.castLE (by norm_num) i))))\n  (max (max (ENNReal.ofReal (√2 / holderCoupling) * weightedNorm f.omega axisWeight)\n      (max (weightedNorm f.xi (modifiedDecayWeight ν))\n        (ENNReal.ofReal (growScale 2) * weightedNorm f.xi (modifiedGrowWeight ν))))\n    (max (⨆ i : Fin 3, ENNReal.ofReal (holderScale i) * weightedHolder i (f.component i))\n      (scalarEnergy f f)))",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    }
+  ]
+}

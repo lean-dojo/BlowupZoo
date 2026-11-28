@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:clay",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "NavierStokes.Unforced.ClayBreakdown (close match): Alternatives (C) and (D) for one viscosity, in the formal statements of level 7, with the force equal to zero, as the paper obtains them: a datum with the decay condition (4) from which the equations without a force have no global smooth solution of bounded energy, and a periodic datum from which they have no global smooth solution with periodic velocity and pressure. With the force fixed to zero this asks more than (C) and (D), which allow a force. NavierStokes.Unforced.clay_of_cellSystem (related): Lean derives ClayBreakdown ν for every ν > 0 from a cell system, data with the conditions of Appendix B, of which Lean has no instance. So the claim is not proved in Lean. Level 7 proves (C) and (D) with a force that is not zero.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.132026, 0.17052, 0.735953, 0.049919]
+      },
+      "title": "The statements (C) and (D) of Fefferman",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.702512, 0.17052, 0.867979, 0.17052, 0.867979, 0.187733, 0.702512, 0.187733],
+            [0.132026, 0.186872, 0.867971, 0.186872, 0.867971, 0.204085, 0.132026, 0.204085],
+            [0.132026, 0.203226, 0.416502, 0.203226, 0.416502, 0.220439, 0.132026, 0.220439]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.ClayBreakdown",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.ClayBreakdown",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ClayBreakdown (nu : ℝ) : Prop :=\n  (∃ u₀ : ℝ³ → ℝ³, InitialVelocityConditionDecay u₀ ∧\n      ¬ ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ (fun _ _ ↦ 0) v p) ∧\n    ∃ u₀ : ℝ³ → ℝ³, InitialVelocityConditionPeriodic u₀ ∧\n      ¬ ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ (fun _ _ ↦ 0) v p",
+            "line": 220
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L220"
+          }
+        }
+      }
+    }
+  ]
+}

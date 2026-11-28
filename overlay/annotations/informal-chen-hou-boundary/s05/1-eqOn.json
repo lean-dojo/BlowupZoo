@@ -1,0 +1,684 @@
+{
+  "id": "informal-chen-hou-boundary:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Starting the half-plane flow: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.11625, 0.349593, 0.360708, 0.060401]
+      },
+      "title": "Section 5: Starting the half-plane flow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.349593, 0.476958, 0.349593, 0.476958, 0.380474, 0.153798, 0.380474],
+            [0.11625, 0.385426, 0.353855, 0.385426, 0.353855, 0.409994, 0.11625, 0.409994]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.eqOn",
+        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.eqOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHalfPlaneStream.eqOn {ψ₁ ψ₂ : ℝ^2 → ℝ} (h₁ : IsHalfPlaneStream ω ψ₁)\n    (h₂ : IsHalfPlaneStream ω ψ₂) : EqOn ψ₁ ψ₂ {x | 0 ≤ x 1} := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_halfSpaceGreenPotential",
+        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_halfSpaceGreenPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHalfPlaneStream_halfSpaceGreenPotential (hω : ContDiff ℝ 2 ω)\n    (hc : HasCompactSupport ω) (hodd : IsTangentiallyOdd ω) :\n    IsHalfPlaneStream ω (halfSpaceGreenPotential ω) where",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_quadrantPotential",
+        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_quadrantPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHalfPlaneStream_quadrantPotential : IsHalfPlaneStream ω (quadrantPotential ω) where",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq",
+        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHalfPlaneStream.streamStrain_eq : streamStrain ψ = strainAtOrigin ω := by",
+            "line": 239
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "fragment": "L239"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq_of_decay",
+        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq_of_decay",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHalfPlaneStream.streamStrain_eq_of_decay (hψ : IsHalfPlaneStream ω ψ) :\n    streamStrain ψ = strainAtOrigin ω := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.strain_eq",
+        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.strain_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FrozenProfile.Spec.strain_eq {P : FrozenProfile} (hP : P.Spec) :\n    originLimit (P.velocityDeriv 0 0) = strainAtOrigin P.vorticity := by",
+            "line": 358
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "fragment": "L358"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.vanishesToOrder_strainFreeVelocity_of_quadratic",
+        "module": "Boussinesq.BoundaryBlowup.Stream.QuadraticVanishing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.vanishesToOrder_strainFreeVelocity_of_quadratic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHalfPlaneStream.vanishesToOrder_strainFreeVelocity_of_quadratic {w ψ : ℝ^2 → ℝ}\n    (hψ : IsHalfPlaneStream w ψ) (hw : ContDiff ℝ 3 w) (hodd : IsTangentiallyOdd w)\n    {C β : ℝ} (hβ : 0 < β) (hdecay : ∀ x : ℝ^2, 0 < x 1 → |w x| ≤ C * (1 + ‖x‖) ^ (-β))\n    (h2 : VanishesToOrder 2 w) :\n    VanishesToOrder 3 (strainFreeVelocity ψ .u) ∧ VanishesToOrder 3 (strainFreeVelocity ψ .v) ∧\n      VanishesToOrder 2 (strainFreeVelocity ψ .ux) ∧\n      VanishesToOrder 2 (strainFreeVelocity ψ .uy) ∧\n      VanishesToOrder 2 (strainFreeVelocity ψ .vx) := by",
+            "line": 518
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/QuadraticVanishing.lean",
+            "fragment": "L518"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.wellPosedness",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.wellPosedness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem wellPosedness : WellPosedness where",
+            "line": 581
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L581"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_normalizedSolution",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Existence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_normalizedSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_normalizedSolution (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ) (hk : 5 ≤ k)\n    (hα : 0 < α) (hα1 : α < 1) (hd : IsAdmissibleData k α ω₀ θ₀)\n    (hω₀ : (∂[(0 : Fin 2)] ω₀) 0 ≠ 0) :\n    ∃ (T : ℝ≥0∞) (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ), 0 < T ∧\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T) ∧ HasInitialData sol ω₀ θ₀ ∧\n      (∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) ∧\n      HasContinuousSpatialJetsOn sol (lifeSpan T) ∧\n      (∀ t ∈ lifeSpan T, 0 < t → HasOriginJetEvolutionAt sol cl cω cθ t) ∧\n      (∀ t ∈ lifeSpan T, vorticityXAtOrigin sol t = (∂[(0 : Fin 2)] ω₀) 0 ∧\n        temperatureXXAtOrigin sol t =\n          (∂[(0 : Fin 2)] (fun x ↦ (∂[(0 : Fin 2)] θ₀) x)) 0) ∧\n      (T ≠ ⊤ → continuationIntegral sol T = ⊤) := by",
+            "line": 426
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Existence.lean",
+            "fragment": "L426"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleData.exists_isHolderDataOf",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Existence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleData.exists_isHolderDataOf",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleData.exists_isHolderDataOf {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    (hd : IsAdmissibleData k α ω₀ θ₀) :\n    ∃ R N : ℝ, HalfPlane.IsHolderDataOf k ω₀ θ₀ α R N := by",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Existence.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.exists_maximalSolutionOf_withPast",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.WithPast"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.exists_maximalSolutionOf_withPast",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_maximalSolutionOf_withPast {ω₀ θ₀ : ℝ^2 → ℝ} {R N : ℝ} (hk : 2 ≤ k)\n    (hα : 0 < α) (hα1 : α < 1) (hdata : IsHolderDataOf k ω₀ θ₀ α R N) :\n    ∃ (T : ℝ≥0∞) (τ : ℝ) (sol : VorticityStreamFields), 0 < T ∧ 0 < τ ∧\n      IsRegularSolutionOfOn k sol {t | -τ < t ∧ ENNReal.ofReal t < T} α ∧\n      HasDataAt sol 0 ω₀ θ₀ ∧\n      (T ≠ ⊤ → continuationIntegral (canonicalOf k sol) T = ⊤) ∧\n      (IsReflectionSymmetric ω₀ θ₀ → ∀ t ∈ lifeSpan T,\n        IsReflectionSymmetric (fun x ↦ sol.vorticity x t) (fun x ↦ sol.temperature x t)) := by",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/WithPast.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.normalizedSolution",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.Normalized"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.normalizedSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def normalizedSolution (k : ℕ) (Q : VorticityStreamFields) (J : Set ℝ) : VorticityStreamFields :=\n  dynamicallyRescaledFields (normalizedRescaling (canonicalOf k Q) J) (canonicalOf k Q)",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/Normalized.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.IsNormalizationSetting.continuationIntegral_normalizedSolution_eq_top",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.NormalizedContinuation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.IsNormalizationSetting.continuationIntegral_normalizedSolution_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuationIntegral_normalizedSolution_eq_top\n    (hsym : ∀ t ∈ J, 0 ≤ t →\n      IsReflectionSymmetric (fun x ↦ Q.vorticity x t) (fun x ↦ Q.temperature x t))\n    {Tp tEnd : ℝ≥0∞} (hJ₀p : ∀ t, 0 ≤ t → (t ∈ J₀ ↔ ENNReal.ofReal t < Tp))\n    (hJp : ∀ t, 0 ≤ t → (t ∈ J ↔ ENNReal.ofReal t < tEnd)) (hle : tEnd ≤ Tp)\n    (hend : tEnd < Tp → vorticityXAtOrigin (canonicalOf k Q) tEnd.toReal = 0)\n    (hcont : Tp ≠ ⊤ → continuationIntegral (canonicalOf k Q) Tp = ⊤)\n    (hT : normalizedLifeSpan k Q J ≠ ⊤) :\n    continuationIntegral (normalizedSolution k Q J) (normalizedLifeSpan k Q J) = ⊤ := by",
+            "line": 244
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/NormalizedContinuation.lean",
+            "fragment": "L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HasOriginJetEvolutionAt",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.OriginJetEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HasOriginJetEvolutionAt",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HasOriginJetEvolutionAt (fields : VorticityStreamFields) (cl cw cθ : ℝ → ℝ) (t : ℝ) :\n    Prop where\n  /-- The stream function is `C⁴` up to the boundary, odd and zero on the boundary. -/\n  jetStream : IsJetStream (fun x ↦ fields.streamFunction x t)\n  /-- The vorticity trace equation. -/\n  vorticityX : HasDerivAt (vorticityXAtOrigin fields)\n    ((cw t - cl t - tangentialVelocityXAtOrigin fields t) * vorticityXAtOrigin fields t +\n      temperatureXXAtOrigin fields t) t\n  /-- The temperature trace equation. -/\n  temperatureXX : HasDerivAt (temperatureXXAtOrigin fields)\n    ((cθ t - 2 * cl t - 2 * tangentialVelocityXAtOrigin fields t) *\n      temperatureXXAtOrigin fields t) t\n  /-- The mixed vorticity jet equation. -/\n  vorticityXY : HasDerivAt (vorticityXYAtOrigin fields)\n    ((cw t - 2 * cl t) * vorticityXYAtOrigin fields t - vorticityXAtOrigin fields t ^ 2 +\n      temperatureXYXAtOrigin fields t) t\n  /-- The mixed temperature jet equation. -/\n  temperatureXYX : HasDerivAt (temperatureXYXAtOrigin fields)\n    ((cθ t - 3 * cl t - tangentialVelocityXAtOrigin fields t) * temperatureXYXAtOrigin fields t -\n      2 * vorticityXAtOrigin fields t * temperatureXXAtOrigin fields t) t",
+            "line": 326
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/OriginJetEvolution.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.eqOn_traces_of_normalization",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.OriginJetEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.eqOn_traces_of_normalization",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eqOn_traces_of_normalization {fields : VorticityStreamFields} {cl cw cθ : ℝ → ℝ}\n    {t₀ : ℝ} (hjet : ∀ t ∈ Ioo 0 t₀, HasOriginJetEvolutionAt fields cl cw cθ t)\n    (hnorm : ∀ t ∈ Ioo 0 t₀, SatisfiesRescalingNormalizationAt fields cl cw cθ t)\n    (hω : ContinuousOn (vorticityXAtOrigin fields) (Icc 0 t₀))\n    (hθ : ContinuousOn (temperatureXXAtOrigin fields) (Icc 0 t₀)) :\n    ∀ t ∈ Icc 0 t₀, vorticityXAtOrigin fields t = vorticityXAtOrigin fields 0 ∧\n      temperatureXXAtOrigin fields t = temperatureXXAtOrigin fields 0 := by",
+            "line": 449
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/OriginJetEvolution.lean",
+            "fragment": "L449"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.exists_isSolutionOn_Ioo",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.LocalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.exists_isSolutionOn_Ioo",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isSolutionOn_Ioo {α R N : ℝ} (hα : 0 < α) (hα1 : α < 1) (hR : 0 ≤ R)\n    (hN : 0 ≤ N) :\n    ∃ T > 0, ∀ ω₀ θ₀ : ℝ^2 → ℝ, IsHolderData ω₀ θ₀ α R N →\n      ∃ sol : VorticityStreamFields, IsSolutionOn sol (Ioo (-T) T) ∧ HasDataAt sol 0 ω₀ θ₀ ∧\n        ∀ t ∈ Ioo (-T) T, IsHolderData (fun x ↦ sol.vorticity x t)\n          (fun x ↦ sol.temperature x t) α (R + 1) (iterationOutputBound α R N T) := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/LocalExistence.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.IsSolutionOn.eq_of_hasDataAt",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.IsSolutionOn.eq_of_hasDataAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsSolutionOn.eq_of_hasDataAt (h : IsSolutionOn sol I) (h' : IsSolutionOn sol' I)\n    (hI : I.OrdConnected) (h0 : (0 : ℝ) ∈ I)\n    (hdata : ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x 0 = sol'.vorticity x 0 ∧ sol.temperature x 0 = sol'.temperature x 0)\n    {t : ℝ} (ht : t ∈ I) (ht0 : 0 ≤ t) {x : ℝ^2} (hx : 0 ≤ x 1) :\n    sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by",
+            "line": 448
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/Uniqueness.lean",
+            "fragment": "L448"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.continuationIntegral_eq_top",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.Continuation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.continuationIntegral_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuationIntegral_eq_top {ω₀ θ₀ : ℝ^2 → ℝ} {R N : ℝ} (hα : 0 < α) (hα1 : α < 1)\n    (hdata : IsHolderData ω₀ θ₀ α R N) (hT : maximalTime α ω₀ θ₀ ≠ ⊤)\n    (hsol : IsRegularSolutionOn sol (lifeSpan (maximalTime α ω₀ θ₀)) α)\n    (hd : HasDataAt sol 0 ω₀ θ₀) : continuationIntegral sol (maximalTime α ω₀ θ₀) = ⊤ := by",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/Continuation.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.exists_maximalSolutionOf",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.Persistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.exists_maximalSolutionOf",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_maximalSolutionOf {k : ℕ} {ω₀ θ₀ : ℝ^2 → ℝ} {R N : ℝ} (hk : 2 ≤ k) (hα : 0 < α)\n    (hα1 : α < 1) (hdata : IsHolderDataOf k ω₀ θ₀ α R N) :\n    ∃ (T : ℝ≥0∞) (sol : VorticityStreamFields), 0 < T ∧\n      IsRegularSolutionOfOn k sol (lifeSpan T) α ∧ HasDataAt sol 0 ω₀ θ₀ ∧\n      (T ≠ ⊤ → continuationIntegral sol T = ⊤) ∧\n      (∀ (T' : ℝ≥0∞) (sol' : VorticityStreamFields), IsRegularSolutionOn sol' (lifeSpan T') α →\n        HasDataAt sol' 0 ω₀ θ₀ → T' ≤ T) ∧\n      (∀ (T' : ℝ≥0∞) (sol' : VorticityStreamFields), IsSolutionOn sol' (lifeSpan T') →\n        HasDataAt sol' 0 ω₀ θ₀ → ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →\n          sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t) ∧\n      (∀ t ∈ lifeSpan T, ContDiff ℝ k (fun x ↦ sol.vorticity x t) ∧\n        ContDiff ℝ ((k + 1 : ℕ) : WithTop ℕ∞) (fun x ↦ sol.temperature x t) ∧\n        HasCompactSupport (fun x ↦ sol.vorticity x t) ∧\n        HasCompactSupport (fun x ↦ sol.temperature x t)) ∧\n  …",
+            "line": 227,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/Persistence.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isSolutionOn_reconstruction",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isSolutionOn_reconstruction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSolutionOn_reconstruction (hk : 2 ≤ k)\n    (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) :\n    HalfPlane.IsSolutionOn (reconstruction sol cl cω q)\n      (Ico 0 ((clampedRescaling cl cω q).physicalTime q)) := by",
+            "line": 258
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.rates_reconstruction",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.rates_reconstruction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rates_reconstruction (hk : 2 ≤ k) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t)\n    {σ : ℝ} (hσ : σ ∈ Icc 0 q) :\n    cl σ = (clampedRescaling cl cω q).vorticityScale σ *\n        physicalSpatialRate (reconstruction sol cl cω q)\n          ((clampedRescaling cl cω q).physicalTime σ) ∧\n      cω σ = (clampedRescaling cl cω q).vorticityScale σ *\n        physicalVorticityRate (reconstruction sol cl cω q)\n          ((clampedRescaling cl cω q).physicalTime σ) := by",
+            "line": 370
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L370"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.eq_of_normalizedRescaledSolutionOn",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.eq_of_normalizedRescaledSolutionOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_of_normalizedRescaledSolutionOn {k k' : ℕ} {α α' : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    {T T' : ℝ≥0∞} {sol sol' : VorticityStreamFields} {cl cω cθ cl' cω' cθ' : ℝ → ℝ}\n    (hk : 2 ≤ k) (hk' : 2 ≤ k') (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T))\n    (hd : HasInitialData sol ω₀ θ₀) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t)\n    (hsol' : IsNormalizedRescaledSolutionOn sol' cl' cω' cθ' (lifeSpan T'))\n    (hd' : HasInitialData sol' ω₀ θ₀) (hadm' : ∀ t ∈ lifeSpan T', IsAdmissibleAt k' α' sol' t) :\n    ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by",
+            "line": 455
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L455"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.traces_eq_profile",
+        "module": "Boussinesq.BoundaryBlowup.Stability.SplitState"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.traces_eq_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem traces_eq_profile (hP : P.Spec) {t : ℝ} (ht : t ∈ lifeSpan T) :\n    vorticityXAtOrigin sol t = xDerivAtOrigin P.vorticity ∧\n      temperatureXXAtOrigin sol t = xxDerivAtOrigin P.temperature := by",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitState.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vanishesToOrder_perturbation_of_traces",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.PerturbationVanishing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vanishesToOrder_perturbation_of_traces",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vanishesToOrder_perturbation_of_traces {k : ℕ} {α : ℝ≥0} {sol : VorticityStreamFields}\n    {T : ℝ≥0∞} {ω₀ θ₀ : ℝ^2 → ℝ} (hk : 2 ≤ k)\n    (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t)\n    (htrace : ∀ t ∈ lifeSpan T, vorticityXAtOrigin sol t = (∂[(0 : Fin 2)] ω₀) 0 ∧\n      temperatureXXAtOrigin sol t = (∂[(0 : Fin 2)] (fun x ↦ (∂[(0 : Fin 2)] θ₀) x)) 0)\n    (hω₀ : (∂[(0 : Fin 2)] ω₀) 0 = xDerivAtOrigin P.vorticity)\n    (hθ₀ : (∂[(0 : Fin 2)] (fun x ↦ (∂[(0 : Fin 2)] θ₀) x)) 0 = xxDerivAtOrigin P.temperature) :\n    ∀ t ∈ lifeSpan T, ∀ j : Fin 3, VanishesToOrder 2 ((perturbation P sol t).component j) := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/PerturbationVanishing.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    }
+  ]
+}

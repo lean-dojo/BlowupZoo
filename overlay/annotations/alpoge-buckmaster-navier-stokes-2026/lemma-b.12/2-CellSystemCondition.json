@@ -1,0 +1,82 @@
+{
+  "id": "ab-ns:lemma-b.12",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "Breakdown.AdjointDefect.adjointDefectBridge_of_pieces (related): Five statements, among them the representation of the pairing of a right-hand side with ψ_j through the adjoint equation and the dual bounds, give the bridge for the clause adjoint_defect, which is (7.33): for all data with the bounds of the adjoint defect entry, the estimate holds with the number a_j that the entry prescribes. Breakdown.CellLayerSystem.CellSystemCondition (in part): The numbers of (B.53) for every j ∈ J, as a field of a cell system: bounds of |α_i| on K, norms in H of the potentials, dual bounds for the residual of the adjoint equation, for the time derivative of ψ_j and for the pairings with the gradients of the fields W^i_α, a weighted norm of the products of these fields with ψ_j, three numbers for the constraint fields, and the combination of them that is at most a_j.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 67,
+        "rect": [0.132026, 0.620079, 0.735957, 0.052106]
+      },
+      "title": "Lemma B.12",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.620079, 0.867983, 0.620079, 0.867983, 0.638132, 0.132026, 0.638132],
+            [0.132026, 0.636432, 0.867976, 0.636432, 0.867976, 0.656568, 0.132026, 0.656568],
+            [0.132026, 0.653556, 0.342829, 0.653556, 0.342829, 0.672185, 0.132026, 0.672185]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs",
+        "lines": [6547, 6547]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  adjoint_defect : ∀ j ∈ D.cert.adjointSet, AdjointDefect.AdjointDefectBounded D.cert j (B.adjointDefect j)",
+            "line": 6547
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6547"
+          }
+        }
+      }
+    }
+  ]
+}

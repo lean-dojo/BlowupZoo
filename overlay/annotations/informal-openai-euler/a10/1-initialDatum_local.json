@@ -1,0 +1,116 @@
+{
+  "id": "informal-openai-euler:a10",
+  "kind": "lemma",
+  "note": "Statement A.10 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 40,
+        "rect": [0.117158, 0.087206, 0.310612, 0.026576]
+      },
+      "title": "Statement A.10: The finite lifespan (§6.2)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.087206, 0.168409, 0.087206, 0.168409, 0.113782, 0.117158, 0.113782],
+            [0.181408, 0.087206, 0.42777, 0.087206, 0.42777, 0.113782, 0.181408, 0.113782]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_local",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_local",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_local : ∃ T, HasEulerEvolution initialDatum T := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_no_base",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_no_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_no_base :\n    ¬ HasEulerEvolution initialDatum (baseHorizon constructionScales.J constructionScales.X) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_finite_lifespan",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_finite_lifespan",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_finite_lifespan :\n    ∃ L : FiniteLifespan initialDatum,\n      L.duration ≤ baseHorizon constructionScales.J constructionScales.X :=",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    }
+  ]
+}

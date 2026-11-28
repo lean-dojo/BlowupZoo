@@ -1,0 +1,89 @@
+{
+  "id": "informal-torus-euler:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.116498, 0.773696, 0.20769, 0.060402]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.773696, 0.30907, 0.773696, 0.30907, 0.804577, 0.153798, 0.804577],
+            [0.116498, 0.80953, 0.324188, 0.80953, 0.324188, 0.834098, 0.116498, 0.834098]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11",
+        "module": "Euler.Torus.Theorem11"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11 : Theorem11 :=",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Theorem11.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.auxiliaryTerminalSmoothness",
+        "module": "Euler.Torus.Terminal.AuxiliaryTerminalSmoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.auxiliaryTerminalSmoothness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem auxiliaryTerminalSmoothness : AuxiliaryTerminalSmoothness := by",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Terminal/AuxiliaryTerminalSmoothness.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "id": "informal-chen-hou-boundary:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, The velocity felt at the wall: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.117158, 0.264055, 0.377897, 0.060402]
+      },
+      "title": "Section 12: The velocity felt at the wall",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.166995, 0.264055, 0.495055, 0.264055, 0.495055, 0.294936, 0.166995, 0.294936],
+            [0.117158, 0.299888, 0.372778, 0.299888, 0.372778, 0.324457, 0.117158, 0.324457]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.laplacian_mul_integratingFactor",
+        "module": "Euler.BoundaryBlowup.IntegratingFactor"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.laplacian_mul_integratingFactor",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem laplacian_mul_integratingFactor {Cl : ℝ} {φ : ℝ^2 → ℝ} {x : ℝ^2}\n    (hφ : ContDiffAt ℝ 2 φ x) (hx : 0 < radius Cl x) :\n    -laplacian (fun y ↦ φ y * integratingFactor Cl y) x =\n      integratingFactor Cl x *\n          (-laplacian φ x + Cl / radius Cl x * (∂[(1 : Fin 2)] φ) x +\n            Cl ^ 2 / radius Cl x ^ 2 * φ x) -\n        3 / 4 * (Cl ^ 2 / radius Cl x ^ 2) * (φ x * integratingFactor Cl x) := by",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/IntegratingFactor.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.abs_rescaledStream_le",
+        "module": "Euler.BoundaryBlowup.StreamBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.abs_rescaledStream_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_rescaledStream_le {c : ℝ} (hc : 0 < c) {ω φ : ℝ^2 → ℝ}\n    (hφ : IsRescaledStream c ω φ) (hω : ContinuousOn ω (closedRescaledCell c)) {S A β : ℝ}\n    (hS : 0 < S) (hcS : c * S < 1 / 4) (hβ1 : β < 1)\n    (hsupp : ∀ ⦃x : ℝ^2⦄, x ∈ closedRescaledCell c → S < ‖x‖ → ω x = 0)\n    (hA : ∀ ⦃x : ℝ^2⦄, x ∈ closedRescaledCell c → |ω x| * (1 + ‖x‖ ^ β) ≤ A)\n    {x : ℝ^2} (hx : x ∈ closedRescaledCell c) (hxS : 2 * S < ‖x‖)\n    (hxr : 1 / 4 < 1 - c * x 1) :\n    |φ x| ≤ 12 * π * A * (1 + |Real.log (c * ‖x‖)|) * S ^ (2 - β) := by",
+            "line": 316
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/StreamBounds.lean",
+            "fragment": "L316"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.neg_laplacian_localizedStream",
+        "module": "Euler.BoundaryBlowup.Localized.Setting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.neg_laplacian_localizedStream",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem neg_laplacian_localizedStream (hc : 0 < c) (hi : 1 ≤ i) {ω φ : ℝ^2 → ℝ}\n    (hφ : IsRescaledStream c ω φ) {x : ℝ^2} (hx : 0 < x 1) :\n    -laplacian (fun y ↦ weightedStream c φ y * localCutoff c i y) x =\n      localCutoff c i x * weightedVorticity c ω x - commutatorSource c i φ x -\n        potentialSource c i φ x := by",
+            "line": 450
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Setting.lean",
+            "fragment": "L450"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.localizedStream_eqOn_greenPotential",
+        "module": "Euler.BoundaryBlowup.Localized.Setting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.localizedStream_eqOn_greenPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem localizedStream_eqOn_greenPotential (hc : 0 < c) (hi : 1 ≤ i) {ω φ : ℝ^2 → ℝ}\n    (hφ : IsRescaledStream c ω φ) :\n    EqOn (fun x ↦ weightedStream c φ x * localCutoff c i x)\n      (halfSpaceGreenPotential fun y ↦\n        localCutoff c i y * weightedVorticity c ω y - commutatorSource c i φ y -\n          potentialSource c i φ y)\n      (closure (HalfSpace.upper 2)) := by",
+            "line": 503
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Setting.lean",
+            "fragment": "L503"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_norm_fderiv_greenPotential_commutatorSource_le",
+        "module": "Euler.BoundaryBlowup.Localized.Gradient.Commutator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_norm_fderiv_greenPotential_commutatorSource_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_fderiv_greenPotential_commutatorSource_le :\n    ∃ K : ℝ, 0 ≤ K ∧ ∀ ⦃c S α β M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ →\n      c * (1 + S) < (4 ^ 6)⁻¹ → 0 ≤ α → 0 < β → β < 1 →\n      (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n      ∀ x : ℝ^2, ‖x‖ ≤ cutoffRadius c 1 / 2 →\n        ‖fderiv ℝ (halfSpaceGreenPotential (commutatorSource c 1 φ)) x‖ ≤\n          K * M * c ^ 2 * S ^ (2 - β) * ‖x‖ := by",
+            "line": 646
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Gradient/Commutator.lean",
+            "fragment": "L646"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.abs_potentialSource_mul_le",
+        "module": "Euler.BoundaryBlowup.Localized.Gradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.abs_potentialSource_mul_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_potentialSource_mul_le {S α β M B : ℝ} {ω φ : ℝ^2 → ℝ}\n    (hS : IsSupportedRescaledStream c S ω φ) (hν : c * (1 + S) < (4 ^ 6)⁻¹) (hα : 0 ≤ α)\n    (hβ : 0 < β) (hβ1 : β < 1)\n    (hM : ∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M)\n    (hB : 0 ≤ B)\n    (hgrad : ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 * cutoffRadius c 2 →\n      ‖fderiv ℝ (weightedStream c φ) x‖ ≤ B * min ‖x‖ (‖x‖ ^ (1 - β)))\n    {y : ℝ^2} (hy : 0 < y 1) :\n    |potentialSource c 1 φ y| * (‖y‖ ^ (-1 : ℝ) + ‖y‖ ^ β) ≤\n      (18 + 288 * Real.pi * (1 + 1 / β)) * (c * S) ^ (2 - β) * (B + M) := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Gradient.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_norm_fderiv_weightedStream_le",
+        "module": "Euler.BoundaryBlowup.Localized.Gradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_norm_fderiv_weightedStream_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_fderiv_weightedStream_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 * cutoffRadius c 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤ C * M * min ‖x‖ (‖x‖ ^ (1 - β))) ∧\n        (∀ x : ℝ^2, 0 ≤ x 1 → 8 * S ≤ ‖x‖ → ‖x‖ ≤ cutoffRadius c 1 / 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤\n            C * M * (S ^ (3 - β) / ‖x‖ ^ 2 + ‖x‖ ^ (1 - β) * (c * S) ^ (2 - β))) := by",
+            "line": 767
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Gradient.lean",
+            "fragment": "L767"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_hessian_localizedStream_sub_le",
+        "module": "Euler.BoundaryBlowup.Localized.Hessian"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_hessian_localizedStream_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_hessian_localizedStream_sub_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ cutoffRadius c 2 / 2 →\n          ContDiffAt ℝ 2 (halfSpaceGreenPotential (weightedVorticity c ω)) x ∧\n          ∀ i j : Fin 2,\n            |(∂[i] (∂[j] (fun y ↦ weightedStream c φ y * localCutoff c 2 y))) x -\n              (∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) x| ≤\n              C * c ^ β * M) ∧\n        (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 =\n          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 ∧\n        |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 -\n  …",
+            "line": 1433,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Hessian.lean",
+            "fragment": "L1433"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.mixedDeriv_weightedStream_zero",
+        "module": "Euler.BoundaryBlowup.Localized.Hessian"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.mixedDeriv_weightedStream_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mixedDeriv_weightedStream_zero (hS : IsSupportedRescaledStream c S ω φ) :\n    (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 =\n      (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 := by",
+            "line": 1073
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Hessian.lean",
+            "fragment": "L1073"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_weightedStream_sub_mixed_le",
+        "module": "Euler.BoundaryBlowup.Localized.Expansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_weightedStream_sub_mixed_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_weightedStream_sub_mixed_le {α β : ℝ} (hα : 0 < α) (hα2 : α < 2) (hβ : 0 < β) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 →\n          ‖fderiv ℝ (fun y ↦ weightedStream c φ y -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (y 0 * y 1)) x‖ ≤\n            C * M * ‖x‖ ^ (1 + α) ∧\n          |weightedStream c φ x -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (x 0 * x 1)| ≤\n            C * M * ‖x‖ ^ (2 + α) := by",
+            "line": 526
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Expansion.lean",
+            "fragment": "L526"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.correctedSource",
+        "module": "Euler.BoundaryBlowup.Localized.CorrectionProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.correctedSource",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def correctedSource (c : ℝ) (φ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=\n  commutatorSource c 4 φ x + potentialSource c 4 φ x -\n    (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (potentialSource c 4 φ))) 0 * -laplacian correctionProfile x",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/CorrectionProfile.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_correctedSource_pointwise",
+        "module": "Euler.BoundaryBlowup.Localized.CorrectionBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_correctedSource_pointwise",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_correctedSource_pointwise :\n    ∃ ν K : ℝ, 0 < ν ∧ 0 ≤ K ∧\n      ∀ ⦃c S M B : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 →\n          |weightedVorticity c ω y| * (‖y‖ ^ (-1 : ℝ) + ‖y‖ ^ (1 / 16 : ℝ)) ≤ M) → 0 ≤ B →\n        (∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 * cutoffRadius c 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤ B * min ‖x‖ (‖x‖ ^ (1 - 1 / 16 : ℝ))) →\n        (∀ x : ℝ^2, 0 ≤ x 1 → 8 * S ≤ ‖x‖ → ‖x‖ ≤ cutoffRadius c 1 / 2 →\n          ‖fderiv ℝ (weightedStream c φ) x‖ ≤ B * (S ^ (3 - 1 / 16 : ℝ) / ‖x‖ ^ 2 +\n            ‖x‖ ^ (1 - 1 / 16 : ℝ) * (c * S) ^ (2 - 1 / 16 : ℝ))) →\n        (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ cutoffRadius c 3 → ∀ i j : Fin 2,\n          |(∂[i] (∂[j] (weightedStream c φ))) x| ≤ B) →\n        (∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 →\n          ‖fderiv ℝ (fun y ↦ weightedStream c φ y -\n  …",
+            "line": 1363,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/CorrectionBounds.lean",
+            "fragment": "L1363"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.weightedNorms_le_of_pointwise",
+        "module": "Euler.BoundaryBlowup.Localized.SourceNorm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.weightedNorms_le_of_pointwise",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedNorms_le_of_pointwise {Z : ℝ^2 → ℝ} {D E K : ℝ} (hK : 0 ≤ K) (hE : 0 ≤ E)\n    (hED : E ≤ D) (hZd : ∀ x ∈ quadrant, DifferentiableAt ℝ Z x)\n    (h1 : ∀ x ∈ quadrant, ‖x‖ ≤ 1 → |Z x| ≤ K * D * x 0 * ‖x‖ ^ 2)\n    (h2 : ∀ x ∈ quadrant, ‖x‖ ≤ 1 → ‖fderiv ℝ Z x‖ ≤ K * D * ‖x‖ ^ 2)\n    (h3 : ∀ x ∈ quadrant, 1 ≤ ‖x‖ → |Z x| * ‖x‖ ^ (1 / 16 : ℝ) ≤ K * D)\n    (h4 : ∀ x ∈ quadrant, |Z x| ≤ K * E * x 0)\n    (h5 : ∀ x ∈ quadrant, ‖fderiv ℝ Z x‖ ≤ K * E) :\n    weightedNorm Z (decayWeight 0) ≤ ENNReal.ofReal (27 * K * D) ∧\n      weightedNorm Z (growWeight 0) ≤ ENNReal.ofReal (27 * K * D) ∧\n      weightedHolder 0 Z ≤ ENNReal.ofReal (27 * K * D) := by",
+            "line": 464
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/SourceNorm.lean",
+            "fragment": "L464"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_correctedSource_le",
+        "module": "Euler.BoundaryBlowup.Localized.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_correctedSource_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_correctedSource_le :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 →\n          |weightedVorticity c ω y| * (‖y‖ ^ (-1 : ℝ) + ‖y‖ ^ (1 / 16 : ℝ)) ≤ M) →\n        (∀ y : ℝ^2, 0 < y 1 → ‖y‖ ≤ cutoffRadius c 3 → ∀ i j : Fin 2,\n          |(∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) y| ≤ M) →\n        weightedNorm (correctedSource c φ) (decayWeight 0) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        weightedNorm (correctedSource c φ) (growWeight 0) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        weightedHolder 0 (correctedSource c φ) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        ∀ x : ℝ^2, 0 ≤ x 1 → ‖fderiv ℝ (correctedSource c φ) x‖ ≤ C * c * M := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Correction.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.mainStream_eqOn_quadrantPotential",
+        "module": "Euler.BoundaryBlowup.Velocity.MainTerms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.mainStream_eqOn_quadrantPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mainStream_eqOn_quadrantPotential (hS : IsSupportedRescaledStream c S ω φ) :\n    EqOn (mainStream c φ) (quadrantPotential (mainSource c ω φ)) {x : ℝ^2 | 0 ≤ x 1} := by",
+            "line": 239
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/MainTerms.lean",
+            "fragment": "L239"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_sourceNorm_mainSource_sub_le",
+        "module": "Euler.BoundaryBlowup.Velocity.MainTermsNorm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_sourceNorm_mainSource_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_sourceNorm_mainSource_sub_le :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        sourceNorm ω ≤ ENNReal.ofReal M → (∀ y : ℝ^2, 0 < y 1 → |ω y| ≤ M * ‖y‖) →\n        sourceNorm (fun x ↦ mainSource c ω φ x - ω x) ≤ ENNReal.ofReal (C * c * S * M) ∧\n          sourceNorm (mainSource c ω φ) ≤ ENNReal.ofReal (C * M) := by",
+            "line": 471
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/MainTermsNorm.lean",
+            "fragment": "L471"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.rescaledVelocity_eq",
+        "module": "Euler.BoundaryBlowup.Velocity.RescaledVelocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.rescaledVelocity_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rescaledVelocity_eq (hc : 0 < c) (hφ : ContDiff ℝ 2 φ) {x : ℝ^2}\n    (hx : ‖x‖ < cutoffRadius c 4) :\n    rescaledVelocity c φ x =\n      IncompressibleFlow.planarStreamVelocity (mainStream c φ) x + velocityRemainder c φ x := by",
+            "line": 308
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/RescaledVelocity.lean",
+            "fragment": "L308"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_isPowerBoundOn_velocityRemainder",
+        "module": "Euler.BoundaryBlowup.Velocity.RemainderDecomposition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_isPowerBoundOn_velocityRemainder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isPowerBoundOn_velocityRemainder : ∃ K : ℝ, 0 ≤ K ∧\n    ∀ ⦃c S M ρ : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ →\n      IsSource (mainSource c ω φ) M → 1 ≤ ρ → c * ρ ≤ 1 / 256 →\n        IsPowerBoundOn (quadrantDisc ρ) (fun x ↦ velocityRemainder c φ x 0) 3 2 (K * c * M) ∧\n        IsPowerBoundOn (quadrantDisc ρ) (fun x ↦ velocityRemainder c φ x 1) 2 2 (K * c * M) := by",
+            "line": 695
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/RemainderDecomposition.lean",
+            "fragment": "L695"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_hessian_expansion",
+        "module": "Euler.BoundaryBlowup.Velocity.HessianExpansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_hessian_expansion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_hessian_expansion : ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M →\n    (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x -\n          (mixedCoefficient Ω * (if k = l then 0 else 1) +\n            quarticCoefficient Ω * quarticHessian k l x)| ≤ C * M * ‖x‖ ^ (5 / 2 : ℝ)) ∧\n    ∀ x : ℝ^2, 0 < x 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x - mixedCoefficient Ω * (if k = l then 0 else 1)| ≤\n        C * M * min (‖x‖ ^ 2) 1 := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianExpansion.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.abs_coefficients_le",
+        "module": "Euler.BoundaryBlowup.Velocity.HessianExpansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.abs_coefficients_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_coefficients_le (hM : 0 ≤ M) (hc : ContinuousOn Ω {y | 0 ≤ y 1})\n    (hodd : ∀ y, 0 ≤ y 1 → Ω (𝐑 0 y) = -Ω y)\n    (h : weightedNorm Ω (growWeight 0) ≤ ENNReal.ofReal M) :\n    |mixedCoefficient Ω| ≤ 66 * M ∧ |quarticCoefficient Ω| ≤ 77 * M := by",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianExpansion.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_abs_correctedHessian_sub_le",
+        "module": "Euler.BoundaryBlowup.Velocity.HessianHolder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_abs_correctedHessian_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ : 0 < ρ₀)\n    (h₁ : ∀ x : ℝ^2, ‖x‖ ≤ ρ₀ → χ₀ x = 1) (h₀ : ∀ x : ℝ^2, ρ₁ ≤ ‖x‖ → χ₀ x = 0) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M → ∀ k l : Fin 2,\n      (∀ x : ℝ^2, 0 < x 1 → holderWeight 0 x * |correctedHessian χ₀ Ω k l x| ≤ C * M) ∧\n      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 →\n        |holderWeight 0 x * correctedHessian χ₀ Ω k l x -\n            holderWeight 0 z * correctedHessian χ₀ Ω k l z| ≤\n          C * M * ‖x - z‖ ^ (1 / 2 : ℝ) := by",
+            "line": 513
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianHolder.lean",
+            "fragment": "L513"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_rescaledVelocity_sub_planarStreamVelocity_le",
+        "module": "Euler.BoundaryBlowup.Velocity.RescaledVelocityComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_rescaledVelocity_sub_planarStreamVelocity_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_rescaledVelocity_sub_planarStreamVelocity_le :\n    ∃ ν C : ℝ, 0 < ν ∧ 0 ≤ C ∧ ∀ ⦃c S M : ℝ⦄ ⦃ω φ ψ : ℝ^2 → ℝ⦄,\n      IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν → 0 ≤ M →\n      sourceNorm ω ≤ ENNReal.ofReal M → (∀ y : ℝ^2, 0 < y 1 → |ω y| ≤ M * ‖y‖) →\n      IsHalfPlaneStream ω ψ → ∀ x : ℝ^2, 0 < x 0 → 0 < x 1 → ‖x‖ < cutoffRadius c 4 →\n        |rescaledVelocity c φ x 0 - planarStreamVelocity ψ x 0| ≤\n            C * M * (c * S + c * ‖x‖ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ)) * x 0 ∧\n          |rescaledVelocity c φ x 1 - planarStreamVelocity ψ x 1| ≤\n            C * M * (c * S + c * ‖x‖ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ)) * x 1 ∧\n          ∀ k j : Fin 2, |(∂[k] fun y ↦ rescaledVelocity c φ y j) x -\n              (∂[k] fun y ↦ planarStreamVelocity ψ y j) x| ≤\n            C * M * (c * S + c * ‖x‖ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ)) := by",
+            "line": 664
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/RescaledVelocityComparison.lean",
+            "fragment": "L664"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_rescaledVelocity_sub_planarStreamVelocity_holder",
+        "module": "Euler.BoundaryBlowup.Velocity.RescaledVelocityHolderComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_rescaledVelocity_sub_planarStreamVelocity_holder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_rescaledVelocity_sub_planarStreamVelocity_holder :\n    ∃ ν C : ℝ, 0 < ν ∧ 0 ≤ C ∧ ∀ ⦃c S M R : ℝ⦄ ⦃ω φ ψ : ℝ^2 → ℝ⦄,\n      IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν → 0 ≤ M →\n      sourceNorm ω ≤ ENNReal.ofReal M → IsHalfPlaneStream ω ψ → 1 ≤ R → c * R ≤ 1 / 512 →\n      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ ≤ R → ‖z‖ ≤ R → ∀ k j : Fin 2,\n        (‖x‖ ≤ 2 → ‖z‖ ≤ 2 →\n          |((∂[k] fun y ↦ rescaledVelocity c φ y j) x -\n              (∂[k] fun y ↦ planarStreamVelocity ψ y j) x) -\n            ((∂[k] fun y ↦ rescaledVelocity c φ y j) z -\n              (∂[k] fun y ↦ planarStreamVelocity ψ y j) z)| ≤\n            C * M * (c * S + c * R) * ‖x - z‖ ^ (1 / 2 : ℝ)) ∧\n        (1 ≤ ‖x‖ → 1 ≤ ‖z‖ →\n          |holderWeight 0 x * ((∂[k] fun y ↦ rescaledVelocity c φ y j) x -\n              (∂[k] fun y ↦ planarStreamVelocity ψ y j) x) -\n  …",
+            "line": 403,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/RescaledVelocityHolderComparison.lean",
+            "fragment": "L403"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_abs_rescaledStrain_sub_strainAtOrigin_le",
+        "module": "Euler.BoundaryBlowup.Velocity.StrainComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_abs_rescaledStrain_sub_strainAtOrigin_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_rescaledStrain_sub_strainAtOrigin_le :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * ω x) ≤ ENNReal.ofReal M →\n        (∀ y : ℝ^2, 0 < y 1 → |ω y| ≤ M * ‖y‖) →\n        |rescaledStrain c φ - strainAtOrigin ω| ≤ C * c * S * M := by",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/StrainComparison.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    }
+  ]
+}

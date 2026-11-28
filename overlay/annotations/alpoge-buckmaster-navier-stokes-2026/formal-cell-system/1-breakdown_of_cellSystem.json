@@ -1,0 +1,108 @@
+{
+  "id": "ab-ns:formal-cell-system",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "Close match: From data of seven kinds with the fifteen conditions of CellSystemCondition, both conclusions, BreakdownOnSpace and BreakdownOnTorus. No condition is an estimate for every perturbation: they are inequalities between numbers, comparisons of matrices, identities between polynomials, bounds at every point of a set and bounds of integrals of the given functions. The first theorem passes through a certificate (extendedCertificate_of_cellSystem); the second is the theorem of the authors' statement file of the cell-layer theorems.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.132026, 0.200784, 0.735952, 0.05236]
+      },
+      "title": "Subsection 1.5: the conditions of Appendix B",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.200784, 0.867975, 0.200784, 0.867975, 0.222587, 0.15156, 0.222587],
+            [0.132026, 0.219578, 0.867978, 0.219578, 0.867978, 0.236791, 0.132026, 0.236791],
+            [0.132026, 0.235931, 0.51529, 0.235931, 0.51529, 0.253144, 0.132026, 0.253144]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_cellSystem",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_cellSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_cellSystem (h : CellSystemCondition D X R T Y N B) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.breakdownOnSpaceAndTorus_of_cell_system_condition",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.breakdownOnSpaceAndTorus_of_cell_system_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnSpaceAndTorus_of_cell_system_condition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k)\n    (h : CellSystemCondition D X R T Y N B) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 961
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L961"
+          }
+        }
+      }
+    }
+  ]
+}

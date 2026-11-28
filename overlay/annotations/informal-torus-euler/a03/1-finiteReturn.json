@@ -1,0 +1,63 @@
+{
+  "id": "informal-torus-euler:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 23,
+        "rect": [0.117158, 0.42816, 0.33712, 0.026576]
+      },
+      "title": "Statement A.3: Proposition 2.6: the crossing",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.42816, 0.157411, 0.42816, 0.157411, 0.454736, 0.117158, 0.454736],
+            [0.17041, 0.42816, 0.454278, 0.42816, 0.454278, 0.454736, 0.17041, 0.454736]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.finiteReturn",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.finiteReturn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteReturn :\n    ∃ N : ℕ, 240 ≤ N ∧\n      ∀ {I : Set ℝ} {t₀ T scale next : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : PhysicalAmplification I t₀) {k a : ℝ → Vec3} {Y : ℝ → ℝ},\n      2 ≤ T → 0 < scale → MapsTo w.clock (Icc 0 T) I →\n      (C₀ : ℝ) * w.ratio ≤ 1 → (C₀ : ℝ) * T ^ C₀ * w.errorSize ≤ w.ratio →\n      k t₀ = scale • w.basis t₀ 2 →\n      a t₀ = (-w.shear⁻¹) • w.basis t₀ 0 + w.basis t₀ 1 →\n      WaveOn I w.gradient k a → Y 0 = 1 →\n      (∀ τ ∈ Ici 0, HasDerivWithinAt Y (rhs w.ratio τ (Y τ)) (Ici 0) τ) →\n      0 < next → next ≤ w.ratio / 32 → crossingHorizon w.ratio next ≤ T →\n      let ε := w.ratio\n      let H := crossingHorizon ε next\n      let ρ := fun τ => w.physicalEta k a (w.clock τ) / w.physicalNu k a (w.clock τ)\n  …",
+            "line": 618,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L618"
+          }
+        }
+      }
+    }
+  ]
+}

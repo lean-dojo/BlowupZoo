@@ -1,0 +1,63 @@
+{
+  "id": "informal-openai-euler:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 25,
+        "rect": [0.117158, 0.324131, 0.316179, 0.026576]
+      },
+      "title": "Statement A.3: Lemma 3.3: the correction",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.324131, 0.157411, 0.324131, 0.157411, 0.350707, 0.117158, 0.350707],
+            [0.17041, 0.324131, 0.433337, 0.324131, 0.433337, 0.350707, 0.17041, 0.350707]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+        "module": "Euler.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inviscid_correction {q : ℕ} (hq : 6 ≤ q) (S : ℝ) (hS : 0 < S)\n    (D : CorrectionData period ((q + 1) + 1) (Icc (0 : ℝ) S))\n    (KG1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.metric.coefficient t))\n    (KL1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.linear.coefficient t))\n    (KQ1 : ∀ i t, CoefficientJet period standardDirection (q + 1) ((D.quadratic i).coefficient t))\n    (hG1 : Continuous (fun t ↦ coefficientSobolevOperator period (KG1 t)))\n    (hL1 : Continuous (fun t ↦ coefficientSobolevOperator period (KL1 t)))\n    (hQ1 : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ1 i t)))\n    (KG0 : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t))\n    (KL0 : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t))\n    (KQ0 : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t))\n    (hG0 : Continuous (fun t ↦ coefficientSobolevOperator period (KG0 t)))\n    (hL0 : Continuous (fun t ↦ coefficientSobolevOperator period (KL0 t)))\n    (hQ0 : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ0 i t)))\n  …",
+            "line": 184,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    }
+  ]
+}

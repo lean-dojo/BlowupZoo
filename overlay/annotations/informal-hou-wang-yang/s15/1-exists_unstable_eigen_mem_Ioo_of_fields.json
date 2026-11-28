@@ -1,0 +1,117 @@
+{
+  "id": "informal-hou-wang-yang:s15",
+  "kind": "proof",
+  "note": "Section 15 of the proof in words, How fast can a mode grow?: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.116516, 0.7505, 0.377249, 0.060402]
+      },
+      "title": "Section 15: How fast can a mode grow?",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.7505, 0.493765, 0.7505, 0.493765, 0.781381, 0.166995, 0.781381],
+            [0.116516, 0.786334, 0.421363, 0.786334, 0.421363, 0.810902, 0.116516, 0.810902]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo_of_fields",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.EigenvalueBracket"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo_of_fields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_eigen_mem_Ioo_of_fields {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)\n    {M₁ L₁ M₂ L₂ : ℕ} (A : Fin 25 → OddCoefficients M₁ L₁)\n    (hA : ∀ j, (A j).scale = frozenCandidate.scale) (σA : Fin 25 → ℝ)\n    (B : Fin 25 → OddCoefficients M₂ L₂)\n    (hB : ∀ j, (B j).scale = frozenCandidate.scale) (σB : Fin 25 → ℝ)\n    {δa ta δb tb : ℝ} (hδa : 0 ≤ δa) (hδb : 0 ≤ δb)\n    (htGa : ∀ h : oddTests.weighted Frozen.energyWeight,\n      ‖h + reconstruction (determinantField A hA σA) (oddCoordinates oddTests energyWeight_pos h)‖ ≤\n        ta * ‖h‖)\n    (htGb : ∀ h : oddTests.weighted Frozen.energyWeight,\n      ‖h + reconstruction (determinantField B hB σB) (oddCoordinates oddTests energyWeight_pos h)‖ ≤\n        tb * ‖h‖)\n    (hresa : ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n      |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n  …",
+            "line": 348,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueBracket.lean",
+            "fragment": "L348"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Shifted.Lower.det_neg",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Lower.Determinant"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Shifted.Lower.det_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem det_neg :\n    (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField memLp_oddDualField\n      (determinantField family.frozenField family.frozenField_scale_eq\n        fun j ↦ 4 * oddDualWeight j)).det < 0 :=",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Shifted/Lower/Determinant.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Shifted.Upper.det_pos",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Upper.Determinant"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Shifted.Upper.det_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem det_pos :\n    0 < (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField\n      memLp_oddDualField (determinantField family.frozenField family.frozenField_scale_eq\n        fun j ↦ 4 * oddDualWeight j)).det :=",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Shifted/Upper/Determinant.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    }
+  ]
+}

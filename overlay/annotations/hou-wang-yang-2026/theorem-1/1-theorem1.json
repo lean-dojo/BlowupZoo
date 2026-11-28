@@ -1,0 +1,85 @@
+{
+  "id": "hwy:theorem-1",
+  "kind": "theorem",
+  "relation": "closeMatch",
+  "note": "NavierStokes.Nonuniqueness.theorem1 (close match): Theorem 1 as printed: the record Theorem1 has one field for each phrase, with Definition 1 as IsLerayHopf and Remark 1 as LerayHopf.IsSuitable. The last sentence, on the condition (1.3) of Prodi and Serrin, is not a field: it is Theorem1.not_isProdiSerrin, which assumes the uniqueness theorem of Prodi and Serrin, and Lean does not prove that theorem. Readings: Definition 1 with T = 1; a sequence of solutions that differ pairwise on sets of positive measure; real exponents q ≥ 2 and s ≥ 1; a smooth velocity on (0, 1] × ℝ³. NavierStokes.nonuniqueness (close match): The statement that Comparator checks, from which the printed form is proved (NavierStokes.Nonuniqueness.Statement.exists_theorem1). Theorem 1 in the readings of the Comparator's challenge file for the nonuniqueness of Navier–Stokes, which states it under the same name. Infinitely many distinct solutions are a sequence of solutions that differ pairwise on sets of positive measure (R7). The exponents of L^s([0, 1]; L^q) range over [1, ∞] with q ≥ 2, the infinite endpoints included (R1), and L^q for q < 3 includes every q < 3 (R8). Smooth for positive times means a smooth velocity on (0, 1] × ℝ³ (R2, R9), and Definition 1 is taken with T = 1 (R3). The last sentence of Theorem 1, on the Prodi–Serrin condition (1.3), is not stated: the statement does not say that the solutions fail (1.3). NavierStokes.Nonuniqueness.of_unstableProfile (related): The step of Section 2.2 for every unstable profile: a localized datum and a family of suitable Leray–Hopf solutions on [0, 1], indexed by s ∈ [0, 1], that are pairwise distinct at time one. NavierStokes.Nonuniqueness.Statement.of_unstableProfile turns it into Theorem 1.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v3",
+      "version": "v3",
+      "sha256": "9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v3"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v3"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.105545, 0.768739, 0.7893, 0.081982]
+      },
+      "title": "Theorem 1 (Nonuniqueness of Leray–Hopf solutions)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2224976,
+          "physical_page_count": 81
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.theorem1",
+        "module": "NavierStokes.Nonuniqueness.Theorem1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.theorem1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem1 : ∃ (u₀ : ℝ³ → ℝ³) (u : ℕ → ℝ → ℝ³ → ℝ³), Theorem1 u₀ u :=",
+            "line": 408
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Theorem1.lean",
+            "fragment": "L408"
+          }
+        }
+      }
+    }
+  ]
+}

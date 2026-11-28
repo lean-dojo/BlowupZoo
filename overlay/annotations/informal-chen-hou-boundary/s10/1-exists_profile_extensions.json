@@ -1,0 +1,522 @@
+{
+  "id": "informal-chen-hou-boundary:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, When the physical clock runs out: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.116498, 0.547839, 0.445131, 0.060402]
+      },
+      "title": "Section 10: When the physical clock runs out",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.166995, 0.547839, 0.561629, 0.547839, 0.561629, 0.57872, 0.166995, 0.57872],
+            [0.116498, 0.583672, 0.396002, 0.583672, 0.396002, 0.608241, 0.116498, 0.608241]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_profile_extensions",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.SmoothData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_profile_extensions",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profile_extensions {P : FrozenProfile} (hP : P.Spec) :\n    ∃ F Fθ : ℝ^2 → ℝ, ContDiff ℝ 4 F ∧ ContDiff ℝ 4 Fθ ∧\n      IsOddUnderCoordinateReflection 0 F ∧ IsEvenUnderCoordinateReflection 0 Fθ ∧\n      (∀ x : ℝ^2, x 0 = 0 → Fθ x = 0) ∧\n      EqOn F P.vorticity {x | 0 ≤ x 1} ∧ EqOn Fθ P.temperature {x | 0 ≤ x 1} := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/SmoothData.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_odd_data",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_odd_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_odd_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)\n    (hodd : IsOddUnderCoordinateReflection 0 F) {C α : ℝ} (hC : 0 ≤ C) (hα : α + 1 / 4 < 0)\n    (hdec : ∀ i ≤ 1, ∀ x ∈ upperHalfPlane,\n      ‖iteratedFDeriv ℝ i F x‖ ≤ C * (1 + ‖x‖) ^ (α - i))\n    {δ : ℝ} (hδ : 0 < δ) :\n    ∃ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ HasCompactSupport ω₀ ∧\n      IsOddUnderCoordinateReflection 0 ω₀ ∧ (∂[0] ω₀) 0 = (∂[0] F) 0 ∧\n      IsSmallJet (1 / 4) δ (fun x ↦ ω₀ x - F x) ∧\n      (∂[0] (fun y ↦ (∂[1] (fun z ↦ ω₀ z - F z)) y)) 0 = 0 := by",
+            "line": 502
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L502"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_even_data",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_even_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)\n    (heven : IsEvenUnderCoordinateReflection 0 F) (haxis : ∀ x : ℝ^2, x 0 = 0 → F x = 0)\n    {C α : ℝ} (hC : 0 ≤ C) (hα : α < 1 / 2)\n    (hdec : ∀ i ≤ 2, ∀ x ∈ upperHalfPlane,\n      ‖iteratedFDeriv ℝ i F x‖ ≤ C * (1 + ‖x‖) ^ (α - i))\n    {δ : ℝ} (hδ : 0 < δ) :\n    ∃ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport θ₀ ∧\n      IsEvenUnderCoordinateReflection 0 θ₀ ∧ (∀ x : ℝ^2, x 0 = 0 → θ₀ x = 0) ∧\n      IsSmallJet (1 / 2) δ (fun x ↦ (∂[0] (fun z ↦ θ₀ z - F z)) x) ∧\n      IsSmallJet (1 / 2) δ (fun x ↦ (∂[1] (fun z ↦ θ₀ z - F z)) x) ∧\n      (∂[0] (fun y ↦ (∂[1] (fun w ↦ (∂[0] (fun z ↦ θ₀ z - F z)) w)) y)) 0 = 0 := by",
+            "line": 920
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L920"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsSmallJet",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.EnergyBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsSmallJet",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSmallJet (b δ : ℝ) (f : ℝ^2 → ℝ) : Prop where\n  /-- Differentiability on the open upper half-plane. -/\n  differentiableOn : DifferentiableOn ℝ f upperHalfPlane\n  /-- Vanishing on the vertical axis. -/\n  axis : ∀ x : ℝ^2, x 0 = 0 → 0 < x 1 → f x = 0\n  /-- The weighted jet bound. -/\n  bound : ∀ x ∈ upperHalfPlane, jetWeight b x * (|f x| + ‖x‖ * ‖fderiv ℝ f x‖) ≤ δ",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/EnergyBound.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isSmallJet_of_jets",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isSmallJet_of_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSmallJet_of_jets {b e e' : ℝ} (hb : 0 ≤ b) (he : 0 ≤ e) (he' : 0 ≤ e')\n    {f : ℝ^2 → ℝ} (hf : ContDiff ℝ 3 f) (haxis : ∀ x : ℝ^2, x 0 = 0 → 0 < x 1 → f x = 0)\n    (h0 : f 0 = 0) (h1 : ∀ i : Fin 2, (∂[i] f) 0 = 0)\n    (h2 : ∀ i j : Fin 2, (∂[i] (fun y ↦ (∂[j] f) y)) 0 = 0)\n    (h3 : ∀ i j k : Fin 2, ∀ y : ℝ^2, 0 ≤ y 1 → ‖y‖ ≤ 1 →\n      |(∂[i] (fun y ↦ (∂[j] (fun z ↦ (∂[k] f) z)) y)) y| ≤ e)\n    (hfar : ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ →\n      jetWeight b x * (|f x| + ‖x‖ * ‖fderiv ℝ f x‖) ≤ e') :\n    IsSmallJet b (32 * e + e') f := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/InitialData.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_smooth_data",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.SmoothData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_smooth_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smooth_data {P : FrozenProfile} (hP : P.Spec) {ε : ℝ} (hε : 0 < ε) :\n    ∃ ω₀ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport ω₀ ∧\n      HasCompactSupport θ₀ ∧ IsSymmetricData ω₀ θ₀ ∧\n      (∀ (k : ℕ) (α : ℝ≥0), α ≤ 1 → IsAdmissibleData k α ω₀ θ₀) ∧\n      xDerivAtOrigin ω₀ = xDerivAtOrigin P.vorticity ∧\n      IsHalfPlaneStream ω₀ (halfSpaceGreenPotential ω₀) ∧\n      MemLp (planarStreamVelocity (halfSpaceGreenPotential ω₀)) 2\n        (volume.restrict upperHalfPlane) ∧\n      energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n        ENNReal.ofReal ε := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/SmoothData.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.contDiffOn_slices_of_forall_admissible",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.contDiffOn_slices_of_forall_admissible",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_slices_of_forall_admissible {k₀ : ℕ} {α₀ : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    {T : ℝ≥0∞} {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ} (hk₀ : 2 ≤ k₀)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T))\n    (hd : HasInitialData sol ω₀ θ₀) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k₀ α₀ sol t)\n    (hall : ∀ n : ℕ, ∃ (k : ℕ) (α : ℝ≥0) (T' : ℝ≥0∞) (sol' : VorticityStreamFields)\n      (cl' cω' cθ' : ℝ → ℝ), n ≤ k ∧ T ≤ T' ∧\n        IsNormalizedRescaledSolutionOn sol' cl' cω' cθ' (lifeSpan T') ∧\n        HasInitialData sol' ω₀ θ₀ ∧ ∀ t ∈ lifeSpan T', IsAdmissibleAt k α sol' t) :\n    ∀ t ∈ lifeSpan T, ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1} := by",
+            "line": 593
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L593"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.memLp_planarStreamVelocity",
+        "module": "Boussinesq.BoundaryBlowup.Stream.FiniteEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.memLp_planarStreamVelocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHalfPlaneStream.memLp_planarStreamVelocity {ω ψ : ℝ^2 → ℝ} (hω : ContDiff ℝ 2 ω)\n    (hc : HasCompactSupport ω) (hodd : IsTangentiallyOdd ω) (hψ : IsHalfPlaneStream ω ψ) :\n    MemLp (planarStreamVelocity ψ) 2 (volume.restrict upperHalfPlane) := by",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/FiniteEnergy.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.DynamicRescalingData.ofRates",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Clock"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.DynamicRescalingData.ofRates",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ofRates (l₀ : ℝ) (cl cω : ℝ → ℝ) : DynamicRescalingData where\n  vorticityScale τ := Real.exp (∫ s in (0 : ℝ)..τ, cω s)\n  spatialScale τ := l₀ * Real.exp (-∫ s in (0 : ℝ)..τ, cl s)\n  temperatureScale τ := Real.exp (∫ s in (0 : ℝ)..τ, (cl s + 2 * cω s)) / l₀\n  physicalTime τ := ∫ s in (0 : ℝ)..τ, Real.exp (∫ r in (0 : ℝ)..s, cω r)\n  vorticityRate := cω\n  spatialRate := cl\n  temperatureRate τ := cl τ + 2 * cω τ",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Clock.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.reconstructedFields",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Inverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.reconstructedFields",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def reconstructedFields (data : DynamicRescalingData) (R : VorticityStreamFields) :\n    VorticityStreamFields where\n  vorticity y t := (data.vorticityScale (data.rescaledTime t))⁻¹ *\n    R.vorticity ((data.spatialScale (data.rescaledTime t))⁻¹ • y) (data.rescaledTime t)\n  temperature y t := (data.temperatureScale (data.rescaledTime t))⁻¹ *\n    R.temperature ((data.spatialScale (data.rescaledTime t))⁻¹ • y) (data.rescaledTime t)\n  streamFunction y t :=\n    data.spatialScale (data.rescaledTime t) ^ 2 / data.vorticityScale (data.rescaledTime t) *\n      R.streamFunction ((data.spatialScale (data.rescaledTime t))⁻¹ • y) (data.rescaledTime t)",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Inverse.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.isClassicalVorticityStreamSolutionOn_reconstructedFields_reflectTimeZero",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Inverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.isClassicalVorticityStreamSolutionOn_reconstructedFields_reflectTimeZero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isClassicalVorticityStreamSolutionOn_reconstructedFields_reflectTimeZero\n    {l₀ : ℝ} (hl₀ : 0 < l₀) {cl cω : ℝ → ℝ} (hcl : Continuous cl) (hcω : Continuous cω)\n    {R : VorticityStreamFields}\n    (hreg : HasClassicalVorticityStreamRegularityOn R (Ici 0))\n    (hequations : SatisfiesRescaledScalarEquationsOn R cl cω (fun τ ↦ cl τ + 2 * cω τ)\n      upperHalfPlane (Ici 0))\n    (hstream : SatisfiesStreamFunctionEquationOn R (Ici 0))\n    (hboundary : HasZeroStreamFunctionBoundaryOn R (Ici 0)) :\n    IsClassicalVorticityStreamSolutionOn (reconstructedFields (ofRates l₀ cl cω) R.reflectTimeZero)\n      ((ofRates l₀ cl cω).physicalTime '' Ici 0) := by",
+            "line": 428
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Inverse.lean",
+            "fragment": "L428"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.DynamicRescalingData.physicalTime_ofRates_image_Ici",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Clock"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.DynamicRescalingData.physicalTime_ofRates_image_Ici",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalTime_ofRates_image_Ici :\n    (ofRates l₀ cl cω).physicalTime '' Ici 0 = Ico 0 (ofRates l₀ cl cω).lifetime := by",
+            "line": 337
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Clock.lean",
+            "fragment": "L337"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.DynamicRescalingData.tendsto_inv_vorticityScale_rescaledTime_ofRates",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Clock"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.DynamicRescalingData.tendsto_inv_vorticityScale_rescaledTime_ofRates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_inv_vorticityScale_rescaledTime_ofRates :\n    Tendsto (fun s ↦ ((ofRates l₀ cl cω).vorticityScale ((ofRates l₀ cl cω).rescaledTime s))⁻¹)\n      (𝓝[<] (ofRates l₀ cl cω).lifetime) atTop := by",
+            "line": 363
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Clock.lean",
+            "fragment": "L363"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.iSup_reconstructedFields_vorticity",
+        "module": "PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Inverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.iSup_reconstructedFields_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem iSup_reconstructedFields_vorticity (data : DynamicRescalingData)\n    (R : VorticityStreamFields) (t : ℝ) (hA : 0 < data.vorticityScale (data.rescaledTime t))\n    (hL : 0 < data.spatialScale (data.rescaledTime t)) :\n    ⨆ y ∈ upperHalfPlane, ‖(reconstructedFields data R).vorticity y t‖ₑ =\n      ENNReal.ofReal (data.vorticityScale (data.rescaledTime t))⁻¹ *\n        ⨆ x ∈ upperHalfPlane, ‖R.vorticity x (data.rescaledTime t)‖ₑ := by",
+            "line": 485
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/VorticityStream/DynamicRescaling/Inverse.lean",
+            "fragment": "L485"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.supNormOn_sub_le_of_staysNearProfile",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.supNormOn_sub_le_of_staysNearProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem supNormOn_sub_le_of_staysNearProfile {P : FrozenProfile} {sol : VorticityStreamFields}\n    {cω : ℝ → ℝ} {t : ℝ} (h : StaysNearProfile P sol cω t) :\n    supNormOn upperHalfPlane P.vorticity - ENNReal.ofReal (200 * energyThreshold) ≤\n      supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup_of_rescaled_bounds (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0))\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (hprofile : ENNReal.ofReal (200 * energyThreshold) < supNormOn upperHalfPlane P.vorticity) :\n    0 < (blowupRescaling P cω).lifetime ∧\n      IsClassicalVorticityStreamSolutionOn\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero)\n        (Ico 0 (blowupRescaling P cω).lifetime) ∧\n      (∀ x, (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).vorticity x 0 =\n          sol.vorticity x 0 ∧\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).temperature x 0 =\n          sol.temperature x 0) ∧\n      (∀ t ∈ Ico 0 (blowupRescaling P cω).lifetime,\n  …",
+            "line": 161,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_rescaled",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_rescaled",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteTimeBlowup_of_rescaled {ω₀ θ₀ : ℝ^2 → ℝ} (hω₀ : ContDiff ℝ ∞ ω₀)\n    (hθ₀ : ContDiff ℝ ∞ θ₀) (hω₀c : HasCompactSupport ω₀) (hθ₀c : HasCompactSupport θ₀)\n    (hsym : IsSymmetricData ω₀ θ₀)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hinit : HasInitialData sol ω₀ θ₀)\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hsmooth : ∀ t, 0 ≤ t → ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1})\n    (henergy : ∀ t, 0 ≤ t →\n      MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane))\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (hprofile : ENNReal.ofReal (200 * energyThreshold) < supNormOn upperHalfPlane P.vorticity) :\n    FiniteTimeBlowup := by",
+            "line": 255
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+        "module": "Boussinesq.BoundaryBlowup.Blowup.FiniteTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteTimeBlowup_of_certificates (hP : P.Spec) (C : Certificates P D B) :\n    FiniteTimeBlowup := by",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Blowup/FiniteTime.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    }
+  ]
+}

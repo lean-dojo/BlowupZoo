@@ -1,0 +1,62 @@
+{
+  "id": "informal-openai-euler:a12",
+  "kind": "lemma",
+  "note": "Statement A.12 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 41,
+        "rect": [0.117158, 0.616024, 0.452785, 0.026576]
+      },
+      "title": "Statement A.12: Theorem 1.1 for the constructed datum",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.616024, 0.168409, 0.616024, 0.168409, 0.6426, 0.117158, 0.6426],
+            [0.181408, 0.616024, 0.569943, 0.616024, 0.569943, 0.6426, 0.181408, 0.6426]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_blowup",
+        "module": "Euler.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_blowup :\n    ContDiff ℝ ∞ initialDatum.field ∧ HasCompactSupport initialDatum.field ∧\n      (∀ x, divergence initialDatum.field x = 0) ∧ initialDatum.field ≠ 0 ∧\n      0 < lifespan.duration ∧ lifespan.duration ≤ 1 ∧\n      (∀ T, HasScalarEulerEvolution initialDatum T ↔ 0 < T ∧ T < lifespan.duration) ∧\n      Filter.limsup (fun t : lifespan.Time ↦ ENNReal.ofReal (lifespan.maximalGradientNorm t))\n        lifespan.endpointFilter = ⊤ ∧\n      (∫⁻ t in Ico (0 : ℝ) lifespan.duration,\n        ENNReal.ofReal (lifespan.maximalVorticityDensity t)) = ⊤ := by",
+            "line": 290
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Outline.lean",
+            "fragment": "L290"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+informal-hou-wang-yang.pdf
+
+"One initial velocity, infinitely many Navier–Stokes flows" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/hou-wang-yang.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+350598 bytes, sha256 f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068.
+
+SPDX-License-Identifier: Apache-2.0

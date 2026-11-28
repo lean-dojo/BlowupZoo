@@ -1,0 +1,944 @@
+{
+  "id": "informal-torus-euler:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, Correcting the error left by a wave: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.116498, 0.383807, 0.448131, 0.060402]
+      },
+      "title": "Section 7: Correcting the error left by a wave",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.383807, 0.564629, 0.383807, 0.564629, 0.414688, 0.153798, 0.414688],
+            [0.116498, 0.419641, 0.357125, 0.419641, 0.357125, 0.444209, 0.116498, 0.444209]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperProposition51_parentCoefficients",
+        "module": "Euler.Torus.Paper.ParentCoefficientStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperProposition51_parentCoefficients",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperProposition51_parentCoefficients (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T D : ℝ}, 0 < T → T ≤ 1 → 1 ≤ D →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ n j : ℕ, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ j (U t) x‖ ≤ R n * D ^ j) →\n        ∀ (k : Vec3) {freq t₀ : ℝ}, 0 < freq → t₀ ∈ Icc 0 T →\n          ‖labelWaveVector X 0 0 k t₀‖ = freq →\n          let F := fun t => fderiv ℝ (X 0 t)\n          let G := fun t a => fderiv ℝ (X t 0) (X 0 t a)\n  …",
+            "line": 132,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParentCoefficientStatements.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperProposition51_parentComposition",
+        "module": "Euler.Torus.Paper.ParentCoefficientStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperProposition51_parentComposition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperProposition51_parentComposition {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (R C' : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) (hC' : ∀ n, 0 ≤ C' n) :\n    ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T D : ℝ}, 0 < T → T ≤ 1 → 1 ≤ D →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ n j : ℕ, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ j (U t) x‖ ≤ R n * D ^ j) →\n        ∀ (f : ℝ → Vec3 → E) {A : ℝ}, 0 ≤ A →\n          (∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (f t)) →\n          ParentLabelJetBound T D f (fun j => C' j * A) 1 0 →\n  …",
+            "line": 185,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParentCoefficientStatements.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_columns",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_columns",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_columns (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ (b s₀ : ℕ) (C : ℕ → ℝ), (∀ n, 0 ≤ C n) ∧\n      ∀ {T D L : ℝ} {U : Velocity} {X : ℝ → Velocity}\n        (_hT : 0 < T), T ≤ 1 → 2 ≤ D → 0 ≤ L → L ≤ D →\n      IsLabelFlowOn U X J(T) →\n      ContDiffOn ℝ ∞ (Function.uncurry U) LiftSlab(T) →\n      (∀ t ∈ J(T), SpatiallyPeriodic (U t)) →\n      (∀ t ∈ J(T), ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n      (∀ t ∈ J(T), ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n      (∀ n k : ℕ, 1 ≤ k → k ≤ n → ∀ t ∈ J(T), ∀ x,\n        ‖iteratedFDeriv ℝ k (U t) x‖ ≤ R n * D ^ k) →\n      ∀ (p : PaperMeanParent T D L),\n      (∀ t ∈ J(T), ∀ a, p.F (t, toUnitTorus a) = fderiv ℝ (X 0 t) a) →\n      (∀ t ∈ J(T), ∀ a, p.M (t, toUnitTorus a) = fderiv ℝ (U t) (X 0 t a)) →\n  …",
+            "line": 742,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L742"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.exists_paper_hierarchy_inverse",
+        "module": "Euler.Torus.Paper.HierarchyInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.exists_paper_hierarchy_inverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_paper_hierarchy_inverse (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ A : ℕ, 30 ≤ A ∧ ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T t₀ D ℓ freq : ℝ} {k : Vec3} {center : ℝ → Vec3}\n        {hT : 0 < T} (d : ParentGeometry hT U X k),\n        T ≤ 1 → (ht₀ : 0 ≤ t₀) → (htT : t₀ < T) → 2 ≤ D → 0 < ℓ → ℓ ≤ (D ^ A)⁻¹ →\n        (hf : 1 ≤ freq) → ‖labelWaveVector X 0 0 k t₀‖ = freq →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (U t) a‖ ≤ D) →\n        (∀ n j, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ a,\n          ‖iteratedFDeriv ℝ j (U t) a‖ ≤ R n * D ^ j) →\n  …",
+            "line": 194,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyInverse.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LocalizedAmplitude.paper_hierarchy_near_seed",
+        "module": "Euler.Torus.Paper.HierarchyInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LocalizedAmplitude.paper_hierarchy_near_seed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_hierarchy_near_seed\n    {M : ℝ → Vec3 → Vec3 →L[ℝ] Vec3} {κ : ℝ → Vec3 → Vec3} {center : ℝ → Vec3}\n    {t₀ T ℓ D C : ℝ} (w : SeedOn M κ center t₀ T ℓ D C)\n    {t : ℝ} (ht : t ∈ Icc t₀ T) {x : Vec3} (hx : ‖x‖ ≤ 2 * ℓ) :\n    ‖w.amplitude t x‖ ≤ 2 * ‖w.amplitude t 0‖ ∧\n      0 < ⟪κ t x, M t x (w.amplitude t x)⟫_ℝ := by",
+            "line": 352
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyInverse.lean",
+            "fragment": "L352"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LocalizedAmplitude.exists_paper_hierarchy_leading",
+        "module": "Euler.Torus.Paper.HierarchyInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LocalizedAmplitude.exists_paper_hierarchy_leading",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_paper_hierarchy_leading (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ A : ℕ, 30 ≤ A ∧ ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T t₀ D ℓ Cseed freq : ℝ} {k : Vec3} {center : ℝ → Vec3},\n        0 ≤ t₀ → t₀ < T → T ≤ 1 → 2 ≤ D → 0 < ℓ → ℓ ≤ (D ^ A)⁻¹ →\n        1 ≤ freq → ‖labelWaveVector X 0 0 k t₀‖ = freq →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ n j : ℕ, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ a,\n          ‖iteratedFDeriv ℝ j (U t) a‖ ≤ R n * D ^ j) →\n        let M (t : ℝ) (a : Vec3) := fderiv ℝ (U t) (X 0 t a);\n        let κ (t : ℝ) (a : Vec3) := labelWaveVector X 0 a k t;\n  …",
+            "line": 420,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyInverse.lean",
+            "fragment": "L420"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paper_hierarchy_identity",
+        "module": "Euler.Torus.Paper.HierarchyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paper_hierarchy_identity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_hierarchy_identity\n    (b : PhysicalApproximationData d p P) (hP : 2 ≤ P)\n    (hX : IsLabelFlowOn U X I) (hU : ContDiffOn ℝ ∞ (Function.uncurry U) J)\n    (hper : ∀ t ∈ I, SpatiallyPeriodic (U t))\n    (hdiv : ∀ t ∈ I, ∀ x, divergence (U t) x = 0)\n    {t₀ : ℝ} {S : Set Vec3} (hS : IsClosed S) (hInactive : b.leading.Inactive t₀ S) :\n    let A := b.operators;\n    let u := b.profiles;\n    let W := u.velocity P;\n    let pressure := u.pressure P;\n    let R := A.remainder u P;\n    let inactive := hierarchyInactiveRegion T t₀ S;\n    let force : ℕ → VP := (fun i =>\n      let H := A.sourceBeforeMean u P b.leading.completionSwitch i;\n  …",
+            "line": 123,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyIdentity.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.ParentGeometry.paper_hierarchy_relay",
+        "module": "Euler.Torus.Paper.HierarchyRelay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.ParentGeometry.paper_hierarchy_relay",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_hierarchy_relay (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T D t₀ freq h : ℝ} {k : Vec3} {hT : 0 < T}\n        (d : ParentGeometry hT U X k) (a : ℕ),\n        16 ≤ a → T ≤ 1 → 1 ≤ D →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (X 0 t) x‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (X t 0) (X 0 t x)‖ ≤ D) →\n        (∀ n j, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ j (U t) x‖ ≤ R n * D ^ j) →\n        (hf : 0 < freq) → (ht₀ : 0 ≤ t₀) → (htT : t₀ < T) →\n        ‖labelWaveVector X 0 0 k t₀‖ = freq →\n  …",
+            "line": 113,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyRelay.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_hierarchy_depth_of_cutoff",
+        "module": "Euler.Torus.Paper.GenericWaveSwitchDepth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_hierarchy_depth_of_cutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_paper_hierarchy_depth_of_cutoff :\n    ∃ a₀ b₀ : ℕ, 30 ≤ a₀ ∧ 32 ≤ b₀ ∧\n      ∃ Clevel Ctotal : ℕ → ℕ → ℝ,\n        (∀ n i, 0 ≤ Clevel n i) ∧ (∀ n i, 0 ≤ Ctotal n i) ∧\n        ∀ {U : Velocity} {X : ℝ → Velocity} {p : Pressure}\n          {T t₀ D freq : ℝ} {hT : 0 < T}\n          {k : Vec3} {center : ℝ → Vec3} {d : ParentGeometry hT U X k},\n          (data : TruncatedHierarchyParent d p D freq) →\n          (hOdd : ∀ t ∈ Icc 0 T, Function.Odd (U t)) →\n          (∀ t ∈ Icc 0 T, Function.Odd (momentumResidual (Icc 0 T) U p t)) →\n          ContDiffOn ℝ ∞ (Function.uncurry p) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n          (∀ t ∈ Icc 0 T, SpatiallyPeriodic (p t)) →\n          0 ≤ t₀ → t₀ < T →\n          ∀ (a : ℕ), a₀ ≤ a →\n  …",
+            "line": 125,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/GenericWaveSwitchDepth.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_hierarchy_depth",
+        "module": "Euler.Torus.Paper.HierarchyDepthGeneral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_hierarchy_depth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_paper_hierarchy_depth :\n    ∃ a₀ b₀ : ℕ, 30 ≤ a₀ ∧ 32 ≤ b₀ ∧\n      ∀ seedCost : ℕ → ℝ, (∀ m, 0 ≤ seedCost m) →\n      ∃ Clevel Ctotal : ℕ → ℕ → ℝ,\n        (∀ n i, 0 ≤ Clevel n i) ∧ (∀ n i, 0 ≤ Ctotal n i) ∧\n        ∀ {U : Velocity} {X : ℝ → Velocity} {p : Pressure} {T t₀ D freq : ℝ}\n          {hT : 0 < T} {k : Vec3} {center : ℝ → Vec3} {d : ParentGeometry hT U X k},\n          (data : TruncatedHierarchyParent d p D freq) →\n          ∀ (a : ℕ), a₀ ≤ a → ∀ (n : ℕ) {depth : ℕ}, 2 ≤ depth →\n          ∀ (b : PhysicalApproximationData d p depth)\n            (_lead : LeadingRelayData b) (ht₀ : 0 ≤ t₀) (htT : t₀ < T),\n          let ℓ := (D ^ a)⁻¹\n          let h := freq ^ (-1 / 2 : ℝ)\n          let L := D ^ (2 * a + b₀)\n  …",
+            "line": 135,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyDepthGeneral.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.paperLemma57_graphWeighted",
+        "module": "Euler.Torus.Paper.GraphReadout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.paperLemma57_graphWeighted",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma57_graphWeighted (hT : 0 < T) (f : HierarchyTwistedProfile T k E)\n    {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (htT : t₀ ≤ T) (γ : ℝ → ℝ)\n    (hγ : ContinuousOn γ (Icc t₀ T)) (hγpos : ∀ r ∈ Icc t₀ T, 0 < γ r)\n    {A : Velocity} {t ell h D freq L : ℝ} {m a : ℕ} {B : Vec3 → Vec3 →L[ℝ] Vec3}\n    (ht : t ∈ Icc t₀ T) (hell : 0 < ell) (hh : 0 < h) (hD : 1 ≤ D) (hf : 1 ≤ freq) (hL : 1 ≤ L)\n    (hLabel : ell⁻¹ ≤ D ^ a) (hWidth : h = freq ^ (-1 / 2 : ℝ)) (hCarrier : ‖k‖ ≤ D * freq)\n    (hA : ContDiff ℝ ∞ (A t)) (hB : ∀ x, B (A t x) = fderiv ℝ (A t) x) (hBreg : ContDiff ℝ ∞ B)\n    (hcoeff : ∀ j ≤ m + 1, ∀ x, ell ^ j * ‖iteratedFDeriv ℝ j B x‖ ≤ L * D) :\n    let N (n : ℕ) := amplitudeSeminorm False ell h n hT ht₀ htT γ hγ hγpos f\n    let factor (n : ℕ) := oscillatoryGraphJetCost L n * D ^ ((max a 1 + 1) * n) *\n      freq ^ ((3 : ℝ) * n / 2)\n    (∑ i : Fin m → Fin 3, spatialSupNorm (spatialDerivativeWord (List.ofFn i) (graphRead A f t))) ≤\n        (3 : ℝ) ^ m * factor m * γ t * N m ∧\n      SpatialHolderHalf m (graphRead A f t) ∧\n  …",
+            "line": 139,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/GraphReadout.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma58_approximateEquation",
+        "module": "Euler.Torus.Paper.ApproximateSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma58_approximateEquation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma58_approximateEquation (props : PhysicalApproximationProperties b) :\n    ContDiffOn ℝ ∞ (Function.uncurry b.velocity) J ∧\n    ContDiffOn ℝ ∞ (Function.uncurry b.pressure) J ∧\n    (∀ t ∈ I, Function.Odd (b.velocity t) ∧ ∀ x, divergence (b.velocity t) x = 0) ∧\n    ∀ t ∈ I, momentumResidual I b.velocity b.pressure t =\n      graphRead (fun r => X r 0) (b.operators.remainder b.profiles P) t +\n      graphRead (fun r => X r 0) (b.leading.leadingSwitch + b.leading.completionSwitch) t := by",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ApproximateSolution.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma59_pressureCenter",
+        "module": "Euler.Torus.Paper.ApproximateSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma59_pressureCenter",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma59_pressureCenter (props : PhysicalApproximationProperties b) (hP : 1 ≤ P)\n    {freq Cstep leading higher mean t₀ : ℝ} {χ : ℝ → ℝ} {amp κ : ℝ → Vec3}\n    (hf : 1 ≤ freq) (ht₀ : 0 ≤ t₀) (htT : t₀ ≤ T)\n    (hsmall : Cstep * freq ^ (-1 / 12 : ℝ) ≤ 1)\n    (hX : IsLabelFlowOn U X I)\n    (hU : ContDiffOn ℝ ∞ (Function.uncurry U) J)\n    (hPer : ∀ t ∈ I, SpatiallyPeriodic (U t))\n    (hLeading : ∀ t ∈ Icc t₀ T, fderiv ℝ (b.leadingVelocity t) 0 =\n      χ t • InnerProductSpace.rankOne ℝ (amp t) (κ t))\n    (hHigher₀ : 0 ≤ higher) (hMean₀ : 0 ≤ mean)\n    (hPressureCost : leading + higher + mean ≤ Cstep)\n    (hLead : ∀ t ∈ I, ∀ x v,\n      ⟪v, fderiv ℝ (gradient (b.leadingPressure t)) x v⟫_ℝ ≤\n        (leading * freq ^ (-1 / 4 : ℝ)) * ‖v‖ ^ 2)\n  …",
+            "line": 394,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ApproximateSolution.lean",
+            "fragment": "L394"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma510_flowBounds",
+        "module": "Euler.Torus.Paper.FlowBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paperLemma510_flowBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma510_flowBounds\n    {d : ParentGeometry hT U X k} {depth a lossPower bExp : ℕ} {D ell h freq Γ : ℝ} {C : ℕ → ℝ}\n    (hX : IsLabelFlowOn U X I)\n    (hU : ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hPer : ∀ t ∈ I, SpatiallyPeriodic (U t))\n    (hUDiv : ∀ t ∈ I, ∀ x, divergence (U t) x = 0)\n    (hParent : ∀ t ∈ I, ∀ x, ‖fderiv ℝ (X 0 t) x‖ ≤ D ∧ ‖fderiv ℝ (X t 0) x‖ ≤ D)\n    (hCoframeReg : ∀ t ∈ I, ContDiff ℝ ∞ (fun x => fderiv ℝ (X t 0) (X 0 t x)))\n    (hCoframe : ∀ j, ∀ t ∈ I, ∀ x : Vec3,\n      ‖iteratedFDeriv ℝ j (fun y => fderiv ℝ (X t 0) (X 0 t y)) x‖ ≤ C j * D ^ (7 * j + 1))\n    (hEll : 0 < ell) (hEll₁ : ell ≤ 1) (hScale : ell * D ^ (7 : ℕ) ≤ 1)\n    (hLabel : ell⁻¹ ≤ D ^ a) (hCarrier : ‖k‖ ≤ D * freq)\n    (hD : 1 ≤ D) (hC : ∀ j, 0 ≤ C j) (hf : 1 ≤ freq) (hWidth : h = freq ^ (-1 / 2 : ℝ))\n    (b : PhysicalApproximationData d p depth)\n  …",
+            "line": 123,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/FlowBounds.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_physicalLaterStep",
+        "module": "Euler.Torus.Paper.PhysicalLaterStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.TruncatedHierarchyParent.exists_paper_physicalLaterStep",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_paper_physicalLaterStep :\n    ∃ a bExp : ℕ, 30 ≤ a ∧ 1 ≤ bExp ∧\n      ∃ (Γ : ℕ → ℝ) (oscCost meanCost : ℕ → ℕ → ℝ),\n        (∀ depth, 1 ≤ Γ depth) ∧\n        ∀ {U : Velocity} {X : ℝ → Velocity} {p : Pressure}\n          {T t₀ D freq : ℝ} {hT : 0 < T}\n          {k : Vec3} {center : ℝ → Vec3} {d : ParentGeometry hT U X k},\n          (data : TruncatedHierarchyParent d p D freq) →\n          (hOdd : ∀ t ∈ I(T), Function.Odd (U t)) →\n          (∀ t ∈ I(T), Function.Odd (momentumResidual I(T) U p t)) →\n          ContDiffOn ℝ ∞ (Function.uncurry p) J(T) →\n          (∀ t ∈ I(T), SpatiallyPeriodic (p t)) →\n          (∀ t ∈ I(T), ∀ x, divergence (U t) x = 0) →\n          0 ≤ t₀ → t₀ < T →\n  …",
+            "line": 134,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalLaterStep.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PaperPhysicalApproximationBounds",
+        "module": "Euler.Torus.Paper.PhysicalApproximationBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PaperPhysicalApproximationBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PaperPhysicalApproximationBounds\n    {T : ℝ} {hT : 0 < T} {U : Velocity} {X : ℝ → Velocity} {p : Pressure}\n    {k : Vec3} {d : ParentGeometry hT U X k} {depth : ℕ}\n    (b : PhysicalApproximationData d p depth)\n    (t₀ D freq stepConstant : ℝ) (stepPower : ℕ) (cutoff : ℝ → ℝ) (switchSize : ℝ) (center : ℝ → Vec3)\n    (oscCost meanCost : ℕ → ℝ) : Prop where\n  properties : PhysicalApproximationProperties b\n  oscillation_sup : ∀ t ∈ I(T), ∀ x, ‖b.oscillation t x‖ ≤\n    stepConstant * D ^ stepPower * freq ^ (-5 / 4 : ℝ)\n  oscillation_holder : ∀ m : ℕ, ∀ t ∈ I(T), SpatialHolderHalf m (b.oscillation t) ∧\n    spatialHolderHalfNorm m (b.oscillation t) ≤\n      oscCost m * D ^ (stepPower * (m + 2)) * freq ^ ((3 : ℝ) * ((m : ℝ) + 1) / 2 - 5 / 4)\n  mean_holder : ∀ m : ℕ, ∀ t ∈ I(T), SpatialHolderHalf m (b.meanCorrection t) ∧\n    spatialHolderHalfNorm m (b.meanCorrection t) ≤\n      meanCost m * D ^ (stepPower * (m + 2)) * freq ^ (-5 / 2 : ℝ)\n  residual_holder : ∀ t ∈ I(T), SpatialHolderHalf 1 (b.residual t) ∧\n    spatialHolderHalfNorm 1 (b.residual t) ≤\n      (stepConstant * D ^ stepPower) * freq ^ (2 : ℝ) *\n        (freq ^ (-2 * (depth : ℝ) / 3) + switchSize)\n  pressure_hessian : ∀ t ∈ I(T), ∀ x v,\n    ⟪v, fderiv ℝ (gradient (b.pressure t - p t)) x v⟫_ℝ ≤\n      ((stepConstant * D ^ stepPower) * freq ^ (-1 / 4 : ℝ)) * ‖v‖ ^ 2\n  central_gradient : ∃ E : ℝ → Vec3 →L[ℝ] Vec3, ∀ t ∈ Icc t₀ T,\n    fderiv ℝ (b.velocity t) 0 = fderiv ℝ (U t) 0 +\n      cutoff t • InnerProductSpace.rankOne ℝ (center t) (labelWaveVector X 0 0 k t) + E t ∧\n    ‖E t‖ ≤ freq ^ (-1 / 3 : ℝ)\n  deformation : ∀ v : Velocity,\n    ContDiffOn ℝ ∞ (Function.uncurry v) J(T) →\n    (∀ t ∈ I(T), SpatiallyPeriodic (v t)) →\n    (∀ t ∈ I(T), ∀ x, divergence (v t) x = 0) →\n    (∀ t ∈ I(T), PhaseJetBound 2 (freq ^ (-5 / 2 : ℝ)) (v t)) →\n    ∃ Y : ℝ → Velocity, DeformationOn (b.velocity + v) Y T\n      (stepConstant * D ^ stepPower * freq ^ (1 / 4 : ℝ))",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalApproximationBounds.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaD1_product",
+        "module": "Euler.Torus.Paper.AppendixDFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaD1_product",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaD1_product {J V : Type*} [Fintype J] [LinearOrder J]\n    [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (B : E →L[ℝ] F →L[ℝ] G) (holder : Prop) {D : J → V → V}\n    (hD : ∀ i, ContDiff ℝ ∞ (D i)) (n : ℕ) {f : I → V → E} {g : I → V → F}\n    (γ : I → ℝ) (hf : ∀ t, ContDiff ℝ ∞ (f t)) (hg : ∀ t, ContDiff ℝ ∞ (g t))\n    (hfb : ∀ w ∈ hierarchyAdmissibleWords J n, BddAbove (hierarchyJetValues holder D w f))\n    (hgb : ∀ w ∈ hierarchyAdmissibleWords J n,\n      BddAbove (hierarchyJetValues holder D w (fun t x => (γ t)⁻¹ • g t x))) :\n    hierarchyFiniteWordNorm holder D n (fun t x => (γ t)⁻¹ • B (f t x) (g t x)) ≤\n      ((hierarchyAdmissibleWords J n).card * (2 : ℝ) ^ n * (2 * ‖B‖)) *\n        hierarchyFiniteWordNorm holder D n f *\n        hierarchyFiniteWordNorm holder D n (fun t x => (γ t)⁻¹ • g t x) := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixDFields.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaD2_inverse",
+        "module": "Euler.Torus.Paper.AppendixD"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaD2_inverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaD2_inverse {D : ℝ} {a : ℕ} (hD : 1 ≤ D) {c : I → Vec3 → A}\n    (hc : FiniteCoefficientPower D a c) (hUnit : ∀ t x, IsUnit (c t x))\n    (hInv : ∀ t x, ‖Ring.inverse (c t x)‖ ≤ D ^ a) :\n    FiniteCoefficientPower D (3 * a) (fun t x => Ring.inverse (c t x)) := by",
+            "line": 166
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixD.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaD3_lifting",
+        "module": "Euler.Torus.Paper.AppendixDLifting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaD3_lifting",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaD3_lifting (n : ℕ)\n    (pA : Seminorm ℝ A) (pE : Seminorm ℝ E) (pF : Seminorm ℝ F)\n    (L₀ : E →ₗ[ℝ] F) (B : J → A →ₗ[ℝ] E →ₗ[ℝ] F) (c : J → A)\n    (hComm : ∀ i u, DF i (L₀ u) = L₀ (DE i u))\n    (hProduct : ∀ j i a u, DF i (B j a u) = B j (DA i a) u + B j a (DE i u))\n    (hForcingCommutes : ∀ i j g, DF i (DF j g) = DF j (DF i g))\n    (b : J → ℝ) (hB : ∀ j a u, pF (B j a u) ≤ b j * pA a * pE u)\n    {low : ℝ} (hLow : 0 ≤ low)\n    (hInverse : ∀ u, pE u ≤ low * pF (L₀ u + ∑ j, B j (c j) u))\n    (slow : ℕ → ℝ) (hSlow : ∀ m, 0 ≤ slow m)\n    (hCoefficient : ∀ w : List I, 1 ≤ w.length → w.length ≤ n →\n      low * (∑ j, b j * pA (appendixDerivativeWord DA w (c j))) ≤ slow w.length)\n    {v : E} {f : F} (hEq : L₀ v + ∑ j, B j (c j) v = f) :\n    let C := ∑ i ∈ Finset.range (n + 1), slow i\n  …",
+            "line": 335,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixDLifting.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_forward_flowJetBounds",
+        "module": "Euler.Torus.Flow.HigherVariations"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_forward_flowJetBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_forward_flowJetBounds (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T D : ℝ}, 0 < T → T ≤ 1 → 1 ≤ D →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ n ≥ 2, ∀ k, 2 ≤ k → k ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ k (U t) x‖ ≤ R n * D ^ k) →\n        ∀ n ≥ 1, ∀ t ∈ Icc 0 T, ∀ a,\n          ‖iteratedFDeriv ℝ n (X 0 t) a‖ ≤ C n * D ^ (5 * n - 4) := by",
+            "line": 988
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/HigherVariations.lean",
+            "fragment": "L988"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_parent_coefficientJetBounds",
+        "module": "Euler.Torus.Flow.ParentCoframeEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_parent_coefficientJetBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_parent_coefficientJetBounds (R : ℕ → ℝ) (hR : ∀ n, 0 ≤ R n) :\n    ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T D : ℝ}, 0 < T → T ≤ 1 → 1 ≤ D →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X 0 t) a‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D) →\n        (∀ n k : ℕ, 1 ≤ k → k ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ k (U t) x‖ ≤ R n * D ^ k) →\n        ∀ (k : Vec3) {Λ t₀ : ℝ}, 0 < Λ → t₀ ∈ Icc 0 T →\n          ‖labelWaveVector X 0 0 k t₀‖ = Λ → ∀ n : ℕ, ∀ t ∈ Icc 0 T, ∀ a : Vec3,\n          let F := fderiv ℝ (X 0 t)\n          let G (b : Vec3) := fderiv ℝ (X t 0) (X 0 t b)\n  …",
+            "line": 247,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Flow/ParentCoframeEstimates.lean",
+            "fragment": "L247"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.meanDerivativeLifting",
+        "module": "Euler.Torus.Endpoint.MeanDerivativeLifting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.meanDerivativeLifting",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanDerivativeLifting {I : Type*} (N : ℕ) (V F B : List I → ℝ)\n    {ℓ A M C : ℝ} (hℓ : 0 ≤ ℓ) (hA : 0 ≤ A) (hM : 0 ≤ M) (hC : 0 ≤ C)\n    (hV : ∀ s : List I, 0 ≤ V s)\n    (hf : ∀ s : List I, s.length ≤ N → ℓ ^ s.length * F s ≤ M)\n    (hb : ∀ s : List I, 1 ≤ s.length → s.length ≤ N → A * (ℓ ^ s.length * B s) ≤ C)\n    (hRec : ∀ s : List I, s.length ≤ N → V s ≤ A * (F s +\n      ((endpointMixedCorrectionPairs s).map fun p => B p.1 * V p.2).sum)) :\n    ∀ s : List I, s.length ≤ N →\n      ℓ ^ s.length * V s ≤ A * M * (1 + (2 : ℝ) ^ N * C) ^ s.length := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/MeanDerivativeLifting.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile",
+        "module": "Euler.Torus.Hierarchy.TwistedProfiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev HierarchyTwistedProfile (T : ℝ) (k : Vec3) (E : Type*)\n    [NormedAddCommGroup E] [NormedSpace ℝ E] := hierarchyTwistedProfileSubmodule T k E",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/TwistedProfiles.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyOperators",
+        "module": "Euler.Torus.Hierarchy.Cancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyOperators",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HierarchyOperators (E F : Type*) [AddCommGroup E] [Module ℝ E]\n    [AddCommGroup F] [Module ℝ F] where\n  material : E →ₗ[ℝ] E\n  labelGrad : F →ₗ[ℝ] E\n  phaseGrad : F →ₗ[ℝ] E\n  labelAdv : E →ₗ[ℝ] E →ₗ[ℝ] E\n  phaseAdv : E →ₗ[ℝ] E →ₗ[ℝ] E\n  average : E →ₗ[ℝ] E",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/Cancellation.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyOperators.sourceBeforeMean",
+        "module": "Euler.Torus.Hierarchy.Cancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyOperators.sourceBeforeMean",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def sourceBeforeMean (A : HierarchyOperators E F) (u : HierarchyProfiles E F)\n    (P : ℕ) (completionSwitch : E) (p : ℕ) : E :=\n  A.material (u.C (p - 1)) + A.labelGrad (u.p (p - 1)) -\n    (if p = 2 then completionSwitch else 0) +\n    hierarchyAdvectionAtLevel P 0 p (A.labelProduct u) +\n    hierarchyAdvectionAtLevel P 1 p (A.completionPhaseProduct u)",
+            "line": 319
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/Cancellation.lean",
+            "fragment": "L319"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyOperators.remainder",
+        "module": "Euler.Torus.Hierarchy.Cancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyOperators.remainder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def remainder (A : HierarchyOperators E F) (u : HierarchyProfiles E F) (P : ℕ) : E :=\n  A.material (u.C P) + A.labelGrad (u.p P) +\n    (∑ ij ∈ hierarchyTailPairs P 0, A.labelProduct u ij) +\n    (∑ ij ∈ hierarchyTailPairs P 1, (A.completionPhaseProduct u ij + A.meanPhaseProduct u ij))",
+            "line": 333
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/Cancellation.lean",
+            "fragment": "L333"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FiniteHierarchySolvers.construct",
+        "module": "Euler.Torus.Hierarchy.FiniteHierarchyConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FiniteHierarchySolvers.construct",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def construct (S : FiniteHierarchySolvers A) (P : ℕ)\n    (completionSwitch parentResidual : E) (hR : A.average parentResidual = parentResidual)\n    (leading : HierarchyTransverseOutput A) : HierarchyProfiles E F :=\n  profiles (S.level P completionSwitch parentResidual hR leading)",
+            "line": 399
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/FiniteHierarchyConstruction.lean",
+            "fragment": "L399"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FiniteHierarchySolvers.construct_equations",
+        "module": "Euler.Torus.Hierarchy.FiniteHierarchyConstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FiniteHierarchySolvers.construct_equations",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem construct_equations (S : FiniteHierarchySolvers A) {P p : ℕ}\n    (hp : p ∈ Finset.Icc 2 P) (completionSwitch parentResidual : E)\n    (hR : A.average parentResidual = parentResidual) (leading : HierarchyTransverseOutput A) :\n    let u := S.construct P completionSwitch parentResidual hR leading\n    let H := A.sourceBeforeMean u P completionSwitch p\n    (A.material (u.B p) + A.labelGrad (u.q p) =\n      -A.average H - (if p = 2 then parentResidual else 0)) ∧\n    (A.material (u.V p) + A.phaseGrad (u.p p) =\n      -(H - A.average H) - hierarchyAdvectionAtLevel P 1 p (A.meanPhaseProduct u)) := by",
+            "line": 550
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/FiniteHierarchyConstruction.lean",
+            "fragment": "L550"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData",
+        "module": "Euler.Torus.Hierarchy.PhysicalApproximation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalApproximationData {hT : 0 < T} (d : ParentGeometry hT U X k)\n    (p : Pressure) (P : ℕ) where\n  time_le_one : T ≤ 1\n  leading : PhysicalLeadingInput d\n  parentResidual : VP\n  parentResidual_average : (twistedHierarchyOperators hT d.inverse d.strain d.covector).average\n    parentResidual = parentResidual\n  parentResidual_value : ∀ z ∈ hierarchyProfileSlab T,\n    parentResidual.val.val.val z = momentumResidual I U p z.1 (X 0 z.1 z.2.1)\n  parentResidual_odd : HierarchyProfileReflectionParity (-1) parentResidual.val.val.val",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/PhysicalApproximation.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.momentumResidual_transportedHierarchy",
+        "module": "Euler.Torus.Hierarchy.PhysicalHierarchyResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.momentumResidual_transportedHierarchy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem momentumResidual_transportedHierarchy\n    {I : Set ℝ} {t : ℝ} {x k At : Vec3} {Ax : Vec3 →L[ℝ] Vec3}\n    {U A : Velocity} {p : Pressure} {W : ℝ → Vec3 → ℝ → Vec3}\n    {Q : ℝ → Vec3 → ℝ → ℝ} {Ut Wt Ws Qa : Vec3} {Wa : Vec3 →L[ℝ] Vec3}\n    {Qs : ℝ}\n    (ht : t ∈ I) (hI : UniqueDiffWithinAt ℝ I t)\n    (hA : HasFDerivWithinAt (Function.uncurry A) ((toSpanSingleton ℝ At).coprod Ax)\n      (I ×ˢ univ) (t, x))\n    (htransport : At + Ax (U t x) = 0)\n    (hUt : HasDerivWithinAt (fun r => U r x) Ut I t)\n    (hUx : DifferentiableAt ℝ (U t) x) (hp : DifferentiableAt ℝ (p t) x)\n    (hW : HasFDerivWithinAt (fun q : ℝ × Vec3 × ℝ => W q.1 q.2.1 q.2.2)\n      ((toSpanSingleton ℝ Wt).coprod (Wa.coprod (toSpanSingleton ℝ Ws)))\n      (I ×ˢ univ) (t, A t x, ⟪k, A t x⟫_ℝ))\n  …",
+            "line": 132,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/PhysicalHierarchyResidual.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.construct_support_and_tail",
+        "module": "Euler.Torus.Hierarchy.SupportPropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.construct_support_and_tail",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem construct_support_and_tail\n    (hT : 0 < T) (hτ : 0 < τ) (hS : IsClosed S) (G M : MP) (κ : VP)\n    (hG : HierarchyPeriodicProfile.PhaseIndependent G.val.val)\n    (hκ : ∀ t ∈ Icc 0 T, ∀ a, κ.val.val.val (t, a, 0) ≠ 0)\n    (solvers : FiniteHierarchySolvers (twistedHierarchyOperators hT G M κ))\n    {P : ℕ} (hP : 1 ≤ P) (completionSwitch parentResidual : VP)\n    (hR : (twistedHierarchyOperators hT G M κ).average parentResidual = parentResidual)\n    (leading : HierarchyTransverseOutput (twistedHierarchyOperators hT G M κ))\n    (hLeadingV : EqOn leading.V.val.val.val 0 (hierarchyInactiveRegion T τ S))\n    (hLeadingp : EqOn leading.p.val.val.val 0 (hierarchyInactiveRegion T τ S))\n    (hSwitch : EqOn completionSwitch.val.val.val 0 (hierarchyInactiveRegion T τ S))\n    (hSolve : ∀ f (hf : (twistedHierarchyOperators hT G M κ).average f = 0),\n      EqOn f.val.val.val 0 (hierarchyInactiveRegion T τ S) →\n      EqOn (solvers.solveTransverse f hf).val.V.val.val.val 0 (hierarchyInactiveRegion T τ S) ∧\n  …",
+            "line": 636,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/SupportPropagation.lean",
+            "fragment": "L636"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hierarchy_level_bounds_withResidualLoss",
+        "module": "Euler.Torus.Hierarchy.LevelBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hierarchy_level_bounds_withResidualLoss",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hierarchy_level_bounds_withResidualLoss {s : HierarchyMeasuredLevels} {freq L K : ℝ} {P H : ℕ}\n    {meanResidualLoss : Option ℝ}\n    (recurrence : HierarchyNormRecurrence s freq L K P H meanResidualLoss)\n    (hf : 1 ≤ freq) (hL : 1 ≤ L) (hK : 1 ≤ K)\n    (hResidualLoss : hierarchyParentResidualConstant K meanResidualLoss ≤ K * L ^ 5)\n    (hsmall : L ^ 6 * freq ^ (-1 / 12 : ℝ) ≤ 1) :\n    ∀ p, 1 ≤ p → p ≤ P → ∀ n, n + 3 * (p - 1) + 1 ≤ H →\n      HierarchyLevelBound s freq L (hierarchyLevelConstant P K p) n p := by",
+            "line": 617
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/LevelBounds.lean",
+            "fragment": "L617"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.unweightedSeminorm_remainder_le",
+        "module": "Euler.Torus.Hierarchy.SelectedDepthTail"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.unweightedSeminorm_remainder_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem unweightedSeminorm_remainder_le (b : PhysicalApproximationData d p P)\n    (hP : 2 ≤ P) (hX : IsLabelFlowOn U X I) (hU : ContDiffOn ℝ 2 (Function.uncurry U) J)\n    (hper : ∀ t ∈ I, SpatiallyPeriodic (U t))\n    (ℓ h : ℝ) (hℓ : ℓ ≠ 0) (hh : h ≠ 0) (n : ℕ)\n    {freq L K C KRelay rowCap : ℝ} (hfreq : 1 ≤ freq) (hL : 1 ≤ L) (hK : 0 ≤ K) (hC : 0 ≤ C)\n    (hsmall : L ^ 6 * freq ^ (-1 / 12 : ℝ) ≤ 1)\n    {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (htT : t₀ ≤ T) (γ : ℝ → ℝ)\n    (hγ : ContinuousOn γ (Icc t₀ T)) (hpos : ∀ t ∈ Icc t₀ T, 0 < γ t)\n    (hγle : ∀ t ∈ Icc t₀ T, γ t ≤ 1)\n    {envelope : Set Vec3} (hEnvelope : IsClosed envelope) (hInactive : b.leading.Inactive t₀ envelope)\n    (hrow : ∀ i : Fin 3, unweightedSeminorm False ℓ h n hT\n      (scaledCoframeRowProfile ℓ d.inverse i) ≤ rowCap)\n    (hSlowCap : 3 * hierarchyQuadraticConstant (Fin 4) n ^ 2 * rowCap ≤ K * L)\n    (hFastCap : hierarchyQuadraticConstant (Fin 4) n ^ 2 *\n  …",
+            "line": 450,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Hierarchy/SelectedDepthTail.lean",
+            "fragment": "L450"
+          }
+        }
+      }
+    }
+  ]
+}

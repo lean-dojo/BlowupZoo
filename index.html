@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="BlowupZoo is an open, Polymath-style collaboration to understand how singularities in different differential equations are related. We compare classical and recent results on blowup and nonuniqueness to find mechanisms and proof ideas that carry from one equation to another. We use mathematical analysis, rigorous computation, formal verification in Lean and AI to study these connections and investigate new problems." name="description"/>
+<title>BlowupZoo: Singularity Formation in Differential Equations</title>
+<link href="assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="BlowupZoo: Singularity Formation in Differential Equations" property="og:title"/>
+<meta content="BlowupZoo is an open, Polymath-style collaboration to understand how singularities in different differential equations are related. We compare classical and recent results on blowup and nonuniqueness to find mechanisms and proof ideas that carry from one equation to another. We use mathematical analysis, rigorous computation, formal verification in Lean and AI to study these connections and investigate new problems." property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="assets/theme.js"></script>
+<link href="assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/theme.css"/>
+<link rel="stylesheet" href="assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head home-head"><nav class="site-nav" aria-label="The parts of the site"><a href="zoo/index.html">The zoo</a><a href="ladder/index.html">The ladder</a><a href="proofs/index.html">Proof graphs</a><a href="history/index.html">History</a></nav></header>
+<main id="main">
+<header class="home-intro"><div class="home-brand"><span class="home-wordmark"><img alt="BlowupZoo" class="home-logo" width="1200" height="401" src="assets/brand/blowupzoo-logo.png" data-dark-src="assets/brand/blowupzoo-logo-dark.png"/><span aria-hidden="true">:</span></span><h1>Singularity Formation in Differential Equations</h1></div><p class="byline">Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou and Anima Anandkumar<br/>California Institute of Technology</p><p class="lead">BlowupZoo is an open, Polymath-style collaboration to understand how singularities in different differential equations are related. We compare classical and recent results on blowup and nonuniqueness to find mechanisms and proof ideas that carry from one equation to another. We use mathematical analysis, rigorous computation, formal verification in Lean and AI to study these connections and investigate new problems.</p></header>
+<h2 id="why">Motivation</h2>
+<p>Understanding the formation of singularities is one of the central challenges in the study of differential equations. When do smooth solutions lose regularity? What mechanisms are responsible for finite-time blowup? Under what conditions can the same initial data lead to multiple solutions? These questions are fundamental to our understanding of fluid mechanics, nonlinear dynamics and many other areas of mathematics and physics. Recent advances in computer-assisted mathematics and artificial intelligence are changing how we approach these questions. The computer-assisted proofs of Chen and Hou on singularity formation and Hou, Wang and Yang on nonuniqueness demonstrate the role that rigorous computation can play in resolving difficult mathematical problems. More recently, AI systems have begun producing proofs of major results in fluid mechanics, including results involving the Euler and Navier–Stokes equations.</p>
+<p>As AI becomes increasingly capable of solving mathematical problems, we believe there is an equally important opportunity to use it to deepen our understanding of mathematics. Given a new proof, can we identify the essential mathematical ideas behind it? Can we simplify the argument, weaken its assumptions, or establish connections with results for other equations? Can a proof of one conjecture suggest previously unknown theorems or help resolve other open problems? We are particularly interested in discovering common mechanisms, developing useful mathematical abstractions and identifying new directions for research. Even a resolution of the Navier–Stokes Millennium Prize Problem would leave a rich landscape of questions concerning singularity formation, stability, nonuniqueness, geometry, boundary conditions and the effects of forcing and dissipation. Understanding how these phenomena are related is a much broader mathematical challenge.</p>
+<h2 id="what">Why blowup matters</h2>
+<p>A solution can start out smooth and still break down in finite time. Take the ordinary differential equation <span class="tex"><span data-latex="u&#x27;=u^2"><i>u</i>′ = <i>u</i><sup>2</sup></span></span> with <span class="tex"><span data-latex="u(0)=1"><i>u</i>(0) = 1</span></span>. Its solution <span class="tex"><span data-latex="u(t) = \frac{1}{1-t}"><i>u</i>(<i>t</i>) = 1/(1 − <i>t</i>)</span></span> becomes unbounded as <span class="tex"><span data-latex="t"><i>t</i></span></span> approaches one. In a PDE, even a bounded solution can lose regularity. In Burgers’ equation, faster characteristics can catch up with slower ones until the slope becomes infinite. In a heat equation with a quadratic source, a weighted average can satisfy a differential inequality much like the ODE, and sufficiently large data blow up despite diffusion.</p>
+<p>The best-known version of this question is the Navier–Stokes Millennium Prize Problem. Alpöge and Buckmaster claim that a smooth three-dimensional flow can blow up in finite time without forcing. The Lean formalization assumes a numerical certificate that has yet to be released. See <a href="ladder/level-9.html">Level 9</a>. Comparison principles, scaling arguments and energy estimates reappear across these examples. Whether a particular argument works can depend on the dimension, the geometry of the domain or the boundary conditions. The <a href="ladder/index.html">ladder</a> follows these ideas from ODEs through heat and wave equations, transport models, and the Euler and Boussinesq equations to Navier–Stokes.</p>
+<h2 id="proofs">Understanding and connecting proofs</h2>
+<p>A major objective of BlowupZoo is to study the structure of existing proofs. Some arguments that appear quite different at first may rely on similar mathematical principles. Conversely, a small change in an equation or its assumptions may invalidate an otherwise powerful proof technique. Formalizing these arguments in Lean requires us to make the definitions, hypotheses and intermediate results explicit. This gives us a precise setting in which to compare proofs and investigate their dependencies. We are interested in questions such as:</p>
+<ul>
+<li>Can singularity formation in different equations be explained through a common mathematical framework?</li>
+<li>Which hypotheses are essential, and which can be weakened or removed?</li>
+<li>Can lengthy proofs be replaced by shorter and more general arguments?</li>
+<li>How do changes in geometry, dimension, forcing or dissipation affect existing proof techniques?</li>
+<li>What new results and conjectures emerge from connections between existing theorems?</li>
+</ul>
+<figure id="profile-comparison" class="profile-comparison">
+  <figcaption><b>Figure 1.</b> Three questions about a solution and its profile.</figcaption>
+  <div class="profile-panels">
+    <section>
+      <h3>Singularity formation</h3>
+      <svg viewBox="0 0 240 136" role="img" aria-label="Vorticity grows without bound as physical time approaches a finite time T.">
+        <text x="12" y="16">vorticity magnitude</text>
+        <path class="axes" d="M14 24V108H225"/>
+        <path class="guide" d="M200 24V108"/>
+        <path class="curve" d="M15 98C77 96 131 90 161 75S191 44 196 25"/>
+        <path class="curve" d="m191 29 5-6 2 8"/>
+        <text class="math-label" x="200" y="128" text-anchor="middle">T</text>
+        <text x="16" y="128">time</text>
+      </svg>
+      <p>Start with smooth data. In the De Gregorio model, the vorticity can become unbounded in finite time.</p>
+    </section>
+    <section>
+      <h3>Stability of a profile</h3>
+      <svg viewBox="0 0 240 136" role="img" aria-label="After rescaling, nearby solutions approach the same profile as rescaled time increases.">
+        <text x="12" y="16">amplitude after rescaling</text>
+        <path class="axes" d="M14 24V108H225"/>
+        <path class="guide" d="M14 68H225"/>
+        <path class="curve" d="M15 32C52 33 71 60 121 65S191 68 224 68"/>
+        <path class="curve secondary" d="M15 99C66 94 73 74 125 70S193 68 224 68"/>
+        <text x="16" y="128">rescaled time</text>
+      </svg>
+      <p>Zoom in as blowup approaches. Nearby rescaled solutions stay close to the same shape even while the original vorticity grows.</p>
+    </section>
+    <section>
+      <h3>Nonuniqueness</h3>
+      <svg viewBox="0 0 240 136" role="img" aria-label="Two solution histories have the same initial datum and take different values at positive times.">
+        <text x="12" y="16">velocity averaged over a region</text>
+        <path class="axes" d="M14 24V108H225"/>
+        <path class="curve" d="M15 77C65 77 97 54 147 44S199 33 224 30"/>
+        <path class="curve secondary" d="M15 77C72 77 97 85 146 91S201 94 224 96"/>
+        <circle class="datum" cx="15" cy="77" r="3.5"/>
+        <text x="24" y="52">same datum</text>
+        <text x="15" y="128" text-anchor="middle">0</text>
+        <text x="224" y="128" text-anchor="end">time</text>
+      </svg>
+      <p>Fix one initial velocity for unforced Navier–Stokes. Hou, Wang and Yang construct infinitely many Leray–Hopf solutions, each smooth at positive times.</p>
+    </section>
+  </div>
+</figure>
+
+<p>Chen, Hou and Huang use stability to prove blowup in the De Gregorio model. Hou, Wang and Yang look for an <em>unstable</em> direction instead. In rescaled variables, the perturbation vanishes as time approaches zero but grows afterwards. They use it to construct distinct solutions of the full equations with the same finite-energy initial velocity, singular at the origin. <a href="https://arxiv.org/abs/1905.06387v3">De Gregorio paper</a> · <a href="proofs/hou-wang-yang/index.html">Navier–Stokes proof graph</a></p>
+<p>The Navier–Stokes argument grew out of a question posed by <a href="zoo/ns-nonuniqueness-spectral-js.html">Jia and Šverák</a>. Could an unstable self-similar profile give two solutions from the same datum? Guillod and Šverák found numerical evidence. Albritton, Brué and Colombo proved nonuniqueness with forcing. Hou, Wang and Yang verified a growing mode for a profile of the unforced equations. <a href="https://arxiv.org/html/2509.25116v3#S1">The authors’ introduction and literature review</a></p>
+<p>The <a href="proofs/index.html">proof graphs</a> connect the main theorems to their underlying mathematical arguments, analytic estimates and numerical certificates. Alongside the formalizations, we provide mathematical expositions intended to make these proofs accessible to researchers who may not be familiar with Lean. When a bound enters several estimates, you can vary it in the graph and follow its effect through the argument.</p>
+<h2 id="numerics">Rigorous computation and scientific computing</h2>
+<p>Many questions in applied mathematics are difficult to investigate through symbolic reasoning alone. Numerical experiments can reveal possible singularity profiles, suggest scaling laws, identify unstable modes and provide insight into the behavior of nonlinear systems. However, numerical observations do not by themselves establish mathematical results. Turning these observations into proofs requires rigorous estimates on approximation errors, discretization, numerical precision and the behavior of functions and operators over continuous domains.</p>
+<p>We develop methods for bringing symbolic computation, numerical computation and mathematical analysis into a common formal framework. This includes certified integration, interval arithmetic, approximation of functions and operators, residual estimates, stability bounds and verification of numerical algorithms. These developments are also relevant beyond singularity formation. Many problems in scientific and engineering computing require reliable numerical solutions of differential equations, particularly in regimes where instabilities, extreme scales or complex geometries make conventional error analysis difficult. The mathematical tools developed here can support research on the accuracy, stability and reliability of such computations. For a multigrid solver on a complicated domain, for example, a small residual on the finest mesh is only part of the answer. How does that residual bound the error in the computed solution, and how does the bound depend on the mesh and the geometry?</p>
+<h2 id="framework">Mathematical libraries</h2>
+<p>BlowupZoo builds on three open-source mathematical libraries:</p>
+<ul>
+<li><strong><a href="https://lean-dojo.github.io/PDEAtlas/">PDEAtlas</a>:</strong> A library of formalized mathematics for partial differential equations, functional analysis and fluid mechanics.</li>
+<li><strong><a href="https://lean-dojo.github.io/SymLean/">SymLean</a>:</strong> A computer algebra system in Lean supporting symbolic computation and certified mathematical calculations.</li>
+<li><strong><a href="https://lean-dojo.github.io/FloatLib/">FloatLib</a>:</strong> A library of verified floating-point and interval arithmetic for rigorous numerical computation.</li>
+</ul>
+<p>We develop these libraries alongside BlowupZoo, extracting general mathematical results and computational methods from individual proofs. Our aim is to build infrastructure that researchers can use independently of the particular problems studied here. An important part of this work is deciding how mathematics should be represented. A well-chosen definition or abstraction can substantially simplify a proof and make its ideas applicable to a much larger class of problems. Developing such abstractions is itself a mathematical research problem.</p>
+<h2 id="discovery">AI for mathematical discovery</h2>
+<p>Much of the recent progress in AI for mathematics has focused on generating proofs of given statements. Research in applied mathematics presents additional challenges. One must often determine what to prove, investigate a mathematical model computationally, identify the relevant quantities and develop estimates that connect numerical observations with analytic arguments. We want to develop AI systems that can participate in this broader process of mathematical research. For example, an AI system investigating a differential equation could search for a singularity profile numerically, formulate conjectures about its behavior, identify connections with existing results and attempt to establish the estimates needed for a proof. It could also revisit an existing proof, investigate whether its assumptions are necessary and explore whether the argument extends to other equations.</p>
+<p>The combination of PDEAtlas, SymLean and FloatLib provides a foundation for investigating these capabilities within Lean. Mathematical reasoning and numerical computation can be combined while retaining the ability to check the resulting proofs. We are particularly interested in using AI to discover mathematical abstractions, generate meaningful conjectures, simplify existing theories and uncover connections that might otherwise be difficult to recognize across a large body of mathematical literature. The goal is to use AI to advance both our ability to solve mathematical problems and our understanding of the mathematics itself.</p>
+<h2 id="contributions">Open problems and contributions</h2>
+<p>The <a href="zoo/index.html">zoo</a> collects known results, conjectures and open problems across differential equations. These range from longstanding questions about existence, regularity and singularity formation to specific analytic estimates, numerical methods and possible extensions of existing theorems. We hope this collection will serve as a research resource for mathematicians and as a setting for developing and evaluating AI systems on genuine mathematical research problems. BlowupZoo is an ongoing collaborative project. We welcome new mathematical results, conjectures, alternative proofs, expositions, formalizations and contributions to the underlying mathematical libraries.</p>
+<p><a href="open/index.html">Open problems</a> · <a href="https://github.com/lean-dojo/BlowupZoo/issues">Issues</a> · <a href="https://github.com/lean-dojo/BlowupZoo">GitHub</a></p>
+</main>
+
+</body>
+</html>

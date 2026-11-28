@@ -1,0 +1,89 @@
+{
+  "id": "informal-torus-euler:a12",
+  "kind": "lemma",
+  "note": "Statement A.12 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 42,
+        "rect": [0.117158, 0.12411, 0.593942, 0.026576]
+      },
+      "title": "Statement A.12: Corollary 8.3: the maximal time and the two integrals",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.12411, 0.168409, 0.12411, 0.168409, 0.150686, 0.117158, 0.150686],
+            [0.181408, 0.12411, 0.7111, 0.12411, 0.7111, 0.150686, 0.181408, 0.150686]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalTime",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalTime (T : ℝ) (u : Velocity) (p : Pressure) : Prop :=\n  IsMaximalEulerSolution T u p ∧\n    (∫⁻ t in Ico 0 T, torusLInf (curl (u t))) = ⊤ ∧\n    (∫⁻ t in Ico 0 T, torusLInf (fderiv ℝ (u t))) = ⊤",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsMaximalEulerSolution",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsMaximalEulerSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsMaximalEulerSolution (T : ℝ) (u : Velocity) (p : Pressure) : Prop :=\n  IsEulerSolution T u p ∧\n    ∀ S > T, ¬ ∃ (v : Velocity) (q : Pressure),\n      IsEulerSolution S v q ∧ ∀ t ∈ Ico 0 T, v t = u t",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    }
+  ]
+}

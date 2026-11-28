@@ -1,0 +1,575 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, How a weak profile becomes smooth: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.116516, 0.161408, 0.463678, 0.060403]
+      },
+      "title": "Section 8: How a weak profile becomes smooth",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.161408, 0.580194, 0.161408, 0.580194, 0.192289, 0.153798, 0.192289],
+            [0.116516, 0.197243, 0.431307, 0.197243, 0.431307, 0.221811, 0.116516, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakPeriodicSimilarityProfileExists",
+        "module": "NavierStokes.Unforced.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakPeriodicSimilarityProfileExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def WeakPeriodicSimilarityProfileExists : Prop :=\n  ∃ (W : ℝ → Space → Space) (G : ℝ → Space → (Space →L[ℝ] Space))\n    (H : ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)) (P : ℝ) (R : Space ≃ₗᵢ[ℝ] Space) (C : ℝ),\n    0 < P ∧\n    AEStronglyMeasurable (fun z : ℝ × Space => W z.1 z.2) volume ∧\n    AEStronglyMeasurable (fun z : ℝ × Space => G z.1 z.2) volume ∧\n    AEStronglyMeasurable (fun z : ℝ × Space => H z.1 z.2) volume ∧\n    (∀ s y, W (s + P) y = R (W s (R.symm y))) ∧\n    (∀ s, IsWeakGradient (W s) (G s)) ∧\n    (∀ᵐ s, ∀ j : Fin 3, IsWeakGradient (fun y => G s y (unitVector j))\n      (fun y => (H s y).flip (unitVector j))) ∧\n    (∀ s, ∀ᵐ y, ∑ i : Fin 3, (G s y (unitVector i)) i = 0) ∧\n    (∀ s, ∫⁻ y, ENNReal.ofReal (‖W s y‖ ^ 6) ≤ ENNReal.ofReal C) ∧\n    (∀ s, ∫⁻ y, ENNReal.ofReal (‖G s y‖ ^ 2) ≤ ENNReal.ofReal C) ∧\n    (∫⁻ s in Set.Icc 0 P, ∫⁻ y, ENNReal.ofReal (‖H s y‖ ^ 2)) < ⊤ ∧\n    (∀ φ, IsSpaceTimeTestField φ →\n      Integrable (weakSimilarityIntegrand W G φ) ∧ ∫ z, weakSimilarityIntegrand W G φ z = 0) ∧\n    ¬ (∀ᵐ z : ℝ × Space, W z.1 z.2 = 0)",
+            "line": 362
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L362"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.sliceEmbedding_holds",
+        "module": "NavierStokes.Unforced.Weak.SliceEmbedding"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.sliceEmbedding_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sliceEmbedding_holds : SliceEmbedding := by",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/SliceEmbedding.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.physicalIdentity_of_parts",
+        "module": "NavierStokes.Unforced.Weak.PhysicalIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.physicalIdentity_of_parts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalIdentity_of_parts (hPV : PairingVelocity) (hVW : VelocityWeakGradient) :\n    PhysicalIdentity := by",
+            "line": 239
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/PhysicalIdentity.lean",
+            "fragment": "L239"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.goodTimes_holds",
+        "module": "NavierStokes.Unforced.Weak.GoodTimes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.goodTimes_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem goodTimes_holds : GoodTimes := by",
+            "line": 242
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/GoodTimes.lean",
+            "fragment": "L242"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.varConstGood_holds",
+        "module": "NavierStokes.Unforced.Weak.VarConstGood"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.varConstGood_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem varConstGood_holds : VarConstGood := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/VarConstGood.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.globalRepresentative_holds",
+        "module": "NavierStokes.Unforced.Weak.Representative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.globalRepresentative_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem globalRepresentative_holds : GlobalRepresentative := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/Representative.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.WeakProfile.weakOrbitOfParts_holds",
+        "module": "NavierStokes.Unforced.Weak.OrbitOfParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.WeakProfile.weakOrbitOfParts_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weakOrbitOfParts_holds : WeakOrbitOfParts := by",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/OrbitOfParts.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.mildSmoothingOfLocalGain_holds",
+        "module": "NavierStokes.Unforced.CertTorus.MildSmoothing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.mildSmoothingOfLocalGain_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mildSmoothingOfLocalGain_holds : MildSmoothingOfLocalGain := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/MildSmoothing.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.wienerSolution_holds",
+        "module": "NavierStokes.Unforced.CertTorus.WienerSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.wienerSolution_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem wienerSolution_holds : WienerSolution := by",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/WienerSolution.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.smoothFieldOfOrbit_holds",
+        "module": "NavierStokes.Unforced.CertTorus.SmoothFieldClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.smoothFieldOfOrbit_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothFieldOfOrbit_holds : SmoothFieldOfOrbit :=",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/SmoothFieldClosed.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.integralEquationOfOrbit_holds",
+        "module": "NavierStokes.Unforced.CertTorus.IntegralEquationClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.integralEquationOfOrbit_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integralEquationOfOrbit_holds : IntegralEquationOfOrbit :=",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/IntegralEquationClosed.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.opWeightedBound_of_split",
+        "module": "NavierStokes.Unforced.CertTorus.OpWeightedBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.opWeightedBound_of_split",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem opWeightedBound_of_split :\n    InnerSplitBound → OuterFarBound → OuterNearBound → SmallTimeIntegrable → OpWeightedBound := by",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/OpWeightedBound.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.neumannDecay_of_op",
+        "module": "NavierStokes.Unforced.CertTorus.NeumannDecay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.neumannDecay_of_op",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem neumannDecay_of_op :\n    OpWeightedBound → OpLinear → OpMeasurable → TensorWeight → NeumannDecay := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/NeumannDecay.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.firstDerivBootstrap_of_op",
+        "module": "NavierStokes.Unforced.CertTorus.FirstDerivBootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.firstDerivBootstrap_of_op",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem firstDerivBootstrap_of_op : OpWeightedBound → FirstDerivBootstrap := by",
+            "line": 208
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/FirstDerivBootstrap.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.secondDerivBootstrap_of_op",
+        "module": "NavierStokes.Unforced.CertTorus.SecondDerivBootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.secondDerivBootstrap_of_op",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem secondDerivBootstrap_of_op : OpWeightedBound → SecondDerivBootstrap := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/SecondDerivBootstrap.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.pressureIdentification_of_harmonic",
+        "module": "NavierStokes.Unforced.CertTorus.PressureIdentification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.pressureIdentification_of_harmonic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressureIdentification_of_harmonic :\n    HarmonicGradientBound → TruncatedNewton → PressureIdentification := by",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/PressureIdentification.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.farFieldDecay_holds",
+        "module": "NavierStokes.Unforced.CertTorus.FarFieldDecayClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.farFieldDecay_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem farFieldDecay_holds : FarFieldDecay :=",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/FarFieldDecayClosed.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.periodicLerayProfileExists_of_weak",
+        "module": "NavierStokes.Unforced.CertTorus.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.periodicLerayProfileExists_of_weak",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodicLerayProfileExists_of_weak :\n    WeakPeriodicSimilarityProfileExists → PeriodicSimilarityProfileExists :=",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/Main.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.breakdownOnSpace_of_weak",
+        "module": "NavierStokes.Unforced.Weak.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.breakdownOnSpace_of_weak",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnSpace_of_weak : WeakPeriodicSimilarityProfileExists → BreakdownOnSpace := fun h =>",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Weak/Main.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FarField.breakdownOnTorus_of_weak",
+        "module": "NavierStokes.Unforced.CertTorus.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FarField.breakdownOnTorus_of_weak",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnTorus_of_weak : WeakPeriodicSimilarityProfileExists → BreakdownOnTorus :=",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertTorus/Main.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    }
+  ]
+}

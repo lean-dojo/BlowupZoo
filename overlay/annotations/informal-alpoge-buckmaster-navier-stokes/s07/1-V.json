@@ -1,0 +1,602 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, Fitting the core into a periodic box: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.116498, 0.781432, 0.453359, 0.060403]
+      },
+      "title": "Section 7: Fitting the core into a periodic box",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.781432, 0.569857, 0.781432, 0.569857, 0.812313, 0.153798, 0.812313],
+            [0.116498, 0.817267, 0.347788, 0.817267, 0.347788, 0.841835, 0.116498, 0.841835]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.V",
+        "module": "NavierStokes.Unforced.Torus.Lattice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.V",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev V := fieldSpace",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Lattice.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.IsMildOn",
+        "module": "NavierStokes.Unforced.Torus.Mild"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.IsMildOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsMildOn (u : ℝ → V) (a b : ℝ) : Prop :=\n  ContinuousOn u (Ico a b) ∧\n    ∀ t ∈ Ico a b, IntervalIntegrable (fun s => kernel (t - s) (u s) (u s)) volume a t ∧\n      u t = heat (t - a) (u a) + ∫ s in a..t, kernel (t - s) (u s) (u s)",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Mild.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.kernelSharpBound",
+        "module": "NavierStokes.Unforced.Torus.KernelBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.kernelSharpBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernelSharpBound (hT : TrilinearBound) : KernelSharpBound := by",
+            "line": 319
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/KernelBound.lean",
+            "fragment": "L319"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.TorusBlowup",
+        "module": "NavierStokes.Unforced.Torus.StatementsSmooth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.TorusBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def TorusBlowup : Prop :=\n  ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧ IsPeriodic u₀ ∧ (∀ x, divergenceAt u₀ x = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ u : ℝ → V, u 0 = toV u₀ ∧ IsMildOn u 0 T ∧\n      ¬ BddAbove ((fun t => ‖u t‖) '' Ico 0 T)",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/StatementsSmooth.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.approxFieldProperties",
+        "module": "NavierStokes.Unforced.Torus.ApproxField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.approxFieldProperties",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem approxFieldProperties (hS : SelfSimilarSolves) (_hC : HomotopyCurl)\n    (hD : CutoffDivergenceFree) : ApproxFieldProperties := by",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/ApproxField.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.approxFieldProperties_holds",
+        "module": "NavierStokes.Unforced.Torus.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.approxFieldProperties_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem approxFieldProperties_holds : ApproxFieldProperties :=",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Main.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.approxResidualSmall",
+        "module": "NavierStokes.Unforced.Torus.ApproxResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.approxResidualSmall",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem approxResidualSmall (hA : ApproxFieldProperties) (hR : ApproxResidualBound) (hL : ApproxLinks)\n    (_hT : TransplantSmooth) : ApproxResidualSmall := by",
+            "line": 436
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/ApproxResidual.lean",
+            "fragment": "L436"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.baseInverse",
+        "module": "NavierStokes.Unforced.Torus.BaseInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.baseInverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem baseInverse (hStep : StepDataStatement) (hS : SeqOpSpec) : BaseInverse := by",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/BaseInverse.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.approximantExists",
+        "module": "NavierStokes.Unforced.Torus.Approximants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.approximantExists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem approximantExists (hTD : Freq.TestDense) (hTS : Freq.TestSpanSpec) (hER : Freq.EmbedRot)\n    (_hEL : Freq.EmbedLinear) (_hRot : Freq.RotationAlgebra) (hPP : ProfilePieceStatement) :\n    ApproximantExists := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Approximants.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.comparisonSmall",
+        "module": "NavierStokes.Unforced.Torus.CompareFinal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.comparisonSmall",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparisonSmall (hHLC : HeatDivFreeComparison) (hFHC : FreeHeatComparison)\n    (hRB : R3LambdaBound) (hTB : TorusLambdaBound) (hRR : RestrictR3Bound) (hTN : TransplantNorm)\n    (hS : SeqOpSpec) (hV : PieceConvSpec) (hC : PieceCompSpec) (hO : OperatorNormBounds)\n    (hP : PieceOperatorStatement) (hFR : Freq.FieldOpRealized) (hH : Freq.HeatSemigroup)\n    (hD : Freq.DilationAlgebra) (hVD : Freq.VelocityDilate) (hG : Freq.GradSixDecay) (hE : Freq.EmbedNorm)\n    (hED : Freq.EmbedDilate) : ComparisonSmall :=",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/CompareFinal.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.rightInversePerturb",
+        "module": "NavierStokes.Unforced.Torus.InverseAlgebra"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.rightInversePerturb",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rightInversePerturb : RightInversePerturb := by",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/InverseAlgebra.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.shellInverseTransfer",
+        "module": "NavierStokes.Unforced.Torus.InverseAlgebra"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.shellInverseTransfer",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem shellInverseTransfer (hP : RightInversePerturb) : ShellInverseTransfer := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/InverseAlgebra.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.seqPerturbation",
+        "module": "NavierStokes.Unforced.Torus.SeqPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.seqPerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem seqPerturbation (hP : PieceOperatorStatement) (hD : VarConstIntegralStatement) :\n    SeqPerturbation := by",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/SeqPerturbation.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.glueMild",
+        "module": "NavierStokes.Unforced.Torus.Glue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.glueMild",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem glueMild (hR : RestrictStatement) (hC : ConcatStatement) (hS : ShiftStatement)\n    (hD : VarConstIntegralStatement) : GlueMild := by",
+            "line": 366
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Glue.lean",
+            "fragment": "L366"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.glueUnbounded",
+        "module": "NavierStokes.Unforced.Torus.GlueUnbounded"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.glueUnbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem glueUnbounded : GlueUnbounded := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/GlueUnbounded.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.torusBlowup_of_parts",
+        "module": "NavierStokes.Unforced.Torus.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.torusBlowup_of_parts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem torusBlowup_of_parts (Rlz : Realization Freq.X) (hRz : IsFreqTrRealization Rlz)\n    (hEmb : EmbeddedProfileOrbit) (hOrbNorm : OrbitNormStatement) (hOrbBd : OrbitBoundStatement)\n    (hPiece : ProfilePieceStatement) (hTestDense : Freq.TestDense) (hTestSpec : Freq.TestSpanSpec)\n    (hBase : BaseInverse) (hR3 : R3ChainEq) (hTor : TorusChainEq) (hDiff : OpDiffBounds)\n    (hNorm : OperatorNormBounds) (hLift : TestLiftExists) (hTLift : TorusLiftExists)\n    (hComp : ComparisonSmall) (hLinks : ApproxLinks) (hRes : ApproxResidualSmall) (hClose : ApproxClose)\n    (hSizes : ApproxSizes) (hDatum : DatumClose) (hAdd : ToVAdd) (hApprox : ApproximantExists)\n    (hTS : TransplantSmooth) (hSeq : SeqPerturbation) (hGlue : GlueMild) (hUnb : GlueUnbounded)\n    (hRI : RightInversePerturb) (hSI : ShellInverseTransfer) (hSeqOps : SeqOpSpec)\n    (hP : PeriodicSimilarityProfileExists) : TorusBlowup := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Assembly.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.movingFrameReduction",
+        "module": "NavierStokes.Unforced.Torus.MovingFrame"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.movingFrameReduction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem movingFrameReduction : MovingFrameReduction := by",
+            "line": 254
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/MovingFrame.lean",
+            "fragment": "L254"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.smoothPeriodicIsMild",
+        "module": "NavierStokes.Unforced.Torus.VarConst"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.smoothPeriodicIsMild",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothPeriodicIsMild (hK : KernelSharpBound) (hD : CoefDeriv) (hL : CoefSumSecondPartials)\n    (hG : CoefGradient) (hF : FreqTrSeriesSpec) (hA : CoefAdvection) (hT : CoefTimeDeriv)\n    (hC : ToVContinuous) : SmoothPeriodicIsMild := by",
+            "line": 407
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/VarConst.lean",
+            "fragment": "L407"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.mildUniqueness",
+        "module": "NavierStokes.Unforced.Torus.Unique"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.mildUniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mildUniqueness (hK : KernelSharpBound) : MildUniqueness := by",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Unique.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.breakdownOnTorus_of_blowup",
+        "module": "NavierStokes.Unforced.Torus.Final"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.breakdownOnTorus_of_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnTorus_of_blowup (hU : MildUniqueness) (hS : SmoothPeriodicIsMild)\n    (hG : MovingFrameReduction) (hB : TorusBlowup) : BreakdownOnTorus := by",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Final.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.breakdownOnTorus_of_profile",
+        "module": "NavierStokes.Unforced.Torus.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.breakdownOnTorus_of_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnTorus_of_profile :\n    PeriodicSimilarityProfileExists → BreakdownOnTorus := fun hP =>",
+            "line": 192
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Main.lean",
+            "fragment": "L192"
+          }
+        }
+      }
+    }
+  ]
+}

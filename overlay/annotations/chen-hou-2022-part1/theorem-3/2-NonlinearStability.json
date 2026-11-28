@@ -1,0 +1,93 @@
+{
+  "id": "ch1:theorem-3",
+  "kind": "theorem",
+  "relation": "hasPart",
+  "note": "Boussinesq.BoundaryBlowup.stabilityFromBounds, Boussinesq.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 3 for every profile P, finite-rank data D and budgets B with the four hypotheses, in place of the profile constructed in Section 7. The data are also compactly supported, and close in the energy is read as E₄(W₀, W₀) < E* = 5 · 10⁻⁶ for W₀ = (ω₀ − ω̄, θ₀,x − θ̄_x, θ₀,y − θ̄_y), which is E_in(W₀) < E* of Theorem 4. Lean proves the hypotheses for no profile. The last sentence, the blowup, is blowupFromBounds. Boussinesq.BoundaryBlowup.NonlinearStability (in part): The stability claim of Theorem 3 as a property of a profile P: for k ≥ 5, 0 < α < 1 and data with ω₀ ∈ C^{k,α}, θ₀ ∈ C^{k+1,α}, the symmetry (Sym), compact support and E₄(W₀, W₀) < E*, the normalized rescaled equations have a classical solution on [0, ∞) from the data that stays in the class of the data, has c_l(t) = c̄_l and satisfies the five bounds of the theorem at every t ≥ 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.155556, 0.488787, 0.688895, 0.163171]
+      },
+      "title": "Part I, Theorem 3",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.488787, 0.844444, 0.488787, 0.844444, 0.506163, 0.155556, 0.506163],
+            [0.155556, 0.501443, 0.844451, 0.501443, 0.844451, 0.521257, 0.155556, 0.521257],
+            [0.155556, 0.517031, 0.844437, 0.517031, 0.844437, 0.536352, 0.155556, 0.536352],
+            [0.155556, 0.533367, 0.844444, 0.533367, 0.844444, 0.551447, 0.155556, 0.551447],
+            [0.155556, 0.547697, 0.835315, 0.547697, 0.835315, 0.567019, 0.155556, 0.567019],
+            [0.175092, 0.564737, 0.84445, 0.564737, 0.84445, 0.580958, 0.175092, 0.580958],
+            [0.155556, 0.579129, 0.725594, 0.579129, 0.725594, 0.596054, 0.155556, 0.596054],
+            [0.155556, 0.599532, 0.844444, 0.599532, 0.844444, 0.617612, 0.155556, 0.617612],
+            [0.155556, 0.618203, 0.844445, 0.618203, 0.844445, 0.63924, 0.155556, 0.63924],
+            [0.155556, 0.635737, 0.788168, 0.635737, 0.788168, 0.651958, 0.155556, 0.651958]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NonlinearStability",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NonlinearStability",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def NonlinearStability (P : FrozenProfile) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    }
+  ]
+}

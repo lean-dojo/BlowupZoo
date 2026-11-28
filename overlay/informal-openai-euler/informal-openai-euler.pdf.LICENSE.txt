@@ -1,0 +1,12 @@
+informal-openai-euler.pdf
+
+"Finite-time blowup for the Euler equations: the proof in words" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/openai-euler.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+390284 bytes, sha256 806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc.
+
+SPDX-License-Identifier: Apache-2.0

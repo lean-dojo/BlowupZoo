@@ -1,0 +1,109 @@
+{
+  "id": "ab-ns:equation-7.17",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: c₀ ≥ 0, and fields e_a of H, measurable and of period one, that are orthonormal, with weights 0 ≤ τ_a ≤ c₀²; the seminorm is [F] = (Σ τ_a ⟨F, e_a⟩²_H)^(1/2) (ExtendedCertificateData.rows). With e_k = τ_k^(1/2) e_a this is (7.17) for pairwise orthogonal fields with ‖e_k‖_H ≤ c₀.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.132026, 0.641736, 0.735952, 0.03593]
+      },
+      "title": "The seminorm, (7.17)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.66846, 0.641736, 0.867978, 0.641736, 0.867978, 0.65979, 0.66846, 0.65979],
+            [0.132026, 0.658089, 0.758988, 0.658089, 0.758988, 0.677666, 0.132026, 0.677666]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [246, 246]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  rowBound_nonneg : 0 ≤ d.rowBound",
+            "line": 246
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L246"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [366, 377]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  rowField_measurable : ∀ a, AEStronglyMeasurable (fun z : ℝ × Space => d.rowField a z.1 z.2) volume\n  /-- Each field `e_a` has period `1` in `θ`. -/\n  rowField_periodic : ∀ a, IsTimePeriodic (d.rowField a)\n  /-- Each field `e_a` is square integrable over one period and `ℝ³`: `‖e_a‖_H < ∞`. -/\n  rowField_finite : ∀ a, periodLIntegral (fun σ y => ‖d.rowField a σ y‖ ^ 2) < ⊤\n  /-- The fields `e_a` are orthonormal in `H`: `⟨e_a, e_b⟩_H = 1` if `a = b` and `⟨e_a, e_b⟩_H = 0`\n  otherwise. -/\n  rowField_orthonormal : ∀ a b, periodPairing (d.rowField a) (d.rowField b) = if a = b then 1 else 0\n  /-- The weights of the seminorm `[F]` are nonnegative: `τ_a ≥ 0` for every `a`. -/\n  rowWeight_nonneg : ∀ a, 0 ≤ d.rowWeight a\n  /-- The weights of the seminorm `[F]` are bounded: `τ_a ≤ c_0^2` for every `a`. -/\n  rowWeight_le : ∀ a, d.rowWeight a ≤ d.rowBound ^ 2",
+            "line": 366
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L366-L377"
+          }
+        }
+      }
+    }
+  ]
+}

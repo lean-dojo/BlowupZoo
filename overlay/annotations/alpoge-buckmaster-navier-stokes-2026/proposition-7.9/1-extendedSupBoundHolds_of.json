@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:proposition-7.9",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: The bound (7.55) for the solutions of the linear problem with a symmetric right-hand side: sup_θ‖∇u(θ)‖²_L² ≤ (1/w_* + 2(S(α)/m)c₃)‖u‖²_w + 2(S(α)/m)(‖F‖_H + b_*|β|)‖u‖_w, where F is the first component of the bordered operator. It assumes seven statements that other modules prove, among them the energy identity of the free problem.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 40,
+        "rect": [0.132025, 0.605272, 0.735949, 0.023546]
+      },
+      "title": "Proposition 7.9",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.606924, 0.45203, 0.606924, 0.45203, 0.628818, 0.132025, 0.628818],
+            [0.45249, 0.605272, 0.867974, 0.605272, 0.867974, 0.627126, 0.45249, 0.627126]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedSupBoundHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedSupBound"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedSupBoundHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedSupBoundHolds_of (h1 : FreeEnergyLocalHolds) (h2 : ExtendedFrozenBridgeHolds)\n    (_h3 : ExtendedInvarianceHolds) (h4 : ExtendedDataHolds) (_h5 : ReadingEnergyHolds)\n    (h6 : ExtendedConvectionHolds) (h7 : FreeEquivariantHolds) :\n    ExtendedSupBoundHolds := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedSupBound.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    }
+  ]
+}

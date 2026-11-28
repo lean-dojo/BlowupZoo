@@ -1,0 +1,110 @@
+{
+  "id": "ch1:inequality-d.6",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Two hypotheses, fields of NumericalBounds: on the box, λE* ≤ −dampAxis E* − (√2/τ₁)(linearAxis + nonlinearAxis) over tables for the terms of (D.5); beyond the box, the same inequality with far-field numbers.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 151,
+        "rect": [0.57851, 0.445126, 0.21694, 0.016221]
+      },
+      "title": "Part I, the final inequality (D.6)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.BoxCertificates",
+        "lines": [129, 131]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BoxCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  axis : ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampAxis x * energyThreshold -\n      √2 / holderCoupling * (b.linearAxis x + b.nonlinearAxis x)",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/BoxCertificates.lean",
+            "fragment": "L129-L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.FarFieldCertificates",
+        "lines": [317, 319]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  axis : rate * energyThreshold ≤ -b.axisDamping P * energyThreshold -\n    √2 / holderCoupling * (b.linearAxis energyThreshold +\n      b.nonlinearAxis P.strainBound energyThreshold)",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FarFieldCertificates.lean",
+            "fragment": "L317-L319"
+          }
+        }
+      }
+    }
+  ]
+}

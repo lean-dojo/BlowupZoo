@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="On (0, L) with zero boundary values, the equation uₜ − uₓₓ = u² has no solution for all time from a datum g ≥ 0 whose moment η₀ against the first Dirichlet eigenfunction, normalized to integral one, exceeds the eigenvalue λ = (π/L)². A solution on [0, T] has T ≤ λ⁻¹ log(η₀/(η₀ − λ)). The…" name="description"/>
+<title>Level 2: The heat equation with a quadratic source · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Level 2: The heat equation with a quadratic source · BlowupZoo" property="og:title"/>
+<meta content="On (0, L) with zero boundary values, the equation uₜ − uₓₓ = u² has no solution for all time from a datum g ≥ 0 whose moment η₀ against the first Dirichlet eigenfunction, normalized to integral one, exceeds the eigenvalue λ = (π/L)². A solution on [0, T] has T ≤ λ⁻¹ log(η₀/(η₀ − λ)). The…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link href="../assets/constants/graph.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html">The zoo</a><a href="../ladder/index.html" aria-current="page">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The ladder</a> · <a href="index.html#ladder-heat">Level 2 in the index</a></p>
+<h1>Level 2. The heat equation with a quadratic source</h1>
+<p class="note"><a href="../sheets/level-2.pdf">Statement sheet (PDF)</a> · <a href="../overlay/fluid-blowup-ladder/viewer/index.html#page=2">Read the paper with the Lean side by side</a> · <a href="../overlay/fluid-blowup-ladder/viewer/index.html#page=6">Read the ladder notes with the Lean side by side</a></p>
+<p class="lead">On <span class="tex"><span data-latex="(0, L)">(0, <i>L</i>)</span></span> with zero boundary values, the equation <span class="tex"><span data-latex="u_t - u_{xx} = u^2"><i>u</i><sub><i>t</i></sub> − <i>u</i><sub><i>xx</i></sub> = <i>u</i><sup>2</sup></span></span> has no solution for all time from a datum <span class="tex"><span data-latex="g \ge 0"><i>g</i> ≥ 0</span></span> whose moment <span class="tex"><span data-latex="\eta_0"><i>η</i><sub>0</sub></span></span> against the first Dirichlet eigenfunction, normalized to integral one, exceeds the eigenvalue <span class="tex"><span data-latex="\lambda = (\pi/L)^2"><i>λ</i> = (<i>π</i>/<i>L</i>)<sup>2</sup></span></span>. A solution on <span class="tex"><span data-latex="[0, T]">[0, <i>T</i>]</span></span> has <span class="tex"><span data-latex="T \le \lambda^{-1}\log(\eta_0/(\eta_0 - \lambda))"><i>T</i> ≤ <i>λ</i><sup>−1</sup> log(<i>η</i><sub>0</sub>/(<i>η</i><sub>0</sub> − <i>λ</i>))</span></span>. The theorems exclude long solutions and bound the lifespan; they do not state that a solution exists or what becomes unbounded.</p>
+<div class="equation"><span class="tex"><span data-latex="u_t - u_{xx} = u^2" data-display="true"><i>u</i><sub><i>t</i></sub> − <i>u</i><sub><i>xx</i></sub> = <i>u</i><sup>2</sup></span></span></div>
+<p class="note">The entry of the zoo: <a href="../zoo/heat-kaplan.html">Heat equation with source <span class="tex"><span data-latex="u^2"><i>u</i><sup>2</sup></span></span> on an interval: no global solution</a>, Kaplan, 1963.</p>
+<p><button class="btn cw-open" type="button" data-cw-row="heat" data-cw-paper="" aria-haspopup="dialog" aria-controls="cw-dialog">Vary constants</button></p>
+<h2 id="informalization-heat">Informalization</h2>
+<p>Test the equation against the first Dirichlet eigenfunction. The resulting moment loses mass through diffusion and gains it through the quadratic source. Once the initial moment is larger than the eigenvalue, comparison with a scalar ODE gives a finite upper bound on the lifespan.</p>
+<p>See the ladder notes, <a href="informalizations/ladder.pdf#page=6">page 6</a>.</p>
+<h2 id="lean">Lean statements and code</h2>
+<div class="statement"><p class="statement-head"><code>Heat.<wbr/>blowup</code><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean#L173">Heat/<wbr/>Blowup.<wbr/>lean:173</a></p><pre tabindex="0"><code class="language-lean"><span class="lean-keyword">theorem</span> blowup (hL : <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> L) (hg : <span class="lean-operator">∀</span> x <span class="lean-operator">∈</span> interval L, <span class="lean-number">0</span> <span class="lean-operator">≤</span> g x)
+    (hlarge : (π <span class="lean-operator">/</span> L) <span class="lean-operator">^</span> <span class="lean-number">2</span> <span class="lean-operator">&lt;</span> <span class="lean-operator">∫</span> x <span class="lean-keyword">in</span> interval L, eigenfunction L x <span class="lean-operator">*</span> g x) :
+    <span class="lean-operator">¬</span> <span class="lean-operator">∀</span> T <span class="lean-operator">&gt;</span> <span class="lean-number">0</span>, <span class="lean-operator">∃</span> u, IsInteriorDirichletSquareSolution (interval L) T g u</code></pre></div>
+<div class="statement"><p class="statement-head"><code>Heat.<wbr/>lifespan_<wbr/>le</code><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean#L227">Heat/<wbr/>Blowup.<wbr/>lean:227</a></p><pre tabindex="0"><code class="language-lean"><span class="lean-keyword">theorem</span> lifespan_le (hL : <span class="lean-number">0</span> <span class="lean-operator">&lt;</span> L) (hg : <span class="lean-operator">∀</span> x <span class="lean-operator">∈</span> interval L, <span class="lean-number">0</span> <span class="lean-operator">≤</span> g x)
+    (hlarge : (π <span class="lean-operator">/</span> L) <span class="lean-operator">^</span> <span class="lean-number">2</span> <span class="lean-operator">&lt;</span> <span class="lean-operator">∫</span> x <span class="lean-keyword">in</span> interval L, eigenfunction L x <span class="lean-operator">*</span> g x)
+    {T : ℝ} {u : ℝ <span class="lean-operator">→</span> ℝ<span class="lean-operator">^</span><span class="lean-number">1</span> <span class="lean-operator">→</span> ℝ} (hu : IsInteriorDirichletSquareSolution (interval L) T g u) :
+    T <span class="lean-operator">≤</span> ((π <span class="lean-operator">/</span> L) <span class="lean-operator">^</span> <span class="lean-number">2</span>)⁻¹ <span class="lean-operator">*</span> log ((<span class="lean-operator">∫</span> x <span class="lean-keyword">in</span> interval L, eigenfunction L x <span class="lean-operator">*</span> g x) <span class="lean-operator">/</span>
+      ((<span class="lean-operator">∫</span> x <span class="lean-keyword">in</span> interval L, eigenfunction L x <span class="lean-operator">*</span> g x) <span class="lean-operator">-</span> (π <span class="lean-operator">/</span> L) <span class="lean-operator">^</span> <span class="lean-number">2</span>))</code></pre></div>
+<dl class="facts"><dt>Lean theorems</dt><dd><a href="https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean#L173"><code>Heat.<wbr/>blowup</code></a>, <a href="https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean#L227"><code>Heat.<wbr/>lifespan_<wbr/>le</code></a></dd><dt>Lean proof</dt><dd>written here, one of the seven model problems</dd><dt>Lines by place</dt><dd>88 in <code>Heat/</code>, 1,780 in PDEAtlas and 5,587 in SymLean</dd><dt>Certified computations</dt><dd>none</dd><dt>Size</dt><dd>595 declarations, 7,455 lines of Lean</dd><dt>Build</dt><dd>1 module, 28 s of recorded build time</dd><dt>Constants</dt><dd><a href="../constants/index.html#family-heat">6 constants and 1 condition</a><small>The numbers of its proofs, with their best values and whether Lean proves them.</small></dd><dt>On the map</dt><dd><a href="../map/index.html#row-heat">See its folder and what its main theorems reach</a></dd></dl>
+<dialog id="cw-dialog" aria-labelledby="cw-dialog-title"><header><h2 id="cw-dialog-title">Vary the constants</h2><form method="dialog"><button class="btn">Close</button></form></header><section id="what-if" aria-label="Constant dependencies" data-up="../" data-proof="" hidden>
+<div class="cw-papers" id="cw-papers" role="group" aria-label="Choose a paper" hidden></div>
+<div class="cw-paper-links"><strong id="cw-context"></strong><div id="cw-paper-links"></div></div>
+<label id="cw-picker">Bound to explore <select id="cw-pick" aria-describedby="cw-guide-explanation"></select></label><div id="cw-guide" class="cw-guide" hidden></div><details id="cw-advanced"><summary>Enter a custom value</summary><form class="cw-controls" id="cw-form"><label>New value <input id="cw-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="cw-said"/></label><button type="submit" id="cw-apply">Apply</button></form></details>
+<div class="cw-summary" id="cw-summary" hidden><p id="cw-said" role="status"></p></div>
+
+<div class="cw-workspace"><div class="cw-diagram"><div class="cw-scroll" id="cw-scroll" role="region" aria-label="Downstream graph" tabindex="0"><div id="cw-graph"></div></div><div class="cw-pan" id="cw-pan" hidden><button id="cw-pan-back" type="button" aria-label="Scroll graph left">Left</button> <button id="cw-pan-forward" type="button" aria-label="Scroll graph right">Right</button></div></div><details id="cw-bound-details"><summary>Formulas and Lean sources</summary><aside class="cw-inspector" id="cw-inspector" aria-label="Selected bound"></aside></details></div></section></dialog>
+<script defer src="../assets/constants/data.js"></script>
+<script defer src="../assets/constants/constants.js"></script>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="level-1.html"><span>Level 1</span>Burgers' equation</a><a class="next" href="level-2.5.html"><span>Level 2.5</span>Wave equations with a power source</a></nav>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,575 @@
+{
+  "id": "informal-openai-euler:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, What must diverge at the last smooth time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.117158, 0.428085, 0.559615, 0.060403]
+      },
+      "title": "Section 12: What must diverge at the last smooth time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.166995, 0.428085, 0.676773, 0.428085, 0.676773, 0.458966, 0.166995, 0.458966],
+            [0.117158, 0.46392, 0.433818, 0.46392, 0.433818, 0.488488, 0.117158, 0.488488]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution",
+        "module": "Euler.LocalTheory.Evolution.Difference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Evolution (T : ℝ) (hT : 0 ≤ T) where\n  /-- The velocity field at each time. -/\n  velocity : Icc (0 : ℝ) T → SmoothL2Field ℝ^3\n  /-- The pressure force `∇p` at each time. -/\n  pressureForce : Icc (0 : ℝ) T → SmoothL2Field ℝ^3\n  /-- Every `L²` jet of the velocity is continuous in time. -/\n  velocity_continuous : ∀ n, Continuous (fun t ↦ (velocity t).jetLp n)\n  /-- Every `L²` jet of the pressure force is continuous in time. -/\n  pressure_continuous : ∀ n, Continuous (fun t ↦ (pressureForce t).jetLp n)\n  /-- The velocity is divergence free. -/\n  solenoidal : ∀ t, (velocity t).toLp ∈ solenoidalSpace\n  /-- The pressure force is a gradient. -/\n  gradient : ∀ t, (pressureForce t).toLp ∈ gradientSpace\n  /-- The Euler equation `∂ₜu = -(u · ∇)u - ∇p` holds pointwise on `(0,T)`. -/\n  time_law : ∀ t (ht : t ∈ Ioo 0 T) x,\n    HasDerivAt (fun r ↦ (velocity (projIcc 0 T hT r)).field x)\n      (-fderiv ℝ (velocity ⟨t, ht.1.le, ht.2.le⟩).field x\n        ((velocity ⟨t, ht.1.le, ht.2.le⟩).field x) -\n          (pressureForce ⟨t, ht.1.le, ht.2.le⟩).field x) t",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Evolution/Difference.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.localEvolution",
+        "module": "Euler.LocalTheory.Evolution.LocalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.localEvolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def localEvolution (A : SmoothL2Field ℝ^3) (hA : A.toLp ∈ solenoidalSpace) :\n    Evolution (regularizedTime A) (regularizedTime_pos A).le :=\n  (localLimit A hA).regularizedEvolution (Classical.choose (regularizedSolution_bounds A hA 4))\n    (fun n t k hk w ↦ (wordBound_tensorNorm 4 _ k hk w).trans\n      (Classical.choose_spec (regularizedSolution_bounds A hA 4) n t))",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Evolution/LocalExistence.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.regularizedSolution_cauchy",
+        "module": "Euler.LocalTheory.Evolution.LocalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.regularizedSolution_cauchy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem regularizedSolution_cauchy (A : SmoothL2Field ℝ^3) (hA : A.toLp ∈ solenoidalSpace) :\n    CauchySeq (fun n ↦ fieldPath (regularizedSolution A hA n).velocity\n      (regularizedSolution A hA n).velocity_continuous) := by",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Evolution/LocalExistence.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.velocity_eq_of_initial",
+        "module": "Euler.LocalTheory.Evolution.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.velocity_eq_of_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_eq_of_initial (U V : Evolution T hT)\n    (hinit : (V.velocity ⟨0, le_rfl, hT⟩).toLp = (U.velocity ⟨0, le_rfl, hT⟩).toLp)\n    (t : Icc (0 : ℝ) T) : V.velocity t = U.velocity t := by",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Evolution/Uniqueness.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.exists_smooth_endpoint",
+        "module": "Euler.LocalTheory.Continuation.Endpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.exists_smooth_endpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_smooth_endpoint (T : ℝ) (hT : 0 < T) (A : SmoothL2Field ℝ^3) (G : ℝ)\n    (hpartial : ∀ S (hS : 0 < S), S < T →\n      ∃ U : Evolution S hS.le, U.velocity ⟨0, le_rfl, hS.le⟩ = A ∧\n        ∀ t, U.gradientIntegral t ≤ G) :\n    ∃ U : Evolution T hT.le, U.velocity ⟨0, le_rfl, hT.le⟩ = A := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Endpoint.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.endpoint_of_bounded_gradient",
+        "module": "Euler.LocalTheory.Continuation.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.endpoint_of_bounded_gradient",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpoint_of_bounded_gradient (G : ℝ)\n    (hG : ∀ S (hS : 0 < S) (hST : S < L.duration) t,\n      (L.evolution S hS hST).gradientIntegral t ≤ G) : HasEulerEvolution A L.duration := by",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Lifespan.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.h3_stability",
+        "module": "Euler.LocalTheory.Energy.H3.Envelope"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.h3_stability",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem h3_stability (U V : Evolution T hT) (M ε : ℝ)\n    (hM : ∀ t, WordBound 4 M (U.velocity t)) (hε : 0 < ε)\n    (hinit : tensorNorm 3 (U.difference V ⟨0, le_rfl, hT⟩) ≤ ε)\n    (hsmall : 640 * ε * exp (3 * stabilityConstant M * T) ≤ 1 / 2)\n    (t : Icc (0 : ℝ) T) :\n    tensorNorm 3 (U.difference V t) ≤ 640 * ε * exp (3 * stabilityConstant M * T) := by",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Energy/H3/Envelope.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.no_gradient_escape_of_initial_tendsto_varying",
+        "module": "Euler.LocalTheory.Stability.VaryingHorizon"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.no_gradient_escape_of_initial_tendsto_varying",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem no_gradient_escape_of_initial_tendsto_varying\n    (hinit : Tendsto (fun n ↦ tensorNorm 3 ((R n).difference (V n) ⟨0, le_rfl, hD n⟩))\n      atTop (𝓝 0)) (times : ∀ n, Icc (0 : ℝ) (durations n)) :\n    ¬ Tendsto (fun n ↦ ‖fderiv ℝ ((V n).velocity (times n)).field 0‖) atTop atTop := by",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Stability/VaryingHorizon.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.h3_energy_gradientIntegral",
+        "module": "Euler.LocalTheory.Continuation.GradientControl"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.h3_energy_gradientIntegral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem h3_energy_gradientIntegral (U : Evolution T hT) (t : Icc (0 : ℝ) T) :\n    wordEnergy 3 (U.velocity t) ≤ wordEnergy 3 (U.velocity ⟨0, le_rfl, hT⟩) *\n      Real.exp (gradientEnergyConstant * U.gradientIntegral t) := by",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/GradientControl.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.exists_extension",
+        "module": "Euler.LocalTheory.Continuation.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.exists_extension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem exists_extension (hTpos : 0 < T) :\n    ∃ (S : ℝ) (hS : 0 < S) (hTS : T < S), ∃ V : Evolution S hS.le,\n      V.velocity ⟨0, le_rfl, hS.le⟩ = U.velocity ⟨0, le_rfl, hT⟩ ∧\n      ∀ t : Icc (0 : ℝ) T,\n        V.velocity ⟨t, t.property.1, t.property.2.trans hTS.le⟩ = U.velocity t := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Basic.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.no_endpoint",
+        "module": "Euler.LocalTheory.Continuation.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.no_endpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem no_endpoint : ¬ HasEulerEvolution A L.duration := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Basic.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.gradient_unbounded_near_endpoint",
+        "module": "Euler.LocalTheory.Continuation.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.gradient_unbounded_near_endpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_unbounded_near_endpoint (τ K : ℝ) (hτ : τ < L.duration) :\n    ∃ (S : ℝ) (hS : 0 < S) (hSL : S < L.duration) (t : Icc (0 : ℝ) S) (x : ℝ^3),\n      τ < t ∧ K < ‖fderiv ℝ ((L.evolution S hS hSL).velocity t).field x‖ := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Basic.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+        "module": "Euler.Breakdown.C1Limsup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem maximalGradientNorm_limsup :\n    Filter.limsup (fun t : L.Time ↦ ENNReal.ofReal (L.maximalGradientNorm t))\n      L.endpointFilter = ⊤ :=",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/C1Limsup.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.WholeSpaceGaussian.elliptic_derivative_split",
+        "module": "Euler.LocalTheory.WholeSpace.Gaussian.Elliptic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.WholeSpaceGaussian.elliptic_derivative_split",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem elliptic_derivative_split (A G H : SmoothL2Field ℝ) (a b j : Fin 3)\n    (hΔ : ∀ y, Δ A.field y = ∂[a] G.field y - ∂[b] H.field y)\n    (W : ℝ) (hG : ∀ y, ‖G.field y‖ ≤ W) (hH : ∀ y, ‖H.field y‖ ≤ W)\n    (x : ℝ^3) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :\n    ‖∂[j] A.field x‖ ≤\n      lowCost * ‖A.toLp‖ + middleCost * W * (-Real.log ε) + 3 * ε ^ ((1:ℝ) / 4) * ‖A.jetLp 3‖ := by",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/WholeSpace/Gaussian/Elliptic.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.WholeSpaceGaussian.elliptic_derivative_logarithmic",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.WholeSpaceGaussian.elliptic_derivative_logarithmic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem elliptic_derivative_logarithmic (A G J : SmoothL2Field ℝ) (a b j : Fin 3)\n    (hΔ : ∀ y, Δ A.field y = ∂[a] G.field y - ∂[b] J.field y)\n    (W : ℝ) (hG : ∀ y, ‖G.field y‖ ≤ W) (hJ : ∀ y, ‖J.field y‖ ≤ W)\n    (H : ℝ) (hH : ‖A.jetLp 3‖ ≤ H) (x : ℝ^3) :\n    ‖∂[j] A.field x‖ ≤ 4 * splitCost * (1 + ‖A.toLp‖ + W * Real.log (Real.exp 1 + H)) := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logarithmic_gradient_bound (A : SmoothL2Field ℝ^3)\n    (hdiv : ∀ y, EulerSmoothLimit.divergence A.field y = 0) (W : ℝ)\n    (hW : ∀ y, ‖vectorCurl A.field y‖ ≤ W) (x : ℝ^3) :\n    ‖fderiv ℝ A.field x‖ ≤ logarithmicGradientConstant *\n      (1 + ‖A.toLp‖ + W * Real.log (Real.exp 1 + tensorNorm 3 A)) := by",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.Evolution.gradientIntegral_of_vorticity_bound",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.Evolution.gradientIntegral_of_vorticity_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem Evolution.gradientIntegral_of_vorticity_bound {T : ℝ} {hT : 0 ≤ T}\n    (U : Evolution T hT) (Tmax G : ℝ) (hTmax : T ≤ Tmax)\n    (hG : ∀ t, U.vorticityIntegral t ≤ G) (t : Icc (0 : ℝ) T) :\n    U.gradientIntegral t ≤\n      exp (logarithmicGronwallConstant C (U.velocity ⟨0, le_rfl, hT⟩) * (Tmax + G)) := by",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vorticity_lintegral_eq_top :\n    (∫⁻ r in Ico (0 : ℝ) L.duration, ENNReal.ofReal (L.maximalVorticityDensity r))=⊤ :=",
+            "line": 311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.hasScalarEulerEvolution_iff",
+        "module": "Euler.LocalTheory.Continuation.Existence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.hasScalarEulerEvolution_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasScalarEulerEvolution_iff (T : ℝ) :\n    HasScalarEulerEvolution A T ↔ 0 < T ∧ T < L.duration :=",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Existence.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.initial_nonzero",
+        "module": "Euler.LocalTheory.Continuation.Nontriviality"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.initial_nonzero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initial_nonzero (L : FiniteLifespan A) : A.field ≠ (0 : ℝ^3 → ℝ^3) := by",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/Nontriviality.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    }
+  ]
+}

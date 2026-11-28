@@ -1,0 +1,95 @@
+{
+  "id": "ch1:lemma-2.4",
+  "kind": "lemma",
+  "relation": "narrowMatch",
+  "note": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference (close match): For a field b tangent to the boundary, a solution of (2.56) in differential form with right time derivatives, a differentiable nonzero φ and a gap weight g with a right derivative along curves, the weighted difference F solves (2.57) in characteristic form on the pairs of distinct points of an orthant: along the backward characteristics of (b(x), b(z)), its right derivative is the right side of (2.57). Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder (narrower): Lemma 2.4 for the components W₁ᵢ of the energy with the weights ψᵢ and gᵢ of (C.1), on the quadrant.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.155556, 0.734213, 0.68889, 0.12786]
+      },
+      "title": "Part I, Lemma 2.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.734213, 0.43187, 0.734213, 0.43187, 0.750434, 0.155556, 0.750434],
+            [0.344609, 0.754548, 0.579756, 0.754548, 0.579756, 0.772627, 0.344609, 0.772627],
+            [0.592576, 0.752677, 0.65539, 0.752677, 0.65539, 0.773851, 0.592576, 0.773851],
+            [0.796307, 0.755252, 0.844445, 0.755252, 0.844445, 0.771473, 0.796307, 0.771473],
+            [0.155556, 0.774906, 0.844446, 0.774906, 0.844446, 0.794227, 0.155556, 0.794227],
+            [0.155556, 0.791947, 0.281915, 0.791947, 0.281915, 0.808168, 0.155556, 0.808168],
+            [0.696304, 0.809625, 0.745791, 0.809625, 0.745791, 0.82655, 0.696304, 0.82655],
+            [0.741216, 0.816264, 0.843434, 0.816264, 0.843434, 0.837438, 0.741216, 0.837438],
+            [0.156565, 0.818135, 0.697272, 0.818135, 0.697272, 0.837023, 0.156565, 0.837023],
+            [0.712458, 0.827468, 0.729643, 0.827468, 0.729643, 0.843689, 0.712458, 0.843689],
+            [0.155556, 0.845852, 0.260277, 0.845852, 0.260277, 0.862073, 0.155556, 0.862073]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem EnergyComponent.solvesAlongPaths_holder {W₁ W : ℝ → PerturbationState} {i : Fin 3}\n    {b : ℝ → ℝ^2 → ℝ^2} {T : ℝ} {K : ℝ≥0} (hb : IsTangentLipschitzField univ b 0 T K)\n    {c R : ℝ^2 → ℝ → ℝ} {f' : ℝ^2 → ℝ → ℝ^2 × ℝ →L[ℝ] ℝ} {ψ' : ℝ^2 → ℝ^2 →L[ℝ] ℝ}\n    (hcont : ContinuousOn (Function.uncurry fun x t ↦ (W₁ t).component i x)\n      (quadrant ×ˢ Icc 0 T))\n    (hf : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant, HasFDerivWithinAt\n      (Function.uncurry fun x t ↦ (W₁ t).component i x) (f' x t) (quadrant ×ˢ Ici t) (x, t))\n    (heq : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant,\n      f' x t (b t x, 1) = c x t * (W₁ t).component i x + R x t)\n    (hψ : ∀ x ∈ quadrant, HasFDerivAt (holderWeight i) (ψ' x) x) :\n    SolvesAlongPaths (holder i).domain\n      (fun q t ↦ -(c q.1 t + ψ' q.1 (b t q.1) / holderWeight i q.1 +\n        FrozenProfile.holderGapRate i (q.1 - q.2) (b t q.1 - b t q.2)))\n      (fun q t ↦ (c q.1 t + ψ' q.1 (b t q.1) / holderWeight i q.1 -\n  …",
+            "line": 326,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    }
+  ]
+}

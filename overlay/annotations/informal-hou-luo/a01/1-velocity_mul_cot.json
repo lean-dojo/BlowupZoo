@@ -1,0 +1,224 @@
+{
+  "id": "informal-hou-luo:a01",
+  "kind": "lemma",
+  "note": "Statement A.1 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.117158, 0.087206, 0.474722, 0.026576]
+      },
+      "title": "Statement A.1: Lemma 4.1: the velocity on the half period",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.117158, 0.087206, 0.157411, 0.087206, 0.157411, 0.113782, 0.117158, 0.113782],
+            [0.17041, 0.087206, 0.59188, 0.087206, 0.59188, 0.113782, 0.17041, 0.113782]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.velocity_mul_cot",
+        "module": "HouLuo.Representation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.velocity_mul_cot",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_mul_cot (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L) (hodd : f.Odd)\n    {x : ℝ} (hx : x ∈ Ioo 0 (L / 2)) :\n    logSinePotential L f x * cot (π * x / L) =\n      -(π⁻¹ * ∫ y in (0 : ℝ)..(L / 2),\n        kernel (tan (π * y / L) / tan (π * x / L)) * (f y * cot (π * y / L))) := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Representation.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def kernel (s : ℝ) : ℝ := s * log |(s + 1) / (s - 1)|",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel_nonneg",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernel_nonneg {s : ℝ} (hs : 0 ≤ s) : 0 ≤ kernel s := by",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.two_le_kernel",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.two_le_kernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem two_le_kernel {s : ℝ} (hs : 1 < s) : 2 ≤ kernel s := by",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.antitoneOn_kernel",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.antitoneOn_kernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem antitoneOn_kernel : AntitoneOn kernel (Ioi 1) := by",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.two_mul_sq_le_kernel",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.two_mul_sq_le_kernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem two_mul_sq_le_kernel {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) : 2 * s ^ 2 ≤ kernel s :=",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.monotoneOn_kernel",
+        "module": "HouLuo.Kernel"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.monotoneOn_kernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem monotoneOn_kernel : MonotoneOn kernel (Ico 0 1) := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Kernel.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    }
+  ]
+}

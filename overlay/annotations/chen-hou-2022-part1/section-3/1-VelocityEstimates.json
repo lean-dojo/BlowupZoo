@@ -1,0 +1,80 @@
+{
+  "id": "ch1:section-3",
+  "relation": "relatedMatch",
+  "note": "Related: Lean does not prove the sharp Hölder estimates of Section 3. They enter the proof only through the velocity estimates of Part II, Lemma 2.3, which Part II proves with them and which are the hypothesis VelocityEstimates P D B of every Lean theorem of this level.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 26,
+        "rect": [0.289933, 0.674646, 0.420136, 0.018183]
+      },
+      "title": "Part I, Section 3: sharp Hölder estimates",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.VelocityEstimates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.VelocityEstimates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure VelocityEstimates (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop where\n  /-- The velocity remainder bounds of Part II, Lemma 2.3, with the bounds of the functionals,\n  Part I (5.65)-(5.66). -/\n  velocity : VelocityCertificates D.approx B.velocity\n  /-- For every vorticity `ω₁` with `E₃ ≤ E`, odd in `x₁` and with a half-plane stream function, the\n  weighted remainder of the finite-rank velocity approximation is at most the coefficient table of\n  the forcing budget times `E`: `|ρ_f u_A(ω₁)_f| ≤ c_f E` at every point of the quadrant, for the\n  five velocity quantities. Part I (5.60)-(5.61), from Part II, Lemma 2.3. The paper prints no\n  table. -/\n  velocityRemainder : D.approx.IsRemainderBound B.forcing.vorticityVelocity\n  /-- For every vorticity `ω₁` with `E₃ ≤ E`, odd in `x₁` and with a half-plane stream function, the\n  action of its velocity remainder on the profile in the `i`-th bad term, times the decaying weight,\n  is at most the table of the forcing budget times `E`: `|B_op(u_A(ω₁), W̄)ᵢ| φᵢ ≤ Uᵢ E` at every\n  point of the quadrant. These are the nonlocal terms of Part I (5.102) and (D.2), bounded as one\n  linear functional of `ω₁` for each component. The link (D.2) takes the smaller of the per-term\n  bound and the bound with this table at each point (`FrozenProfile.decayLinearBound`), so the table\n  matters only where it is the smaller one. The paper prints no table. -/\n  nonlocalBound : P.IsNonlocalBound D.approx B.forcing.vorticityNonlocal",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    }
+  ]
+}

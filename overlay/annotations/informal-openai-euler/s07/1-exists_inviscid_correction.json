@@ -1,0 +1,555 @@
+{
+  "id": "informal-openai-euler:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, Correcting the wave without changing its initial velocity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116516, 0.083773, 0.696007, 0.060402]
+      },
+      "title": "Section 7: Correcting the wave without changing its initial velocity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.083773, 0.812523, 0.083773, 0.812523, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.436251, 0.119607, 0.436251, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+        "module": "Euler.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftGlobalInviscidGevrey.exists_inviscid_correction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inviscid_correction {q : ℕ} (hq : 6 ≤ q) (S : ℝ) (hS : 0 < S)\n    (D : CorrectionData period ((q + 1) + 1) (Icc (0 : ℝ) S))\n    (KG1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.metric.coefficient t))\n    (KL1 : ∀ t, CoefficientJet period standardDirection (q + 1) (D.linear.coefficient t))\n    (KQ1 : ∀ i t, CoefficientJet period standardDirection (q + 1) ((D.quadratic i).coefficient t))\n    (hG1 : Continuous (fun t ↦ coefficientSobolevOperator period (KG1 t)))\n    (hL1 : Continuous (fun t ↦ coefficientSobolevOperator period (KL1 t)))\n    (hQ1 : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ1 i t)))\n    (KG0 : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t))\n    (KL0 : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t))\n    (KQ0 : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t))\n    (hG0 : Continuous (fun t ↦ coefficientSobolevOperator period (KG0 t)))\n    (hL0 : Continuous (fun t ↦ coefficientSobolevOperator period (KL0 t)))\n    (hQ0 : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ0 i t)))\n  …",
+            "line": 184,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.finite_exists",
+        "module": "Euler.Correction.AllOrder.Drift.Finite"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.finite_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finite_exists {T : ℝ} (hT : 0 < T) (A : Data period T) (B : Budget period hT A)\n    (q : ℕ) (hq : 6 ≤ q) :\n    ∃ e : C(Icc (0 : ℝ) T, SobolevSpace period (q+1)),\n      e ⟨0, le_rfl, hT.le⟩ = 0 ∧\n      (∀ t, value period (e t) ∈ divergenceFreeSpace period A.κ A.direction) ∧\n      (∀ (P : ℕ) (_ : P ≤ q-4) (hP : P+6 ≤ q+1) t,\n        energyNorm period P hP (B.radius t) (B.metric.operatorPath period t) (e t) ≤\n          2*(B.spatial q hq).full.residual*Real.exp (3*B.growthCoefficient*t.val) ∧\n        energyNorm period P hP (B.radius t) (B.metric.operatorPath period t) (e t) ≤ B.delta/2) ∧\n      ∀ t (ht : t ∈ Ioo 0 T), HasDerivAt (fun r ↦ value period (extendPath T hT.le e r))\n        (value period (((A.atOrder period q).coefficients period hq).apply\n          ⟨t, ht.1.le, ht.2.le⟩ (e ⟨t, ht.1.le, ht.2.le⟩))) t := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Finite.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftPreservingTransport.transportPressure_shifted_drift_smooth",
+        "module": "Euler.Correction.Drift.PreservingTransport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftPreservingTransport.transportPressure_shifted_drift_smooth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transportPressure_shifted_drift_smooth {s : ℕ} (hs : 6 ≤ s) {A : SmoothCoefficient period}\n    (K : Euler.SpatialSobolevInverse.CoefficientJet period standardDirection s A)\n    (κ : ℝ) (m : ℝ^3) (c : ℝ) (hc : 0 < c)\n    (hpos : ∀ x v, c * ‖v‖ ^ 2 ≤ ⟪A.coefficient x v, v⟫_ℝ)\n    (N : ℕ) (hN : N + 6 ≤ s) (ρ Rc M : ℝ) (hρ : 0 < ρ) (hRc : 0 ≤ Rc) (hM : 1 ≤ M)\n    (hbase : (Euler.H6Pressure.CoefficientJet.restrict K 6 (by omega)).pressureConstant c ≤ M)\n    (hsmall : 4 * M * (ρ * Rc) ≤ 1)\n    (hcoeff : ∀ l, 1 ≤ l → l ≤ N → coefficientBlock period K 6 l ≤ Rc ^ l * (l.factorial : ℝ) ^ 2)\n    (L : Fin 4 → ℝ^3 →L[ℝ] ℝ) (hL : ∀ i, ‖L i‖ ≤ 1)\n    (u v : SobolevSpace period (s + 1)) (f g : LiftDomain period → ℝ^3)\n    (hu : (value period u : LiftDomain period → ℝ^3) =ᵐ[liftMeasure period] f)\n    (hv : (value period v : LiftDomain period → ℝ^3) =ᵐ[liftMeasure period] g)\n    (hf : ∀ x, ContDiff ℝ ∞ (localFieldLift period f x))\n    (hg : ∀ x, ContDiff ℝ ∞ (localFieldLift period g x))\n  …",
+            "line": 82,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Drift/PreservingTransport.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftPreservingTransport.weightedCommutator_drift_smooth",
+        "module": "Euler.Correction.Drift.PreservingTransport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftPreservingTransport.weightedCommutator_drift_smooth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedCommutator_drift_smooth {s : ℕ} (hs : 6 ≤ s) (N : ℕ) (hN : N + 6 ≤ s)\n    (ρ : ℝ) (hρ : 0 < ρ) (L : Fin 4 → ℝ^3 →L[ℝ] ℝ) (hL : ∀ i, ‖L i‖ ≤ 1)\n    (u v : SobolevSpace period (s + 1)) (f g : LiftDomain period → ℝ^3)\n    (hu : (value period u : LiftDomain period → ℝ^3) =ᵐ[liftMeasure period] f)\n    (hv : (value period v : LiftDomain period → ℝ^3) =ᵐ[liftMeasure period] g)\n    (hf : ∀ x, ContDiff ℝ ∞ (localFieldLift period f x))\n    (hg : ∀ x, ContDiff ℝ ∞ (localFieldLift period g x))\n    (hfL : ∀ j, ∀ w : Fin j → Fin 4,\n      MemLp (iteratedFieldDerivative period w f) 2 (liftMeasure period))\n    (hgL : ∀ j, ∀ w : Fin j → Fin 4,\n      MemLp (iteratedFieldDerivative period w g) 2 (liftMeasure period)) :\n    weightedCommutatorNorm period hs N hN ρ L hL u v ≤\n      (productConstant period 3) * ρ⁻¹ *\n        (∑ n ∈ Finset.range (N + 1), weight ρ n * wordSobolevNorm period 6 n (velocityMap L ∘ f)) *\n  …",
+            "line": 46,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Drift/PreservingTransport.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.GevreyMetricEstimate.weightedLoss_le_energy",
+        "module": "Euler.Analysis.Gevrey.Transport.Metric.Estimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.GevreyMetricEstimate.weightedLoss_le_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedLoss_le_energy {s : ℕ} (N : ℕ) (hN : N + 6 ≤ s) (ρ : ℝ) (hρ : 0 < ρ)\n    (K : LiftL2 period →L[ℝ] LiftL2 period) (u : SobolevSpace period s) (c : ℝ) (hc : 0 < c)\n    (hK : ∀ v, c ^ 2 * ‖v‖ ^ 2 ≤ ⟪K v, v⟫_ℝ) :\n    weightedLoss period 6 N ρ u ≤ metricAmplification c * energyLoss period N hN ρ K u := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Analysis/Gevrey/Transport/Metric/Estimate.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftCorrectionBootstrap.correction_mild_bootstrap",
+        "module": "Euler.Correction.Drift.Correction.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftCorrectionBootstrap.correction_mild_bootstrap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem correction_mild_bootstrap {q : ℕ} (hq : 6 ≤ q) (T : ℝ) (hT : 0 ≤ T)\n    (D : CorrectionData period (q + 1) (Icc (0 : ℝ) T))\n    (KG : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t))\n    (KL : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t))\n    (KQ : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t))\n    (hGq : Continuous (fun t ↦ coefficientSobolevOperator period (KG t)))\n    (hLq : Continuous (fun t ↦ coefficientSobolevOperator period (KL t)))\n    (hQq : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ i t)))\n    (hG : Continuous (fun t ↦ (D.metric.coefficient t).operator))\n    (N : ℕ) (hN : N + 6 ≤ q + 1) (R Rdot : C(Icc (0 : ℝ) T, ℝ))\n    (S : Budget period (by omega : 6 ≤ q + 1) D N R) (K : MetricBudget period T hT D)\n    (C Δ ρ0 : ℝ) (hC : combinedConstant period S.full K ≤ C) (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1)\n    (hρ0 : 0 < ρ0)\n    (hdecay : 2 * C * (S.drift + Δ) * T ≤ ρ0 / 2) (hscale : ρ0 * S.full.Rc ≤ 1)\n  …",
+            "line": 315,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Drift/Correction/Bootstrap.lean",
+            "fragment": "L315"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftGlobalGevreyCorrection.exists_global_gevrey_correction",
+        "module": "Euler.Correction.Drift.Global.GevreyCorrection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftGlobalGevreyCorrection.exists_global_gevrey_correction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_global_gevrey_correction {q : ℕ} (hq : 6 ≤ q) (S : ℝ) (hS : 0 < S)\n    (D : CorrectionData period (q + 1) (Icc (0 : ℝ) S))\n    (KG : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t))\n    (KL : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t))\n    (KQ : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t))\n    (hGq : Continuous (fun t ↦ coefficientSobolevOperator period (KG t)))\n    (hLq : Continuous (fun t ↦ coefficientSobolevOperator period (KL t)))\n    (hQq : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ i t)))\n    (hG : Continuous (fun t ↦ (D.metric.coefficient t).operator))\n    (N : ℕ) (hN : N + 6 ≤ q + 1) (hNfull : q + 1 ≤ N + 6) (R : C(Icc (0 : ℝ) S, ℝ))\n    (B : Budget period (by omega : 6 ≤ q + 1) D N R) (K : MetricBudget period S hS.le D)\n    (C Δ ρ0 : ℝ) (hC : combinedConstant period B.full K ≤ C) (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1)\n    (hρ0 : 0 < ρ0)\n    (hdecay : 2 * C * (B.drift + Δ) * S ≤ ρ0 / 2) (hscale : ρ0 * B.full.Rc ≤ 1)\n  …",
+            "line": 148,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Drift/Global/GevreyCorrection.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.CorrectionContinuation.exists_global_correction_of_truncate_bound",
+        "module": "Euler.Correction.Limit.Continuation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.CorrectionContinuation.exists_global_correction_of_truncate_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_global_correction_of_truncate_bound {q : ℕ} (hq : 6 ≤ q) (ν : ℝ) (hν : 0 < ν)\n    (S : ℝ) (hS : 0 < S) (M : ℝ) (hM : 0 ≤ M)\n    (D : CorrectionData period q (Icc (0 : ℝ) S))\n    (hbound : ∀ (T : ℝ) (hT : 0 ≤ T) (hTS : T ≤ S)\n      (e : C(Icc (0 : ℝ) T, SobolevSpace period (q + 1))),\n      (∀ t, e t = quadraticDuhamel period ν hν hT hTS (D.coefficients period hq) 0 e t) →\n        ∀ t, ‖truncateOperator period q (e t)‖ ≤ M) :\n    ∃ e : C(Icc (0 : ℝ) S, SobolevSpace period (q + 1)),\n      e ⟨0, le_rfl, hS.le⟩ = 0 ∧\n      (∀ t, value period (e t) ∈ divergenceFreeSpace period D.κ D.direction) ∧\n      ∀ t, e t = quadraticDuhamel period ν hν hS.le le_rfl (D.coefficients period hq) 0 e t := by",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Limit/Continuation.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.DriftGevreyInviscidEnergyCompactness.exists_gevrey_inviscid_energy_limit",
+        "module": "Euler.Correction.Drift.GevreyInviscidEnergyCompactness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.DriftGevreyInviscidEnergyCompactness.exists_gevrey_inviscid_energy_limit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_gevrey_inviscid_energy_limit {q : ℕ} (hq : 6 ≤ q) (S : ℝ) (hS : 0 < S)\n    (D : CorrectionData period (q + 1) (Icc (0 : ℝ) S))\n    (KG : ∀ t, CoefficientJet period standardDirection q (D.metric.coefficient t))\n    (KL : ∀ t, CoefficientJet period standardDirection q (D.linear.coefficient t))\n    (KQ : ∀ i t, CoefficientJet period standardDirection q ((D.quadratic i).coefficient t))\n    (hGq : Continuous (fun t ↦ coefficientSobolevOperator period (KG t)))\n    (hLq : Continuous (fun t ↦ coefficientSobolevOperator period (KL t)))\n    (hQq : ∀ i, Continuous (fun t ↦ coefficientSobolevOperator period (KQ i t)))\n    (hG : Continuous (fun t ↦ (D.metric.coefficient t).operator))\n    (N : ℕ) (hN : N + 6 ≤ q + 1) (hNfull : q + 1 ≤ N + 6) (R : C(Icc (0 : ℝ) S, ℝ))\n    (B : Euler.DriftCorrectionBudget.Budget period (hq.trans (Nat.le_succ q)) D N R)\n    (K : MetricBudget period S hS.le D)\n    (C Δ ρ0 : ℝ) (hC : combinedConstant period B.full K ≤ C) (hΔ : 0 < Δ) (hΔ1 : Δ ≤ 1)\n    (hρ0 : 0 < ρ0)\n  …",
+            "line": 125,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/Drift/GevreyInviscidEnergyCompactness.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.commonPath",
+        "module": "Euler.Correction.AllOrder.Drift.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.commonPath",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Budget.commonPath (B : Budget period hT A) : C(Icc (0 : ℝ) T, LiftL2 period) :=\n  (B.family period).commonPath period",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Correction.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.commonPath_initial",
+        "module": "Euler.Correction.AllOrder.Drift.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.commonPath_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem Budget.commonPath_initial (B : Budget period hT A) :\n    B.commonPath period ⟨0, le_rfl, hT.le⟩ = 0 :=",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Correction.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.commonPath_divergence",
+        "module": "Euler.Correction.AllOrder.Drift.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.commonPath_divergence",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.commonPath_divergence (B : Budget period hT A) (t : Icc (0 : ℝ) T) :\n    B.commonPath period t ∈ divergenceFreeSpace period A.κ A.direction :=",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Correction.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.pointField_smooth",
+        "module": "Euler.Correction.AllOrder.Drift.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.pointField_smooth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.pointField_smooth (B : Budget period hT A)\n    (t : Icc (0 : ℝ) T) (x : LiftDomain period) :\n    ContDiff ℝ ∞ (localFieldLift period (B.pointField period t) x) :=",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Correction.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.commonPath_odd",
+        "module": "Euler.Correction.AllOrder.Drift.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.commonPath_odd",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.commonPath_odd (B : Budget period hT A) (P : ParityData period A)\n    (t : Icc (0 : ℝ) T) :\n    -reflection period (B.commonPath period t) = B.commonPath period t :=",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Correction.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.normalizedGraphPotential_gradient",
+        "module": "Euler.Correction.AllOrder.Drift.Pressure.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.normalizedGraphPotential_gradient",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.normalizedGraphPotential_gradient (B : Budget period hT A)\n    (k : ℝ) (hk : k * A.κ = 1) (t : Icc (0 : ℝ) T) (x : ℝ^3) :\n    ∇ (B.normalizedGraphPotential period k t) x =\n      A.κ • B.pointPressure period t (cylinderGraph period k A.direction x) :=",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Pressure/Basic.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.pressureTower_reducedNorm_delta",
+        "module": "Euler.Correction.AllOrder.Drift.Pressure.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.pressureTower_reducedNorm_delta",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.pressureTower_reducedNorm_delta (B : Budget period hT A)\n    (q : ℕ) (hq : 6 ≤ q) (N : ℕ) (hNq : N + 4 ≤ q)\n    (s : ℕ) (hs : N + 6 ≤ s) (t : Icc (0 : ℝ) T) :\n    weightedNorm period 6 N (B.reducedRadius period) ((B.pressureTower period).realization s t) ≤\n      B.pressureCost period q hq*B.delta := by",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Pressure/Bounds.lean",
+            "fragment": "L176"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.timeDerivativeTower_reducedNorm_delta",
+        "module": "Euler.Correction.AllOrder.Drift.Pressure.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.timeDerivativeTower_reducedNorm_delta",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.timeDerivativeTower_reducedNorm_delta (B : Budget period hT A)\n    (q : ℕ) (hq : 6 ≤ q) (N : ℕ) (hNq : N + 4 ≤ q)\n    (s : ℕ) (hs : N + 6 ≤ s) (t : Icc (0 : ℝ) T) :\n    weightedNorm period 6 N (B.reducedRadius period)\n      ((B.timeDerivativeTower period).realization s t) ≤\n      B.timeDerivativeCost period q hq*B.delta := by",
+            "line": 188
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Pressure/Bounds.lean",
+            "fragment": "L188"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.AllOrderDriftCorrection.Budget.correctedFieldTower_hasDerivAt",
+        "module": "Euler.Correction.AllOrder.Drift.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.AllOrderDriftCorrection.Budget.correctedFieldTower_hasDerivAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Budget.correctedFieldTower_hasDerivAt (B : Budget period hT A)\n    (R : ApproximationResidual period hT A) (q : ℕ) (hq : 6 ≤ q)\n    (t : ℝ) (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (extendPath T hT.le ((B.correctedFieldTower period).realization q))\n      (-nonlinearity period (A.atOrder period q) hq ⟨t, ht.1.le, ht.2.le⟩\n        ((B.correctedFieldTower period).realization (q+1) ⟨t, ht.1.le, ht.2.le⟩) -\n        coefficientSobolevOperator period (A.metric.jet q ⟨t, ht.1.le, ht.2.le⟩)\n          ((B.correctedPressureTower period R).realization q ⟨t, ht.1.le, ht.2.le⟩)) t := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Correction/AllOrder/Drift/Equation.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketPhysicalTransform.exact_source_euler",
+        "module": "Euler.Packets.Exact.Physical.Euler"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketPhysicalTransform.exact_source_euler",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exact_source_euler\n    (k : ℝ) (hk : k * κ = 1)\n    (F : ℝ × ℝ^3 → ℝ^3 →L[ℝ] ℝ^3)\n    (u : ℝ × ℝ^3 → ℝ^3) (p : ℝ × ℝ^3 → ℝ) (X Y : ℝ × ℝ^3 → ℝ^3)\n    (hmatch : ∀ s : Icc (0 : ℝ) D.T, ∀ y, F (s, y) = D.F.field s y)\n    (t : ℝ) (ht : t ∈ Ioo 0 D.T) (x : ℝ^3)\n    (hleft : ∀ s y, Y (s, X (s, y)) = y)\n    (hY : DifferentiableAt ℝ (inverseCoordinates Y) (t, X (t, x)))\n    (hX : ContDiffAt ℝ 2 X (t, x))\n    (hframe : F =ᶠ[𝓝 (t, x)] fun r ↦ (fderiv ℝ X r).comp (inr ℝ ℝ ℝ^3))\n    (hflow : (fun r ↦ fderiv ℝ X r (1, 0)) =ᶠ[𝓝 (t, x)] fun r ↦ u (r.1, X r))\n    (hspace : ∀ y, fderiv ℝ (fun a ↦ X (t, a)) y = F (t, y))\n    (hdet : ∀ y, (Euler.PacketPiola.operatorMatrix (F (t, y))).det = 1)\n    (hu : DifferentiableAt ℝ u (t, X (t, x)))\n  …",
+            "line": 234,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Exact/Physical/Euler.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ch2:section-4.7",
+  "kind": "proof_step",
+  "relation": "hasPart",
+  "note": "The localized estimate of the velocity of ε̄₁ as hypotheses, fields of NumericalBounds: the localized norms of ε̄₁ on the regions and its Hölder control on the singular regions within tables, and the table of the Poisson-error velocity above the localized bound.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 47,
+        "rect": [0.158497, 0.775919, 0.387415, 0.01763]
+      },
+      "title": "Part II, Section 4.7: the nonlocal error",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.PoissonErrorCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.PoissonErrorCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.PoissonErrorCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PoissonErrorCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : VelocityBudget A) (e : PoissonErrorBudget b) : Prop where\n  /-- Two numbers bound the Hölder seminorms of exponent `1/2` of `ε̄₁ ψ₁` in the directions `x₁`\n  and `x₂` over the upper half-plane. So the control of `ε̄₁` in Part II, Lemma 2.3 is finite; the\n  lemma is applied to `ε̄₁` in Part I (5.94). The paper prints no values. -/\n  holder : ∀ j : Fin 2, HolderSpace.directionalSeminorm j (1 / 2) upperHalfPlane\n    (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y) ≤ ENNReal.ofReal (e.holder j)\n  /-- At every point `x` of the quadrant and for every region `D_j(x)` of the localized sup\n  estimate, a table bounds the sup norm of `ε̄₁ φ_elli` on `D_j(x)`. Part II, Lemma 2.3 in the\n  localized form of Section 4.7. Part II, Figure 4 plots piecewise bounds of `ε̄₁` in this weight;\n  the paper prints no values. -/\n  region : ∀ j, ∀ x ∈ quadrant,\n    supNormOn (b.region j x) (fun y ↦ P.poissonErrorRemainder y * ellipticWeight y) ≤\n      ENNReal.ofReal (e.region j x)\n  /-- At every point `x` of the quadrant a table bounds the Hölder control of `ε̄₁ ψ₁` on the\n  singular region `D_S(x)`: the larger of the two directional seminorms of exponent `1/2`, weighted\n  by `γ₁`, `γ₂`. Part II, Lemma 2.3 in the localized form of Section 4.7. The paper prints no\n  values. -/\n  singular : ∀ x ∈ quadrant,\n    (⨆ j : Fin 2, ENNReal.ofReal (b.gamma j) * HolderSpace.directionalSeminorm j (1 / 2)\n      (b.singularRegion x) (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y)) ≤\n      ENNReal.ofReal (e.singular x)\n  /-- For every pair of points `x`, `z` of the quadrant and every region `D_j(x, z)` of the\n  localized Hölder estimate, a table bounds the sup norm of `ε̄₁ φ_elli` on `D_j(x, z)`. Part II,\n  Lemma 2.3 in the localized form of Section 4.7. The paper prints no values. -/\n  holderRegion : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant,\n    supNormOn (b.holderRegion j x z) (fun y ↦ P.poissonErrorRemainder y * ellipticWeight y) ≤\n      ENNReal.ofReal (e.holderRegion j x z)\n  /-- For every pair of points `x`, `z` of the quadrant a table bounds the Hölder control of\n  `ε̄₁ ψ₁` on the singular region `D_S(x, z)`. Part II, Lemma 2.3 in the localized form of\n  Section 4.7. The paper prints no values. -/\n  holderSingular : ∀ x ∈ quadrant, ∀ z ∈ quadrant,\n    (⨆ j : Fin 2, ENNReal.ofReal (b.gamma j) * HolderSpace.directionalSeminorm j (1 / 2)\n      (b.holderSingularRegion x z) (fun y ↦ P.poissonErrorRemainder y * holderWeight 0 y)) ≤\n      ENNReal.ofReal (e.holderSingular x z)\n  /-- Numbers bound the values `|aᵢ(ε̄₁)|` of the linear functionals of the velocity approximation\n  on `ε̄₁`. They enter the finite-mode part of the combined velocity, Part I (5.92a). The paper uses\n  fewer than `50` such integrals, Part I, Section 5.8, and prints no values. -/\n  functional : ∀ i, |A.functional i P.poissonErrorRemainder| ≤ e.functional i\n  /-- A number bounds the mixed second derivative of the Poisson error at the origin:\n  `|ε̄_xy(0)| ≤ e`. It is the coefficient of the explicit part `ε̄₂ = ε̄_xy(0) Δ((x y³/6) χ_ε̄)` and\n  of its velocity, Part I (5.91) and Part II (C.19). The paper prints no value. -/\n  mixed : |mixedDerivAtOrigin P.poissonError| ≤ e.mixed",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/PoissonErrorCertificates.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NumericalBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle",
+        "lines": [350, 354]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NumericalBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  poissonVelocity_ge : ∀ f, ∀ x ∈ quadrant,\n    ∑ j, ENNReal.ofReal (B.velocity.localSup f j x) * ENNReal.ofReal (B.poissonError.region j x) +\n        ENNReal.ofReal (B.velocity.localSupSingular f x) *\n          ENNReal.ofReal (B.poissonError.singular x) ≤\n      ENNReal.ofReal (B.forcing.poissonVelocity f x)",
+            "line": 350
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L350-L354"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "ch1:inequality-d.16",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Three hypotheses, fields of NumericalBounds, for the ordered pairs x₁ ≤ z₁: over tables on the pairs of the box closer than the separation ρ; on the pairs at distance at least ρ with one point in the inner box, with the forms (D.15) for points far apart; and with far-field numbers on the pairs outside the inner box. The change of the gap rate by the perturbation velocity is part of the nonlinear table.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 154,
+        "rect": [0.175092, 0.375206, 0.669351, 0.01622]
+      },
+      "title": "Part I, the final inequality (D.16)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.BoxCertificates",
+        "lines": [142, 144]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BoxCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  holder : ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n    rate * energyThreshold ≤\n      -b.dampHolder i x z * energyThreshold - b.linearHolder i x z - b.nonlinearHolder i x z",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/BoxCertificates.lean",
+            "fragment": "L142-L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates",
+        "lines": [298, 302]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  boxCondition : ∀ j, ∀ p ∈ boxRegion Y, b.BoxCondition P A v rate Y Y₂ j p\n  /-- The same inequality for a base point beyond the box, whose partner then lies in the inner box:\n  one inequality per component between the far-field numbers, with the factor `Y/(Y - √2 Y₂)` of\n  Supplementary material I (8.67). The paper prints no values. -/\n  farCondition : ∀ j, b.FarCondition P rate Y Y₂ j",
+            "line": 298
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "fragment": "L298-L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FarPairCertificates",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates",
+        "lines": [370, 371]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FarPairCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  holder : ∀ j, rate * energyThreshold ≤ -(b.damping P j + b.gapDamping P j) * energyThreshold -\n    b.linear j - b.nonlinear j",
+            "line": 370
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "fragment": "L370-L371"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "informal-openai-euler:a06",
+  "kind": "lemma",
+  "note": "Statement A.6 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 30,
+        "rect": [0.117158, 0.838862, 0.538893, 0.026576]
+      },
+      "title": "Statement A.6: Proposition 4.1: amplification and the next frame",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.838862, 0.157411, 0.838862, 0.157411, 0.865438, 0.117158, 0.865438],
+            [0.17041, 0.838862, 0.656051, 0.838862, 0.656051, 0.865438, 0.17041, 0.865438]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+        "module": "Euler.Amplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.PhysicalGeometryData.exists_geometry",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PhysicalGeometryData.exists_geometry {α : Type*} (D : PhysicalGeometryData α) :\n    ∃ F F₁ Z Z₁ : ℝ → ℝ, PhysicalGeometryConclusion D F F₁ Z Z₁ := by",
+            "line": 379
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification.lean",
+            "fragment": "L379"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.PhysicalGeometryConclusion",
+        "module": "Euler.Amplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.PhysicalGeometryConclusion",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalGeometryConclusion {α : Type*} (D : PhysicalGeometryData α)\n    (F F₁ Z Z₁ : ℝ → ℝ) : Prop where\n  /-- The initial values `F(0) = 1`, `F'(0) = 0`, `Z(0) = 1`, `Z'(0) = λ` of `V₀` and `V_λ`. -/\n  initial_values : F 0 = 1 ∧ F₁ 0 = 0 ∧ Z 0 = 1 ∧ Z₁ 0 = D.lam\n  /-- `F` has derivative `F₁`. -/\n  F_derivative : ∀ t, HasDerivAt F (F₁ t) t\n  /-- `Z` has derivative `Z₁`. -/\n  Z_derivative : ∀ t, HasDerivAt Z (Z₁ t) t\n  /-- `F` solves (4.21) in flux form, `(D F')' = 2(1 - βP₀)F`, with `D = 1 + P₀²` and\n  `P₀ = βτ²`. -/\n  F_flux : ∀ t, HasDerivAt (fun s ↦ (1+(D.σ^2*s^2)^2)*F₁ s)\n    (2*(1-D.σ^2*(D.σ^2*t^2))*F t) t\n  /-- `Z` solves (4.21) in the same flux form. -/\n  Z_flux : ∀ t, HasDerivAt (fun s ↦ (1+(D.σ^2*s^2)^2)*Z₁ s)\n    (2*(1-D.σ^2*(D.σ^2*t^2))*Z t) t\n  /-- The ray estimate (4.18) at every label on `[0, H]`: the scaled ray `(P, Q, N)` of (4.16) is\n  within `800 e Θ⁵` of the ideal ray `(βτ², -2βτ, 1)` of (4.17), `N ≥ 1/2`, and `r · w = 0`. -/\n  ray_control : ∀ ξ τ, τ ∈ Icc 0 D.H →\n    norm3 (D.ray ξ τ 0-D.σ^2*τ^2) (D.ray ξ τ 1+2*D.σ^2*τ) (D.ray ξ τ 2-1) ≤\n      800*D.error*D.Θ^5 ∧ 1/2 ≤ D.ray ξ τ 2 ∧\n      ⟪D.r ξ (D.time τ), D.w ξ (D.time τ)⟫_ℝ = 0\n  /-- The relative estimate (4.28) at every label on `[0, H]`: the scaled velocity `(U, V)` of\n  (4.16) satisfies `|V - V_λ| + |U - U_λ| ≤ 4·10⁸ e Θ²⁹ (1 + λ) V₀`, with `U_λ = -V_λ'`. -/\n  state_error : ∀ ξ τ, τ ∈ Icc 0 D.H →\n    |D.velocity ξ τ 1-Z τ|+|D.velocity ξ τ 0+Z₁ τ| ≤ 400000000*D.error*D.Θ^29*(1+D.lam)*F τ\n  /-- The pressure sign (4.9) of Claim 1: `r · M w > 0` at every label for `1 ≤ τ ≤ H`. -/\n  positive_pressure : ∀ ξ τ, τ ∈ Icc 1 D.H →\n    0 < ⟪D.r ξ (D.time τ), (D.M ξ (D.time τ)) (D.w ξ (D.time τ))⟫_ℝ\n  /-- The central target size `A_tar = |r||w|` of Claim 3 is positive. -/\n  target_positive : 0 < D.targetSize\n  /-- The growth (4.22) up to the target, with `b₀ = 1/4`: `s₀ exp(1/(4√β)) ≤ 4Θ A_tar`. -/\n  target_growth : D.s₀*exp (1/(4*D.σ)) ≤ 4*D.Θ*D.targetSize\n  /-- Claim 3 for `τ ≥ 1`: `|r||w| ≤ 64 exp(6) A_tar` at every label on `[1, H]`. -/\n  horizon_size : ∀ ξ τ, τ ∈ Icc 1 D.H → D.size ξ τ ≤ 64*exp 6*D.targetSize\n  /-- The bound (4.12) of Claim 3 after activation: at every label, for `0 ≤ τ ≤ 1`,\n  `|r||w|/A_tar ≤ earlyPrefactor Θ⁵ exp(-1/(4√β))`. -/\n  early_size : ∀ ξ τ, τ ∈ Icc 0 1 →\n    D.size ξ τ/D.targetSize ≤ earlyPrefactor*D.Θ^5*exp (-(1/(4*D.σ)))\n  /-- The compression (4.11) of Claim 2: `p₂ · M p₂ ≤ -h(t_tar) ε/(10 τ_tar) + 3(G + d)`, where\n  `τ_tar = x_tar/√β` is the scaled target. -/\n  compression_bound : D.nextCompression ≤ -(D.targetShear*D.ε)/(10*D.target)+3*(D.G+D.d)\n  /-- The amplitude `α` of (4.13) is nonnegative. -/\n  amplitude_nonneg : 0 ≤ D.amplitude\n  /-- The normalization (4.13) of Claim 4: `α A_tar = δ h_child`. -/\n  amplitude_normalization : D.amplitude*D.targetSize = D.δ*D.hchild\n  /-- The bound `α ≤ P^c e^{-b x_prev}` of Claim 4, as `α ≤ (4Θδ h_child/s₀) exp(-1/(4√β))`. -/\n  amplitude_exponential : D.amplitude ≤ (4*D.Θ*D.δ*D.hchild/D.s₀)*exp (-(1/(4*D.σ)))\n  /-- The bound `sup α g ≤ P^c` of Claim 4, as `α V_λ(τ) ≤ 8 exp(6) δ h_child/s₀` on `[0, H]`. -/\n  amplitude_profile : ∀ τ ∈ Icc 0 D.H, D.amplitude*Z τ ≤ 8*exp 6*D.δ*D.hchild/D.s₀\n  /-- The profile `g(t) = V_λ(a(t - t₀)/ε)` of Claim 4 is positive on `[t₀, t₀ + εH/a]`. -/\n  physical_profile_positive : ∀ t ∈ Icc D.t₀ (D.time D.H), 0 < physicalProfile Z D.t₀ D.a D.ε t\n  /-- The propagator bound of Claim 4: at every label, every solution `u` of the transverse\n  equation (4.1) for `M ξ` along the ray `r ξ` with `r · u = 0` at `t₀` satisfies\n  `|u(t)| ≤ (560 Θ¹⁰/ε) (g(t)/g(s)) |u(s)|` for `t₀ ≤ s ≤ t ≤ t₀ + εH/a`. -/\n  tangent_propagator : ∀ ξ (u : ℝ → ℝ^3),\n    (∀ t ∈ D.S, HasDerivWithinAt u\n      (-(D.M ξ t) (u t)+(2*⟪D.r ξ t, (D.M ξ t) (u t)⟫_ℝ/‖D.r ξ t‖^2) • D.r ξ t) D.S t) →\n    ⟪D.r ξ D.t₀, u D.t₀⟫_ℝ = 0 →\n    ∀ s t, s ∈ Icc D.t₀ (D.time D.H) → t ∈ Icc D.t₀ (D.time D.H) → s ≤ t →\n      ‖u t‖ ≤ (560*D.Θ^10/D.ε)*\n  …",
+            "line": 250,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+        "module": "Euler.Amplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketMovingFrame.PhysicalGeometryConclusion.next_frame",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PhysicalGeometryConclusion.next_frame\n    {α : Type*} {D : PhysicalGeometryData α} {F F₁ Z Z₁ : ℝ → ℝ}\n    (J : PhysicalGeometryConclusion D F F₁ Z Z₁) :\n    |D.nextCoupling / D.a - 1| ≤ D.y ^ 4 + D.σ ^ 2 * D.y ^ 2 + 8 * D.σ * D.y ^ 3 +\n      30000000 * neighborStabilityConstant * D.error * D.Θ ^ 40 ∧\n    |(D.y⁻¹) ^ 2 * D.nextTilt - 1| ≤\n      1500 * D.σ + 30000000 * neighborStabilityConstant * D.error * D.Θ ^ 40 := by",
+            "line": 327
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Amplification.lean",
+            "fragment": "L327"
+          }
+        }
+      }
+    }
+  ]
+}

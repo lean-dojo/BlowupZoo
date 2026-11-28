@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:lemma-6.1",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: The comparison of the two heat flows, without a rate: on the torus at a small scale μ, for every b, b′, ε, δ > 0 there is μ₀ > 0 such that for 0 < μ < μ₀, τ ∈ [ε, 1/ε] and every A in L² that vanishes outside the ball of radius b′, the heat flow composed with the Leray projection on the torus, applied to A and rescaled by μ^(−1/4), and the same flow on ℝ³ differ by at most δ times the norm of A in L^(3/2) on the ball of radius b. The lemma compares the flows on divergences, with the rate L^(−7/2) and the norm of L¹. It assumes five statements on the realization on ℝ³ that other modules prove.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 24,
+        "rect": [0.132026, 0.739384, 0.73595, 0.018053]
+      },
+      "title": "Lemma 6.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.heatDivFreeComparison",
+        "module": "NavierStokes.Unforced.Torus.HeatComparison"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.heatDivFreeComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heatDivFreeComparison (h1 : Freq.FieldOpRealized) (h2 : Freq.FreqTrL1L2) (h3 : Freq.FreqTrConjSym)\n    (h4 : Freq.VelocityInvertsHalfSsp) (h5 : Freq.FreqTrInvL1L2) : HeatDivFreeComparison :=",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/HeatComparison.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    }
+  ]
+}

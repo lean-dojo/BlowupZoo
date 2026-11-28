@@ -1,0 +1,62 @@
+{
+  "id": "informal-hou-luo:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.117158, 0.251675, 0.28342, 0.026576]
+      },
+      "title": "Statement A.4: Uniqueness in the class",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.117158, 0.251675, 0.157411, 0.251675, 0.157411, 0.278251, 0.117158, 0.278251],
+            [0.17041, 0.251675, 0.400578, 0.251675, 0.400578, 0.278251, 0.17041, 0.278251]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.eq_of_initial_eq",
+        "module": "HouLuo.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.eq_of_initial_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_of_initial_eq (hL : 0 < L) (h₁ : IsSolution L T ω₁ θ₁) (h₂ : IsSolution L T ω₂ θ₂)\n    (hω : ∀ x, ω₁ x 0 = ω₂ x 0) (hθ : ∀ x, θ₁ x 0 = θ₂ x 0) :\n    ∀ x, ∀ t ∈ Icc 0 T, ω₁ x t = ω₂ x t ∧ θ₁ x t = θ₂ x t := by",
+            "line": 280
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Uniqueness.lean",
+            "fragment": "L280"
+          }
+        }
+      }
+    }
+  ]
+}

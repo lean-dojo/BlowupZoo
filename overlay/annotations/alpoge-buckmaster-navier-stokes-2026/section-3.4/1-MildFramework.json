@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:section-3.4",
+  "kind": "definition",
+  "relation": "relatedMatch",
+  "note": "Related: The abstract setting of the library, on a real Hilbert space: a strongly continuous semigroup G of contractions, a symmetric bilinear K with ‖K(τ)‖ ≤ C_K τ^(−3/4) for 0 < τ ≤ 1 and G(s) K(τ) = K(s + τ), a dilation D with ‖D(μ)u‖ = μ^(1/4)‖u‖ that intertwines G and K as the scaling of the equations does, and compactness of K(τ)(f, ·) for f in a dense set. The paper's setting is a Banach space with (3.11) and (3.12), the bound for every τ > 0; the dilation and the compactness are, for X, the facts (3.5), (3.8) and Lemma 3.2.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.132026, 0.452854, 0.735952, 0.049918]
+      },
+      "title": "Subsection 3.4: an abstract setting",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.744333, 0.452854, 0.867978, 0.452854, 0.867978, 0.470067, 0.744333, 0.470067],
+            [0.132026, 0.466714, 0.867967, 0.466714, 0.867967, 0.48642, 0.132026, 0.48642],
+            [0.132026, 0.484719, 0.409281, 0.484719, 0.409281, 0.502772, 0.132026, 0.502772]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure MildFramework (X : Type*) [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] where\n  G : ℝ → X →L[ℝ] X\n  G_zero : G 0 = ContinuousLinearMap.id ℝ X\n  G_add : ∀ s t, 0 ≤ s → 0 ≤ t → G (s + t) = (G s).comp (G t)\n  G_norm : ∀ t, 0 ≤ t → ‖G t‖ ≤ 1\n  G_cont : ∀ x, ContinuousOn (fun t => G t x) (Ici 0)\n  K : ℝ → X →L[ℝ] X →L[ℝ] X\n  K_symm : ∀ τ u v, K τ u v = K τ v u\n  CK : ℝ\n  K_bound : ∀ τ, 0 < τ → τ ≤ 1 → ‖K τ‖ ≤ CK * τ ^ (-(3 / 4 : ℝ))\n  K_cont : ∀ u v, ContinuousOn (fun τ => K τ u v) (Ioi 0)\n  K_shift : ∀ s τ, 0 ≤ s → 0 < τ → ∀ u v, G s (K τ u v) = K (s + τ) u v\n  D : ℝ → X →L[ℝ] X\n  D_norm : ∀ μ, 0 < μ → ∀ u, ‖D μ u‖ = μ ^ (1 / 4 : ℝ) * ‖u‖\n  D_one : D 1 = ContinuousLinearMap.id ℝ X\n  D_mul : ∀ μ ν, 0 < μ → 0 < ν → D (μ * ν) = (D μ).comp (D ν)\n  D_cont : ∀ u, ContinuousOn (fun μ => D μ u) (Ioi 0)\n  D_G : ∀ μ t, 0 < μ → 0 ≤ t → (D μ).comp (G (μ * t)) = (G t).comp (D μ)\n  D_K : ∀ μ τ, 0 < μ → 0 < τ → ∀ u v, μ • D μ (K (μ * τ) u v) = K τ (D μ u) (D μ v)\n  compact : ∃ S : Set X, Dense S ∧ ∀ f ∈ S, ∀ τ, 0 < τ → IsCompactOperator (K τ f)",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "ch2:lemma-2.4",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "Boussinesq.BoundaryBlowup.FiniteRankData, Boussinesq.BoundaryBlowup.SpaceTimeSpec, Boussinesq.BoundaryBlowup.SpaceTimeBounds (in part): Lean takes the approximate solutions as data of FiniteRankData and their properties as hypotheses: the form (4.22) of Part I (SpaceTimeSpec, part of D.Spec P B) and the budgets of their initial mismatches, residuals and jumps (SpaceTimeBounds, part of NumericalBounds). It asks for no bound on their number and proves no instance. Boussinesq.BoundaryBlowup.exists_finiteRank_split (in part): The decomposition W = W₁ + Ŵ₂ with Ŵ₂ built from the approximate solutions, which Lean proves, Part I (4.19) to (4.21).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.158496, 0.164858, 0.683044, 0.190206]
+      },
+      "title": "Part II, Lemma 2.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158498, 0.164858, 0.841407, 0.164858, 0.841407, 0.183363, 0.158498, 0.183363],
+            [0.158497, 0.179733, 0.841495, 0.179733, 0.841495, 0.206571, 0.158497, 0.206571],
+            [0.776929, 0.193521, 0.841391, 0.193521, 0.841391, 0.245504, 0.776929, 0.245504],
+            [0.158497, 0.196703, 0.798047, 0.196703, 0.798047, 0.223541, 0.158497, 0.223541],
+            [0.562027, 0.209582, 0.577598, 0.209582, 0.577598, 0.261565, 0.562027, 0.261565],
+            [0.158497, 0.21304, 0.841478, 0.21304, 0.841478, 0.231544, 0.158497, 0.231544],
+            [0.158497, 0.227764, 0.84134, 0.227764, 0.84134, 0.254601, 0.158497, 0.254601],
+            [0.666732, 0.241703, 0.841298, 0.241703, 0.841298, 0.293686, 0.666732, 0.293686],
+            [0.158496, 0.244885, 0.688047, 0.244885, 0.688047, 0.271722, 0.158496, 0.271722],
+            [0.637124, 0.257915, 0.659939, 0.257915, 0.659939, 0.309898, 0.637124, 0.309898],
+            [0.158497, 0.261097, 0.841194, 0.261097, 0.841194, 0.287935, 0.158497, 0.287935],
+            [0.158497, 0.276525, 0.696289, 0.276525, 0.696289, 0.294155, 0.158497, 0.294155],
+            [0.178105, 0.291677, 0.841417, 0.291677, 0.841417, 0.310181, 0.178105, 0.310181],
+            [0.158496, 0.30524, 0.841436, 0.30524, 0.841436, 0.325635, 0.158496, 0.325635],
+            [0.158497, 0.322283, 0.84154, 0.322283, 0.84154, 0.346959, 0.158497, 0.346959],
+            [0.158496, 0.337434, 0.340798, 0.337434, 0.340798, 0.355064, 0.158496, 0.355064]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FiniteRankData where\n  /-- The velocity approximation, Part I Section 4.3 and Appendix C.2. -/\n  approx : VelocityApproximation\n  /-- The numerical part of the approximate solution of each mode, used on `[0, T_m)`. -/\n  raw : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → PerturbationState\n  /-- The stream functions of the vorticity components of the numerical parts. -/\n  rawStream : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → ℝ^2 → ℝ\n  /-- The analytic correction of each mode, defined for all times. -/\n  tail : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → PerturbationState\n  /-- The stream functions of the vorticity components of the corrections. -/\n  tailStream : Option (Fin approx.rank) ⊕ Fin 3 → ℝ → ℝ^2 → ℝ\n  /-- The stopping times `T_m` of the numerical parts, Part II Section 3.5. -/\n  stoppingTime : Option (Fin approx.rank) ⊕ Fin 3 → ℝ",
+            "line": 315
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "fragment": "L315"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SpaceTimeSpec (P : FrozenProfile) (D : FiniteRankData) (b : SpaceTimeBudget D) :\n    Prop where\n  /-- Each component of `F̂_m(t)` vanishes to second order at the origin: `F̂_m(t) = O(|x|²)`.\n  Part I (4.22a). -/\n  vanishes : ∀ m t j, 0 ≤ t → VanishesToOrder 2 ((D.solution m t).component j)\n  /-- The components `ω̂` and `η̂` of `F̂_m(t)` are odd in `x₁`. Part I (4.22a). -/\n  odd : ∀ m t, 0 ≤ t →\n    IsTangentiallyOdd (D.solution m t).omega ∧ IsTangentiallyOdd (D.solution m t).eta\n  /-- The component `ξ̂` of `F̂_m(t)` is even in `x₁` and vanishes on the vertical axis. Part I\n  (4.22a). -/\n  even : ∀ m t, 0 ≤ t → IsTangentiallyEven (D.solution m t).xi ∧\n    ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → (D.solution m t).xi x = 0\n  /-- At time zero the approximate solution differs from the range of its mode by a function that\n  vanishes to third order at the origin: `F̂_m(0) - F̄_m = O(|x|³)`. Part I (4.22b). -/\n  initial_vanishes : ∀ m j, VanishesToOrder 3 ((D.solution m 0 - D.range P m).component j)\n  /-- The residual vanishes to third order at the origin, `(∂_t - 𝓛) F̂_m = O(|x|³)`, at every\n  positive time other than the stopping time and finitely many times. Part I (4.22b). At the knots\n  of the interpolation in time (Part II, Section 3.4) the time derivative need not exist, and the\n  residual built from `deriv` is not the residual of either piece there. -/\n  residual_vanishes : ∃ K : Finset ℝ, ∀ m t j, 0 < t → t ≠ D.stoppingTime m → t ∉ K →\n    VanishesToOrder 3\n      ((P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j)\n  /-- Each component of `F̂_m(t)` is `C⁴` with a Lipschitz fourth derivative: `F̂_m(t) ∈ C^{4,1}`.\n  Part I (4.22c). -/\n  regular : ∀ m t j, 0 ≤ t → ContDiff ℝ 4 ((D.solution m t).component j) ∧\n    ∃ K, LipschitzWith K (iteratedFDeriv ℝ 4 ((D.solution m t).component j))\n  /-- The support size satisfies `L₂ < 10¹⁶`, and on the closed upper half-plane `F̂_m(t)` vanishes\n  outside `[-L₂, L₂] × [0, L₂]`. Part I (4.22c), which prints `L₂ < 10¹⁶`. -/\n  support : b.support < 10 ^ 16 ∧ ∀ m t j x, 0 ≤ t → 0 ≤ x 1 →\n    (b.support < |x 0| ∨ b.support < x 1) → (D.solution m t).component j x = 0\n  /-- The stream functions carried by the data are the half-plane stream functions of the vorticity\n  components `ω̂_m(t)`. The paper works with numerical stream functions and bounds their Poisson\n  error, Part I (5.84); here the stream functions are exact, so that error is zero. -/\n  stream : ∀ m t, 0 ≤ t →\n    IsHalfPlaneStream (D.solution m t).omega (D.solutionStream m t)\n  /-- At each point, `t ↦ F̂_m(t, x)` is the integral from zero of its time derivative plus the jump\n  `F̂_m(T_m) - F̂_m(T_m⁻)` after the stopping time: the weak form of `∂_t F̂_m`. The cubic\n  interpolants in time are only Lipschitz at the block boundaries (Part II, Section 3.4), so `F̂_m`\n  need not be differentiable there. The jump is the atom at the stopping time in Part II\n  (3.35)-(3.36). -/\n  hasDerivWithJump : ∀ m j (x : ℝ^2), PDE.Analysis.Evolution.HasDerivWithJump\n    (fun t ↦ (D.solution m t).component j x)\n    (fun t ↦ deriv (fun s ↦ (D.solution m s).component j x) t) (D.stoppingTime m)\n    ((D.jump m).component j x)\n  /-- At each point, the residual `(∂_t - 𝓛) F̂_m(t, x)` is integrable in time on every `[0, T]`, so\n  that the time integrals of the residual operator, Part I (4.20), are defined. -/\n  integrableOn_evolutionResidual : ∀ m j (x : ℝ^2) T, MeasureTheory.IntegrableOn\n    (fun t ↦ (P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j x)\n    (Icc 0 T)",
+            "line": 477
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L477"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SpaceTimeBounds (P : FrozenProfile) (D : FiniteRankData) (strainDamping : ℝ)\n    (b : SpaceTimeBudget D) : Prop where\n  /-- The stopping time `T_m` of the numerical part of each approximate solution is positive.\n  Part II, Section 3.5, where the stopping times are at most `12`. -/\n  stoppingTime_pos : ∀ m, 0 < D.stoppingTime m\n  /-- The initial mismatch `F̂_m(0) - F̄_m` is within its budget in the three norms `‖· φ_j‖`,\n  `‖· φ_{g,j}‖` and `[· ψ_j]_{g_j}` of each component. It is the first term of the residual\n  operator, Part I (4.20) and Part II (3.36). -/\n  initial_le : ∀ m n j,\n    modeNorm n j ((D.solution m 0 - D.range P m).component j) ≤ ENNReal.ofReal (b.initial m n j)\n  /-- The jump `F̂_m(T_m) - F̂_m(T_m⁻)` at the stopping time is within its budget in the three norms\n  of each component. Part II (3.35)-(3.36), the term at the stopping time. -/\n  jump_le : ∀ m n j, modeNorm n j ((D.jump m).component j) ≤ ENNReal.ofReal (b.jump m n j)\n  /-- At every point `x` of the quadrant, the time integral over `(0, ∞)` of the norm of the `k`-th\n  derivative of each component of `F̂_m(t)` at `x` is within the table, for `k ≤ 2`. Part I (5.86)\n  and (5.89), where the paper tracks the derivatives up to order five. -/\n  derivative_le : ∀ m j (k : Fin 3), ∀ x ∈ quadrant,\n    ∫⁻ t in Ioi 0, ‖iteratedFDeriv ℝ k ((D.solution m t).component j) x‖ₑ ≤\n      ENNReal.ofReal (b.derivative m j k x)\n  /-- The strain functionals of the modes are within their budgets: `|c_ω(ω̂_m(0))|`, `|c_ω|` of the\n  vorticity component of the jump, and the time integral of `|∂_t c_ω(ω̂_m) - λ̄_{c_ω} c_ω(ω̂_m)|`.\n  These are the three terms of the bound of `N_{Ŵ₂,ode}`, Part I, Appendix D.1.3, after (D.17), from\n  the ODE (5.78). -/\n  strain_le : ∀ m, |strainAtOrigin (D.solution m 0).omega| ≤ b.strainInitial m ∧\n    |strainAtOrigin (D.jump m).omega| ≤ b.strainJump m ∧\n    ∫⁻ t in Ioi 0, ‖deriv (fun s ↦ strainAtOrigin (D.solution m s).omega) t -\n        strainDamping * strainAtOrigin (D.solution m t).omega‖ₑ ≤\n      ENNReal.ofReal (b.strainDefect m)\n  /-- The derivative budgets are nonnegative, so that their sums in Part I (D.18) bound the sums of\n  the time integrals they bound. -/\n  derivative_nonneg : ∀ m j k x, 0 ≤ b.derivative m j k x\n  /-- At every point of the quadrant, the time integral of the size of each first coordinate\n  derivative `∂ₗF̂_{m,j}(t, x)` is within a nonnegative table. Part I (5.89) bounds each `∂ₓᵏ∂ᵧˡŴ₂`\n  separately. The directional budgets matter at the axis `x₁ = 0`, where the decaying weights grow\n  like `|x₁|^{-1/2}`: the components of the modes are odd in `x₁` or vanish on the axis, so\n  `∂ᵧF̂_{m,j}` vanishes there, while the full gradient of `ω̂_m` and `η̂_m` need not, and the table\n  of `|∂ᵧŴ₂ⱼ|` multiplies `|Ṽ| φⱼ` in (D.3). Near the axis\n  `|∂ᵧF̂_{m,j}(t, x₁, x₂)| ≤ x₁ sup_{0 ≤ u ≤ x₁} |∂ₓ∂ᵧF̂_{m,j}(t, u, x₂)|` gives budgets that vanish\n  linearly there. -/\n  partialDerivative_le : ∀ m j l, ∀ x ∈ quadrant,\n    ∫⁻ t in Ioi 0, ‖(∂[l] ((D.solution m t).component j)) x‖ₑ ≤\n        ENNReal.ofReal (b.partialDerivative m j l x) ∧ 0 ≤ b.partialDerivative m j l x\n  /-- The finite-rank part stays below `100 E_*`: with `|a_m| ≤ c_m E_*`, Part I (5.88), the sum\n  `∑_m c_m ∫₀^∞ |F̂_{m,j}(t, x)| dt` of the budgets is below `100` at every point of the quadrant.\n  Part I (D.18), which states `|Ŵ₂ᵢ| < 100 E₄ < 100 E_*`. -/\n  finiteRankPart_lt : ∀ j, ∀ x ∈ quadrant, ∑ m, b.coefficient m * b.derivative m j 0 x < 100",
+            "line": 531
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L531"
+          }
+        }
+      }
+    }
+  ]
+}

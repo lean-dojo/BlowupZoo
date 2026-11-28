@@ -1,0 +1,89 @@
+{
+  "id": "informal-chen-hou-boundary:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 27,
+        "rect": [0.117158, 0.594061, 0.414223, 0.026575]
+      },
+      "title": "Statement A.3: Theorem 1: blowup in the half-plane",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.117158, 0.594061, 0.157411, 0.594061, 0.157411, 0.620636, 0.117158, 0.620636],
+            [0.17041, 0.594061, 0.531381, 0.594061, 0.531381, 0.620636, 0.17041, 0.620636]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BlowupFromBounds",
+        "module": "Boussinesq.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BlowupFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → FiniteTimeBlowup",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteTimeBlowup",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteTimeBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ ω₀ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport ω₀ ∧\n    HasCompactSupport θ₀ ∧ IsSymmetricData ω₀ θ₀ ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ sol : VorticityStreamFields,\n      IsClassicalVorticityStreamSolutionOn sol (Ico 0 T) ∧ HasInitialData sol ω₀ θ₀ ∧\n      (∀ t ∈ Ico 0 T,\n        MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane) ∧\n        supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) < ⊤ ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1}) ∧\n      Tendsto (fun t ↦ supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t)) (𝓝[<] T) (𝓝 ⊤)",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    }
+  ]
+}

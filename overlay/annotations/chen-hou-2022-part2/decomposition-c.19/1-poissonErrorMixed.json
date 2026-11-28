@@ -1,0 +1,108 @@
+{
+  "id": "ch2:decomposition-c.19",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: ε̄₂ = ε̄_xy(0) Δ((x y³/6) χ_ε̄) and ε̄₁ = ε̄ − ε̄₂, with ε̄ = ω̄ + Δφ̄^N and the cutoff χ_ε̄ of (D.6).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 71,
+        "rect": [0.158496, 0.749101, 0.464124, 0.017629]
+      },
+      "title": "Part II, the split (C.19) of the Poisson error",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonErrorMixed",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonErrorMixed",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def poissonErrorMixed (x : ℝ^2) : ℝ :=\n  mixedDerivAtOrigin P.poissonError * laplacian poissonCorrector x",
+            "line": 205
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonErrorRemainder",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonErrorRemainder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def poissonErrorRemainder (x : ℝ^2) : ℝ :=\n  P.poissonError x - P.poissonErrorMixed x",
+            "line": 210
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L210"
+          }
+        }
+      }
+    }
+  ]
+}

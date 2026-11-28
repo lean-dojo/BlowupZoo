@@ -1,0 +1,120 @@
+{
+  "id": "ab-ns:appendix-b",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: The hypothesis of the formal statement: data of seven kinds, namely the cell-layer data with the data of a certificate, the instance data, a cell calculus entry, a tree entry, the cell-layer entries, the coercive numbers and the reduction entries, with the fifteen fields of CellSystemCondition. None of them is an estimate for every perturbation. The paper does not write out every condition (p. 70); the Lean structure states them all.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 49,
+        "rect": [0.132025, 0.837501, 0.735953, 0.033565]
+      },
+      "title": "Appendix B: the conditions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.591078, 0.837501, 0.867973, 0.837501, 0.867973, 0.854714, 0.591078, 0.854714],
+            [0.132025, 0.853853, 0.867978, 0.853853, 0.867978, 0.871066, 0.132025, 0.871066]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 50,
+        "rect": [0.132026, 0.105108, 0.596902, 0.017213]
+      },
+      "title": "Appendix B: the conditions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CellSystemCondition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k) : Prop where\n  /-- The cell hypothesis for `D`, `X`, `R` and `T`, with the error number `n_b` (`N.globalError`).\n  It has seventeen parts. The fields `e_a` of `D.cert` come by orthonormalization from fields that\n  polynomials on the cells define, with weights `τ_a` that `c_0` bounds, and the constraint fields\n  are given by polynomials on the cells. For every `α ∈ K` the weights of the multiplier\n  (`D.pieces`) are those that splines and step functions on a chart define, the harmonics of the\n  forcing fields lie in a range that the sets of harmonics of these weights avoid, and every\n  symmetry of `Γ` is composed of two generating symmetries and a shift of the time by an integer.\n  The conditions of the cell calculus hold in every cell. The tree of matrices passes the node\n  conditions and the pivot count. The pair profiles of the cells are the harmonics of the constraint\n  fields and, up to errors that are charged, of the gradients of the forcing fields; the costs of\n  the cells are nonnegative and, with these errors, sum to at most `n_b`. The rectangles near the\n  plane `y₃ = 0` satisfy their conditions. For every `α ∈ K` the weights are admissible with some\n  three numbers, the bounds are invariant under the rotations about the `y₃` axis and have the\n  reflection symmetry of the data, and the coefficients of the quadratic form of the modes have\n  lower bounds. The bounds, the reference field and the forcing fields have the prescribed form, and\n  the mesh is valid and covers a square outside which the forcing fields vanish. For every `α ∈ K`\n  the reference profile is `D.given`, and the weights and the bounds do not depend on `α` except for\n  the rotation rates of the weights. The order `κ` of the rotational symmetry (`D.azimuthOrder`) is\n  at least `3`, and `Γ` contains the rotation by `π/κ` about the `y₃` axis with the time shift `1/2`\n  and the rotation by `π` about the `y₁` axis with no time shift. Four constants are fixed:\n  `w = 39/50` at every point, `3/50` (`D.coercivity`), `1000` (`D.pinWeight`) and\n  `400 (1 + 2^{-18})` (`X.rowWeightMax`). -/\n  cell : CellHypothesis D X R T N.globalError\n  /-- For every `α ∈ K` the period is positive: `S(α) > 0`. The weight is a positive constant:\n  `w(y) = w_*` at every point and `w_* > 0`. For every `α ∈ K` the finite set of harmonics of the\n  bounds for the reference field contains zero and the set `D.givenLabels`, the harmonics given for\n  the reference field, and it is closed under negation and under the change of sign of the azimuthal\n  number. -/\n  shape_valueSets : GivenShape.ShapeValuesFacts D\n  /-- The conditions on the cell-layer entries `Y`, with the error number `n_b` (`N.globalError`).\n  For every cell: the comparison of the matrix of the cell with explicit forms on the vectors that\n  the rows reach, the conditions on the potential and pairing forms and on the row functionals, the\n  elimination of the band harmonics, and the tail budgets of the resolved harmonics. The harmonics\n  that a cell does not resolve and the complement of the cells are covered by regions with scalar\n  conditions, which hold at every point or, for a region that reaches infinity, between four numbers\n  that bound the coefficients on it. Bounds for the reference field hold on the complement of the\n  cells, where the constant of the stretching bound is at least `(7/2)^{1/2}`. The rows express the\n  unknowns of the cells through the global unknowns, with the bound for the global matrix. The\n  matrices and the rows of the cells vanish on the gauge directions of the pressure. -/\n  entry_conditions : CellLayerEntryConditions D R T N.globalError Y\n  /-- For every `α ∈ K` the weights of the multiplier (`D.pieces`) are admissible with the numbers\n  `n_λ` (`N.epsSup`), `n_{∇λ}` (`N.epsGradSup`) and `n_μ` (`N.ratio`). The bounds for the reference\n  field `D.given` and the transport bounds hold at every time and point. Each frequency in a\n  rotating frame is bounded below by a positive number on its set of harmonics. The coefficient of\n  the gradient of the curl of a mode in the quadratic form is nonnegative. At every point the sum of\n  the weights `λ_p` is at most `n_λ`, the sum of the norms of their gradients is at most `n_{∇λ}`,\n  and for every harmonic the square of the sum of its weights `μ_p` is at most `n_μ` times their sum\n  weighted by the frequencies. The number `n_μ` is nonnegative. -/\n  enclosure_numbers : ∀ q ∈ D.cert.params, InstanceSplit.EnclosureAdmissibleClauses (D.pieces q) (D.cert.period q)\n    (D.bounds q) D.given D.givenHess N.epsSup N.epsGradSup N.ratio\n  /-- The constant `c_1` of the coercive estimate is large enough:\n  `((1 + n_λ + n_{∇λ} / w_*^{1/2})^2 / c + n_μ / c_μ)^{1/2} / c^{1/2} ≤ c_1`, where `c` is\n  `D.coercivity` and `c_μ` is the constant of the weights `D.pieces` at the parameter zero. -/\n  coerciveL2_ge : Real.sqrt ((1 + N.epsSup + N.epsGradSup / Real.sqrt D.cert.weight) ^ 2 / D.coercivity\n    + N.ratio / (D.pieces 0).cμ) / Real.sqrt D.coercivity ≤ D.cert.coerciveL2\n  /-- The constant `c_2` of the coercive estimate is large enough: `(p / c)^{1/2} ≤ c_2`, where `p`\n  is `D.pinWeight` and `c` is `D.coercivity`. -/\n  …",
+            "line": 6424,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6424"
+          }
+        }
+      }
+    }
+  ]
+}

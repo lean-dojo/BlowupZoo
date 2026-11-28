@@ -1,0 +1,113 @@
+{
+  "id": "ab-ns:equation-7.21",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: ϑ = (c₁ + c₀)c_r (transferLoss), ϑ < 1, c₁ + c₀ ≤ (1 − ϑ)c_L, and c_L > 0, which the paper asks before (7.19).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 33,
+        "rect": [0.132026, 0.105108, 0.493346, 0.084854]
+      },
+      "title": "The loss ϑ, (7.20) and (7.21)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.105108, 0.178669, 0.105108, 0.178669, 0.122321, 0.132026, 0.122321],
+            [0.437859, 0.127116, 0.561327, 0.127116, 0.561327, 0.145744, 0.437859, 0.145744],
+            [0.132026, 0.127185, 0.184116, 0.127185, 0.184116, 0.144398, 0.132026, 0.144398],
+            [0.132026, 0.149261, 0.345839, 0.149261, 0.345839, 0.166474, 0.132026, 0.166474],
+            [0.461429, 0.170496, 0.625372, 0.170496, 0.625372, 0.189962, 0.461429, 0.189962],
+            [0.374627, 0.171268, 0.429337, 0.171268, 0.429337, 0.18855, 0.374627, 0.18855],
+            [0.132026, 0.171337, 0.184116, 0.171337, 0.184116, 0.18855, 0.132026, 0.18855]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateData.transferLoss",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateData.transferLoss",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def transferLoss : ℝ := (d.coerciveL2 + d.rowBound) * d.gapSize",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [254, 259]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  transfer_lt : d.transferLoss < 1\n  /-- The constant `c_L` dominates the constants of the coercive estimate after this loss:\n  `c_1 + c_0 ≤ (1 - ϑ) c_L`. -/\n  coerciveTotal_ge : d.coerciveL2 + d.rowBound ≤ (1 - d.transferLoss) * d.coerciveTotal\n  /-- The constant `c_L` is positive: `c_L > 0`. -/\n  coerciveTotal_pos : 0 < d.coerciveTotal",
+            "line": 254
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L254-L259"
+          }
+        }
+      }
+    }
+  ]
+}

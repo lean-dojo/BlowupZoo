@@ -1,0 +1,85 @@
+{
+  "id": "ch1:lemma-6.1",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: On a meridian rectangle, for ω continuous and zero where r < 1/2: |φ(r, z)| ≤ 2 ∫ |ω(r₁, z₁)|(1 + |log((r − r₁)² + (z − z₁)²)|) r₁ dr₁ dz₁ at every point with r ≥ 1/4, with the constant 2. The paper assumes ω^θ ∈ C^α, odd in z and supported in the half-disk (r − 1)² + z² < 1/4.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 95,
+        "rect": [0.155556, 0.317034, 0.688165, 0.036867]
+      },
+      "title": "Part I, Lemma 6.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.317034, 0.843721, 0.317034, 0.843721, 0.336356, 0.155556, 0.336356],
+            [0.155556, 0.331741, 0.758232, 0.331741, 0.758232, 0.353901, 0.155556, 0.353901]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.Cylinder.abs_le_two_mul_integral_logKernel",
+        "module": "PDE.Fluid.Euler.Axisymmetric.CylinderStreamBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.Cylinder.abs_le_two_mul_integral_logKernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_le_two_mul_integral_logKernel {a b : ℝ} {ω φ : ℝ^2 → ℝ}\n    (hφc : ContinuousOn φ (closedMeridianRectangle a b))\n    (hφreg : ∀ ⦃p : ℝ^2⦄, p ∈ meridianRectangle a b → ContDiffAt ℝ 2 φ p)\n    (heq : ∀ ⦃p : ℝ^2⦄, p ∈ meridianRectangle a b → streamOperator φ p = ω p)\n    (hbd : ∀ ⦃p : ℝ^2⦄, p ∈ closedMeridianRectangle a b → p ∉ meridianRectangle a b →\n      φ p = 0)\n    (hω : ContinuousOn ω (closedMeridianRectangle a b))\n    (hsupp : ∀ ⦃q : ℝ^2⦄, q ∈ closedMeridianRectangle a b → ω q ≠ 0 → 1 / 2 ≤ q 0)\n    {p : ℝ^2} (hp : p ∈ closedMeridianRectangle a b) (hp0 : 1 / 4 ≤ p 0) :\n    |φ p| ≤ 2 * ∫ q in closedMeridianRectangle a b,\n      |ω q| * (1 + |Real.log ((p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2)|) * q 0 := by",
+            "line": 779
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Euler/Axisymmetric/CylinderStreamBound.lean",
+            "fragment": "L779"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "informal-hou-wang-yang:s16",
+  "kind": "proof",
+  "note": "Section 16 of the proof in words, Why compactness on a ball suffices: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 19,
+        "rect": [0.116516, 0.417142, 0.463936, 0.060402]
+      },
+      "title": "Section 16: Why compactness on a ball suffices",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.417142, 0.580452, 0.417142, 0.580452, 0.448023, 0.166995, 0.448023],
+            [0.116516, 0.452975, 0.376945, 0.452975, 0.376945, 0.477544, 0.116516, 0.477544]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.GraphSpace.h10L4Inclusion_isCompactOperator",
+        "module": "PDE.Spaces.Sobolev.Compactness.RellichKondrachov.Subcritical.ZeroTraceL4"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.GraphSpace.h10L4Inclusion_isCompactOperator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem h10L4Inclusion_isCompactOperator (hn : 0 < n) (hn4 : n < 4) (hΩ : IsOpen Ω)\n    (hb : Bornology.IsBounded Ω) : IsCompactOperator (h10L4Inclusion hn hn4 hΩ hb) :=",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Compactness/RellichKondrachov/Subcritical/ZeroTraceL4.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Variational.exists_hilbertBasis_weakEigenfunctions",
+        "module": "PDE.Analysis.Variational.Spectral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Variational.exists_hilbertBasis_weakEigenfunctions",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_hilbertBasis_weakEigenfunctions\n    (B : V →L[ℝ] StrongDual ℝ V) (hB : IsCoercive B)\n    (hsymm : ∀ u v, B u v = B v u) (j : V →L[ℝ] H)\n    (hcompact : IsCompactOperator j) (hdense : DenseRange j) :\n    ∃ (ι : Type v) (b : HilbertBasis ι ℝ H) (lambda : ι → ℝ) (u : ι → V),\n      ∀ i, 0 < lambda i ∧ j (u i) = b i ∧\n        ∀ v, B (u i) v = lambda i * ⟪b i, j v⟫_ℝ := by",
+            "line": 156
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Variational/Spectral.lean",
+            "fragment": "L156"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.SpecialFunctions.abs_iteratedDeriv_sphericalBesselJ_comp_mul_le",
+        "module": "PDE.Analysis.SpecialFunctions.SphericalBessel.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.SpecialFunctions.abs_iteratedDeriv_sphericalBesselJ_comp_mul_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_iteratedDeriv_sphericalBesselJ_comp_mul_le (l k : ℕ) (a x : ℝ) :\n    |iteratedDeriv k (fun r ↦ sphericalBesselJ l (a * r)) x| ≤ |a| ^ k := by",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/SpecialFunctions/SphericalBessel/Bounds.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.mem_Ioo_of_regions",
+        "module": "PDE.Analysis.Calculus.ZeroCrossing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.mem_Ioo_of_regions",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mem_Ioo_of_regions {f : ℝ → ℝ} (hf : Differentiable ℝ f) {n m : ℕ}\n    {β p q s : ℕ → ℝ}\n    (hβf : ∀ k, 0 < k → k < n → f (β k) ≠ 0)\n    (hs : ∀ k < n, ∀ x ∈ Set.Ioo (β k) (β (k + 1)), f x = 0 → 0 < s k * deriv f x)\n    (hmn : m ≤ n) (hnm : n ≤ m + 1)\n    (hp : ∀ k < m, β k < p k) (hpq : ∀ k < m, p k < q k) (hq : ∀ k < m, q k < β (k + 1))\n    (hfp : ∀ k < m, s k * f (p k) < 0) (hfq : ∀ k < m, 0 < s k * f (q k))\n    (hcut : m < n → s m * f (β n) < 0) :\n    (∀ x ∈ Set.Ioo (β 0) (β n), f x = 0 → ∃ k < m, x ∈ Set.Ioo (p k) (q k)) ∧\n      ∀ k < m, ∃! x, x ∈ Set.Ioo (p k) (q k) ∧ f x = 0 := by",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/ZeroCrossing.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    }
+  ]
+}

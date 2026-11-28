@@ -1,0 +1,144 @@
+{
+  "id": "ch2:section-3.5",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "In Lean each approximate solution stops at a time T_m > 0 and jumps there: t ↦ F̂_m(t, x) is the integral of its time derivative plus the jump at T_m (SpaceTimeSpec), and the jump is within its budget in the norms of the energy (SpaceTimeBounds). Both are hypotheses.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.158499, 0.276071, 0.683216, 0.074742]
+      },
+      "title": "Part II, Section 3.5: approximate solutions with compact support in time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158499, 0.276071, 0.841518, 0.276071, 0.841518, 0.2937, 0.158499, 0.2937],
+            [0.158499, 0.291222, 0.841715, 0.291222, 0.841715, 0.308852, 0.158499, 0.308852],
+            [0.158499, 0.305871, 0.841476, 0.305871, 0.841476, 0.334147, 0.158499, 0.334147],
+            [0.158499, 0.322538, 0.579639, 0.322538, 0.579639, 0.350813, 0.158499, 0.350813]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [517, 520]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  hasDerivWithJump : ∀ m j (x : ℝ^2), PDE.Analysis.Evolution.HasDerivWithJump\n    (fun t ↦ (D.solution m t).component j x)\n    (fun t ↦ deriv (fun s ↦ (D.solution m s).component j x) t) (D.stoppingTime m)\n    ((D.jump m).component j x)",
+            "line": 517
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L517-L520"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [535, 535]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  stoppingTime_pos : ∀ m, 0 < D.stoppingTime m",
+            "line": 535
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L535"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [543, 543]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  jump_le : ∀ m n j, modeNorm n j ((D.jump m).component j) ≤ ENNReal.ofReal (b.jump m n j)",
+            "line": 543
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L543"
+          }
+        }
+      }
+    }
+  ]
+}

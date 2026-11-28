@@ -1,0 +1,440 @@
+{
+  "id": "informal-de-gregorio:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, Why the perturbation cannot escape: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.116516, 0.144301, 0.469515, 0.060403]
+      },
+      "title": "Section 8: Why the perturbation cannot escape",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.144301, 0.586031, 0.144301, 0.586031, 0.175182, 0.153798, 0.175182],
+            [0.116516, 0.180136, 0.458394, 0.180136, 0.458394, 0.204704, 0.116516, 0.204704]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.SpatialNonlinear.weightedEnergyProduction_le",
+        "module": "DeGregorio.Stability.SpatialNonlinear.Production"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.SpatialNonlinear.weightedEnergyProduction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergyProduction_le {error : ℝ}\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x)\n    (herror : √(weightedEnergySquared originCutoff rightCutoff f₀ F) ≤ error) :\n    weightedEnergyProduction originCutoff rightCutoff f₀ q c₀ c u₀ u ≤\n      -(energyDecay / 2) * E² + nonlinearCoefficient * E ^ 3 + error * E :=",
+            "line": 258
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/SpatialNonlinear/Production.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.abs_velocity_origin_difference_le",
+        "module": "DeGregorio.Profiles.Perturbations.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.abs_velocity_origin_difference_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_velocity_origin_difference_le\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x)\n    {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    |deriv u x - deriv u 0| ≤ √((28 / 5) / interiorXi x) * √E² := by",
+            "line": 570
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Velocity.lean",
+            "fragment": "L570"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.abs_velocity_endpoint_difference_le",
+        "module": "DeGregorio.Profiles.Perturbations.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.abs_velocity_endpoint_difference_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_velocity_endpoint_difference_le\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x)\n    {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    |deriv u x - deriv u 10| ≤ √(500 / endpointXi x) * √E² := by",
+            "line": 590
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Velocity.lean",
+            "fragment": "L590"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.normalization_trace_bounds",
+        "module": "DeGregorio.Profiles.Perturbations.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.normalization_trace_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem normalization_trace_bounds\n    (hg : ContDiff ℝ 1 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q) :\n    |c + deriv u 0| ≤ originRateTraceConstant 10 weight * √E² ∧\n      |c + deriv u 10| ≤ endpointRateTraceConstant 10 weight * √E² := by",
+            "line": 760
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/Perturbations/Velocity.lean",
+            "fragment": "L760"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.interior_weight_condition",
+        "module": "DeGregorio.Profiles.EnergyWeights.Definitions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.interior_weight_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem interior_weight_condition (x : ℝ) (hx : 0 < x) (hxL : x < 10) :\n    interiorXi x ^ 2 ≤\n      (1 / 50) * ((28 / 5) * comparisonPhi x - deriv interiorXi x) *\n        (28 / 5) * comparisonPsi x := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/EnergyWeights/Definitions.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.abs_deriv_hilbertPVVelocity_sub_canonical_le",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.abs_deriv_hilbertPVVelocity_sub_canonical_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_deriv_hilbertPVVelocity_sub_canonical_le\n    {g : ℝ → ℝ} {E : ℝ}\n    (hg : ContDiff ℝ 1 g) (hgodd : Function.Odd g) (hgsupport : ∀ x, 10 ≤ x → g x = 0)\n    (hE : 0 ≤ E)\n    (hspatial : WeightedEnergyIntegrable originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x))\n    (hbackground : weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g x - f₀ x) ≤ E ^ 2) (x : ℝ) :\n    |deriv (hilbertPVVelocity (fun y ↦ g y - f₀ y)) x| ≤ 36 * E := by",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/Velocity.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.nonlinearEnergyProduction",
+        "module": "DeGregorio.LinearStability.Estimates.Nonlinear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.nonlinearEnergyProduction",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def nonlinearEnergyProduction (L μ c : ℝ)\n    (u uX uXX omega omegaX phi phiX psi psiX : ℝ → ℝ) : ℝ :=\n  (∫ x in Ioo 0 L, dampingCoefficient c c u uX phi phiX x * omega x ^ 2 * phi x) +\n    μ * ((∫ x in Ioo 0 L,\n      derivativeDampingCoefficient c u uX psi psiX x * omegaX x ^ 2 * psi x) +\n      ∫ x in Ioo 0 L, uXX x * omega x * omegaX x * psi x)",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/Nonlinear.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.SpatialNonlinear.nonlinearEnergyProduction_le",
+        "module": "DeGregorio.Stability.SpatialNonlinear.Production"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.SpatialNonlinear.nonlinearEnergyProduction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem nonlinearEnergyProduction_le\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x) :\n    nonlinearEnergyProduction 10 energyMix c u (deriv u) (deriv (deriv u))\n      q (deriv q) weight (deriv weight) ψ (deriv ψ) ≤\n      E * (∫ x in Ioo 0 10, transportCoefficient (3 / 2) weight x * q x ^ 2 * weight x) +\n        energyMix * E * ∫ x in Ioo 0 10,\n          (transportCoefficient (1 / 2) ψ x + crossCoefficient x) * deriv q x ^ 2 * ψ x := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/SpatialNonlinear/Production.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.spatial_nonlinear_margins_of_momentIntegralBounds",
+        "module": "DeGregorio.Stability.Bootstrap.SpatialMargins"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.spatial_nonlinear_margins_of_momentIntegralBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatial_nonlinear_margins_of_momentIntegralBounds (hQ : MomentIntegralBounds)\n    {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    spatialNonlinearCoefficient (3 / 2) (VelocityMoments.originRateTraceConstant 10 weight)\n        (VelocityMoments.endpointRateTraceConstant 10 weight) (A₀ x) (AL x) (R₀ x) (RL x)\n        10 x (φ x) (deriv φ x) ≤ 100 ∧\n      spatialNonlinearCoefficient (1 / 2) (VelocityMoments.originRateTraceConstant 10 weight)\n          (VelocityMoments.endpointRateTraceConstant 10 weight) (A₀ x) (AL x) (R₀ x) (RL x)\n          10 x (ψ x) (deriv ψ x) +\n        spatialCrossCoefficient 18 (envelope x) (ψ x) (comparisonPsi x) ≤ 100 :=",
+            "line": 334
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Bootstrap/SpatialMargins.lean",
+            "fragment": "L334"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.spatialCrossCoefficient_canonical_envelope_le",
+        "module": "DeGregorio.Stability.Bootstrap.SpatialCross"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.spatialCrossCoefficient_canonical_envelope_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatialCrossCoefficient_canonical_envelope_le {x : ℝ} (hx : x ∈ Ioo 0 10) :\n    spatialCrossCoefficient 18 (envelope x)\n      (derivativeEnergyWeight 10 (interpolatedProfile exactSlopes) x)\n      (comparisonPsi x) ≤ 37 := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Bootstrap/SpatialCross.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.weightedEnergyProduction_le_of_nonlinear_bound",
+        "module": "DeGregorio.Stability.EvolvedSpatial.NonlinearEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.weightedEnergyProduction_le_of_nonlinear_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weightedEnergyProduction_le_of_nonlinear_bound\n    {C error : ℝ}\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgsupport : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (hnonlinear : nonlinearEnergyProduction 10 energyMix c u (deriv u) (deriv (deriv u))\n      q (deriv q) φ (deriv φ) ψ (deriv ψ) ≤ C * E ^ 3)\n    (hforcing : WeightedEnergyIntegrable originCutoff rightCutoff f₀\n      (stationaryResidual 1 c₀ c₀ f₀ u₀))\n    (herror : √(weightedEnergySquared originCutoff rightCutoff f₀\n      (stationaryResidual 1 c₀ c₀ f₀ u₀)) ≤ error) :\n    weightedEnergyProduction originCutoff rightCutoff f₀ q c₀ c u₀ u ≤\n      -(energyDecay / 2) * E² + C * E ^ 3 + error * E := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EvolvedSpatial/NonlinearEnergy.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.actualResidualPairing_eq_weightedEnergyProduction",
+        "module": "DeGregorio.Stability.EvolvedSpatial.EnergyEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.actualResidualPairing_eq_weightedEnergyProduction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem actualResidualPairing_eq_weightedEnergyProduction\n    (hg : ContDiff ℝ 2 (fun x ↦ g x t))\n    (hgodd : Function.Odd (fun x ↦ g x t))\n    (hgs : ∀ x, 10 ≤ x → g x t = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ q)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (nonlinearCert : NonlinearWeightCertificate)\n    (hvX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u₀) x)\n    (huX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u) x)\n    (hforcing : WeightedEnergyIntegrable originCutoff rightCutoff f₀ F) :\n    actualResidualPairing g t =\n      weightedEnergyProduction originCutoff rightCutoff f₀ q c₀ c u₀ u := by",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EvolvedSpatial/EnergyEvolution.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Stability.energySquared_le_of_error_sq_lt",
+        "module": "PDE.Analysis.Stability.EnergyBarrier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Stability.energySquared_le_of_error_sq_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energySquared_le_of_error_sq_lt\n    {e rate : ℝ → ℝ} {a b decay cubic error radius : ℝ}\n    (hradius : 0 < radius) (hgap : 0 < decay / 2 - cubic * radius)\n    (he : ContinuousOn e (Icc a b))\n    (hderiv : ∀ t ∈ Ico a b, HasDerivWithinAt e (rate t) (Ici t) t)\n    (hbound : ∀ t ∈ Ico a b, e t ≤ radius ^ 2 →\n      rate t ≤ -decay * e t + 2 * cubic * √(e t) ^ 3 + 2 * error * √(e t))\n    (herror : error ^ 2 < (radius * (decay / 2 - cubic * radius)) ^ 2)\n    (hinit : e a ≤ radius ^ 2) : ∀ t ∈ Icc a b, e t ≤ radius ^ 2 :=",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Stability/EnergyBarrier.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.energySquared_le_threshold_of_small_forcing",
+        "module": "DeGregorio.Stability.Bootstrap.Scalar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.energySquared_le_threshold_of_small_forcing",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energySquared_le_threshold_of_small_forcing\n    {e rate : ℝ → ℝ} {a b error : ℝ}\n    (he : ContinuousOn e (Icc a b))\n    (hderiv : ∀ t ∈ Ico a b, HasDerivWithinAt e (rate t) (Ici t) t)\n    (hbound : ∀ t ∈ Ico a b, e t ≤ energyThreshold ^ 2 →\n      rate t ≤ -energyDecay * e t +\n        2 * nonlinearCoefficient * √(e t) ^ 3 + 2 * error * √(e t))\n    (herror : error ^ 2 < maxForcingEnergy)\n    (hinit : e a ≤ energyThreshold ^ 2) :\n    ∀ t ∈ Icc a b, e t ≤ energyThreshold ^ 2 :=",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Bootstrap/Scalar.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le",
+        "module": "DeGregorio.Stability.Bootstrap.H1Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lpNorm_add_lpNorm_deriv_le_of_weightedEnergySquared_le\n    {g : ℝ → ℝ} {E : ℝ}\n    (hg : ContDiff ℝ 1 g)\n    (hgodd : Function.Odd g) (hgs : ∀ x, 10 ≤ x → g x = 0)\n    (hE : 0 ≤ E)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x))\n    (hbound : weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g x - f₀ x) ≤ E ^ 2) :\n    lpNorm g 2 volume + lpNorm (deriv g) 2 volume ≤\n      lpNorm f₀ 2 volume + lpNorm (deriv f₀) 2 volume + 109 * E := by",
+            "line": 40
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Bootstrap/H1Bound.lean",
+            "fragment": "L40"
+          }
+        }
+      }
+    }
+  ]
+}

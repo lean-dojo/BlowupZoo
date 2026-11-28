@@ -1,0 +1,118 @@
+{
+  "id": "informal-de-gregorio:a01",
+  "kind": "lemma",
+  "note": "Statement A.1 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.117158, 0.438657, 0.41729, 0.026575]
+      },
+      "title": "Statement A.1: Theorem 1: an expanding singularity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.438657, 0.157411, 0.438657, 0.157411, 0.465232, 0.117158, 0.465232],
+            [0.17041, 0.438657, 0.534448, 0.438657, 0.534448, 0.465232, 0.17041, 0.465232]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.blowup",
+        "module": "DeGregorio.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.DeGregorio.blowup :\n    ∃ (p : LocalInitialization (Certificates.energyThreshold ^ 2))\n      (g : GlobalNormalizedH2Trajectory p.datum),\n      let data := DynamicRescalingData.ofRates g.forwardRate g.forwardRate\n      let fields := EvolvedSpatial.actualFields g.fields.vorticity\n      let physical := physicallyReconstructedFields data fields\n      (∀ t ∈ Ico 0 p.duration,\n        (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n        (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t) ∧\n      Nonempty (PhysicalStationaryBlowup fields g.forwardRate g.forwardRate\n        (Ioo 0 data.lifetime)) ∧\n        (fun x ↦ physical.vorticity x 0) = p.datum ∧\n        (fun x ↦ physical.velocity x 0) = hilbertPVVelocity p.datum ∧\n        ContDiff ℝ ∞ (fun x ↦ physical.vorticity x 0) ∧\n  …",
+            "line": 234,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Outline.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.PhysicalStationaryLimit",
+        "module": "DeGregorio.Dynamics.Physical.Convergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.PhysicalStationaryLimit",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalStationaryLimit (times : Set ℝ := Ico 0 (data).lifetime) where\n  /-- The limiting Sobolev profile. -/\n  profile : W^{1,2}(ℝ^1)\n  /-- The common limiting normalization rate. -/\n  rate : ℝ\n  /-- The limiting velocity, normalized at the origin. -/\n  velocity : ℝ → ℝ\n  /-- The physical solution has positive lifetime. -/\n  lifetime_pos : 0 < (data).lifetime\n  /-- The reconstructed fields solve the physical PDE up to the lifetime. -/\n  physical_solution : IsClassicalSolutionOn 1 physical times\n  /-- The canonical paper energy controls the graph norm. -/\n  norm_profile_le : ‖profile‖ ≤ ‖interpolatedProfileH1 exactSlopes‖ +\n    (√(1300 : ℝ) + √(500000 / 97 : ℝ)) * Certificates.energyThreshold\n  /-- The limiting perturbation belongs to the singular weighted space. -/\n  memLp_weighted : MemLp\n    (fun x ↦ (realLineRepresentative profile x - f₀ x) * √(weight x)) 2 ν\n  /-- Global L² convergence in the evolving coordinates. -/\n  vorticity_L2_tendsto : Tendsto (fun t ↦ eLpNorm\n    (fun x ↦ A (τ t) * (physical).vorticity (L (τ t) * x) t -\n      realLineRepresentative profile x) 2 volume) (𝓝[<] (data).lifetime) (𝓝 0)\n  /-- Weighted L² convergence to the same profile. -/\n  vorticity_weighted_tendsto : Tendsto (fun t ↦ eLpNorm\n    (fun x ↦ (A (τ t) * (physical).vorticity (L (τ t) * x) t -\n      realLineRepresentative profile x) * √(weight x)) 2 ν)\n    (𝓝[<] (data).lifetime) (𝓝 0)\n  /-- The limiting rate obeys the certified canonical bound. -/\n  rate_le : rate ≤ -67 / 100\n  /-- The common limiting rate is strictly negative. -/\n  rate_neg : rate < 0\n  /-- The similarity exponent `-c_l / c_ω` formed from the common limit `rate` of the two\n  scaling rates is `-1`. Given `rate_neg` this is the identity `-rate / rate = -1`; the\n  content is that both rates have the same limit (`spatialRate_tendsto`,\n  `vorticityRate_tendsto`). -/\n  similarity_exponent : -rate / rate = -1\n  /-- The physical length scale expands without bound. -/\n  spatialScale_tendsto : Tendsto (L ∘ τ) (𝓝[<] (data).lifetime) atTop\n  /-- The spatial normalization rate converges along the inverse clock. -/\n  spatialRate_tendsto : Tendsto (cl ∘ τ) (𝓝[<] (data).lifetime) (𝓝 rate)\n  /-- The vorticity normalization rate has the same limit. -/\n  vorticityRate_tendsto : Tendsto (cw ∘ τ) (𝓝[<] (data).lifetime) (𝓝 rate)\n  /-- The limiting velocity is continuous. -/\n  continuous_velocity : Continuous velocity\n  /-- The limiting velocity vanishes at the origin. -/\n  velocity_zero : velocity 0 = 0\n  /-- The ordinary derivative represents the weak derivative of the velocity. -/\n  weak_derivative : Evolution.HasWeakTimeDerivativeOn univ velocity (deriv velocity)\n  /-- The limiting vorticity and velocity derivative form a Hilbert pair. -/\n  hilbert_pair : IsHilbertPair (realLineRepresentative profile) (deriv velocity)\n  /-- Pointwise velocity convergence in the evolving coordinates. -/\n  velocity_tendsto : ∀ x, Tendsto\n    (fun t ↦ (A (τ t) / L (τ t)) * (physical).velocity (L (τ t) * x) t)\n    (𝓝[<] (data).lifetime) (𝓝 (velocity x))\n  /-- The limiting rate is determined by the velocity at the endpoint. -/\n  rate_eq : rate = -velocity 10 / 10\n  /-- The same witnesses solve the stationary equation almost everywhere. -/\n  stationary : ∀ᵐ x ∂volume,\n    stationaryResidual 1 rate rate (realLineRepresentative profile) velocity x = 0\n  /-- The chosen real-line representative is continuous. -/\n  continuous_profile : Continuous (realLineRepresentative profile)\n  …",
+            "line": 121,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Convergence.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.PhysicalStationaryBlowup",
+        "module": "DeGregorio.Dynamics.Physical.Convergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.PhysicalStationaryBlowup",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalStationaryBlowup (times : Set ℝ := Ico 0 (data).lifetime)\n    extends PhysicalStationaryLimit fields cl cw times where\n  /-- Bounded continuous slices, extended outside the physical lifespan. -/\n  states : ℝ → ℝ →ᵇ ℝ\n  /-- These slices agree with the constructed physical field throughout its lifespan. -/\n  states_eq : ∀ t ∈ Ico 0 (data).lifetime, ∀ x, states t x = (physical).vorticity x t\n  /-- The uniform norm diverges along the full physical-time filter. -/\n  norm_vorticity_tendsto : Tendsto (fun t ↦ ‖states t‖) (𝓝[<] (data).lifetime) atTop",
+            "line": 279
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Physical/Convergence.lean",
+            "fragment": "L279"
+          }
+        }
+      }
+    }
+  ]
+}

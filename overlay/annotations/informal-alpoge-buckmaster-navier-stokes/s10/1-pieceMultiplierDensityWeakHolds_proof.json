@@ -1,0 +1,711 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Controlling every perturbation with cells: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116498, 0.083773, 0.531395, 0.060402]
+      },
+      "title": "Section 10: Controlling every perturbation with cells",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.166995, 0.083773, 0.647893, 0.083773, 0.647893, 0.114654, 0.166995, 0.114654],
+            [0.116498, 0.119607, 0.498598, 0.119607, 0.498598, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CoerciveWeak.pieceMultiplierDensityWeakHolds_proof",
+        "module": "NavierStokes.Unforced.Cert.ExtendedCoerciveMain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CoerciveWeak.pieceMultiplierDensityWeakHolds_proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pieceMultiplierDensityWeakHolds_proof : PieceMultiplierDensityWeakHolds :=",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedCoerciveMain.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData_proved",
+        "module": "NavierStokes.Unforced.Cert.ExtendedCoerciveMain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CoerciveWeak.extendedCoerciveClause_of_pieceData_proved",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedCoerciveClause_of_pieceData_proved {d : ExtendedCertificateData k}\n    (hrad : ∀ j ∈ d.adjointSet, 0 ≤ d.radius j)\n    (hwup : ∀ y, d.weightFn y ≤ d.weightMax)\n    (hactm : ∀ i, AEStronglyMeasurable (fun z : ℝ × Space => d.actuator i z.1 z.2) volume)\n    (hactp : ∀ i, IsTimePeriodic (d.actuator i))\n    (hnorm : ∑ i, periodLIntegral (fun σ y => ‖d.actuator i σ y‖ ^ 2) ≤\n      ENNReal.ofReal (d.actuatorBound ^ 2))\n    (HW : (Fin k → ℝ) → ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)) (D : (Fin k → ℝ) → ℝ)\n    (hmodel : ∀ q ∈ d.params, IsWeakSecondDerivState (d.model q) (HW q) (D q))\n    {C : Type} {nE nM : ℕ} (m : (Fin k → ℝ) → PieceWeights C nE nM)\n    (hs : (Fin k → ℝ) → HarmonicBounds)\n    {c cμ t epsSup epsGradSup ratio : ℝ}\n    (hc : ∀ q ∈ d.params, (m q).c = c) (hcμ : ∀ q ∈ d.params, (m q).cμ = cμ) (ht : 0 ≤ t)\n    (hm : ∀ q ∈ d.params, IsAdmissibleWeak (m q) (d.period q) (hs q) d.weightFn (d.model q) (HW q)\n  …",
+            "line": 205,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedCoerciveMain.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.modeDensityBridge_closed",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerJunctions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.modeDensityBridge_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem modeDensityBridge_closed : Bridge.ModeDensityBridgeHolds :=",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerJunctions.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.cellFormAssembly_closed",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerPartProofs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.cellFormAssembly_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cellFormAssembly_closed : CellCalculus.CellFormAssemblyStatement :=",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerPartProofs.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.cellResidualFromConditions_of",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerResidualClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.cellResidualFromConditions_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cellResidualFromConditions_of (hP : Assembly.PotentialStageHolds) (hM : Assembly.RowMomentExpansionHolds)\n    (hQ : Assembly.PairingStageHolds) (hE : Assembly.EliminationStageHolds) (hBT : Assembly.BandProfileTurnedHolds) :\n    CellResidualFromConditions :=",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerResidualClosed.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.cellLayerParts_closed",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.cellLayerParts_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cellLayerParts_closed : CellLayerParts :=",
+            "line": 248
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerClosed.lean",
+            "fragment": "L248"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.exteriorNonneg_of_offModeSound",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerPartProofs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.exteriorNonneg_of_offModeSound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exteriorNonneg_of_offModeSound (hS : TailBand.OffModeConditionSound) : Assembly.ExteriorNonnegHolds :=",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerPartProofs.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.formNegFinite",
+        "module": "NavierStokes.Unforced.CertCell.FormNegativeFinite"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.formNegFinite",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem formNegFinite : FormNegFiniteHolds := by",
+            "line": 386
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/FormNegativeFinite.lean",
+            "fragment": "L386"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.Certificate.signedTreeLowerBound",
+        "module": "NavierStokes.Unforced.CertCell.CertTreeLowerBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.Certificate.signedTreeLowerBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem signedTreeLowerBound : SignedTreeLowerBound := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CertTreeLowerBound.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.Certificate.pivotCountPositive",
+        "module": "NavierStokes.Unforced.CertCell.CertPivotCount"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.Certificate.pivotCountPositive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pivotCountPositive : PivotCountPositive := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CertPivotCount.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.Certificate.stateTerminalTest",
+        "module": "NavierStokes.Unforced.CertCell.CertTerminalTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.Certificate.stateTerminalTest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stateTerminalTest : StateTerminalTest := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CertTerminalTest.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.halfPlaneFormBound_of_hypothesis",
+        "module": "NavierStokes.Unforced.CertCell.TopStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.halfPlaneFormBound_of_hypothesis",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem halfPlaneFormBound_of_hypothesis (hI : Instance.InstanceParts) (hNeg : FormNegFiniteHolds) (hInit : InitialStateHolds)\n    (hS : Certificate.StateEnclosureCertificateNonneg) (hPair : InstancePair.PairSharesFromSurrogateProfiles)\n    (hCredit : CreditEval.CreditLeavesBoundHolds)\n    (hSupp : GivenShape.CompactFieldSupportRadius)\n    (hCell : CellCalculus.CellFormAssemblyStatement) (hRow : RowSharesOfInstanceHolds)\n    (D : CellLayerData k C nE nM) (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R) (e : ℝ)\n    (h : CellHypothesis D X R T e) (hL : LayerJunctionFacts D X) (hP : CellJunctions D R e T) :\n    HalfPlaneFormBound D := by",
+            "line": 549
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/TopStatements.lean",
+            "fragment": "L549"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.rowRestClause_of_cellHypothesis",
+        "module": "NavierStokes.Unforced.CertCell.TopStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.rowRestClause_of_cellHypothesis",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rowRestClause_of_cellHypothesis (hBridge : Bridge.ModeDensityBridgeHolds) (hPairing : ActuatorPairingHolds)\n    (hNeg : FormNegFiniteHolds) (hInit : InitialStateHolds) (hS : Certificate.StateEnclosureCertificateNonneg)\n    (hPair : InstancePair.PairSharesFromSurrogateProfiles)\n    (hCredit : CreditEval.CreditLeavesBoundHolds)\n    (hSupp : GivenShape.CompactFieldSupportRadius) (hCell : CellCalculus.CellFormAssemblyStatement)\n    (hRow : RowSharesOfInstanceHolds)\n    (hI : Instance.InstanceParts) (hcb : ScalarShape.ChartBoundFacts) (D : CellLayerData k C nE nM) (X : Instance.InstanceData k C nE nM)\n    (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R) (e : ℝ) (h : CellHypothesis D X R T e) (hJ : GivenShape.JetParts) (hSc : GivenShape.ScaledJetParts)\n    (hT : GivenShape.ShapeValuesFacts D)\n    (hP : CellJunctions D R e T) :\n    CoerciveWeak.RowRestClause D.cert D.pieces D.bounds D.modelHess D.coercivity D.pinWeight := by",
+            "line": 648
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/TopStatements.lean",
+            "fragment": "L648"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.extendedCoerciveClause_closed",
+        "module": "NavierStokes.Unforced.CertCell.CellLayerClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.extendedCoerciveClause_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedCoerciveClause_closed (D : CellLayerData k C nE nM) (X : Instance.InstanceData k C nE nM)\n    (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R) (e : ℝ) (h : CellHypothesis D X R T e)\n    (hT : GivenShape.ShapeValuesFacts D) (Y : CellLayerEntries D R T) (hY : CellLayerEntryConditions D R T e Y)\n    (hrad : ∀ j ∈ D.cert.adjointSet, 0 ≤ D.cert.radius j)\n    (hwup : ∀ y, D.cert.weightFn y ≤ D.cert.weightMax)\n    (hnorm : ∑ i, periodLIntegral (fun σ y => ‖D.cert.actuator i σ y‖ ^ 2) ≤\n      ENNReal.ofReal (D.cert.actuatorBound ^ 2))\n    {epsSup epsGradSup ratio : ℝ}\n    (hm : ∀ q ∈ D.cert.params, CoerciveWeak.IsAdmissibleWeak (D.pieces q) (D.cert.period q) (D.bounds q)\n      D.cert.weightFn (D.cert.model q) (D.modelHess q) D.cert.weight epsSup epsGradSup ratio)\n    (hL2 : Real.sqrt ((1 + epsSup + epsGradSup / Real.sqrt D.cert.weight) ^ 2 / D.coercivity\n      + ratio / (D.pieces 0).cμ) / Real.sqrt D.coercivity ≤ D.cert.coerciveL2)\n    (hPin : Real.sqrt (D.pinWeight / D.coercivity) ≤ D.cert.coercivePin) :\n    CoerciveWeak.ExtendedCoerciveClause D.cert :=",
+            "line": 269
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CellLayerClosed.lean",
+            "fragment": "L269"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertReduction.gapTransferBridgeHolds_proof",
+        "module": "NavierStokes.Unforced.CellReduction.ReductionClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertReduction.gapTransferBridgeHolds_proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gapTransferBridgeHolds_proof : GapTransferBridgeHolds :=",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/ReductionClosed.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertReduction.formShiftBridgeHolds_proof",
+        "module": "NavierStokes.Unforced.CellReduction.ReductionClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertReduction.formShiftBridgeHolds_proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem formShiftBridgeHolds_proof : FormShiftBridgeHolds :=",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/ReductionClosed.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertReduction.frozenFormBridgeHolds_of_convection",
+        "module": "NavierStokes.Unforced.CellReduction.ReductionClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertReduction.frozenFormBridgeHolds_of_convection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenFormBridgeHolds_of_convection (hconv : ConvectionIdentityHolds) :\n    FrozenFormBridgeHolds :=",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/ReductionClosed.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertReduction.adjointQuadraticBridge_of",
+        "module": "NavierStokes.Unforced.CellReduction.AdjointQuadraticBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertReduction.adjointQuadraticBridge_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem adjointQuadraticBridge_of (hQ : AdjointQuadTermHolds) (hP : PeriodGlueHolds) :\n    AdjointQuadraticBridgeHolds := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/AdjointQuadraticBridge.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.AdjointDefect.adjointDefectBridge_of_pieces",
+        "module": "NavierStokes.Unforced.CellReduction.AdjointAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.AdjointDefect.adjointDefectBridge_of_pieces",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem adjointDefectBridge_of_pieces (h1 : RepresentationHolds) (h2 : PotentialBoundHolds)\n    (h3 : DualBoundedBoundHolds) (h4 : PinChargeHolds) (h5 : FreeShiftBoundHolds) : AdjointDefectBridgeHolds :=",
+            "line": 391
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/AdjointAssembly.lean",
+            "fragment": "L391"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.AdjointDefect.representationHolds_of_density",
+        "module": "NavierStokes.Unforced.CellReduction.AdjointRepresentation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.AdjointDefect.representationHolds_of_density",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem representationHolds_of_density (h : TestFieldDensityHolds) : RepresentationHolds := by",
+            "line": 1369
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/AdjointRepresentation.lean",
+            "fragment": "L1369"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.PotentialShape.potentialParts_holds",
+        "module": "NavierStokes.Unforced.CellReduction.PotentialPartsClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.PotentialShape.potentialParts_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem potentialParts_holds : PotentialPieces where",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/PotentialPartsClosed.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellReduction.Instantiation.offsetClause_holds_of",
+        "module": "NavierStokes.Unforced.CellReduction.InstOffsetClause"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellReduction.Instantiation.offsetClause_holds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem offsetClause_holds_of (hStep : StepPhaseHolds) (hPR : PressureFieldRegularHolds)\n    (hBall : OffsetBallIdentityHolds) : OffsetClauseHolds := by",
+            "line": 320
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/InstOffsetClause.lean",
+            "fragment": "L320"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellReduction.Instantiation.instantiation_holds_of_open",
+        "module": "NavierStokes.Unforced.CellReduction.InstAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellReduction.Instantiation.instantiation_holds_of_open",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem instantiation_holds_of_open (hstep : StepPhaseHolds) (hsmooth : MovedFieldJointSmoothHolds)\n    (hdecay : MovedFieldUniformDecayHolds) (hpin : PinValueContinuousHolds)\n    (hpreg : PressureFieldRegularHolds) : InstantiationHolds :=",
+            "line": 314
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/InstAssembly.lean",
+            "fragment": "L314"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.isExtendedCertificate_of_parts",
+        "module": "NavierStokes.Unforced.CellReduction.CellLayerBreakdownCompose"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.isExtendedCertificate_of_parts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isExtendedCertificate_of_parts (hI : CellReduction.Instantiation.InstantiationHolds) (hO : CellReduction.Instantiation.OffsetClauseHolds)\n    (hG : CertReduction.GapTransferBridgeHolds) (hF : CertReduction.FormShiftBridgeHolds) (hM : CertReduction.FrozenFormBridgeHolds)\n    (hQ : CertReduction.AdjointQuadraticBridgeHolds) (hA : AdjointDefect.AdjointDefectBridgeHolds)\n    (hAS : CellReduction.Instantiation.AdjointStructureHolds) (hSm : CertReduction.SmoothShiftPiecesHolds)\n    (hPN : PotentialShape.PotentialPieces)\n    {D : CellLayerData k C nE nM} {X : Instance.InstanceData k C nE nM}\n    {R : CellCalculus.CellCalculusEntry D} {T : TreeEntry D R} {Y : CellLayerEntries D R T} {N : CoerciveNumbers}\n    {B : ReductionEntries k} (h : CellSystemCondition D X R T Y N B) :\n    ∃ b : ℝ, IsExtendedCertificate ({ D.cert with decay := b } : ExtendedCertificateData k) := by",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/CellLayerBreakdownCompose.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.extendedCertificate_of_cell_system_condition",
+        "module": "NavierStokes.Unforced.CellReduction.CellLayerBreakdownClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.extendedCertificate_of_cell_system_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedCertificate_of_cell_system_condition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k)\n    (h : CellSystemCondition D X R T Y N B) : ExtendedCertificateHypothesis :=",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/CellLayerBreakdownClosed.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    }
+  ]
+}

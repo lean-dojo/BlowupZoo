@@ -1,0 +1,62 @@
+{
+  "id": "informal-openai-euler:a01",
+  "kind": "lemma",
+  "note": "Statement A.1 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 21,
+        "rect": [0.117158, 0.792812, 0.372556, 0.026576]
+      },
+      "title": "Statement A.1: Lemma 3.2(a): the mean inverse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.792812, 0.157411, 0.792812, 0.157411, 0.819388, 0.117158, 0.819388],
+            [0.17041, 0.792812, 0.489714, 0.792812, 0.489714, 0.819388, 0.17041, 0.819388]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.SobolevData.path_envelope_bounds",
+        "module": "Euler.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.SobolevData.path_envelope_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem path_envelope_bounds (E : SobolevData D ι q R)\n    (hCf1 : 1 ≤ E.Cf) (hCfT : Real.sqrt D.T ≤ E.Cf)\n    (directions : ι → ℝ^3) (hd : ∀ i, ‖directions i‖ ≤ 1)\n    {raw : VectorField} (G : Forcing D raw) (d : ℕ) (A : ℝ) (hA : 0 ≤ A)\n    (hb : ∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.path) n a ≤\n      A*majorant R d n) :\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.velocityPath) n a ≤\n      A*(E.velocityAmplitude*majorant R (d+2) n)) ∧\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.derivativePath) n a ≤\n      A*(E.derivativeAmplitude*majorant R (d+3) n)) ∧\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.pressureForcePath) n a ≤\n      A*(E.pressureAmplitude*majorant R (d+3) n)) := by",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    }
+  ]
+}

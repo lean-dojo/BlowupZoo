@@ -1,0 +1,467 @@
+{
+  "id": "informal-hou-luo:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, How fast the two moments grow: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.083773, 0.418811, 0.060402]
+      },
+      "title": "Section 7: How fast the two moments grow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.083773, 0.535327, 0.083773, 0.535327, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.401219, 0.119607, 0.401219, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.moment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.moment",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def moment (L : ℝ) (g : ℝ → ℝ) : ℝ := ∫ x in (0 : ℝ)..(L / 2), (g x - g 0) * cot (π * x / L)",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.mixedMoment",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def mixedMoment (L : ℝ) (f g : ℝ → ℝ) : ℝ :=\n  2 / π * ∫ x in (0 : ℝ)..(L / 2), (g x - g 0) * f x * cot (π * x / L)",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsAdmissible.mixedMoment_le",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsAdmissible.mixedMoment_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mixedMoment_le (ha : IsAdmissible L f g) (hL : 0 < L) (hf : ContDiff ℝ 1 f)\n    (hper : f.Periodic L) (hg : ContDiff ℝ 1 g) :\n    mixedMoment L f g ≤\n      -∫ x in (0 : ℝ)..(L / 2), logSinePotential L f x * deriv g x * cot (π * x / L) := by",
+            "line": 292
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L292"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsAdmissible.integral_velocity_mul_cot_mul_deriv_nonpos",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsAdmissible.integral_velocity_mul_cot_mul_deriv_nonpos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_velocity_mul_cot_mul_deriv_nonpos (ha : IsAdmissible L f g) (hL : 0 < L)\n    (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hg : ContDiff ℝ 1 g) :\n    ∫ x in (0 : ℝ)..(L / 2), logSinePotential L f x * cot (π * x / L) *\n      (deriv g x * f x + (g x - g 0) * deriv f x) ≤ 0 := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.pi_div_sq_mul_moment_sq_le",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.pi_div_sq_mul_moment_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pi_div_sq_mul_moment_sq_le (hL : 0 < L) (hg : ContDiff ℝ 1 g) :\n    π / L ^ 2 * moment L g ^ 2 ≤\n      ∫ x in (0 : ℝ)..(L / 2), (g x - g 0) * deriv g x * cot (π * x / L) := by",
+            "line": 159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsAdmissible.two_div_sq_mul_moment_sq_le",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsAdmissible.two_div_sq_mul_moment_sq_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem two_div_sq_mul_moment_sq_le (ha : IsAdmissible L f g) (hL : 0 < L)\n    (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hg : ContDiff ℝ 1 g) :\n    2 / L ^ 2 * moment L g ^ 2 ≤ 2 / π * ∫ x in (0 : ℝ)..(L / 2),\n      (-(logSinePotential L f x * deriv g x) * f x +\n        (g x - g 0) * (deriv g x - logSinePotential L f x * deriv f x)) * cot (π * x / L) := by",
+            "line": 474
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L474"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.exists_abs_integrand_le",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.exists_abs_integrand_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_abs_integrand_le (h : IsSolution L T ω θ) (hL : 0 < L) (hT : 0 < T)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) :\n    ∃ C, ∀ t ∈ Icc 0 T, ∀ x ∈ Ioc 0 (L / 2),\n      |(θ x t - θ 0 t) * cot (π * x / L)| ≤ C ∧\n      |(θ x t - θ 0 t) * ω x t * cot (π * x / L)| ≤ C ∧\n      |-(logSinePotential L (ω · t) x * deriv (θ · t) x * cot (π * x / L))| ≤ C ∧\n      |(-(logSinePotential L (ω · t) x * deriv (θ · t) x) * ω x t + (θ x t - θ 0 t) *\n        (deriv (θ · t) x - logSinePotential L (ω · t) x * deriv (ω · t) x)) *\n          cot (π * x / L)| ≤ C := by",
+            "line": 500
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L500"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.continuousOn_moment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.continuousOn_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuousOn_moment (h : IsSolution L T ω θ) (hL : 0 < L) (hT : 0 < T)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) :\n    ContinuousOn (fun t ↦ moment L (θ · t)) (Icc 0 T) := by",
+            "line": 537
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L537"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.continuousOn_mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.continuousOn_mixedMoment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuousOn_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L) (hT : 0 < T)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) :\n    ContinuousOn (fun t ↦ mixedMoment L (ω · t) (θ · t)) (Icc 0 T) := by",
+            "line": 551
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L551"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_moment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_moment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun s ↦ moment L (θ · s))\n      (-∫ x in (0 : ℝ)..(L / 2),\n        logSinePotential L (ω · t) x * deriv (θ · t) x * cot (π * x / L)) t := by",
+            "line": 574
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L574"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_mixedMoment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun s ↦ mixedMoment L (ω · s) (θ · s))\n      (2 / π * ∫ x in (0 : ℝ)..(L / 2),\n        (-(logSinePotential L (ω · t) x * deriv (θ · t) x) * ω x t +\n          (θ x t - θ 0 t) * (deriv (θ · t) x - logSinePotential L (ω · t) x * deriv (ω · t) x)) *\n            cot (π * x / L)) t := by",
+            "line": 608
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L608"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.mixedMoment_nonneg",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.mixedMoment_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mixedMoment_nonneg (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Icc 0 T) :\n    0 ≤ mixedMoment L (ω · t) (θ · t) :=",
+            "line": 566
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L566"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.mixedMoment_le_deriv_moment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.mixedMoment_le_deriv_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mixedMoment_le_deriv_moment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    mixedMoment L (ω · t) (θ · t) ≤ deriv (fun s ↦ moment L (θ · s)) t := by",
+            "line": 597
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L597"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.le_deriv_mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.le_deriv_mixedMoment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_deriv_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    2 / L ^ 2 * moment L (θ · t) ^ 2 ≤ deriv (fun s ↦ mixedMoment L (ω · s) (θ · s)) t := by",
+            "line": 646
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L646"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_integral_of_norm_le",
+        "module": "PDE.Analysis.Integration.BoundedIntegrand"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_integral_of_norm_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_integral_of_norm_le {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E]\n    {F F' : 𝕜 → ℝ → E} {C C' : ℝ} {t : 𝕜} {S : Set 𝕜} (hab : a ≤ b) (hS : S ∈ 𝓝 t)\n    (hF : ∀ s ∈ S, ContinuousOn (F s) (Ioc a b)) (hC : ∀ x ∈ Ioc a b, ‖F t x‖ ≤ C)\n    (hF' : ContinuousOn (F' t) (Ioc a b)) (hC' : ∀ s ∈ S, ∀ x ∈ Ioc a b, ‖F' s x‖ ≤ C')\n    (hderiv : ∀ s ∈ S, ∀ x ∈ Ioc a b, HasDerivAt (F · x) (F' s x) s) :\n    HasDerivAt (fun s ↦ ∫ x in a..b, F s x) (∫ x in a..b, F' t x) t := by",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/BoundedIntegrand.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.sq_integral_le_mul_integral_sq",
+        "module": "PDE.Analysis.Integration.DerivativeEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.sq_integral_le_mul_integral_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sq_integral_le_mul_integral_sq {q : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)\n    (hq : IntervalIntegrable q volume a b)\n    (hq2 : IntervalIntegrable (fun x ↦ q x ^ 2) volume a b) :\n    (∫ x in a..b, q x) ^ 2 ≤ (b - a) * ∫ x in a..b, q x ^ 2 := by",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/DerivativeEnergy.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    }
+  ]
+}

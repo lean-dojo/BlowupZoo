@@ -1,0 +1,82 @@
+{
+  "id": "ch1:inequality-d.18",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "A field of NumericalBounds: ∑_m c_m ∫₀^∞ |F̂_{m,j}(t, x)| dt < 100 at every point of the quadrant, for the budgets c_m of |a_m| ≤ c_m E* (5.88). With E₄ < E* it gives |Ŵ₂ⱼ| < 100 E*.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 155,
+        "rect": [0.175092, 0.692159, 0.443758, 0.016221]
+      },
+      "title": "Part I, the bound (D.18) of the finite-rank part",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [576, 576]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  finiteRankPart_lt : ∀ j, ∀ x ∈ quadrant, ∑ m, b.coefficient m * b.derivative m j 0 x < 100",
+            "line": 576
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L576"
+          }
+        }
+      }
+    }
+  ]
+}

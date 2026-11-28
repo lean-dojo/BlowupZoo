@@ -1,0 +1,116 @@
+{
+  "id": "ch1:lemma-a.2",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: For finitely many components along characteristics on [0, T] with E continuous and E(0) < E*: the forcing bound (A.10) at the times where E_max(t) < E*, and (A.11) with non-strict inequalities, give E(t) ≤ max(E(0), (1 − δ) E*) on [0, T] with δ = ε₀/(M + ε₀).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 128,
+        "rect": [0.155556, 0.128481, 0.717229, 0.290605]
+      },
+      "title": "Part I, Lemma A.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.128481, 0.761841, 0.128481, 0.761841, 0.149026, 0.155556, 0.149026],
+            [0.246379, 0.150902, 0.75362, 0.150902, 0.75362, 0.168981, 0.246379, 0.168981],
+            [0.800381, 0.151606, 0.844449, 0.151606, 0.844449, 0.167827, 0.800381, 0.167827],
+            [0.155556, 0.17208, 0.844448, 0.17208, 0.844448, 0.190159, 0.155556, 0.190159],
+            [0.155556, 0.187879, 0.812505, 0.187879, 0.812505, 0.205255, 0.155556, 0.205255],
+            [0.328408, 0.208492, 0.513162, 0.208492, 0.513162, 0.226572, 0.328408, 0.226572],
+            [0.381608, 0.219948, 0.427636, 0.219948, 0.427636, 0.232818, 0.381608, 0.232818],
+            [0.525981, 0.209197, 0.671598, 0.209197, 0.671598, 0.22738, 0.525981, 0.22738],
+            [0.601701, 0.222394, 0.629474, 0.222394, 0.629474, 0.235264, 0.601701, 0.235264],
+            [0.155556, 0.238038, 0.693022, 0.238038, 0.693022, 0.256119, 0.155556, 0.256119],
+            [0.422552, 0.258015, 0.452603, 0.258015, 0.452603, 0.271116, 0.422552, 0.271116],
+            [0.706709, 0.259163, 0.719735, 0.259163, 0.719735, 0.272033, 0.706709, 0.272033],
+            [0.155556, 0.261034, 0.424571, 0.261034, 0.424571, 0.279114, 0.155556, 0.279114],
+            [0.446065, 0.261034, 0.733317, 0.261034, 0.733317, 0.280337, 0.446065, 0.280337],
+            [0.727596, 0.261034, 0.872785, 0.261034, 0.872785, 0.279114, 0.727596, 0.279114],
+            [0.423987, 0.279486, 0.45117, 0.279486, 0.45117, 0.292356, 0.423987, 0.292356],
+            [0.792237, 0.29053, 0.844445, 0.29053, 0.844445, 0.306751, 0.792237, 0.306751],
+            [0.17509, 0.305625, 0.492044, 0.305625, 0.492044, 0.323001, 0.17509, 0.323001],
+            [0.312113, 0.324444, 0.335833, 0.324444, 0.335833, 0.337545, 0.312113, 0.337545],
+            [0.203485, 0.323706, 0.749073, 0.323706, 0.749073, 0.344914, 0.203485, 0.344914],
+            [0.312113, 0.345201, 0.335833, 0.345201, 0.335833, 0.358302, 0.312113, 0.358302],
+            [0.578518, 0.344462, 0.591543, 0.344462, 0.591543, 0.357332, 0.578518, 0.357332],
+            [0.329296, 0.345705, 0.750839, 0.345705, 0.750839, 0.365672, 0.329296, 0.365672],
+            [0.792237, 0.336798, 0.844445, 0.336798, 0.844445, 0.353019, 0.792237, 0.353019],
+            [0.155556, 0.367966, 0.610959, 0.367966, 0.610959, 0.386045, 0.155556, 0.386045],
+            [0.252936, 0.392378, 0.505837, 0.392378, 0.505837, 0.410842, 0.252936, 0.410842],
+            [0.518656, 0.393082, 0.586869, 0.393082, 0.586869, 0.410842, 0.518656, 0.410842],
+            [0.605539, 0.384572, 0.626156, 0.384572, 0.626156, 0.401948, 0.605539, 0.401948],
+            [0.641119, 0.393082, 0.652177, 0.393082, 0.652177, 0.409303, 0.641119, 0.409303],
+            [0.586809, 0.401711, 0.644888, 0.401711, 0.644888, 0.419086, 0.586809, 0.419086],
+            [0.664997, 0.392378, 0.747066, 0.392378, 0.747066, 0.409303, 0.664997, 0.409303],
+            [0.792232, 0.393082, 0.844439, 0.393082, 0.844439, 0.409303, 0.792232, 0.409303]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.bootstrap_le_max",
+        "module": "PDE.Hyperbolic.Transport.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.bootstrap_le_max",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bootstrap_le_max {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*}\n    {D : ∀ i, Set (X i)} {f a forcing : ∀ i, X i → ℝ → ℝ} {a₁ a₂ a₃ : ∀ i, ι → X i → ℝ → ℝ}\n    {μ : ι → ℝ} {E : ℝ → ℝ≥0∞} {T Estar ε₀ M : ℝ} (hμ : ∀ i, 0 < μ i)\n    (hsol : ∀ i, SolvesAlongPaths (D i) (a i) (forcing i) (f i) 0 T)\n    (hE_eq : ∀ t ∈ Icc 0 T, E t = ⨆ i, ⨆ p ∈ D i, ENNReal.ofReal (μ i * |f i p t|))\n    (hE : ContinuousOn E (Icc 0 T))\n    (hforcing : ∀ t ∈ Icc 0 T, runningMax E t < ENNReal.ofReal Estar → ∀ i, ∀ p ∈ D i,\n      μ i * |forcing i p t| ≤ ∑ j ∈ Finset.univ.erase i, (|a₁ i j p t| * (runningMax E t).toReal +\n      |a₂ i j p t| * (runningMax E t).toReal ^ 2 + |a₃ i j p t|))\n    (hdiag : ∀ t ∈ Icc 0 T, ∀ i, ∀ p ∈ D i, ε₀ ≤ a i p t * Estar - ∑ j ∈ Finset.univ.erase i,\n      (|a₁ i j p t| * Estar + |a₂ i j p t| * Estar ^ 2 + |a₃ i j p t|))\n    (hM : ∀ t ∈ Icc 0 T, ∀ i, ∀ p ∈ D i, ∑ j ∈ Finset.univ.erase i,\n      (|a₁ i j p t| * Estar + |a₂ i j p t| * Estar ^ 2 + |a₃ i j p t|) ≤ M)\n    (hε₀ : 0 < ε₀) (hM₀ : 0 ≤ M) (h0 : E 0 < ENNReal.ofReal Estar) :\n  …",
+            "line": 562,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/Bootstrap.lean",
+            "fragment": "L562"
+          }
+        }
+      }
+    }
+  ]
+}

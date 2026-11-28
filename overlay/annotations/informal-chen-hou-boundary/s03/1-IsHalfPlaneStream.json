@@ -1,0 +1,521 @@
+{
+  "id": "informal-chen-hou-boundary:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Fixing the moving scales: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116516, 0.598018, 0.328444, 0.060402]
+      },
+      "title": "Section 3: Fixing the moving scales",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.598018, 0.44496, 0.598018, 0.44496, 0.628899, 0.153798, 0.628899],
+            [0.116516, 0.633852, 0.346077, 0.633852, 0.346077, 0.65842, 0.116516, 0.65842]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Velocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsHalfPlaneStream (ω ψ : ℝ^2 → ℝ) : Prop where\n  /-- The stream function is `C²` on the closed upper half-plane. -/\n  contDiffOn : ContDiffOn ℝ 2 ψ {x | 0 ≤ x 1}\n  /-- Poisson equation on the open upper half-plane. -/\n  poisson : ∀ x ∈ upperHalfPlane, -laplacian ψ x = ω x\n  /-- Dirichlet condition on the boundary. -/\n  boundary : ∀ x₁ : ℝ, ψ (horizontalBoundaryPoint x₁) = 0\n  /-- Oddness in `x₁` on the closed upper half-plane. -/\n  odd : IsTangentiallyOdd ψ\n  /-- Growth slower than `|x|²` on the closed upper half-plane. -/\n  growth : ψ =o[Filter.cocompact (ℝ^2) ⊓ Filter.principal {x | 0 ≤ x 1}] (fun x ↦ ‖x‖ ^ 2)",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Velocity.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FrozenProfile where\n  /-- The profile vorticity `ω̄`, odd in `x₁`. -/\n  vorticity : ℝ^2 → ℝ\n  /-- The profile temperature `θ̄`, even in `x₁` and zero on the vertical axis. -/\n  temperature : ℝ^2 → ℝ\n  /-- The exact stream function `ψ̄`: `-Δψ̄ = ω̄` on the upper half-plane, `ψ̄ = 0` on the\n  boundary, and `∇^⊥ψ̄` is the Biot-Savart velocity of `ω̄`. -/\n  streamFunction : ℝ^2 → ℝ\n  /-- The numerical stream function `φ̄^N` of Part I (7.12). -/\n  numericalStream : ℝ^2 → ℝ\n  /-- The far-field exponent `ᾱ₁` of Part I (7.1), close to but not equal to `c̄_ω / c̄_l`. -/\n  farFieldExponent : ℝ",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.spatialRate",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.spatialRate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def spatialRate : ℝ :=\n  2 * xxDerivAtOrigin P.temperature / xDerivAtOrigin P.vorticity",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.vorticityRate",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.vorticityRate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def vorticityRate : ℝ :=\n  P.spatialRate / 2 + originLimit (P.velocityDeriv 0 0)",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.residual",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.residual",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def residual : PerturbationState where\n  omega := P.vorticityResidual\n  eta := partialDerivWithin 0 P.temperatureResidual {y | 0 ≤ y 1}\n  xi := partialDerivWithin 1 P.temperatureResidual {y | 0 ≤ y 1}",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonError",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonError",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def poissonError (x : ℝ^2) : ℝ :=\n  P.vorticity x + laplacianWithin P.numericalStream {y | 0 ≤ y 1} x",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.PerturbationState",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Perturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.PerturbationState",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PerturbationState where\n  /-- The vorticity component `ω`. -/\n  omega : ℝ^2 → ℝ\n  /-- The component `η`, the horizontal temperature derivative `θ_x` for a full perturbation. -/\n  eta : ℝ^2 → ℝ\n  /-- The component `ξ`, the vertical temperature derivative `θ_y` for a full perturbation. -/\n  xi : ℝ^2 → ℝ",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Perturbation.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.perturbation",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.perturbation",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def perturbation (P : FrozenProfile) (sol : VorticityStreamFields) (t : ℝ) :\n    PerturbationState :=\n  PerturbationState.ofScalars (fun x ↦ sol.vorticity x t - P.vorticity x)\n    (fun x ↦ sol.temperature x t - P.temperature x)",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.holderWeight",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.holderWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def holderWeight (i : Fin 3) (x : ℝ^2) : ℝ :=\n  ∑ k : Fin 4, (holderWeightCoeff i k : ℝ) * ‖x‖ ^ (holderWeightExponent i k : ℝ)",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.holderGap",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.holderGap",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def holderGap (i : Fin 3) : ℝ^2 → ℝ :=\n  anisotropicWeight fun j ↦ (holderGapCoeff i j : ℝ)",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.decayWeight",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.decayWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def decayWeight (i : Fin 3) (x : ℝ^2) : ℝ :=\n  |x 0| ^ (-(1 / 2) : ℝ) *\n      ∑ k : Fin 3, (decayCoeff i (Fin.castLE (by norm_num) k) : ℝ) *\n        ‖x‖ ^ (decayExponent i (Fin.castLE (by norm_num) k) : ℝ) +\n    ∑ k : Fin 2, (decayCoeff i (Fin.natAdd 3 k) : ℝ) *\n      ‖x‖ ^ (decayExponent i (Fin.natAdd 3 k) : ℝ)",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.growWeight",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.growWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def growWeight (i : Fin 3) (x : ℝ^2) : ℝ :=\n  decayWeight i x +\n    ∑ k : Fin 2, (growCoeff i k : ℝ) * ‖x‖ ^ (growWeightExponent i k : ℝ)",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.axisWeight",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.axisWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def axisWeight (x : ℝ^2) : ℝ :=\n  holderWeight 0 x * |x 0| ^ (-(1 / 2) : ℝ)",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.odeCutoff",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.odeCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def odeCutoff (x : ℝ^2) : ℝ :=\n  1 - (1 - Real.smoothTransition ((x 0 - odeCutoffScale 0) / odeCutoffScale 0)) *\n    (1 - Real.smoothTransition ((x 1 - odeCutoffScale 1) / odeCutoffScale 1))",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.strainAtOrigin",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Norms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.strainAtOrigin",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def strainAtOrigin (f : ℝ^2 → ℝ) : ℝ :=\n  -(4 / Real.pi) * ∫ y in quadrant, strainKernel y * f y",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Norms.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.weightedNorm",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.weightedNorm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def weightedNorm (f ρ : ℝ^2 → ℝ) : ℝ≥0∞ :=\n  supNormOn quadrant (fun x ↦ f x * ρ x)",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.weightedHolder",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.weightedHolder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def weightedHolder (i : Fin 3) (f : ℝ^2 → ℝ) : ℝ≥0∞ :=\n  HolderSpace.weightedSeminorm (holderGap i) quadrant (fun x ↦ f x * holderWeight i x)",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.energyThreshold",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Parameters"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.energyThreshold",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energyThreshold : ℚ := 5 / 1000000",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Parameters.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    }
+  ]
+}

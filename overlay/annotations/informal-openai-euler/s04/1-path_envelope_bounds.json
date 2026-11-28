@@ -1,0 +1,442 @@
+{
+  "id": "informal-openai-euler:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, Keeping the initial mean inside the ball: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116516, 0.212732, 0.502122, 0.060401]
+      },
+      "title": "Section 4: Keeping the initial mean inside the ball",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.212732, 0.618638, 0.212732, 0.618638, 0.243612, 0.153798, 0.243612],
+            [0.116516, 0.248565, 0.382804, 0.248565, 0.382804, 0.273133, 0.116516, 0.273133]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.SobolevData.path_envelope_bounds",
+        "module": "Euler.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.SobolevData.path_envelope_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem path_envelope_bounds (E : SobolevData D ι q R)\n    (hCf1 : 1 ≤ E.Cf) (hCfT : Real.sqrt D.T ≤ E.Cf)\n    (directions : ι → ℝ^3) (hd : ∀ i, ‖directions i‖ ≤ 1)\n    {raw : VectorField} (G : Forcing D raw) (d : ℕ) (A : ℝ) (hA : 0 ≤ A)\n    (hb : ∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.path) n a ≤\n      A*majorant R d n) :\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.velocityPath) n a ≤\n      A*(E.velocityAmplitude*majorant R (d+2) n)) ∧\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.derivativePath) n a ≤\n      A*(E.derivativeAmplitude*majorant R (d+3) n)) ∧\n    (∀ n a, block directions q (fun b : ℝ^3 ↦ pathTranslation D.T b G.pressureForcePath) n a ≤\n      A*(E.pressureAmplitude*majorant R (d+3) n)) := by",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.Budget.grade_profile_bounds",
+        "module": "Euler.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.Budget.grade_profile_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem grade_profile_bounds (P : ℝ) [Fact (0 < P)] {raw : VectorField}\n    (G : Forcing D raw) (F : Euler.PacketCylinderField.Field P D.T raw)\n    (p d : ℕ) (A H₀ : ℝ) (hA : 0 ≤ A) (hH₀ : 0 ≤ H₀)\n    (hF : F.WordBound q R (A * H₀ ^ (2 * p - 2)) d) :\n    (G.vectorCylinderField P).WordBound q R ((A*B.velocityCost)*H₀^(2*p-2)) (d+3) ∧\n    (G.vectorDerivativeCylinderField P).WordBound q R ((A*B.derivativeCost)*H₀^(2*p-2)) (d+3) ∧\n    (G.pressureGradientCylinderField P).WordBound q R ((A*B.pressureGradientCost)*H₀^(2*p-2))\n    (d+3) := by",
+            "line": 389
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean.lean",
+            "fragment": "L389"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanBoundary.boundaryOperator",
+        "module": "Euler.Mean.Boundary.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanBoundary.boundaryOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def boundaryOperator (χ : Cutoff) : L2 →L[ℝ] L2 := (cutoffCurl χ).comp (weakPotential χ)",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Boundary/Operator.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanBoundary.boundaryOperator_positive",
+        "module": "Euler.Mean.Boundary.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanBoundary.boundaryOperator_positive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boundaryOperator_positive (χ : Cutoff) (z : L2) :\n    0 ≤ ⟪boundaryOperator χ z, z⟫_ℝ := by",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Boundary/Operator.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanBoundary.boundaryOperator_solenoidal",
+        "module": "Euler.Mean.Boundary.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanBoundary.boundaryOperator_solenoidal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boundaryOperator_solenoidal (χ : Cutoff) (z : L2) :\n    boundaryOperator χ z ∈ solenoidalSpace :=",
+            "line": 260
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Boundary/Operator.lean",
+            "fragment": "L260"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanBoundary.boundaryOperator_supported",
+        "module": "Euler.Mean.Boundary.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanBoundary.boundaryOperator_supported",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem boundaryOperator_supported (χ : Cutoff) (z : L2) :\n    boundaryOperator χ z ∈ supportedSpace χ :=",
+            "line": 311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Boundary/Operator.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanCutoffCurl.cutoff_curl_bound",
+        "module": "Euler.Mean.Localization.Cutoff.CurlBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanCutoffCurl.cutoff_curl_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cutoff_curl_bound (ψ : ℝ^3 → ℝ) (φ : ℝ^3 → ℝ^3)\n    (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)\n    (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :\n    lpNorm (vectorCurl (fun x ↦ ψ x • φ x)) 2 volume ≤\n      cutoffCurlConstant * (lpNorm ψ ∞ volume + lpNorm (∇ ψ) 3 volume) *\n        lpNorm (fderiv ℝ φ) 2 volume := by",
+            "line": 202
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Localization/Cutoff/CurlBound.lean",
+            "fragment": "L202"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerMeanHarmonic.localL2Energy_ball_le",
+        "module": "Euler.Mean.Boundary.Regularity.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerMeanHarmonic.localL2Energy_ball_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem localL2Energy_ball_le (χ : Cutoff) (R : ℝ) (hR : 0 < R) (z : L2)\n    (hz : z ∈ solenoidalSpace)\n    (hχ : ∀ x ∈ Metric.ball (0 : ℝ^3) R, χ.field x = 1)\n    (r : ℝ) (hr : 0 ≤ r) (hrquarter : r ≤ 1 / 4) :\n    localL2Energy (Metric.ball (0 : ℝ^3) (R*r)) z ≤\n      boundaryLocalizationC1 * ‖weakPotential χ z‖^2 +\n      boundaryLocalizationC2 * r^3 * ‖z‖^2 := by",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Boundary/Regularity/Localization.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanSourceInverse.sourceMeanSolver",
+        "module": "Euler.Mean.Source.VariationalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanSourceInverse.sourceMeanSolver",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def sourceMeanSolver : TimeLp T L2 →L[ℝ] meanDerivatives T hT FInv :=\n  meanSolver T hT FInv H (coefficientOperator M hM C hC)\n    (boundaryOperator (scaledCutoff ℓ hℓ)) L K (effectiveNegativeBound Be Bc r)\n    hK (effectiveNegativeBound_nonneg Be Bc r hBe hBc hr) hF0 hH\n    (scaled_mean_boundary_lower_bound ℓ hℓ M hM C hC Be Bc L r hBe hBc hL hr hrquarter hext hcore)\n    (smallness_effectiveNegativeBound T K Be Bc r hsmall)",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Source/VariationalInverse.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanVariationalInverse.meanWeakSolution_strong",
+        "module": "Euler.Mean.Strong.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanVariationalInverse.meanWeakSolution_strong",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanWeakSolution_strong\n    (hF : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT F) (F₁ t) (Icc (0 : ℝ) T) t)\n    (hF₁ : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT F₁) (F₂ t) (Icc (0 : ℝ) T) t)\n    (hInv : ∀ (t : Icc (0 : ℝ) T) (x : L2), FInv t (F t x) = x)\n    (hRight : ∀ (t : Icc (0 : ℝ) T) (x : L2), F t (FInv t x) = x)\n    (hFInv₀ : FInv ⟨0, le_rfl, hT⟩ = ContinuousLinearMap.id ℝ L2)\n    (hF₁₀ : F₁ ⟨0, le_rfl, hT⟩ = M0)\n    (hODE : ∀ t, F₂ t = -(H t).comp (F t))\n    (hAσ : ∀ z : L2, z ∈ solenoidalSpace → A z ∈ solenoidalSpace)\n    (u : meanDerivatives T hT FInv) (f : TimeLp T L2)\n    (hu : ∀ w : meanDerivatives T hT FInv,\n      ⟪(u : TimeLp T L2), (w : TimeLp T L2)⟫_ℝ-\n  …",
+            "line": 134,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Strong/Equation.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanSourceInverse.sourceMeanSolver_strong",
+        "module": "Euler.Mean.Source.Strong.Inverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanSourceInverse.sourceMeanSolver_strong",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourceMeanSolver_strong (T : ℝ) (hT : 0 ≤ T) (ℓ : ℝ) (hℓ : 0 < ℓ)\n    (M : ℝ^3 → ℝ^3 →L[ℝ] ℝ^3) (hM : AEStronglyMeasurable M volume)\n    (C : ℝ≥0) (hC : ∀ x, ‖M x‖ ≤ C)\n    (Be Bc L r : ℝ) (hBe : 0 ≤ Be) (hBc : 0 ≤ Bc)\n    (hL : boundaryLocalizationC1 * Bc ≤ L) (hr : 0 ≤ r) (hrquarter : r ≤ 1 / 4)\n    (hext : ∀ x, r ≤ ‖ℓ • x‖ → ∀ v : ℝ^3, -Be * ‖v‖^2 ≤ ⟪M x v, v⟫_ℝ)\n    (hcore : ∀ x, ‖ℓ • x‖ < r → ∀ v : ℝ^3, -Bc * ‖v‖^2 ≤ ⟪M x v, v⟫_ℝ)\n    (FInv F F₁ F₂ H : C(Icc (0 : ℝ) T, L2 →L[ℝ] L2)) (K : ℝ) (hK : 0 ≤ K)\n    (hF0 : FInv ⟨0, le_rfl, hT⟩ = ContinuousLinearMap.id ℝ L2)\n    (hH : ∀ t z, ⟪H t z, z⟫_ℝ ≤ K*‖z‖^2)\n    (hsmall : K*(T^2/2) + Be*T + boundaryLocalizationC2*Bc*r^3*T ≤ 1/2)\n    (hF : ∀ t : Icc (0 : ℝ) T,\n      HasDerivWithinAt (extendPath T hT F) (F₁ t) (Icc (0 : ℝ) T) t)\n    (hF₁ : ∀ t : Icc (0 : ℝ) T,\n  …",
+            "line": 107,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Source/Strong/Inverse.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.Forcing.equation",
+        "module": "Euler.Mean.Packets.Data.Provider"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.Forcing.equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem equation (t : Icc (0 : ℝ) D.T) (x : ℝ^3) (θ : ℝ) :\n    G.vectorDerivative (t,(x,θ))+D.strain (t,(x,θ)) (G.vector (t,(x,θ)))+\n      (D.inverseFrame (t,(x,θ))).adjoint (∇ (fun y ↦ G.scalar (t,(y,θ))) x) =\n        raw (t,(x,θ)) := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Packets/Data/Provider.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.meanSolve_initial_support",
+        "module": "Euler.Mean.Packets.Data.Contract"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.meanSolve_initial_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanSolve_initial_support (θ : ℝ) :\n    tsupport (fun x ↦ (meanSolve D raw).1 (0,(x,θ))) ⊆ {x : ℝ^3 | ‖D.ℓ • x‖ ≤ 2} := by",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Packets/Data/Contract.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.meanSolve_zero_initial",
+        "module": "Euler.Mean.Packets.Symmetry.InitialZero"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.meanSolve_zero_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanSolve_zero_initial (D : Data) (hL : D.L = 0) (raw : VectorField)\n    (h : Nonempty (Forcing D raw)) (x : ℝ^3) (θ : ℝ) :\n    (meanSolve D raw).1 (0,(x,θ)) = 0 := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Packets/Symmetry/InitialZero.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.MeanPacketProvider.Data.sourceForm_eq_momentum",
+        "module": "Euler.Mean.Packets.Data.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.MeanPacketProvider.Data.sourceForm_eq_momentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourceForm_eq_momentum :\n    Euler.MeanSourceFixedInverse.sourceFixedForm D.T D.T_pos.le D.ℓ D.ℓ_pos D.F D.F₁ D.H D.M0\n        D.L =\n      Euler.MeanFixedSpaceInverse.meanMomentumOperator D.T D.T_pos.le D.opF D.opF₁\n        (boundaryOperator (scaledCutoff D.ℓ D.ℓ_pos)) D.L := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Mean/Packets/Data/Basic.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    }
+  ]
+}

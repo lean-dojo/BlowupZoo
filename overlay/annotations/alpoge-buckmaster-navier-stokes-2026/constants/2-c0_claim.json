@@ -1,0 +1,188 @@
+{
+  "id": "ab-ns:constants",
+  "relation": "relatedMatch",
+  "note": "NavierStokes.Unforced.c1_floor (in part): Every cell system has c₁ ≥ 50/3. Lean knows no cell system, so the bound holds vacuously until one is checked. NavierStokes.Unforced.c0_claim, NavierStokes.Unforced.c2_claim, NavierStokes.Unforced.cL_claim, NavierStokes.Unforced.M_claim, NavierStokes.Unforced.eps_claim (related): Each turns a proved bound into the strict bound of the passage, for every cell system: c₀ > 81.64, c₂ > 129, c_L > 98.3, M < 0.01695 and ε < 0.0075. The command at the end of the module writes the theorems NavierStokes.Unforced.certified.ab.claim.c0 to NavierStokes.Unforced.certified.ab.claim.eps, which prove the five bounds from c₀ ≥ 81.6498, c₂ ≥ 129.099, c_L ≥ 98.3164, M ≤ 0.0169423 and ε ≤ 0.00748152, derived from (B.22), (7.21), (7.25) and (7.27) for all values of their inputs.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 70,
+        "rect": [0.132026, 0.522075, 0.735947, 0.037844]
+      },
+      "title": "The constants that the conditions fix",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.274418, 0.522075, 0.732696, 0.522075, 0.732696, 0.543502, 0.274418, 0.543502],
+            [0.715781, 0.524873, 0.867973, 0.524873, 0.867973, 0.546185, 0.715781, 0.546185],
+            [0.132026, 0.541226, 0.833594, 0.541226, 0.833594, 0.559919, 0.132026, 0.559919]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.c0_claim",
+        "module": "NavierStokes.Unforced.Constants"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.c0_claim",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[closes ab.claim.c0] theorem c0_claim (y : ℝ) (hy : ab.c0.holds y) (h : 81.64 < y) :\n    ab.claim.c0.holds := fun s ↦ h.trans_le (hy s)",
+            "line": 487
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Constants.lean",
+            "fragment": "L487"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.c2_claim",
+        "module": "NavierStokes.Unforced.Constants"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.c2_claim",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[closes ab.claim.c2] theorem c2_claim (y : ℝ) (hy : ab.c2.holds y) (h : 129 < y) :\n    ab.claim.c2.holds := fun s ↦ h.trans_le (hy s)",
+            "line": 491
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Constants.lean",
+            "fragment": "L491"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.cL_claim",
+        "module": "NavierStokes.Unforced.Constants"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.cL_claim",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[closes ab.claim.cL] theorem cL_claim (y : ℝ) (hy : ab.cL.holds y) (h : 98.3 < y) :\n    ab.claim.cL.holds := fun s ↦ h.trans_le (hy s)",
+            "line": 495
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Constants.lean",
+            "fragment": "L495"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.M_claim",
+        "module": "NavierStokes.Unforced.Constants"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.M_claim",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[closes ab.claim.M] theorem M_claim (m : ℝ) (hm : ab.M.holds m) (h : m < 0.01695) :\n    ab.claim.M.holds := fun s ↦ (hm s).trans_lt h",
+            "line": 499
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Constants.lean",
+            "fragment": "L499"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.eps_claim",
+        "module": "NavierStokes.Unforced.Constants"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.eps_claim",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[closes ab.claim.eps] theorem eps_claim (m : ℝ) (hm : ab.eps.holds m) (h : m < 0.0075) :\n    ab.claim.eps.holds := fun s ↦ (hm s).trans_lt h",
+            "line": 503
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Constants.lean",
+            "fragment": "L503"
+          }
+        }
+      }
+    }
+  ]
+}

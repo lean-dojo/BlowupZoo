@@ -1,0 +1,89 @@
+{
+  "id": "informal-openai-euler:a07",
+  "kind": "lemma",
+  "note": "Statement A.7 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.117158, 0.360107, 0.444248, 0.026576]
+      },
+      "title": "Statement A.7: The choice of the scales (§5.2 and §5.5)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.360107, 0.157411, 0.360107, 0.157411, 0.386683, 0.117158, 0.386683],
+            [0.17041, 0.360107, 0.561406, 0.360107, 0.561406, 0.386683, 0.17041, 0.386683]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInductionScales.exists_scales",
+        "module": "Euler.Construction.Scales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInductionScales.exists_scales",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_scales (c B : ℝ) (hc : 0 ≤ c) : Nonempty (Scales c B) := by",
+            "line": 221
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Scales.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInductionScales.Scales",
+        "module": "Euler.Construction.Scales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInductionScales.Scales",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Scales (c B : ℝ) where\n  /-- The index of the first stage. -/\n  J : ℕ\n  /-- The first-packet frequency power `D_k` of (5.3): the first parent frequency is\n  `k_{J-1} = X^D`. -/\n  D : ℕ\n  /-- The base scale `x0`, the first term of the scale sequence. -/\n  X : ℝ\n  /-- The budget bounding every small series of stage costs. -/\n  δ : ℝ\n  /-- The first stage index is at least three. -/\n  stage_large : 3 ≤ J\n  /-- The base power is at least `1334`. -/\n  base_power : 1334 ≤ D\n  /-- The base scale is at least eight. -/\n  x_large : 8 ≤ X\n  /-- The budget is at most `1/16`. -/\n  delta_small : δ ≤ 1/16\n  /-- The budget is at most the activation margin. -/\n  delta_activation : δ ≤ activationMargin\n  /-- The budget is small against the geometry constant. -/\n  delta_geometry : 1000000*geometryConstant*δ ≤ 1\n  /-- The normal-form bounds of the source scales. -/\n  normalForm : NormalFormBounds J D 4 c X δ\n  /-- The guards of the first stage. -/\n  first : FirstScaleGuards J D X\n  /-- Every stage frequency satisfies the universal frequency bounds. -/\n  normal_frequency : ∀ n, UniversalFrequency (frequency J X n)\n  /-- Every parent frequency is at least the floor `B`. -/\n  previous_floor : ∀ n, B ≤ previousFrequency J D X n\n  /-- The frequency costs sum to at most `δ`. -/\n  frequency_series : SmallSeries\n    ((Euler.NormalPacketParameters.frequencySpec 4).cost J (scaleSequence J X)) δ\n  /-- The activation costs sum to at most `δ`. -/\n  activation_series : SmallSeries\n    ((activationCostSpec frameConstant frame_properties.1).cost J (scaleSequence J X)) δ\n  /-- The correction errors `k_j^{-1/4}` sum to at most `δ`. -/\n  correction_series : SmallSeries (fun n ↦ (frequency J X n)^(-(1/4 : ℝ))) δ\n  /-- The bad-interval costs sum to at most `δ`. -/\n  bad_series : SmallSeries\n    (badCost J 4 gradientConstant gradientConstant hessianConstant 80 (scaleSequence J X)) δ\n  /-- The good-interval costs sum to at most `δ`. -/\n  good_series : SmallSeries\n    (fun n ↦ 2*gradientConstant*Euler.PacketGeometryLowBounds.goodRatio*\n      goodCost J (scaleSequence J X) n) δ\n  /-- The renewal costs sum to at most `1/4`. -/\n  renewal_series : SmallSeries (renewalCost J D 4 c frameConstant X) (1/4)\n  /-- The base horizon is at most one. -/\n  time_small : baseHorizon J X ≤ 1\n  /-- The base localization cost is at most `1/2`. -/\n  localized : baseGuardCost J (initialCoefficientCost+1) (initialCoefficientCost+1)\n    gradientConstant boundaryLocalizationC2 X ≤ 1/2",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Scales.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    }
+  ]
+}

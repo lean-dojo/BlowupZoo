@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-navier-stokes:a07",
+  "kind": "lemma",
+  "note": "Statement A.7 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 51,
+        "rect": [0.117158, 0.841068, 0.414145, 0.026576]
+      },
+      "title": "Statement A.7: Proposition 9.6: one correction cycle",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.841068, 0.157411, 0.841068, 0.157411, 0.867644, 0.117158, 0.867644],
+            [0.17041, 0.841068, 0.531303, 0.841068, 0.531303, 0.867644, 0.17041, 0.867644]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CorrectionAnalyticStep.step",
+        "module": "NavierStokes.Iteration.Correction.Analytic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CorrectionAnalyticStep.step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem step (D : StaticData G h index axial r c κ)\n    (H : CycleAnalyticInvariant G c primary P S σ x)\n    (hσ : 1 / 5 ≤ σ) (hκsmall : κ ≤ 1 / 200)\n    (d : StepData G h index axial particular signed r c x primary P S D H hσ) :\n    StepResult G h index axial particular signed r c x primary P S (σ := σ) (κ := κ) := by",
+            "line": 632
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Correction/Analytic.lean",
+            "fragment": "L632"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ExponentLedger.stageParameter",
+        "module": "NavierStokes.Iteration.Cycle.ExponentLedger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ExponentLedger.stageParameter",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stageParameter (n : ℕ) : ℝ := 1 / 5 + (n : ℝ) / 10",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Cycle/ExponentLedger.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCyclePreservation.next_runInvariant",
+        "module": "NavierStokes.Actual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCyclePreservation.next_runInvariant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem next_runInvariant {B N0 : ℕ} {σ : ℝ} {x : CycleState (Index B N0)}\n    (R : RunInvariant σ x) (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0)\n    (hσ : 1 / 5 ≤ σ) :\n    RunInvariant (σ+1/10)\n      (x.step (SelectedCycleParameters.fixedParameters B N0)\n        (SelectedPrimary.commonContext B)) := by",
+            "line": 563
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual.lean",
+            "fragment": "L563"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCyclePreservation.state_runInvariant",
+        "module": "NavierStokes.Actual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCyclePreservation.state_runInvariant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem state_runInvariant (B N0 : ℕ)\n    (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0) (j : ℕ) :\n    RunInvariant (SelectedIterationLedger.sigma j) (state B N0 j) := by",
+            "line": 580
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual.lean",
+            "fragment": "L580"
+          }
+        }
+      }
+    }
+  ]
+}

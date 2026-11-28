@@ -1,0 +1,116 @@
+{
+  "id": "informal-de-gregorio:a09",
+  "kind": "lemma",
+  "note": "Statement A.9 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 36,
+        "rect": [0.117158, 0.310294, 0.378905, 0.026576]
+      },
+      "title": "Statement A.9: The solution for all rescaled time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.310294, 0.157411, 0.310294, 0.157411, 0.33687, 0.117158, 0.33687],
+            [0.17041, 0.310294, 0.496063, 0.310294, 0.496063, 0.33687, 0.17041, 0.33687]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds",
+        "module": "DeGregorio.Dynamics.Continuation.GlobalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.exists_global_of_fixed_profile_bounds\n    {ε : ℝ} (p : LocalInitialization ε) (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ < maxForcingEnergy) :\n    ∃ g : GlobalNormalizedH2Trajectory p.datum, ∀ t ∈ Ico 0 p.duration,\n      (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n      (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t := by",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.exists_normalized_local_trajectory_below_threshold",
+        "module": "DeGregorio.Dynamics.Initialization.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.exists_normalized_local_trajectory_below_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_normalized_local_trajectory_below_threshold :\n    Nonempty (LocalInitialization (Certificates.energyThreshold ^ 2)) :=",
+            "line": 205
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/Basic.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.GlobalNormalizedH2Trajectory",
+        "module": "DeGregorio.Dynamics.Continuation.Maximal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.GlobalNormalizedH2Trajectory",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GlobalNormalizedH2Trajectory (w₀ : ℝ → ℝ) where\n  /-- The coupled vorticity and velocity. -/\n  fields : Fields\n  /-- The common endpoint normalization rate. -/\n  rate : ℝ → ℝ\n  /-- Every finite slab `[0, T]` is a normalized local trajectory. -/\n  trajectory : ∀ T : ℝ, 0 < T → IsNormalizedLocalTrajectory w₀ fields rate T\n  /-- The vorticity slices as L² classes. -/\n  base : ℝ → DerivLp 1 2 univ\n  /-- On each finite horizon the slices lie in one H² ball with support in\n  `[-10, 10]`; the radius may depend on the horizon. -/\n  locally_bounded : ∀ T : ℝ, 0 < T → ∃ B : NNReal, ∀ t ∈ Icc 0 T,\n    base t ∈ supportedHkBaseBall 1 2 univ\n      (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-10) 10) B\n  /-- The same fields are represented by the Sobolev base. -/\n  representative : ∀ t : ℝ, 0 ≤ t →\n    (oneDimensionalPushforwardL2 (base t) : ℝ → ℝ) =ᵐ[volume]\n      fun x ↦ fields.vorticity x t",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Maximal.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    }
+  ]
+}

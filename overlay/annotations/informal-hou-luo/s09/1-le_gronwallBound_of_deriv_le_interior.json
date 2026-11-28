@@ -1,0 +1,143 @@
+{
+  "id": "informal-hou-luo:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, The constant in the velocity estimate: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116498, 0.083773, 0.475136, 0.060402]
+      },
+      "title": "Section 9: The constant in the velocity estimate",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.083773, 0.591634, 0.083773, 0.591634, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.454634, 0.119607, 0.454634, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.le_gronwallBound_of_deriv_le_interior",
+        "module": "PDE.Analysis.Evolution.Time.GronwallInterior"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.le_gronwallBound_of_deriv_le_interior",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_gronwallBound_of_deriv_le_interior\n    {e : ℝ → ℝ} {a b δ K ε : ℝ}\n    (he : ContinuousOn e (Icc a b))\n    (hd : ∀ t ∈ Ioo a b, DifferentiableAt ℝ e t)\n    (ha : e a ≤ δ)\n    (hbound : ∀ t ∈ Ioo a b, deriv e t ≤ K * e t + ε) :\n    ∀ t ∈ Icc a b, e t ≤ gronwallBound δ K ε (t - a) := by",
+            "line": 31
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/GronwallInterior.lean",
+            "fragment": "L31"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.contDiffOn_deriv_slice",
+        "module": "PDE.Analysis.Calculus.SliceDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.contDiffOn_deriv_slice",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_deriv_slice {F : ℝ × ℝ → G} {m n : WithTop ℕ∞}\n    (hF : ContDiffOn ℝ n F (univ ×ˢ J)) (hJ : UniqueDiffOn ℝ J) (hmn : m + 1 ≤ n) :\n    ContDiffOn ℝ m (fun p : ℝ × ℝ ↦ deriv (fun y ↦ F (y, p.2)) p.1) (univ ×ˢ J) :=",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SliceDerivative.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.continuousOn_integral_of_norm_le",
+        "module": "PDE.Analysis.Integration.BoundedIntegrand"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.continuousOn_integral_of_norm_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuousOn_integral_of_norm_le {X : Type*} [TopologicalSpace X]\n    [FirstCountableTopology X] {F : X → ℝ → E} {C : ℝ} {S : Set X} (hab : a ≤ b)\n    (hF : ∀ s ∈ S, ContinuousOn (F s) (Ioc a b)) (hC : ∀ s ∈ S, ∀ x ∈ Ioc a b, ‖F s x‖ ≤ C)\n    (hS : ∀ x ∈ Ioc a b, ContinuousOn (F · x) S) :\n    ContinuousOn (fun s ↦ ∫ x in a..b, F s x) S := by",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/BoundedIntegrand.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_integral_mul_comp_add",
+        "module": "PDE.Analysis.Convolution.ExponentialWeight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_integral_mul_comp_add",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_integral_mul_comp_add {w B : ℝ → ℝ} {a b C : ℝ} (hb : 0 ≤ b) (hba : b ≤ a)\n    (hw : Integrable fun t ↦ w t * exp (-b * |t|)) (hB : ContDiff ℝ 1 B)\n    (hBC : ∀ x, |B x| ≤ C * exp (-a * |x|)) (hB' : ∀ x, |deriv B x| ≤ C * exp (-a * |x|))\n    (x : ℝ) :\n    HasDerivAt (fun x ↦ ∫ t, w t * B (x + t)) (∫ t, w t * deriv B (x + t)) x := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Convolution/ExponentialWeight.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    }
+  ]
+}

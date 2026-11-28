@@ -1,0 +1,109 @@
+{
+  "id": "ab-ns:proposition-2.2",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Related: From a profile: a smooth, periodic, divergence-free datum u₀, a time T > 0 and a mild solution on [0, T) from u₀ in the space V of periodic divergence-free fields with the norm of H¹(T³), whose norm is unbounded on [0, T) (TorusBlowup). The lower bound of (2.6) becomes the unboundedness; the upper bound, the convergence on the ball of radius 1/16 and T ≤ 1 are not stated. torusBlowup_of_parts proves it from 28 statements that other modules prove.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.132026, 0.489027, 0.735949, 0.055942]
+      },
+      "title": "Proposition 2.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.489027, 0.86797, 0.489027, 0.86797, 0.513137, 0.132026, 0.513137],
+            [0.693359, 0.507616, 0.867975, 0.507616, 0.867975, 0.527269, 0.693359, 0.527269],
+            [0.132026, 0.507002, 0.717279, 0.507002, 0.717279, 0.530496, 0.132026, 0.530496],
+            [0.132026, 0.52557, 0.411789, 0.52557, 0.411789, 0.544969, 0.132026, 0.544969]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.TorusBlowup",
+        "module": "NavierStokes.Unforced.Torus.StatementsSmooth"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.TorusBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def TorusBlowup : Prop :=\n  ∃ u₀ : Space → Space, ContDiff ℝ ∞ u₀ ∧ IsPeriodic u₀ ∧ (∀ x, divergenceAt u₀ x = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ u : ℝ → V, u 0 = toV u₀ ∧ IsMildOn u 0 T ∧\n      ¬ BddAbove ((fun t => ‖u t‖) '' Ico 0 T)",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/StatementsSmooth.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.torusBlowup_of_parts",
+        "module": "NavierStokes.Unforced.Torus.Assembly"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.torusBlowup_of_parts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem torusBlowup_of_parts (Rlz : Realization Freq.X) (hRz : IsFreqTrRealization Rlz)\n    (hEmb : EmbeddedProfileOrbit) (hOrbNorm : OrbitNormStatement) (hOrbBd : OrbitBoundStatement)\n    (hPiece : ProfilePieceStatement) (hTestDense : Freq.TestDense) (hTestSpec : Freq.TestSpanSpec)\n    (hBase : BaseInverse) (hR3 : R3ChainEq) (hTor : TorusChainEq) (hDiff : OpDiffBounds)\n    (hNorm : OperatorNormBounds) (hLift : TestLiftExists) (hTLift : TorusLiftExists)\n    (hComp : ComparisonSmall) (hLinks : ApproxLinks) (hRes : ApproxResidualSmall) (hClose : ApproxClose)\n    (hSizes : ApproxSizes) (hDatum : DatumClose) (hAdd : ToVAdd) (hApprox : ApproximantExists)\n    (hTS : TransplantSmooth) (hSeq : SeqPerturbation) (hGlue : GlueMild) (hUnb : GlueUnbounded)\n    (hRI : RightInversePerturb) (hSI : ShellInverseTransfer) (hSeqOps : SeqOpSpec)\n    (hP : PeriodicSimilarityProfileExists) : TorusBlowup := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Assembly.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    }
+  ]
+}

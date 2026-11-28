@@ -1,0 +1,308 @@
+{
+  "id": "informal-openai-euler:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, An error small enough to correct: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116498, 0.790056, 0.426166, 0.060402]
+      },
+      "title": "Section 6: An error small enough to correct",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.790056, 0.542664, 0.790056, 0.542664, 0.820937, 0.153798, 0.820937],
+            [0.116498, 0.825889, 0.428187, 0.825889, 0.428187, 0.850458, 0.116498, 0.850458]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketProfileRecursion.profiles",
+        "module": "Euler.Packets.Profile.Recursion.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketProfileRecursion.profiles",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def profiles (O : Operators) (primary : Profile) : ℕ → Profile :=\n  Nat.strongRec (recursionStep O primary)",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Profile/Recursion/Basic.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketSourceFrequency.truncation",
+        "module": "Euler.Packets.Source.Scales.Frequency"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketSourceFrequency.truncation",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def truncation (k : ℝ) : ℕ := Nat.floor (expansion k)",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Source/Scales/Frequency.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketProfileRecursion.recursiveGrade_eq_zero",
+        "module": "Euler.Packets.Residual.Cancellation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketProfileRecursion.recursiveGrade_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem recursiveGrade_eq_zero (O : Operators) (primary : Profile) (hm : primary.mean = 0)\n    (N p : ℕ) (hp : 2 ≤ p) (hpN : p ≤ N) (z : Domain)\n    (hprimary : ⟪O.normal z, primary.high z⟫_ℝ = 0)\n    (hhigh : ⟪O.normal z, (profiles O primary p).high z⟫_ℝ = 0)\n    (hqθ : ∀ i ≤ N, fastPressure (O.normal z) (pressureJet (profiles O primary i).meanPressure z) =\n      0)\n    (hmeanEquation : linearPart (O.strain z) (slicedJet O.interval (profiles O primary p).mean z) +\n      slowPressure (O.inverseFrame z) (pressureJet (profiles O primary p).meanPressure z) =\n        meanForce O p (profiles O primary) z)\n    (hhighEquation : linearPart (O.strain z) (slicedJet O.interval (profiles O primary p).high z) +\n      fastPressure (O.normal z) (pressureJet (profiles O primary p).highPressure z) =\n        highForce O p (profiles O primary) z) :\n    recursiveGrade O N (profiles O primary) z p=0 := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Residual/Cancellation.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketProfileRecursion.recursive_residual_tail",
+        "module": "Euler.Packets.Residual.Recursive"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketProfileRecursion.recursive_residual_tail",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem recursive_residual_tail (O : Operators) (A : VectorField) (π : ScalarField)\n    (N : ℕ) (hN : 1 ≤ N) (κ : ℝ) (hκ : κ ≠ 0) (z : Domain)\n    (hA : ∀ i, SliceDifferentiable O.interval (profiles O (primaryProfile O A π) i).high z)\n    (hB : ∀ i, SliceDifferentiable O.interval (profiles O (primaryProfile O A π) i).mean z)\n    (hC : ∀ i, SliceDifferentiable O.interval (profiles O (primaryProfile O A π) i).corrector z)\n    (hq : ∀ i, DifferentiableAt ℝ\n      (fun y ↦ (profiles O (primaryProfile O A π) i).meanPressure (z.1, y)) z.2)\n    (hπ : ∀ i, DifferentiableAt ℝ\n      (fun y ↦ (profiles O (primaryProfile O A π) i).highPressure (z.1, y)) z.2)\n    (hqθ : ∀ i ≤ N, fastPressure (O.normal z)\n      (pressureJet (profiles O (primaryProfile O A π) i).meanPressure z) = 0)\n    (htan : ⟪O.normal z, A z⟫_ℝ = 0)\n    (hprimary : linearPart (O.strain z) (slicedJet O.interval A z) +\n      fastPressure (O.normal z) (pressureJet π z) = 0)\n  …",
+            "line": 41,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Residual/Recursive.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketCylinderField.ProfileBudget.exists_grade_forcings",
+        "module": "Euler.Packets.Profile.Step.Budget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketCylinderField.ProfileBudget.exists_grade_forcings",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem exists_grade_forcings\n    {P : ℝ} [Fact (0 < P)] (M : Euler.MeanPacketProvider.Data)\n    {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]\n    (D : Euler.TransversePacketProvider.Data U) (hTime : M.T = D.T)\n    (g : C(Icc (0 : ℝ) D.T, ℝ)) (hg : ∀ t, 0 < g t) (R : ℝ) (hR : 1 ≤ R)\n    (LM : Euler.MeanPacketProvider.Budget M 6 R)\n    (WM : Euler.MeanPacketProvider.Budget.GradeGuards LM)\n    {O : Operators} (C : CoefficientData P M.T O) (BC : CoefficientBudget C)\n    (hmean : O.meanSolve = Euler.MeanPacketProvider.meanSolve M)\n    (hRc : sobolevCoefficientRadius (Fin 4) BC.Rc ≤ R) (hcost : BC.termCost ≤ R)\n    (K : Scales (Icc (0 : ℝ) M.T))\n    {p : ℕ} {a : ℕ → Profile} (hp : 2 ≤ p)\n    (G : ∀ i, i < p → ProfileRegularity P M.T M.T_pos.le D.support (a i))\n    (hG : ∀ i (hi : i < p), 1 ≤ i → ProfileBudget (G i hi) K R i)\n  …",
+            "line": 119,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Profile/Step/Budget.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketCylinderField.ProfileBudget.step",
+        "module": "Euler.Packets.Profile.Step.Budget"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketCylinderField.ProfileBudget.step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem step\n    {P : ℝ} [Fact (0 < P)] (M : Euler.MeanPacketProvider.Data)\n    {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]\n    (D : Euler.TransversePacketProvider.Data U) (hTime : M.T = D.T)\n    (S : Euler.TransversePacketProvider.Solver P D) (g : C(Icc (0 : ℝ) D.T, ℝ))\n    (hg : ∀ t, 0 < g t) (R : ℝ) (hR : 1 ≤ R) (hS : S.GradeBudget g hg R)\n    (LM : Euler.MeanPacketProvider.Budget M 6 R)\n    (WM : Euler.MeanPacketProvider.Budget.GradeGuards LM)\n    {O : Operators} (C : CoefficientData P M.T O) (BC : CoefficientBudget C)\n    (hmean : O.meanSolve = Euler.MeanPacketProvider.meanSolve M)\n    (hhigh : O.highSolve = S.highSolve)\n    (hcorrector : O.curlCorrector = D.curlCorrector P)\n    (hRc : sobolevCoefficientRadius (Fin 4) BC.Rc ≤ R) (hcost : BC.termCost ≤ R)\n    (K : Scales (Icc (0 : ℝ) M.T))\n  …",
+            "line": 186,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Profile/Step/Budget.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.TransversePacketJoin.Budget.gradeBudget",
+        "module": "Euler.Packets.Joined.GradeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.TransversePacketJoin.Budget.gradeBudget",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradeBudget (W : GradeGuards (P := P) L N) :\n    (Solver.joined (P := P) τ hτ hτT B).GradeBudget L.fullProfile L.fullProfile_pos L.R := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Joined/GradeBounds.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketCylinderField.sourcePacket_normalized_bound",
+        "module": "Euler.Packets.Source.PacketBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketCylinderField.sourcePacket_normalized_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourcePacket_normalized_bound (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (hk : 4 ≤ k)\n    (hbase : tailBase R K.H0 BC.termCost N ≤ k ^ (1 / 100 : ℝ)) :\n    ((sourcePacketPullbackField M hTime S A N k⁻¹).smul k).WordBound 6 (4*R)\n      (BC.multiplierCost*(fixedVelocityGradeCost R K.H0 1+fixedVelocityGradeCost R K.H0 2+1))\n        0 :=",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Source/PacketBounds.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketCylinderField.sourcePacket_normal_bound",
+        "module": "Euler.Packets.Source.PacketBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketCylinderField.sourcePacket_normal_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourcePacket_normal_bound (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (hk : 4 ≤ k)\n    (hbase : tailBase R K.H0 BC.termCost N ≤ k ^ (1 / 100 : ℝ)) :\n    (((sourcePacketPullbackField M hTime S A N k⁻¹).smul k).map\n      (normalComponentMap D.m₀)).WordBound 6 (4*R)\n        (BC.multiplierCost*(fixedVelocityGradeCost R K.H0 2+2)/k) 0 := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Source/PacketBounds.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketCylinderField.sourceResidual_normalized_bound",
+        "module": "Euler.Packets.Source.PacketBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketCylinderField.sourceResidual_normalized_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sourceResidual_normalized_bound (Ag : SourceCoefficientAgreement M D)\n    (N : ℕ) (hN : 1 ≤ N) (k X : ℝ) (hk : 4 ≤ k)\n    (hbase : tailBase R K.H0 BC.termCost N ≤ k ^ (1 / 100 : ℝ))\n    (hcoef : BC.multiplierCost ≤ k ^ (1 / 100 : ℝ)) (hX : 6 ≤ X) (hNX : X - 1 ≤ (N : ℝ)) :\n    (((sourceCoefficientData M S hTime).inverse.multiply\n      (sourceResidualField M hTime S A Ag N hN k⁻¹ (inv_ne_zero (by linarith)))).smul k).WordBound\n        6 (4*R) (Real.exp (-(7/10)*X*Real.log k)) 0 :=",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Source/PacketBounds.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    }
+  ]
+}

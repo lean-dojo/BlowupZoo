@@ -1,0 +1,97 @@
+{
+  "id": "clay:statement-d",
+  "kind": "theorem",
+  "relation": "exactMatch",
+  "note": "Exact match: For every ν > 0, with the erratum's periodic pressure, as the Comparator's Navier–Stokes challenge file states it. The proof takes u° = 0 and the periodized force of Corollary 10.6 of OpenAI's Navier–Stokes paper.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.209437, 0.539999, 0.609226, 0.061538]
+      },
+      "title": "(D) Breakdown of Navier–Stokes Solutions on ℝ³/ℤ³",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "citation": {
+        "id": "fefferman-clay",
+        "type": "report",
+        "title": "Existence and smoothness of the Navier–Stokes equation",
+        "author": [
+          {
+            "family": "Fefferman",
+            "given": "Charles L."
+          }
+        ],
+        "publisher": "Clay Mathematics Institute",
+        "URL": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.146641, 0.110617, 0.683471, 0.046875]
+      },
+      "title": "Errata: the periodic pressure",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fefferman-clay",
+          "bytes": 203736,
+          "physical_page_count": 6
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

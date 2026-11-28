@@ -1,0 +1,114 @@
+{
+  "id": "ch1:assumption-1-prime",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶) and S(0) ≥ ν, at every time of the horizon [0, T₀] of a history, the interval on which the bootstrap runs.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 121,
+        "rect": [0.155556, 0.363329, 0.68889, 0.043423]
+      },
+      "title": "Part I, Assumption 1′",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.363329, 0.844446, 0.363329, 0.844446, 0.381988, 0.155556, 0.381988],
+            [0.379869, 0.386309, 0.620131, 0.386309, 0.620131, 0.406752, 0.379869, 0.406752],
+            [0.788168, 0.389377, 0.844446, 0.389377, 0.844446, 0.405598, 0.788168, 0.405598]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.SplitHistory.IsSupportSmall",
+        "module": "Euler.BoundaryBlowup.Stability.SplitHistory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.SplitHistory.IsSupportSmall",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsSupportSmall (ν₂ δ t : ℝ) : Prop :=\n  S.scale t * (1 + S.support t) < min δ (min ν₂ (1 / 4 ^ 6))",
+            "line": 243
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitHistory.lean",
+            "fragment": "L243"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.SplitHistory.IsSupportedHistory",
+        "module": "Euler.BoundaryBlowup.Stability.SplitHistory",
+        "lines": [265, 267]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.SplitHistory.IsSupportedHistory",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  support_ge : ν ≤ S.support 0\n  /-- Assumption 1' on the horizon. -/\n  support : ∀ t ∈ Icc 0 S.horizon, S.IsSupportSmall ν₂ δ t",
+            "line": 265
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitHistory.lean",
+            "fragment": "L265-L267"
+          }
+        }
+      }
+    }
+  ]
+}

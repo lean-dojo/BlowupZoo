@@ -1,0 +1,124 @@
+{
+  "id": "ab-ns:lemma-3.1",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "In part: The bound (3.7) on the Fourier side: for every τ > 0 a bounded bilinear map bilinX τ with the properties BilinSpec τ exists, and ‖bilinX τ u v‖ ≤ C τ^(−3/4) ‖u‖ ‖v‖ with one constant C. The semigroup identity and the continuity in τ are other statements of the realization.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.132026, 0.127196, 0.735945, 0.038688]
+      },
+      "title": "Lemma 3.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.127196, 0.867971, 0.127196, 0.867971, 0.148999, 0.132026, 0.148999],
+            [0.132026, 0.144031, 0.328006, 0.144031, 0.328006, 0.165884, 0.132026, 0.165884]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.132026, 0.193229, 0.735957, 0.049919]
+      },
+      "title": "Lemma 3.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.844536, 0.193229, 0.867983, 0.193229, 0.867983, 0.210442, 0.844536, 0.210442],
+            [0.132026, 0.208741, 0.867975, 0.208741, 0.867975, 0.228207, 0.132026, 0.228207],
+            [0.132026, 0.225866, 0.2718, 0.225866, 0.2718, 0.243148, 0.132026, 0.243148]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.bilin_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.bilin_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bilin_holds : BilinExists ∧ BilinBound := bilinExistsBound trilinear_holds phi_holds.1",
+            "line": 226
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L226"
+          }
+        }
+      }
+    }
+  ]
+}

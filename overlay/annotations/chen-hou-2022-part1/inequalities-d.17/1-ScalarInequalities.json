@@ -1,0 +1,82 @@
+{
+  "id": "ch1:inequalities-d.17",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "The three inequalities between numbers, fields of the scalar inequalities in NumericalBounds, with budgets Γ_k and N_k for the linear and the nonlinear parts.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 155,
+        "rect": [0.245094, 0.25924, 0.450501, 0.017376]
+      },
+      "title": "Part I, the inequalities (D.17)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [200, 211]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  strain_omega_cutoff : rate * energyThreshold < -n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 0 + b.strainNonlinear 0 + scalarScale 1 * energyThreshold) / scalarScale 0\n  /-- In the ODE for `c_ω(η₁ χ_ode)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-2 c̄_ω^N E_* - μ₅₂⁻¹(Γ₁ + N₁) > λ E_*`, where `Γ₁` and `N₁` are the budgets of\n  `(4/π) |⟨Γ_{2,M}, χ_ode f_*⟩|` and of `N(c_ω(η₁ χ_ode))`. Part I (D.17), second line. -/\n  strain_eta_cutoff : rate * energyThreshold < -2 * n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 1 + b.strainNonlinear 1) / scalarScale 1\n  /-- In the ODE for `c_ω(η₁)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-2 c̄_ω^N E_* - μ₆₂⁻¹(Γ₂ + N₂) > λ E_*`, where `Γ₂` and `N₂` are the budgets of\n  `(4/π) |⟨Γ_{2,M}, f_*⟩|` and of `N(c_ω(η₁))`. Part I (D.17), third line. -/\n  strain_eta : rate * energyThreshold < -2 * n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 2 + b.strainNonlinear 2) / scalarScale 3",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L200-L211"
+          }
+        }
+      }
+    }
+  ]
+}

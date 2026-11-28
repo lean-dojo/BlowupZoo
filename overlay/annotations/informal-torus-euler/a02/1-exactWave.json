@@ -1,0 +1,63 @@
+{
+  "id": "informal-torus-euler:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 22,
+        "rect": [0.117158, 0.140425, 0.32411, 0.026576]
+      },
+      "title": "Statement A.2: Lemma 2.1: the exact wave",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.140425, 0.157411, 0.140425, 0.157411, 0.167001, 0.117158, 0.167001],
+            [0.17041, 0.140425, 0.441268, 0.140425, 0.441268, 0.167001, 0.17041, 0.167001]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.exactWave",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.exactWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactWave {J : Set ℝ} (hJ : J.OrdConnected) (hDiff : UniqueDiffOn ℝ J)\n    {F P : ℝ → ℝ} (hF : Differentiable ℝ F) (hP : ∀ z, HasDerivAt P (F z) z)\n    {D D' : ℝ → Vec3 →L[ℝ] Vec3} {k a : ℝ → Vec3}\n    (hD : ∀ t ∈ J, HasDerivWithinAt D (D' t) J t)\n    (hS : ∀ t ∈ J, IsSelfAdjoint (D' t + (D t).comp (D t)))\n    (htr : ∀ t ∈ J, LinearMap.trace ℝ Vec3 (D t).toLinearMap = 0)\n    (hWave : WaveOn J D k a) :\n    (∀ ⦃t₀ : ℝ⦄, t₀ ∈ J → k t₀ ≠ 0 → a t₀ ≠ 0 → ⟪k t₀, a t₀⟫_ℝ = 0 →\n      ∀ t ∈ J, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0) ∧\n    ((∀ t ∈ J, ⟪k t, a t⟫_ℝ = 0) → ∀ t ∈ J, ∀ x,\n      derivWithin (fun r => affineWaveVelocity F D k a r x) J t +\n        fderiv ℝ (affineWaveVelocity F D k a t) x (affineWaveVelocity F D k a t x) +\n        gradient (affineWavePressure P (D' t + (D t).comp (D t))\n          (affineWavePressureCoeff (D t) (k t) (a t)) (k t)) x = 0 ∧\n  …",
+            "line": 164,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    }
+  ]
+}

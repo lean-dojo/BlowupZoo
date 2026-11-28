@@ -1,0 +1,89 @@
+{
+  "id": "informal-de-gregorio:a07",
+  "kind": "lemma",
+  "note": "Statement A.7 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 33,
+        "rect": [0.117158, 0.648043, 0.445303, 0.026576]
+      },
+      "title": "Statement A.7: The decay of the time derivative: (12.1)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.648043, 0.157411, 0.648043, 0.157411, 0.674619, 0.117158, 0.674619],
+            [0.17041, 0.648043, 0.562461, 0.648043, 0.562461, 0.674619, 0.17041, 0.674619]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.MixedMoment.Canonical.energy_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_le_exp\n    {g : ℝ → ℝ → ℝ} {a b : ℝ}\n    (profile : ProfileCertificate (-(interpolatedVelocity exactSlopes) 10 / 10))\n    (evolution : ∀ s ∈ Icc a b, LocalEvolution g s)\n    (slice : ∀ s ∈ Ico a b, SpatialSlice g s) :\n    ∀ s ∈ Icc a b,\n      energy g s ≤ energy g a * Real.exp (-(1 / 125 : ℝ) * (s - a)) :=",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/MixedMoment/Canonical.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.energy",
+        "module": "DeGregorio.Stability.TimeDerivative.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.energy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energy (g : ℝ → ℝ → ℝ) (t : ℝ) : ℝ :=\n  ∫ x in Ioo 0 10, deriv (g x) t ^ 2 * weight x",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Trajectory.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    }
+  ]
+}

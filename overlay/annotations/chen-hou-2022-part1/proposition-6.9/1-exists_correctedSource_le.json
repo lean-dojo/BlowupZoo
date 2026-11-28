@@ -1,0 +1,89 @@
+{
+  "id": "ch1:proposition-6.9",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "Close match: For β = 1/16, with M a bound of |Ω†|(|y|⁻¹ + |y|^{1/16}) and of the second derivatives of (−Δ)⁻¹Ω† on the half-disk of radius R₃, the corrected source Z satisfies ‖Zφ₁‖, ‖Zφ_{g,1}‖, [Zψ₁]_{C^{1/2}_{g₁}} ≤ C C_l S M and |∇Z| ≤ C C_l M, the two bounds of (6.34).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 102,
+        "rect": [0.155556, 0.686611, 0.688887, 0.055684]
+      },
+      "title": "Part I, Proposition 6.9",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.686611, 0.844438, 0.686611, 0.844438, 0.704691, 0.155556, 0.704691],
+            [0.155556, 0.70241, 0.827477, 0.70241, 0.827477, 0.719787, 0.155556, 0.719787],
+            [0.205944, 0.723408, 0.331128, 0.723408, 0.331128, 0.742295, 0.205944, 0.742295],
+            [0.343947, 0.723408, 0.475566, 0.723408, 0.475566, 0.742295, 0.343947, 0.742295],
+            [0.488385, 0.723408, 0.752454, 0.723408, 0.752454, 0.742295, 0.488385, 0.742295],
+            [0.796306, 0.724071, 0.844443, 0.724071, 0.844443, 0.740291, 0.796306, 0.740291]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_correctedSource_le",
+        "module": "Euler.BoundaryBlowup.Localized.Correction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_correctedSource_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_correctedSource_le :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 →\n          |weightedVorticity c ω y| * (‖y‖ ^ (-1 : ℝ) + ‖y‖ ^ (1 / 16 : ℝ)) ≤ M) →\n        (∀ y : ℝ^2, 0 < y 1 → ‖y‖ ≤ cutoffRadius c 3 → ∀ i j : Fin 2,\n          |(∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) y| ≤ M) →\n        weightedNorm (correctedSource c φ) (decayWeight 0) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        weightedNorm (correctedSource c φ) (growWeight 0) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        weightedHolder 0 (correctedSource c φ) ≤ ENNReal.ofReal (C * c * S * M) ∧\n        ∀ x : ℝ^2, 0 ≤ x 1 → ‖fderiv ℝ (correctedSource c φ) x‖ ≤ C * c * M := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Correction.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "id": "informal-chen-hou-boundary:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Keeping the half-plane solution close: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116516, 0.537776, 0.469351, 0.060402]
+      },
+      "title": "Section 9: Keeping the half-plane solution close",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.537776, 0.585867, 0.537776, 0.585867, 0.568657, 0.153798, 0.568657],
+            [0.116516, 0.573609, 0.41866, 0.573609, 0.41866, 0.598178, 0.116516, 0.598178]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory",
+        "module": "Boussinesq.BoundaryBlowup.Stability.SplitHistory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsAdmissibleHistory (P : FrozenProfile) (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ)\n    (T : ℝ≥0∞) (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ) : Prop where\n  /-- The order `k ≥ 5`. -/\n  order : 5 ≤ k\n  /-- The exponent is positive. -/\n  exponent_pos : 0 < α\n  /-- The exponent is below one. -/\n  exponent_lt : α < 1\n  /-- The data are admissible. -/\n  data : IsAdmissibleData k α ω₀ θ₀\n  /-- The initial energy is below the threshold. -/\n  energy_lt : energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n    ENNReal.ofReal energyThreshold\n  /-- The life span is positive. -/\n  lifeSpan_pos : 0 < T\n  /-- The solution of the normalized class on the life span. -/\n  solution : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T)\n  /-- The initial data. -/\n  initial : HasInitialData sol ω₀ θ₀\n  /-- Admissibility at every time. -/\n  admissible : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t\n  /-- The spatial jets are continuous in space and time. -/\n  jets : HasContinuousSpatialJetsOn sol (lifeSpan T)\n  /-- The jet equations at the origin at positive times. -/\n  origin : ∀ t ∈ lifeSpan T, 0 < t → HasOriginJetEvolutionAt sol cl cω cθ t\n  /-- The traces keep their initial values. -/\n  traces : ∀ t ∈ lifeSpan T, vorticityXAtOrigin sol t = (∂[(0 : Fin 2)] ω₀) 0 ∧\n    temperatureXXAtOrigin sol t = (∂[(0 : Fin 2)] (fun x ↦ (∂[(0 : Fin 2)] θ₀) x)) 0",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitHistory.lean",
+            "fragment": "L104"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleData.partialDeriv_vorticity_ne_zero",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleData.partialDeriv_vorticity_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleData.partialDeriv_vorticity_ne_zero {P : FrozenProfile} (hP : P.Spec)\n    {k : ℕ} {α : NNReal} {ω₀ θ₀ : ℝ^2 → ℝ} (hD : IsAdmissibleData k α ω₀ θ₀) (hk : 1 ≤ k)\n    (hE : energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) < ⊤) :\n    (∂[(0 : Fin 2)] ω₀) 0 ≠ 0 := by",
+            "line": 259
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/InitialData.lean",
+            "fragment": "L259"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_admissibleHistory",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_admissibleHistory",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_admissibleHistory (hP : P.Spec) (hk : 5 ≤ k) (hα₀ : 0 < α) (hα₁ : α < 1)\n    (hD : IsAdmissibleData k α ω₀ θ₀)\n    (hE : energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold) :\n    ∃ (T : ℝ≥0∞) (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ ∧\n        (T ≠ ⊤ → continuationIntegral sol T = ⊤) := by",
+            "line": 199
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L199"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.HalfPlane.continuationIntegral",
+        "module": "PDE.Fluid.Boussinesq.HalfPlane.LifeSpan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.HalfPlane.continuationIntegral",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def continuationIntegral (sol : VorticityStreamFields) (T : ℝ≥0∞) : ℝ≥0∞ :=\n  ∫⁻ t in lifeSpan T,\n    (⨆ x ∈ upperHalfPlane, ‖fderiv ℝ (fun y ↦ vorticityStreamVelocity sol y t) x‖ₑ) +\n      ⨆ x ∈ upperHalfPlane, ‖fderiv ℝ (fun y ↦ sol.temperature y t) x‖ₑ",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/LifeSpan.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.spatialRate_eq",
+        "module": "Boussinesq.BoundaryBlowup.Stability.SplitState"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.spatialRate_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatialRate_eq (hP : P.Spec) {t : ℝ} (ht : t ∈ lifeSpan T) : cl t = P.spatialRate := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitState.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_isSplit",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_isSplit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.exists_isSplit {sol : VorticityStreamFields} (hP : P.Spec)\n    (C : Certificates P D B) (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ) {T₀ : ℝ}\n    (hT₀ : T₀ ∈ lifeSpan T) :\n    ∃ W₁ : ℝ → PerturbationState, (⟨sol, W₁, T₀⟩ : SplitHistory P D).IsSplit := by",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.inv_sixtySeven_le_growScale_mul_growWeight",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.inv_sixtySeven_le_growScale_mul_growWeight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inv_sixtySeven_le_growScale_mul_growWeight (i : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :\n    (1 / 67 : ℝ) ≤ growScale i * growWeight i x := by",
+            "line": 581
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L581"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.abs_duhamelSum_lt_of_bounds",
+        "module": "Boussinesq.BoundaryBlowup.FiniteRank.CoefficientBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.abs_duhamelSum_lt_of_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_duhamelSum_lt_of_bounds (C : Certificates P D B) {a : D.Mode → ℝ → ℝ}\n    {t E : ℝ} (ht : 0 ≤ t) (hE : 0 < E)\n    (hlin : ∀ s ∈ Icc 0 t, ∀ i, |a (.inl (some i)) s| ≤ B.velocity.functional i * E)\n    (hstrain : ∀ s ∈ Icc 0 t, |a (.inl none) s| ≤ (vorticityStrainScale : ℝ) * E)\n    (hnl : ∀ s ∈ Icc 0 t, ∀ k, |a (.inr k) s| ≤ B.scalar.nonlinearMode k * E)\n    (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :\n    |(D.duhamelSum a t).component j x| < 100 * E :=",
+            "line": 266
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/CoefficientBounds.lean",
+            "fragment": "L266"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.supNormOn_perturbation_lt",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.supNormOn_perturbation_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.supNormOn_perturbation_lt (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    {W₁ : ℝ → PerturbationState} {t : ℝ} (ht : t ∈ lifeSpan T)\n    (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) (j : Fin 3) :\n    supNormOn upperHalfPlane ((perturbation P sol t).component j) <\n      ENNReal.ofReal (200 * energyThreshold) := by",
+            "line": 726
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L726"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_strainAtOrigin_lt",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_strainAtOrigin_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.abs_strainAtOrigin_lt (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    {W₁ : ℝ → PerturbationState} {t : ℝ} (ht : t ∈ lifeSpan T)\n    (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) :\n    |strainAtOrigin (perturbation P sol t).omega| < 100 * energyThreshold := by",
+            "line": 783
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L783"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vorticityRate_eq_add_streamStrain",
+        "module": "Boussinesq.BoundaryBlowup.Stability.Linearization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vorticityRate_eq_add_streamStrain",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vorticityRate_eq_add_streamStrain {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ}\n    {t : ℝ} (hnorm : SatisfiesRescalingNormalizationAt sol cl cω cθ t)\n    (hcl : cl t = P.spatialRate) (hψ : ContDiff ℝ 2 fun y ↦ sol.streamFunction y t) :\n    cω t = P.vorticityRate + streamStrain (perturbationStream P sol t) ∧\n      cθ t = P.temperatureRate + 2 * streamStrain (perturbationStream P sol t) := by",
+            "line": 477
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/Linearization.lean",
+            "fragment": "L477"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.staysNearProfile",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.staysNearProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.staysNearProfile (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    {W₁ : ℝ → PerturbationState} {t : ℝ} (ht : t ∈ lifeSpan T)\n    (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) : StaysNearProfile P sol cω t := by",
+            "line": 813
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L813"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Certificates.exists_strainFreeGradient_le",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Certificates.exists_strainFreeGradient_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Certificates.exists_strainFreeGradient_le (C : Certificates P D B) :\n    ∃ M : ℝ, ∀ j, ∀ x ∈ quadrant, B.forcing.strainFreeGradient j x ≤ M := by",
+            "line": 847
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L847"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_partialDeriv_partialDeriv_streamFunction_le",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_partialDeriv_partialDeriv_streamFunction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.abs_partialDeriv_partialDeriv_streamFunction_le (hP : P.Spec)\n    (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ) {W₁ : ℝ → PerturbationState} {t : ℝ}\n    (ht : t ∈ lifeSpan T) (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) {M Cφ : ℝ}\n    (hM : ∀ j, ∀ x ∈ quadrant, B.forcing.strainFreeGradient j x ≤ M)\n    (hCφ : ∀ x ∈ upperHalfPlane, ‖iteratedFDeriv ℝ 2 P.numericalStream x‖ ≤ Cφ) {x : ℝ^2}\n    (hx : x ∈ quadrant) (i k : Fin 2) :\n    |(∂[i] (fun y ↦ (∂[k] (fun z ↦ sol.streamFunction z t)) y)) x| ≤\n      M + 100 * energyThreshold + |streamStrain P.poissonErrorStream| + Cφ := by",
+            "line": 864
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L864"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.continuationIntegral_ne_top",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.continuationIntegral_ne_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.continuationIntegral_ne_top (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    (hT : T ≠ ⊤) : continuationIntegral sol T ≠ ⊤ := by",
+            "line": 961
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L961"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.lifeSpan_eq_top",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.lifeSpan_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAdmissibleHistory.lifeSpan_eq_top (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    (hcont : T ≠ ⊤ → continuationIntegral sol T = ⊤) : T = ⊤ := by",
+            "line": 1053
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L1053"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_globalSplit",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_globalSplit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_globalSplit (hP : P.Spec) (C : Certificates P D B) (hT : T = ⊤) :\n    ∃ W₁ : ℝ → PerturbationState,\n      IsFiniteRankSplit P D (perturbation P sol) W₁ ∧\n        ∀ t, 0 ≤ t →\n          W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t := by",
+            "line": 540
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L540"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.finiteRankStability_of_certificates",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.finiteRankStability_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRankStability_of_certificates (hP : P.Spec) (C : Certificates P D B) :\n    FiniteRankStability P D := by",
+            "line": 1070
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L1070"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.nonlinearStability_of_certificates",
+        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.nonlinearStability_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonlinearStability_of_certificates (hP : P.Spec) (C : Certificates P D B) :\n    NonlinearStability P := by",
+            "line": 1092
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "fragment": "L1092"
+          }
+        }
+      }
+    }
+  ]
+}

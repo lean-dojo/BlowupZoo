@@ -1,0 +1,1067 @@
+{
+  "id": "informal-torus-euler:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, Why the vorticity tends to infinity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.116498, 0.400915, 0.457883, 0.060403]
+      },
+      "title": "Section 12: Why the vorticity tends to infinity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.166995, 0.400915, 0.574381, 0.400915, 0.574381, 0.431796, 0.166995, 0.431796],
+            [0.116498, 0.436749, 0.382946, 0.436749, 0.382946, 0.461318, 0.116498, 0.461318]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages.paper_proposition_8_1",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages.paper_proposition_8_1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_proposition_8_1 (s : InductiveEulerStages) {T : ℝ} (hT : 0 < T)\n    (hSlab : ∀ j, T ≤ s.slab j) (hInit : 2 ≤ s.frequency 0)\n    (hActivation : Tendsto s.activation atTop (𝓝 T)) :\n    ∃ (u : Velocity) (p : Pressure), PaperLimitAgreement s T u p := by",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperLimitAgreement",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperLimitAgreement",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PaperLimitAgreement (s : InductiveEulerStages) (T : ℝ) (u : Velocity) (p : Pressure) : Prop where\n  euler : IsEulerSolution T u p\n  odd : ∀ t ∈ Ico 0 T, Function.Odd (u t)\n  initial_smooth : ContDiff ℝ ∞ (u 0)\n  initial_odd : Function.Odd (u 0)\n  initial_divergence_free : ∀ x, divergence (u 0) x = 0\n  initial_convergence : ∀ m : ℕ, Tendsto\n    (fun j => spatialHolderHalfNorm m (s.velocity j 0 - u 0)) atTop (𝓝 0)\n  continuousToTerminal : ContinuousOn (Function.uncurry u) (Icc 0 T ×ˢ (univ : Set Vec3))\n  closed_velocity_limit : TendstoUniformlyOn (fun j => Function.uncurry (s.velocity j))\n    (Function.uncurry u) atTop (Icc 0 T ×ˢ (univ : Set Vec3))\n  prefix_convergence : ∀ S < T, ∀ m : ℕ, TendstoUniformlyOn\n    (fun j t => spatialHolderHalfNorm m (s.velocity j t - u t)) (fun _ => 0) atTop (Icc 0 S)\n  maximal_agreement : ∀ {T₁ : ℝ} {v : Velocity} {q : Pressure},\n    IsMaximalEulerSolution T₁ v q → v 0 = u 0 → T ≤ T₁ ∧ EqOn v u (Ico 0 T)",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_section_8_of_inductiveEulerStages",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_section_8_of_inductiveEulerStages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_section_8_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 →\n      ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n        0 < T ∧ (∀ j, T < s.slab j) ∧ Tendsto s.activation atTop (𝓝 T) ∧\n        PaperLimitAgreement s T u p ∧ PaperTerminalVelocityCurl T u ∧\n        PaperTerminalTime T u p ∧ PaperTerminalOffOrigin T u := by",
+            "line": 238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalVelocityCurl",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalVelocityCurl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalVelocityCurl (T : ℝ) (u : Velocity) : Prop :=\n  (∃ C : ℝ, ∀ t ∈ Ico 0 T, torusLInf (u t) ≤ ENNReal.ofReal C) ∧\n    Tendsto (fun t => ‖curl (u t) 0‖) (𝓝[Ico 0 T] T) atTop",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalTime",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalTime (T : ℝ) (u : Velocity) (p : Pressure) : Prop :=\n  IsMaximalEulerSolution T u p ∧\n    (∫⁻ t in Ico 0 T, torusLInf (curl (u t))) = ⊤ ∧\n    (∫⁻ t in Ico 0 T, torusLInf (fderiv ℝ (u t))) = ⊤",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperTerminalOffOrigin",
+        "module": "Euler.Torus.Paper.TerminalStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperTerminalOffOrigin",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PaperTerminalOffOrigin (T : ℝ) (u : Velocity) : Prop :=\n  HasOffOriginLimits T u ∧ HasOffOriginLimits T (timeDerivative T u)",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/TerminalStatements.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerStages",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerStages",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerStages where\n  exponentParameter : ℕ\n  threshold : ℕ → ℝ\n  order : ℕ → ℕ\n  frequency : ℕ → ℝ\n  exponentParameter_ge : 1 ≤ exponentParameter\n  initial_order : order 1 = 1\n  initial_threshold : threshold 1 ≤ frequency 0\n  frequency_step : ∀ i, frequency (i + 1) = frequency i ^ frequencyExponent exponentParameter (order (i + 1))\n  order_maximum : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ order (i + 1) + 1 ∧ threshold s ≤ frequency i} (order (i + 2))\n  threshold_pos : ∀ s, 1 ≤ s → 0 < threshold s\n  threshold_floor : ∀ s, 1 ≤ s →\n    4 * (frequencyExponent exponentParameter (s + 1) : ℝ) ^ 3 ≤ Real.log (threshold s)\n  activation : ℕ → ℝ\n  slab : ℕ → ℝ\n  activation_zero : activation 0 = 0\n  first_activation : activation 1 = 0\n  second_activation : activation 2 = 0\n  slab_base : slab 0 = 1\n  slab_step : ∀ j, slab (j + 1) = activation (j + 1) + 2 * inductionHalfLength frequency j\n  activation_step : ∀ j, 0 ≤ activation (j + 2) - activation (j + 1) ∧\n    activation (j + 2) - activation (j + 1) ≤ inductionHalfLength frequency j\n  torusVelocity : ℕ → ℝ → C(Labels, Vec3)\n  residual : ℕ → Velocity\n  oscillation : ℕ → Velocity\n  smooth : ∀ n, ContDiffOn ℝ ∞ (fun p : ℝ × Vec3 => torusVelocity n p.1 (toUnitTorus p.2))\n    (Icc 0 (slab n) ×ˢ (univ : Set Vec3))\n  odd : ∀ n t, t ∈ Icc 0 (slab n) → Function.Odd (fun x => torusVelocity n t (toUnitTorus x))\n  divergence_free : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x,\n    divergence (fun y => torusVelocity n t (toUnitTorus y)) x = 0\n  velocity_bound : ∀ n t, t ∈ Icc 0 (slab n) → ‖torusVelocity n t‖ ≤ frequency n\n  velocity_band : ∀ n t, t ∈ Icc 0 (slab n) → RealTorusFourierBand (2 * frequency n ^ 5) (torusVelocity n t)\n  projected_residual : ∀ n t, t ∈ Icc 0 (slab n) →\n    closedSlabLerayMomentum 0 (slab n) (fun s x => torusVelocity n s (toUnitTorus x)) t = residual n t\n  residual_bound : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x, ‖residual n t x‖ ≤ ((frequency (n + 1))⁻¹)^3\n  oscillation_bound : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x, ‖oscillation (n + 1) t x‖ ≤ (frequency (n + 1))⁻¹\n  correction_bound : ∀ n m, m ≤ order (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)),\n    let v := (fun y => torusVelocity (n + 1) t (toUnitTorus y)) -\n      (fun y => torusVelocity n t (toUnitTorus y)) - oscillation (n + 1) t\n    SpatialHolderHalf m v ∧ spatialHolderHalfNorm m v ≤ (frequency (n + 1))⁻¹\n  oscillation_vanishes : ∀ n ≥ 2, ∀ t ∈ Icc 0 (activation n), oscillation n t = 0\n  oscillation_support : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x, oscillation (n + 1) t x ≠ 0 →\n    ∃ z : Fin 3 → ℤ, dist (latticeVector z) x ≤ (frequency n)⁻¹",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.InductiveEulerCentralWaves",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.InductiveEulerCentralWaves",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InductiveEulerCentralWaves (s : InductiveEulerStages) where\n  waveVector : ℕ → ℝ → Vec3\n  amplitude : ℕ → ℝ → Vec3\n  cutoff : ℕ → ℝ → ℝ\n  error : ℕ → ℝ → Vec3 →L[ℝ] Vec3\n  strengthConstant : ℝ\n  strengthConstant_ge : 2 ≤ strengthConstant\n  gradient_split : ∀ j t, t ∈ Icc (s.activation (j + 1)) (s.slab (j + 1)) →\n    fderiv ℝ (s.velocity (j + 1) t) 0 =\n      fderiv ℝ (s.velocity j t) 0 +\n        cutoff (j + 1) t • (innerSL ℝ (waveVector (j + 1) t)).smulRight (amplitude (j + 1) t) +\n        error (j + 1) t\n  error_bound : ∀ j t, t ∈ Icc (s.activation (j + 1)) (s.slab (j + 1)) →\n    ‖error (j + 1) t‖ ≤ s.frequency (j + 1) ^ (-1 / 4 : ℝ)\n  cutoff_complete : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 1)) → cutoff (j + 1) t = 1\n  strength_at_crossing : ∀ j,\n    strengthConstant⁻¹ * s.frequency (j + 1) ^ (1 / 4 : ℝ) ≤\n      ‖waveVector (j + 1) (s.activation (j + 2))‖ * ‖amplitude (j + 1) (s.activation (j + 2))‖ ∧\n    ‖waveVector (j + 1) (s.activation (j + 2))‖ * ‖amplitude (j + 1) (s.activation (j + 2))‖ ≤\n      strengthConstant * s.frequency (j + 1) ^ (1 / 4 : ℝ) *\n        (4 * Real.log (s.frequency (j + 3))) ^ 2\n  coupling_at_crossing : ∀ j,\n    let t := s.activation (j + 2)\n    let ν := entry (frame (waveVector (j + 1)) (amplitude (j + 1)) t)\n      (fderiv ℝ (s.velocity j t) 0) 0 1\n    Real.pi ≤ ν ∧ ν ≤ 4 * Real.pi\n  comparisonConstant : ℕ\n  comparisonConstant_ge : 240 ≤ comparisonConstant\n  window : ℕ → ℝ\n  physical : ∀ j, PhysicalAmplification (Icc (s.activation (j + 2)) (s.slab (j + 2))) (s.activation (j + 2))\n  crossing : ∀ j, (physical j).GrowingCrossing (window j) (s.frequency (j + 2))\n    (s.frequency (j + 2) ^ (-3 / 4 : ℝ)) (couplingRatioOfGain (4 * Real.log (s.frequency (j + 4))))\n  physical_window : ∀ j, (physical j).clock (window j) = s.slab (j + 2)\n  window_ge : ∀ j, 2 ≤ window j\n  preceding_vector : ∀ j, (physical j).kp = waveVector (j + 1)\n  preceding_amplitude : ∀ j, (physical j).ap = amplitude (j + 1)\n  older_gradient : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 2)) →\n    (physical j).B t = fderiv ℝ (s.velocity j t) 0\n  preceding_error : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 2)) → (physical j).E t = error (j + 1) t\n  current_vector : ∀ j, (crossing j).waveVector = waveVector (j + 2)\n  current_amplitude : ∀ j, (crossing j).amplitude = amplitude (j + 2)\n  crossing_time : ∀ j, (crossing j).crossing = s.activation (j + 3)\n  prescribed_ratio : ∀ j, (physical j).ratio = couplingRatioOfGain (4 * Real.log (s.frequency (j + 3)))\n  comparison_ratio : ∀ j, (comparisonConstant : ℝ) * (physical j).ratio ≤ 1\n  comparison_error : ∀ j, (comparisonConstant : ℝ) * window j ^ comparisonConstant *\n    (physical j).errorSize ≤ (physical j).ratio",
+            "line": 330
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L330"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.frequencySchedule_commonLifetime_of_halfLength_bounds",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.frequencySchedule_commonLifetime_of_halfLength_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frequencySchedule_commonLifetime_of_halfLength_bounds {freq activation slab : ℕ → ℝ}\n    (hbase : (4 : ℝ) ^ (16 : ℕ) ≤ freq 0)\n    (hτ : ∀ j, 0 < inductionHalfLength freq j ∧\n      inductionHalfLength freq j ≤ freq j ^ (-1 / 16 : ℝ) ∧\n      4 * inductionHalfLength freq (j + 1) ≤ inductionHalfLength freq j)\n    (h₀ : activation 0 = 0) (h₁ : activation 1 = 0) (h₂ : activation 2 = 0)\n    (hstep : ∀ j, activation (j + 2) - activation (j + 1) ≤ inductionHalfLength freq j)\n    (hstrict : ∀ j, activation (j + 2) < activation (j + 3))\n    (hslab₀ : slab 0 = 1)\n    (hslab : ∀ j, slab (j + 1) = activation (j + 1) + 2 * inductionHalfLength freq j) :\n    ∃ T : ℝ, 0 < T ∧ Tendsto activation atTop (𝓝 T) ∧\n      (∀ n, activation n < T) ∧ (∀ n, T < slab n) ∧\n      (∀ j, T - activation (j + 1) ≤ (4 / 3 : ℝ) * inductionHalfLength freq j) := by",
+            "line": 425
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L425"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_uniformLimit_of_summable_increments",
+        "module": "Euler.Torus.Limit.UniformSeries"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_uniformLimit_of_summable_increments",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_uniformLimit_of_summable_increments\n    {α E : Type*} [MetricSpace E] [CompleteSpace E] {s : Set α}\n    {F : ℕ → α → E} {b : ℕ → ℝ} (N : ℕ) (hb : Summable b)\n    (hstep : ∀ n ≥ N, ∀ x ∈ s, dist (F n x) (F (n + 1) x) ≤ b n) :\n    ∃ f : α → E, TendstoUniformlyOn F f atTop s ∧\n      ∀ n ≥ N, ∀ x ∈ s, dist (F n x) (f x) ≤ ∑' k, b (n + k) := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/UniformSeries.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_inductive_velocity_limit_and_spatial_jets",
+        "module": "Euler.Torus.Limit.InductiveLimitAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_inductive_velocity_limit_and_spatial_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductive_velocity_limit_and_spatial_jets\n    {T : ℝ} {slab freq : ℕ → ℝ} {q : ℕ → ℕ} {U O : ℕ → Velocity}\n    (hT : 0 < T) (hslab : ∀ n, T ≤ slab n) (hinit : 2 ≤ freq 0)\n    (hfreq : ∀ n, freq n ^ 2 ≤ freq (n + 1)) (hq : Tendsto q atTop atTop)\n    (hUstage : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (U n))\n      (Icc 0 (slab n) ×ˢ (univ : Set Vec3)))\n    (hO : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x,\n      ‖O (n + 1) t x‖ ≤ (freq (n + 1))⁻¹)\n    (hB : ∀ n m, m ≤ q (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)), ∀ x,\n      ‖iteratedFDeriv ℝ m (U (n + 1) t - U n t - O (n + 1) t) x‖ ≤ (freq (n + 1))⁻¹) :\n    ∃ w : Velocity,\n      ContinuousOn (Function.uncurry w) (Icc 0 T ×ˢ (univ : Set Vec3)) ∧\n      TendstoUniformlyOn (fun n => Function.uncurry (U n)) (Function.uncurry w)\n        atTop (Icc 0 T ×ˢ (univ : Set Vec3)) ∧\n  …",
+            "line": 278,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveLimitAssembly.lean",
+            "fragment": "L278"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.integratedLimit_of_uniformConvergence",
+        "module": "Euler.Torus.Limit.IntegratedLimit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.integratedLimit_of_uniformConvergence",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integratedLimit_of_uniformConvergence\n    {T : ℝ} (hT : 0 ≤ T) {U D R : ℕ → ℝ → E} {u d : ℝ → E}\n    (hU : TendstoUniformlyOn U u atTop (Icc 0 T))\n    (hD : TendstoUniformlyOn D d atTop (Icc 0 T))\n    (hR : TendstoUniformlyOn R (fun _ => 0) atTop (Icc 0 T))\n    (hDc : ∀ j, ContinuousOn (D j) (Icc 0 T))\n    (hRc : ∀ j, ContinuousOn (R j) (Icc 0 T))\n    (hEq : ∀ j t, t ∈ Icc 0 T →\n      U j t = U j 0 - (∫ s in (0 : ℝ)..t, D j s) + ∫ s in (0 : ℝ)..t, R j s) :\n    (∀ t ∈ Icc 0 T, u t = u 0 - ∫ s in (0 : ℝ)..t, d s) ∧\n      ∀ t ∈ Icc 0 T, HasDerivWithinAt u (-d t) (Icc 0 T) t := by",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/IntegratedLimit.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.contDiffOn_periodicEulerVelocity_of_integrated_projected_momentum",
+        "module": "Euler.Torus.Limit.PeriodicEulerMomentumJets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.contDiffOn_periodicEulerVelocity_of_integrated_projected_momentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_periodicEulerVelocity_of_integrated_projected_momentum {S : ℝ}\n    (hS : 0 < S) {u : Velocity}\n    (hsmooth : ∀ t ∈ Icc (0 : ℝ) S, ContDiff ℝ ∞ (u t))\n    (hperiodic : ∀ t ∈ Icc (0 : ℝ) S, SpatiallyPeriodic (u t))\n    (hjets : ∀ m, ContinuousOn (fun p : ℝ × Vec3 =>\n      iteratedFDeriv ℝ m (u p.1) p.2) (Icc 0 S ×ˢ univ))\n    (hEq : ∀ t ∈ Icc (0 : ℝ) S, ∀ x : Vec3, u t x = u 0 x +\n      endpointPrimitive (fun s => periodicProjectedMomentum (u s) (u s) x) t) :\n    ContDiffOn ℝ ∞ (Function.uncurry u) (Icc 0 S ×ˢ univ) := by",
+            "line": 802
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/PeriodicEulerMomentumJets.lean",
+            "fragment": "L802"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_inductive_periodicEulerProjectedLimit",
+        "module": "Euler.Torus.Limit.PeriodicEulerLimit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_inductive_periodicEulerProjectedLimit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductive_periodicEulerProjectedLimit\n    {T : ℝ} {slab freq activation : ℕ → ℝ} {q : ℕ → ℕ} {U O R : ℕ → Velocity}\n    (hT : 0 < T) (hslab : ∀ n, T ≤ slab n) (hinit : 2 ≤ freq 0)\n    (hfreq : ∀ n, freq n ^ 2 ≤ freq (n + 1)) (hq : Tendsto q atTop atTop)\n    (hactivation : Tendsto activation atTop (𝓝 T))\n    (hUstage : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (U n))\n      (Icc 0 (slab n) ×ˢ (univ : Set Vec3)))\n    (hper : ∀ n t, t ∈ Icc 0 (slab n) → SpatiallyPeriodic (U n t))\n    (hodd : ∀ n t, t ∈ Icc 0 (slab n) → Function.Odd (U n t))\n    (hdiv : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x, divergence (U n t) x = 0)\n    (hOvanish : ∀ n ≥ 2, ∀ t ∈ Icc 0 (activation n), O n t = 0)\n    (hO : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x,\n      ‖O (n + 1) t x‖ ≤ (freq (n + 1))⁻¹)\n    (hB : ∀ n m, m ≤ q (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)), ∀ x,\n  …",
+            "line": 539,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/PeriodicEulerLimit.lean",
+            "fragment": "L539"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_isEulerSolution_of_periodicProjectedMomentum",
+        "module": "Euler.Torus.Limit.PeriodicEulerLimit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_isEulerSolution_of_periodicProjectedMomentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isEulerSolution_of_periodicProjectedMomentum {T : ℝ} {u : Velocity}\n    (hT : 0 < T) (hu : ContDiffOn ℝ ∞ (Function.uncurry u) (Ico 0 T ×ˢ (univ : Set Vec3)))\n    (hper : ∀ t ∈ Ico 0 T, SpatiallyPeriodic (u t))\n    (hdiv : ∀ t ∈ Ico 0 T, ∀ x, divergence (u t) x = 0)\n    (hdyn : ∀ t ∈ Ico 0 T, ∀ x,\n      timeDerivative T u t x = periodicProjectedMomentum (u t) (u t) x) :\n    ∃ p : Pressure, IsEulerSolution T u p ∧\n      ∀ t ∈ Ico 0 T, ∀ x, HasGradientAt (p t)\n        (-(timeDerivative T u t x + fderiv ℝ (u t) x (u t x))) x := by",
+            "line": 666
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/PeriodicEulerLimit.lean",
+            "fragment": "L666"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_inductive_periodicEulerSolution",
+        "module": "Euler.Torus.Limit.PeriodicEulerLimit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_inductive_periodicEulerSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_inductive_periodicEulerSolution\n    {T : ℝ} {slab freq activation : ℕ → ℝ} {q : ℕ → ℕ} {U O R : ℕ → Velocity}\n    (hT : 0 < T) (hslab : ∀ n, T ≤ slab n) (hinit : 2 ≤ freq 0)\n    (hfreq : ∀ n, freq n ^ 2 ≤ freq (n + 1)) (hq : Tendsto q atTop atTop)\n    (hactivation : Tendsto activation atTop (𝓝 T))\n    (hUstage : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (U n))\n      (Icc 0 (slab n) ×ˢ (univ : Set Vec3)))\n    (hper : ∀ n t, t ∈ Icc 0 (slab n) → SpatiallyPeriodic (U n t))\n    (hodd : ∀ n t, t ∈ Icc 0 (slab n) → Function.Odd (U n t))\n    (hdiv : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x, divergence (U n t) x = 0)\n    (hOvanish : ∀ n ≥ 2, ∀ t ∈ Icc 0 (activation n), O n t = 0)\n    (hO : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x,\n      ‖O (n + 1) t x‖ ≤ (freq (n + 1))⁻¹)\n    (hB : ∀ n m, m ≤ q (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)), ∀ x,\n  …",
+            "line": 819,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/PeriodicEulerLimit.lean",
+            "fragment": "L819"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.terminalVelocityBound_of_extension",
+        "module": "Euler.Torus.Limit.TerminalVorticityTransfer"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.terminalVelocityBound_of_extension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminalVelocityBound_of_extension {T : ℝ} {u w : Velocity}\n    (hw : ContinuousOn (Function.uncurry w) (Icc 0 T ×ˢ centeredCell))\n    (hagree : ∀ t ∈ Ico 0 T, ∀ x ∈ centeredCell, u t x = w t x) :\n    ∃ B : ℝ, ∀ t ∈ Ico 0 T, torusLInf (u t) ≤ ENNReal.ofReal B := by",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalVorticityTransfer.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.inner_normalize_twoLayerCurl",
+        "module": "Euler.Torus.Limit.CurlProjection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.inner_normalize_twoLayerCurl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inner_normalize_twoLayerCurl (b k a k' a' : ℝ³) (cutoff : ℝ) :\n    ⟪normalize k', b + cross3 k a + cutoff • cross3 k' a'⟫_ℝ =\n      ⟪normalize k', b⟫_ℝ + ⟪normalize k', cross3 k a⟫_ℝ := by",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/CurlProjection.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.norm_twoLayerCurl_ge_of_projection",
+        "module": "Euler.Torus.Limit.CurlProjection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.norm_twoLayerCurl_ge_of_projection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_twoLayerCurl_ge_of_projection {b k a k' a' : ℝ³}\n    {backgroundBound signedLower : ℝ} (cutoff : ℝ) (hk' : k' ≠ 0)\n    (hb : ‖b‖ ≤ backgroundBound) (hprojection : signedLower ≤ ⟪normalize k', cross3 k a⟫_ℝ) :\n    signedLower - backgroundBound ≤ ‖b + cross3 k a + cutoff • cross3 k' a'‖ := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/CurlProjection.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.preceding_strength_retained_on_short_interval",
+        "module": "Euler.Torus.Limit.InductiveVorticityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.preceding_strength_retained_on_short_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem preceding_strength_retained_on_short_interval\n    {k a : ℝ → Vec3} {B : ℝ → Vec3 →L[ℝ] Vec3} {l r μ : ℝ}\n    (hμ : 1 ≤ μ) (hshort : r - l ≤ μ ^ (-1 / 16 : ℝ))\n    (hframe : ∀ t ∈ Icc l r, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0)\n    (htrace : ∀ t ∈ Icc l r, LinearMap.trace ℝ Vec3 (B t).toLinearMap = 0)\n    (hk : ∀ t ∈ Icc l r, HasDerivWithinAt k (-((B t).adjoint (k t))) (Icc l r) t)\n    (ha : ∀ t ∈ Icc l r, HasDerivWithinAt a\n      (-((B t) (a t)) + (2 * ⟪k t, B t (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) (Icc l r) t)\n    (hB : ∀ t ∈ Icc l r, ‖B t‖ ≤ μ ^ (1 / 32 : ℝ))\n    {t : ℝ} (ht : t ∈ Icc l r) :\n    Real.exp (-1) * (‖k l‖ * ‖a l‖) ≤ ‖k t‖ * ‖a t‖ := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveVorticityBounds.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.norm_limit_center_curl_ge_of_inductive_stage",
+        "module": "Euler.Torus.Limit.InductiveVorticityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.norm_limit_center_curl_ge_of_inductive_stage",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_limit_center_curl_ge_of_inductive_stage\n    {freq : ℕ → ℝ} {j : ℕ} {U : ℕ → Velocity} {w : Velocity}\n    {kp ap k a : ℝ → Vec3} {Eprev Enew : Vec3 →L[ℝ] Vec3}\n    {t cutoff S window C c : ℝ}\n    (hμ : 1 ≤ freq (j + 1)) (hOldNonneg : 0 ≤ freq j) (hnext : freq (j + 1) ≤ freq (j + 2))\n    (hfreqTail : 2 ≤ freq (j + 3)) (hgap : freq j ^ 288 ≤ freq (j + 1))\n    (hkP : kp t ≠ 0) (haP : ap t ≠ 0) (hperp : ⟪kp t, ap t⟫_ℝ = 0)\n    (hk : k t ≠ 0) (hS : 1 ≤ S) (hwindow : 1 ≤ window) (hC : 0 < C)\n    (hwin : window ≤ C * (4 * Real.log (freq (j + 4))) ^ 4)\n    (hX : |X (frame kp ap) k (freq (j + 2)) t| ≤ window ^ 2)\n    (hQ : |Q (frame kp ap) k (freq (j + 2)) S t| ≤ window)\n    (hZ : |Z (frame kp ap) k (freq (j + 2)) t - 1| ≤ 1 / 2)\n    (hL : (4 * Real.log (freq (j + 4))) ^ 8 ≤ freq (j + 1) ^ (1 / 8 : ℝ))\n    (hstrength : (Real.exp (-1) * c) * freq (j + 1) ^ (1 / 4 : ℝ) ≤ ‖kp t‖ * ‖ap t‖)\n  …",
+            "line": 481,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveVorticityBounds.lean",
+            "fragment": "L481"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.tendsto_atTop_of_activationBounds",
+        "module": "Euler.Torus.Schedule.ActivationTimes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.tendsto_atTop_of_activationBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_atTop_of_activationBounds {t : ℕ → ℝ} {T : ℝ} {b : ℕ → ℝ} {f : ℝ → ℝ}\n    (htlim : Tendsto t atTop (𝓝 T)) (hbelow : ∀ j, t j < T)\n    (hb : Tendsto b atTop atTop)\n    (hf : ∀ᶠ j in atTop, ∀ r ∈ Ico (t j) (t (j + 1)), b j ≤ f r) :\n    Tendsto f (𝓝[Iio T] T) atTop := by",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ActivationTimes.lean",
+            "fragment": "L176"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution.isMaximal_of_tendsto_curl_atTop",
+        "module": "Euler.Torus.Limit.Maximality"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution.isMaximal_of_tendsto_curl_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsEulerSolution.isMaximal_of_tendsto_curl_atTop\n    {T : ℝ} {u : Velocity} {p : Pressure} (hu : IsEulerSolution T u p)\n    (hblowup : Tendsto (fun t => ‖curl (u t) 0‖) (𝓝[Ico 0 T] T) atTop) :\n    IsMaximalEulerSolution T u p := by",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Maximality.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.curlIntegral_lower_bound_on_interval",
+        "module": "Euler.Torus.Limit.TerminalCurlIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.curlIntegral_lower_bound_on_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem curlIntegral_lower_bound_on_interval {T a b m : ℝ} {u : Velocity}\n    (ha : 0 ≤ a) (hb : b ≤ T) (hm : 0 ≤ m)\n    (hsmooth : ∀ t ∈ Ico 0 T, ContDiff ℝ 1 (u t))\n    (hcurl : ∀ t ∈ Ico a b, m ≤ ‖curl (u t) 0‖) :\n    ENNReal.ofReal (m * (b - a)) ≤ ∫⁻ t in Ico 0 T, torusLInf (curl (u t)) := by",
+            "line": 134
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalCurlIntegral.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.curlIntegral_eq_top_of_activation_bounds",
+        "module": "Euler.Torus.Limit.TerminalCurlIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.curlIntegral_eq_top_of_activation_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem curlIntegral_eq_top_of_activation_bounds {T c C : ℝ} {u : Velocity}\n    {t μ L r : ℕ → ℝ} (hc : 0 < c) (hC : 0 < C) (ht : Monotone t)\n    (hL : Tendsto L atTop atTop) (hsmooth : ∀ s ∈ Ico 0 T, ContDiff ℝ 1 (u s))\n    (hbounds : ∀ᶠ j in atTop, 0 ≤ t j ∧ t (j + 1) ≤ T ∧ 0 < μ j ∧\n      2 * L j ^ 2 ≤ r j * (t (j + 1) - t j) ∧\n      r j ≤ C * μ j ^ (1 / 8 : ℝ) * L j ∧\n      ∀ s ∈ Ico (t j) (t (j + 1)), c * μ j ^ (1 / 8 : ℝ) ≤ ‖curl (u s) 0‖) :\n    (∫⁻ s in Ico 0 T, torusLInf (curl (u s))) = ⊤ := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalCurlIntegral.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.curlIntegral_eq_top_of_inductive_physical_crossings",
+        "module": "Euler.Torus.Limit.InductiveActivationClock"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.curlIntegral_eq_top_of_inductive_physical_crossings",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem curlIntegral_eq_top_of_inductive_physical_crossings\n    {T c B cStrength CStrength : ℝ} {u : Velocity} {activation freq σ ν : ℕ → ℝ}\n    (hc : 0 < c) (hcStrength : 0 < cStrength) (hCStrength : 0 < CStrength)\n    (hfreq : Tendsto freq atTop atTop) (hmono : Monotone activation)\n    (hbefore : ∀ j, activation j < T)\n    (hsmooth : ∀ t ∈ Ico 0 T, ContDiff ℝ 1 (u t))\n    (hσ : ∀ᶠ j : ℕ in atTop,\n      cStrength * freq (j + 1) ^ (1 / 4 : ℝ) ≤ σ j ∧\n        σ j ≤ CStrength * freq (j + 1) ^ (1 / 4 : ℝ) *\n          (4 * Real.log (freq (j + 3))) ^ 2)\n    (hν : ∀ᶠ j : ℕ in atTop, Real.pi ≤ ν j ∧ ν j ≤ 4 * Real.pi)\n    (hcrossings : ∀ᶠ j : ℕ in atTop,\n      ∃ (I : Set ℝ) (window : ℝ) (w : PhysicalAmplification I (activation (j + 2)))\n        (d : w.GrowingCrossing window (freq (j + 2)) (freq (j + 2) ^ (-3 / 4 : ℝ))\n  …",
+            "line": 206,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveActivationClock.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.torusLInf_curl_le",
+        "module": "Euler.Torus.Limit.TerminalIntegrals"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.torusLInf_curl_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem torusLInf_curl_le (v : Vec3 → Vec3) :\n    torusLInf (curl v) ≤ ENNReal.ofReal ‖curlOfDerivativeCLM‖ * torusLInf (fderiv ℝ v) := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalIntegrals.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.gradientIntegral_eq_top_of_curlIntegral_eq_top",
+        "module": "Euler.Torus.Limit.TerminalIntegrals"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.gradientIntegral_eq_top_of_curlIntegral_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientIntegral_eq_top_of_curlIntegral_eq_top {T : ℝ} {u : Velocity}\n    (hcurl : (∫⁻ t in Ico 0 T, torusLInf (curl (u t))) = ⊤) :\n    (∫⁻ t in Ico 0 T, torusLInf (fderiv ℝ (u t))) = ⊤ := by",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalIntegrals.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hasOffOriginLimits_of_inductive_velocity_jets",
+        "module": "Euler.Torus.Limit.InductiveLimitAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hasOffOriginLimits_of_inductive_velocity_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasOffOriginLimits_of_inductive_velocity_jets\n    {T : ℝ} (hT : 0 ≤ T) {radius : ℕ → ℝ} {O : ℕ → Velocity} {w : Velocity}\n    (hradius : Tendsto radius atTop (𝓝 0))\n    (hsupport : ∀ n t, t ∈ Icc 0 T → ∀ x, O (n + 1) t x ≠ 0 →\n      ∃ z : Fin 3 → ℤ, dist (latticeVector z) x ≤ radius n)\n    (hjets : ∀ (s : Set Vec3), IsOpen s →\n      (∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ Icc 0 T, EqOn (O (n + 1) t) 0 s) →\n      ContDiffOn ℝ ∞ (w T) s ∧\n        ∀ m : ℕ, ContinuousOn\n          (fun z : ℝ × Vec3 => iteratedFDeriv ℝ m (w z.1) z.2) (Icc 0 T ×ˢ s)) :\n    HasOffOriginLimits T w := by",
+            "line": 460
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveLimitAssembly.lean",
+            "fragment": "L460"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.inductiveEuler_terminal_trace_of_stage_limits",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.inductiveEuler_terminal_trace_of_stage_limits",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inductiveEuler_terminal_trace_of_stage_limits\n    {T : ℝ} {slab freq radius : ℕ → ℝ} {q : ℕ → ℕ} {U O : ℕ → Velocity} {u : Velocity}\n    (hT : 0 < T) (hslab : ∀ n, T ≤ slab n) (hinit : 2 ≤ freq 0)\n    (hfreq : ∀ n, freq n ^ 2 ≤ freq (n + 1)) (hq : Tendsto q atTop atTop)\n    (hUstage : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (U n))\n      (Icc 0 (slab n) ×ˢ (univ : Set Vec3)))\n    (hper : ∀ n t, t ∈ Icc 0 (slab n) → SpatiallyPeriodic (U n t))\n    (hO : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x,\n      ‖O (n + 1) t x‖ ≤ (freq (n + 1))⁻¹)\n    (hB : ∀ n m, m ≤ q (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)), ∀ x,\n      ‖iteratedFDeriv ℝ m (U (n + 1) t - U n t - O (n + 1) t) x‖ ≤ (freq (n + 1))⁻¹)\n    (hChosen : TendstoUniformlyOn (fun n => Function.uncurry (U n)) (Function.uncurry u)\n      atTop (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hradius : Tendsto radius atTop (𝓝 0))\n  …",
+            "line": 486,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L486"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_periodic_offOrigin_cutoff",
+        "module": "Euler.Torus.Limit.OffOriginNearPressure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_periodic_offOrigin_cutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_periodic_offOrigin_cutoff\n    {K : Set Vec3} (hK : IsCompact K) (hKo : K ⊆ offOrigin) :\n    ∃ (χ : Vec3 → ℝ) (U V : Set Vec3),\n      ContDiff ℝ ∞ χ ∧ SpatiallyPeriodic χ ∧ (∀ x, χ x ∈ Icc 0 1) ∧\n      IsOpen U ∧ K ⊆ U ∧ EqOn χ (fun _ => 1) U ∧\n      IsOpen V ∧ range latticeVector ⊆ V ∧ EqOn χ (fun _ => 0) V ∧\n      tsupport χ ⊆ offOrigin ∧\n      ∀ x ∈ K, ∀ y ∈ tsupport (fun z => 1 - χ z), x - y ∈ offOrigin := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/OffOriginNearPressure.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution.complexPressureTensorPoisson",
+        "module": "Euler.Torus.Limit.PeriodicEulerPressurePoisson"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution.complexPressureTensorPoisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsEulerSolution.complexPressureTensorPoisson {T : ℝ} {u : Velocity} {p : Pressure}\n    (h : IsEulerSolution T u p) {t : ℝ} (ht : t ∈ Ico 0 T) :\n    ContDiff ℝ 2 (fun x => (p t x : ℂ)) ∧ SpatiallyPeriodic (fun x => (p t x : ℂ)) ∧\n      (∫ x in centeredCell, (p t x : ℂ)) = 0 ∧\n      ∀ x, complexLaplacian (fun y => (p t y : ℂ)) x =\n        -pressureTensorDoubleDivergence (pressureVelocityTensor (u t)) x := by",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/PeriodicEulerPressurePoisson.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.hasOffOriginLimits_normalizedPressureGradient_of_velocity_jets",
+        "module": "Euler.Torus.Limit.OffOriginPressureAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.hasOffOriginLimits_normalizedPressureGradient_of_velocity_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasOffOriginLimits_normalizedPressureGradient_of_velocity_jets\n    {T : ℝ} {u : Velocity} {w : Vec3 → Vec3} {p : ℝ → Vec3 → ℂ}\n    (hu : ∀ t ∈ Ico 0 T, ContDiff ℝ ∞ (u t) ∧ SpatiallyPeriodic (u t))\n    (hp : ∀ t ∈ Ico 0 T, ContDiff ℝ 2 (p t) ∧ SpatiallyPeriodic (p t) ∧\n      (∫ x in centeredCell, p t x) = 0 ∧\n      ∀ x : Vec3, complexLaplacian (p t) x = -pressureTensorDoubleDivergence (pressureVelocityTensor (u t)) x)\n    (hw : Continuous w) (hws : ContDiffOn ℝ ∞ w offOrigin) (hwp : SpatiallyPeriodic w)\n    (hglobal : TendstoUniformlyOn u w (𝓝[Ico 0 T] T) (closure multiplierKernelCell))\n    (hlocal : ∀ S : Set Vec3, IsCompact S → S ⊆ offOrigin → ∀ d,\n      TendstoUniformlyOn (fun t => iteratedFDeriv ℝ d (u t)) (iteratedFDeriv ℝ d w)\n        (𝓝[Ico 0 T] T) S) :\n    HasOffOriginLimits T (fun t => gradient (fun x => (p t x).re)) := by",
+            "line": 1238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/OffOriginPressureAssembly.lean",
+            "fragment": "L1238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution.hasOffOriginLimits_timeDerivative",
+        "module": "Euler.Torus.Limit.OffOriginMomentumLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution.hasOffOriginLimits_timeDerivative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsEulerSolution.hasOffOriginLimits_timeDerivative\n    {T : ℝ} {u : Velocity} {p : Pressure} (h : IsEulerSolution T u p)\n    (hu : HasOffOriginLimits T u)\n    (hp : HasOffOriginLimits T (fun t => gradient (p t))) :\n    HasOffOriginLimits T (timeDerivative T u) := by",
+            "line": 331
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/OffOriginMomentumLimits.lean",
+            "fragment": "L331"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution.hasOffOriginLimits_timeDerivative_of_velocity_jets",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution.hasOffOriginLimits_timeDerivative_of_velocity_jets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsEulerSolution.hasOffOriginLimits_timeDerivative_of_velocity_jets\n    {T : ℝ} {u : Velocity} {p : Pressure} (h : IsEulerSolution T u p)\n    {w : Vec3 → Vec3} (hw : Continuous w) (hws : ContDiffOn ℝ ∞ w offOrigin)\n    (hwp : SpatiallyPeriodic w)\n    (hglobal : TendstoUniformlyOn u w (𝓝[Ico 0 T] T) (closure multiplierKernelCell))\n    (hlocal : ∀ S : Set Vec3, IsCompact S → S ⊆ offOrigin → ∀ d,\n      TendstoUniformlyOn (fun t => iteratedFDeriv ℝ d (u t)) (iteratedFDeriv ℝ d w)\n        (𝓝[Ico 0 T] T) S) :\n    HasOffOriginLimits T (timeDerivative T u) := by",
+            "line": 624
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L624"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11Witness_of_solution_and_terminal_bounds",
+        "module": "Euler.Torus.Limit.TerminalIntegrals"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11Witness_of_solution_and_terminal_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11Witness_of_solution_and_terminal_bounds {T : ℝ} {u : Velocity} {p : Pressure}\n    (hu : IsEulerSolution T u p)\n    (hodd : ∀ t ∈ Ico 0 T, Function.Odd (u t))\n    (hbounded : ∃ C : ℝ, ∀ t ∈ Ico 0 T, torusLInf (u t) ≤ ENNReal.ofReal C)\n    (hcentral : Tendsto (fun t => ‖curl (u t) 0‖) (𝓝[Ico 0 T] T) atTop)\n    (huLimit : HasOffOriginLimits T u) (hdtLimit : HasOffOriginLimits T (timeDerivative T u))\n    (hcurl : (∫⁻ t in Ico 0 T, torusLInf (curl (u t))) = ⊤) : EulerSingularityWitness (u 0) T u p := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/TerminalIntegrals.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_theorem11Witness_of_inductiveEulerStages",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_theorem11Witness_of_inductiveEulerStages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_theorem11Witness_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 → 2 ≤ s.frequency 0 ∧\n        ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n          0 < T ∧ (∀ n, T < s.slab n) ∧ Tendsto s.activation atTop (𝓝 T) ∧\n          EulerSingularityWitness (u 0) T u p ∧\n          TendstoUniformlyOn (fun n => Function.uncurry (s.velocity n)) (Function.uncurry u)\n            atTop (Icc 0 T ×ˢ (univ : Set Vec3)) := by",
+            "line": 876
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L876"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.theorem11_of_inductiveEulerStages",
+        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.theorem11_of_inductiveEulerStages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem11_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 → Theorem11 := by",
+            "line": 968
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
+            "fragment": "L968"
+          }
+        }
+      }
+    }
+  ]
+}

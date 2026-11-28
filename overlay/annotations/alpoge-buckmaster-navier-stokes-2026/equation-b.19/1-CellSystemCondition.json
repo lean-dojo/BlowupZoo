@@ -1,0 +1,82 @@
+{
+  "id": "ab-ns:equation-b.19",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: For every α ∈ K the weights of the multiplier are admissible with the numbers n_λ, n_∇λ and n_μ of the coercive numbers: the bounds for the reference field and the transport bounds hold at every time and point, each frequency in a rotating frame is bounded below by a positive number on its set of harmonics, the coefficient of |∇ curl v̂_ι|² is nonnegative, and the three inequalities (B.19) hold at every point and for every harmonic, with n_μ ≥ 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 55,
+        "rect": [0.132026, 0.237897, 0.735956, 0.050759]
+      },
+      "title": "Admissible weights, (B.19)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.237897, 0.867978, 0.237897, 0.867978, 0.25595, 0.15156, 0.25595],
+            [0.132026, 0.255089, 0.867982, 0.255089, 0.867982, 0.272302, 0.132026, 0.272302],
+            [0.132026, 0.271443, 0.32853, 0.271443, 0.32853, 0.288656, 0.132026, 0.288656]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs",
+        "lines": [6475, 6476]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  enclosure_numbers : ∀ q ∈ D.cert.params, InstanceSplit.EnclosureAdmissibleClauses (D.pieces q) (D.cert.period q)\n    (D.bounds q) D.given D.givenHess N.epsSup N.epsGradSup N.ratio",
+            "line": 6475
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6475-L6476"
+          }
+        }
+      }
+    }
+  ]
+}

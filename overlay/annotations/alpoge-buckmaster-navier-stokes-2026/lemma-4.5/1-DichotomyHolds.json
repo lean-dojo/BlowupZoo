@@ -1,0 +1,107 @@
+{
+  "id": "ab-ns:lemma-4.5",
+  "kind": "lemma",
+  "relation": "broadMatch",
+  "note": "Broader: For every bounded T₀ with ‖T₀‖ ≤ b and every compact C on a real Hilbert space, and b ≤ α < β: radii α < r₁ < r₂ < β, a constant K and an idempotent Pu of finite rank that commutes with T₀ + C, with ‖(T₀ + C)ⁿ(1 − Pu)‖ ≤ K r₁ⁿ and ‖Pu x‖ ≤ K r₂⁻ⁿ ‖(T₀ + C)ⁿ Pu x‖, such that T₀ + C maps the range of Pu onto itself. For the monodromy operator, with T₀ = ρ_R⁻¹ D_λ e^(t₁Δ) and b = e^(−S/4) (Lemma 4.4), a number Θ between r₁ and r₂ gives (4.11). The proof uses the spectral theory of compact perturbations in PDEAtlas.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 19,
+        "rect": [0.132025, 0.184766, 0.73595, 0.037968]
+      },
+      "title": "Lemma 4.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.184766, 0.867975, 0.184766, 0.867975, 0.206382, 0.132025, 0.206382],
+            [0.132025, 0.203335, 0.85777, 0.203335, 0.85777, 0.222734, 0.132025, 0.222734]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.DichotomyHolds",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.DichotomyHolds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def DichotomyHolds : Prop :=\n  ∀ (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]\n    (T₀ C : X →L[ℝ] X) (b α β : ℝ), 0 ≤ b → b ≤ α → α < β → ‖T₀‖ ≤ b → IsCompactOperator C →\n    ∃ (r₁ r₂ K : ℝ) (Pu : X →L[ℝ] X),\n      α < r₁ ∧ r₁ < r₂ ∧ r₂ < β ∧ 0 < K ∧\n      Pu * Pu = Pu ∧ Pu * (T₀ + C) = (T₀ + C) * Pu ∧\n      FiniteDimensional ℝ (LinearMap.range (Pu : X →ₗ[ℝ] X)) ∧\n      (∀ n : ℕ, ‖(T₀ + C) ^ n * (1 - Pu)‖ ≤ K * r₁ ^ n) ∧\n      (∀ n : ℕ, ∀ x, ‖Pu x‖ ≤ K * r₂⁻¹ ^ n * ‖((T₀ + C) ^ n) (Pu x)‖) ∧\n      (∀ y ∈ LinearMap.range (Pu : X →ₗ[ℝ] X),\n        ∃ x ∈ LinearMap.range (Pu : X →ₗ[ℝ] X), (T₀ + C) x = y)",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.dichotomyHolds",
+        "module": "NavierStokes.Unforced.Spectral.RealDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.dichotomyHolds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dichotomyHolds : DichotomyHolds := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Spectral/RealDichotomy.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    }
+  ]
+}

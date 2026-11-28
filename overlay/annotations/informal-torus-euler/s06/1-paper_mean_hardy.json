@@ -1,0 +1,718 @@
+{
+  "id": "informal-torus-euler:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, Choosing the mean velocity by fixing the endpoints: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.083773, 0.639607, 0.060402]
+      },
+      "title": "Section 6: Choosing the mean velocity by fixing the endpoints",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.083773, 0.756123, 0.083773, 0.756123, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.391094, 0.119607, 0.391094, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_hardy",
+        "module": "Euler.Torus.Paper.MeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_hardy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_hardy {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [CompleteSpace E] {T : ℝ} (hT : 0 < T) (hT₁ : T ≤ 1)\n    {F M Mt : ℝ → E →L[ℝ] E}\n    (hF : ∀ t ∈ Icc 0 T, HasDerivWithinAt F ((M t).comp (F t)) (Icc 0 T) t)\n    (hM : ∀ t ∈ Icc 0 T, HasDerivWithinAt M (Mt t) (Icc 0 T) t)\n    (hMt : ContinuousOn Mt (Icc 0 T))\n    (hUpper : ∀ t ∈ Icc 0 T, ∀ x : E, ⟪endpointHessian (M t) (Mt t) x, x⟫_ℝ ≤ ‖x‖ ^ 2)\n    (v : Path(E,T)) (hv : endpointIntegral T v = 0) :\n    let z := endpointPrimitive v\n    let ξ := fun t => F t (z t)\n    let dξ := fun t => endpointDisplacementDerivative (F t) (M t) (z t) (v t)\n    (∫ t in (0 : ℝ)..T, ⟪endpointHessian (M t) (Mt t) (ξ t), ξ t⟫_ℝ) ≤\n      (1 / 2 : ℝ) * (∫ t in (0 : ℝ)..T, ‖dξ t‖ ^ 2) ∧\n    (1 / 2 : ℝ) * (∫ t in (0 : ℝ)..T, ‖dξ t‖ ^ 2) ≤\n  …",
+            "line": 135,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/MeanStatements.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_inverse",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_inverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_inverse :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ {T D L K₀ K₁ Ω₀ Ω₁ : ℝ} (hT : 0 < T), T ≤ 1 → 1 ≤ D → 0 ≤ L →\n      ∀ (p : PaperMeanParent T D L), 0 ≤ K₀ → 0 ≤ K₁ → 0 ≤ Ω₀ → 0 ≤ Ω₁ →\n      (∀ t ∈ J(T), ∀ x, ‖p.kinetic t x‖ ≤ K₀) →\n      (∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (p.kinetic t) x‖ ≤ K₁) →\n      (∀ t ∈ J(T), ∀ x, ‖p.vorticity t x‖ ≤ Ω₀) →\n      (∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (p.vorticity t) x‖ ≤ Ω₁) →\n      let cap := C * (D + L + K₀ + K₁ + Ω₀ + Ω₁) ^ (4 * 291 : ℕ)\n      ∃ k : PaperMeanPhysicalCoefficients hT p,\n        (∃ e : ℝ → S ≃L[ℝ] S,\n          (∀ t ∈ J(T), ∀ v : S, e t v = P ((k.K t).coefficientMul v.val)) ∧\n          ∀ t ∈ J(T), ‖((e t).symm : S →L[ℝ] S).comp P‖ ≤ cap) ∧\n        ∀ src : ℝ → C½, ContinuousOn src J(T) →\n        ∃ (s : PaperMeanIntegratedSolution T k.K k.Ω src) (φ : Pressure) (Gφ : ℝ → C½),\n  …",
+            "line": 273,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L273"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_inverse_smooth_force",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_inverse_smooth_force",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_inverse_smooth_force {T D L : ℝ} (hT : 0 < T) (hT₁ : T ≤ 1)\n    (hD : 1 ≤ D) (hL : 0 ≤ L) (p : PaperMeanParent T D L) (force : Velocity)\n    (hforce : ContDiffOn ℝ ∞ (Function.uncurry force) LiftSlab(T))\n    (hper : ∀ t ∈ J(T), SpatiallyPeriodic (force t)) :\n    ∃ s : PaperSmoothMeanSolution p force, ∀ t ∈ J(T),\n      (∫ x in centeredCell, s.pressure t x) = 0 := by",
+            "line": 407
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L407"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_inverse_smooth_force_of_flow",
+        "module": "Euler.Torus.Paper.MeanFlowAdapter"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_inverse_smooth_force_of_flow",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_inverse_smooth_force_of_flow {T D L : ℝ} {U f : Velocity} {X : ℝ → Velocity}\n    (hT : 0 < T) (hT₁ : T ≤ 1) (hD₁ : 1 ≤ D) (hL₀ : 0 ≤ L)\n    (hX : IsLabelFlowOn U X J(T))\n    (hU : ContDiffOn ℝ ∞ (Function.uncurry U) LiftSlab(T))\n    (hper : ∀ t ∈ J(T), SpatiallyPeriodic (U t))\n    (hdiv : ∀ t ∈ J(T), ∀ x, divergence (U t) x = 0)\n    (hD : ∀ t ∈ J(T), ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D)\n    (hL : ∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (U t) x‖ ≤ L)\n    (hsharp : ∀ t ∈ J(T), ∀ a w,\n      ⟪endpointHessian (fderiv ℝ (U t) (X 0 t a))\n        (derivWithin (fun r => fderiv ℝ (U r) (X 0 r a)) J(T) t) w, w⟫_ℝ ≤ ‖w‖ ^ 2)\n    (hf : ContDiffOn ℝ ∞ (Function.uncurry f) LiftSlab(T))\n    (hfper : ∀ t ∈ J(T), SpatiallyPeriodic (f t)) :\n    let force (t : ℝ) (a : Vec3) := f t (X 0 t a)\n  …",
+            "line": 252,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/MeanFlowAdapter.lean",
+            "fragment": "L252"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperSmoothMeanSolution.strong_label_equation",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperSmoothMeanSolution.strong_label_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PaperSmoothMeanSolution.strong_label_equation {T D L : ℝ} (hT : 0 < T)\n    {p : PaperMeanParent T D L} {force : Velocity} (s : PaperSmoothMeanSolution p force)\n    {t : ℝ} (ht : t ∈ J(T)) (x : Vec3) :\n    let a := toUnitTorus x\n    let F := p.F (t, a)\n    p.kinetic t x (derivWithin (fun r => s.velocity r x) J(T) t) + gradient (s.pressure t) x =\n      F.adjoint (force t x) - (2 : ℝ) • F.adjoint (p.M (t, a) (F (s.velocity t x))) := by",
+            "line": 788
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L788"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperTheoremA1",
+        "module": "Euler.Torus.Paper.AppendixAInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperTheoremA1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperTheoremA1 :\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ (K Ω : ℝ → K½) (src : ℝ → V½) {κ μ K₀ K₁ Ω₀ Ω₁ : ℝ},\n        0 < κ → 0 < μ →\n        EndpointCoefficientC1Bound K K₀ K₁ → EndpointCoefficientC1Bound Ω Ω₀ Ω₁ →\n        (∀ t ∈ I, ∀ a v, κ * ‖v‖ ^ 2 ≤ ⟪HalfHolder.eval a (K t) v, v⟫_ℝ) →\n        EndpointSobolevEnergyBound K Ω μ → ContinuousOn src I →\n        ∃ (s : PaperMeanIntegratedSolution 1 K Ω src) (φ : Pressure) (G : ℝ → V½),\n          ContDiffOn ℝ 1 (endpointPrimitive s.velocity) I ∧\n          endpointPrimitive s.velocity 0 = 0 ∧\n          (∀ t ∈ I, HasDerivWithinAt (endpointPrimitive s.velocity) (s.velocity t) I t) ∧\n          endpointClosedTimeNorm 1 s.velocity ≤\n            C * (2 + κ⁻¹ + μ⁻¹ + K₀ + K₁ + Ω₀ + Ω₁) ^ (291 : ℕ) * endpointClosedTimeNorm 1 src ∧\n          ContinuousOn G I ∧\n  …",
+            "line": 400,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixAInverse.lean",
+            "fragment": "L400"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaA2_spatial_holder",
+        "module": "Euler.Torus.Paper.AppendixAFreezingHolder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaA2_spatial_holder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaA2_spatial_holder :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (B : HalfHolder A (Vec3 →L[ℝ] Vec3)) {μ : ℝ},\n      0 < μ → SpatialHolderHalf 1 (fun x => HalfHolder.eval (toUnitTorus x) B) →\n      (∀ a w, μ * ‖w‖ ^ 2 ≤ ⟪HalfHolder.eval a B w, w⟫_ℝ) →\n      ∃ e : freezingFixedSpace P ≃L[ℝ] freezingFixedSpace P,\n        (e : freezingFixedSpace P →L[ℝ] freezingFixedSpace P) =\n          freezingCompression P B.coefficientMul endpointStrongSpatialLeray_idempotent ∧\n        ∀ v : freezingFixedSpace P, ‖v‖ ≤ C * (2 + μ⁻¹ +\n          (‖B.val.1‖ + spatialSupNorm (fderiv ℝ (fun x => HalfHolder.eval (toUnitTorus x) B)))) ^\n            (145 : ℕ) * ‖e v‖ := by",
+            "line": 392
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixAFreezingHolder.lean",
+            "fragment": "L392"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemmaA2_mixed_holder",
+        "module": "Euler.Torus.Paper.AppendixAFreezingHolder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemmaA2_mixed_holder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemmaA2_mixed_holder :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ (B : HalfHolder A (Paths →L[ℝ] Paths)) {μ : ℝ},\n      0 < μ → SpatialHolderHalf 1 (fun x => HalfHolder.eval (toUnitTorus x) B) →\n      (∀ a w, endpointIntegral 1 w = 0 → μ * ‖w‖ ^ 2 ≤ ⟪HalfHolder.eval a B w, w⟫_ℝ) →\n      ∃ e : freezingFixedSpace Q ≃L[ℝ] freezingFixedSpace Q,\n        (e : freezingFixedSpace Q →L[ℝ] freezingFixedSpace Q) =\n          freezingCompression Q B.coefficientMul (endpointStrongMixedLeray_idempotent zero_lt_one) ∧\n        ∀ v : freezingFixedSpace Q, ‖v‖ ≤ C * (2 + μ⁻¹ +\n          (‖B.val.1‖ + spatialSupNorm (fderiv ℝ (fun x => HalfHolder.eval (toUnitTorus x) B)))) ^\n            (145 : ℕ) * ‖e v‖ := by",
+            "line": 419
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AppendixAFreezingHolder.lean",
+            "fragment": "L419"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.endpointHessian",
+        "module": "Euler.Torus.Endpoint.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.endpointHessian",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def endpointHessian (M Mt : E →L[ℝ] E) : E →L[ℝ] E :=\n  -(Mt + M.comp M)",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/Energy.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.kineticForm",
+        "module": "Euler.Torus.Endpoint.Kinetic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.kineticForm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def kineticForm (F : E →L[ℝ] E) : E →L[ℝ] E :=\n  F.adjoint.comp F",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/Kinetic.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.vorticityForm",
+        "module": "Euler.Torus.Endpoint.Kinetic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.vorticityForm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def vorticityForm (F M : E →L[ℝ] E) : E →L[ℝ] E :=\n  F.adjoint.comp ((M.adjoint - M).comp F)",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/Kinetic.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.endpointHessian_eq_pressureHessian_sub_residualGradient",
+        "module": "Euler.Torus.Endpoint.ResidualGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.endpointHessian_eq_pressureHessian_sub_residualGradient",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpointHessian_eq_pressureHessian_sub_residualGradient {T t : ℝ} {u : Velocity}\n    {p : Pressure} {X : ℝ → Vec3} (hT : 0 < T) (ht : t ∈ Icc 0 T)\n    (hu : ContDiffOn ℝ 2 (Function.uncurry u) (Icc 0 T ×ˢ univ))\n    (hX : HasDerivWithinAt X (u t (X t)) (Icc 0 T) t)\n    (hp : DifferentiableAt ℝ (gradient (p t)) (X t)) :\n    endpointHessian (fderiv ℝ (u t) (X t))\n        (derivWithin (fun r => fderiv ℝ (u r) (X r)) (Icc 0 T) t) =\n      fderiv ℝ (gradient (p t)) (X t) - fderiv ℝ (momentumResidual (Icc 0 T) u p t) (X t) := by",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/ResidualGradient.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.terminal_poincare_integral",
+        "module": "Euler.Torus.Endpoint.TerminalPoincare"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.terminal_poincare_integral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem terminal_poincare_integral {T : ℝ} {f f' : ℝ → E} (hT : 0 ≤ T)\n    (hterminal : f T = 0) (hderiv_cont : ContinuousOn f' (Icc 0 T))\n    (hderiv : ∀ t ∈ Icc 0 T, HasDerivWithinAt f (f' t) (Icc 0 T) t) :\n    (∫ t in (0 : ℝ)..T, ‖f t‖ ^ 2) ≤\n      (T ^ 2 / 2) * ∫ s in (0 : ℝ)..T, ‖f' s‖ ^ 2 := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/TerminalPoincare.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.integral_endpointLabelEnergy_eq",
+        "module": "Euler.Torus.Endpoint.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.integral_endpointLabelEnergy_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_endpointLabelEnergy_eq {T : ℝ} {F M Mt : ℝ → E →L[ℝ] E} {z v : ℝ → E}\n    (hT : 0 ≤ T)\n    (hF : ∀ t ∈ Icc 0 T, HasDerivWithinAt F ((M t).comp (F t)) (Icc 0 T) t)\n    (hM : ∀ t ∈ Icc 0 T, HasDerivWithinAt M (Mt t) (Icc 0 T) t)\n    (hz : ∀ t ∈ Icc 0 T, HasDerivWithinAt z (v t) (Icc 0 T) t)\n    (hMt : ContinuousOn Mt (Icc 0 T)) (hv : ContinuousOn v (Icc 0 T))\n    (hz0 : z 0 = 0) (hzT : z T = 0) :\n    let ξ := fun t => F t (z t)\n    let dξ := fun t => endpointDisplacementDerivative (F t) (M t) (z t) (v t)\n    (∫ t in (0 : ℝ)..T, endpointLabelEnergy (F t) (M t) (z t) (v t)) =\n      ∫ t in (0 : ℝ)..T, ‖dξ t‖ ^ 2 - ⟪endpointHessian (M t) (Mt t) (ξ t), ξ t⟫_ℝ := by",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/Energy.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.endpointLabelEnergy_coercive",
+        "module": "Euler.Torus.Endpoint.Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.endpointLabelEnergy_coercive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpointLabelEnergy_coercive {T : ℝ} {F M Mt : ℝ → E →L[ℝ] E} {z v : ℝ → E}\n    (hT : 0 ≤ T) (hT1 : T ≤ 1)\n    (hF : ∀ t ∈ Icc 0 T, HasDerivWithinAt F ((M t).comp (F t)) (Icc 0 T) t)\n    (hM : ∀ t ∈ Icc 0 T, HasDerivWithinAt M (Mt t) (Icc 0 T) t)\n    (hz : ∀ t ∈ Icc 0 T, HasDerivWithinAt z (v t) (Icc 0 T) t)\n    (hMt : ContinuousOn Mt (Icc 0 T)) (hv : ContinuousOn v (Icc 0 T))\n    (hz0 : z 0 = 0) (hzT : z T = 0)\n    (hupper : ∀ t ∈ Icc 0 T, ∀ x : E, ⟪endpointHessian (M t) (Mt t) x, x⟫_ℝ ≤ ‖x‖ ^ 2) :\n    (1 / 2 : ℝ) * (∫ t in (0 : ℝ)..T, ‖endpointDisplacementDerivative (F t) (M t) (z t) (v t)‖ ^ 2)\n      ≤ ∫ t in (0 : ℝ)..T, endpointLabelEnergy (F t) (M t) (z t) (v t) := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/Coercivity.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.endpointL2Energy_coercive",
+        "module": "Euler.Torus.Endpoint.L2Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.endpointL2Energy_coercive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpointL2Energy_coercive {T D L : ℝ} {F G M Mt : ℝ → E →L[ℝ] E}\n    (hT : 0 < T) (hT1 : T ≤ 1) (hD : 1 ≤ D) (hL : 0 ≤ L)\n    (cF : ContinuousOn F (Icc 0 T)) (cM : ContinuousOn M (Icc 0 T))\n    (hF : ∀ t ∈ Icc 0 T, HasDerivWithinAt F ((M t).comp (F t)) (Icc 0 T) t)\n    (hM : ∀ t ∈ Icc 0 T, HasDerivWithinAt M (Mt t) (Icc 0 T) t)\n    (hMt : ContinuousOn Mt (Icc 0 T))\n    (hGF : ∀ t ∈ Icc 0 T, (G t).comp (F t) = ContinuousLinearMap.id ℝ E)\n    (hGbound : ∀ t ∈ Icc 0 T, ‖G t‖ ≤ D) (hMbound : ∀ t ∈ Icc 0 T, ‖M t‖ ≤ L)\n    (hupper : ∀ t ∈ Icc 0 T, ∀ x : E, ⟪endpointHessian (M t) (Mt t) x, x⟫_ℝ ≤ ‖x‖ ^ 2)\n    (v : TimeL2 T) (hv : endpointIntegral T v = 0) :\n    (1 / (2 * D ^ 2 * (1 + L) ^ 2)) * ‖v‖ ^ 2 ≤ endpointL2Energy hT.le F M cF cM v := by",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/L2Coercivity.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.endpointMixedPathCoefficient_coercive",
+        "module": "Euler.Torus.Endpoint.MixedConcreteOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.endpointMixedPathCoefficient_coercive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem endpointMixedPathCoefficient_coercive {T D L : ℝ}\n    (hT : 0 < T) (hT₁ : T ≤ 1) (hD : 1 ≤ D) (hL : 0 ≤ L)\n    (Kmix Ωmix : MixedCoefficient(T)) (a : A) (F G M Mt : ℝ → Coefficient)\n    (cF : ContinuousOn F (Icc 0 T)) (cM : ContinuousOn M (Icc 0 T))\n    (hF : ∀ t ∈ Icc 0 T, HasDerivWithinAt F ((M t).comp (F t)) (Icc 0 T) t)\n    (hM : ∀ t ∈ Icc 0 T, HasDerivWithinAt M (Mt t) (Icc 0 T) t)\n    (hMt : ContinuousOn Mt (Icc 0 T))\n    (hGF : ∀ t ∈ Icc 0 T, (G t).comp (F t) = ContinuousLinearMap.id ℝ Vec3)\n    (hGbound : ∀ t ∈ Icc 0 T, ‖G t‖ ≤ D) (hMbound : ∀ t ∈ Icc 0 T, ‖M t‖ ≤ L)\n    (hupper : ∀ t ∈ Icc 0 T, ∀ x : Vec3, ⟪endpointHessian (M t) (Mt t) x, x⟫_ℝ ≤ ‖x‖ ^ 2)\n    (v : Path(T)) (hv : endpointIntegral T v = 0)\n    (hK : (fun t => HalfHolder.eval a Kmix v t) =ᵐ[TimeMeasure(T)]\n      fun t => kineticForm (F t) (v t))\n    (hΩ : (fun t => HalfHolder.eval a Ωmix v t) =ᵐ[TimeMeasure(T)]\n  …",
+            "line": 237,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/MixedConcreteOperator.lean",
+            "fragment": "L237"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HalfHolder",
+        "module": "Euler.Torus.Endpoint.HalfHolderSpace"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HalfHolder",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev HalfHolder (X E : Type*) [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] :=\n  ↥(halfHolderSubspace X E).toSubmodule",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/HalfHolderSpace.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_freezingCompressionEquiv",
+        "module": "Euler.Torus.Endpoint.FreezingSolvability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_freezingCompressionEquiv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_freezingCompressionEquiv\n    (P : W →L[ℝ] W) (hP : ∀ v, P (P v) = P v) (B : M)\n    (F G : ℝ → Labels → W →L[ℝ] W) {r C D L μ : ℝ}\n    (hr : 0 < r) (hr₁ : r ≤ 1) (hC : 0 ≤ C) (hD : 0 ≤ D) (hL : 0 ≤ L) (hμ : 0 < μ)\n    (hBlip : ∀ a b, ‖HalfHolder.eval a B - HalfHolder.eval b B‖ ≤ L * dist a b)\n    (hsmall : 8 * C * L * Real.sqrt r ≤ 1 / 2)\n    (hpair : ∀ w (v : freezingFixedSpace P),\n      ⟪freezingHaarEmbedding (P w), freezingHaarEmbedding v.val⟫_ℝ =\n        ⟪freezingHaarEmbedding w, freezingHaarEmbedding v.val⟫_ℝ)\n    (hcoercive : ∀ (v : freezingFixedSpace P) a, μ * ‖HalfHolder.eval a v.val‖ ^ 2 ≤\n      ⟪HalfHolder.eval a B (HalfHolder.eval a v.val), HalfHolder.eval a v.val⟫_ℝ)\n    (hF : ∀ s ∈ Icc (0 : ℝ) 1, ∀ a, ‖F s a‖ ≤ C)\n    (hG : ∀ s ∈ Icc (0 : ℝ) 1, ∀ a, ‖G s a‖ ≤ C)\n    (hfreeze : ∀ s ∈ Icc (0 : ℝ) 1, ∀ (v : freezingFixedSpace P) a w,\n  …",
+            "line": 387,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/FreezingSolvability.lean",
+            "fragment": "L387"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointSpatialLerayInverse",
+        "module": "Euler.Torus.Endpoint.ConcreteInverses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointSpatialLerayInverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointSpatialLerayInverse :\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ (K : HalfHolder A (Vec3 →L[ℝ] Vec3)) {μ L : ℝ}, 0 < μ → 0 ≤ L →\n      (∀ a b, ‖HalfHolder.eval a K - HalfHolder.eval b K‖ ≤ L * dist a b) →\n      (∀ a v, μ * ‖v‖ ^ 2 ≤ ⟪HalfHolder.eval a K v, v⟫_ℝ) →\n      ∃ e : SpatialFixed ≃L[ℝ] SpatialFixed,\n        (e : SpatialFixed →L[ℝ] SpatialFixed) =\n          freezingCompression endpointStrongSpatialLeray K.coefficientMul\n            endpointStrongSpatialLeray_idempotent ∧\n        ‖(e.symm : SpatialFixed →L[ℝ] SpatialFixed)‖ ≤\n          C * (4 + μ⁻¹ + ‖K.val.1‖ + L) ^ 145 := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/ConcreteInverses.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointMixedLerayInverse_uniform",
+        "module": "Euler.Torus.Endpoint.ConcreteInverses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointMixedLerayInverse_uniform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointMixedLerayInverse_uniform :\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ {T : ℝ} (hT : 0 < T) (B : HalfHolder A (TimePaths(T) →L[ℝ] TimePaths(T))) {μ L : ℝ}, 0 < μ → 0 ≤ L →\n      (∀ a b, ‖HalfHolder.eval a B - HalfHolder.eval b B‖ ≤ L * dist a b) →\n      (∀ a v, endpointIntegral T v = 0 → μ * ‖v‖ ^ 2 ≤ ⟪HalfHolder.eval a B v, v⟫_ℝ) →\n      ∃ e : MixedFixed(T) ≃L[ℝ] MixedFixed(T),\n        (e : MixedFixed(T) →L[ℝ] MixedFixed(T)) =\n          freezingCompression (endpointStrongMixedLeray T) B.coefficientMul\n            (endpointStrongMixedLeray_idempotent hT) ∧\n        ‖(e.symm : MixedFixed(T) →L[ℝ] MixedFixed(T))‖ ≤\n          C * (4 + μ⁻¹ + ‖B.val.1‖ + L) ^ 145 := by",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/ConcreteInverses.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointStrongMixedSolve_uniform",
+        "module": "Euler.Torus.Endpoint.ConcreteInverses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointStrongMixedSolve_uniform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointStrongMixedSolve_uniform :\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ {T : ℝ} (_hT : 0 < T) (B : HalfHolder A (TimePaths(T) →L[ℝ] TimePaths(T))) {μ L : ℝ}, 0 < μ → 0 ≤ L →\n      (∀ a b, ‖HalfHolder.eval a B - HalfHolder.eval b B‖ ≤ L * dist a b) →\n      (∀ a v, endpointIntegral T v = 0 → μ * ‖v‖ ^ 2 ≤ ⟪HalfHolder.eval a B v, v⟫_ℝ) →\n      ∀ f : HalfHolder A TimePaths(T),\n        ∃ v : HalfHolder A TimePaths(T),\n          endpointStrongMixedLeray T v = v ∧\n          endpointStrongMixedLeray T (B.coefficientMul v + f) = 0 ∧\n          ‖v‖ ≤ C * (4 + μ⁻¹ + ‖B.val.1‖ + L) ^ 145 * ‖endpointStrongMixedLeray T f‖ := by",
+            "line": 262
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/ConcreteInverses.lean",
+            "fragment": "L262"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointMixedTimeRecovery",
+        "module": "Euler.Torus.Endpoint.MixedTimeRecovery"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointMixedTimeRecovery",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointMixedTimeRecovery {T μ L M CL : ℝ} (hT : 0 < T)\n    (Kmix Ωmix : MixedCoefficient(T)) (w Fmix : Mixed(T)) (K : ℝ → K½) (F : ℝ → C½)\n    (hFixed : endpointStrongMixedLeray T w = w)\n    (hProjected : endpointStrongMixedLeray T\n      (endpointMixedProductOperator hT.le Kmix Ωmix w + Fmix) = 0)\n    (hμ : 0 < μ) (hL : 0 ≤ L) (hK : ContDiffOn ℝ 0 K (Icc 0 T))\n    (hLip : ∀ t ∈ Icc 0 T, ∀ a b, ‖HalfHolder.eval a (K t) - HalfHolder.eval b (K t)‖ ≤ L * dist a b)\n    (hPos : ∀ t ∈ Icc 0 T, ∀ a v, μ * ‖v‖ ^ 2 ≤ ⟪HalfHolder.eval a (K t) v, v⟫_ℝ)\n    (hM : ∀ t ∈ Icc 0 T, ‖(K t).val.1‖ ≤ M)\n    (hF : ContinuousOn F (Icc 0 T)) (hFBound : ∀ t ∈ Icc 0 T, ‖F t‖ ≤ CL)\n    (hKSlice : ∀ᵐ t ∂timeμ T,\n      endpointSpatialSlice (endpointMixedToJoint T (Kmix.coefficientMul w)) t =\n        endpointWeakCoefficient (K t) (endpointSpatialSlice (endpointMixedToJoint T w) t))\n    (hFSlice : ∀ᵐ t ∂timeμ T,\n  …",
+            "line": 195,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/MixedTimeRecovery.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointPressure_of_projection_eq_zero",
+        "module": "Euler.Torus.Endpoint.PressureRecovery"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointPressure_of_projection_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointPressure_of_projection_eq_zero (g : C(A, Vec3))\n    (hPg : endpointWeakSpatialProjection (g.toLp 2 unitTorusMeasure ℝ) = 0) :\n    ∃ p : Vec3 → ℝ, SpatiallyPeriodic p ∧ (∫ x in centeredCell, p x) = 0 ∧\n      ∀ x, HasGradientAt p (g (toUnitTorus x)) x := by",
+            "line": 463
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/PressureRecovery.lean",
+            "fragment": "L463"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_endpointPhysicalForcedMean_withRecovery",
+        "module": "Euler.Torus.Endpoint.PhysicalMeanSolve"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_endpointPhysicalForcedMean_withRecovery",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_endpointPhysicalForcedMean_withRecovery {T D L : ℝ}\n    (hT : 0 < T) (hT₁ : T ≤ 1) (hD : 1 ≤ D) (hL : 0 ≤ L)\n    (F G M Mt : ℝ × A → Coefficient) (force : Velocity)\n    (hFc : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => F (z.1, toUnitTorus z.2)) LiftSlab(T))\n    (hMc : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => M (z.1, toUnitTorus z.2)) LiftSlab(T))\n    (hforce : ContDiffOn ℝ ∞ (Function.uncurry force) LiftSlab(T))\n    (hforcePer : ∀ t ∈ TimeSlab(T), SpatiallyPeriodic (force t))\n    (hF : ∀ (a : A) t, t ∈ TimeSlab(T) →\n      HasDerivWithinAt (fun r => F (r, a)) ((M (t, a)).comp (F (t, a))) TimeSlab(T) t)\n    (hM : ∀ (a : A) t, t ∈ TimeSlab(T) →\n      HasDerivWithinAt (fun r => M (r, a)) (Mt (t, a)) TimeSlab(T) t)\n    (hMt : ∀ a, ContinuousOn (fun r => Mt (r, a)) TimeSlab(T))\n    (hGF : ∀ (a : A) t, t ∈ TimeSlab(T) → (G (t, a)).comp (F (t, a)) = ContinuousLinearMap.id ℝ Vec3)\n    (hFG : ∀ (a : A) t, t ∈ TimeSlab(T) → (F (t, a)).comp (G (t, a)) = ContinuousLinearMap.id ℝ Vec3)\n  …",
+            "line": 1011,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Endpoint/PhysicalMeanSolve.lean",
+            "fragment": "L1011"
+          }
+        }
+      }
+    }
+  ]
+}

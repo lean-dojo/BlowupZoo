@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="For every λ ∈ (0, 1) there are initial data u₀ ∈ L^∞(ℝ) for which the Cauchy problem for the Burgers equation with fractional dissipation of order λ has more than one weak solution, that is, more than one bounded solution in the sense of distributions (Theorem 1.1). One of them is a stationary…" name="description"/>
+<title>Fractal Burgers equation, order below one: nonuniqueness of bounded weak solutions · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Fractal Burgers equation, order below one: nonuniqueness of bounded weak solutions · The zoo · BlowupZoo" property="og:title"/>
+<meta content="For every λ ∈ (0, 1) there are initial data u₀ ∈ L^∞(ℝ) for which the Cauchy problem for the Burgers equation with fractional dissipation of order λ has more than one weak solution, that is, more than one bounded solution in the sense of distributions (Theorem 1.1). One of them is a stationary…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-conservation-laws.html">Burgers, conservation laws and compressible flow</a></p>
+<h1>Fractal Burgers equation, order below one: nonuniqueness of bounded weak solutions</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> nonuniqueness</span><span>not formalized</span><span>Alibaud and Andreianov, 2010; first appeared 2009</span></p>
+<p class="lead">For every <span class="tex"><span data-latex="\lambda \in (0,1)"><i>λ</i> ∈ (0, 1)</span></span> there are initial data <span class="tex"><span data-latex="u_0 \in L^\infty(\mathbb{R})"><i>u</i><sub>0</sub> ∈ <i>L</i><sup>∞</sup>(ℝ)</span></span> for which the Cauchy problem for the Burgers equation with fractional dissipation of order <span class="tex"><span data-latex="\lambda"><i>λ</i></span></span> has more than one weak solution, that is, more than one bounded solution in the sense of distributions (Theorem 1.1). One of them is a stationary weak solution that violates the entropy condition; entropy solutions are unique. For <span class="tex"><span data-latex="\lambda &gt; 1"><i>λ</i> &gt; 1</span></span> weak solutions are unique, by a theorem of Droniou, Gallouët and Vovelle that the paper recalls.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\partial_t u + \partial_x\!\left(\tfrac12 u^2\right) + \mathcal{L}_\lambda[u] = 0, " data-display="true">∂<sub><i>t</i></sub><i>u</i> + ∂<sub><i>x</i></sub>(<span class="fraction"><span class="numerator">1</span><span class="slash">/</span><span class="denominator">2</span></span><i>u</i><sup>2</sup>) + ℒ<sub><i>λ</i></sub>[<i>u</i>] = 0,</span></span><span class="tex"><span data-latex=" \mathcal{F}(\mathcal{L}_\lambda[u])(\xi) = |\xi|^{\lambda}\,\mathcal{F}(u)(\xi), " data-display="true">ℱ(ℒ<sub><i>λ</i></sub>[<i>u</i>])(<i>ξ</i>) = |<i>ξ</i>|<sup><i>λ</i></sup> ℱ(<i>u</i>)(<i>ξ</i>),</span></span><span class="tex"><span data-latex=" 0 &lt; \lambda &lt; 1" data-display="true">0 &lt; <i>λ</i> &lt; 1</span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd>1</dd><dt>Domain</dt><dd>the real line</dd><dt>Boundary</dt><dd>none</dd><dt>Force</dt><dd>none</dd><dt>Dissipation</dt><dd>fractional Laplacian of order <span class="tex"><span data-latex="\lambda \in (0,1)"><i>λ</i> ∈ (0, 1)</span></span></dd><dt>Data</dt><dd>some initial data <span class="tex"><span data-latex="u_0 \in L^\infty(\mathbb{R})"><i>u</i><sub>0</sub> ∈ <i>L</i><sup>∞</sup>(ℝ)</span></span></dd><dt>Kind</dt><dd>nonuniqueness<small>A theorem: more than one solution of the stated class from the same data, or a flexibility theorem of convex integration, such as a solution with a prescribed energy profile.</small></dd><dt>Scope</dt><dd>one example<small>An existence statement: one datum, one solution or one computation.</small></dd><dt>Method</dt><dd>other<small>Construction of a stationary weak solution that violates the entropy condition, in the form of an Oleinik inequality, as a limit of solutions of a regularized problem.</small></dd><dt>Year</dt><dd>2009</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: weak and entropy solutions of fractal conservation laws, the Lévy–Khintchine formula for the fractional Laplacian, and a compactness argument for a regularized stationary problem; PDEAtlas has entropy solutions for local laws only (scalar laws with Kruzhkov uniqueness, and systems).</p>
+<p class="note"><a href="../open/index.html#open-fractal-burgers-nonuniqueness">An open entry</a> of priority 3.</p>
+<p>For the critical order <span class="tex"><span data-latex="\lambda = 1"><i>λ</i> = 1</span></span> the paper cites uniqueness results of Kiselev, Nazarov and Shterenberg and of others, for a large class of data. Well-posedness of entropy solutions in <span class="tex"><span data-latex="L^\infty"><i>L</i><sup>∞</sup></span></span> is due to Alibaud (2007, not opened).</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">see also</span><a href="fractal-burgers-shock-creation.html">Fractal Burgers equation on the line: shocks from smooth odd data above a threshold</a><span class="note">The nonuniqueness rests on discontinuities, which dissipation of order below one does not prevent, as shown there.</span></li></ul>
+<p class="note"><a href="index.html#zoo-fractal-burgers-nonuniqueness">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>N. Alibaud and B. Andreianov, <em>Non-uniqueness of weak solutions for the fractal Burgers equation</em>, Ann. Inst. H. Poincaré C Anal. Non Linéaire 27 (2010), no. 4, 997–1016. <a href="https://arxiv.org/abs/0907.3695v3">arXiv:0907.3695v3</a>. <a href="https://doi.org/10.1016/j.anihpc.2010.01.008">doi:10.1016/j.anihpc.2010.01.008</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="fractal-burgers-integral-blowup.html"><span>Before in the family</span>Fractal Burgers equation, order <span class="tex"><span data-latex="\gamma &lt; 1"><i>γ</i> &lt; 1</span></span>: gradient blowup under an integral condition</a><a class="next" href="ostrovsky-hunter-wave-breaking.html"><span>After in the family</span>Ostrovsky–Hunter equation <span class="tex"><span data-latex="(u_t + uu_x)_x = \gamma u">(<i>u</i><sub><i>t</i></sub> + <i>uu</i><sub><i>x</i></sub>)<sub><i>x</i></sub> = <i>γu</i></span></span>: wave breaking, <span class="tex"><span data-latex="(T-t)\inf_x u_x \to -1">(<i>T</i> − <i>t</i>) inf<sub><i>x</i></sub> <i>u</i><sub><i>x</i></sub> → −1</span></span></a></nav>
+</main>
+
+</body>
+</html>

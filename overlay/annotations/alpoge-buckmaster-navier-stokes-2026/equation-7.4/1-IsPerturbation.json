@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:equation-7.4",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: The class D^Γ_S of the Γ-invariant perturbations, with the derivatives as data: a field v of period one in θ with weak derivatives G and H and a field g, all measurable and of period one, such that at almost every time G is the weak gradient of v with zero trace, H is the weak derivative of G and ∫ |v|⁶ dy is finite; G, the trace of H, which is Δv, and g are square integrable over a period; g = (1/S) ∂θv + ½v + ½(y·∇)v in the weak sense; and v has the symmetries of Γ. Then T_S v = g − Δv lies in H, as (7.4) asks.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 30,
+        "rect": [0.132025, 0.586898, 0.735953, 0.037633]
+      },
+      "title": "The perturbations, (7.4)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.15156, 0.586898, 0.867978, 0.586898, 0.867978, 0.606364, 0.15156, 0.606364],
+            [0.132025, 0.60165, 0.610971, 0.60165, 0.610971, 0.624531, 0.132025, 0.624531]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsPerturbation",
+        "module": "NavierStokes.Unforced.Cert.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsPerturbation",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsPerturbation (Γ : Set Symmetry) (P : ℝ) (v : ℝ → Space → Space)\n    (G : ℝ → Space → (Space →L[ℝ] Space)) (H : ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space))\n    (g : ℝ → Space → Space) : Prop where\n  measurable_velocity : AEStronglyMeasurable (fun z : ℝ × Space => v z.1 z.2) volume\n  measurable_gradient : AEStronglyMeasurable (fun z : ℝ × Space => G z.1 z.2) volume\n  measurable_secondDeriv : AEStronglyMeasurable (fun z : ℝ × Space => H z.1 z.2) volume\n  measurable_derivative : AEStronglyMeasurable (fun z : ℝ × Space => g z.1 z.2) volume\n  periodic_velocity : IsTimePeriodic v\n  periodic_gradient : IsTimePeriodic G\n  periodic_secondDeriv : IsTimePeriodic H\n  periodic_derivative : IsTimePeriodic g\n  weak_gradient : ∀ᵐ σ, IsWeakGradient (v σ) (G σ)\n  weak_secondDeriv : ∀ᵐ σ, ∀ j : Fin 3,\n    IsWeakGradient (fun y => G σ y (unitVector j)) (fun y => (H σ y).flip (unitVector j))\n  divergence_free : ∀ᵐ σ, ∀ᵐ y, ∑ i : Fin 3, (G σ y (unitVector i)) i = 0\n  sixth_power : ∀ᵐ σ, ∫⁻ y, ENNReal.ofReal (‖v σ y‖ ^ 6) < ⊤\n  gradient_finite : periodLIntegral (fun σ y => matSq (G σ y)) < ⊤\n  sumSecondPartials_finite : periodLIntegral (fun σ y => ‖secondDerivTrace (H σ y)‖ ^ 2) < ⊤\n  derivative_finite : periodLIntegral (fun σ y => ‖g σ y‖ ^ 2) < ⊤\n  transport : ∀ φ, IsSpaceTimeTestVector φ →\n    ∫ z : ℝ × Space, inner ℝ (v z.1 z.2) (-(1 / P) • deriv (fun s => φ s z.2) z.1 - φ z.1 z.2\n      - (1 / 2 : ℝ) • fderiv ℝ (φ z.1) z.2 z.2) = ∫ z : ℝ × Space, inner ℝ (g z.1 z.2) (φ z.1 z.2)\n  invariant : ∀ γ ∈ Γ, ∀ᵐ z : ℝ × Space, v (z.1 + γ.2) (γ.1 z.2) = γ.1 (v z.1 z.2)",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Statement.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    }
+  ]
+}

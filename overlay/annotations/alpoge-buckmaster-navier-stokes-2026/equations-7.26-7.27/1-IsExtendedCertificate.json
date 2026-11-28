@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:equations-7.26-7.27",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: small_second is (7.26) and small_third is (7.27), term by term, with S_max, m, c₃, b_*, ω, c_L, δ_max and c_w of the data.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 33,
+        "rect": [0.132026, 0.716854, 0.735948, 0.033567]
+      },
+      "title": "The smallness conditions (7.26) and (7.27)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.716854, 0.867974, 0.716854, 0.867974, 0.734067, 0.132026, 0.734067],
+            [0.132026, 0.733208, 0.6768, 0.733208, 0.6768, 0.750421, 0.132026, 0.750421]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [419, 427]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  small_second : 4 * d.sizeBound ^ 2 * ((1 / d.weight + 2 * (d.periodMax / d.twist) * d.formBound)\n      + 2 * (d.periodMax / d.twist) * (d.actuatorBound / d.multiplierWeight)\n      + 2 * (d.periodMax / d.twist) / d.coerciveTotal) ≤ d.supBound ^ 2\n  /-- The third smallness condition:\n  `4 ε^2 (1/w_* + (2 S_max/m) c_3) + (4 S_max/m) ε (δ_max + 2 c_w ε M + (2 b_*/ω) ε) ≤ M^2`. -/\n  small_third : 4 * (1 / d.weight + 2 * (d.periodMax / d.twist) * d.formBound) * d.sizeBound ^ 2\n    + 4 * (d.periodMax / d.twist) * d.sizeBound * (d.defectMax\n      + 2 * supBoundFactor d.weight * d.sizeBound * d.supBound\n      + 2 * (d.actuatorBound / d.multiplierWeight) * d.sizeBound) ≤ d.supBound ^ 2",
+            "line": 419
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L419-L427"
+          }
+        }
+      }
+    }
+  ]
+}

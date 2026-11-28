@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:equation-7.36",
+  "kind": "definition",
+  "relation": "exactMatch",
+  "note": "Exact match: a_* ≥ 0, Σ_{j ∉ J}(V_j·x)² ≤ a_*²|x|² for every x ∈ ℝⁿ, and (Σ_{j ∉ J}(V_j·β^a(α) − d_j α_j)²)^(1/2) ≤ o_* for every α ∈ K.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.132025, 0.722465, 0.735956, 0.035716]
+      },
+      "title": "The coordinates outside J, (7.36)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.835393, 0.722465, 0.867981, 0.722465, 0.867981, 0.739678, 0.835393, 0.739678],
+            [0.132025, 0.737979, 0.64542, 0.737979, 0.64542, 0.758181, 0.132025, 0.758181]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [479, 487]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  stiffNorm_nonneg : 0 ≤ d.stiffNorm\n  /-- The columns of `V` outside `J` are bounded: `∑_{j ∉ J} (V_j·x)^2 ≤ a_*^2 |x|^2` for every\n  `x ∈ ℝ^k`. -/\n  stiff_norm : ∀ x : Fin k → ℝ, ∑ j ∈ d.adjointSetᶜ, (∑ i, d.frame i j * x i) ^ 2 ≤\n    d.stiffNorm ^ 2 * ∑ i, x i ^ 2\n  /-- The offset of the coordinates outside `J`: `(∑_{j ∉ J} (V_j·β^a(α) - d_j α_j)^2)^{1/2} ≤ o_*`\n  for every `α ∈ K`. -/\n  stiff_offset : ∀ q ∈ d.params, Real.sqrt (∑ j ∈ d.adjointSetᶜ,\n    (∑ i, d.frame i j * d.multiplier q i - d.scale j * q j) ^ 2) ≤ d.stiffOffset",
+            "line": 479
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L479-L487"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ab-ns:equation-7.7",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: W^a_α(θ + θ₀, R y) = R W^a_α(θ, y) for every (R, θ₀) ∈ Γ, every α ∈ K and every (θ, y), which is (7.7) with y replaced by R y.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 31,
+        "rect": [0.132025, 0.379066, 0.66109, 0.023643]
+      },
+      "title": "The symmetries of the approximate profiles, (7.7)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.38281, 0.175202, 0.38281, 0.175202, 0.400023, 0.132025, 0.400023],
+            [0.206884, 0.379066, 0.458303, 0.379066, 0.458303, 0.402709, 0.206884, 0.402709],
+            [0.487418, 0.37968, 0.793115, 0.37968, 0.793115, 0.402172, 0.487418, 0.402172]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [316, 317]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  profile_invariant : ∀ q ∈ d.params, ∀ γ ∈ d.symmetries, ∀ σ y,\n    d.profile q (σ + γ.2) (γ.1 y) = γ.1 (d.profile q σ y)",
+            "line": 316
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L316-L317"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "informal-hou-wang-yang:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.117158, 0.083773, 0.206537, 0.060402]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.083773, 0.30907, 0.083773, 0.30907, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.323695, 0.119607, 0.323695, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.theorem1",
+        "module": "NavierStokes.Nonuniqueness.Theorem1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.theorem1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem1 : ∃ (u₀ : ℝ³ → ℝ³) (u : ℕ → ℝ → ℝ³ → ℝ³), Theorem1 u₀ u :=",
+            "line": 408
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Theorem1.lean",
+            "fragment": "L408"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.nonuniqueness",
+        "module": "NavierStokes.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.nonuniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.nonuniqueness : Statement :=",
+            "line": 249
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
+            "fragment": "L249"
+          }
+        }
+      }
+    }
+  ]
+}

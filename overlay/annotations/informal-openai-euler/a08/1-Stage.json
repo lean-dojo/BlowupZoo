@@ -1,0 +1,90 @@
+{
+  "id": "informal-openai-euler:a08",
+  "kind": "lemma",
+  "note": "Statement A.8 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 36,
+        "rect": [0.117158, 0.312244, 0.319168, 0.026575]
+      },
+      "title": "Statement A.8: The stages (§5.4 and §5.7)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.312244, 0.157411, 0.312244, 0.157411, 0.338819, 0.117158, 0.338819],
+            [0.17041, 0.312244, 0.436326, 0.312244, 0.436326, 0.338819, 0.17041, 0.338819]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage",
+        "module": "Euler.Construction.Stage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Stage {c B : ℝ} (S : Scales c B) (n : ℕ) where\n  /-- The parent `U_{j-1}`, the flow after the first packet and `n` normal packets. -/\n  parent : Parent\n  /-- The parent as a smooth odd exact Euler solution with its particle-map data, §5.4 (i). -/\n  state : SmoothState parent\n  /-- The low-order bounds of the parent: the constants `B_e`, `B_c`, `K` of (5.5), `L` of (5.6)\n  and the radius `r` of (5.3), which enter the coercivity condition (3.11). -/\n  low : LowBounds parent\n  /-- The activation time `t_{j-1}` of the packet built over the parent. -/\n  time : ℝ\n  /-- `t_{j-1} ≥ 0`. -/\n  time_nonneg : 0 ≤ time\n  /-- The first stage `j = J` is activated at time zero: `t_{J-1} = 0` (§5.3). -/\n  time_zero : n=0 → time=0\n  /-- For `j > J` the activation time is at least `S_base/12`, from `t_J ≥ S_base/12` (§5.5). -/\n  time_lower : n ≠ 0 → baseHorizon S.J S.X/12 ≤ time\n  /-- The parent lives until the retained horizon `S_{j-1} = t_{j-1} + 2W_j` of (5.8). -/\n  horizon_eq : parent.T=time+2*timeWidth S.J S.X n\n  /-- The horizons nest: `S_{j-1} ≤ S_base` (§5.5). -/\n  horizon_le : parent.T ≤ baseHorizon S.J S.X\n  /-- The parent carries the label scale `ℓ_j` of (5.3) of the packet built over it. -/\n  scale_eq : parent.ell=supportScale S.J S.X n\n  /-- The particle-map bound of §5.4 (iv): the label constant of (3.15) is `K_h = k_{j-1}^{C∗}`\n  with `C∗ = 80`. -/\n  label_eq : state.labels.K=(previousFrequency S.J S.D S.X n)^80\n  /-- The gradient bound of (5.4): `‖M_{j-1}‖ ≤ C_M h_{j-1}` on `[0, S_{j-1}]`. -/\n  gradient_bound : ∀ (t : Icc (0 : ℝ) parent.T) x,\n    ‖fderiv ℝ (fun y ↦ state.evolution.velocity (t, y)) x‖ ≤\n      gradientConstant*previousShear S.J S.X n\n  /-- The pressure-Hessian bound of (5.4): `‖H_{j-1}‖ ≤ C_H h_{j-1} h_{j-2}` on `[0, S_{j-1}]`. -/\n  hessian_bound : ∀ (t : Icc (0 : ℝ) parent.T) x,\n    ‖fderiv ℝ (state.evolution.force t) x‖ ≤\n      hessianConstant*previousShear S.J S.X n*olderShear S.J S.X n\n  /-- The exterior bound of (5.5): the constant `B_e` of the lower bound `-B_e I` on the initial\n  symmetric gradient outside `|x| < r` is at most the uniform base bound plus the initial\n  increments of the earlier normal stages. -/\n  exterior_bound : low.Be ≤ initialCoefficientCost+∑ i ∈ range n, initialIncrement S.J S.X i\n  /-- The core bound of (5.5): the constant `B_c` of the lower bound `-B_c I` inside `|x| < r` is\n  at most `C_M h_{J-1}`, with `h_{J-1} = x₀¹⁰⁰⁰`, plus the initial increments of the earlier\n  normal stages. This stays below `B_c = C_M h_{J-1} + 2` of (5.6) (`Stage.core_cap`). -/\n  core_bound : low.Bc ≤ gradientConstant*S.X^1000+∑ i ∈ range n, initialIncrement S.J S.X i\n  /-- The upper Hessian bound of (5.5): the constant `K` of `λmax(H_{j-1}) ≤ K` is at most the\n  uniform base bound, plus the Hessian cost of the first packet (§5.6), plus the pressure\n  increments of the earlier normal stages. It plays the role of `K_B + 1` in (5.5). -/\n  pressure_bound : low.K ≤ initialCoefficientCost+initialPressureCost S.D S.X+\n    ∑ i ∈ range n, pressureIncrement S.J S.X i\n  /-- The coefficient of the displacement boundary term is `L = C₁ B_c + 1`, as in (5.6). -/\n  boundary_eq : low.L=boundaryLocalizationC1*low.Bc+1\n  /-- The core radius is `r = x₀^{-1000}`, as in (5.3). -/\n  radius_eq : low.r=baseRadius S.X\n  /-- The parent frame of §5.4 (i), activated at `t_{j-1}`: the older gradient\n  `B = M_{j-2}(t, 0)`, the ray `m` and the transverse velocity `v` of (4.1), and the shear form\n  (4.3) of the parent gradient at the origin. -/\n  frame : ParentFrame (frameData parent) time\n  /-- The shear at activation is `h(t_{j-1}) = h_{j-1}`, §5.4 (i). -/\n  frame_shear : frame.shear=previousShear S.J S.X n\n  /-- The bound `G` of the older gradient (`‖B‖ ≤ G`, `‖Ḃ‖ ≤ G²`) is at most `C G∗` with\n  `G∗ = 1 + h_{j-2}`, as in §5.5. -/\n  frame_bound : frame.G ≤ frameConstant*(1+olderShear S.J S.X n)\n  /-- The error of the shear form (4.3) is `|E| ≤ k_{j-1}^{-1/4}`, §5.4 (i). -/\n  …",
+            "line": 83,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction/Stage.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.packets_gradient_atTop",
+        "module": "Euler.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.packets_gradient_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem packets_gradient_atTop :\n    Tendsto (fun n ↦ (packets n).activationGradient) atTop atTop := Stage.gradient_atTop packets",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Construction.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    }
+  ]
+}

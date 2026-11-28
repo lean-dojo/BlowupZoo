@@ -1,0 +1,636 @@
+{
+  "id": "informal-hou-wang-yang:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, How a determinant detects an instability: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.117158, 0.212732, 0.530501, 0.060401]
+      },
+      "title": "Section 12: How a determinant detects an instability",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.212732, 0.647659, 0.212732, 0.647659, 0.243612, 0.166995, 0.243612],
+            [0.117158, 0.248565, 0.379385, 0.248565, 0.379385, 0.273133, 0.117158, 0.273133]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Operator.exists_kernel_of_det_neg",
+        "module": "PDE.Analysis.Operator.FiniteRankDeterminant"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Operator.exists_kernel_of_det_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_kernel_of_det_neg (D : Submodule ℝ E)\n    (L Lstar : D →ₗ[ℝ] StrongDual ℝ E) (J : E →L[ℝ] StrongDual ℝ E)\n    (ℓ : E →L[ℝ] EuclideanSpace ℝ (Fin m)) (Φ : EuclideanSpace ℝ (Fin m) →L[ℝ] E)\n    (hΦ : ∀ q, Φ q ∈ D) {θ δ ε tG cF : ℝ}\n    (hcapture : ∀ h : D, (1 - θ) * ‖(h : E)‖ ^ 2 ≤ L h h + ‖ℓ h‖ ^ 2)\n    (hres : ∀ h, ‖L ⟨Φ (ℓ h), hΦ (ℓ h)⟩ - coordTranspose ℓ (ℓ h)‖ ≤ δ * ‖h‖)\n    (htG : ∀ h, ‖h + Φ (ℓ h)‖ ≤ tG * ‖h‖)\n    (C : E →L[ℝ] StrongDual ℝ E) (hC : ∀ h : D, Lstar h = L h + C h) (hCnorm : ‖C‖ ≤ ε)\n    (hJ : ∀ h, 0 ≤ J h h) (hJℓ : ∀ h, ‖ℓ h‖ ^ 2 ≤ cF * J h h)\n    (hsolveL : ∀ μ : ℝ, 0 ≤ μ → ∀ f, ∃ h : D, L h + coordTranspose ℓ (ℓ h) + μ • J h = f)\n    (hκ : 0 < 1 - θ - ε) (hβ : 0 < 1 - θ - δ - ε * tG)\n    {Λ : Matrix (Fin m) (Fin m) ℝ} (hΛ : ∀ i j, Λ i j = ℓ (Φ (EuclideanSpace.single j 1)) i)\n    (hdet : (1 + Λ).det < 0) :\n    ∃ μ ∈ Ioo 0 cF, ∃ h : D, (h : E) ≠ 0 ∧ Lstar h + μ • J h = 0 := by",
+            "line": 569
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Operator/FiniteRankDeterminant.lean",
+            "fragment": "L569"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.EigenvalueCertificates",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.EigenvalueCertificates",
+            "kind": "class"
+          },
+          "snippet": {
+            "text": "class EigenvalueCertificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L) (σ : Fin 25 → ℝ) :\n    Prop where\n  /-- The finite certificates of the odd capture estimate on the ball. -/\n  odd_capture : OddCaptureCertificate\n  /-- The fluid compensation inequality `⟨(∇Ū + Q) v, v⟩ ≥ -η₁ ‖v‖²` off the origin. -/\n  fluid_compensation : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n    ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n      publishedCompensation.cartesianOperator x v, v⟫\n  /-- A split of the exact correction with the radii and the finite-rank map bounds. -/\n  exact_split : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂\n  /-- The odd fields have the scale of the frozen candidate. -/\n  scale_eq : ∀ j, (B j).scale = frozenCandidate.scale\n  /-- The amplification bound `‖h + Φ ℓ h‖ ≤ t_G ‖h‖`, `t_G = 1200`. -/\n  amplification : ∀ h : oddTests.weighted Frozen.energyWeight,\n    ‖h + reconstruction (determinantField B scale_eq σ)\n      (oddCoordinates oddTests energyWeight_pos h)‖ ≤ Frozen.tGMax * ‖h‖\n  /-- The residual bound `‖L Φ ℓ h - ℓ†ℓ h‖ ≤ δ ‖h‖`, `δ = 1/100`, in the form of the `L²`\n  representers: with the strong residuals `Sⱼ` of the fields (for some multiple `p` of the stored\n  pressures) and the dual fields `gⱼ`, the pairing with `∑ⱼ (ℓ h)ⱼ (Sⱼ - gⱼ)` has norm at most\n  `δ ‖h‖` on the odd energy space. -/\n  residual : ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n    |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n        (massField (determinantResidual B σ p j) (memLp_determinantResidual B scale_eq σ p j) -\n          massField (oddDualField j) (memLp_oddDualField j)),\n      oddTests.weightedMass energyWeight_pos x⟫| ≤ Frozen.detResidualMax * ‖h‖ * ‖x‖\n  /-- The determinant `det (1 + Λ) < 0` for `Λᵢⱼ = ℓᵢ(φ⁰ⱼ)`, written `¬ 0 ≤ det (1 + Λ)`: the kernel\n  puts the type of each field in weak head normal form, which for `<` on `ℝ` does not finish here\n  once every body is visible, as in leanchecker's replay; `¬` gives a function type at once. -/\n  det_neg : ¬ 0 ≤ (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField\n    memLp_oddDualField (determinantField B scale_eq σ)).det",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Certificates.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.capture_weightedPoint",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Capture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.capture_weightedPoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem capture_weightedPoint (cert : OddCaptureCertificate)\n    (hcomp : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n      ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n        publishedCompensation.cartesianOperator x v, v⟫)\n    (hT : ∀ φ ∈ T.carrier, IsSolenoidalTestField φ ∧ IsOddAxisymmetric φ) (φ : T.carrier) :\n    (Frozen.oddCapture : ℝ) * ‖T.weightedPoint energyWeight_pos φ‖ ^ 2 ≤\n      T.weightedLinearization energyWeight_pos frozenLinfty\n          (T.weightedGraphPoint energyWeight_pos φ) (T.weightedPoint energyWeight_pos φ) +\n        ‖oddCoordinates T energyWeight_pos (T.weightedPoint energyWeight_pos φ)‖ ^ 2 := by",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Capture.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.capture_weightedGraphDomain",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Capture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.capture_weightedGraphDomain",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem capture_weightedGraphDomain (cert : OddCaptureCertificate)\n    (hcomp : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n      ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n        publishedCompensation.cartesianOperator x v, v⟫)\n    (hT : ∀ φ ∈ T.carrier, IsSolenoidalTestField φ ∧ IsOddAxisymmetric φ)\n    (k : T.weightedGraphDomain energyWeight_pos) :\n    (Frozen.oddCapture : ℝ) * ‖(k : T.weighted Frozen.energyWeight)‖ ^ 2 ≤\n      T.weightedLinearization energyWeight_pos frozenLinfty k k +\n        ‖oddCoordinates T energyWeight_pos k‖ ^ 2 := by",
+            "line": 233
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Capture.lean",
+            "fragment": "L233"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.exists_weightedLinearization_add_eq",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Capture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.exists_weightedLinearization_add_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_weightedLinearization_add_eq (cert : OddCaptureCertificate)\n    (hcomp : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n      ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n        publishedCompensation.cartesianOperator x v, v⟫)\n    (hT : ∀ φ ∈ T.carrier, IsSolenoidalTestField φ ∧ IsOddAxisymmetric φ) (μ : ℝ) (hμ : 0 ≤ μ)\n    (f : StrongDual ℝ (T.weighted Frozen.energyWeight)) :\n    ∃ k : T.weightedGraphDomain energyWeight_pos,\n      T.weightedLinearization energyWeight_pos frozenLinfty k +\n          coordTranspose (oddCoordinates T energyWeight_pos)\n            (oddCoordinates T energyWeight_pos k) +\n        μ • T.weightedL2Form energyWeight_pos k = f := by",
+            "line": 256
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Capture.lean",
+            "fragment": "L256"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.abs_exactPerturbation_le",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.Perturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.abs_exactPerturbation_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_exactPerturbation_le (hsplit : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂)\n    (h w : T.weighted Frozen.energyWeight) :\n    |exactPerturbation T h w| ≤ Frozen.epsDet * ‖h‖ * ‖w‖ :=",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/Perturbation.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_amplification",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.FrozenAmplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_amplification",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozen_amplification (h : oddTests.weighted Frozen.energyWeight) :\n    ‖h + reconstruction (determinantField frozenOddFields frozenOddFields_scale_eq oddDualWeight)\n      (oddCoordinates oddTests energyWeight_pos h)‖ ≤ Frozen.tGMax * ‖h‖ := by",
+            "line": 51
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenAmplification.lean",
+            "fragment": "L51"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_residual_field_of_rule",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.FrozenResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_residual_field_of_rule",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozen_residual_field_of_rule {y e : Fin 25 → ℕ → Fin 32 → ℝ}\n    (hy : ∀ a, ∀ p < 40, ∀ i, |radialRule.panelNode 0 32 40 p i ^ 2 * (∫ θ in (0 : ℝ)..π,\n      ‖Determinant.compensatedOddEigenfunction publishedCompensation a\n          (PDE.CoordinateSystems.Spherical.point (radialRule.panelNode 0 32 40 p i) θ 0) -\n        oddFrozenTable a\n          (PDE.CoordinateSystems.Spherical.point (radialRule.panelNode 0 32 40 p i) θ 0)‖ ^ 2 *\n          sin θ) - y a p i| ≤ e a p i)\n    (hsum : ∑ a, (ampKHi a a : ℝ) * ballRuleBound (y a) (e a) ≤ 39 / 10 ^ 7) :\n    ∃ p : ℝ, ∀ h x : oddTests.weighted Frozen.energyWeight,\n      |⟪∑ j, oddCoordinates oddTests energyWeight_pos h j •\n          (massField (determinantResidual frozenOddFields oddDualWeight p j)\n            (memLp_determinantResidual frozenOddFields frozenOddFields_scale_eq oddDualWeight p\n              j) - massField (oddDualField j) (memLp_oddDualField j)),\n        oddTests.weightedMass energyWeight_pos x⟫| ≤ Frozen.detResidualMax * ‖h‖ * ‖x‖ := by",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenResidual.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.resNode_check",
+        "module": "NavierStokes.Nonuniqueness.Determinant.ResidualShardsStored"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.resNode_check",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem resNode_check {j : ℕ} (hj : j < 1807) :\n    residualRows.nodeCheck (fun v ↦ residualKernel.stage1 v j)\n      (fun v ↦ residualKernel.profStage1 v j) j (resNodeLitN j) = true := by",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/ResidualShardsStored.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.oddTab_hsum",
+        "module": "NavierStokes.Nonuniqueness.Ball.QGram.OddTableResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.oddTab_hsum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem oddTab_hsum :\n    ∑ a, (ampKHi a a : ℝ) * ballRuleBound (oddTabY a a) (oddTabE a a) ≤ 39 / 10 ^ 7 := by",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QGram/OddTableResidual.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_det_neg_of_ball",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.CoordinateField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.frozen_det_neg_of_ball",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozen_det_neg_of_ball {X₀ Lf U Pf : Fin 25 → Fin 25 → ℤ} {a b c' : ℕ} {f p ε : ℚ}\n    (hcheck : detSignCheck X₀ Lf U Pf a b c' f p ε = true)\n    {Lc : Fin 25 → Fin 25 → ℝ} {εL : ℝ}\n    (hL : ∀ i j, |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪Determinant.compensatedOddEigenfunction publishedCompensation i x,\n          (frozenOddFields j).cartesianVelocity x⟫) - Lc i j| ≤ εL)\n    (hfit : ∀ i j, max |((ampKLo i j : ℚ) : ℝ) * Lc i j - ((X₀ i j : ℝ) / 2 ^ a -\n        (if i = j then 1 else 0))| |((ampKHi i j : ℚ) : ℝ) * Lc i j - ((X₀ i j : ℝ) / 2 ^ a -\n          (if i = j then 1 else 0))| + ((ampKHi i j : ℚ) : ℝ) * εL ≤ (ε : ℝ)) :\n    (1 + Determinant.coordinateMatrix oddTests energyWeight_pos oddDualField memLp_oddDualField\n      (determinantField frozenOddFields frozenOddFields_scale_eq oddDualWeight)).det < 0 :=",
+            "line": 157
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/CoordinateField.lean",
+            "fragment": "L157"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.velCross_hL",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.FrozenCertificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.velCross_hL",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velCross_hL (i j : Fin 25) :\n    |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪Determinant.compensatedOddEigenfunction publishedCompensation i x,\n          (frozenOddFields j).cartesianVelocity x⟫) - (detLc i j : ℝ)| ≤ (velCrossRadius : ℝ) := by",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenCertificates.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Frozen.determinant_margin_pos",
+        "module": "NavierStokes.Nonuniqueness.Profile.FrozenParameters"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Frozen.determinant_margin_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem determinant_margin_pos {δ t : ℝ} (hδ : δ ≤ detResidualMax) (ht : t ≤ tGMax) :\n    0 < (oddCapture : ℝ) - δ - epsDet * t := by",
+            "line": 237
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+            "fragment": "L237"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.frozenEigenvalueCertificates_of_ball",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.FrozenInstance"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.frozenEigenvalueCertificates_of_ball",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEigenvalueCertificates_of_ball (hsplit : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂)\n    {y e : Fin 25 → ℕ → Fin 32 → ℝ}\n    (hy : ∀ a, ∀ p < 40, ∀ i, |radialRule.panelNode 0 32 40 p i ^ 2 * (∫ θ in (0 : ℝ)..π,\n      ‖Determinant.compensatedOddEigenfunction publishedCompensation a\n          (PDE.CoordinateSystems.Spherical.point (radialRule.panelNode 0 32 40 p i) θ 0) -\n        oddFrozenTable a\n          (PDE.CoordinateSystems.Spherical.point (radialRule.panelNode 0 32 40 p i) θ 0)‖ ^ 2 *\n          sin θ) - y a p i| ≤ e a p i)\n    (hsum : ∑ a, (ampKHi a a : ℝ) * ballRuleBound (y a) (e a) ≤ 39 / 10 ^ 7)\n    {X₀ Lf U Pf : Fin 25 → Fin 25 → ℤ} {a b c' : ℕ} {f p ε : ℚ}\n    (hcheck : detSignCheck X₀ Lf U Pf a b c' f p ε = true)\n    {Lc : Fin 25 → Fin 25 → ℝ} {εL : ℝ}\n    (hL : ∀ i j, |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪Determinant.compensatedOddEigenfunction publishedCompensation i x,\n  …",
+            "line": 42,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/FrozenInstance.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.resPData0",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.ResidualProfileLists"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.resPData0",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def resPData0 : List ℕ :=\n  [profRow0_1199, profRow0_1198, profRow0_1197, profRow0_1196, profRow0_1195, profRow0_1194,\n    profRow0_1193, profRow0_1192, profRow0_1191, profRow0_1190, profRow0_1189, profRow0_1188,\n    profRow0_1187, profRow0_1186, profRow0_1185, profRow0_1184, profRow0_1183, profRow0_1182,\n    profRow0_1181, profRow0_1180, profRow0_1179, profRow0_1178, profRow0_1177, profRow0_1176,\n    profRow0_1175, profRow0_1174, profRow0_1173, profRow0_1172, profRow0_1171, profRow0_1170,\n    profRow0_1169, profRow0_1168, profRow0_1167, profRow0_1166, profRow0_1165, profRow0_1164,\n    profRow0_1163, profRow0_1162, profRow0_1161, profRow0_1160, profRow0_1159, profRow0_1158,\n    profRow0_1157, profRow0_1156, profRow0_1155, profRow0_1154, profRow0_1153, profRow0_1152,\n    profRow0_1151, profRow0_1150, profRow0_1149, profRow0_1148, profRow0_1147, profRow0_1146,\n    profRow0_1145, profRow0_1144, profRow0_1143, profRow0_1142, profRow0_1141, profRow0_1140,\n    profRow0_1139, profRow0_1138, profRow0_1137, profRow0_1136, profRow0_1135, profRow0_1134,\n    profRow0_1133, profRow0_1132, profRow0_1131, profRow0_1130, profRow0_1129, profRow0_1128,\n    profRow0_1127, profRow0_1126, profRow0_1125, profRow0_1124, profRow0_1123, profRow0_1122,\n    profRow0_1121, profRow0_1120, profRow0_1119, profRow0_1118, profRow0_1117, profRow0_1116,\n    profRow0_1115, profRow0_1114, profRow0_1113, profRow0_1112, profRow0_1111, profRow0_1110,\n    profRow0_1109, profRow0_1108, profRow0_1107, profRow0_1106, profRow0_1105, profRow0_1104,\n    profRow0_1103, profRow0_1102, profRow0_1101, profRow0_1100, profRow0_1099, profRow0_1098,\n    profRow0_1097, profRow0_1096, profRow0_1095, profRow0_1094, profRow0_1093, profRow0_1092,\n    profRow0_1091, profRow0_1090, profRow0_1089, profRow0_1088, profRow0_1087, profRow0_1086,\n    profRow0_1085, profRow0_1084, profRow0_1083, profRow0_1082, profRow0_1081, profRow0_1080,\n    profRow0_1079, profRow0_1078, profRow0_1077, profRow0_1076, profRow0_1075, profRow0_1074,\n    profRow0_1073, profRow0_1072, profRow0_1071, profRow0_1070, profRow0_1069, profRow0_1068,\n    profRow0_1067, profRow0_1066, profRow0_1065, profRow0_1064, profRow0_1063, profRow0_1062,\n    profRow0_1061, profRow0_1060, profRow0_1059, profRow0_1058, profRow0_1057, profRow0_1056,\n    profRow0_1055, profRow0_1054, profRow0_1053, profRow0_1052, profRow0_1051, profRow0_1050,\n    profRow0_1049, profRow0_1048, profRow0_1047, profRow0_1046, profRow0_1045, profRow0_1044,\n    profRow0_1043, profRow0_1042, profRow0_1041, profRow0_1040, profRow0_1039, profRow0_1038,\n    profRow0_1037, profRow0_1036, profRow0_1035, profRow0_1034, profRow0_1033, profRow0_1032,\n    profRow0_1031, profRow0_1030, profRow0_1029, profRow0_1028, profRow0_1027, profRow0_1026,\n    profRow0_1025, profRow0_1024, profRow0_1023, profRow0_1022, profRow0_1021, profRow0_1020,\n    profRow0_1019, profRow0_1018, profRow0_1017, profRow0_1016, profRow0_1015, profRow0_1014,\n    profRow0_1013, profRow0_1012, profRow0_1011, profRow0_1010, profRow0_1009, profRow0_1008,\n    profRow0_1007, profRow0_1006, profRow0_1005, profRow0_1004, profRow0_1003, profRow0_1002,\n    profRow0_1001, profRow0_1000, profRow0_999, profRow0_998, profRow0_997, profRow0_996,\n    profRow0_995, profRow0_994, profRow0_993, profRow0_992, profRow0_991, profRow0_990,\n    profRow0_989, profRow0_988, profRow0_987, profRow0_986, profRow0_985, profRow0_984,\n    profRow0_983, profRow0_982, profRow0_981, profRow0_980, profRow0_979, profRow0_978,\n    profRow0_977, profRow0_976, profRow0_975, profRow0_974, profRow0_973, profRow0_972,\n    profRow0_971, profRow0_970, profRow0_969, profRow0_968, profRow0_967, profRow0_966,\n    profRow0_965, profRow0_964, profRow0_963, profRow0_962, profRow0_961, profRow0_960,\n    profRow0_959, profRow0_958, profRow0_957, profRow0_956, profRow0_955, profRow0_954,\n    profRow0_953, profRow0_952, profRow0_951, profRow0_950, profRow0_949, profRow0_948,\n    profRow0_947, profRow0_946, profRow0_945, profRow0_944, profRow0_943, profRow0_942,\n    profRow0_941, profRow0_940, profRow0_939, profRow0_938, profRow0_937, profRow0_936,\n    profRow0_935, profRow0_934, profRow0_933, profRow0_932, profRow0_931, profRow0_930,\n    profRow0_929, profRow0_928, profRow0_927, profRow0_926, profRow0_925, profRow0_924,\n    profRow0_923, profRow0_922, profRow0_921, profRow0_920, profRow0_919, profRow0_918,\n    profRow0_917, profRow0_916, profRow0_915, profRow0_914, profRow0_913, profRow0_912,\n    profRow0_911, profRow0_910, profRow0_909, profRow0_908, profRow0_907, profRow0_906,\n    profRow0_905, profRow0_904, profRow0_903, profRow0_902, profRow0_901, profRow0_900,\n    profRow0_899, profRow0_898, profRow0_897, profRow0_896, profRow0_895, profRow0_894,\n    profRow0_893, profRow0_892, profRow0_891, profRow0_890, profRow0_889, profRow0_888,\n    profRow0_887, profRow0_886, profRow0_885, profRow0_884, profRow0_883, profRow0_882,\n    profRow0_881, profRow0_880, profRow0_879, profRow0_878, profRow0_877, profRow0_876,\n    profRow0_875, profRow0_874, profRow0_873, profRow0_872, profRow0_871, profRow0_870,\n    profRow0_869, profRow0_868, profRow0_867, profRow0_866, profRow0_865, profRow0_864,\n    profRow0_863, profRow0_862, profRow0_861, profRow0_860, profRow0_859, profRow0_858,\n    profRow0_857, profRow0_856, profRow0_855, profRow0_854, profRow0_853, profRow0_852,\n    profRow0_851, profRow0_850, profRow0_849, profRow0_848, profRow0_847, profRow0_846,\n  …",
+            "line": 51,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/ResidualProfileLists.lean",
+            "fragment": "L51"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.resPData1",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.ResidualProfileLists"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.resPData1",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def resPData1 : List ℕ :=\n  [profRow1_1200, profRow1_1199, profRow1_1198, profRow1_1197, profRow1_1196, profRow1_1195,\n    profRow1_1194, profRow1_1193, profRow1_1192, profRow1_1191, profRow1_1190, profRow1_1189,\n    profRow1_1188, profRow1_1187, profRow1_1186, profRow1_1185, profRow1_1184, profRow1_1183,\n    profRow1_1182, profRow1_1181, profRow1_1180, profRow1_1179, profRow1_1178, profRow1_1177,\n    profRow1_1176, profRow1_1175, profRow1_1174, profRow1_1173, profRow1_1172, profRow1_1171,\n    profRow1_1170, profRow1_1169, profRow1_1168, profRow1_1167, profRow1_1166, profRow1_1165,\n    profRow1_1164, profRow1_1163, profRow1_1162, profRow1_1161, profRow1_1160, profRow1_1159,\n    profRow1_1158, profRow1_1157, profRow1_1156, profRow1_1155, profRow1_1154, profRow1_1153,\n    profRow1_1152, profRow1_1151, profRow1_1150, profRow1_1149, profRow1_1148, profRow1_1147,\n    profRow1_1146, profRow1_1145, profRow1_1144, profRow1_1143, profRow1_1142, profRow1_1141,\n    profRow1_1140, profRow1_1139, profRow1_1138, profRow1_1137, profRow1_1136, profRow1_1135,\n    profRow1_1134, profRow1_1133, profRow1_1132, profRow1_1131, profRow1_1130, profRow1_1129,\n    profRow1_1128, profRow1_1127, profRow1_1126, profRow1_1125, profRow1_1124, profRow1_1123,\n    profRow1_1122, profRow1_1121, profRow1_1120, profRow1_1119, profRow1_1118, profRow1_1117,\n    profRow1_1116, profRow1_1115, profRow1_1114, profRow1_1113, profRow1_1112, profRow1_1111,\n    profRow1_1110, profRow1_1109, profRow1_1108, profRow1_1107, profRow1_1106, profRow1_1105,\n    profRow1_1104, profRow1_1103, profRow1_1102, profRow1_1101, profRow1_1100, profRow1_1099,\n    profRow1_1098, profRow1_1097, profRow1_1096, profRow1_1095, profRow1_1094, profRow1_1093,\n    profRow1_1092, profRow1_1091, profRow1_1090, profRow1_1089, profRow1_1088, profRow1_1087,\n    profRow1_1086, profRow1_1085, profRow1_1084, profRow1_1083, profRow1_1082, profRow1_1081,\n    profRow1_1080, profRow1_1079, profRow1_1078, profRow1_1077, profRow1_1076, profRow1_1075,\n    profRow1_1074, profRow1_1073, profRow1_1072, profRow1_1071, profRow1_1070, profRow1_1069,\n    profRow1_1068, profRow1_1067, profRow1_1066, profRow1_1065, profRow1_1064, profRow1_1063,\n    profRow1_1062, profRow1_1061, profRow1_1060, profRow1_1059, profRow1_1058, profRow1_1057,\n    profRow1_1056, profRow1_1055, profRow1_1054, profRow1_1053, profRow1_1052, profRow1_1051,\n    profRow1_1050, profRow1_1049, profRow1_1048, profRow1_1047, profRow1_1046, profRow1_1045,\n    profRow1_1044, profRow1_1043, profRow1_1042, profRow1_1041, profRow1_1040, profRow1_1039,\n    profRow1_1038, profRow1_1037, profRow1_1036, profRow1_1035, profRow1_1034, profRow1_1033,\n    profRow1_1032, profRow1_1031, profRow1_1030, profRow1_1029, profRow1_1028, profRow1_1027,\n    profRow1_1026, profRow1_1025, profRow1_1024, profRow1_1023, profRow1_1022, profRow1_1021,\n    profRow1_1020, profRow1_1019, profRow1_1018, profRow1_1017, profRow1_1016, profRow1_1015,\n    profRow1_1014, profRow1_1013, profRow1_1012, profRow1_1011, profRow1_1010, profRow1_1009,\n    profRow1_1008, profRow1_1007, profRow1_1006, profRow1_1005, profRow1_1004, profRow1_1003,\n    profRow1_1002, profRow1_1001, profRow1_1000, profRow1_999, profRow1_998, profRow1_997,\n    profRow1_996, profRow1_995, profRow1_994, profRow1_993, profRow1_992, profRow1_991,\n    profRow1_990, profRow1_989, profRow1_988, profRow1_987, profRow1_986, profRow1_985,\n    profRow1_984, profRow1_983, profRow1_982, profRow1_981, profRow1_980, profRow1_979,\n    profRow1_978, profRow1_977, profRow1_976, profRow1_975, profRow1_974, profRow1_973,\n    profRow1_972, profRow1_971, profRow1_970, profRow1_969, profRow1_968, profRow1_967,\n    profRow1_966, profRow1_965, profRow1_964, profRow1_963, profRow1_962, profRow1_961,\n    profRow1_960, profRow1_959, profRow1_958, profRow1_957, profRow1_956, profRow1_955,\n    profRow1_954, profRow1_953, profRow1_952, profRow1_951, profRow1_950, profRow1_949,\n    profRow1_948, profRow1_947, profRow1_946, profRow1_945, profRow1_944, profRow1_943,\n    profRow1_942, profRow1_941, profRow1_940, profRow1_939, profRow1_938, profRow1_937,\n    profRow1_936, profRow1_935, profRow1_934, profRow1_933, profRow1_932, profRow1_931,\n    profRow1_930, profRow1_929, profRow1_928, profRow1_927, profRow1_926, profRow1_925,\n    profRow1_924, profRow1_923, profRow1_922, profRow1_921, profRow1_920, profRow1_919,\n    profRow1_918, profRow1_917, profRow1_916, profRow1_915, profRow1_914, profRow1_913,\n    profRow1_912, profRow1_911, profRow1_910, profRow1_909, profRow1_908, profRow1_907,\n    profRow1_906, profRow1_905, profRow1_904, profRow1_903, profRow1_902, profRow1_901,\n    profRow1_900, profRow1_899, profRow1_898, profRow1_897, profRow1_896, profRow1_895,\n    profRow1_894, profRow1_893, profRow1_892, profRow1_891, profRow1_890, profRow1_889,\n    profRow1_888, profRow1_887, profRow1_886, profRow1_885, profRow1_884, profRow1_883,\n    profRow1_882, profRow1_881, profRow1_880, profRow1_879, profRow1_878, profRow1_877,\n    profRow1_876, profRow1_875, profRow1_874, profRow1_873, profRow1_872, profRow1_871,\n    profRow1_870, profRow1_869, profRow1_868, profRow1_867, profRow1_866, profRow1_865,\n    profRow1_864, profRow1_863, profRow1_862, profRow1_861, profRow1_860, profRow1_859,\n    profRow1_858, profRow1_857, profRow1_856, profRow1_855, profRow1_854, profRow1_853,\n    profRow1_852, profRow1_851, profRow1_850, profRow1_849, profRow1_848, profRow1_847,\n  …",
+            "line": 256,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/ResidualProfileLists.lean",
+            "fragment": "L256"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.resPData2",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.ResidualProfileLists"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.resPData2",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def resPData2 : List ℕ :=\n  [profRow2_1199, profRow2_1198, profRow2_1197, profRow2_1196, profRow2_1195, profRow2_1194,\n    profRow2_1193, profRow2_1192, profRow2_1191, profRow2_1190, profRow2_1189, profRow2_1188,\n    profRow2_1187, profRow2_1186, profRow2_1185, profRow2_1184, profRow2_1183, profRow2_1182,\n    profRow2_1181, profRow2_1180, profRow2_1179, profRow2_1178, profRow2_1177, profRow2_1176,\n    profRow2_1175, profRow2_1174, profRow2_1173, profRow2_1172, profRow2_1171, profRow2_1170,\n    profRow2_1169, profRow2_1168, profRow2_1167, profRow2_1166, profRow2_1165, profRow2_1164,\n    profRow2_1163, profRow2_1162, profRow2_1161, profRow2_1160, profRow2_1159, profRow2_1158,\n    profRow2_1157, profRow2_1156, profRow2_1155, profRow2_1154, profRow2_1153, profRow2_1152,\n    profRow2_1151, profRow2_1150, profRow2_1149, profRow2_1148, profRow2_1147, profRow2_1146,\n    profRow2_1145, profRow2_1144, profRow2_1143, profRow2_1142, profRow2_1141, profRow2_1140,\n    profRow2_1139, profRow2_1138, profRow2_1137, profRow2_1136, profRow2_1135, profRow2_1134,\n    profRow2_1133, profRow2_1132, profRow2_1131, profRow2_1130, profRow2_1129, profRow2_1128,\n    profRow2_1127, profRow2_1126, profRow2_1125, profRow2_1124, profRow2_1123, profRow2_1122,\n    profRow2_1121, profRow2_1120, profRow2_1119, profRow2_1118, profRow2_1117, profRow2_1116,\n    profRow2_1115, profRow2_1114, profRow2_1113, profRow2_1112, profRow2_1111, profRow2_1110,\n    profRow2_1109, profRow2_1108, profRow2_1107, profRow2_1106, profRow2_1105, profRow2_1104,\n    profRow2_1103, profRow2_1102, profRow2_1101, profRow2_1100, profRow2_1099, profRow2_1098,\n    profRow2_1097, profRow2_1096, profRow2_1095, profRow2_1094, profRow2_1093, profRow2_1092,\n    profRow2_1091, profRow2_1090, profRow2_1089, profRow2_1088, profRow2_1087, profRow2_1086,\n    profRow2_1085, profRow2_1084, profRow2_1083, profRow2_1082, profRow2_1081, profRow2_1080,\n    profRow2_1079, profRow2_1078, profRow2_1077, profRow2_1076, profRow2_1075, profRow2_1074,\n    profRow2_1073, profRow2_1072, profRow2_1071, profRow2_1070, profRow2_1069, profRow2_1068,\n    profRow2_1067, profRow2_1066, profRow2_1065, profRow2_1064, profRow2_1063, profRow2_1062,\n    profRow2_1061, profRow2_1060, profRow2_1059, profRow2_1058, profRow2_1057, profRow2_1056,\n    profRow2_1055, profRow2_1054, profRow2_1053, profRow2_1052, profRow2_1051, profRow2_1050,\n    profRow2_1049, profRow2_1048, profRow2_1047, profRow2_1046, profRow2_1045, profRow2_1044,\n    profRow2_1043, profRow2_1042, profRow2_1041, profRow2_1040, profRow2_1039, profRow2_1038,\n    profRow2_1037, profRow2_1036, profRow2_1035, profRow2_1034, profRow2_1033, profRow2_1032,\n    profRow2_1031, profRow2_1030, profRow2_1029, profRow2_1028, profRow2_1027, profRow2_1026,\n    profRow2_1025, profRow2_1024, profRow2_1023, profRow2_1022, profRow2_1021, profRow2_1020,\n    profRow2_1019, profRow2_1018, profRow2_1017, profRow2_1016, profRow2_1015, profRow2_1014,\n    profRow2_1013, profRow2_1012, profRow2_1011, profRow2_1010, profRow2_1009, profRow2_1008,\n    profRow2_1007, profRow2_1006, profRow2_1005, profRow2_1004, profRow2_1003, profRow2_1002,\n    profRow2_1001, profRow2_1000, profRow2_999, profRow2_998, profRow2_997, profRow2_996,\n    profRow2_995, profRow2_994, profRow2_993, profRow2_992, profRow2_991, profRow2_990,\n    profRow2_989, profRow2_988, profRow2_987, profRow2_986, profRow2_985, profRow2_984,\n    profRow2_983, profRow2_982, profRow2_981, profRow2_980, profRow2_979, profRow2_978,\n    profRow2_977, profRow2_976, profRow2_975, profRow2_974, profRow2_973, profRow2_972,\n    profRow2_971, profRow2_970, profRow2_969, profRow2_968, profRow2_967, profRow2_966,\n    profRow2_965, profRow2_964, profRow2_963, profRow2_962, profRow2_961, profRow2_960,\n    profRow2_959, profRow2_958, profRow2_957, profRow2_956, profRow2_955, profRow2_954,\n    profRow2_953, profRow2_952, profRow2_951, profRow2_950, profRow2_949, profRow2_948,\n    profRow2_947, profRow2_946, profRow2_945, profRow2_944, profRow2_943, profRow2_942,\n    profRow2_941, profRow2_940, profRow2_939, profRow2_938, profRow2_937, profRow2_936,\n    profRow2_935, profRow2_934, profRow2_933, profRow2_932, profRow2_931, profRow2_930,\n    profRow2_929, profRow2_928, profRow2_927, profRow2_926, profRow2_925, profRow2_924,\n    profRow2_923, profRow2_922, profRow2_921, profRow2_920, profRow2_919, profRow2_918,\n    profRow2_917, profRow2_916, profRow2_915, profRow2_914, profRow2_913, profRow2_912,\n    profRow2_911, profRow2_910, profRow2_909, profRow2_908, profRow2_907, profRow2_906,\n    profRow2_905, profRow2_904, profRow2_903, profRow2_902, profRow2_901, profRow2_900,\n    profRow2_899, profRow2_898, profRow2_897, profRow2_896, profRow2_895, profRow2_894,\n    profRow2_893, profRow2_892, profRow2_891, profRow2_890, profRow2_889, profRow2_888,\n    profRow2_887, profRow2_886, profRow2_885, profRow2_884, profRow2_883, profRow2_882,\n    profRow2_881, profRow2_880, profRow2_879, profRow2_878, profRow2_877, profRow2_876,\n    profRow2_875, profRow2_874, profRow2_873, profRow2_872, profRow2_871, profRow2_870,\n    profRow2_869, profRow2_868, profRow2_867, profRow2_866, profRow2_865, profRow2_864,\n    profRow2_863, profRow2_862, profRow2_861, profRow2_860, profRow2_859, profRow2_858,\n    profRow2_857, profRow2_856, profRow2_855, profRow2_854, profRow2_853, profRow2_852,\n    profRow2_851, profRow2_850, profRow2_849, profRow2_848, profRow2_847, profRow2_846,\n  …",
+            "line": 461,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/ResidualProfileLists.lean",
+            "fragment": "L461"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.energyData0At",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.EnergyData0"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.energyData0At",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energyData0At (m : ℕ) : ℕ :=\n  if m < 150 then\n    if m < 75 then\n      if m < 37 then\n        if m < 18 then\n          if m < 9 then\n            if m < 4 then\n              if m < 2 then\n                if m < 1 then\n                  energyData0_0\n                else\n                  energyData0_1\n              else\n                if m < 3 then\n                  energyData0_2\n                else\n                  energyData0_3\n            else\n              if m < 6 then\n                if m < 5 then\n                  energyData0_4\n                else\n                  energyData0_5\n              else\n                if m < 7 then\n                  energyData0_6\n                else\n                  if m < 8 then\n                    energyData0_7\n                  else\n                    energyData0_8\n          else\n            if m < 13 then\n              if m < 11 then\n                if m < 10 then\n                  energyData0_9\n                else\n                  energyData0_10\n              else\n                if m < 12 then\n                  energyData0_11\n                else\n                  energyData0_12\n            else\n              if m < 15 then\n                if m < 14 then\n                  energyData0_13\n                else\n                  energyData0_14\n              else\n                if m < 16 then\n                  energyData0_15\n                else\n                  if m < 17 then\n                    energyData0_16\n                  else\n                    energyData0_17\n        else\n          if m < 27 then\n            if m < 22 then\n  …",
+            "line": 26,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/EnergyData0.lean",
+            "fragment": "L26"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.energyData1At",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.EnergyData1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.energyData1At",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energyData1At (m : ℕ) : ℕ :=\n  if m < 151 then\n    if m < 75 then\n      if m < 37 then\n        if m < 18 then\n          if m < 9 then\n            if m < 4 then\n              if m < 2 then\n                if m < 1 then\n                  energyData1_0\n                else\n                  energyData1_1\n              else\n                if m < 3 then\n                  energyData1_2\n                else\n                  energyData1_3\n            else\n              if m < 6 then\n                if m < 5 then\n                  energyData1_4\n                else\n                  energyData1_5\n              else\n                if m < 7 then\n                  energyData1_6\n                else\n                  if m < 8 then\n                    energyData1_7\n                  else\n                    energyData1_8\n          else\n            if m < 13 then\n              if m < 11 then\n                if m < 10 then\n                  energyData1_9\n                else\n                  energyData1_10\n              else\n                if m < 12 then\n                  energyData1_11\n                else\n                  energyData1_12\n            else\n              if m < 15 then\n                if m < 14 then\n                  energyData1_13\n                else\n                  energyData1_14\n              else\n                if m < 16 then\n                  energyData1_15\n                else\n                  if m < 17 then\n                    energyData1_16\n                  else\n                    energyData1_17\n        else\n          if m < 27 then\n            if m < 22 then\n  …",
+            "line": 26,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/EnergyData1.lean",
+            "fragment": "L26"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Determinant.energyData2At",
+        "module": "NavierStokes.Nonuniqueness.Determinant.Data.EnergyData2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Determinant.energyData2At",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energyData2At (m : ℕ) : ℕ :=\n  if m < 150 then\n    if m < 75 then\n      if m < 37 then\n        if m < 18 then\n          if m < 9 then\n            if m < 4 then\n              if m < 2 then\n                if m < 1 then\n                  energyData2_0\n                else\n                  energyData2_1\n              else\n                if m < 3 then\n                  energyData2_2\n                else\n                  energyData2_3\n            else\n              if m < 6 then\n                if m < 5 then\n                  energyData2_4\n                else\n                  energyData2_5\n              else\n                if m < 7 then\n                  energyData2_6\n                else\n                  if m < 8 then\n                    energyData2_7\n                  else\n                    energyData2_8\n          else\n            if m < 13 then\n              if m < 11 then\n                if m < 10 then\n                  energyData2_9\n                else\n                  energyData2_10\n              else\n                if m < 12 then\n                  energyData2_11\n                else\n                  energyData2_12\n            else\n              if m < 15 then\n                if m < 14 then\n                  energyData2_13\n                else\n                  energyData2_14\n              else\n                if m < 16 then\n                  energyData2_15\n                else\n                  if m < 17 then\n                    energyData2_16\n                  else\n                    energyData2_17\n        else\n          if m < 27 then\n            if m < 22 then\n  …",
+            "line": 26,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Determinant/Data/EnergyData2.lean",
+            "fragment": "L26"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.WeakEigenEquation.of_symmetric_tests",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Symmetry.EigenTests"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.WeakEigenEquation.of_symmetric_tests",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.Nonuniqueness.WeakEigenEquation.of_symmetric_tests\n    {U : ℝ^3 → ℝ^3} {μ : ℝ} {v : H} (hU : IsEvenAxisymmetric U)\n    (hUm : AEStronglyMeasurable U volume) (hU2 : LocallyIntegrable (fun x ↦ ‖U x‖ ^ 2) volume)\n    (hV : IsOddAxisymmetric (Stationary.representative v))\n    (htest : ∀ φ, IsSolenoidalTestField φ → IsOddAxisymmetric φ →\n      ∫ x, weakEigenDensity U μ v φ x = 0) :\n    WeakEigenEquation U μ v := by",
+            "line": 417
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Symmetry/EigenTests.lean",
+            "fragment": "L417"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.UnstableEigenvalue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_unstable_eigen_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_eigen_of_certificates {M L : ℕ} (B : Fin 25 → OddCoefficients M L)\n    (σ : Fin 25 → ℝ) [hcert : EigenvalueCertificates B σ] :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3)), v ≠ 0 ∧\n      Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v := by",
+            "line": 254
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/UnstableEigenvalue.lean",
+            "fragment": "L254"
+          }
+        }
+      }
+    }
+  ]
+}

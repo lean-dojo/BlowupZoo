@@ -1,0 +1,413 @@
+{
+  "id": "informal-openai-euler:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Taking the limit only at time zero: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.117158, 0.436262, 0.449932, 0.060403]
+      },
+      "title": "Section 11: Taking the limit only at time zero",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.166995, 0.436262, 0.56709, 0.436262, 0.56709, 0.467143, 0.166995, 0.467143],
+            [0.117158, 0.472097, 0.435153, 0.472097, 0.435153, 0.496665, 0.117158, 0.496665]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def initialDatum : SmoothL2Field ℝ^3 := Stage.initialDataLimit packets le_rfl le_rfl",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInitial.highIncrement_summable",
+        "module": "Euler.Breakdown.Limit.Convergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInitial.highIncrement_summable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem highIncrement_summable (s : ℕ) :\n    Summable (fun n ↦ derivativeSum s ((A n).high (frequency J X n))) := by",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/Limit/Convergence.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketInitial.meanIncrement_summable",
+        "module": "Euler.Breakdown.Limit.Convergence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketInitial.meanIncrement_summable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanIncrement_summable (s : ℕ) :\n    Summable (fun n ↦ derivativeSum s ((A n).mean (frequency J X n))) := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/Limit/Convergence.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.initialDataLimit_Hm",
+        "module": "Euler.Breakdown.Limit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.initialDataLimit_Hm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDataLimit_Hm (s : ℕ) :\n    Tendsto (fun n ↦ derivativeSum s\n      ((fun x ↦ (P n).state.evolution.velocity (0, x))-(initialDataLimit P hq hB).field))\n      atTop (𝓝 0) := by",
+            "line": 306
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/Limit.lean",
+            "fragment": "L306"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.tendsto_derivativeSum_sub_initialDatum",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.tendsto_derivativeSum_sub_initialDatum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_derivativeSum_sub_initialDatum (s : ℕ) :\n    Tendsto (fun n ↦ derivativeSum s\n      ((fun x ↦ (packets n).state.evolution.velocity (0, x))-initialDatum.field))\n      atTop (𝓝 0) :=",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_support",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_support : tsupport initialDatum.field ⊆ Metric.closedBall 0 2 :=",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_divergence",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_divergence",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_divergence (x : ℝ^3) : divergence initialDatum.field x=0 :=",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.exists_local_evolution",
+        "module": "Euler.Breakdown.Limit.LocalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.exists_local_evolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_local_evolution :\n    ∃ L : ℝ, ∃ hL : 0 < L, L ≤ baseHorizon S.J S.X/12 ∧\n      ∃ E : Evolution L hL.le, (E.velocity ⟨0, le_rfl, hL.le⟩).field=u₀.field := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/Limit/LocalExistence.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_local",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_local",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_local : ∃ T, HasEulerEvolution initialDatum T := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.Stage.false_of_evolution",
+        "module": "Euler.Breakdown.Limit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.Stage.false_of_evolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem false_of_evolution {T₀ : ℝ} (hT₀ : 0 ≤ T₀) {k : ℕ → ℕ} (Q : ∀ n, Stage S (k n))\n    (hle : ∀ n, (Q n).parent.T ≤ T₀) (u₀ : ℝ^3 → ℝ^3)\n    (hinit : Tendsto (fun n ↦ derivativeSum 3\n      ((fun x ↦ (Q n).state.evolution.velocity (0, x)) - u₀)) atTop (𝓝 0))\n    (hgrad : Tendsto (fun n ↦ (Q n).activationGradient) atTop atTop)\n    (U : Evolution T₀ hT₀) (hU₀ : (U.velocity ⟨0, le_rfl, hT₀⟩).field = u₀) : False := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/Limit.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_no_base",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_no_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_no_base :\n    ¬ HasEulerEvolution initialDatum (baseHorizon constructionScales.J constructionScales.X) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.initialDatum_finite_lifespan",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.initialDatum_finite_lifespan",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem initialDatum_finite_lifespan :\n    ∃ L : FiniteLifespan initialDatum,\n      L.duration ≤ baseHorizon constructionScales.J constructionScales.X :=",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.lifespan",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.lifespan",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def lifespan : FiniteLifespan initialDatum := initialDatum_finite_lifespan.choose",
+            "line": 208
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerPacketInduction.lifespan_le_base",
+        "module": "Euler.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerPacketInduction.lifespan_le_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le_base :\n    lifespan.duration ≤ baseHorizon constructionScales.J constructionScales.X :=",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    }
+  ]
+}

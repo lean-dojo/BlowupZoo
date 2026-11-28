@@ -1,0 +1,108 @@
+{
+  "id": "ch1:local-theory-4.47",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Lean proves local well-posedness for the data of (4.47), with θ₀ itself of compact support: a solution of the normalized rescaled equations on [0, T) that stays in the class of the data, with continuous spatial jets, constant traces ω_x(0, t) and θ_xx(0, t), and a continuation integral that is infinite when T < ∞, and its uniqueness in that class.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 51,
+        "rect": [0.175092, 0.287865, 0.669354, 0.019631]
+      },
+      "title": "Part I, the data (4.47) and the local theory",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.wellPosedness",
+        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.wellPosedness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem wellPosedness : WellPosedness where",
+            "line": 581
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "fragment": "L581"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.WellPosedness",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.WellPosedness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.WellPosedness",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure WellPosedness : Prop where\n  /-- Existence of an admissible solution with the continuation criterion. -/\n  exists_solution : ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ → (∂[(0 : Fin 2)] ω₀) 0 ≠ 0 →\n    ∃ (T : ℝ≥0∞) (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ), 0 < T ∧\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T) ∧ HasInitialData sol ω₀ θ₀ ∧\n      (∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) ∧\n      HasContinuousSpatialJetsOn sol (lifeSpan T) ∧\n      (∀ t ∈ lifeSpan T, 0 < t → HasOriginJetEvolutionAt sol cl cω cθ t) ∧\n      (∀ t ∈ lifeSpan T, vorticityXAtOrigin sol t = (∂[(0 : Fin 2)] ω₀) 0 ∧\n        temperatureXXAtOrigin sol t =\n          (∂[(0 : Fin 2)] (fun x ↦ (∂[(0 : Fin 2)] θ₀) x)) 0) ∧\n      (T ≠ ⊤ → continuationIntegral sol T = ⊤)\n  /-- Uniqueness among admissible solutions of the normalized class. -/\n  unique : ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ) (T T' : ℝ≥0∞)\n    (sol sol' : VorticityStreamFields) (cl cω cθ cl' cω' cθ' : ℝ → ℝ),\n    5 ≤ k → 0 < α → α < 1 →\n    IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T) → HasInitialData sol ω₀ θ₀ →\n    (∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) →\n    IsNormalizedRescaledSolutionOn sol' cl' cω' cθ' (lifeSpan T') → HasInitialData sol' ω₀ θ₀ →\n    (∀ t ∈ lifeSpan T', IsAdmissibleAt k α sol' t) →\n    ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/WellPosedness.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "hwy:definition-1:energy-inequality",
+  "relation": "closeMatch",
+  "note": "Close match: ½‖u(t)‖² + ∫₀ᵗ ‖∇u‖² ≤ ½‖u_in‖² at every t ∈ [0, T), with the dissipation integrated to t, as printed. The energies are lower Lebesgue integrals.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v3",
+      "version": "v3",
+      "sha256": "9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v3"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.105545, 0.538573, 0.563399, 0.065359]
+      },
+      "title": "Definition 1, property 2: the energy inequality",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2224976,
+          "physical_page_count": 81
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "LerayHopf.IsSolution",
+        "module": "NavierStokes.Nonuniqueness.Statement",
+        "lines": [104, 106]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "LerayHopf.IsSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  energyInequality : ∀ t ∈ Ico 0 T,\n    2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤\n      2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement.lean",
+            "fragment": "L104-L106"
+          }
+        }
+      }
+    }
+  ]
+}

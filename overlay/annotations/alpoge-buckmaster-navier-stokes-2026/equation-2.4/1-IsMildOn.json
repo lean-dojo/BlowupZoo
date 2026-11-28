@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:equation-2.4",
+  "kind": "definition",
+  "relation": "broadMatch",
+  "note": "Broader: Mild solutions on [a, b) in every setting of the structure MildFramework: u is continuous on [a, b), and for every t there the integrand is integrable on [a, t] and u(t) = G(t − a) u(a) + ∫ₐᵗ K(t − s)(u(s), u(s)) ds. In the realization Breakdown.Freq.realization the space is that of the divergence-free fields with square integrable gradient, on the Fourier side, G is the heat flow and K the bilinear term (2.3).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.15156, 0.104268, 0.687589, 0.018053]
+      },
+      "title": "Mild solutions, (2.4)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework.IsMildOn",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework.IsMildOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsMildOn (u : ℝ → X) (a b : ℝ) : Prop :=\n  ContinuousOn u (Ico a b) ∧\n    ∀ t ∈ Ico a b, IntervalIntegrable (fun s => F.K (t - s) (u s) (u s)) volume a t ∧\n      u t = F.G (t - a) (u a) + ∫ s in a..t, F.K (t - s) (u s) (u s)",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    }
+  ]
+}

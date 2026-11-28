@@ -1,0 +1,12 @@
+informal-alpoge-buckmaster-navier-stokes.pdf
+
+"Conditional breakdown for the unforced Navier–Stokes equations" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/alpoge-buckmaster-navier-stokes.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+249925 bytes, sha256 e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe.
+
+SPDX-License-Identifier: Apache-2.0

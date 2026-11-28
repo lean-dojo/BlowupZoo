@@ -1,0 +1,89 @@
+{
+  "id": "informal-openai-navier-stokes:a09",
+  "kind": "lemma",
+  "note": "Statement A.9 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 60,
+        "rect": [0.117158, 0.714712, 0.714861, 0.026576]
+      },
+      "title": "Statement A.9: Proposition 10.1 and Lemmas 10.2 to 10.4: the flow at viscosity one",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.714712, 0.157411, 0.714712, 0.157411, 0.741288, 0.117158, 0.741288],
+            [0.17041, 0.714712, 0.832019, 0.714712, 0.832019, 0.741288, 0.17041, 0.741288]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest",
+        "module": "NavierStokes.R3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem selected_candidate_one_with_initial_rest :\n    ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3,\n      ProblemStatement.CandidateProperties 1 u p f K ∧\n        ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3,\n          u (t, x) = 0 ∧ p (t, x) = 0 := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ProblemStatement.CandidateProperties",
+        "module": "NavierStokes.R3.ProblemStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ProblemStatement.CandidateProperties",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CandidateProperties (ν : ℝ) (u : VelocityField) (p : PressureField)\n    (f : VelocityField) (K : Set Space) : Prop where\n  velocity_smooth : ContDiffOn ℝ ∞ u preSingularDomain\n  pressure_smooth : ContDiffOn ℝ ∞ p preSingularDomain\n  support_compact : IsCompact K\n  velocity_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : Space ↦ u (t, x)) ⊆ K\n  pressure_support : ∀ t ∈ Ico (0 : ℝ) 1,\n    tsupport (fun x : Space ↦ p (t, x)) ⊆ K\n  force_smooth : ContDiff ℝ ∞ f\n  force_support : CompactPositiveTimeSupport f\n  zero_initial_velocity : ∀ x : Space, u (0, x) = 0\n  divergence_free : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : Space,\n    NavierStokes.ProblemStatement.spatialDivergence u t x = 0\n  navier_stokes : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x : Space,\n    navierStokesResidual ν u p t x = f (t, x)\n  energy_bounded : UniformFiniteEnergy (Ico 0 1) u\n  speed_unbounded : SpeedUnboundedAtOne u",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/ProblemStatement.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ch1:section-2.4:regularity",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: Fields of the first hypothesis P.Spec: the symmetry, ω̄, θ̄ and φ̄^N in C^{4,1} up to the boundary, the exact stream function ψ̄ of ω̄ (−Δψ̄ = ω̄, zero on the boundary, odd, growing more slowly than |x|²) with four continuous derivatives in place of ∇ū ∈ C^{4,α}, and φ̄^N odd and zero on the boundary. The representation by piecewise polynomials is not stated: the profile is any one with these properties.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.155556, 0.439626, 0.688882, 0.033263]
+      },
+      "title": "Part I, Section 2.4: symmetry and regularity of the profile",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.439626, 0.844438, 0.439626, 0.844438, 0.457794, 0.155556, 0.457794],
+            [0.155556, 0.456668, 0.175917, 0.456668, 0.175917, 0.472889, 0.155556, 0.472889]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.ProfileSpec",
+        "lines": [96, 119]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  symmetric : IsSymmetricData P.vorticity P.temperature\n  /-- The profile vorticity `ω̄` is `C^{4,1}` up to the boundary. Part I, Section 2.4 and (4.48a);\n  Part II, Lemma 2.2. -/\n  vorticity_regular : IsProfileRegular P.vorticity\n  /-- The profile temperature `θ̄` is `C^{4,1}` up to the boundary. Part I, Section 2.4 and (4.48a);\n  Part II, Lemma 2.2. -/\n  temperature_regular : IsProfileRegular P.temperature\n  /-- The exact stream function `ψ̄` is the half-plane stream function of `ω̄`: it solves\n  `-Δψ̄ = ω̄` on the upper half-plane, vanishes on the boundary, is odd in `x₁` and grows more\n  slowly than `|x|²`. Then `∇^⊥ψ̄` is the exact velocity `ū` of Part I (2.3c) and (2.17). -/\n  stream : IsHalfPlaneStream P.vorticity P.streamFunction\n  /-- The exact stream function `ψ̄` has four continuous derivatives on the closed upper half-plane,\n  so the jets of the residuals at the origin are limits of continuous derivatives. Part I,\n  Section 2.4 states the stronger `∇ū ∈ C^{4,α}`. -/\n  streamFunction_regular : ContDiffOn ℝ 4 P.streamFunction {x | 0 ≤ x 1}\n  /-- The numerical stream function `φ̄^N` is `C^{4,1}` up to the boundary. Part I, Section 2.4,\n  (4.48a) and (7.12). -/\n  numericalStream_regular : IsProfileRegular P.numericalStream\n  /-- The numerical stream function `φ̄^N` vanishes on the boundary `x₂ = 0`. Part I, Section 7.2\n  and Part II (C.9a), (C.10): a weight that vanishes on the boundary enforces it. -/\n  numericalStream_boundary : ∀ x₁ : ℝ, P.numericalStream (horizontalBoundaryPoint x₁) = 0\n  /-- The numerical stream function `φ̄^N` is odd in `x₁` on the closed upper half-plane. Part I,\n  Section 2.4. -/\n  numericalStream_odd : IsTangentiallyOdd P.numericalStream",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/ProfileSpec.lean",
+            "fragment": "L96-L119"
+          }
+        }
+      }
+    }
+  ]
+}

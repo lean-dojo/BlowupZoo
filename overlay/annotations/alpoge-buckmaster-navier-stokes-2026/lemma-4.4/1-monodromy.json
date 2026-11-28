@@ -1,0 +1,83 @@
+{
+  "id": "ab-ns:lemma-4.4",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: For an orbit of period P and k steps of length P/k: if every step operator has norm at most 1/4, then ρ⁻¹ times the product of the first k step maps is ρ⁻¹(D(e^(−P/k)) G(1 − e^(−P/k)))^k plus a compact operator, and the step maps repeat after k steps up to conjugation by ρ. The lemma takes the whole period as one step.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.132025, 0.712682, 0.485316, 0.045425]
+      },
+      "title": "Lemma 4.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.712682, 0.428347, 0.712682, 0.428347, 0.733745, 0.132025, 0.733745],
+            [0.404131, 0.716463, 0.461103, 0.716463, 0.461103, 0.737171, 0.404131, 0.737171],
+            [0.451225, 0.737713, 0.481071, 0.737713, 0.481071, 0.752609, 0.451225, 0.752609],
+            [0.382658, 0.737043, 0.425006, 0.737043, 0.425006, 0.758107, 0.382658, 0.758107],
+            [0.475351, 0.73715, 0.617341, 0.73715, 0.617341, 0.758107, 0.475351, 0.758107]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.monodromy",
+        "module": "NavierStokes.Unforced.Transfer.Exports"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.monodromy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem monodromy : MonodromyStatement := monodromy_of pieceOperator compactPiece profilePiece",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Transfer/Exports.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    }
+  ]
+}

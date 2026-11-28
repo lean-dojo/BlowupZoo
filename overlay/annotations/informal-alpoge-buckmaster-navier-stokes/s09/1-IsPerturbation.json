@@ -1,0 +1,766 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Correcting a profile and removing the force: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116498, 0.440162, 0.546304, 0.060402]
+      },
+      "title": "Section 9: Correcting a profile and removing the force",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.440162, 0.662802, 0.440162, 0.662802, 0.471043, 0.153798, 0.471043],
+            [0.116498, 0.475996, 0.395059, 0.475996, 0.395059, 0.500564, 0.116498, 0.500564]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsPerturbation",
+        "module": "NavierStokes.Unforced.Cert.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsPerturbation",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsPerturbation (Γ : Set Symmetry) (P : ℝ) (v : ℝ → Space → Space)\n    (G : ℝ → Space → (Space →L[ℝ] Space)) (H : ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space))\n    (g : ℝ → Space → Space) : Prop where\n  measurable_velocity : AEStronglyMeasurable (fun z : ℝ × Space => v z.1 z.2) volume\n  measurable_gradient : AEStronglyMeasurable (fun z : ℝ × Space => G z.1 z.2) volume\n  measurable_secondDeriv : AEStronglyMeasurable (fun z : ℝ × Space => H z.1 z.2) volume\n  measurable_derivative : AEStronglyMeasurable (fun z : ℝ × Space => g z.1 z.2) volume\n  periodic_velocity : IsTimePeriodic v\n  periodic_gradient : IsTimePeriodic G\n  periodic_secondDeriv : IsTimePeriodic H\n  periodic_derivative : IsTimePeriodic g\n  weak_gradient : ∀ᵐ σ, IsWeakGradient (v σ) (G σ)\n  weak_secondDeriv : ∀ᵐ σ, ∀ j : Fin 3,\n    IsWeakGradient (fun y => G σ y (unitVector j)) (fun y => (H σ y).flip (unitVector j))\n  divergence_free : ∀ᵐ σ, ∀ᵐ y, ∑ i : Fin 3, (G σ y (unitVector i)) i = 0\n  sixth_power : ∀ᵐ σ, ∫⁻ y, ENNReal.ofReal (‖v σ y‖ ^ 6) < ⊤\n  gradient_finite : periodLIntegral (fun σ y => matSq (G σ y)) < ⊤\n  sumSecondPartials_finite : periodLIntegral (fun σ y => ‖secondDerivTrace (H σ y)‖ ^ 2) < ⊤\n  derivative_finite : periodLIntegral (fun σ y => ‖g σ y‖ ^ 2) < ⊤\n  transport : ∀ φ, IsSpaceTimeTestVector φ →\n    ∫ z : ℝ × Space, inner ℝ (v z.1 z.2) (-(1 / P) • deriv (fun s => φ s z.2) z.1 - φ z.1 z.2\n      - (1 / 2 : ℝ) • fderiv ℝ (φ z.1) z.2 z.2) = ∫ z : ℝ × Space, inner ℝ (g z.1 z.2) (φ z.1 z.2)\n  invariant : ∀ γ ∈ Γ, ∀ᵐ z : ℝ × Space, v (z.1 + γ.2) (γ.1 z.2) = γ.1 (v z.1 z.2)",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Statement.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedUnitWeightHolds",
+        "module": "NavierStokes.Unforced.Cert.ExtendedUnitWeight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedUnitWeightHolds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedUnitWeightHolds : ExtendedUnitWeightHolds := by",
+            "line": 177
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedUnitWeight.lean",
+            "fragment": "L177"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedAtProfileHolds",
+        "module": "NavierStokes.Unforced.Cert.ExtendedAtProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedAtProfileHolds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedAtProfileHolds : ExtendedAtProfileHolds :=",
+            "line": 492
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedAtProfile.lean",
+            "fragment": "L492"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.freeInvHolds_of",
+        "module": "NavierStokes.Unforced.Cert.FreeInv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.freeInvHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem freeInvHolds_of (h0 : PropagatorBoundHolds) (h1 : GradInvHolds) (h2 : GraphClosedHolds) :\n    FreeInvHolds := fun P hP => freeInv_of_bound h2 P (exists_freeInv_bound h0 h1 h2 hP)",
+            "line": 277
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/FreeInv.lean",
+            "fragment": "L277"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.freeEnergyLocalHolds_of",
+        "module": "NavierStokes.Unforced.Cert.FreeEnergyLocal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.freeEnergyLocalHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem freeEnergyLocalHolds_of (hb : PropagatorBoundHolds) (hg : GradInvHolds)\n    (hgc : GraphClosedHolds) (h : FreeInvHolds) : FreeEnergyLocalHolds :=",
+            "line": 678
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/FreeEnergyLocal.lean",
+            "fragment": "L678"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedConvectionCompactHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedConvectionCompact"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedConvectionCompactHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedConvectionCompactHolds_of (h1 : LocalCompactnessHolds)\n    (h2 : ExtendedConvectionHolds) (h3 : FreeInvHolds) : ExtendedConvectionCompactHolds :=",
+            "line": 518
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedConvectionCompact.lean",
+            "fragment": "L518"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.isUnit_one_add_of_compact_of_injective",
+        "module": "PDE.Analysis.LinearAlgebra.LinearMap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.isUnit_one_add_of_compact_of_injective",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isUnit_one_add_of_compact_of_injective {F : Type*}\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n    (K : F →L[ℝ] F) (hK : IsCompactOperator K)\n    (hinj : Function.Injective ((1 : F →L[ℝ] F) + K)) :\n    IsUnit ((1 : F →L[ℝ] F) + K) := by",
+            "line": 524
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/LinearAlgebra/LinearMap.lean",
+            "fragment": "L524"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedBorderedInvertibleHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedBorderedInvertible"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedBorderedInvertibleHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedBorderedInvertibleHolds_of (h1 : ExtendedConvectionCompactHolds)\n    (h2 : ExtendedCoerciveBorderedHolds) (h3 : ExtendedInvarianceHolds)\n    (h4 : FreeEquivariantHolds) : ExtendedBorderedInvertibleHolds := by",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedBorderedInvertible.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.productBoundHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ProductBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.productBoundHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem productBoundHolds_of (h1 : SliceSupBoundHolds) (h2 : ReadingExistsHolds)\n    (h3 : ReadingEnergyHolds) : ProductBoundHolds := by",
+            "line": 391
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ProductBound.lean",
+            "fragment": "L391"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedSupBoundHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedSupBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedSupBoundHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedSupBoundHolds_of (h1 : FreeEnergyLocalHolds) (h2 : ExtendedFrozenBridgeHolds)\n    (_h3 : ExtendedInvarianceHolds) (h4 : ExtendedDataHolds) (_h5 : ReadingEnergyHolds)\n    (h6 : ExtendedConvectionHolds) (h7 : FreeEquivariantHolds) :\n    ExtendedSupBoundHolds := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedSupBound.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.contractionFixedPointHolds_proof",
+        "module": "NavierStokes.Unforced.Cert.ContractionFixedPoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.contractionFixedPointHolds_proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contractionFixedPointHolds_proof : ContractionFixedPointHolds := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ContractionFixedPoint.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedHeldExistsUniqueHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedHeldExistsUnique"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedHeldExistsUniqueHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedHeldExistsUniqueHolds_of (h1 : ContractionFixedPointHolds)\n    (h2 : ExtendedHeldMetricHolds) (h3 : ExtendedHeldMapsToHolds)\n    (h4 : ExtendedHeldContractsHolds) (h5 : ExtendedBorderedInvertibleHolds)\n    (h6 : FreeEquivariantHolds) (h7 : ExtendedInvarianceHolds) :\n    ExtendedHeldExistsUniqueHolds := by",
+            "line": 248
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedHeldExistsUnique.lean",
+            "fragment": "L248"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedMultiplierContinuityHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedMultiplierContinuity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedMultiplierContinuityHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedMultiplierContinuityHolds_of (h1 : ExtendedHeldLimitHolds)\n    (h2 : ExtendedHeldExistsUniqueHolds) : ExtendedMultiplierContinuityHolds := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedMultiplierContinuity.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Held.adjointEnclosure",
+        "module": "NavierStokes.Unforced.Held.AdjointEnclosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Held.adjointEnclosure",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem adjointEnclosure : AdjointEnclosureStatement := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Held/AdjointEnclosure.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedAdjointEnclosureHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedAdjointEnclosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedAdjointEnclosureHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedAdjointEnclosureHolds_of (h1 : ExtendedAdjointPairingHolds)\n    (h2 : FreePerturbationHolds) (h3 : ReadingExistsHolds) (h4 : ReadingEnergyHolds)\n    (h5 : ExtendedConvectionHolds) (h6 : ExtendedDataHolds) (h7 : ProductBoundHolds)\n    (h8 : TestPairingHolds) (h9 : ProjectionHolds) (h10 : Held.AdjointEnclosureStatement) :\n    ExtendedAdjointEnclosureHolds := by",
+            "line": 314
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedAdjointEnclosure.lean",
+            "fragment": "L314"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.FixedPoint.exists_isFixedPt_of_isCompact_convex_finiteDimensional",
+        "module": "PDE.Analysis.FixedPoint.Brouwer.CompactConvex"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.FixedPoint.exists_isFixedPt_of_isCompact_convex_finiteDimensional",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isFixedPt_of_isCompact_convex_finiteDimensional {K : Set E}\n    (hne : K.Nonempty) (hcompact : IsCompact K) (hconv : Convex ℝ K) (f : C(K, K)) :\n    ∃ x, IsFixedPt f x := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/FixedPoint/Brouwer/CompactConvex.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Held.convexCompactFixedPoint",
+        "module": "NavierStokes.Unforced.Held.ConvexCompactFixedPoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Held.convexCompactFixedPoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem convexCompactFixedPoint : ConvexCompactFixedPointStatement := by",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Held/ConvexCompactFixedPoint.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.exists_fixedPoint_box",
+        "module": "NavierStokes.Unforced.Cert.FixedPointBox"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.exists_fixedPoint_box",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_fixedPoint_box {k : ℕ} (a b : Fin k → ℝ) (hab : a ≤ b)\n    (f : (Fin k → ℝ) → (Fin k → ℝ))\n    (hf : ContinuousOn f (Set.Icc a b)) (hmap : Set.MapsTo f (Set.Icc a b) (Set.Icc a b)) :\n    ∃ x ∈ Set.Icc a b, f x = x :=",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/FixedPointBox.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Held.testSetZero",
+        "module": "NavierStokes.Unforced.Held.Exports"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Held.testSetZero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem testSetZero : TestSetZeroStatement := testSetZero_of convexCompactFixedPoint",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Held/Exports.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedExistsZeroHeldHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedExistsZeroHeld"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedExistsZeroHeldHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedExistsZeroHeldHolds_of (h1 : ExtendedHeldExistsUniqueHolds)\n    (h2 : ExtendedMultiplierContinuityHolds) (h3 : ExtendedAdjointEnclosureHolds)\n    (h4 : ExtendedStiffEnclosureHolds) (h5 : Held.TestSetZeroStatement) :\n    ExtendedExistsZeroHeldHolds := by",
+            "line": 166
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedExistsZeroHeld.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extendedHeldWeakEquationHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ExtendedHeldWeakEquation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extendedHeldWeakEquationHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedHeldWeakEquationHolds_of (h1 : FreePerturbationHolds)\n    (h2 : ExtendedConvectionHolds) (h3 : ExtendedDataHolds) (h4 : ProductPairingHolds)\n    (h5 : ProductBoundHolds) (_h6 : TestPairingHolds) : ExtendedHeldWeakEquationHolds := by",
+            "line": 613
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedHeldWeakEquation.lean",
+            "fragment": "L613"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.weakPeriodicSimilarityProfileExists_of_sigma",
+        "module": "NavierStokes.Unforced.Cert.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.weakPeriodicSimilarityProfileExists_of_sigma",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weakPeriodicSimilarityProfileExists_of_sigma {P C : ℝ} {W : ℝ → Space → Space}\n    {G : ℝ → Space → (Space →L[ℝ] Space)} {H : ℝ → Space → (Space →L[ℝ] Space →L[ℝ] Space)}\n    (h : IsSigmaProfile P W G H C) : WeakPeriodicSimilarityProfileExists := by",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Rescale.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.extended_certificate_orbit_of_nodes",
+        "module": "NavierStokes.Unforced.Cert.ExtendedAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.extended_certificate_orbit_of_nodes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extended_certificate_orbit_of_nodes\n    (hUnit : ExtendedUnitWeightHolds) (hAt : ExtendedAtProfileHolds)\n    (hProj : ProjectionHolds) (hTest : TestPairingHolds) (hGraph : GraphClosedHolds)\n    (hRead : GraphClosedHolds → ReadingExistsHolds) (hProp : PropagatorBoundHolds)\n    (hDense : TestDenseHolds)\n    (hTrans : TranslationCriterionHolds) (hFix : ContractionFixedPointHolds)\n    (hRow : RowNormHolds)\n    (hHeldZero : Held.TestSetZeroStatement) (hHeldAdj : Held.AdjointEnclosureStatement)\n    (hEnergy : GraphClosedHolds → ReadingEnergyHolds)\n    (hGradInv : PropagatorBoundHolds → GradInvHolds)\n    (hFree : GradInvHolds → GraphClosedHolds → FreeInvHolds)\n    (hLocal : PropagatorBoundHolds → GradInvHolds → FreeInvHolds → FreeEnergyLocalHolds)\n    (hEquiv : PropagatorBoundHolds → GradInvHolds → FreeInvHolds → FreeEquivariantHolds)\n    (hPert : PropagatorBoundHolds → GradInvHolds → FreeInvHolds → FreeEquivariantHolds →\n  …",
+            "line": 209,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedAssembly.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.extended_certificate_orbit_proved",
+        "module": "NavierStokes.Unforced.Cert.ExtendedMain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.extended_certificate_orbit_proved",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extended_certificate_orbit_proved (h : ExtendedCertificateHypothesis) :\n    WeakPeriodicSimilarityProfileExists := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedMain.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.exists_zero_of_inclusion",
+        "module": "NavierStokes.Unforced.Cert.BoxZero"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.exists_zero_of_inclusion",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_zero_of_inclusion {k : ℕ} (center radius : Fin k → ℝ) (hr : ∀ i, 0 ≤ radius i)\n    (M N : Matrix (Fin k) (Fin k) ℝ) (hNM : N * M = 1) (c : ℝ) (δ : Fin k → ℝ)\n    (Φ : (Fin k → ℝ) → Fin k → ℝ) (hΦ : ContinuousOn Φ (Set.Icc (center - radius) (center + radius)))\n    (hdev : ∀ p ∈ Set.Icc (center - radius) (center + radius), ∀ j,\n      |Φ p j - (M.mulVec (p - center)) j| ≤ c + δ j)\n    (hincl : ∀ i, ∑ j, |N i j| * (c + δ j) ≤ radius i) :\n    ∃ p ∈ Set.Icc (center - radius) (center + radius), Φ p = 0 := by",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/BoxZero.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.certificate_orbit_proved",
+        "module": "NavierStokes.Unforced.Cert.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.certificate_orbit_proved",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem certificate_orbit_proved (h : CertificateHypothesis) : WeakPeriodicSimilarityProfileExists := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/Main.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ModeWeights.multiplier_density_proved",
+        "module": "NavierStokes.Unforced.Cert.CoerciveMain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ModeWeights.multiplier_density_proved",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem multiplier_density_proved {k : ℕ} (Γ : Set Symmetry) (W : ℝ → Space → Space)\n    (act : Fin k → ℝ → Space → Space) {w₀ epsSup epsGradSup ratio : ℝ}\n    (hm : m.IsAdmissible P b w w₀ epsSup epsGradSup ratio) (hb : b.IsValid m W)\n    (hW : ContDiff ℝ 2 (fun z : ℝ × Space => W z.1 z.2)) (hWp : IsTimePeriodic W)\n    (hWdiv : ∀ σ y, divergenceAt (W σ) y = 0)\n    (hWdecay : ∃ D, ∀ σ y, ∀ j ≤ 2, ‖iteratedFDeriv ℝ j (W σ) y‖ ≤ D / (1 + ‖y‖) ^ (j + 1))\n    (hwb : ∃ B, ∀ y, w y ≤ B)\n    (hactm : ∀ i, AEStronglyMeasurable (fun z : ℝ × Space => act i z.1 z.2) volume)\n    (hactp : ∀ i, IsTimePeriodic (act i))\n    (hact2 : ∀ i, periodLIntegral (fun σ y => ‖act i σ y‖ ^ 2) < ⊤) :\n    ∀ v G H g, IsPerturbation Γ P v G H g →\n    ∀ (κ : Fin k → ℝ) (F : ℝ → Space → Space),\n      AEStronglyMeasurable (fun z : ℝ × Space => F z.1 z.2) volume → IsTimePeriodic F →\n      periodLIntegral (fun σ y => ‖F σ y‖ ^ 2) < ⊤ →\n  …",
+            "line": 211,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/CoerciveMain.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    }
+  ]
+}

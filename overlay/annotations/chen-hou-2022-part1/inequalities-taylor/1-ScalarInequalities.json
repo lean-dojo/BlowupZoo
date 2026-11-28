@@ -1,0 +1,86 @@
+{
+  "id": "ch1:inequalities-taylor",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "The two inequalities between numbers, fields of the scalar inequalities in NumericalBounds.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 155,
+        "rect": [0.155557, 0.564436, 0.688887, 0.032019]
+      },
+      "title": "Part I, the inequalities for ω_xy(0) and θ_xxy(0)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.175092, 0.564436, 0.844444, 0.564436, 0.844444, 0.582516, 0.175092, 0.582516],
+            [0.155557, 0.580235, 0.362187, 0.580235, 0.362187, 0.596455, 0.155557, 0.596455]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [158, 170]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  taylor_omega : rate * energyThreshold <\n    (2 * n.spatialRate - n.vorticityRate) * energyThreshold -\n      ((scalarScale 4 + scalarScale 2 * |n.vorticityMixed|) * energyThreshold +\n        scalarScale 2 * scalarScale 5 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualOmega|) / scalarScale 5\n  /-- In the ODE for the Taylor coefficient `θ_xxy(0)`, Part I (5.79), the damping exceeds the\n  forcing by the margin `λ E_*`: `(3 c̄_l / 2 - c̄_ω) E_* - μ₇⁻¹(μ₆ |θ̄_xxy(0)| E_* + μ₆ μ₇ E_*² +\n  |∂_xy F̄₂(0)|) > λ E_*`. Part I, Appendix D.1.3, unnumbered display after (D.17), second line. -/\n  taylor_theta : rate * energyThreshold <\n    (3 * n.spatialRate / 2 - n.vorticityRate) * energyThreshold -\n      (scalarScale 2 * |n.etaMixed| * energyThreshold +\n        scalarScale 2 * scalarScale 4 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualEta|) / scalarScale 4",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L158-L170"
+          }
+        }
+      }
+    }
+  ]
+}

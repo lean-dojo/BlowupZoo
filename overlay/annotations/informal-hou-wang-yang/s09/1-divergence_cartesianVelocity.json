@@ -1,0 +1,386 @@
+{
+  "id": "informal-hou-wang-yang:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Correcting the nineteen directions: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.117158, 0.704302, 0.439524, 0.060403]
+      },
+      "title": "Section 9: Correcting the nineteen directions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.704302, 0.556682, 0.704302, 0.556682, 0.735183, 0.153798, 0.735183],
+            [0.117158, 0.740137, 0.428962, 0.740137, 0.428962, 0.764705, 0.117158, 0.764705]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.DecayingCoefficients.divergence_cartesianVelocity",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.CartesianReconstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.DecayingCoefficients.divergence_cartesianVelocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem divergence_cartesianVelocity {x : ℝ^3} (hx : x ≠ 0) :\n    PDE.divergence B.cartesianVelocity x = 0 := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/CartesianReconstruction.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.DecayingCoefficients.integral_inner_profileAdjoint",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.WeakEquation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.DecayingCoefficients.integral_inner_profileAdjoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_inner_profileAdjoint (A : SpectralProfile.CandidateCoefficients N K)\n    (hbase : 0 < A.scale) (hscale : 0 < B.scale) {Φ : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))}\n    (hΦ : Stationary.representative Φ =ᵐ[volume] B.cartesianVelocity) {φ : ℝ^3 → ℝ^3}\n    (hφ : IsSolenoidalTestField φ) :\n    ∫ x, ⟪Stationary.representative Φ x, profileAdjoint A.cartesianVelocity φ x⟫ =\n      ∫ x, ⟪stationaryVelocityLinearization A.cartesianVelocity B.cartesianVelocity x +\n        gradient B.cartesianPressure x, φ x⟫ := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/WeakEquation.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenOp.even_operator_frozenEvenFields",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenOp.Final"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenOp.even_operator_frozenEvenFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_operator_frozenEvenFields : ∃ A : Fin 19 → ℝ,\n    (∀ j x, x ≠ 0 → ‖fderiv ℝ (frozenEvenFields j).cartesianVelocity x‖ ≤ A j) ∧\n      ∑ j, A j ^ 2 ≤ (Frozen.operatorNorm : ℝ) ^ 2 := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenOp/Final.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenInteraction.even_interaction_frozenEvenFields",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenInteraction.Final"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenInteraction.even_interaction_frozenEvenFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_interaction_frozenEvenFields : ∑ i, ∑ j, ∫ x, ‖fderiv ℝ\n    (frozenEvenFields j).cartesianVelocity x ((frozenEvenFields i).cartesianVelocity x)‖ ^ 2 ≤\n      (Frozen.interactionNorm : ℝ) ^ 2 := by",
+            "line": 244
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenInteraction/Final.lean",
+            "fragment": "L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenMass.frozenEvenFields_norm_massCLM_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenMapNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenMass.frozenEvenFields_norm_massCLM_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEvenFields_norm_massCLM_le (g : M) :\n    ‖Stationary.massCLM (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (frozenEvenFields j).velocityH1 (frozenEvenFields_scale_pos j))‖ ≤\n        (Frozen.mapNorm : ℝ) * ‖g‖ :=",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenMapNorms.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenSup.frozenEvenFields_norm_representative_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenMapNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenSup.frozenEvenFields_norm_representative_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEvenFields_norm_representative_le (g : M) :\n    ∀ᵐ x ∂volume, ‖Stationary.representative (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (frozenEvenFields j).velocityH1 (frozenEvenFields_scale_pos j)) x‖ ≤\n        (Frozen.pointwiseMapNorm : ℝ) * ‖g‖ :=",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenMapNorms.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenGrad.frozenEvenFields_gradientNorm_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenMapNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenGrad.frozenEvenFields_gradientNorm_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEvenFields_gradientNorm_le (g : M) :\n    ∀ᵐ x ∂volume, gradientNorm (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (frozenEvenFields j).velocityH1 (frozenEvenFields_scale_pos j)) x ≤\n        (Frozen.gradientMapNorm : ℝ) * ‖g‖ :=",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenMapNorms.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenSup.supRow",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenSup.Combined"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenSup.supRow",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def supRow (k A m : ℕ) : ℕ := slot (175 * 150) (m % 8) ((supChunks k A).getD (m / 8) 0)",
+            "line": 705
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenSup/Combined.lean",
+            "fragment": "L705"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenInteraction.wideRow",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenInteraction.WideRows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenInteraction.wideRow",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def wideRow (j A m : ℕ) : ℕ := slot (127 * 150) (m % 32) ((wideChunks j A).getD (m / 32) 0)",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenInteraction/WideRows.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.EvenResidual.abs_evResidual_sub_le_of_rows",
+        "module": "NavierStokes.Nonuniqueness.EvenResidual.GramNodeRows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.EvenResidual.abs_evResidual_sub_le_of_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_evResidual_sub_le_of_rows {a : ℕ} (ha : a < 19) {ex ey t t' : ℝ}\n    (hR : ∀ k < 3, (evErrRow a k : ℝ) / 2 ^ 80 ≤ ex) (hP : ∀ k < 2, (evErrY a k : ℝ) / 2 ^ 80 ≤ ey)\n    (ht : 0 < t) (ht' : 0 < t') :\n    |(∫ x, ‖fieldOperator refinedCandidate (paperEvenFieldN a) x -\n          tableField 22 (evPTab a) x‖ ^ 2) - 4 * Real.pi * 22 ^ 3 * evKernelGram a| ≤\n      4 * Real.pi * 22 ^ 3 * residualGramErr\n        (splitForm (fun n : Fin 613 ↦ quarterSinWeight 612 n) (splitTau 1806) (splitPress 1 1806)\n          (splitMix 1 1806) (evExactX a) (evExactY a) (evExactX a) (evExactY a))\n        (splitForm (fun n : Fin 613 ↦ quarterSinWeight 612 n) (splitTau 1806) (splitPress 1 1806)\n          (splitMix 1 1806) (evExactX a) (evExactY a) (evExactX a) (evExactY a))\n        (evKernelGram a) (evKernelGram a) (evKernelDefectSum a) (evKernelDefectSum a)\n        (evKernelDefectAbs a) (evKernelDefectAbs a) ex ey t t' := by",
+            "line": 165
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/EvenResidual/GramNodeRows.lean",
+            "fragment": "L165"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.EvenResidual.sum_evT1_le",
+        "module": "NavierStokes.Nonuniqueness.EvenResidual.GramFinal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.EvenResidual.sum_evT1_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sum_evT1_le : ∑ j, (evT1 j : ℝ) ≤ 268 / 10 ^ 9 := by",
+            "line": 220
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/EvenResidual/GramFinal.lean",
+            "fragment": "L220"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.even_residual_gram_of_ball",
+        "module": "NavierStokes.Nonuniqueness.Correction.ResidualGramEven"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.even_residual_gram_of_ball",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_residual_gram_of_ball {T₂ : Fin 19 → ℝ}\n    (h₂ : ∀ j, ∫ x in ball (0 : ℝ^3) 32,\n      ‖evenCompensatedEigenfunction j x - intermediateField j x‖ ^ 2 ≤ T₂ j)\n    (hT₂ : ∑ j, T₂ j ≤ 1 / 10 ^ 6) (c : Fin 19 → ℝ) :\n    ∫ x, ‖∑ j, c j • evenFieldResidual frozenEvenFields j x‖ ^ 2 ≤\n      (residualGramBound : ℝ) * ∑ j, c j ^ 2 := by",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/ResidualGramEven.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.evenTab_residual_gram",
+        "module": "NavierStokes.Nonuniqueness.Ball.QGram.EvenTableResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.evenTab_residual_gram",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem evenTab_residual_gram (c : Fin 19 → ℝ) :\n    ∫ x, ‖∑ j, c j • evenFieldResidual frozenEvenFields j x‖ ^ 2 ≤\n      (residualGramBound : ℝ) * ∑ j, c j ^ 2 :=",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QGram/EvenTableResidual.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    }
+  ]
+}

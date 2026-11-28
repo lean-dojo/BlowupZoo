@@ -1,0 +1,467 @@
+{
+  "id": "informal-hou-luo:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, How vorticity sets the velocity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116498, 0.144301, 0.397521, 0.060403]
+      },
+      "title": "Section 3: How vorticity sets the velocity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.144301, 0.514019, 0.144301, 0.514019, 0.175182, 0.153798, 0.175182],
+            [0.116498, 0.180136, 0.337289, 0.180136, 0.337289, 0.204704, 0.116498, 0.204704]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.logSinePotential",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.LogSinePotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.logSinePotential",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def logSinePotential (L : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  π⁻¹ * ∫ y in (0 : ℝ)..L, f y * log |sin (π * (x - y) / L)|",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_logSinePotential",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.LogSinePotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_logSinePotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_logSinePotential (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L)\n    (x : ℝ) : HasDerivAt (logSinePotential L f) (logSinePotential L (deriv f) x) x := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.odd_logSinePotential",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.LogSinePotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.odd_logSinePotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odd_logSinePotential (hper : f.Periodic L) (hodd : f.Odd) :\n    (logSinePotential L f).Odd := fun x ↦ by",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.logSinePotential_eq_integral_half",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.LogSinePotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.logSinePotential_eq_integral_half",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logSinePotential_eq_integral_half (hf : Continuous f) (hper : f.Periodic L)\n    (hodd : f.Odd) (x : ℝ) :\n    logSinePotential L f x = π⁻¹ * ∫ y in (0 : ℝ)..(L / 2),\n      f y * (log |sin (π * (x - y) / L)| - log |sin (π * (x + y) / L)|) := by",
+            "line": 293
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/LogSinePotential.lean",
+            "fragment": "L293"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierCoeffOn_log_abs_sin",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierCoeffOn_log_abs_sin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierCoeffOn_log_abs_sin (hL : 0 < L) (n : ℤ) :\n    fourierCoeffOn hL (fun z ↦ ((log |sin (π * z / L)| : ℝ) : ℂ)) n =\n      ((if n = 0 then -log 2 else -(1 / (2 * |(n : ℝ)|)) : ℝ) : ℂ) := by",
+            "line": 238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierCoeffOn_logSinePotential",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierCoeffOn_logSinePotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierCoeffOn_logSinePotential (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L)\n    (n : ℤ) :\n    fourierCoeffOn hL (fun x ↦ (logSinePotential L f x : ℂ)) n =\n      ((if n = 0 then -(L * log 2 / π) else -(L / (2 * π * |(n : ℝ)|)) : ℝ) : ℂ) *\n        fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by",
+            "line": 279
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+            "fragment": "L279"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierCoeffOn_logSinePotential_deriv",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierCoeffOn_logSinePotential_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierCoeffOn_logSinePotential_deriv (hL : 0 < L) (hf : ContDiff ℝ 1 f)\n    (hper : f.Periodic L) (n : ℤ) :\n    fourierCoeffOn hL (fun x ↦ (logSinePotential L (deriv f) x : ℂ)) n =\n      -Complex.I * (n.sign : ℂ) * fourierCoeffOn hL (fun x ↦ (f x : ℂ)) n := by",
+            "line": 306
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+            "fragment": "L306"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_sq_logSinePotential_le",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_sq_logSinePotential_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_sq_logSinePotential_le (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L) :\n    ∫ x in (0 : ℝ)..L, logSinePotential L f x ^ 2 ≤\n      (L * log 2 / π) ^ 2 * ∫ x in (0 : ℝ)..L, f x ^ 2 := by",
+            "line": 341
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_sq_logSinePotential_deriv_le",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Periodic.Multiplier"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_sq_logSinePotential_deriv_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_sq_logSinePotential_deriv_le (hL : 0 < L) (hf : ContDiff ℝ 1 f)\n    (hper : f.Periodic L) :\n    ∫ x in (0 : ℝ)..L, logSinePotential L (deriv f) x ^ 2 ≤ ∫ x in (0 : ℝ)..L, f x ^ 2 := by",
+            "line": 361
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Periodic/Multiplier.lean",
+            "fragment": "L361"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution",
+        "module": "HouLuo.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSolution (L T : ℝ) (ω θ : ℝ → ℝ → ℝ) : Prop where\n  /-- The vorticity is `C¹` on the closed slab. -/\n  contDiffOn_vorticity : ContDiffOn ℝ 1 (Function.uncurry ω) (univ ×ˢ Icc 0 T)\n  /-- The temperature is `C²` on the closed slab. -/\n  contDiffOn_temperature : ContDiffOn ℝ 2 (Function.uncurry θ) (univ ×ˢ Icc 0 T)\n  /-- The vorticity has period `L`. -/\n  periodic_vorticity : ∀ t ∈ Icc 0 T, Function.Periodic (ω · t) L\n  /-- The temperature has period `L`. -/\n  periodic_temperature : ∀ t ∈ Icc 0 T, Function.Periodic (θ · t) L\n  /-- The vorticity equation `ω_t + u ω_x = θ_x`, (1.7a). -/\n  vorticity_eq : ∀ x, ∀ t ∈ Ioo 0 T,\n    deriv (ω x) t + logSinePotential L (ω · t) x * deriv (ω · t) x = deriv (θ · t) x\n  /-- The temperature equation `θ_t + u θ_x = 0`, (1.7b). -/\n  temperature_eq : ∀ x, ∀ t ∈ Ioo 0 T,\n    deriv (θ x) t + logSinePotential L (ω · t) x * deriv (θ · t) x = 0",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Model.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_vorticity",
+        "module": "HouLuo.Regularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_vorticity (h : IsSolution L T ω θ) (x : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (ω x) (deriv (θ · t) x - logSinePotential L (ω · t) x * deriv (ω · t) x) t := by",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Regularity.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_temperature",
+        "module": "HouLuo.Regularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_temperature",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_temperature (h : IsSolution L T ω θ) (x : ℝ) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (θ x) (-(logSinePotential L (ω · t) x * deriv (θ · t) x)) t := by",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Regularity.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_deriv_temperature",
+        "module": "HouLuo.Regularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_deriv_temperature",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_deriv_temperature (h : IsSolution L T ω θ) (hL : 0 < L) (x : ℝ) {t : ℝ}\n    (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun s ↦ deriv (θ · s) x)\n      (-(logSinePotential L (deriv (ω · t)) x * deriv (θ · t) x +\n        logSinePotential L (ω · t) x * deriv (fun y ↦ deriv (θ · t) y) x)) t := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Regularity.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_velocity",
+        "module": "HouLuo.Regularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_velocity (h : IsSolution L T ω θ) (hL : 0 < L) {t : ℝ} (ht : t ∈ Icc 0 T)\n    (x : ℝ) : HasDerivAt (logSinePotential L (ω · t)) (logSinePotential L (deriv (ω · t)) x) x :=",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Regularity.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.exists_bound",
+        "module": "HouLuo.Regularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.exists_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_bound (h : IsSolution L T ω θ) (hL : 0 < L) (hT : 0 < T) :\n    ∃ M, ∀ x, ∀ t ∈ Icc 0 T, |ω x t| ≤ M ∧ |deriv (ω · t) x| ≤ M ∧ |deriv (θ · t) x| ≤ M ∧\n      |deriv (fun y ↦ deriv (θ · t) y) x| ≤ M ∧ |logSinePotential L (ω · t) x| ≤ M ∧\n      |logSinePotential L (deriv (ω · t)) x| ≤ M := by",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Regularity.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.isSolution_const",
+        "module": "HouLuo.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.isSolution_const",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSolution_const (L T c : ℝ) : IsSolution L T (fun _ _ ↦ 0) (fun _ _ ↦ c) where",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Model.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    }
+  ]
+}

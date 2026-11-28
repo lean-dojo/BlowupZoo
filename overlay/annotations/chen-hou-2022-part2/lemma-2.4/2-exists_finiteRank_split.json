@@ -1,0 +1,99 @@
+{
+  "id": "ch2:lemma-2.4",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "Boussinesq.BoundaryBlowup.FiniteRankData, Boussinesq.BoundaryBlowup.SpaceTimeSpec, Boussinesq.BoundaryBlowup.SpaceTimeBounds (in part): Lean takes the approximate solutions as data of FiniteRankData and their properties as hypotheses: the form (4.22) of Part I (SpaceTimeSpec, part of D.Spec P B) and the budgets of their initial mismatches, residuals and jumps (SpaceTimeBounds, part of NumericalBounds). It asks for no bound on their number and proves no instance. Boussinesq.BoundaryBlowup.exists_finiteRank_split (in part): The decomposition W = W₁ + Ŵ₂ with Ŵ₂ built from the approximate solutions, which Lean proves, Part I (4.19) to (4.21).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.158496, 0.164858, 0.683044, 0.190206]
+      },
+      "title": "Part II, Lemma 2.4",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158498, 0.164858, 0.841407, 0.164858, 0.841407, 0.183363, 0.158498, 0.183363],
+            [0.158497, 0.179733, 0.841495, 0.179733, 0.841495, 0.206571, 0.158497, 0.206571],
+            [0.776929, 0.193521, 0.841391, 0.193521, 0.841391, 0.245504, 0.776929, 0.245504],
+            [0.158497, 0.196703, 0.798047, 0.196703, 0.798047, 0.223541, 0.158497, 0.223541],
+            [0.562027, 0.209582, 0.577598, 0.209582, 0.577598, 0.261565, 0.562027, 0.261565],
+            [0.158497, 0.21304, 0.841478, 0.21304, 0.841478, 0.231544, 0.158497, 0.231544],
+            [0.158497, 0.227764, 0.84134, 0.227764, 0.84134, 0.254601, 0.158497, 0.254601],
+            [0.666732, 0.241703, 0.841298, 0.241703, 0.841298, 0.293686, 0.666732, 0.293686],
+            [0.158496, 0.244885, 0.688047, 0.244885, 0.688047, 0.271722, 0.158496, 0.271722],
+            [0.637124, 0.257915, 0.659939, 0.257915, 0.659939, 0.309898, 0.637124, 0.309898],
+            [0.158497, 0.261097, 0.841194, 0.261097, 0.841194, 0.287935, 0.158497, 0.287935],
+            [0.158497, 0.276525, 0.696289, 0.276525, 0.696289, 0.294155, 0.158497, 0.294155],
+            [0.178105, 0.291677, 0.841417, 0.291677, 0.841417, 0.310181, 0.178105, 0.310181],
+            [0.158496, 0.30524, 0.841436, 0.30524, 0.841436, 0.325635, 0.158496, 0.325635],
+            [0.158497, 0.322283, 0.84154, 0.322283, 0.84154, 0.346959, 0.158497, 0.346959],
+            [0.158496, 0.337434, 0.340798, 0.337434, 0.340798, 0.355064, 0.158496, 0.355064]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_finiteRank_split",
+        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Split"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_finiteRank_split",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_finiteRank_split {P : FrozenProfile} {D : FiniteRankData}\n    {W : ℝ → PerturbationState} (hD : D.HasVolterraKernel) (hW : D.AdmitsSplitOn P W (Ici 0)) :\n    ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D W W₁ ∧\n      ∀ t, 0 ≤ t → W₁ t = W t - finiteRankPart P D W₁ W t := by",
+            "line": 396
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Split.lean",
+            "fragment": "L396"
+          }
+        }
+      }
+    }
+  ]
+}

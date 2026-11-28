@@ -1,0 +1,82 @@
+{
+  "id": "ab-ns:remark-1.2",
+  "kind": "remark",
+  "relation": "relatedMatch",
+  "note": "Breakdown.PeriodicSimilarityProfileExists (related): Lean does not prove the remark for a general profile. The bounds |∇ʲW(s, y)| ≤ C(1 + |y|)^(−1−j) for j ≤ 2, and |∇q(s, y)| ≤ C(1 + |y|)⁻³, which the remark does not give, are clauses of the hypothesis. Breakdown.FarField.farFieldDecay_holds (related): For the smooth fields that the library builds from a weak profile, Lean proves these bounds: for every smooth field with a pressure that is periodic up to an isometry and solves the integral equation of a profile (IsRegularOrbitField), |∇ʲW(s, y)| ≤ C(1 + |y|)^(−1−j) for j ≤ 2 and |∇q(s, y)| ≤ C(1 + |y|)⁻³.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.132026, 0.58102, 0.735955, 0.05076]
+      },
+      "title": "Remark 1.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.58102, 0.867981, 0.58102, 0.867981, 0.599074, 0.132026, 0.599074],
+            [0.132026, 0.595771, 0.867979, 0.595771, 0.867979, 0.616839, 0.132026, 0.616839],
+            [0.132026, 0.611511, 0.240677, 0.611511, 0.240677, 0.63178, 0.132026, 0.63178]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.PeriodicSimilarityProfileExists",
+        "module": "NavierStokes.Unforced.Defs",
+        "lines": [296, 297]
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.PeriodicSimilarityProfileExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "    (∀ s y, ∀ j ≤ 2, ‖iteratedFDeriv ℝ j (W s) y‖ ≤ C / (1 + ‖y‖) ^ (j + 1)) ∧\n    (∀ s y, ‖fderiv ℝ (q s) y‖ ≤ C / (1 + ‖y‖) ^ 3)",
+            "line": 296
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Defs.lean",
+            "fragment": "L296-L297"
+          }
+        }
+      }
+    }
+  ]
+}

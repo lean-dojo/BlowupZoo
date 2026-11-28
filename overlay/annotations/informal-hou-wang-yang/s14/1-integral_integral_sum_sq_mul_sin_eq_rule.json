@@ -1,0 +1,89 @@
+{
+  "id": "informal-hou-wang-yang:s14",
+  "kind": "proof",
+  "note": "Section 14 of the proof in words, From finitely many values to an estimate: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.116498, 0.412556, 0.530739, 0.060403]
+      },
+      "title": "Section 14: From finitely many values to an estimate",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.412556, 0.647237, 0.412556, 0.647237, 0.443437, 0.166995, 0.443437],
+            [0.116498, 0.448391, 0.305577, 0.448391, 0.305577, 0.472959, 0.116498, 0.472959]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.TrigPoly2.integral_integral_sum_sq_mul_sin_eq_rule",
+        "module": "PDE.Analysis.SpecialFunctions.Trigonometric.TrigPoly2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.TrigPoly2.integral_integral_sum_sq_mul_sin_eq_rule",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_integral_sum_sq_mul_sin_eq_rule {ι : Type*} (s : Finset ι)\n    (p : ι → TrigPoly2 Mβ Mθ R) {N P : ℕ} (hN : Mβ < 2 * N) (hP : 0 < P) (hMP : Mθ ≤ P)\n    (hβ0 : ∀ c ∈ s, (p c).IsEvenAtβ 0 ∨ (p c).IsOddAtβ 0)\n    (hβπ : ∀ c ∈ s, (p c).IsEvenAtβ (Real.pi / 2) ∨ (p c).IsOddAtβ (Real.pi / 2))\n    (hθ0 : ∀ c ∈ s, (p c).IsEvenAtθ 0 ∨ (p c).IsOddAtθ 0)\n    (hθπ : ∀ c ∈ s, (p c).IsEvenAtθ (Real.pi / 2) ∨ (p c).IsOddAtθ (Real.pi / 2)) :\n    ∫ β in (0 : ℝ)..(Real.pi / 2), ∫ θ in (0 : ℝ)..(Real.pi / 2),\n        (∑ c ∈ s, (p c).eval β θ ^ 2) * Real.sin θ =\n      ∑ j : Fin (N + 1), ∑ n : Fin (P + 1), quarterTrapezoidWeight N j * quarterSinWeight P n *\n        ∑ c ∈ s, (p c).eval (j * Real.pi / (2 * N)) (n * Real.pi / (2 * P)) ^ 2 :=",
+            "line": 1235
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/SpecialFunctions/Trigonometric/TrigPoly2.lean",
+            "fragment": "L1235"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.TrigPoly2.abs_iteratedDeriv_iteratedDeriv_eval_le_moment",
+        "module": "PDE.Analysis.SpecialFunctions.Trigonometric.TrigPoly2Moments"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.TrigPoly2.abs_iteratedDeriv_iteratedDeriv_eval_le_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_iteratedDeriv_iteratedDeriv_eval_le_moment (p : TrigPoly2 Mβ Mθ R) (a b : ℕ)\n    (β θ : ℝ) :\n    |iteratedDeriv a (fun t ↦ iteratedDeriv b (fun u ↦ p.eval t u) θ) β| ≤ p.moment a b := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/SpecialFunctions/Trigonometric/TrigPoly2Moments.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    }
+  ]
+}

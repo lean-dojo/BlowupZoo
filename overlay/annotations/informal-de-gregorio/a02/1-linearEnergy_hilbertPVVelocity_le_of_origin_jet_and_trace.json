@@ -1,0 +1,117 @@
+{
+  "id": "informal-de-gregorio:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 24,
+        "rect": [0.117158, 0.457155, 0.272676, 0.026576]
+      },
+      "title": "Statement A.2: The linear estimate in $L^2$: (4.35)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.117158, 0.457155, 0.157411, 0.457155, 0.157411, 0.483731, 0.117158, 0.483731],
+            [0.17041, 0.457155, 0.389834, 0.457155, 0.389834, 0.483731, 0.17041, 0.483731]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace",
+        "module": "DeGregorio.LinearStability.Nonlocal.Coercivity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace\n    (hL : 0 < L) (homega : LipschitzWith K omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hregular : ContDiffAt ℝ 2 omega 0) (hderivzero : deriv omega 0 = 0)\n    (hpartition : ∀ x ∈ Ioo 0 L, chiOrigin x + chiRight x = 1)\n    (hprofile : ∀ x ∈ Ioo 0 L,\n      profileCombination L chiOrigin chiRight omegaBar omegaBarX x < 0)\n    (hG0 : MemLp (fun x ↦ x ^ 3 * omegaBarX x * chiOrigin x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 L)))\n    (hG1 : MemLp (fun x ↦ (x - L) ^ 2 * omegaBarX x * chiRight x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 L)))\n    (hreserve : ∀ x ∈ Ioo 0 L, 0 ≤ ℛ x)\n    (hW : ∀ᵐ x ∂volume.restrict (Ioo 0 L), 0 < ℛ x * φ x)\n    (hn : ∀ i, MemLp\n  …",
+            "line": 501,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Nonlocal/Coercivity.lean",
+            "fragment": "L501"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.TimeDerivative.Coercivity.ProfileCertificate",
+        "module": "DeGregorio.Stability.TimeDerivative.Coercivity.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.TimeDerivative.Coercivity.ProfileCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ProfileCertificate (cBar : ℝ) extends EvolvedSpatial.NonlocalCertificate cBar where\n  /-- Positive coefficient in the singular origin lower bound. -/\n  originFloor : ℝ\n  /-- Strict positivity of the origin lower-bound coefficient. -/\n  originFloor_pos : 0 < originFloor\n  /-- The fixed weight controls the second origin quotient. -/\n  origin_floor : ∀ x ∈ Ioo 0 10, originFloor / x ^ 4 ≤ weight x\n  /-- Positivity is required for the reciprocal square-root Gram vectors. -/\n  reserve_pos : ∀ x ∈ Ioo 0 10, 0 < reserve cBar x\n  reserve_nonneg := fun x hx ↦ (reserve_pos x hx).le\n  weight_pos := (ae_restrict_mem measurableSet_Ioo).mono\n    fun x hx ↦ mul_pos (reserve_pos x hx) (Coercivity.weight_pos hx)",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/TimeDerivative/Coercivity/Profile.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Nonlocal.Canonical.profileCertificate",
+        "module": "DeGregorio.Stability.Nonlocal.Canonical.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Nonlocal.Canonical.profileCertificate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def profileCertificate :\n    TimeDerivative.Coercivity.ProfileCertificate\n      (-interpolatedVelocity exactSlopes 10 / 10) :=\n  GramIntegration.profileCertificateOfIntegralBoxes\n    GramIntegration.RegularCells.regularIntegralBox_mem\n    GramIntegration.matrixTraceFourth_lt_sixteen",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Nonlocal/Canonical/Profile.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    }
+  ]
+}

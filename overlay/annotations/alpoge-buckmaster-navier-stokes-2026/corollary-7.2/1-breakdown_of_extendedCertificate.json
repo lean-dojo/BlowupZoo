@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:corollary-7.2",
+  "kind": "corollary",
+  "relation": "relatedMatch",
+  "note": "Related: From a certificate in the Lean form, the conclusions of the formal Theorem 1.1 of Subsection 1.5, BreakdownOnSpace and BreakdownOnTorus, for every viscosity: no global smooth solution of bounded energy from some smooth, compactly supported datum, and none with periodic velocity from some smooth periodic datum. The rates and the profile of Theorem 1.1 are not part of them.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 35,
+        "rect": [0.132026, 0.350034, 0.735135, 0.038157]
+      },
+      "title": "Corollary 7.2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.350034, 0.867161, 0.350034, 0.867161, 0.371837, 0.132026, 0.371837],
+            [0.132026, 0.366387, 0.814464, 0.366387, 0.814464, 0.388191, 0.132026, 0.388191]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_extendedCertificate (h : ExtendedCertificateHypothesis) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    }
+  ]
+}

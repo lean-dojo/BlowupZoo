@@ -1,0 +1,17 @@
+hou-wang-yang-2026.pdf
+
+Thomas Y. Hou, Yixuan Wang and Changhe Yang, "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+arXiv:2509.25116v3, 20 November 2026.
+https://arxiv.org/abs/2509.25116v3
+
+Copyright the authors. The authors distribute the paper under
+the Creative Commons Attribution 4.0 International license (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+The license comes with no warranties (its Section 5).
+
+This file is the PDF served at https://arxiv.org/pdf/2509.25116v3, unchanged:
+2224976 bytes, sha256 9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a.
+The viewer draws boxes over its pages and does not change the file. The file is not under
+the Apache License of the repository BlowupZoo, which publishes it here.
+
+SPDX-License-Identifier: CC-BY-4.0

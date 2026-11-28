@@ -1,0 +1,77 @@
+{
+  "id": "ab-ns:adjoint-fields",
+  "kind": "definition",
+  "relation": "narrowMatch",
+  "note": "Narrower: Each ψ_{α,j} is measurable and of period one in θ, and ∫ |ψ_{α,j}(θ, y)|² dy ≤ n_j² at every time θ, with numbers n_j ≥ 0 of the data. The paper asks only that ψ_{α,j} lie in H.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.15156, 0.332942, 0.716417, 0.0194]
+      },
+      "title": "The adjoint fields",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [432, 441]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  adjoint_measurable : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params,\n    AEStronglyMeasurable (fun z : ℝ × Space => d.adjoint j q z.1 z.2) volume\n  /-- For every `j ∈ J` and every `α ∈ K` the adjoint field `ψ_{α,j}` has period `1` in `θ`. -/\n  adjoint_periodic : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params, IsTimePeriodic (d.adjoint j q)\n  /-- The adjoint fields are bounded in `L²` at every time: `∫ |ψ_{α,j}(θ, y)|^2 dy ≤ n_j^2` for\n  every `j ∈ J`, every `α ∈ K` and every `θ`, with the numbers `n_j` of the data (`adjointL2`). -/\n  adjoint_l2 : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params, ∀ σ,\n    ∫⁻ y, ENNReal.ofReal (‖d.adjoint j q σ y‖ ^ 2) ≤ ENNReal.ofReal (d.adjointL2 j ^ 2)\n  /-- The bounds of the adjoint fields are nonnegative: `n_j ≥ 0` for every `j ∈ J`. -/\n  adjointL2_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.adjointL2 j",
+            "line": 432
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L432-L441"
+          }
+        }
+      }
+    }
+  ]
+}

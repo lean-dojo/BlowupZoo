@@ -1,0 +1,197 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 21,
+        "rect": [0.117158, 0.602622, 0.537545, 0.026576]
+      },
+      "title": "Statement A.2: Theorem 7.1 and Corollary 7.2: from a certificate",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.117158, 0.602622, 0.157411, 0.602622, 0.157411, 0.629198, 0.117158, 0.629198],
+            [0.17041, 0.602622, 0.654703, 0.602622, 0.654703, 0.629198, 0.17041, 0.629198]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.ExtendedCertificateHypothesis",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.ExtendedCertificateHypothesis",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ExtendedCertificateHypothesis : Prop :=\n  ∃ (k : ℕ) (d : ExtendedCertificateData k), IsExtendedCertificate d",
+            "line": 498
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L498"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.extended_certificate_orbit",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.extended_certificate_orbit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extended_certificate_orbit (h : ExtendedCertificateHypothesis) :\n    WeakPeriodicSimilarityProfileExists :=",
+            "line": 691
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L691"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.profile_of_weakProfile",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.profile_of_weakProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profile_of_weakProfile (h : WeakPeriodicSimilarityProfileExists) :\n    PeriodicSimilarityProfileExists :=",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_extendedCertificate (h : ExtendedCertificateHypothesis) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.certificate_orbit",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.certificate_orbit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem certificate_orbit (h : CertificateHypothesis) : WeakPeriodicSimilarityProfileExists :=",
+            "line": 322
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L322"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_certificate",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_certificate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_certificate (h : CertificateHypothesis) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    }
+  ]
+}

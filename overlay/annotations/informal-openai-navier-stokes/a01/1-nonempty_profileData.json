@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-navier-stokes:a01",
+  "kind": "lemma",
+  "note": "Statement A.1 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 29,
+        "rect": [0.117158, 0.266002, 0.371267, 0.026576]
+      },
+      "title": "Statement A.1: Theorem 4.6: the leading profile",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.266002, 0.157411, 0.266002, 0.157411, 0.292578, 0.117158, 0.292578],
+            [0.17041, 0.266002, 0.488425, 0.266002, 0.488425, 0.292578, 0.17041, 0.292578]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.nonempty_profileData",
+        "module": "NavierStokes.Profiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.nonempty_profileData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonempty_profileData : Nonempty ProfileData := by",
+            "line": 264
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles.lean",
+            "fragment": "L264"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.AnnularSlowBase.ProfileData",
+        "module": "NavierStokes.Profiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.AnnularSlowBase.ProfileData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ProfileData where\n  /-- The outgoing reference profile of Proposition A.4. -/\n  outgoing : OutgoingProfile.Profile\n  /-- The joined profile of Step 1 of §4.6, built on the outgoing profile. -/\n  nominal : NominalProfile.Witness outgoing\n  /-- The cone certificate of the joined profile: the relaxed cone on the active annulus and the\n  admissible cone on the first collar and on the outgoing stage. -/\n  certificate : NominalConeAssembly.Certificate nominal\n  /-- The loop data of Lemma 4.11 for the finite modulation. -/\n  loop : ModulatedProfileAssembly.LoopData nominal\n  /-- The solved finite modulation of Proposition C.2 (Steps 2 and 3 of §4.6). -/\n  modulation : ModulatedProfileAssembly.Witness loop\n  /-- The stocks and shears of the modulation lie in the admissible cone on the open active\n  annulus. -/\n  fullTrueCone : LeadingStressWeights.FullTrueCone modulation",
+            "line": 244
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles.lean",
+            "fragment": "L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.FullTrueCone",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.FullTrueCone",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def FullTrueCone : Prop := ∀ p : Point,\n    NominalConeAssembly.activeLeft W < p.1 → p.1 < NominalConeAssembly.activeRight W →\n    p.2 ∈ Icc (-1 : ℝ) 1 →\n    TrueConeLoop.InAdmissibleCone\n      (ActivationStocks.profileStockOne v.profiles F.data.h p)\n      (ActivationStocks.profileStockTwo v.profiles F.data.h p)\n      (ModulatedCone.angularShear v.profiles.E p)\n      (ModulatedCone.signedAxialShear v.profiles.E v.profiles.U p)",
+            "line": 521
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L521"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LeadingStressWeights.weighted_bounds",
+        "module": "NavierStokes.Profiles.Residual.Leading.StressWeights"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LeadingStressWeights.weighted_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weighted_bounds (hcone : FullTrueCone v) :\n    ActiveAnnulusWeight.WeightedBounds (Icc (-1 : ℝ) 1)\n      (W.controls.activationTime ^ 2) (leftEdge W) (rightEdge W)\n      (logStress v.profiles F.data.h) := by",
+            "line": 589
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Residual/Leading/StressWeights.lean",
+            "fragment": "L589"
+          }
+        }
+      }
+    }
+  ]
+}

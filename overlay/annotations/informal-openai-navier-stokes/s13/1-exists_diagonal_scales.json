@@ -1,0 +1,279 @@
+{
+  "id": "informal-openai-navier-stokes:s13",
+  "kind": "proof",
+  "note": "Section 13 of the proof in words, Why a few bumps can repair the moments: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 22,
+        "rect": [0.117158, 0.466175, 0.549653, 0.060402]
+      },
+      "title": "Section 13: Why a few bumps can repair the moments",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.166995, 0.466175, 0.666811, 0.466175, 0.666811, 0.497056, 0.166995, 0.497056],
+            [0.117158, 0.502008, 0.363276, 0.502008, 0.363276, 0.526577, 0.117158, 0.526577]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.DiagonalScale.exists_diagonal_scales",
+        "module": "NavierStokes.Analysis.Extensions.DiagonalScale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.DiagonalScale.exists_diagonal_scales",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_diagonal_scales (C p : ℕ → ℕ → ℝ) (g : ℕ → ℝ)\n    (hg : ∀ j, 1 ≤ j → 0 < g j) (B : ℕ) :\n    ∃ a : ℕ → ℕ,\n      B ≤ a 0 ∧\n      (∀ j, 0 < a j) ∧\n      (∀ j, 2 * a j ≤ a (j + 1)) ∧\n      StrictMono a ∧\n      (∀ q : ℝ, 0 < q → ∃ N : ℕ, ∀ j ≥ N, 1 / (a j : ℝ) < q) ∧\n      (∀ j, 1 ≤ j → ∀ m, m ≤ j + 2 → ∀ q : ℝ,\n        0 < q → q ≤ 1 / (a j : ℝ) →\n          |logPowerWeight (C j m) (p j m) (g j / 2) q| ≤ (1 / 2 : ℝ) ^ j) := by",
+            "line": 263
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Extensions/DiagonalScale.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GenericEndpointExtension.Gluing.smoothExtension_contDiff",
+        "module": "NavierStokes.Analysis.Generic.EndpointExtension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GenericEndpointExtension.Gluing.smoothExtension_contDiff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothExtension_contDiff {T : ℝ} {f : (ℝ × X) → V}\n    (hf : ContDiffOn ℝ ∞ f (past T)) : ContDiff ℝ ∞ (smoothExtension T f hf) := by",
+            "line": 410
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Generic/EndpointExtension.lean",
+            "fragment": "L410"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PowerMomentMatrix.bumpMomentMatrix_det_ne_zero",
+        "module": "NavierStokes.Analysis.Moments.PowerMomentMatrix"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PowerMomentMatrix.bumpMomentMatrix_det_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bumpMomentMatrix_det_ne_zero {n : ℕ} (a l u : Fin n → ℝ)\n    (β : Fin n → ℝ → ℝ) (ha : Function.Injective a)\n    (hl : ∀ j, 0 < l j) (hsep : ∀ i j, i < j → u i < l j)\n    (hcont : ∀ j, Continuous (β j)) (hnonneg : ∀ j t, 0 ≤ β j t)\n    (hnonzero : ∀ j, ∃ t, β j t ≠ 0)\n    (hsupp : ∀ j, Function.support (β j) ⊆ Set.Icc (l j) (u j)) :\n    (bumpMomentMatrix a β).det ≠ 0 := by",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Moments/PowerMomentMatrix.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MomentRepair.exists_unique_small_correction",
+        "module": "NavierStokes.Analysis.Moments.Repair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MomentRepair.exists_unique_small_correction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unique_small_correction [CompleteSpace E]\n    (B : E ≃L[ℝ] E) (Q : E → E) (d : E) (β K r : ℝ)\n    (hβ : 0 ≤ β) (hK : 0 ≤ K) (hr : 0 ≤ r)\n    (hB : ∀ x, ‖B.symm x‖ ≤ β * ‖x‖)\n    (hQnorm : ∀ x, ‖x‖ ≤ r → ‖Q x‖ ≤ K * ‖x‖ ^ 2)\n    (hQdiff : ∀ x, ‖x‖ ≤ r → ∀ y, ‖y‖ ≤ r →\n      ‖Q x - Q y‖ ≤ K * (‖x‖ + ‖y‖) * ‖x - y‖)\n    (hsmall : 4 * β * K * r ≤ 1) (hd : 2 * β * ‖d‖ ≤ r) :\n    ∃! c : E, ‖c‖ ≤ r ∧ B c + Q c = d := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Moments/Repair.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.WeightedODEJets.norm_iteratedFDeriv_odeFamily_le_polynomial",
+        "module": "NavierStokes.Analysis.Calculus.ODE.WeightedJets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.WeightedODEJets.norm_iteratedFDeriv_odeFamily_le_polynomial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_iteratedFDeriv_odeFamily_le_polynomial (hab : a ≤ b)\n    (U : Set Q) (V : Set ℝ) (hU : IsOpen U) (hV : IsOpen V) (hI : Icc a b ⊆ V)\n    (A : Q × ℝ → H →L[ℝ] H) (x₀ : Q → H) (f : Q × ℝ → H)\n    (hA : ContDiffOn ℝ ∞ A (U ×ˢ V)) (hx₀ : ContDiffOn ℝ ∞ x₀ U)\n    (hf : ContDiffOn ℝ ∞ f (U ×ˢ V)) {p : Q} (hp : p ∈ U)\n    (rate W : ℝ → ℝ) {μ S K w : ℝ} (hμ : 0 ≤ μ)\n    (hW : ∀ t, 0 < W t) (hdW : ∀ t, HasDerivAt W (rate t * W t) t)\n    (henergy : ∀ t : Icc a b, ∀ x : H, ⟪x, A (p, t) x⟫_ℝ ≤ (rate t + μ) * ‖x‖ ^ 2)\n    (hC : Real.exp (μ * (b - a)) ≤ K) (hS : 1 ≤ S) (hK : 1 ≤ K) (hw : 0 ≤ w)\n    (hslot : b - a ≤ K * S) (m N : ℕ)\n    (hAj : ∀ j : ℕ, j ≤ N → ∀ t : Icc a b,\n      ‖iteratedFDeriv ℝ j (fun q ↦ A (q, t)) p‖ ≤ K * S ^ m)\n    (hxj : ∀ j : ℕ, j ≤ N → ‖iteratedFDeriv ℝ j x₀ p‖ ≤ w * K * S ^ m * W a)\n    (hfj : ∀ j : ℕ, j ≤ N → ∀ t : Icc a b,\n  …",
+            "line": 668,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Calculus/ODE/WeightedJets.lean",
+            "fragment": "L668"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SmoothFamilyTorusInverse.applyMultiplier_finiteJets",
+        "module": "NavierStokes.Analysis.Smooth.Families.FamilyTorusInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SmoothFamilyTorusInverse.applyMultiplier_finiteJets",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem applyMultiplier_finiteJets (n l : ℕ) :\n    ∃ K : ℝ, 0 ≤ K ∧ ∀ (m : Frequency → ℂ) (B : ℝ), 0 ≤ B →\n      (∀ k, ‖m k‖ ≤ B * weight k ^ l) →\n      ∀ (f : Source P) (S : Set P) (C : ℝ), ContDiff ℝ ∞ f → Periodic f → 0 ≤ C →\n        JetBound f S (n + l + 4) C → JetBound (applyMultiplier m f) S n (K * B * C) := by",
+            "line": 818
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Smooth/Families/FamilyTorusInverse.lean",
+            "fragment": "L818"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Core.CertifiedBounds.chart_log_ratio_mem_Ioo",
+        "module": "Core.Numerics.CertifiedBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Core.CertifiedBounds.chart_log_ratio_mem_Ioo",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem chart_log_ratio_mem_Ioo :\n    Real.log (4 - Real.sqrt 2) / Real.log (4 + Real.sqrt 2) ∈\n      Set.Ioo (562471372415 / 1000000000000 : ℝ) (562471372417 / 1000000000000) := by",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Core/Numerics/CertifiedBounds.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.ODE.exists_contractingWith_iterate_volterra",
+        "module": "PDE.Analysis.ODE.Volterra"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.ODE.exists_contractingWith_iterate_volterra",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_contractingWith_iterate_volterra\n    {a b : ℝ} (t₀ : Icc a b)\n    (P : C(Set.Icc a b, E) → C(Set.Icc a b, E))\n    (g : C(Set.Icc a b, E) → ℝ → E) (x₀ : E) (K : NNReal)\n    (hg : ∀ u, IntegrableOn (g u) (Icc a b) volume)\n    (hP : ∀ u (t : Set.Icc a b), P u t = x₀ + ∫ s in t₀.1..t.1, g u s)\n    (hK : ∀ u v (t : Set.Icc a b),\n      ‖g u t - g v t‖ ≤ (K : ℝ) * dist (u t) (v t))\n    : ∃ (n : ℕ) (C : NNReal), ContractingWith C (P^[n]) := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/ODE/Volterra.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.norm_le_envelope_mul_integral",
+        "module": "PDE.Analysis.Evolution.Hilbert.Propagator.Envelope"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.norm_le_envelope_mul_integral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_le_envelope_mul_integral\n    {a b : ℝ} {u f : ℝ → H} (A : ℝ → H →L[ℝ] H)\n    (rate P : ℝ → ℝ) {μ : ℝ} (hμ : 0 ≤ μ)\n    (hPpos : ∀ t ∈ Icc a b, 0 < P t) (hPcont : ContinuousOn P (Icc a b))\n    (hP : ∀ t ∈ Ico a b, HasDerivWithinAt P (rate t * P t) (Ici t) t)\n    (hu : ContinuousOn u (Icc a b)) (hf : ContinuousOn f (Icc a b))\n    (hode : ∀ t ∈ Ico a b,\n      HasDerivWithinAt u (A t (u t) + f t) (Ici t) t)\n    (hA : ∀ t ∈ Ico a b, ∀ x : H, ⟪x, A t x⟫ ≤ (rate t + μ) * ‖x‖ ^ 2) :\n    ∀ t ∈ Icc a b,\n      ‖u t‖ ≤ Real.exp (μ * (t - a)) * P t *\n        (‖u a‖ / P a + ∫ s in a..t, ‖f s‖ / P s) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Hilbert/Propagator/Envelope.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    }
+  ]
+}

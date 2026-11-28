@@ -1,0 +1,742 @@
+{
+  "id": "informal-openai-navier-stokes:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Uniqueness: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.117158, 0.144301, 0.23242, 0.060403]
+      },
+      "title": "Section 10: Uniqueness",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.166995, 0.144301, 0.303889, 0.144301, 0.303889, 0.175182, 0.166995, 0.175182],
+            [0.117158, 0.180136, 0.349578, 0.180136, 0.349578, 0.204704, 0.117158, 0.204704]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.WholeSpaceUniqueness.classical_uniqueness_on_Icc",
+        "module": "NavierStokes.R3.Comparison.FiniteEnergyComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.WholeSpaceUniqueness.classical_uniqueness_on_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_uniqueness_on_Icc {T : ℝ} (hT : 0 < T)\n    {u v : VelocityField} {p q : PressureField} {K : Set ℝ^3}\n    (hu : ContDiffOn ℝ ∞ u (Comparison.slab 0 T))\n    (hv : ContDiffOn ℝ ∞ v (Comparison.slab 0 T))\n    (hp : ContDiffOn ℝ ∞ p (Comparison.slab 0 T))\n    (hq : ContDiffOn ℝ ∞ q (Comparison.slab 0 T))\n    (hK : IsCompact K)\n    (hsupp : ∀ t ∈ Icc (0 : ℝ) T, tsupport (fun x ↦ u (t, x)) ⊆ K)\n    (hev : UniformFiniteEnergy (Icc (0 : ℝ) T) v)\n    (hdu : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x, spatialDivergence u t x = 0)\n    (hdv : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x, spatialDivergence v t x = 0)\n    (hNS : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x,\n      navierStokesResidual 1 u p t x = navierStokesResidual 1 v q t x)\n    (hzero : ∀ x, u (0, x) = v (0, x)) :\n  …",
+            "line": 50,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/FiniteEnergyComparison.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ConservativeDifference.conservative_difference_equation",
+        "module": "NavierStokes.R3.Comparison.Difference.ConservativeDifference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ConservativeDifference.conservative_difference_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem conservative_difference_equation {u v : VelocityField} {p q : PressureField}\n    {t : ℝ} {x : ℝ^3}\n    (hu : ContDiff ℝ ∞ (fun y : ℝ^3 ↦ u (t, y)))\n    (hv : ContDiff ℝ ∞ (fun y : ℝ^3 ↦ v (t, y)))\n    (hp : ContDiff ℝ ∞ (fun y : ℝ^3 ↦ p (t, y)))\n    (hq : ContDiff ℝ ∞ (fun y : ℝ^3 ↦ q (t, y)))\n    (htu : DifferentiableAt ℝ (fun s : ℝ ↦ u (s, x)) t)\n    (htv : DifferentiableAt ℝ (fun s : ℝ ↦ v (s, x)) t)\n    (hdivu : spatialDivergence u t x = 0)\n    (hdivv : spatialDivergence v t x = 0)\n    (hNS : navierStokesResidual u p t x = navierStokesResidual v q t x)\n    (k : Fin 3) :\n    temporalDerivative (u - v) t x k = spatialLaplacian (u - v) t x k -\n      (∑ i : Fin 3, ∂[i] (tensorDiff u v t k i) x) -\n  …",
+            "line": 102,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/Difference/ConservativeDifference.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ConservativeDifference.weak_pressure_gradient_on_slab",
+        "module": "NavierStokes.R3.Comparison.Difference.ConservativeDifference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ConservativeDifference.weak_pressure_gradient_on_slab",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weak_pressure_gradient_on_slab {a b t : ℝ} {u v : VelocityField}\n    {p q : PressureField} {ψ : ℝ^3 → ℝ}\n    (hu : ContDiffOn ℝ ∞ u (Comparison.slab a b))\n    (hv : ContDiffOn ℝ ∞ v (Comparison.slab a b))\n    (hp : ContDiffOn ℝ ∞ p (Comparison.slab a b))\n    (hq : ContDiffOn ℝ ∞ q (Comparison.slab a b))\n    (ht : t ∈ Ioo a b)\n    (hdivu : ∀ x, spatialDivergence u t x = 0)\n    (hdivv : ∀ x, spatialDivergence v t x = 0)\n    (hNS : ∀ x, navierStokesResidual u p t x = navierStokesResidual v q t x)\n    (hψ : ContDiff ℝ ∞ ψ) (hcψ : HasCompactSupport ψ) (k : Fin 3) :\n    (∫ x, ∂[k] (fun y ↦ (p - q) (t, y)) x * ψ x) =\n      (∫ x, (u - v) (t, x) k * laplacian ψ x) -\n      (∫ x, temporalDerivative (u - v) t x k * ψ x) +\n  …",
+            "line": 138,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/Difference/ConservativeDifference.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ConservativeDifference.weak_pressure_poisson",
+        "module": "NavierStokes.R3.Comparison.Difference.ConservativeDifference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ConservativeDifference.weak_pressure_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weak_pressure_poisson {a b t : ℝ} {u v : VelocityField}\n    {p q : PressureField} {ψ : ℝ^3 → ℝ}\n    (hu : ContDiffOn ℝ ∞ u (Comparison.slab a b))\n    (hv : ContDiffOn ℝ ∞ v (Comparison.slab a b))\n    (hp : ContDiffOn ℝ ∞ p (Comparison.slab a b))\n    (hq : ContDiffOn ℝ ∞ q (Comparison.slab a b))\n    (ht : t ∈ Ioo a b)\n    (hdivu : ∀ s ∈ Ioo a b, ∀ x, spatialDivergence u s x = 0)\n    (hdivv : ∀ s ∈ Ioo a b, ∀ x, spatialDivergence v s x = 0)\n    (hNS : ∀ x, navierStokesResidual u p t x = navierStokesResidual v q t x)\n    (hψ : ContDiff ℝ ∞ ψ) (hcψ : HasCompactSupport ψ) :\n    (∫ x, (p - q) (t, x) * laplacian ψ x) =\n      -(∑ k : Fin 3, ∑ i : Fin 3,\n        ∫ x, tensorDiff u v t k i x * ∂[i] ∂[k] ψ x) := by",
+            "line": 293
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/Difference/ConservativeDifference.lean",
+            "fragment": "L293"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.Comparison.rieszTest_eq_integral_heatSecondTest",
+        "module": "NavierStokes.R3.Riesz.HeatRepresentation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.Comparison.rieszTest_eq_integral_heatSecondTest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rieszTest_eq_integral_heatSecondTest (i j : Fin 3) (ψ : ComplexTest) (x : ℝ^3) :\n    rieszTest i j ψ x = ∫ s : ℝ in Ioi 0, heatSecondTest s i j ψ x := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Riesz/HeatRepresentation.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.HarmonicTestFunctionals.eq_zero_of_compact_harmonic",
+        "module": "NavierStokes.R3.Fourier.HarmonicTestFunctionals"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.HarmonicTestFunctionals.eq_zero_of_compact_harmonic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_of_compact_harmonic\n    (F : ComplexTest →ₗ[ℂ] ℂ) {C : ℝ} (hC : 0 ≤ C)\n    (hbound : ∀ ψ : ComplexTest, ‖F ψ‖ ≤ C * Real.sqrt (fourierHNormSq 3 ψ))\n    (hharmonic : ∀ ψ : ComplexTest, HasCompactSupport (ψ : ℝ^3 → ℂ) →\n      F (laplacianCLM ψ) = 0) : F = 0 := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Fourier/HarmonicTestFunctionals.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PressureRecovery.averaged_value_zero",
+        "module": "NavierStokes.R3.Pressure.Recovery.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PressureRecovery.averaged_value_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem averaged_value_zero {T : ℝ} {u v : VelocityField} {p q : PressureField}\n    (H : Hypotheses T u v p q) {a : ℝ → ℝ}\n    (ha : ContDiff ℝ ∞ a) (hsupp : tsupport a ⊆ Ioo 0 T) (k : Fin 3) (ψ : ComplexTest) :\n    averagedPressureDifferenceValue (velocityAverage T a u v k)\n      (velocityAverage T (deriv a) u v k) (tensorAverage T a u v) k ψ = 0 := by",
+            "line": 270
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Pressure/Recovery/Theorem.lean",
+            "fragment": "L270"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PressureRecovery.gradient_recovery",
+        "module": "NavierStokes.R3.Pressure.Recovery.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PressureRecovery.gradient_recovery",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_recovery {T t : ℝ} {u v : VelocityField} {p q : PressureField}\n    (H : Hypotheses T u v p q) (ht : t ∈ Ioo 0 T)\n    {ψ : ℝ^3 → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hcψ : HasCompactSupport ψ) (k : Fin 3) :\n    (∫ x, ∂[k] (fun y ↦ (p - q) (t, y)) x * ψ x) =\n      -(∑ i : Fin 3, ∑ j : Fin 3, pressurePair i j (tensorDiff u v t i j)\n        (partialCLM k (realTest ψ hψ hcψ))).re := by",
+            "line": 390
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Pressure/Recovery/Theorem.lean",
+            "fragment": "L390"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.SelectedPressureFlux.pressure_flux_eq_canonical",
+        "module": "NavierStokes.R3.Pressure.Flux.Selected"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.SelectedPressureFlux.pressure_flux_eq_canonical",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pressure_flux_eq_canonical {T t : ℝ} {u v : VelocityField} {p q : PressureField}\n    (H : Hypotheses T u v p q) (ht : t ∈ Ioo 0 T) {χ : ℝ^3 → ℝ}\n    (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ) :\n    (∫ x : ℝ^3, (p - q) (t, x) * fderiv ℝ χ x ((u - v) (t, x))) =\n      (∑ i : Fin 3, ∑ j : Fin 3, pressurePair i j (tensorDiff u v t i j)\n        (realTest (fun x : ℝ^3 ↦ fderiv ℝ χ x ((u - v) (t, x)))\n          (fluxFunction_smooth hχ (difference_slice_smooth H ht))\n          (fluxFunction_hasCompactSupport hcχ (fun x : ℝ^3 ↦ (u - v) (t, x))))).re := by",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Pressure/Flux/Selected.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.WeightedSobolev.cutoffL6_le",
+        "module": "NavierStokes.R3.Sobolev.Weighted.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.WeightedSobolev.cutoffL6_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cutoffL6_le {φ : ℝ^3 → ℝ} {w : VelocityField} {t : ℝ}\n    (hφ : ContDiff ℝ 1 φ) (hs : HasCompactSupport φ)\n    (hw : ContDiff ℝ 1 (fun x ↦ w (t, x)))\n    (hw2 : MemLp (fun x ↦ w (t, x)) 2 volume)\n    (hφ0 : ∀ x, 0 ≤ φ x) (hφ1 : ∀ x, φ x ≤ 1)\n    {L : ℝ} (hL0 : 0 ≤ L) (hL : ∀ x, ‖fderiv ℝ φ x‖ ≤ L) :\n    cutoffL6 φ w t ≤ weightedSobolevConstant *\n      (dissipationRoot φ w t + L * comparisonLpNorm 2 (fun x ↦ w (t, x))) := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Sobolev/Weighted/Basic.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PressureFlux.pressurePair_decomposition",
+        "module": "NavierStokes.R3.Pressure.Flux.Canonical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PressureFlux.pressurePair_decomposition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem pressurePair_decomposition (i j : Fin 3) {h g : ℝ^3 → ℝ}\n    (hg : Integrable g volume) (hhg : MemLp (fun x ↦ h x * g x) (6 / 5) volume)\n    (ψ ψh : ComplexTest) :\n    pressurePair i j g ψh =\n      (∫ x, (h x * g x : ℝ) * rieszTest i j ψ x) + commutatorPair i j h g ψ ψh := by",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Pressure/Flux/Canonical.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.RieszTestOperators.lpNorm_six_rieszTest_le",
+        "module": "NavierStokes.R3.Riesz.TestOperators"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.RieszTestOperators.lpNorm_six_rieszTest_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lpNorm_six_rieszTest_le (i j : Fin 3) (ψ : ComplexTest) :\n    comparisonLpNorm 6 (rieszTest i j ψ) ≤\n      3 * (eLpNormLESNormFDerivOfEqInnerConst (volume : Measure ℝ^3) 2 : ℝ) *\n        comparisonLpNorm 2 (fderiv ℝ (fun y ↦ ψ y)) := by",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Riesz/TestOperators.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.Comparison.heatKernelSecond_integral_abs_le",
+        "module": "NavierStokes.R3.HeatKernel.TimeBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.Comparison.heatKernelSecond_integral_abs_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heatKernelSecond_integral_abs_le (i j : Fin 3) {z : ℝ^3} (hz : z ≠ 0) :\n    (∫ s : ℝ in Ioi 0, |heatKernelSecond s i j z|) ≤\n      heatKernelTimeConstant * ‖z‖ ^ (-3 : ℝ) := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/HeatKernel/TimeBound.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.Comparison.riesz_commutator_eq_heatKernel",
+        "module": "NavierStokes.R3.HeatKernel.Commutator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.Comparison.riesz_commutator_eq_heatKernel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem riesz_commutator_eq_heatKernel (i j : Fin 3)\n    {φ : ℝ^3 → ℝ} {L R : ℝ}\n    (hR : 0 < R) (hφm : Measurable φ) (hφ : ∀ x, φ x ∈ Icc (0 : ℝ) 1)\n    (hLip : ∀ x y, |φ x - φ y| ≤ (L / R) * ‖x - y‖)\n    (ψ ψh : ComplexTest) (hψh : ∀ x, ψh x = φ x ^ 2 • ψ x)\n    (hψ4 : MemLp (fun x ↦ ψ x) 4 volume) (x : ℝ^3) :\n    rieszTest i j ψh x - φ x ^ 2 • rieszTest i j ψ x =\n      ∫ y : ℝ^3, heatCommutatorKernel i j φ x y • ψ y := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/HeatKernel/Commutator.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.Comparison.riesz_commutator_pair_bound",
+        "module": "NavierStokes.R3.HeatKernel.Commutator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.Comparison.riesz_commutator_pair_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem riesz_commutator_pair_bound (i j : Fin 3)\n    {φ g : ℝ^3 → ℝ} {L R : ℝ}\n    (hR : 0 < R) (hφm : Measurable φ) (hφ : ∀ x, φ x ∈ Icc (0 : ℝ) 1)\n    (hLip : ∀ x y, |φ x - φ y| ≤ (L / R) * ‖x - y‖)\n    (hg : Integrable g volume)\n    (ψ ψh : ComplexTest) (hψh : ∀ x, ψh x = φ x ^ 2 • ψ x)\n    (hψ4 : MemLp (fun x ↦ ψ x) 4 volume) :\n    ‖∫ x : ℝ^3, g x • (rieszTest i j ψh x - φ x ^ 2 • rieszTest i j ψ x)‖ ≤\n      (rieszCommutatorConstant * max (2 * L) 1) * R ^ (-(3 / 4) : ℝ) *\n        comparisonLpNorm 1 g * comparisonLpNorm 4 (fun x ↦ ψ x) := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/HeatKernel/Commutator.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PressureFlux.exists_uniform_pressure_flux_bound",
+        "module": "NavierStokes.R3.Pressure.Flux.Canonical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PressureFlux.exists_uniform_pressure_flux_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_uniform_pressure_flux_bound {T : ℝ} {u v : VelocityField}\n    {p q : PressureField} (H : PressureRecovery.Hypotheses T u v p q)\n    (M₀ U₀ G₀ : ℝ) (hM₀ : 0 ≤ M₀) (hU₀ : 0 ≤ U₀) (hG₀ : 0 ≤ G₀)\n    (hM : ∀ t ∈ Icc 0 T, MemLp (fun x ↦ (u - v) (t, x)) 2 volume ∧\n      comparisonLpNorm 2 (fun x ↦ (u - v) (t, x)) ≤ M₀)\n    (hU : ∀ t ∈ Icc 0 T, MemLp (fun x ↦ u (t, x)) 3 volume ∧\n      comparisonLpNorm 3 (fun x ↦ u (t, x)) ≤ U₀)\n    (hG : ∀ t ∈ Icc 0 T, ∀ i j : Fin 3,\n      Integrable (tensorDiff u v t i j) volume ∧ comparisonLpNorm 1 (tensorDiff u v t i j) ≤ G₀) :\n    ∃ CP : ℝ, 0 ≤ CP ∧ ∀ R : ℝ, 1 ≤ R → ∀ t ∈ Ioo 0 T,\n      |∫ x, (p - q) (t, x) * fderiv ℝ (ComparisonCutoffs.weight R) x ((u - v) (t, x))| ≤ CP *\n        ((cutoffL6 (ComparisonCutoffs.cutoff R) (u - v) t ^ (1 / 2 : ℝ) + 1) *\n          (dissipationRoot (ComparisonCutoffs.cutoff R) (u - v) t / R + 1 / R ^ 2) +\n          R ^ (-(7 / 4 : ℝ)) * cutoffL6 (ComparisonCutoffs.cutoff R) (u - v) t ^ (3 / 4 : ℝ)) := by",
+            "line": 411
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Pressure/Flux/Canonical.lean",
+            "fragment": "L411"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.LocalizedDifferenceEnergy.difference_energy_balance",
+        "module": "NavierStokes.R3.Energy.Localized.Difference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.LocalizedDifferenceEnergy.difference_energy_balance",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem difference_energy_balance {χ : ℝ^3 → ℝ} {u v : VelocityField}\n    {p q : PressureField} {t : ℝ}\n    (hχ : ContDiff ℝ ∞ χ) (hcχ : HasCompactSupport χ)\n    (hu : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ u (t, x)))\n    (hv : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ v (t, x)))\n    (hp : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ p (t, x)))\n    (hq : ContDiff ℝ ∞ (fun x : ℝ^3 ↦ q (t, x)))\n    (htu : ∀ x : ℝ^3, DifferentiableAt ℝ (fun r ↦ u (r, x)) t)\n    (htv : ∀ x : ℝ^3, DifferentiableAt ℝ (fun r ↦ v (r, x)) t)\n    (hdivu : ∀ x : ℝ^3, spatialDivergence u t x = 0)\n    (hdivv : ∀ x : ℝ^3, spatialDivergence v t x = 0)\n    (hNS : ∀ x : ℝ^3, ProblemStatement.navierStokesResidual 1 u p t x =\n      ProblemStatement.navierStokesResidual 1 v q t x) :\n    (1 / 2 : ℝ) * weightedEnergyRate χ (u - v) t + weightedDissipation χ (u - v) t =\n  …",
+            "line": 86,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Energy/Localized/Difference.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.LocalizedFluxEstimates.transport_flux_bound",
+        "module": "NavierStokes.R3.Energy.Localized.Boundary.FluxEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.LocalizedFluxEstimates.transport_flux_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transport_flux_bound {φ : ℝ^3 → ℝ} {u v : VelocityField} {t : ℝ}\n    (hφ : ContDiff ℝ 1 φ) (hs : HasCompactSupport φ)\n    (hu : Continuous (fun x ↦ u (t, x))) (hv : Continuous (fun x ↦ v (t, x)))\n    (hw2 : MemLp (fun x ↦ (u - v) (t, x)) 2 volume)\n    (hφ0 : ∀ x, 0 ≤ φ x) (hφ1 : ∀ x, φ x ≤ 1)\n    {L : ℝ} (hL0 : 0 ≤ L) (hL : ∀ x, ‖fderiv ℝ φ x‖ ≤ L)\n    (hvanish : ∀ x, fderiv ℝ (fun y ↦ φ y ^ 8) x (u (t, x)) = 0) :\n    Integrable (fun x ↦ ‖(u - v) (t, x)‖ ^ 2 *\n      fderiv ℝ (fun y ↦ φ y ^ 8) x (v (t, x))) volume ∧\n    |∫ x, ‖(u - v) (t, x)‖ ^ 2 * fderiv ℝ (fun y ↦ φ y ^ 8) x (v (t, x))| ≤\n      (8 * L) * comparisonLpNorm 2 (fun x ↦ (u - v) (t, x)) ^ (3 / 2 : ℝ) *\n        cutoffL6 φ (u - v) t ^ (3 / 2 : ℝ) := by",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Energy/Localized/Boundary/FluxEstimates.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.LocalizedFluxEstimates.weight_laplacian_flux_bound",
+        "module": "NavierStokes.R3.Energy.Localized.Boundary.FluxEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.LocalizedFluxEstimates.weight_laplacian_flux_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weight_laplacian_flux_bound {R : ℝ} (hR : 0 < R) {w : VelocityField} {t : ℝ}\n    (hw2 : MemLp (fun x ↦ w (t, x)) 2 volume) :\n    Integrable (fun x ↦ ‖w (t, x)‖ ^ 2 *\n      ∑ i : Fin 3, ∂[i] ∂[i] (ComparisonCutoffs.weight R) x) volume ∧\n      |∫ x, ‖w (t, x)‖ ^ 2 *\n        ∑ i : Fin 3, ∂[i] ∂[i] (ComparisonCutoffs.weight R) x| ≤\n          (weightLaplacianConstant / R ^ 2) * comparisonLpNorm 2 (fun x ↦ w (t, x)) ^ 2 := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Energy/Localized/Boundary/FluxEstimates.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ComparisonRateBound.exists_uniform_rate_bound",
+        "module": "NavierStokes.R3.Comparison.Bounds.RateBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ComparisonRateBound.exists_uniform_rate_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_uniform_rate_bound {C0 C1 C2 S M : ℝ}\n    (hC0 : 0 ≤ C0) (hC1 : 0 ≤ C1) (hC2 : 0 ≤ C2)\n    (hS : 0 ≤ S) :\n    ∃ D ≥ 0, ∀ R ≥ 1, ∀ A ≥ 0, ∀ B ≥ 0, B ≤ S * (A + M / R) →\n      ∀ E E' G : ℝ,\n        (1 / 2 : ℝ) * E' + A ^ 2 ≤ G * E + C0 / R ^ 2 +\n          C1 / R * B ^ (3 / 2 : ℝ) +\n          C2 * ((B ^ (1 / 2 : ℝ) + 1) * (A / R + 1 / R ^ 2) +\n            R ^ (-7 / 4 : ℝ) * B ^ (3 / 4 : ℝ)) →\n        E' ≤ 2 * G * E + D / R := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/Bounds/RateBound.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ComparisonGronwall.le_div_radius_of_deriv_le",
+        "module": "NavierStokes.R3.Comparison.Gronwall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ComparisonGronwall.le_div_radius_of_deriv_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_div_radius_of_deriv_le {T K C R : ℝ} {E E' : ℝ → ℝ}\n    (hT : 0 ≤ T) (hK : 0 ≤ K) (hC : 0 ≤ C) (hR : 0 < R)\n    (hcont : ContinuousOn E (Icc 0 T)) (hinitial : E 0 = 0)\n    (hderiv : ∀ t ∈ Ioo 0 T, HasDerivAt E (E' t) t)\n    (hbound : ∀ t ∈ Ioo 0 T, E' t ≤ K * E t + C / R) :\n    ∀ t ∈ Icc 0 T, E t ≤ (C * T * Real.exp (K * T)) / R := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/Gronwall.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.WholeSpaceEnergyLimit.eq_zero_of_weighted_rate_bound",
+        "module": "NavierStokes.R3.Energy.Localized.Limit.WholeSpaceLimit"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.WholeSpaceEnergyLimit.eq_zero_of_weighted_rate_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_of_weighted_rate_bound {w : VelocityField} {T K C R₀ : ℝ}\n    (hT : 0 ≤ T) (hK : 0 ≤ K) (hC : 0 ≤ C)\n    (hw : ContDiffOn ℝ ∞ w (Comparison.slab 0 T))\n    (hi : ∀ t ∈ Icc (0 : ℝ) T, SquareIntegrableAtTime w t)\n    (hzero : ∀ x : ℝ^3, w (0, x) = 0)\n    (hrate : ∀ R : ℝ, max 1 R₀ ≤ R → ∀ t ∈ Ioo (0 : ℝ) T,\n      weightedEnergyRate (weight R) w t ≤ K * weightedEnergy (weight R) w t + C / R) :\n    ∀ t ∈ Icc (0 : ℝ) T, ∀ x : ℝ^3, w (t, x) = 0 := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Energy/Localized/Limit/WholeSpaceLimit.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.WholeSpaceComparisonClosure.eq_of_pressure_flux_bound",
+        "module": "NavierStokes.R3.Comparison.WholeSpaceClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.WholeSpaceComparisonClosure.eq_of_pressure_flux_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_of_pressure_flux_bound {T M G CP R₀ : ℝ}\n    {u v : VelocityField} {p q : PressureField}\n    (hT : 0 ≤ T) (hM0 : 0 ≤ M) (hG0 : 0 ≤ G) (hCP0 : 0 ≤ CP)\n    (hu : ContDiffOn ℝ ∞ u (Comparison.slab 0 T))\n    (hv : ContDiffOn ℝ ∞ v (Comparison.slab 0 T))\n    (hp : ContDiffOn ℝ ∞ p (Comparison.slab 0 T))\n    (hq : ContDiffOn ℝ ∞ q (Comparison.slab 0 T))\n    (hwu : ∀ t ∈ Icc (0 : ℝ) T, MemLp (fun x ↦ (u - v) (t, x)) 2 volume)\n    (hM : ∀ t ∈ Icc (0 : ℝ) T, comparisonLpNorm 2 (fun x ↦ (u - v) (t, x)) ≤ M)\n    (hG : ∀ t ∈ Icc (0 : ℝ) T, ∀ x, ‖spatialDerivative u t x‖ ≤ G)\n    (hdu : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x, spatialDivergence u t x = 0)\n    (hdv : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x, spatialDivergence v t x = 0)\n    (hNS : ∀ t ∈ Ioo (0 : ℝ) T, ∀ x,\n      navierStokesResidual 1 u p t x = navierStokesResidual 1 v q t x)\n  …",
+            "line": 56,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/WholeSpaceClosure.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.WholeSpaceUniqueness.candidate_global_agrees_before_one",
+        "module": "NavierStokes.R3.Comparison.FiniteEnergyComparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.WholeSpaceUniqueness.candidate_global_agrees_before_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem candidate_global_agrees_before_one {u : VelocityField} {p : PressureField}\n    {f : VelocityField} {K : Set ℝ^3} (h : CandidateProperties 1 u p f K)\n    (v : GlobalFiniteEnergySolution 1 f) :\n    ∀ t ∈ Ico (0 : ℝ) 1, ∀ x, u (t, x) = v.velocity (t, x) := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Comparison/FiniteEnergyComparison.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ProblemStatement.SpeedUnboundedAtOne.not_agree_of_compact",
+        "module": "NavierStokes.ProblemStatement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ProblemStatement.SpeedUnboundedAtOne.not_agree_of_compact",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SpeedUnboundedAtOne.not_agree_of_compact {u v : VelocityField} {K : Set Space}\n    (hu : SpeedUnboundedAtOne u) (hK : IsCompact K)\n    (hs : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x ∉ K, u (t, x) = 0)\n    (hv : ContDiffOn ℝ ∞ v futureDomain) :\n    ¬ (∀ t ∈ Ico (0 : ℝ) 1, ∀ x, u (t, x) = v (t, x)) := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/ProblemStatement.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.ProblemStatement.CandidateProperties.no_global_solution_one",
+        "module": "NavierStokes.R3.Candidate.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.ProblemStatement.CandidateProperties.no_global_solution_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateProperties.no_global_solution_one\n    {u : VelocityField} {p : PressureField} {f : VelocityField} {K : Set ℝ^3}\n    (h : CandidateProperties 1 u p f K) :\n    ¬ Nonempty (GlobalFiniteEnergySolution 1 f) := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Breakdown.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    }
+  ]
+}

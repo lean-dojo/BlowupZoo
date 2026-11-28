@@ -1,0 +1,332 @@
+{
+  "id": "informal-hou-wang-yang:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, Cutting off the tail without fixing the flow: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.11625, 0.615388, 0.534644, 0.060403]
+      },
+      "title": "Section 4: Cutting off the tail without fixing the flow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.615388, 0.650894, 0.615388, 0.650894, 0.646269, 0.153798, 0.646269],
+            [0.11625, 0.651223, 0.336447, 0.651223, 0.336447, 0.675791, 0.11625, 0.675791]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.distributionallyDivergenceFree_localizedDatum",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.distributionallyDivergenceFree_localizedDatum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem distributionallyDivergenceFree_localizedDatum (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x)\n    (hdiv : IncompressibleFlow.DistributionallyDivergenceFree u) :\n    IncompressibleFlow.DistributionallyDivergenceFree (localizedDatum u R) := by",
+            "line": 458
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+            "fragment": "L458"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.hasCompactSupport_localizedDatum",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.hasCompactSupport_localizedDatum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasCompactSupport_localizedDatum (hR : 0 < R) :\n    HasCompactSupport (localizedDatum u R) :=",
+            "line": 483
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+            "fragment": "L483"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.contDiffAt_localizedDatum",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.contDiffAt_localizedDatum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffAt_localizedDatum {x : ℝ^3} (hu : ContDiffAt ℝ (⊤ : ℕ∞) u x) :\n    ContDiffAt ℝ (⊤ : ℕ∞) (localizedDatum u R) x :=",
+            "line": 342
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+            "fragment": "L342"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.memLp_localizedDatum",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.memLp_localizedDatum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_localizedDatum (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x) {q : ℝ≥0∞} (hq : q < 3) :\n    MemLp (localizedDatum u R) q volume := by",
+            "line": 489
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+            "fragment": "L489"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.eLpNorm_localizationRemainder_four",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Localization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.eLpNorm_localizationRemainder_four",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eLpNorm_localizationRemainder_four (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x) :\n    eLpNorm (localizationRemainder u R) 4 volume =\n      ENNReal.ofReal (localizationConstant u * R ^ (-(1 / 4 : ℝ))) := by",
+            "line": 644
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
+            "fragment": "L644"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.norm_cutoffSobolev_le",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.CutoffField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.norm_cutoffSobolev_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_cutoffSobolev_le (k : ℕ) {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 4 ≤ r) (τ : ℝ) :\n    ‖cutoffSobolev D R k hr τ‖ ≤ cutoffSobolevConstant k r * Real.exp (τ / 8) *\n      (eLpNorm (localizationRemainder (fun x ↦ ‖x‖⁻¹ • D.A x) R) 4 volume).toReal := by",
+            "line": 218
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/CutoffField.lean",
+            "fragment": "L218"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.norm_cutoffCoefficientPath_le",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.CutoffField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.norm_cutoffCoefficientPath_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_cutoffCoefficientPath_le {η : ℝ} (hη : η ≤ 1 / 16) (hR : 0 < R) :\n    ‖cutoffCoefficientPath D R η‖ ≤ cutoffCoefficientConstant D 2 * R ^ (-(1 / 4 : ℝ)) :=",
+            "line": 409
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/CutoffField.lean",
+            "fragment": "L409"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.norm_cutoffForcingPath_le",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.CutoffField"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.norm_cutoffForcingPath_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_cutoffForcingPath_le {η : ℝ} (hη : η ≤ 1 / 16) (hR : 1 ≤ R) :\n    ‖cutoffForcingPath D R η‖ ≤ cutoffForcingConstant D 2 * R ^ (-(1 / 4 : ℝ)) :=",
+            "line": 704
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/CutoffField.lean",
+            "fragment": "L704"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.norm_mixedDuhamelOperatorOfJoint_le",
+        "module": "PDE.Analysis.Evolution.Semigroup.Duhamel.AncientMixed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.norm_mixedDuhamelOperatorOfJoint_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_mixedDuhamelOperatorOfJoint_le\n    (hα : α < 1) (hgap : ω < β) (hweight : η < β) (hβ : 0 ≤ β)\n    (hκ : η ≤ κ) (hMs : 0 ≤ Ms) (hMu : 0 ≤ Mu)\n    (hKsjoint : ContinuousOn (fun p : ℝ × F ↦ Ks p.1 p.2) (Ioi 0 ×ˢ univ))\n    (hKucont : Continuous Ku)\n    (hKs : ∀ r, 0 < r → ‖Ks r‖ ≤ Ms * r ^ (-α) * Real.exp (ω * r))\n    (hKu : ∀ r, 0 ≤ r → ‖Ku r‖ ≤ Mu * Real.exp (-(κ * r))) :\n    ‖mixedDuhamelOperatorOfJoint (a := a) hα hgap hweight hβ hκ hMs hMu\n      hKsjoint hKucont hKs hKu‖ ≤\n      (Ms * smoothingMass α (β - ω) + Mu / (β - η)) * Real.exp ((β - η) * a) := by",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Semigroup/Duhamel/AncientMixed.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.existsUnique_ancientCorrection",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.AncientFamily"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.existsUnique_ancientCorrection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem existsUnique_ancientCorrection (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ∃! u : Iic (0 : ℝ) →ᵇ VectorH 3 3, ‖u‖ ≤ D.ancientRadius ∧\n      u = D.dichotomy.b (s * D.ancientAmplitude) + D.ancientGreen (ancientForcing D R u) :=",
+            "line": 277
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean",
+            "fragment": "L277"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.injOn_ancientCorrection_terminal",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.AncientFamily"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.injOn_ancientCorrection_terminal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem injOn_ancientCorrection_terminal (hR : D.ancientThreshold ≤ R) :\n    InjOn (fun s ↦ ancientCorrection D R s ⟨0, self_mem_Iic⟩) (Icc (0 : ℝ) 1) := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/AncientFamily.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    }
+  ]
+}

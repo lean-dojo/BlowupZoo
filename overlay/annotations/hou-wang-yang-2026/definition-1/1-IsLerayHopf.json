@@ -1,0 +1,85 @@
+{
+  "id": "hwy:definition-1",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "NavierStokes.Nonuniqueness.IsLerayHopf (close match): Definition 1 as printed, one field for each phrase: T > 0, the datum in L² and divergence free, the two spaces, the weak form and the energy inequality with the dissipation integrated to t. Readings: the weak gradient is carried as a function G; test fields are smooth on ℝ × ℝ³, divergence free, with compact support in (−∞, T) × ℝ³; the energy inequality is asked at every t ∈ [0, T). LerayHopf.IsSolution (close match): The definition of the statement file. The energy inequality has the dissipation integrated to t, ∫₀ᵗ ‖∇u‖², as printed, and is required at every t ∈ [0, T) (R4). It also asks u(0) = u_in almost everywhere for the representative, which Definition 1 does not ask. Test fields are smooth on ℝ × ℝ³, divergence free, with compact support in (−∞, T) × ℝ³ (R6). The weak gradient G is part of the data. LerayHopf.IsSolution.isLerayHopf proves that it implies Definition 1 as printed.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v3",
+      "version": "v3",
+      "sha256": "9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v3"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v3"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.105545, 0.388644, 0.789262, 0.215288]
+      },
+      "title": "Definition 1 (Leray–Hopf solution)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2224976,
+          "physical_page_count": 81
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.IsLerayHopf",
+        "module": "NavierStokes.Nonuniqueness.Theorem1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.IsLerayHopf",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsLerayHopf (T : ℝ) (u₀ : ℝ³ → ℝ³) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) :\n    Prop where\n  /-- \"Let `T > 0`\". -/\n  pos : 0 < T\n  /-- \"`u_in ∈ L²_σ`\": the datum is square integrable. -/\n  memLp_datum : MemLp u₀ 2\n  /-- \"`u_in ∈ L²_σ`\": the datum is divergence-free in the sense of distributions. -/\n  divergenceFree_datum : IsDivergenceFree u₀\n  /-- \"a divergence-free vector field\": `u(t)` is divergence-free for almost every `t`. -/\n  divergenceFree : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), IsDivergenceFree (u t)\n  /-- `u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable : AEStronglyMeasurable (uncurry u) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- \"`u ∈ L^∞_loc([0, T); L²_σ(ℝ³))`\": the essential supremum of `‖u(t)‖_{L²}` over\n  `(0, T')` is finite for every `T' < T`. -/\n  memLp_top_two : ∀ T' ∈ Ioo 0 T,\n    eLpNorm (fun t => eLpNorm (u t) 2 volume) ∞ (volume.restrict (Ioo 0 T')) < ⊤\n  /-- `G t` is the weak gradient of `u t` for almost every `t`. -/\n  weakGradient : IsWeakGradient T u G\n  /-- `G` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable_gradient :\n    AEStronglyMeasurable (uncurry G) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- \"`u ∈ L²_loc([0, T); H¹_σ(ℝ³))`\": `∫₀^{T'} ‖∇u‖²_{L²} < ∞` for every `T' < T`. The\n  `L²` part of the `H¹` norm is bounded through `memLp_top_two`. -/\n  lintegral_gradient_lt_top : ∀ T' ∈ Ioo 0 T,\n    ∫⁻ t in Ioo 0 T', ∫⁻ x, ∑ j, ‖G t x j‖ₑ ^ 2 < ⊤\n  /-- \"1. It holds that for all test functions `v ∈ C₀^∞([0, T); C₀,σ^∞(ℝ³))`:\n  `−∫₀^T ⟨u, ∂ₜv⟩ + ∫₀^T ⟨∇u, ∇v⟩ + ∫₀^T ⟨u·∇u, v⟩ = ⟨u_in, v(0, ·)⟩`.\" -/\n  weakForm : ∀ v : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry v) → HasCompactSupport (uncurry v) →\n    tsupport (uncurry v) ⊆ Iio T ×ˢ univ → (∀ t x, divergence (v t) x = 0) →\n    -(∫ t in Ioo 0 T, ∫ x, inner ℝ (u t x) (deriv (fun s => v s x) t)) +\n        (∫ t in Ioo 0 T, ∫ x, ∑ j, inner ℝ (G t x j) (partialDeriv j (v t) x)) +\n        (∫ t in Ioo 0 T, ∫ x, inner ℝ (∑ j, u t x j • G t x j) (v t x)) =\n      ∫ x, inner ℝ (u₀ x) (v 0 x)\n  /-- \"2. `u` satisfies the energy inequality:\n  `½ ‖u(t, ·)‖²_{L²} + ∫₀^t ‖∇u‖²_{L²} ⩽ ½ ‖u_in‖²_{L²}`.\" -/\n  energyInequality : ∀ t ∈ Ico 0 T,\n    2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤\n      2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Theorem1.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    }
+  ]
+}

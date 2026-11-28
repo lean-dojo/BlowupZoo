@@ -1,0 +1,633 @@
+{
+  "id": "informal-openai-navier-stokes:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The correction cycle and the local field: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116516, 0.469345, 0.494855, 0.060402]
+      },
+      "title": "Section 8: The correction cycle and the local field",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.469345, 0.611371, 0.469345, 0.611371, 0.500226, 0.153798, 0.500226],
+            [0.116516, 0.505179, 0.401543, 0.505179, 0.401543, 0.529747, 0.116516, 0.529747]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CorrectionStep.CycleAnalyticInvariant",
+        "module": "NavierStokes.Iteration.Correction.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CorrectionStep.CycleAnalyticInvariant",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CycleAnalyticInvariant {ι : Type} (G : SignedMeanGain.Geometry)\n    (c : Context CyclePoint) (primary : ι → HarmonicBlock CyclePoint)\n    (P : ι → ℕ → CyclePoint → ℝ) (labelCarrier : ι → ℕ → Set CyclePoint)\n    (σ : ℝ) (x : CycleState ι) : Prop where\n  /-- The cycle state is represented by its harmonic coefficients and axisymmetric alias. -/\n  representation : CycleRepresentation x.coefficients x.state x.axisymmetricAlias\n  /-- The coefficient families satisfy the stated harmonic band bounds. -/\n  bands : CoefficientBands x.coefficients\n  /-- The velocity, pressure and Gaussian coefficients have conjugate symmetry. -/\n  realCoefficients : CycleRealCoefficients x.coefficients\n  /-- Each label's velocity, pressure and error inputs have the prescribed carrier support. -/\n  inputSupport : ∀ l, HarmonicSourceSupport.InputSupportOn G.domain (labelCarrier l)\n    (x.coefficients.blocks l) (x.coefficients.gaussian l) (x.coefficients.aliasCoefficients l)\n  /-- Every residual source is limited to the cycle residual band. -/\n  sourceBand : ∀ l, (HarmonicResidual.residualBlock c x.state (x.coefficients.blocks l)\n    (x.coefficients.gaussian l) (x.coefficients.aliasCoefficients l)).BandLimited\n        x.coefficients.residualBand\n  /-- Every harmonic block has zero constant velocity mode. -/\n  zeroVelocity : ∀ l, HarmonicWaveInteraction.ZeroMode (x.coefficients.blocks l)\n  /-- Every harmonic block has zero constant pressure coefficient. -/\n  zeroPressure : ∀ l n, (x.coefficients.blocks l).pressure n 0 = 0\n  /-- Each cycle block uses the carrier of the corresponding primary block. -/\n  carrier : ∀ l, LabelSumBounds.SameCarrier (x.coefficients.blocks l) (primary l)\n  /-- Every band phase is smooth on the strip domain. -/\n  phase : ∀ l n, ContDiffOn ℝ ∞ ((x.coefficients.blocks l).phase n) G.strip.domain\n  /-- Every carrier frequency is nonzero. -/\n  frequency : ∀ l n, (x.coefficients.blocks l).frequency n ≠ 0\n  /-- Every angular carrier frequency is nonzero. -/\n  angular : ∀ l n, (x.coefficients.blocks l).angularFrequency n ≠ 0\n  /-- Every velocity coefficient is smooth on the cycle domain. -/\n  coefficientSmooth : ∀ l n i, HarmonicResidual.SmoothCoefficients G.domain\n    ((x.coefficients.blocks l).velocity n i)\n  /-- Every pressure coefficient is smooth on the cycle domain. -/\n  pressureCoefficientSmooth : ∀ l n, HarmonicResidual.SmoothCoefficients G.domain\n    ((x.coefficients.blocks l).pressure n)\n  /-- Every Gaussian coefficient is smooth on the cycle domain. -/\n  gaussianCoefficientSmooth : ∀ l n i, HarmonicResidual.SmoothCoefficients G.domain\n    (x.coefficients.gaussian l n i)\n  /-- Every block is modewise divergence-free for the strip and mean context. -/\n  solenoidal : ∀ l, HarmonicWaveInteraction.ModeSolenoidal G.strip c (x.coefficients.blocks l)\n  /-- The velocity coefficient families have uniform wave bounds of order one half. -/\n  wave : ∀ i j, LabelSumBounds.UniformWaveClass G.strip P (1/2)\n    (fun l n z ↦ (x.coefficients.blocks l).velocity n i j z)\n  /-- The pressure coefficient families have uniform wave bounds of order one. -/\n  pressure : ∀ j, LabelSumBounds.UniformWaveClass G.strip P 1\n    (fun l n z ↦ (x.coefficients.blocks l).pressure n j z)\n  /-- The difference from the primary velocity has uniform wave bounds of order `17/25`. -/\n  difference : ∀ i j, LabelSumBounds.UniformWaveClass G.strip P (17/25)\n    (fun l n z ↦ (x.coefficients.blocks l).velocity n i j z - (primary l).velocity n i j z)\n  /-- The cycle state satisfies the cumulative mean-velocity and mean-pressure bounds. -/\n  cumulative : CorrectionState.CumulativeBounds G.strip x.state\n  /-- Every covariance entry has mean bounds of order one. -/\n  covariance : ∀ i j, MeanClass G.strip 1 (x.state.covariance i j)\n  /-- The label residual velocities have uniform bounds of order `1/2 + σ`. -/\n  residual : UniformHarmonicInteraction.UniformVelocity G.strip P (1/2+σ)\n    (fun l ↦ HarmonicResidual.residualBlock c x.state (x.coefficients.blocks l)\n      (x.coefficients.gaussian l) (x.coefficients.aliasCoefficients l))\n  /-- The mean residuals satisfy the strip bounds with gain `σ`. -/\n  mean : MeanResidualBounds G.strip σ c x.state\n  /-- The cycle state satisfies the regularity and compatibility hypotheses for the lifted mean\n  …",
+            "line": 559,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Correction/Construction.lean",
+            "fragment": "L559"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ExponentLedger.stageParameter",
+        "module": "NavierStokes.Iteration.Cycle.ExponentLedger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ExponentLedger.stageParameter",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stageParameter (n : ℕ) : ℝ := 1 / 5 + (n : ℝ) / 10",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Cycle/ExponentLedger.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CorrectionState.ExcludedErrors",
+        "module": "NavierStokes.Iteration.Correction.State"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CorrectionState.ExcludedErrors",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ExcludedErrors (D : Type) where\n  /-- The base error, which carries the base-flat error `E_B` of (5.41). -/\n  base : Oscillation D\n  /-- The Gaussian error of the wave stages. -/\n  gaussian : Oscillation D\n  /-- The alias error. -/\n  aliasError : Oscillation D",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Correction/State.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalizedWaveBounds.InputBounds.remainder_class",
+        "module": "NavierStokes.Iteration.Localization.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalizedWaveBounds.InputBounds.remainder_class",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem remainder_class (h : InputBounds s K P α κ d a) :\n    LocalWave s K P (α + 1 / 2 - 3 * κ) (a.remainder s d) := by",
+            "line": 745
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Bounds.lean",
+            "fragment": "L745"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalizedMeanInteraction.local_mean_advects_wave",
+        "module": "NavierStokes.Iteration.Localization.MeanInteraction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalizedMeanInteraction.local_mean_advects_wave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem local_mean_advects_wave {s : StripData D} {C : ℕ → I → Set D}\n    {P : ℕ → I → D → ℝ} {α H κ : ℝ} (G : Geometry s κ) (hκ : κ ≤ 1)\n    {m a : ℕ → I → D → ComplexVector} (hm : LocalMeanVector s C H m)\n    (ha : ∀ i, LocalWave s C P α (fun n l x ↦ a n l x i))\n    (hζ : ∀ x ∈ s.domain, s.zeta x ≤ 1) (i : Fin 3) :\n    LocalWave s C P (α + H) (fun n l x ↦\n      strippedTransport G (fun n ↦ m n l) (fun n ↦ a n l) n x i) := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/MeanInteraction.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalizedMeanInteraction.local_wave_advects_mean",
+        "module": "NavierStokes.Iteration.Localization.MeanInteraction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalizedMeanInteraction.local_wave_advects_mean",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem local_wave_advects_mean {s : StripData D} {C : ℕ → I → Set D}\n    {P : ℕ → I → D → ℝ} {α H κ : ℝ} (G : Geometry s κ) (hκ : 0 ≤ κ)\n    {m a : ℕ → I → D → ComplexVector} (hm : LocalMeanVector s C H m)\n    (ha : ∀ i, LocalWave s C P α (fun n l x ↦ a n l x i))\n    (hζ : ∀ x ∈ s.domain, s.zeta x ≤ 1) (i : Fin 3) :\n    LocalWave s C P (α + H - κ) (fun n l x ↦\n      strippedTransport G (fun n ↦ a n l) (fun n ↦ m n l) n x i) := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/MeanInteraction.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CorrectionAnalyticStep.step",
+        "module": "NavierStokes.Iteration.Correction.Analytic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CorrectionAnalyticStep.step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem step (D : StaticData G h index axial r c κ)\n    (H : CycleAnalyticInvariant G c primary P S σ x)\n    (hσ : 1 / 5 ≤ σ) (hκsmall : κ ≤ 1 / 200)\n    (d : StepData G h index axial particular signed r c x primary P S D H hσ) :\n    StepResult G h index axial particular signed r c x primary P S (σ := σ) (κ := κ) := by",
+            "line": 632
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Correction/Analytic.lean",
+            "fragment": "L632"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SignedMeanGain.incrementTensor_split",
+        "module": "NavierStokes.Mean.Gauge.Balance.MeanGain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SignedMeanGain.incrementTensor_split",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem incrementTensor_split (f : SignedFamily s P α δ β η) (a : Assembly f) :\n    incrementTensor f a = crossTensor f a + remainderTensor f a := by",
+            "line": 392
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Gauge/Balance/MeanGain.lean",
+            "fragment": "L392"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SignedMeanGain.signed_tensor_bounds",
+        "module": "NavierStokes.Mean.Gauge.Balance.MeanGain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SignedMeanGain.signed_tensor_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem signed_tensor_bounds {σ κ : ℝ} (hσ : 1 / 5 ≤ σ)\n    (hκsmall : κ ≤ 1 / 200)\n    (f : SignedFamily s P (1 / 2) (17 / 25) (1 / 2 + σ - κ) (1 + σ - 2 * κ))\n    (a : Assembly f) :\n    TensorClass s (1 + σ - κ) (incrementTensor f a) ∧\n      TensorClass s (1 + σ + 17 / 100 + κ) (remainderTensor f a) := by",
+            "line": 436
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Gauge/Balance/MeanGain.lean",
+            "fragment": "L436"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCyclePreservation.initial_runInvariant",
+        "module": "NavierStokes.Actual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCyclePreservation.initial_runInvariant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem initial_runInvariant (B N0 : ℕ) :\n    RunInvariant (SelectedIterationLedger.sigma 0) (state B N0 0) where",
+            "line": 545
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual.lean",
+            "fragment": "L545"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCyclePreservation.next_runInvariant",
+        "module": "NavierStokes.Actual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCyclePreservation.next_runInvariant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem next_runInvariant {B N0 : ℕ} {σ : ℝ} {x : CycleState (Index B N0)}\n    (R : RunInvariant σ x) (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0)\n    (hσ : 1 / 5 ≤ σ) :\n    RunInvariant (σ+1/10)\n      (x.step (SelectedCycleParameters.fixedParameters B N0)\n        (SelectedPrimary.commonContext B)) := by",
+            "line": 563
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual.lean",
+            "fragment": "L563"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCyclePreservation.state_runInvariant",
+        "module": "NavierStokes.Actual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCyclePreservation.state_runInvariant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem state_runInvariant (B N0 : ℕ)\n    (hN : SelectedCarrierGeometry.geometricThreshold ≤ N0) (j : ℕ) :\n    RunInvariant (SelectedIterationLedger.sigma j) (state B N0 j) := by",
+            "line": 580
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual.lean",
+            "fragment": "L580"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CyclePhysicalPrefixes.velocity_prefix",
+        "module": "NavierStokes.Iteration.Cycle.PhysicalPrefixes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CyclePhysicalPrefixes.velocity_prefix",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem velocity_prefix (J : ℕ) :\n    DiagonalJetBounds.uncutPrefix (velocityStages p c seed a j G n) (J + 1) =\n      velocity a j G n c (CycleState.iterate p c seed J).state :=",
+            "line": 235
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Cycle/PhysicalPrefixes.lean",
+            "fragment": "L235"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCandidateConstruction.qbig",
+        "module": "NavierStokes.Actual.Iteration.Candidate.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCandidateConstruction.qbig",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def qbig (B N0 : ℕ) : ℝ := ChartScales.Q (firstBand B N0)",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/Construction.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GluedStageEstimates.gluedStageEstimates",
+        "module": "NavierStokes.Actual.Iteration.Candidate.GluedStageEstimates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GluedStageEstimates.gluedStageEstimates",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def gluedStageEstimates\n    (C : ∀ j, SelectedCycleCoherence.Coherent (SelectedCyclePreservation.state B N0 j))\n    {qbig : ℝ} (hq : qbig ≤ ChartScales.Q N) (hqbig : 0 < qbig)\n    (hGeom : SelectedCarrierGeometry.geometricThreshold ≤ N0)\n    (A Bdirect : ℕ → VelocityField) (P : ℕ → PressureField)\n    (e : GluedRepresentations R M hN W qbig A Bdirect P)\n    (d : ∀ J, SelectedCycleResidualBounds.PhysicalData B (N + 1)\n      (SelectedCyclePreservation.state B N0 J).state\n      (MixedDiagonalResidual.uncutVelocity A Bdirect J)\n      (DiagonalJetBounds.uncutPrefix P (J + 1))) :\n    MixedCandidateAssembly.StageEstimates h qbig A Bdirect P := by\n  have fields j := SelectedValidBandWaves.fields_smooth (R.invariant j) (C j) hGeom\n    SelectedCoreSupport.refinedCarrier_closed (fun _ _ ↦ subset_rfl) hq\n  let E := stageEstimatesOfComponentBounds R M hN W\n    (currentPotential B N0 N) (currentPressure B N0 N) hq\n    (InitialPhysicalData.potentialWaveData B N0) (InitialPhysicalData.pressureWaveData B N0) e\n    (fun j ↦ (fields j).1) (fun j ↦ (fields j).2)\n    (current_potential_bound R C hGeom hN hq)\n    (current_pressure_bound R C hGeom hN hq) hqbig hGeom d\n  have hA : (E.loss 0) = PhysicalStageBounds.potentialLoss h h 0 := by\n    funext m\n    exact max_self _\n  have hP : (E.loss 2) = PhysicalStageBounds.pressureLoss h (2 * CoordinateAlgebra.A h) 0 := by\n    funext m\n    exact max_self _\n  have hBg : E.backgroundLoss = SelectedStageEstimates.backgroundLoss 1 (-h) := by\n    change backgroundLoss (PhysicalStageBounds.potentialLoss h h 0) 1 (-h) = _\n    funext m\n    simp only [backgroundLoss, SelectedStageEstimates.backgroundLoss,\n      MixedFiniteBackground.initialBackgroundLoss, potentialLoss, max_self]\n  refine { E with\n    loss := ![PhysicalStageBounds.potentialLoss h h 0, E.loss 1,\n      PhysicalStageBounds.pressureLoss h (2 * CoordinateAlgebra.A h) 0]\n    backgroundLoss := SelectedStageEstimates.backgroundLoss 1 (-h)\n    raw_bound := ?_\n    finite_background := ?_ }\n  · intro c\n    fin_cases c\n    · change CutStageEstimates.RawStageBounds _ _ _ (PhysicalStageBounds.potentialLoss h h 0) _ _ _\n      rw [← hA]\n      exact E.raw_bound 0\n    · exact E.raw_bound 1\n    · change CutStageEstimates.RawStageBounds _ _ _\n        (PhysicalStageBounds.pressureLoss h (2 * CoordinateAlgebra.A h) 0) _ _ _\n      rw [← hP]\n      exact E.raw_bound 2\n  · rw [← hBg]\n    exact E.finite_background",
+            "line": 684
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/GluedStageEstimates.lean",
+            "fragment": "L684"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MixedCandidateAssembly.StageEstimates.exists_gapped_schedule",
+        "module": "NavierStokes.Iteration.Mixed.CandidateAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MixedCandidateAssembly.StageEstimates.exists_gapped_schedule",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem StageEstimates.exists_gapped_schedule {h qbig : ℝ}\n    {A B : ℕ → VelocityField} {P : ℕ → PressureField}\n    (E : StageEstimates h qbig A B P) (hh : 0 < h) (hh1 : h < 1 / 2)\n    (hqbig : 0 < qbig) (lower : ℕ) (G : ℕ → ℕ → ℕ) :\n    ∃ a : ℕ → ℕ, lower ≤ a 0 ∧ (∀ j, 0 < a j) ∧\n      (∀ j, 2 * a j ≤ a (j + 1)) ∧ (∀ j, G j (a j) ≤ a (j + 1)) ∧ StrictMono a ∧\n      Tendsto (fun j ↦ (a j : ℝ)) atTop atTop ∧\n      (∀ j, 1 / (a j : ℝ) < qbig) ∧\n      (∀ c, DiagonalJetBounds.CutStageBounds (fun j ↦ (a j : ℝ))\n        (PhysicalWaveSum.physicalQ h) (MixedDiagonalSchedule.family A B P c)\n        (fun j ↦ E.gain j / 2)\n        (MixedDiagonalSchedule.commonLoss (E.loss 0) (E.loss 1) (E.loss 2))\n        PhysicalWaveSum.preterminal) ∧\n      (∀ c, ContDiffOn ℝ ∞\n  …",
+            "line": 98,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Mixed/CandidateAssembly.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.DiagonalResidual.residual_jetRate_of_stages",
+        "module": "NavierStokes.Iteration.Diagonal.Residual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.DiagonalResidual.residual_jetRate_of_stages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem residual_jetRate_of_stages {U : Set SpaceTime} {l : Filter SpaceTime}\n    {q : SpaceTime → ℝ} {u : VelocityField} {p : PressureField}\n    {uStage : ℕ → VelocityField} {pStage : ℕ → PressureField}\n    {g Lbg Ltail Lres : ℕ → ℝ}\n    (hU : IsOpen U) (hlU : ∀ᶠ z in l, z ∈ U)\n    (hq : ∀ᶠ z in l, 0 < q z ∧ q z ≤ 1)\n    (hu : ContDiffOn ℝ ∞ u U) (hp : ContDiffOn ℝ ∞ p U)\n    (hus : ∀ J, ContDiffOn ℝ ∞ (uStage J) U)\n    (hps : ∀ J, ContDiffOn ℝ ∞ (pStage J) U)\n    (hg : Tendsto g atTop atTop)\n    (hbg : ∀ J m, JetRate l q (uStage J) m (-Lbg m))\n    (htu : ∀ J m, m ≤ J →\n      JetRate l q (fun z ↦ u z - uStage J z) m (g J - Ltail m))\n    (htp : ∀ J m, m ≤ J →\n  …",
+            "line": 217,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Diagonal/Residual.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MixedDiagonalExtensions.diagonal_awayExtensions_local",
+        "module": "NavierStokes.Iteration.Mixed.Diagonal.Extensions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MixedDiagonalExtensions.diagonal_awayExtensions_local",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem diagonal_awayExtensions_local {h C qbig : ℝ}\n    (hh : 0 < h) (hh1 : h < 1 / 2) (hqbig : 0 < qbig)\n    {a : ℕ → ℝ} (hat : Tendsto a atTop atTop)\n    (ha0 : 0 < a 0) (ham : ∀ j, a 0 ≤ a j) (hgap : 1 / a 0 < qbig)\n    {F : ℕ → SpaceTime → V}\n    (hs : ∀ j, j ≠ 0 → SublevelShrinkingSupport h C qbig (F j))\n    (he0 : ∀ x : ℝ^3, x ≠ 0 → x 2 = 0 → Nonempty (OneSidedExtension (F 0) x))\n    (he : ∀ x : ℝ^3, x 2 ≠ 0 →\n      EndpointCoordinates.endpointRoot (2 * h) (x 2) < qbig →\n      ∀ j, Nonempty (OneSidedExtension (F j) x)) :\n    AwayExtensions (SolenoidalDiagonal.potentialSum a (PhysicalWaveSum.physicalQ h) F) := by",
+            "line": 224
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Mixed/Diagonal/Extensions.lean",
+            "fragment": "L224"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GermCandidateAssembly.origin_eventually_base",
+        "module": "NavierStokes.Iteration"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GermCandidateAssembly.origin_eventually_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem origin_eventually_base (upper : ℝ) (bandFloor : ℕ) {qbig : ℝ}\n    (hqbig : 0 < qbig) (initial : VelocityField) (stages : ℕ → VelocityField)\n    (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig))\n    (hInitial : AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) initial)\n    (hStages : ∀ j, AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) (stages j))\n    {scales : ℕ → ℝ} (hs : Tendsto scales atTop atTop) :\n    (fun t : ℝ ↦ MixedPeriodicAssembly.velocity\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (potentialStages H v upper bandFloor initial stages))\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (LocalAngularDiagonal.rawSeries D)) (t, 0)) =ᶠ[𝓝[<] 1]\n      (fun t ↦ AnnularSlowBase.velocity H v upper bandFloor (t, 0)) := by",
+            "line": 277
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration.lean",
+            "fragment": "L277"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GermCandidateAssembly.origin_blowup",
+        "module": "NavierStokes.Iteration"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GermCandidateAssembly.origin_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem origin_blowup (upper : ℝ) (bandFloor : ℕ) {qbig : ℝ}\n    (hqbig : 0 < qbig) (initial : VelocityField) (stages : ℕ → VelocityField)\n    (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig))\n    (hInitial : AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) initial)\n    (hStages : ∀ j, AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) (stages j))\n    {scales : ℕ → ℝ} (hs : Tendsto scales atTop atTop) :\n    Tendsto (fun t : ℝ ↦ ‖MixedPeriodicAssembly.velocity\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (potentialStages H v upper bandFloor initial stages))\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (LocalAngularDiagonal.rawSeries D)) (t, 0)‖) (𝓝[<] 1) atTop := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GermCandidateAssembly.exists_gapped_witness_of_finite_stages",
+        "module": "NavierStokes.Iteration"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GermCandidateAssembly.exists_gapped_witness_of_finite_stages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_gapped_witness_of_finite_stages (upper : ℝ) (bandFloor : ℕ)\n    {qbig C : ℝ} (hqbig : 0 < qbig)\n    (initial : VelocityField) (stages : ℕ → VelocityField)\n    (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig))\n    (pInitial : PressureField) (pStages : ℕ → PressureField)\n    (E : StageEstimates F.data.h qbig\n      (potentialStages H v upper bandFloor initial stages) (LocalAngularDiagonal.rawSeries D)\n      (pressureStages H v upper bandFloor pInitial pStages))\n    (hInitial : MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig initial)\n    (hStages : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig (stages j))\n    (hDirect : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig\n      (LocalAngularDiagonal.rawSeries D j))\n    (hpInitial : MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig pInitial)\n    (hpStages : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig (pStages j))\n  …",
+            "line": 341,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCandidateAssembly.selected_witness",
+        "module": "NavierStokes.Actual.Iteration.Candidate.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCandidateAssembly.selected_witness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem selected_witness :\n    Witness SelectedCandidateConstruction.selectedBudget\n      SelectedCandidateConstruction.selectedThreshold\n      SelectedCandidateConstruction.selectedThreshold_geometry :=",
+            "line": 1065
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/Assembly.lean",
+            "fragment": "L1065"
+          }
+        }
+      }
+    }
+  ]
+}

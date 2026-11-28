@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-euler:a13",
+  "kind": "lemma",
+  "note": "Statement A.13 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 42,
+        "rect": [0.117158, 0.462186, 0.525903, 0.026575]
+      },
+      "title": "Statement A.13: Compact vorticity and global finite-energy flow",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.462186, 0.168409, 0.462186, 0.168409, 0.488761, 0.117158, 0.488761],
+            [0.181408, 0.462186, 0.643061, 0.462186, 0.643061, 0.488761, 0.181408, 0.488761]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ComparatorBridge.maximal_sobolev_existence_iff",
+        "module": "Euler.Comparator.Maximal.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ComparatorBridge.maximal_sobolev_existence_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem maximal_sobolev_existence_iff (T : ℝ) (hT : 0 < T) :\n    (∃ v p, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) A.field v p) ↔\n      T < L.duration := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Comparator/Maximal/Solution.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ComparatorBridge.finiteLifespan_contradiction_of_compact_vorticity",
+        "module": "Euler.Compactness.Vorticity.Contradiction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ComparatorBridge.finiteLifespan_contradiction_of_compact_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteLifespan_contradiction_of_compact_vorticity\n    (h : EulerExistenceAndSmoothnessR3 A.field v p)\n    (K : Set ℝ^3) (hK : IsCompact K)\n    (hmatch : ∀ t : L.Time, L.maximalVelocity t = (v · (t : ℝ)))\n    (hsupport : ∀ (t : L.Time) x, x ∉ K →\n      vectorCurl (L.maximalVelocity t) x = 0) : False := by",
+            "line": 157
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Compactness/Vorticity/Contradiction.lean",
+            "fragment": "L157"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ComparatorBridge.CompactCurlLocalUpgrade",
+        "module": "Euler.Comparator.Maximal.EvolutionIdentification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ComparatorBridge.CompactCurlLocalUpgrade",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def CompactCurlLocalUpgrade : Prop :=\n  ∀ (u₀ : Space → Space) (v : Space → ℝ → Space) (p : Space → ℝ → ℝ),\n    EulerExistenceAndSmoothnessR3 u₀ v p → HasCompactSupport (vectorCurl u₀) →\n      ∃ δ : ℝ, ∃ hδ : 0 < δ, ∃ U : Evolution δ hδ.le,\n        ∀ t : Icc (0 : ℝ) δ, (U.velocity t).field = (v · (t : ℝ))",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Comparator/Maximal/EvolutionIdentification.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ComparatorBridge.compactCurlLocalUpgrade",
+        "module": "Euler.Comparator.Recovery.LocalEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ComparatorBridge.compactCurlLocalUpgrade",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem compactCurlLocalUpgrade : CompactCurlLocalUpgrade := by",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Comparator/Recovery/LocalEvolution.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    }
+  ]
+}

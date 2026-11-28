@@ -1,0 +1,112 @@
+{
+  "id": "hwy:proposition-1",
+  "kind": "proposition",
+  "relation": "narrowMatch",
+  "note": "Narrower: Proposition 1 for one approximate profile, the refined candidate of the library, whose certificates are proved in place of Assumptions 1 and 6. The correction U = U₁ + U₂ is divergence free, with ‖U₁‖_L² ≤ r₀, ‖∇U₁‖_L² ≤ r₁ and explicit bounds on U₂ in place of ‖U‖_L² ≲ ε_U, and Ũ = Ū + U is an even axisymmetric weak solution of the profile equation.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v3",
+      "version": "v3",
+      "sha256": "9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v3"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v3"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.105546, 0.53672, 0.788896, 0.184246]
+      },
+      "title": "Proposition 1 (Exact self-similar profile)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2224976,
+          "physical_page_count": 81
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_spec",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_spec",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_spec :\n    Stationary.divergenceCLM exactCorrection = 0 ∧\n      ‖Stationary.massCLM exactCorrectionCore‖ ≤ (Frozen.r0 : ℝ) ∧\n      ‖Stationary.gradientCLM exactCorrectionCore‖ ≤ (Frozen.r1 : ℝ) ∧\n      WeakProfileEquation exactProfile ∧ IsEvenAxisymmetric exactProfile :=",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_sub_bounds",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_sub_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_sub_bounds :\n    ‖Stationary.massCLM exactCorrectionFiniteRank‖ ≤ (Frozen.mapNorm : ℝ) * Frozen.r0 ∧\n      (∀ᵐ x ∂volume, ‖Stationary.representative exactCorrectionFiniteRank x‖ ≤\n        (Frozen.pointwiseMapNorm : ℝ) * Frozen.r0) ∧\n      ∀ᵐ x ∂volume, gradientNorm exactCorrectionFiniteRank x ≤\n        (Frozen.gradientMapNorm : ℝ) * Frozen.r0 :=",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "id": "informal-chen-hou-boundary:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, What the energy measures: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116498, 0.083773, 0.353849, 0.060402]
+      },
+      "title": "Section 7: What the energy measures",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.153798, 0.083773, 0.470347, 0.083773, 0.470347, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.423342, 0.119607, 0.423342, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.EnergyComponent",
+            "kind": "inductive"
+          },
+          "snippet": {
+            "text": "inductive EnergyComponent where\n  /-- `‖W₁ᵢ φᵢ‖`. -/\n  | decay (i : Fin 3)\n  /-- `τ₁⁻¹ √2 ‖ω₁ φ₄‖`. -/\n  | axis\n  /-- `μ_{h,i} [W₁ᵢ ψᵢ]_{gᵢ}`. -/\n  | holder (i : Fin 3)\n  /-- `μ_{g,i} ‖W₁ᵢ φ_{g,i}‖`. -/\n  | grow (i : Fin 3)\n  /-- The scalar `scalarFunctional W₁ W k / scalarScale k`. -/\n  | scalar (k : Fin 6)\n  deriving DecidableEq, Fintype",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.SolvesAlongPaths",
+        "module": "PDE.Hyperbolic.Transport.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.SolvesAlongPaths",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SolvesAlongPaths {X : Type*} (D : Set X) (a B f : X → ℝ → ℝ) (t₀ T : ℝ) : Prop :=\n  ∀ t ∈ Icc t₀ T, ∀ p ∈ D, ∃ γ : ℝ → X, γ t = p ∧ (∀ s ∈ Icc t₀ t, γ s ∈ D) ∧\n    ContinuousOn (fun s ↦ f (γ s) s) (Icc t₀ t) ∧\n    ∀ s ∈ Ico t₀ t, HasDerivWithinAt (fun s ↦ f (γ s) s)\n      (-a (γ s) s * f (γ s) s + B (γ s) s) (Ici s) s",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/Bootstrap.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference",
+        "module": "PDE.Hyperbolic.Transport.WeightedDifference"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.IsTangentLipschitzField.solvesAlongPaths_weightedDifference",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsTangentLipschitzField.solvesAlongPaths_weightedDifference {ι : Type*} [Fintype ι]\n    {S : Set ι} {b : ℝ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {t₀ T : ℝ} {K : ℝ≥0}\n    (hb : IsTangentLipschitzField S b t₀ T K) {f c R : EuclideanSpace ℝ ι → ℝ → ℝ}\n    {f' : EuclideanSpace ℝ ι → ℝ → EuclideanSpace ℝ ι × ℝ →L[ℝ] ℝ}\n    {φ g : EuclideanSpace ℝ ι → ℝ} {φ' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] ℝ}\n    {r : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι → ℝ}\n    (hfcont : ContinuousOn (Function.uncurry f) (openOrthant S ×ˢ Icc t₀ T))\n    (hf : ∀ t ∈ Ico t₀ T, ∀ p ∈ openOrthant S,\n      HasFDerivWithinAt (Function.uncurry f) (f' p t) (openOrthant S ×ˢ Ici t) (p, t))\n    (heq : ∀ t ∈ Ico t₀ T, ∀ p ∈ openOrthant S, f' p t (b t p, 1) = c p t * f p t + R p t)\n    (hφ : ∀ p ∈ openOrthant S, HasFDerivAt φ (φ' p) p) (hφ0 : ∀ p ∈ openOrthant S, φ p ≠ 0)\n    (hgcont : ContinuousOn g {h | h ≠ 0})\n    (hg : ∀ (h : ℝ → EuclideanSpace ℝ ι) (δ : EuclideanSpace ℝ ι) (s : ℝ), HasDerivAt h δ s →\n      h s ≠ 0 → HasDerivWithinAt (fun s ↦ g (h s)) (r (h s) δ * g (h s)) (Ici s) s) :\n  …",
+            "line": 160,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/WeightedDifference.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem EnergyComponent.solvesAlongPaths_holder {W₁ W : ℝ → PerturbationState} {i : Fin 3}\n    {b : ℝ → ℝ^2 → ℝ^2} {T : ℝ} {K : ℝ≥0} (hb : IsTangentLipschitzField univ b 0 T K)\n    {c R : ℝ^2 → ℝ → ℝ} {f' : ℝ^2 → ℝ → ℝ^2 × ℝ →L[ℝ] ℝ} {ψ' : ℝ^2 → ℝ^2 →L[ℝ] ℝ}\n    (hcont : ContinuousOn (Function.uncurry fun x t ↦ (W₁ t).component i x)\n      (quadrant ×ˢ Icc 0 T))\n    (hf : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant, HasFDerivWithinAt\n      (Function.uncurry fun x t ↦ (W₁ t).component i x) (f' x t) (quadrant ×ˢ Ici t) (x, t))\n    (heq : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant,\n      f' x t (b t x, 1) = c x t * (W₁ t).component i x + R x t)\n    (hψ : ∀ x ∈ quadrant, HasFDerivAt (holderWeight i) (ψ' x) x) :\n    SolvesAlongPaths (holder i).domain\n      (fun q t ↦ -(c q.1 t + ψ' q.1 (b t q.1) / holderWeight i q.1 +\n        FrozenProfile.holderGapRate i (q.1 - q.2) (b t q.1 - b t q.2)))\n      (fun q t ↦ (c q.1 t + ψ' q.1 (b t q.1) / holderWeight i q.1 -\n  …",
+            "line": 326,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.anisotropicWeight",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.AnisotropicWeight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.anisotropicWeight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def anisotropicWeight (q : Fin 3 → ℝ) (h : ℝ^2) : ℝ :=\n  (1 + q 2 * √(q 1)) / (√(|h 0| + q 0 * |h 1|) + q 2 * √(|h 1| + q 1 * |h 0|))",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/AnisotropicWeight.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.hasDerivWithinAt_holderGap",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderGapRate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.hasDerivWithinAt_holderGap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivWithinAt_holderGap {i : Fin 3} {h : ℝ → ℝ^2} {δ : ℝ^2} {s : ℝ}\n    (hh : HasDerivAt h δ s) (h0 : h s ≠ 0) :\n    HasDerivWithinAt (fun u ↦ holderGap i (h u))\n      (FrozenProfile.holderGapRate i (h s) δ * holderGap i (h s)) (Ici s) s := by",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderGapRate.lean",
+            "fragment": "L176"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.abs_holderGapRate_add_sub_le",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderGapRate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.abs_holderGapRate_add_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_holderGapRate_add_sub_le (i : Fin 3) (h d e : ℝ^2) :\n    |FrozenProfile.holderGapRate i h (d + e) - FrozenProfile.holderGapRate i h d| ≤\n      holderGapRateModulus i h e := by",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderGapRate.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsEnergyRegularOn",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyContinuity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsEnergyRegularOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsEnergyRegularOn (W₁ W : ℝ → PerturbationState) (I : Set ℝ) (R : ℝ) : Prop where\n  /-- The components of `W₁(t)` are differentiable on the quadrant. -/\n  differentiableOn : ∀ t ∈ I, ∀ i, DifferentiableOn ℝ ((W₁ t).component i) quadrant\n  /-- The vorticity of `W(t)` is continuous on the quadrant. -/\n  continuousOn_omega : ∀ t ∈ I, ContinuousOn (W t).omega quadrant\n  /-- Beyond the radius `R` the states do not change in time. -/\n  eq_of_le_norm : ∀ s ∈ I, ∀ t ∈ I, ∀ x ∈ quadrant, R ≤ ‖x‖ →\n    (∀ i, (W₁ s).component i x = (W₁ t).component i x) ∧ (W s).omega x = (W t).omega x\n  /-- The time differences of `W₁` are small with their gradients, vanishing to third order at\n  the origin and to first order on the axis. -/\n  sub_le : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ i, ∀ x ∈ quadrant,\n    |(W₁ s).component i x - (W₁ t).component i x| ≤ ε * (x 0 * ‖x‖ ^ 2) ∧\n      ‖fderiv ℝ (fun y ↦ (W₁ s).component i y - (W₁ t).component i y) x‖ ≤ ε * ‖x‖ ^ 2\n  /-- The time differences of the vorticity of `W` are small, vanishing on the axis. -/\n  sub_omega_le : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ x ∈ quadrant,\n    |(W s).omega x - (W t).omega x| ≤ ε * x 0\n  /-- The jet `θ_xxy(0) = η_xy(0)` of `W` is continuous in time. -/\n  continuousOn_mixedDerivAtOrigin_eta :\n    ContinuousOn (fun t ↦ mixedDerivAtOrigin (W t).eta) I\n  /-- The jet `ω_xy(0)` of `W` is continuous in time. -/\n  continuousOn_mixedDerivAtOrigin_omega :\n    ContinuousOn (fun t ↦ mixedDerivAtOrigin (W t).omega) I",
+            "line": 696
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyContinuity.lean",
+            "fragment": "L696"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.abs_component_mul_decayWeight_le",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyControl"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.abs_component_mul_decayWeight_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_component_mul_decayWeight_le (hE : energy₁ W₁ ≤ ENNReal.ofReal E) (hE0 : 0 ≤ E)\n    {x : ℝ^2} (hx : x ∈ quadrant) (i : Fin 3) : |W₁.component i x * decayWeight i x| ≤ E := by",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyControl.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.directionalSeminorm_upperHalfPlane_le",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.AnisotropicWeight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.directionalSeminorm_upperHalfPlane_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem directionalSeminorm_upperHalfPlane_le (hq : ∀ j, 0 < q j) {F : ℝ^2 → ℝ}\n    (hF : IsOddUnderCoordinateReflection 0 F) :\n    directionalSeminorm 0 (1 / 2) (coordinateUpperHalfSpace 1) F ≤\n      max (weightedSeminorm (anisotropicWeight q) (coordinateUpperHalfSpace 1 ∩ {x | 0 < x 0}) F)\n        (ENNReal.ofReal √2 * ⨆ x ∈ coordinateUpperHalfSpace 1 ∩ {x | 0 < x 0},\n          ‖F x‖ₑ / ‖x 0‖ₑ ^ (1 / 2 : ℝ)) := by",
+            "line": 278
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/AnisotropicWeight.lean",
+            "fragment": "L278"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.integrableOn_strainMajorant",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.StrainBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.integrableOn_strainMajorant",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrableOn_strainMajorant {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :\n    IntegrableOn (fun y : ℝ^2 ↦ (‖y‖ ^ 2)⁻¹ * min (‖y‖ ^ a) (‖y‖ ^ (-b))) quadrant := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/StrainBound.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.partialDeriv_vorticity_eq_of_weightedNorm_lt_top",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.InitialData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.partialDeriv_vorticity_eq_of_weightedNorm_lt_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_vorticity_eq_of_weightedNorm_lt_top {P : FrozenProfile} (hP : P.Spec)\n    {ω₀ : ℝ^2 → ℝ} (hω : Differentiable ℝ ω₀) (hodd : IsTangentiallyOdd ω₀)\n    (hfin : weightedNorm (fun x ↦ ω₀ x - P.vorticity x) (decayWeight 0) < ⊤) :\n    (∂[(0 : Fin 2)] ω₀) 0 = xDerivAtOrigin P.vorticity := by",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/InitialData.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Weights.holder",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderWeightTerms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Weights.holder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def holder (i : Fin 3) : AxialWeight where\n  terms := holderTerms i\n  axialMin := 0\n  degreeMin := holderWeightExponent i 0\n  nonneg := by fin_cases i <;> decide +kernel\n  axialMin_le := by fin_cases i <;> decide +kernel\n  degreeMin_le := by fin_cases i <;> decide +kernel\n  degree_comonotone := by fin_cases i <;> decide +kernel\n  axial_comonotone := by fin_cases i <;> decide +kernel",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderWeightTerms.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Weights.holder_isRadialWeight",
+        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderWeightRates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Weights.holder_isRadialWeight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem holder_isRadialWeight (j : Fin 3) : (holder j).IsRadialWeight :=",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderWeightRates.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    }
+  ]
+}

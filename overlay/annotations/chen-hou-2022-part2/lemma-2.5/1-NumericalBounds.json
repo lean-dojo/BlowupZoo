@@ -1,0 +1,86 @@
+{
+  "id": "ch2:lemma-2.5",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "Boussinesq.BoundaryBlowup.NumericalBounds (in part): The first clause as the hypothesis NumericalBounds P D B: the inequalities of Part I, Appendix D and of Part II over tables, at E* = 5 · 10⁻⁶. Lean proves them for no profile. Boussinesq.BoundaryBlowup.stabilityFromBounds (related): The second clause: in Lean, Theorem 3 follows from the hypotheses.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.158496, 0.39827, 0.682852, 0.034673]
+      },
+      "title": "Part II, Lemma 2.5",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158497, 0.39827, 0.841348, 0.39827, 0.841348, 0.426722, 0.158497, 0.426722],
+            [0.158496, 0.415313, 0.684327, 0.415313, 0.684327, 0.432943, 0.158496, 0.432943]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.NumericalBounds",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.NumericalBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NumericalBounds (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop where\n  /-- The scalar inequalities of Part I, Appendix D.1. -/\n  scalar : ScalarCertificates P B.rate B.strainDamping B.scalar\n  /-- The weighted bounds of the local residual of the profile and of the Poisson error. -/\n  residual : ResidualCertificates P D.approx B.residual\n  /-- The bounds of the approximate space-time solutions, Part I (4.20) and Part II, Section 3. -/\n  spaceTimeBounds : SpaceTimeBounds P D B.strainDamping B.spaceTime\n  /-- The coefficient budgets `c_m` of the modes dominate the constants that the analysis proves for\n  the coefficients under `E₄ < E_*`: for a functional of the velocity approximation the constant\n  `cᵢ` of `VelocityCertificates.functional_le`, which is nonnegative; for the strain mode `μ₅`; for\n  the nonlinear modes the coefficients `γ_k` of the scalar inequalities. The `c_m` are the constants\n  of `|b_m| ≤ c_m E_*`, Part I (5.88), and enter (D.18) (`SpaceTimeBounds.finiteRankPart_lt`).\n  The paper prints `μ₅ = 76`, Part I (5.81), and the coefficients `5 μ₆`, `10 μ₆` of the nonlinear\n  modes, (5.82); the budgets of the nonlinear modes may be smaller, down to `γ_k`. -/\n  coefficient_ge : (∀ i, 0 ≤ B.velocity.functional i ∧\n      B.velocity.functional i ≤ B.spaceTime.coefficient (.inl (some i))) ∧\n    (vorticityStrainScale : ℝ) ≤ B.spaceTime.coefficient (.inl none) ∧\n    ∀ k, B.scalar.nonlinearMode k ≤ B.spaceTime.coefficient (.inr k)\n  /-- The final inequalities (D.4), (D.6), (D.10), (D.16) and the links (D.2), (D.3), (D.5), (D.7),\n  (D.9), (D.12), (D.13), (D.15) of their tables, on the box `[0, Y]²` and on its ordered pairs at\n  distance below the separation `ρ`. Part I, Appendix D.1. For the mesh of the paper `Y` is the last\n  knot `y_{N-1} > 10^{15}` and `ρ = R₁ = 5000`, Supplementary material I (8.4). -/\n  box : BoxCertificates P B.residual B.forcing D.approx B.velocity B.rate B.box B.boxEdge\n    B.separatedPair.separation\n  /-- The one-point final inequalities (D.4), (D.6), (D.10) beyond the box, from finitely many\n  far-field numbers. Supplementary material I, Section 8.6. The paper prints their limits (D.11) and\n  no values. -/\n  farField : FarFieldCertificates P B.residual B.forcing B.farField B.rate B.boxEdge\n  /-- The two-point final inequality (D.16) on the pairs at distance at least `ρ` with one point in\n  the inner box `[0, Y₂]²`. Supplementary material I, Section 8.8. The paper takes `ρ = R₁ = 5000`\n  and `Y₂ = y_{N₂-1}` with `N₂ = 730`, (8.4). -/\n  separatedPair : SeparatedPairCertificates P D.approx B.velocity B.separatedPair B.rate\n    B.boxEdge B.innerEdge\n  /-- The two-point final inequality (D.16) on the pairs with both points outside the inner box\n  `[0, Y₂]²`. Supplementary material I, Section 8.7. The paper prints `y_{N₂-1} > 10^{12}`,\n  Section 8, case (b). -/\n  farPair : FarPairCertificates P D.approx B.velocity B.farPair B.rate B.innerEdge\n  /-- The tables of the forcing budget are nonnegative at every point of the quadrant. The papers do\n  not state it: each table bounds an absolute value. -/\n  forcing_nonneg : B.forcing.Nonneg\n  /-- The parameters `γ₁`, `γ₂` of the velocity control are at most `1/τ₁` and `g₁(0, 1)/τ₁`. Then\n  the control of Part II, Lemma 2.3 with the weight `φ₁` is at most `E₁`, by\n  `[ω₁ ψ₁]_{C_x^{1/2}} ≤ τ₁ E₁` and `[ω₁ ψ₁]_{C_y^{1/2}} ≤ τ₁ g₁(0, 1)⁻¹ E₁`, Part I (5.26). The\n  paper prints `τ₁ = 5`, Part I (C.5). -/\n  velocityGamma_le : B.velocity.gamma 0 ≤ 1 / holderCoupling ∧\n    B.velocity.gamma 1 ≤ holderGap 0 (EuclideanSpace.single 1 1) / holderCoupling\n  /-- At every point of the quadrant the table of `|N_{Ŵ₂,i} φᵢ|` dominates the bound of the\n  finite-rank nonlinearity from the tables of its inputs. Part I (D.3), lines 5-7. The paper prints\n  no table. -/\n  finiteRankNonlinear : FiniteRankNonlinearCertificates P B.forcing B.finiteRankNonlinear\n  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the box at distance below the\n  separation, the sum of the tables of the pieces of the nonlinear two-point forcing, with the bound\n  of the gap-rate change, is at most the nonlinear two-point table of the box. Part I (D.14a). The\n  paper prints no table. -/\n  nonlinearHolder_box : ∀ j x z, IsBoxPair B.boxEdge B.separatedPair.separation x z →\n    x 0 ≤ z 0 → x ≠ z → B.nonlinearHolder.bound j x z ≤ B.box.nonlinearHolder j x z\n  /-- For every ordered separated pair (distance at least the separation, one point in the inner\n  box), the same sum is at most `μ_{h,j} gⱼ(x - z) (N(x) + N(z)) + Θⱼ E_*`, from the per-point table\n  `N` and the bound `Θⱼ` of the gap-rate change. Part I (D.15), second and third lines;\n  Supplementary material I, Section 8.8. The paper prints no table. -/\n  …",
+            "line": 258,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    }
+  ]
+}

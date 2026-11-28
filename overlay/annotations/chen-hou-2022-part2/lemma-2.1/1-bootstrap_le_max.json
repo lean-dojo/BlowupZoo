@@ -1,0 +1,107 @@
+{
+  "id": "ch2:lemma-2.1",
+  "kind": "lemma",
+  "relation": "closeMatch",
+  "note": "Close match: Lemma A.2 of Part I, which this lemma restates. For components along characteristics with E continuous, the forcing bound (2.16) at the times where the running maximum of E is below E*, and (2.17) with non-strict inequalities give E(t) ≤ max(E(0), (1 − δ)E*), so E(t) < E*.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.158496, 0.127537, 0.683045, 0.28161]
+      },
+      "title": "Part II, Lemma 2.1",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158498, 0.127537, 0.759911, 0.127537, 0.759911, 0.155813, 0.158498, 0.155813],
+            [0.158498, 0.149707, 0.206839, 0.149707, 0.206839, 0.167336, 0.158498, 0.167336],
+            [0.253007, 0.14943, 0.746994, 0.14943, 0.746994, 0.176268, 0.253007, 0.176268],
+            [0.158498, 0.169733, 0.841541, 0.169733, 0.841541, 0.196571, 0.158498, 0.196571],
+            [0.158497, 0.185162, 0.365085, 0.185162, 0.365085, 0.203666, 0.158497, 0.203666],
+            [0.407712, 0.199885, 0.592287, 0.199885, 0.592287, 0.226722, 0.407712, 0.226722],
+            [0.460849, 0.211174, 0.506803, 0.211174, 0.506803, 0.22503, 0.460849, 0.22503],
+            [0.158496, 0.223949, 0.56605, 0.223949, 0.56605, 0.242454, 0.158496, 0.242454],
+            [0.158496, 0.238949, 0.206838, 0.238949, 0.206838, 0.256579, 0.158496, 0.256579],
+            [0.425555, 0.24443, 0.455598, 0.24443, 0.455598, 0.296413, 0.425555, 0.296413],
+            [0.158692, 0.256248, 0.427681, 0.256248, 0.427681, 0.283086, 0.158692, 0.283086],
+            [0.449084, 0.254204, 0.841306, 0.254204, 0.841306, 0.283086, 0.449084, 0.283086],
+            [0.427124, 0.274507, 0.454146, 0.274507, 0.454146, 0.288363, 0.427124, 0.288363],
+            [0.178104, 0.29001, 0.494947, 0.29001, 0.494947, 0.314687, 0.178104, 0.314687],
+            [0.393987, 0.299885, 0.424029, 0.299885, 0.424029, 0.351868, 0.393987, 0.351868],
+            [0.285359, 0.311855, 0.396897, 0.311855, 0.396897, 0.338692, 0.285359, 0.338692],
+            [0.417516, 0.30981, 0.71464, 0.30981, 0.71464, 0.338692, 0.417516, 0.338692],
+            [0.158497, 0.335919, 0.206838, 0.335919, 0.206838, 0.353549, 0.158497, 0.353549],
+            [0.288104, 0.336249, 0.318147, 0.336249, 0.318147, 0.388232, 0.288104, 0.388232],
+            [0.289477, 0.366477, 0.316499, 0.366477, 0.316499, 0.380333, 0.289477, 0.380333],
+            [0.39536, 0.330113, 0.422381, 0.330113, 0.422381, 0.343969, 0.39536, 0.343969],
+            [0.311634, 0.346174, 0.610523, 0.346174, 0.610523, 0.375056, 0.311634, 0.375056],
+            [0.158497, 0.382309, 0.738641, 0.382309, 0.738641, 0.409147, 0.158497, 0.409147]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.Transport.bootstrap_le_max",
+        "module": "PDE.Hyperbolic.Transport.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.Transport.bootstrap_le_max",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bootstrap_le_max {ι : Type*} [Fintype ι] [DecidableEq ι] {X : ι → Type*}\n    {D : ∀ i, Set (X i)} {f a forcing : ∀ i, X i → ℝ → ℝ} {a₁ a₂ a₃ : ∀ i, ι → X i → ℝ → ℝ}\n    {μ : ι → ℝ} {E : ℝ → ℝ≥0∞} {T Estar ε₀ M : ℝ} (hμ : ∀ i, 0 < μ i)\n    (hsol : ∀ i, SolvesAlongPaths (D i) (a i) (forcing i) (f i) 0 T)\n    (hE_eq : ∀ t ∈ Icc 0 T, E t = ⨆ i, ⨆ p ∈ D i, ENNReal.ofReal (μ i * |f i p t|))\n    (hE : ContinuousOn E (Icc 0 T))\n    (hforcing : ∀ t ∈ Icc 0 T, runningMax E t < ENNReal.ofReal Estar → ∀ i, ∀ p ∈ D i,\n      μ i * |forcing i p t| ≤ ∑ j ∈ Finset.univ.erase i, (|a₁ i j p t| * (runningMax E t).toReal +\n      |a₂ i j p t| * (runningMax E t).toReal ^ 2 + |a₃ i j p t|))\n    (hdiag : ∀ t ∈ Icc 0 T, ∀ i, ∀ p ∈ D i, ε₀ ≤ a i p t * Estar - ∑ j ∈ Finset.univ.erase i,\n      (|a₁ i j p t| * Estar + |a₂ i j p t| * Estar ^ 2 + |a₃ i j p t|))\n    (hM : ∀ t ∈ Icc 0 T, ∀ i, ∀ p ∈ D i, ∑ j ∈ Finset.univ.erase i,\n      (|a₁ i j p t| * Estar + |a₂ i j p t| * Estar ^ 2 + |a₃ i j p t|) ≤ M)\n    (hε₀ : 0 < ε₀) (hM₀ : 0 ≤ M) (h0 : E 0 < ENNReal.ofReal Estar) :\n  …",
+            "line": 562,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/Bootstrap.lean",
+            "fragment": "L562"
+          }
+        }
+      }
+    }
+  ]
+}

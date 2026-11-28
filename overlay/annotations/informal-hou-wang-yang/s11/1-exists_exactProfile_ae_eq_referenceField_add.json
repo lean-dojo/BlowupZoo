@@ -1,0 +1,495 @@
+{
+  "id": "informal-hou-wang-yang:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Smoothness without losing the far field: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116516, 0.083773, 0.509975, 0.060402]
+      },
+      "title": "Section 11: Smoothness without losing the far field",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.083773, 0.626491, 0.083773, 0.626491, 0.114654, 0.166995, 0.114654],
+            [0.116516, 0.119607, 0.335343, 0.119607, 0.335343, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_exactProfile_ae_eq_referenceField_add",
+        "module": "NavierStokes.Nonuniqueness.ExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_exactProfile_ae_eq_referenceField_add",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_exactProfile_ae_eq_referenceField_add :\n    ∃ w₀ : H, Stationary.divergenceCLM w₀ = 0 ∧\n      exactProfile =ᵐ[volume] referenceField +\n        Stationary.representative (exactCorrection + w₀) := by",
+            "line": 381
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
+            "fragment": "L381"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Stationary.memH2_of_weakProfileDensity",
+        "module": "PDE.Fluid.NavierStokes.Stationary.ProfileRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Stationary.memH2_of_weakProfileDensity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memH2_of_weakProfileDensity (W : ℝ^3 → ℝ^3) (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    (w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hw : divergenceCLM w = 0)\n    (hweak : ∀ φ : ℝ^3 → ℝ^3, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →\n      (∀ x, PDE.divergence φ x = 0) →\n      ∫ x, (∑ i, (W x i + (wkpBaseCoordinateCLM (w i) : ℝ^3 → ℝ) x) * φ x i +\n        (1 / 2 : ℝ) * ∑ i, ∑ j, (W x i + (wkpBaseCoordinateCLM (w i) : ℝ^3 → ℝ) x) * x j *\n          (∂[j] (fun y ↦ φ y i)) x -\n        ∑ i, ∑ j, (W x i + (wkpBaseCoordinateCLM (w i) : ℝ^3 → ℝ) x) *\n          (W x j + (wkpBaseCoordinateCLM (w j) : ℝ^3 → ℝ) x) * (∂[j] (fun y ↦ φ y i)) x -\n        ∑ i, (W x i + (wkpBaseCoordinateCLM (w i) : ℝ^3 → ℝ) x) *\n          PDE.laplacian (fun y ↦ φ y i) x) = 0) :\n  …",
+            "line": 398,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/ProfileRegularity.lean",
+            "fragment": "L398"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Stationary.exists_wkpSpace_of_weak_selfsimilarStokes",
+        "module": "PDE.Fluid.NavierStokes.Stationary.HigherRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Stationary.exists_wkpSpace_of_weak_selfsimilarStokes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_wkpSpace_of_weak_selfsimilarStokes (m : ℕ)\n    (v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hv : divergenceCLM v = 0)\n    (g : Fin 3 → W^{m,2}(ℝ^3))\n    (heq : ∀ φ : ℝ^3 → ℝ^3, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n      (∀ x, PDE.divergence φ x = 0) →\n      ∑ i, ∫ x, baseRepresentative (v i) x *\n        (φ x i + (1 / 2) * fderiv ℝ φ x x i - PDE.laplacian (fun y ↦ φ y i) x) =\n      ∑ i, ∫ x, baseRepresentative (g i) x * φ x i) :\n    ∀ i, ∃ V : W^{m + 2,2}(ℝ^3), baseRepresentative V =ᵐ[volume] baseRepresentative (v i) := by",
+            "line": 208
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/HigherRegularity.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Stationary.exists_wkpSpace_of_weak_profile",
+        "module": "PDE.Fluid.NavierStokes.Stationary.ProfileSmoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Stationary.exists_wkpSpace_of_weak_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_wkpSpace_of_weak_profile {W : ℝ^3 → ℝ^3} (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    {w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))} (hw : divergenceCLM w = 0)\n    (hweak : Nonuniqueness.WeakProfileEquation (W + representative w)) (m : ℕ) (i : Fin 3) :\n    ∃ V : W^{m,2}(ℝ^3), baseRepresentative V =ᵐ[volume] baseRepresentative (w i) := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/ProfileSmoothness.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Stationary.profile_pressure_eq_riesz_of_memLp",
+        "module": "PDE.Fluid.NavierStokes.Stationary.PressureIdentification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Stationary.profile_pressure_eq_riesz_of_memLp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profile_pressure_eq_riesz_of_memLp {W : ℝ^3 → ℝ^3} (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWdiv : ∀ x, PDE.divergence W x = 0) {C₀ : ℝ} (hWbd : ∀ x, ‖W x‖ ≤ C₀)\n    (hW4 : MemLp W 4 volume) (hF : MemLp (stationaryVelocityOperator W) 2 volume)\n    {w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))} (hw : divergenceCLM w = 0)\n    (hweak : WeakProfileEquation (W + representative w))\n    {φ : ℝ^3 → ℝ^3} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSupport φ) :\n    Integrable (weakProfileDensity (W + representative w) φ) volume ∧\n      Integrable (fun x ↦ rieszPressure (W + representative w) x * PDE.divergence φ x)\n        volume ∧\n      ∫ x, weakProfileDensity (W + representative w) φ x =\n        ∫ x, rieszPressure (W + representative w) x * PDE.divergence φ x :=",
+            "line": 588
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/PressureIdentification.lean",
+            "fragment": "L588"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "LaplacianEquation.secondOrderPairing_eq_zero",
+        "module": "PDE.Elliptic.Regularity.Interior.Weyl.SecondOrder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "LaplacianEquation.secondOrderPairing_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem secondOrderPairing_eq_zero [Fact (0 < n)] {a c : ℝ^n → ℝ} {b : Fin n → ℝ^n → ℝ}\n    (ha : LocallyIntegrable a volume) (hb : ∀ j, LocallyIntegrable (b j) volume)\n    (hc : LocallyIntegrable c volume)\n    (hT : ∀ ψ : ℝ^n → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →\n      secondOrderPairing a b c (fun y ↦ PDE.laplacian ψ y) = 0)\n    {C e : ℝ} (hC : 0 ≤ C) (he0 : 0 ≤ e) (he : e + 1 < n)\n    (hga : BallGrowth a C e) (hgb : ∀ j, BallGrowth (b j) C e) (hgc : BallGrowth c C e)\n    {ψ : ℝ^n → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) :\n    secondOrderPairing a b c ψ = 0 := by",
+            "line": 502
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Regularity/Interior/Weyl/SecondOrder.lean",
+            "fragment": "L502"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.GraphSpace.contDiff_continuousRepresentative_of_forall_wkpSpace",
+        "module": "PDE.Spaces.Sobolev.GraphSpace.Representatives.WholeSpaceRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.GraphSpace.contDiff_continuousRepresentative_of_forall_wkpSpace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_continuousRepresentative_of_forall_wkpSpace [Fact (0 < n)] {f : ℝ^n → ℝ}\n    (hf : ∀ m, ∃ V : W^{m,2}(ℝ^n), baseRepresentative V =ᵐ[volume] f) :\n    ContDiff ℝ (⊤ : ℕ∞) (continuousRepresentative volume f) := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/GraphSpace/Representatives/WholeSpaceRegularity.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Stationary.contDiff_of_weak_profile",
+        "module": "PDE.Fluid.NavierStokes.Stationary.ProfileSmoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Stationary.contDiff_of_weak_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_of_weak_profile (W : ℝ^3 → ℝ^3) (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hW4 : MemLp W 4 volume)\n    (hDk : ∀ k, 1 ≤ k → MemLp (iteratedFDeriv ℝ k W) 2 volume)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    (w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hw : divergenceCLM w = 0)\n    (hweak : Nonuniqueness.WeakProfileEquation (W + representative w)) :\n    ∃ U : ℝ^3 → ℝ^3, ContDiff ℝ (⊤ : ℕ∞) U ∧ U =ᵐ[volume] W + representative w ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (U - W)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure U) ∧\n      ∀ x, stationaryVelocityOperator U x + gradient (rieszPressure U) x = 0 := by",
+            "line": 326
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/ProfileSmoothness.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.smoothExactProfile_spec_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.smoothExactProfile_spec_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothExactProfile_spec_of_exists (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) :\n    ContDiff ℝ (⊤ : ℕ∞) smoothExactProfile ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (smoothExactProfile - referenceField)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure smoothExactProfile) ∧\n      ∀ x, stationaryVelocityOperator smoothExactProfile x +\n        gradient (rieszPressure smoothExactProfile) x = 0 := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.divergence_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.divergence_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem divergence_smoothExactProfile_of_exists (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂)\n    (x : ℝ^3) : PDE.divergence smoothExactProfile x = 0 := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.memLp_two_rieszPressure",
+        "module": "PDE.Fluid.NavierStokes.RieszPressure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.memLp_two_rieszPressure",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_two_rieszPressure (u : ℝ^n → ℝ^n) : MemLp (rieszPressure u) 2 volume := by",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/RieszPressure.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.memLp_fderiv_rieszPressure_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.memLp_fderiv_rieszPressure_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_fderiv_rieszPressure_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) :\n    MemLp (fderiv ℝ (rieszPressure smoothExactProfile)) 2 volume := by",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_bound_iteratedFDeriv_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_bound_iteratedFDeriv_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_bound_iteratedFDeriv_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) (k : ℕ) :\n    ∃ C, ∀ x, ‖iteratedFDeriv ℝ k smoothExactProfile x‖ ≤ C := by",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.memLp_four_iteratedFDeriv_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.memLp_four_iteratedFDeriv_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_four_iteratedFDeriv_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) (k : ℕ) :\n    MemLp (iteratedFDeriv ℝ k smoothExactProfile) 4 volume := by",
+            "line": 156
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L156"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.memLp_iteratedFDeriv_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.memLp_iteratedFDeriv_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_iteratedFDeriv_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) {k : ℕ} (hk : 1 ≤ k) :\n    MemLp (iteratedFDeriv ℝ k smoothExactProfile) 2 volume := by",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.tendsto_iteratedFDeriv_smoothExactProfile_of_exists",
+        "module": "NavierStokes.Nonuniqueness.SmoothExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.tendsto_iteratedFDeriv_smoothExactProfile_of_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_iteratedFDeriv_smoothExactProfile_of_exists\n    (h : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂) (k : ℕ) :\n    Tendsto (iteratedFDeriv ℝ k smoothExactProfile) (cocompact (ℝ^3)) (𝓝 0) := by",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/SmoothExactProfile.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exactProfile_nearField_memLp",
+        "module": "NavierStokes.Nonuniqueness.ExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exactProfile_nearField_memLp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exactProfile_nearField_memLp :\n    MemLp (fun ξ ↦ exactProfile ξ - (1 - unitCutoff ξ) • (‖ξ‖⁻¹ • angularDatum ξ)) 2 volume := by",
+            "line": 393
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
+            "fragment": "L393"
+          }
+        }
+      }
+    }
+  ]
+}

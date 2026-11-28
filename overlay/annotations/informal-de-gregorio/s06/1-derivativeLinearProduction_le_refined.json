@@ -1,0 +1,581 @@
+{
+  "id": "informal-de-gregorio:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, Keeping one derivative under control: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.611238, 0.473477, 0.060402]
+      },
+      "title": "Section 6: Keeping one derivative under control",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.611238, 0.589993, 0.611238, 0.589993, 0.642119, 0.153798, 0.642119],
+            [0.116516, 0.647071, 0.420342, 0.647071, 0.420342, 0.67164, 0.116516, 0.67164]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.Refined.derivativeLinearProduction_le_refined",
+        "module": "DeGregorio.Stability.Refined.Production"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.Refined.derivativeLinearProduction_le_refined",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem derivativeLinearProduction_le_refined\n    (hL : 0 < L) (homega : LipschitzWith k omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hregular : ContDiffAt ℝ 2 omega 0) (hderivzero : deriv omega 0 = 0)\n    (hu : ∀ x, HasDerivAt u (hilbertPV omega x) x) (hu0 : u 0 = 0)\n    (hubar : ∀ x ∈ Ioo 0 L, HasDerivAt ubar (ubarX x) x)\n    (homegaX : ∀ x ∈ Ioo 0 L, HasDerivAt omegaX (omegaXX x) x)\n    (hpsiD : ∀ x ∈ Ioo 0 L, HasDerivAt psi (psiX x) x)\n    (hA : ContinuousOn A (Ioo 0 L))\n    (hAd : ∀ x ∈ Ioo 0 L, HasDerivWithinAt A (AX x) (Ioi x) x)\n    (hK : ContinuousOn K (Ioo 0 L))\n    (hKd : ∀ x ∈ Ioo 0 L, HasDerivWithinAt K (KX x) (Ioi x) x)\n    (hmono : ∀ x ∈ Ioo 0 L, 0 ≤ KX x)\n    (hphi : ∀ x ∈ Ioo 0 L, 0 ≤ phi x) (hpsi : ∀ x ∈ Ioo 0 L, 0 < psi x)\n  …",
+            "line": 82,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Production.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.integral_deriv_linearizedTransport_eq",
+        "module": "DeGregorio.Stability.LinearDerivativePairing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.integral_deriv_linearizedTransport_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_deriv_linearizedTransport_eq\n    {L a c : ℝ} {f v q u : ℝ → ℝ}\n    (hL : 0 < L)\n    (hf : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ f x)\n    (hfX : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ (deriv f) x)\n    (hv : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ v x)\n    (hvX : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ (deriv v) x)\n    (hq : ∀ x ∈ Ioo 0 L, HasDerivAt q (deriv q x) x)\n    (hqX : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ (deriv q) x)\n    (hu : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ u x)\n    (huX : ∀ x ∈ Ioo 0 L, DifferentiableAt ℝ (deriv u) x)\n    (hp : IsHilbertPair (deriv q) (deriv (deriv u)))\n    (hqi : Integrable (deriv q))\n    (hqd : ∀ᵐ x, DifferentiableAt ℝ (deriv q) x)\n  …",
+            "line": 58,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/LinearDerivativePairing.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.Refined.integral_profile_stretching_eq_zero",
+        "module": "DeGregorio.Stability.Refined.Production"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.Refined.integral_profile_stretching_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_profile_stretching_eq_zero\n    {L : ℝ} {omega omegaX uXX omegaBar : ℝ → ℝ}\n    (hL : 0 < L) (hp : IsHilbertPair omegaX uXX) (hf : Integrable omegaX)\n    (hd : ∀ᵐ x, DifferentiableAt ℝ omegaX x) (heven : Function.Even omegaX)\n    (hsupport : ∀ x, L ≤ x → omegaX x = 0)\n    (hq : Integrable (fun x ↦ omegaX x / x))\n    (hq2 : MemLp (fun x ↦ omegaX x / x) 2 volume)\n    (hm : Integrable (fun x ↦ x * omegaX x))\n    (hm2 : MemLp (fun x ↦ x * omegaX x) 2 volume)\n    (homega : ContinuousOn omega (Icc 0 L))\n    (hderiv : ∀ x ∈ Ioo 0 L, HasDerivAt omega (omegaX x) x)\n    (hzero : omega 0 = 0) (hzeroL : omega L = 0)\n    (hprofile : ∀ x ∈ Ioo 0 L, omegaBar x ≠ 0) :\n    (∫ x in Ioo 0 L, uXX x * omegaBar x * omegaX x *\n  …",
+            "line": 41,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Production.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.derivativeDampingCoefficient",
+        "module": "DeGregorio.LinearStability.Estimates.HigherOrder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.derivativeDampingCoefficient",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def derivativeDampingCoefficient\n    (cEll : ℝ) (ubar ubarX psi psiX : ℝ → ℝ) (x : ℝ) : ℝ :=\n  transportWeightDerivative cEll ubar ubarX psi psiX x / (2 * psi x)",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/HigherOrder.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.derivativeLinearProduction",
+        "module": "DeGregorio.LinearStability.Estimates.HigherOrder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.derivativeLinearProduction",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def derivativeLinearProduction (L cBar c : ℝ)\n    (ubar ubarXX u omegaBarXX omega omegaX omegaXX psi : ℝ → ℝ) : ℝ :=\n  (∫ x in Ioo 0 L, dampingTransportIntegrand cBar ubar omegaX omegaXX psi x) +\n    (∫ x in Ioo 0 L, omega x * omegaX x * (ubarXX x * psi x)) -\n    ∫ x in Ioo 0 L, transportProfile c u x * omegaX x * (omegaBarXX x * psi x)",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/LinearStability/Estimates/HigherOrder.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.Refined.refined_production_le",
+        "module": "DeGregorio.Stability.Refined.DerivativeEstimate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.Refined.refined_production_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem refined_production_le\n    {L : ℝ} {u omega omegaX A AX B D2 phi psi K KX : ℝ → ℝ} {k : ℝ≥0}\n    (hL : 0 < L) (homega : LipschitzWith k omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, L ≤ y → omega y = 0)\n    (hregular : ContDiffAt ℝ 2 omega 0) (hderivzero : deriv omega 0 = 0)\n    (hu : ∀ x, HasDerivAt u (hilbertPV omega x) x) (hu0 : u 0 = 0)\n    (hA : ContinuousOn A (Ioo 0 L))\n    (hAd : ∀ x ∈ Ioo 0 L, HasDerivWithinAt A (AX x) (Ioi x) x)\n    (hK : ContinuousOn K (Ioo 0 L))\n    (hKd : ∀ x ∈ Ioo 0 L, HasDerivWithinAt K (KX x) (Ioi x) x)\n    (hmono : ∀ x ∈ Ioo 0 L, 0 ≤ KX x)\n    (hphi : ∀ x ∈ Ioo 0 L, 0 ≤ phi x) (hpsi : ∀ x ∈ Ioo 0 L, 0 ≤ psi x)\n    (hcompare : ∀ x ∈ Ioo 0 L, |B x - K x| ≤ (1 / 10 : ℝ) * √(phi x) * √(psi x))\n    (hS1 : ∀ x ∈ Ioo 0 L, derivativeDensity D2 psi x ≤ -(1 / 4 : ℝ) * psi x)\n  …",
+            "line": 108,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/DerivativeEstimate.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.LinearStability.Refined.exists_boundaryForm_bound_of_trace",
+        "module": "DeGregorio.Stability.Refined.Boundary"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.LinearStability.Refined.exists_boundaryForm_bound_of_trace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_boundaryForm_bound_of_trace\n    {L : ℝ} {A AX W : ℝ → ℝ} (hL : 0 < L)\n    (hW : ∀ᵐ x ∂volume.restrict (Ioo 0 L), 0 < W x)\n    (hn : ∀ i, MemLp (fun x ↦ numerators L A AX i x / √(W x))\n      2 (volume.restrict (Ioo 0 L)))\n    (htrace : Matrix.trace\n      (pairedMomentMatrix (volume.restrict (Ioo 0 L)) W\n        (numerators L A AX) momentPairSwap ^ 4) < 16) :\n    ∃ C : ℝ, 0 ≤ C ∧ C < 1 ∧ ∀ (omega u : ℝ → ℝ) (K : ℝ≥0),\n      LipschitzWith K omega → HasCompactSupport omega → Function.Odd omega →\n      (∀ y, L ≤ y → omega y = 0) →\n      (∀ x, HasDerivAt u (hilbertPV omega x) x) → u 0 = 0 →\n      MemLp (fun x ↦ omega x * √(W x)) 2 (volume.restrict (Ioo 0 L)) →\n      |boundaryForm L (-u L / L) (hilbertPV omega 0) (hilbertPV omega L) A AX omega| ≤\n  …",
+            "line": 143,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Boundary.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Profiles.Comparison.comparison_of_factor_margins",
+        "module": "DeGregorio.Profiles.EnergyWeights.Comparison"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Profiles.Comparison.comparison_of_factor_margins",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem comparison_of_factor_margins {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 10) (k : ℝ)\n    (hleft : x < 6 →\n      0 ≤ margin x (f₀ x) (originProfileFactor f₀ (deriv f₀) x) (deriv (deriv u₀) x) k)\n    (hright : 4 < x →\n      0 ≤ margin x (f₀ x) (rightProfileFactor 10 f₀ (deriv f₀) x)\n        (deriv (deriv u₀) x) k) :\n    |deriv (deriv u₀) x * ψ x - k| ≤\n      (1 / 10 : ℝ) * Real.sqrt (φ x) * Real.sqrt (ψ x) := by",
+            "line": 329
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Profiles/EnergyWeights/Comparison.lean",
+            "fragment": "L329"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.RefinedCertificate",
+        "module": "DeGregorio.Stability.EvolvedSpatial.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.RefinedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure RefinedCertificate where\n  /-- The finite consecutive nodal inequalities imply monotonicity of K. -/\n  nodal_mono : ∀ i < 360000, Comparison.nodalValue i ≤ Comparison.nodalValue (i + 1)\n  /-- Origin-factor margin on the support of the origin cutoff. -/\n  origin_margin : ∀ x ∈ Ioo 0 6,\n    0 ≤ Comparison.margin x (f₀ x) (originProfileFactor f₀ (deriv f₀) x)\n      (deriv (deriv u₀) x) (Comparison.coefficient x)\n  /-- Right-factor margin on the support of the right cutoff. -/\n  right_margin : ∀ x ∈ Ioo 4 10,\n    0 ≤ Comparison.margin x (f₀ x) (rightProfileFactor 10 f₀ (deriv f₀) x)\n      (deriv (deriv u₀) x) (Comparison.coefficient x)\n  /-- The S₁ density inequality. -/\n  density_bound : ∀ x ∈ Ioo 0 10,\n    Refined.derivativeDensity D₁ ψ x ≤ -(1 / 4 : ℝ) * ψ x\n  /-- The refined boundary reserve is positive almost everywhere. -/\n  weight_pos : ∀ᵐ x ∂volume.restrict (Ioo 0 10), 0 < W₁ x\n  /-- All six normalized refined numerator vectors belong to L². -/\n  vectors : ∀ i, MemLp (fun x ↦ n₁ i x / √(W₁ x)) 2 (volume.restrict (Ioo 0 10))\n  /-- The refined trace-fourth bound, distinct from the nonlocal matrix bound. -/\n  trace_lt : Matrix.trace (pairedMomentMatrix (volume.restrict (Ioo 0 10))\n    W₁ n₁ momentPairSwap ^ 4) < 16",
+            "line": 231
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EvolvedSpatial/Energy.lean",
+            "fragment": "L231"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.refined_certificate",
+        "module": "DeGregorio.Stability.Refined.Canonical.Certificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.refined_certificate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem refined_certificate : EvolvedSpatial.RefinedCertificate where",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/Certificate.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.nodal_mono",
+        "module": "DeGregorio.Stability.Refined.Canonical.NodalBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.nodal_mono",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nodal_mono :\n    ∀ i < 360000, Comparison.nodalValue i ≤ Comparison.nodalValue (i + 1) :=",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/NodalBounds.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.origin_margin",
+        "module": "DeGregorio.Stability.Refined.Canonical.OriginMargin"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.origin_margin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem origin_margin (x : ℝ) (hx : x ∈ Ioo (0 : ℝ) 6) :\n    0 ≤ Comparison.margin x (f₀ x) (originProfileFactor f₀ (deriv f₀) x)\n      (deriv (deriv u₀) x) (Comparison.coefficient x) := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/OriginMargin.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.right_margin",
+        "module": "DeGregorio.Stability.Refined.Canonical.RightMargin"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.right_margin",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_margin (x : ℝ) (hx : x ∈ Ioo (4 : ℝ) 10) :\n    0 ≤ Comparison.margin x (f₀ x) (rightProfileFactor 10 f₀ (deriv f₀) x)\n      (deriv (deriv u₀) x) (Comparison.coefficient x) := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/RightMargin.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.derivativeDensity_le",
+        "module": "DeGregorio.Stability.Refined.Canonical.DensityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.derivativeDensity_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem derivativeDensity_le {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 10) :\n    Refined.derivativeDensity D₂ ψ x ≤ -(1 / 4 : ℝ) * ψ x := by",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/DensityBounds.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.half_energyWeight_le_boundaryWeight",
+        "module": "DeGregorio.Stability.Refined.Canonical.BoundaryWeight"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.half_energyWeight_le_boundaryWeight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem half_energyWeight_le_boundaryWeight {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 10) :\n    (1 / 2) * φ x ≤ W₀ x := by",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/BoundaryWeight.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.memLp_numerators_div_sqrt_boundaryWeight",
+        "module": "DeGregorio.Stability.Refined.Canonical.NumeratorDomains"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.memLp_numerators_div_sqrt_boundaryWeight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_numerators_div_sqrt_boundaryWeight (i : Fin 3 × Bool) :\n    MemLp (fun x ↦ n₀ i x / √(W₀ x)) 2 ν := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/NumeratorDomains.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.Refined.Canonical.trace_pairedMomentMatrix_four_lt",
+        "module": "DeGregorio.Stability.Refined.Canonical.GramBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.Refined.Canonical.trace_pairedMomentMatrix_four_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem trace_pairedMomentMatrix_four_lt :\n    Matrix.trace (pairedMomentMatrix (volume.restrict (Ioo (0 : ℝ) 10))\n      W₀ n₀ momentPairSwap ^ 4) < (49 / 5 : ℝ) :=",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/Refined/Canonical/GramBounds.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.linearEnergyProduction_le_energy_of_spatial_certificates",
+        "module": "DeGregorio.Stability.SpatialEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.linearEnergyProduction_le_energy_of_spatial_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearEnergyProduction_le_energy_of_spatial_certificates\n    (homega : LipschitzWith k omega)\n    (hodd : Function.Odd omega) (hsupport : ∀ y, 10 ≤ y → omega y = 0)\n    (hregular : ContDiffAt ℝ 2 omega 0) (hderivzero : deriv omega 0 = 0)\n    (hpartition : ∀ x ∈ Ioo 0 10, chiOrigin x + chiRight x = 1)\n    (hprofile : ∀ x ∈ Ioo 0 10,\n      profileCombination 10 chiOrigin chiRight omegaBar (deriv omegaBar) x < 0)\n    (homegaBar : ∀ x ∈ Ioo 0 10, omegaBar x < 0)\n    (hG0 : MemLp (fun x ↦ x ^ 3 * deriv omegaBar x * chiOrigin x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 10)))\n    (hG1 : MemLp (fun x ↦ (x - 10) ^ 2 * deriv omegaBar x * chiRight x * φ x * omega x)\n      2 (volume.restrict (Ioo 0 10)))\n    (hreserve : ∀ x ∈ Ioo 0 10, 0 ≤ R₀ x)\n    (hW0 : ∀ᵐ x ∂volume.restrict (Ioo 0 10), 0 < W₀ x)\n  …",
+            "line": 79,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/SpatialEnergy.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Stability.EvolvedSpatial.linearEnergyProduction_le_of_fixed_certificates",
+        "module": "DeGregorio.Stability.EvolvedSpatial.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Stability.EvolvedSpatial.linearEnergyProduction_le_of_fixed_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem linearEnergyProduction_le_of_fixed_certificates\n    {g : ℝ → ℝ}\n    (hg : ContDiff ℝ 2 g) (hgodd : Function.Odd g) (hgsupport : ∀ x, 10 ≤ x → g x = 0)\n    (henergy : WeightedEnergyIntegrable originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x))\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate) :\n    linearEnergyProduction originCutoff rightCutoff f₀ (fun x ↦ g x - f₀ x)\n      c₀ (-hilbertPVVelocity (fun x ↦ g x - f₀ x) 10 / 10)\n      u₀ (hilbertPVVelocity (fun x ↦ g x - f₀ x)) ≤\n      -(energyDecay / 2) * weightedEnergySquared originCutoff rightCutoff f₀\n        (fun x ↦ g x - f₀ x) := by",
+            "line": 256
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Stability/EvolvedSpatial/Energy.lean",
+            "fragment": "L256"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Certificates.damping_decomposition",
+        "module": "DeGregorio.Certificates.ScalarClosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Certificates.damping_decomposition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem damping_decomposition (l2 h1 : ℝ) :\n    (-(3 / 10) + (15 / 2) * energyMix) * l2 - (1 / 4) * energyMix * h1 =\n      -youngParameter * (l2 + energyMix * h1) -\n        (1 / 10) * l2 - (1 / 5) * energyMix * h1 := by",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Certificates/ScalarClosure.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s13",
+  "kind": "proof",
+  "note": "Section 13 of the proof in words, A rotating profile for fractional dissipation: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.116498, 0.354624, 0.550195, 0.060402]
+      },
+      "title": "Section 13: A rotating profile for fractional dissipation",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.166995, 0.354624, 0.666693, 0.354624, 0.666693, 0.385505, 0.166995, 0.385505],
+            [0.116498, 0.390458, 0.32855, 0.390458, 0.32855, 0.415026, 0.116498, 0.415026]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SteadyCert.inverseSquareBound",
+        "module": "NavierStokes.Unforced.FracCert.InverseSquare"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SteadyCert.inverseSquareBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inverseSquareBound : InverseSquareBoundStatement := by",
+            "line": 529
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FracCert/InverseSquare.lean",
+            "fragment": "L529"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellCert.CellEnergy.circleWeak",
+        "module": "NavierStokes.Unforced.FracCell.CircleWeak"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellCert.CellEnergy.circleWeak",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem circleWeak : CircleWeakStatement := by",
+            "line": 503
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FracCell/CircleWeak.lean",
+            "fragment": "L503"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellCert.Spectral.cylIntegral",
+        "module": "NavierStokes.Unforced.FracCell.CylIntegral"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellCert.Spectral.cylIntegral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cylIntegral : CylStatement := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FracCell/CylIntegral.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.FracInternal.integrableOn_ball_norm_rpow",
+        "module": "NavierStokes.Unforced.Frac.OpIntegrable"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.FracInternal.integrableOn_ball_norm_rpow",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrableOn_ball_norm_rpow {s : ℝ} (hs : -3 < s) :\n    IntegrableOn (fun z : Space => ‖z‖ ^ s) (ball (0 : Space) 1) := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Frac/OpIntegrable.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.fractional_breakdown_on_space",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.fractional_breakdown_on_space",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fractional_breakdown_on_space (α : ℝ) (hα₁ : 1 < α) (hα₂ : α < 5 / 4)\n    (h : RotatingFractionalProfileExists α) : FractionalBreakdownOnSpace α :=",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.fractional_breakdown_on_torus",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.fractional_breakdown_on_torus",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fractional_breakdown_on_torus (α : ℝ) (hα₁ : 1 < α) (hα₂ : α < 5 / 4)\n    (h : RotatingFractionalProfileExists α) : FractionalBreakdownOnTorus α :=",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.SteadyCert.fracCertificate_profile",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.SteadyCert.fracCertificate_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fracCertificate_profile (α : ℝ) (hα₁ : 1 < α) (hα₂ : α < 5 / 4) (h : FracCertificateHypothesis α) :\n    RotatingFractionalProfileExists α :=",
+            "line": 826
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L826"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellCert.CellSystem.fractional_breakdown_of_cell_system",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellCert.CellSystem.fractional_breakdown_of_cell_system",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fractional_breakdown_of_cell_system {k N : ℕ} (c : FracCellData k N) (D : ProfileData k) (A : AuxData k)\n    (M : CellMesh) (MD : ModelData M k) (RD : RowData M N) (X : CellSystemData k N M)\n    (h : CellSystemCondition c D A M MD RD X) :\n    FractionalBreakdownOnSpace (501 / 500) ∧ FractionalBreakdownOnTorus (501 / 500) :=",
+            "line": 891
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L891"
+          }
+        }
+      }
+    }
+  ]
+}

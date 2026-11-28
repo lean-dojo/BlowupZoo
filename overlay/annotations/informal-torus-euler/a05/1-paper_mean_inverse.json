@@ -1,0 +1,145 @@
+{
+  "id": "informal-torus-euler:a05",
+  "kind": "lemma",
+  "note": "Statement A.5 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 25,
+        "rect": [0.117158, 0.598544, 0.393321, 0.026576]
+      },
+      "title": "Statement A.5: Theorem 4.2: the endpoint inverse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.598544, 0.157411, 0.598544, 0.157411, 0.62512, 0.117158, 0.62512],
+            [0.17041, 0.598544, 0.510479, 0.598544, 0.510479, 0.62512, 0.17041, 0.62512]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_inverse",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_inverse",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_inverse :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ {T D L K₀ K₁ Ω₀ Ω₁ : ℝ} (hT : 0 < T), T ≤ 1 → 1 ≤ D → 0 ≤ L →\n      ∀ (p : PaperMeanParent T D L), 0 ≤ K₀ → 0 ≤ K₁ → 0 ≤ Ω₀ → 0 ≤ Ω₁ →\n      (∀ t ∈ J(T), ∀ x, ‖p.kinetic t x‖ ≤ K₀) →\n      (∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (p.kinetic t) x‖ ≤ K₁) →\n      (∀ t ∈ J(T), ∀ x, ‖p.vorticity t x‖ ≤ Ω₀) →\n      (∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (p.vorticity t) x‖ ≤ Ω₁) →\n      let cap := C * (D + L + K₀ + K₁ + Ω₀ + Ω₁) ^ (4 * 291 : ℕ)\n      ∃ k : PaperMeanPhysicalCoefficients hT p,\n        (∃ e : ℝ → S ≃L[ℝ] S,\n          (∀ t ∈ J(T), ∀ v : S, e t v = P ((k.K t).coefficientMul v.val)) ∧\n          ∀ t ∈ J(T), ‖((e t).symm : S →L[ℝ] S).comp P‖ ≤ cap) ∧\n        ∀ src : ℝ → C½, ContinuousOn src J(T) →\n        ∃ (s : PaperMeanIntegratedSolution T k.K k.Ω src) (φ : Pressure) (Gφ : ℝ → C½),\n  …",
+            "line": 273,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L273"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paper_mean_inverse_smooth_force_of_flow",
+        "module": "Euler.Torus.Paper.MeanFlowAdapter"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paper_mean_inverse_smooth_force_of_flow",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_mean_inverse_smooth_force_of_flow {T D L : ℝ} {U f : Velocity} {X : ℝ → Velocity}\n    (hT : 0 < T) (hT₁ : T ≤ 1) (hD₁ : 1 ≤ D) (hL₀ : 0 ≤ L)\n    (hX : IsLabelFlowOn U X J(T))\n    (hU : ContDiffOn ℝ ∞ (Function.uncurry U) LiftSlab(T))\n    (hper : ∀ t ∈ J(T), SpatiallyPeriodic (U t))\n    (hdiv : ∀ t ∈ J(T), ∀ x, divergence (U t) x = 0)\n    (hD : ∀ t ∈ J(T), ∀ a, ‖fderiv ℝ (X t 0) (X 0 t a)‖ ≤ D)\n    (hL : ∀ t ∈ J(T), ∀ x, ‖fderiv ℝ (U t) x‖ ≤ L)\n    (hsharp : ∀ t ∈ J(T), ∀ a w,\n      ⟪endpointHessian (fderiv ℝ (U t) (X 0 t a))\n        (derivWithin (fun r => fderiv ℝ (U r) (X 0 r a)) J(T) t) w, w⟫_ℝ ≤ ‖w‖ ^ 2)\n    (hf : ContDiffOn ℝ ∞ (Function.uncurry f) LiftSlab(T))\n    (hfper : ∀ t ∈ J(T), SpatiallyPeriodic (f t)) :\n    let force (t : ℝ) (a : Vec3) := f t (X 0 t a)\n  …",
+            "line": 252,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/MeanFlowAdapter.lean",
+            "fragment": "L252"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperSmoothMeanSolution.exists_integratedSolution",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperSmoothMeanSolution.exists_integratedSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PaperSmoothMeanSolution.exists_integratedSolution {T D L : ℝ}\n    (hT : 0 < T) {p : PaperMeanParent T D L} {force : Velocity}\n    (s : PaperSmoothMeanSolution p force) (k : PaperMeanPhysicalCoefficients hT p)\n    (hforce : ContDiffOn ℝ ∞ (Function.uncurry force) LiftSlab(T))\n    (src : ℝ → C½) (hsrc : ContDiffOn ℝ ∞ src J(T))\n    (hSource : ∀ t ∈ J(T), ∀ x,\n      HalfHolder.eval (toUnitTorus x) (src t) = endpointPhysicalForcePrimitive p.F force (t, x)) :\n    ∃ u : PaperMeanIntegratedSolution T k.K k.Ω src,\n      ∀ t ∈ J(T), ∀ x, HalfHolder.eval (toUnitTorus x) (u.velocity t).val = s.velocity t x := by",
+            "line": 500
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L500"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperSmoothMeanSolution.strong_label_equation",
+        "module": "Euler.Torus.Paper.PhysicalMeanStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperSmoothMeanSolution.strong_label_equation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PaperSmoothMeanSolution.strong_label_equation {T D L : ℝ} (hT : 0 < T)\n    {p : PaperMeanParent T D L} {force : Velocity} (s : PaperSmoothMeanSolution p force)\n    {t : ℝ} (ht : t ∈ J(T)) (x : Vec3) :\n    let a := toUnitTorus x\n    let F := p.F (t, a)\n    p.kinetic t x (derivWithin (fun r => s.velocity r x) J(T) t) + gradient (s.pressure t) x =\n      F.adjoint (force t x) - (2 : ℝ) • F.adjoint (p.M (t, a) (F (s.velocity t x))) := by",
+            "line": 788
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalMeanStatements.lean",
+            "fragment": "L788"
+          }
+        }
+      }
+    }
+  ]
+}

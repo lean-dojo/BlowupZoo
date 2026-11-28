@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="On the torus of any dimension d ≥ 2, for every divergence-free initial velocity in L² with zero mean there are infinitely many global weak solutions of the Euler equations without force, continuous in time with values in L² with the weak topology. Their kinetic energy is bounded and tends to…" name="description"/>
+<title>Euler on the torus: infinitely many weak solutions for every L² datum · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Euler on the torus: infinitely many weak solutions for every L² datum · The zoo · BlowupZoo" property="og:title"/>
+<meta content="On the torus of any dimension d ≥ 2, for every divergence-free initial velocity in L² with zero mean there are infinitely many global weak solutions of the Euler equations without force, continuous in time with values in L² with the weak topology. Their kinetic energy is bounded and tends to…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-nonuniqueness.html">Nonuniqueness of weak solutions</a></p>
+<h1>Euler on the torus: infinitely many weak solutions for every <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span> datum</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> nonuniqueness</span><span>not formalized</span><span>Wiedemann, 2011</span></p>
+<p class="lead">On the torus of any dimension <span class="tex"><span data-latex="d \ge 2"><i>d</i> ≥ 2</span></span>, for every divergence-free initial velocity in <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span> with zero mean there are infinitely many global weak solutions of the Euler equations without force, continuous in time with values in <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span> with the weak topology. Their kinetic energy is bounded and tends to zero as <span class="tex"><span data-latex="t \to \infty"><i>t</i> → ∞</span></span>. These solutions satisfy no form of the energy inequality: the energy increases discontinuously at time zero.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\partial_t v + \nabla\cdot(v\otimes v) + \nabla p = 0, " data-display="true">∂<sub><i>t</i></sub><i>v</i> + ∇ · (<i>v</i> ⊗ <i>v</i>) + ∇<i>p</i> = 0,</span></span><span class="tex"><span data-latex=" \nabla\cdot v = 0" data-display="true">∇ · <i>v</i> = 0</span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd><span class="tex"><span data-latex="d \ge 2"><i>d</i> ≥ 2</span></span></dd><dt>Domain</dt><dd>the torus <span class="tex"><span data-latex="[0,2\pi]^d">[0, 2<i>π</i>]<sup><i>d</i></sup></span></span> with periodic conditions</dd><dt>Boundary</dt><dd>none</dd><dt>Force</dt><dd>none</dd><dt>Dissipation</dt><dd>none</dd><dt>Data</dt><dd>every divergence-free initial velocity in <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span> with zero mean</dd><dt>Kind</dt><dd>nonuniqueness<small>A theorem: more than one solution of the stated class from the same data, or a flexibility theorem of convex integration, such as a solution with a prescribed energy profile.</small></dd><dt>Scope</dt><dd>all data of a class<small>Every datum, or every solution, of the class the statement names.</small></dd><dt>Method</dt><dd>convex integration<small>A subsolution with the given datum comes from the fractional heat equation <span class="tex"><span data-latex="\partial_t v + (-\Delta)^{1/2} v = 0">∂<sub><i>t</i></sub><i>v</i> + (−Δ)<sup>1/2</sup><i>v</i> = 0</span></span>, solved in Fourier series; the subsolution criterion of De Lellis and Székelyhidi then gives the solutions.</small></dd><dt>Year</dt><dd>2011</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: the subsolution criterion of De Lellis and Székelyhidi (a Baire category argument for a differential inclusion) on the torus, and the fractional heat semigroup in Fourier series; PDEAtlas has neither the criterion nor Euler solution classes on the torus, and no fractional Laplacian.</p>
+<p class="note"><a href="../open/index.html#open-euler-weak-existence-all-data">An open entry</a> of priority 3.</p>
+<p>Wiedemann's note (2011) says that existence of a weak solution whose energy never exceeds the initial energy is known for an <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span>-dense set of data only, not for every datum. For smooth data, infinitely many such solutions would contradict weak-strong uniqueness.</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">uses the method of</span><a href="euler-admissible-nonuniqueness.html">Euler: the energy inequalities do not give uniqueness for some bounded data</a><span class="note">The proof builds a subsolution with the given datum and applies the subsolution criterion of that paper.</span></li><li><span class="type">see also</span><a href="euler-young-measures-weak-solutions.html">Euler in <span class="tex"><span data-latex="\mathbb{R}^d">ℝ<sup><i>d</i></sup></span></span>: weak solutions generate every measure-valued solution; dense wild data</a><span class="note">Without the energy inequality Wiedemann's theorem gives weak solutions for every datum, as this paper recalls; with it, the corollary gives existence and nonuniqueness for an <span class="tex"><span data-latex="L^2"><i>L</i><sup>2</sup></span></span>-dense set of data, and the authors call a larger set a delicate issue.</span></li><li><span class="type">its method is used by</span><a href="euler-symmetry-breaking-dissipative.html">3D Euler: dissipative weak solutions that start two-dimensional and become 3D</a><span class="note">The solutions come from Theorem 2 of Wiedemann's existence paper, a form of the subsolution criterion of De Lellis and Székelyhidi, applied to a subsolution that does not depend on <span class="tex"><span data-latex="x_3"><i>x</i><sub>3</sub></span></span> and a prescribed energy density that depends on <span class="tex"><span data-latex="x_3"><i>x</i><sub>3</sub></span></span> for <span class="tex"><span data-latex="t &gt; 0"><i>t</i> &gt; 0</span></span>.</span></li></ul>
+<p class="note"><a href="index.html#zoo-euler-weak-existence-all-data">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>E. Wiedemann, <em>Existence of weak solutions for the incompressible Euler equations</em>, Ann. Inst. H. Poincaré C Anal. Non Linéaire 28 (2011), no. 5, 727–730. <a href="https://arxiv.org/abs/1102.3614v1">arXiv:1102.3614v1</a>. <a href="https://doi.org/10.1016/j.anihpc.2011.05.002">doi:10.1016/j.anihpc.2011.05.002</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="euler-young-measures-weak-solutions.html"><span>Before in the family</span>Euler in <span class="tex"><span data-latex="\mathbb{R}^d">ℝ<sup><i>d</i></sup></span></span>: weak solutions generate every measure-valued solution; dense wild data</a><a class="next" href="euler-vortex-sheet-flat.html"><span>After in the family</span>Euler: infinitely many admissible solutions from the flat vortex sheet</a></nav>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 23,
+        "rect": [0.117158, 0.28262, 0.462611, 0.026576]
+      },
+      "title": "Statement A.3: Appendix B: from data on a mesh of cells",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.117158, 0.28262, 0.157411, 0.28262, 0.157411, 0.309196, 0.117158, 0.309196],
+            [0.17041, 0.28262, 0.579769, 0.28262, 0.579769, 0.309196, 0.17041, 0.309196]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.extendedCertificate_of_cell_system_condition",
+        "module": "NavierStokes.Unforced.CellReduction.CellLayerBreakdownClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.extendedCertificate_of_cell_system_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem extendedCertificate_of_cell_system_condition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k)\n    (h : CellSystemCondition D X R T Y N B) : ExtendedCertificateHypothesis :=",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CellReduction/CellLayerBreakdownClosed.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.breakdownOnSpaceAndTorus_of_cell_system_condition",
+        "module": "NavierStokes.Unforced.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.breakdownOnSpaceAndTorus_of_cell_system_condition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdownOnSpaceAndTorus_of_cell_system_condition {k : ℕ} {C : Type} {nE nM : ℕ} (D : CellLayerData k C nE nM)\n    (X : Instance.InstanceData k C nE nM) (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R)\n    (Y : CellLayerEntries D R T) (N : CoerciveNumbers) (B : ReductionEntries k)\n    (h : CellSystemCondition D X R T Y N B) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 961
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Solution.lean",
+            "fragment": "L961"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_cellSystem",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_cellSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_cellSystem (h : CellSystemCondition D X R T Y N B) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "informal-hou-wang-yang:a13",
+  "kind": "lemma",
+  "note": "Statement A.13 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 38,
+        "rect": [0.117158, 0.389444, 0.356674, 0.026576]
+      },
+      "title": "Statement A.13: An enclosure of an eigenvalue",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.389444, 0.168409, 0.389444, 0.168409, 0.41602, 0.117158, 0.41602],
+            [0.181408, 0.389444, 0.473832, 0.389444, 0.473832, 0.41602, 0.181408, 0.41602]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo",
+        "module": "NavierStokes.Nonuniqueness.Eigenvalue.EigenvalueEnclosure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Eigenvalue.exists_unstable_eigen_mem_Ioo",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_eigen_mem_Ioo :\n    ∃ μ ∈ Set.Ioo (21 / 200 : ℝ) (3 / 25), ∃ v : H, v ≠ 0 ∧ Stationary.divergenceCLM v = 0 ∧\n      Nonuniqueness.IsOddAxisymmetric (Stationary.representative v) ∧\n      Nonuniqueness.WeakEigenEquation exactProfile μ v :=",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Eigenvalue/EigenvalueEnclosure.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    }
+  ]
+}

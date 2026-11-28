@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-5-text-explicit-datum",
+  "kind": "theorem",
+  "note": "Chapter 1 states the theorem of level 5 from an explicit datum in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/fluid-blowup-ladder.pdf",
+      "sha256": "37a3c97214cd49b8783bc94168e5e643bc544c0bcc4ce7705490942dff2d5cfe",
+      "citation": {
+        "id": "fluid-blowup-ladder",
+        "type": "report",
+        "title": "The blowup ladder, levels 0 to 9"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.098044, 0.682152, 0.806499, 0.085029]
+      },
+      "title": "Level 5, chapter 1, from an explicit datum",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "fluid-blowup-ladder",
+          "bytes": 616278,
+          "physical_page_count": 14,
+          "quads": [
+            [0.098044, 0.682152, 0.903631, 0.682152, 0.903631, 0.705027, 0.098044, 0.705027],
+            [0.098044, 0.697246, 0.901966, 0.697246, 0.901966, 0.721289, 0.098044, 0.721289],
+            [0.098631, 0.712341, 0.901363, 0.712341, 0.901363, 0.738232, 0.098631, 0.738232],
+            [0.098631, 0.729211, 0.901354, 0.729211, 0.901354, 0.752086, 0.098631, 0.752086],
+            [0.098631, 0.744306, 0.904543, 0.744306, 0.904543, 0.767181, 0.098631, 0.767181]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "forced_boussinesq_affine_core_blowup",
+        "module": "AffineCore.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "forced_boussinesq_affine_core_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forced_boussinesq_affine_core_blowup : AffineCore.External.Theorem1 :=",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Solution.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    }
+  ]
+}

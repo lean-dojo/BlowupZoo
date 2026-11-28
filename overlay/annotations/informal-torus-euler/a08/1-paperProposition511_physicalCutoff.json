@@ -1,0 +1,90 @@
+{
+  "id": "informal-torus-euler:a08",
+  "kind": "lemma",
+  "note": "Statement A.8 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.117158, 0.087206, 0.37199, 0.026576]
+      },
+      "title": "Statement A.8: Proposition 5.11: the truncation",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.087206, 0.157411, 0.087206, 0.157411, 0.113782, 0.117158, 0.113782],
+            [0.17041, 0.087206, 0.489148, 0.087206, 0.489148, 0.113782, 0.17041, 0.113782]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperProposition511_physicalCutoff",
+        "module": "Euler.Torus.Paper.PhysicalCutoff"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperProposition511_physicalCutoff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperProposition511_physicalCutoff {ψ : Vec3 → ℝ}\n    (hEven : Function.Even ψ) (hSupport : ∀ ξ, 2 < ‖ξ‖ → ψ ξ = 0)\n    (hSmooth : ContDiff ℝ ∞ ψ) (hUnit : ∀ ξ, ‖ξ‖ ≤ 1 → ψ ξ = 1) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ P : ℕ, 2 ≤ P → ∃ K : ℝ, 0 ≤ K ∧\n      ∀ {T Λ stepBound : ℝ} {V RV : Velocity} {pU : Pressure}\n        (_hT : 0 < T) (_hΛ : 1 ≤ Λ) (approximatePressure : ℝ → EndpointSmoothPotential),\n        ContDiffOn ℝ ∞ (Function.uncurry V) Lift(T) →\n        ContDiffOn ℝ ∞ (Function.uncurry RV) Lift(T) →\n        (∀ t ∈ Slab(T), SpatiallyPeriodic (V t)) →\n        (∀ t ∈ Slab(T), SpatiallyPeriodic (RV t)) →\n        (∀ t ∈ Slab(T), Function.Odd (V t)) →\n        (∀ t ∈ Slab(T), ∀ x, divergence (V t) x = 0) →\n        (∀ t ∈ Slab(T), ∀ x, momentumResidual (Slab(T)) V (fun r => (approximatePressure r).lift) t x = RV t x) →\n        (∀ t ∈ Slab(T), ContDiff ℝ 2 (pU t)) →\n  …",
+            "line": 204,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/PhysicalCutoff.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.TruncatedChildStage",
+        "module": "Euler.Torus.Induction.TruncatedChildStage"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.TruncatedChildStage",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TruncatedChildStage (T Λ : ℝ) (ψ : Vec3 → ℝ)\n    (V RV : Velocity) where\n  approximateTorus : ℝ → C(Labels, Vec3)\n  approximateResidualTorus : ℝ → C(Labels, Vec3)\n  torusVelocity : ℝ → C(Labels, Vec3)\n  pressure : Pressure\n  approximate_rep : ∀ t ∈ Icc 0 T, ∀ x, approximateTorus t (toUnitTorus x) = V t x\n  approximateResidual_rep : ∀ t ∈ Icc 0 T, ∀ x,\n    approximateResidualTorus t (toUnitTorus x) = RV t x\n  cutoff : ∀ t z, torusVelocity t z = realVectorFourierCutoff ψ Λ (approximateTorus t) z\n  smooth_velocity : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => torusVelocity z.1 (toUnitTorus z.2))\n    (Icc 0 T ×ˢ (univ : Set Vec3))\n  odd_velocity : ∀ t ∈ Icc 0 T, Function.Odd (fun x => torusVelocity t (toUnitTorus x))\n  divergence_free : ∀ t ∈ Icc 0 T, ∀ x, divergence (fun y => torusVelocity t (toUnitTorus y)) x = 0\n  velocity_band : ∀ t ∈ Icc 0 T, RealTorusFourierBand (2 * Λ) (torusVelocity t)\n  smooth_pressure : ContDiffOn ℝ ∞ (Function.uncurry pressure) (Icc 0 T ×ˢ (univ : Set Vec3))\n  periodic_pressure : ∀ t ∈ Icc 0 T, SpatiallyPeriodic (pressure t)\n  mean_zero_pressure : ∀ t ∈ Icc 0 T, (∫ x in centeredCell, pressure t x) = 0\n  poisson : ∀ t ∈ Icc 0 T, ∀ x, divergence (gradient (pressure t)) x =\n    -LinearMap.trace ℝ Vec3 ((fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x).comp\n      (fderiv ℝ (fun y => torusVelocity t (toUnitTorus y)) x)).toLinearMap\n  projected_eq : ∀ t ∈ Icc 0 T,\n    momentumResidual (Icc 0 T) (fun r x => torusVelocity r (toUnitTorus x)) pressure t =\n      closedSlabLerayMomentum 0 T (fun r x => torusVelocity r (toUnitTorus x)) t\n  residual_cutoff : ∀ t ∈ Icc 0 T,\n    momentumResidual (Icc 0 T) (fun r x => torusVelocity r (toUnitTorus x)) pressure t =\n      truncatedEulerProjectedResidual periodicLerayHolderLift ψ Λ\n        (approximateTorus t) (approximateResidualTorus t)",
+            "line": 334
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Induction/TruncatedChildStage.lean",
+            "fragment": "L334"
+          }
+        }
+      }
+    }
+  ]
+}

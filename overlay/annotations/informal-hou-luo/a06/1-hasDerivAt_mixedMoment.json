@@ -1,0 +1,89 @@
+{
+  "id": "informal-hou-luo:a06",
+  "kind": "lemma",
+  "note": "Statement A.6 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.117158, 0.141218, 0.274727, 0.026576]
+      },
+      "title": "Statement A.6: The second inequality, $J' \\ge (2/L^2) I^2$",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.117158, 0.141218, 0.157411, 0.141218, 0.157411, 0.167794, 0.117158, 0.167794],
+            [0.17041, 0.141218, 0.391885, 0.141218, 0.391885, 0.167794, 0.17041, 0.167794]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.hasDerivAt_mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.hasDerivAt_mixedMoment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun s ↦ mixedMoment L (ω · s) (θ · s))\n      (2 / π * ∫ x in (0 : ℝ)..(L / 2),\n        (-(logSinePotential L (ω · t) x * deriv (θ · t) x) * ω x t +\n          (θ x t - θ 0 t) * (deriv (θ · t) x - logSinePotential L (ω · t) x * deriv (ω · t) x)) *\n            cot (π * x / L)) t := by",
+            "line": 608
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L608"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.IsSolution.le_deriv_mixedMoment",
+        "module": "HouLuo.Functional"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.IsSolution.le_deriv_mixedMoment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_deriv_mixedMoment (h : IsSolution L T ω θ) (hL : 0 < L)\n    (h₀ : IsAdmissible L (ω · 0) (θ · 0)) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    2 / L ^ 2 * moment L (θ · t) ^ 2 ≤ deriv (fun s ↦ mixedMoment L (ω · s) (θ · s)) t := by",
+            "line": 646
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Functional.lean",
+            "fragment": "L646"
+          }
+        }
+      }
+    }
+  ]
+}

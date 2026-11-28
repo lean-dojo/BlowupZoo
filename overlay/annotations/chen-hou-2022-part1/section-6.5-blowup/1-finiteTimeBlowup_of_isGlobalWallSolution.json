@@ -1,0 +1,85 @@
+{
+  "id": "ch1:section-6.5:blowup",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Lean proves the passage that the paper takes from [20]: from a global rescaled solution near the truncated profile and smooth data near the wall, the lift to the cylinder is a classical solution on [0, T) whose angular vorticity is unbounded as t → T⁻.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 121,
+        "rect": [0.155556, 0.880796, 0.688886, 0.03326]
+      },
+      "title": "Part I, Section 6.5: from stability to blowup in the cylinder",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.175092, 0.880796, 0.844442, 0.880796, 0.844442, 0.898962, 0.175092, 0.898962],
+            [0.155556, 0.897836, 0.804235, 0.897836, 0.804235, 0.914056, 0.155556, 0.914056]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
+        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteTimeBlowup_of_isGlobalWallSolution (h : IsGlobalWallSolution P χ ν C₀ ω₀ θ₀ Q v Tp J)\n    (hχ : IsTruncationCutoff χ) (hcl : 0 ≤ P.spatialRate) (hC₀ν : C₀ * ν ≤ 1 / 16)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0) {x : ℝ^2} (hx : 0 < x 1)\n    (hxν : ‖x‖ < ν) (hxp : 200 * (energyThreshold : ℝ) < |P.vorticity x|)\n    {k : ℕ} {α : ℝ≥0} (hk : 9 ≤ k) (hslices : HasWallSlicesOn k α Q Tp)\n    {ωp ap : ℝ^2 → ℝ} (hωp : ContDiff ℝ ∞ ωp) (hap : ContDiff ℝ ∞ ap)\n    (hωpodd : ∀ y, ωp (PDE.Common.coordinateReflection 0 y) = -ωp y)\n    (hapeven : ∀ y, ap (PDE.Common.coordinateReflection 0 y) = ap y)\n    (hsupp : ∀ y : ℝ^2, 1 / 16 ≤ ‖y‖ → ωp y = 0 ∧ ap y = 0)\n    (hinit : ∀ y : ℝ^2, 0 ≤ y 1 → Q.vorticity y 0 = ωp y ∧ Q.temperature y 0 = ap y ^ 2) :\n    FiniteTimeBlowup := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    }
+  ]
+}

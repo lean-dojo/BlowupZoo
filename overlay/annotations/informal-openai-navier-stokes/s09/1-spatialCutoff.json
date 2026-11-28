@@ -1,0 +1,548 @@
+{
+  "id": "informal-openai-navier-stokes:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, The force and the energy: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.11625, 0.452131, 0.335719, 0.060403]
+      },
+      "title": "Section 9: The force and the energy",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.452131, 0.451969, 0.452131, 0.451969, 0.483011, 0.153798, 0.483011],
+            [0.11625, 0.487965, 0.33685, 0.487965, 0.33685, 0.512534, 0.11625, 0.512534]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpatialLocalization.spatialCutoff",
+        "module": "NavierStokes.Iteration.Localization.Spacetime.Spatial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpatialLocalization.spatialCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def spatialCutoff (x : ℝ^3) : ℝ :=\n  cutoffProfile (radialSquare x, x 2)",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Spatial.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TimeLocalization.activatedVelocity",
+        "module": "NavierStokes.Iteration.Localization.Spacetime.Time"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TimeLocalization.activatedVelocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def activatedVelocity (u : VelocityField) : VelocityField :=\n  fun z ↦ timeSwitch z.1 • u z",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Time.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpatialLocalization.supportCylinder",
+        "module": "NavierStokes.Iteration.Localization.Spacetime.Spatial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpatialLocalization.supportCylinder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def supportCylinder : Set ℝ^3 :=\n  {x | radialSquare x ≤ 1 / 16 ∧ |x 2| ≤ 1 / 4}",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Localization/Spacetime/Spatial.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MixedPeriodicAssembly.periodicVelocity_divergence_free",
+        "module": "NavierStokes.Iteration.Mixed.PeriodicAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MixedPeriodicAssembly.periodicVelocity_divergence_free",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem periodicVelocity_divergence_free {A v : VelocityField} {times : Set ℝ}\n    (hA : ContDiffOn ℝ ∞ A (times ×ˢ (univ : Set ℝ^3)))\n    (hv : ContDiffOn ℝ ∞ v (times ×ˢ (univ : Set ℝ^3)))\n    (hd : ∀ t ∈ times, ∀ x, spatialDivergence (SpatialLocalization.cutPotential v) t x = 0)\n    {t : ℝ} (ht : t ∈ times) (x : ℝ^3) :\n    spatialDivergence (periodicVelocity A v) t x = 0 := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Mixed/PeriodicAssembly.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MixedPeriodicAssembly.periodicVelocity_speed_unbounded",
+        "module": "NavierStokes.Iteration.Mixed.PeriodicAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MixedPeriodicAssembly.periodicVelocity_speed_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem periodicVelocity_speed_unbounded {A v : VelocityField}\n    (haxis : Tendsto (fun t : ℝ ↦ ‖velocity A v (t, 0)‖) (𝓝[<] 1) atTop) :\n    SpeedUnboundedAtOne (periodicVelocity A v) := by",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Mixed/PeriodicAssembly.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.JointResidualLimits.boundaryLimits_joint",
+        "module": "NavierStokes.Iteration.Endpoint.JointResidualLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.JointResidualLimits.boundaryLimits_joint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boundaryLimits_joint {f : SpaceTime → V} (hzero : VanishingJointJets f)\n    (hext : AwayExtensions f) (n : ℕ) (x : ℝ^3) :\n    Tendsto (iteratedFDeriv ℝ n f) (𝓝[SpacetimeEndpoint.openPast 1] (1, x))\n      (𝓝 (boundaryLimits f hext x n)) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Endpoint/JointResidualLimits.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpacetimeGluing.smoothExtension",
+        "module": "NavierStokes.Iteration.Endpoint.SpacetimeGluing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpacetimeGluing.smoothExtension",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def smoothExtension (T : ℝ) (f : SpaceTime → V) (hf : ContDiffOn ℝ ∞ f (past T)) :\n    SpaceTime → V :=\n  GenericEndpointExtension.Gluing.smoothExtension T f hf",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Endpoint/SpacetimeGluing.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateFromLimits.force",
+        "module": "NavierStokes.Iteration.Candidate.FromLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateFromLimits.force",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def force : VelocityField :=\n  SpacetimeGluing.smoothExtension 1 (tracedResidual u p L)\n    (tracedResidual_smooth u p hu hp L hlim)",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateFromLimits.force_smooth",
+        "module": "NavierStokes.Iteration.Candidate.FromLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateFromLimits.force_smooth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_smooth : ContDiff ℝ ∞ (force u p hu hp L hlim) :=",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateFromLimits.force_eq_activated_residual",
+        "module": "NavierStokes.Iteration.Candidate.FromLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateFromLimits.force_eq_activated_residual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_eq_activated_residual {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t < 1) (x : ℝ^3) :\n    force u p hu hp L hlim (t, x) =\n      navierStokesResidual (activatedVelocity u) (activatedPressure p) t x := by",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateFromLimits.force_time_support",
+        "module": "NavierStokes.Iteration.Candidate.FromLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateFromLimits.force_time_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_time_support : CompactFutureTimeSupport (force u p hu hp L hlim) :=",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CandidateFromLimits.candidate_properties",
+        "module": "NavierStokes.Iteration.Candidate.FromLimits"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CandidateFromLimits.candidate_properties",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem candidate_properties\n    (huper : UnitSpatialPeriodsOn (Ico (0 : ℝ) 1) u)\n    (hpper : UnitSpatialPeriodsOn (Ico (0 : ℝ) 1) p)\n    (hdiv : ∀ t ∈ Ico (0 : ℝ) 1, ∀ x : ℝ^3, spatialDivergence u t x = 0)\n    (hunbounded : SpeedUnboundedAtOne u) :\n    CandidateProperties (activatedVelocity u) (activatedPressure p) (force u p hu hp L hlim) := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration/Candidate/FromLimits.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.R3CompactCandidate.of_periodic_local_model",
+        "module": "NavierStokes.R3.Candidate.Compact"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.R3CompactCandidate.of_periodic_local_model",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem of_periodic_local_model {u U : VelocityField} {p P : PressureField} {f : VelocityField}\n    (h : CandidateProperties U P f)\n    (hu : ∀ t x, x ∉ supportCylinder → u (t, x) = 0)\n    (hp : ∀ t x, x ∉ supportCylinder → p (t, x) = 0)\n    (heu : ∀ z : SpaceTime, z.2 ∈ PeriodicLocalization.innerCube (1 / 4) → U =ᶠ[𝓝 z] u)\n    (hep : ∀ z : SpaceTime, z.2 ∈ PeriodicLocalization.innerCube (1 / 4) → P =ᶠ[𝓝 z] p) :\n    Properties u p (compactForce f) := by",
+            "line": 214
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Compact.lean",
+            "fragment": "L214"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.R3CompactCandidate.of_localized_fields",
+        "module": "NavierStokes.R3.Candidate.Compact"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.R3CompactCandidate.of_localized_fields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem of_localized_fields {A B : VelocityField} {P : PressureField} {f : VelocityField}\n    (h : CandidateProperties (periodicVelocity A B) (periodicPressure P) f) :\n    Properties (velocity A B) (pressure P) (compactForce f) := by",
+            "line": 270
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Candidate/Compact.lean",
+            "fragment": "L270"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PositiveTimeForce.timeCutoff",
+        "module": "NavierStokes.R3.Candidate.PositiveTimeForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PositiveTimeForce.timeCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def timeCutoff (t : ℝ) : ℝ :=\n  NavierStokes.SmoothCutoffs.cutoff ((8 / 5 : ℝ) * (t - 11 / 16))",
+            "line": 53
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Candidate/PositiveTimeForce.lean",
+            "fragment": "L53"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.PositiveTimeForce.force_compactPositiveTimeSupport",
+        "module": "NavierStokes.R3.Candidate.PositiveTimeForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.PositiveTimeForce.force_compactPositiveTimeSupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_compactPositiveTimeSupport {f : VelocityField} {K : Set ℝ^3}\n    (hK : IsCompact K) (hf : ∀ t x, x ∉ K → f (t, x) = 0) :\n    CompactPositiveTimeSupport (force f) := by",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Candidate/PositiveTimeForce.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.CompactEnergy.uniform_finite_energy",
+        "module": "NavierStokes.R3.Energy.Compact"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.CompactEnergy.uniform_finite_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniform_finite_energy {u f : VelocityField} {p : PressureField} {K : Set ℝ^3}\n    (hK : IsCompact K)\n    (hu : ContDiffOn ℝ ∞ u preSingularDomain)\n    (hp : ContDiffOn ℝ ∞ p preSingularDomain)\n    (hsupp : ∀ t ∈ Ico (0 : ℝ) 1, tsupport (fun x ↦ u (t, x)) ⊆ K)\n    (hf : ContDiff ℝ ∞ f) (hcf : HasCompactSupport f)\n    (hinitial : ∀ x : ℝ^3, u (0, x) = 0)\n    (hdiv : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x, spatialDivergence u t x = 0)\n    (hNS : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ x, navierStokesResidual u p t x = f (t, x)) :\n    ProblemStatement.UniformFiniteEnergy (Ico (0 : ℝ) 1) u := by",
+            "line": 278
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3/Energy/Compact.lean",
+            "fragment": "L278"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.SelectedCandidate.of_localized_fields",
+        "module": "NavierStokes.R3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.SelectedCandidate.of_localized_fields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem of_localized_fields {A B : VelocityField} {P : PressureField} {f : VelocityField}\n    (h : NavierStokes.ProblemStatement.CandidateProperties\n      (R3CompactCandidate.periodicVelocity A B) (R3CompactCandidate.periodicPressure P) f)\n    (hf : ContDiff ℝ ∞ f) :\n    ProblemStatement.CandidateProperties 1\n      (R3CompactCandidate.velocity A B) (R3CompactCandidate.pressure P)\n      (PositiveTimeForce.force (R3CompactCandidate.compactForce f))\n      SpatialLocalization.supportCylinder := by",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest",
+        "module": "NavierStokes.R3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokesR3.SelectedCandidate.selected_candidate_one_with_initial_rest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem selected_candidate_one_with_initial_rest :\n    ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3,\n      ProblemStatement.CandidateProperties 1 u p f K ∧\n        ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3,\n          u (t, x) = 0 ∧ p (t, x) = 0 := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/R3.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    }
+  ]
+}

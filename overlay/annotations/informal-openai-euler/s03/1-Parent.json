@@ -1,0 +1,251 @@
+{
+  "id": "informal-openai-euler:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Following a wave in particle coordinates: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116498, 0.083773, 0.505938, 0.060402]
+      },
+      "title": "Section 3: Following a wave in particle coordinates",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.153798, 0.083773, 0.622436, 0.083773, 0.622436, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.388735, 0.119607, 0.388735, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.Parent",
+        "module": "Euler.Packets.Parent.Data.Frames"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.Parent",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Parent where\n  /-- The lifetime: the parent lives on `[0,T]`. -/\n  T : ℝ\n  /-- The parent has strictly positive lifespan T. -/\n  T_pos : 0 < T\n  /-- The localization length `ℓ ∈ (0,1]`. -/\n  ell : ℝ\n  /-- The parent localization length ℓ is positive. -/\n  ell_pos : 0 < ell\n  /-- The parent localization length ℓ is at most one. -/\n  ell_le_one : ell ≤ 1\n  /-- The displacement `X(t, a) - a` of the flow map. -/\n  displacement : SmoothTimeField (Icc (0 : ℝ) T) ℝ^3 ℝ^3\n  /-- The Lagrangian velocity, the time derivative of `displacement`. -/\n  velocity : SmoothTimeField (Icc (0 : ℝ) T) ℝ^3 ℝ^3\n  /-- The Lagrangian acceleration, the time derivative of `velocity`. -/\n  acceleration : SmoothTimeField (Icc (0 : ℝ) T) ℝ^3 ℝ^3\n  /-- The parent velocity is the time derivative of particle displacement on [0,T], including\n  within derivatives at the endpoints. -/\n  displacement_time : SmoothTimeField.TimeDerivative T T_pos.le displacement velocity\n  /-- The parent acceleration is the time derivative of particle velocity on [0,T], including\n  within derivatives at the endpoints. -/\n  velocity_time : SmoothTimeField.TimeDerivative T T_pos.le velocity acceleration\n  /-- The particle displacement is zero at time zero, so the initial particle map is the\n  identity. -/\n  initial : ∀ x, displacement.field ⟨0,le_rfl,T_pos.le⟩ x=0\n  /-- At every time and rescaled label ℓx, the particle deformation I + ∇displacement has\n  determinant one. -/\n  determinant : ∀ (t : Icc (0 : ℝ) T) x,\n    (operatorMatrix (ContinuousLinearMap.id ℝ ℝ^3+\n      fderiv ℝ (displacement.field t : ℝ^3 → ℝ^3) (ell • x))).det=1",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Parent/Data/Frames.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.LabelData",
+        "module": "Euler.Packets.Parent.Data.LabelData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.LabelData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LabelData (G : Parent) where\n  /-- The label constant, `K_h` in (3.15) of the paper. -/\n  K : ℝ\n  /-- The physical-label constant K is at least one. -/\n  K_one : 1 ≤ K\n  /-- The displacement at each time as a smooth L² field. -/\n  displacement : Icc (0 : ℝ) G.T → SmoothL2Field ℝ^3\n  /-- The Lagrangian velocity at each time as a smooth L² field. -/\n  velocity : Icc (0 : ℝ) G.T → SmoothL2Field ℝ^3\n  /-- The Lagrangian acceleration at each time as a smooth L² field. -/\n  acceleration : Icc (0 : ℝ) G.T → SmoothL2Field ℝ^3\n  /-- The stored smooth L² displacement agrees pointwise with the parent displacement at each\n  time. -/\n  displacement_match : ∀ t x, (displacement t).field x=G.displacement.field t x\n  /-- The stored smooth L² velocity agrees pointwise with the parent Lagrangian velocity at each\n  time. -/\n  velocity_match : ∀ t x, (velocity t).field x=G.velocity.field t x\n  /-- The stored smooth L² acceleration agrees pointwise with the parent Lagrangian acceleration\n  at each time. -/\n  acceleration_match : ∀ t x, (acceleration t).field x=G.acceleration.field t x\n  /-- At every time and order n, the displacement classical block with Sobolev base six is at\n  most K^(n+1)(n!)². -/\n  displacement_bound : ∀ t, HasLabelBound K (displacement t)\n  /-- At every time and order n, the velocity classical block with Sobolev base six is at most\n  K^(n+1)(n!)². -/\n  velocity_bound : ∀ t, HasLabelBound K (velocity t)\n  /-- At every time and order n, the acceleration classical block with Sobolev base six is at\n  most K^(n+1)(n!)². -/\n  acceleration_bound : ∀ t, HasLabelBound K (acceleration t)",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Parent/Data/LabelData.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketParentLabelBounds.HasLabelBound",
+        "module": "Euler.Packets.Parent.Label.Budgets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketParentLabelBounds.HasLabelBound",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def HasLabelBound (K : ℝ) (A : SmoothL2Field ℝ^3) : Prop :=\n  ∀ n, classicalBlockSize basisVector 6 A.toLp A.translation_contDiff n ≤\n    K^(n+1)*(n.factorial : ℝ)^2",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Parent/Label/Budgets.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.ParentPacketFrames.LowBounds",
+        "module": "Euler.Packets.Parent.Data.SourceData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.ParentPacketFrames.LowBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LowBounds (G : Parent) where\n  /-- The lower bound `-Be` on the initial strain outside radius `r`. -/\n  Be : ℝ\n  /-- The lower bound `-Bc` on the initial strain inside radius `r`. -/\n  Bc : ℝ\n  /-- The coefficient of the displacement boundary term, at least `C₁ Bc`. -/\n  L : ℝ\n  /-- The radius separating the core from the exterior, at most `1/4`. -/\n  r : ℝ\n  /-- The upper bound on the curvature quadratic form. -/\n  K : ℝ\n  /-- The exterior initial-strain loss Be is nonnegative. -/\n  Be_nonneg : 0 ≤ Be\n  /-- The core initial-strain loss Bc is nonnegative. -/\n  Bc_nonneg : 0 ≤ Bc\n  /-- The displacement-boundary coefficient L is at least boundaryLocalizationC1*Bc. -/\n  L_lower : boundaryLocalizationC1*Bc ≤ L\n  /-- The core/exterior separation radius r is nonnegative. -/\n  r_nonneg : 0 ≤ r\n  /-- The separation radius r is at most 1/4. -/\n  r_le_quarter : r ≤ 1/4\n  /-- The upper curvature quadratic-form bound K is nonnegative. -/\n  K_nonneg : 0 ≤ K\n  /-- Outside the rescaled core, ‖ℓx‖ ≥ r, the initial-strain quadratic form is bounded below by\n  -Be‖v‖². -/\n  exterior_lower : ∀ x, r ≤ ‖G.ell • x‖ → ∀ v : ℝ^3,\n    -Be*‖v‖^2 ≤ ⟪G.initialStrain.field x v,v⟫_ℝ\n  /-- Inside the rescaled core, ‖ℓx‖ < r, the initial-strain quadratic form is bounded below by\n  -Bc‖v‖². -/\n  core_lower : ∀ x, ‖G.ell • x‖ < r → ∀ v : ℝ^3,\n    -Bc*‖v‖^2 ≤ ⟪G.initialStrain.field x v,v⟫_ℝ\n  /-- At every time and label, the curvature quadratic form is at most K‖v‖². -/\n  curvature_upper : ∀ t x v, ⟪G.curvature.field t x v,v⟫_ℝ ≤ K*‖v‖^2\n  /-- The combined lifespan loss K T²/2 + Be T + boundaryLocalizationC2 Bc r³ T is at most 1/2. -/\n  small : K*(G.T^2/2)+Be*G.T+boundaryLocalizationC2*Bc*r^3*G.T ≤ 1/2",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Parent/Data/SourceData.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.Gevrey.majorant",
+        "module": "Euler.Analysis.Gevrey.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.Gevrey.majorant",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def majorant (R : ℝ) (d n : ℕ) : ℝ :=\n  R ^ (n + d) * ((n + d).factorial : ℝ) ^ 2",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Analysis/Gevrey/Basic.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.SpatialCutoffs.innerCutoff",
+        "module": "Euler.Analysis.Cutoffs.Spatial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.SpatialCutoffs.innerCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def innerCutoff : ℝ^3 → ℝ := tensorCutoff normalizedBump 4",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Analysis/Cutoffs/Spatial.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PeriodicProfile.profile",
+        "module": "Euler.Analysis.Gevrey.PeriodicProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PeriodicProfile.profile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def profile (δ t : ℝ) : ℝ := arctan (sin t / (1 + δ - cos t))",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Analysis/Gevrey/PeriodicProfile.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.PacketPrimaryFactorization.canonicalVelocity",
+        "module": "Euler.Packets.Primary.Construction.Factorization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.PacketPrimaryFactorization.canonicalVelocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def canonicalVelocity (ξ : U) (hs : tsupport innerCutoff ⊆ D.support)\n    (t : ℝ) (x : ℝ^3) : ℝ^3 :=\n  envelopedVelocity τ hτ hτT B 1 zero_lt_one ξ hs t x",
+            "line": 199
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Packets/Primary/Construction/Factorization.lean",
+            "fragment": "L199"
+          }
+        }
+      }
+    }
+  ]
+}

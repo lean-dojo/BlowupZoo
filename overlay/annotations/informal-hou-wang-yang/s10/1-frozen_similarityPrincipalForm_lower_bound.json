@@ -1,0 +1,389 @@
+{
+  "id": "informal-hou-wang-yang:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, From a small residual to an exact profile: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116516, 0.716591, 0.525962, 0.060403]
+      },
+      "title": "Section 10: From a small residual to an exact profile",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.716591, 0.642478, 0.716591, 0.642478, 0.747472, 0.166995, 0.747472],
+            [0.116516, 0.752426, 0.369834, 0.752426, 0.369834, 0.776994, 0.116516, 0.776994]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.frozen_similarityPrincipalForm_lower_bound",
+        "module": "NavierStokes.Nonuniqueness.Correction.FrozenCoefficients"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.frozen_similarityPrincipalForm_lower_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozen_similarityPrincipalForm_lower_bound (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω)\n    {η : ℝ}\n    (hcomp : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -η * ‖v‖ ^ 2 ≤\n      ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n        publishedCompensation.cartesianOperator x v, v⟫)\n    (U : H¹₀(Ω; ℝ^3)) :\n    (1 / 4 - η) * ‖ZeroBoundaryVectorSpace.toLp U‖ ^ 2 +\n      ‖ZeroBoundaryVectorSpace.gradient U‖ ^ 2 ≤\n        similarityPrincipalForm hΩ hb (frozenVelocityCoefficient hΩ hb)\n          (publishedCompensation.cartesianMultiplier Ω) U U := by",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/FrozenCoefficients.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.profileForm_coercive",
+        "module": "NavierStokes.Nonuniqueness.Correction.BallCorrection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.profileForm_coercive",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileForm_coercive (F : Fin 19 → DecayingCoefficients M L)\n    (hF : ∀ j, 0 < (F j).scale) (h : ProfileCertificates F) {ρ : ℝ} (hρ : 32 ≤ ρ)\n    (u : Vb ρ) (hu : u ∈ Nonuniqueness.evenSector ρ) :\n    (Frozen.massCoercivity : ℝ) *\n        ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n      (Frozen.gradientCoercivity : ℝ) *\n        ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 ≤\n      profileForm F hF ρ u u := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/BallCorrection.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Frozen.budget",
+        "module": "NavierStokes.Nonuniqueness.Profile.FrozenParameters"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Frozen.budget",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem budget :\n    (epsU : ℝ) + (Real.sqrt gram * operatorNorm + gram * interactionNorm) * (r0 : ℝ) ^ 2 ≤\n      massCoercivity * r0 := by",
+            "line": 216
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+            "fragment": "L216"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Frozen.gradient_budget",
+        "module": "NavierStokes.Nonuniqueness.Profile.FrozenParameters"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Frozen.gradient_budget",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_budget :\n    (massCoercivity : ℝ) * (r0 : ℝ) ^ 2 ≤ 4 * gradientCoercivity * (r1 : ℝ) ^ 2 := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenParameters.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.exists_solenoidal_transport_correction_of_finiteRank_on",
+        "module": "PDE.Fluid.NavierStokes.FiniteRankCorrection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.exists_solenoidal_transport_correction_of_finiteRank_on",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_solenoidal_transport_correction_of_finiteRank_on {F : Type*} [Fintype F]\n    (S : Submodule ℝ Vσ) (hS : IsClosed (S : Set Vσ))\n    (J : H¹₀(Ω) →L[ℝ] DerivLp n 4 Ω)\n    (hJ : ∀ u, (J u : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω]\n      (baseCoordCLM u : ℝ^n → ℝ))\n    (hinj : Function.Injective J) (hcompact : IsCompactOperator J)\n    (B : Vσ →L[ℝ] StrongDual ℝ Vσ)\n    (R : PiLp 2 (fun _ : Fin n ↦ DerivLp n 4 Ω) →L[ℝ]\n      PiLp 2 (fun _ : Fin n ↦ DerivLp n 4 Ω))\n    (S' : PiLp 2 (fun _ : Fin n ↦ DerivLp n 4 Ω) →L[ℝ]\n      PiLp 2 (fun _ : Fin n × Fin n ↦ DerivLp n 2 Ω))\n    (adv : Vσ → Fin n → H¹(Ω))\n    (hA : ∀ u ∈ S, ∀ i, (R (solenoidalL4Embedding J u) i : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω]\n      (wkpBaseCoordinateCLM (adv u i) : ℝ^n → ℝ))\n  …",
+            "line": 91,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/FiniteRankCorrection.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.FixedPoint.exists_isFixedPt_of_compact_embedding_on",
+        "module": "PDE.Analysis.FixedPoint.Schauder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.FixedPoint.exists_isFixedPt_of_compact_embedding_on",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isFixedPt_of_compact_embedding_on\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (e : H →L[ℝ] E) (he : Function.Injective e) (hcompact : IsCompactOperator e)\n    {s : Set H} (hne : s.Nonempty) (hclosed : IsClosed s) (hconvex : Convex ℝ s)\n    (hbounded : Bornology.IsBounded s) (T : H → H) {C : NNReal}\n    (hmap : MapsTo T s s)\n    (hcontinuous : ∀ u ∈ s, ∀ v ∈ s,\n      ‖e (T u - T v)‖ ≤ C * ‖e (u - v)‖) :\n    ∃ u ∈ s, IsFixedPt T u := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/FixedPoint/Schauder.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.FixedPoint.not_contDiff_unitBall_retraction",
+        "module": "PDE.Analysis.FixedPoint.Brouwer.SmoothObstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.FixedPoint.not_contDiff_unitBall_retraction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_contDiff_unitBall_retraction {n : ℕ} [Fact (0 < n)] {w : ℝ^n → ℝ^n}\n    (hw : ContDiff ℝ 2 w) (hsphere : ∀ x ∈ closedBall (0 : ℝ^n) 1, ‖w x‖ = 1)\n    (hboundary : EqOn w id (sphere (0 : ℝ^n) 1)) : False := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/FixedPoint/Brouwer/SmoothObstruction.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_ball_correction_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.Correction.BallCorrection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_ball_correction_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_ball_correction_of_certificates (F : Fin 19 → DecayingCoefficients M L)\n    (hF : ∀ j, 0 < (F j).scale) (h : ProfileCertificates F) (ρ : ℝ) (hρ : 32 ≤ ρ) :\n    ∃ u ∈ Nonuniqueness.evenSector ρ,\n      ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ≤ (Frozen.r0 : ℝ) ∧\n      ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ≤ (Frozen.r1 : ℝ) ∧\n      ∀ v ∈ Nonuniqueness.evenSector ρ,\n        profileForm F hF ρ u v +\n          IncompressibleFlow.l4Convection (ballL4Inclusion ρ)\n            (ballAdvectingField F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) (v : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) +\n          ContinuousLinearMap.transportPairing\n            (ballAdvectingField F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (ballCorrectionGradient F ρ (solenoidalL4Embedding (ballL4Inclusion ρ) u))\n            (solenoidalL4Embedding (ballL4Inclusion ρ) v) =\n  …",
+            "line": 392,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/BallCorrection.lean",
+            "fragment": "L392"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_weakProfileEquation_of_ball_corrections",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.BallCorrection"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_weakProfileEquation_of_ball_corrections",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_weakProfileEquation_of_ball_corrections {B E : ℝ^3 → ℝ^3}\n    (hB : IsEvenAxisymmetric B) (hBm : AEStronglyMeasurable B volume)\n    (hB2 : LocallyIntegrable (fun x ↦ ‖B x‖ ^ 2) volume)\n    (hE : ∀ φ, IsSolenoidalTestField φ → IsEvenAxisymmetric φ →\n      ∫ x, weakProfileDensity B φ x = ∫ x, ⟪E x, φ x⟫)\n    (q : F → M) (Φ : F → H) (f : F → ℝ^3 → ℝ^3)\n    (hΦ : ∀ j, Stationary.divergenceCLM (Φ j) = 0) (hΦe : ∀ j, Φ j ∈ evenSectorH1)\n    (hΦeq : ∀ j φ, IsSolenoidalTestField φ → IsEvenAxisymmetric φ →\n      ∫ x, ⟪Stationary.representative (Φ j) x, profileAdjoint B φ x⟫ = ∫ x, ⟪f j x, φ x⟫)\n    (ρ₀ : ℝ) (b : ∀ ρ : ℝ, Fin 3 → W^{1,∞}(Metric.ball (0 : ℝ^3) ρ))\n    (hb : ∀ ρ, ρ₀ ≤ ρ → ∀ i, (((b ρ i : WkpAmbientOn 3 1 ∞ (Metric.ball (0 : ℝ^3) ρ))\n      (baseIndex 3 1) : DerivLp 3 ∞ (Metric.ball (0 : ℝ^3) ρ)) : ℝ^3 → ℝ) =ᵐ[domainMeasure 3\n        (Metric.ball (0 : ℝ^3) ρ)] fun x ↦ B x i)\n    (hbdiv : ∀ ρ, ρ₀ ≤ ρ → ∑ i, (b ρ i : WkpAmbientOn 3 1 ∞ (Metric.ball (0 : ℝ^3) ρ))\n  …",
+            "line": 739,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/BallCorrection.lean",
+            "fragment": "L739"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.WeakProfileEquation.of_symmetric_tests",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.Symmetry.SymmetricTests"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.WeakProfileEquation.of_symmetric_tests",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.Nonuniqueness.WeakProfileEquation.of_symmetric_tests\n    {U : ℝ^3 → ℝ^3} (hU : IsEvenAxisymmetric U) (hUm : AEStronglyMeasurable U volume)\n    (hU2 : LocallyIntegrable (fun x ↦ ‖U x‖ ^ 2) volume)\n    (htest : ∀ φ, IsSolenoidalTestField φ → IsEvenAxisymmetric φ →\n      ∫ x, weakProfileDensity U φ x = 0) :\n    WeakProfileEquation U := by",
+            "line": 544
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Symmetry/SymmetricTests.lean",
+            "fragment": "L544"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.ExactProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isExactCorrectionSplit_of_certificates {N K : ℕ}\n    (F : Fin 19 → DecayingCoefficients N K) (hF : ∀ j, 0 < (F j).scale)\n    (h : ProfileCertificates F)\n    (hmap : ∀ g : M, ‖Stationary.massCLM (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (F j).velocityH1 (hF j))‖ ≤ (Frozen.mapNorm : ℝ) * ‖g‖)\n    (hsup : ∀ g : M, ∀ᵐ x ∂volume, ‖Stationary.representative (∑ j,\n      ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (hF j)) x‖ ≤\n        (Frozen.pointwiseMapNorm : ℝ) * ‖g‖)\n    (hgrad : ∀ g : M, ∀ᵐ x ∂volume, gradientNorm (∑ j,\n      ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (hF j)) x ≤\n        (Frozen.gradientMapNorm : ℝ) * ‖g‖) :\n    ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂ :=",
+            "line": 364
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
+            "fragment": "L364"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.profileCertificates",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.profileCertificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileCertificates : ProfileCertificates frozenEvenFields where",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit",
+        "module": "NavierStokes.Nonuniqueness.Proposition1"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isExactCorrectionSplit : ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂ :=",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    }
+  ]
+}

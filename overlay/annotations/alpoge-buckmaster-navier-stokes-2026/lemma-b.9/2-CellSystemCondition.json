@@ -1,0 +1,120 @@
+{
+  "id": "ab-ns:lemma-b.9",
+  "kind": "lemma",
+  "relation": "hasPart",
+  "note": "Breakdown.CertReduction.gapTransferBridgeHolds_proof, Breakdown.CertReduction.formShiftBridgeHolds_proof, Breakdown.CertReduction.frozenFormBridgeHolds_of_convection (close match): The three bridges of the lemma, for all data: bounds of the distances between the profiles give the clause gap_transfer, which is (7.19), and the clause form_shift, the bound c₃″ of the shift of the frozen form; bounds of the reference profile give the clause frozen_form, the bound c₃′. With c₃′ + c₃″ ≤ c₃ the last two give (7.22), as in the proof of the lemma. The third bridge assumes the identity for the convection term, which another module proves. Breakdown.CellLayerSystem.CellSystemCondition (in part): The numbers (B.47) with the inequalities (B.48), as two fields of a cell system: n₀ ≥ sup|W^a_0 − W^r|, n₁ ≥ sup|W^a_α − W^a_0|, bounds m₀ of ∇(W^a_0 − W^r) in L² and m₁ of ∇(W^a_α − W^a_0) in L³ at every time, the inequalities for c_r and c₃″, and the bounds s₋ and n_r of the reference profile with the inequality for c₃′.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 64,
+        "rect": [0.132026, 0.562092, 0.735949, 0.022434]
+      },
+      "title": "Lemma B.9",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    },
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 64,
+        "rect": [0.132026, 0.830432, 0.73595, 0.038894]
+      },
+      "title": "Lemma B.9",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.830432, 0.867976, 0.830432, 0.867976, 0.850568, 0.132026, 0.850568],
+            [0.132026, 0.846277, 0.816037, 0.846277, 0.816037, 0.869326, 0.132026, 0.869326]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs",
+        "lines": [6517, 6522]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  shift_numbers : ShiftNumbersBounded D B.profile B.shift\n  /-- Two nonnegative numbers bound the reference profile, for every `α ∈ K` and every time. The\n  quadratic form of `∇W^r_α` is bounded below at every point: `(∇W^r_α u)·u ≥ -s_- |u|^2` for every\n  vector `u`. The norm of `∇W^r_α` in `L³` is at most `n_r`. With them\n  `s_- / w_* + (2 / 3^{1/2}) n_r / (2 w_*^{1/2}) ≤ c_3'`. -/\n  frozen_form : CertReduction.FrozenFormBounded D.cert B.modelForm",
+            "line": 6517
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6517-L6522"
+          }
+        }
+      }
+    }
+  ]
+}

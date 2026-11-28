@@ -1,0 +1,116 @@
+{
+  "id": "informal-openai-euler:a11",
+  "kind": "lemma",
+  "note": "Statement A.11 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-euler.pdf",
+      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "citation": {
+        "id": "informal-openai-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations: the proof in words"
+      },
+      "location": {
+        "page": 40,
+        "rect": [0.117158, 0.676596, 0.471401, 0.026576]
+      },
+      "title": "Statement A.11: The two statements at the lifespan (§6.3)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-euler",
+          "bytes": 390284,
+          "physical_page_count": 43,
+          "quads": [
+            [0.117158, 0.676596, 0.168409, 0.676596, 0.168409, 0.703172, 0.117158, 0.703172],
+            [0.181408, 0.676596, 0.588559, 0.676596, 0.588559, 0.703172, 0.181408, 0.703172]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+        "module": "Euler.Breakdown.C1Limsup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.maximalGradientNorm_limsup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem maximalGradientNorm_limsup :\n    Filter.limsup (fun t : L.Time ↦ ENNReal.ofReal (L.maximalGradientNorm t))\n      L.endpointFilter = ⊤ :=",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Breakdown/C1Limsup.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.FiniteLifespan.vorticity_lintegral_eq_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vorticity_lintegral_eq_top :\n    (∫⁻ r in Ico (0 : ℝ) L.duration, ENNReal.ofReal (L.maximalVorticityDensity r))=⊤ :=",
+            "line": 311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+        "module": "Euler.LocalTheory.Continuation.BKM.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerOrdinarySobolev.logarithmic_gradient_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem logarithmic_gradient_bound (A : SmoothL2Field ℝ^3)\n    (hdiv : ∀ y, EulerSmoothLimit.divergence A.field y = 0) (W : ℝ)\n    (hW : ∀ y, ‖vectorCurl A.field y‖ ≤ W) (x : ℝ^3) :\n    ‖fderiv ℝ A.field x‖ ≤ logarithmicGradientConstant *\n      (1 + ‖A.toLp‖ + W * Real.log (Real.exp 1 + tensorNorm 3 A)) := by",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/LocalTheory/Continuation/BKM/Basic.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    }
+  ]
+}

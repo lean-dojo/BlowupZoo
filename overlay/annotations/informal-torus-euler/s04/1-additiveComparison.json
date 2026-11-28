@@ -1,0 +1,529 @@
+{
+  "id": "informal-torus-euler:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, How one shear amplifies the next wave: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116498, 0.161408, 0.493983, 0.060403]
+      },
+      "title": "Section 4: How one shear amplifies the next wave",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.161408, 0.610481, 0.161408, 0.610481, 0.192289, 0.153798, 0.192289],
+            [0.116498, 0.197243, 0.342606, 0.197243, 0.342606, 0.221811, 0.116498, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.additiveComparison",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.additiveComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem additiveComparison :\n    ∃ (N p : ℕ) (C : ℝ), 240 ≤ N ∧ 0 ≤ C ∧\n      ∀ {I : Set ℝ} {t₀ T scale : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : PhysicalAmplification I t₀) (k : ℝ → Vec3), 2 ≤ T → 0 < scale →\n      MapsTo w.clock (Icc 0 T) I →\n      (C₀ : ℝ) * w.ratio ≤ 1 → (C₀ : ℝ) * T ^ C₀ * w.errorSize ≤ w.ratio →\n      k t₀ = scale • w.basis t₀ 2 →\n      (∀ t ∈ I, HasDerivWithinAt k (-((w.gradient t).adjoint (k t))) I t) →\n      let K := k ∘ w.clock\n      let e : ℝ → Fin 3 → Space := fun t => w.basis (w.clock t)\n      let S := w.shear\n      let δ := w.errorSize\n      let ε := w.ratio\n      C * T ^ p * δ ≤ 1 / 2 ∧\n  …",
+            "line": 290,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L290"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.referenceModel",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.referenceModel",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem referenceModel {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1) :\n    ∃ (Y e : ℝ → ℝ) (τm : ℝ), Y = referenceY ε e ∧ Y 0 = 1 ∧\n      (∀ τ ∈ Ici 0, HasDerivWithinAt Y (rhs ε τ (Y τ)) (Ici 0) τ) ∧\n      MapsTo e (Ici 0) (Icc 0 (ε / 8)) ∧ (∀ τ ∈ Ici 0, |Y τ| ≤ 1) ∧\n      2 ≤ ε * τm ∧ ε * τm ≤ 3 ∧\n      (∀ τ ∈ Ici 0, Y τ = 0 ↔ τ = τm) ∧\n      (∀ τ ∈ Ico 0 τm, 0 < Y τ) ∧ (∀ τ ∈ Ioi τm, Y τ < 0) ∧\n      (Real.sqrt ε)⁻¹ - 1 ≤ ∫ τ in 0..τm, Y τ := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.finiteComparison",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.finiteComparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteComparison :\n    ∃ N : ℕ, 240 ≤ N ∧\n      ∀ {I : Set ℝ} {t₀ T scale : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : PhysicalAmplification I t₀) {k a : ℝ → Vec3} {Y : ℝ → ℝ},\n      2 ≤ T → 0 < scale → ∀ hclock : MapsTo w.clock (Icc 0 T) I,\n      (C₀ : ℝ) * w.ratio ≤ 1 → (C₀ : ℝ) * T ^ C₀ * w.errorSize ≤ w.ratio →\n      k t₀ = scale • w.basis t₀ 2 →\n      a t₀ = (-w.shear⁻¹) • w.basis t₀ 0 + w.basis t₀ 1 →\n      WaveOn I w.gradient k a → Y 0 = 1 →\n      (∀ τ ∈ Ici 0, HasDerivWithinAt Y (rhs w.ratio τ (Y τ)) (Ici 0) τ) →\n      let K := k ∘ w.clock\n      let A := a ∘ w.clock\n      (∀ τ ∈ Icc 0 T,\n        |Real.log (‖A τ‖ / referenceV Y τ)| ≤ w.ratio ∧\n  …",
+            "line": 544,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L544"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.PaperAffine.finiteReturn",
+        "module": "Euler.Torus.Paper.AffineStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.PaperAffine.finiteReturn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteReturn :\n    ∃ N : ℕ, 240 ≤ N ∧\n      ∀ {I : Set ℝ} {t₀ T scale next : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : PhysicalAmplification I t₀) {k a : ℝ → Vec3} {Y : ℝ → ℝ},\n      2 ≤ T → 0 < scale → MapsTo w.clock (Icc 0 T) I →\n      (C₀ : ℝ) * w.ratio ≤ 1 → (C₀ : ℝ) * T ^ C₀ * w.errorSize ≤ w.ratio →\n      k t₀ = scale • w.basis t₀ 2 →\n      a t₀ = (-w.shear⁻¹) • w.basis t₀ 0 + w.basis t₀ 1 →\n      WaveOn I w.gradient k a → Y 0 = 1 →\n      (∀ τ ∈ Ici 0, HasDerivWithinAt Y (rhs w.ratio τ (Y τ)) (Ici 0) τ) →\n      0 < next → next ≤ w.ratio / 32 → crossingHorizon w.ratio next ≤ T →\n      let ε := w.ratio\n      let H := crossingHorizon ε next\n      let ρ := fun τ => w.physicalEta k a (w.clock τ) / w.physicalNu k a (w.clock τ)\n  …",
+            "line": 618,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/AffineStatements.lean",
+            "fragment": "L618"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.PhysicalAmplification",
+        "module": "Euler.Torus.Amplification.PhysicalAmplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.PhysicalAmplification",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PhysicalAmplification (I : Set ℝ) (t₀ : ℝ) where\n  kp : ℝ → Space\n  ap : ℝ → Space\n  B : ℝ → Space →L[ℝ] Space\n  E : ℝ → Space →L[ℝ] Space\n  compact : IsCompact I\n  activation : t₀ ∈ I\n  older_continuous : ContinuousOn B I\n  error_continuous : ContinuousOn E I\n  trace_zero : ∀ t ∈ I, LinearMap.trace ℝ Space (B t).toLinearMap = 0\n  preceding_data : ∀ t ∈ I, kp t ≠ 0 ∧ ap t ≠ 0 ∧ ⟪kp t, ap t⟫_ℝ = 0\n  preceding_vector : ∀ t ∈ I, HasDerivWithinAt kp (-((B t).adjoint (kp t))) I t\n  preceding_amplitude : ∀ t ∈ I,\n    HasDerivWithinAt ap (affineWaveAmplitudeOperator (B t) (kp t) (ap t)) I t\n  first_coupling_positive : 0 < entry (frame kp ap t₀) (B t₀) 0 1\n  third_coupling_positive : 0 < entry (frame kp ap t₀) (B t₀) 2 1",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/PhysicalAmplification.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.amplificationPhysicalError",
+        "module": "Euler.Torus.Amplification.PhysicalBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.amplificationPhysicalError",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def amplificationPhysicalError (I : Set ℝ) (e : ℝ → Fin 3 → Space)\n    (B E : ℝ → Space →L[ℝ] Space) (ν η r : ℝ) : ℝ :=\n  sSup ((fun t => |entry (e t) (B t) 0 1 / ν - 1|) '' I) +\n  sSup ((fun t => |entry (e t) (B t) 2 1 / η - 1|) '' I) +\n  sSup ((fun t => ‖B t‖) '' I) / r + sSup ((fun t => ‖E t‖) '' I) / ν",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/PhysicalBounds.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.AmplificationWindow",
+        "module": "Euler.Torus.Amplification.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.AmplificationWindow",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure AmplificationWindow (T ε S δ : ℝ) where\n  kp : ℝ → Space\n  ap : ℝ → Space\n  B : ℝ → Space →L[ℝ] Space\n  E : ℝ → Space →L[ℝ] Space\n  timeLower : 2 ≤ T\n  ratioPositive : 0 < ε\n  ratioSmall : ε ≤ 1 / 2\n  shearLower : 1 ≤ S\n  inverseShear : S⁻¹ ≤ 2 * δ\n  errorNonnegative : 0 ≤ δ\n  smallness : 240 * δ * T ^ 6 ≤ 1\n  older_continuous : ContinuousOn B (Icc 0 T)\n  error_continuous : ContinuousOn E (Icc 0 T)\n  trace_zero : ∀ t ∈ Icc 0 T, LinearMap.trace ℝ Space (B t).toLinearMap = 0\n  preceding_data : ∀ t ∈ Icc 0 T, kp t ≠ 0 ∧ ap t ≠ 0 ∧ ⟪kp t, ap t⟫_ℝ = 0\n  preceding_vector : ∀ t ∈ Icc 0 T,\n    HasDerivWithinAt kp (-((B t).adjoint (kp t))) (Icc 0 T) t\n  preceding_amplitude : ∀ t ∈ Icc 0 T, HasDerivWithinAt ap\n    (affineWaveAmplitudeOperator (B t) (kp t) (ap t)) (Icc 0 T) t\n  older_bound : ∀ t ∈ Icc 0 T, ‖B t‖ ≤ δ\n  error_bound : ∀ t ∈ Icc 0 T, ‖E t‖ ≤ δ / S\n  first_coupling : ∀ t ∈ Icc 0 T, |2 * S * entry (frame kp ap t) (B t) 0 1 - 1| ≤ δ\n  third_coupling : ∀ t ∈ Icc 0 T, |2 * S * entry (frame kp ap t) (B t) 2 1 - ε| ≤ δ",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/Assembly.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.moving_waveVector_polynomial_error",
+        "module": "Euler.Torus.Amplification.MovingCoordinateWaveVector"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.moving_waveVector_polynomial_error",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem moving_waveVector_polynomial_error {kp ap k : ℝ → Space}\n    {B E : ℝ → Space →L[ℝ] Space} {ε T δ scale S : ℝ}\n    (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) (hT : 2 ≤ T) (hδ : 0 ≤ δ)\n    (hscale : scale ≠ 0) (hS : 1 ≤ S) (hsmall : 240 * δ * T ^ 6 ≤ 1)\n    (htrace : ∀ t ∈ Icc 0 T, LinearMap.trace ℝ Space (B t).toLinearMap = 0)\n    (hp : ∀ t ∈ Icc 0 T, kp t ≠ 0 ∧ ap t ≠ 0 ∧ ⟪kp t, ap t⟫_ℝ = 0)\n    (hkp : ∀ t ∈ Icc 0 T, HasDerivWithinAt kp (-((B t).adjoint (kp t))) (Icc 0 T) t)\n    (hap : ∀ t ∈ Icc 0 T, HasDerivWithinAt ap\n      (-(B t (ap t)) + (2 * ⟪kp t, B t (ap t)⟫_ℝ / ‖kp t‖ ^ 2) • kp t) (Icc 0 T) t)\n    (hk : ∀ t ∈ Icc 0 T, HasDerivWithinAt k\n      (-((strain (frame kp ap t) (B t) (E t) S (strengthRatio kp ap t)).adjoint (k t))) (Icc 0 T) t)\n    (hk₀ : k 0 = scale • frame kp ap 0 2)\n    (hB : ∀ t ∈ Icc 0 T, ‖B t‖ ≤ δ)\n    (hE : ∀ t ∈ Icc 0 T, ‖E t‖ ≤ δ / S)\n  …",
+            "line": 546,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/MovingCoordinateWaveVector.lean",
+            "fragment": "L546"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingAmplitude.moving_amplitude_perturbed",
+        "module": "Euler.Torus.Amplification.MovingAmplitudeCoefficients"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingAmplitude.moving_amplitude_perturbed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem moving_amplitude_perturbed {kp ap k a : ℝ → Space} {J : Set ℝ}\n    {ε scale S t σratio : ℝ} {B E : Space →L[ℝ] Space} (ht : t ∈ J)\n    (hscale : scale ≠ 0) (hS : S ≠ 0)\n    (htrace : LinearMap.trace ℝ Space B.toLinearMap = 0)\n    (hkp₀ : kp t ≠ 0) (hap₀ : ap t ≠ 0) (hpp : ⟪kp t, ap t⟫_ℝ = 0)\n    (hkp : HasDerivWithinAt kp (-(B.adjoint (kp t))) J t)\n    (hap : HasDerivWithinAt ap\n      (-(B (ap t)) + (2 * ⟪kp t, B (ap t)⟫_ℝ / ‖kp t‖ ^ 2) • kp t) J t)\n    (hZ : Z (frame kp ap) k scale t ≠ 0) (hperp : ⟪k t, a t⟫_ℝ = 0)\n    (ha : let M := strain (frame kp ap t) B E S σratio\n      HasDerivWithinAt a (-(M (a t)) + (2 * ⟪k t, M (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) J t) :\n    let e := frame kp ap\n    let u := U e a S t\n    let v := V e a t\n  …",
+            "line": 439,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/MovingAmplitudeCoefficients.lean",
+            "fragment": "L439"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.AmplificationWindow.matrixError_polynomial_bound",
+        "module": "Euler.Torus.Amplification.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.AmplificationWindow.matrixError_polynomial_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem matrixError_polynomial_bound :\n    ∃ C : ℝ, 0 ≤ C ∧ ∃ p : ℕ, ∀ {T ε S δ scale : ℝ}\n      (w : AmplificationWindow T ε S δ) {k : ℝ → Space}, scale ≠ 0 →\n      k 0 = scale • w.basis 0 2 →\n      (∀ t ∈ Icc 0 T,\n        HasDerivWithinAt k (-((w.gradient t).adjoint (k t))) (Icc 0 T) t) →\n      ∀ t ∈ Icc 0 T, ‖w.matrixError k scale t‖ ≤ C * T ^ p * δ := by",
+            "line": 324
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/Assembly.lean",
+            "fragment": "L324"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ReferenceRiccati.riccati_turning_time",
+        "module": "Euler.Torus.Amplification.ReferenceRiccati"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ReferenceRiccati.riccati_turning_time",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem riccati_turning_time {ε : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1)\n    {Y e : ℝ → ℝ} (hY : ∀ τ ∈ Ici 0, HasDerivWithinAt Y (rhs ε τ (Y τ)) (Ici 0) τ)\n    (hform : Y = referenceY ε e) (he : MapsTo e (Ici 0) (Icc 0 (ε / 8))) :\n    ∃ τm ∈ Icc (2 / ε) (3 / ε), Y τm = 0 ∧\n      (∀ τ ∈ Ico 0 τm, 0 < Y τ) ∧ (∀ τ ∈ Ioi τm, Y τ < 0) := by",
+            "line": 585
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/ReferenceRiccati.lean",
+            "fragment": "L585"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.ReferenceRiccati.riccati_gain_bound",
+        "module": "Euler.Torus.Amplification.ReferenceRiccati"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.ReferenceRiccati.riccati_gain_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem riccati_gain_bound {ε τm : ℝ} (hε : 0 < ε) (hε₁ : ε ≤ 1)\n    (hm : 2 / ε ≤ τm) {Y e : ℝ → ℝ} (hform : Y = referenceY ε e)\n    (he : MapsTo e (Ici 0) (Icc 0 (ε / 8))) (hYc : ContinuousOn Y (Ici 0))\n    (hnonneg : ∀ τ ∈ Icc 0 τm, 0 ≤ Y τ) :\n    (Real.sqrt ε)⁻¹ - 1 ≤ ∫ τ in 0..τm, Y τ := by",
+            "line": 661
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/ReferenceRiccati.lean",
+            "fragment": "L661"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.referenceCouplingNumerators",
+        "module": "Euler.Torus.Amplification.ReferenceCouplings"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.referenceCouplingNumerators",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem referenceCouplingNumerators (ε τ x s e Y : ℝ)\n    (hx : x = ε * τ ^ 2 / 2)\n    (hs : (1 + x ^ 2) * s ^ 2 = 1)\n    (hY : Y = s * (1 + e) - ε * τ * x * s ^ 2 / 2) :\n    (x + ε + 2 * ε * τ * Y = x - ε + 2 * ε * s ^ 2 + 2 * ε * τ * s * (1 + e)) ∧\n    (-1 + ε * x + 2 * (1 + x ^ 2) * Y ^ 2 + 2 * ε * τ * x * Y =\n      1 + 4 * e + 2 * e ^ 2 + ε * x * s ^ 2) := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/ReferenceCouplings.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growingWave_log_and_coupling_comparison",
+        "module": "Euler.Torus.Amplification.Couplings"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growingWave_log_and_coupling_comparison",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_growingWave_log_and_coupling_comparison :\n    ∃ N : ℕ, 240 ≤ N ∧ ∀ {T ε S δ scale : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : AmplificationWindow T ε S δ), 0 < scale →\n      (C₀ : ℝ) * ε ≤ 1 → (C₀ : ℝ) * T ^ C₀ * δ ≤ ε →\n      ∃ k a : ℝ → Space, ∃ Y : ℝ → ℝ,\n        k 0 = scale • w.basis 0 2 ∧ a 0 = (-S⁻¹) • w.basis 0 0 + w.basis 0 1 ∧\n        Y 0 = 1 ∧ (∀ t ∈ Ici 0, HasDerivWithinAt Y (rhs ε t (Y t)) (Ici 0) t) ∧\n        (∀ t ∈ Icc 0 T, HasDerivWithinAt k (-((w.gradient t).adjoint (k t))) (Icc 0 T) t) ∧\n        (∀ t ∈ Icc 0 T,\n          HasDerivWithinAt a (affineWaveAmplitudeOperator (w.gradient t) (k t) (a t)) (Icc 0 T) t) ∧\n        (∀ t ∈ Icc 0 T, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0 ∧\n          |Real.log (‖a t‖ / referenceV Y t)| ≤ ε) ∧\n        (∀ t ∈ Icc 0 T, ε / 2 ≤ w.growingNu k a t) ∧\n        (∀ t ∈ Icc 0 T, Real.sqrt 2 / ε ≤ t →\n  …",
+            "line": 261,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/Couplings.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growth_bound_threshold",
+        "module": "Euler.Torus.Amplification.PhysicalGrowthPropagator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growth_bound_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_growth_bound_threshold :\n    ∃ N : ℕ, 240 ≤ N ∧ ∀ {T ε S δ scale c : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : AmplificationWindow T ε S δ), scale ≠ 0 → 0 < c →\n      (C₀ : ℝ) * T ^ C₀ * δ ≤ ε →\n      ∀ {k a b : ℝ → Space} {Y : ℝ → ℝ},\n        k 0 = scale • w.basis 0 2 →\n        a 0 = c • ((-S⁻¹) • w.basis 0 0 + w.basis 0 1) →\n        (∀ t ∈ Icc 0 T,\n          HasDerivWithinAt k (-((w.gradient t).adjoint (k t))) (Icc 0 T) t) →\n        (∀ t ∈ Icc 0 T,\n          HasDerivWithinAt a (affineWaveAmplitudeOperator (w.gradient t) (k t) (a t)) (Icc 0 T) t) →\n        (∀ t ∈ Icc 0 T,\n          HasDerivWithinAt b (affineWaveAmplitudeOperator (w.gradient t) (k t) (b t)) (Icc 0 T) t) →\n        (∀ t ∈ Icc 0 T, a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0) →\n  …",
+            "line": 347,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/PhysicalGrowthPropagator.lean",
+            "fragment": "L347"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growingWave_crossing",
+        "module": "Euler.Torus.Amplification.Couplings"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.AmplificationWindow.exists_growingWave_crossing",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_growingWave_crossing :\n    ∃ N : ℕ, 240 ≤ N ∧ ∀ {T ε S δ scale next : ℝ} {C₀ : ℕ}, N ≤ C₀ →\n      ∀ (w : AmplificationWindow T ε S δ), 0 < scale →\n      (C₀ : ℝ) * ε ≤ 1 → (C₀ : ℝ) * T ^ C₀ * δ ≤ ε →\n      0 < next → next ≤ ε / 32 → crossingHorizon ε next ≤ T →\n      ∃ k a : ℝ → Space, ∃ Y : ℝ → ℝ,\n        k 0 = scale • w.basis 0 2 ∧ a 0 = (-S⁻¹) • w.basis 0 0 + w.basis 0 1 ∧\n        Y 0 = 1 ∧ (∀ t ∈ Ici 0, HasDerivWithinAt Y (rhs ε t (Y t)) (Ici 0) t) ∧\n        (∀ t ∈ Icc 0 T, HasDerivWithinAt k (-((w.gradient t).adjoint (k t))) (Icc 0 T) t) ∧\n        (∀ t ∈ Icc 0 T,\n          HasDerivWithinAt a (affineWaveAmplitudeOperator (w.gradient t) (k t) (a t)) (Icc 0 T) t) ∧\n        (∀ t ∈ Icc 0 T, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0 ∧\n          |Real.log (‖a t‖ / referenceV Y t)| ≤ ε) ∧\n        (∀ t ∈ Icc 0 T, ε / 2 ≤ w.growingNu k a t) ∧\n  …",
+            "line": 429,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/Couplings.lean",
+            "fragment": "L429"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.PhysicalAmplification.GrowingCrossing",
+        "module": "Euler.Torus.Amplification.PhysicalAmplificationCrossing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.PhysicalAmplification.GrowingCrossing",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GrowingCrossing (T scale Ustar next : ℝ) where\n  waveVector : ℝ → Space\n  amplitude : ℝ → Space\n  referenceSlope : ℝ → ℝ\n  seedFactor : ℝ\n  referenceTurn : ℝ\n  crossing : ℝ\n  seedFactor_pos : 0 < seedFactor\n  slab_in_window : w.activeSlab T ⊆ I\n  initial_waveVector : waveVector t₀ = scale • w.basis t₀ 2\n  initial_amplitude : amplitude t₀ = seedFactor • ((-w.shear⁻¹) • w.basis t₀ 0 + w.basis t₀ 1)\n  waveVector_derivative : ∀ t ∈ w.activeSlab T,\n    HasDerivWithinAt waveVector (-((w.gradient t).adjoint (waveVector t))) (w.activeSlab T) t\n  amplitude_derivative : ∀ t ∈ w.activeSlab T,\n    HasDerivWithinAt amplitude (affineWaveAmplitudeOperator (w.gradient t) (waveVector t) (amplitude t))\n      (w.activeSlab T) t\n  transverse : ∀ t ∈ w.activeSlab T,\n    waveVector t ≠ 0 ∧ amplitude t ≠ 0 ∧ ⟪waveVector t, amplitude t⟫_ℝ = 0\n  peak : IsGreatest ((fun t => ‖amplitude t‖) '' w.activeSlab T) Ustar\n  first_coupling_lower : ∀ t ∈ w.activeSlab T,\n    w.firstCoupling * w.ratio / 2 ≤ w.physicalNu waveVector amplitude t\n  reference_initial : referenceSlope 0 = 1\n  reference_derivative : ∀ t ∈ Ici 0,\n    HasDerivWithinAt referenceSlope (ReferenceRiccati.rhs w.ratio t (referenceSlope t)) (Ici 0) t\n  turning_bounds : referenceTurn ∈ Icc (2 / w.ratio) (3 / w.ratio)\n  turning_zero : referenceSlope referenceTurn = 0\n  crossing_in_bracket : crossing ∈ Icc (w.clock referenceTurn) (w.clock (crossingHorizon w.ratio next))\n  crossing_in_slab : crossing ∈ w.activeSlab T\n  crossing_after_switch : w.clock 1 < crossing\n  crossing_ratio : w.physicalEta waveVector amplitude crossing / w.physicalNu waveVector amplitude crossing = next\n  crossing_least : ∀ t ∈ Icc (w.clock referenceTurn) (w.clock (crossingHorizon w.ratio next)),\n    w.physicalEta waveVector amplitude t / w.physicalNu waveVector amplitude t = next → crossing ≤ t\n  crossing_strength : ∀ t ∈ Icc (w.clock referenceTurn) (w.clock (crossingHorizon w.ratio next)),\n    w.physicalEta waveVector amplitude t / w.physicalNu waveVector amplitude t = next →\n      (Real.exp (-1) / 4) * (Real.sqrt (w.ratio * next))⁻¹ ≤\n        ‖amplitude t‖ * ‖waveVector t‖ / (scale * Ustar) ∧\n      ‖amplitude t‖ * ‖waveVector t‖ / (scale * Ustar) ≤\n        18 * Real.exp 3 * (Real.sqrt (w.ratio * next))⁻¹\n  crossing_coupling_log :\n    |Real.log (w.physicalNu waveVector amplitude crossing / w.firstCoupling)| ≤ 2 * w.ratio\n  early_gain : ∀ t ∈ Icc t₀ (w.clock 1),\n    ‖amplitude t‖ ≤ Real.exp (3 - (Real.sqrt w.ratio)⁻¹) * Ustar",
+            "line": 397
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/PhysicalAmplificationCrossing.lean",
+            "fragment": "L397"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.PhysicalAmplification.exists_growingCrossing",
+        "module": "Euler.Torus.Amplification.PhysicalAmplificationCrossing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.PhysicalAmplification.exists_growingCrossing",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_growingCrossing :\n    ∃ N : ℕ, 240 ≤ N ∧ ∀ {I : Set ℝ} {t₀ T scale Ustar next : ℝ} {C₀ : ℕ},\n      N ≤ C₀ → ∀ (w : PhysicalAmplification I t₀), 2 ≤ T → 0 < scale → 0 < Ustar →\n      MapsTo w.clock (Icc 0 T) I →\n      (C₀ : ℝ) * w.ratio ≤ 1 → (C₀ : ℝ) * T ^ C₀ * w.errorSize ≤ w.ratio →\n      0 < next → next ≤ w.ratio / 32 → crossingHorizon w.ratio next ≤ T →\n      Nonempty (w.GrowingCrossing T scale Ustar next) := by",
+            "line": 452
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/PhysicalAmplificationCrossing.lean",
+            "fragment": "L452"
+          }
+        }
+      }
+    }
+  ]
+}

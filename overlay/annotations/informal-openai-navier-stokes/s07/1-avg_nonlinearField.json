@@ -1,0 +1,549 @@
+{
+  "id": "informal-openai-navier-stokes:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, The mean corrections: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116498, 0.623314, 0.294003, 0.060401]
+      },
+      "title": "Section 7: The mean corrections",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.623314, 0.410501, 0.623314, 0.410501, 0.654195, 0.153798, 0.654195],
+            [0.116498, 0.659147, 0.332824, 0.659147, 0.332824, 0.683715, 0.116498, 0.683715]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LiftedMeanResidual.MeanHypotheses.avg_nonlinearField",
+        "module": "NavierStokes.Mean.Local.LiftedResidual"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LiftedMeanResidual.MeanHypotheses.avg_nonlinearField",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem MeanHypotheses.avg_nonlinearField {U : Set D} {c : CorrectionState.Context D}\n    {u : CorrectionState.State D}\n    (H : MeanHypotheses U c u) (n : ℕ) {x : D} (hx : x ∈ U) (i : Fin 3) :\n    avg (fun p ↦ nonlinearField c u n p i) x =\n      meanExpression (c.operators.epsilon n) c.operators.radius (radialVector c.operators n)\n        (axialVector c.operators n) (temporalVector c.operators n) (tripleVector u.mean n)\n        (u.pressure n) (fun j k ↦ stateFlux c u j k n) x i := by",
+            "line": 1148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Local/LiftedResidual.lean",
+            "fragment": "L1148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TransportPrimitive.transport_compactIntegral",
+        "module": "NavierStokes.Profiles.Radial.Primitives.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TransportPrimitive.transport_compactIntegral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transport_compactIntegral [CompleteSpace F] {a b M : ℝ} {v : E}\n    {f : ℝ × E → F} {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)\n    (hf : ContDiff ℝ ∞ f) (hs : RadialAlias.RadiallySupported a b f)\n    (z : ℝ × E) :\n    fixedDeriv (1, M • v) (compactIntegral χ M v f) z =\n      f z - deriv χ z.1 • totalIntegral M v f z := by",
+            "line": 332
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Profiles/Radial/Primitives/Transport.lean",
+            "fragment": "L332"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GaugeAliasDecay.meanClass_compactAlias_superflat",
+        "module": "NavierStokes.Mean.Gauge.Bounds.AliasDecay"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GaugeAliasDecay.meanClass_compactAlias_superflat",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem meanClass_compactAlias_superflat {coord a b h Mbase α : ℝ} (U : SlowRegion coord)\n    (ha : 0 < a) (hab : a < b) {cL cR : ℝ} (hcL : 0 < cL) (hcR : 0 < cR)\n    (hh : 0 < h) (hM : Mbase ≠ 0) (index : ℕ → ℕ) (D : ℕ)\n    (hgap : ∀ n, ChartScales.nativeIndex h n ≤ index n + D)\n    (L : ℕ → ℝ) (hL : ∀ n, 1 ≤ L n) (hS : ∀ n, ChartScales.S n ≤ L n)\n    {f : ℕ → Point Plane → ℝ}\n    (hf : ∀ n, ContDiffOn ℝ ∞ (f n) (PhysicalMeanDomain.slowDomain U.carrier))\n    (hs : ∀ n, SupportedGauge a b (qLength coord) U.carrier (f n))\n    (hp : ∀ n, PhysicalMeanDomain.PeriodicOn U.carrier (f n))\n    (hm : ∀ n s, s ∈ U.carrier → PressureStream.pressureMass (f n) s = 0)\n    (hclass : MeanClass (movingStripData U a b cL cR ha hcL hcR (ChartScales.epsilon h) L\n      (ChartScales.epsilon_pos h) (ChartScales.epsilon_le_one h hh.le) hL) α f) (β : ℝ) :\n    MeanClass (movingStripData U a b cL cR ha hcL hcR (ChartScales.epsilon h) L\n      (ChartScales.epsilon_pos h) (ChartScales.epsilon_le_one h hh.le) hL) β\n  …",
+            "line": 470,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Gauge/Bounds/AliasDecay.lean",
+            "fragment": "L470"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PressureStream.meanPressure_bar_hasDerivAt",
+        "module": "NavierStokes.Mean.Pressure.Stream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PressureStream.meanPressure_bar_hasDerivAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanPressure_bar_hasDerivAt {d a b M : ℝ}\n    (ha : 0 < a) (hab : a < b) (hd : 0 < d) (v : Plane)\n    {f : Lift S → ℝ} (hf : ContDiff ℝ ∞ f) (hs : RadialAlias.RadiallySupported a b f)\n    (hp : TorusPeriodicLift f) (s : S) (r : ℝ) :\n    HasDerivAt (fun R ↦ torusAverage (meanPressure d a b M hab v f) (R, s))\n      (torusAverage f (r, s) - rho a b hab r * pressureMass f s) r := by",
+            "line": 653
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Pressure/Stream.lean",
+            "fragment": "L653"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PressureStream.stream_divergence_zero",
+        "module": "NavierStokes.Mean.Pressure.Stream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PressureStream.stream_divergence_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stream_divergence_zero {Ψ : ℝ × E → ℝ} {k : ℝ → ℝ} (v w : E)\n    {p : ℝ × E} (hΨ : ContDiffAt ℝ 2 Ψ p) (hk : DifferentiableAt ℝ k p.1)\n    (hr : p.1 ≠ 0) :\n    graphDivergence k v w (streamBeta w Ψ) (streamGamma k v Ψ) p = 0 := by",
+            "line": 366
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Pressure/Stream.lean",
+            "fragment": "L366"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PressureStream.streamGamma_bar_eq_desired",
+        "module": "NavierStokes.Mean.Pressure.Stream"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PressureStream.streamGamma_bar_eq_desired",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem streamGamma_bar_eq_desired {d a b M : ℝ}\n    (ha : 0 < a) (hab : a < b) (hd : 0 < d) (v : Plane)\n    {γd : Lift S → ℝ} (hγ : ContDiff ℝ ∞ γd) (hs : RadialAlias.RadiallySupported a b γd)\n    (hp : TorusPeriodicLift γd)\n    (hm : ∀ s : S, (∫ r, r * torusAverage γd (r, s)) = 0) (p : ℝ × S) :\n    torusAverage (streamGamma (physicalSpeed d M) (0, v)\n      (streamPotential d a b M (0, v) γd)) p = torusAverage γd p := by",
+            "line": 755
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Pressure/Stream.lean",
+            "fragment": "L755"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.StateMomentBalances.integrated_angular_along",
+        "module": "NavierStokes.Mean.Moments.StateMomentBalances"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.StateMomentBalances.integrated_angular_along",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrated_angular_along {a b : ℝ} (ε : ℝ) (z t : S)\n    {v radialFlux axialFlux virtualFlux : (ℝ × S → ℝ)}\n    (hv : SmoothShell a b v) (hr : SmoothShell a b radialFlux)\n    (hz : SmoothShell a b axialFlux) (hT : SmoothShell a b virtualFlux)\n    (hmass : radialMoment 2 v = 0) (p : S) :\n    radialMoment 2 (angularBalanceAlong ε z t v radialFlux axialFlux virtualFlux) p =\n      ε * fderiv ℝ (radialMoment 2 axialFlux) p z := by",
+            "line": 555
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Moments/StateMomentBalances.lean",
+            "fragment": "L555"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.StateMomentBalances.integrated_axial_along",
+        "module": "NavierStokes.Mean.Moments.StateMomentBalances"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.StateMomentBalances.integrated_axial_along",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrated_axial_along {a b : ℝ} (ε : ℝ) (z t : S)\n    {γ radialFlux axialFlux virtualFlux : (ℝ × S → ℝ)}\n    (hγ : SmoothShell a b γ) (hr : SmoothShell a b radialFlux)\n    (hz : SmoothShell a b axialFlux)\n    (hT : SmoothShell a b virtualFlux)\n    (hmass : radialMoment 1 γ = 0) (p : S) :\n    radialMoment 1 (axialBalanceAlong ε z t γ radialFlux axialFlux virtualFlux) p =\n      ε * fderiv ℝ (radialMoment 1 axialFlux) p z := by",
+            "line": 591
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Moments/StateMomentBalances.lean",
+            "fragment": "L591"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GaugeMomentBalances.state_angular_moment",
+        "module": "NavierStokes.Mean.Gauge.Balance.MomentBalances"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GaugeMomentBalances.state_angular_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem state_angular_moment {coord a b : ℝ} (U : SlowRegion coord)\n    (ha : 0 < a) (hab : a < b) (r : ReconstructionData)\n    (ε fast : ℕ → ℝ) (z t v : Plane) (c : Context Point) (u : State Point)\n    (ho : c.operators = nativeOperators r ε fast z t v)\n    (H : MovingAngularInputs U a b c u)\n    (hmass : ∀ n s, s ∈ U.carrier → CorrectionState.radialMoment 2 u.mean.angular n s = 0)\n    (n : ℕ) {s : Plane} (hs : s ∈ U.carrier) :\n    CorrectionState.radialMoment 2 (u.thetaResidual c) n s =\n      ε n * fderiv ℝ (CorrectionState.thetaDefect c u n) s z := by",
+            "line": 575
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Gauge/Balance/MomentBalances.lean",
+            "fragment": "L575"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GaugeMomentBalances.reconstructed_state_axial_moment",
+        "module": "NavierStokes.Mean.Gauge.Balance.MomentBalances"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GaugeMomentBalances.reconstructed_state_axial_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem reconstructed_state_axial_moment {coord : ℝ} (U : SlowRegion coord)\n    (g : VariableGaugeMean.GaugeData Plane) (ha : 0 < g.radial.inner) (hd : 0 < g.radial.exponent)\n    (hg : ∀ n, g.length n = VariableGaugeMean.qLength coord)\n    (ε fast : ℕ → ℝ) (z t v : Plane) (c : Context Point) (u : State Point)\n    (ho : c.operators = nativeOperators g.radial ε fast z t v)\n    (H : MovingAxialInputs U g.radial.inner g.radial.outer c u)\n    (hf : MovingField U g.radial.inner g.radial.outer (u.gr c))\n    (hmass : ∀ n s, s ∈ U.carrier → CorrectionState.radialMoment 1 u.mean.axial n s = 0)\n    (n : ℕ) {s : Plane} (hs : s ∈ U.carrier) :\n    CorrectionState.radialMoment 1\n        ((VariableGaugeMean.reconstructState g c u).axialResidual c) n s =\n      ε n * fderiv ℝ (axialDebtPotential g c u n) s z := by",
+            "line": 596
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Gauge/Balance/MomentBalances.lean",
+            "fragment": "L596"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalSignedRequest.requestedStress",
+        "module": "NavierStokes.Waves.Signed.Request"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalSignedRequest.requestedStress",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def requestedStress (P : SignedStressPrimitive.Patch) (coord : ℝ)\n    (c : CorrectionState.Context Point) (u : CorrectionState.State Point) :\n    ℕ → Point → Vec2 :=\n  fun n x ↦ ![SignedStressPrimitive.physicalBarSigma P 2 (SimilarityCoordinates.coordinateQ coord)\n      (u.thetaResidual c n) (x.1, x.2.1),\n    SignedStressPrimitive.physicalBarSigma P 1 (SimilarityCoordinates.coordinateQ coord)\n      (u.axialResidual c n) (x.1, x.2.1)]",
+            "line": 609
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Signed/Request.lean",
+            "fragment": "L609"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TemporalMeanUpdate.temporalInverse_solves",
+        "module": "NavierStokes.Mean.Updates.TemporalMeanUpdate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TemporalMeanUpdate.temporalInverse_solves",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem temporalInverse_solves {f : PressureStream.Lift S → ℝ} (hf : ContDiff ℝ ∞ f)\n    (hp : PressureStream.TorusPeriodicLift f)\n    (hm : ∀ p, PressureStream.torusAverage f p = 0) (z : PressureStream.Lift S) :\n    PressureStream.graphDz ((0 : S), vector .temporal) (temporalInverse f) z = f z := by",
+            "line": 495
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/TemporalMeanUpdate.lean",
+            "fragment": "L495"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TemporalMeanUpdate.desiredIncrement_zeroMean",
+        "module": "NavierStokes.Mean.Updates.TemporalMeanUpdate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TemporalMeanUpdate.desiredIncrement_zeroMean",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem desiredIncrement_zeroMean (h : ℝ) (n : ℕ) {f : PressureStream.Lift S → ℝ}\n    (hf : ContDiff ℝ ∞ f) (hp : PressureStream.TorusPeriodicLift f) (p : ℝ × S) :\n    PressureStream.torusAverage (desiredIncrement h n f) p = 0 := by",
+            "line": 552
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/TemporalMeanUpdate.lean",
+            "fragment": "L552"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.FiveRowRank.five_rows",
+        "module": "NavierStokes.Mean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.FiveRowRank.five_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem five_rows (lam C a b : ℝ) (d : Debt) (hlam : 0 < lam) (hC : C ≠ 0)\n    (ha : 0 < a) (hab : a < b) :\n    FiveRows (background lam C) (fun _ ↦ 0) d\n      (deltaV lam C a b d) (gamma lam C a b d) := by",
+            "line": 371
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean.lean",
+            "fragment": "L371"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MeanRankUpdate.physical_five_rows",
+        "module": "NavierStokes.Mean.Updates.RankScaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MeanRankUpdate.physical_five_rows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_five_rows {lam C a b ell U : ℝ} (hlam : 0 < lam) (hC : C ≠ 0)\n    (ha : 0 < a) (hab : a < b) (hell : 0 < ell) (hU : U ≠ 0) (d : Debt) :\n    FiveRowRank.FiveRows (background lam C ell U) (fun _ ↦ 0) d\n      (angularIncrement lam C a b ell U d) (desiredAxialIncrement lam C a b ell U d) := by",
+            "line": 149
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/RankScaling.lean",
+            "fragment": "L149"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MeanRankUpdate.meanClass_chartAngular_chartAxial",
+        "module": "NavierStokes.Mean.Updates.RankUpdate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MeanRankUpdate.meanClass_chartAngular_chartAxial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem meanClass_chartAngular_chartAxial (s : WeightedClasses.StripData ChartPoint)\n    {coord A B lam a b qlo qhi rlo rhi α : ℝ} (hc : 0 < coord) (hc1 : coord < 1)\n    (ha : 0 < a) (hab : a < b) (hB : B ≠ 0) (hqlo : 0 < qlo)\n    (hT : ∀ p ∈ s.domain, chartInput p ∈ PhysicalCoordinateBounds.positiveTime)\n    (hq : ∀ p ∈ s.domain, chartQ coord p ∈ Icc qlo qhi)\n    (hR : ∀ p ∈ s.domain, p.1 ∈ Icc rlo rhi)\n    (hz : ∃ δ : ℝ, 0 < δ ∧ ∀ p ∈ s.domain, p ∈ supportBand a b qlo qhi → δ ≤ s.zeta p)\n    {d : ℕ → ChartPoint → Debt} (hd : WeightedClasses.UnweightedClass s α d) :\n    WeightedClasses.MeanClass s α (fun n ↦ chartAngular coord A B lam a b (d n)) ∧\n      WeightedClasses.MeanClass s α (fun n ↦ chartAxial coord A B lam a b (d n)) := by",
+            "line": 326
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Updates/RankUpdate.lean",
+            "fragment": "L326"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalRankDefect.defects_after_solved_rows_on",
+        "module": "NavierStokes.Mean.Local.RankDefect"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalRankDefect.defects_after_solved_rows_on",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem defects_after_solved_rows_on (n : ℕ) {p : P} (hp : p ∈ U)\n    (hrows : linearRows o base h n p = -defects o base m W n p) :\n    defects o base (updated m h) W n p = remainders o base m h W n p := by",
+            "line": 352
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Local/RankDefect.lean",
+            "fragment": "L352"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalRankDefect.RankGeometry.debt_eq_remainders",
+        "module": "NavierStokes.Mean.Local.RankDefect"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalRankDefect.RankGeometry.debt_eq_remainders",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem debt_eq_remainders {a b : ℝ} (ha : 0 < a) (hab : a < b) (hU : IsOpen U)\n    (hleft : ∀ n x, x ∈ U → a ≤ r.length n x * r.inner)\n    (hright : ∀ n x, x ∈ U → r.length n x * r.outer ≤ b)\n    (axial : P × Plane) (hop : LocalOperators U c.operators)\n    (hb : SmoothTriple (positiveDomain U) c.base) (hm : LocalTriple a b U u.mean)\n    (hW : ∀ i j, LocalShell a b U (u.covariance i j))\n    (hV : IsSlowOn U c.base.angular) (hG : IsSlowOn U c.base.axial)\n    (n : ℕ) {x : P} (hx : x ∈ U) :\n    CorrectionState.debt c (VariableGaugeMean.rankStageState g r axial c u) n x =\n      remainders c.operators c.base u.mean\n          (VariableGaugeMean.rankIncrementState g r axial c u) u.covariance n x := by",
+            "line": 832
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Local/RankDefect.lean",
+            "fragment": "L832"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.MeanChartCompatibility.stateDebt_eq_sourceDebt",
+        "module": "NavierStokes.Mean.Stage.ChartCompatibility"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.MeanChartCompatibility.stateDebt_eq_sourceDebt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stateDebt_eq_sourceDebt (c : CorrectionState.Context (PressureStream.Lift S))\n    (u : CorrectionState.State (PressureStream.Lift S)) (n : ℕ) (s : S) :\n    CorrectionState.debt c u n s =\n      sourceDebt (u.gr c n)\n        ((MeanIncrementBounds.thetaAxial c.base u.mean + u.covariance 2 1) n)\n        ((MeanIncrementBounds.axialAxial c.base u.mean + u.covariance 2 2) n) s := rfl",
+            "line": 598
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Mean/Stage/ChartCompatibility.lean",
+            "fragment": "L598"
+          }
+        }
+      }
+    }
+  ]
+}

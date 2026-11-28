@@ -1,0 +1,144 @@
+{
+  "id": "informal-openai-navier-stokes:a08",
+  "kind": "lemma",
+  "note": "Statement A.8 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 56,
+        "rect": [0.117158, 0.799109, 0.352865, 0.026575]
+      },
+      "title": "Statement A.8: Proposition 9.9: the local field",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.799109, 0.157411, 0.799109, 0.157411, 0.825684, 0.117158, 0.825684],
+            [0.17041, 0.799109, 0.470023, 0.799109, 0.470023, 0.825684, 0.17041, 0.825684]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GermCandidateAssembly.exists_gapped_witness_of_finite_stages",
+        "module": "NavierStokes.Iteration"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GermCandidateAssembly.exists_gapped_witness_of_finite_stages",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_gapped_witness_of_finite_stages (upper : ℝ) (bandFloor : ℕ)\n    {qbig C : ℝ} (hqbig : 0 < qbig)\n    (initial : VelocityField) (stages : ℕ → VelocityField)\n    (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig))\n    (pInitial : PressureField) (pStages : ℕ → PressureField)\n    (E : StageEstimates F.data.h qbig\n      (potentialStages H v upper bandFloor initial stages) (LocalAngularDiagonal.rawSeries D)\n      (pressureStages H v upper bandFloor pInitial pStages))\n    (hInitial : MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig initial)\n    (hStages : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig (stages j))\n    (hDirect : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig\n      (LocalAngularDiagonal.rawSeries D j))\n    (hpInitial : MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig pInitial)\n    (hpStages : ∀ j, MixedDiagonalExtensions.SublevelShrinkingSupport F.data.h C qbig (pStages j))\n  …",
+            "line": 341,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.GermCandidateAssembly.origin_blowup",
+        "module": "NavierStokes.Iteration"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.GermCandidateAssembly.origin_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem origin_blowup (upper : ℝ) (bandFloor : ℕ) {qbig : ℝ}\n    (hqbig : 0 < qbig) (initial : VelocityField) (stages : ℕ → VelocityField)\n    (D : ℕ → DirectAngularDiagonal.AngularData (LocalAngularDiagonal.localSlowDomain F.data.h qbig))\n    (hInitial : AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) initial)\n    (hStages : ∀ j, AxisZeroOn (MixedAxisPreservation.localDomain F.data.h qbig) (stages j))\n    {scales : ℕ → ℝ} (hs : Tendsto scales atTop atTop) :\n    Tendsto (fun t : ℝ ↦ ‖MixedPeriodicAssembly.velocity\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (potentialStages H v upper bandFloor initial stages))\n      (SolenoidalDiagonal.potentialSum scales (PhysicalWaveSum.physicalQ F.data.h)\n        (LocalAngularDiagonal.rawSeries D)) (t, 0)‖) (𝓝[<] 1) atTop := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Iteration.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SelectedCandidateAssembly.selected_witness",
+        "module": "NavierStokes.Actual.Iteration.Candidate.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SelectedCandidateAssembly.selected_witness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem selected_witness :\n    Witness SelectedCandidateConstruction.selectedBudget\n      SelectedCandidateConstruction.selectedThreshold\n      SelectedCandidateConstruction.selectedThreshold_geometry :=",
+            "line": 1065
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Actual/Iteration/Candidate/Assembly.lean",
+            "fragment": "L1065"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.LocalPaper.local_theorem",
+        "module": "NavierStokes.Local"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.LocalPaper.local_theorem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem local_theorem :\n    ∃ h qstar Xa Xext heatNormalization : ℝ,\n      ∃ A D u : VelocityField, ∃ p : PressureField,\n        Properties h qstar Xa Xext heatNormalization A D u p := by",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Local.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    }
+  ]
+}

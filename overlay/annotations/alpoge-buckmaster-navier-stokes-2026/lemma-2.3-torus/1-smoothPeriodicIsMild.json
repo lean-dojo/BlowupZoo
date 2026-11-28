@@ -1,0 +1,108 @@
+{
+  "id": "ab-ns:lemma-2.3:torus",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: On the torus Lean argues in the other direction: a smooth solution whose velocity and pressure are periodic is a mild solution in V on every [0, T] (smoothPeriodicIsMild, from the bound of the kernel and seven rules for Fourier coefficients that other modules prove), and two mild solutions with the same value at the initial time agree (mildUniqueness). A smooth solution with periodic velocity is given a periodic pressure in a moving frame first (Breakdown.Periodic.movingFrameReduction).",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.132026, 0.762053, 0.293589, 0.036119]
+      },
+      "title": "Lemma 2.3, on the torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.762053, 0.425615, 0.762053, 0.425615, 0.782562, 0.132026, 0.782562],
+            [0.299958, 0.776368, 0.313413, 0.776368, 0.313413, 0.790305, 0.299958, 0.790305],
+            [0.132026, 0.77797, 0.319693, 0.77797, 0.319693, 0.798172, 0.132026, 0.798172]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.smoothPeriodicIsMild",
+        "module": "NavierStokes.Unforced.Torus.VarConst"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.smoothPeriodicIsMild",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothPeriodicIsMild (hK : KernelSharpBound) (hD : CoefDeriv) (hL : CoefSumSecondPartials)\n    (hG : CoefGradient) (hF : FreqTrSeriesSpec) (hA : CoefAdvection) (hT : CoefTimeDeriv)\n    (hC : ToVContinuous) : SmoothPeriodicIsMild := by",
+            "line": 407
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/VarConst.lean",
+            "fragment": "L407"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Periodic.mildUniqueness",
+        "module": "NavierStokes.Unforced.Torus.Unique"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Periodic.mildUniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mildUniqueness (hK : KernelSharpBound) : MildUniqueness := by",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Torus/Unique.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    }
+  ]
+}

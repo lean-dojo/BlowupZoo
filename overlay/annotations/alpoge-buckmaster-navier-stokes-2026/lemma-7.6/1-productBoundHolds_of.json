@@ -1,0 +1,76 @@
+{
+  "id": "ab-ns:lemma-7.6",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: The bound (7.49) for the product of two fields: for an admissible weight with lower bound w_* and a field u′ whose gradient norm is bounded in time, the product of u and u′ is square integrable over a period, with norm at most c_w‖u‖_w sup_θ‖∇u′(θ)‖_L². It assumes three statements that other modules prove.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 38,
+        "rect": [0.132026, 0.607393, 0.364122, 0.019655]
+      },
+      "title": "Lemma 7.6",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Cert.productBoundHolds_of",
+        "module": "NavierStokes.Unforced.Cert.ProductBound"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Cert.productBoundHolds_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem productBoundHolds_of (h1 : SliceSupBoundHolds) (h2 : ReadingExistsHolds)\n    (h3 : ReadingEnergyHolds) : ProductBoundHolds := by",
+            "line": 391
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ProductBound.lean",
+            "fragment": "L391"
+          }
+        }
+      }
+    }
+  ]
+}

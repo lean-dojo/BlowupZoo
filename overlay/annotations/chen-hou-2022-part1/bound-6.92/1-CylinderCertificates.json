@@ -1,0 +1,117 @@
+{
+  "id": "ch1:bound-6.92",
+  "kind": "proof_step",
+  "relation": "relatedMatch",
+  "note": "The bound of Ŵ₂ enters the cylinder argument through its vorticity. The fifth hypothesis takes the time-integrated weighted norms of the vorticities of the approximate space-time solutions below the numbers bV, which the paper does not print, and finiteRankVorticityBound_of_certificates derives the weighted bound of the vorticity of Ŵ₂ under the bootstrap assumption.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 115,
+        "rect": [0.155556, 0.562138, 0.688886, 0.054979]
+      },
+      "title": "Part I, the bound (6.92) of Ŵ₂",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.17509, 0.562138, 0.844442, 0.562138, 0.844442, 0.579514, 0.17509, 0.579514],
+            [0.155556, 0.577232, 0.818726, 0.577232, 0.818726, 0.593453, 0.155556, 0.593453],
+            [0.256694, 0.59823, 0.36313, 0.59823, 0.36313, 0.617117, 0.256694, 0.617117],
+            [0.375575, 0.59636, 0.500795, 0.59636, 0.500795, 0.617117, 0.375575, 0.617117],
+            [0.513256, 0.59823, 0.743304, 0.59823, 0.743304, 0.616311, 0.513256, 0.616311],
+            [0.7963, 0.598934, 0.844438, 0.598934, 0.844438, 0.615155, 0.7963, 0.615155]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.CylinderCertificates",
+        "module": "Euler.BoundaryBlowup.Stability.NonlinearStability",
+        "lines": [204, 204]
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.CylinderCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  modeVorticity : ModeVorticityCertificates D b",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/NonlinearStability.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
+        "module": "Euler.BoundaryBlowup.Stability.FiniteRankVorticity"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :\n    ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D χ ν₂ CV ν₁' := by",
+            "line": 635
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankVorticity.lean",
+            "fragment": "L635"
+          }
+        }
+      }
+    }
+  ]
+}

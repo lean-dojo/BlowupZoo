@@ -1,0 +1,111 @@
+{
+  "id": "ab-ns:equation-7.33",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Close match: a_j ≥ 0 and, for every j ∈ J, every α ∈ K, every perturbation v and every F ∈ H of period one that is equal modulo gradients to T_S(α) v + (W^a_α·∇)v + (v·∇)W^a_α: |⟨F, ψ_{α,j}⟩_H − (Y(α) ℓ(v))_j| ≤ a_j‖v‖_w.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 34,
+        "rect": [0.132025, 0.444048, 0.517358, 0.046792]
+      },
+      "title": "The adjoint problem, (7.33)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132025, 0.444048, 0.491444, 0.444048, 0.491444, 0.464185, 0.132025, 0.464185],
+            [0.536328, 0.467396, 0.550325, 0.467396, 0.550325, 0.480497, 0.536328, 0.480497],
+            [0.356042, 0.468056, 0.649383, 0.468056, 0.649383, 0.49084, 0.356042, 0.49084],
+            [0.132025, 0.468896, 0.184115, 0.468896, 0.184115, 0.486109, 0.132025, 0.486109]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [444, 444]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  adjointDefect_nonneg : ∀ j ∈ d.adjointSet, 0 ≤ d.adjointDefect j",
+            "line": 444
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L444"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.IsExtendedCertificate",
+        "module": "NavierStokes.Unforced.Cert.ExtendedStatement",
+        "lines": [460, 466]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.IsExtendedCertificate",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  adjoint_defect : ∀ j ∈ d.adjointSet, ∀ q ∈ d.params, ∀ v G H g,\n    IsPerturbation d.symmetries (d.period q) v G H g → ∀ F : ℝ → Space → Space,\n      AEStronglyMeasurable (fun z : ℝ × Space => F z.1 z.2) volume → IsTimePeriodic F →\n      periodLIntegral (fun σ y => ‖F σ y‖ ^ 2) < ⊤ →\n      IsRightSide (d.profile q) d.actuator 0 v G g F →\n      |periodPairing F (d.adjoint j q) - ∑ l, d.coupling q j l * pinValue (d.pin l) G| ≤\n        d.adjointDefect j * Real.sqrt (weightedEnergy d.weightFn G H)",
+            "line": 460
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Cert/ExtendedStatement.lean",
+            "fragment": "L460-L466"
+          }
+        }
+      }
+    }
+  ]
+}

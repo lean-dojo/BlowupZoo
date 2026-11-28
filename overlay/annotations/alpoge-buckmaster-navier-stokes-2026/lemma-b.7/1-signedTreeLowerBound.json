@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:lemma-b.7",
+  "kind": "lemma",
+  "relation": "relatedMatch",
+  "note": "Related: For every signed tree and every real vector x, the quadratic form of the root at x is at most the sum of the forms of the leaves at x. This is the sum of the node inequalities over the tree, the argument by which the lemma bounds ⟨N x, x⟩ from below.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 62,
+        "rect": [0.132026, 0.806148, 0.735949, 0.033635]
+      },
+      "title": "Lemma B.7",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.806148, 0.867975, 0.806148, 0.867975, 0.82343, 0.132026, 0.82343],
+            [0.132026, 0.82257, 0.269304, 0.82257, 0.269304, 0.839783, 0.132026, 0.839783]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.Certificate.signedTreeLowerBound",
+        "module": "NavierStokes.Unforced.CertCell.CertTreeLowerBound"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.Certificate.signedTreeLowerBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem signedTreeLowerBound : SignedTreeLowerBound := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/CertTreeLowerBound.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    }
+  ]
+}

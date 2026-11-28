@@ -1,0 +1,737 @@
+{
+  "id": "informal-openai-navier-stokes:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The auxiliary torus: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.605598, 0.266652, 0.060402]
+      },
+      "title": "Section 5: The auxiliary torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.153798, 0.605598, 0.383168, 0.605598, 0.383168, 0.636479, 0.153798, 0.636479],
+            [0.116516, 0.641431, 0.352849, 0.641431, 0.352849, 0.666, 0.116516, 0.666]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.exists_slotSystem",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.exists_slotSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_slotSystem (D h : ℝ) (hh : 0 ≤ h) (vr vt : Plane) :\n    Nonempty (SlotSystem D h vr vt) := by",
+            "line": 461
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L461"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SlotSystem.wave_cross_zero {D h : ℝ} {vr vt : Plane} (sys : SlotSystem D h vr vt)\n    {L M : SlotColoring.Label} (hL : 1 ≤ L.1) (hM : 1 ≤ M.1) (hne : L ≠ M)\n    {f g : Plane → ℝ} (hf : support f ⊆ slotSet h sys.radius vr vt L)\n    (hg : support g ⊆ slotSet h sys.radius vr vt M) {q : ℝ} (hq : 0 < q)\n    (x : SlotColoring.Position) (Y : Plane) (θ a b : ℝ) (modeL modeM : ℤ)\n    (phaseL phaseM : Plane → ℝ) :\n    wave (a * physicalMask D L q x) (SlotColoring.nativeIndex h L.1) f modeL phaseL Y θ *\n      wave (b * physicalMask D M q x) (SlotColoring.nativeIndex h M.1) g modeM phaseM Y θ = 0 := by",
+            "line": 623
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L623"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotGeometry.cover",
+        "module": "NavierStokes.Torus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotGeometry.cover",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def cover : Plane →L[ℝ] Plane :=\n  (3 • ContinuousLinearMap.fst ℝ ℝ ℝ + ContinuousLinearMap.snd ℝ ℝ ℝ).prod\n    (ContinuousLinearMap.fst ℝ ℝ ℝ + 5 • ContinuousLinearMap.snd ℝ ℝ ℝ)",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ChartScales.radialExponent",
+        "module": "NavierStokes.Torus.Charts.ChartScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ChartScales.radialExponent",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def radialExponent (h : ℝ) : ℝ := 2 * ((1 + h) * rho - h * kappa)",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/ChartScales.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotColoring.nativeIndex",
+        "module": "NavierStokes.Torus.Coloring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotColoring.nativeIndex",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def nativeIndex (h : ℝ) (n : ℕ) : ℕ := ⌊nativeArgument h n⌋₊",
+            "line": 169
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean",
+            "fragment": "L169"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ChartScales.timeCoefficient_bounds",
+        "module": "NavierStokes.Torus.Charts.ChartScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ChartScales.timeCoefficient_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem timeCoefficient_bounds (h : ℝ) (hh : 0 ≤ h) {n : ℕ} (hn : 4 ≤ n) :\n    1 / (Tg * S n) ≤ timeCoefficient h n ∧ timeCoefficient h n ≤ 1 / S n := by",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/ChartScales.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ChartScales.radialCoefficient_bounds",
+        "module": "NavierStokes.Torus.Charts.ChartScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ChartScales.radialCoefficient_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialCoefficient_bounds (h : ℝ) (hh : 0 ≤ h) {n : ℕ} (hn : 4 ≤ n) :\n    epsilon h n ^ (-kappa) * S n ^ (-rho) / Lambda ≤ radialCoefficient h n ∧\n      radialCoefficient h n ≤ epsilon h n ^ (-kappa) * S n ^ (-rho) := by",
+            "line": 205
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/ChartScales.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ChartScales.radialCoefficient_eq",
+        "module": "NavierStokes.Torus.Charts.ChartScales"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ChartScales.radialCoefficient_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialCoefficient_eq (h : ℝ) (n : ℕ) :\n    radialCoefficient h n = epsilon h n ^ (-kappa) * timeCoefficient h n ^ rho := by",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/ChartScales.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.DiophantineGraph.radial_reciprocal_bound",
+        "module": "NavierStokes.Torus.Charts.DiophantineGraph"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.DiophantineGraph.radial_reciprocal_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radial_reciprocal_bound (m n : ℤ) (hmn : m ≠ 0 ∨ n ≠ 0) :\n    |1 / radialSymbol m n| ≤ 6 * (1 + frequencyLength m n) := by",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/DiophantineGraph.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.DiophantineGraph.time_reciprocal_bound",
+        "module": "NavierStokes.Torus.Charts.DiophantineGraph"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.DiophantineGraph.time_reciprocal_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem time_reciprocal_bound (m n : ℤ) (hmn : m ≠ 0 ∨ n ≠ 0) :\n    |1 / timeSymbol m n| ≤ 6 * (1 + frequencyLength m n) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Charts/DiophantineGraph.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SquaredPartition.dyadicMask_sum_sq",
+        "module": "NavierStokes.Torus.Patches.SquaredPartition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SquaredPartition.dyadicMask_sum_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dyadicMask_sum_sq {q : ℝ} (hq : 0 < q) : (∑ᶠ n : ℤ, dyadicMask n q ^ 2) = 1 := by",
+            "line": 387
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Patches/SquaredPartition.lean",
+            "fragment": "L387"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SquaredPartition.physicalSlowMask_sum_sq",
+        "module": "NavierStokes.Torus.Patches.SquaredPartition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SquaredPartition.physicalSlowMask_sum_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physicalSlowMask_sum_sq (D : ℝ) (n : ℕ) (x : SlotColoring.Position) :\n    (∑ᶠ k : SlotColoring.Grid, physicalSlowMask D n k x ^ 2) = 1 :=",
+            "line": 500
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Patches/SquaredPartition.lean",
+            "fragment": "L500"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotColoring.color_proper",
+        "module": "NavierStokes.Torus.Coloring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotColoring.color_proper",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem color_proper (D : ℝ) {L M : Label} (h : Adj D L M) : color L ≠ color M :=",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotColoring.nativeIndex_gap",
+        "module": "NavierStokes.Torus.Coloring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotColoring.nativeIndex_gap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nativeIndex_gap (h : ℝ) (hh : 0 ≤ h) {n m : ℕ}\n    (hn : 1 ≤ n) (hm : 1 ≤ m) (hnm : n ≤ m + 4) (hmn : m ≤ n + 4) :\n    nativeIndex h n ≤ nativeIndex h m + nativeGap h ∧\n      nativeIndex h m ≤ nativeIndex h n + nativeGap h := by",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotGeometry.centers_avoid_covering",
+        "module": "NavierStokes.Torus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotGeometry.centers_avoid_covering",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem centers_avoid_covering (m D : ℕ) (i j : Fin m) (n : ℕ) (hn : n ≤ D)\n    (hij : 0 < n ∨ i ≠ j) : ¬ TorusEq ((cover ^ n) (center m D i)) (center m D j) := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotGeometry.exists_common_radius",
+        "module": "NavierStokes.Torus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotGeometry.exists_common_radius",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_common_radius (m D : ℕ) :\n    ∃ r : ℝ, 0 < r ∧\n      (∀ n ≤ D, ∀ i j : Fin m, 0 < n ∨ i ≠ j →\n        ∀ x ∈ rectangle (center m D i) (2 * r),\n        ∀ y ∈ rectangle (center m D j) (2 * r), ¬ TorusEq ((cover ^ n) x) y) ∧\n      (∀ n ≤ D, ∀ i : Fin m,\n        ∀ x ∈ rectangle (center m D i) (2 * r),\n        ∀ y ∈ rectangle (center m D i) (2 * r),\n          TorusEq ((cover ^ n) x) ((cover ^ n) y) → x = y) := by",
+            "line": 338
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus.lean",
+            "fragment": "L338"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotGeometry.exists_oriented_slots",
+        "module": "NavierStokes.Torus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotGeometry.exists_oriented_slots",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_oriented_slots (m D : ℕ) (a b : Plane) :\n    ∃ r : ℝ, 0 < r ∧\n      (∀ level n, n ≤ D → ∀ i j : Fin m, 0 < n ∨ i ≠ j →\n        Disjoint (liftedSupport level (orientedRectangle (center m D i) a b (2 * r)))\n          (liftedSupport (level + n) (orientedRectangle (center m D j) a b (2 * r)))) ∧\n      (∀ n ≤ D, ∀ i : Fin m,\n        ∀ x ∈ orientedRectangle (center m D i) a b (2 * r),\n        ∀ y ∈ orientedRectangle (center m D i) a b (2 * r),\n          TorusEq ((cover ^ n) x) ((cover ^ n) y) → x = y) := by",
+            "line": 439
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus.lean",
+            "fragment": "L439"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.TorusAverages.squareAverage_covering_iterate",
+        "module": "NavierStokes.Torus.Averages"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.TorusAverages.squareAverage_covering_iterate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem squareAverage_covering_iterate {f : Plane → ℂ}\n    (hf : Continuous f) (hp : UnitPeriodic f) (n : ℕ) :\n    squareAverage (fun z ↦ f (covering^[n] z)) = squareAverage f := by",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Averages.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PhysicalWaveSum.downLift_jet_bound",
+        "module": "NavierStokes.Waves.Physical.Sum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PhysicalWaveSum.downLift_jet_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem downLift_jet_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : LiftPoint → E} (hf : ContDiff ℝ ∞ f) {d Δ m : ℕ} (hd : d ≤ Δ)\n    (y : LiftPoint) {B : ℝ} (hB : 0 ≤ B)\n    (hb : ∀ i ≤ m, ‖iteratedFDeriv ℝ i f (downLift d y)‖ ≤ B) :\n    ∀ i ≤ m, ‖iteratedFDeriv ℝ i (f ∘ downLift d) y‖ ≤ B * coverBound Δ ^ m := by",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Physical/Sum.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.CommonCoverSolve.LinearData.copySolve_deck",
+        "module": "NavierStokes.Torus.CommonCover.Solve"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.CommonCoverSolve.LinearData.copySolve_deck",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem copySolve_deck (k n : Frequency) (p : P) (hp : PeriodicAt d.source p) (Y : Plane) :\n    d.copySolve g hab (k + coverIndex g.gap n) (p, Y + TorusAverages.latticePoint n) =\n      d.copySolve g hab k (p, Y) := by",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/CommonCover/Solve.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PhysicalWaveSum.waveRegion_card_le",
+        "module": "NavierStokes.Waves.Physical.Sum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PhysicalWaveSum.waveRegion_card_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem waveRegion_card_le {D : ℝ} {H : ℕ} {z : ℝ × Position} (hq : 0 < z.1)\n    (s : Finset (WaveIndex H)) (hs : ∀ I ∈ s, z ∈ labelRegion D I.1.val) :\n    s.card ≤ paletteSize * (2 * H + 1) := by",
+            "line": 417
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves/Physical/Sum.lean",
+            "fragment": "L417"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.WeightedClasses.MeanClass",
+        "module": "NavierStokes.Analysis.Calculus.WeightedClasses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.WeightedClasses.MeanClass",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev MeanClass (s : StripData D) (α : ℝ) (f : ℕ → D → E) : Prop :=\n  MemClass s (fun _ x ↦ s.zeta x) α f",
+            "line": 218
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Calculus/WeightedClasses.lean",
+            "fragment": "L218"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.WeightedClasses.WaveClass",
+        "module": "NavierStokes.Analysis.Calculus.WeightedClasses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.WeightedClasses.WaveClass",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev WaveClass (s : StripData D) (P : ℕ → D → ℝ) (α : ℝ)\n    (f : ℕ → D → E) : Prop :=\n  MemClass s (fun n x ↦ Real.sqrt (s.zeta x) * P n x) α f",
+            "line": 222
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Calculus/WeightedClasses.lean",
+            "fragment": "L222"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.WeightedClasses.MemClass.bilinear",
+        "module": "NavierStokes.Analysis.Calculus.WeightedClasses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.WeightedClasses.MemClass.bilinear",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bilinear {u : ℕ → D → F} (hf : MemClass s w α f)\n    (hu : MemClass s v β u) (L : E →L[ℝ] F →L[ℝ] G) :\n    MemClass s (fun n x ↦ w n x * v n x) (α + β)\n      (fun n x ↦ L (f n x) (u n x)) := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Calculus/WeightedClasses.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.WeightedClasses.MemClass.graphDerivative",
+        "module": "NavierStokes.Analysis.Calculus.WeightedClasses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.WeightedClasses.MemClass.graphDerivative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem MemClass.graphDerivative {s : StripData D} {w : ℕ → D → ℝ}\n    {α κ : ℝ} {f : ℕ → D → E} {M : ℕ → ℝ} {a : D → ℝ}\n    (hf : MemClass s w α f) (ha : UnweightedClass s 0 (fun _ ↦ a))\n    (hM : BandBound s (-κ) M) (hκ : 0 ≤ κ) (e v : D) :\n    MemClass s w (α - κ) (graphDerivative M a e v f) := by",
+            "line": 430
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Analysis/Calculus/WeightedClasses.lean",
+            "fragment": "L430"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.HarmonicFields.angularMean_product",
+        "module": "NavierStokes.Torus.Harmonics.Fields.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.HarmonicFields.angularMean_product",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem angularMean_product {α : Type*} (c d : Coefficients α) (k : ℝ) (Φ : α → ℝ)\n    {kp : ℤ} (hkp : kp ≠ 0) (x : α) :\n    angularMean (fun θ ↦ field c k Φ kp (x, θ) * field d k Φ kp (x, θ)) =\n      ∑ j ∈ c.support, c j x * d (-j) x := by",
+            "line": 236
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Harmonics/Fields/Basic.lean",
+            "fragment": "L236"
+          }
+        }
+      }
+    }
+  ]
+}

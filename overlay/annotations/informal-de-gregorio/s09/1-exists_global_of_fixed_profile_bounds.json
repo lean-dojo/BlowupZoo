@@ -1,0 +1,718 @@
+{
+  "id": "informal-de-gregorio:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Why the rescaled solution exists for all time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-gregorio.pdf",
+      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "citation": {
+        "id": "informal-de-gregorio",
+        "type": "report",
+        "title": "An expanding singularity for the De Gregorio model"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116498, 0.195349, 0.555751, 0.060403]
+      },
+      "title": "Section 9: Why the rescaled solution exists for all time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-gregorio",
+          "bytes": 328307,
+          "physical_page_count": 37,
+          "quads": [
+            [0.153798, 0.195349, 0.672249, 0.195349, 0.672249, 0.22623, 0.153798, 0.22623],
+            [0.116498, 0.231184, 0.367797, 0.231184, 0.367797, 0.255752, 0.116498, 0.255752]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds",
+        "module": "DeGregorio.Dynamics.Continuation.GlobalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.exists_global_of_fixed_profile_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.exists_global_of_fixed_profile_bounds\n    {ε : ℝ} (p : LocalInitialization ε) (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ < maxForcingEnergy) :\n    ∃ g : GlobalNormalizedH2Trajectory p.datum, ∀ t ∈ Ico 0 p.duration,\n      (∀ x, g.fields.vorticity x t = p.fields.vorticity x t) ∧\n      (∀ x, g.fields.velocity x t = p.fields.velocity x t) ∧ g.rate t = p.rate t := by",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.exists_normalized_local_trajectory_below_threshold",
+        "module": "DeGregorio.Dynamics.Initialization.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.exists_normalized_local_trajectory_below_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_normalized_local_trajectory_below_threshold :\n    Nonempty (LocalInitialization (Certificates.energyThreshold ^ 2)) :=",
+            "line": 205
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/Basic.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization",
+        "module": "DeGregorio.Dynamics.Initialization.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LocalInitialization (ε : ℝ) where\n  /-- The smooth compact datum. -/\n  datum : ℝ → ℝ\n  /-- Rescaled lifespan. -/\n  duration : ℝ\n  /-- Normalized vorticity and velocity. -/\n  fields : Fields\n  /-- Their common endpoint-normalized rate. -/\n  rate : ℝ → ℝ\n  /-- Smoothness of the initial datum. -/\n  smooth : ContDiff ℝ ∞ datum\n  /-- Compact initial support. -/\n  compact : HasCompactSupport datum\n  /-- Odd initial data. -/\n  odd : Function.Odd datum\n  /-- Initial support has a margin inside the normalized endpoints. -/\n  support : tsupport datum ⊆ Ioo (-10) 10\n  /-- The exact origin polynomial is retained. -/\n  origin_germ : datum =ᶠ[𝓝 0]\n    (((referenceInput exactSlopes).polynomialData referenceMesh).piece 0).eval\n  /-- The canonical slope is retained. -/\n  slope : deriv datum 0 = deriv f 0\n  /-- The perturbation has zero origin slope. -/\n  perturbation_slope : deriv (fun x ↦ datum x - f x) 0 = 0\n  /-- The initial perturbation divided by `x²` belongs to every `Lᵖ`. -/\n  quotient_memLp : ∀ r : ℝ≥0∞,\n    MemLp (fun x ↦ (fields.vorticity x 0 - f x) / x ^ 2) r volume\n  /-- The rescaled PDE, normalization, initial trace, oddness and fixed support. -/\n  trajectory : IsNormalizedLocalTrajectory datum fields rate duration\n  /-- Characteristic stretching preserves the canonical origin slope. -/\n  origin_slope_on_Icc : ∀ τ ∈ Icc 0 duration,\n    deriv (fun x ↦ fields.vorticity x τ) 0 = deriv f 0\n  /-- Characteristic cancellation propagates a second derivative at the origin. -/\n  origin_second_jet : ∀ τ ∈ Icc 0 duration,\n    DifferentiableAt ℝ (deriv (fun x ↦ fields.vorticity x τ)) 0\n  /-- The origin derivative remainder has one linear bound throughout the local interval. -/\n  origin_deriv_bound : ∃ C : ℝ, 0 ≤ C ∧ ∀ τ ∈ Icc 0 duration, ∀ x,\n    ‖deriv (fun y ↦ fields.vorticity y τ) x - deriv f 0‖ ≤ C * |x|\n  /-- The first spatial derivative is jointly continuous on the closed slab. -/\n  continuous_spatial_deriv : Continuous (fun p : ℝ × Icc (0 : ℝ) duration ↦\n    deriv (fun y ↦ fields.vorticity y p.2) p.1)\n  /-- Smooth compact data propagate two classical spatial derivatives. -/\n  spatial_vorticity_two : ∀ τ ∈ Icc 0 duration, ContDiff ℝ 2 (fun y ↦ fields.vorticity y τ)\n  /-- The second vorticity derivative is continuous through both time endpoints. -/\n  continuous_spatial_second_deriv : Continuous (fun p : ℝ × Icc (0 : ℝ) duration ↦\n    deriv (deriv (fun y ↦ fields.vorticity y p.2)) p.1)\n  /-- The second spatial derivative is uniformly bounded on the closed slab. -/\n  spatial_second_deriv_bound : ∃ C ≥ 0, ∀ τ ∈ Icc 0 duration, ∀ x,\n    ‖deriv (deriv (fun y ↦ fields.vorticity y τ)) x‖ ≤ C\n  /-- The normalized Hilbert derivative is continuous on the same closed slab. -/\n  continuous_velocity_deriv : Continuous (fun p : ℝ × Icc (0 : ℝ) duration ↦\n    deriv (fun y ↦ fields.velocity y p.2) p.1)\n  /-- The Hilbert velocity has two classical spatial derivatives. -/\n  spatial_velocity : ∀ τ ∈ Icc 0 duration, ContDiff ℝ 2 (fun y ↦ fields.velocity y τ)\n  /-- The second velocity derivative is continuous through both time endpoints. -/\n  continuous_velocity_second_deriv : Continuous (fun p : ℝ × Icc (0 : ℝ) duration ↦\n    deriv (deriv (fun y ↦ fields.velocity y p.2)) p.1)\n  /-- The weak H² graph of the same normalized vorticity at every closed time. -/\n  sobolevGraph : Icc (0 : ℝ) duration → W^{2,2}(ℝ^1)\n  /-- The Sobolev graph represents the normalized vorticity. -/\n  …",
+            "line": 77,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/Basic.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Iteration.exists_odd_supported_local_solution_of_contDiff",
+        "module": "PDE.Fluid.DeGregorio.Iteration.Picard.CoupledShapeData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Iteration.exists_odd_supported_local_solution_of_contDiff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_odd_supported_local_solution_of_contDiff\n    {S : ℝ} (hS : 0 ≤ S) {w₀ : ℝ → ℝ}\n    (hw₀ : ContDiff ℝ (⊤ : ℕ∞) w₀) (hodd : Function.Odd w₀)\n    (hsupp : Function.support w₀ ⊆ Icc (-S) S) :\n    ∃ (T : ℝ) (hT : 0 < T) (B : NNReal) (W₀ : W^{2,2}((Set.univ : Set (ℝ^1))))\n      (F : C(Icc (0 : ℝ) T,\n        supportedHkBaseBall 1 2 univ\n          (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹'\n            Icc (-(S * Real.exp 2)) (S * Real.exp 2)) B))\n      (c w : ℝ → ℝ → ℝ),\n      IsHkFrozenOutput hT.le F F W₀ w₀ c w ∧\n      IsClassicalSolutionOn 1\n        ⟨w, fun x t ↦ hilbertPVVelocity (fun y ↦ w y t) x⟩ (Ioo 0 T) ∧\n      (∀ t ∈ Icc (0 : ℝ) T,\n  …",
+            "line": 62,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Iteration/Picard/CoupledShapeData.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Iteration.exists_hkFrozen_contraction",
+        "module": "PDE.Fluid.DeGregorio.Iteration.Picard.FixedPoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Iteration.exists_hkFrozen_contraction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_hkFrozen_contraction\n    {B : NNReal} {T S R L : ℝ} (hT : 0 ≤ T) (hS : 0 ≤ S)\n    (hBT : (B : ℝ) * T ≤ 1) (hR : S * Real.exp 2 ≤ R)\n    (hL : 0 ≤ L) (hRL : R < L)\n    (W₀ : W^{2,2}((Set.univ : Set (ℝ^1)))) {w₀ : ℝ → ℝ} (hw₀ : Continuous w₀)\n    (hW₀ : (oneDimensionalPushforwardL2 (wkpBaseCoordinateCLM W₀) : ℝ → ℝ)\n      =ᵐ[volume] w₀)\n    (hsupp₀ : ∀ x, S < |x| → w₀ x = 0)\n    (hbudget : hkTransportH2Bound 1 * ‖W₀‖ ≤ B)\n    (hsmall : ∀ s ∈ Icc 0 T,\n      gronwallBound 0 (5 * (2 * (B : ℝ)))\n        ((2 * (B : ℝ)) * (1 + 2 * L ^ 2)) s ≤ 1 / 2) :\n    ∃ Φ : C(Icc (0 : ℝ) T,\n        supportedHkBaseBall 1 2 univ\n  …",
+            "line": 50,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Iteration/Picard/FixedPoint.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Iteration.IsHkFrozenOutput.exists_normalized_local_trajectory",
+        "module": "DeGregorio.Dynamics.LocalTrajectory.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Iteration.IsHkFrozenOutput.exists_normalized_local_trajectory",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHkFrozenOutput.exists_normalized_local_trajectory\n    {B : NNReal} {T R : ℝ} {hT : 0 ≤ T}\n    {F : C(Icc (0 : ℝ) T,\n      supportedHkBaseBall 1 2 univ\n        (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-R) R) B)}\n    {W₀ : W^{2,2}(ℝ^1)} {w₀ : ℝ → ℝ} {c w : ℝ → ℝ → ℝ}\n    (h : IsHkFrozenOutput hT F F W₀ w₀ c w) (hTpos : 0 < T)\n    (hodd : Function.Odd w₀) (hsupp : Function.support w₀ ⊆ Icc (-10) 10) :\n    ∃ n : LocalEndpointNormalization (hkCurveHilbertVelocity hT F) T,\n      IsNormalizedLocalTrajectory w₀\n        (dynamicallyRescaledFields n.data ⟨w, hkCurveHilbertVelocity hT F⟩)\n        n.data.spatialRate n.duration := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/LocalTrajectory/Basic.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.exists_localEndpointNormalization",
+        "module": "DeGregorio.Dynamics.LocalTrajectory.Clock"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.exists_localEndpointNormalization",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_localEndpointNormalization\n    {u : ℝ → ℝ → ℝ} {T : ℝ} (hT : 0 < T)\n    (hu : Continuous (Function.uncurry u)) (K : NNReal)\n    (hK : ∀ t ∈ Icc 0 T, LipschitzWith K (fun x ↦ u x t)) :\n    Nonempty (LocalEndpointNormalization u T) := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/LocalTrajectory/Clock.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.rescaledTransportResidual_dynamicallyRescaledFields",
+        "module": "PDE.Fluid.DeGregorio.DynamicRescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.rescaledTransportResidual_dynamicallyRescaledFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rescaledTransportResidual_dynamicallyRescaledFields\n    (a : ℝ) (data : DynamicRescalingData) (fields : Fields) (x τ : ℝ)\n    (hlaws : SatisfiesDynamicScaleODEsAt data τ)\n    (hscale : data.spatialScale τ ≠ 0)\n    (hω : DifferentiableAt ℝ (Function.uncurry fields.vorticity)\n      (data.spatialScale τ * x, data.physicalTime τ))\n    (hu : DifferentiableAt ℝ (fun y ↦ fields.velocity y (data.physicalTime τ))\n      (data.spatialScale τ * x)) :\n    rescaledTransportResidual a (dynamicallyRescaledFields data fields)\n        data.spatialRate data.vorticityRate x τ =\n      data.vorticityScale τ ^ 2 *\n        transportResidual a fields (data.spatialScale τ * x) (data.physicalTime τ) := by",
+            "line": 210
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/DynamicRescaling.lean",
+            "fragment": "L210"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "TransportEquation.transport_support_subset_Icc_of_interior",
+        "module": "PDE.Hyperbolic.Transport.Support"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TransportEquation.transport_support_subset_Icc_of_interior",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem transport_support_subset_Icc_of_interior {W b c : ℝ → ℝ → ℝ} {T A B : ℝ} (hT : 0 ≤ T)\n    (hb : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦ b p.1 p.2))\n    (hc : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦ c p.1 p.2))\n    (hWcont : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦ W p.1 p.2)) (K : NNReal)\n    (hK : ∀ t ∈ Icc 0 T, LipschitzWith K (fun x ↦ b x t)) (hA : ∀ t ∈ Icc 0 T, b A t = 0)\n    (hB : ∀ t ∈ Icc 0 T, b B t = 0)\n    (hW : ∀ x t, t ∈ Ioo 0 T → DifferentiableAt ℝ (Function.uncurry W) (x, t))\n    (htransport : ∀ x t, t ∈ Ioo 0 T → deriv (W x) t + b x t * deriv (fun y ↦ W y t) x =\n      c x t * W x t)\n    (hinitial : Function.support (fun x ↦ W x 0) ⊆ Icc A B) :\n    ∀ t ∈ Icc 0 T, Function.support (fun x ↦ W x t) ⊆ Icc A B := by",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Transport/Support.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Iteration.IsHkFrozenOutput.normalized_origin_slope_eq_on_Icc",
+        "module": "DeGregorio.Dynamics.LocalTrajectory.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Iteration.IsHkFrozenOutput.normalized_origin_slope_eq_on_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHkFrozenOutput.normalized_origin_slope_eq_on_Icc\n    (h : IsHkFrozenOutput hT F F W₀ w₀ c w) (hpos : 0 < T)\n    (n : LocalEndpointNormalization (hkCurveHilbertVelocity hT F) T)\n    (hzero : w₀ 0 = 0) {τ : ℝ} (hτ : τ ∈ Icc 0 n.duration) :\n    deriv (fun x ↦ (dynamicallyRescaledFields n.data\n      ⟨w, hkCurveHilbertVelocity hT F⟩).vorticity x τ) 0 = deriv w₀ 0 := by",
+            "line": 134
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/LocalTrajectory/Characteristics.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Iteration.IsHkFrozenOutput.exists_h2_spatialDerivative_of_contDiff",
+        "module": "DeGregorio.Dynamics.LocalTrajectory.SpatialRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Iteration.IsHkFrozenOutput.exists_h2_spatialDerivative_of_contDiff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHkFrozenOutput.exists_h2_spatialDerivative_of_contDiff\n    {B : NNReal} {T R : ℝ} {hT : 0 ≤ T}\n    {f : C(Icc (0 : ℝ) T, supportedHkBaseBall 1 2 univ\n      (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-R) R) B)}\n    {W₀ : W^{2,2}(ℝ^1)} {w₀ : ℝ → ℝ} {c w : ℝ → ℝ → ℝ}\n    (h : IsHkFrozenOutput hT f f W₀ w₀ c w) (hpos : 0 < T)\n    (hw₀ : ContDiff ℝ (⊤ : ℕ∞) w₀) (hc₀ : HasCompactSupport w₀) :\n    ∃ q : Icc (0 : ℝ) T → W^{2,2}(ℝ^1),\n      StronglyMeasurable q ∧ (∃ C ≥ 0, ∀ t, ‖q t‖ ≤ C) ∧\n      ∀ t, realLineRepresentative (lowerOrderCLM (by decide : 1 ≤ 2) (q t)) =\n        deriv (fun x ↦ w x t) := by",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/LocalTrajectory/SpatialRegularity.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.weightedEnergyIntegrable",
+        "module": "DeGregorio.Dynamics.Initialization.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.weightedEnergyIntegrable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.weightedEnergyIntegrable\n    {ε : ℝ} (p : LocalInitialization ε) {τ : ℝ} (hτ : τ ∈ Icc 0 p.duration) :\n    WeightedEnergyIntegrable originCutoff rightCutoff f\n      (fun x ↦ p.fields.vorticity x τ - f x) :=",
+            "line": 222
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/Basic.lean",
+            "fragment": "L222"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.hasDerivAt_weightedEnergySquared",
+        "module": "DeGregorio.Dynamics.Initialization.EnergyEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.hasDerivAt_weightedEnergySquared",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.hasDerivAt_weightedEnergySquared\n    {ε : ℝ} (p : LocalInitialization ε) {τ : ℝ}\n    (hτ : τ ∈ Ioo 0 p.duration) :\n    HasDerivAt (fun t ↦ weightedEnergySquared originCutoff rightCutoff f\n      (fun x ↦ p.fields.vorticity x t - f x))\n      (2 * actualResidualPairing p.fields.vorticity τ) τ := by",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/EnergyEvolution.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.weightedEnergySquared_le_threshold",
+        "module": "DeGregorio.Dynamics.Initialization.Trapping"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.weightedEnergySquared_le_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.weightedEnergySquared_le_threshold\n    {ε : ℝ} (p : LocalInitialization ε) (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (hvX : ∀ x ∈ Ioo 0 10, DifferentiableAt ℝ (deriv u₀) x)\n    (herror : weightedEnergySquared originCutoff rightCutoff f F < maxForcingEnergy) :\n    ∀ τ ∈ Icc 0 p.duration, weightedEnergySquared originCutoff rightCutoff f\n      (fun x ↦ p.fields.vorticity x τ - f x) ≤ energyThreshold ^ 2 := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Initialization/Trapping.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.continuation_weightedEnergySquared_le_threshold",
+        "module": "DeGregorio.Dynamics.Continuation.Trapping"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.continuation_weightedEnergySquared_le_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.continuation_weightedEnergySquared_le_threshold\n    {ε : ℝ} (p : LocalInitialization ε) (a : NormalizedH2Segment p.datum)\n    (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ < maxForcingEnergy)\n    {t : ℝ} (ht : t ∈ Ico 0 a.duration) :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ a.fields.vorticity x t - f₀ x) ≤ energyThreshold ^ 2 := by",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Trapping.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Dynamics.LocalInitialization.global_weightedEnergySquared_le_threshold",
+        "module": "DeGregorio.Dynamics.Continuation.GlobalExistence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Dynamics.LocalInitialization.global_weightedEnergySquared_le_threshold",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocalInitialization.global_weightedEnergySquared_le_threshold\n    {ε : ℝ} (p : LocalInitialization ε)\n    (g : GlobalNormalizedH2Trajectory p.datum) (hε : ε ≤ energyThreshold ^ 2)\n    (nonlocalCert : NonlocalCertificate c₀) (refinedCert : RefinedCertificate)\n    (herror : weightedEnergySquared originCutoff rightCutoff f₀ F₀ < maxForcingEnergy)\n    {t : ℝ} (ht : 0 ≤ t) :\n    weightedEnergySquared originCutoff rightCutoff f₀\n      (fun x ↦ g.fields.vorticity x t - f₀ x) ≤ energyThreshold ^ 2 :=",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/GlobalExistence.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsNormalizedHalfOpenTrajectory.exists_extension",
+        "module": "DeGregorio.Dynamics.Continuation.Extension"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsNormalizedHalfOpenTrajectory.exists_extension",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsNormalizedHalfOpenTrajectory.exists_extension\n    {w₀ : ℝ → ℝ} {fields : Fields} {ρ : ℝ → ℝ} {T M : ℝ}\n    (h : IsNormalizedHalfOpenTrajectory w₀ fields ρ T)\n    {F : ℝ → DerivLp 1 2 univ}\n    (hlocal : ∀ s ∈ Ioo 0 T, ∃ B : NNReal, ∀ t ∈ Icc 0 s,\n      F t ∈ supportedHkBaseBall 1 2 univ\n        (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-10) 10) B)\n    (hrep : ∀ t ∈ Ico 0 T,\n      (oneDimensionalPushforwardL2 (F t) : ℝ → ℝ) =ᵐ[volume]\n        fun x ↦ fields.vorticity x t)\n    (hH1 : ∀ t ∈ Ioo 0 T,\n      lpNorm (fun x ↦ fields.vorticity x t) 2 volume +\n        lpNorm (deriv (fun x ↦ fields.vorticity x t)) 2 volume ≤ M) :\n    ∃ (extended : Fields) (rate : ℝ → ℝ) (D : ℝ),\n  …",
+            "line": 33,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Extension.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_uniform_h2_of_local_h2_h1",
+        "module": "PDE.Fluid.DeGregorio.Iteration.Picard.Continuation.WeakH2Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_uniform_h2_of_local_h2_h1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_uniform_h2_of_local_h2_h1\n    {fields : Fields} {ρ : ℝ → ℝ} {a t₀ T R M : ℝ}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields ρ ρ (Ioo a T))\n    (ht₀ : t₀ ∈ Ioo a T) (hR : 0 < R) {K : Set ℝ} (hK : IsCompact K)\n    {F : ℝ → DerivLp 1 2 univ}\n    (hlocal : ∀ c d : ℝ, Icc c d ⊆ Ioo a T →\n      ∃ B : NNReal, ∀ t ∈ Icc c d,\n        F t ∈ supportedHkBaseBall 1 2 univ ((e) ⁻¹' K) B)\n    (hrep : ∀ t ∈ Ioo a T,\n      (oneDimensionalPushforwardL2 (F t) : ℝ → ℝ) =ᵐ[volume]\n        (fun x ↦ fields.vorticity x t))\n    (hzero : ∀ t ∈ Ioo a T, fields.velocity 0 t = 0)\n    (hnormalized : ∀ t ∈ Ioo a T, ρ t = -fields.velocity R t / R)\n    (hH1 : ∀ t ∈ Ioo a T,\n  …",
+            "line": 93,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Iteration/Picard/Continuation/WeakH2Bound.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_secondDerivative_gronwall",
+        "module": "PDE.Fluid.DeGregorio.Iteration.Picard.Continuation.WeakGronwall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_secondDerivative_gronwall",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_secondDerivative_gronwall\n    {fields : Fields} {ρ : ℝ → ℝ} {a T R M : ℝ} {B : NNReal}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields ρ ρ (Ioo a T))\n    (hR : 0 < R) {K : Set ℝ} (hK : IsCompact K)\n    {F : ℝ → DerivLp 1 2 univ}\n    (hbound : ∀ t ∈ Ioo a T, F t ∈ supportedHkBaseBall 1 2 univ ((e) ⁻¹' K) B)\n    (hrep : ∀ t ∈ Ioo a T,\n      (oneDimensionalPushforwardL2 (F t) : ℝ → ℝ) =ᵐ[volume]\n        (fun x ↦ fields.vorticity x t))\n    (hzero : ∀ t ∈ Ioo a T, fields.velocity 0 t = 0)\n    (hnormalized : ∀ t ∈ Ioo a T, ρ t = -fields.velocity R t / R)\n    (hH1 : ∀ t ∈ Ioo a T,\n      lpNorm (fun x ↦ fields.vorticity x t) 2 volume +\n        lpNorm (deriv (fun x ↦ fields.vorticity x t)) 2 volume ≤ M) :\n  …",
+            "line": 75,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Iteration/Picard/Continuation/WeakGronwall.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalRescaledSolutionOn.exists_normalized_terminal_restart_of_local_h2_h1",
+        "module": "DeGregorio.Dynamics.Continuation.TerminalRestart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalRescaledSolutionOn.exists_normalized_terminal_restart_of_local_h2_h1",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalRescaledSolutionOn.exists_normalized_terminal_restart_of_local_h2_h1\n    {fields : Fields} {ρ : ℝ → ℝ} {a t₀ T M : ℝ}\n    (hsol : IsClassicalRescaledSolutionOn 1 fields ρ ρ (Ioo a T))\n    (ht₀ : t₀ ∈ Ioo a T)\n    {F : ℝ → DerivLp 1 2 univ}\n    (hlocal : ∀ c d : ℝ, Icc c d ⊆ Ioo a T →\n      ∃ B : NNReal, ∀ t ∈ Icc c d, F t ∈ supportedHkBaseBall 1 2 univ\n        (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-10) 10) B)\n    (hrep : ∀ t ∈ Ioo a T,\n      (oneDimensionalPushforwardL2 (F t) : ℝ → ℝ) =ᵐ[volume]\n        (fun x ↦ fields.vorticity x t))\n    (hzero : ∀ t ∈ Ioo a T, fields.velocity 0 t = 0)\n    (hnormalized : ∀ t ∈ Ioo a T, ρ t = -fields.velocity 10 t / 10)\n    (hH1 : ∀ t ∈ Ioo a T,\n  …",
+            "line": 33,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/TerminalRestart.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsNormalizedLocalTrajectory.join",
+        "module": "DeGregorio.Dynamics.Continuation.Join"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsNormalizedLocalTrajectory.join",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsNormalizedLocalTrajectory.join\n    {w₀ v : ℝ → ℝ} {left right : Fields} {ρ σ : ℝ → ℝ} {T S : ℝ}\n    (hl : IsNormalizedLocalTrajectory w₀ left ρ T)\n    (hr : IsNormalizedLocalTrajectory v right σ S)\n    (hwl : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦\n      deriv (fun x ↦ left.vorticity x p.2) p.1))\n    (hwr : Continuous (fun p : ℝ × Icc (0 : ℝ) S ↦\n      deriv (fun x ↦ right.vorticity x p.2) p.1))\n    (hul : Continuous (fun p : ℝ × Icc (0 : ℝ) T ↦\n      deriv (fun x ↦ left.velocity x p.2) p.1))\n    (hur : Continuous (fun p : ℝ × Icc (0 : ℝ) S ↦\n      deriv (fun x ↦ right.velocity x p.2) p.1))\n    (hvl : ∀ t ∈ Icc 0 T, Differentiable ℝ (fun x ↦ left.velocity x t))\n    (hvr : ∀ t ∈ Icc 0 S, Differentiable ℝ (fun x ↦ right.velocity x t))\n  …",
+            "line": 38,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Join.lean",
+            "fragment": "L38"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.NormalizedH2Segment.exists_extension_of_weighted_energy",
+        "module": "DeGregorio.Dynamics.Continuation.EnergyCriterion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.NormalizedH2Segment.exists_extension_of_weighted_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_extension_of_weighted_energy {w₀ : ℝ → ℝ} (a : NormalizedH2Segment w₀)\n    {E : ℝ} (hE : 0 ≤ E)\n    (henergy : ∀ t ∈ Ioo 0 a.duration,\n      WeightedEnergyIntegrable originCutoff rightCutoff f₀\n        (fun x ↦ a.fields.vorticity x t - f₀ x))\n    (hbound : ∀ t ∈ Ioo 0 a.duration,\n      weightedEnergySquared originCutoff rightCutoff f₀\n        (fun x ↦ a.fields.vorticity x t - f₀ x) ≤ E ^ 2) :\n    ∃ b : NormalizedH2Segment w₀, a ≤ b ∧ a.duration < b.duration := by",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/EnergyCriterion.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.NormalizedH2Segment.exists_global_or_maximal",
+        "module": "DeGregorio.Dynamics.Continuation.Maximal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.NormalizedH2Segment.exists_global_or_maximal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_global_or_maximal (seed : NormalizedH2Segment w₀) :\n    (∃ g : GlobalNormalizedH2Trajectory w₀, ∀ t ∈ Ico 0 seed.duration,\n      (∀ x, g.fields.vorticity x t = seed.fields.vorticity x t) ∧\n      (∀ x, g.fields.velocity x t = seed.fields.velocity x t) ∧ g.rate t = seed.rate t) ∨\n    ∃ a : NormalizedH2Segment w₀, seed ≤ a ∧ IsMax a ∧\n      ∀ M : ℝ, ∃ t ∈ Ioo 0 a.duration, M <\n        lpNorm (fun x ↦ a.fields.vorticity x t) 2 volume +\n          lpNorm (deriv (fun x ↦ a.fields.vorticity x t)) 2 volume := by",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Maximal.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.GlobalNormalizedH2Trajectory",
+        "module": "DeGregorio.Dynamics.Continuation.Maximal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.GlobalNormalizedH2Trajectory",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GlobalNormalizedH2Trajectory (w₀ : ℝ → ℝ) where\n  /-- The coupled vorticity and velocity. -/\n  fields : Fields\n  /-- The common endpoint normalization rate. -/\n  rate : ℝ → ℝ\n  /-- Every finite slab `[0, T]` is a normalized local trajectory. -/\n  trajectory : ∀ T : ℝ, 0 < T → IsNormalizedLocalTrajectory w₀ fields rate T\n  /-- The vorticity slices as L² classes. -/\n  base : ℝ → DerivLp 1 2 univ\n  /-- On each finite horizon the slices lie in one H² ball with support in\n  `[-10, 10]`; the radius may depend on the horizon. -/\n  locally_bounded : ∀ T : ℝ, 0 < T → ∃ B : NNReal, ∀ t ∈ Icc 0 T,\n    base t ∈ supportedHkBaseBall 1 2 univ\n      (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ) ⁻¹' Icc (-10) 10) B\n  /-- The same fields are represented by the Sobolev base. -/\n  representative : ∀ t : ℝ, 0 ≤ t →\n    (oneDimensionalPushforwardL2 (base t) : ℝ → ℝ) =ᵐ[volume]\n      fun x ↦ fields.vorticity x t",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/Maximal.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.NormalizedH2Segment.spatial_regularity_on_Icc",
+        "module": "DeGregorio.Dynamics.Continuation.SpatialRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.NormalizedH2Segment.spatial_regularity_on_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem spatial_regularity_on_Icc {s : ℝ} (hs : s ∈ Ioo 0 a.duration) :\n    (∀ t ∈ Icc 0 s, ContDiff ℝ 2 (fun x ↦ a.fields.vorticity x t)) ∧\n      Continuous (fun q : ℝ × Icc (0 : ℝ) s ↦\n        deriv (deriv (fun y ↦ a.fields.vorticity y q.2)) q.1) ∧\n      ∃ C ≥ 0, ∀ (t : Icc (0 : ℝ) s) x,\n        ‖deriv (deriv (fun y ↦ a.fields.vorticity y t)) x‖ ≤ C := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/DeGregorio/Dynamics/Continuation/SpatialRegularity.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    }
+  ]
+}

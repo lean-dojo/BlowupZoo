@@ -1,0 +1,63 @@
+{
+  "id": "informal-torus-euler:a06",
+  "kind": "lemma",
+  "note": "Statement A.6 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 29,
+        "rect": [0.117158, 0.141218, 0.355424, 0.026576]
+      },
+      "title": "Statement A.6: Proposition 5.4: the expansion",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.117158, 0.141218, 0.157411, 0.141218, 0.157411, 0.167794, 0.117158, 0.167794],
+            [0.17041, 0.141218, 0.472582, 0.141218, 0.472582, 0.167794, 0.17041, 0.167794]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paper_hierarchy_identity",
+        "module": "Euler.Torus.Paper.HierarchyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalApproximationData.paper_hierarchy_identity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paper_hierarchy_identity\n    (b : PhysicalApproximationData d p P) (hP : 2 ≤ P)\n    (hX : IsLabelFlowOn U X I) (hU : ContDiffOn ℝ ∞ (Function.uncurry U) J)\n    (hper : ∀ t ∈ I, SpatiallyPeriodic (U t))\n    (hdiv : ∀ t ∈ I, ∀ x, divergence (U t) x = 0)\n    {t₀ : ℝ} {S : Set Vec3} (hS : IsClosed S) (hInactive : b.leading.Inactive t₀ S) :\n    let A := b.operators;\n    let u := b.profiles;\n    let W := u.velocity P;\n    let pressure := u.pressure P;\n    let R := A.remainder u P;\n    let inactive := hierarchyInactiveRegion T t₀ S;\n    let force : ℕ → VP := (fun i =>\n      let H := A.sourceBeforeMean u P b.leading.completionSwitch i;\n  …",
+            "line": 123,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/HierarchyIdentity.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    }
+  ]
+}

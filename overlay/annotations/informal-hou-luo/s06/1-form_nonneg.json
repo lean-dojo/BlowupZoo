@@ -1,0 +1,494 @@
+{
+  "id": "informal-hou-luo:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, Why transport cannot cancel the growth: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-luo.pdf",
+      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "citation": {
+        "id": "informal-hou-luo",
+        "type": "report",
+        "title": "Finite-time blowup for the Hou–Luo model on the circle"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.657305, 0.515733, 0.060403]
+      },
+      "title": "Section 6: Why transport cannot cancel the growth",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-luo",
+          "bytes": 193501,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.657305, 0.632891, 0.657305, 0.632891, 0.688186, 0.153798, 0.688186],
+            [0.117158, 0.693139, 0.445422, 0.693139, 0.445422, 0.717708, 0.117158, 0.717708]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.form_nonneg",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.form_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem form_nonneg (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hodd : f.Odd)\n    (hpos : ∀ x ∈ Icc 0 (L / 2), 0 ≤ f x) {w : ℝ → ℝ} (hw : MonotoneOn w (Ioo 0 (L / 2)))\n    (hw0 : ∀ x ∈ Ioo 0 (L / 2), 0 ≤ w x) {C : ℝ} (hwC : ∀ x ∈ Ioo 0 (L / 2), w x ≤ C) :\n    0 ≤ ∫ x in (0 : ℝ)..(L / 2),\n      w x * f x * deriv (fun y ↦ logSinePotential L f y * cot (π * y / L)) x := by",
+            "line": 263
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.chart",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.chart",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def chart (L ξ : ℝ) : ℝ := L / π * arctan (exp ξ)",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.density",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.density",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def density (L : ℝ) (f : ℝ → ℝ) (ξ : ℝ) : ℝ := f (chart L ξ) / (1 + exp ξ ^ 2)",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.integral_comp_chart",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.integral_comp_chart",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_comp_chart (hL : 0 < L) (F : ℝ → ℝ) :\n    ∫ x in (0 : ℝ)..(L / 2), F x =\n      ∫ ξ, F (chart L ξ) * (L / π * (exp ξ / (1 + exp ξ ^ 2))) := by",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.velocity_mul_cot_chart",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.velocity_mul_cot_chart",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_mul_cot_chart (hL : 0 < L) (hf : Continuous f) (hper : f.Periodic L)\n    (hodd : f.Odd) (ξ : ℝ) :\n    logSinePotential L f (chart L ξ) * cot (π * chart L ξ / L) =\n      -(L / π ^ 2) * ∫ r, kernel (exp r) * density L f (ξ + r) := by",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.deriv_velocity_mul_cot_chart",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.deriv_velocity_mul_cot_chart",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deriv_velocity_mul_cot_chart (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L)\n    (hodd : f.Odd) {C : ℝ} (hBC : ∀ ξ, |density L f ξ| ≤ C * exp (-|ξ|))\n    (hB' : ∀ ξ, |deriv (density L f) ξ| ≤ C * exp (-|ξ|)) (ξ : ℝ) :\n    deriv (fun y ↦ logSinePotential L f y * cot (π * y / L)) (chart L ξ) *\n        (L / π * (exp ξ / (1 + exp ξ ^ 2))) =\n      -(L / π ^ 2) * ∫ r, kernel (exp r) * deriv (density L f) (ξ + r) := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel_exp_le",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel_exp_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernel_exp_le (r : ℝ) : kernel (exp r) ≤ 9 + 3 * |log r| := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel_exp_le_four",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel_exp_le_four",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernel_exp_le_four {r : ℝ} (hr : 1 ≤ |r|) : kernel (exp r) ≤ 4 := by",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.hasDerivAt_integral_kernel_mul",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.hasDerivAt_integral_kernel_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_integral_kernel_mul {B : ℝ → ℝ} {C : ℝ} (hB : ContDiff ℝ 1 B)\n    (hBC : ∀ ξ, |B ξ| ≤ C * exp (-|ξ|)) (hB' : ∀ ξ, |deriv B ξ| ≤ C * exp (-|ξ|)) (ξ : ℝ) :\n    HasDerivAt (fun ξ ↦ ∫ r, kernel (exp r) * B (ξ + r))\n      (∫ r, kernel (exp r) * deriv B (ξ + r)) ξ :=",
+            "line": 339
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L339"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.integral_mul_integral_kernel_exp_mul",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.integral_mul_integral_kernel_exp_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_mul_integral_kernel_exp_mul {A g : ℝ → ℝ} {C : ℝ} (hAm : Measurable A)\n    (hA : ∀ ξ, |A ξ| ≤ C * exp (-|ξ|)) (hgm : Measurable g) (hg : ∀ ξ, |g ξ| ≤ C * exp (-|ξ|)) :\n    ∫ ξ, A ξ * ∫ r, kernel (exp r) * g (ξ + r) =\n      ∫ r, kernel (exp r) * ∫ ξ, A ξ * g (ξ + r) := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.hasDerivAt_kernel_exp",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.hasDerivAt_kernel_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_kernel_exp {r : ℝ} (hr : r ≠ 0) :\n    HasDerivAt (fun r ↦ kernel (exp r))\n      (kernel (exp r) - 2 * exp r ^ 2 / (exp r ^ 2 - 1)) r := by",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel_exp_sub_nonneg",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel_exp_sub_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernel_exp_sub_nonneg {r : ℝ} (hr : r < 0) :\n    0 ≤ kernel (exp r) - 2 * exp r ^ 2 / (exp r ^ 2 - 1) := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.kernel_exp_sub_add_nonneg",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.kernel_exp_sub_add_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kernel_exp_sub_add_nonneg {r : ℝ} (hr : 0 < r) :\n    0 ≤ kernel (exp r) - 2 * exp r ^ 2 / (exp r ^ 2 - 1) +\n      (kernel (exp (-r)) - 2 * exp (-r) ^ 2 / (exp (-r) ^ 2 - 1)) := by",
+            "line": 244
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L244"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.integral_kernel_exp_mul_deriv_nonpos",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.integral_kernel_exp_mul_deriv_nonpos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_kernel_exp_mul_deriv_nonpos {c c' : ℝ → ℝ} {M : ℝ}\n    (hc : ∀ r, HasDerivAt c (c' r) r) (hc0 : ∀ r, 0 ≤ c r)\n    (hcM : ∀ r, c r ≤ M * exp (-|r| / 2)) (hc'M : ∀ r, |c' r| ≤ M * exp (-|r| / 2))\n    (hsymm : ∀ r, 0 ≤ r → c r ≤ c (-r)) :\n    ∫ r, kernel (exp r) * c' r ≤ 0 := by",
+            "line": 421
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L421"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.integral_mul_integral_kernel_mul_deriv_nonpos",
+        "module": "HouLuo.Convolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.integral_mul_integral_kernel_mul_deriv_nonpos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_mul_integral_kernel_mul_deriv_nonpos {A B : ℝ → ℝ} {C : ℝ}\n    (hA : Measurable A) (hA0 : ∀ ξ, 0 ≤ A ξ) (hAC : ∀ ξ, A ξ ≤ C * exp (-|ξ|))\n    (hB : ContDiff ℝ 1 B) (hB0 : ∀ ξ, 0 ≤ B ξ) (hBC : ∀ ξ, B ξ ≤ C * exp (-|ξ|))\n    (hB' : ∀ ξ, |deriv B ξ| ≤ C * exp (-|ξ|))\n    (hAB : ∀ ξ η, ξ ≤ η → A ξ * B η ≤ A η * B ξ) :\n    ∫ ξ, A ξ * ∫ r, kernel (exp r) * deriv B (ξ + r) ≤ 0 := by",
+            "line": 474
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Convolution.lean",
+            "fragment": "L474"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_Ioi_le_sub_of_hasDerivAt_of_le",
+        "module": "PDE.Analysis.Integration.HalfLineInequality"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_Ioi_le_sub_of_hasDerivAt_of_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_Ioi_le_sub_of_hasDerivAt_of_le {g g' φ : ℝ → ℝ} {a ga gb : ℝ}\n    (hg : ∀ x ∈ Ioi a, HasDerivAt g (g' x) x) (hφ : IntegrableOn φ (Ioi a))\n    (hφg : ∀ x ∈ Ioi a, φ x ≤ g' x) (hga : Tendsto g (𝓝[>] a) (𝓝 ga))\n    (hgb : Tendsto g atTop (𝓝 gb)) : ∫ x in Ioi a, φ x ≤ gb - ga := by",
+            "line": 45
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/HalfLineInequality.lean",
+            "fragment": "L45"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "HouLuo.form_nonneg_Icc",
+        "module": "HouLuo.Form"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HouLuo.form_nonneg_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem form_nonneg_Icc (hL : 0 < L) (hf : ContDiff ℝ 1 f) (hper : f.Periodic L) (hodd : f.Odd)\n    (hpos : ∀ x ∈ Icc 0 (L / 2), 0 ≤ f x) {a : ℝ} (ha : a ∈ Icc 0 (L / 2)) :\n    0 ≤ ∫ x in a..(L / 2), f x * deriv (fun y ↦ logSinePotential L f y * cot (π * y / L)) x := by",
+            "line": 376
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/HouLuo/Form.lean",
+            "fragment": "L376"
+          }
+        }
+      }
+    }
+  ]
+}

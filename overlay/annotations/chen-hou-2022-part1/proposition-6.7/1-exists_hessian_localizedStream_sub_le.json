@@ -1,0 +1,96 @@
+{
+  "id": "ch1:proposition-6.7",
+  "kind": "proposition",
+  "relation": "closeMatch",
+  "note": "Close match: Under the hypotheses of Proposition 6.6, for every α > 0: at the points with |x| ≤ R₂/2 the Hessians of φ†χ₂ and of (−Δ)⁻¹Ω† differ by at most C C_l^β M, and (6.30) holds, with ∂_xy(−Δ)⁻¹Ω†(0) written as an integral of Ω†.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 101,
+        "rect": [0.155556, 0.136299, 0.688892, 0.120452]
+      },
+      "title": "Part I, Proposition 6.7",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.155556, 0.136299, 0.844448, 0.136299, 0.844448, 0.154379, 0.155556, 0.154379],
+            [0.365539, 0.150153, 0.378565, 0.150153, 0.378565, 0.163023, 0.365539, 0.163023],
+            [0.155556, 0.152487, 0.381811, 0.152487, 0.381811, 0.172314, 0.155556, 0.172314],
+            [0.383051, 0.151783, 0.80362, 0.151783, 0.80362, 0.169862, 0.383051, 0.169862],
+            [0.292214, 0.1721, 0.707787, 0.1721, 0.707787, 0.194809, 0.292214, 0.194809],
+            [0.155556, 0.195904, 0.318547, 0.195904, 0.318547, 0.212125, 0.155556, 0.212125],
+            [0.182175, 0.21705, 0.330421, 0.21705, 0.330421, 0.234427, 0.182175, 0.234427],
+            [0.34324, 0.213625, 0.776223, 0.213625, 0.776223, 0.236334, 0.34324, 0.236334],
+            [0.498623, 0.23743, 0.511648, 0.23743, 0.511648, 0.250299, 0.498623, 0.250299],
+            [0.175092, 0.238672, 0.551349, 0.238672, 0.551349, 0.256751, 0.175092, 0.256751],
+            [0.544814, 0.236936, 0.568014, 0.236936, 0.568014, 0.250299, 0.544814, 0.250299],
+            [0.796303, 0.21705, 0.844441, 0.21705, 0.844441, 0.233271, 0.796303, 0.233271]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.exists_hessian_localizedStream_sub_le",
+        "module": "Euler.BoundaryBlowup.Localized.Hessian"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.exists_hessian_localizedStream_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_hessian_localizedStream_sub_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ cutoffRadius c 2 / 2 →\n          ContDiffAt ℝ 2 (halfSpaceGreenPotential (weightedVorticity c ω)) x ∧\n          ∀ i j : Fin 2,\n            |(∂[i] (∂[j] (fun y ↦ weightedStream c φ y * localCutoff c 2 y))) x -\n              (∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) x| ≤\n              C * c ^ β * M) ∧\n        (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 =\n          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 ∧\n        |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 -\n  …",
+            "line": 1433,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Hessian.lean",
+            "fragment": "L1433"
+          }
+        }
+      }
+    }
+  ]
+}

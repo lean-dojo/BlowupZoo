@@ -1,0 +1,494 @@
+{
+  "id": "informal-alpoge-buckmaster-navier-stokes:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Heat and transport on a short interval: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
+      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "citation": {
+        "id": "informal-alpoge-buckmaster-navier-stokes",
+        "type": "report",
+        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116498, 0.083773, 0.489927, 0.060402]
+      },
+      "title": "Section 3: Heat and transport on a short interval",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-alpoge-buckmaster-navier-stokes",
+          "bytes": 249925,
+          "physical_page_count": 26,
+          "quads": [
+            [0.153798, 0.083773, 0.606425, 0.083773, 0.606425, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.3349, 0.119607, 0.3349, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure MildFramework (X : Type*) [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] where\n  G : ℝ → X →L[ℝ] X\n  G_zero : G 0 = ContinuousLinearMap.id ℝ X\n  G_add : ∀ s t, 0 ≤ s → 0 ≤ t → G (s + t) = (G s).comp (G t)\n  G_norm : ∀ t, 0 ≤ t → ‖G t‖ ≤ 1\n  G_cont : ∀ x, ContinuousOn (fun t => G t x) (Ici 0)\n  K : ℝ → X →L[ℝ] X →L[ℝ] X\n  K_symm : ∀ τ u v, K τ u v = K τ v u\n  CK : ℝ\n  K_bound : ∀ τ, 0 < τ → τ ≤ 1 → ‖K τ‖ ≤ CK * τ ^ (-(3 / 4 : ℝ))\n  K_cont : ∀ u v, ContinuousOn (fun τ => K τ u v) (Ioi 0)\n  K_shift : ∀ s τ, 0 ≤ s → 0 < τ → ∀ u v, G s (K τ u v) = K (s + τ) u v\n  D : ℝ → X →L[ℝ] X\n  D_norm : ∀ μ, 0 < μ → ∀ u, ‖D μ u‖ = μ ^ (1 / 4 : ℝ) * ‖u‖\n  D_one : D 1 = ContinuousLinearMap.id ℝ X\n  D_mul : ∀ μ ν, 0 < μ → 0 < ν → D (μ * ν) = (D μ).comp (D ν)\n  D_cont : ∀ u, ContinuousOn (fun μ => D μ u) (Ioi 0)\n  D_G : ∀ μ t, 0 < μ → 0 ≤ t → (D μ).comp (G (μ * t)) = (G t).comp (D μ)\n  D_K : ∀ μ τ, 0 < μ → 0 < τ → ∀ u v, μ • D μ (K (μ * τ) u v) = K τ (D μ u) (D μ v)\n  compact : ∃ S : Set X, Dense S ∧ ∀ f ∈ S, ∀ τ, 0 < τ → IsCompactOperator (K τ f)",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework.IsMildOn",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework.IsMildOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsMildOn (u : ℝ → X) (a b : ℝ) : Prop :=\n  ContinuousOn u (Ico a b) ∧\n    ∀ t ∈ Ico a b, IntervalIntegrable (fun s => F.K (t - s) (u s) (u s)) volume a t ∧\n      u t = F.G (t - a) (u a) + ∫ s in a..t, F.K (t - s) (u s) (u s)",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.MildFramework.IsOrbit",
+        "module": "NavierStokes.Unforced.Base.Framework"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.MildFramework.IsOrbit",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsOrbit (ρ : X ≃ₗᵢ[ℝ] X) (w : ℝ → X) (P : ℝ) : Prop where\n  cont : Continuous w\n  nonzero : ∃ s, w s ≠ 0\n  pos : 0 < P\n  periodic : ∀ s, w (s + P) = ρ (w s)\n  flow : ∀ s' s, s' ≤ s →\n    IntervalIntegrable (fun σ => F.Ks (s - σ) (w σ) (w σ)) volume s' s ∧\n      w s = F.S (s - s') (w s') + ∫ σ in s'..s, F.Ks (s - σ) (w σ) (w σ)",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Framework.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Realization",
+        "module": "NavierStokes.Unforced.Base.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Realization",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Realization (X : Type*) [NormedAddCommGroup X] [InnerProductSpace ℝ X]\n    [CompleteSpace X] where\n  F : MildFramework X\n  rot : (Space ≃ₗᵢ[ℝ] Space) → X ≃ₗᵢ[ℝ] X\n  rot_commutes : ∀ R, F.Commutes (rot R)\n  embed : (Space → Space) → X\n  embed_sub : ∀ f g, IsDecayField f → IsDecayField g → embed (f - g) = embed f - embed g\n  embed_norm : ∀ f, IsDecayField f →\n    ‖embed f‖ ^ 2 = ∫ y, ∑ i : Fin 3, ‖fderiv ℝ f y (unitVector i)‖ ^ 2\n  embed_ne_zero : ∀ f, IsDecayField f → (∃ y, f y ≠ 0) → embed f ≠ 0\n  embed_rot : ∀ R f, IsDecayField f → rot R (embed f) = embed (pushForward R f)\n  embed_dilate : ∀ μ f, 0 < μ → IsDecayField f → F.D μ (embed f) = embed (dilateField μ f)\n  mild_of_weak : ∀ (v : ℝ → Space → Space) (a b : ℝ), a < b →\n    (∀ t ∈ Icc a b, IsDecayField (v t)) →\n    ContinuousOn (fun t => embed (v t)) (Icc a b) →\n    (∀ t ∈ Icc a b, ∀ t' ∈ Icc a b, Integrable (fun x => ‖v t x - v t' x‖ ^ 2)) →\n    (∀ t₀ ∈ Icc a b, Filter.Tendsto (fun t => ∫ x, ‖v t x - v t₀ x‖ ^ 2)\n      (nhdsWithin t₀ (Icc a b)) (nhds 0)) →\n    (∀ φ, IsTestField φ → ∀ t ∈ Ioo a b,\n      HasDerivAt (fun τ => fieldPairing (v τ) φ)\n        (-gradientPairing (v t) φ - advectionPairing (v t) φ) t) →\n    (∀ φ, IsTestField φ → ContinuousOn (fun τ => fieldPairing (v τ) φ) (Icc a b)) →\n    F.IsMildOnIcc (fun t => embed (v t)) a b\n  test : Submodule ℝ X\n  test_dense : Dense (test : Set X)\n  test_spec : ∀ x ∈ test, ∃ φ, IsTestField φ ∧ embed φ = x",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Base/Realization.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.Sig",
+        "module": "NavierStokes.Unforced.FreqTr.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.Sig",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def Sig : Submodule ℝ L2C :=\n  LinearMap.ker ((reflConj - ContinuousLinearMap.id ℝ L2C : L2C →L[ℝ] L2C) : L2C →ₗ[ℝ] L2C) ⊓\n    LinearMap.ker ((fieldOp id longitudinal : L2C →L[ℝ] L2C) : L2C →ₗ[ℝ] L2C)",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Basic.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.embedX",
+        "module": "NavierStokes.Unforced.FreqTr.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.embedX",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def embedX (f : Space → Space) : X := if h : ofGrad f ∈ Sig then ⟨ofGrad f, h⟩ else 0",
+            "line": 236
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Basic.lean",
+            "fragment": "L236"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.velocity",
+        "module": "NavierStokes.Unforced.FreqTr.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.velocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def velocity : X →L[ℝ] L6R := if h : ∃ V, VelocitySpec V then h.choose else 0",
+            "line": 249
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Basic.lean",
+            "fragment": "L249"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.bilinX",
+        "module": "NavierStokes.Unforced.FreqTr.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.bilinX",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def bilinX (τ : ℝ) : X →L[ℝ] X →L[ℝ] X := if h : 0 < τ ∧ ∃ B, BilinSpec τ B then h.2.choose else 0",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Basic.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.heat_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.heat_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heat_holds : HeatSemigroup := heatSemigroup fieldOpRealized",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.dilation_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.dilation_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dilation_holds : DilationAlgebra := dilationAlgebra fieldOpRealized heat_holds",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.velocity_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.velocity_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocity_holds : VelocityExists :=",
+            "line": 192
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L192"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.trilinear_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.trilinear_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem trilinear_holds : TrilinearBound := trilinearBound partial_holds.2",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.bilin_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.bilin_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bilin_holds : BilinExists ∧ BilinBound := bilinExistsBound trilinear_holds phi_holds.1",
+            "line": 226
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L226"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.bilinCompact_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.bilinCompact_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bilinCompact_holds : BilinCompact :=",
+            "line": 255
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.testDense_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.testDense_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem testDense_holds : TestDenseGraph ∧ TestDense :=",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.mild_holds",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.mild_holds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mild_holds : MildOfWeak :=",
+            "line": 269
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L269"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.Freq.realization",
+        "module": "NavierStokes.Unforced.FreqTr.Realization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.Freq.realization",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def realization : Realization X :=\n  realizationOf heat_holds dilation_holds dilationCont_holds bilin_holds.2 bilinCont_holds\n    bilinShift_holds bilinDilate_holds testDense_holds.2 bilinCompact_holds rotation_holds\n    bilinRotate_holds embedNormLinear_holds.2 embedNormLinear_holds.1\n    (embedNeZero embedNormLinear_holds.1)\n    (embedRot fieldOpRealized rotation_holds embedMem_holds gradCompatible)\n    (embedDilate fieldOpRealized dilation_holds embedMem_holds) mild_holds testSpan_holds",
+            "line": 280
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/FreqTr/Realization.lean",
+            "fragment": "L280"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "informal-openai-navier-stokes:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/openai-navier-stokes.pdf",
+      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "citation": {
+        "id": "informal-openai-navier-stokes",
+        "type": "report",
+        "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
+      },
+      "location": {
+        "page": 40,
+        "rect": [0.117158, 0.324131, 0.46849, 0.026576]
+      },
+      "title": "Statement A.3: Lemma 6.1: disjoint supports on the torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-openai-navier-stokes",
+          "bytes": 521955,
+          "physical_page_count": 69,
+          "quads": [
+            [0.117158, 0.324131, 0.157411, 0.324131, 0.157411, 0.350707, 0.117158, 0.350707],
+            [0.17041, 0.324131, 0.585648, 0.324131, 0.585648, 0.350707, 0.17041, 0.350707]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.exists_slotSystem",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.exists_slotSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_slotSystem (D h : ℝ) (hh : 0 ≤ h) (vr vt : Plane) :\n    Nonempty (SlotSystem D h vr vt) := by",
+            "line": 461
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L461"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.SlotSystem",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.SlotSystem",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SlotSystem (D h : ℝ) (vr vt : Plane) where\n  /-- The common radius `r`: each slot is the oriented rectangle of size `2 r`. -/\n  radius : ℝ\n  /-- The common slot radius is positive. -/\n  radius_pos : 0 < radius\n  /-- The torus quotient is injective on every slot rectangle. -/\n  injective : ∀ L, InjOn TorusAverages.quotientPoint (slotSet h radius vr vt L)\n  /-- Adjacent labels have disjoint lifted slot supports. -/\n  disjoint : ∀ L M, SlotColoring.Adj D L M →\n    Disjoint\n      (SlotGeometry.liftedSupport (SlotColoring.nativeIndex h L.1) (slotSet h radius vr vt L))\n      (SlotGeometry.liftedSupport (SlotColoring.nativeIndex h M.1) (slotSet h radius vr vt M))",
+            "line": 447
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L447"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SlotColoring.Adj",
+        "module": "NavierStokes.Torus.Coloring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SlotColoring.Adj",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Adj (D : ℝ) (L M : Label) : Prop where\n  /-- The first label has positive band index. -/\n  left_positive : 1 ≤ L.1\n  /-- The second label has positive band index. -/\n  right_positive : 1 ≤ M.1\n  /-- The labels are distinct. -/\n  distinct : L ≠ M\n  /-- The first band is at most four levels above the second. -/\n  left_level_le : L.1 ≤ M.1 + 4\n  /-- The second band is at most four levels above the first. -/\n  right_level_le : M.1 ≤ L.1 + 4\n  /-- The enlarged physical boxes of the labels have a common point. -/\n  overlap : (physicalBox D L ∩ physicalBox D M).Nonempty",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Torus/Coloring.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero",
+        "module": "NavierStokes.Waves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PartitionedCovariance.SlotSystem.wave_cross_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SlotSystem.wave_cross_zero {D h : ℝ} {vr vt : Plane} (sys : SlotSystem D h vr vt)\n    {L M : SlotColoring.Label} (hL : 1 ≤ L.1) (hM : 1 ≤ M.1) (hne : L ≠ M)\n    {f g : Plane → ℝ} (hf : support f ⊆ slotSet h sys.radius vr vt L)\n    (hg : support g ⊆ slotSet h sys.radius vr vt M) {q : ℝ} (hq : 0 < q)\n    (x : SlotColoring.Position) (Y : Plane) (θ a b : ℝ) (modeL modeM : ℤ)\n    (phaseL phaseM : Plane → ℝ) :\n    wave (a * physicalMask D L q x) (SlotColoring.nativeIndex h L.1) f modeL phaseL Y θ *\n      wave (b * physicalMask D M q x) (SlotColoring.nativeIndex h M.1) g modeM phaseM Y θ = 0 := by",
+            "line": 623
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Waves.lean",
+            "fragment": "L623"
+          }
+        }
+      }
+    }
+  ]
+}

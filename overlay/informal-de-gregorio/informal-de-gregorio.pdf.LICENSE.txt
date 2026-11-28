@@ -1,0 +1,12 @@
+informal-de-gregorio.pdf
+
+"An expanding singularity for the De Gregorio model" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/de-gregorio.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+328307 bytes, sha256 9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce.
+
+SPDX-License-Identifier: Apache-2.0

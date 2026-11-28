@@ -1,0 +1,714 @@
+{
+  "id": "informal-torus-euler:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Starting the waves: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.117158, 0.3667, 0.257736, 0.060402]
+      },
+      "title": "Section 9: Starting the waves",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 399561,
+          "physical_page_count": 44,
+          "quads": [
+            [0.153798, 0.3667, 0.374894, 0.3667, 0.374894, 0.397581, 0.153798, 0.397581],
+            [0.117158, 0.402533, 0.337967, 0.402533, 0.337967, 0.427102, 0.117158, 0.427102]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemma61_firstWave",
+        "module": "Euler.Torus.Paper.ParameterAndLaunchStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemma61_firstWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma61_firstWave {s T freq : ℝ} (w : FirstWaveOrigin s T freq)\n    (hs : 0 < s) (hs₁ : s ≤ 1) (hf : 0 < freq)\n    (hSmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8) : PaperFirstWaveConclusion w := by",
+            "line": 202
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParameterAndLaunchStatements.lean",
+            "fragment": "L202"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.paperLemma61_exists_firstWave",
+        "module": "Euler.Torus.Paper.ParameterAndLaunchStatements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.paperLemma61_exists_firstWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem paperLemma61_exists_firstWave {s T freq : ℝ}\n    (hs : 0 < s) (hs₁ : s ≤ 1) (hT : 0 ≤ T) (hf : 0 < freq)\n    (hSmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8) :\n    ∃ w : FirstWaveOrigin s T freq, PaperFirstWaveConclusion w := by",
+            "line": 221
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Paper/ParameterAndLaunchStatements.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.stationaryShear",
+        "module": "Euler.Torus.Launch.StationaryShear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.stationaryShear",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stationaryShear (s : ℝ) (x : Vec3) : Vec3 :=\n  Real.sin (2 * Real.pi * x 1) • seedDirection s",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/StationaryShear.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.stationaryShearGradient",
+        "module": "Euler.Torus.Launch.StationaryShear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.stationaryShearGradient",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def stationaryShearGradient (s : ℝ) : Vec3 →L[ℝ] Vec3 :=\n  (2 * Real.pi : ℝ) • seedCovector.smulRight (seedDirection s)",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/StationaryShear.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.isEulerSolution_stationaryShear",
+        "module": "Euler.Torus.Launch.StationaryShear"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.isEulerSolution_stationaryShear",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isEulerSolution_stationaryShear (s : ℝ) {T : ℝ} (hT : 0 < T) :\n    IsEulerSolution T (fun _ => stationaryShear s) (fun _ _ => 0) where",
+            "line": 193
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/StationaryShear.lean",
+            "fragment": "L193"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.stationaryShearFlow_jacobians_eq",
+        "module": "Euler.Torus.Launch.BaseParentData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.stationaryShearFlow_jacobians_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stationaryShearFlow_jacobians_eq (s t : ℝ) (a : Vec3) :\n    let F := fderiv ℝ (stationaryShearFlow s t) a\n    let G := fderiv ℝ (stationaryShearFlow s (-t)) (stationaryShearFlow s t a)\n    let c := t * Real.cos (2 * Real.pi * a 1)\n    F = ContinuousLinearMap.id ℝ Vec3 + c • stationaryShearGradient s ∧\n      G = ContinuousLinearMap.id ℝ Vec3 - c • stationaryShearGradient s := by",
+            "line": 268
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/BaseParentData.lean",
+            "fragment": "L268"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FirstWaveOrigin (s T freq : ℝ) where\n  covector : ℝ → Vec3\n  amplitude : ℝ → Vec3\n  scale : ℝ\n  scale_pos : 0 < scale\n  covector_initial : covector 0 = freq • EuclideanSpace.single 0 1\n  amplitude_initial : amplitude 0 = scale • EuclideanSpace.single 1 1\n  covector_equation : ∀ t ∈ Icc 0 T,\n    HasDerivWithinAt covector (-((stationaryShearGradient s).adjoint (covector t))) (Icc 0 T) t\n  amplitude_equation : ∀ t ∈ Icc 0 T,\n    HasDerivWithinAt amplitude\n      (affineWaveAmplitudeOperator (stationaryShearGradient s) (covector t) (amplitude t))\n      (Icc 0 T) t\n  transverse : ∀ t ∈ Icc 0 T, covector t ≠ 0 ∧ amplitude t ≠ 0 ∧ ⟪covector t, amplitude t⟫_ℝ = 0\n  norm_le_peak : ∀ t ∈ Icc 0 T, ‖amplitude t‖ ≤ freq ^ (-(3 / 4) : ℝ)\n  attains_peak : ∃ t ∈ Icc 0 T, ‖amplitude t‖ = freq ^ (-(3 / 4) : ℝ)",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.firstWaveOrigin_exists",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.firstWaveOrigin_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem firstWaveOrigin_exists {s T freq : ℝ} (hT : 0 ≤ T) (hf : 0 < freq) :\n    Nonempty (FirstWaveOrigin s T freq) := by",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin.weighted_forward",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin.weighted_forward",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FirstWaveOrigin.weighted_forward {s T freq : ℝ} (w : FirstWaveOrigin s T freq)\n    (hf : 0 < freq) (hsmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8)\n    {D u v : ℝ} (hD : 2 ≤ D) (hu : u ∈ Icc 0 T) (hv : v ∈ Icc 0 T) (huv : u ≤ v)\n    {b : ℝ → Vec3} (hb : ∀ t ∈ Icc 0 T, HasDerivWithinAt b\n      (affineWaveAmplitudeOperator (stationaryShearGradient s) (w.covector t) (b t)) (Icc 0 T) t) :\n    let γ (t : ℝ) := freq ^ (3 / 4 : ℝ) * ‖w.amplitude t‖\n    ‖b v‖ / γ v ≤ D * (‖b u‖ / γ u) := by",
+            "line": 341
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L341"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin.initial_strength",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin.initial_strength",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FirstWaveOrigin.initial_strength {s T freq : ℝ} (w : FirstWaveOrigin s T freq)\n    (hf : 0 < freq) (hsmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8) :\n    freq ^ (1 / 4 : ℝ) / 2 ≤ ‖w.covector 0‖ * ‖w.amplitude 0‖ ∧\n      ‖w.covector 0‖ * ‖w.amplitude 0‖ ≤ freq ^ (1 / 4 : ℝ) := by",
+            "line": 395
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L395"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin.initial_couplings",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin.initial_couplings",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FirstWaveOrigin.initial_couplings {s T freq : ℝ} (w : FirstWaveOrigin s T freq)\n    (hf : 0 < freq) :\n    entry (frame w.covector w.amplitude 0) (stationaryShearGradient s) 0 1 = 2 * Real.pi ∧\n      entry (frame w.covector w.amplitude 0) (stationaryShearGradient s) 2 1 = 2 * Real.pi * s := by",
+            "line": 430
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L430"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin.first_coupling_lower",
+        "module": "Euler.Torus.Launch.FirstWaveInitialization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin.first_coupling_lower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FirstWaveOrigin.first_coupling_lower {s T freq : ℝ} (w : FirstWaveOrigin s T freq)\n    (hf : 0 < freq) (hs : |s| ≤ 1) (hsmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8)\n    {t : ℝ} (ht : t ∈ Icc 0 T) :\n    Real.pi ≤ entry (frame w.covector w.amplitude t) (stationaryShearGradient s) 0 1 := by",
+            "line": 496
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveInitialization.lean",
+            "fragment": "L496"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LocalizedAmplitude.CenterWaveOn",
+        "module": "Euler.Torus.Amplification.LocalizedSeed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LocalizedAmplitude.CenterWaveOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure CenterWaveOn (M : ℝ → Vec3 →L[ℝ] Vec3) (κ center : ℝ → Vec3)\n    (t₀ T D : ℝ) : Prop where\n  covector : ∀ t ∈ Icc t₀ T, HasDerivWithinAt κ (-((M t).adjoint (κ t))) (Icc t₀ T) t\n  nonzero : ∀ t ∈ Icc t₀ T, κ t ≠ 0 ∧ center t ≠ 0 ∧ ⟪κ t, center t⟫_ℝ = 0\n  amplitude : ∀ t ∈ Icc t₀ T, HasDerivWithinAt center\n    (affineWaveAmplitudeOperator (M t) (κ t) (center t)) (Icc t₀ T) t\n  stability : ∀ z : ℝ → Vec3,\n    (∀ t ∈ Icc t₀ T, HasDerivWithinAt z (affineWaveAmplitudeOperator (M t) (κ t) (z t))\n      (Icc t₀ T) t) →\n    (∀ t ∈ Icc t₀ T, ⟪κ t, z t⟫_ℝ = 0) →\n      ∀ {u v : ℝ}, u ∈ Icc t₀ T → v ∈ Icc t₀ T → u ≤ v →\n        ‖z v‖ / ‖center v‖ ≤ D * (‖z u‖ / ‖center u‖)\n  coupling : ∀ t ∈ Icc t₀ T, D⁻¹ * (‖κ t‖ * ‖center t‖) ≤ ⟪κ t, M t (center t)⟫_ℝ",
+            "line": 835
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/LocalizedSeed.lean",
+            "fragment": "L835"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LocalizedAmplitude.firstWave_centerWaveOn",
+        "module": "Euler.Torus.Amplification.LocalizedSeed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LocalizedAmplitude.firstWave_centerWaveOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem firstWave_centerWaveOn {s T freq D : ℝ} (w : FirstWaveOrigin s T freq)\n    (hf : 0 < freq) (hs : |s| ≤ 1)\n    (hsmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8) (hD : 2 ≤ D) :\n    CenterWaveOn (fun _ => stationaryShearGradient s) w.covector w.amplitude 0 T D := by",
+            "line": 858
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/LocalizedSeed.lean",
+            "fragment": "L858"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.amplificationPhysicalError_le_movingFrame",
+        "module": "Euler.Torus.Launch.FrameCouplingVariation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.amplificationPhysicalError_le_movingFrame",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem amplificationPhysicalError_le_movingFrame {t₀ finish M D Emax r : ℝ}\n    {k a : ℝ → Space} {B Bt E : ℝ → Space →L[ℝ] Space}\n    (hTime : t₀ ≤ finish) (hr : 0 < r)\n    (hTrace : ∀ t ∈ Icc t₀ finish, LinearMap.trace ℝ Space (B t).toLinearMap = 0)\n    (hPair : ∀ t ∈ Icc t₀ finish, k t ≠ 0 ∧ a t ≠ 0 ∧ ⟪k t, a t⟫_ℝ = 0)\n    (hk : ∀ t ∈ Icc t₀ finish, HasDerivWithinAt k (-((B t).adjoint (k t))) (Icc t₀ finish) t)\n    (ha : ∀ t ∈ Icc t₀ finish, HasDerivWithinAt a\n      (-(B t (a t)) + (2 * ⟪k t, B t (a t)⟫_ℝ / ‖k t‖ ^ 2) • k t) (Icc t₀ finish) t)\n    (hBd : ∀ t ∈ Icc t₀ finish, HasDerivWithinAt B (Bt t) (Icc t₀ finish) t)\n    (hB : ∀ t ∈ Icc t₀ finish, ‖B t‖ ≤ M) (hBt : ∀ t ∈ Icc t₀ finish, ‖Bt t‖ ≤ D)\n    (hE : ∀ t ∈ Icc t₀ finish, ‖E t‖ ≤ Emax) :\n    let e := frame k a\n    let ν := entry (e t₀) (B t₀) 0 1\n    let η := entry (e t₀) (B t₀) 2 1\n  …",
+            "line": 255,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FrameCouplingVariation.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.PhysicalAmplification.exists_later_center_bounds",
+        "module": "Euler.Torus.Amplification.LaterPhysicalAmplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.PhysicalAmplification.exists_later_center_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_later_center_bounds (CStrength : ℝ) (hCStrength : 0 < CStrength) :\n    ∃ N : ℝ, 1 < N ∧\n      ∀ {I : Set ℝ} {t₀ μ L : ℝ} (w : PhysicalAmplification I t₀),\n        N ≤ μ → 0 < L → L ≤ (Real.log μ) ^ 2 →\n        Real.pi ≤ w.firstCoupling →\n        w.ratio = couplingRatioOfGain L →\n        w.rate ≤ Real.sqrt (8 * CStrength * Real.pi) * μ ^ (1 / 8 : ℝ) * L →\n        252 * Real.exp 1 * w.shear ≤ μ ^ 9 ∧\n          2 / (w.firstCoupling * w.ratio) ≤ μ ^ 9 := by",
+            "line": 342
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/LaterPhysicalAmplification.lean",
+            "fragment": "L342"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.LaterWaveSelection",
+        "module": "Euler.Torus.Amplification.LaterPhysicalAmplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.LaterWaveSelection",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LaterWaveSelection {t₀ finish : ℝ}\n    (parent : Velocity) (w : PhysicalAmplification (Icc t₀ finish) t₀)\n    (C₀ : ℕ) (half scale LNext D : ℝ) where\n  window : ℝ\n  window_eq : window = 2 * w.rate * half\n  window_ge : 2 ≤ window\n  clock_eq : w.clock window = finish\n  comparison_ratio : (C₀ : ℝ) * w.ratio ≤ 1\n  comparison_error : (C₀ : ℝ) * window ^ C₀ * w.errorSize ≤ w.ratio\n  crossing : w.GrowingCrossing window scale (scale ^ (-3 / 4 : ℝ)) (couplingRatioOfGain LNext)\n  crossing_after_start : t₀ < crossing.crossing\n  crossing_in_first_half : crossing.crossing - t₀ ≤ half\n  center : CenterWaveOn (fun t => fderiv ℝ (parent t) 0)\n    crossing.waveVector crossing.amplitude t₀ finish D",
+            "line": 995
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/LaterPhysicalAmplification.lean",
+            "fragment": "L995"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.MovingWaveVector.exists_frequencySchedule_selectLaterWave",
+        "module": "Euler.Torus.Amplification.LaterPhysicalAmplification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.MovingWaveVector.exists_frequencySchedule_selectLaterWave",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_frequencySchedule_selectLaterWave (c C : ℝ) (hc : 0 < c) (hC : 0 < C) :\n    ∃ (C₀ : ℕ) (N₀ : ℝ), 240 ≤ C₀ ∧ 1 < N₀ ∧\n      ∀ (b : ℕ) (q : ℕ → ℕ) (B freq : ℕ → ℝ),\n        1 ≤ b → q 1 = 1 → B 1 ≤ freq 0 → N₀ ≤ freq 0 →\n        (∀ i, freq (i + 1) = freq i ^ frequencyExponent b (q (i + 1))) →\n        (∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ q (i + 1) + 1 ∧ B s ≤ freq i} (q (i + 2))) →\n        (∀ s, 1 ≤ s → 0 < B s) →\n        (∀ s, 1 ≤ s → 4 * (frequencyExponent b (s + 1) : ℝ) ^ 3 ≤ Real.log (B s)) →\n        ∀ (j : ℕ) {older parent : Velocity} {kp ap : ℝ → Space}\n          {E : ℝ → Space →L[ℝ] Space} {start finish : ℝ}\n          (p : LaterPhysicalWindow older parent kp ap E start finish)\n          (Bt : ℝ → Space →L[ℝ] Space),\n        let w := p.physical\n        let μ := freq (j + 1)\n  …",
+            "line": 1036,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Amplification/LaterPhysicalAmplification.lean",
+            "fragment": "L1036"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.envelopeCutoff",
+        "module": "Euler.Torus.Launch.ActivationProfiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.envelopeCutoff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def envelopeCutoff (s : ℝ) : ℝ := 1 - Real.smoothTransition (s - 1)",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/ActivationProfiles.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.radialEnvelope",
+        "module": "Euler.Torus.Launch.ActivationProfiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.radialEnvelope",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def radialEnvelope (ℓ : ℝ) (a : Vec3) : ℝ := envelopeCutoff (‖a‖ / ℓ)",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/ActivationProfiles.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.waveSwitch",
+        "module": "Euler.Torus.Launch.ActivationProfiles"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.waveSwitch",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def waveSwitch (t₀ r t : ℝ) : ℝ := Real.smoothTransition (r * (t - t₀))",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/ActivationProfiles.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.LocalizedAmplitude.SeedOn.switchedLeading_momentum",
+        "module": "Euler.Torus.Launch.LaterWaveHierarchyInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.LocalizedAmplitude.SeedOn.switchedLeading_momentum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem switchedLeading_momentum (w : SeedOn M κ center t₀ T ell D C)\n    (hT : 0 < T) (hr : 0 ≤ r) (hh : 0 < h) (hh₁ : h ≤ 1)\n    {t : ℝ} (ht : t ∈ Icc 0 T) (a : Vec3) (s : ℝ) :\n    derivWithin (fun u => w.switchedLeading r h u a s) (Icc 0 T) t +\n      M t a (w.switchedLeading r h t a s) + deriv (w.switchedPressure r h t a) s • κ t a =\n        deriv (waveSwitch t₀ r) t • w.leading h t a s := by",
+            "line": 294
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/LaterWaveHierarchyInput.lean",
+            "fragment": "L294"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HierarchyTwistedProfile.PhysicalLeadingInput.ofLaterWave",
+        "module": "Euler.Torus.Launch.LaterPhysicalLeadingInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HierarchyTwistedProfile.PhysicalLeadingInput.ofLaterWave",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ofLaterWave (g : ParentGeometry hT U X k) (w : SeedOn M K center t₀ T ell D C)\n    (reg : w.HierarchyRegularity r h) (hX : IsLabelFlowOn U X I)\n    (hU : ContDiffOn ℝ ∞ (Function.uncurry U) J)\n    (hper : ∀ t ∈ I, SpatiallyPeriodic (U t)) (hodd : ∀ t ∈ I, Function.Odd (U t))\n    (hAmp : ∀ t ∈ Icc t₀ T, Function.Even (w.amplitude t)) : PhysicalLeadingInput g :=\n  have hpar := g.reflection hX hU hper hodd\n  have hsub : Icc t₀ T ⊆ I := Icc_subset_Icc_left reg.nonneg_start\n  { output := w.twistedLeadingOutput reg g.inverse g.strain g.covector g.covector_value\n    leadingSwitch := w.twistedLeadingSwitch reg k\n    completionSwitch := w.twistedCompletionSwitch reg g.inverse g.covector\n      g.oscillation.covector_independent g.oscillation.covector_ne_zero\n    momentum := w.twistedLeadingOutput_momentum reg g.inverse g.strain g.covector\n      g.strain_value g.covector_value\n    velocity_odd := w.twistedLeading_reflectionOdd reg k hAmp\n    pressure_even := w.twistedPressure_reflectionEven reg k hAmp\n      (fun _ ht => label_even_of_profile_even (f := M) g.strain_value hpar.2.1 (hsub ht))\n      (fun _ ht => label_even_of_profile_even (f := K) g.covector_value hpar.2.2.1 (hsub ht))\n    completionSwitch_odd := w.twistedCompletionSwitch_reflectionOdd reg g.inverse g.covector\n      g.oscillation.covector_independent g.oscillation.covector_ne_zero hpar.1 hpar.2.2.1 hAmp }",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/LaterPhysicalLeadingInput.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.exists_parent_leading_pressure_hessian_bound",
+        "module": "Euler.Torus.Launch.LaterWavePrimaryPressureBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.exists_parent_leading_pressure_hessian_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.TorusEuler.exists_parent_leading_pressure_hessian_bound\n    (W : ℕ → ℝ) (hW : ∀ j, 0 ≤ W j) :\n    ∃ (A : ℕ) (C : ℝ), 30 ≤ A ∧ 0 ≤ C ∧\n      ∀ {U : Velocity} {X : ℝ → Velocity} {T t₀ D ell Cseed freq rate : ℝ}\n        {a : ℕ} {k : Vec3} {center : ℝ → Vec3},\n        0 < T → T ≤ 1 → 2 ≤ D → 1 ≤ freq → A ≤ a → ell⁻¹ = D ^ a →\n        ‖labelWaveVector X 0 0 k t₀‖ = freq → ‖k‖ ≤ D * freq →\n        IsLabelFlowOn U X (Icc 0 T) →\n        ContDiffOn ℝ ∞ (Function.uncurry U) (Icc 0 T ×ˢ (univ : Set Vec3)) →\n        (∀ t ∈ Icc 0 T, SpatiallyPeriodic (U t)) →\n        (∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (X 0 t) x‖ ≤ D) →\n        (∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (X t 0) (X 0 t x)‖ ≤ D) →\n        (∀ n j : ℕ, 1 ≤ j → j ≤ n → ∀ t ∈ Icc 0 T, ∀ x,\n          ‖iteratedFDeriv ℝ j (U t) x‖ ≤ W n * D ^ j) →\n  …",
+            "line": 174,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/LaterWavePrimaryPressureBound.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FirstWaveOrigin.child_T4_center",
+        "module": "Euler.Torus.Launch.FirstWaveHierarchyInput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FirstWaveOrigin.child_T4_center",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FirstWaveOrigin.child_T4_center {s T freq next r h C Cstep L τ : ℝ}\n    (w : FirstWaveOrigin s T freq)\n    (hfreq : (2 : ℝ) ^ (12 : ℕ) ≤ freq) (hnext : freq ≤ next)\n    (hr : 0 < r) (hcell : 2 * r < 1 / 2) (hh : 0 < h) (hh₁ : h ≤ 1)\n    (hsmall : T * ‖stationaryShearGradient s‖ ≤ 1 / 8) (hC : 2 ≤ C) (hL : 1 ≤ L)\n    (hτ : 0 ≤ τ) (hCstep : Cstep ≤ freq ^ (1 / 32 : ℝ))\n    {V child oscRemainder mean tail : Velocity}\n    (hV : ∀ t ∈ Icc 0 T, V t = stationaryShear s +\n      localizedTransportedProfile (fun u => stationaryShearFlow s (-u))\n        (freq • EuclideanSpace.single 0 1) (firstWaveLeadingProfile s w.scale r h) t +\n      oscRemainder t + mean t)\n    (hChild : ∀ t ∈ Icc 0 T, child t = V t + tail t)\n    (hOsc : ∀ t ∈ Icc 0 T, DifferentiableAt ℝ (oscRemainder t) 0)\n    (hMean : ∀ t ∈ Icc 0 T, DifferentiableAt ℝ (mean t) 0)\n  …",
+            "line": 878,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Launch/FirstWaveHierarchyInput.lean",
+            "fragment": "L878"
+          }
+        }
+      }
+    }
+  ]
+}

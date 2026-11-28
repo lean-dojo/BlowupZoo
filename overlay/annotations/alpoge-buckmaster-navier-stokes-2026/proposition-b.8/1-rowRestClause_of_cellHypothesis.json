@@ -1,0 +1,80 @@
+{
+  "id": "ab-ns:proposition-b.8",
+  "kind": "proposition",
+  "relation": "relatedMatch",
+  "note": "Breakdown.CertCell.rowRestClause_of_cellHypothesis (related): From the cell hypothesis, the conditions on the shapes and on the junctions of the cells, and fourteen statements that other modules prove: the remainder condition RowRestClause for the data of the cell layer, with the constants D.coercivity and D.pinWeight, which the cell hypothesis fixes at 3/50 and 1000. This is (B.21) with finite negative parts. Breakdown.CellLayerSystem.CellSystemCondition (in part): The conditions of the cells, of their complement and of the tree, as the fields cell, shape_valueSets and entry_conditions of a cell system: the cell calculus in every cell, the node conditions and the pivot count of the tree, the regions for the harmonics that a cell does not resolve and for the complement of the cells, and the rectangles near the plane y₃ = 0.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 63,
+        "rect": [0.132026, 0.620579, 0.735951, 0.033567]
+      },
+      "title": "Proposition B.8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.620579, 0.867977, 0.620579, 0.867977, 0.637792, 0.132026, 0.637792],
+            [0.132026, 0.633877, 0.780357, 0.633877, 0.780357, 0.654146, 0.132026, 0.654146]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CertCell.rowRestClause_of_cellHypothesis",
+        "module": "NavierStokes.Unforced.CertCell.TopStatements"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CertCell.rowRestClause_of_cellHypothesis",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rowRestClause_of_cellHypothesis (hBridge : Bridge.ModeDensityBridgeHolds) (hPairing : ActuatorPairingHolds)\n    (hNeg : FormNegFiniteHolds) (hInit : InitialStateHolds) (hS : Certificate.StateEnclosureCertificateNonneg)\n    (hPair : InstancePair.PairSharesFromSurrogateProfiles)\n    (hCredit : CreditEval.CreditLeavesBoundHolds)\n    (hSupp : GivenShape.CompactFieldSupportRadius) (hCell : CellCalculus.CellFormAssemblyStatement)\n    (hRow : RowSharesOfInstanceHolds)\n    (hI : Instance.InstanceParts) (hcb : ScalarShape.ChartBoundFacts) (D : CellLayerData k C nE nM) (X : Instance.InstanceData k C nE nM)\n    (R : CellCalculus.CellCalculusEntry D) (T : TreeEntry D R) (e : ℝ) (h : CellHypothesis D X R T e) (hJ : GivenShape.JetParts) (hSc : GivenShape.ScaledJetParts)\n    (hT : GivenShape.ShapeValuesFacts D)\n    (hP : CellJunctions D R e T) :\n    CoerciveWeak.RowRestClause D.cert D.pieces D.bounds D.modelHess D.coercivity D.pinWeight := by",
+            "line": 648
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/TopStatements.lean",
+            "fragment": "L648"
+          }
+        }
+      }
+    }
+  ]
+}

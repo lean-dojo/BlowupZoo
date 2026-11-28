@@ -1,0 +1,90 @@
+{
+  "id": "ch2:correction-3.16",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "A field of SpaceTimeSpec: (∂_t − L)F̂_m = O(|x|³) at every positive time other than the stopping time and finitely many times; at the knots of the interpolation in time the time derivative need not exist.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2305.05660v3",
+      "version": "v3",
+      "sha256": "7fe5f26365166f74f434dc6d60efeeaf1785a7fb57a096c7ccb9007a1f9407e8",
+      "citation": {
+        "id": "chen-hou-2022-part2",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data II: Rigorous Numerics",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2305.05660",
+        "URL": "https://arxiv.org/abs/2305.05660v3"
+      },
+      "identifiers": {
+        "arxiv": "2305.05660v3"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.158496, 0.147586, 0.699673, 0.116569]
+      },
+      "title": "Part II, the second correction (3.16)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part2",
+          "bytes": 2571224,
+          "physical_page_count": 146,
+          "quads": [
+            [0.158497, 0.147586, 0.461202, 0.147586, 0.461202, 0.165216, 0.158497, 0.165216],
+            [0.383791, 0.165313, 0.61625, 0.165313, 0.61625, 0.195056, 0.383791, 0.195056],
+            [0.158496, 0.18784, 0.8415, 0.18784, 0.8415, 0.207185, 0.158496, 0.207185],
+            [0.158497, 0.204556, 0.414656, 0.204556, 0.414656, 0.222185, 0.158497, 0.222185],
+            [0.158497, 0.222283, 0.858169, 0.222283, 0.858169, 0.252177, 0.158497, 0.252177],
+            [0.158496, 0.246525, 0.342818, 0.246525, 0.342818, 0.264155, 0.158496, 0.264155]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [496, 498]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  residual_vanishes : ∃ K : Finset ℝ, ∀ m t j, 0 < t → t ≠ D.stoppingTime m → t ∉ K →\n    VanishesToOrder 3\n      ((P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j)",
+            "line": 496
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L496-L498"
+          }
+        }
+      }
+    }
+  ]
+}

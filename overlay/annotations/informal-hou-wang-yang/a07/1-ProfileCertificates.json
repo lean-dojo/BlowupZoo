@@ -1,0 +1,116 @@
+{
+  "id": "informal-hou-wang-yang:a07",
+  "kind": "lemma",
+  "note": "Statement A.7 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 29,
+        "rect": [0.117158, 0.158326, 0.400686, 0.026576]
+      },
+      "title": "Statement A.7: The bounds of the finite-rank fields",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.158326, 0.157411, 0.158326, 0.157411, 0.184902, 0.117158, 0.184902],
+            [0.17041, 0.158326, 0.517844, 0.158326, 0.517844, 0.184902, 0.17041, 0.184902]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.ProfileCertificates",
+        "module": "NavierStokes.Nonuniqueness.Correction.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.ProfileCertificates",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ProfileCertificates (F : Fin 19 → DecayingCoefficients M L) : Prop where\n  /-- The compactified residual energy of the frozen candidate is at most the frozen bound. -/\n  residual_energy : frozenCandidate.compactifiedResidualEnergy ≤\n    ENNReal.ofReal (Frozen.residualEnergyBound : ℝ)\n  /-- The fluid compensation inequality `⟨(∇Ū + Q) v, v⟩ ≥ -η₁ ‖v‖²` off the origin. -/\n  fluid_compensation : ∀ x : ℝ^3, x ≠ 0 → ∀ v : ℝ^3, -(199 / 1000 : ℝ) * ‖v‖ ^ 2 ≤\n    ⟪fderiv ℝ frozenCandidate.cartesianVelocity x v +\n      publishedCompensation.cartesianOperator x v, v⟫\n  /-- The finite certificates of the even capture estimate. -/\n  even_capture : EvenCaptureCertificate\n  /-- Pointwise operator-norm bounds `Aⱼ` of the derivative matrices with `∑ⱼ Aⱼ² ≤ A²`. -/\n  even_operator : ∃ A : Fin 19 → ℝ,\n    (∀ j x, x ≠ 0 → ‖fderiv ℝ (F j).cartesianVelocity x‖ ≤ A j) ∧\n      ∑ j, A j ^ 2 ≤ (Frozen.operatorNorm : ℝ) ^ 2\n  /-- The interactions `∑ᵢ ∑ⱼ ‖∇φⱼ · φᵢ‖² ≤ I²`. -/\n  even_interaction : ∑ i, ∑ j,\n    ∫ x, ‖fderiv ℝ (F j).cartesianVelocity x ((F i).cartesianVelocity x)‖ ^ 2 ≤\n      (Frozen.interactionNorm : ℝ) ^ 2\n  /-- The Gram matrix of the residuals is at most `K₇² / g`. -/\n  even_residual_gram : ∀ c : Fin 19 → ℝ,\n    ∫ x, ‖∑ j, c j • evenFieldResidual F j x‖ ^ 2 ≤ (residualGramBound : ℝ) * ∑ j, c j ^ 2",
+            "line": 226
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Correction/Certificates.lean",
+            "fragment": "L226"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenMass.frozenEvenFields_norm_massCLM_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenMapNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenMass.frozenEvenFields_norm_massCLM_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEvenFields_norm_massCLM_le (g : M) :\n    ‖Stationary.massCLM (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (frozenEvenFields j).velocityH1 (frozenEvenFields_scale_pos j))‖ ≤\n        (Frozen.mapNorm : ℝ) * ‖g‖ :=",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenMapNorms.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.FiniteRank.EvenGrad.frozenEvenFields_gradientNorm_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.FiniteRank.EvenMapNorms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.FiniteRank.EvenGrad.frozenEvenFields_gradientNorm_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frozenEvenFields_gradientNorm_le (g : M) :\n    ∀ᵐ x ∂volume, gradientNorm (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (frozenEvenFields j).velocityH1 (frozenEvenFields_scale_pos j)) x ≤\n        (Frozen.gradientMapNorm : ℝ) * ‖g‖ :=",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FiniteRank/EvenMapNorms.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    }
+  ]
+}

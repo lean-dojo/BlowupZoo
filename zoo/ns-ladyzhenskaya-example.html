@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar" name="author"/>
+<meta content="Ladyzhenskaya constructed two distinct weak solutions of the Navier–Stokes equations in the Hopf class with the same boundary conditions and the same non-zero right-hand side. The domain depends on time and degenerates to one point at t = 0. The boundary conditions are not the no-slip condition,…" name="description"/>
+<title>Navier–Stokes: Ladyzhenskaya&#x27;s example of nonuniqueness in the Hopf class · The zoo · BlowupZoo</title>
+<link href="../assets/brand/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="Navier–Stokes: Ladyzhenskaya&#x27;s example of nonuniqueness in the Hopf class · The zoo · BlowupZoo" property="og:title"/>
+<meta content="Ladyzhenskaya constructed two distinct weak solutions of the Navier–Stokes equations in the Hopf class with the same boundary conditions and the same non-zero right-hand side. The domain depends on time and degenerates to one point at t = 0. The boundary conditions are not the no-slip condition,…" property="og:description"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://lean-dojo.github.io/BlowupZoo/assets/brand/social-preview.png" name="twitter:image"/>
+<script src="../assets/theme.js"></script>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/theme.css"/>
+<link rel="stylesheet" href="../assets/interactive-proof/vendor/katex/katex.min.css"/>
+<script defer src="../assets/interactive-proof/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/math.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head"><a class="site-name" href="../index.html"><img alt="BlowupZoo" class="site-logo" width="1200" height="401" src="../assets/brand/blowupzoo-logo.png" data-dark-src="../assets/brand/blowupzoo-logo-dark.png"/></a><nav class="site-nav" aria-label="The parts of the site"><a href="../zoo/index.html" aria-current="page">The zoo</a><a href="../ladder/index.html">The ladder</a><a href="../proofs/index.html">Proof graphs</a><a href="../history/index.html">History</a></nav></header>
+<main id="main">
+<p class="kicker"><a href="index.html">The zoo</a> · <a href="family-nonuniqueness.html">Nonuniqueness of weak solutions</a></p>
+<h1>Navier–Stokes: Ladyzhenskaya's example of nonuniqueness in the Hopf class</h1>
+<p class="meta"><span><svg class="scene mark" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><circle class="zt-mark" r="5"/></svg> nonuniqueness</span><span>not formalized</span><span>Ladyzhenskaya, 1969</span></p>
+<p class="lead">Ladyzhenskaya constructed two distinct weak solutions of the Navier–Stokes equations in the Hopf class with the same boundary conditions and the same non-zero right-hand side. The domain depends on time and degenerates to one point at <span class="tex"><span data-latex="t = 0"><i>t</i> = 0</span></span>. The boundary conditions are not the no-slip condition, and the solutions are axisymmetric without swirl. The example does not concern the Cauchy problem in the whole space or in a fixed domain with the no-slip condition.</p>
+<div class="equation equation-lines"><span class="tex"><span data-latex="\partial_t u + (u\cdot\nabla)u - \Delta u + \nabla p = f, " data-display="true">∂<sub><i>t</i></sub><i>u</i> + (<i>u</i> · ∇)<i>u</i> − Δ<i>u</i> + ∇<i>p</i> = <i>f</i>,</span></span><span class="tex"><span data-latex=" \nabla\cdot u = 0" data-display="true">∇ · <i>u</i> = 0</span></span></div>
+<dl class="facts"><dt>Dimension</dt><dd>3</dd><dt>Domain</dt><dd>a domain that depends on time and degenerates to one point at <span class="tex"><span data-latex="t = 0"><i>t</i> = 0</span></span></dd><dt>Boundary</dt><dd>non-standard boundary conditions, not the no-slip (adhesion) condition</dd><dt>Force</dt><dd>a non-zero right-hand side, the same for both solutions</dd><dt>Dissipation</dt><dd>viscosity, full Laplacian</dd><dt>Data</dt><dd>axisymmetric velocity fields without swirl, in the Hopf class of weak solutions</dd><dt>Kind</dt><dd>nonuniqueness<small>A theorem: more than one solution of the stated class from the same data, or a flexibility theorem of convex integration, such as a solution with a prescribed energy profile.</small></dd><dt>Scope</dt><dd>one example<small>An existence statement: one datum, one solution or one computation.</small></dd><dt>Method</dt><dd>other<small>Scale-invariant solutions in the class of axisymmetric fields without swirl; the domain is the image of a fixed space-time domain in self-similar variables (as described by Jia and Šverák).</small></dd><dt>Year</dt><dd>1969</dd></dl>
+<h2 id="lean">Lean status</h2>
+<p class="estimate">Estimate: not assessed in detail, since the original paper was not opened; from the descriptions it needs self-similar axisymmetric solutions without swirl in a time-dependent domain with special boundary conditions. PDEAtlas has the axisymmetric Navier–Stokes equations in reduced variables and Leray–Hopf classes on <span class="tex"><span data-latex="\mathbb{R}^n">ℝ<sup><i>n</i></sup></span></span>, not on moving domains.</p>
+<p class="note"><a href="../open/index.html#open-ns-ladyzhenskaya-example">An open entry</a> of priority 3.</p>
+<p>The original paper was not opened. The statement is the description given by Jia and Šverák, who quote the paper, and by Albritton, Brué and Colombo. Jia and Šverák quote Ladyzhenskaya's own remark that the example was constructed for these boundary conditions and not for adhesion conditions. Dolce and Mescolini (arXiv:2411.18452) write that the example uses ideas of Golovkin.</p>
+<h2 id="relations">Relations</h2>
+<ul class="relations"><li><span class="type">extended by</span><a href="ns-nonuniqueness-forced.html">Forced 3D Navier–Stokes: two Leray–Hopf solutions with zero data and the same force</a><span class="note">Two Leray–Hopf solutions with the same force in the whole space, without a special domain or special boundary conditions.</span></li><li><span class="type">see also</span><a href="ns-nonuniqueness-spectral-js.html">3D Navier–Stokes: Leray–Hopf nonuniqueness under a spectral condition (conditional)</a><span class="note">Jia and Šverák propose a scenario of the same self-similar kind for the Cauchy problem in the whole space, without force or boundary.</span></li></ul>
+<p class="note"><a href="index.html#zoo-ns-ladyzhenskaya-example">Show these connections in the zoo</a></p>
+<h2 id="references">References</h2>
+<ol class="refs"><li>O. A. Ladyzhenskaya, <em>Example of nonuniqueness in the Hopf class of weak solutions for the Navier–Stokes equations</em>, Math. USSR-Izv. 3 (1969), no. 1, 229–236 (English translation of Izv. Akad. Nauk SSSR Ser. Mat. 33 (1969), no. 1). <a href="https://doi.org/10.1070/IM1969v003n01ABEH000765">doi:10.1070/IM1969v003n01ABEH000765</a>.</li><li>H. Jia and V. Šverák, <em>Are the incompressible 3d Navier–Stokes equations locally ill-posed in the natural energy space?</em>, J. Funct. Anal. 268 (2015), no. 12, 3734–3766. <a href="https://arxiv.org/abs/1306.2136v1">arXiv:1306.2136v1</a>. <a href="https://doi.org/10.1016/j.jfa.2015.04.006">doi:10.1016/j.jfa.2015.04.006</a>.</li><li>D. Albritton, E. Brué and M. Colombo, <em>Non-uniqueness of Leray solutions of the forced Navier-Stokes equations</em>, Ann. of Math. (2) 196 (2022), no. 1, 415–455. <a href="https://arxiv.org/abs/2112.03116v1">arXiv:2112.03116v1</a>. <a href="https://doi.org/10.4007/annals.2022.196.1.3">doi:10.4007/annals.2022.196.1.3</a>.</li></ol>
+<nav class="pager" aria-label="The page before and the page after"><a class="prev" href="euler-2d-yudovich.html"><span>Before in the family</span>2D Euler: Yudovich's uniqueness theorem for bounded vorticity</a><a class="next" href="ns-weak-solutions-lplq-uniqueness.html"><span>After in the family</span>Navier–Stokes: uniqueness of weak solutions in <span class="tex"><span data-latex="L^p_t L^q_x"><i>L</i><sup><i>p</i></sup><sub><i>t</i></sub><i>L</i><sup><i>q</i></sup><sub><i>x</i></sub></span></span>, <span class="tex"><span data-latex="2/p + d/q \le 1">2/<i>p</i> + <i>d</i>/<i>q</i> ≤ 1</span></span>, <span class="tex"><span data-latex="d &lt; q &lt; \infty"><i>d</i> &lt; <i>q</i> &lt; ∞</span></span></a></nav>
+</main>
+
+</body>
+</html>

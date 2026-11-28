@@ -1,0 +1,89 @@
+{
+  "id": "informal-chen-hou-boundary:a05",
+  "kind": "lemma",
+  "note": "Statement A.5 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/chen-hou-boundary.pdf",
+      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "citation": {
+        "id": "informal-chen-hou-boundary",
+        "type": "report",
+        "title": "Finite-time blowup at a wall, conditional on profile bounds"
+      },
+      "location": {
+        "page": 32,
+        "rect": [0.117158, 0.545398, 0.396955, 0.026576]
+      },
+      "title": "Statement A.5: Theorem 2: blowup in the cylinder",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-chen-hou-boundary",
+          "bytes": 318132,
+          "physical_page_count": 34,
+          "quads": [
+            [0.117158, 0.545398, 0.157411, 0.545398, 0.157411, 0.571974, 0.117158, 0.571974],
+            [0.17041, 0.545398, 0.514113, 0.545398, 0.514113, 0.571974, 0.17041, 0.571974]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.BlowupFromBounds",
+        "module": "Euler.BoundaryBlowup.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.BlowupFromBounds",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (bV : D.Mode → ℝ),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P D bV → FiniteTimeBlowup",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Statement.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.FiniteTimeBlowup",
+        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.FiniteTimeBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ u₀ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧\n    IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n    IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧\n    (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n      ω₀ (p + EuclideanSpace.single 1 2) = ω₀ p) ∧\n    (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ F : AxisymmetricFields,\n      IsClassicalAxisymmetricSolutionOn F (Ico 0 T) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀ p) ∧\n      Tendsto (fun t ↦ supNormOn meridian (fun p ↦ F.vorticity p t)) (𝓝[<] T) (𝓝 ⊤)",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    }
+  ]
+}

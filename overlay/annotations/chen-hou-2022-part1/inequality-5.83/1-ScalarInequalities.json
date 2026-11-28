@@ -1,0 +1,114 @@
+{
+  "id": "ch1:inequality-5.83",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "Fields of the scalar inequalities: μ₈ μ₆ E*² + |∂_xy F̄₁(0)| < γ₀ E* and μ₇ μ₆ E*² + |∂_xy F̄₂(0)| < γ₁ E*, with budgets γ_k at most the printed 5 μ₆ and 10 μ₆. The term μ₈ μ₆ E*² is the product of the bounds of |c_ω| and |ω_xy(0)|, where the paper prints the larger μ₈ μ₆ E*.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 82,
+        "rect": [0.155556, 0.395521, 0.688894, 0.031317]
+      },
+      "title": "Part I, the bounds (5.83) of the nonlinear modes",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.411649, 0.395521, 0.84445, 0.395521, 0.84445, 0.412898, 0.411649, 0.412898],
+            [0.155556, 0.410617, 0.313398, 0.410617, 0.313398, 0.426838, 0.155556, 0.426838]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [176, 183]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  nonlinearMode_omega : scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualOmega| < b.nonlinearMode 0 * energyThreshold\n  /-- The coefficient `a_{nl,2} = c_ω η_xy(0) + ∂_xy F̄₂(0)` of the second nonlinear mode is below\n  `γ₁ E_*` under `E₄ ≤ E_*`, with `|η_xy(0)| = |θ_xxy(0)| ≤ μ₇ E_*`:\n  `μ₇ μ₆ E_*² + |∂_xy F̄₂(0)| < γ₁ E_*`. Part I (5.83), second line, in a sharper form: the paper\n  prints `μ₇ μ₆ E_* + |∂_xy F̄₂(0)| < 10 μ₆ E_*`. -/\n  nonlinearMode_theta : scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualEta| < b.nonlinearMode 1 * energyThreshold",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L176-L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [195, 195]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  nonlinearMode_le : ∀ k, b.nonlinearMode k ≤ ![5, 10, 10] k * scalarScale 2",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    }
+  ]
+}

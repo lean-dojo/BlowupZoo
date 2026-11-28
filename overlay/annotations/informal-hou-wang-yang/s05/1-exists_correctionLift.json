@@ -1,0 +1,521 @@
+{
+  "id": "informal-hou-wang-yang:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, What the fluid sees at the initial time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116516, 0.727449, 0.482174, 0.060403]
+      },
+      "title": "Section 5: What the fluid sees at the initial time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.727449, 0.59869, 0.727449, 0.59869, 0.75833, 0.153798, 0.75833],
+            [0.116516, 0.763283, 0.406352, 0.763283, 0.406352, 0.787852, 0.116516, 0.787852]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_correctionLift",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.CorrectionRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_correctionLift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_correctionLift (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ∀ (m : ℕ) (hm : (3 : ℝ) < 2 * m), ∃ V : ℝ → VectorH 3 (m + 1),\n      IsCorrectionLift D R s m hm V := by",
+            "line": 247
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/CorrectionRegularity.lean",
+            "fragment": "L247"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.hasDerivAt_physicalCorrection",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.CorrectionTimeRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.hasDerivAt_physicalCorrection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_physicalCorrection (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1)\n    {m : ℕ} (hm : (3 : ℝ) < 2 * m) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :\n    HasDerivAt (physicalCorrection D R s m hm)\n      (vectorLaplacian 3 (m + 1) (physicalCorrection D R s (m + 2)\n          (three_lt_two_mul_succ (three_lt_two_mul_succ hm)) t) +\n        leraySobolev 3 (m + 1) (physicalForcing D R s m hm t)) t := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/CorrectionTimeRegularity.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.physical_lerayForm",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalLerayForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.physical_lerayForm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_lerayForm (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) {t : ℝ}\n    (ht : 0 < t) (ht1 : t ≤ 1) (x : ℝ^3) (j : Fin 3) :\n    -(physicalFactor (Real.log t) ^ 3 * ((1 / 2 : ℝ) *\n        SpectralProfile.velocityDrift D.U (physicalFactor (Real.log t) • x) j +\n        PDE.laplacian D.U (physicalFactor (Real.log t) • x) j)) +\n      classicalRepresentativeCLM (three_lt_two_mul_succ_sub_one\n        (by norm_num : (3 : ℝ) < 2 * ((3 : ℕ) : ℝ))) (leraySobolev 3 (3 + 1)\n          (physicalForcing D R s 3 (by norm_num) t) j) x =\n      -(PDE.advectiveDerivative (velocitySlice (physicalVelocity D R s) t)\n          (velocitySlice (physicalVelocity D R s) t) x j +\n        PDE.partialDeriv j (rieszPressure (velocitySlice (physicalVelocity D R s) t)) x) := by",
+            "line": 282
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalLerayForm.lean",
+            "fragment": "L282"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.physical_time_regularity",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalCutoffSmoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.physical_time_regularity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_time_regularity (D : UnstableProfile) (R s : ℝ) (hR : D.ancientThreshold ≤ R)\n    (hs : s ∈ Icc (0 : ℝ) 1) :\n    (∀ (j m : ℕ) (hm : (3 : ℝ) < 2 * m),\n        ContDiffOn ℝ j (physicalCorrection D R s m hm) (Ioo 0 1)) ∧\n      ∀ z ∈ IncompressibleFlow.finiteTimeDomain 3 1,\n        ContDiffAt ℝ (⊤ : ℕ∞) (physicalVelocity D R s) z := by",
+            "line": 443
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalCutoffSmoothness.lean",
+            "fragment": "L443"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.physical_classical",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.physical_classical",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_classical (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1)\n    (hu₀ : DistributionallyDivergenceFree (localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R)) :\n    ∀ z ∈ IncompressibleFlow.finiteTimeDomain 3 1,\n      ContDiffAt ℝ (⊤ : ℕ∞) (physicalVelocity D R s) z ∧\n        ContDiffAt ℝ (⊤ : ℕ∞) (physicalPressure D R s) z ∧\n        DivergenceFreeAt (physicalVelocity D R s) z ∧\n        MomentumEquationAt (unforcedProblem (localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) hu₀)\n          (physicalVelocity D R s) (physicalPressure D R s) z :=",
+            "line": 321
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean",
+            "fragment": "L321"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_toReal_eLpNorm_velocitySlice_le",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.SpaceTimeIntegrability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_toReal_eLpNorm_velocitySlice_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_toReal_eLpNorm_velocitySlice_le (hR : 0 < R) {p q : ℝ} (hp1 : 1 ≤ p)\n    (hp3 : p < 3) (hpq : p ≤ q) (hq : 2 ≤ q) :\n    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ t ∈ Ioc (0 : ℝ) 1,\n      (eLpNorm (IncompressibleFlow.velocitySlice (physicalVelocity D R s) t) (ENNReal.ofReal q)\n        volume).toReal ≤ A * t ^ ((3 / q - 1) / 2) + B * t ^ ((3 / q - 3 / p) / 2) := by",
+            "line": 460
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/SpaceTimeIntegrability.lean",
+            "fragment": "L460"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.physical_trace",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.physical_trace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_trace (hR : 0 < R) :\n    Tendsto (fun t ↦ eLpNorm (velocitySlice (physicalVelocity D R s) t -\n      localizedDatum (fun x ↦ ‖x‖⁻¹ • D.A x) R) 2 volume) (𝓝[>] 0) (𝓝 0) := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.physical_classicalEnergyClass",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.physical_classicalEnergyClass",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem physical_classicalEnergyClass (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ClassicalEnergyClass (physicalVelocity D R s) (physicalPressure D R s) 1 := by",
+            "line": 300
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalSolution.lean",
+            "fragment": "L300"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.kineticEnergy_add_integral_weakGradientDissipation_eq",
+        "module": "PDE.Fluid.NavierStokes.ClassicalEnergy.EnergyEquality"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.kineticEnergy_add_integral_weakGradientDissipation_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kineticEnergy_add_integral_weakGradientDissipation_eq {nse : Problem 3}\n    (hforce : nse.forcing = 0) {u : ℝ^(3 + 1) → ℝ^3} {p : ℝ^(3 + 1) → ℝ} {T : ℝ}\n    (hu : ∀ z ∈ finiteTimeDomain 3 T, ContDiffAt ℝ 2 u z)\n    (hp : ∀ z ∈ finiteTimeDomain 3 T, ContDiffAt ℝ 1 p z)\n    (hdiv : ∀ z ∈ finiteTimeDomain 3 T, DivergenceFreeAt u z)\n    (hmom : ∀ z ∈ finiteTimeDomain 3 T, MomentumEquationAt nse u p z)\n    (hclass : ClassicalEnergyClass u p T) {s t : ℝ} (hs : 0 < s) (hst : s ≤ t) (ht : t < T) :\n    kineticEnergy u t +\n        nse.kinematicViscosity * ∫ τ in s..t, weakGradientDissipation (sliceGradient u) τ =\n      kineticEnergy u s := by",
+            "line": 555
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/ClassicalEnergy/EnergyEquality.lean",
+            "fragment": "L555"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.ClassicalSolutionData.kineticEnergy_add_dissipation_eq",
+        "module": "PDE.Fluid.NavierStokes.ClassicalEnergy.LerayHopf"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.ClassicalSolutionData.kineticEnergy_add_dissipation_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kineticEnergy_add_dissipation_eq (h : ClassicalSolutionData nse u p T) {t : ℝ}\n    (ht : t ∈ Set.Icc 0 T) :\n    kineticEnergy u t + nse.kinematicViscosity *\n        ∫ s in Set.Icc 0 t, weakGradientDissipation (sliceGradient u) s =\n      initialKineticEnergy nse := by",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/ClassicalEnergy/LerayHopf.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.suitableLerayHopf_of_classical",
+        "module": "PDE.Fluid.NavierStokes.ClassicalEnergy.LerayHopf"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.suitableLerayHopf_of_classical",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem suitableLerayHopf_of_classical {u₀ : ℝ^3 → ℝ^3}\n    (hu₀ : DistributionallyDivergenceFree u₀) (u : ℝ^(3 + 1) → ℝ^3) (p : ℝ^(3 + 1) → ℝ) (T : ℝ)\n    (hreg : ∀ z ∈ finiteTimeDomain 3 T, ContDiffAt ℝ (⊤ : ℕ∞) u z ∧ ContDiffAt ℝ (⊤ : ℕ∞) p z)\n    (hmom : ∀ z ∈ finiteTimeDomain 3 T, MomentumEquationAt (unforcedProblem u₀ hu₀) u p z)\n    (hdiv : ∀ z ∈ finiteTimeDomain 3 T, DivergenceFreeAt u z)\n    (hclass : ClassicalEnergyClass u p T) (hinit : ∀ x, u (timeSpaceCons 0 x) = u₀ x)\n    (htrace : Tendsto (fun t ↦ eLpNorm (velocitySlice u t - u₀) 2 volume) (𝓝[>] 0) (𝓝 0)) :\n    ∃ sol : SuitableLerayHopfSolution (unforcedProblem u₀ hu₀),\n      sol.u = u ∧ sol.p = p ∧ (sol.T : ℝ) = T :=",
+            "line": 338
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/ClassicalEnergy/LerayHopf.lean",
+            "fragment": "L338"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Statement.isSolution",
+        "module": "NavierStokes.Nonuniqueness.Statement.Suitable"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Statement.isSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSolution (hu : SmoothOnSlab sol) (hT : (sol.T : ℝ) = 1) :\n    LerayHopf.IsSolution 1 u₀ (velocity sol) (gradient sol) where",
+            "line": 467
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/Suitable.lean",
+            "fragment": "L467"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Statement.isSuitable",
+        "module": "NavierStokes.Nonuniqueness.Statement.Suitable"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Statement.isSuitable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSuitable (hu : SmoothOnSlab sol) (hp : PressureSmoothOnSlab sol)\n    (hT : (sol.T : ℝ) = 1) :\n    LerayHopf.IsSuitable 1 (velocity sol) (pressure sol) (gradient sol) where",
+            "line": 455
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/Suitable.lean",
+            "fragment": "L455"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.contDiffOn_physicalVelocity_Ioc",
+        "module": "NavierStokes.Nonuniqueness.TerminalRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.contDiffOn_physicalVelocity_Ioc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_physicalVelocity_Ioc (D : UnstableProfile) {R s : ℝ}\n    (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ContDiffOn ℝ (⊤ : ℕ∞)\n      (fun p : ℝ × ℝ^3 ↦ physicalVelocity D R s (PDE.Common.timeSpaceCons p.1 p.2))\n      (Ioc 0 1 ×ˢ univ) := by",
+            "line": 490
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/TerminalRegularity.lean",
+            "fragment": "L490"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.eLpNorm_eLpNorm_velocitySlice_lt_top",
+        "module": "NavierStokes.Nonuniqueness.EndpointIntegrability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.eLpNorm_eLpNorm_velocitySlice_lt_top",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eLpNorm_eLpNorm_velocitySlice_lt_top (hR : 0 < R) {q r : ℝ≥0∞} (hq : 2 ≤ q)\n    (hr : 1 ≤ r) (hqr : 1 < 3 / q + 2 / r) :\n    eLpNorm (fun t ↦ eLpNorm (IncompressibleFlow.velocitySlice (physicalVelocity D R s) t) q\n      volume) r (volume.restrict (Ioc 0 1)) < ⊤ := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/EndpointIntegrability.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Statement.velocityL2Slice_one_eq_of_ae_eq",
+        "module": "NavierStokes.Nonuniqueness.Statement.Distinct"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Statement.velocityL2Slice_one_eq_of_ae_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem velocityL2Slice_one_eq_of_ae_eq\n    {sol sol' : SuitableLerayHopfSolution (unforcedProblem u₀ hu₀)} (hT : (sol.T : ℝ) = 1)\n    (hT' : (sol'.T : ℝ) = 1)\n    (h : uncurry (velocity sol) =ᵐ[volume.restrict (Ioo 0 1 ×ˢ univ)]\n      uncurry (velocity sol')) :\n    WeakSolution.velocityL2Slice\n        sol.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution 1 =\n      WeakSolution.velocityL2Slice\n        sol'.toPressureRepresentativeLerayHopfSolution.toLerayHopfSolution.toWeakSolution 1 := by",
+            "line": 54
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/Distinct.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.eq_of_velocitySlice_physicalVelocity_one_ae_eq",
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.PhysicalVelocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.eq_of_velocitySlice_physicalVelocity_one_ae_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_of_velocitySlice_physicalVelocity_one_ae_eq (hR : D.ancientThreshold ≤ R)\n    {s' : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hs' : s' ∈ Icc (0 : ℝ) 1)\n    (h : IncompressibleFlow.velocitySlice (physicalVelocity D R s) 1 =ᵐ[volume]\n      IncompressibleFlow.velocitySlice (physicalVelocity D R s') 1) : s = s' := by",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalVelocity.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Statement.of_unstableProfile",
+        "module": "NavierStokes.Nonuniqueness.Statement.OfUnstableProfile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Statement.of_unstableProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem of_unstableProfile (D : UnstableProfile) : Statement := by",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Statement/OfUnstableProfile.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "informal-hou-wang-yang:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 25,
+        "rect": [0.117158, 0.696975, 0.34257, 0.026576]
+      },
+      "title": "Statement A.4: The residual of the candidate",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.117158, 0.696975, 0.157411, 0.696975, 0.157411, 0.723551, 0.117158, 0.723551],
+            [0.17041, 0.696975, 0.459728, 0.696975, 0.459728, 0.723551, 0.17041, 0.723551]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le",
+        "module": "NavierStokes.Nonuniqueness.Profile.RefinedResidualEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.refinedCandidate_compactifiedResidualEnergy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem refinedCandidate_compactifiedResidualEnergy_le :\n    refinedCandidate.compactifiedResidualEnergy ≤\n      ENNReal.ofReal (Nonuniqueness.Frozen.residualEnergyBound : ℝ) := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.CandidateCoefficients.lintegral_sq_stationaryResidual_eq",
+        "module": "NavierStokes.Nonuniqueness.Profile.ResidualCoordinates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.CandidateCoefficients.lintegral_sq_stationaryResidual_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CandidateCoefficients.lintegral_sq_stationaryResidual_eq {M L : ℕ}\n    (B : CandidateCoefficients M L) (hscale : 0 < B.scale) :\n    (∫⁻ x, ENNReal.ofReal (‖B.stationaryResidual x‖ ^ 2)) =\n      ENNReal.ofReal (B.scale ^ 3) * B.compactifiedResidualEnergy :=",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/ResidualCoordinates.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.lintegral_sq_frozenStationaryResidual_le_of_energy",
+        "module": "NavierStokes.Nonuniqueness.Profile.FrozenCandidate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.lintegral_sq_frozenStationaryResidual_le_of_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lintegral_sq_frozenStationaryResidual_le_of_energy\n    (hcert : frozenCandidate.compactifiedResidualEnergy ≤\n      ENNReal.ofReal (Frozen.residualEnergyBound : ℝ)) :\n    (∫⁻ x, ENNReal.ofReal (‖frozenStationaryResidual x‖ ^ 2)) ≤\n      ENNReal.ofReal ((Frozen.epsU : ℝ) ^ 2) := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/FrozenCandidate.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert",
+        "module": "NavierStokes.Nonuniqueness.Profile.RefinedResidualEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SpectralProfile.lintegral_sq_frozenStationaryResidual_le_cert :\n    (∫⁻ x, ENNReal.ofReal (‖frozenStationaryResidual x‖ ^ 2)) ≤\n      ENNReal.ofReal ((Frozen.epsU : ℝ) ^ 2) :=",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Profile/RefinedResidualEnergy.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    }
+  ]
+}

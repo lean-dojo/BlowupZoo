@@ -1,0 +1,86 @@
+{
+  "id": "ch1:inequality-strain",
+  "kind": "proof_step",
+  "relation": "closeMatch",
+  "note": "An inequality between numbers, a field of the scalar inequalities, with the budget N_{Ŵ₂,ode} of the modes and the damping λ̄_{c_ω}.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2210.07191v4",
+      "version": "v4",
+      "sha256": "2714863f3fe0f5411a297945f678a87a463c4b5e194a1fa233bd42c4b0455697",
+      "citation": {
+        "id": "chen-hou-2022-part1",
+        "type": "article",
+        "title": "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Jiajie"
+          },
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 8, 16]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2210.07191",
+        "URL": "https://arxiv.org/abs/2210.07191v4"
+      },
+      "identifiers": {
+        "arxiv": "2210.07191v4"
+      },
+      "location": {
+        "page": 155,
+        "rect": [0.155556, 0.370699, 0.688895, 0.031316]
+      },
+      "title": "Part I, the inequality for c_ω(ω) after (D.17)",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "chen-hou-2022-part1",
+          "bytes": 5181971,
+          "physical_page_count": 184,
+          "quads": [
+            [0.270814, 0.370699, 0.844451, 0.370699, 0.844451, 0.388076, 0.270814, 0.388076],
+            [0.155556, 0.385794, 0.481246, 0.385794, 0.481246, 0.402015, 0.155556, 0.402015]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "lines": [216, 218]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  strain_omega : rate * energyThreshold < -strainDamping * energyThreshold -\n    (b.strainLinear 3 + b.strainNonlinear 3 + scalarScale 3 * energyThreshold +\n      b.strainFiniteRank) / scalarScale 2",
+            "line": 216
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "fragment": "L216-L218"
+          }
+        }
+      }
+    }
+  ]
+}

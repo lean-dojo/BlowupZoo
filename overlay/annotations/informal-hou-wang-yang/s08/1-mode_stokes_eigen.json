@@ -1,0 +1,497 @@
+{
+  "id": "informal-hou-wang-yang:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, How many directions must we keep?: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116498, 0.31433, 0.466275, 0.060402]
+      },
+      "title": "Section 8: How many directions must we keep?",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 350598,
+          "physical_page_count": 38,
+          "quads": [
+            [0.153798, 0.31433, 0.582773, 0.31433, 0.582773, 0.345211, 0.153798, 0.345211],
+            [0.116498, 0.350163, 0.403126, 0.350163, 0.403126, 0.374732, 0.116498, 0.374732]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Fluid.Stokes.Ball.mode_stokes_eigen",
+        "module": "PDE.Fluid.Stokes.Ball.Modes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Fluid.Stokes.Ball.mode_stokes_eigen",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mode_stokes_eigen (R : ℝ) (k : ModeKind) (l : ℕ) (α : ℝ) (x : ℝ^3) (i : Fin 3) :\n    laplacian (fun y ↦ mode R k l α y i) x - ∂[i] (modePressure R k l α) x =\n      -((α / R) ^ 2 * mode R k l α x i) := by",
+            "line": 280
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Stokes/Ball/Modes.lean",
+            "fragment": "L280"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Fluid.Stokes.Ball.eigen_mem_closure_modes",
+        "module": "PDE.Fluid.Stokes.Ball.EigenExpansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Fluid.Stokes.Ball.eigen_mem_closure_modes",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigen_mem_closure_modes {R μ : ℝ} (hR : 0 < R) (odd : Bool) {u : ℝ^3 → ℝ^3}\n    {Du : Fin 3 → Fin 3 → ℝ^3 → ℝ}\n    (hu : MemLp u 2 (volume.restrict (Metric.ball (0 : ℝ^3) R)))\n    (hDu : ∀ i j, MemLp (Du i j) 2 (volume.restrict (Metric.ball (0 : ℝ^3) R)))\n    (hweak : ∀ i j, SobolevSpace.HasWeakDerivativeOn (Metric.ball (0 : ℝ^3) R) [j]\n      (fun x ↦ u x i) (Du i j))\n    (hdiv : ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : ℝ^3) R)), ∑ i, Du i i x = 0)\n    (hrot : ∀ θ, ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : ℝ^3) R)),\n      u (axisRotation θ x) = axisRotation θ (u x))\n    (hrefl : ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : ℝ^3) R)),\n      u (equatorialReflection x) = sectorSign odd • equatorialReflection (u x))\n    (heig : ∀ v : ℝ^3 → ℝ^3, ContDiff ℝ ∞ v → (∀ x, divergence v x = 0) →\n      IsEquivariantUnderAxisRotation v →\n      (∀ x, v (equatorialReflection x) = sectorSign odd • equatorialReflection (v x)) →\n  …",
+            "line": 318,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Stokes/Ball/EigenExpansion.lean",
+            "fragment": "L318"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Fluid.Stokes.Ball.tail_bound",
+        "module": "PDE.Fluid.Stokes.Ball.TailBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Fluid.Stokes.Ball.tail_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tail_bound {R η cut : ℝ} (hη : 0 < η) (hcut : 0 ≤ cut) (odd : Bool)\n    (enum : Finset (ModeKind × ℕ × ℝ))\n    (henum : ∀ k l α, boundaryFunction k l α = 0 → 0 < α → α < cut → Admissible k l →\n      modeParity k l = sectorSign odd → (k, l, α) ∈ enum)\n    (u : Fin 3 → H¹(Metric.ball (0 : ℝ^3) R))\n    (hdiv : ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : ℝ^3) R)),\n      ∑ i, ∇ u x (finProdFinEquiv (i, i)) = 0)\n    (hsec : InSector R odd (vectorWkpValueCLM u))\n    (horth : ∀ e ∈ enum, energyPairing R η u (mode R e.1 e.2.1 e.2.2) = 0)\n    (hzero : odd = true → energyPairing R η u zeroMode = 0) :\n    ∫ x in Metric.ball (0 : ℝ^3) R, ‖vectorWkpValueCLM u x‖ ^ 2 ≤\n      (η + (cut / R) ^ 2)⁻¹ * (‖∇ u‖ ^ 2 + η * ‖vectorWkpValueCLM u‖ ^ 2) := by",
+            "line": 592
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Stokes/Ball/TailBound.lean",
+            "fragment": "L592"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.roots_of_rootEnclosureList",
+        "module": "NavierStokes.Nonuniqueness.Ball.RootEnclosures"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.roots_of_rootEnclosureList",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem roots_of_rootEnclosureList (k : ModeKind) {l : ℕ} (hl1 : 1 ≤ l) (hl : l < 100) :\n    (∀ α ∈ Set.Ioo (0 : ℝ) 100, boundaryFunction k l α = 0 →\n      ∃ i < (rootEnclosureList k l).length, α ∈ Set.Ioo (enclosureLo (rootEnclosureList k l) i)\n        (enclosureHi (rootEnclosureList k l) i)) ∧\n      ∀ i < (rootEnclosureList k l).length, ∃! α,\n        α ∈ Set.Ioo (enclosureLo (rootEnclosureList k l) i)\n          (enclosureHi (rootEnclosureList k l) i) ∧ boundaryFunction k l α = 0 := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/RootEnclosures.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.evenQ_mem",
+        "module": "NavierStokes.Nonuniqueness.Ball.QMatrix.Even"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.evenQ_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem evenQ_mem (a b : Fin 1257) :\n    |ballCompensationMatrix (fun k ↦ evenBasisFunction k (evenRoot k)) a b - evenQValue a b| ≤\n      evenQError a b := by",
+            "line": 438
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QMatrix/Even.lean",
+            "fragment": "L438"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.oddQ_mem",
+        "module": "NavierStokes.Nonuniqueness.Ball.QMatrix.Odd"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.oddQ_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem oddQ_mem (a b : Fin 1260) :\n    |ballCompensationMatrix (fun k ↦ oddBasisFunction k (oddRoot k)) a b - oddQValue a b| ≤\n      oddQError a b := by",
+            "line": 448
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QMatrix/Odd.lean",
+            "fragment": "L448"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.angularPairCheck_spec",
+        "module": "NavierStokes.Nonuniqueness.Ball.QMatrix.WeightError"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.angularPairCheck_spec",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem angularPairCheck_spec {k : ModeKind} {l : ℕ} {k' : ModeKind} {l' : ℕ} {i j : Fin 3}\n    (hl : l < 100) (hl' : l' < 100) (h : angularPairCheck k l k' l' i j = true) :\n    angularRowFast k l k' l' i j = angularModeRow k l k' l' i j ∧\n      ∀ n < 150, |(angularModeFixed k l k' l' i j n : ℝ)| < 2 ^ 63 ∧\n        |(angularModeFixed k l k' l' i j n : ℝ) -\n          2 ^ 54 * compensationAngularIntegral k l k' l' i j n| ≤ 7 := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QMatrix/WeightError.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.integral_block_entry_le",
+        "module": "NavierStokes.Nonuniqueness.Ball.QMatrix.BlockEntry"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.integral_block_entry_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_block_entry_le {G G' : ModeGroup} {nodeRow : ℕ → ℕ → ℕ → ℕ} {x y : ℕ}\n    {α α' κ κ' δ δ' μ μ' Γ AQ AQ' : ℝ}\n    (hP : BasisParameters G.kind G.degree α) (hP' : BasisParameters G'.kind G'.degree α')\n    (hl : G.degree < 100) (hl' : G'.degree < 100) (hang : blockAngularCheck G G' = true)\n    (hA : ∀ k < 768, ∀ j < fpCount G.kind G'.kind, |basisFrameRadial 32 G.kind G.degree α\n      (nodeR k) (fpI G.kind G'.kind j) - κ * rowFactor nodeRow G G' x k j| ≤ |κ| * δ)\n    (hB : ∀ k < 768, ∀ j < fpCount G.kind G'.kind, |basisFrameRadial 32 G'.kind G'.degree α'\n      (nodeR k) (fpJ G.kind G'.kind j) - κ' * colFactor nodeRow G G' y k j| ≤ |κ'| * δ')\n    (hμ : ∀ k < 768, ∀ j < fpCount G.kind G'.kind, |rowFactor nodeRow G G' x k j| ≤ μ)\n    (hμ' : ∀ k < 768, ∀ j < fpCount G.kind G'.kind, |colFactor nodeRow G G' y k j| ≤ μ')\n    (hδ : 0 ≤ δ) (hδ' : 0 ≤ δ')\n    (hΓ : ∑ k ∈ range 768, ∑ j ∈ range (fpCount G.kind G'.kind), |weightReal G G' k j| ≤ Γ)\n    (hamp : ∑ i, basisRadialAmplitude G.kind G.degree α i ≤ |κ| * AQ)\n    (hamp' : ∑ i, basisRadialAmplitude G'.kind G'.degree α' i ≤ |κ'| * AQ')\n  …",
+            "line": 309,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QMatrix/BlockEntry.lean",
+            "fragment": "L309"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.EvenCaptureCertificate",
+        "module": "NavierStokes.Nonuniqueness.Ball.EvenCaptureCertificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.EvenCaptureCertificate",
+            "kind": "class"
+          },
+          "snippet": {
+            "text": "class EvenCaptureCertificate : Prop where\n  /-- `K₆ E - A_δ + (A_δ C) Λ̃⁻¹ (A_δ C)ᵀ ⪰ 0`. -/\n  k6 : ∀ c : Fin 1257 → ℝ, 0 ≤ c ⬝ᵥ\n    (((Frozen.k6Even : ℝ) • diagonal (ballEnergyWeight evenRoot evenTrialFunction) -\n        ballShiftedMatrix evenTrialFunction +\n        (ballShiftedMatrix evenTrialFunction * evenCaptureCoefficients) *\n          diagonal (fun j ↦ (evenCaptureEigenvalue j)⁻¹) *\n          (ballShiftedMatrix evenTrialFunction * evenCaptureCoefficients)ᵀ) *ᵥ c)\n  /-- `Cᵀ A C ⪰ (1 - ε₃) Λ̃` for the unshifted compensation. -/\n  eps3 : ∀ d : Fin 19 → ℝ, 0 ≤ d ⬝ᵥ\n    ((evenCaptureCoefficientsᵀ * ballCompensationMatrix evenTrialFunction *\n        evenCaptureCoefficients - (1 - (Frozen.eps3 : ℝ)) • diagonal evenCaptureEigenvalue) *ᵥ d)\n  /-- `Λ̃⁻¹ Rᵀ E⁻¹ R Λ̃⁻¹ ≤ ε₄² Cᵀ E C` for the residual coefficients `R = A_δ C - E C Λ̃`. -/\n  eps4 : ∀ b : Fin 19 → ℝ,\n    ∑ k, (∑ j, ballResidualMatrix evenRoot evenTrialFunction evenCaptureCoefficients\n        evenCaptureEigenvalue k j * (b j / evenCaptureEigenvalue j)) ^ 2 /\n        ballEnergyWeight evenRoot evenTrialFunction k ≤\n      (Frozen.eps4Even : ℝ) ^ 2 *\n        ∑ k, ballEnergyWeight evenRoot evenTrialFunction k * (evenCaptureCoefficients *ᵥ b) k ^ 2\n  /-- The Gram matrix of `λ̃_j⁻¹ Qψ̄_j` is at most `g`. -/\n  gram : ∀ c : Fin 19 → ℝ,\n    c ⬝ᵥ (ballProjectionGram evenApproximateEigenfunction evenCaptureEigenvalue *ᵥ c) ≤\n      (Frozen.gram : ℝ) * ∑ j, c j ^ 2",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/EvenCaptureCertificate.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.OddCaptureCertificate",
+        "module": "NavierStokes.Nonuniqueness.Ball.OddCaptureCertificate"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.OddCaptureCertificate",
+            "kind": "class"
+          },
+          "snippet": {
+            "text": "class OddCaptureCertificate : Prop where\n  /-- `K₆ E - A_δ + (A_δ C) Λ̃⁻¹ (A_δ C)ᵀ ⪰ 0`. -/\n  k6 : ∀ c : Fin 1260 → ℝ, 0 ≤ c ⬝ᵥ\n    (((Frozen.k6Odd : ℝ) • diagonal (ballEnergyWeight oddRoot oddTrialFunction) -\n        ballShiftedMatrix oddTrialFunction +\n        (ballShiftedMatrix oddTrialFunction * oddCaptureCoefficients) *\n          diagonal (fun j ↦ (oddCaptureEigenvalue j)⁻¹) *\n          (ballShiftedMatrix oddTrialFunction * oddCaptureCoefficients)ᵀ) *ᵥ c)\n  /-- `Cᵀ A C ⪰ (1 - ε₃) Λ̃` for the unshifted compensation. -/\n  eps3 : ∀ d : Fin 25 → ℝ, 0 ≤ d ⬝ᵥ\n    ((oddCaptureCoefficientsᵀ * ballCompensationMatrix oddTrialFunction *\n        oddCaptureCoefficients - (1 - (Frozen.eps3 : ℝ)) • diagonal oddCaptureEigenvalue) *ᵥ d)\n  /-- `Λ̃⁻¹ Rᵀ E⁻¹ R Λ̃⁻¹ ≤ ε₄² Cᵀ E C` for the residual coefficients `R = A_δ C - E C Λ̃`. -/\n  eps4 : ∀ b : Fin 25 → ℝ,\n    ∑ k, (∑ j, ballResidualMatrix oddRoot oddTrialFunction oddCaptureCoefficients\n        oddCaptureEigenvalue k j * (b j / oddCaptureEigenvalue j)) ^ 2 /\n        ballEnergyWeight oddRoot oddTrialFunction k ≤\n      (Frozen.eps4Odd : ℝ) ^ 2 *\n        ∑ k, ballEnergyWeight oddRoot oddTrialFunction k * (oddCaptureCoefficients *ᵥ b) k ^ 2\n  /-- The Gram matrix of `λ̃_j⁻¹ Qψ̄_j` is at most `g`. -/\n  gram : ∀ c : Fin 25 → ℝ,\n    c ⬝ᵥ (ballProjectionGram oddApproximateEigenfunction oddCaptureEigenvalue *ᵥ c) ≤\n      (Frozen.gramOdd : ℝ) * ∑ j, c j ^ 2",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/OddCaptureCertificate.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.evenCapture_k6",
+        "module": "NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.K6"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.evenCapture_k6",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem evenCapture_k6 : ∀ c : Fin 1257 → ℝ, 0 ≤ c ⬝ᵥ\n    (((Frozen.k6Even : ℝ) • diagonal (ballEnergyWeight evenRoot evenTrialFunction) -\n        ballShiftedMatrix evenTrialFunction +\n        (ballShiftedMatrix evenTrialFunction * evenCaptureCoefficients) *\n          diagonal (fun j ↦ (evenCaptureEigenvalue j)⁻¹) *\n          (ballShiftedMatrix evenTrialFunction * evenCaptureCoefficients)ᵀ) *ᵥ c) :=",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/CaptureCertificates/Even/K6.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.oddCapture_k6",
+        "module": "NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Odd.K6"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.oddCapture_k6",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem oddCapture_k6 : ∀ c : Fin 1260 → ℝ, 0 ≤ c ⬝ᵥ\n    (((Frozen.k6Odd : ℝ) • diagonal (ballEnergyWeight oddRoot oddTrialFunction) -\n        ballShiftedMatrix oddTrialFunction +\n        (ballShiftedMatrix oddTrialFunction * oddCaptureCoefficients) *\n          diagonal (fun j ↦ (oddCaptureEigenvalue j)⁻¹) *\n          (ballShiftedMatrix oddTrialFunction * oddCaptureCoefficients)ᵀ) *ᵥ c) :=",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/CaptureCertificates/Odd/K6.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Operator.finiteRank_capture_le_of_shift_gram",
+        "module": "PDE.Analysis.Operator.FiniteRankCapture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Operator.finiteRank_capture_le_of_shift_gram",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem finiteRank_capture_le_of_shift_gram\n    (Eform Mform Qform Qδform Bform gradientForm : H →L[ℝ] H →L[ℝ] ℝ)\n    (ψ : Fin N → H) (C : Fin N → Fin m → ℝ) (μ : Fin m → ℝ)\n    {η₂ Λδ K₅ K₆ ε₃ ε₄ δ p₀ : ℝ} (hδ : 0 ≤ δ)\n    (hshift : ∀ f g, Qform f g = Qδform f g - δ * Bform f g)\n    (hBsymm : ∀ f g, Bform f g = Bform g f) (hBnonneg : ∀ f, 0 ≤ Bform f f)\n    (hE : ∀ f, Eform f f = gradientForm f f + η₂ * Mform f f)\n    (hEsymm : ∀ f g, Eform f g = Eform g f) (hEnonneg : ∀ f, 0 ≤ Eform f f)\n    (hQδsymm : ∀ f g, Qδform f g = Qδform g f) (hQδ : ∀ f, 0 ≤ Qδform f f)\n    (hQδΛ : ∀ f, Qδform f f ≤ Λδ * Mform f f)\n    (htail : ∀ f, (∀ k, Eform f (ψ k) = 0) → Λδ * Mform f f ≤ K₅ * Eform f f)\n    (hK₆ : ∀ u ∈ Submodule.span ℝ (Set.range ψ), (∀ j, Qδform u (capturedMode ψ C j) = 0) →\n      Qδform u u ≤ K₆ * Eform u u)\n    (hε₄ : ∀ g ∈ Submodule.span ℝ (Set.range (capturedMode ψ C)),\n  …",
+            "line": 488,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Operator/FiniteRankCapture.lean",
+            "fragment": "L488"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.even_capture_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.Ball.EvenCapture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.even_capture_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_capture_of_certificates (cert : EvenCaptureCertificate) (ρ : ℝ) (hρ : 32 ≤ ρ)\n    (u : Nonuniqueness.evenSector ρ) :\n    (∫ x in ball (0 : ℝ^3) ρ, ⟪publishedCompensation.cartesianOperator x\n        (ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x),\n        ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x⟫) -\n      ∑ j : Fin 19, (∫ x in ball (0 : ℝ^3) ρ,\n        ⟪ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x,\n          publishedCompensation.cartesianOperator x (evenApproximateEigenfunction j x)⟫) ^ 2 /\n          evenCaptureEigenvalue j ≤\n      Frozen.m1Even * ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n        Frozen.m2Even * ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 := by",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/EvenCapture.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.odd_capture_of_certificates",
+        "module": "NavierStokes.Nonuniqueness.Ball.OddCapture"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.odd_capture_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odd_capture_of_certificates (cert : OddCaptureCertificate) (ρ : ℝ) (hρ : 32 ≤ ρ)\n    (h : Nonuniqueness.oddSector ρ) :\n    (∫ x in ball (0 : ℝ^3) ρ, ⟪publishedCompensation.cartesianOperator x\n        (ZeroBoundaryVectorSpace.toLp (h : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x),\n        ZeroBoundaryVectorSpace.toLp (h : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x⟫) -\n      ∑ j : Fin 25, (∫ x in ball (0 : ℝ^3) ρ,\n        ⟪ZeroBoundaryVectorSpace.toLp (h : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3)) x,\n          publishedCompensation.cartesianOperator x (oddApproximateEigenfunction j x)⟫) ^ 2 /\n          oddCaptureEigenvalue j ≤\n      Frozen.m1Odd * ‖ZeroBoundaryVectorSpace.gradient (h : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n        Frozen.m2Odd * ‖ZeroBoundaryVectorSpace.toLp (h : H¹₀(ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 := by",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/OddCapture.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.evenGram_mem",
+        "module": "NavierStokes.Nonuniqueness.Ball.QGram.GramEnclosures"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.evenGram_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem evenGram_mem (i j : Fin 19) :\n    |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪publishedCompensation.cartesianOperator x (evenApproximateEigenfunction i x),\n          publishedCompensation.cartesianOperator x (evenApproximateEigenfunction j x)⟫) -\n      (evenGramCenterNum i j : ℝ) / 2 ^ 60| ≤ 4 / 10 ^ 6 + 1 / 2 ^ 58 :=",
+            "line": 47
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QGram/GramEnclosures.lean",
+            "fragment": "L47"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Ball.oddGram_mem",
+        "module": "NavierStokes.Nonuniqueness.Ball.QGram.GramEnclosures"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Ball.oddGram_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem oddGram_mem (i j : Fin 25) :\n    |(∫ x in Metric.ball (0 : ℝ^3) 32,\n        ⟪publishedCompensation.cartesianOperator x (oddApproximateEigenfunction i x),\n          publishedCompensation.cartesianOperator x (oddApproximateEigenfunction j x)⟫) -\n      (oddGramCenterNum i j : ℝ) / 2 ^ 60| ≤ 1 / 10 ^ 6 + 1 / 2 ^ 58 :=",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Ball/QGram/GramEnclosures.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    }
+  ]
+}

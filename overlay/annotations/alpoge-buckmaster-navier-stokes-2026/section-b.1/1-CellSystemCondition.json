@@ -1,0 +1,81 @@
+{
+  "id": "ab-ns:section-b.1",
+  "kind": "definition",
+  "relation": "closeMatch",
+  "note": "Breakdown.CellLayerSystem.CellSystemCondition (close match): The fields of the certificate have the prescribed form: W^a_α = W⁰_α + Σᵢ αᵢ W^i_α with finite sums of harmonics whose coefficients are piecewise polynomials and a radial phase that depends on α, H_α the second derivatives that the same data give, g_α the gradient of q_α − |W^a_α|²/2 for a pressure q_α of the prescribed form, one adjoint field ψ_j for all α, and ℓ̄(α) = ℓ(W^a_α). Breakdown.CertCell.CellLayerData (related): The first of the seven data: the data of a certificate, for each parameter the weights of the multiplier and the bounds on the harmonics of the reference field, the reference field with its second derivative and its harmonics, the order κ of the rotational symmetry, the mesh of cells of the meridian plane, and on the cells the rows, polynomial models of the reference field with error numbers, charges and the values of the constraint and forcing fields.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf",
+      "sha256": "4a01929b2f8a595637bbbe1dfef9724e5de768d31283d62415ce045e2ed69901",
+      "citation": {
+        "id": "alpoge-buckmaster-navier-stokes-2026",
+        "type": "article",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "author": [
+          {
+            "family": "Alpöge",
+            "given": "Levent"
+          },
+          {
+            "family": "Buckmaster",
+            "given": "Tristan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "URL": "https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"
+      },
+      "location": {
+        "page": 50,
+        "rect": [0.132026, 0.145991, 0.735945, 0.033565]
+      },
+      "title": "Subsection B.1: the form of the data",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "alpoge-buckmaster-navier-stokes-2026",
+          "bytes": 1615293,
+          "physical_page_count": 79,
+          "quads": [
+            [0.132026, 0.145991, 0.867971, 0.145991, 0.867971, 0.163204, 0.132026, 0.163204],
+            [0.132026, 0.162343, 0.23791, 0.162343, 0.23791, 0.179556, 0.132026, 0.179556]
+          ],
+          "alternate_urls": ["https://github.com/tristanbuckmaster/navier-stokes/raw/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf"]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Breakdown.CellLayerSystem.CellSystemCondition",
+        "module": "NavierStokes.Unforced.CertCell.StatementDefs",
+        "lines": [6501, 6501]
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Breakdown.CellLayerSystem.CellSystemCondition",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "  instantiation : CellReduction.Instantiation.InstantiationBounded D B.profile B.pressure B.adjointFields",
+            "line": 6501
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/CertCell/StatementDefs.lean",
+            "fragment": "L6501"
+          }
+        }
+      }
+    }
+  ]
+}
