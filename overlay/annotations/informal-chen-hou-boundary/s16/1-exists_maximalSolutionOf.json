@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 21,
-        "rect": [0.116498, 0.161408, 0.330009, 0.060403]
+        "page": 14,
+        "rect": [0.116498, 0.668, 0.330009, 0.060402]
       },
       "title": "Section 16: The strain at the origin",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.166995, 0.161408, 0.446507, 0.161408, 0.446507, 0.192289, 0.166995, 0.192289],
-            [0.116498, 0.197243, 0.384001, 0.197243, 0.384001, 0.221811, 0.116498, 0.221811]
+            [0.166995, 0.668, 0.446507, 0.668, 0.446507, 0.698881, 0.166995, 0.698881],
+            [0.116498, 0.703834, 0.384001, 0.703834, 0.384001, 0.728402, 0.116498, 0.728402]
           ]
         }
       }
@@ -48,13 +48,13 @@
           },
           "snippet": {
             "text": "theorem exists_maximalSolutionOf (hU : IsVelocityLaw U R₀ C) (hUh : IsHolderVelocityLaw U R₀ Ch)\n    (hκ : IsForcingCoefficient κ Bκ) {k : ℕ} {ω₀ θ₀ : ℝ^2 → ℝ} {R N : ℝ} (hk : 2 ≤ k)\n    (hα : 0 < α) (hα1 : α < 1) (hR : R < R₀) (hdata : IsHolderDataOf k ω₀ θ₀ α R N) :\n    ∃ (T : ℝ≥0∞) (sol : Fields), 0 < T ∧\n      IsRegularSolutionOfOn U κ R₀ k sol (lifeSpan T) α ∧ HasDataAt sol 0 ω₀ θ₀ ∧\n      (T ≠ ⊤ → ∀ R' < R₀, ∀ N' : ℝ, ¬ ∀ t ∈ lifeSpan T,\n        IsHolderData (fun x ↦ sol.vorticity x t) (fun x ↦ sol.temperature x t) α R' N') ∧\n      (T ≠ ⊤ → (∃ R' < R₀, ∀ t ∈ lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 → R' < ‖x‖ →\n        sol.vorticity x t = 0 ∧ sol.temperature x t = 0) → continuationIntegral U sol T = ⊤) ∧\n      (∀ (T' : ℝ≥0∞) (sol' : Fields), IsRegularSolutionOn U κ R₀ sol' (lifeSpan T') α →\n        HasDataAt sol' 0 ω₀ θ₀ → T' ≤ T) ∧\n      (∀ (T' : ℝ≥0∞) (sol' : Fields), IsSolutionOn U κ R₀ sol' (lifeSpan T') →\n        HasDataAt sol' 0 ω₀ θ₀ → ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →\n          sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t) ∧\n  …",
-            "line": 107,
+            "line": 89,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/HalfPlaneSystem/PersistenceMaximal.lean",
-            "fragment": "L107"
+            "fragment": "L89"
           }
         }
       }
@@ -76,12 +76,12 @@
           },
           "snippet": {
             "text": "theorem IsSolutionOn.eq_of_hasDataAt (hU : IsVelocityLaw U R₀ C)\n    (hκ : IsForcingCoefficient κ Bκ) (h : IsSolutionOn U κ R₀ sol I)\n    (h' : IsSolutionOn U κ R₀ sol' I) (hI : I.OrdConnected) (h0 : (0 : ℝ) ∈ I)\n    (hdata : ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x 0 = sol'.vorticity x 0 ∧ sol.temperature x 0 = sol'.temperature x 0)\n    {t : ℝ} (ht : t ∈ I) (ht0 : 0 ≤ t) {x : ℝ^2} (hx : 0 ≤ x 1) :\n    sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by",
-            "line": 689
+            "line": 666
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/HalfPlaneSystem/Uniqueness.lean",
-            "fragment": "L689"
+            "fragment": "L666"
           }
         }
       }
@@ -103,12 +103,12 @@
           },
           "snippet": {
             "text": "theorem isVelocityLaw_halfPlaneVelocity (R₀ : ℝ) :\n    IsVelocityLaw halfPlaneVelocity R₀ (biotSavartConst R₀) where",
-            "line": 120
+            "line": 96
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/HalfPlaneSystem/BiotSavartLaw.lean",
-            "fragment": "L120"
+            "fragment": "L96"
           }
         }
       }

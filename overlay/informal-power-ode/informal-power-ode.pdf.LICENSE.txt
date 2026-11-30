@@ -1,0 +1,12 @@
+informal-power-ode.pdf
+
+"Finite-time blowup for a superlinear ordinary differential equation" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/power-ode.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+71086 bytes, sha256 991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27.
+
+SPDX-License-Identifier: Apache-2.0

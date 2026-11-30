@@ -1,0 +1,1125 @@
+{
+  "id": "informal-euler-forced:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The tower and the ring design: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.116516, 0.460595, 0.393963, 0.060402]
+      },
+      "title": "Section 8: The tower and the ring design",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.460595, 0.510479, 0.460595, 0.510479, 0.491476, 0.153798, 0.491476],
+            [0.116516, 0.496429, 0.360745, 0.496429, 0.360745, 0.520997, 0.116516, 0.520997]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.towerExists_ring",
+        "module": "EulerBlowup.Tower.Gluing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.towerExists_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem towerExists_ring {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pde : PDEIface g κc Pr)\n    (hloc : pde.IsLocal)\n    (K : (R2 → ℝ) → R2 → R2)\n    (NStar Cr Cd Cg Cε En : ℝ → ℝ) (b : RingBaseParams g)\n    (hκ : 0 < κc) (hH : HStepRing Pr κc pde K NStar Cr Cd Cg Cε En b)\n    (T₁ : Tower.TowerData g κc Pr) (hBF : BaseFactsRing pde K NStar Cr Cd Cg Cε En b T₁)\n    (hβ1 : (T₁.pl.P 1).β = 1 / 80)\n    (hCdCg : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cd β ≤ Cg β)\n    (hNe : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Real.exp 1 ≤ NStar β)\n    (hSpCg : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → speedLetter En β ≤ Cg β) :\n    ∃ T : Tower.TowerData g κc Pr, TowerSpecRing pde K NStar Cr Cg b T ∧\n    T.pl.base = T₁.pl.base := by",
+            "line": 1365
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Tower/Gluing.lean",
+            "fragment": "L1365"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerSpecRing",
+        "module": "EulerBlowup.TowerData.Specification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerSpecRing",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TowerSpecRing {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pde : PDEIface g κc Pr)\n    (K : (R2 → ℝ) → R2 → R2)\n    (NStar Cr Cg : ℝ → ℝ) (b : RingBaseParams g) (T : Tower.TowerData g κc Pr) : Prop where\n\n  /-- `κc` is positive. -/\n  kpos : 0 < κc\n  /-- All velocities of the tower come from the velocity law `K` (`TowerUsesK`). -/\n  usesK : T.TowerUsesK K\n  /-- The base conditions `BaseOKRing` for the gauge exponents `Cg` and the base parameters `b`. -/\n  base : T.BaseOKRing Cg b\n  /-- The base inequalities `Ineq911At` for `Cg` and `b`. -/\n  baseInequalities : T.Ineq911At Cg b\n  /-- The ring state, reduced and PDE, holds through every stage `k ≥ 1`. -/\n  state : ∀ k, 1 ≤ k → T.State pde Cg k\n  /-- For `k ≥ 1`, stage `k + 1` is a full stage run of the tower over itself, with the selected\n  hump length `D_sel k` and the exponent, log-gain and tilt number of layer `k + 1`. -/\n  run : ∀ k, 1 ≤ k → ∃ h : Tower.flatScheme.u0 ≤ T.pl.Dsel k ∧ T.pl.Dsel k ≤ Tower.flatScheme.Dhi,\n    T.IsStageRun pde K T k ⟨T.pl.Dsel k, h.1, h.2⟩ (T.pl.P (k + 1)).β (T.pl.P (k + 1)).Λ\n      (T.pl.P (k + 1)).aPrev\n  /-- Every child parks at the end of its stage, with hump length in `[1.47, 1.60]`. -/\n  parks : ∀ k, 1 ≤ k → T.pl.whatD (k + 1) (T.pl.t (k + 1)) = 0 ∧ T.pl.Dsel k ∈ Icc (1.47 : ℝ) 1.60\n  /-- For `k ≥ 1`, the tower is a partial run of stage `k` over itself up to some `t₁ ≥ t_k`, with\n  the exponent, log-gain and tilt number of layer `k`, and the run is regular up to `t₁`. -/\n  self : ∀ k, 1 ≤ k → ∃ (c : Tower.ControlMember Tower.flatScheme) (t₁ : ℝ), T.pl.t k ≤ t₁ ∧\n    T.IsPartialRun pde K T (k - 1) c (T.pl.P k).β (T.pl.P k).Λ (T.pl.P k).aPrev t₁ ∧\n    T.RunRegular (k - 1) t₁\n  /-- The run through stage `k + 1` is regular (`RunRegular`) up to `t_{k+1}`, for every `k`. -/\n  reg : ∀ k, T.RunRegular k (T.pl.t (k + 1))\n  /-- Every layer satisfies the node bounds `LnodeGrow` from its insertion to its landing. -/\n  nodesGrow : ∀ m, 1 ≤ m → T.LnodeGrow Cg m (T.pl.tIn m) (T.pl.t m)\n  /-- For `j ≥ 1`, `N_j^(-β_j/2) ≤ ψ₀(j + 1) · log (N j) ^ Cg β_j`. -/\n  psi0Floor : ∀ j, 1 ≤ j → T.pl.N j ^ (-(T.pl.P j).β / 2) ≤ T.pl.psi0 (j + 1) * T.pl.gaugeJ Cg j\n  /-- The centre moves with speed at most `16 N₁^(-2+2β₁) P²`. -/\n  siteSpeed : ∀ k, ∀ u ∈ Icc 0 (T.pl.t (k + 1)),\n    ‖T.xcDot u‖ ≤ 16 * T.pl.N 1 ^ (-2 + 2 * T.betaL 1) * T.gaugeL Cg 1 ^ 2\n  /-- On stage `k`, every layer `1 ≤ m ≤ k + 1` has `1 / N_{m-1} ≤ 2 / σ`, with `σ` the growth rate\n  `sigma` of its node background. -/\n  burnin : ∀ k, ∀ m, 1 ≤ m → m ≤ k + 1 → ∀ s ∈ Icc (T.pl.t k) (T.pl.t (k + 1)), (T.pl.N (m - 1))⁻¹ ≤\n    2 / (T.nbg m s).sigma κc\n  /-- For `k ≥ 1`, layer `k + 1` has `e^Λ` at most its growth at landing and its growth at landing\n  times its seed amplitude at most `32` times its parked amplitude, and its amplitude unit and\n  steering constant follow the schedule. -/\n  params : ∀ k, 1 ≤ k →\n    (Real.exp (T.pl.P (k + 1)).Λ ≤ T.pl.growth (k + 1) (T.pl.t (k + 1)) ∧\n      T.pl.growth (k + 1) (T.pl.t (k + 1)) * (T.pl.P (k + 1)).thetaSeed ≤\n        32 * (T.pl.P (k + 1)).thetaPark) ∧\n    (T.pl.P (k + 1)).aPrev = T.pl.frakAman k ∧\n    (T.pl.P (k + 1)).steer = T.pl.steerSched (k + 1)\n  /-- The next growth exponent is at least `0.634 ρ_k^(1/2)` and the growth at landing is\n  positive. -/\n  gain : ∀ k, 1 ≤ k → 0.634 * T.pl.rho k ^ (1 / 2 : ℝ) ≤ (T.pl.P (k + 1)).Λ ∧\n    0 < T.pl.growth (k + 1) (T.pl.t (k + 1))\n  /-- Each stage `k ≥ 1` lasts at most `varsigma k`. -/\n  length : ∀ k, 1 ≤ k → T.pl.t (k + 1) - T.pl.t k ≤ T.pl.varsigma k\n  /-- The free growth of layer 1 ends before `log N 1`. -/\n  free : T.pl.base.firstFreeLength / Real.sqrt (κc * T.pl.base.A0) ≤ Real.log (T.pl.N 1)\n  /-- For some error sizes `Cε` that fit the schedule `Abs10Sched`, every layer `i` has the ring\n  site jet bounds at every time from `t_i` to before `Tstar`. -/\n  jets : ∃ Cε : ℝ → ℝ, (∀ k, 1 ≤ k → T.pl.Abs10Sched Cε (k + 1)) ∧\n    ∀ i : ℕ, ∀ s : ℝ, T.pl.t i ≤ s → s < T.pl.Tstar → SiteJetBoundsRing T (T.epsJRing Cε) i s\n  …",
+            "line": 131,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Specification.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.Schedule.GapLaw",
+        "module": "BoussinesqBlowup.TowerData.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.Schedule.GapLaw",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure GapLaw (frakA rho : ℕ → ℝ) : Prop where\n  /-- The scaled flat values are positive. -/\n  frakA_pos : ∀ n, 0 < frakA n\n  /-- The base value is at least `1e5`. -/\n  frakA0 : (1e5 : ℝ) ≤ frakA 0\n  /-- Each scaled flat value is the previous one times the stage ratio. -/\n  mult : ∀ n, 1 ≤ n → frakA n = frakA (n - 1) * rho n\n  /-- Every stage ratio is at least `1e10`. -/\n  rho_floor : ∀ n, 1 ≤ n → (1e10 : ℝ) ≤ rho n\n  /-- The first stage ratio is at least `2.8e23 (frakA 0 / 1e5)^2`. -/\n  rho1 : (2.8e23 : ℝ) * (frakA 0 / 1e5) ^ 2 ≤ rho 1\n  /-- The gap itself, `rho (n + 1) ≥ e^67 frakA n^(2.5 + 3.17 (n - 1))` for `n ≥ 1`. -/\n  gap : ∀ n, 1 ≤ n → Real.exp 67 * frakA n ^ (2.5 + 3.17 * ((n : ℝ) - 1)) ≤ rho (n + 1)",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Schedule.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.Escalation.Esc",
+        "module": "BoussinesqBlowup.TowerData.Escalation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.Escalation.Esc",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Esc (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho : ℕ → ℝ) (n : ℕ) (β : ℝ) : Prop where\n  /-- The ratio pays for the logarithms of the next gap law instance. -/\n  a : (5 * (n : ℝ) + 1) * Real.log (frakA n) + 4 * |Real.log κ| + 104 ≤ qβ β * rho n ^ (1 / 2 : ℝ)\n  /-- The ratio pays for the frequency threshold of `β`. -/\n  b : Real.log (NStar β) ≤ 5.07 * β * rho n ^ (1 / 2 : ℝ)",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.Escalation.HalvingRule",
+        "module": "BoussinesqBlowup.TowerData.Escalation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.Escalation.HalvingRule",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def HalvingRule (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho β : ℕ → ℝ) : Prop :=\n  β 1 = 1 / 80 ∧ β 2 = 1 / 80 ∧\n  ∀ n, 1 ≤ n → (Esc NStar κ frakA rho (n + 1) (β (n + 1) / 2) → β (n + 2) = β (n + 1) / 2) ∧\n    (¬ Esc NStar κ frakA rho (n + 1) (β (n + 1) / 2) → β (n + 2) = β (n + 1))",
+            "line": 363
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean",
+            "fragment": "L363"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.Escalation.esc_gap",
+        "module": "BoussinesqBlowup.TowerData.Escalation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.Escalation.esc_gap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem esc_gap (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho N Λ β steer gammaHat : ℕ → ℝ)\n    (n : ℕ) (hn : 1 ≤ n)\n    (hA : 1 ≤ frakA n) (hM : MoveOut κ frakA rho N Λ β steer gammaHat n)\n    (hE : Esc NStar κ frakA rho n (β (n + 1))) :\n    67 + (2.5 + 3.17 * ((n : ℝ) - 1)) * Real.log (frakA n) + 1.5 * |Real.log κ| ≤\n      Real.log (rho (n + 1)) ∧\n    Real.exp 67 * frakA n ^ (2.5 + 3.17 * ((n : ℝ) - 1)) ≤ rho (n + 1) ∧\n    (1e10 : ℝ) ≤ rho (n + 1) ∧\n    frakA (n + 1) ≤ rho (n + 1) ^ (1.4 : ℝ) := by",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero",
+        "module": "BoussinesqBlowup.TowerData.Escalation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.Escalation.beta_tendsto_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem beta_tendsto_zero (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho β : ℕ → ℝ)\n    (hgl : GapLaw frakA rho) (hH : HalvingRule NStar κ frakA rho β) :\n    Tendsto β atTop (𝓝 0) ∧ Tendsto (fun n ↦ (m0 (β n) : ℝ)) atTop atTop := by",
+            "line": 496
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean",
+            "fragment": "L496"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.Schedule.tail_time_le",
+        "module": "BoussinesqBlowup.TowerData.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.Schedule.tail_time_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tail_time_le (frakA rho : ℕ → ℝ) (h : GapLaw frakA rho) (d : ℕ → ℝ)\n    (hd0 : ∀ n, 0 ≤ d n) (hd : ∀ n, 2 ≤ n → d n ≤ 1.2 * frakA (n - 1) ^ (-(1 / 2 : ℝ))) :\n    Summable (fun j ↦ d (j + 2)) ∧ ∑' j, d (j + 2) ≤ 0.06 := by",
+            "line": 740
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Schedule.lean",
+            "fragment": "L740"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.Tstar_le_gap_aux",
+        "module": "BoussinesqBlowup.SolutionConstruction.ForceSum"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.Tstar_le_gap_aux",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Tstar_le_gap_aux (NStar : ℝ → ℝ) (T : TowerData κ Pr) (hT : TowerSpecCore NStar T) :\n    Schedule.GapLaw T.frakA T.rho := by",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/SolutionConstruction/ForceSum.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.staircase_facts_ring",
+        "module": "EulerBlowup.SolutionConstruction.FanRing.Thresholds.RowTransport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.staircase_facts_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem staircase_facts_ring (NStar Cr Cg : ℝ → ℝ) (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing pde K NStar Cr Cg b T) :\n    SolutionConstruction.StaircaseFacts T.pl := by",
+            "line": 205
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/FanRing/Thresholds/RowTransport.lean",
+            "fragment": "L205"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.StaircaseFacts",
+        "module": "BoussinesqBlowup.SolutionConstruction.Readout.Gradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.StaircaseFacts",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StaircaseFacts (T : TowerData κ Pr) : Prop where\n  /-- The tower starts at time `0`. -/\n  t_zero : T.t 0 = 0\n  /-- The parking times strictly increase. -/\n  t_strictMono : StrictMono T.t\n  /-- Every parking time is below `Tstar`. -/\n  t_lt : ∀ n, T.t n < T.Tstar\n  /-- The parking times converge to `Tstar`. -/\n  t_tendsto : Tendsto T.t atTop (𝓝 T.Tstar)\n  /-- The flat values are positive. -/\n  A_pos : ∀ n, 0 < T.Aflat n\n  /-- The flat values grow faster than any geometric sequence. -/\n  superexp : ∀ q : ℝ, ∀ᶠ n in atTop, T.Aflat (n + 1) ≥ q ^ n * T.Aflat n",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/SolutionConstruction/Readout/Gradient.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Design"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ringDesignExists (hW : LandingWindowsW) :\n    Ring3D.RingDesignExists := by",
+            "line": 1159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Design.lean",
+            "fragment": "L1159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.steerCutoff_exists",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Design"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.steerCutoff_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem steerCutoff_exists : ∃ η : ℝ → ℝ, ReducedSystem.SteerCutoff η := by",
+            "line": 460
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Design.lean",
+            "fragment": "L460"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.backgroundRowsRing_above",
+        "module": "EulerBlowup.Evolution.PDE.BackgroundRows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.backgroundRowsRing_above",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem backgroundRowsRing_above (g : RingGeom) (κc : ℝ) (hκ : 0 < κc)\n    (Pr : Layer.Profiles) (K : KOp)\n    (hK : Ring3D.KaxiFacts g.r₀ K) (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hη : ReducedSystem.SteerCutoff η)\n    (b : RingBaseParams g) (E₀ : ℝ → ℝ) :\n    ∃ Cr : ℝ → ℝ, (∀ β, E₀ β ≤ Cr β) ∧ (∀ β, 1 ≤ Cr β) ∧\n      (∀ β, 0 < β → β ≤ 1 / 80 → CgLowerR (fun β ↦ 4 / β + 20) β ≤ Cr β) ∧\n      ∃ N₂ : ℝ → ℝ, ∀ Nrow : ℝ → ℝ, (∀ β, N₂ β ≤ Nrow β) →\n        BackgroundGaugeRowsRing g κc Pr K hK χ₀ hχ (fun T τ ↦ T.SteerAlongRun η τ) b Cr Nrow ∧\n          TaylorRowsRing g κc Pr K hK χ₀ hχ (fun T τ ↦ T.SteerAlongRun η τ) b Cr\n            (fun β ↦ 4 / β + 20) Nrow := by",
+            "line": 394
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/PDE/BackgroundRows.lean",
+            "fragment": "L394"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.R1primeRowRing_above",
+        "module": "EulerBlowup.Evolution.PDE.Rows.RowHypotheses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.R1primeRowRing_above",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem R1primeRowRing_above (g : RingGeom) (κc : ℝ) (Pr : Layer.Profiles) (K : KOp)\n    (hK : Ring3D.KaxiFacts g.r₀ K) (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (Cr : ℝ → ℝ) :\n    ∃ Cε : ℝ → ℝ, (∀ β, Cr β ≤ Cε β) ∧\n      ∃ N₁ : ℝ → ℝ, ∀ Nrow : ℝ → ℝ, (∀ β, N₁ β ≤ Nrow β) →\n      R1primeRowRing g κc Pr K hK χ₀ hχ Cr Cε Nrow := by",
+            "line": 559
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/PDE/Rows/RowHypotheses.lean",
+            "fragment": "L559"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists_raws_aux",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Thresholds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.ringDesignExists_raws_aux",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ringDesignExists_raws_aux {g : RingGeom} (K : (R2 → ℝ) → R2 → R2)\n    (hKg : Ring3D.KaxiFacts g.r₀ K) (Pr : Layer.Profiles)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (b : Tower.RingBaseParams g)\n    (Cr Cn Cε En NStar NncrA NdrCε NnrA NvlA thr4b : ℝ → ℝ) (Kc : Tower.ThrConsts)\n    (hR0 : g.R₀ = 1) (hell0 : b.ell0 = g.R₀ / 4)\n    (hCr1 : ∀ β : ℝ, 1 ≤ Cr β)\n    (hCn1 : ∀ β : ℝ, 1 ≤ Cn β)\n    (hEn0 : ∀ β, 0 ≤ En β)\n    (hEnCn : ∀ β, En β ≤ Cn β)\n    (hCn4En : ∀ β, 4 * En β + 45 ≤ Cn β)\n    (hCrCn : ∀ β, Cr β ≤ Cn β)\n    (hCnCε : ∀ β, Cn β ≤ Cε β)\n    (hCnCε3 : ∀ β, Cn β + 3 ≤ Cε β)\n    (hCn0 : ∀ β : ℝ, 0 < β → 0 < Cn β)\n  …",
+            "line": 641,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Thresholds.lean",
+            "fragment": "L641"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.PDEIface.ofPDE",
+        "module": "EulerBlowup.Evolution.PDE.Interface.StageFacts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.PDEIface.ofPDE",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def PDEIface.ofPDE (g : RingGeom) (κc : ℝ) (Pr : Layer.Profiles) (K : KOp)\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (b : RingBaseParams g) :\n      PDEIface g κc Pr where\n  childBuilt := fun T Cg m ↦ T.ChildBuiltAtRing K hK χ₀ hχ Cg m\n  forceOK := fun T m s ↦ T.ForceOKAtRing K m s\n  stagePDE := fun T Cg m s ↦ T.StagePDEAtRing Cg m s\n  sizes := fun T Cg m s ↦ T.StageSizesAtRing K hK χ₀ hχ Cg m s\n  realised := fun T m τ ↦ T.RealisedAtRing K χ₀ m τ\n  rows := fun Cg Cε Nrow NStar ↦\n    RowsRing g κc Pr K hK χ₀ hχ (fun T τ ↦ T.SteerAlongRun η τ) b Cg Cε Nrow NStar\n  steering := fun T τ ↦ T.SteerAlongRun η τ\n  carriedPiece := fun T Cg m _r τ ↦ T.StageSizesAtRing K hK χ₀ hχ Cg m τ\n  layerPropOn := fun T Cg k τ ↦ T.StagePDEAtRing Cg (k + 1) τ ∧\n    (T.LandedR (k + 1) → T.pl.t (k + 1) ≤ τ → T.StageSizesAtRing K hK χ₀ hχ Cg (k + 1) τ)",
+            "line": 517
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/PDE/Interface/StageFacts.lean",
+            "fragment": "L517"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.PDEIface.ofPDE_isLocal",
+        "module": "EulerBlowup.Evolution.PDE.Interface"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.PDEIface.ofPDE_isLocal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem PDEIface.ofPDE_isLocal (g : RingGeom) (κc : ℝ) (Pr : Layer.Profiles) (K : KOp)\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (b : RingBaseParams g) :\n    (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b).IsLocal := by",
+            "line": 834
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/PDE/Interface.lean",
+            "fragment": "L834"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.Designed.Gam",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.Designed.Gam",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Gam (t : ℝ) (y : R2) : ℝ := T.GamBar y + ∑' m, GamL T m t y",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.Designed.om",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.Designed.om",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def om (t : ℝ) (y : R2) : ℝ := T.omSt t y + ∑' m, omL T m t y",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.Designed.FGam",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.Designed.FGam",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def FGam (t : ℝ) (y : R2) : ℝ := pdt (Gam T) t y + advect (vel T t) (Gam T t) y",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.Designed.Fom",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.Designed.Fom",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Fom (t : ℝ) (y : R2) : ℝ :=\n  pdt (om T) t y + advect (vel T t) (om T t) y - (vel T t y) 1 / g.rad y * om T t y -\n    torque g (Gam T t) y",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.node_near_ring",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.node_near_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem node_near_ring (NStar Cr Cg : ℝ → ℝ)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β)\n    (T : Tower.TowerData g κc Pr) (hT : Tower.TowerSpecRing pde K NStar Cr Cg b T) :\n    T.xc 0 = 0 ∧ ∀ τ ∈ Ico 0 T.pl.Tstar, ‖T.xc τ‖ ≤ 1e-7 * g.r₀ ∧ g.NodeOK (T.xc τ) ∧\n      g.rc T.xc τ ≤ g.r₀ * (1 + 1e-7) ∧ 0 < g.rc T.xc τ := by",
+            "line": 774
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L774"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.om_moment_zero",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.om_moment_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem om_moment_zero (NStar Cr Cg : ℝ → ℝ) (K : (R2 → ℝ) → (R2 → R2))\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β)\n    (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T) :\n    ∀ t ∈ Ico 0 T.pl.Tstar,\n      (∀ m, ∫ y, Designed.omL T m t y = 0) ∧ (∫ y, T.omSt t y) = 0 ∧\n      (∫ y, Designed.om T t y) = 0 := by",
+            "line": 855
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L855"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.Fom_moment_zero",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.Fom_moment_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Fom_moment_zero (NStar Cr Cg : ℝ → ℝ) (K : (R2 → ℝ) → (R2 → R2))\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T)\n    (hsm : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Designed.om T z.1 z.2) (Ico 0 T.pl.Tstar ×ˢ univ) ∧\n      ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Designed.Gam T z.1 z.2) (Ico 0 T.pl.Tstar ×ˢ univ) ∧\n      ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Designed.vel T z.1 z.2) (Ico 0 T.pl.Tstar ×ˢ g.halfPlane))\n    (hsupp : ∀ t ∈ Ico 0 T.pl.Tstar, tsupport (Designed.om T t) ⊆\n      Metric.closedBall 0 (g.R₀ + 1e-7 * g.r₀) ∧\n      tsupport (Designed.Gam T t - T.GamBar) ⊆ Metric.closedBall 0 (g.R₀ + 1e-7 * g.r₀))\n    (hmom : ∀ t ∈ Ico 0 T.pl.Tstar, ∫ y, Designed.om T t y = 0)\n    (hvel : ∀ t ∈ Ico 0 T.pl.Tstar, ∀ y ∈ g.halfPlane, Designed.vel T t y = K (Designed.om T t) y) :\n    ∀ t ∈ Ico 0 T.pl.Tstar, ∫ y, Designed.Fom T t y = 0 := by",
+            "line": 993
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L993"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.contDiffOn_designed_fields_ring",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.ForceSumRows.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.contDiffOn_designed_fields_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffOn_designed_fields_ring (NStar Cr Cg : ℝ → ℝ)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNreg : ∀ β : ℝ, 0 < β → SolutionConstruction.NthrReg Pr Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNregR : ∀ β : ℝ, 0 < β → NthrRegR g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β) (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (hNrateR : ∀ (β : ℝ) (hβ : 0 < β),\n      Layer.NthrRatesRing g K hK Pr β (Cr β) (hCr0 β hβ).le χ₀ hχ ≤ NStar β)\n    (hNssR : ∀ (β : ℝ) (hβ : 0 < β),\n      Layer.NthrSSRing g K Pr χ₀ (Layer.structuredShearTimeRows_ring g K hK Pr χ₀ hχ) β (Cr β)\n  …",
+            "line": 677,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/ForceSumRows/DesignedFields.lean",
+            "fragment": "L677"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.designed_residual_smooth_force",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.designed_residual_smooth_force",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem designed_residual_smooth_force (NStar Cr Cg : ℝ → ℝ)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNreg : ∀ β : ℝ, 0 < β → SolutionConstruction.NthrReg Pr Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNregR : ∀ β : ℝ, 0 < β → NthrRegR g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β) (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (hNrateR : ∀ (β : ℝ) (hβ : 0 < β),\n      Layer.NthrRatesRing g K hK Pr β (Cr β) (hCr0 β hβ).le χ₀ hχ ≤ NStar β)\n    (hNforceR : ∀ (β : ℝ) (hβ : 0 < β),\n      Layer.NthrForceRing g K hK Pr β (Cr β) (hCr0 β hβ).le χ₀ hχ ≤ NStar β)\n  …",
+            "line": 238,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.rest_ring",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.rest_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem rest_ring (NStar Cr Cg : ℝ → ℝ) (K : (R2 → ℝ) → (R2 → R2))\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T)\n    (hst0 : (∀ y, T.omSt 0 y = 0) ∧ ∀ y, T.vSt 0 y = 0)\n    (hL1 : (∀ y, T.pl.θL 1 0 y = 0) ∧ (∀ y, T.pl.omL 1 0 y = 0) ∧ ∀ y, T.pl.uL 1 0 y = 0) :\n    (∀ y, Designed.om T 0 y = 0) ∧ (∀ y, Designed.vel T 0 y = 0) ∧\n    ∃ x ∈ g.halfPlane, Designed.Gam T 0 x ≠ 0 := by",
+            "line": 508
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce.lean",
+            "fragment": "L508"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.gamma_near_base",
+        "module": "EulerBlowup.SolutionConstruction.ForceSum.DesignedFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.gamma_near_base",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gamma_near_base (NStar Cr Cg : ℝ → ℝ)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsize : ∀ β : ℝ, 0 < β → NthrSizeRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β)\n    (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T) :\n    ∃ M : ℝ, ∀ t ∈ Ico 0 T.pl.Tstar, ∀ y, |Designed.Gam T t y - Designed.Gam T 0 y| ≤ M := by",
+            "line": 1311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/ForceSum/DesignedFields.lean",
+            "fragment": "L1311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.vel_bounded_ring",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce.VelocityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.vel_bounded_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vel_bounded_ring (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsh : ∀ β : ℝ, 0 < β → NthrShRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β)\n    (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T) :\n    (∃ Cst : ℝ, ∀ t ∈ Ico 0 T.pl.Tstar, ∀ y, ‖T.vSt t y‖ ≤ Cst) ∧\n    (∃ C0 : ℝ, ∀ t ∈ Ico 0 T.pl.Tstar, ∀ y, ‖Designed.vL T 0 t y‖ ≤\n      C0 * (2.76 * T.pl.sigmaFlat 0 / T.pl.base.N0)) ∧\n    (∀ m, 1 ≤ m → ∀ t ∈ Ico 0 T.pl.Tstar, ∀ y ∈ g.halfPlane,\n  …",
+            "line": 742,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce/VelocityBounds.lean",
+            "fragment": "L742"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.vel_eq_K",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce.VelocityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.vel_eq_K",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vel_eq_K (NStar Cr Cg : ℝ → ℝ) (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (T : Tower.TowerData g κc Pr) (hT : Tower.TowerSpecRing pde K NStar Cr Cg b T)\n    (hsupp : ∀ t ∈ Ico 0 T.pl.Tstar, (∀ m, Ring3D.AdmSrc g.r₀ (Designed.omL T m t)) ∧\n      Ring3D.AdmSrc g.r₀ (T.omSt t)) :\n    ∀ t ∈ Ico 0 T.pl.Tstar, ∀ x ∈ g.halfPlane, Designed.vel T t x = K (Designed.om T t) x := by",
+            "line": 1174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce/VelocityBounds.lean",
+            "fragment": "L1174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.xHalf",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Readout.Amplitudes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.xHalf",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def xHalf (T : Tower.TowerData g κc Pr) (k : ℕ) (τ : ℝ) : R2 :=\n  (Real.pi / ‖T.pl.xi (k + 1) τ‖ ^ 2) • T.pl.xi (k + 1) τ",
+            "line": 247
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Readout/Amplitudes.lean",
+            "fragment": "L247"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring_par_aux",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring_par_aux",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_two_points_ring_par_aux (a b : R2) :\n    (‖a‖ ≤ ‖a + b‖ ∧ ‖b‖ ≤ ‖a + b‖) ∨ (‖a‖ ≤ ‖a - b‖ ∧ ‖b‖ ≤ ‖a - b‖) := by",
+            "line": 478
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Readout.lean",
+            "fragment": "L478"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.readout_two_points_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_two_points_ring (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsh : ∀ β : ℝ, 0 < β → NthrShRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β) (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T)\n    (k : ℕ) (τ : ℝ) (hτT : τ ∈ Ico 0 T.pl.Tstar) (hτ : τ ∈ Ico (T.pl.t k) (T.pl.t (k + 1))) :\n    Real.exp (-(1e-6 : ℝ)) * T.pl.Aflat k ≤ T.pl.Agrad k τ ∧\n    T.node (k + 1) τ + xHalf T k τ ∈ g.torus ∧ T.node (k + 1) τ ∈ g.torus ∧\n  …",
+            "line": 494,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Readout.lean",
+            "fragment": "L494"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.readout_merid_final",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.readout_merid_final",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_merid_final (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsh : ∀ β : ℝ, 0 < β → NthrShRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β) (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing (Tower.PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cg b T)\n    (h : SolutionConstruction.StaircaseFacts T.pl) :\n    ∀ τ ∈ Ico 0 T.pl.Tstar, ∀ k : ℕ, τ ∈ Ico (T.pl.t k) (T.pl.t (k + 1)) →\n      (SolutionConstruction.staircaseOf T.pl h).stage τ = k ∧\n  …",
+            "line": 768,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Readout.lean",
+            "fragment": "L768"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.thresholdsR_of_tower",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.Readout.Amplitudes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.thresholdsR_of_tower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem thresholdsR_of_tower (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNreg : ∀ β : ℝ, 0 < β → SolutionConstruction.NthrReg Pr Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K) (χ₀ : R2 → ℝ)\n    (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsize : ∀ β : ℝ, 0 < β → NthrSizeRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (hNregR : ∀ β : ℝ, 0 < β → NthrRegR g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β)\n    (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (hNrateR : ∀ (β : ℝ) (hβ : 0 < β),\n  …",
+            "line": 143,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/Readout/Amplitudes.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.bkm_ring",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce.VelocityBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.bkm_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bkm_ring (NStar Cr Cg : ℝ → ℝ) (T : Tower.TowerData g κc Pr)\n    (hT : Tower.TowerSpecRing pde K NStar Cr Cg b T)\n    (h : SolutionConstruction.StaircaseFacts T.pl) :\n    (∀ k : ℕ, 1 ≤ k → 0.7 / T.pl.sigmaFlat (k - 1) ≤ T.pl.t (k + 1) - T.pl.t k) ∧\n    Tendsto (fun n ↦ T.pl.Aflat (n + 1) / T.pl.sigmaFlat n) atTop atTop ∧\n    ∀ M : ℝ, ∃ T' ∈ Ico 0 T.pl.Tstar, ∃ gω : ℝ → ℝ,\n      (∀ τ ∈ Icc 0 T', 0 ≤ gω τ ∧\n        gω τ ≤ (SolutionConstruction.staircaseOf T.pl h).A\n          ((SolutionConstruction.staircaseOf T.pl h).stage τ) / (2 * g.r₀)) ∧\n      IntervalIntegrable gω volume 0 T' ∧ M ≤ ∫ τ in (0 : ℝ)..T', gω τ := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce/VelocityBounds.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.RingDesignOutput",
+        "module": "EulerBlowup.SolutionConstruction.DesignOutput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.RingDesignOutput",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure RingDesignOutput (r₀ : ℝ) (K : (R2 → ℝ) → (R2 → R2)) where\n  /-- The blowup time. -/\n  T : ℝ\n  /-- The blowup time is positive. -/\n  T_pos : 0 < T\n  /-- The radius of the core disc that carries the swirl and the vorticity. -/\n  R₀ : ℝ\n  /-- The core radius is positive. -/\n  R₀_pos : 0 < R₀\n  /-- The core radius is below half the ring radius. -/\n  R₀_lt : R₀ < r₀ / 2\n  /-- The core radius is at most `r₀ / 4 + r₀ / 10^7`, the torus radius of the ring statement. -/\n  R₀_le : R₀ ≤ r₀ / 4 + r₀ / 10 ^ 7\n  /-- The staircase of heights `A_k` over the stage times. -/\n  S : Staircase T\n  /-- The designed swirl on the half-plane. -/\n  Gam : ℝ → R2 → ℝ\n  /-- The designed meridional vorticity on the half-plane. -/\n  om : ℝ → R2 → ℝ\n  /-- The swirl is smooth jointly in `(t, x)` on `[0, T) × R2`. -/\n  smooth_Gam : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Gam z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- The vorticity is smooth jointly in `(t, x)` on `[0, T) × R2`. -/\n  smooth_om : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ om z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- At each time the swirl is supported in the core disc. -/\n  supp_Gam : ∀ t ∈ Ico 0 T, tsupport (Gam t) ⊆ closedBall (0 : R2) R₀\n  /-- At each time the vorticity is supported in the core disc. -/\n  supp_om : ∀ t ∈ Ico 0 T, tsupport (om t) ⊆ closedBall (0 : R2) R₀\n  /-- The vorticity has integral zero at every time. -/\n  moment : ∀ t ∈ Ico 0 T, ∫ x, om t x = 0\n  /-- The vorticity vanishes at time 0, so the initial flow is a pure rotation about the axis. -/\n  rest : ∀ x, om 0 x = 0\n  /-- The initial swirl is nonzero somewhere in the half-plane. -/\n  swirl : ∃ x ∈ halfPlane r₀, Gam 0 x ≠ 0\n  /-- The swirl residual `resGam` is a smooth force. -/\n  force_Gam : SmoothForce T (fun z : ℝ × R2 ↦ resGam K Gam om z.1 z.2)\n  /-- The vorticity residual `resOm` is a smooth force. -/\n  force_om : SmoothForce T (fun z : ℝ × R2 ↦ resOm r₀ K Gam om z.1 z.2)\n  /-- The swirl stays within a fixed distance of its initial value. -/\n  Gam_bdd : ∃ M : ℝ, ∀ t ∈ Ico 0 T, ∀ x, |Gam t x - Gam 0 x| ≤ M\n  /-- The meridional velocity `K ω` is bounded on the half-plane, uniformly in time. -/\n  vel_bdd : ∃ M : ℝ, ∀ t ∈ Ico 0 T, ∀ x ∈ halfPlane r₀, ‖K (om t) x‖ ≤ M\n  /-- Swirl readout: at each time there is a point of the core with `|∇Γ| ≥ A / 2`, where `A` is the\n  height of the current stage. -/\n  readout_grad : ∀ τ ∈ Ico 0 T, ∃ x, ‖x‖ ≤ R₀ ∧ S.A (S.stage τ) / 2 ≤ ‖fderiv ℝ (Gam τ) x‖\n  /-- The node of the layer being built at each time. -/\n  xc : ℝ → R2\n  /-- The offset from the node to the second readout point, half a wavelength away. -/\n  xt : ℝ → R2\n  /-- Both readout points lie in the core disc. -/\n  xc_mem : ∀ τ ∈ Ico 0 T, ‖xc τ‖ ≤ R₀ ∧ ‖xc τ + xt τ‖ ≤ R₀\n  /-- Vorticity readout: `A / (2 r₀)` is at most the larger of `|∇Γ| / r` at the two readout\n  points. -/\n  readout_vort : ∀ τ ∈ Ico 0 T, S.A (S.stage τ) / (2 * r₀) ≤\n    max (Real.sqrt ((pd 0 (Gam τ) (xc τ)) ^ 2 + (pd 1 (Gam τ) (xc τ)) ^ 2) / rr r₀ (xc τ))\n      (Real.sqrt ((pd 0 (Gam τ) (xc τ + xt τ)) ^ 2 +\n        (pd 1 (Gam τ) (xc τ + xt τ)) ^ 2) / rr r₀ (xc τ + xt τ))\n  /-- For every `M` some nonnegative integrable `g ≤ A / (2 r₀)` on an interval `[0, T']` with\n  `T' < T` has integral at least `M`. -/\n  bkm : ∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ,\n    (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ g τ ≤ S.A (S.stage τ) / (2 * r₀)) ∧\n  …",
+            "line": 127,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/DesignOutput.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.RingDesignExists",
+        "module": "EulerBlowup.SolutionConstruction.DesignOutput"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.RingDesignExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def RingDesignExists : Prop := ∀ r₀ : ℝ, 4 ≤ r₀ → ∀ K : (R2 → ℝ) → (R2 → R2), KaxiFacts r₀ K →\n    Nonempty (RingDesignOutput r₀ K)",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/DesignOutput.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.SolutionConstruction.ringDesignOutput_of_tower",
+        "module": "EulerBlowup.SolutionConstruction.TimeRegularity.VelocityForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.SolutionConstruction.ringDesignOutput_of_tower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ringDesignOutput_of_tower (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNreg : ∀ β : ℝ, 0 < β → SolutionConstruction.NthrReg Pr Cg β ≤ NStar β)\n    (K : (R2 → ℝ) → (R2 → R2)) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (hNsh : ∀ β : ℝ, 0 < β → NthrShRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (hNsize : ∀ β : ℝ, 0 < β → NthrSizeRing g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (hNregR : ∀ β : ℝ, 0 < β → NthrRegR g K hK Pr Cr χ₀ hχ β ≤ NStar β)\n    (thr4 : ℝ → ℝ) (Kc : Tower.ThrConsts) (hKc : Kc.r₀ = g.r₀ ∧ Kc.R₀ = g.R₀)\n    (hNring : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Tower.NStarRing thr4 Cg Kc β ≤ NStar β)\n    (hCg : ∀ β : ℝ, 0 < β → 0 < Cg β) (hCr0 : ∀ β : ℝ, 0 < β → 0 < Cr β)\n    (hCrle : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → Cr β ≤ Cg β)\n    (hNrateR : ∀ (β : ℝ) (hβ : 0 < β),\n  …",
+            "line": 696,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/SolutionConstruction/TimeRegularity/VelocityForce.lean",
+            "fragment": "L696"
+          }
+        }
+      }
+    }
+  ]
+}

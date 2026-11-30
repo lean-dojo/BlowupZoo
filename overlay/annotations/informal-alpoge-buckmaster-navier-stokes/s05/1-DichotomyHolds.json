@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
         "title": "Conditional breakdown for the unforced Navier–Stokes equations"
       },
       "location": {
-        "page": 7,
-        "rect": [0.116498, 0.513623, 0.427283, 0.060403]
+        "page": 6,
+        "rect": [0.116498, 0.506271, 0.427283, 0.060402]
       },
       "title": "Section 5: Tuning the initial datum",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 249925,
-          "physical_page_count": 26,
+          "bytes": 217130,
+          "physical_page_count": 22,
           "quads": [
-            [0.153798, 0.513623, 0.445734, 0.513623, 0.445734, 0.544504, 0.153798, 0.544504],
-            [0.116498, 0.549458, 0.543781, 0.549458, 0.543781, 0.574026, 0.116498, 0.574026]
+            [0.153798, 0.506271, 0.445734, 0.506271, 0.445734, 0.537152, 0.153798, 0.537152],
+            [0.116498, 0.542104, 0.543781, 0.542104, 0.543781, 0.566673, 0.116498, 0.566673]
           ]
         }
       }

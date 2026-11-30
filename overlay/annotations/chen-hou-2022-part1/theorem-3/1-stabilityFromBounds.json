@@ -68,7 +68,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
-        "module": "Boussinesq.BoundaryBlowup.Outline"
+        "module": "BoussinesqBlowup.Boundary.Outline"
       },
       "role": "key",
       "extensions": {
@@ -83,7 +83,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
             "fragment": "L105"
           }
         }
@@ -95,7 +95,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.StabilityFromBounds",
-        "module": "Boussinesq.BoundaryBlowup.Statement"
+        "module": "BoussinesqBlowup.Boundary.Statement"
       },
       "role": "key",
       "extensions": {
@@ -110,7 +110,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
             "fragment": "L95"
           }
         }

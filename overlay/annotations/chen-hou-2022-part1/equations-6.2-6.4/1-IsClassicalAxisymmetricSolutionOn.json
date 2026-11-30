@@ -100,7 +100,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.IsClassicalAxisymmetricSolutionOn",
-        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+        "module": "EulerBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -115,7 +115,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L160"
           }
         }

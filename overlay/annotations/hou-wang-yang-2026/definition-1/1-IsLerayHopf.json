@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.IsLerayHopf",
-        "module": "NavierStokes.Nonuniqueness.Theorem1"
+        "module": "NavierStokes.Nonuniqueness.LerayHopfFamily"
       },
       "role": "key",
       "extensions": {
@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "structure IsLerayHopf (T : ℝ) (u₀ : ℝ³ → ℝ³) (u : ℝ → ℝ³ → ℝ³) (G : ℝ → ℝ³ → Fin 3 → ℝ³) :\n    Prop where\n  /-- \"Let `T > 0`\". -/\n  pos : 0 < T\n  /-- \"`u_in ∈ L²_σ`\": the datum is square integrable. -/\n  memLp_datum : MemLp u₀ 2\n  /-- \"`u_in ∈ L²_σ`\": the datum is divergence-free in the sense of distributions. -/\n  divergenceFree_datum : IsDivergenceFree u₀\n  /-- \"a divergence-free vector field\": `u(t)` is divergence-free for almost every `t`. -/\n  divergenceFree : ∀ᵐ t ∂(volume.restrict (Ioo 0 T)), IsDivergenceFree (u t)\n  /-- `u` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable : AEStronglyMeasurable (uncurry u) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- \"`u ∈ L^∞_loc([0, T); L²_σ(ℝ³))`\": the essential supremum of `‖u(t)‖_{L²}` over\n  `(0, T')` is finite for every `T' < T`. -/\n  memLp_top_two : ∀ T' ∈ Ioo 0 T,\n    eLpNorm (fun t => eLpNorm (u t) 2 volume) ∞ (volume.restrict (Ioo 0 T')) < ⊤\n  /-- `G t` is the weak gradient of `u t` for almost every `t`. -/\n  weakGradient : IsWeakGradient T u G\n  /-- `G` is measurable on `(0, T) × ℝ³`. -/\n  aestronglyMeasurable_gradient :\n    AEStronglyMeasurable (uncurry G) (volume.restrict (Ioo 0 T ×ˢ univ))\n  /-- \"`u ∈ L²_loc([0, T); H¹_σ(ℝ³))`\": `∫₀^{T'} ‖∇u‖²_{L²} < ∞` for every `T' < T`. The\n  `L²` part of the `H¹` norm is bounded through `memLp_top_two`. -/\n  lintegral_gradient_lt_top : ∀ T' ∈ Ioo 0 T,\n    ∫⁻ t in Ioo 0 T', ∫⁻ x, ∑ j, ‖G t x j‖ₑ ^ 2 < ⊤\n  /-- \"1. It holds that for all test functions `v ∈ C₀^∞([0, T); C₀,σ^∞(ℝ³))`:\n  `−∫₀^T ⟨u, ∂ₜv⟩ + ∫₀^T ⟨∇u, ∇v⟩ + ∫₀^T ⟨u·∇u, v⟩ = ⟨u_in, v(0, ·)⟩`.\" -/\n  weakForm : ∀ v : ℝ → ℝ³ → ℝ³, ContDiff ℝ ∞ (uncurry v) → HasCompactSupport (uncurry v) →\n    tsupport (uncurry v) ⊆ Iio T ×ˢ univ → (∀ t x, divergence (v t) x = 0) →\n    -(∫ t in Ioo 0 T, ∫ x, inner ℝ (u t x) (deriv (fun s => v s x) t)) +\n        (∫ t in Ioo 0 T, ∫ x, ∑ j, inner ℝ (G t x j) (partialDeriv j (v t) x)) +\n        (∫ t in Ioo 0 T, ∫ x, inner ℝ (∑ j, u t x j • G t x j) (v t x)) =\n      ∫ x, inner ℝ (u₀ x) (v 0 x)\n  /-- \"2. `u` satisfies the energy inequality:\n  `½ ‖u(t, ·)‖²_{L²} + ∫₀^t ‖∇u‖²_{L²} ⩽ ½ ‖u_in‖²_{L²}`.\" -/\n  energyInequality : ∀ t ∈ Ico 0 T,\n    2⁻¹ * (∫⁻ x, ‖u t x‖ₑ ^ 2) + (∫⁻ s in Ioo 0 t, ∫⁻ x, ∑ j, ‖G s x j‖ₑ ^ 2) ≤\n      2⁻¹ * ∫⁻ x, ‖u₀ x‖ₑ ^ 2",
-            "line": 168
+            "line": 174
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Theorem1.lean",
-            "fragment": "L168"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/LerayHopfFamily.lean",
+            "fragment": "L174"
           }
         }
       }

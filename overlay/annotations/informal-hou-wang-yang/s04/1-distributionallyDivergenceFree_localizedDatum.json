@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 5,
-        "rect": [0.11625, 0.615388, 0.534644, 0.060403]
+        "page": 6,
+        "rect": [0.11625, 0.287325, 0.534644, 0.060403]
       },
       "title": "Section 4: Cutting off the tail without fixing the flow",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.153798, 0.615388, 0.650894, 0.615388, 0.650894, 0.646269, 0.153798, 0.646269],
-            [0.11625, 0.651223, 0.336447, 0.651223, 0.336447, 0.675791, 0.11625, 0.675791]
+            [0.153798, 0.287325, 0.650894, 0.287325, 0.650894, 0.318206, 0.153798, 0.318206],
+            [0.11625, 0.32316, 0.336447, 0.32316, 0.336447, 0.347728, 0.11625, 0.347728]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem distributionallyDivergenceFree_localizedDatum (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x)\n    (hdiv : IncompressibleFlow.DistributionallyDivergenceFree u) :\n    IncompressibleFlow.DistributionallyDivergenceFree (localizedDatum u R) := by",
-            "line": 458
+            "line": 459
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
-            "fragment": "L458"
+            "fragment": "L459"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem hasCompactSupport_localizedDatum (hR : 0 < R) :\n    HasCompactSupport (localizedDatum u R) :=",
-            "line": 483
+            "line": 484
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
-            "fragment": "L483"
+            "fragment": "L484"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem contDiffAt_localizedDatum {x : ℝ^3} (hu : ContDiffAt ℝ (⊤ : ℕ∞) u x) :\n    ContDiffAt ℝ (⊤ : ℕ∞) (localizedDatum u R) x :=",
-            "line": 342
+            "line": 343
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
-            "fragment": "L342"
+            "fragment": "L343"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "theorem memLp_localizedDatum (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x) {q : ℝ≥0∞} (hq : q < 3) :\n    MemLp (localizedDatum u R) q volume := by",
-            "line": 489
+            "line": 490
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
-            "fragment": "L489"
+            "fragment": "L490"
           }
         }
       }
@@ -156,12 +156,12 @@
           },
           "snippet": {
             "text": "theorem eLpNorm_localizationRemainder_four (hR : 0 < R)\n    (hhom : ∀ x (c : ℝ), 0 < c → u (c • x) = c⁻¹ • u x)\n    (hu : ∀ x, x ≠ 0 → ContDiffAt ℝ (⊤ : ℕ∞) u x) :\n    eLpNorm (localizationRemainder u R) 4 volume =\n      ENNReal.ofReal (localizationConstant u * R ^ (-(1 / 4 : ℝ))) := by",
-            "line": 644
+            "line": 638
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/Localization.lean",
-            "fragment": "L644"
+            "fragment": "L638"
           }
         }
       }

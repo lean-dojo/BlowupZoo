@@ -1,0 +1,278 @@
+{
+  "id": "informal-euler-forced:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, A smooth force that drives the vorticity to infinity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.116498, 0.739607, 0.630529, 0.060403]
+      },
+      "title": "Section 1: A smooth force that drives the vorticity to infinity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.739607, 0.747027, 0.739607, 0.747027, 0.770487, 0.153798, 0.770487],
+            [0.116498, 0.775441, 0.288239, 0.775441, 0.288239, 0.80001, 0.116498, 0.80001]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "euler_smooth_force_blowup",
+        "module": "EulerBlowup.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "euler_smooth_force_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem euler_smooth_force_blowup :\n    ∃ (T : ℝ) (_ : 0 < T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ),\n      ClassicalEuler T u f p ∧\n      HasCompactSupport (u 0) ∧\n      (∀ i : Fin 3, SmoothForce T (fun z ↦ (f z.1 z.2) i)) ∧\n      (∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n      (∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ,\n        (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n          IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M) ∧\n      (∀ T' < T, 0 < T' → InLipschitzClass3 T' u f) ∧\n      (∀ T' < T, 0 < T' → ∀ u', InLipschitzClass3 T' u' f → u' 0 = u 0 →\n          ∀ t ∈ Icc 0 T', u' t = u t) := by",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Solution.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Num.Cert.theorem01prime",
+        "module": "EulerBlowup.Num.Cert.FinalPrime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Num.Cert.theorem01prime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem01prime : EulerBlowup.Ring.LocalizedRingBlowup :=",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Num/Cert/FinalPrime.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.LocalizedRingBlowup",
+        "module": "EulerBlowup.Geometry.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.LocalizedRingBlowup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def LocalizedRingBlowup : Prop :=\n  ∀ r₀ : ℝ, 0 < r₀ →\n  ∃ (T : ℝ) (_ : 0 < T) (S : Staircase T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ),\n    ClassicalEuler T u f p ∧ (∀ t ∈ Ico 0 T, Axisymmetric (u t)) ∧\n    HasCompactSupport (u 0) ∧ (∀ x, cylR x < r₀ / 2 → u 0 x = 0) ∧\n    (∀ x, (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 → u 0 x = 0) ∧\n    (∀ t ∈ Ico 0 T, ∀ x, (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 →\n      angMom (u t) x = 0 ∧ curl3 (u t) x = 0) ∧\n    (∃ x, angMom (u 0) x ≠ 0) ∧\n    (∀ i : Fin 3, SmoothForce T (fun z ↦ (f z.1 z.2) i)) ∧\n    (∃ δ > 0, ∀ t ∈ Ico 0 T, ∀ x, cylR x < δ → f t x = 0) ∧\n    (∀ t ∈ Ico 0 T, Axisymmetric (f t)) ∧\n    (∀ t ∈ Ico 0 T, ∀ x, (3 * r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 +\n      (x 2) ^ 2 → f t x = 0) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 ∧\n      ‖fderiv ℝ (angMom (u τ)) x‖ ≥ S.A (S.stage τ) / 2) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 ∧\n      ‖curl3 (u τ) x‖ ≥ S.A (S.stage τ) / (2 * r₀)) ∧\n    Tendsto (fun τ ↦ S.A (S.stage τ)) (𝓝[<] T) atTop ∧\n    (∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ, (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n        IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M) ∧\n    (∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |angMom (u τ) x - angMom (u 0) x| ≤ M ∧ |(u τ x) 2| ≤ M ∧\n        |((x 0) * (u τ x) 0 + (x 1) * (u τ x) 1)| ≤ M * cylR x) ∧\n    (∀ T' < T, 0 < T' → InLipschitzClass3 T' u f) ∧\n    (∀ T' < T, 0 < T' → ∀ u', InLipschitzClass3 T' u' f → u' 0 = u 0 →\n        ∀ t ∈ Icc 0 T', u' t = u t)",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Statement.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.ClassicalEuler",
+        "module": "EulerBlowup.Ring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.ClassicalEuler",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ClassicalEuler (T : ℝ) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ) : Prop where\n  /-- Velocity is jointly smooth on [0,T) × ℝ³, with within regularity at time zero. -/\n  smoothu : ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ u z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- Pressure is jointly smooth on [0,T) × ℝ³, with within regularity at time zero. -/\n  smoothp : ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ p z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- The spatial velocity divergence vanishes pointwise for every 0 ≤ t < T. -/\n  divFree : ∀ t ∈ Ico 0 T, ∀ x, div3 (u t) x = 0\n  /-- The velocity has finite spatial L² energy at each time 0 ≤ t < T. -/\n  finiteEnergy : ∀ t ∈ Ico 0 T, MemLp (u t) 2 volume\n  /-- Each component satisfies the forced Euler momentum equation ∂t u + u·∇u + ∇p = f pointwise\n  on [0,T) × ℝ³. -/\n  equ : ∀ t ∈ Ico 0 T, ∀ x, ∀ i : Fin 3,\n    pdt3 (fun τ y ↦ (u τ y) i) t x + advect3 (u t) (fun y ↦ (u t y) i) x + pd3 i (p t) x\n      = (f t x) i",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.SmoothForce",
+        "module": "EulerBlowup.Ring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.SmoothForce",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SmoothForce {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (T : ℝ) (F : ℝ × E → ℝ) : Prop where\n  /-- The force is jointly smooth on [0,T) × E, with within derivatives at time zero. -/\n  smooth : ContDiffOn ℝ ∞ F (Ico 0 T ×ˢ univ)\n  /-- One spatial radius contains the support of every force slice for 0 ≤ t < T. -/\n  support : ∃ Rball : ℝ, ∀ t ∈ Ico 0 T, ∀ x : E, Rball < ‖x‖ → F (t, x) = 0\n  /-- For each order k, one finite constant bounds the k-th joint derivative within [0,T) × E\n  uniformly in space and time. -/\n  bounded : ∀ k : ℕ, ∃ M : ℝ, ∀ z ∈ Ico 0 T ×ˢ (univ : Set E),\n    ‖iteratedFDerivWithin ℝ k F (Ico 0 T ×ˢ univ) z‖ ≤ M",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.InLipschitzClass3",
+        "module": "EulerBlowup.Ring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.InLipschitzClass3",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InLipschitzClass3 (T' : ℝ) (u f : ℝ → R3 → R3) : Prop where\n  /-- Velocity is jointly locally Lipschitz on the closed strip [0,T′] × ℝ³. -/\n  lip : LocallyLipschitzOn (Icc 0 T' ×ˢ univ) (fun z : ℝ × R3 ↦ u z.1 z.2)\n  /-- One finite constant bounds the spatial velocity L² norm and its derivative norm uniformly\n  for all times in [0,T′]. -/\n  energyGrad : ∃ M, ∀ t ∈ Icc 0 T', MemLp (u t) 2 volume ∧\n    (eLpNorm (u t) 2 volume).toReal ≤ M ∧ ∀ x, ‖fderiv ℝ (u t) x‖ ≤ M\n  /-- At each time in [0,T′], the spatial velocity divergence vanishes almost everywhere. -/\n  divFree : ∀ t ∈ Icc 0 T', ∀ᵐ x ∂(volume : Measure R3), div3 (u t) x = 0\n  /-- Momentum holds against every smooth compactly supported divergence-free vector test field\n  inside (0,T′) × ℝ³, with forcing f and no pressure term. -/\n  solvesWeak : ∀ φ : ℝ × R3 → R3, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n    tsupport φ ⊆ Ioo 0 T' ×ˢ univ → (∀ z : ℝ × R3, div3 (fun y ↦ φ (z.1, y)) z.2 = 0) →\n    ∫ z : ℝ × R3, ∑ i : Fin 3,\n      ( (u z.1 z.2) i * deriv (fun τ ↦ (φ (τ, z.2)) i) z.1\n        + ∑ j : Fin 3, (u z.1 z.2) i * (u z.1 z.2) j * pd3 j (fun y ↦ (φ (z.1, y)) i) z.2\n        + (f z.1 z.2) i * (φ z) i ) = 0",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Axisymmetric",
+        "module": "EulerBlowup.Ring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Axisymmetric",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Axisymmetric (u : R3 → R3) : Prop := ∀ φ x, u (rotZ φ x) = rotZ φ (u x)",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.angMom",
+        "module": "EulerBlowup.Ring"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.angMom",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def angMom (u : R3 → R3) (x : R3) : ℝ := (x 0) * (u x) 1 - (x 1) * (u x) 0",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Staircase",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Staircase",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Staircase (T : ℝ) where\n  /-- The step times, strictly increasing from `t 0 = 0` and converging to `T`. -/\n  t : ℕ → ℝ\n  /-- The heights of the steps. -/\n  A : ℕ → ℝ\n  /-- The first step time is `0`. -/\n  t_zero : t 0 = 0\n  /-- The step times are strictly increasing. -/\n  t_strictMono : StrictMono t\n  /-- Every step time is less than `T`. -/\n  t_lt : ∀ n, t n < T\n  /-- The step times converge to `T`. -/\n  t_tendsto : Tendsto t atTop (𝓝 T)\n  /-- Every height is positive. -/\n  A_pos : ∀ n, 0 < A n\n  /-- For every `q`, eventually `A (n + 1) ≥ q ^ n * A n`. -/\n  superexp : ∀ q : ℝ, ∀ᶠ n in atTop, A (n + 1) ≥ q ^ n * A n",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    }
+  ]
+}

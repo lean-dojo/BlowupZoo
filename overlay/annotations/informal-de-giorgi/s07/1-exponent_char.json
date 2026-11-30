@@ -1,0 +1,414 @@
+{
+  "id": "informal-de-giorgi:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, De Giorgi's numbers: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.117158, 0.326971, 0.28174, 0.060402]
+      },
+      "title": "Section 7: De Giorgi's numbers",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.326971, 0.398898, 0.326971, 0.398898, 0.357852, 0.153798, 0.357852],
+            [0.117158, 0.362805, 0.365089, 0.362805, 0.365089, 0.387373, 0.117158, 0.387373]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.exponent_char",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.exponent_char",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exponent_char (n : ℕ) :\n    exponent n * (exponent n - n) +\n      (((n : ℝ) - 2) * n + n - ((n : ℝ) - 2 + n) * exponent n) *\n        ((n : ℝ) * (n - 1) - ((n : ℝ) - 2 + n) * exponent n) = 0 := by",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.root_pos",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.root_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem root_pos (n : ℕ) : 0 < √((2 * (n : ℝ) - 2) ^ 2 + 1) :=",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.one_lt_root",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.one_lt_root",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_lt_root (hn : 2 ≤ n) : 1 < √((2 * (n : ℝ) - 2) ^ 2 + 1) := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.four_lt_root",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.four_lt_root",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem four_lt_root (hn : 3 ≤ n) : 4 < √((2 * (n : ℝ) - 2) ^ 2 + 1) := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.exponent_pos",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.exponent_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exponent_pos (hn : 2 ≤ n) : 0 < exponent n := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.two_mul_exponent_lt",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.two_mul_exponent_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem two_mul_exponent_lt (hn : 1 ≤ n) : 2 * exponent n < n := by",
+            "line": 130
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L130"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.one_lt_exponent",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.one_lt_exponent",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_lt_exponent (hn : 3 ≤ n) : 1 < exponent n := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.exponent_three_mem",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.exponent_three_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exponent_three_mem : 1.1361 < exponent 3 ∧ exponent 3 < 1.1362 := by",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.continuous_two",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.continuous_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuous_two : Continuous (radial (n := 2) (exponent 2)) :=",
+            "line": 286
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L286"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.isWeakSolution",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.isWeakSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isWeakSolution (hn : 2 ≤ n) {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω)\n    (hb : Bornology.IsBounded Ω) :\n    IsWeakSolution Ω (coeff ((n : ℝ) - 2) n) (radial (exponent n)) (radialGrad (exponent n)) :=",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.isMinimizer",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.isMinimizer",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isMinimizer (hn : 2 ≤ n) {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω)\n    (hb : Bornology.IsBounded Ω) :\n    IsMinimizer Ω (coeff ((n : ℝ) - 2) n) (radialGrad (exponent n)) :=",
+            "line": 214
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L214"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.unboundedNear",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.unboundedNear",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem unboundedNear (hn : 3 ≤ n) : UnboundedNear (radial (n := n) (exponent n)) 0 :=",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.not_local_bound",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.not_local_bound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_local_bound (hn : 3 ≤ n) :\n    ¬∃ C : ℝ, ∀ (u : ℝ^n → ℝ^n) (G : ℝ^n → ℝ^n →L[ℝ] ℝ^n),\n      IsWeakSolution (ball (0 : ℝ^n) 1) (coeff ((n : ℝ) - 2) n) u G →\n        ∀ᵐ x ∂volume.restrict (ball (0 : ℝ^n) (1 / 2)),\n          ‖u x‖ ≤ C * √(∫ y in ball (0 : ℝ^n) 1, ‖u y‖ ^ 2) := by",
+            "line": 273
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L273"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.GraphSpace.exists_local_norm_le_sqrt_integral_sq",
+        "module": "PDE.Elliptic.Regularity.Interior.DeGiorgi.LocalL2Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.GraphSpace.exists_local_norm_le_sqrt_integral_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_local_norm_le_sqrt_integral_sq\n    {W : Set ℝ^n} (hW : IsOpen W) (hWb : Bornology.IsBounded W)\n    {q : ℝ≥0∞}\n    (hq2 : 2 < q)\n    (hq : q ≤ (if 2 < n then Inequalities.pStar n 2 else 4 : ℝ≥0))\n    {α Λ : ℝ} (hα : 0 < α) (hΛ : 0 ≤ Λ)\n    {r R : ℝ} (hr : 0 < r) (hrR : r < R) :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (a : Fin n → Fin n → DerivLp n ∞ W),\n        (∀ i j, ‖a i j‖ ≤ Λ) → AEUniformlyElliptic a α →\n      ∀ (u : H¹(W)), IsInteriorWeakDivergenceSolution a 0 u →\n      ∀ (z : ℝ^n), ball z R ⊆ W →\n        ∀ᵐ x ∂volume.restrict (ball z r),\n          ‖wkpBaseCoordinateCLM u x‖ ≤\n  …",
+            "line": 48,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Regularity/Interior/DeGiorgi/LocalL2Bound.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    }
+  ]
+}

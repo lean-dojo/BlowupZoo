@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 30,
-        "rect": [0.117158, 0.838862, 0.538893, 0.026576]
+        "page": 27,
+        "rect": [0.117158, 0.53496, 0.538893, 0.026575]
       },
       "title": "Statement A.6: Proposition 4.1: amplification and the next frame",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.117158, 0.838862, 0.157411, 0.838862, 0.157411, 0.865438, 0.117158, 0.865438],
-            [0.17041, 0.838862, 0.656051, 0.838862, 0.656051, 0.865438, 0.17041, 0.865438]
+            [0.117158, 0.53496, 0.157411, 0.53496, 0.157411, 0.561535, 0.117158, 0.561535],
+            [0.17041, 0.53496, 0.656051, 0.53496, 0.656051, 0.561535, 0.17041, 0.561535]
           ]
         }
       }

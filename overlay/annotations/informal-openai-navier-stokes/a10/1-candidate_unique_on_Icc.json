@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-navier-stokes.pdf",
-      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "sha256": "81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e",
       "citation": {
         "id": "informal-openai-navier-stokes",
         "type": "report",
         "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
       },
       "location": {
-        "page": 64,
+        "page": 59,
         "rect": [0.117158, 0.61286, 0.350736, 0.026576]
       },
       "title": "Statement A.10: Lemma 10.5: the comparison",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-navier-stokes",
-          "bytes": 521955,
-          "physical_page_count": 69,
+          "bytes": 480848,
+          "physical_page_count": 64,
           "quads": [
             [0.117158, 0.61286, 0.168409, 0.61286, 0.168409, 0.639436, 0.117158, 0.639436],
             [0.181408, 0.61286, 0.467894, 0.61286, 0.467894, 0.639436, 0.181408, 0.639436]

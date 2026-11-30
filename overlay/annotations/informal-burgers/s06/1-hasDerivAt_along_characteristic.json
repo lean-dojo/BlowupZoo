@@ -1,0 +1,197 @@
+{
+  "id": "informal-burgers:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, Classical solutions follow the lines: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.4007, 0.435211, 0.060402]
+      },
+      "title": "Section 6: Classical solutions follow the lines",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.4007, 0.552369, 0.4007, 0.552369, 0.431581, 0.153798, 0.431581],
+            [0.117158, 0.436533, 0.315057, 0.436533, 0.315057, 0.461102, 0.117158, 0.461102]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_along_characteristic",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_along_characteristic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_along_characteristic {u : ℝ^2 → ℝ} (c ξ t : ℝ)\n    (hu : DifferentiableAt ℝ u !₂[t, ξ + t * c]) :\n    HasDerivAt (fun s : ℝ ↦ u !₂[s, ξ + s * c])\n      ((∂[(0 : Fin 2)] u) !₂[t, ξ + t * c] + c * (∂[(1 : Fin 2)] u) !₂[t, ξ + t * c]) t := by",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_eq_along_characteristic",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_eq_along_characteristic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_solution_eq_along_characteristic {a : ℝ → ℝ} {u : ℝ^2 → ℝ} (ha : ContDiff ℝ 1 a)\n    (ξ v : ℝ) {s t : ℝ} (hst : s ≤ t) (hu : ∀ r ∈ Icc s t, ContDiffAt ℝ 1 u !₂[r, ξ + r * a v])\n    (hpde : ∀ r ∈ Icc s t, (∂[(0 : Fin 2)] u) !₂[r, ξ + r * a v] + a (u !₂[r, ξ + r * a v]) *\n      (∂[(1 : Fin 2)] u) !₂[r, ξ + r * a v] = 0)\n    (hinit : u !₂[s, ξ + s * a v] = v) :\n    u !₂[t, ξ + t * a v] = v := by",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_characteristic",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_characteristic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_solution_characteristic {a u₀ : ℝ → ℝ} {u : ℝ^2 → ℝ} (ha : ContDiff ℝ 1 a) {t : ℝ}\n    (ht : 0 ≤ t) (hu : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → ContDiffAt ℝ 1 u p)\n    (hpde : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → (∂[(0 : Fin 2)] u) p + a (u p) * (∂[(1 : Fin 2)] u) p = 0)\n    (hinit : ∀ x : ℝ, u !₂[0, x] = u₀ x) (ξ : ℝ) :\n    u !₂[t, conservationCharPosition a u₀ t ξ] = u₀ ξ := by",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_characteristic_label",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_characteristic_label",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_characteristic_label {a u₀ : ℝ → ℝ} {u : ℝ^2 → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) (t ξ : ℝ)\n    (hu : DifferentiableAt ℝ u !₂[t, conservationCharPosition a u₀ t ξ]) :\n    HasDerivAt (fun η ↦ u !₂[t, conservationCharPosition a u₀ t η])\n      ((∂[(1 : Fin 2)] u) !₂[t, conservationCharPosition a u₀ t ξ] *\n        (1 + t * deriv a (u₀ ξ) * deriv u₀ ξ)) ξ := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_spatial_jacobian",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_spatial_jacobian",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_solution_spatial_jacobian {a u₀ : ℝ → ℝ} {u : ℝ^2 → ℝ} (ha : ContDiff ℝ 1 a)\n    (hu₀ : Differentiable ℝ u₀) {t : ℝ} (ht : 0 ≤ t)\n    (hu : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → ContDiffAt ℝ 1 u p)\n    (hpde : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → (∂[(0 : Fin 2)] u) p + a (u p) * (∂[(1 : Fin 2)] u) p = 0)\n    (hinit : ∀ x : ℝ, u !₂[0, x] = u₀ x) (ξ : ℝ) :\n    (∂[(1 : Fin 2)] u) !₂[t, conservationCharPosition a u₀ t ξ] *\n      (1 + t * deriv a (u₀ ξ) * deriv u₀ ξ) = deriv u₀ ξ := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_eq_conservationClassicalSolution",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_solution_eq_conservationClassicalSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_solution_eq_conservationClassicalSolution {a u₀ : ℝ → ℝ} {u : ℝ^2 → ℝ}\n    (ha : ContDiff ℝ 1 a) {t : ℝ} (ht0 : 0 ≤ t)\n    (ht : (t : WithTop ℝ) < conservationShockTime a u₀)\n    (hu : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → ContDiffAt ℝ 1 u p)\n    (hpde : ∀ p : ℝ^2, p 0 ∈ Icc 0 t → (∂[(0 : Fin 2)] u) p + a (u p) * (∂[(1 : Fin 2)] u) p = 0)\n    (hinit : ∀ x : ℝ, u !₂[0, x] = u₀ x) (x : ℝ) :\n    u !₂[t, x] = conservationClassicalSolution a u₀ !₂[t, x] := by",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Transport.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    }
+  ]
+}

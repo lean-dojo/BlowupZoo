@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 7,
-        "rect": [0.116498, 0.558839, 0.434676, 0.060402]
+        "rect": [0.116498, 0.161408, 0.434676, 0.060403]
       },
       "title": "Section 5: Keeping the oscillation transverse",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.153798, 0.558839, 0.551174, 0.558839, 0.551174, 0.58972, 0.153798, 0.58972],
-            [0.116498, 0.594672, 0.359216, 0.594672, 0.359216, 0.619241, 0.116498, 0.619241]
+            [0.153798, 0.161408, 0.551174, 0.161408, 0.551174, 0.192289, 0.153798, 0.192289],
+            [0.116498, 0.197243, 0.359216, 0.197243, 0.359216, 0.221811, 0.116498, 0.221811]
           ]
         }
       }

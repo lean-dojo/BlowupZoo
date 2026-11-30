@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.PoissonErrorCertificates",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.PoissonErrorCertificates"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.PoissonErrorCertificates"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/PoissonErrorCertificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/PoissonErrorCertificates.lean",
             "fragment": "L90"
           }
         }
@@ -83,7 +83,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.NumericalBounds",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Bundle",
         "lines": [350, 354]
       },
       "role": "key",
@@ -99,7 +99,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Bundle.lean",
             "fragment": "L350-L354"
           }
         }

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 12,
-        "rect": [0.116516, 0.537776, 0.469351, 0.060402]
+        "page": 9,
+        "rect": [0.116516, 0.182997, 0.469351, 0.060403]
       },
       "title": "Section 9: Keeping the half-plane solution close",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.153798, 0.537776, 0.585867, 0.537776, 0.585867, 0.568657, 0.153798, 0.568657],
-            [0.116516, 0.573609, 0.41866, 0.573609, 0.41866, 0.598178, 0.116516, 0.598178]
+            [0.153798, 0.182997, 0.585867, 0.182997, 0.585867, 0.213878, 0.153798, 0.213878],
+            [0.116516, 0.218831, 0.41866, 0.218831, 0.41866, 0.2434, 0.116516, 0.2434]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory",
-        "module": "Boussinesq.BoundaryBlowup.Stability.SplitHistory"
+        "module": "BoussinesqBlowup.Boundary.Stability.SplitHistory"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitHistory.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SplitHistory.lean",
             "fragment": "L104"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleData.partialDeriv_vorticity_ne_zero",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.InitialData"
+        "module": "BoussinesqBlowup.Boundary.Analysis.InitialData"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/InitialData.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/InitialData.lean",
             "fragment": "L259"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_admissibleHistory",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L199"
           }
         }
@@ -145,7 +145,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.spatialRate_eq",
-        "module": "Boussinesq.BoundaryBlowup.Stability.SplitState"
+        "module": "BoussinesqBlowup.Boundary.Stability.SplitState"
       },
       "role": "key",
       "extensions": {
@@ -160,7 +160,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitState.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SplitState.lean",
             "fragment": "L234"
           }
         }
@@ -172,7 +172,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_isSplit",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -187,7 +187,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L233"
           }
         }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.inv_sixtySeven_le_growScale_mul_growWeight",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -214,7 +214,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L581"
           }
         }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.abs_duhamelSum_lt_of_bounds",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.CoefficientBounds"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.CoefficientBounds"
       },
       "role": "key",
       "extensions": {
@@ -241,7 +241,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/CoefficientBounds.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/CoefficientBounds.lean",
             "fragment": "L266"
           }
         }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.supNormOn_perturbation_lt",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -268,7 +268,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L726"
           }
         }
@@ -280,7 +280,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_strainAtOrigin_lt",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -295,7 +295,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L783"
           }
         }
@@ -307,7 +307,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vorticityRate_eq_add_streamStrain",
-        "module": "Boussinesq.BoundaryBlowup.Stability.Linearization"
+        "module": "BoussinesqBlowup.Boundary.Stability.Linearization"
       },
       "role": "key",
       "extensions": {
@@ -322,7 +322,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/Linearization.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/Linearization.lean",
             "fragment": "L477"
           }
         }
@@ -334,7 +334,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.staysNearProfile",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -349,7 +349,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L813"
           }
         }
@@ -361,7 +361,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.Certificates.exists_strainFreeGradient_le",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -376,7 +376,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L847"
           }
         }
@@ -388,7 +388,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.abs_partialDeriv_partialDeriv_streamFunction_le",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -403,7 +403,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L864"
           }
         }
@@ -415,7 +415,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.continuationIntegral_ne_top",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -430,7 +430,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L961"
           }
         }
@@ -442,7 +442,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.lifeSpan_eq_top",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -457,7 +457,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L1053"
           }
         }
@@ -469,7 +469,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.exists_globalSplit",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -484,7 +484,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L540"
           }
         }
@@ -496,7 +496,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.finiteRankStability_of_certificates",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -511,7 +511,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L1070"
           }
         }
@@ -523,7 +523,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.nonlinearStability_of_certificates",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -538,7 +538,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L1092"
           }
         }

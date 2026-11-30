@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 25,
-        "rect": [0.117158, 0.696975, 0.34257, 0.026576]
+        "page": 26,
+        "rect": [0.117158, 0.712071, 0.34257, 0.026576]
       },
       "title": "Statement A.4: The residual of the candidate",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.117158, 0.696975, 0.157411, 0.696975, 0.157411, 0.723551, 0.117158, 0.723551],
-            [0.17041, 0.696975, 0.459728, 0.696975, 0.459728, 0.723551, 0.17041, 0.723551]
+            [0.117158, 0.712071, 0.157411, 0.712071, 0.157411, 0.738647, 0.117158, 0.738647],
+            [0.17041, 0.712071, 0.459728, 0.712071, 0.459728, 0.738647, 0.17041, 0.738647]
           ]
         }
       }

@@ -475,67 +475,67 @@
       {
         "bytes": 3885,
         "path": "chen-hou-2022-part1/assumption-1-prime/1-IsSupportSmall.json",
-        "sha256": "0586f2c23524825fa3486f2356fe1e0ea5c2b5ff2e4c4cbdce910c9f705ca02a"
+        "sha256": "28f5d9e38a584807716e781820d1f32db9b146078e60145db292451322e31aef"
       },
       {
         "bytes": 2944,
         "path": "chen-hou-2022-part1/assumption-1/1-IsSupportSmall.json",
-        "sha256": "c2b6bc4cb8c96daa52af3f2f497224de5f85f8025d4904705a9ca7035b35c5fd"
+        "sha256": "d63385a7b82af7c39cdc94c70b8e3df5dd487fff1f720b7f277f2f2eb99898c5"
       },
       {
         "bytes": 3050,
         "path": "chen-hou-2022-part1/assumption-2/1-IsOutgoing.json",
-        "sha256": "cb1d3b521f7e880bf662ab497725fe514d4a02e911f8622db938d9912ebcca32"
+        "sha256": "8179778aed770144bc0066b496c43221b92a31220af4a1818c198dddb3ff6cef"
       },
       {
         "bytes": 4004,
         "path": "chen-hou-2022-part1/assumption-3/1-exists_closing_of_certificates.json",
-        "sha256": "bee8302edbe3864ca5f7c28348199616d5935628d39393857fdead616707613d"
+        "sha256": "4cee3a559fc5da11345baec2b25fe57861c5cf825f3cc6079088ca34951e92dd"
       },
       {
         "bytes": 2772,
         "path": "chen-hou-2022-part1/bootstrap-5.122/1-energy_lt.json",
-        "sha256": "b3e9ab21d0b9ac9fe2f0e49777661c18513ae95e174b87bb114e720a63f9033f"
+        "sha256": "75c87cec607a5a816d1abfed88161892890b881fef129705855123af1d600e6a"
       },
       {
         "bytes": 4567,
         "path": "chen-hou-2022-part1/bound-6.92/1-CylinderCertificates.json",
-        "sha256": "bed4c2059f40048923b26c8040f1c9594dba6e82d4571d5ef29ba99f4a4adadb"
+        "sha256": "446f028795e3d12d791339b2716c33519dce613f5a5c0b89b4e46c2542c0603b"
       },
       {
         "bytes": 2858,
         "path": "chen-hou-2022-part1/closeness-5.123/1-staysNearProfile.json",
-        "sha256": "f0d197c75a0d5f4dd28dd956e999f5f477d0f79a29fabb11438a160579ab489c"
+        "sha256": "c13f5ccc274fad2d583beb48cee420717942c7ac59baa911dd26824e7c06ec64"
       },
       {
         "bytes": 6524,
         "path": "chen-hou-2022-part1/conditions-4.22/1-SpaceTimeSpec.json",
-        "sha256": "4133000fc017af8bdef7f98f8e44f291afb74a1192ecdff25dfffafa5387d450"
+        "sha256": "60cfea08db7ae3b1aa6f11f96c6854670c770a4fdbb2df79feec0611be6357ba"
       },
       {
         "bytes": 4351,
         "path": "chen-hou-2022-part1/decomposition-4.21/1-exists_finiteRank_split.json",
-        "sha256": "967354a18deb1967e1b4d8415bc4c9fab548cf84dbf1d8e6e8d30febe39afe97"
+        "sha256": "2caec70e7d729837a7b5e3c06e4d90822f3a52b72b659bb179e8e86328e267b9"
       },
       {
         "bytes": 2940,
         "path": "chen-hou-2022-part1/definition-6.2/1-supportSize.json",
-        "sha256": "267674b9994de88c1a768be6e8f5d58d680cecb52522440ed889531933746e24"
+        "sha256": "67f6cbc20135a95018dfb2f550b0f3aa703f94fa2719fad0d29333001224cf01"
       },
       {
         "bytes": 4072,
         "path": "chen-hou-2022-part1/energy-5.80/1-scalarEnergy.json",
-        "sha256": "83b92a848dbd44907d9dfd6d841e26fc3eeeb0680cd1686ee84eee61cb1c1aaf"
+        "sha256": "651de8a14747856d3e1c27803758385bbbf7494e7cac6418708663346ee16dcf"
       },
       {
         "bytes": 5035,
         "path": "chen-hou-2022-part1/equation-2.18/1-vorticityResidual.json",
-        "sha256": "df9912697258f0c387ab0c82e95e4d22b111fa6e5efff7a7b9b5e53c79b85b12"
+        "sha256": "42861591289c00ebd867f41aed4e0cc18338748abbbca3d58ea8f2e192d8ad2f"
       },
       {
         "bytes": 2925,
         "path": "chen-hou-2022-part1/equation-4.19/1-finiteRankPart.json",
-        "sha256": "46f73ee897df647da00937967801836d006993e1615d85107cc9f6208ca92f44"
+        "sha256": "5ca654373a3545afb9fb155881ada0d78bf7078d7a2b9fd50fe120790e64951c"
       },
       {
         "bytes": 3353,
@@ -545,62 +545,62 @@
       {
         "bytes": 4291,
         "path": "chen-hou-2022-part1/equations-2.8-2.9/1-IsNormalizedRescaledSolutionOn.json",
-        "sha256": "24514c2f3ffc5a4ed973da5d45fb21f56090969b80a808ddb701cf5e3d8ad4c2"
+        "sha256": "ee54272d065ebededd226c774734ac269cb4e3177b73c587f466bac9eae117c4"
       },
       {
         "bytes": 6352,
         "path": "chen-hou-2022-part1/equations-6.2-6.4/1-IsClassicalAxisymmetricSolutionOn.json",
-        "sha256": "9f422c21da6a89a40fc15f52d507a04cde815b8ffdcfb59222cc3f254099ad59"
+        "sha256": "e1c190ab61b6e5876037f22a90c2d1aa5d0e7d079a12ecbde774176feaac0d56"
       },
       {
         "bytes": 3557,
         "path": "chen-hou-2022-part1/inequalities-d.17/1-ScalarInequalities.json",
-        "sha256": "981b2e1921452e7655866c4b58d88699a2bb531199ee0c259fe866014bc6f691"
+        "sha256": "b1f62a96e1876b28623503553f7f3317254883e2bff486481c70f5d79a5a10cb"
       },
       {
         "bytes": 3542,
         "path": "chen-hou-2022-part1/inequalities-taylor/1-ScalarInequalities.json",
-        "sha256": "8266379c340c147066b42c929c05ef8127b9227294569f361f3ebd9b7a50cc4c"
+        "sha256": "2eac47d2ac59e0a6b43e955dbffdb2dd2943799b8ee5af2f374ca495d62bc0a3"
       },
       {
         "bytes": 2665,
         "path": "chen-hou-2022-part1/inequality-5.73a/1-ScalarInequalities.json",
-        "sha256": "645260ed57f3ba92da24c978e07f3a098610c6a68474031974770fab13b7a460"
+        "sha256": "d182e487ca85301110da42839621d2d71a2768e5b0003dac02b68a2977ac5a14"
       },
       {
         "bytes": 4498,
         "path": "chen-hou-2022-part1/inequality-5.83/1-ScalarInequalities.json",
-        "sha256": "ec555d8e0ddf87df72243ec4339b0b7bad3815836cb27258602a012c9f00e0fd"
+        "sha256": "b3227b2cc8773281fb0fffaba67c5d1e275fdc9821090aefd4d93273474f6c92"
       },
       {
         "bytes": 4582,
         "path": "chen-hou-2022-part1/inequality-d.10/1-BoxCertificates.json",
-        "sha256": "ae8c0990758dedc87927eac1c5818f6908e2998b820b0dc9a8dc255bdb42cd89"
+        "sha256": "8a1d13b91a1f6f7fb4763dd2735d54c29171a3be10a4c59c2dea60d8c2c09d32"
       },
       {
         "bytes": 5318,
         "path": "chen-hou-2022-part1/inequality-d.16/1-BoxCertificates.json",
-        "sha256": "2353ddb611287227ce149c31118a991923ae7cfb8b8663fe3da82af5f97c2a8e"
+        "sha256": "b1cae32bbdd64321c8f408407eddfd18e766cd6e057bab8d8f29a283cee91e65"
       },
       {
         "bytes": 2606,
         "path": "chen-hou-2022-part1/inequality-d.18/1-SpaceTimeBounds.json",
-        "sha256": "e9b20477ee246523bf983757e6af55236877cbbe9f5e6b4a3f4c2dd71d9d7203"
+        "sha256": "5bb63c40579de53f5656746b3e6a5d30d7144247962b87de77377e21f06c0cc8"
       },
       {
         "bytes": 4656,
         "path": "chen-hou-2022-part1/inequality-d.4/1-BoxCertificates.json",
-        "sha256": "760c4df39ee6dedc440f61d76290db1c389b1819f426386f5c1c01a84344108f"
+        "sha256": "eeda6675dbf48d77b7aa72e860b5eb10393d8ad216af1618cf72225b4699e890"
       },
       {
         "bytes": 3786,
         "path": "chen-hou-2022-part1/inequality-d.6/1-BoxCertificates.json",
-        "sha256": "43457d4e4d481518d6a1af54a22cec13e283f713f247a6d2b3b2e340e0249ffa"
+        "sha256": "918f4caf6db7bb0cabb9aba63e11a05f98c9310671628788ef6971dc72bf2c80"
       },
       {
         "bytes": 2878,
         "path": "chen-hou-2022-part1/inequality-strain/1-ScalarInequalities.json",
-        "sha256": "6576bd42ce4bf6aac931169589ddc313c2a8d76f89ea1292b970ad9c5770fd33"
+        "sha256": "89e72c6037c1806fab9cf0f3d8f657667b300c14dd7a8583694da46affea7b00"
       },
       {
         "bytes": 5356,
@@ -610,12 +610,12 @@
       {
         "bytes": 5129,
         "path": "chen-hou-2022-part1/lemma-2.4/2-solvesAlongPaths_holder.json",
-        "sha256": "ce4f71798a2782b9ac5c2b55db1933274af06cfd38f9f13b74784bcffb6f0a2e"
+        "sha256": "2e8796b9844e906145748520af0f8a03578d9ca782dbd3e7d798e0101f50ca27"
       },
       {
         "bytes": 7368,
         "path": "chen-hou-2022-part1/lemma-4.7/1-tendsto_iteratedFDeriv_finiteRankRemainder.json",
-        "sha256": "797813c027883fc13c0040ea5f165b66abb5d5628d54b1ab752cb17aad18e346"
+        "sha256": "37cb486b256a285f256f40b26b136139e62f37f472ccfd1a8e70ce1e0aaecb78"
       },
       {
         "bytes": 3616,
@@ -625,17 +625,17 @@
       {
         "bytes": 4198,
         "path": "chen-hou-2022-part1/lemma-6.11/1-exists_hessian_expansion.json",
-        "sha256": "408d89ec9040a4a09834c6da5f9f80caa745fc2e321f362eecec0c58abe2b1b6"
+        "sha256": "7df7a007172ced2b7146a08f0700d2bd30acee8eeac0f722f25184820262099e"
       },
       {
         "bytes": 3139,
         "path": "chen-hou-2022-part1/lemma-6.12/1-exists_abs_correctedHessian_sub_le.json",
-        "sha256": "9245fb14a8b9cc411a1b59a2369bd70e01b9cb0e08c084471cc6336b74ecb1a3"
+        "sha256": "5365b4a7f5ff701b1caaf82efc850bea608cd18080252f33080972ea7c3bb609"
       },
       {
         "bytes": 3560,
         "path": "chen-hou-2022-part1/lemma-6.4/1-abs_rescaledStream_le.json",
-        "sha256": "fc473a6f702d0c8dd7c90e455938c01187b51d05b138add4b55125d615ed8b56"
+        "sha256": "1cb7cb4514d1851bcd33fece61b7ef7d17ca9c8f9935c928b454ff0592e51dcc"
       },
       {
         "bytes": 7743,
@@ -655,137 +655,137 @@
       {
         "bytes": 5267,
         "path": "chen-hou-2022-part1/local-theory-4.47/1-wellPosedness.json",
-        "sha256": "70f2013f366fe0afc616eee8f7485744380b3dc0b9fed2483dcc1da5c39f81be"
+        "sha256": "9fa3da824149bc535114bd55ca14deec085814e312fc2ac1d44f22dada0a629b"
       },
       {
         "bytes": 4069,
         "path": "chen-hou-2022-part1/proposition-6.15/1-outerEstimate_of_characteristics.json",
-        "sha256": "9763069dd4d6a629e6dd44dcbff90982a9370bccb182b6dec7c56f6d3a7be27a"
+        "sha256": "a49dbf2f5d9e93730ef61139d4d17c6dde046592d92886e8b0ffce5559f7eb0d"
       },
       {
         "bytes": 4107,
         "path": "chen-hou-2022-part1/proposition-6.6/1-exists_norm_fderiv_weightedStream_le.json",
-        "sha256": "cf0237af95e375b7965366fcc8f4d7276a2ac488985b3d3ec14604a3e91d9dfe"
+        "sha256": "69f4d51ca8798e7c0859870fe1f3c5f66de241fea3fcd7325ac2fddc235928c2"
       },
       {
         "bytes": 4729,
         "path": "chen-hou-2022-part1/proposition-6.7/1-exists_hessian_localizedStream_sub_le.json",
-        "sha256": "ad374c14e156bf9ccc081617c8c24500cc74e44532ffec427d154a459345a54e"
+        "sha256": "12428f9a69ba50fd020efa6e48b14dd9edbd66fc82cbb7722beeb7c21ec2c14f"
       },
       {
         "bytes": 3717,
         "path": "chen-hou-2022-part1/proposition-6.8/1-exists_weightedStream_sub_mixed_le.json",
-        "sha256": "01b369b05b4e32fbd64d8b24f69e1a9f3e4c90758f805e128946e21e94a6131d"
+        "sha256": "fa06e8a3076da3a1e276b62caedd2f2022eee15e6983763c442b5c21b5ce4da1"
       },
       {
         "bytes": 4075,
         "path": "chen-hou-2022-part1/proposition-6.9/1-exists_correctedSource_le.json",
-        "sha256": "6de0b1d451b91974ccb7a70f41b28995b480386c2e20e2786542951f4f452f8e"
+        "sha256": "39b7e0ad3587c4c0ebdf7888a482dc3e61f179caaaebabdf4907beee20b052db"
       },
       {
         "bytes": 5724,
         "path": "chen-hou-2022-part1/rescaling-argument/1-blowup_of_rescaled_bounds.json",
-        "sha256": "0738e191f6a213094a9aadcd428642024679b3f052bed436568b2b0e6cc1cff0"
+        "sha256": "a5cf8302377128fbb92798afc1efa061562b1bc5a031ad442ac5120729639af9"
       },
       {
         "bytes": 3906,
         "path": "chen-hou-2022-part1/section-2.4-decay/1-Spec.json",
-        "sha256": "3a47af23350e764471fe1b1a25c32754a480bdeb4eda435e4e90a7abe397a247"
+        "sha256": "0ae9e28a202a61b02dd53d9ab7fd36e0a1a9ef718a8ff6c43845b2f5061627c5"
       },
       {
         "bytes": 4771,
         "path": "chen-hou-2022-part1/section-2.4-regularity/1-Spec.json",
-        "sha256": "4f42bbae78d272e36ee40df03178a0fd64deae47f62b15c652921fc88812e7ac"
+        "sha256": "ff339d36a0f6f280513b325a7aecdb32279b818c0ed013b29d920b6b322f39d6"
       },
       {
         "bytes": 4063,
         "path": "chen-hou-2022-part1/section-3/1-VelocityEstimates.json",
-        "sha256": "70f7947c2d0189c758d44a2accc132b82b5bd93ec492c9c3b7e5e8ae0ddbb011"
+        "sha256": "88165f06ff6dca0c5dee7c944dd8a68e40d82204f0419d835dd5b12919e740db"
       },
       {
         "bytes": 3688,
         "path": "chen-hou-2022-part1/section-6.5-blowup/1-finiteTimeBlowup_of_isGlobalWallSolution.json",
-        "sha256": "5ad2a351d1a793b552bcdb53b9202182f067b0e56218fb5a0189433f67eca8be"
+        "sha256": "992c195c74120efefe512ddaf7ede88bf121128527c8683ed3aa2b5dc27589a2"
       },
       {
         "bytes": 4338,
         "path": "chen-hou-2022-part1/section-6.5-data/1-exists_smooth_admissibleData.json",
-        "sha256": "0f28e54a7cbedc2ef73c4457d6774e7fa1aa8a42f0be5fdf730b0548495ae0b9"
+        "sha256": "955ffc6e6a186c4658b9d226a014303ca1853cb969fe0113f28f02d85660e61c"
       },
       {
         "bytes": 2966,
         "path": "chen-hou-2022-part1/symmetry/1-IsSymmetricData.json",
-        "sha256": "7297efa29b0a5ec26fe69ea5af3ddf70c988fc82b2501db00a0c89d538d84864"
+        "sha256": "6a492f27038c90fb61d0cf483be5f92a2a8119cd34fa6d4a3e3d4947dbe76a49"
       },
       {
         "bytes": 5355,
         "path": "chen-hou-2022-part1/theorem-1/1-blowupFromBounds.json",
-        "sha256": "7df085e55cf533ef0cc64facbd0085ec43583c77fe9b240bdb82dce321c799ae"
+        "sha256": "6c0230302a7e77cb25bc49bf982a822c155241987115e8bae7f6784c00da57da"
       },
       {
         "bytes": 5143,
         "path": "chen-hou-2022-part1/theorem-1/2-FiniteTimeBlowup.json",
-        "sha256": "56bb51233f2fb50208558f0129a8c5eba6c96f06ece8a12b7fbdfad6721abdbe"
+        "sha256": "1b21e680d7b23744bdfa78318e518529ac155a2846f90ac1b7475f8faefb6c76"
       },
       {
         "bytes": 5151,
         "path": "chen-hou-2022-part1/theorem-2/1-blowupFromBounds.json",
-        "sha256": "8ebc666a5045d57aa3d6aefc3a664b4cc818485a807e8f21fb57240c8b971b4e"
+        "sha256": "d39f2090898c62a001e0f6264634e4db081b31dbbec86cd110b33e3072b0e5ed"
       },
       {
         "bytes": 4855,
         "path": "chen-hou-2022-part1/theorem-2/2-FiniteTimeBlowup.json",
-        "sha256": "33c0cbb3f497678774539bf9d7e63ed60b9f424750740678b8e4e99cce185abb"
+        "sha256": "a513767b47997317e96f05680b6c545cba0ba39a2fca9ec26f10f83ca433688b"
       },
       {
         "bytes": 5288,
         "path": "chen-hou-2022-part1/theorem-3/1-stabilityFromBounds.json",
-        "sha256": "2ca6e5f23ffcd5c9db7d81286b529bbec859ffea97df0057d44931d0290766ff"
+        "sha256": "f1872f083812a0e8839f4b13a4873f5fabf6a265ea22c5f3332568289511a2a0"
       },
       {
         "bytes": 4836,
         "path": "chen-hou-2022-part1/theorem-3/2-NonlinearStability.json",
-        "sha256": "45dfd9561569d174db295edfec5ea77f8151e7345bec04cd7642a682339a8390"
+        "sha256": "f162411d1a5b2a804db6eb45e08d92a6ab8a984f1e2fe688013ea993ae2241c0"
       },
       {
         "bytes": 5257,
         "path": "chen-hou-2022-part1/theorem-4/1-finiteRankStabilityFromBounds.json",
-        "sha256": "3cbe24bc94e28b42db03dc92f9a4bbbcee9a24e2435aaca7f62d4562cdce5c92"
+        "sha256": "8d6105089bcc504a03ec325fc73947c791010f0d6ba2153ea71bc2e4f77d19df"
       },
       {
         "bytes": 4957,
         "path": "chen-hou-2022-part1/theorem-4/2-FiniteRankStability.json",
-        "sha256": "d91a493fc19a78703ea9c7f1a0e8e52bd016d0bac1472c8265056f5d4a6feea8"
+        "sha256": "86ee2fa0761b45ebd1da16c0ab58076c99261bc8246e4ad74ab6d2b912be014c"
       },
       {
         "bytes": 5479,
         "path": "chen-hou-2022-part1/theorem-5/1-stabilityFromBounds.json",
-        "sha256": "7a7ea12accf7ac475ea9ebb25085000a88b98b79f37114b087dddaa9417c4a73"
+        "sha256": "5be179f2a4512a6ee13a757279da70fa186ddbb7fa14c64b5c7e0ce0d0bf669c"
       },
       {
         "bytes": 6198,
         "path": "chen-hou-2022-part1/theorem-5/2-Stability.json",
-        "sha256": "42e113bb63c59439f9377ece7b549ae82c75de465121cb1142b2287fe24adc77"
+        "sha256": "95b1215c1f82b6ab3f87e9447b13f1f76ef3c04bcaa5944ae457a9bc298cad45"
       },
       {
         "bytes": 2667,
         "path": "chen-hou-2022-part1/threshold-5.121/1-energyThreshold.json",
-        "sha256": "ac630da1fda57e13e8a7b8d2cc9a5d5faae424812e82632aa84b624203f7be14"
+        "sha256": "a0eee5d421b9720884c7c5b6371e779219499ecdb62f0c1e6c42ee5d88d904fe"
       },
       {
         "bytes": 4395,
         "path": "chen-hou-2022-part2/appendix-c.4/1-ResidualCertificates.json",
-        "sha256": "4a01e79157c121c8f30347c6d04154acc747dc72171e1211fc6d2f575b0a6ea9"
+        "sha256": "dc8c4d76358fa480db69f470d7198b3005243229e95247fa9800096e1b187dfb"
       },
       {
         "bytes": 3309,
         "path": "chen-hou-2022-part2/correction-3.16/1-SpaceTimeSpec.json",
-        "sha256": "ff70847a9b897ba2650c5209802774c9428ba7a5c5b096f001a842c456733391"
+        "sha256": "85b66126a43d4ec9bf0eadb73210a0a84cb11992fe53a2addf85946710255816"
       },
       {
         "bytes": 3530,
         "path": "chen-hou-2022-part2/decomposition-c.19/1-poissonErrorMixed.json",
-        "sha256": "c0e99f26c390ef249668c6cc70365b3ad972d6870851508da88221da1307e4e7"
+        "sha256": "905ae808301dc5896781ba0f30028126e68562bdcbc637743c6ab8fe71012310"
       },
       {
         "bytes": 5949,
@@ -795,72 +795,72 @@
       {
         "bytes": 8367,
         "path": "chen-hou-2022-part2/lemma-2.2/1-FrozenProfile.json",
-        "sha256": "90271d64a3c88e35652dd39a7237fbdd278ef48a93177a8300cd6672b3024e1f"
+        "sha256": "32e28521ee210e3cf79a3cf9501937dc2f988803965e848048ce5b54297d02c4"
       },
       {
         "bytes": 4863,
         "path": "chen-hou-2022-part2/lemma-2.2/2-ResidualCertificates.json",
-        "sha256": "5b31cdcfd76c553fd1a56f0630b9f0fb3d1fdd65784f79a56edb74a36259c90b"
+        "sha256": "85b30715fd345dbd363f7b52c207cf195e538d9147362effc82c4b8dd44ee1c2"
       },
       {
         "bytes": 4047,
         "path": "chen-hou-2022-part2/lemma-2.3-estimate-2.18/1-VelocityCertificates.json",
-        "sha256": "24a36160f8e113471e3ed7cac26df2f328d108e0a7154a6ff5873e08d4f1b74d"
+        "sha256": "485762e5c629a3103b53534d0d5d6a0478bc5c0f8c3ae6e4a9a4390ddacffc34"
       },
       {
         "bytes": 4097,
         "path": "chen-hou-2022-part2/lemma-2.3-localized/1-VelocityCertificates.json",
-        "sha256": "9553d6558616a88991c628acf0202614ff9614307281770d629328f4f959e328"
+        "sha256": "7d7ce37927461f01460f3faedfe811f9b8d055f26a05cdc4e415902d9cf6e0bf"
       },
       {
         "bytes": 11046,
         "path": "chen-hou-2022-part2/lemma-2.3/1-VelocityCertificates.json",
-        "sha256": "8485649524fc7fd802b3ec78733189537f92b30418010ba88aa33fff49587958"
+        "sha256": "0895ee32892fca868ee279f73c727d3614134ba319e572860190dce1d5319f53"
       },
       {
         "bytes": 14527,
         "path": "chen-hou-2022-part2/lemma-2.4/1-FiniteRankData.json",
-        "sha256": "0d43efe391ac2f3fde0da4d710bcc62ee2e7c47e98ba044126d97bde4d7976fc"
+        "sha256": "4568e4bc113d737618e97710a60ad48928d3444e929dbb3fc877d6444b2fb785"
       },
       {
         "bytes": 4749,
         "path": "chen-hou-2022-part2/lemma-2.4/2-exists_finiteRank_split.json",
-        "sha256": "ba943b041d366a5154ef66592746680ffe213b1a73650c834b24acb7ae8f19ab"
+        "sha256": "a2550cbbefcd426cc2f41ecc15f8905f504c4827ac2d36007c334e54a71f2c9f"
       },
       {
         "bytes": 7796,
         "path": "chen-hou-2022-part2/lemma-2.5/1-NumericalBounds.json",
-        "sha256": "3a6ee9c640f6ca8783fd9f1967aa2db4510f536f01518ab5738602ae63fde0fd"
+        "sha256": "7cb2d72d3a6777d74d24d36d9b40327546c0fae5783abf7e8871094600cfdca4"
       },
       {
         "bytes": 2851,
         "path": "chen-hou-2022-part2/lemma-2.5/2-stabilityFromBounds.json",
-        "sha256": "f8da2af4e4c0adde81b60d6eefc2ebe346337e83c222902d1b2a4e3d756bc8c7"
+        "sha256": "b05be411df827d246439631808a45921fd8fe93db98f74be9f86d77e42c79539"
       },
       {
         "bytes": 5169,
         "path": "chen-hou-2022-part2/section-3.5/1-SpaceTimeSpec.json",
-        "sha256": "77438e0f4b0af00a2dc19ef3cc419b9593c03bdb5e9a7adf781d3c410dda32ea"
+        "sha256": "9a739f1a141f1c622ca408829b158f595e736e9a75fd519cec0761996489b087"
       },
       {
         "bytes": 7225,
         "path": "chen-hou-2022-part2/section-4.7/1-PoissonErrorCertificates.json",
-        "sha256": "c1567a72da9bbe545d4a1503860956c00c38aa125e99b108213e5bbed070ee45"
+        "sha256": "dfb7e020d5ec4676ac404d5b5b809fd306513003264ac6169d5a442b5277c599"
       },
       {
         "bytes": 4216,
         "path": "chen-hou-2022-part2/theorem-1/1-blowupFromBounds.json",
-        "sha256": "a316646a507f362994940c03a9a0309f20b5e84589e713c236e156de26054794"
+        "sha256": "68debfc6da67bb681df2f00326ba907f2585dc8d9a1412c581d5e97a277aa243"
       },
       {
         "bytes": 4257,
         "path": "chen-hou-2022-part2/theorem-2/1-blowupFromBounds.json",
-        "sha256": "48bbc48c90019a61b3a07de6d11e0291da51e82c2dfb9c1f34737ed59e6fbc20"
+        "sha256": "196fac79d1324f744a8e835bda2deb548bf4b3dfe341a1d39a2706eefa22c1e9"
       },
       {
         "bytes": 4403,
         "path": "chen-hou-2022-part2/theorem-3/1-stabilityFromBounds.json",
-        "sha256": "d8297e4664e33858dcde5fe98f5e919ca8d4527847a4f3816924204eb695dc08"
+        "sha256": "9b8205a7e6ce96d8586e406612db9ccc3719313f9110306eb67178d4ad4edefb"
       },
       {
         "bytes": 3293,
@@ -1038,184 +1038,14 @@
         "sha256": "b7666366845977da7b943f35b4198a8c22fe674574144c60e9c547938123b9ab"
       },
       {
-        "bytes": 2512,
-        "path": "fluid-blowup-ladder/level-0-text/1-blowup.json",
-        "sha256": "74886ae3dc0c22c59fea8863d6c5464deecaab6cc0ad69d13e9ca604ca73d395"
-      },
-      {
-        "bytes": 2503,
-        "path": "fluid-blowup-ladder/level-0/1-blowup.json",
-        "sha256": "c119b7cbcd17461ec6c625d5692561205aa2b7e91a253d90f13edd35f620f01d"
-      },
-      {
-        "bytes": 2978,
-        "path": "fluid-blowup-ladder/level-1-text/1-gradient_blowup.json",
-        "sha256": "a815513a22a93ef1e00efce87bf1b58e78ced281e3a81b05054e233028fbaca2"
-      },
-      {
-        "bytes": 2972,
-        "path": "fluid-blowup-ladder/level-1/1-gradient_blowup.json",
-        "sha256": "dc662e65fff03800daeed2a82ba4caf41f66ca88680c4f8f1e577b32ae642878"
-      },
-      {
-        "bytes": 3230,
-        "path": "fluid-blowup-ladder/level-2-text/1-blowup.json",
-        "sha256": "dad8b5187357cf69429d55c95413fcc285603884c112d9ee874a2867327e025e"
-      },
-      {
-        "bytes": 2226,
-        "path": "fluid-blowup-ladder/level-2.5-text-john/1-john.json",
-        "sha256": "11a34165c300c1a0e6fc56cb116dd7b24dc9ec7fa51c7d194fba697b4bea6486"
-      },
-      {
-        "bytes": 2120,
-        "path": "fluid-blowup-ladder/level-2.5-text-levine/1-levine.json",
-        "sha256": "c5e7ff074e6346a3ad7e29fd85c0e5d6311a08172d7ecbc4b86989d0c00a74fa"
-      },
-      {
-        "bytes": 2171,
-        "path": "fluid-blowup-ladder/level-2.5-text-lifespan/1-lifespan_le.json",
-        "sha256": "2f83db02e2b1ee56d390f1fed6737674392ec41a156850110cb29b5dac82db9e"
-      },
-      {
-        "bytes": 3329,
-        "path": "fluid-blowup-ladder/level-2.5-text-unbounded/1-levine_unbounded.json",
-        "sha256": "faed4b5401185ab34773aa2bedbf246cedbb5a398dcdc5f314dd6de80ea58aa2"
-      },
-      {
-        "bytes": 6752,
-        "path": "fluid-blowup-ladder/level-2.5/1-levine.json",
-        "sha256": "033de9b80adab4d70a75335e8d33c77a87f73b20a2cffa534812443e985cfe51"
-      },
-      {
-        "bytes": 3313,
-        "path": "fluid-blowup-ladder/level-2/1-blowup.json",
-        "sha256": "9175b5c24647431ec48ec97293055683a283e2adb31551da9a6376649fa63cd5"
-      },
-      {
-        "bytes": 2638,
-        "path": "fluid-blowup-ladder/level-3-text/1-blowup.json",
-        "sha256": "1031267c0de90eb550c7469fed1332b278517844bb749fcda1f2fa6f526152a2"
-      },
-      {
-        "bytes": 2971,
-        "path": "fluid-blowup-ladder/level-3.5-text/1-blowup.json",
-        "sha256": "414d0cbb6b332bb2d58f119946c3189f34f0ad606e8b011bf623b738743d0399"
-      },
-      {
-        "bytes": 2862,
-        "path": "fluid-blowup-ladder/level-3.5/1-blowup.json",
-        "sha256": "e3fef0dfc397e22ae1214267eb0f988524acd8723d15f39db2aa4f22b93d9f88"
-      },
-      {
-        "bytes": 2625,
-        "path": "fluid-blowup-ladder/level-3/1-blowup.json",
-        "sha256": "74b3be31a50b6ac43d2d5da225c5938c5df05c34c46a2f64198812fbe1bf1d5c"
-      },
-      {
-        "bytes": 3476,
-        "path": "fluid-blowup-ladder/level-4-text/1-blowup.json",
-        "sha256": "de8c153d2b048a7a1991c7eb4e9fb04c4272fdf7b9f9d025960e54ec15c2969e"
-      },
-      {
-        "bytes": 3379,
-        "path": "fluid-blowup-ladder/level-4.5-text-exists/1-blowup.json",
-        "sha256": "03cf2ef6aedfabf1af8182372fef488c47c56d3433f0ad5d447048d13f379fc7"
-      },
-      {
-        "bytes": 2137,
-        "path": "fluid-blowup-ladder/level-4.5-text-lifespan/1-lifespan_lt.json",
-        "sha256": "9692ab5b1855a184d38e68a60dabab5d2108d15133379b4c2ce1b09f8b60eb18"
-      },
-      {
-        "bytes": 4612,
-        "path": "fluid-blowup-ladder/level-4.5/1-blowup.json",
-        "sha256": "9f0711c577ccf1406760cddbe1fa0b5fe1486932d1ba83375fa9af5f6084902a"
-      },
-      {
-        "bytes": 2978,
-        "path": "fluid-blowup-ladder/level-4/1-blowup.json",
-        "sha256": "0aa562493d100aafa7c6ec121792e86626538ce19cd2ab3d12cd38ffe5d2c9e8"
-      },
-      {
-        "bytes": 3157,
-        "path": "fluid-blowup-ladder/level-5-text-boussinesq/1-boussinesq_smooth_force_blowup.json",
-        "sha256": "c094974467ea5073abe99457a0ab3a9c327c5bf1fdb2b862c30cc8a01df1ae54"
-      },
-      {
-        "bytes": 2254,
-        "path": "fluid-blowup-ladder/level-5-text-explicit-datum/1-forced_boussinesq_affine_core_blowup.json",
-        "sha256": "b2238096cc363227b0cf02ef3fa90fb0653c56bc42e64400d048799bd1c3187a"
-      },
-      {
-        "bytes": 4249,
-        "path": "fluid-blowup-ladder/level-5/1-forced_boussinesq_affine_core_blowup.json",
-        "sha256": "32569752629be8c67bc24c397d532476e0ea962680d3d47d925e77d59d78647f"
-      },
-      {
-        "bytes": 3214,
-        "path": "fluid-blowup-ladder/level-6-text-forced-euler/1-euler_smooth_force_blowup.json",
-        "sha256": "75da4d4e5a5e6cf5d02da1411b31326a997e07137c27d197dd8fda88e49e62d5"
-      },
-      {
-        "bytes": 5199,
-        "path": "fluid-blowup-ladder/level-6-text-unforced-euler/1-exists_compact_smooth_euler_singularity.json",
-        "sha256": "f98a62b52b971bf284389fb608d4cf2a99aa3dd980618c7f0a5cbb02e1568d54"
-      },
-      {
-        "bytes": 2143,
-        "path": "fluid-blowup-ladder/level-6-torus/1-theorem11.json",
-        "sha256": "2a744f85d507bc52212b0f970287d4c6a214c96b741ada7a5129f0395783b846"
-      },
-      {
-        "bytes": 4649,
-        "path": "fluid-blowup-ladder/level-6-unforced/1-exists_compact_smooth_euler_singularity.json",
-        "sha256": "08b0aa7c662fc7d89d3c3ed110a13b59307098911de8684ade564a1569b89385"
-      },
-      {
-        "bytes": 4652,
-        "path": "fluid-blowup-ladder/level-6.5/1-stabilityFromBounds.json",
-        "sha256": "1b9b786963f02d268f54a7d76bf0801de19c0c551cb10b596c24bf7a9d5ef710"
-      },
-      {
-        "bytes": 3393,
-        "path": "fluid-blowup-ladder/level-6/1-euler_smooth_force_blowup.json",
-        "sha256": "162a3f6f0e9a5ef68dad7284c87d9530747fc0d4cdd43437ca3561f4c7e7aa98"
-      },
-      {
-        "bytes": 3350,
-        "path": "fluid-blowup-ladder/level-7-text-torus/1-periodic_corollary.json",
-        "sha256": "43d4cf918feb17c9cfe5f34d189c2ab94af6cdcdb2ab8628aaa5a1f12a137655"
-      },
-      {
-        "bytes": 4368,
-        "path": "fluid-blowup-ladder/level-7-text-whole-space/1-theorem_1_1.json",
-        "sha256": "44f112208633b152f048bcf038bba688bcd2631d61fdc922981bc2faa0d6620f"
-      },
-      {
-        "bytes": 5382,
-        "path": "fluid-blowup-ladder/level-7/1-theorem_1_1.json",
-        "sha256": "727f302b6eb30ac036e60283f7dc1f8b160632c7d9fc75ad71956821678cf8d9"
-      },
-      {
-        "bytes": 2154,
-        "path": "fluid-blowup-ladder/level-8/1-nonuniqueness.json",
-        "sha256": "8af80cc47b902428d5663de6af18980a208d1f87d75c3b96e4bf6802e16d2839"
-      },
-      {
-        "bytes": 5048,
-        "path": "fluid-blowup-ladder/level-9/1-breakdown_of_extendedCertificate.json",
-        "sha256": "199a73a350e0e544990ca2bbef7c7f2cf00374f9c7a519ee738e5dbdc4fa31bb"
-      },
-      {
         "bytes": 2691,
         "path": "hou-wang-yang-2026/definition-1-energy-inequality/1-IsSolution.json",
         "sha256": "396a888c097dea979d5f1435911731fdd52c45473a3940d8cfa55f23c31ab014"
       },
       {
-        "bytes": 5951,
+        "bytes": 5965,
         "path": "hou-wang-yang-2026/definition-1/1-IsLerayHopf.json",
-        "sha256": "bdad92c8710fb1869ea3c3971e9bb1b31e27a952d58d6ab9db5e7ff5529e078c"
+        "sha256": "293415e49d1c4b049e955e869965ab591d751b67d7667e7dca732a65bcec2e37"
       },
       {
         "bytes": 5348,
@@ -1223,9 +1053,9 @@
         "sha256": "bd18742004a80f932e54f8106c09eade90de68fd1b617a2cc8ec88f68d02ba48"
       },
       {
-        "bytes": 4306,
+        "bytes": 4334,
         "path": "hou-wang-yang-2026/proposition-1/1-exactProfile_spec.json",
-        "sha256": "dabbbcabec0a93e3bd7b26f2398f8c4d3c4e3380905e4a9faa833a9e3cdb23c5"
+        "sha256": "e4bb696a3c26bd1b7164091e8dacae47c2f7fac98f6be0359ebc04dc450d5693"
       },
       {
         "bytes": 4304,
@@ -1233,889 +1063,1494 @@
         "sha256": "b25e9220f2b7c44a38ac579ff702634d3c7b618d7600ed00f73d271e7034ccb7"
       },
       {
-        "bytes": 4173,
-        "path": "hou-wang-yang-2026/theorem-1/1-theorem1.json",
-        "sha256": "d974093e58ebf6dbce9ad125dbc5eb98eeaf9833c97f9d4ef6b58dc1d8a2389c"
+        "bytes": 4271,
+        "path": "hou-wang-yang-2026/theorem-1/1-exists_lerayHopfFamily.json",
+        "sha256": "f6d8d5c76c4e7aec60d321e4937406478067f6312c9c88f977ffbd167323d21e"
       },
       {
-        "bytes": 4088,
+        "bytes": 4123,
         "path": "hou-wang-yang-2026/theorem-1/2-nonuniqueness.json",
-        "sha256": "951c136ad25bfed0eb25ef592cb8132eb5943dc7bfbdf451ea8576cc7adde86c"
+        "sha256": "8a7dd3cf2e30fec0834d00aab90c7f5653e17494f63a9ef358231f5081d2ff07"
       },
       {
-        "bytes": 4202,
+        "bytes": 4237,
         "path": "hou-wang-yang-2026/theorem-1/3-of_unstableProfile.json",
-        "sha256": "b17f1854aa44daea575f1c5406420896cdb9cdd6fbc9174c8ba6cf1b78122e34"
+        "sha256": "fdca6fa8e76cf3f43fa28dfde9492290304dd2c6083b6a5a37697410302ce733"
       },
       {
-        "bytes": 3084,
-        "path": "hou-wang-yang-2026/theorem-2/1-theorem2.json",
-        "sha256": "a2ecd4ed666f773b50fdd3f36ef5efb6e034df5436d35a16f20a872e9108420b"
+        "bytes": 3136,
+        "path": "hou-wang-yang-2026/theorem-2/1-hasUnstableCorrection.json",
+        "sha256": "06601780d990498721331a6ecfc55d7f1bedd6e0c211e138c078c437ba1571dc"
       },
       {
         "bytes": 7767,
         "path": "informal-alpoge-buckmaster-navier-stokes/a01/1-breakdown_on_space.json",
-        "sha256": "2055f2be76ac33f2d0236e70a626bfe9218850b158fad79ad30aca254b671616"
+        "sha256": "8c84abd39e55baa7105039c6ba86cd5dadf3233bd7f65111a7cbcfb36325645f"
       },
       {
         "bytes": 6825,
         "path": "informal-alpoge-buckmaster-navier-stokes/a02/1-ExtendedCertificateHypothesis.json",
-        "sha256": "668e06d3d3ae8b123ba4eaafc7b7ca1139fd4faa352ac3b529a18b5609927ce9"
+        "sha256": "3668a4f07a8a3ddf2dac4b36361fc23b57efb53a5bb7521d6ddd80d89cc63e1d"
       },
       {
-        "bytes": 4764,
+        "bytes": 4769,
         "path": "informal-alpoge-buckmaster-navier-stokes/a03/1-extendedCertificate_of_cell_system_condition.json",
-        "sha256": "591856d0e8a492d2194fc0e64408c6e076c9d0cb8214d8239a9f6bd961054294"
+        "sha256": "9feb419c69e5e2bc5bfca78422fb05f07e9d1fae716acb09bfe11e4048caa85c"
       },
       {
-        "bytes": 8762,
+        "bytes": 8757,
         "path": "informal-alpoge-buckmaster-navier-stokes/a04/1-ClayBreakdown.json",
-        "sha256": "5e9aab63bb4413f353923f7de9e2517e984edaff3c8f7b786462e799e2bf7a4f"
+        "sha256": "a2474ea879c2303a2e87c528bb32ef56895d3fab7dcbe2aa6f63c22fd89fb767"
       },
       {
         "bytes": 4476,
         "path": "informal-alpoge-buckmaster-navier-stokes/s01/1-breakdown_of_extendedCertificate.json",
-        "sha256": "c619c820c4125cc82b88776d071ae9f8e7bd853ebce6e4ef8676da1823df6841"
+        "sha256": "022f06d63abec18bd25daa46004baf4652bc62153fb651e73733a4ecc17fd7a1"
       },
       {
-        "bytes": 19913,
+        "bytes": 19911,
         "path": "informal-alpoge-buckmaster-navier-stokes/s03/1-MildFramework.json",
-        "sha256": "15ca978f122b6d1347614a20a5830df588306449b7b219c62bce97f0bb9ea69b"
+        "sha256": "f826d58572ef7f9d9786042edb7109b0db2b55ffd02f60c4eed939c5609863cf"
       },
       {
         "bytes": 15151,
         "path": "informal-alpoge-buckmaster-navier-stokes/s04/1-IsSimilarityProfile.json",
-        "sha256": "2bb969b5fd04bdd2cce138bb2020b4dbf4aa192e507bb12cd6a77ac39f2801c9"
+        "sha256": "32f969f70d5681cca9478368bf8fb97e8ac556104387145db2f95216911973a7"
       },
       {
         "bytes": 24588,
         "path": "informal-alpoge-buckmaster-navier-stokes/s05/1-DichotomyHolds.json",
-        "sha256": "569cf6e7b2ace47ba49e0edecd16a7d3ff4c7532819ec5b0aca20ee492a18335"
+        "sha256": "65ef85a17bb2131669e33e35fec6f08d04dcdbc64ee377be54e832f0564cf867"
       },
       {
-        "bytes": 25896,
+        "bytes": 25898,
         "path": "informal-alpoge-buckmaster-navier-stokes/s06/1-exists_blowup_datum.json",
-        "sha256": "383047dca1f7bb389e7ab1598bbc56fdb20310202e00e7f3c24b607c0bf4e7ed"
+        "sha256": "e23f8ef4e4fa493e24999d40fce96bdcd03b1ac17e284d03b6a256ad60c1e177"
       },
       {
-        "bytes": 22240,
+        "bytes": 22237,
         "path": "informal-alpoge-buckmaster-navier-stokes/s07/1-V.json",
-        "sha256": "d451927b5128b1625ee3d92875f6e54aaeb0274308bf02a9af433014054fcf37"
+        "sha256": "10306f734b5fb8d1f51fdd91ffb24564961b46c0469d669ec73b58a3b8754190"
       },
       {
-        "bytes": 20926,
+        "bytes": 20925,
         "path": "informal-alpoge-buckmaster-navier-stokes/s08/1-WeakPeriodicSimilarityProfileExists.json",
-        "sha256": "fc31496ad0416e450323a4418ad80e279e24cd440a6b44e62efe3f552ee64d2c"
+        "sha256": "1cd0f3ca44cccc8bd82e3f3cd6e9eb831e1ee7c5e4230a487b317e57647cc0bd"
       },
       {
         "bytes": 32633,
         "path": "informal-alpoge-buckmaster-navier-stokes/s09/1-IsPerturbation.json",
-        "sha256": "7ee5ab6143e9d7f38c92799467f297f66b48f3d5366754185f89f41e89647bd5"
+        "sha256": "ec5d1ab981e496265bab8d99fb0044fe797246885a0ee7e209af60ae8ae676aa"
       },
       {
-        "bytes": 30294,
+        "bytes": 30291,
         "path": "informal-alpoge-buckmaster-navier-stokes/s10/1-pieceMultiplierDensityWeakHolds_proof.json",
-        "sha256": "8b1c6af428ea40668f19d4399972529202c7c915913d3d493f4de9d2f7dde66d"
+        "sha256": "9bc3cd53e0d2a14740b6ae2e955daa694519a16bf07e6949086d4b4f9b1fd473"
       },
       {
-        "bytes": 30279,
+        "bytes": 30278,
         "path": "informal-alpoge-buckmaster-navier-stokes/s11/1-IsSmoothSolution.json",
-        "sha256": "d1fd153ef3f2f047a38a855f2f5a2d9dbb94a3d223188ebba11a0ab3bb7f6e9e"
+        "sha256": "a9c05d3d8098fec055c9d6c5153663aee8b8486296fb8bb452759b72f5ea4ad6"
       },
       {
         "bytes": 31376,
         "path": "informal-alpoge-buckmaster-navier-stokes/s12/1-ExtendedCertificateData.json",
-        "sha256": "e5c37e80e8cec522e4e465dceb937ad70c233e5033fe2276ffc6da0886d8a417"
+        "sha256": "aafdd2fe99defc4eb75c2d35d2ce6c474c777f20dc08ea50852764c8a3c9472c"
       },
       {
-        "bytes": 9058,
+        "bytes": 9055,
         "path": "informal-alpoge-buckmaster-navier-stokes/s13/1-inverseSquareBound.json",
-        "sha256": "110fdf2b4e04e0029800c8e09d0f6c9574014ae66f45c4752aa18704a02addcf"
+        "sha256": "5e8e5e9f563ee34842a8388188c4f8f762e3528950007894f3197298bb40ac0c"
       },
       {
         "bytes": 10817,
         "path": "informal-alpoge-buckmaster-navier-stokes/s14/1-secondPartialDeriv_eq_iteratedFDeriv_apply.json",
-        "sha256": "a0b71ccf26c19bc69b7ff7bed00c683a073b676a56f06b68822c2b19bddac498"
+        "sha256": "f5f2d2776d3ef5cd9ce4e4bff405d21633f8deca93cb6f3c784c2f15256210d1"
       },
       {
-        "bytes": 6883,
+        "bytes": 18337,
+        "path": "informal-boussinesq-affine-core/s01/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "1ff6869a1d6294ec7fa1fde7b23519dc7fb809c090f5ffd3c0812eb366ac6a20"
+      },
+      {
+        "bytes": 41836,
+        "path": "informal-boussinesq-affine-core/s03/1-DesignParams.json",
+        "sha256": "250c49c869e7261d9e14fa6d71df90957c97ab9e461d986a6fc2d9057f41445b"
+      },
+      {
+        "bytes": 59276,
+        "path": "informal-boussinesq-affine-core/s04/1-fieldWith.json",
+        "sha256": "29b78234659e6c216cd9714f0a1cdafcbbc733af9bb94e36c9c1b496e74ae851"
+      },
+      {
+        "bytes": 27934,
+        "path": "informal-boussinesq-affine-core/s05/1-IsPiControlled.json",
+        "sha256": "d892dda1e80f923aa049ef22c81a1c79a659262123f541209885020c59119eaf"
+      },
+      {
+        "bytes": 41055,
+        "path": "informal-boussinesq-affine-core/s06/1-tube.json",
+        "sha256": "98263d491379443068e1649f237e763d247d555ae6e15081d2829c282591dc1b"
+      },
+      {
+        "bytes": 14408,
+        "path": "informal-boussinesq-affine-core/s07/1-DeliveredHyps.json",
+        "sha256": "07653344d5bb45cd41de22a2ddf8b291dfb30fb5b3b9d0becdc5f55b7fbd4cd9"
+      },
+      {
+        "bytes": 15938,
+        "path": "informal-boussinesq-affine-core/s08/1-InXClass.json",
+        "sha256": "1e847ea260c8c5fe63111e7dc2086f2bd1c5922f58a692b746b636d97d78011e"
+      },
+      {
+        "bytes": 39782,
+        "path": "informal-boussinesq-affine-core/s09/1-proof.json",
+        "sha256": "684e728f8abc1a2013122a1a29bbbb87824d288019af3df5e6d665157950ff4f"
+      },
+      {
+        "bytes": 9978,
+        "path": "informal-boussinesq-affine-core/s10/1-xClassBlowupStatement.json",
+        "sha256": "9c621e8abf132368b0f6f61b8bfb547e2b16189f1e038c794df51a4234eabecb"
+      },
+      {
+        "bytes": 12849,
+        "path": "informal-boussinesq-affine-core/s11/1-closed_open.json",
+        "sha256": "3d132302bfae3802dafa8d1cbb952069a2d73127691df585eab70b80bd743ad6"
+      },
+      {
+        "bytes": 13093,
+        "path": "informal-boussinesq-solution/s01/1-boussinesq_smooth_force_blowup.json",
+        "sha256": "0984ef374bc49811087f72e91c2aee2c9439ba04f493b391dbb0f4ee785da969"
+      },
+      {
+        "bytes": 34460,
+        "path": "informal-boussinesq-solution/s03/1-StaircaseBlowupStatement.json",
+        "sha256": "03b27e245ab77f45d66afc93dcb30a732ec260e83c6a8ab60ce699e0e1c16384"
+      },
+      {
+        "bytes": 5802,
+        "path": "informal-boussinesq-solution/s04/1-GradientBlowupAt.json",
+        "sha256": "29056488cb73dd709c280bf58edbc03da3cec6f0432d844dec772629d19204ad"
+      },
+      {
+        "bytes": 2923,
+        "path": "informal-boussinesq-solution/s05/1-gradientBlowupAt_one_of_affineCore.json",
+        "sha256": "7d05f27e322ad361f33faa6baaccf2564c40fe79d02f586c5b8cf09e00678056"
+      },
+      {
+        "bytes": 2002,
+        "path": "informal-boussinesq-solution/s06/1-gradientBlowup.json",
+        "sha256": "80768505afb3b9a520ab78ad3c2da10978b307b8c4a5518d5efa17a21fc81aa9"
+      },
+      {
+        "bytes": 11570,
+        "path": "informal-boussinesq-solution/s07/1-Staircase.json",
+        "sha256": "bb847e1a95decda314fca5d59f1ad2a223bce1ec9f1bdebc319a16be9abe3001"
+      },
+      {
+        "bytes": 9167,
+        "path": "informal-boussinesq-solution/s08/1-gradientBlowup_of_certs.json",
+        "sha256": "9bc774a4b9ac9d9e1ba0c370cab56912f176d81ebd2b9daff7eaf4e3b48866de"
+      },
+      {
+        "bytes": 2817,
+        "path": "informal-burgers/s01/1-gradient_blowup.json",
+        "sha256": "72796f1888bb6a60e42e4b48717392ca17754e337f38b640d590eeeb2d9bdf03"
+      },
+      {
+        "bytes": 31103,
+        "path": "informal-burgers/s03/1-ConservationFootRelationOn.json",
+        "sha256": "b5c691dd8923aad6d34e70bdd38ba1472c02d751d8e47cc34b4ec8312ed38817"
+      },
+      {
+        "bytes": 9380,
+        "path": "informal-burgers/s04/1-conservationCharMap.json",
+        "sha256": "12625a97bcce76b8f3084404c1204d0f7f120dbbb85bc20ed1b3553dde935e73"
+      },
+      {
+        "bytes": 27983,
+        "path": "informal-burgers/s05/1-conservationCharPosition.json",
+        "sha256": "1d7eedccd4a185496ad5081a96767853b31ed76458509643375a6c83dff48a57"
+      },
+      {
+        "bytes": 9565,
+        "path": "informal-burgers/s06/1-hasDerivAt_along_characteristic.json",
+        "sha256": "6adb75f3e360c74ece2d9e40a13701ab27b372d4dfba406c848a66371a7a17e5"
+      },
+      {
+        "bytes": 6477,
+        "path": "informal-burgers/s07/1-zero_le_conservationShockTime.json",
+        "sha256": "7662c91095ea657f438fafc94345021e75cdb1b0bd1414241f0299fada3c21e9"
+      },
+      {
+        "bytes": 5031,
+        "path": "informal-burgers/s08/1-partialDeriv.json",
+        "sha256": "f922f9aedb5a2042ca649f289a5430fdb4794b7e236b94f4a347679de514b8b9"
+      },
+      {
+        "bytes": 6893,
         "path": "informal-chen-hou-boundary/a01/1-StabilityFromBounds.json",
-        "sha256": "a24c93875fc6e752fce8c2a57fa0fd7631cafcdf5dd3b04ebcde5f690624634c"
+        "sha256": "a5823d6538519affc2ccbb037570c475adb47cf305aab953509647345e54d9cd"
       },
       {
         "bytes": 3963,
         "path": "informal-chen-hou-boundary/a02/1-FiniteRankStabilityFromBounds.json",
-        "sha256": "c0439bf2853544c9dfccc26e6f0fe0131fe9ade8edd9c57690fc2301a7770241"
+        "sha256": "85554aa46f30cb5e95a5dd6f5673947a5cd98ce673494fa4822c9028ec30a49b"
       },
       {
         "bytes": 3870,
         "path": "informal-chen-hou-boundary/a03/1-BlowupFromBounds.json",
-        "sha256": "b8383e47f9e6526d3453c02bf58bef2752dcd80a05389d0ce137104c7d296ac4"
+        "sha256": "e18aa42884879e78428a60fd4b9fcf2612ecd4d758bada5edc26620a62702d72"
       },
       {
         "bytes": 9554,
         "path": "informal-chen-hou-boundary/a04/1-StabilityFromBounds.json",
-        "sha256": "e445dba5bd2841dac81c8f5bcb67b41ae2449c26f2f74ddfa54d7699bfb97d54"
+        "sha256": "0a547f69e75bf29e5482e4d244b54d1501a0fc0ab2b64bf858775e9b30f90f2f"
       },
       {
         "bytes": 3842,
         "path": "informal-chen-hou-boundary/a05/1-BlowupFromBounds.json",
-        "sha256": "db52fef213215642b3e18fc08c27e223c922cbcff34105306f304a2a6d13e445"
+        "sha256": "6169a0bf5fce0bca720e9477e14469a8baa42e124b0296b960b047d41852fa84"
       },
       {
         "bytes": 5522,
         "path": "informal-chen-hou-boundary/s01/1-stabilityFromBounds.json",
-        "sha256": "4688d9f3eacfa4ecdc49c089120019b2da09a52b836309d77c64be49269e51f4"
+        "sha256": "e7a513a1724f08ffd48c45f484581cdeea090cbddf4d3a6a13172bf0f141102d"
       },
       {
-        "bytes": 20136,
+        "bytes": 20135,
         "path": "informal-chen-hou-boundary/s03/1-IsHalfPlaneStream.json",
-        "sha256": "a296e8eb388da58c27ecaa56df32373246e53ae00da02b5385caefe95bf9f46f"
+        "sha256": "1c5a07d7f292164f8aa4769fbe8169a491e5430d23faf4367fb492f214475c5c"
       },
       {
-        "bytes": 85034,
+        "bytes": 85037,
         "path": "informal-chen-hou-boundary/s04/1-FiniteRankData.json",
-        "sha256": "9ff91b31a6556b7ae7e1489d19c5b06f5a4ef7c7d84537ca3d109e34c98cdc5c"
+        "sha256": "042c94fec6d7dc0ffdfb7f6ab7a4c360b32bd93158c8b85c3600c9787052baa5"
       },
       {
         "bytes": 33142,
         "path": "informal-chen-hou-boundary/s05/1-eqOn.json",
-        "sha256": "ff636017aa5547214c527034fa6ce97a4d949c96015cdf0098929d55a4a88775"
+        "sha256": "871bccb6e2185b0a9ae45d24c2b9d163d855b4d9c75f52d853a30ca49da89ccc"
       },
       {
-        "bytes": 43308,
+        "bytes": 43310,
         "path": "informal-chen-hou-boundary/s06/1-linearizedOperator.json",
-        "sha256": "de77dd26cae8e121f51ccbd9d6785dddaee2c8f55be98b00f7fa1e67abef6c72"
+        "sha256": "d2db4d04416894faa574cef8e04b8c532e91f12b22bac0d48c4ab1741d1c374a"
       },
       {
-        "bytes": 20534,
+        "bytes": 20533,
         "path": "informal-chen-hou-boundary/s07/1-EnergyComponent.json",
-        "sha256": "1301f3106368a053da435b184c632c2632107f64c4c3b3206ce109e9ef493b65"
+        "sha256": "05979a00662fbd0e7e185962e4be60c94008ea420e2df5d2df048c77f3b805c8"
       },
       {
-        "bytes": 42000,
+        "bytes": 42001,
         "path": "informal-chen-hou-boundary/s08/1-bootstrap_lt_of_budget_of_pos.json",
-        "sha256": "66da54eb658312166c094049832ce99e37012ae6e432405be4cd5ac26d7bc170"
+        "sha256": "3f59ed43f839e422ef819adc2ab1c9f286cad7bdc484f935839ee647313bb07c"
       },
       {
-        "bytes": 25596,
+        "bytes": 25591,
         "path": "informal-chen-hou-boundary/s09/1-IsAdmissibleHistory.json",
-        "sha256": "54f981d206afc13fe5798814e1749252dc3d0db3808fa1d643707a43b618dfa4"
+        "sha256": "d3474cda0be24dca302246d195705142e9aa328a1aafbc694f888fa3e6d419cf"
       },
       {
-        "bytes": 26780,
+        "bytes": 26779,
         "path": "informal-chen-hou-boundary/s10/1-exists_profile_extensions.json",
-        "sha256": "2adb9ab49abf8744d6caa2a1c0a28ae87c16e98fd653b92ff07b728982b33c42"
+        "sha256": "b444b8c5c95e3303e298f112bd711d25cf4bd01de02edc5af1e40ecd34f9ea59"
       },
       {
-        "bytes": 35697,
+        "bytes": 35696,
         "path": "informal-chen-hou-boundary/s11/1-rescaledVelocity.json",
-        "sha256": "154c5c438b828e851b67effe2ec0e2bcdea8398efbe88b31835d36bf171a4257"
+        "sha256": "5235a9571dae7e3d5b2d51f1f13f46a5a1aa4f609cc6d3a627507597fa190c36"
       },
       {
         "bytes": 36551,
         "path": "informal-chen-hou-boundary/s12/1-laplacian_mul_integratingFactor.json",
-        "sha256": "8cf4e74b89d6bbfd98b55c9a564546e80b5db79e9074cc0926445f2ee61450f1"
+        "sha256": "70f7808596fd852ef58db8464809af61e227be0c67fb92ccf5f3782ff846f0fc"
       },
       {
-        "bytes": 33448,
+        "bytes": 33451,
         "path": "informal-chen-hou-boundary/s13/1-IsTruncationCutoff.json",
-        "sha256": "bbd350327327611f7e69192141f9c80c326a63516f4c0dac23ff5620d714c1d1"
+        "sha256": "b7d49243d7146c0d08678fe4fe82cce91e3edfb1fb252115983e83fc966f987e"
       },
       {
-        "bytes": 27797,
+        "bytes": 27799,
         "path": "informal-chen-hou-boundary/s14/1-modifiedEnergy.json",
-        "sha256": "69f141093be171f6c053b64d9505181d7f31bbeb533816488c673d010ab109aa"
+        "sha256": "59d0e932fe07b9a4dddf4ceaa8a742a586ffd5f194b762f318ccf92c39984001"
       },
       {
         "bytes": 29936,
         "path": "informal-chen-hou-boundary/s15/1-exists_smooth_admissibleData.json",
-        "sha256": "5fe19ed20ed8ae7987e1f14d17ee75bcadb87f2168c545cb22c239fcdc96fa30"
+        "sha256": "3a86df8c7b491832783efdc83d0046ac41db276f4daac0488abdd1772534cb4e"
       },
       {
-        "bytes": 35649,
+        "bytes": 35636,
         "path": "informal-chen-hou-boundary/s16/1-exists_maximalSolutionOf.json",
-        "sha256": "740203792125c97814cfe708f2b77e8ebd8ec397be5f32da5c95cc3899f7a410"
+        "sha256": "53aa99fe27f0d4e428e39e779da51f5ebe6c274d8abfccd6e176648fa38bb7cc"
       },
       {
-        "bytes": 8707,
+        "bytes": 5930,
+        "path": "informal-de-giorgi/a01/1-counterexample.json",
+        "sha256": "d03590061adc44f25bc1c51a0d8a06cc63d8aa750ff97a96bc291124eccfe9ad"
+      },
+      {
+        "bytes": 2356,
+        "path": "informal-de-giorgi/a02/1-integral_coeff_radialGrad_eq_zero.json",
+        "sha256": "77a4e699e012513e26ebab60170a23a97d5ed52812000f678babc78aa92c1898"
+      },
+      {
+        "bytes": 3591,
+        "path": "informal-de-giorgi/a03/1-isMinimizer.json",
+        "sha256": "d30f2f341f6d063aafc0553e1171619161c7eb335c163ef836e00a1cf8a278b2"
+      },
+      {
+        "bytes": 2119,
+        "path": "informal-de-giorgi/a04/1-not_continuousAt.json",
+        "sha256": "6356f52141334c146c703a70fa76d7b432abad977e8a89e5ed594558fc94cf00"
+      },
+      {
+        "bytes": 3459,
+        "path": "informal-de-giorgi/s01/1-counterexample.json",
+        "sha256": "31c7bacdc1395b064a9ef5eb63ed88a05335549789a806275364281f767521b4"
+      },
+      {
+        "bytes": 11532,
+        "path": "informal-de-giorgi/s03/1-legendre_of_weight.json",
+        "sha256": "503d6be5e29327f9bbc0badcb87655c033e18f482814d0c2d85ec8ff0182c6e6"
+      },
+      {
+        "bytes": 14635,
+        "path": "informal-de-giorgi/s04/1-eq_sum_repr.json",
+        "sha256": "48ffdab0b151751b40b848cd6b09dbb7f871e5ae87b57c74c6b13fe173da04db"
+      },
+      {
+        "bytes": 23853,
+        "path": "informal-de-giorgi/s05/1-hasFDerivAt_radial.json",
+        "sha256": "c13c9006abda867aee20918b16c39e6436af96e3ac6f87a649aa8de4058a9a42"
+      },
+      {
+        "bytes": 15229,
+        "path": "informal-de-giorgi/s06/1-integral_component.json",
+        "sha256": "dfda219ac3b25bc9c26e5771af516a02b0ba9397fbb9d0133d2c91133e69384e"
+      },
+      {
+        "bytes": 14755,
+        "path": "informal-de-giorgi/s07/1-exponent_char.json",
+        "sha256": "67506377c3b5c9407c38f9ad1eb0e0fdbcd8fa77e45e2f77240457ac2e8e60f2"
+      },
+      {
+        "bytes": 16579,
+        "path": "informal-de-giorgi/s08/1-frob.json",
+        "sha256": "9c04ba5105ad31a5b94554ba0219eaba6bcc16c5358ce95e6c5a5c9b0f6cd4b7"
+      },
+      {
+        "bytes": 8703,
         "path": "informal-de-gregorio/a01/1-blowup.json",
-        "sha256": "def7145439fbeb881ba6a550124fef8420717229183d045d198e6f42b9a573d0"
+        "sha256": "bce99e56ff2868e460f3550da0f95ecb4d224b7195bdb1a4b42e496938b8a3cf"
       },
       {
         "bytes": 5770,
         "path": "informal-de-gregorio/a02/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
-        "sha256": "9589ff8491f7317f08c6eb98cf1729b9d51b5e6456c07984c6b7a39eec739d20"
+        "sha256": "e5344dd02d6ebf1e6a9b68cf51a4442987aaff6b0391d872716c29411495c902"
       },
       {
         "bytes": 6074,
         "path": "informal-de-gregorio/a03/1-derivativeLinearProduction_le_refined.json",
-        "sha256": "74b515af1625320c51b3fce77281b4400f48cd6b6d1440948abf3f46be186e91"
+        "sha256": "34fa21a9fcf065b75f022f569792aa7d0009929d1e232811813ba52664537916"
       },
       {
         "bytes": 4594,
         "path": "informal-de-gregorio/a04/1-canonical_forcing_energy_le.json",
-        "sha256": "30953f1c4afb7da0ba0afcadc639fb2cc22756a211cf083f948ccb9992d6347e"
+        "sha256": "77815011ccdffac161ef607e96900cc98ba81c997ce75b11fcb21914682fcfa7"
       },
       {
         "bytes": 3529,
         "path": "informal-de-gregorio/a05/1-weightedEnergyProduction_le.json",
-        "sha256": "a861a6f3b59dee4e46a944c231b9f8af2761768a5cc196d8485d1dd640d8eaaa"
+        "sha256": "89890abe21a7778adaf728b09f000f530fd39e557a354d7fe65eee256a422127"
       },
       {
         "bytes": 3683,
         "path": "informal-de-gregorio/a06/1-global_weightedEnergySquared_le_threshold.json",
-        "sha256": "a8e66969367492a896e0354ec379df4f4bc6fa8bdd7532b68a9ad7de5df77a22"
+        "sha256": "f2ccc84a4fc478c31532ba1e32f7e3941b77560dd070fe66ef15a7adeaa3c575"
       },
       {
         "bytes": 3417,
         "path": "informal-de-gregorio/a07/1-energy_le_exp.json",
-        "sha256": "3de68501c109d1936ffa1d1b2640f80956aaae169b8eec8dd9429eaaef666d73"
+        "sha256": "f085c573e60734b5b523dd3d7a28805078f92dfc5f144d57b21923b389e954f8"
       },
       {
         "bytes": 5466,
         "path": "informal-de-gregorio/a09/1-exists_global_of_fixed_profile_bounds.json",
-        "sha256": "ccfdd1d4d6738b06b08971a0e71ce01240697b610273232121e7bff36c8a4c4a"
+        "sha256": "ba4f60be3ad0320b0624ed28ff5110149c6b2acf724a8e60b6f3cfc80a85249e"
       },
       {
         "bytes": 2793,
         "path": "informal-de-gregorio/s01/1-blowup.json",
-        "sha256": "7a37b551050da4f2105bed7ab1b691ebf5f82330cdc99f5a6e75cd3f7e03a9c8"
+        "sha256": "4943dfad2265b17c295cb82cb71f98a51bbe8ae11dddf70e1880ccfa20e972b2"
       },
       {
         "bytes": 20283,
         "path": "informal-de-gregorio/s03/1-stage_matches.json",
-        "sha256": "c74c381861c7cfbaab2d08883e1838a43d4e6f2f5937faf8f9ba7a57ea74abb7"
+        "sha256": "6eab01219ffcebd5e2b7d1078c708fc2b8853d1dc91abb888f0c9c75518bd7c8"
       },
       {
         "bytes": 18514,
         "path": "informal-de-gregorio/s04/1-energyWeight.json",
-        "sha256": "921d856fb4abf64850b9da582c81b83fcd1ff7c3d705ffa408ed855a913535a1"
+        "sha256": "c3cc95bd2205e1b8f30595eda850c87bdd61d67119a41a14fecf664050793403"
       },
       {
         "bytes": 35994,
         "path": "informal-de-gregorio/s05/1-linearEnergy_hilbertPVVelocity_le_of_origin_jet_and_trace.json",
-        "sha256": "0225f65af60d8102db1ae1847f68284077896cf4f89fcb63c7bec8fcd6fa65b9"
+        "sha256": "8b5a390237c1349aeb358bc9b6fe57dff6549b266408ccf28e4d980a91b67e7f"
       },
       {
-        "bytes": 28504,
+        "bytes": 28506,
         "path": "informal-de-gregorio/s06/1-derivativeLinearProduction_le_refined.json",
-        "sha256": "69170297f2e0bee59c3720498e276752114b6c7651582f7802d2182ddb13d957"
+        "sha256": "c5ae4f78ea32eb66d31f5c697dd320f1de4b1fa110999f2a91d02058a9931d82"
       },
       {
-        "bytes": 22330,
+        "bytes": 22333,
         "path": "informal-de-gregorio/s07/1-canonical_forcing_energy_le.json",
-        "sha256": "ffa9f1a5e129373efff59249d95d148fe0c3c28dded9c5c3617b419795c8337b"
+        "sha256": "e7b4cb658e084eccf282a2da5560f30a9ff05ea740560734c4351433058f6871"
       },
       {
-        "bytes": 22191,
+        "bytes": 22190,
         "path": "informal-de-gregorio/s08/1-weightedEnergyProduction_le.json",
-        "sha256": "c059e4ac22c71ba9a1b062f3f946830ae3b882ee34087799b03a9753587ab097"
+        "sha256": "29c9845da577efac47e1b4140440c67486ffed74911609056d0c505c145ed8c9"
       },
       {
-        "bytes": 42021,
+        "bytes": 42022,
         "path": "informal-de-gregorio/s09/1-exists_global_of_fixed_profile_bounds.json",
-        "sha256": "1429ac1481ac851e113130b33f643ec4149d001de163a949e0e13e69cc52b718"
+        "sha256": "aa3852770e76c881d3c0c42c85b282bf1a8bbb35c61b6421bcd765ff2e084fae"
       },
       {
-        "bytes": 27213,
+        "bytes": 27211,
         "path": "informal-de-gregorio/s10/1-energy_le_exp.json",
-        "sha256": "e354c0c1c5ea681c4383fd8fc66d8ff16297f23439890d436bc81082b3b1fdb1"
+        "sha256": "af92568da00d81198a7d5c756bede1b08e4dbde0e97c6f65765c6b0d09038c84"
       },
       {
         "bytes": 26595,
         "path": "informal-de-gregorio/s11/1-forwardRate_le.json",
-        "sha256": "7ca6c5d94828f760fc964753db12d98022d920bd88fe87d8be65eee270008c4b"
+        "sha256": "109908cbe476d8c339f403a59417a4229845fcfd3f4cd28c0564238a1c2ca123"
       },
       {
-        "bytes": 35074,
+        "bytes": 35071,
         "path": "informal-de-gregorio/s13/1-hilbertTransform.json",
-        "sha256": "6151b9962ce0fa4a60e989547436199845da097908981e37a4ea601d0c7e9832"
+        "sha256": "6a9071bde487c31230cf93cc15158405c33d6bfa750731a6675b3920122c3ffc"
       },
       {
-        "bytes": 7065,
+        "bytes": 14857,
+        "path": "informal-euler-forced/s01/1-euler_smooth_force_blowup.json",
+        "sha256": "e931dfa91db274b42cd8b19eb9b1d28e1ee98e8cbc9cbea3b321769d8e6c5c31"
+      },
+      {
+        "bytes": 27010,
+        "path": "informal-euler-forced/s03/1-RingGeom.json",
+        "sha256": "55e53f882b34e7da3eb4cc0de02581a68230d2b9af3e8e3e0909a3e009241a3f"
+      },
+      {
+        "bytes": 52622,
+        "path": "informal-euler-forced/s04/1-Dressing.json",
+        "sha256": "442fac4f47ce1f67e54cf8af87431883188b6c5960a16242ff5c6b533594b4a3"
+      },
+      {
+        "bytes": 68261,
+        "path": "informal-euler-forced/s05/1-LayerParams.json",
+        "sha256": "4c7a2f4844d5f1bb698e6e9478270a118aa4486e368453c63f1d29cf4dd16e6c"
+      },
+      {
+        "bytes": 13268,
+        "path": "informal-euler-forced/s06/1-RingBaseParams.json",
+        "sha256": "c5fa7b0514ea27bf2554ca7e4e1a2bfee39d5f3026bbd320be8f7a50a59c6f99"
+      },
+      {
+        "bytes": 55111,
+        "path": "informal-euler-forced/s07/1-HStepRing.json",
+        "sha256": "d2db14fe76788c09a4ac1ff74ec2538359060809050e95f1f95661f39fdafa26"
+      },
+      {
+        "bytes": 66401,
+        "path": "informal-euler-forced/s08/1-towerExists_ring.json",
+        "sha256": "a06ddf0339bba57acd80835dd391d54b2616d1772c606a0c0eb034622d70219b"
+      },
+      {
+        "bytes": 52426,
+        "path": "informal-euler-forced/s09/1-merid.json",
+        "sha256": "250252b4919f5f4bdd367130085b6f3b3d9b7798a5a15260ea53f3a4b4778fd5"
+      },
+      {
+        "bytes": 14402,
+        "path": "informal-euler-forced/s10/1-readout_grad3.json",
+        "sha256": "08aea89aa715dbca3503c035618d442ea86e9cd4fb9fb92bdb9ae9411ef204af"
+      },
+      {
+        "bytes": 16042,
+        "path": "informal-euler-forced/s11/1-StatementAt.json",
+        "sha256": "baccbfeaea605979ac784fd53b76455f08beead663c23b82ee56bb515b017272"
+      },
+      {
+        "bytes": 14127,
+        "path": "informal-euler-forced/s12/1-PotentialTheoryR2.json",
+        "sha256": "394a1619e78384b6a786800ec8ff328d2a0e820b5ddbacb6a565ef6b803b9f9b"
+      },
+      {
+        "bytes": 2787,
+        "path": "informal-generalized-clm/s01/1-blowup.json",
+        "sha256": "6f263c732654b4ac1c3dfd1458ec970f34b6a44e08fad7fed493b9647be86075"
+      },
+      {
+        "bytes": 13051,
+        "path": "informal-generalized-clm/s03/1-Fields.json",
+        "sha256": "c3c50ca9ea8b9088c16afc0a40568a84ddfcb195ee8b713b3bdb275f2f0d5726"
+      },
+      {
+        "bytes": 32706,
+        "path": "informal-generalized-clm/s04/1-hilbertSymbol.json",
+        "sha256": "67843c1fcdb7fa047abc83f5ce0a7539682a8cb00c1de380110b29af0cef10c1"
+      },
+      {
+        "bytes": 20211,
+        "path": "informal-generalized-clm/s05/1-hilbertTruncation.json",
+        "sha256": "b2769477a2ff63a3147d7d0be5aaee9446054c0b0d14fa65a84e95b69fd11c30"
+      },
+      {
+        "bytes": 10593,
+        "path": "informal-generalized-clm/s06/1-odeBlowUpTime.json",
+        "sha256": "f836ffe8c76af059f9d4b956b99fb5de035c22f08f7f70e51cac94e093da7da4"
+      },
+      {
+        "bytes": 30951,
+        "path": "informal-generalized-clm/s07/1-height.json",
+        "sha256": "ffa8a5275e355f39f1ec477fb45fc5b4a9352c3c969dd8916c62aa628ae6390b"
+      },
+      {
+        "bytes": 3177,
+        "path": "informal-heat/s01/1-lifespan_le.json",
+        "sha256": "e980e50c16f4373d2f8f8bb8711e1dd43e5a42ed1ac5bb4d1d949706dfbf99e5"
+      },
+      {
+        "bytes": 35793,
+        "path": "informal-heat/s03/1-IsInteriorDirichletSquareSolution.json",
+        "sha256": "b5ff091b49fa66ad063b448bf7bf13c28108bc799d12a93fc766b3c54c6b175e"
+      },
+      {
+        "bytes": 18505,
+        "path": "informal-heat/s04/1-convexTruncation.json",
+        "sha256": "ea35908ff1d16de4ee40ca21c4a9a0e76736838983bd7a488c08c8f13474af24"
+      },
+      {
+        "bytes": 22405,
+        "path": "informal-heat/s05/1-continuous_derivative.json",
+        "sha256": "76302821be3d7554f0f73014d8d9b855d710ddd8a14d48528d810ff817e62c57"
+      },
+      {
+        "bytes": 8809,
+        "path": "informal-heat/s06/1-integral_exp_lt_rpow_of_ae_damped_power_le_deriv.json",
+        "sha256": "4509c9d541b361641fd4ceb1c011db2e2860b7a2da4982b7ffb85276d6c2c2bd"
+      },
+      {
+        "bytes": 8833,
+        "path": "informal-heat/s07/1-exists_damped_moment.json",
+        "sha256": "51ab9cc1ff05e7fd1e4d4ca5f0f9f1871c43c5f9b4a2fd3d5101bfa33e624994"
+      },
+      {
+        "bytes": 22441,
+        "path": "informal-heat/s08/1-interval.json",
+        "sha256": "4101a592d45028e252fb04337ba41cc26b2edb90c941abdb24861f02e001d07a"
+      },
+      {
+        "bytes": 4366,
+        "path": "informal-heat/s09/1-laplacian.json",
+        "sha256": "0b2f64df58983a1e08568d1fb250dd1c493267a3f1305132d96c7668d399b5e5"
+      },
+      {
+        "bytes": 7060,
         "path": "informal-hou-luo/a01/1-velocity_mul_cot.json",
-        "sha256": "37422b2356864ac5cb8e9bf6f2174f33b118fe226633101c1a4433b495088276"
+        "sha256": "7991aea156ef9d3ed4fffa2f5bdfc05478a2c4b08bc9ca0424ba76b13e606267"
       },
       {
         "bytes": 3307,
         "path": "informal-hou-luo/a02/1-form_nonneg.json",
-        "sha256": "d0a156aa7e89cc4639f02a87098407b9ff576eb46c8e8834320e74a5c0caaad6"
+        "sha256": "a14e0661a08dbd0ae81672da6fd23fd53250deda0119c8fa7ca3cbb184094228"
       },
       {
-        "bytes": 5160,
+        "bytes": 5155,
         "path": "informal-hou-luo/a03/1-IsAdmissible.json",
-        "sha256": "3f91bd81f203d25bf4c39f2a874c143cfba77449f30cb2d915416449cd84314f"
+        "sha256": "8d9b53e7ea8885089b7b49d91afaa3d192d6bbeb49c97af62ba90b29f91e6c42"
       },
       {
-        "bytes": 2163,
+        "bytes": 2158,
         "path": "informal-hou-luo/a04/1-eq_of_initial_eq.json",
-        "sha256": "d6e0be8121c698e97624a1375f774340043eade1597f10f70a6fa528f9c32b92"
+        "sha256": "f56193ccd0b1e58ab45a509b87669dcfc309c186588ef73b19221f3c17d3e533"
       },
       {
         "bytes": 4970,
         "path": "informal-hou-luo/a05/1-moment.json",
-        "sha256": "8e5f04eff1c2d5361c7750d935b8e7cc412e32d81920389d65b88cc00d8a85fc"
+        "sha256": "18ac2ad1739abe760c7a03be01fa872bba5df0005a89785a6d1b302983204804"
       },
       {
         "bytes": 3440,
         "path": "informal-hou-luo/a06/1-hasDerivAt_mixedMoment.json",
-        "sha256": "7b2a7ce4c5efc1d7b52dae432d05dbd95ca39d9a1ebec101e114af1f489a5dea"
+        "sha256": "19ef3d3d3c0bb5d982a9e38cb08502cf23b01f64d58eb38f0bc69c24107488fa"
       },
       {
-        "bytes": 2497,
+        "bytes": 2493,
         "path": "informal-hou-luo/a07/1-right_endpoint_lt_arctan_of_deriv_ge.json",
-        "sha256": "d96eeb5e6f96035d1cef2a731a292ed9e07605d80249572d03db6d6be45c7e92"
+        "sha256": "70e5b4634bb157d601c5bae2639c5318a23b9fefea7faedb20faccde04288d69"
       },
       {
         "bytes": 4291,
         "path": "informal-hou-luo/s01/1-lifespan_lt.json",
-        "sha256": "b88f82cb5abb70edaed507fd213506af91ab1999a1ad33d5c373cb1d4b7127a4"
+        "sha256": "c29741842c76befeac3c0be5886b3b24c3ab1042e2619bc89592916e115bcbec"
       },
       {
         "bytes": 18702,
         "path": "informal-hou-luo/s03/1-logSinePotential.json",
-        "sha256": "21c2252e5b8c886f6ea42dbdaaadf35a4a1c1d8fe4a95cda7e52167436210b8b"
+        "sha256": "61fc79dc6f2fc1b1ad9b10a77ddda495ba10f8573a77a4fb8faec9fd30faa9df"
       },
       {
-        "bytes": 14505,
+        "bytes": 14503,
         "path": "informal-hou-luo/s04/1-IsAdmissible.json",
-        "sha256": "522c8969c1dcfc6bbe08e60f762323d74d81a8ea232ae8c6ea2c2af3dcc4fc8d"
+        "sha256": "bded257aa7bb076ec218d06bd9e59b5b3baa2a851257f4dfa7d262ed59b6d39e"
       },
       {
-        "bytes": 16309,
+        "bytes": 16304,
         "path": "informal-hou-luo/s05/1-kernel.json",
-        "sha256": "283ef2b591af1fcbf52417b70831065ec168a89fb21ddd1bfd2b7afdc1256fa9"
+        "sha256": "e0b80419c5ec707db515d7515afe625e351928b987623cae0ee8de4ecc168a2e"
       },
       {
         "bytes": 18361,
         "path": "informal-hou-luo/s06/1-form_nonneg.json",
-        "sha256": "c8b7f4f074b2d7b21c18b1f6cd5b2d54cb26c12b6f5820b0bbc6fff4f4741ce7"
+        "sha256": "8f3b334b8a886715711a060d6fb77fa9a9ac91da994d5ab82eba6f069f8ea52a"
       },
       {
         "bytes": 18475,
         "path": "informal-hou-luo/s07/1-moment.json",
-        "sha256": "1d9c0cf7694915758cb18246c173b857613703efb4d8e8dc71cfb7a683523eb7"
+        "sha256": "a765738eda6c035e11546e4b0945b01a042ce15f48a6522df9060b3891a54dbf"
       },
       {
-        "bytes": 10686,
+        "bytes": 10674,
         "path": "informal-hou-luo/s08/1-right_endpoint_lt_arctan_of_deriv_ge.json",
-        "sha256": "ccc2e4e6627dc25be09c8ba7077bd62d450631fe142da6126fc7f209c464c3ea"
+        "sha256": "7389bb20c14518d01cd7fb3a17dd337c1425bfc3cf5a881cf595601c43bf1fbb"
       },
       {
-        "bytes": 5908,
+        "bytes": 5907,
         "path": "informal-hou-luo/s09/1-le_gronwallBound_of_deriv_le_interior.json",
-        "sha256": "1e29b513d4bb9450c5e7bd6aa1edc2bc0b69b410cd70de39d66cfa8f7c97c993"
+        "sha256": "f429f32c41bae08c91ce64675e5b25ec26a950889fc7a24d2012454b7bd4e577"
       },
       {
         "bytes": 2134,
         "path": "informal-hou-wang-yang/a01/1-of_unstableProfile.json",
-        "sha256": "52e71e0b01bd5879b7e5f7f4d4b807cded8cf5a3f03ae321ca4766921bded728"
+        "sha256": "cde38d0f83937652f8f95d4cee691aec7a47c89667c045d752478ad4cb6279aa"
       },
       {
         "bytes": 5856,
         "path": "informal-hou-wang-yang/a04/1-refinedCandidate_compactifiedResidualEnergy_le.json",
-        "sha256": "21f78c3f34ae8819858ff86fcda72a430948cade8e1350639ad1dc5e076b90f4"
+        "sha256": "5643e87835eda4e43c750ae4e413e26e1933c40aaee2839bbe3175db1f8e6a2e"
       },
       {
         "bytes": 5557,
         "path": "informal-hou-wang-yang/a05/1-frozen_fluid_compensation.json",
-        "sha256": "eb148971e8a34216f5fdd1e0b5d0a2368f11c950da1dd583e6869b5783ddfa54"
+        "sha256": "11ea5a78615b31092e98b4084b2b3b172146c14fe8abefdd31b29795b3d1d7b9"
       },
       {
         "bytes": 2921,
         "path": "informal-hou-wang-yang/a06/1-even_capture_of_certificates.json",
-        "sha256": "a42c84310bd0fc39f2e72ba732d2d0b2a9f48a407acbc16310d258e64ea7d9ec"
+        "sha256": "b8abfeb4324ff6d32ad6504047cda144ad1a3b49129dc860a80313e7521b9c4b"
       },
       {
         "bytes": 5915,
         "path": "informal-hou-wang-yang/a07/1-ProfileCertificates.json",
-        "sha256": "24d182b7605bafcf9e23979dcc88695447883f757d6b4f6f810ddae11efe8630"
+        "sha256": "50bc885e115223b624c83ff8e54c4f293465b671ceb158d8b62ef07ed0be2e08"
       },
       {
-        "bytes": 4369,
+        "bytes": 4383,
         "path": "informal-hou-wang-yang/a08/1-exists_isExactCorrectionSplit.json",
-        "sha256": "19676ef1b0d27d6976ce78a541cb006346212b4efd6ee5abbdd268c8172486bc"
+        "sha256": "397961865f85f8c4aa90cf1863578ff5e8a1b18c51727f14b4f5b05ce2e8f45c"
       },
       {
         "bytes": 4651,
         "path": "informal-hou-wang-yang/a09/1-smoothExactProfile_spec_of_exists.json",
-        "sha256": "c9348e1e0792d6313688e8004047b7bffd7fb595a2eb96a12ec79946795288c9"
+        "sha256": "ebfb1b03cd1b8aa5ff06c020c258e7326e4182a2fde46459bde9bf8d1741c21a"
       },
       {
         "bytes": 5741,
         "path": "informal-hou-wang-yang/a11/1-exists_unstable_eigen_of_certificates.json",
-        "sha256": "ee81ea09a132b93d161fdba90923154bd1505883f3cc19ddc557b526c22a4a6f"
+        "sha256": "e1324562b82634472a77159497ccddca5caf01095567ed65f708786884aa5140"
       },
       {
-        "bytes": 4258,
-        "path": "informal-hou-wang-yang/a12/1-Theorem2.json",
-        "sha256": "abb2785402eef43422c3a20695236102966a977b05372250ebc5261cd22789e5"
+        "bytes": 4369,
+        "path": "informal-hou-wang-yang/a12/1-HasUnstableCorrection.json",
+        "sha256": "69595e6d1f0807d6f2c853eb97da0a366b9bfd8bd2ab6b4acfaa706da0ee7103"
       },
       {
         "bytes": 2347,
         "path": "informal-hou-wang-yang/a13/1-exists_unstable_eigen_mem_Ioo.json",
-        "sha256": "61188adfc4ea0c226affb555e68e4c944f2da7064283477c8911deb35165904c"
+        "sha256": "7c5a6c9b8d8289e96d2e498d9b3edc7980cacaa70465d54c6060d7c5c5f9e1a3"
       },
       {
-        "bytes": 2874,
-        "path": "informal-hou-wang-yang/s01/1-theorem1.json",
-        "sha256": "c7a8102539541046e420c32bb6a5000199741fa334e42aeed4b491208877ef60"
+        "bytes": 2937,
+        "path": "informal-hou-wang-yang/s01/1-exists_lerayHopfFamily.json",
+        "sha256": "90b3bcd9dc073dc0512517e2d4547758f59c4da00aad347289e72e79d47318ba"
       },
       {
-        "bytes": 10958,
+        "bytes": 10960,
         "path": "informal-hou-wang-yang/s03/1-profileSemigroup.json",
-        "sha256": "a5bed6899235edfc88b0949f18fa248f504b1d11b7ced571a44be6e1aaa84a48"
+        "sha256": "6f0724d6f1da836078d6e06695df04b720b94b4d6c66ff046d0aa7c99e06b5a8"
       },
       {
-        "bytes": 13810,
+        "bytes": 13808,
         "path": "informal-hou-wang-yang/s04/1-distributionallyDivergenceFree_localizedDatum.json",
-        "sha256": "3d1a3b68488a2df824ea1bed2bd0cf9d01720dffaddc3a3dda584538fe41fca6"
+        "sha256": "59264e0b9a3156998cb5846aca999a2f00eb867eeb78c655d08c032a0054dfc1"
       },
       {
-        "bytes": 23984,
+        "bytes": 23986,
         "path": "informal-hou-wang-yang/s05/1-exists_correctionLift.json",
-        "sha256": "02eb665ae9dc61004569b16fdf780df4fedd58908d1db1a28cabd52e33719c91"
+        "sha256": "da0ff111749dfb5afae3c47334e683f6a30b7d1d5e32257cdd17e8f753de4af2"
       },
       {
         "bytes": 12407,
         "path": "informal-hou-wang-yang/s06/1-divergence_cartesianVelocity.json",
-        "sha256": "8b664a2859a3cc782f11beda715be3940a88f43896afcbfe373f81f5694ce939"
+        "sha256": "bab2ccca23cd001e723dc56b7965720608fbd5e05246d3965cc226a20b41696c"
       },
       {
-        "bytes": 12403,
+        "bytes": 12405,
         "path": "informal-hou-wang-yang/s07/1-frozen_fluid_compensation.json",
-        "sha256": "6bfd30f4be7f42ded15c7e8b0f577731a39857e08efb593eb17c28f8a80701fc"
+        "sha256": "302ae60466701b62485d039b07aafdd40dcd9249d22c279e1f6a40f4cab5f7c9"
       },
       {
-        "bytes": 28023,
+        "bytes": 28025,
         "path": "informal-hou-wang-yang/s08/1-mode_stokes_eigen.json",
-        "sha256": "591b38f7af7f2d7bb74dfba9402e10b3a36a31bef769c7cba4ae7ff860929d5e"
+        "sha256": "a975e18875dc9a6abed6094d756c41c2c0e3047bc58387e153a3acc2273797b3"
       },
       {
         "bytes": 16993,
         "path": "informal-hou-wang-yang/s09/1-divergence_cartesianVelocity.json",
-        "sha256": "2a3e68b3b3c19c3e0ea3ac8d14e9db17b9e56031332b206ddb5c740e1f391110"
+        "sha256": "bcb0389a5407c5aeb23f04f2d554a3bb81dc689d5f5a6b584b8a9e7b72f4d331"
       },
       {
-        "bytes": 19366,
+        "bytes": 19398,
         "path": "informal-hou-wang-yang/s10/1-frozen_similarityPrincipalForm_lower_bound.json",
-        "sha256": "c51ac5fedace9826187ff887f59d0c9a7409df9017798bbdab23b078cb79f996"
+        "sha256": "a1132c1bb43d74204a81eb5dcbd1a0ed56650650d4b2f4fdaad1d97b9fa6b4bf"
       },
       {
-        "bytes": 23430,
+        "bytes": 23425,
         "path": "informal-hou-wang-yang/s11/1-exists_exactProfile_ae_eq_referenceField_add.json",
-        "sha256": "0ab682524f07a1416d957e4cd78d5d2c24b07fe576cf1cc080d1012fc67b8af7"
+        "sha256": "3c01a2ce987a56315253b1c350ccc5f1afc56da06b9c7b73b0036f71c607b239"
       },
       {
-        "bytes": 53191,
+        "bytes": 53189,
         "path": "informal-hou-wang-yang/s12/1-exists_kernel_of_det_neg.json",
-        "sha256": "509646dc67894abef8616d29cf3a9614d798897e47763268d43fde9520cfbf95"
+        "sha256": "374c4ec7dc30fe634d7e91c7a4949ebb20544049ea1ee7e0752a3bd19848137a"
       },
       {
         "bytes": 5495,
         "path": "informal-hou-wang-yang/s13/1-nonuniquenessCertificates.json",
-        "sha256": "d9a9eecb8c8de775bcd9a550f31f651fe65cc5de027edd9cc6639e4fbed8584e"
+        "sha256": "f4e9bdc850c4defd317e29c247fdf70d54fd1b0408d7489bf326f2afe62c07b1"
       },
       {
         "bytes": 4062,
         "path": "informal-hou-wang-yang/s14/1-integral_integral_sum_sq_mul_sin_eq_rule.json",
-        "sha256": "b7cc2e27a11afd7f4f750d94370341cecc9bc7cbef5d5bc747d5f5453991b850"
+        "sha256": "42159eed311e00c1ad132f50253567fcd29fec0eeded6cab8930ee1dea3689e5"
       },
       {
-        "bytes": 5347,
+        "bytes": 5353,
         "path": "informal-hou-wang-yang/s15/1-exists_unstable_eigen_mem_Ioo_of_fields.json",
-        "sha256": "0e4b61f7609e7b358f8c9bb6e2e07b3ac60b226cc44aacadd591bdb6e3cdac5e"
+        "sha256": "12f62486726288d39a5cde9710f8403fbcc3723da1450d0633162a038bf21caf"
       },
       {
         "bytes": 6144,
         "path": "informal-hou-wang-yang/s16/1-h10L4Inclusion_isCompactOperator.json",
-        "sha256": "b157931f8e15f03fd00b49bc5c68deb5f810489e6e53af18e67cdb1ae23b90d2"
+        "sha256": "de23fa14a37f7318039b10ad98bbf5f5090447c9bae6990d5cec1f3bc814f8b1"
+      },
+      {
+        "bytes": 19151,
+        "path": "informal-hou-wang-yang/s17/1-profile.json",
+        "sha256": "14418e679a7c8360010e996454726d7185d05acfb71ddcab6c552999d5ca9504"
+      },
+      {
+        "bytes": 18668,
+        "path": "informal-hou-wang-yang/s18/1-Q.json",
+        "sha256": "8e815458e473adc512b83ff74d0f3b280665f8df00daf86933d06905fbc5d950"
+      },
+      {
+        "bytes": 13070,
+        "path": "informal-hou-wang-yang/s19/1-exists_profilePerturbation.json",
+        "sha256": "c78489f560a40d763b29d6e1cc5bb0d3a745ffee22866b00c4d2243f9eab2925"
+      },
+      {
+        "bytes": 11409,
+        "path": "informal-hou-wang-yang/s20/1-exists_eigenpairPerturbation.json",
+        "sha256": "ae7bfa3d038f35bbb589d2795eae134731342b3d83734718974d7591b6c83ac1"
+      },
+      {
+        "bytes": 9170,
+        "path": "informal-hou-wang-yang/s21/1-smoothProfile.json",
+        "sha256": "d52b4569c31913ca24cdb3c6800274a1b132b388ca940bb4fec6094ec77d545d"
+      },
+      {
+        "bytes": 14259,
+        "path": "informal-hou-wang-yang/s22/1-NumericalBounds.json",
+        "sha256": "ef9f69927f218a2f26e865e104c46a403502c39bd59c3f0e19bcce34c033c239"
+      },
+      {
+        "bytes": 18999,
+        "path": "informal-hou-wang-yang/s23/1-profileEigenpair_and_ne_zero.json",
+        "sha256": "0cb1de8605f22b142406657abe76a867e9c024232132c9558140bfefa1895360"
+      },
+      {
+        "bytes": 3163,
+        "path": "informal-hou-wang-yang/s24/1-statement.json",
+        "sha256": "965ad8bb05886c57d10caf873bec7f9f887de65cc972394b3273ccaf727538d9"
       },
       {
         "bytes": 2814,
         "path": "informal-openai-euler/a01/1-path_envelope_bounds.json",
-        "sha256": "9cf7d2e4f1c058072e14f763c4476fb06b3881d263ab52ce854980c0f565f1f1"
+        "sha256": "add7d49630d2ca88ffc1fdcc75226abf176fe770c3e19234538334663c65667c"
       },
       {
-        "bytes": 3260,
+        "bytes": 3268,
         "path": "informal-openai-euler/a02/1-velocity_bound.json",
-        "sha256": "43210754d50d0e2c4d3f8960fd4897ef254672cd128b78800d38d5fdd9a5a40f"
+        "sha256": "b9a3246b9b3a3b6270dc4a7df419b34e7b56eb6177ba55a46bc208bc8aaf1138"
       },
       {
         "bytes": 3192,
         "path": "informal-openai-euler/a03/1-exists_inviscid_correction.json",
-        "sha256": "e5d321344a39dbe1e4841c185617df5b4c883bdf9d25e87a657c36a0b35f238a"
+        "sha256": "406dc37766561a1b8f08dc4fb1789fb91859b871177aed59bbbe197d0717b34c"
       },
       {
         "bytes": 3059,
         "path": "informal-openai-euler/a04/1-joined_uniform_child.json",
-        "sha256": "5369bbb0afba3decb6a85235dcc8729e5d8df242c70908a81d15c6ab6bf43828"
+        "sha256": "80bd77fd35c624fcb3a5b386badb2fac40c892caaed3226a333e66cbb5195d88"
       },
       {
         "bytes": 2645,
         "path": "informal-openai-euler/a05/1-initial_bounds.json",
-        "sha256": "526e8c1f5e39b9c3b40f50992e770f4623de3fe719ea6635f28f30de1f744b44"
+        "sha256": "bf7d9b42acaa30f9ce77b453466a39cbd85d5956b54afdbd99fec6106ca497c3"
       },
       {
-        "bytes": 8736,
+        "bytes": 8731,
         "path": "informal-openai-euler/a06/1-exists_geometry.json",
-        "sha256": "db9447cd51f7bc90d0ded9ea6fbc115e0cdc40a4e17736799a9a91a217b9024f"
+        "sha256": "b760e344784fefdf5f16b818214e5e6d721cb930b204a156377e36b658fcad59"
       },
       {
         "bytes": 5409,
         "path": "informal-openai-euler/a07/1-exists_scales.json",
-        "sha256": "8deca1f6d1324b0945d4d389a6f6ac4f02e6ced59239fb6196b9974118d8ec64"
+        "sha256": "c2f69d15d758d2031f55add38e25ed85950b3e3ca86d57621f5b0db241b2e4fa"
       },
       {
         "bytes": 7021,
         "path": "informal-openai-euler/a08/1-Stage.json",
-        "sha256": "9d7398d821f7d8cc2d767013bc468a9bba06317cae313d79734aacc897bd6cd7"
+        "sha256": "c8d98ca2fbdf4d83c88fabc481892ea798d907f40d2b14aa98a37743b2fc4e8e"
       },
       {
         "bytes": 4778,
         "path": "informal-openai-euler/a09/1-initialDatum.json",
-        "sha256": "a97af42704e0e663937fcdd48f4fece50735ab9a8fd176f8027e727664d65313"
+        "sha256": "f1e28c861dd7a01745f1be4036bd9ffdf62c97ad531fd36b6007a5465dfe205c"
       },
       {
         "bytes": 3877,
         "path": "informal-openai-euler/a10/1-initialDatum_local.json",
-        "sha256": "f358e61f0b185308f32b5aa79a641f538119ea54fb8b1f35fe6a67c105f9ecb9"
+        "sha256": "8aa17ff47169d624e86ea5b3fc0fad3484b8674c270e3c2daf44553da8719319"
       },
       {
         "bytes": 4355,
         "path": "informal-openai-euler/a11/1-maximalGradientNorm_limsup.json",
-        "sha256": "3f805b3070271bfdf6383da61dddfe5f7a88e39df0030eeb32c1dd024f7e93ad"
+        "sha256": "26a8cc9958edcc7ec1326c3a07732e917f0b8db3c90bfbd06a15d5933f48d30a"
       },
       {
-        "bytes": 2552,
+        "bytes": 2560,
         "path": "informal-openai-euler/a12/1-initialDatum_blowup.json",
-        "sha256": "43fec62e7df37a249f260ddcea4705866ef3036ddda29dc3afc2fd9781b4d442"
+        "sha256": "2b9afa319cb65b2971dab092758e9a55c4cd5e04736ad09f6ae42fc82682d145"
       },
       {
         "bytes": 5534,
         "path": "informal-openai-euler/a13/1-maximal_sobolev_existence_iff.json",
-        "sha256": "50abc29d468a6b213557e68d3e882478b03ae9c44047890e24bf88dfc8fcfbac"
+        "sha256": "722741d5b9e273f47007ee6bf58ebe09970452888c6798e4875c6a58e65e90cb"
       },
       {
         "bytes": 4392,
         "path": "informal-openai-euler/s01/1-exists_compact_smooth_euler_singularity.json",
-        "sha256": "157b8288cd080097d77272b0925d36333c5aa5cf25e63a72812cff67e0f80b64"
+        "sha256": "92753b692343ce2597069b6fb823e6c2bdf82a60528b8f6ca50e5adfd4da8348"
       },
       {
         "bytes": 13513,
         "path": "informal-openai-euler/s03/1-Parent.json",
-        "sha256": "23998da7f7a57cf818ed66b01ea2aec7ed2f6ead6d8ce0d4b0f4217065241c36"
+        "sha256": "a5a8f20ee69efd8812c7fb481b19634b9de61837d9f7318879b6b002fc328238"
       },
       {
         "bytes": 19398,
         "path": "informal-openai-euler/s04/1-path_envelope_bounds.json",
-        "sha256": "fad8778bd29849909aa531a164b7c6da04a3fe319c895b59e78102f072bad899"
+        "sha256": "64d643dbd1b0f5abe8bfc90ee27fdc95a8ed8afae83b4a032b6844d469c4e966"
       },
       {
-        "bytes": 22433,
+        "bytes": 22435,
         "path": "informal-openai-euler/s05/1-velocity_bound.json",
-        "sha256": "cf890634e58e0d6e20c0745ea9a1aafcbaf44c310ca7e1ed48b30fe3e78db547"
+        "sha256": "ca2e270d5a96bcc248001fb38821b940cf3d883262280c252f9b7cbd4b3c7f53"
       },
       {
         "bytes": 14897,
         "path": "informal-openai-euler/s06/1-profiles.json",
-        "sha256": "365568b253c61d259a8831c293909f6f4fe2ad082f81b2b88dbe9df34117221c"
+        "sha256": "9486d527acba6f79ca7a5125bd961042b251dd1b4447d6812c70ec9bb897a9c6"
       },
       {
-        "bytes": 29966,
+        "bytes": 29965,
         "path": "informal-openai-euler/s07/1-exists_inviscid_correction.json",
-        "sha256": "88379f5bb344f35c4247fc5542383d18bbe7ffa1f0f2cd567372d447ea11d25d"
+        "sha256": "bd851eb3411f1122ed3a99f66af92a1255ab4e1b2fd0f188aa64b074ff5df3a8"
       },
       {
         "bytes": 25880,
         "path": "informal-openai-euler/s08/1-joined_uniform_child.json",
-        "sha256": "5e629594b12a6dd91a5fc3e48deba03e367f71e717f45f7cf8737c2b8a98a499"
+        "sha256": "64ad9e3c4d01b68dbebdb856b6f16a2f8594ae4a6d001906717c23c48c64e18f"
       },
       {
         "bytes": 38046,
         "path": "informal-openai-euler/s09/1-exists_geometry.json",
-        "sha256": "0d016f00ff2196ef6927c6488e560902d628c56aa22854e218f2f2a754047d32"
+        "sha256": "885cff1fb6bbc6fc9b0ef76ee8bde6dca84c17b28c5c4691ab960443ad754c20"
       },
       {
-        "bytes": 22905,
+        "bytes": 22903,
         "path": "informal-openai-euler/s10/1-exists_scales.json",
-        "sha256": "6032f473da73a14def2875083c7693d296c695752a11f826da99ee5b4904f163"
+        "sha256": "82d34fa29c05d6792b89a4baa119c8f27d977070d4a44f6e03d65719b933a087"
       },
       {
         "bytes": 14472,
         "path": "informal-openai-euler/s11/1-initialDatum.json",
-        "sha256": "eecc508eaea5c33b57e982724881dba0acbab7f09ac9f98faf6fc1cfb5b3b5f3"
+        "sha256": "5100341b986e82b298e7e87b127ed81fcd721e0e759a7c373a308b26cad3d182"
       },
       {
-        "bytes": 24425,
+        "bytes": 24424,
         "path": "informal-openai-euler/s12/1-Evolution.json",
-        "sha256": "80641f07f82ccb673c86b23292bfe71b6288dab11d97d0be7af87a340f447275"
+        "sha256": "7e57b452c317abd9bcda90e790ccb0966ba9de9d907fff9080c7275af8991c89"
       },
       {
         "bytes": 31169,
         "path": "informal-openai-euler/s13/1-maximalVelocityExtension.json",
-        "sha256": "b8b48f7c3866af86b50efbe9cb6344cbec90b322e62d9e3cb6755f54539b3fe5"
+        "sha256": "4a9c137727c7757bf8ab70c3331a8854cf4db924014ec459227d5bfd20489ca1"
       },
       {
         "bytes": 7924,
         "path": "informal-openai-euler/s14/1-coerciveInverse.json",
-        "sha256": "0feaeb566af573884a301286b0cf96991fb3b411e0bae80bdc52f08e167077cd"
+        "sha256": "c331591d6fe3113fcdb7d186620b2a49a59c6ad817615d6d6f009a6a5546db88"
       },
       {
         "bytes": 6189,
         "path": "informal-openai-navier-stokes/a01/1-nonempty_profileData.json",
-        "sha256": "4e65cd430f9096685d360011876b38bde1a6bd705b1efe08af5a35cf4058c7e9"
+        "sha256": "4a3800ebec483e3d57ab90425f9f990ae5a5905358125e79f32c913244dddd3c"
       },
       {
         "bytes": 5815,
         "path": "informal-openai-navier-stokes/a02/1-residual_identity.json",
-        "sha256": "636904ace103f690a5809ccef5867c90c55651d4c437828cf8c8bf47d6cf47e7"
+        "sha256": "2f4eaaf04c692fe9b9fcf92285ae60d38d4ea74c93f491aea8976787f19eb916"
       },
       {
         "bytes": 6490,
         "path": "informal-openai-navier-stokes/a03/1-exists_slotSystem.json",
-        "sha256": "2266a8b1b82382ebfe7755b48712e1297d300874b86b0d478086539379f763de"
+        "sha256": "b68ba68ffa4b5609564392c3a74952cec2784de6a20277c797ed51cefc220028"
       },
       {
         "bytes": 5929,
         "path": "informal-openai-navier-stokes/a04/1-primary_bounds.json",
-        "sha256": "f8233e53fbcbcaa74ffc081c634c79fedf2705ceb341f6a07cfb45229e0c52b1"
+        "sha256": "8a8c1646a5393617503e7a3f51a663ae544df899b2a6e6fff03421052ea8aaf3"
       },
       {
         "bytes": 6952,
         "path": "informal-openai-navier-stokes/a05/1-wave_covariance.json",
-        "sha256": "2b99e4d9ee0ff1b3717b8daa99184b16c71011ae2fb850ceac76f9225eecd1b5"
+        "sha256": "1f5177eb44de2ef7fb6cd29c5094f0c1bd476d6b4cf6b178f7692a9f9af89121"
       },
       {
         "bytes": 6119,
         "path": "informal-openai-navier-stokes/a06/1-FiveRows.json",
-        "sha256": "a3805a145ce5eeeaae53dee21e3b9fd4f814e472bed8810ed2bca57060e4c2c8"
+        "sha256": "45df1ba1a2e43d6e6510ec8fb6aec877c7ca50c3e47377624f203c9edcf613a2"
       },
       {
         "bytes": 5443,
         "path": "informal-openai-navier-stokes/a07/1-step.json",
-        "sha256": "02b9b102f06016642fbf37da2c8bed0c5bb5e1ef384148d4a7c74691f444f180"
+        "sha256": "da409ecc41e7e32c315e33f58f39ee5fbd4e5faf2187b68b2a40c8b9e661c2ac"
       },
       {
         "bytes": 6925,
         "path": "informal-openai-navier-stokes/a08/1-exists_gapped_witness_of_finite_stages.json",
-        "sha256": "418ede02262cedc3bdf86bcb80e6f8d731b262eb18e200ef93946f9f4f4a9354"
+        "sha256": "3fb36f391d37b95e845e8559cee40a15361e8188039c7b2b0e2866ed2a46c06b"
       },
       {
         "bytes": 4179,
         "path": "informal-openai-navier-stokes/a09/1-selected_candidate_one_with_initial_rest.json",
-        "sha256": "705e325fa90cec2cb2b062823c5659faa1264a477e65d62b4385b1df755dc5d0"
+        "sha256": "2665042226f57635436a7d6c6640fa51d2c7118de2abcf77ec45bb88f79d48ef"
       },
       {
         "bytes": 4468,
         "path": "informal-openai-navier-stokes/a10/1-candidate_unique_on_Icc.json",
-        "sha256": "39179fba3d0602b6c7cddf14151546db63332404002a69265b94d73c7e76144a"
+        "sha256": "280a0b9f6affe0ae149692100dab4d0560e7de641a56c1fbbe1177ff8e01564b"
       },
       {
         "bytes": 5562,
         "path": "informal-openai-navier-stokes/a11/1-compressedCandidate.json",
-        "sha256": "c90b9d667cdfaac9e14b6810bd537370d91cc68a7fe5d51eda622d01fecdb039"
+        "sha256": "f689db782495a0a847d8cc87eeee4763365315bc4086ae97bc3abaa5b69fbaec"
       },
       {
         "bytes": 3899,
         "path": "informal-openai-navier-stokes/a12/1-comparator_of_breakdown.json",
-        "sha256": "ad9daca4212d1ae5bedaad5de377d1a8ba43dc8440c0532e58c7993190969a25"
+        "sha256": "b81489d964a2b24c546a393e0ae8388058d3e1e285dc00cf46ae206805a0706c"
       },
       {
-        "bytes": 5409,
+        "bytes": 5397,
         "path": "informal-openai-navier-stokes/s01/1-navier_stokes_breakdown_R3.json",
-        "sha256": "8ebb4b3da05206f37ef5f3254fa5298d8bcc9ab7fc89b2cb02bd8cbdaed88111"
+        "sha256": "f07bb73c71142a45c12e0b9b332d324e61ca464deef6ea14790c400de3700a26"
       },
       {
         "bytes": 40110,
         "path": "informal-openai-navier-stokes/s03/1-nonempty_profileData.json",
-        "sha256": "5d319d1552eb59183f23de80fefa20110fa54991318703f3a41055f5b6474b17"
+        "sha256": "491c66d1a054ca45940f558f6d9baf17fdae63b18310124b893b18ba12ae2fb3"
       },
       {
         "bytes": 23989,
         "path": "informal-openai-navier-stokes/s04/1-velocity.json",
-        "sha256": "22707c8761bad2ea1f980012f5ab7c652a6c769787e246eb408ce55bbc6a9588"
+        "sha256": "a7df8522c5edd2d21cc2872e2e1b4e24b37c18807384fdd758eebadae0fe29e0"
       },
       {
         "bytes": 28707,
         "path": "informal-openai-navier-stokes/s05/1-exists_slotSystem.json",
-        "sha256": "eea9efacb720913deec3eeac7a20564ff50c1b37acec03a92adc60fe5cc56d76"
+        "sha256": "b923f26c766d6964a65565830243140e5de8e6ca8a6d6c6e301cef1bc998446b"
       },
       {
-        "bytes": 39531,
+        "bytes": 39532,
         "path": "informal-openai-navier-stokes/s06/1-phaseNormal_estimates.json",
-        "sha256": "8fcc7b2b07d8a0e0f28826f61050d73a54de0a4d982afc979f3553625e0d7f21"
+        "sha256": "5f9cadd188fcb06f8bd2735217fe00df8e44b440f020e1105cb99e490d0ca46d"
       },
       {
         "bytes": 26726,
         "path": "informal-openai-navier-stokes/s07/1-avg_nonlinearField.json",
-        "sha256": "7e621eb3d094558da35ab0503cdc8933f392fc8d5ad44e644484b88fb760772b"
+        "sha256": "659c9a78c23007dac521f7b6c9a36a34f04f4caf896e5dfc2ec127c167f7c6b4"
       },
       {
         "bytes": 35779,
         "path": "informal-openai-navier-stokes/s08/1-CycleAnalyticInvariant.json",
-        "sha256": "390ca3e42b55003e95dd33074814fb0fa675c79ea1b0ebdd2cf3d1687ed1ffb1"
+        "sha256": "adba6473421621ee087834a4c76d2852ada347ba97b2bc7cd7b8ae84ba0ab358"
       },
       {
-        "bytes": 22190,
+        "bytes": 22188,
         "path": "informal-openai-navier-stokes/s09/1-spatialCutoff.json",
-        "sha256": "c8f46f33c6df0de1df6bd6b57687a5bb970a7230cc04a7e96b526926e1ac3d20"
+        "sha256": "5ac08186f83628fdb68304d96c251c264fe2c07f7240af924c2f9fd1a122a08f"
       },
       {
         "bytes": 38246,
         "path": "informal-openai-navier-stokes/s10/1-classical_uniqueness_on_Icc.json",
-        "sha256": "6a48cb5e8bf39106fefa02547408ad87ded5c95bf362d396f267baf89aefd466"
+        "sha256": "a7f4a214dd70bae1c84ceed766e0bd3f559fe67a6624ddc7c088eb926afe7d01"
       },
       {
-        "bytes": 19947,
+        "bytes": 19945,
         "path": "informal-openai-navier-stokes/s11/1-rescale_residual.json",
-        "sha256": "e73020487f775be3689494a1570430f72f54e52d57180223ffb3b0e23e5eacb7"
+        "sha256": "a5128797520e4e793914a7696a0fadbaea9086b26f2ff5c4d78bca51da75a50d"
       },
       {
         "bytes": 22186,
         "path": "informal-openai-navier-stokes/s12/1-CandidateProperties.json",
-        "sha256": "4a0b989a326921a53c04325bb80da8cf9b727f6854e80437ef0f0bf7880e1f18"
+        "sha256": "09a3a0f8def1967c128b75b84fa3bc1ef1e7edbae54cf5ab052fa78733ac329f"
       },
       {
         "bytes": 13582,
         "path": "informal-openai-navier-stokes/s13/1-exists_diagonal_scales.json",
-        "sha256": "160f3c701a9a5b7f9f4bb406b9641a991a1f43e17440c53a07ee4402b317df13"
+        "sha256": "bcbfbe10bceb4500cf968197fcbf87553af4cd4dcc586ed0c091979d32ef81dd"
       },
       {
-        "bytes": 2636,
+        "bytes": 2385,
+        "path": "informal-power-ode/s01/1-blowup.json",
+        "sha256": "eae2f874506f577cf3e7a304a65d13ef4b17faacf276e2498f315dee58c07103"
+      },
+      {
+        "bytes": 13537,
+        "path": "informal-power-ode/s03/1-odeBlowUpTime.json",
+        "sha256": "7adb251c05eacea612e2d9423a65a33ca58c75853f385d93f28a96425022ecec"
+      },
+      {
+        "bytes": 9607,
+        "path": "informal-power-ode/s04/1-odeSolution.json",
+        "sha256": "01f33479963da9b650a7444e5e7b2a8c0d1158d937c530956a57d16d6a1b3621"
+      },
+      {
+        "bytes": 9652,
+        "path": "informal-power-ode/s05/1-tendsto_constantBlowUp_atTop.json",
+        "sha256": "b14096c42775e7ada91dc4f29ebc90205c66b0f972e3e2c238835cdc9cb0174a"
+      },
+      {
+        "bytes": 2350,
+        "path": "informal-power-ode/s06/1-le_of_hasDerivWithinAt_rpow.json",
+        "sha256": "36c497a6e3ecae594e24882e2c31e40f4318d106d23e97fc8cebbfa88ab94fbc"
+      },
+      {
+        "bytes": 2389,
+        "path": "informal-power-ode/s07/1-lt_odeBlowUpTime_and_eqOn.json",
+        "sha256": "10850122613a78b74eb12b3b4d6f111dcbcc6efcbf1f5dbd2276bb279babc0e5"
+      },
+      {
+        "bytes": 2497,
+        "path": "informal-stretching/s01/1-blowup.json",
+        "sha256": "de51040185da9d1519710ea4acb3d8643b73876c193b7506e4c0abbd06bb73b2"
+      },
+      {
+        "bytes": 6615,
+        "path": "informal-stretching/s03/1-Fields.json",
+        "sha256": "a2bc64d3187b03be0c4078245f77dd81b9b17b04be9203b875e2626a5b1b40ff"
+      },
+      {
+        "bytes": 30057,
+        "path": "informal-stretching/s04/1-ComplexL2.json",
+        "sha256": "b50834f4a5865b73bf5a0704c646c01bf379679358850866607d0ae6067af733"
+      },
+      {
+        "bytes": 10537,
+        "path": "informal-stretching/s05/1-odeBlowUpTime.json",
+        "sha256": "9c850f356cd9865fb0c82ab84661782a3e66960c30de0159596cc7fd772f48ef"
+      },
+      {
+        "bytes": 14911,
+        "path": "informal-stretching/s06/1-height.json",
+        "sha256": "48817060604fb25cd1f23a5eecdf1a9b30b83a20bb28b0ecd823b37abd03740f"
+      },
+      {
+        "bytes": 2631,
         "path": "informal-torus-euler/a01/1-paperLemma13_slowOrders.json",
-        "sha256": "93d677987b2855f63561904312b2c49e54ddd8426de0e8b842ff5604dc291196"
+        "sha256": "2ccbda3411db54371928f56d09b1d13525252150922c367cfe4ad47de5243174"
       },
       {
-        "bytes": 2978,
+        "bytes": 2974,
         "path": "informal-torus-euler/a02/1-exactWave.json",
-        "sha256": "ea230d43695bac1936d0e0a3ec7b97d3f57b91aa37cf3fc499c75214b93970d0"
+        "sha256": "8adab1d7fc8472d2629670f797971f19a6d0f7a37cdee9a60fb73cdd36f40afe"
       },
       {
-        "bytes": 2845,
+        "bytes": 2850,
         "path": "informal-torus-euler/a03/1-finiteReturn.json",
-        "sha256": "b02b01fc78ac9ab4f03dec70582ee4f7970c2d9f93158a4c5cb56aae52e16aa4"
+        "sha256": "130a31bec57fe660ea6ba429a427c40b5d16bacc6089ebdd3c5b38cc0f843aef"
       },
       {
         "bytes": 2605,
         "path": "informal-torus-euler/a04/1-paperLemma31_waveProfile.json",
-        "sha256": "1e8d14ecacb15a7529e2720b7153e040250b47b4f3f6fcc536ef441e9e95c769"
+        "sha256": "9c8fe6f8e1daca80094cd29acca10b466f7a5f056877877f089afe19bb551a12"
       },
       {
-        "bytes": 7643,
+        "bytes": 7647,
         "path": "informal-torus-euler/a05/1-paper_mean_inverse.json",
-        "sha256": "1fa0c18c0c1900a66829b96c6dac4b9b59a1be8dbd5284d70bff4dfe1a3b7fa6"
+        "sha256": "ebbdf0580475e2a21252ca1b02fdb1ab1fc47787f94e1ac3412da610d06dece5"
       },
       {
-        "bytes": 2771,
+        "bytes": 2767,
         "path": "informal-torus-euler/a06/1-paper_hierarchy_identity.json",
-        "sha256": "acb1c79c4444dc9ba297eada2a02d8fb913f4b9e4fc2ab8c0945d2c2bd9c52c8"
+        "sha256": "76bee103b53b2437ced60d82fbfc5171dcae7a45200ea7a98552a70ceb43e1c9"
       },
       {
-        "bytes": 2976,
+        "bytes": 2981,
         "path": "informal-torus-euler/a07/1-exists_paper_hierarchy_depth_of_cutoff.json",
-        "sha256": "dae34f4524d2473a0d38b3d46b19eb4a0e7a277f1e36cd12a755b0f1bebb31dc"
+        "sha256": "6e81a0f6365fdd74a0698431a82efeef830be807b917875163c82ac87a6365ca"
       },
       {
         "bytes": 5784,
         "path": "informal-torus-euler/a08/1-paperProposition511_physicalCutoff.json",
-        "sha256": "54d9426e2a59db94976f46843ad7d2785012a27870a93117d120c0463f09de4b"
+        "sha256": "241f27f8ce6a7e1708067e074303185b5f8f862f34919c4ad9713b9469cc8fd8"
       },
       {
         "bytes": 3906,
         "path": "informal-torus-euler/a09/1-paperLemma61_firstWave.json",
-        "sha256": "e58b07042384875800f57fad34a7c8ed32c3adf6d381f532b9c65bc691babd92"
+        "sha256": "f8c4289cee1e7b3eb37c7738e30749ad3a7aa3694c10fb162e092052c38fd0fd"
       },
       {
         "bytes": 6847,
         "path": "informal-torus-euler/a10/1-paperTheorem71.json",
-        "sha256": "ffb4ef2c509fd26732bca666745c43196726f50f9b5fba90c1edb3f6ed99a9ab"
+        "sha256": "b97d4a4516f393492f6034f87df06232a25729f177dfb2a6f75fdcba885f4b3d"
       },
       {
-        "bytes": 3492,
+        "bytes": 3487,
         "path": "informal-torus-euler/a11/1-paper_section_8_of_inductiveEulerStages.json",
-        "sha256": "1d89c15240e990423e10c559d0b3790b031a5b938c8235e5bb00d66fe9ee212d"
+        "sha256": "15c501909cddf28e7338f51fca80a85c889cf17989c6366f407662b854ac9284"
       },
       {
-        "bytes": 3180,
+        "bytes": 3185,
         "path": "informal-torus-euler/a12/1-PaperTerminalTime.json",
-        "sha256": "6ea8e9079ae07ddbda31e40fa1245134930e664d801f2db38ef756b41c03c4bf"
+        "sha256": "a1ea9e37fd331cd79b507aa141aaa834c30388f16e58c5188e88c4e360aeda66"
       },
       {
         "bytes": 3251,
         "path": "informal-torus-euler/a13/1-PaperTerminalOffOrigin.json",
-        "sha256": "71db77dd25a0414b4512d198772017fd484e77f12c4ae6704802eba84c5999cc"
+        "sha256": "845c1013bdbf05e90b73a667f2b1c8a18176948ff10a16188d25a97e454d8612"
       },
       {
-        "bytes": 4679,
+        "bytes": 4674,
         "path": "informal-torus-euler/a14/1-auxiliaryTerminalSmoothness.json",
-        "sha256": "9e44845c0bb07693033ca7383bad5a92245bfa9defb5bcfbb8ddf0a01b4f7496"
+        "sha256": "b1403b61ff5afd8c0a1a3623e09e813f0ded84365d10f97458d977fb0940406f"
       },
       {
-        "bytes": 2811,
-        "path": "informal-torus-euler/s01/1-theorem11.json",
-        "sha256": "8930e99643ff4328dc809a61f0683df73b3aaa1c034a96f5a42055cd89d2c9d0"
+        "bytes": 2883,
+        "path": "informal-torus-euler/s01/1-finiteTimeSingularity.json",
+        "sha256": "651e4ff912f814af769d5adc9512690c6d3a3e7a70f05f020ca18af01e4b0f6b"
       },
       {
-        "bytes": 15502,
+        "bytes": 15504,
         "path": "informal-torus-euler/s03/1-exactWave.json",
-        "sha256": "c3188701d30f5e3147187d1a74f7a7de3f3aaf0438c9cd83969832968c66e403"
+        "sha256": "56eb051480bd043f55f3926d386fce8a0bf4d4d13d8fb604cc17415d9e534699"
       },
       {
-        "bytes": 31823,
+        "bytes": 31821,
         "path": "informal-torus-euler/s04/1-additiveComparison.json",
-        "sha256": "ff66f077d64e530fe8349a2b79839597805e478f16258bdd95b036ba013f6df1"
+        "sha256": "045267d78907d1cd9304b0e7038493fd9ae03f6b5e3cc728776d4eefd7825d3d"
       },
       {
-        "bytes": 22361,
+        "bytes": 22364,
         "path": "informal-torus-euler/s05/1-paperLemma31_waveProfile.json",
-        "sha256": "fba3aa8dc8808e030564d7db9e48d08d362cf76295e652a2f9d3175debbf6b5b"
+        "sha256": "570d83fbd3a616591a7a1abd76f9ae1adffd343a225178e7e7d08d3347543818"
       },
       {
         "bytes": 38473,
         "path": "informal-torus-euler/s06/1-paper_mean_hardy.json",
-        "sha256": "54e9b67e33b309681329ef803123e6154be2a3889454ef09bba0ad692ea054f9"
+        "sha256": "3e61e909e388376defaf95eee30612ffbb83dca977c7ae10c0377d272e84c431"
       },
       {
         "bytes": 56217,
         "path": "informal-torus-euler/s07/1-paperProposition51_parentCoefficients.json",
-        "sha256": "b9ec1d2a6adf748cd5b3945b297889d1c883b550229d013aff20004c1b37d33c"
+        "sha256": "ad46b13c9e5d9061745c8fa223d6b55e4b0ef01e8b319dcac9f0dd45bb20c030"
       },
       {
-        "bytes": 31581,
+        "bytes": 31582,
         "path": "informal-torus-euler/s08/1-paperProposition511_physicalCutoff.json",
-        "sha256": "6d8f7dfa4e4ac33a19aa17dbece21dd9fd5b93dfa48817474bc4b35f27fc2851"
+        "sha256": "7bb066f361c8d18cb9493e4c6ad559786ccb24276ee82ee286376fc75419b1df"
       },
       {
-        "bytes": 34596,
+        "bytes": 34601,
         "path": "informal-torus-euler/s09/1-paperLemma61_firstWave.json",
-        "sha256": "70d7b9e9a622cb7f7376b512ef8f4443df8df7e84cdbda8301f7cd22c6a6e6fb"
+        "sha256": "2db792ade401a35d0c8ffd6385230d4921f8f0d0f1d41d423666791b5bd9c783"
       },
       {
-        "bytes": 26944,
+        "bytes": 26942,
         "path": "informal-torus-euler/s10/1-paperLemma13_slowOrders.json",
-        "sha256": "d37f98141c0fccef0adbcb27d151ce58b1806c32e70d728c4c140b60974eddac"
+        "sha256": "aec2585e466a9510632da9f9ac4fb4b455b0bddf2e1bf820d7ef5187904c421a"
       },
       {
-        "bytes": 85298,
+        "bytes": 85399,
         "path": "informal-torus-euler/s11/1-paperTheorem71.json",
-        "sha256": "854401441b2fd7223e329826563a17c459d4021a43905686ca040bac8a02eab6"
+        "sha256": "3392ee0afd486d7b5663201a6d34ac586ce413f32425a00e0838d138d3ba9ca3"
       },
       {
-        "bytes": 58917,
+        "bytes": 58783,
         "path": "informal-torus-euler/s12/1-paper_proposition_8_1.json",
-        "sha256": "33feb794ac725329e6e70b942fad385966aa109ab96202eb4fad23254ff9470d"
+        "sha256": "ced836278fef595c5bcccff874e7898e0b58f8260cd5129e02b9944905b45955"
       },
       {
-        "bytes": 46869,
+        "bytes": 46867,
         "path": "informal-torus-euler/s13/1-auxiliaryLemma12.json",
-        "sha256": "33a56f030f1655b0d57b59c70fd50067e452e4187a4f29540e30a6b2018c1567"
+        "sha256": "c5f45730e92f53a54850f3960c255bb8e812512f849071087a0fa9e03f256df6"
       },
       {
-        "bytes": 14058,
-        "path": "informal-torus-euler/s14/1-Theorem11.json",
-        "sha256": "978fe293821c955629404d9dc45017162df5d5c5c0bf3609afd34bc7468ae67d"
+        "bytes": 14118,
+        "path": "informal-torus-euler/s14/1-FiniteTimeSingularity.json",
+        "sha256": "911e7c498f65055699778b2a2bfc296c336310a486a26558b4c1978ef8db9aa3"
+      },
+      {
+        "bytes": 2172,
+        "path": "informal-wave/s01/1-lifespan_le.json",
+        "sha256": "8fd159103449b923710f272bcf9e74c35f7dcb1a1c1c5e655d0b365e7da1b83b"
+      },
+      {
+        "bytes": 18201,
+        "path": "informal-wave/s03/1-IsSolutionBefore.json",
+        "sha256": "0fb2a51e0583cb05b6d7ad29ba5f2372cc68e31267b65c64983124fde411c1f2"
+      },
+      {
+        "bytes": 37314,
+        "path": "informal-wave/s04/1-classicalWaveEnergyDensity.json",
+        "sha256": "75b0f3bbb40c02952ec625d51672ed468950ccd42641a7dcb03868f7288b6d47"
+      },
+      {
+        "bytes": 41822,
+        "path": "informal-wave/s05/1-eq_on_closed_backwardCone_of_eq_cauchyData_locallyLipschitz.json",
+        "sha256": "e0bca362701b5f4d8eeafe003ab282fee765234382389facad8af37991352f0b"
+      },
+      {
+        "bytes": 28517,
+        "path": "informal-wave/s06/1-waveSpatialQuadraticMass.json",
+        "sha256": "c7d872e9314f081c2cfb97dae77b9e22f1264eab427b149d3b5fac5364472f11"
+      },
+      {
+        "bytes": 16727,
+        "path": "informal-wave/s07/1-deriv_momentum_div_mass.json",
+        "sha256": "7242c9d0dedeaad6b70ae866a2c480432ab05b7f6153e6c4005fcfb055fd6a6f"
+      },
+      {
+        "bytes": 14765,
+        "path": "informal-wave/s08/1-lifespan_le_sqrt_of_compact_negative_energy.json",
+        "sha256": "de649de8297f18299c6c93961bc33b3cac7cd487e8ca971ed5566334361029b2"
+      },
+      {
+        "bytes": 14149,
+        "path": "informal-wave/s09/1-SpaceTime.json",
+        "sha256": "87e71531be8b7e860c06ed29ce3bef2488cde71a4023d4abc7bc5fa9d111fcc8"
+      },
+      {
+        "bytes": 2507,
+        "path": "ladder-level-0/level-0-text/1-blowup.json",
+        "sha256": "3b855f7148ec116904bfed2f8b8b3185dc0fd16f1b3f7f8e459c5c68c819238a"
+      },
+      {
+        "bytes": 2496,
+        "path": "ladder-level-0/level-0/1-blowup.json",
+        "sha256": "b53d564fa5e643f8eef99dae8389250149fa0c35ce594895625035c7a1852920"
+      },
+      {
+        "bytes": 2955,
+        "path": "ladder-level-1/level-1-text/1-gradient_blowup.json",
+        "sha256": "cf5a26b3cf481484677932f77552301d7455607ea081eef973f4ed1e68ed28c3"
+      },
+      {
+        "bytes": 2948,
+        "path": "ladder-level-1/level-1/1-gradient_blowup.json",
+        "sha256": "108a0300badb8a310ac01a1f497de7ad51795dc989fb837f8164031876234c33"
+      },
+      {
+        "bytes": 2228,
+        "path": "ladder-level-2.5/level-2.5-text-john/1-john.json",
+        "sha256": "6823f4bb0fd80fbf76b6294e2805097e60b4e54496c6db04ac3bb0f660facc25"
+      },
+      {
+        "bytes": 2122,
+        "path": "ladder-level-2.5/level-2.5-text-levine/1-levine.json",
+        "sha256": "d9c8427cc3c4ec66c62c16fa96e09113ae4ce39d64ab3f9b300f75d7de6400df"
+      },
+      {
+        "bytes": 2173,
+        "path": "ladder-level-2.5/level-2.5-text-lifespan/1-lifespan_le.json",
+        "sha256": "1ff4634c88fa8c7b292cd81892a641ea4efc9e312e1cfa59f3e2756d0ad2401f"
+      },
+      {
+        "bytes": 3327,
+        "path": "ladder-level-2.5/level-2.5-text-unbounded/1-levine_unbounded.json",
+        "sha256": "695dcba6961b11f1f0241a1fe6077d83716bf24c23bc1a08a93ddbb580e0c9c0"
+      },
+      {
+        "bytes": 6762,
+        "path": "ladder-level-2.5/level-2.5/1-levine.json",
+        "sha256": "d353e72c4d3bcbeea7873990a5698c06e2af526c626fb3a982eef75126d5bae2"
+      },
+      {
+        "bytes": 3231,
+        "path": "ladder-level-2/level-2-text/1-blowup.json",
+        "sha256": "8d12499dccad69c41756b966c0190001898b316dc247349c5548d28607813cc9"
+      },
+      {
+        "bytes": 3316,
+        "path": "ladder-level-2/level-2/1-blowup.json",
+        "sha256": "4cf4c580d9d069da7b007824763a0ce3493b1d1c18d2f5047527f33fbf32b72f"
+      },
+      {
+        "bytes": 2998,
+        "path": "ladder-level-3.5/level-3.5-text/1-blowup.json",
+        "sha256": "d8415a7df6638710a935160b57f6bd4fb35c6e166854dce14f2881248d0622c0"
+      },
+      {
+        "bytes": 2894,
+        "path": "ladder-level-3.5/level-3.5/1-blowup.json",
+        "sha256": "fbf739e2f5d5f89b4a3718f46bf202a9b454f5a6361db7c009b7f5c8eadd1cd1"
+      },
+      {
+        "bytes": 2625,
+        "path": "ladder-level-3/level-3-text/1-blowup.json",
+        "sha256": "7086b08af86aa25996a5db2ceefeaa16d98355e0441b138cf6a507e62eb65bc0"
+      },
+      {
+        "bytes": 2615,
+        "path": "ladder-level-3/level-3/1-blowup.json",
+        "sha256": "20c46281d5622bc88b53c474582c9ce11ab027bd2b8d4ca6cd5a6713f7522729"
+      },
+      {
+        "bytes": 3380,
+        "path": "ladder-level-4.5/level-4.5-text-exists/1-blowup.json",
+        "sha256": "0ed5c02d26f54ecbf80b8cac0473a9b1739171c6d582cb339c930631a5c0910b"
+      },
+      {
+        "bytes": 2138,
+        "path": "ladder-level-4.5/level-4.5-text-lifespan/1-lifespan_lt.json",
+        "sha256": "9676ee4f2c5f13c9d2b12742af3895996d62d47dfcc588f1dda827f29c5e4ab6"
+      },
+      {
+        "bytes": 4617,
+        "path": "ladder-level-4.5/level-4.5/1-blowup.json",
+        "sha256": "f90dc4e988713f9480f6a4631667ad137aca0e607a3bcf96c3bd36336a4f402b"
+      },
+      {
+        "bytes": 2871,
+        "path": "ladder-level-4/level-4-text/1-blowup.json",
+        "sha256": "e1c1fd998593cf2464448964f85913fa3343a67fef9e4044d436426eaf57c165"
+      },
+      {
+        "bytes": 2961,
+        "path": "ladder-level-4/level-4/1-blowup.json",
+        "sha256": "38d47307d801d477b390ba211aae290606b96822323f0fce2850eab42609647d"
+      },
+      {
+        "bytes": 3882,
+        "path": "ladder-level-5/level-5-text-boussinesq/1-boussinesq_smooth_force_blowup.json",
+        "sha256": "bd00b662faf8497de09111b5bc1b9254be58cfba5caee8ae3a4fe8ec269f0503"
+      },
+      {
+        "bytes": 2262,
+        "path": "ladder-level-5/level-5-text-explicit-datum/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "62cf8d1566e33e0e5efe41dfd767ae67c09418368904840dfea1598893ee02e9"
+      },
+      {
+        "bytes": 4271,
+        "path": "ladder-level-5/level-5/1-forced_boussinesq_affine_core_blowup.json",
+        "sha256": "c615445cd6755f203836a07a15086032361133033c264d4dad2a357dffba6fc5"
+      },
+      {
+        "bytes": 4669,
+        "path": "ladder-level-6.5/level-6.5/1-stabilityFromBounds.json",
+        "sha256": "ef8515cb12f20647782aea374111189f2ccbf766486315d9ed03152869280f96"
+      },
+      {
+        "bytes": 3943,
+        "path": "ladder-level-6/level-6-text-forced-euler/1-euler_smooth_force_blowup.json",
+        "sha256": "893cf0791db72e06e7091b16dcdb5dd3fc8974dfcacf27a4632a7ba248c81987"
+      },
+      {
+        "bytes": 5208,
+        "path": "ladder-level-6/level-6-text-unforced-euler/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "b8f20e10a6a2f3f937eb5a4904a2fa2fa6beb5ae7754ae1f14a62c0d540b2b19"
+      },
+      {
+        "bytes": 2224,
+        "path": "ladder-level-6/level-6-torus/1-finiteTimeSingularity.json",
+        "sha256": "fc7d141b1a8215702124e1938408dc78af4d746c344e75ee91382fdc662c1f77"
+      },
+      {
+        "bytes": 4654,
+        "path": "ladder-level-6/level-6-unforced/1-exists_compact_smooth_euler_singularity.json",
+        "sha256": "8906445414b01181c4d44915d175a658bddc067f67f40785cb85e5f268b32d80"
+      },
+      {
+        "bytes": 3391,
+        "path": "ladder-level-6/level-6/1-euler_smooth_force_blowup.json",
+        "sha256": "c6d4aa1233c18b5efb692b546aafe62e1398461d58d86f6fa1f5c81cdb8afff1"
+      },
+      {
+        "bytes": 3343,
+        "path": "ladder-level-7/level-7-text-torus/1-periodic_corollary.json",
+        "sha256": "f41692cd2c175444f4b631b79335d0bc70526ca25f197833816879a0ad443c4c"
+      },
+      {
+        "bytes": 4443,
+        "path": "ladder-level-7/level-7-text-whole-space/1-breakdown.json",
+        "sha256": "f3a58a957b0e49387e87a7f1f6b6491da99f7687d5de4f953a1b70a6ad46b138"
+      },
+      {
+        "bytes": 5372,
+        "path": "ladder-level-7/level-7/1-breakdown.json",
+        "sha256": "9c2f55e0c37bb3d920594c1971d138362dbff84a70008cf0b9c82d302daa3862"
+      },
+      {
+        "bytes": 2161,
+        "path": "ladder-level-8/level-8/1-nonuniqueness.json",
+        "sha256": "43caa73a844fe9e031a7fe5d6bb188327fe1eca2129f954b107ab7bf033be650"
+      },
+      {
+        "bytes": 5053,
+        "path": "ladder-level-9/level-9/1-breakdown_of_extendedCertificate.json",
+        "sha256": "018ad10bff2d8df2aa4a7d122666be3957161932f01d82df1dd52f546dbc9820"
       },
       {
         "bytes": 3451,
@@ -2133,9 +2568,9 @@
         "sha256": "a1016e87ec46cc1b1acd28d0f67da3ed7a2b72de2876f65afc8af5f28fa8b368"
       },
       {
-        "bytes": 2443,
+        "bytes": 2441,
         "path": "openai-navier-stokes-2026/alternative-c/1-navier_stokes_breakdown_R3.json",
-        "sha256": "90f80dd6c8637b24b4a85dbebedd65e0723533feb3442b082f20ff5abf562b07"
+        "sha256": "671e8099cf92cbad6fa3a46192acefd249ae7987bde0b5e1c68ea21446ab7077"
       },
       {
         "bytes": 2469,
@@ -2145,12 +2580,12 @@
       {
         "bytes": 2383,
         "path": "openai-navier-stokes-2026/corollary-10.6/1-periodic_corollary.json",
-        "sha256": "5f9d633592574c90e669f2671c3d043cee4a323faefef9df0aaa43f5937dfc87"
+        "sha256": "ea8f97e19e7681c7854c0eee3c950afb255abdafcbfcebf2ea803afd7d163ebc"
       },
       {
-        "bytes": 2316,
-        "path": "openai-navier-stokes-2026/theorem-1.1/1-theorem_1_1.json",
-        "sha256": "cb5482ccd8288497e43d57fb5615ce39f27c4e08fcef57d9dc5781f3043b44b7"
+        "bytes": 2310,
+        "path": "openai-navier-stokes-2026/theorem-1.1/1-breakdown.json",
+        "sha256": "e28640646a4379a04a5c93f6ae975ccdb02da3075a3149e44ee5cd4cd4421a78"
       }
     ]
   },
@@ -2158,12 +2593,12 @@
     {
       "bytes": 4987,
       "path": "GENERATED.json",
-      "sha256": "f2b5514e37d504513f50e1e98c17d0107ae08a29dd8206bd670fb413d5d2c204"
+      "sha256": "c46f4a8e2a9b2e790f320c3520b61ce8030b0b4ce69a9aa52ffc9063a5834261"
     },
     {
-      "bytes": 3102643,
+      "bytes": 4325044,
       "path": "annotations.bundle.json",
-      "sha256": "64b65ca0430f5c00b3946555560995cc019c3f841e9795f204985c043eca26b9"
+      "sha256": "505636b300cf775044dfcd77ba0de365d624c4cf97a98535931c927d11442aba"
     },
     {
       "bytes": 2224976,
@@ -2256,7 +2691,7 @@
     "href": "viewer/index.html",
     "marker": "<!-- formal-companion-overlay-link -->",
     "path": "hou-wang-yang-2026/index.html",
-    "sha256": "c0d237b0d026774e1075d78c3b56760d6c2a4ab857a3ed6484204d74bbb89a36"
+    "sha256": "e61db80eb95ae207a3f707afb925bb20496d3847ae6f558769a7f9a93f873b58"
   },
   "mount": "hou-wang-yang-2026",
   "schema": "formal-companion/overlay-site-receipt",
@@ -2265,6 +2700,6 @@
   "verso": {
     "source": "none",
     "statements": 0,
-    "targets": 1904
+    "targets": 3028
   }
 }

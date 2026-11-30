@@ -1,0 +1,332 @@
+{
+  "id": "informal-hou-wang-yang:s22",
+  "kind": "proof",
+  "note": "Section 22 of the proof in words, The printed numbers, each a theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 19,
+        "rect": [0.116516, 0.607345, 0.493637, 0.060402]
+      },
+      "title": "Section 22: The printed numbers, each a theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.607345, 0.610153, 0.607345, 0.610153, 0.638226, 0.166995, 0.638226],
+            [0.116516, 0.643179, 0.368136, 0.643179, 0.368136, 0.667747, 0.116516, 0.667747]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Printed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NumericalBounds : Prop where\n  /-- (4.65): `‖E^U‖_{L²} ⩽ ε_U = 4.97·10⁻⁶`. -/\n  profile_residual_le : ProfileResidualLe\n  /-- (4.66): `‖E^v‖_{L²} ⩽ ε_v = 4.81·10⁻⁶`. -/\n  eigenpair_residual_le : EigenpairResidualLe\n  /-- (4.67): `λ̄ ⩽ -0.1131`. -/\n  eigenvalue_le : EigenvalueLe\n  /-- (4.68): `‖v̄‖_{L^∞} ⩽ 0.0319`. -/\n  norm_vbar_le : NormVbarLe\n  /-- (4.69): `‖∇v̄‖_{L^∞} ⩽ 0.0432`. -/\n  norm_grad_vbar_le : NormGradVbarLe\n  /-- (4.70): `Q ⪰ 0`. -/\n  compensation_nonneg : CompensationNonneg\n  /-- (4.71): `(∇Ū + ∇ᵀŪ)/2 + η₁ I + Q ⪰ 0` with `η₁ = 0.1909`. -/\n  strain_compensation : StrainCompensation\n  /-- (4.72): `‖λ_max(Q)‖_{L^∞} ⩽ 4.47`. -/\n  compensation_le : CompensationLe\n  /-- (4.74): `K₆^U ⩽ 0.449`. -/\n  even_capture_le : EvenCaptureLe compensation_nonneg compensation_le\n  /-- (4.75): `K₆^v ⩽ 0.445`. -/\n  odd_capture_le : OddCaptureLe compensation_nonneg compensation_le\n  /-- (4.76): `ε₃^U, ε₄^U, ε₃^v, ε₄^v ⩽ 2.8·10⁻⁷`, with `‖I - G_E‖_F < 1` in both settings, which\n  the definition of `ε₄` assumes. -/\n  gram_errors_le : GramErrorsLe compensation_nonneg compensation_le\n  /-- (4.77): `Θ_r^U ⩽ 4.54·10⁻⁴`. -/\n  even_residual_le : EvenResidualLe\n  /-- (4.78): `Θ_r^v ⩽ 0.027`. -/\n  odd_residual_le : OddResidualLe\n  /-- (4.79): `Θ_φ^U ⩽ 4.29`. -/\n  even_amplification_le : EvenAmplificationLe\n  /-- (4.80): `Θ_∇φ^U ⩽ 4.8`. -/\n  even_grad_amplification_le : EvenGradAmplificationLe\n  /-- (4.81): `Θ_φ^v ⩽ 52.1`. -/\n  odd_amplification_le : OddAmplificationLe\n  /-- (4.82): `Θ_∇φ^v ⩽ 45.6`. -/\n  odd_grad_amplification_le : OddGradAmplificationLe\n  /-- (4.83): `Θ_F^U ⩽ 0.0638`. -/\n  even_forcing_le : EvenForcingLe\n  /-- (4.84): `Θ_Q^U ⩽ 5.25`. -/\n  even_coefficients_le : EvenCoefficientsLe\n  /-- (4.85): `(∑ᵢⱼ ‖φᵢ^U·∇φⱼ^U‖²_{L²})^{1/2} ⩽ 0.68`. -/\n  interaction_aggregate_le : InteractionAggregateLe\n  /-- (4.86): `(∑ⱼ ‖∇φⱼ^U‖²_{L^∞})^{1/2} ⩽ 0.37`. -/\n  grad_aggregate_le : GradAggregateLe\n  /-- (4.87): `M₅^v ⩽ 15`. -/\n  eigenvalue_functional_le : EigenvalueFunctionalLe\n  /-- `Θ_s^v ⩽ 33.6` (p. 46). -/\n  thetaS : ThetaSBound",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Printed.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.of_remaining",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.CertifiedBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.of_remaining",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem NumericalBounds.of_remaining (h78 : OddResidualLe) (h87 : EigenvalueFunctionalLe) :\n    NumericalBounds where",
+            "line": 145
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/CertifiedBounds.lean",
+            "fragment": "L145"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.OddMatrix.residual_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OddMatrix.OddFamilyBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.OddMatrix.residual_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem residual_le : OddResidualLe :=",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OddMatrix/OddFamilyBounds.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.OddMatrix.eigenvalue_functional_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OddMatrix.OddFamilyBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.OddMatrix.eigenvalue_functional_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenvalue_functional_le : EigenvalueFunctionalLe :=",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OddMatrix/OddFamilyBounds.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.OddMatrix.amplification_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OddMatrix.MassTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.OddMatrix.amplification_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem amplification_le : OddAmplificationLe := by",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OddMatrix/MassTest.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.OddMatrix.grad_amplification_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OddMatrix.GradientTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.OddMatrix.grad_amplification_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem grad_amplification_le : OddGradAmplificationLe :=",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OddMatrix/GradientTest.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.OddMatrix.thetaSBound",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OddMatrix.Enclosures"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.OddMatrix.thetaSBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem thetaSBound : ThetaSBound :=",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OddMatrix/Enclosures.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.even_forcing_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.ForcingGram.EvenForcingBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.even_forcing_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_forcing_le : EvenForcingLe :=",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/ForcingGram/EvenForcingBound.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.numericalBounds",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.numericalBounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem numericalBounds : NumericalBounds :=",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Nonuniqueness.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.propositions",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Printed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.propositions",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem propositions :\n    ∃ U : H, ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U ∧\n      ∃ (lam : ℝ) (v : H), EigenpairPerturbation Ubar U lambdaBar vbarH1\n        (eigenResidual vbar qbar lambdaBar) epsU epsV 1700 lam v :=",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Printed.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.small",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Printed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.small",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem small : (1700 : ℝ) * (epsV + epsU) < -lambdaBar := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Printed.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    }
+  ]
+}

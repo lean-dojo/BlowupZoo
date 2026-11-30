@@ -1,0 +1,91 @@
+{
+  "id": "ladder:level-2.5-text-unbounded",
+  "kind": "theorem",
+  "note": "Chapter 34 states the two theorems of level 2.5 on unbounded solutions in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-2.5.pdf",
+      "sha256": "b41094578b9ddaa66846b3b28db9c548b86388cf7bc2b8a9d6cdd7dc04e80e75",
+      "citation": {
+        "id": "ladder-level-2.5",
+        "type": "report",
+        "title": "Level 2.5: Wave equations with a power source"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.098044, 0.223645, 0.80366, 0.06816]
+      },
+      "title": "Level 2.5, chapter 34, unbounded solutions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-2.5",
+          "bytes": 47488,
+          "physical_page_count": 2,
+          "quads": [
+            [0.871361, 0.223645, 0.901704, 0.223645, 0.901704, 0.24652, 0.871361, 0.24652],
+            [0.098631, 0.23874, 0.90137, 0.23874, 0.90137, 0.261615, 0.098631, 0.261615],
+            [0.098044, 0.253835, 0.900458, 0.253835, 0.900458, 0.27671, 0.098044, 0.27671],
+            [0.098631, 0.268929, 0.795335, 0.268929, 0.795335, 0.291805, 0.098631, 0.291805]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)\n    (hh : ContDiff ℝ (⊤ : ℕ∞) h) (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (hE : energy 3 g h < 0) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 3) g h T u := by",
+            "line": 524
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L524"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.john_unbounded",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.john_unbounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem john_unbounded {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hh : ContDiff ℝ (⊤ : ℕ∞) h)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hG : 0 ≤ ∫ x, g x)\n    (hH : 0 < ∫ x, h x) : ∃ T u, IsUnboundedWave (fun z ↦ -z ^ 2) g h T u := by",
+            "line": 568
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L568"
+          }
+        }
+      }
+    }
+  ]
+}

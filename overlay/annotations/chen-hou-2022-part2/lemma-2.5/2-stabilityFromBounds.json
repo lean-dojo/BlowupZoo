@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.stabilityFromBounds",
-        "module": "Boussinesq.BoundaryBlowup.Outline"
+        "module": "BoussinesqBlowup.Boundary.Outline"
       },
       "role": "support",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Outline.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
             "fragment": "L105"
           }
         }

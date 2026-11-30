@@ -1,0 +1,333 @@
+{
+  "id": "informal-boussinesq-affine-core:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, Uniqueness: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.116498, 0.591149, 0.315208, 0.060404]
+      },
+      "title": "Section 8: Uniqueness",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.153798, 0.591149, 0.290692, 0.591149, 0.290692, 0.62203, 0.153798, 0.62203],
+            [0.116498, 0.626984, 0.431706, 0.626984, 0.431706, 0.651553, 0.116498, 0.651553]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.InXClass",
+        "module": "AffineCore.Assembly.Statement.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.InXClass",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InXClass (τ : ℝ) (ϑ : ℝ → R2 → ℝ) (v : ℝ → R2 → R2) : Prop where\n\n  /-- The pair `(ϑ, v)` is locally Lipschitz on `[0, τ] × ℝ²`. -/\n  lip : LocallyLipschitzOn (Icc 0 τ ×ˢ univ) (fun z : ℝ × R2 ↦ (ϑ z.1 z.2, v z.1 z.2))\n\n  /-- The velocity is divergence-free almost everywhere on the slab. -/\n  divFree : ∀ᵐ z : ℝ × R2 ∂(volume.restrict (Icc 0 τ ×ˢ univ)), div2 (v z.1) z.2 = 0\n\n  /-- For almost every `t ∈ [0, τ]` both fields are in `L²` with `‖ϑ(t)‖₂ + ‖v(t)‖₂ ≤ M`. -/\n  energy : ∃ M : ℝ, ∀ᵐ t : ℝ ∂(volume.restrict (Icc 0 τ)),\n    MemLp (ϑ t) 2 (volume : Measure R2) ∧ MemLp (v t) 2 (volume : Measure R2) ∧\n      (eLpNorm (ϑ t) 2 (volume : Measure R2)).toReal\n        + (eLpNorm (v t) 2 (volume : Measure R2)).toReal ≤ M\n\n  /-- The spatial gradients of both fields are bounded by `L` almost everywhere on the slab. -/\n  gradBounded : ∃ L : ℝ, ∀ᵐ z : ℝ × R2 ∂(volume.restrict (Icc 0 τ ×ˢ univ)),\n    ‖fderiv ℝ (ϑ z.1) z.2‖ ≤ L ∧ ‖fderiv ℝ (v z.1) z.2‖ ≤ L",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Uniqueness.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.SolvesX",
+        "module": "AffineCore.Assembly.Statement.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.SolvesX",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SolvesX (τ : ℝ) (ϑ : ℝ → R2 → ℝ) (v : ℝ → R2 → R2) (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2)\n    (ϑ₀ : R2 → ℝ) (v₀ : R2 → R2) : Prop :=\n  InXClassX1 τ ϑ v fθ ∧ InXClassX2 τ ϑ v fu ∧ InXClassX3 ϑ v ϑ₀ v₀",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Uniqueness.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ClassicalInXClassStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.ClassicalInXClass"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ClassicalInXClassStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ClassicalInXClassStatement.proof : ClassicalInXClassStatement := by",
+            "line": 444
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/ClassicalInXClass.lean",
+            "fragment": "L444"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.LipschitzFieldFactsStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.LipschitzFieldFacts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.LipschitzFieldFactsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LipschitzFieldFactsStatement.proof : LipschitzFieldFactsStatement :=",
+            "line": 350
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/LipschitzFieldFacts.lean",
+            "fragment": "L350"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassSubLipschitzClass.proof",
+        "module": "AffineCore.Assembly.Proofs.XClassSubLipschitzClass"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassSubLipschitzClass.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem XClassSubLipschitzClass.proof : XClassSubLipschitzClass := by",
+            "line": 347
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassSubLipschitzClass.lean",
+            "fragment": "L347"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassUniquenessStatement",
+        "module": "AffineCore.Assembly.Statement.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassUniquenessStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def XClassUniquenessStatement : Prop :=\n  ∀ (T : ℝ) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),\n    ClassicalBoussinesq 1 T θ p u fu fθ →\n    (∀ T' < T, 0 < T' → InLipschitzClass 1 T' θ u fθ fu) →\n    SmoothForce T (fun z ↦ fθ z.1 z.2) → (∀ i : Fin 2, SmoothForce T (fun z ↦ (fu z.1 z.2) i)) →\n    (∃ R : ℝ, ∀ t ∈ Ico 0 T, ∀ x : R2, R < ‖x‖ →\n        θ t x = 0 ∧ curl2 (u t) x = 0 ∧ fθ t x = 0 ∧ fu t x = 0) →\n    ∀ τ : ℝ, 0 < τ → τ < T → ∀ (ϑ : ℝ → R2 → ℝ) (v : ℝ → R2 → R2),\n      InXClass τ ϑ v → SolvesX τ ϑ v fθ fu (θ 0) (u 0) →\n        ∀ t ∈ Icc 0 τ, ϑ t = θ t ∧ v t = u t",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Uniqueness.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassUniquenessStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.XClassUniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassUniquenessStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem XClassUniquenessStatement.proof (hsub : XClassSubLipschitzClass) :\n    XClassUniquenessStatement := by",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassUniqueness.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxUorth",
+        "module": "BoussinesqBlowup.Uniqueness.LipschitzSolutions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxUorth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniqueness_lipschitz_auxUorth (κ T' : ℝ) (hT' : 0 < T')\n    (θ θ' : ℝ → R2 → ℝ) (u u' : ℝ → R2 → R2) (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2)\n    (hfu : ContinuousOn (fun z : ℝ × R2 ↦ fu z.1 z.2) (Icc 0 T' ×ˢ univ))\n    (h : InLipschitzClass κ T' θ u fθ fu) (h' : InLipschitzClass κ T' θ' u' fθ fu)\n    (Fu : ℝ → R2 → R2) (hFu : ∀ τ x, Fu τ x =\n      (∑ i : Fin 2,\n        (-((∑ j : Fin 2, (u' (max 0 (min τ T')) x) j * pd j (fun y ↦ (u' (max 0 (min τ T')) y) i) x)\n          - (∑ j : Fin 2, (u (max 0 (min τ T')) x) j * pd j (fun y ↦ (u (max 0 (min τ T')) y) i) x)\n          - κ * (θ' (max 0 (min τ T')) x - θ (max 0 (min τ T')) x) *\n          (if i = 1 then 1 else 0))) • e i))\n    (G : ℝ) (hFm : Measurable (Function.uncurry Fu))\n    (hF2 : ∀ τ ∈ Icc 0 T', MemLp (Fu τ) 2 volume ∧ (eLpNorm (Fu τ) 2 volume).toReal ≤ G)\n    (s₁ s₂ : ℝ) (hs₁ : 0 ≤ s₁) (hs : s₁ ≤ s₂) (hs₂ : s₂ ≤ T')\n    (ψ : R2 → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hcψ : HasCompactSupport ψ) :\n  …",
+            "line": 1050,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+            "fragment": "L1050"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxEnergy",
+        "module": "BoussinesqBlowup.Uniqueness.LipschitzSolutions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz_auxEnergy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniqueness_lipschitz_auxEnergy (κ : ℝ) (M : NNReal) (u₁ u₂ : R2 → R2) (θ₁ θ₂ : R2 → ℝ)\n    (hu₁ : LipschitzWith M u₁) (hu₂ : LipschitzWith M u₂) (hθ₁ : LipschitzWith M θ₁)\n    (hθ₂ : LipschitzWith M θ₂) (hu₁2 : MemLp u₁ 2 volume) (hu₂2 : MemLp u₂ 2 volume)\n    (hθ₁2 : MemLp θ₁ 2 volume) (hθ₂2 : MemLp θ₂ 2 volume)\n    (hdiv₂ : ∀ᵐ x ∂(volume : Measure R2), div2 u₂ x = 0) :\n    2 * (∫ x, ∑ i : Fin 2,\n        (-((∑ j : Fin 2, (u₂ x) j * pd j (fun y ↦ (u₂ y) i) x)\n            - (∑ j : Fin 2, (u₁ x) j * pd j (fun y ↦ (u₁ y) i) x)\n            - κ * (θ₂ x - θ₁ x) * (if i = 1 then 1 else 0))) * ((u₂ x) i - (u₁ x) i))\n      + 2 * (∫ x, (advect u₁ θ₁ x - advect u₂ θ₂ x) * (θ₂ x - θ₁ x))\n      ≤ (8 * (M : ℝ) + |κ|) * ((∫ x, ∑ i : Fin 2, ((u₂ x) i - (u₁ x) i) ^ 2) +\n        ∫ x, (θ₂ x - θ₁ x) ^ 2) := by",
+            "line": 339
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+            "fragment": "L339"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.eq_zero_of_energy_increment",
+        "module": "BoussinesqBlowup.Uniqueness.LipschitzSolutions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.eq_zero_of_energy_increment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_of_energy_increment (T K : ℝ) (y φ : ℝ → ℝ) (hy : ∀ s ∈ Icc 0 T, 0 ≤ y s)\n    (hφ : IntegrableOn φ (Icc 0 T) volume)\n    (hincr : ∀ s ∈ Icc 0 T, y s - y 0 = 2 * ∫ τ in (0 : ℝ)..s, φ τ) (hy0 : y 0 = 0)\n    (hineq : ∀ τ ∈ Icc 0 T, 2 * φ τ ≤ K * y τ) :\n    ∀ s ∈ Icc 0 T, y s = 0 := by",
+            "line": 505
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+            "fragment": "L505"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz",
+        "module": "BoussinesqBlowup.Uniqueness.LipschitzSolutions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.uniqueness_lipschitz",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniqueness_lipschitz (κ T' : ℝ) (hT' : 0 < T')\n    (θ θ' : ℝ → R2 → ℝ) (u u' : ℝ → R2 → R2) (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2)\n    (hfu : ContinuousOn (fun z : ℝ × R2 ↦ fu z.1 z.2) (Icc 0 T' ×ˢ univ))\n    (h : InLipschitzClass κ T' θ u fθ fu) (h' : InLipschitzClass κ T' θ' u' fθ fu)\n    (h0 : θ' 0 = θ 0) (h0' : u' 0 = u 0) :\n    ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t := by",
+            "line": 1240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+            "fragment": "L1240"
+          }
+        }
+      }
+    }
+  ]
+}

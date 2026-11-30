@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "informal-power-ode",
+  "title": "Finite-time blowup for a superlinear ordinary differential equation",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-informal-power-ode",
+  "pdf": {
+    "file_name": "informal-power-ode.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "informal-power-ode/index.html",
+    "mount": "informal-power-ode",
+    "link_text": "Open the annotated PDF"
+  }
+}

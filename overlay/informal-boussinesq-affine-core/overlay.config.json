@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "informal-boussinesq-affine-core",
+  "title": "Forced Boussinesq blowup from an explicit datum",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-informal-boussinesq-affine-core",
+  "pdf": {
+    "file_name": "informal-boussinesq-affine-core.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "informal-boussinesq-affine-core/index.html",
+    "mount": "informal-boussinesq-affine-core",
+    "link_text": "Open the annotated PDF"
+  }
+}

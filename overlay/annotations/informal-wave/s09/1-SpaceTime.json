@@ -1,0 +1,386 @@
+{
+  "id": "informal-wave:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Calculus in space-time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116498, 0.083773, 0.303427, 0.060402]
+      },
+      "title": "Section 9: Calculus in space-time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.083773, 0.419925, 0.083773, 0.419925, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.381941, 0.119607, 0.381941, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.SpaceTime",
+        "module": "PDE.Common.Euclidean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.SpaceTime",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev SpaceTime (n : ℕ) : Type :=\n  ℝ^(n + 1)",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Common/Euclidean.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Common.timeSpaceCons",
+        "module": "PDE.Common.Euclidean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Common.timeSpaceCons",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def timeSpaceCons {n : ℕ} (t : ℝ) (x : ℝ^n) : ℝ^(n + 1) :=\n  WithLp.toLp 2 (Matrix.vecCons t x)",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Common/Euclidean.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Common.spatialPartCLM",
+        "module": "PDE.Common.Euclidean"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Common.spatialPartCLM",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def spatialPartCLM (n : ℕ) :\n    SpaceTime n →L[ℝ] ℝ^n :=\n  (PiLp.continuousLinearEquiv 2 ℝ\n      (fun _ : Fin n ↦ ℝ)).symm.toContinuousLinearMap.comp\n    (ContinuousLinearMap.pi fun i : Fin n ↦ EuclideanSpace.proj i.succ)",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Common/Euclidean.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PDE.partialDeriv\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (i : Fin n) (f : ℝ^n → E) (x : ℝ^n) : E :=\n  fderiv ℝ f x (EuclideanSpace.single i (1 : ℝ))",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv_partialDeriv_comm_at",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv_partialDeriv_comm_at",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_partialDeriv_comm_at\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : ℝ^n → E} (i j : Fin n)\n    {x : ℝ^n} (hf : ContDiffAt ℝ 2 f x) :\n    (∂[i] (fun y ↦ (∂[j] f) y)) x =\n      (∂[j] (fun y ↦ (∂[i] f) y)) x := by",
+            "line": 465
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L465"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv_mul",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_mul {A : Type*} [NormedCommRing A] [NormedAlgebra ℝ A]\n    {i : Fin n} {f g : ℝ^n → A}\n    {x : ℝ^n}\n    (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :\n    (∂[i] (fun y ↦ f y * g y)) x =\n      (∂[i] f) x * g x + f x * (∂[i] g) x := by",
+            "line": 335
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.contDiff_partialDeriv_of_succ",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.contDiff_partialDeriv_of_succ",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_partialDeriv_of_succ\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {m : ℕ} {i : Fin n} {f : ℝ^n → E}\n    (hf : ContDiff ℝ (m + 1) f) :\n    ContDiff ℝ m (fun x ↦ (∂[i] f) x) :=",
+            "line": 801
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L801"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv_timeSpaceCons_spatial",
+        "module": "PDE.FDeriv.SpaceTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv_timeSpaceCons_spatial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_timeSpaceCons_spatial\n    (i : Fin n) (u : ℝ^(n + 1) → E) (t : ℝ) (x : ℝ^n)\n    (hu : DifferentiableAt ℝ u (timeSpaceCons t x)) :\n    (∂[i] (fun y ↦ u (timeSpaceCons t y))) x =\n      (∂[i.succ] u) (timeSpaceCons t x) := by",
+            "line": 318
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/SpaceTime.lean",
+            "fragment": "L318"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.hasDerivAt_timeSpaceCons",
+        "module": "PDE.FDeriv.SpaceTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.hasDerivAt_timeSpaceCons",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_timeSpaceCons\n    (u : ℝ^(n + 1) → E) (t : ℝ) (x : ℝ^n)\n    (hu : DifferentiableAt ℝ u (timeSpaceCons t x)) :\n    HasDerivAt (fun s ↦ u (timeSpaceCons s x))\n      ((∂[0] u) (timeSpaceCons t x)) t := by",
+            "line": 335
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/SpaceTime.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Common.exists_norm_le_on_timeSpaceCylinder",
+        "module": "PDE.FDeriv.SpaceTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Common.exists_norm_le_on_timeSpaceCylinder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_norm_le_on_timeSpaceCylinder\n    {n : ℕ} {E : Type*} [NormedAddCommGroup E]\n    (f : ℝ^(n + 1) → E) (hf : Continuous f)\n    (a b : ℝ) (c : ℝ^n) (r : ℝ) :\n    ∃ C : ℝ, 0 ≤ C ∧\n      ∀ t ∈ Set.Icc a b, ∀ x ∈ Metric.closedBall c r,\n        ‖f (timeSpaceCons (n := n) t x)‖ ≤ C := by",
+            "line": 134
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/SpaceTime.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_mul_partialDeriv_eq_neg",
+        "module": "PDE.Analysis.Integration.CompactByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_mul_partialDeriv_eq_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_mul_partialDeriv_eq_neg {f g : ℝ^n → 𝕜} (i : Fin n)\n    (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) (hcompact : HasCompactSupport f) :\n    (∫ x, f x * ∂[i] g x) = -∫ x, ∂[i] f x * g x :=",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/CompactByParts.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.DistributionTheory.integral_partialDeriv_eq_zero_of_hasCompactSupport",
+        "module": "PDE.DistributionTheory.TestFunction.IntegrationByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.DistributionTheory.integral_partialDeriv_eq_zero_of_hasCompactSupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_partialDeriv_eq_zero_of_hasCompactSupport\n    {F : ℝ^n → ℝ} (i : Fin n)\n    (hF : ContDiff ℝ 1 F) (hcompact : HasCompactSupport F) :\n    ∫ x, (∂[i] F) x = 0 := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/DistributionTheory/TestFunction/IntegrationByParts.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.contDiff_quadratic_difference_potential",
+        "module": "PDE.Hyperbolic.NonlinearWave.Stability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.contDiff_quadratic_difference_potential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem contDiff_quadratic_difference_potential :\n    ContDiff ℝ 1 (fun z : ℝ ↦ z ^ 2 / 2) := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/Stability.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    }
+  ]
+}

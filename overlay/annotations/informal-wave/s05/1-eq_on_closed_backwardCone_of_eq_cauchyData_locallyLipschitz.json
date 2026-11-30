@@ -1,0 +1,847 @@
+{
+  "id": "informal-wave:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Finite speed of propagation: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.117158, 0.400434, 0.361066, 0.060401]
+      },
+      "title": "Section 5: Finite speed of propagation",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.400434, 0.478224, 0.400434, 0.478224, 0.431314, 0.153798, 0.431314],
+            [0.117158, 0.436267, 0.391251, 0.436267, 0.391251, 0.460835, 0.117158, 0.460835]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.eq_on_closed_backwardCone_of_eq_cauchyData_locallyLipschitz",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.eq_on_closed_backwardCone_of_eq_cauchyData_locallyLipschitz",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_on_closed_backwardCone_of_eq_cauchyData_locallyLipschitz {f : ℝ → ℝ}\n    {u v : ℝ^(n + 1) → ℝ} (hf : LocallyLipschitz f) (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v)\n    (c : ℝ^n) {a T : ℝ}\n    (huwave : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), waveOperator (n := n) u\n      (timeSpaceCons t x) = -f (u (timeSpaceCons t x)))\n    (hvwave : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), waveOperator (n := n) v\n      (timeSpaceCons t x) = -f (v (timeSpaceCons t x)))\n    (hposition : ∀ x ∈ Metric.closedBall c (T - a), u (timeSpaceCons a x) = v (timeSpaceCons a x))\n    (hvelocity : ∀ x ∈ Metric.closedBall c (T - a), (∂[0] u) (timeSpaceCons a x) =\n      (∂[0] v) (timeSpaceCons a x)) :\n    ∀ t ∈ Icc a T, ∀ x ∈ Metric.closedBall c (T - t), u (timeSpaceCons t x) =\n      v (timeSpaceCons t x) := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Uniqueness.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.eq_on_closed_backwardCone_of_eq_cauchyData_lipschitzOn",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.eq_on_closed_backwardCone_of_eq_cauchyData_lipschitzOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_on_closed_backwardCone_of_eq_cauchyData_lipschitzOn {K : NNReal} {f : ℝ → ℝ} {s : Set ℝ}\n    {u v : ℝ^(n + 1) → ℝ} (hf : LipschitzOnWith K f s) (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v)\n    (c : ℝ^n) {a T : ℝ}\n    (huwave : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), waveOperator (n := n) u\n      (timeSpaceCons t x) = -f (u (timeSpaceCons t x)))\n    (hvwave : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), waveOperator (n := n) v\n      (timeSpaceCons t x) = -f (v (timeSpaceCons t x)))\n    (hus : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), u (timeSpaceCons t x) ∈ s)\n    (hvs : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), v (timeSpaceCons t x) ∈ s)\n    (hposition : ∀ x ∈ Metric.closedBall c (T - a), u (timeSpaceCons a x) = v (timeSpaceCons a x))\n    (hvelocity : ∀ x ∈ Metric.closedBall c (T - a), (∂[0] u) (timeSpaceCons a x) =\n      (∂[0] v) (timeSpaceCons a x)) :\n    ∀ t ∈ Icc a T, ∀ x ∈ Metric.closedBall c (T - t), u (timeSpaceCons t x) =\n      v (timeSpaceCons t x) := by",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Uniqueness.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.eq_on_closed_backwardCone_of_eq_cauchyData_semilinear",
+        "module": "PDE.Hyperbolic.NonlinearWave.DomainOfDependence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.eq_on_closed_backwardCone_of_eq_cauchyData_semilinear",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_on_closed_backwardCone_of_eq_cauchyData_semilinear [Fact (0 < n)] {K : NNReal}\n    {f : ℝ → ℝ} {u v : ℝ^(n + 1) → ℝ} (hf : LipschitzWith K f) (hu : ContDiff ℝ 2 u)\n    (hv : ContDiff ℝ 2 v) (c : ℝ^n) {a T : ℝ}\n    (huwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) u p + f (u p) = 0)\n    (hvwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) v p + f (v p) = 0)\n    (hposition : ∀ x ∈ Metric.closedBall c (T - a), u (PDE.Common.timeSpaceCons (n := n) a x) =\n      v (PDE.Common.timeSpaceCons (n := n) a x))\n    (hvelocity : ∀ x ∈ Metric.closedBall c (T - a),\n      (∂[0] u) (PDE.Common.timeSpaceCons (n := n) a x) =\n      (∂[0] v) (PDE.Common.timeSpaceCons (n := n) a x)) :\n    ∀ t ∈ Set.Icc a T, ∀ x ∈ Metric.closedBall c (T - t),\n      u (PDE.Common.timeSpaceCons (n := n) t x) = v (PDE.Common.timeSpaceCons (n := n) t x) := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DomainOfDependence.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearBackwardConeEnergy_sub_le_exp",
+        "module": "PDE.Hyperbolic.NonlinearWave.DomainOfDependence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearBackwardConeEnergy_sub_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearBackwardConeEnergy_sub_le_exp [Fact (0 < n)] {K : NNReal} {f : ℝ → ℝ}\n    {u v : ℝ^(n + 1) → ℝ} (hf : LipschitzWith K f) (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v)\n    (c : ℝ^n) {a T : ℝ}\n    (huwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) u p + f (u p) = 0)\n    (hvwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) v p + f (v p) = 0)\n    {t : ℝ} (ht : t ∈ Set.Ico a T) :\n    semilinearBackwardConeEnergy (n := n) (fun z : ℝ ↦ z ^ 2 / 2) (fun p ↦ u p - v p) c T t ≤\n      semilinearBackwardConeEnergy (n := n) (fun z : ℝ ↦ z ^ 2 / 2) (fun p ↦ u p - v p) c T a *\n      Real.exp ((1 + (K : ℝ)) * (t - a)) :=",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DomainOfDependence.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearBackwardConeEnergy_sub_eq_zero_of_eq_cauchyData",
+        "module": "PDE.Hyperbolic.NonlinearWave.DomainOfDependence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearBackwardConeEnergy_sub_eq_zero_of_eq_cauchyData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearBackwardConeEnergy_sub_eq_zero_of_eq_cauchyData [Fact (0 < n)] {K : NNReal}\n    {f : ℝ → ℝ} {u v : ℝ^(n + 1) → ℝ} (hf : LipschitzWith K f) (hu : ContDiff ℝ 2 u)\n    (hv : ContDiff ℝ 2 v) (c : ℝ^n) {a T : ℝ}\n    (huwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) u p + f (u p) = 0)\n    (hvwave : ∀ t ∈ Set.Ico a T, ∀ x ∈ Metric.ball c (T - t),\n      let p := PDE.Common.timeSpaceCons (n := n) t x; waveOperator (n := n) v p + f (v p) = 0)\n    (hposition : ∀ x ∈ Metric.closedBall c (T - a), u (PDE.Common.timeSpaceCons (n := n) a x) =\n      v (PDE.Common.timeSpaceCons (n := n) a x))\n    (hvelocity : ∀ x ∈ Metric.closedBall c (T - a),\n      (∂[0] u) (PDE.Common.timeSpaceCons (n := n) a x) =\n      (∂[0] v) (PDE.Common.timeSpaceCons (n := n) a x)) {t : ℝ} (ht : t ∈ Set.Ico a T) :\n    semilinearBackwardConeEnergy (n := n) (fun z : ℝ ↦ z ^ 2 / 2) (fun p ↦ u p - v p) c T t =\n      0 := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DomainOfDependence.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.abs_semilinearWaveEnergyBalanceResidual_sub_le",
+        "module": "PDE.Hyperbolic.NonlinearWave.Stability"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.abs_semilinearWaveEnergyBalanceResidual_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_semilinearWaveEnergyBalanceResidual_sub_le {K : NNReal} {f : ℝ → ℝ}\n    {u v : ℝ^(n + 1) → ℝ} (hf : LipschitzWith K f) (hu : ContDiff ℝ 2 u) (hv : ContDiff ℝ 2 v)\n    {p : ℝ^(n + 1)} (huwave : waveOperator (n := n) u p + f (u p) = 0)\n    (hvwave : waveOperator (n := n) v p + f (v p) = 0) :\n    |semilinearWaveEnergyBalanceResidual (n := n) (fun z : ℝ ↦ z ^ 2 / 2) (fun q ↦ u q - v q) p| ≤\n      (1 + (K : ℝ)) *\n      semilinearWaveEnergyDensity (n := n) (fun z : ℝ ↦ z ^ 2 / 2) (fun q ↦ u q - v q) p := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/Stability.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearBackwardConeEnergy",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearBackwardConeEnergy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def semilinearBackwardConeEnergy (V : ℝ → ℝ) (u : ℝ^(n + 1) → ℝ) (c : ℝ^n)\n    (T t : ℝ) : ℝ :=\n  backwardConeEnergy (n := n) u c T t +\n    ballIntegral n (fun y ↦ V (u (PDE.Common.timeSpaceCons (n := n) t y))) c (T - t)",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/Basic.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.hasDerivAt_semilinearBackwardConeEnergy",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.Transport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.hasDerivAt_semilinearBackwardConeEnergy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_semilinearBackwardConeEnergy [Fact (0 < n)]\n    {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ} (hV : ContDiff ℝ 1 V) (hu : ContDiff ℝ 2 u)\n    (c : ℝ^n) (T : ℝ) {t : ℝ} (ht : t < T) :\n    HasDerivAt (semilinearBackwardConeEnergy (n := n) V u c T)\n      (ballIntegral n\n          (fun x ↦ semilinearWaveEnergyBalanceResidual (n := n) V u\n            (PDE.Common.timeSpaceCons (n := n) t x)) c (T - t) +\n        sphereIntegral n (semilinearWaveConeBoundaryFlux (n := n) V u c t) c (T - t)) t := by",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/Transport.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveConeBoundaryFlux",
+        "module": "PDE.Hyperbolic.Classical.EnergyFinitePropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveConeBoundaryFlux",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def classicalWaveConeBoundaryFlux (u : ℝ^(n + 1) → ℝ) (c : ℝ^n) (t : ℝ)\n    (y : ℝ^n) : ℝ :=\n  let p := PDE.Common.timeSpaceCons (n := n) t y\n  (∂[0] u) p * inner ℝ (classicalWaveSpatialGradient (n := n) u p)\n      (NormedSpace.normalize (y - c)) -\n    classicalWaveEnergyDensity (n := n) u p",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyFinitePropagation.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveConeBoundaryFlux_nonpos",
+        "module": "PDE.Hyperbolic.Classical.EnergyFinitePropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveConeBoundaryFlux_nonpos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classicalWaveConeBoundaryFlux_nonpos (u : ℝ^(n + 1) → ℝ) (c y : ℝ^n) {r t : ℝ}\n    (hr : 0 < r) (hy : y ∈ Metric.sphere c r) :\n    classicalWaveConeBoundaryFlux (n := n) u c t y ≤ 0 := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyFinitePropagation.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.deriv_semilinearBackwardConeEnergy_le",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.EnergyGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.deriv_semilinearBackwardConeEnergy_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deriv_semilinearBackwardConeEnergy_le [Fact (0 < n)] {W : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ}\n    (hW : ContDiff ℝ 1 W) (hu : ContDiff ℝ 2 u) (c : ℝ^n) (T : ℝ) {t C : ℝ} (ht : t < T)\n    (hWnonneg : ∀ x ∈ Metric.closedBall c (T - t), 0 ≤ W (u (timeSpaceCons t x)))\n    (hbound : ∀ x ∈ Metric.ball c (T - t), semilinearWaveEnergyBalanceResidual W u\n      (timeSpaceCons t x) ≤ C * semilinearWaveEnergyDensity W u (timeSpaceCons t x)) :\n    deriv (semilinearBackwardConeEnergy W u c T) t ≤\n      C * semilinearBackwardConeEnergy W u c T t := by",
+            "line": 38
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/EnergyGrowth.lean",
+            "fragment": "L38"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearBackwardConeEnergy_le_exp",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.EnergyGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearBackwardConeEnergy_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearBackwardConeEnergy_le_exp [Fact (0 < n)] {W : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ}\n    (hW : ContDiff ℝ 1 W) (hu : ContDiff ℝ 2 u) (c : ℝ^n) {a T C : ℝ}\n    (hWnonneg : ∀ s ∈ Icc a T, ∀ x ∈ Metric.closedBall c (T - s), 0 ≤ W (u (timeSpaceCons s x)))\n    (hbound : ∀ s ∈ Ico a T, ∀ x ∈ Metric.ball c (T - s), semilinearWaveEnergyBalanceResidual W u\n      (timeSpaceCons s x) ≤ C * semilinearWaveEnergyDensity W u (timeSpaceCons s x))\n    {t : ℝ} (ht : t ∈ Ico a T) :\n    semilinearBackwardConeEnergy W u c T t ≤\n      semilinearBackwardConeEnergy W u c T a * Real.exp (C * (t - a)) := by",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/EnergyGrowth.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.quadraticConeEnergy_le_exp",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.QuadraticEnergy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.quadraticConeEnergy_le_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem quadraticConeEnergy_le_exp [Fact (0 < n)] {w : ℝ^(n + 1) → ℝ} (hw : ContDiff ℝ 2 w)\n    (c : ℝ^n) {a T C : ℝ}\n    (hbound : ∀ t ∈ Ico a T, ∀ x ∈ Metric.ball c (T - t), semilinearWaveEnergyBalanceResidual\n      (fun z : ℝ ↦ z ^ 2 / 2) w (timeSpaceCons t x) ≤\n      C * semilinearWaveEnergyDensity (fun z : ℝ ↦ z ^ 2 / 2) w (timeSpaceCons t x))\n    {t : ℝ} (ht : t ∈ Ico a T) :\n    semilinearBackwardConeEnergy (fun z : ℝ ↦ z ^ 2 / 2) w c T t ≤\n      semilinearBackwardConeEnergy (fun z : ℝ ↦ z ^ 2 / 2) w c T a * Real.exp (C * (t - a)) :=",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/QuadraticEnergy.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearBackwardConeEnergy_initial_eq_zero",
+        "module": "PDE.Hyperbolic.NonlinearWave.FinitePropagation.Vanishing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearBackwardConeEnergy_initial_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearBackwardConeEnergy_initial_eq_zero {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ}\n    (hVzero : V 0 = 0) (hu : ContDiff ℝ 2 u) (c : ℝ^n) {a T : ℝ}\n    (hpos : ∀ x ∈ Metric.closedBall c (T - a), u (PDE.Common.timeSpaceCons (n := n) a x) = 0)\n    (hvel : ∀ x ∈ Metric.closedBall c (T - a),\n      (∂[0] u) (PDE.Common.timeSpaceCons (n := n) a x) = 0) :\n    semilinearBackwardConeEnergy (n := n) V u c T a = 0 := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/FinitePropagation/Vanishing.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.eq_zero_on_closed_backwardCone_of_energy_eq_zero",
+        "module": "PDE.Hyperbolic.Classical.EnergyFinitePropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.eq_zero_on_closed_backwardCone_of_energy_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_on_closed_backwardCone_of_energy_eq_zero\n    {u : ℝ^(n + 1) → ℝ} (hu : ContDiff ℝ 2 u) (c : ℝ^n) {a T : ℝ}\n    (hpos : ∀ x ∈ Metric.closedBall c (T - a), u (PDE.Common.timeSpaceCons (n := n) a x) = 0)\n    (henergyZero : ∀ t ∈ Set.Ico a T, backwardConeEnergy (n := n) u c T t = 0) :\n    ∀ t ∈ Set.Icc a T, ∀ x ∈ Metric.closedBall c (T - t),\n      u (PDE.Common.timeSpaceCons (n := n) t x) = 0 := by",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyFinitePropagation.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.hasDerivAt_backwardConeEnergy",
+        "module": "PDE.Hyperbolic.Classical.MovingBallTransport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.hasDerivAt_backwardConeEnergy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_backwardConeEnergy [Fact (0 < n)] {u : ℝ^(n + 1) → ℝ} (hu : ContDiff ℝ 2 u)\n    (c : ℝ^n) (T : ℝ) {t : ℝ} (ht : t < T) :\n    HasDerivAt (backwardConeEnergy (n := n) u c T) (ballIntegral n\n      (fun x ↦ classicalWaveEnergyBalanceResidual u (timeSpaceCons t x)) c (T - t) +\n      sphereIntegral n (classicalWaveConeBoundaryFlux u c t) c (T - t)) t := by",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/MovingBallTransport.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_ballIntegral_shrinking",
+        "module": "PDE.Analysis.Calculus.MovingBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_ballIntegral_shrinking",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_ballIntegral_shrinking\n    [Fact (0 < n)]\n    (f : ℝ → ℝ^n → ℝ)\n    (hf : ContDiff ℝ 1 (Function.uncurry f))\n    (c : ℝ^n) (T : ℝ) {t : ℝ}\n    (hr : 0 < T - t) :\n    HasDerivAt\n      (fun s ↦ ballIntegral n (f s) c (T - s))\n      (ballIntegral n\n          (fun x ↦\n            fderiv ℝ (Function.uncurry f) (t, x)\n              ((1 : ℝ), (0 : ℝ^n)))\n          c (T - t) -\n        sphereIntegral n (f t) c (T - t))\n  …",
+            "line": 185,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/MovingBall.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_ballIntegral_moving",
+        "module": "PDE.Analysis.Calculus.MovingBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_ballIntegral_moving",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_ballIntegral_moving\n    [Fact (0 < n)]\n    (f : ℝ → ℝ^n → ℝ)\n    (hf : ContDiff ℝ 1 (Function.uncurry f))\n    (c : ℝ^n) (ρ : ℝ → ℝ) {t ρ' : ℝ}\n    (hρ : HasDerivAt ρ ρ' t) (hr : 0 < ρ t) :\n    HasDerivAt\n      (fun s ↦ ballIntegral n (f s) c (ρ s))\n      (ballIntegral n\n          (fun x ↦\n            fderiv ℝ (Function.uncurry f) (t, x)\n              ((1 : ℝ), (0 : ℝ^n)))\n          c (ρ t) +\n        ρ' * sphereIntegral n (f t) c (ρ t))\n  …",
+            "line": 134,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/MovingBall.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.ballIntegral_divergence_eq_sphereIntegral_normal_flux",
+        "module": "PDE.Analysis.Calculus.EuclideanBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.ballIntegral_divergence_eq_sphereIntegral_normal_flux",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ballIntegral_divergence_eq_sphereIntegral_normal_flux\n    [Fact (0 < n)]\n    (F : Fin n → ℝ^n → ℝ)\n    (hF : ∀ i, ContDiff ℝ 1 (F i))\n    (c : ℝ^n) {r : ℝ} (hr : 0 < r) :\n    ballIntegral n\n        (fun x ↦\n          ∑ i : Fin n, (∂[i] (F i)) x)\n        c r =\n      sphereIntegral n\n        (fun x ↦\n          ∑ i : Fin n,\n            F i x * (NormedSpace.normalize (x - c)) i)\n        c r := by",
+            "line": 457
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/EuclideanBall.lean",
+            "fragment": "L457"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_ballIntegral_radius",
+        "module": "PDE.Analysis.Calculus.EuclideanBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_ballIntegral_radius",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_ballIntegral_radius\n    [Fact (0 < n)]\n    (G : ℝ^n → ℝ) (hG : Continuous G)\n    (c : ℝ^n) {r : ℝ} (hr : 0 < r) :\n    HasDerivAt (ballIntegral n G c) (sphereIntegral n G c r) r := by",
+            "line": 421
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/EuclideanBall.lean",
+            "fragment": "L421"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.ballIntegral",
+        "module": "PDE.Analysis.Integration.EuclideanBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.ballIntegral",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ballIntegral (n : ℕ)\n    (u : ℝ^n → ℝ) (x : ℝ^n) (r : ℝ) : ℝ :=\n  ∫ y in Metric.ball x r, u y ∂(volume : Measure (ℝ^n))",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/EuclideanBall.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.sphereIntegral",
+        "module": "PDE.Analysis.Integration.EuclideanBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.sphereIntegral",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def sphereIntegral (n : ℕ)\n    (u : ℝ^n → ℝ) (x : ℝ^n) (r : ℝ) : ℝ :=\n  |r| ^ (n - 1) *\n    ∫ ω, u (x + r • (ω : ℝ^n))\n      ∂((volume : Measure (ℝ^n)).toSphere)",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/EuclideanBall.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.coarea_formula_ball",
+        "module": "PDE.Analysis.Integration.EuclideanBall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.coarea_formula_ball",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem coarea_formula_ball {n : ℕ} [Fact (0 < n)]\n    (u : ℝ^n → ℝ) (x : ℝ^n) (r : ℝ)\n    (hu : IntegrableOn u (Metric.ball x r) (volume : Measure (ℝ^n))) :\n    ballIntegral n u x r =\n      ∫ ρ in Set.Icc 0 r, sphereIntegral n u x ρ := by",
+            "line": 310
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/EuclideanBall.lean",
+            "fragment": "L310"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_polar_addHaar_iterated",
+        "module": "PDE.Analysis.Integration.Polar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_polar_addHaar_iterated",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_polar_addHaar_iterated\n    (μ : Measure E) [μ.IsAddHaarMeasure] (g : E → F)\n    (hg : Integrable g μ) :\n    (∫ x : E, g x ∂μ) =\n      ∫ r in Set.Ioi (0 : ℝ),\n        r ^ (Module.finrank ℝ E - 1) •\n          ∫ ω : Metric.sphere (0 : E) 1, g (r • (ω : E)) ∂μ.toSphere := by",
+            "line": 245
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/Polar.lean",
+            "fragment": "L245"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.le_gronwallBound_of_hasDerivWithinAt_le",
+        "module": "PDE.Analysis.Evolution.Core.Gronwall"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.le_gronwallBound_of_hasDerivWithinAt_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_gronwallBound_of_hasDerivWithinAt_le\n    {e de : ℝ → ℝ} {a b δ K ε : ℝ}\n    (he : ∀ t ∈ Set.Icc a b,\n      HasDerivWithinAt e (de t) (Set.Icc a b) t)\n    (ha : e a ≤ δ)\n    (hbound : ∀ t ∈ Set.Icc a b, de t ≤ K * e t + ε) :\n    ∀ t ∈ Set.Icc a b,\n      e t ≤ gronwallBound δ K ε (t - a) := by",
+            "line": 426
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Core/Gronwall.lean",
+            "fragment": "L426"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.IsSolutionBefore.eq_zero_of_norm_gt",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.FinitePropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.IsSolutionBefore.eq_zero_of_norm_gt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsSolutionBefore.eq_zero_of_norm_gt {f : ℝ → ℝ} (hf : LocallyLipschitz f) (hf0 : f 0 = 0)\n    {g h : ℝ^n → ℝ} {R T : ℝ} {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore f g h T u)\n    (hg : ∀ x, R < ‖x‖ → g x = 0) (hh : ∀ x, R < ‖x‖ → h x = 0) {t : ℝ} (ht : t ∈ Ico 0 T) (x : ℝ^n)\n    (hx : R + t < ‖x‖) :\n    u (timeSpaceCons t x) = 0 := by",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/FinitePropagation.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.exists_contDiff_eventuallyEq_before",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.exists_contDiff_eventuallyEq_before",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_contDiff_eventuallyEq_before {m : ℕ∞} {u : ℝ^(n + 1) → ℝ} {S T : ℝ}\n    (hu : ContDiffOn ℝ m u {p | p 0 < T}) (hST : S < T) :\n    ∃ v : ℝ^(n + 1) → ℝ, ContDiff ℝ m v ∧ ∀ p : ℝ^(n + 1), p 0 ≤ S → v =ᶠ[𝓝 p] u := by",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Uniqueness.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.exists_contDiff_eqOn_forward",
+        "module": "PDE.Hyperbolic.Classical.ForwardLocalization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.exists_contDiff_eqOn_forward",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_contDiff_eqOn_forward {m : ℕ∞} {u : ℝ^(n + 1) → ℝ}\n    (hu : ContDiffOn ℝ m u {p | 0 < p 0}) {a : ℝ} (ha : 0 < a) :\n    ∃ v : ℝ^(n + 1) → ℝ, ContDiff ℝ m v ∧ EqOn v u {p | a ≤ p 0} := by",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/ForwardLocalization.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.waveOperator_congr_nhds",
+        "module": "PDE.Hyperbolic.Classical.ForwardLocalization"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.waveOperator_congr_nhds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem waveOperator_congr_nhds {u v : ℝ^(n + 1) → ℝ} {p : ℝ^(n + 1)} (h : u =ᶠ[𝓝 p] v) :\n    waveOperator u p = waveOperator v p := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/ForwardLocalization.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.IsSolutionBefore.exists_compact_representative",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.FinitePropagation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.IsSolutionBefore.exists_compact_representative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsSolutionBefore.exists_compact_representative {f : ℝ → ℝ} (hf : LocallyLipschitz f)\n    (hf0 : f 0 = 0) {g h : ℝ^n → ℝ} {R S T : ℝ} {u : ℝ^(n + 1) → ℝ}\n    (hu : IsSolutionBefore f g h T u) (hg : ∀ x, R < ‖x‖ → g x = 0)\n    (hh : ∀ x, R < ‖x‖ → h x = 0) (hR : 0 < R) (hS : 0 < S) (hST : S < T) :\n    ∃ U : ℝ^(n + 1) → ℝ, ContDiff ℝ 2 U ∧\n      (∀ t x, R + S + 1 < ‖x‖ → U (timeSpaceCons t x) = 0) ∧\n      (∀ t ∈ Ioo 0 S, ∀ x, U =ᶠ[𝓝 (timeSpaceCons t x)] u) ∧\n      (∀ x, U (timeSpaceCons 0 x) = g x) ∧ ∀ x, (∂[0] U) (timeSpaceCons 0 x) = h x := by",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/FinitePropagation.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    }
+  ]
+}

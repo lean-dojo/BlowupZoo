@@ -971,8 +971,6 @@ function showPanel(n) {
   x.addEventListener('click', function () { P.hidden = true; select(-1); });
   P.appendChild(x);
   P.appendChild(crumbs(n));
-  P.appendChild(el('div', 'k', kindLine(n) + (n.k === 'root' || n.k === 'stage'
-    ? (S.route === 'paper' ? ' · Original paper' : ' · Lean') : '')));
   var h1 = el('h1'), no = numberEl(n, n.k === 'stage' && !n.bg ? 'Step ' : '');
   if (no) h1.appendChild(no);
   if (plain(titleOf(n)).length > 64) h1.className = 'long';
@@ -1557,7 +1555,6 @@ function tourGo(k) {
   var n = N[T[k].node], box = clear(dom.tour);
   if (k > 0) n._open = true;
   box.hidden = false;
-  box.appendChild(el('div', 'k', 'The proof in ' + steps() + ' steps · ' + (k === 0 ? 'the theorem' : 'step ' + N[T[k].node].num + ' of ' + steps())));
   box.appendChild(rich(T[k].title, el('h2')));
   box.appendChild(rich(T[k].text, el('p')));
   var nav = el('div', 'nav');

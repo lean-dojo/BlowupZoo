@@ -1,0 +1,359 @@
+{
+  "id": "informal-wave:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, The horizon: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.31323, 0.239326, 0.060402]
+      },
+      "title": "Section 7: The horizon",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.31323, 0.29967, 0.31323, 0.29967, 0.344111, 0.153798, 0.344111],
+            [0.116516, 0.349064, 0.355842, 0.349064, 0.355842, 0.373632, 0.116516, 0.373632]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.deriv_momentum_div_mass",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.Concavity.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.deriv_momentum_div_mass",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deriv_momentum_div_mass\n    {I P : ℝ → ℝ} {t : ℝ}\n    (hI : HasDerivAt I (P t) t)\n    (hP : DifferentiableAt ℝ P t)\n    (hpos : 0 < I t) :\n    deriv (fun s ↦ P s / I s) t =\n      (deriv P t * I t - P t * P t) / I t ^ 2 := by",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/Concavity/Basic.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.mul_sq_le_deriv_momentum_div_mass",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.Concavity.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.mul_sq_le_deriv_momentum_div_mass",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mul_sq_le_deriv_momentum_div_mass\n    {I P : ℝ → ℝ} {a b t : ℝ}\n    (hb : 0 ≤ b)\n    (hI : HasDerivAt I (P t) t)\n    (hP : DifferentiableAt ℝ P t)\n    (hpos : 0 < I t)\n    (hconcavity :\n      (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    a * (P t / I t) ^ 2 ≤ deriv (fun s ↦ P s / I s) t := by",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/Concavity/Basic.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.monotoneOn_of_mul_sq_le_deriv",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.monotoneOn_of_mul_sq_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem monotoneOn_of_mul_sq_le_deriv {y : ℝ → ℝ} {a t₀ T : ℝ}\n    (ha : 0 ≤ a) (hy_cont : ContinuousOn y (Icc t₀ T))\n    (hy_diff : DifferentiableOn ℝ y (Ioo t₀ T))\n    (hy_deriv : ∀ t ∈ Ioo t₀ T, a * y t ^ 2 ≤ deriv y t) :\n    MonotoneOn y (Icc t₀ T) := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticGrowth.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.pos_of_mem_Icc_of_mul_sq_le_deriv",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.pos_of_mem_Icc_of_mul_sq_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pos_of_mem_Icc_of_mul_sq_le_deriv {y : ℝ → ℝ} {a t₀ T : ℝ}\n    (ha : 0 ≤ a) (hy₀ : 0 < y t₀)\n    (hy_cont : ContinuousOn y (Icc t₀ T))\n    (hy_diff : DifferentiableOn ℝ y (Ioo t₀ T))\n    (hy_deriv : ∀ t ∈ Ioo t₀ T, a * y t ^ 2 ≤ deriv y t)\n    {t : ℝ} (ht : t ∈ Icc t₀ T) :\n    0 < y t := by",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticGrowth.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.inv_le_initial_inv_sub",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.inv_le_initial_inv_sub",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inv_le_initial_inv_sub {y : ℝ → ℝ} {a t₀ T : ℝ}\n    (ha : 0 ≤ a) (hy₀ : 0 < y t₀)\n    (hy_cont : ContinuousOn y (Icc t₀ T))\n    (hy_diff : DifferentiableOn ℝ y (Ioo t₀ T))\n    (hy_deriv : ∀ t ∈ Ioo t₀ T, a * y t ^ 2 ≤ deriv y t)\n    {t : ℝ} (ht : t ∈ Icc t₀ T) :\n    (y t)⁻¹ ≤ (y t₀)⁻¹ - a * (t - t₀) := by",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticGrowth.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.right_endpoint_lt_riccati_horizon",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.QuadraticGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.QuadraticGrowth.right_endpoint_lt_riccati_horizon",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_lt_riccati_horizon {y : ℝ → ℝ} {a t₀ T : ℝ}\n    (ha : 0 < a) (hy₀ : 0 < y t₀)\n    (hy_cont : ContinuousOn y (Icc t₀ T))\n    (hy_diff : DifferentiableOn ℝ y (Ioo t₀ T))\n    (hy_deriv : ∀ t ∈ Ioo t₀ T, a * y t ^ 2 ≤ deriv y t) :\n    T < t₀ + (a * y t₀)⁻¹ := by",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/QuadraticGrowth.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_lt_riccati_horizon",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.Concavity.RightEndpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_lt_riccati_horizon",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_lt_riccati_horizon\n    {I P : ℝ → ℝ} {a b t₀ T : ℝ}\n    (ha : 0 < a) (hb : 0 ≤ b)\n    (hI : ∀ t ∈ Icc t₀ T, HasDerivAt I (P t) t)\n    (hP : ∀ t ∈ Icc t₀ T, DifferentiableAt ℝ P t)\n    (hI₀ : 0 < I t₀) (hP₀ : 0 < P t₀)\n    (hpos : ∀ t ∈ Icc t₀ T, 0 < I t)\n    (hconcavity : ∀ t ∈ Ioo t₀ T,\n      (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    T < t₀ + (a * (P t₀ / I t₀))⁻¹ := by",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/Concavity/RightEndpoint.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_riccati_horizon",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.Concavity.RightEndpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_riccati_horizon",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_le_riccati_horizon\n    {I P : ℝ → ℝ} {a b t₀ T : ℝ}\n    (ha : 0 < a) (hb : 0 ≤ b)\n    (hI : ∀ t ∈ Ico t₀ T, HasDerivAt I (P t) t)\n    (hP : ∀ t ∈ Ico t₀ T, DifferentiableAt ℝ P t)\n    (hI₀ : 0 < I t₀) (hP₀ : 0 < P t₀)\n    (hpos : ∀ t ∈ Ico t₀ T, 0 < I t)\n    (hconcavity : ∀ t ∈ Ioo t₀ T,\n      (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    T ≤ t₀ + (a * (P t₀ / I t₀))⁻¹ := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/Concavity/RightEndpoint.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.concavity_inequality_shift",
+        "module": "Wave.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.concavity_inequality_shift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem concavity_inequality_shift {I P D a b γ s : ℝ} (hI : 0 < I) (ha : 0 ≤ 1 + a)\n    (hγ : 0 ≤ γ) (hγb : (2 + 4 * a) * γ ≤ b) (h : (1 + a) * P ^ 2 ≤ I * (D - b)) :\n    (1 + a) * (P + 2 * γ * s) ^ 2 ≤ (I + γ * s ^ 2) * (D + 2 * γ) := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Lifespan.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_forced_horizon",
+        "module": "Wave.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_forced_horizon",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_le_forced_horizon {I P : ℝ → ℝ} {a b γ τ t₀ T : ℝ} (ha : 0 < a)\n    (hγ : 0 ≤ γ) (hγb : (2 + 4 * a) * γ ≤ b)\n    (hI : ∀ t ∈ Ico t₀ T, HasDerivAt I (P t) t)\n    (hP : ∀ t ∈ Ico t₀ T, DifferentiableAt ℝ P t)\n    (hI₀ : 0 < I t₀) (hτ : 0 < P t₀ + 2 * γ * τ)\n    (hpos : ∀ t ∈ Ico t₀ T, 0 < I t)\n    (hconcavity : ∀ t ∈ Ioo t₀ T, (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    T ≤ t₀ + (I t₀ + γ * τ ^ 2) / (a * (P t₀ + 2 * γ * τ)) := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Lifespan.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_sqrt_horizon",
+        "module": "Wave.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.right_endpoint_le_sqrt_horizon",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem right_endpoint_le_sqrt_horizon {I P : ℝ → ℝ} {a b t₀ T : ℝ} (ha : 0 < a) (hb : 0 < b)\n    (hI : ∀ t ∈ Ico t₀ T, HasDerivAt I (P t) t)\n    (hP : ∀ t ∈ Ico t₀ T, DifferentiableAt ℝ P t)\n    (hI₀ : 0 < I t₀) (hpos : ∀ t ∈ Ico t₀ T, 0 < I t)\n    (hconcavity : ∀ t ∈ Ioo t₀ T, (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    T ≤ t₀ + 2 * I t₀ / (a * (√(P t₀ ^ 2 + 2 * b * I t₀ / (1 + 2 * a)) + P t₀)) := by",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Lifespan.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.Concavity.momentum_pos_at_add",
+        "module": "PDE.Solution.Singularity.FiniteTime.Comparison.Concavity.RightEndpoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.Concavity.momentum_pos_at_add",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem momentum_pos_at_add\n    {I P : ℝ → ℝ} {a b t₀ δ : ℝ}\n    (ha : 0 ≤ a) (hb : 0 < b) (hδ : 0 < δ)\n    (hP : ∀ t ∈ Icc t₀ (t₀ + δ), DifferentiableAt ℝ P t)\n    (hP₀ : 0 ≤ P t₀)\n    (hpos : ∀ t ∈ Icc t₀ (t₀ + δ), 0 < I t)\n    (hconcavity : ∀ t ∈ Ioo t₀ (t₀ + δ),\n      (1 + a) * P t ^ 2 ≤ I t * (deriv P t - b)) :\n    0 < P (t₀ + δ) := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Comparison/Concavity/RightEndpoint.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    }
+  ]
+}

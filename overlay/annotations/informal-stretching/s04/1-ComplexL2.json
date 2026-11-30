@@ -1,0 +1,845 @@
+{
+  "id": "informal-stretching:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, The Hilbert pair of the Poisson kernel: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/stretching.pdf",
+      "sha256": "c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103",
+      "citation": {
+        "id": "informal-stretching",
+        "type": "report",
+        "title": "Finite-time blowup for the vortex stretching model"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.116516, 0.777955, 0.485643, 0.060403]
+      },
+      "title": "Section 4: The Hilbert pair of the Poisson kernel",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-stretching",
+          "bytes": 80118,
+          "physical_page_count": 6,
+          "quads": [
+            [0.153798, 0.777955, 0.602159, 0.777955, 0.602159, 0.808836, 0.153798, 0.808836],
+            [0.116516, 0.81379, 0.419998, 0.81379, 0.419998, 0.838358, 0.116516, 0.838358]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.ComplexL2",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.ComplexL2",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev ComplexL2 := Lp ℂ 2 (volume : Measure ℝ)",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertSymbol (ξ : ℝ) : ℂ :=\n  if ξ < 0 then Complex.I else if 0 < ξ then -Complex.I else 0",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol_of_pos",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol_of_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertSymbol_of_pos {ξ : ℝ} (hξ : 0 < ξ) :\n    hilbertSymbol ξ = -Complex.I := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol_of_neg",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol_of_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertSymbol_of_neg {ξ : ℝ} (hξ : ξ < 0) :\n    hilbertSymbol ξ = Complex.I := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol_zero",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertSymbol_zero : hilbertSymbol 0 = 0 := by",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.norm_hilbertSymbol_le_one",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.norm_hilbertSymbol_le_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_hilbertSymbol_le_one (ξ : ℝ) : ‖hilbertSymbol ξ‖ ≤ 1 := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.norm_hilbertSymbol_of_ne_zero",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.norm_hilbertSymbol_of_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_hilbertSymbol_of_ne_zero {ξ : ℝ} (hξ : ξ ≠ 0) :\n    ‖hilbertSymbol ξ‖ = 1 := by",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol_sq_of_ne_zero",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol_sq_of_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertSymbol_sq_of_ne_zero {ξ : ℝ} (hξ : ξ ≠ 0) :\n    hilbertSymbol ξ * hilbertSymbol ξ = -1 := by",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertMultiplier",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertMultiplier",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertMultiplier : ComplexL2 →ₗᵢ[ℂ] ComplexL2 where\n  toLinearMap := hilbertMultiplierLinearMap\n  norm_map' := norm_hilbertMultiplierLinearMap",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertMultiplier_sq",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertMultiplier_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertMultiplier_sq (f : ComplexL2) :\n    hilbertMultiplier (hilbertMultiplier f) = -f := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertTransform : ComplexL2 →ₗᵢ[ℂ] ComplexL2 :=\n  (Lp.fourierTransformₗᵢ ℝ ℂ).symm.toLinearIsometry.comp\n    (hilbertMultiplier.comp (Lp.fourierTransformₗᵢ ℝ ℂ).toLinearIsometry)",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform_apply",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform_apply",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertTransform_apply (f : ComplexL2) :\n    hilbertTransform f = 𝓕⁻ (hilbertMultiplier (𝓕 f)) :=",
+            "line": 214
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L214"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourier_hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourier_hilbertTransform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourier_hilbertTransform (f : ComplexL2) :\n    𝓕 (hilbertTransform f) = hilbertMultiplier (𝓕 f) := by",
+            "line": 219
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform_sq",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertTransform_sq (f : ComplexL2) :\n    hilbertTransform (hilbertTransform f) = -f := by",
+            "line": 224
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L224"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsHilbertPair (ω v : ℝ → ℝ) : Prop :=\n  ∃ f : ComplexL2,\n    (fun x ↦ (ω x : ℂ)) =ᵐ[volume] f ∧\n      (fun x ↦ (v x : ℂ)) =ᵐ[volume] hilbertTransform f",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.isHilbertPair_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.isHilbertPair_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHilbertPair_poisson {ε : ℝ} (hε : 0 < ε) :\n    IsHilbertPair (fun x ↦ ε / (ε ^ 2 + x ^ 2)) (fun x ↦ x / (ε ^ 2 + x ^ 2)) := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertAbelSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertAbelSymbol",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertAbelSymbol (ε ξ : ℝ) : ℂ :=\n  hilbertSymbol ξ * (Real.exp (-(2 * Real.pi * ε) * |ξ|) : ℂ)",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertAbelKernel",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertAbelKernel",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertAbelKernel (ε t : ℝ) : ℝ :=\n  Real.pi⁻¹ * (t / (ε ^ 2 + t ^ 2))",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integrable_hilbertAbelWeight",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integrable_hilbertAbelWeight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrable_hilbertAbelWeight {a : ℝ} (ha : 0 < a) :\n    Integrable (fun ξ : ℝ ↦ Real.exp (-a * |ξ|)) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integrable_hilbertAbelSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integrable_hilbertAbelSymbol",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrable_hilbertAbelSymbol {ε : ℝ} (hε : 0 < ε) :\n    Integrable (hilbertAbelSymbol ε) := by",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_exp_neg_abs",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_exp_neg_abs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_exp_neg_abs {ε : ℝ} (hε : 0 < ε) (t : ℝ) :\n    𝓕⁻ (fun ξ : ℝ ↦ (Real.exp (-(2 * Real.pi * ε) * |ξ|) : ℂ)) t =\n      ((Real.pi⁻¹ * (ε / (ε ^ 2 + t ^ 2)) : ℝ) : ℂ) := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.poisson_halfLine_sum",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.poisson_halfLine_sum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem poisson_halfLine_sum (a b : ℝ) :\n    -1 / (-(a : ℂ) + (b : ℂ) * Complex.I) + 1 / ((a : ℂ) + (b : ℂ) * Complex.I) =\n      (2 * a / (a ^ 2 + b ^ 2) : ℝ) := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_hilbertAbelSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_hilbertAbelSymbol",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_hilbertAbelSymbol {ε : ℝ} (hε : 0 < ε) (t : ℝ) :\n    𝓕⁻ (hilbertAbelSymbol ε) t = (hilbertAbelKernel ε t : ℂ) := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertAbel_halfLine_sum",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertAbel_halfLine_sum",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertAbel_halfLine_sum (a b : ℝ) :\n    Complex.I / (-(a : ℂ) + (b : ℂ) * Complex.I) +\n      Complex.I / ((a : ℂ) + (b : ℂ) * Complex.I) =\n        (2 * b / (a ^ 2 + b ^ 2) : ℝ) := by",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_eq_L2_ae",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_eq_L2_ae",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_eq_L2_ae {g : ℝ → ℂ} (hg : Integrable g)\n    (G : ComplexL2) (hG : g =ᵐ[volume] G) :\n    𝓕⁻ g =ᵐ[volume] (𝓕⁻ G : ComplexL2) :=",
+            "line": 466
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L466"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Fourier.fourierInvIntegral_eq_L2_ae",
+        "module": "PDE.Analysis.Fourier.L2Compatibility"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Fourier.fourierInvIntegral_eq_L2_ae",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInvIntegral_eq_L2_ae {g : E → F} (hg : Integrable g)\n    (G : Lp F 2 (volume : Measure E)) (hG : g =ᵐ[volume] G) :\n    𝓕⁻ g =ᵐ[volume] (𝓕⁻ G : Lp F 2 (volume : Measure E)) := by",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/L2Compatibility.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Fourier.integral_smul_fourierInv_eq",
+        "module": "PDE.Analysis.Fourier.L1Reconstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Fourier.integral_smul_fourierInv_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_smul_fourierInv_eq (g : MeasureTheory.Lp F 1 (volume : Measure E))\n    (φ : 𝓢(E, ℂ)) :\n    (∫ x, φ x • 𝓕⁻ (g : E → F) x) =\n      (𝓕⁻ (g : 𝓢'(E, F))) φ := by",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/L1Reconstruction.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.ae_eq_of_integral_schwartz_smul_eq",
+        "module": "PDE.DistributionTheory.TemperedDistribution.Representative.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.ae_eq_of_integral_schwartz_smul_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ae_eq_of_integral_schwartz_smul_eq\n    (hu : LocallyIntegrable u μ) (hv : LocallyIntegrable v μ)\n    (h : ∀ φ : 𝓢(E, ℂ), (∫ x, φ x • u x ∂μ) = ∫ x, φ x • v x ∂μ) :\n    u =ᵐ[μ] v := by",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/DistributionTheory/TemperedDistribution/Representative/Uniqueness.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.const_mul",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.const_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.const_mul {ω v : ℝ → ℝ} (h : IsHilbertPair ω v) (a : ℝ) :\n    IsHilbertPair (fun x ↦ a * ω x) (fun x ↦ a * v x) := by",
+            "line": 193
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L193"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.rotate",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.rotate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.rotate {ω v : ℝ → ℝ} (h : IsHilbertPair ω v) :\n    IsHilbertPair v (fun x ↦ -ω x) := by",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_finiteRank_split",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Split"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Split"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Split.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
             "fragment": "L396"
           }
         }
@@ -83,7 +83,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -98,7 +98,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L395"
           }
         }

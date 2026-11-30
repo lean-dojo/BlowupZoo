@@ -1,0 +1,89 @@
+{
+  "id": "informal-de-giorgi:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.117158, 0.588406, 0.315118, 0.060403]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.588406, 0.30907, 0.588406, 0.30907, 0.619287, 0.153798, 0.619287],
+            [0.117158, 0.62424, 0.432276, 0.62424, 0.432276, 0.648809, 0.117158, 0.648809]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.counterexample",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.counterexample",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem counterexample (n : ℕ) (hn : 3 ≤ n) :\n    Legendre (coeff (n := n) ((n : ℝ) - 2) n) 1 (1 + (n : ℝ) ^ 2 * ((n : ℝ) - 1)) ∧\n      (∀ (x : ℝ^n) (ξ η : ℝ^n →L[ℝ] ℝ^n),\n        coeff ((n : ℝ) - 2) n x ξ η = coeff ((n : ℝ) - 2) n x η ξ) ∧\n      IsWeakSolution (ball (0 : ℝ^n) 1) (coeff ((n : ℝ) - 2) n) (radial (exponent n))\n        (radialGrad (exponent n)) ∧\n      IsMinimizer (ball (0 : ℝ^n) 1) (coeff ((n : ℝ) - 2) n) (radialGrad (exponent n)) ∧\n      UnboundedNear (radial (n := n) (exponent n)) 0 :=",
+            "line": 246
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L246"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.not_continuousAt",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.not_continuousAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_continuousAt (hn : 3 ≤ n) {v : ℝ^n → ℝ^n} {ε : ℝ} (hε : 0 < ε)\n    (hv : v =ᵐ[volume.restrict (ball 0 ε)] radial (exponent n)) : ¬ContinuousAt v 0 :=",
+            "line": 262
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L262"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 4,
-        "rect": [0.117158, 0.298269, 0.438751, 0.060402]
+        "rect": [0.117158, 0.246946, 0.438751, 0.060403]
       },
       "title": "Section 3: A wave that does not advect itself",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.153798, 0.298269, 0.555909, 0.298269, 0.555909, 0.32915, 0.153798, 0.32915],
-            [0.117158, 0.334103, 0.418683, 0.334103, 0.418683, 0.358671, 0.117158, 0.358671]
+            [0.153798, 0.246946, 0.555909, 0.246946, 0.555909, 0.277827, 0.153798, 0.277827],
+            [0.117158, 0.282781, 0.418683, 0.282781, 0.418683, 0.307349, 0.117158, 0.307349]
           ]
         }
       }

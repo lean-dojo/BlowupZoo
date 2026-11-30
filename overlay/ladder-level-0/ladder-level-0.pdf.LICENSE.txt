@@ -1,0 +1,12 @@
+ladder-level-0.pdf
+
+"Level 0: An ordinary differential equation" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/ladder/level-0.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+25112 bytes, sha256 37ed041e2d40a01e33e301a5b6b01e89ac89753d3e5f09c7bb5d2e1d4b0fbcb0.
+
+SPDX-License-Identifier: Apache-2.0

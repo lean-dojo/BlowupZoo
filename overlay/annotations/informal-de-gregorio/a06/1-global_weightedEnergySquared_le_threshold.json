@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/de-gregorio.pdf",
-      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "sha256": "473c7a90d3cddaf12ee961b5479bfb11a7003fdb614774c9680f4cbeac6af1c8",
       "citation": {
         "id": "informal-de-gregorio",
         "type": "report",
         "title": "An expanding singularity for the De Gregorio model"
       },
       "location": {
-        "page": 32,
+        "page": 28,
         "rect": [0.117158, 0.674458, 0.197702, 0.026576]
       },
       "title": "Statement A.6: The bootstrap",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-de-gregorio",
-          "bytes": 328307,
-          "physical_page_count": 37,
+          "bytes": 291163,
+          "physical_page_count": 33,
           "quads": [
             [0.117158, 0.674458, 0.157411, 0.674458, 0.157411, 0.701034, 0.117158, 0.701034],
             [0.17041, 0.674458, 0.31486, 0.674458, 0.31486, 0.701034, 0.17041, 0.701034]

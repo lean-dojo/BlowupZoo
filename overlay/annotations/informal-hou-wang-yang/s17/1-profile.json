@@ -1,0 +1,414 @@
+{
+  "id": "informal-hou-wang-yang:s17",
+  "kind": "proof",
+  "note": "Section 17 of the proof in words, The authors' approximate solution: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.116516, 0.208833, 0.457302, 0.060401]
+      },
+      "title": "Section 17: The authors' approximate solution",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.208833, 0.573818, 0.208833, 0.573818, 0.239713, 0.166995, 0.239713],
+            [0.116516, 0.244666, 0.346339, 0.244666, 0.346339, 0.269234, 0.116516, 0.269234]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.profile",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.profile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def profile : CandidateCoefficients 700 350 := Data.Profile.field.candidate",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Profile.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.vbar",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Eigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.vbar",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def vbar (x : ℝ^3) : ℝ^3 := rawNorm⁻¹ • rawEigenfunction.cartesianVelocity x",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Eigenpair.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.lambdaBar",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Eigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.lambdaBar",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def lambdaBar : ℝ := rawEigenvalue + ∫ x, ⟪eigenResidual vbar qbar rawEigenvalue x, vbar x⟫",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Eigenpair.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.ProfileResidualLe",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.ProfileResidualLe",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ProfileResidualLe : Prop := eLpNorm profile.stationaryResidual 2 volume ≤ ENNReal.ofReal epsU",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Profile.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.Residual.profile_residual_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.Residual.Energy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.Residual.profile_residual_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profile_residual_le : November.ProfileResidualLe :=",
+            "line": 228
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/Residual/Energy.lean",
+            "fragment": "L228"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.Residual.ThetaTables.Sound.compactifiedResidualEnergy_le_of_rowChecks",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.Residual.Chain"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.Residual.ThetaTables.Sound.compactifiedResidualEnergy_le_of_rowChecks",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ThetaTables.Sound.compactifiedResidualEnergy_le_of_rowChecks (hT : T.Sound)\n    (B : CandidateCoefficients M L) (hs : B.scale = 22) {N lit : ℕ} (hN : 4 * M + 10 < 2 * N)\n    (hLP : 4 * L + 10 ≤ P) {words : Binary64WordTree (2 * (4 * N + 1))}\n    (hlit : words = Binary64WordTree.ofPacked 64 (2 * (4 * N + 1)) lit)\n    (hwords : ∀ k, pairedWordEntry words k = trigTable N 62 k) (hM : M < 2 ^ 14)\n    (hRb : (M + 1) * ((2 * M + 1) ^ 2 * 2 ^ 63) < 2 ^ 98) {radRow polRow swRow prRow : ℕ → ℕ}\n    (hrad : PackedData L M radRow) (hpol : PackedData L (M + 1) polRow)\n    (hsw : PackedData L M swRow) (hpr : PackedData L M prRow) {aR aS aP : Fin M → Fin L → ℚ}\n    (hR : B.radial = fun m l ↦ (aR m l : ℝ)) (hS : B.swirl = fun m l ↦ (aS m l : ℝ))\n    (hP : B.pressure = fun m l ↦ (aP m l : ℝ))\n    (hRr : ∀ m l, |(aR m l : ℝ) - (dataArray L M radRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hSr : ∀ m l, |(aS m l : ℝ) - (dataArray L M swRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hPr : ∀ m l, |(aP m l : ℝ) - (dataArray L M prRow m l : ℝ)| ≤ 1 / 2 ^ 120)\n    (hstencil : ∀ m : Fin (M + 1), polarStencilCheck 224 224 M L radRow polRow m = true)\n  …",
+            "line": 407,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/Residual/Chain.lean",
+            "fragment": "L407"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenRows_check",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Rows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenRows_check",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenRows_check : ∀ j : Fin (2008 + 1), eigenRowCheckAt j = true := by",
+            "line": 453
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Rows.lean",
+            "fragment": "L453"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.rawResidualBound",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.rawResidualBound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem rawResidualBound : RawResidualBound :=",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenpair_residual_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenpair_residual_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenpair_residual_le : EigenpairResidualLe :=",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenvalue_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.eigenvalue_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenvalue_le : EigenvalueLe :=",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.norm_vbar_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.norm_vbar_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_vbar_le : NormVbarLe :=",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.norm_grad_vbar_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.norm_grad_vbar_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_grad_vbar_le : NormGradVbarLe :=",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.ApproximateSolution",
+        "module": "NavierStokes.Nonuniqueness.Exact.Statement.ApproximateSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.ApproximateSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ApproximateSolution (Ubar : ℝ^3 → ℝ^3) (Pbar : ℝ^3 → ℝ) (vbar : ℝ^3 → ℝ^3)\n    (qbar : ℝ^3 → ℝ)\n    (lambdabar : ℝ) (EU Ev : ℝ^3 → ℝ^3) (epsU epsv : ℝ) (A : ℝ^3 → ℝ^3) : Prop where\n  /-- `P̄` is differentiable away from the origin, so that `∇P̄` in the first equation is a\n  gradient. -/\n  differentiableAt_Pbar : ∀ ξ, ξ ≠ 0 → DifferentiableAt ℝ Pbar ξ\n  /-- `q̄` is differentiable away from the origin. -/\n  differentiableAt_qbar : ∀ ξ, ξ ≠ 0 → DifferentiableAt ℝ qbar ξ\n  /-- \"`-½ Ū - ½ ξ·∇Ū + Ū·∇Ū - ΔŪ + ∇P̄ = E_U`\", at every `ξ ≠ 0`. -/\n  profile_eq : ∀ ξ, ξ ≠ 0 → stationaryVelocityOperator Ubar ξ + gradient Pbar ξ = EU ξ\n  /-- \"`-½ v̄ - ½ ξ·∇v̄ + Ū·∇v̄ + v̄·∇Ū + ∇q̄ - Δv̄ = λ̄ v̄ + E_v`\", at every `ξ ≠ 0`. -/\n  eigen_eq : ∀ ξ, ξ ≠ 0 →\n    stationaryVelocityLinearization Ubar vbar ξ + gradient qbar ξ = lambdabar • vbar ξ + Ev ξ\n  /-- \"`λ̄ < 0`\". -/\n  lambdabar_neg : lambdabar < 0\n  /-- \"`div Ū = 0`\", in the sense of distributions on `ℝ³`. -/\n  divergenceFree_Ubar : IncompressibleFlow.DistributionallyDivergenceFree Ubar\n  /-- \"`div v̄ = 0`\", in the sense of distributions on `ℝ³`. -/\n  divergenceFree_vbar : IncompressibleFlow.DistributionallyDivergenceFree vbar\n  /-- `v̄ ∈ L²`, which \"`‖v̄‖_{L²} = 1`\" presupposes. -/\n  memLp_vbar : MemLp vbar 2 volume\n  /-- \"`v̄` is normalized (i.e., `‖v̄‖_{L²} = 1`)\". -/\n  norm_vbar : eLpNorm vbar 2 volume = 1\n  /-- `E_v ∈ L²`, so that the pairing with `v̄` is an integral. -/\n  memLp_Ev : MemLp Ev 2 volume\n  /-- \"the orthogonality condition `⟨E_v, v̄⟩ = 0` is satisfied\". -/\n  orthogonal : ∫ ξ, ⟪Ev ξ, vbar ξ⟫ = 0\n  /-- `E_U ∈ L²`. -/\n  memLp_EU : MemLp EU 2 volume\n  /-- \"`‖E_U‖_{L²} ⩽ ε_U`\". -/\n  norm_EU_le : eLpNorm EU 2 volume ≤ ENNReal.ofReal epsU\n  /-- \"`‖E_v‖_{L²} ⩽ ε_v`\". -/\n  norm_Ev_le : eLpNorm Ev 2 volume ≤ ENNReal.ofReal epsv\n  /-- \"`Ū ∈ C^∞(ℝ³ ∖ {0})`\". -/\n  contDiffOn_Ubar : ContDiffOn ℝ ∞ Ubar {0}ᶜ\n  /-- \"`v̄ ∈ C^∞(ℝ³ ∖ {0})`\". -/\n  contDiffOn_vbar : ContDiffOn ℝ ∞ vbar {0}ᶜ\n  /-- \"`Ū ∈ H²_loc`\", componentwise. -/\n  locallyH2_Ubar : ∀ i : Fin 3, IsLocallyWkpOn 2 2 univ fun ξ ↦ Ubar ξ i\n  /-- \"`v̄ ∈ H²_loc`\", componentwise. -/\n  locallyH2_vbar : ∀ i : Fin 3, IsLocallyWkpOn 2 2 univ fun ξ ↦ vbar ξ i\n  /-- `A` is a function of the direction `ξ/|ξ|`: homogeneous of degree zero. -/\n  A_homogeneous : ∀ x (c : ℝ), 0 < c → A (c • x) = A x\n  /-- `A` is smooth away from the origin. -/\n  A_contDiffAt : ∀ x, x ≠ 0 → ContDiffAt ℝ ∞ A x\n  /-- (1.14) and (1.15): `∇ʲ(Ū - |ξ|⁻¹ A) = O(|ξ|⁻ʲ⁻³)` for every `j ⩾ 0`. -/\n  farField : PDE.Analysis.HasSymbolDecay (-3) fun ξ ↦ Ubar ξ - ‖ξ‖⁻¹ • A ξ\n  /-- \"for a suitable `A` with the divergence-free constraint (1.8)\":\n  `div(|x|⁻¹ A(x/|x|)) = 0` in the sense of distributions. -/\n  datum_divergenceFree :\n    IncompressibleFlow.DistributionallyDivergenceFree fun x ↦ ‖x‖⁻¹ • A x",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Statement/ApproximateSolution.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenResidual.approximateSolution",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenResidual.approximateSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem approximateSolution :\n    ApproximateSolution Ubar Pbar vbar qbar lambdaBar profile.stationaryResidual\n      (eigenResidual vbar qbar lambdaBar) epsU epsV datum :=",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/EigenResidual/Bound.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    }
+  ]
+}

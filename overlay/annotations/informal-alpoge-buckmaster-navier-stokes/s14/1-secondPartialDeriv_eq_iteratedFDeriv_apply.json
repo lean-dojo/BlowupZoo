@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
         "title": "Conditional breakdown for the unforced Navier–Stokes equations"
       },
       "location": {
-        "page": 18,
-        "rect": [0.116516, 0.083773, 0.314143, 0.060402]
+        "page": 13,
+        "rect": [0.116516, 0.553591, 0.314143, 0.060402]
       },
       "title": "Section 14: The libraries",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 249925,
-          "physical_page_count": 26,
+          "bytes": 217130,
+          "physical_page_count": 22,
           "quads": [
-            [0.166995, 0.083773, 0.320814, 0.083773, 0.320814, 0.114654, 0.166995, 0.114654],
-            [0.116516, 0.119607, 0.430659, 0.119607, 0.430659, 0.144175, 0.116516, 0.144175]
+            [0.166995, 0.553591, 0.320814, 0.553591, 0.320814, 0.584472, 0.166995, 0.584472],
+            [0.116516, 0.589425, 0.430659, 0.589425, 0.430659, 0.613993, 0.116516, 0.613993]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem secondPartialDeriv_eq_iteratedFDeriv_apply\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : ℝ^n → E} (i j : Fin n)\n    {x : ℝ^n} (hf : ContDiffAt ℝ 2 f x) :\n    (∂[i] (fun y ↦ (∂[j] f) y)) x =\n      iteratedFDeriv ℝ 2 f x\n        ![EuclideanSpace.single i (1 : ℝ), EuclideanSpace.single j (1 : ℝ)] := by",
-            "line": 418
+            "line": 419
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
-            "fragment": "L418"
+            "fragment": "L419"
           }
         }
       }
@@ -183,12 +183,12 @@
           },
           "snippet": {
             "text": "theorem exists_bound_of_lipschitz_fderiv_ball {E : Type*} {F : Type*} [NormedAddCommGroup E]\n    [NormedSpace ℝ E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F} {y : E} {r : ℝ} {f' : E → (E →L[ℝ] F)}\n        {K : ℝ} (hr : 0 < r)\n    (hK0 : 0 ≤ K) (hd : ∀ z ∈ Metric.ball y r, HasFDerivAt f (f' z) z)\n    (hK : ∀ z ∈ Metric.ball y r, ∀ w ∈ Metric.ball y r, ‖f' z - f' w‖ ≤ K * ‖z - w‖) :\n    ∃ M : ℝ, 0 ≤ M ∧ (∀ z ∈ Metric.ball y r, ‖f' z‖ ≤ M) ∧\n      (∀ z ∈ Metric.ball y r, ∀ w ∈ Metric.ball y r, ‖f z - f w‖ ≤ M * ‖z - w‖) ∧\n      (∀ z ∈ Metric.ball y r, ‖f z‖ ≤ ‖f y‖ + M * r) := by",
-            "line": 458
+            "line": 436
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/FDeriv.lean",
-            "fragment": "L458"
+            "fragment": "L436"
           }
         }
       }
@@ -210,12 +210,12 @@
           },
           "snippet": {
             "text": "theorem ae_fst_ne_zero : ∀ᵐ p : ℝ × ℝ ∂volume, p.1 ≠ 0 := ae_fst_ne 0",
-            "line": 470
+            "line": 446
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/MeasureTheory/AlmostEverywhere.lean",
-            "fragment": "L470"
+            "fragment": "L446"
           }
         }
       }

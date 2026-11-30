@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.vorticityResidual",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L179"
           }
         }
@@ -87,7 +87,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.temperatureResidual",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -102,7 +102,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L184"
           }
         }
@@ -114,7 +114,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.residual",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -129,7 +129,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L190"
           }
         }

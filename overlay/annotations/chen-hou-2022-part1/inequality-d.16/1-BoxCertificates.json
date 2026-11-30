@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.BoxCertificates",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.BoxCertificates",
         "lines": [142, 144]
       },
       "role": "key",
@@ -72,7 +72,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/BoxCertificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/BoxCertificates.lean",
             "fragment": "L142-L144"
           }
         }
@@ -84,7 +84,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.HolderFarFieldCertificates",
         "lines": [298, 302]
       },
       "role": "key",
@@ -100,7 +100,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/HolderFarFieldCertificates.lean",
             "fragment": "L298-L302"
           }
         }
@@ -112,7 +112,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FarPairCertificates",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.HolderFarFieldCertificates",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.HolderFarFieldCertificates",
         "lines": [370, 371]
       },
       "role": "key",
@@ -128,7 +128,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/HolderFarFieldCertificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/HolderFarFieldCertificates.lean",
             "fragment": "L370-L371"
           }
         }

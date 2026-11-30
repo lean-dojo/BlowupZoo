@@ -1,0 +1,306 @@
+{
+  "id": "informal-boussinesq-affine-core:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Ordinary differential equations and planar analysis: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.116516, 0.553591, 0.643803, 0.060402]
+      },
+      "title": "Section 11: Ordinary differential equations and planar analysis",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.166995, 0.553591, 0.760319, 0.553591, 0.760319, 0.584472, 0.166995, 0.584472],
+            [0.116516, 0.589425, 0.35544, 0.589425, 0.35544, 0.613993, 0.116516, 0.613993]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.ODE.closed_open",
+        "module": "AffineCore.Framework.ODE.Bootstrap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.ODE.closed_open",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem closed_open {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*} [Finite ι]\n    {v : ℝ → E → E} {U : Set E} {C : Set E} {g : ι → E → ℝ} {bnd bnd' : ι → ℝ} {t0 t1 : ℝ} {x0 : E}\n    [CompleteSpace E] {S : Set E} {K L : NNReal} {R : ℝ}\n    (ht : t0 ≤ t1) (hU : IsOpen U) (hC : IsClosed C) (hCU : C ⊆ U)\n    (hg : ∀ i, ContinuousOn (g i) U) (hlt : ∀ i, bnd' i < bnd i)\n    (hR : 0 < R) (hthick : ∀ x ∈ C, closedBall x R ⊆ S)\n    (hlip : ∀ t ∈ Icc t0 t1, LipschitzOnWith K (v t) S)\n    (hcont : ∀ x ∈ S, ContinuousOn (fun t ↦ v t x) (Icc t0 t1))\n    (hbdd : ∀ t ∈ Icc t0 t1, ∀ x ∈ S, ‖v t x‖ ≤ L)\n    (hx0 : x0 ∈ C) (hg0 : ∀ i, g i x0 ≤ bnd' i)\n    (recover : ∀ c ∈ Icc t0 t1, ∀ x : ℝ → E, SolvesOn v U t0 c x → x t0 = x0 →\n      (∀ t ∈ Icc t0 c, ∀ i, g i (x t) ≤ bnd i) → ∀ t ∈ Icc t0 c, x t ∈ C ∧\n      ∀ i, g i (x t) ≤ bnd' i) :\n    ∃ x : ℝ → E, SolvesOn v U t0 t1 x ∧ x t0 = x0 ∧ ∀ t ∈ Icc t0 t1, x t ∈ C ∧\n  …",
+            "line": 152,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Framework/ODE/Bootstrap.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.ODE.flow",
+        "module": "AffineCore.Statement.Protocol.ODEDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.ODE.flow",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def flow {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (v : ℝ → E → E) (U : Set E) (t0 : ℝ)\n    (x0 : E) (t : ℝ) : E :=\n  if h : Solvable v U t0 x0 t then h.2.choose t else x0",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Statement/Protocol/ODEDefs.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.ODE.hitTime",
+        "module": "AffineCore.Statement.Protocol.ODEDefs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.ODE.hitTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def hitTime (P : ℝ → ℝ) (c a b : ℝ) : ℝ :=\n  if ∃ t ∈ Icc a b, c ≤ P t then sInf {t ∈ Icc a b | c ≤ P t} else b",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Statement/Protocol/ODEDefs.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Kit.parametricPrimitive_contDiffOn",
+        "module": "BoussinesqBlowup.Kit.SmoothODE"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Kit.parametricPrimitive_contDiffOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem parametricPrimitive_contDiffOn {X E : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]\n    [FiniteDimensional ℝ X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    (a b : ℝ) (hab : a ≤ b) (F : ℝ → ℝ → X → E)\n    (hF : ContDiffOn ℝ ∞ (fun z : ℝ × ℝ × X ↦ F z.1 z.2.1 z.2.2) (Icc a b ×ˢ Icc a b ×ˢ univ)) :\n    ContDiffOn ℝ ∞ (fun z : ℝ × X ↦ ∫ s in a..z.1, F z.1 s z.2) (Icc a b ×ˢ univ) := by",
+            "line": 547
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Kit/SmoothODE.lean",
+            "fragment": "L547"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.potential_theory_R2",
+        "module": "BoussinesqBlowup.Lit.PotentialTheory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.potential_theory_R2",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem potential_theory_R2 : PotentialTheoryR2 := by",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/PotentialTheory.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.CalderonZygmund.divE_bogOp",
+        "module": "BoussinesqBlowup.Lit.CalderonZygmund.Bogovskii.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.CalderonZygmund.divE_bogOp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem divE_bogOp {η g : En n → ℝ} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)\n    (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) (x : En n) :\n    divE (bogOp η g) x = (∫ y, η y) * g x - (∫ y, g y) * η x := by",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/CalderonZygmund/Bogovskii/Operator.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.schauder",
+        "module": "BoussinesqBlowup.Lit.Schauder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.schauder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem schauder : ∀ R : ℝ, 0 < R → ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ F : R2 → ℝ, IsSmoothSupportedIn (ball (0 : R2) R) F → ∀ j : Fin 2,\n      cHolderNormOn (ball (0 : R2) (2 * R)) (k + 1) α (pd j (newtonPotential F))\n        ≤ C * cHolderNorm k α F := by",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/Schauder.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.weyl",
+        "module": "BoussinesqBlowup.Lit.Weyl"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.weyl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weyl : ∀ v : R2 → ℝ, LocallyIntegrable v volume →\n    (∀ φ : R2 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, v x * Δ φ x = 0) →\n    ∃ h : R2 → ℝ, HarmonicOnNhd h univ ∧ v =ᵐ[volume] h := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/Weyl.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.sobolevEmbedding",
+        "module": "BoussinesqBlowup.Lit.SobolevEmbedding"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.sobolevEmbedding",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sobolevEmbedding : ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ f : R2 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n      cHolderNorm k α f ≤ C * sobolevNorm (k + 2) f := by",
+            "line": 177
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/SobolevEmbedding.lean",
+            "fragment": "L177"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "LaplacianEquation.IsHarmonicPDE.exists_poisson_representation",
+        "module": "PDE.Elliptic.Classical.Harmonic.PoissonRepresentation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "LaplacianEquation.IsHarmonicPDE.exists_poisson_representation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHarmonicPDE.exists_poisson_representation {n : ℕ} [Fact (0 < n)]\n    {u : ℝ^n → ℝ} {U : Set (ℝ^n)} (hu : IsHarmonicPDE n u U)\n    {x : ℝ^n} {r : ℝ} (hr : 0 < r) (hclosed : Metric.closedBall x r ⊆ U) :\n    ∃ g : C(ℝ^n, ℝ),\n      EqOn (g : ℝ^n → ℝ) (fun z ↦ u (x + z)) (Metric.sphere (0 : ℝ^n) r) ∧\n      EqOn (fun z ↦ u (x + z)) (GreenFunction.poissonBallExtension r g)\n        (Metric.ball (0 : ℝ^n) r) := by",
+            "line": 40
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Classical/Harmonic/PoissonRepresentation.lean",
+            "fragment": "L40"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 11,
-        "rect": [0.11625, 0.315377, 0.432814, 0.060403]
+        "page": 9,
+        "rect": [0.11625, 0.144197, 0.432814, 0.060402]
       },
       "title": "Section 8: Removing the highest frequencies",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.153798, 0.315377, 0.549064, 0.315377, 0.549064, 0.346258, 0.153798, 0.346258],
-            [0.11625, 0.351211, 0.370824, 0.351211, 0.370824, 0.37578, 0.11625, 0.37578]
+            [0.153798, 0.144197, 0.549064, 0.144197, 0.549064, 0.175078, 0.153798, 0.175078],
+            [0.11625, 0.180031, 0.370824, 0.180031, 0.370824, 0.204599, 0.11625, 0.204599]
           ]
         }
       }

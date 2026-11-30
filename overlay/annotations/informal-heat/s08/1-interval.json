@@ -1,0 +1,683 @@
+{
+  "id": "informal-heat:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The interval: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.546418, 0.251191, 0.060404]
+      },
+      "title": "Section 8: The interval",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.546418, 0.301076, 0.546418, 0.301076, 0.577299, 0.153798, 0.577299],
+            [0.116516, 0.582253, 0.367707, 0.582253, 0.367707, 0.606822, 0.116516, 0.606822]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.interval",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def interval (L : ℝ) : Set (ℝ^1) := {x | x 0 ∈ Ioo 0 L}",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.eigenfunction",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.eigenfunction",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def eigenfunction (L : ℝ) (x : ℝ^1) : ℝ := π / (2 * L) * sin (π * x 0 / L)",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.isOpen_interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.isOpen_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isOpen_interval : IsOpen (interval L) :=",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.isBounded_interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.isBounded_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isBounded_interval : Bornology.IsBounded (interval L) := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.nonempty_interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.nonempty_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonempty_interval (hL : 0 < L) : (interval L).Nonempty :=",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L104"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.eq_zero_or_eq_of_mem_frontier",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.eq_zero_or_eq_of_mem_frontier",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_or_eq_of_mem_frontier (hL : 0 < L) {x : ℝ^1} (hx : x ∈ frontier (interval L)) :\n    x 0 = 0 ∨ x 0 = L := by",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.eigenfunction_eq_zero_of_mem_frontier",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.eigenfunction_eq_zero_of_mem_frontier",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenfunction_eq_zero_of_mem_frontier (hL : 0 < L) {x : ℝ^1}\n    (hx : x ∈ frontier (interval L)) : eigenfunction L x = 0 := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sin_nonneg_of_mem_interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sin_nonneg_of_mem_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sin_nonneg_of_mem_interval (hL : 0 < L) {x : ℝ^1} (hx : x ∈ interval L) :\n    0 ≤ sin (π * x 0 / L) := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.contDiff_eigenfunction",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.contDiff_eigenfunction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_eigenfunction : ContDiff ℝ 2 (eigenfunction L) := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.laplacian_eigenfunction",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.laplacian_eigenfunction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem laplacian_eigenfunction (hL : L ≠ 0) (x : ℝ^1) :\n    laplacian (eigenfunction L) x = -(π / L) ^ 2 * eigenfunction L x := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.setIntegral_interval",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.setIntegral_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem setIntegral_interval (hL : 0 ≤ L) (f : ℝ → ℝ) :\n    ∫ x in interval L, f (x 0) = ∫ s in (0 : ℝ)..L, f s := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.measurePreserving_equivOfUnique_symm",
+        "module": "PDE.Analysis.Evolution.Time.WeakDerivative.RealLine"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.measurePreserving_equivOfUnique_symm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem measurePreserving_equivOfUnique_symm :\n    MeasurePreserving (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm\n      (volume : Measure ℝ) (volume : Measure (ℝ^1)) :=",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/WeakDerivative/RealLine.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.integral_eigenfunction",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.integral_eigenfunction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_eigenfunction (hL : 0 < L) : ∫ x in interval L, eigenfunction L x = 1 := by",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.integral_eigenfunction_mul_sine",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.integral_eigenfunction_mul_sine",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_eigenfunction_mul_sine (hL : 0 < L) (A : ℝ) :\n    ∫ x in interval L, eigenfunction L x * (A * sin (π * x 0 / L)) = A * π / 4 := by",
+            "line": 159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sine_blowup_of_ratio",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sine_blowup_of_ratio",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_blowup_of_ratio {κ : ℝ} (hκ : 0 ≤ κ)\n    (h : ∀ {L : ℝ} {g : ℝ^1 → ℝ}, 0 < L → (∀ x ∈ interval L, 0 ≤ g x) →\n      κ * (π / L) ^ 2 < ∫ x in interval L, eigenfunction L x * g x →\n      ¬ ∀ T > 0, ∃ u, IsInteriorDirichletSquareSolution (interval L) T g u)\n    (hL : 0 < L) (hA : 4 * π * κ / L ^ 2 < A) :\n    ¬ ∀ T > 0, ∃ u,\n      IsInteriorDirichletSquareSolution (interval L) T (fun x ↦ A * sin (π * x 0 / L)) u := by",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sine_blowup",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sine_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_blowup (hL : 0 < L) (hA : 4 * π / L ^ 2 < A) :\n    ¬ ∀ T > 0, ∃ u,\n      IsInteriorDirichletSquareSolution (interval L) T (fun x ↦ A * sin (π * x 0 / L)) u :=",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sine_blowup_pi",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sine_blowup_pi",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_blowup_pi :\n    ¬ ∀ T > 0, ∃ u,\n      IsInteriorDirichletSquareSolution (interval π) T (fun x ↦ 13 / 10 * sin (x 0)) u := by",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sine_lifespan_le_pi",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sine_lifespan_le_pi",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sine_lifespan_le_pi {T : ℝ} {u : ℝ → ℝ^1 → ℝ}\n    (hu : IsInteriorDirichletSquareSolution (interval π) T (fun x ↦ 4 * sin (x 0)) u) :\n    T ≤ log (π / (π - 1)) ∧ log (π / (π - 1)) < 0.3832 := by",
+            "line": 241
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L241"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.inv_mul_log_div_sub_le",
+        "module": "Heat.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.inv_mul_log_div_sub_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inv_mul_log_div_sub_le {a b c d : ℝ} (ha : 0 < a) (hab : a ≤ b) (hbc : b < c)\n    (hcd : c ≤ d) : a⁻¹ * log (d / (d - a)) ≤ b⁻¹ * log (c / (c - b)) := by",
+            "line": 269
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Blowup.lean",
+            "fragment": "L269"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.ratio_le_one",
+        "module": "Heat.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.ratio_le_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds heat.ratio] theorem ratio_le_one : heat.ratio.holds 1 := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Constants.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.sine_le_of_ratio",
+        "module": "Heat.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.sine_le_of_ratio",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives heat.sine] theorem sine_le_of_ratio (k : ℝ) (hk : heat.ratio.holds k) (h0 : 0 ≤ k) :\n    heat.sine.holds (4 * π * k) :=",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Constants.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.amplitude_le_of_sine",
+        "module": "Heat.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.amplitude_le_of_sine",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives heat.amplitude] theorem amplitude_le_of_sine (c : ℝ) (hc : heat.sine.holds c) :\n    heat.amplitude.holds (c / π ^ 2) := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Constants.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.lifespan_pi_le",
+        "module": "Heat.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.lifespan_pi_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds heat.lifespan] theorem lifespan_pi_le : heat.lifespan.holds (log (π / (π - 1))) := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Constants.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Heat.lifespan_pi_le_of",
+        "module": "Heat.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Heat.lifespan_pi_le_of",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives heat.lifespan] theorem lifespan_pi_le_of (l e : ℝ) (hl : heat.eigenvalue.holds l)\n    (he : heat.moment.holds e) (hle : l < e) :\n    heat.lifespan.holds (l⁻¹ * log (e / (e - l))) := by",
+            "line": 198
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Heat/Constants.lean",
+            "fragment": "L198"
+          }
+        }
+      }
+    }
+  ]
+}

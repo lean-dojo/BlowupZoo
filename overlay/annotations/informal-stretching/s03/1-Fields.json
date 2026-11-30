@@ -1,0 +1,170 @@
+{
+  "id": "informal-stretching:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The model: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/stretching.pdf",
+      "sha256": "c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103",
+      "citation": {
+        "id": "informal-stretching",
+        "type": "report",
+        "title": "Finite-time blowup for the vortex stretching model"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.116516, 0.510557, 0.18606, 0.061681]
+      },
+      "title": "Section 3: The model",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-stretching",
+          "bytes": 80118,
+          "physical_page_count": 6,
+          "quads": [
+            [0.153798, 0.510557, 0.284058, 0.510557, 0.284058, 0.541438, 0.153798, 0.541438],
+            [0.116516, 0.546392, 0.302576, 0.546392, 0.302576, 0.572238, 0.116516, 0.572238]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Fields",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Fields",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Fields where\n  /-- Scalar vorticity. -/\n  vorticity : ℝ → ℝ → ℝ\n  /-- Scalar velocity. -/\n  velocity : ℝ → ℝ → ℝ",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.HasClassicalRegularityOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.HasClassicalRegularityOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HasClassicalRegularityOn (fields : Fields) (times : Set ℝ) : Prop where\n  /-- Joint differentiability of vorticity at every admitted spacetime point. -/\n  vorticity_differentiableAt {x t : ℝ} (ht : t ∈ times) :\n    DifferentiableAt ℝ (Function.uncurry fields.vorticity) (x, t)\n  /-- Spatial differentiability of velocity at every admitted spacetime point. -/\n  velocity_differentiableAt {x t : ℝ} (ht : t ∈ times) :\n    DifferentiableAt ℝ (fun y ↦ fields.velocity y t) x",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.SatisfiesTransportEquationOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.SatisfiesTransportEquationOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SatisfiesTransportEquationOn (a : ℝ) (fields : Fields) (times : Set ℝ) : Prop :=\n  ∀ ⦃x t : ℝ⦄, t ∈ times →\n    deriv (fields.vorticity x) t +\n        a * fields.velocity x t * deriv (fun y ↦ fields.vorticity y t) x =\n      deriv (fun y ↦ fields.velocity y t) x * fields.vorticity x t",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.SatisfiesBiotSavartOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.SatisfiesBiotSavartOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SatisfiesBiotSavartOn (fields : Fields) (times : Set ℝ) : Prop :=\n  ∀ ⦃t : ℝ⦄, t ∈ times →\n    IsHilbertPair (fun x ↦ fields.vorticity x t) (deriv (fun x ↦ fields.velocity x t))",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalSolutionOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalSolutionOn (a : ℝ) (fields : Fields) (times : Set ℝ) : Prop where\n  /-- The fields are differentiable where required. -/\n  regularity : HasClassicalRegularityOn fields times\n  /-- Vorticity evolves by transport and stretching. -/\n  transport : SatisfiesTransportEquationOn a fields times\n  /-- The velocity derivative is the Hilbert transform of vorticity. -/\n  biotSavart : SatisfiesBiotSavartOn fields times",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 18,
-        "rect": [0.117158, 0.616269, 0.559568, 0.060402]
+        "page": 13,
+        "rect": [0.117158, 0.083773, 0.559568, 0.060402]
       },
       "title": "Section 14: How much curvature the damping tolerates",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.166995, 0.616269, 0.676726, 0.616269, 0.676726, 0.64715, 0.166995, 0.64715],
-            [0.117158, 0.652103, 0.39924, 0.652103, 0.39924, 0.676671, 0.117158, 0.676671]
+            [0.166995, 0.083773, 0.676726, 0.083773, 0.676726, 0.114654, 0.166995, 0.114654],
+            [0.117158, 0.119607, 0.39924, 0.119607, 0.39924, 0.144175, 0.117158, 0.144175]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.modifiedEnergy",
-        "module": "Euler.BoundaryBlowup.Interfaces.Statements"
+        "module": "EulerBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L353"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.SplitHistory.IsBootstrapHistory",
-        "module": "Euler.BoundaryBlowup.Stability.SplitHistory"
+        "module": "EulerBlowup.Boundary.Stability.SplitHistory"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitHistory.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
             "fragment": "L270"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.SplitHistory.IsComparisonPoint.weightedForcing_eq",
-        "module": "Euler.BoundaryBlowup.Stability.ForcingComparison"
+        "module": "EulerBlowup.Boundary.Stability.ForcingComparison"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/ForcingComparison.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/ForcingComparison.lean",
             "fragment": "L847"
           }
         }
@@ -118,7 +118,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_innerComparisons",
-        "module": "Euler.BoundaryBlowup.Stability.InnerInputs"
+        "module": "EulerBlowup.Boundary.Stability.InnerInputs"
       },
       "role": "key",
       "extensions": {
@@ -133,7 +133,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/InnerInputs.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/InnerInputs.lean",
             "fragment": "L214"
           }
         }
@@ -145,7 +145,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_twoPointFar",
-        "module": "Euler.BoundaryBlowup.Stability.FarXiForcing"
+        "module": "EulerBlowup.Boundary.Stability.FarXiForcing"
       },
       "role": "key",
       "extensions": {
@@ -160,7 +160,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarXiForcing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FarXiForcing.lean",
             "fragment": "L830"
           }
         }
@@ -172,7 +172,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_bootstrapEstimates",
-        "module": "Euler.BoundaryBlowup.Stability.InnerInputs"
+        "module": "EulerBlowup.Boundary.Stability.InnerInputs"
       },
       "role": "key",
       "extensions": {
@@ -187,7 +187,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/InnerInputs.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/InnerInputs.lean",
             "fragment": "L594"
           }
         }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
-        "module": "Euler.BoundaryBlowup.Stability.FiniteRankVorticity"
+        "module": "EulerBlowup.Boundary.Stability.FiniteRankVorticity"
       },
       "role": "key",
       "extensions": {
@@ -214,7 +214,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankVorticity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FiniteRankVorticity.lean",
             "fragment": "L635"
           }
         }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_rateEstimate",
-        "module": "Euler.BoundaryBlowup.Stability.Rate"
+        "module": "EulerBlowup.Boundary.Stability.Rate"
       },
       "role": "key",
       "extensions": {
@@ -241,7 +241,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Rate.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Rate.lean",
             "fragment": "L644"
           }
         }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.outerCharacteristics",
-        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+        "module": "EulerBlowup.Boundary.Stability.FarFieldCharacteristics"
       },
       "role": "key",
       "extensions": {
@@ -268,7 +268,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FarFieldCharacteristics.lean",
             "fragment": "L447"
           }
         }
@@ -280,7 +280,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
-        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+        "module": "EulerBlowup.Boundary.Stability.FarFieldCharacteristics"
       },
       "role": "key",
       "extensions": {
@@ -295,7 +295,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FarFieldCharacteristics.lean",
             "fragment": "L514"
           }
         }
@@ -307,7 +307,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.farDampingMargin_pos",
-        "module": "Euler.BoundaryBlowup.Stability.NonlinearStability"
+        "module": "EulerBlowup.Boundary.Stability.NonlinearStability"
       },
       "role": "key",
       "extensions": {
@@ -322,7 +322,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/NonlinearStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/NonlinearStability.lean",
             "fragment": "L217"
           }
         }
@@ -334,7 +334,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_closingEstimates",
-        "module": "Euler.BoundaryBlowup.Stability.SplitConstruction"
+        "module": "EulerBlowup.Boundary.Stability.SplitConstruction"
       },
       "role": "key",
       "extensions": {
@@ -349,7 +349,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitConstruction.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitConstruction.lean",
             "fragment": "L815"
           }
         }
@@ -361,7 +361,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_velocityGrowth",
-        "module": "Euler.BoundaryBlowup.Stability.SublinearVelocity"
+        "module": "EulerBlowup.Boundary.Stability.SublinearVelocity"
       },
       "role": "key",
       "extensions": {
@@ -376,7 +376,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SublinearVelocity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SublinearVelocity.lean",
             "fragment": "L138"
           }
         }
@@ -388,7 +388,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.forall_isSupportSmall_and_isOutgoing",
-        "module": "Euler.BoundaryBlowup.Stability.Persistence"
+        "module": "EulerBlowup.Boundary.Stability.Persistence"
       },
       "role": "key",
       "extensions": {
@@ -404,7 +404,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Persistence.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Persistence.lean",
             "fragment": "L166"
           }
         }
@@ -416,7 +416,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_finiteRankBound",
-        "module": "Euler.BoundaryBlowup.Stability.FiniteRankBounds"
+        "module": "EulerBlowup.Boundary.Stability.FiniteRankBounds"
       },
       "role": "key",
       "extensions": {
@@ -431,7 +431,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankBounds.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FiniteRankBounds.lean",
             "fragment": "L528"
           }
         }
@@ -443,7 +443,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.IsWallNormalizationSetting.eq_top_of_forall_near",
-        "module": "Euler.BoundaryBlowup.Stability.GlobalExistence"
+        "module": "EulerBlowup.Boundary.Stability.GlobalExistence"
       },
       "role": "key",
       "extensions": {
@@ -459,7 +459,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/GlobalExistence.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/GlobalExistence.lean",
             "fragment": "L87"
           }
         }
@@ -471,7 +471,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_isGlobalWallSolution",
-        "module": "Euler.BoundaryBlowup.Stability.Closing"
+        "module": "EulerBlowup.Boundary.Stability.Closing"
       },
       "role": "key",
       "extensions": {
@@ -487,7 +487,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Closing.lean",
             "fragment": "L220"
           }
         }
@@ -499,7 +499,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_closing_of_certificates",
-        "module": "Euler.BoundaryBlowup.Stability.Closing"
+        "module": "EulerBlowup.Boundary.Stability.Closing"
       },
       "role": "key",
       "extensions": {
@@ -515,7 +515,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Closing.lean",
             "fragment": "L558"
           }
         }
@@ -527,7 +527,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.stability_of_certificates",
-        "module": "Euler.BoundaryBlowup.Stability.Closing"
+        "module": "EulerBlowup.Boundary.Stability.Closing"
       },
       "role": "key",
       "extensions": {
@@ -542,7 +542,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Closing.lean",
             "fragment": "L672"
           }
         }

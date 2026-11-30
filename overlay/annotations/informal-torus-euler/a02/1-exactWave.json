@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 22,
-        "rect": [0.117158, 0.140425, 0.32411, 0.026576]
+        "page": 15,
+        "rect": [0.117158, 0.613705, 0.32411, 0.026575]
       },
       "title": "Statement A.2: Lemma 2.1: the exact wave",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.117158, 0.140425, 0.157411, 0.140425, 0.157411, 0.167001, 0.117158, 0.167001],
-            [0.17041, 0.140425, 0.441268, 0.140425, 0.441268, 0.167001, 0.17041, 0.167001]
+            [0.117158, 0.613705, 0.157411, 0.613705, 0.157411, 0.64028, 0.117158, 0.64028],
+            [0.17041, 0.613705, 0.441268, 0.613705, 0.441268, 0.64028, 0.17041, 0.64028]
           ]
         }
       }

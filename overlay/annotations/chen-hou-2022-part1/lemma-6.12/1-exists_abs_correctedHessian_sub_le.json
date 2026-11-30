@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_abs_correctedHessian_sub_le",
-        "module": "Euler.BoundaryBlowup.Velocity.HessianHolder"
+        "module": "EulerBlowup.Boundary.Velocity.HessianHolder"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianHolder.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianHolder.lean",
             "fragment": "L513"
           }
         }

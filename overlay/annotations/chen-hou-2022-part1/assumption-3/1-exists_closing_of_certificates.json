@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_closing_of_certificates",
-        "module": "Euler.BoundaryBlowup.Stability.Closing"
+        "module": "EulerBlowup.Boundary.Stability.Closing"
       },
       "role": "support",
       "extensions": {
@@ -76,7 +76,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/Closing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Closing.lean",
             "fragment": "L558"
           }
         }

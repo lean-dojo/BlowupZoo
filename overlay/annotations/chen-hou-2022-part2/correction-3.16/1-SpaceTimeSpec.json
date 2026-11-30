@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
         "lines": [496, 498]
       },
       "role": "key",
@@ -80,7 +80,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
             "fragment": "L496-L498"
           }
         }

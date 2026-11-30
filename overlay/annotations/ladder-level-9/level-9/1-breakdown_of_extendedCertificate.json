@@ -1,0 +1,123 @@
+{
+  "id": "ladder:level-9",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states level 9 in words. The theorems are implications from a certificate, which is not released.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-9.pdf",
+      "sha256": "e66b2811df72ad962191c5e5d406bc371dd0e1c0c6aeaddb7c5328d9fd120a85",
+      "citation": {
+        "id": "ladder-level-9",
+        "type": "report",
+        "title": "Level 9: The Navier–Stokes equations without a force"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.098013, 0.338669, 0.806521, 0.143634]
+      },
+      "title": "Level 9",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-9",
+          "bytes": 25248,
+          "physical_page_count": 1,
+          "quads": [
+            [0.098013, 0.338669, 0.901355, 0.338669, 0.901355, 0.361544, 0.098013, 0.361544],
+            [0.098631, 0.353764, 0.901364, 0.353764, 0.901364, 0.376639, 0.098631, 0.376639],
+            [0.098631, 0.368783, 0.901366, 0.368783, 0.901366, 0.391797, 0.098631, 0.391797],
+            [0.098631, 0.383953, 0.901364, 0.383953, 0.901364, 0.406828, 0.098631, 0.406828],
+            [0.098631, 0.399048, 0.901366, 0.399048, 0.901366, 0.421923, 0.098631, 0.421923],
+            [0.098044, 0.414143, 0.904534, 0.414143, 0.904534, 0.437018, 0.098044, 0.437018],
+            [0.098631, 0.429239, 0.901361, 0.429239, 0.901361, 0.452114, 0.098631, 0.452114],
+            [0.098631, 0.444333, 0.901803, 0.444333, 0.901803, 0.467209, 0.098631, 0.467209],
+            [0.098631, 0.459428, 0.565369, 0.459428, 0.565369, 0.482303, 0.098631, 0.482303]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_extendedCertificate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_extendedCertificate (h : ExtendedCertificateHypothesis) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.breakdown_of_cellSystem",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.breakdown_of_cellSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem breakdown_of_cellSystem (h : CellSystemCondition D X R T Y N B) :\n    BreakdownOnSpace ∧ BreakdownOnTorus :=",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Unforced.clay_of_cellSystem",
+        "module": "NavierStokes.Unforced.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Unforced.clay_of_cellSystem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem clay_of_cellSystem {k : ℕ} {C : Type} {nE nM : ℕ}\n    (D : Breakdown.CertCell.CellLayerData k C nE nM)\n    (X : Breakdown.CertCell.Instance.InstanceData k C nE nM)\n    (R : Breakdown.CertCell.CellCalculus.CellCalculusEntry D) (T : Breakdown.CertCell.TreeEntry D R)\n    (Y : Breakdown.CertCell.CellLayerEntries D R T) (N : Breakdown.CellLayerSystem.CoerciveNumbers)\n    (B : Breakdown.CellLayerSystem.ReductionEntries k)\n    (h : Breakdown.CellLayerSystem.CellSystemCondition D X R T Y N B) (nu : ℝ) (hnu : nu > 0) :\n    ClayBreakdown nu :=",
+            "line": 262
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Outline.lean",
+            "fragment": "L262"
+          }
+        }
+      }
+    }
+  ]
+}

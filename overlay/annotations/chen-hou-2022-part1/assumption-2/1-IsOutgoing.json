@@ -61,7 +61,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.SplitHistory.IsOutgoing",
-        "module": "Euler.BoundaryBlowup.Stability.SplitHistory"
+        "module": "EulerBlowup.Boundary.Stability.SplitHistory"
       },
       "role": "key",
       "extensions": {
@@ -76,7 +76,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/SplitHistory.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
             "fragment": "L248"
           }
         }

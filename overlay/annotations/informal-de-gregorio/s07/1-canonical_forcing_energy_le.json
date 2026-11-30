@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/de-gregorio.pdf",
-      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "sha256": "473c7a90d3cddaf12ee961b5479bfb11a7003fdb614774c9680f4cbeac6af1c8",
       "citation": {
         "id": "informal-de-gregorio",
         "type": "report",
         "title": "An expanding singularity for the De Gregorio model"
       },
       "location": {
-        "page": 9,
-        "rect": [0.117158, 0.73519, 0.428976, 0.060403]
+        "page": 8,
+        "rect": [0.117158, 0.263223, 0.428976, 0.060402]
       },
       "title": "Section 7: How far the spline is from steady",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-de-gregorio",
-          "bytes": 328307,
-          "physical_page_count": 37,
+          "bytes": 291163,
+          "physical_page_count": 33,
           "quads": [
-            [0.153798, 0.73519, 0.546134, 0.73519, 0.546134, 0.766071, 0.153798, 0.766071],
-            [0.117158, 0.771025, 0.354076, 0.771025, 0.354076, 0.795593, 0.117158, 0.795593]
+            [0.153798, 0.263223, 0.546134, 0.263223, 0.546134, 0.294104, 0.153798, 0.294104],
+            [0.117158, 0.299056, 0.354076, 0.299056, 0.354076, 0.323625, 0.117158, 0.323625]
           ]
         }
       }

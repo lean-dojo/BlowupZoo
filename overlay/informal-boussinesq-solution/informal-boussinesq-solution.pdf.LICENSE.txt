@@ -1,0 +1,12 @@
+informal-boussinesq-solution.pdf
+
+"Forced Boussinesq blowup for every buoyancy constant" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/boussinesq-solution.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+137211 bytes, sha256 69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7.
+
+SPDX-License-Identifier: Apache-2.0

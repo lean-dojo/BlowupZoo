@@ -67,7 +67,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.outerEstimate_of_characteristics",
-        "module": "Euler.BoundaryBlowup.Stability.FarFieldCharacteristics"
+        "module": "EulerBlowup.Boundary.Stability.FarFieldCharacteristics"
       },
       "role": "support",
       "extensions": {
@@ -82,7 +82,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FarFieldCharacteristics.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FarFieldCharacteristics.lean",
             "fragment": "L514"
           }
         }

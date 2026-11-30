@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 8,
-        "rect": [0.116498, 0.520668, 0.424877, 0.060402]
+        "page": 7,
+        "rect": [0.116498, 0.083773, 0.424877, 0.060402]
       },
       "title": "Section 6: Separating the nonlocal response",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.153798, 0.520668, 0.541375, 0.520668, 0.541375, 0.551549, 0.153798, 0.551549],
-            [0.116498, 0.556502, 0.415088, 0.556502, 0.415088, 0.58107, 0.116498, 0.58107]
+            [0.153798, 0.083773, 0.541375, 0.083773, 0.541375, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.415088, 0.119607, 0.415088, 0.144175, 0.116498, 0.144175]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.linearizedOperator",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L144"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.linearizedOperator_sub_eq",
-        "module": "Boussinesq.BoundaryBlowup.Stability.ModifiedSystem"
+        "module": "BoussinesqBlowup.Boundary.Stability.ModifiedSystem"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/ModifiedSystem.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/ModifiedSystem.lean",
             "fragment": "L260"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.strainRange",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L118"
           }
         }
@@ -118,7 +118,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.modeRange",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -133,7 +133,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L129"
           }
         }
@@ -145,7 +145,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.nonlinearRange",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -160,7 +160,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L291"
           }
         }
@@ -172,7 +172,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.nonlinearFunctional",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -187,7 +187,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L252"
           }
         }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.coefficient",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -214,7 +214,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L356"
           }
         }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.HasSeparatedModes",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.SeparatedModes"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.SeparatedModes"
       },
       "role": "key",
       "extensions": {
@@ -241,7 +241,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/SeparatedModes.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/SeparatedModes.lean",
             "fragment": "L123"
           }
         }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.kernel",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Split"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Split"
       },
       "role": "key",
       "extensions": {
@@ -268,7 +268,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Split.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
             "fragment": "L187"
           }
         }
@@ -280,7 +280,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_finiteRank_split",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Split"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Split"
       },
       "role": "key",
       "extensions": {
@@ -295,7 +295,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Split.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
             "fragment": "L396"
           }
         }
@@ -307,7 +307,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_finiteRank_split_Icc",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Split"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Split"
       },
       "role": "key",
       "extensions": {
@@ -322,7 +322,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Split.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
             "fragment": "L420"
           }
         }
@@ -334,7 +334,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.admitsSplitOn_perturbation_of_jets",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.NearField"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.NearField"
       },
       "role": "key",
       "extensions": {
@@ -349,7 +349,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/NearField.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/NearField.lean",
             "fragment": "L1082"
           }
         }
@@ -361,7 +361,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.continuousOn_functional",
-        "module": "Boussinesq.BoundaryBlowup.Stability.VelocityFunctionals"
+        "module": "BoussinesqBlowup.Boundary.Stability.VelocityFunctionals"
       },
       "role": "key",
       "extensions": {
@@ -376,7 +376,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/VelocityFunctionals.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/VelocityFunctionals.lean",
             "fragment": "L495"
           }
         }
@@ -388,7 +388,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.residualOperator",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Evolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Evolution"
       },
       "role": "key",
       "extensions": {
@@ -403,7 +403,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Evolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
             "fragment": "L205"
           }
         }
@@ -415,7 +415,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.HasWeakEvolution.hasDerivWithinAt_finiteRankPart",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Evolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Evolution"
       },
       "role": "key",
       "extensions": {
@@ -430,7 +430,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Evolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
             "fragment": "L332"
           }
         }
@@ -442,7 +442,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.HasWeakEvolution.hasDerivWithinAt_sub_finiteRankPart",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Evolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Evolution"
       },
       "role": "key",
       "extensions": {
@@ -457,7 +457,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Evolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
             "fragment": "L349"
           }
         }
@@ -469,7 +469,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.rangeForcing_coefficient",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Evolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Evolution"
       },
       "role": "key",
       "extensions": {
@@ -484,7 +484,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Evolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
             "fragment": "L214"
           }
         }
@@ -496,7 +496,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.linearPart_eq",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Operator"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Operator"
       },
       "role": "key",
       "extensions": {
@@ -511,7 +511,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Operator.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Operator.lean",
             "fragment": "L278"
           }
         }
@@ -523,7 +523,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.finiteRankRemainder_eq_neg",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.Regularity"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Regularity"
       },
       "role": "key",
       "extensions": {
@@ -538,7 +538,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/Regularity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Regularity.lean",
             "fragment": "L201"
           }
         }
@@ -550,7 +550,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.tendsto_jets_perturbation_zero",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
       },
       "role": "key",
       "extensions": {
@@ -565,7 +565,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
             "fragment": "L945"
           }
         }
@@ -577,7 +577,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.hasDerivAt_perturbationJets",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
       },
       "role": "key",
       "extensions": {
@@ -593,7 +593,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
             "fragment": "L687"
           }
         }
@@ -605,7 +605,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.hasDerivAt_remainderJet",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
       },
       "role": "key",
       "extensions": {
@@ -621,7 +621,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
             "fragment": "L447"
           }
         }
@@ -633,7 +633,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.jets_of_linearizedOperator",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.ModeJets"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.ModeJets"
       },
       "role": "key",
       "extensions": {
@@ -649,7 +649,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/ModeJets.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ModeJets.lean",
             "fragment": "L327"
           }
         }
@@ -661,7 +661,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.KernelJets"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.KernelJets"
       },
       "role": "key",
       "extensions": {
@@ -676,7 +676,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/KernelJets.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/KernelJets.lean",
             "fragment": "L523"
           }
         }
@@ -688,7 +688,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.nonlinearRange_jets",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.RangeJets"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.RangeJets"
       },
       "role": "key",
       "extensions": {
@@ -703,7 +703,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/RangeJets.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/RangeJets.lean",
             "fragment": "L380"
           }
         }
@@ -715,7 +715,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.tendsto_iteratedFDeriv_finiteRankRemainder",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
       },
       "role": "key",
       "extensions": {
@@ -731,7 +731,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
             "fragment": "L993"
           }
         }
@@ -743,7 +743,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_abs_finiteRankRemainder_le_of_normalizedSolution",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.JetEvolution"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
       },
       "role": "key",
       "extensions": {
@@ -759,7 +759,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/JetEvolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
             "fragment": "L1293"
           }
         }
@@ -771,7 +771,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.abs_coefficient_le",
-        "module": "Boussinesq.BoundaryBlowup.FiniteRank.CoefficientBounds"
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.CoefficientBounds"
       },
       "role": "key",
       "extensions": {
@@ -786,7 +786,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/FiniteRank/CoefficientBounds.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/CoefficientBounds.lean",
             "fragment": "L195"
           }
         }

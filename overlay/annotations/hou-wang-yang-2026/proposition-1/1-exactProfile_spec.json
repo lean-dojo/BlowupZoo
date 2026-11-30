@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.exactProfile_spec",
-        "module": "NavierStokes.Nonuniqueness.Proposition1"
+        "module": "NavierStokes.Nonuniqueness.ProfilePerturbation"
       },
       "role": "key",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ProfilePerturbation.lean",
             "fragment": "L77"
           }
         }
@@ -87,7 +87,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.exactProfile_sub_bounds",
-        "module": "NavierStokes.Nonuniqueness.Proposition1"
+        "module": "NavierStokes.Nonuniqueness.ProfilePerturbation"
       },
       "role": "key",
       "extensions": {
@@ -102,7 +102,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ProfilePerturbation.lean",
             "fragment": "L86"
           }
         }

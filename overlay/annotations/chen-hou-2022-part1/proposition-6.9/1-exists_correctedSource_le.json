@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_correctedSource_le",
-        "module": "Euler.BoundaryBlowup.Localized.Correction"
+        "module": "EulerBlowup.Boundary.Localized.Correction"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Correction.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Correction.lean",
             "fragment": "L100"
           }
         }

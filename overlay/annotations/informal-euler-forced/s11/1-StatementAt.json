@@ -1,0 +1,413 @@
+{
+  "id": "informal-euler-forced:s11",
+  "kind": "proof",
+  "note": "Section 11 of the proof in words, Every ring radius: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 17,
+        "rect": [0.116516, 0.705638, 0.258448, 0.060403]
+      },
+      "title": "Section 11: Every ring radius",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.166995, 0.705638, 0.374964, 0.705638, 0.374964, 0.736519, 0.166995, 0.736519],
+            [0.116516, 0.741473, 0.326889, 0.741473, 0.326889, 0.766041, 0.116516, 0.766041]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.StatementAt",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.StatementAt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def StatementAt (r₀ : ℝ) : Prop :=\n  ∃ (T : ℝ) (_ : 0 < T) (S : Staircase T) (u f : ℝ → R3 → R3) (p : ℝ → R3 → ℝ),\n    ClassicalEuler T u f p ∧ (∀ t ∈ Ico 0 T, Axisymmetric (u t)) ∧\n    HasCompactSupport (u 0) ∧ (∀ x, cylR x < r₀ / 2 → u 0 x = 0) ∧\n    (∀ x, (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 → u 0 x = 0) ∧\n    (∀ t ∈ Ico 0 T, ∀ x, (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 →\n      angMom (u t) x = 0 ∧ curl3 (u t) x = 0) ∧\n    (∃ x, angMom (u 0) x ≠ 0) ∧\n    (∀ i : Fin 3, SmoothForce T (fun z ↦ (f z.1 z.2) i)) ∧\n    (∃ δ > 0, ∀ t ∈ Ico 0 T, ∀ x, cylR x < δ → f t x = 0) ∧\n    (∀ t ∈ Ico 0 T, Axisymmetric (f t)) ∧\n    (∀ t ∈ Ico 0 T, ∀ x, (3 * r₀ / 4 + r₀ / 10 ^ 7) ^ 2 < (cylR x - r₀) ^ 2 +\n      (x 2) ^ 2 → f t x = 0) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 ∧\n      ‖fderiv ℝ (angMom (u τ)) x‖ ≥ S.A (S.stage τ) / 2) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ (r₀ / 4 + r₀ / 10 ^ 7) ^ 2 ∧\n      ‖curl3 (u τ) x‖ ≥ S.A (S.stage τ) / (2 * r₀)) ∧\n    Tendsto (fun τ ↦ S.A (S.stage τ)) (𝓝[<] T) atTop ∧\n    (∀ M : ℝ, ∃ T' ∈ Ico 0 T, ∃ g : ℝ → ℝ, (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (u τ) x‖ ≥ g τ) ∧\n        IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M) ∧\n    (∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |angMom (u τ) x - angMom (u 0) x| ≤ M ∧ |(u τ x) 2| ≤ M ∧\n        |((x 0) * (u τ x) 0 + (x 1) * (u τ x) 1)| ≤ M * cylR x) ∧\n    (∀ T' < T, 0 < T' → InLipschitzClass3 T' u f) ∧\n    (∀ T' < T, 0 < T' → ∀ u', InLipschitzClass3 T' u' f → u' 0 = u 0 →\n        ∀ t ∈ Icc 0 T', u' t = u t)",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.statementAt_iff",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.statementAt_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem statementAt_iff : Ring.LocalizedRingBlowup ↔ ∀ r₀ : ℝ, 0 < r₀ → StatementAt r₀ := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.scaleU",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.scaleU",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def scaleU (c : ℝ) (U : ℝ → R3 → R3) (t : ℝ) (x : R3) : R3 := U (c * t) (c • x)",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.scaleP",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.scaleP",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def scaleP (c : ℝ) (P : ℝ → R3 → ℝ) (t : ℝ) (x : R3) : ℝ := P (c * t) (c • x)",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.scaleF",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.scaleF",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def scaleF (c : ℝ) (F : ℝ → R3 → R3) (t : ℝ) (x : R3) : R3 := c • F (c * t) (c • x)",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.classicalEuler_rescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.classicalEuler_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classicalEuler_rescale {c T : ℝ} (hc : 0 < c) {U F : ℝ → R3 → R3} {P : ℝ → R3 → ℝ}\n    (h : ClassicalEuler T U F P) :\n      ClassicalEuler (T / c) (scaleU c U) (scaleF c F) (scaleP c P) := by",
+            "line": 224
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L224"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.cylR_smul",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.cylR_smul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cylR_smul {c : ℝ} (hc : 0 ≤ c) (x : R3) : cylR (c • x) = c * cylR x := by",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.staircaseRescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.staircaseRescale",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def staircaseRescale {T : ℝ} (S : Staircase T) {c : ℝ} (hc : 0 < c) : Staircase (T / c) where\n  t := fun n ↦ S.t n / c\n  A := S.A\n  t_zero := by simp [S.t_zero]\n  t_strictMono := fun _ _ h ↦ div_lt_div_of_pos_right (S.t_strictMono h) hc\n  t_lt := fun n ↦ div_lt_div_of_pos_right (S.t_lt n) hc\n  t_tendsto := S.t_tendsto.div_const c\n  A_pos := S.A_pos\n  superexp := S.superexp",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.stage_rescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.stage_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stage_rescale {T : ℝ} (S : Staircase T) {c : ℝ} (hc : 0 < c) (τ : ℝ) :\n    (staircaseRescale S hc).stage τ = S.stage (c * τ) := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.smoothForce_rescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.smoothForce_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothForce_rescale {c T : ℝ} (hc : 0 < c) {F : ℝ → R3 → R3} (i : Fin 3)\n    (h : SmoothForce T (fun z : ℝ × R3 ↦ (F z.1 z.2) i)) :\n    SmoothForce (T / c) (fun z : ℝ × R3 ↦ (scaleF c F z.1 z.2) i) := by",
+            "line": 301
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L301"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.inLipschitzClass3_rescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.inLipschitzClass3_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem inLipschitzClass3_rescale {c T' : ℝ} (hc : 0 < c) {U F : ℝ → R3 → R3}\n    (h : InLipschitzClass3 T' U F) : InLipschitzClass3 (T' / c) (scaleU c U) (scaleF c F) := by",
+            "line": 542
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L542"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.statementAt_rescale",
+        "module": "EulerBlowup.Ring3D.Rescale"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.statementAt_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem statementAt_rescale {R r : ℝ} (hR : 0 < R) (hr : 0 < r) : StatementAt R →\n    StatementAt r := by",
+            "line": 583
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Rescale.lean",
+            "fragment": "L583"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.theorem01prime_of_design'",
+        "module": "EulerBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.theorem01prime_of_design'",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem01prime_of_design' (hRD : RingDesignExists) :\n    EulerBlowup.Ring.LocalizedRingBlowup := by",
+            "line": 305
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Outline.lean",
+            "fragment": "L305"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.theorem01prime",
+        "module": "EulerBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.theorem01prime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theorem01prime (hW : LandingWindowsW) : EulerBlowup.Ring.LocalizedRingBlowup :=",
+            "line": 399
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Outline.lean",
+            "fragment": "L399"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "informal-heat:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The damped comparison: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116516, 0.537476, 0.328679, 0.060404]
+      },
+      "title": "Section 6: The damped comparison",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.537476, 0.445195, 0.537476, 0.445195, 0.568357, 0.153798, 0.568357],
+            [0.116516, 0.573311, 0.364496, 0.573311, 0.364496, 0.59788, 0.116516, 0.59788]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_exp_lt_rpow_of_ae_damped_power_le_deriv",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.PowerGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_exp_lt_rpow_of_ae_damped_power_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_exp_lt_rpow_of_ae_damped_power_le_deriv\n    {y : ℝ → ℝ} {a b c p lambda : ℝ} (hab : a ≤ b) (hc : 0 ≤ c)\n    (hp : 1 < p) (hy : AbsolutelyContinuousOnInterval y a b) (hinit : 0 < y a)\n    (hnonneg : ∀ᵐ t ∂volume.restrict (Ioc a b), 0 ≤ y t)\n    (hgrowth : ∀ᵐ t ∂volume.restrict (Ioc a b),\n      c * y t ^ p ≤ deriv y t + lambda * y t) :\n    (p - 1) * c * (∫ t in a..b, Real.exp (-(lambda * (t - a)) * (p - 1))) <\n      y a ^ (1 - p) := by",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/PowerGrowth.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.one_sub_exp_lt_mul_rpow_of_ae_damped_power_le_deriv",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.PowerGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.one_sub_exp_lt_mul_rpow_of_ae_damped_power_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_sub_exp_lt_mul_rpow_of_ae_damped_power_le_deriv\n    {y : ℝ → ℝ} {a b c p lambda : ℝ} (hab : a ≤ b) (hc : 0 ≤ c)\n    (hp : 1 < p) (hlambda : 0 < lambda)\n    (hy : AbsolutelyContinuousOnInterval y a b) (hinit : 0 < y a)\n    (hnonneg : ∀ᵐ t ∂volume.restrict (Ioc a b), 0 ≤ y t)\n    (hgrowth : ∀ᵐ t ∂volume.restrict (Ioc a b),\n      c * y t ^ p ≤ deriv y t + lambda * y t) :\n    c * (1 - Real.exp (-(lambda * (b - a)) * (p - 1))) < lambda * y a ^ (1 - p) := by",
+            "line": 207
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/PowerGrowth.lean",
+            "fragment": "L207"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.one_sub_exp_le_mul_rpow_of_local_ae_damped_power_le_deriv",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.PowerGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.one_sub_exp_le_mul_rpow_of_local_ae_damped_power_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem one_sub_exp_le_mul_rpow_of_local_ae_damped_power_le_deriv\n    {y : ℝ → ℝ} {T c p lambda : ℝ} (hT : 0 < T) (hc : 0 ≤ c)\n    (hp : 1 < p) (hlambda : 0 < lambda) (hy : ContinuousOn y (Icc 0 T))\n    (hlocal : ∀ a ∈ Ioc 0 T, AbsolutelyContinuousOnInterval y a T)\n    (hinit : 0 < y 0)\n    (hnonneg : ∀ᵐ t ∂volume.restrict (Ioc 0 T), 0 ≤ y t)\n    (hgrowth : ∀ᵐ t ∂volume.restrict (Ioc 0 T),\n      c * y t ^ p ≤ deriv y t + lambda * y t) :\n    c * (1 - Real.exp (-(lambda * T) * (p - 1))) ≤ lambda * y 0 ^ (1 - p) := by",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/PowerGrowth.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.monotoneOn_of_absolutelyContinuous_of_ae_deriv_nonneg",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.Scalar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.monotoneOn_of_absolutelyContinuous_of_ae_deriv_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem monotoneOn_of_absolutelyContinuous_of_ae_deriv_nonneg\n    {y : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)\n    (hy : AbsolutelyContinuousOnInterval y a b)\n    (hd : ∀ᵐ t ∂volume.restrict (Ioc a b), 0 ≤ deriv y t) :\n    MonotoneOn y (Icc a b) := by",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/Scalar.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.absolutelyContinuous_rpow_of_pos_monotoneOn",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.Scalar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.absolutelyContinuous_rpow_of_pos_monotoneOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem absolutelyContinuous_rpow_of_pos_monotoneOn\n    {y : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)\n    (hy : AbsolutelyContinuousOnInterval y a b)\n    (hm : MonotoneOn y (Icc a b)) (hpos : 0 < y a) (r : ℝ) :\n    AbsolutelyContinuousOnInterval (fun t ↦ y t ^ r) a b := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/Scalar.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.mul_sub_le_sub_of_ae_le_deriv",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.Scalar"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.mul_sub_le_sub_of_ae_le_deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mul_sub_le_sub_of_ae_le_deriv\n    {y : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b)\n    (hy : AbsolutelyContinuousOnInterval y a b)\n    (hd : ∀ᵐ t ∂volume.restrict (Ioc a b), c ≤ deriv y t) :\n    c * (b - a) ≤ y b - y a := by",
+            "line": 28
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/Scalar.lean",
+            "fragment": "L28"
+          }
+        }
+      }
+    }
+  ]
+}

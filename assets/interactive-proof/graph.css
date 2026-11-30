@@ -168,7 +168,6 @@ main { flex: 1; display: flex; min-height: 0; position: relative; }
 /* --- the tour ----------------------------------------------------------------------------------------- */
 .tour { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 8; width: min(740px, calc(100% - 28px));
   background: var(--surface); border: 1px solid var(--ink); padding: 11px 14px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; }
-.tour .k { font-size: 12px; letter-spacing: .06em; font-variant-caps: all-small-caps; color: var(--muted); }
 .tour h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; grid-column: 1; }
 .tour p { margin: 0; grid-column: 1; line-height: 1.5; color: var(--ink2); }
 .tour .nav { grid-column: 2; grid-row: 1 / span 3; display: flex; gap: 6px; align-items: center; }
@@ -212,6 +211,9 @@ main { flex: 1; display: flex; min-height: 0; position: relative; }
 .panel .x { position: absolute; right: 14px; top: 12px; border: 0; background: transparent; padding: 0; color: var(--accent-ink); font-size: 13.5px; }
 .panel .x:hover { text-decoration: underline; }
 .panel .k { font-size: 13px; letter-spacing: .06em; font-variant-caps: all-small-caps; color: var(--muted); }
+.panel .pg-constants { margin: .2em 0 .8em; padding-left: 1.2em; }
+.panel .pg-constants li { margin: 0 0 .3em; }
+.panel .pg-note { color: var(--muted); }
 .panel h1 { margin: 1px 0 8px; font-size: 21px; font-weight: 700; line-height: 1.26; }
 .panel h1 .no { color: var(--ink); margin-right: .35em; }
 .panel h1.long { font-size: 17px; line-height: 1.32; }

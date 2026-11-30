@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 30,
+        "page": 31,
         "rect": [0.117158, 0.61062, 0.362086, 0.026576]
       },
       "title": "Statement A.8: Proposition 1: the exact profile",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
             [0.117158, 0.61062, 0.157411, 0.61062, 0.157411, 0.637196, 0.117158, 0.637196],
             [0.17041, 0.61062, 0.479244, 0.61062, 0.479244, 0.637196, 0.17041, 0.637196]
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit",
-        "module": "NavierStokes.Nonuniqueness.Proposition1"
+        "module": "NavierStokes.Nonuniqueness.ProfilePerturbation"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ProfilePerturbation.lean",
             "fragment": "L70"
           }
         }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "structure IsExactCorrectionSplit (w₁ w₂ : H) : Prop where\n  /-- The `H¹` part is solenoidal. -/\n  divergence_fst : Stationary.divergenceCLM w₁ = 0\n  /-- The finite-rank part is solenoidal. -/\n  divergence_snd : Stationary.divergenceCLM w₂ = 0\n  /-- The `H¹` part is even axisymmetric. -/\n  mem_evenSectorH1_fst : w₁ ∈ evenSectorH1\n  /-- The finite-rank part is even axisymmetric. -/\n  mem_evenSectorH1_snd : w₂ ∈ evenSectorH1\n  /-- The `L²` radius of the `H¹` part. -/\n  norm_massCLM_fst_le : ‖Stationary.massCLM w₁‖ ≤ (Frozen.r0 : ℝ)\n  /-- The gradient radius of the `H¹` part. -/\n  norm_gradientCLM_fst_le : ‖Stationary.gradientCLM w₁‖ ≤ (Frozen.r1 : ℝ)\n  /-- The `L²` bound of the finite-rank part. -/\n  norm_massCLM_snd_le : ‖Stationary.massCLM w₂‖ ≤ (Frozen.mapNorm : ℝ) * Frozen.r0\n  /-- The pointwise bound of the finite-rank part. -/\n  norm_representative_snd_le : ∀ᵐ x ∂volume,\n    ‖Stationary.representative w₂ x‖ ≤ (Frozen.pointwiseMapNorm : ℝ) * Frozen.r0\n  /-- The pointwise gradient bound of the finite-rank part. -/\n  gradientNorm_snd_le : ∀ᵐ x ∂volume,\n    gradientNorm w₂ x ≤ (Frozen.gradientMapNorm : ℝ) * Frozen.r0\n  /-- The candidate plus the correction is a weak profile. -/\n  weakProfileEquation :\n    WeakProfileEquation (frozenCandidate.cartesianVelocity + Stationary.representative (w₁ + w₂))",
-            "line": 80
+            "line": 81
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
-            "fragment": "L80"
+            "fragment": "L81"
           }
         }
       }

@@ -62,7 +62,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.supportSize",
-        "module": "Euler.BoundaryBlowup.Support"
+        "module": "EulerBlowup.Boundary.Support"
       },
       "role": "key",
       "extensions": {
@@ -77,7 +77,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Support.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Support.lean",
             "fragment": "L102"
           }
         }

@@ -1,7 +1,7 @@
 {
   "id": "openai-ns:alternative-c",
   "relation": "exactMatch",
-  "note": "Exact match: Alternative (C) as the Comparator's Navier–Stokes challenge file states it, adapted from Formal Conjectures. The proof derives it from NavierStokesR3.theorem_1_1 with the zero datum.",
+  "note": "Exact match: Alternative (C) as the Comparator's Navier–Stokes challenge file states it, adapted from Formal Conjectures. The proof derives it from NavierStokesR3.breakdown with the zero datum.",
   "subject": [
     {
       "type": "pdf",

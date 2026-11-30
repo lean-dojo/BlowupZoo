@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe",
+      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
         "title": "Conditional breakdown for the unforced Navier–Stokes equations"
       },
       "location": {
-        "page": 11,
-        "rect": [0.116516, 0.161408, 0.463678, 0.060403]
+        "page": 9,
+        "rect": [0.116516, 0.083773, 0.463678, 0.060402]
       },
       "title": "Section 8: How a weak profile becomes smooth",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 249925,
-          "physical_page_count": 26,
+          "bytes": 217130,
+          "physical_page_count": 22,
           "quads": [
-            [0.153798, 0.161408, 0.580194, 0.161408, 0.580194, 0.192289, 0.153798, 0.192289],
-            [0.116516, 0.197243, 0.431307, 0.197243, 0.431307, 0.221811, 0.116516, 0.221811]
+            [0.153798, 0.083773, 0.580194, 0.083773, 0.580194, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.431307, 0.119607, 0.431307, 0.144175, 0.116516, 0.144175]
           ]
         }
       }

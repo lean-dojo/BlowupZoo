@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-navier-stokes.pdf",
-      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "sha256": "81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e",
       "citation": {
         "id": "informal-openai-navier-stokes",
         "type": "report",
         "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
       },
       "location": {
-        "page": 7,
-        "rect": [0.116516, 0.349593, 0.271066, 0.060401]
+        "page": 6,
+        "rect": [0.116516, 0.600211, 0.271066, 0.060402]
       },
       "title": "Section 4: The base flow",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-navier-stokes",
-          "bytes": 521955,
-          "physical_page_count": 69,
+          "bytes": 480848,
+          "physical_page_count": 64,
           "quads": [
-            [0.153798, 0.349593, 0.319009, 0.349593, 0.319009, 0.380474, 0.153798, 0.380474],
-            [0.116516, 0.385426, 0.387582, 0.385426, 0.387582, 0.409994, 0.116516, 0.409994]
+            [0.153798, 0.600211, 0.319009, 0.600211, 0.319009, 0.631092, 0.153798, 0.631092],
+            [0.116516, 0.636045, 0.387582, 0.636045, 0.387582, 0.660613, 0.116516, 0.660613]
           ]
         }
       }

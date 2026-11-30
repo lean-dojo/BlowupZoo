@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "ladder-level-2.5",
+  "title": "Level 2.5: Wave equations with a power source",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-ladder-level-2.5",
+  "pdf": {
+    "file_name": "ladder-level-2.5.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "ladder-level-2.5/index.html",
+    "mount": "ladder-level-2.5",
+    "link_text": "Open the annotated PDF"
+  }
+}

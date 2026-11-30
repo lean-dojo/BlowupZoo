@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 8,
-        "rect": [0.116498, 0.790056, 0.426166, 0.060402]
+        "rect": [0.116498, 0.083773, 0.426166, 0.060402]
       },
       "title": "Section 6: An error small enough to correct",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.153798, 0.790056, 0.542664, 0.790056, 0.542664, 0.820937, 0.153798, 0.820937],
-            [0.116498, 0.825889, 0.428187, 0.825889, 0.428187, 0.850458, 0.116498, 0.850458]
+            [0.153798, 0.083773, 0.542664, 0.083773, 0.542664, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.428187, 0.119607, 0.428187, 0.144175, 0.116498, 0.144175]
           ]
         }
       }

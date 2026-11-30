@@ -1,0 +1,629 @@
+{
+  "id": "informal-burgers:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The solution up to the shock time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.117158, 0.447046, 0.437204, 0.060402]
+      },
+      "title": "Section 5: The solution up to the shock time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.447046, 0.554362, 0.447046, 0.554362, 0.477927, 0.153798, 0.477927],
+            [0.117158, 0.482879, 0.276854, 0.482879, 0.276854, 0.507448, 0.117158, 0.507448]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharPosition",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharPosition",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationCharPosition (a u₀ : ℝ → ℝ) (t ξ : ℝ) : ℝ :=\n  ξ + t * a (u₀ ξ)",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_conservationCharPosition",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.hasDerivAt_conservationCharPosition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_conservationCharPosition {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) (t ξ : ℝ) :\n    HasDerivAt (conservationCharPosition a u₀ t) (1 + t * deriv a (u₀ ξ) * deriv u₀ ξ) ξ := by",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom_pos_of_lt_shockTime",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom_pos_of_lt_shockTime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationCharDenom_pos_of_lt_shockTime (a u₀ : ℝ → ℝ) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) (ξ : ℝ) :\n    0 < 1 + t * deriv a (u₀ ξ) * deriv u₀ ξ := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_pos_le_conservationCharDenom",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_pos_le_conservationCharDenom",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_pos_le_conservationCharDenom (a u₀ : ℝ → ℝ) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) :\n    ∃ δ : ℝ, 0 < δ ∧ ∀ ξ, δ ≤ 1 + t * deriv a (u₀ ξ) * deriv u₀ ξ := by",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.strictMono_conservationCharPosition",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.strictMono_conservationCharPosition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem strictMono_conservationCharPosition {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) :\n    StrictMono (conservationCharPosition a u₀ t) := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.surjective_conservationCharPosition",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.surjective_conservationCharPosition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem surjective_conservationCharPosition {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) :\n    Function.Surjective (conservationCharPosition a u₀ t) := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationFootpoint (a u₀ : ℝ → ℝ) (p : ℝ^2) : ℝ :=\n  Function.invFun (conservationCharPosition a u₀ (p 0)) (p 1)",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationClassicalSolution (a u₀ : ℝ → ℝ) (p : ℝ^2) : ℝ :=\n  u₀ (conservationFootpoint a u₀ p)",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint_relation",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint_relation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationFootpoint_relation {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) {p : ℝ^2}\n    (hp0 : 0 ≤ p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    p 1 = conservationFootpoint a u₀ p + p 0 * a (u₀ (conservationFootpoint a u₀ p)) :=",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint_characteristic",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationFootpoint_characteristic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationFootpoint_characteristic {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) (ξ : ℝ) :\n    conservationFootpoint a u₀ !₂[t, conservationCharPosition a u₀ t ξ] = ξ :=",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution_initial",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationClassicalSolution_initial (a u₀ : ℝ → ℝ) (x : ℝ) :\n    conservationClassicalSolution a u₀ !₂[0, x] = u₀ x := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_local_extension_conservationFootpoint",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_local_extension_conservationFootpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_local_extension_conservationFootpoint {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 ≤ p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ∃ (U : Set ℝ^2) (ξ : ℝ^2 → ℝ), IsOpen U ∧ p ∈ U ∧ (∀ q ∈ U, ContDiffAt ℝ 1 ξ q) ∧\n      (∀ q ∈ U, 0 ≤ q 0 → conservationFootpoint a u₀ q = ξ q) := by",
+            "line": 165
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L165"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffWithinAt_conservationFootpoint",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffWithinAt_conservationFootpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffWithinAt_conservationFootpoint {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 ≤ p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ContDiffWithinAt ℝ 1 (conservationFootpoint a u₀) {q : ℝ^2 | 0 ≤ q 0} p := by",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffAt_conservationFootpoint",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffAt_conservationFootpoint",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffAt_conservationFootpoint {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 < p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ContDiffAt ℝ 1 (conservationFootpoint a u₀) p := by",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffAt_conservationClassicalSolution",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffAt_conservationClassicalSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffAt_conservationClassicalSolution {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 < p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ContDiffAt ℝ 1 (conservationClassicalSolution a u₀) p :=",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_open_footRelation",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_open_footRelation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem exists_open_footRelation {a u₀ : ℝ → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) {p : ℝ^2}\n    (hp0 : 0 < p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ∃ U : Set ℝ^2, IsOpen U ∧ p ∈ U ∧\n      ConservationFootRelationOn a u₀ (conservationFootpoint a u₀) U := by",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution_satisfies_pde",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationClassicalSolution_satisfies_pde",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationClassicalSolution_satisfies_pde {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 < p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    (∂[(0 : Fin 2)] (conservationClassicalSolution a u₀)) p +\n      a (conservationClassicalSolution a u₀ p) *\n        (∂[(1 : Fin 2)] (conservationClassicalSolution a u₀)) p = 0 := by",
+            "line": 242
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L242"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_space_conservationClassicalSolution",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_space_conservationClassicalSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_space_conservationClassicalSolution {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 < p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    (∂[(1 : Fin 2)] (conservationClassicalSolution a u₀)) p =\n      deriv u₀ (conservationFootpoint a u₀ p) / (1 + p 0 * deriv a\n      (u₀ (conservationFootpoint a u₀ p)) * deriv u₀ (conservationFootpoint a u₀ p)) := by",
+            "line": 255
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L255"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_space_conservationClassicalSolution_characteristic",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_space_conservationClassicalSolution_characteristic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_space_conservationClassicalSolution_characteristic\n    {a u₀ : ℝ → ℝ} (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {t : ℝ}\n    (ht0 : 0 < t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) (ξ : ℝ) :\n    (∂[(1 : Fin 2)] (conservationClassicalSolution a u₀)) !₂[t, conservationCharPosition a u₀ t ξ] =\n      deriv u₀ ξ / (1 + t * deriv a (u₀ ξ) * deriv u₀ ξ) := by",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def odeSolution (p u₀ t : ℝ) : ℝ :=\n  ((p - 1) * (odeBlowUpTime p u₀ - t)) ^ (-1 / (p - 1))",
+            "line": 267
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L267"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeSolution_two (u₀ t : ℝ) : odeSolution 2 u₀ t = (u₀⁻¹ - t)⁻¹ := by",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffWithinAt_conservationClassicalSolution",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.GlobalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiffWithinAt_conservationClassicalSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffWithinAt_conservationClassicalSolution {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {p : ℝ^2}\n    (hp0 : 0 ≤ p 0) (hp : (p 0 : WithTop ℝ) < conservationShockTime a u₀) :\n    ContDiffWithinAt ℝ 1 (conservationClassicalSolution a u₀) {q : ℝ^2 | 0 ≤ q 0} p :=",
+            "line": 216
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/GlobalInverse.lean",
+            "fragment": "L216"
+          }
+        }
+      }
+    }
+  ]
+}

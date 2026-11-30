@@ -1,0 +1,143 @@
+{
+  "id": "informal-burgers:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, Partial derivatives and exact algebra: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.634912, 0.467476, 0.060402]
+      },
+      "title": "Section 8: Partial derivatives and exact algebra",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.634912, 0.583992, 0.634912, 0.583992, 0.665793, 0.153798, 0.665793],
+            [0.116516, 0.670746, 0.372891, 0.670746, 0.372891, 0.695314, 0.116516, 0.695314]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def PDE.partialDeriv\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (i : Fin n) (f : ℝ^n → E) (x : ℝ^n) : E :=\n  fderiv ℝ f x (EuclideanSpace.single i (1 : ℝ))",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv_comp_real",
+        "module": "PDE.FDeriv.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv_comp_real",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_comp_real\n    (i : Fin n) {g : ℝ → ℝ} {u : ℝ^n → ℝ} {x : ℝ^n}\n    (hg : DifferentiableAt ℝ g (u x)) (hu : DifferentiableAt ℝ u x) :\n    (∂[i] (fun y ↦ g (u y))) x =\n      (∂[i] u) x * deriv g (u x) := by",
+            "line": 257
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Calculus.lean",
+            "fragment": "L257"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.fderiv_apply_eq_sum_partialDeriv_mul",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.fderiv_apply_eq_sum_partialDeriv_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fderiv_apply_eq_sum_partialDeriv_mul\n    (f : ℝ^n → ℝ) (x v : ℝ^n) :\n    (fderiv ℝ f x) v =\n      ∑ j : Fin n, (∂[j] f) x * v j := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.contDiffAt_partialDeriv",
+        "module": "PDE.FDeriv.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.contDiffAt_partialDeriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffAt_partialDeriv\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : ℝ^n → E} {x : ℝ^n}\n    (m : ℕ) (hf : ContDiffAt ℝ (m + 1) f x) (i : Fin n) :\n    ContDiffAt ℝ m (fun y ↦ (∂[i] f) y) x :=",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Calculus.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    }
+  ]
+}

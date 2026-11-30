@@ -1,0 +1,386 @@
+{
+  "id": "informal-hou-wang-yang:s23",
+  "kind": "proof",
+  "note": "Section 23 of the proof in words, Theorems 2 and 1 along the paper: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 20,
+        "rect": [0.11625, 0.083773, 0.455763, 0.060402]
+      },
+      "title": "Section 23: Theorems 2 and 1 along the paper",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.083773, 0.572013, 0.083773, 0.572013, 0.114654, 0.166995, 0.114654],
+            [0.11625, 0.119607, 0.351645, 0.119607, 0.351645, 0.144175, 0.11625, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.profileEigenpair_and_ne_zero",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.ProfileEigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.profileEigenpair_and_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileEigenpair_and_ne_zero (hP : ApproximateSolution.Profile Ubar A)\n    (hres : WeakProfileResidual Ubar EU) (h1 : ProfilePerturbation Ubar EU epsU C U)\n    (h2 : EigenpairPerturbation Ubar U lambdabar vbar Ev epsU epsv C₂ lam v)\n    (hresv : WeakEigenResidual Ubar lambdabar vbar Ev)\n    (hdivv : Stationary.divergenceCLM vbar = 0) (hnorm : ‖Stationary.massCLM vbar‖ = 1)\n    (hsmall : C₂ * (epsv + epsU) < -lambdabar) :\n    ProfileEigenpair (smoothProfile Ubar U) (vbar + v) (lambdabar + lam) A ∧ vbar + v ≠ 0 :=",
+            "line": 197
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/ProfileEigenpair.lean",
+            "fragment": "L197"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.ProfileEigenpair",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.ProfileEigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.ProfileEigenpair",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ProfileEigenpair (Ut : ℝ^3 → ℝ^3) (vt : H) (lam : ℝ) (A : ℝ^3 → ℝ^3) : Prop where\n  /-- The first equation of (1.12), `-½ Ũ - ½ ξ·∇Ũ + Π(Ũ·∇Ũ) - ΔŨ = 0`, tested with\n  divergence-free fields. -/\n  profile_eq : WeakProfileEquation Ut\n  /-- The second equation of (1.12), `-½ ṽ - ½ ξ·∇ṽ + Π(Ũ·∇ṽ + ṽ·∇Ũ) - Δṽ = λ̃ ṽ`, tested with\n  divergence-free fields, with `μ = -λ̃`. -/\n  eigen_eq : WeakEigenEquation Ut (-lam) vt\n  /-- \"`λ̃ < 0`\". -/\n  eigenvalue_neg : lam < 0\n  /-- \"`div Ũ = 0`\", in the sense of distributions. -/\n  divergenceFree_profile : DistributionallyDivergenceFree Ut\n  /-- \"`div ṽ = 0`\". -/\n  divergenceFree_eigenfunction : Stationary.divergenceCLM vt = 0\n  /-- \"`Ũ ∈ H¹_loc`\", componentwise. -/\n  locallyH1 : ∀ i : Fin 3, IsLocallyWkpOn 1 2 univ fun ξ ↦ Ut ξ i\n  /-- Clause 1: \"`Ũ` is smooth.\" -/\n  smooth : ContDiff ℝ ∞ Ut\n  /-- `A` is a function of the direction `ξ/|ξ|`: homogeneous of degree zero. -/\n  A_homogeneous : ∀ x (c : ℝ), 0 < c → A (c • x) = A x\n  /-- \"the divergence-free constraint (1.8)\": `div(|x|⁻¹ A(x/|x|)) = 0` in distributions. -/\n  datum_divergenceFree : DistributionallyDivergenceFree fun x ↦ ‖x‖⁻¹ • A x\n  /-- Clause 2, (1.13): `Ũ(ξ) = |ξ|⁻¹ A(ξ/|ξ|) + O(|ξ|⁻²)` as `|ξ| → ∞`. -/\n  isBigO_sub_datum : (fun ξ ↦ Ut ξ - ‖ξ‖⁻¹ • A ξ) =O[cocompact (ℝ^3)] fun ξ ↦ ‖ξ‖⁻¹ ^ 2",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/ProfileEigenpair.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.exists_profileEigenpair",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Printed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.exists_profileEigenpair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileEigenpair :\n    ∃ (U v : H) (lam : ℝ),\n      ProfileEigenpair (smoothProfile Ubar U) (vbarH1 + v) (lambdaBar + lam) datum ∧\n          vbarH1 + v ≠ 0 ∧\n      ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U ∧\n      EigenpairPerturbation Ubar U lambdaBar vbarH1\n          (eigenResidual vbar qbar lambdaBar) epsU epsV 1700\n        lam v := by",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Printed.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profileEigenpair :\n    ∃ (U v : H) (lam : ℝ),\n      ProfileEigenpair (smoothProfile Ubar U) (vbarH1 + v) (lambdaBar + lam) datum ∧\n          vbarH1 + v ≠ 0 ∧\n      ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U ∧\n      EigenpairPerturbation Ubar U lambdaBar vbarH1\n          (eigenResidual vbar qbar lambdaBar) epsU epsV 1700\n        lam v :=",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Nonuniqueness.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.IsBogovskiiShell",
+        "module": "NavierStokes.Nonuniqueness.Exact.Localization.Decomposition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.IsBogovskiiShell",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsBogovskiiShell (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) : Prop :=\n  (∀ S : ℝ, 0 < S → ∀ g : ℝ^3 → ℝ, ContDiff ℝ ∞ g →\n      tsupport g ⊆ shell (S * (12 / 13)) (S * (28 / 13)) →\n        ContDiff ℝ ∞ (B S g) ∧ HasCompactSupport (B S g) ∧\n          tsupport (B S g) ⊆ shell (S * (12 / 13)) (S * (28 / 13)) ∧\n          ((∫ x, g x = 0) → ∀ x, PDE.divergence (B S g) x = g x)) ∧\n    ∀ q : ℝ≥0∞, 1 ≤ q → ∃ C : ℝ≥0, ∀ S : ℝ, 0 < S → ∀ g : ℝ^3 → ℝ, ContDiff ℝ ∞ g →\n      tsupport g ⊆ shell (S * (12 / 13)) (S * (28 / 13)) →\n        eLpNorm (B S g) q volume ≤ C * ENNReal.ofReal S * eLpNorm g q volume",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Localization/Decomposition.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.bogovskiiDatum",
+        "module": "NavierStokes.Nonuniqueness.Exact.Localization.Decomposition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.bogovskiiDatum",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def bogovskiiDatum (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) (u : ℝ^3 → ℝ^3) (R : ℝ) (x : ℝ^3) : ℝ^3 :=\n  localizationCutoff (cutoffRadius R) x • u x -\n    B (cutoffRadius R) (cutoffDivergence u (cutoffRadius R)) x",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Localization/Decomposition.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.rieszDichotomy",
+        "module": "NavierStokes.Nonuniqueness.Exact.Leray.RieszDichotomy"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.rieszDichotomy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def rieszDichotomy : D.Dichotomy :=\n  (exists_rieszDichotomy D).choose",
+            "line": 665
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Leray/RieszDichotomy.lean",
+            "fragment": "L665"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.exists_lerayHopfFamily_bogovskii",
+        "module": "NavierStokes.Nonuniqueness.Exact.Leray.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.exists_lerayHopfFamily_bogovskii",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lerayHopfFamily_bogovskii (D : Nonuniqueness.UnstableProfile) :\n    ∃ (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) (R : ℝ) (u : ℕ → ℝ → ℝ^3 → ℝ^3),\n      IsBogovskiiShell B ∧ 1 ≤ R ∧\n      LerayHopfFamily (bogovskiiDatum B (fun x ↦ ‖x‖⁻¹ • D.A x) R) u ∧\n      ∀ (n : ℕ) (T : ℝ), 0 < T → ¬IsProdiSerrin T (u n) := by",
+            "line": 451
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Leray/Family.lean",
+            "fragment": "L451"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.exists_lerayHopfFamily_of_perturbations",
+        "module": "NavierStokes.Nonuniqueness.Exact.LerayHopfFamily"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.exists_lerayHopfFamily_of_perturbations",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lerayHopfFamily_of_perturbations (hP : ApproximateSolution.Profile Ubar A)\n    (hA : ∀ φ x, A (axialRotation φ x) = axialRotation φ (A x))\n    (hres : WeakProfileResidual Ubar EU) (h1 : ProfilePerturbation Ubar EU epsU C U)\n    (h2 : EigenpairPerturbation Ubar U lambdabar vbar Ev epsU epsv C₂ lam v)\n    (hresv : WeakEigenResidual Ubar lambdabar vbar Ev)\n    (hdivv : Stationary.divergenceCLM vbar = 0) (hnorm : ‖Stationary.massCLM vbar‖ = 1)\n    (hsmall : C₂ * (epsv + epsU) < -lambdabar) :\n    ∃ (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) (R : ℝ) (u : ℕ → ℝ → ℝ^3 → ℝ^3),\n      IsBogovskiiShell B ∧ 1 ≤ R ∧\n      LerayHopfFamily (bogovskiiDatum B (fun x ↦ ‖x‖⁻¹ • A x) R) u ∧\n      ∀ (n : ℕ) (T : ℝ), 0 < T → ¬IsProdiSerrin T (u n) :=",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/LerayHopfFamily.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.IsLocalization.not_isProdiSerrin_velocity",
+        "module": "NavierStokes.Nonuniqueness.Exact.Leray.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.IsLocalization.not_isProdiSerrin_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_isProdiSerrin_velocity {R : ℝ} (hR : 1 ≤ R) (x : VectorH 3 3) {T : ℝ}\n    (hT : 0 < T) : ¬IsProdiSerrin T fun t ξ ↦ h.velocity d hR x (timeSpaceCons t ξ) :=",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Leray/Family.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.exists_lerayHopfFamily_bogovskii",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Printed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.NumericalBounds.exists_lerayHopfFamily_bogovskii",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lerayHopfFamily_bogovskii :\n    ∃ (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) (R : ℝ) (u : ℕ → ℝ → ℝ^3 → ℝ^3),\n      IsBogovskiiShell B ∧ 1 ≤ R ∧\n      LerayHopfFamily (bogovskiiDatum B (fun x ↦ ‖x‖⁻¹ • datum x) R) u ∧\n      ∀ (n : ℕ) (T : ℝ), 0 < T → ¬IsProdiSerrin T (u n) := by",
+            "line": 236
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Printed.lean",
+            "fragment": "L236"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_lerayHopfFamily_bogovskii",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_lerayHopfFamily_bogovskii",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lerayHopfFamily_bogovskii :\n    ∃ (B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3) (R : ℝ) (u : ℕ → ℝ → ℝ^3 → ℝ^3),\n      IsBogovskiiShell B ∧ 1 ≤ R ∧\n      LerayHopfFamily (bogovskiiDatum B (fun x ↦ ‖x‖⁻¹ • datum x) R) u ∧\n      ∀ (n : ℕ) (T : ℝ), 0 < T → ¬IsProdiSerrin T (u n) :=",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/Nonuniqueness.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.prodiSerrinUniqueness",
+        "module": "NavierStokes.Nonuniqueness.Exact.Uniqueness.ProdiSerrin"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.prodiSerrinUniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem prodiSerrinUniqueness : ProdiSerrinUniqueness :=",
+            "line": 219
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Uniqueness/ProdiSerrin.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1304 @@
+{
+  "id": "informal-euler-forced:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, The flow in space: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 15,
+        "rect": [0.116516, 0.161408, 0.258441, 0.060403]
+      },
+      "title": "Section 9: The flow in space",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.161408, 0.361508, 0.161408, 0.361508, 0.192289, 0.153798, 0.192289],
+            [0.116516, 0.197243, 0.374957, 0.197243, 0.374957, 0.221811, 0.116516, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.merid",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.merid",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def merid (r₀ z₀ : ℝ) (x : R3) : R2 := (x 2 - z₀) • e 0 + (cylR x - r₀) • e 1",
+            "line": 1028
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1028"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.embed0",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.embed0",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def embed0 (r₀ z₀ : ℝ) (x : R2) : R3 := (r₀ + x 1) • e3 0 + (z₀ + x 0) • e3 2",
+            "line": 1031
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1031"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.liftFun",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.liftFun",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def liftFun (r₀ z₀ : ℝ) (G : R2 → ℝ) (x : R3) : ℝ := G (merid r₀ z₀ x)",
+            "line": 1037
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1037"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.liftAzim",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.liftAzim",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def liftAzim (r₀ z₀ : ℝ) (f : R2 → ℝ) (x : R3) : R3 := f (merid r₀ z₀ x) • ePhi x",
+            "line": 1040
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1040"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.liftSwirl",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.liftSwirl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def liftSwirl (r₀ z₀ : ℝ) (Γ : R2 → ℝ) (x : R3) : R3 := (Γ (merid r₀ z₀ x) / cylR x) • ePhi x",
+            "line": 1044
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1044"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.liftPol",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.liftPol",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def liftPol (r₀ z₀ : ℝ) (v : R2 → R2) (x : R3) : R3 :=\n  (v (merid r₀ z₀ x) 1) • eR x + (v (merid r₀ z₀ x) 0) • eZ",
+            "line": 1047
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1047"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.angMom_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.angMom_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem angMom_lift (r₀ z₀ : ℝ) (v : R2 → R2) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis) :\n    angMom (fun y ↦ liftPol r₀ z₀ v y + liftSwirl r₀ z₀ Γ y) x = Γ (merid r₀ z₀ x) ∧\n    angMom (liftSwirl r₀ z₀ Γ) x = Γ (merid r₀ z₀ x) := by",
+            "line": 804
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L804"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.gradNorm_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.gradNorm_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradNorm_lift (r₀ z₀ : ℝ) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis)\n    (hΓ : DifferentiableAt ℝ Γ (merid r₀ z₀ x)) :\n    ‖fderiv ℝ (liftFun r₀ z₀ Γ) x‖ = ‖fderiv ℝ Γ (merid r₀ z₀ x)‖ := by",
+            "line": 1257
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L1257"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.div3_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.div3_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem div3_lift (r₀ z₀ : ℝ) (v : R2 → R2) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis)\n    (hv : DifferentiableAt ℝ v (merid r₀ z₀ x)) (hΓ : DifferentiableAt ℝ Γ (merid r₀ z₀ x)) :\n    div3 (fun y ↦ liftPol r₀ z₀ v y + liftSwirl r₀ z₀ Γ y) x\n      = div2 v (merid r₀ z₀ x) + v (merid r₀ z₀ x) 1 / cylR x ∧\n    div3 (liftSwirl r₀ z₀ Γ) x = 0 := by",
+            "line": 980
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L980"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.curl3_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.curl3_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem curl3_lift (r₀ z₀ : ℝ) (v : R2 → R2) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis)\n    (hv : DifferentiableAt ℝ v (merid r₀ z₀ x)) (hΓ : DifferentiableAt ℝ Γ (merid r₀ z₀ x)) :\n    curl3 (fun y ↦ liftPol r₀ z₀ v y + liftSwirl r₀ z₀ Γ y) x\n      = (-(pd 0 Γ (merid r₀ z₀ x) / cylR x)) • eR x + (curl2 v (merid r₀ z₀ x)) • ePhi x\n        + (pd 1 Γ (merid r₀ z₀ x) / cylR x) • eZ := by",
+            "line": 1009
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L1009"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.pdt3_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.pdt3_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pdt3_lift (r₀ z₀ : ℝ) (G : ℝ → R2 → ℝ) (v : ℝ → R2 → R2) (t : ℝ) (x : R3) :\n    pdt3 (fun τ y ↦ liftFun r₀ z₀ (G τ) y) t x = pdt G t (merid r₀ z₀ x) ∧\n    (∀ j : Fin 3, pdt3 (fun τ y ↦ liftSwirl r₀ z₀ (G τ) y j) t x\n        = pdt G t (merid r₀ z₀ x) / cylR x * ePhi x j) ∧\n    (∀ j : Fin 3, pdt3 (fun τ y ↦ liftPol r₀ z₀ (v τ) y j) t x\n        = pdt (fun τ m ↦ v τ m 1) t (merid r₀ z₀ x) * eR x j\n          + pdt (fun τ m ↦ v τ m 0) t (merid r₀ z₀ x) * eZ j) := by",
+            "line": 1309
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L1309"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.advect3_lift",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.advect3_lift",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem advect3_lift (r₀ z₀ : ℝ) (v : R2 → R2) (Γ : R2 → ℝ) (x : R3) (hx : x ∈ offAxis)\n    (hv : DifferentiableAt ℝ v (merid r₀ z₀ x))\n    (hΓ : DifferentiableAt ℝ Γ (merid r₀ z₀ x)) (j : Fin 3) :\n    let u : R3 → R3 := fun y ↦ liftPol r₀ z₀ v y + liftSwirl r₀ z₀ Γ y\n    let m : R2 := merid r₀ z₀ x\n    advect3 u (fun y ↦ u y j) x\n      = ((advect v (fun y ↦ v y 1) m - (Γ m) ^ 2 / (cylR x) ^ 3) • eR x\n          + (advect v Γ m / cylR x) • ePhi x + (advect v (fun y ↦ v y 0) m) • eZ) j := by",
+            "line": 1192
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L1192"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.G3",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.G3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def G3 (z : R3) : ℝ := -(4 * π * ‖z‖)⁻¹",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.newton3",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.newton3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def newton3 (F : R3 → ℝ) (x : R3) : ℝ := ∫ y, G3 (x - y) * F y",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.biotSavart3",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.biotSavart3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def biotSavart3 (ξ : R3 → R3) : R3 → R3 := curl3 (vecPot ξ)",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.biotSavart3_div_curl",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.biotSavart3_div_curl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem biotSavart3_div_curl (hP : PotentialTheoryR3) (ξ : R3 → R3) (hξ : ContDiff ℝ ∞ ξ)\n    (hc : HasCompactSupport ξ) (hdiv : ∀ x, div3 ξ x = 0) :\n    (∀ x, div3 (biotSavart3 ξ) x = 0) ∧ (∀ x, curl3 (biotSavart3 ξ) x = ξ x) := by",
+            "line": 428
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L428"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Kaxi",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Kaxi",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Kaxi (r₀ z₀ : ℝ) (f : R2 → ℝ) (x : R2) : R2 :=\n  (biotSavart3 (liftAzim r₀ z₀ f) (embed0 r₀ z₀ x) 2) • e 0\n    + (biotSavart3 (liftAzim r₀ z₀ f) (embed0 r₀ z₀ x) 0) • e 1",
+            "line": 156
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L156"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.stokesStream",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.stokesStream",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def stokesStream (r₀ z₀ : ℝ) (f : R2 → ℝ) (x : R2) : ℝ :=\n  rr r₀ x * vecPot (liftAzim r₀ z₀ f) (embed0 r₀ z₀ x) 1",
+            "line": 162
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L162"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.kaxi_trace",
+        "module": "EulerBlowup.Ring3D.Potential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.kaxi_trace",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kaxi_trace (hP : PotentialTheoryR3) (r₀ z₀ : ℝ) (hr₀ : 0 < r₀) (f : R2 → ℝ)\n    (hf : AdmSrc r₀ f) :\n    (∀ x ∈ offAxis, biotSavart3 (liftAzim r₀ z₀ f) x = liftPol r₀ z₀ (Kaxi r₀ z₀ f) x) ∧\n    (∀ x ∈ halfPlane r₀, Kaxi r₀ z₀ f x = streamVel r₀ (stokesStream r₀ z₀ f) x) ∧\n    ContDiffOn ℝ ∞ (stokesStream r₀ z₀ f) (halfPlane r₀) ∧\n    (∀ x ∈ halfPlane r₀, -Lop r₀ (stokesStream r₀ z₀ f) x = rr r₀ x * f x) := by",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.bs_of_curl",
+        "module": "EulerBlowup.Ring3D.Potential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.bs_of_curl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bs_of_curl (hP : PotentialTheoryR3) (w : R3 → R3) (hw : ContDiff ℝ ∞ w)\n    (hL2 : MemLp w 2 volume)\n    (hdiv : ∀ x, div3 w x = 0) (hc : HasCompactSupport (curl3 w)) :\n    ∀ x, w x = biotSavart3 (curl3 w) x := by",
+            "line": 351
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential.lean",
+            "fragment": "L351"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.kaxi_rep",
+        "module": "EulerBlowup.Ring3D.Potential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.kaxi_rep",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kaxi_rep (hP : PotentialTheoryR3) (r₀ z₀ : ℝ) (hr₀ : 0 < r₀) (Ψ : R2 → ℝ)\n    (hΨ : AdmSrc r₀ Ψ) :\n    ∀ x ∈ halfPlane r₀,\n      Kaxi r₀ z₀ (fun y ↦ -((rr r₀ y)⁻¹ * Lop r₀ Ψ y)) x = streamVel r₀ Ψ x := by",
+            "line": 720
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential.lean",
+            "fragment": "L720"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.kaxiFacts",
+        "module": "EulerBlowup.Ring3D.Potential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.kaxiFacts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kaxiFacts (hP : PotentialTheoryR3) (r₀ z₀ : ℝ) (hr₀ : 0 < r₀) :\n    KaxiFacts r₀ (Kaxi r₀ z₀) := by",
+            "line": 1044
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential.lean",
+            "fragment": "L1044"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.PotentialTheoryR3",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.PotentialTheoryR3",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PotentialTheoryR3 : Prop where\n  /-- For smooth compactly supported `F`, `G3 * F` is smooth, solves `Δ (G3 * F) = F`, commutes with\n  partial derivatives and has gradient `gradG3 * F`. -/\n  newtonian : ∀ F : R3 → ℝ, ContDiff ℝ ∞ F → HasCompactSupport F →\n    ContDiff ℝ ∞ (newton3 F) ∧ (∀ x, Δ (newton3 F) x = F x) ∧\n    (∀ (w : List (Fin 3)) (x : R3), iteratedPartialDeriv w (newton3 F) x =\n      newton3 (iteratedPartialDeriv w F) x) ∧\n    (∀ (i : Fin 3) (x : R3), pd3 i (newton3 F) x = ∫ y, gradG3 (x - y) i * F y)\n  /-- For `F` supported in a ball and bounded by `M`, `|G3 * F| ≤ C M / (1 + |x|)`, its first\n  derivatives are at most `C M / (1 + |x|)²`, and, if the first derivatives of `F` are bounded by\n  `M`, its second derivatives are at most `C M / (1 + |x|)³`. -/\n  decay : ∀ ρ : ℝ, 0 < ρ → ∃ C : ℝ, 0 ≤ C ∧ ∀ F : R3 → ℝ, ContDiff ℝ ∞ F →\n    tsupport F ⊆ closedBall (0 : R3) ρ → ∀ M : ℝ, (∀ y, |F y| ≤ M) → ∀ x : R3,\n      |newton3 F x| ≤ C * M / (1 + ‖x‖) ∧\n          (∀ i : Fin 3, |pd3 i (newton3 F) x| ≤ C * M / (1 + ‖x‖) ^ 2) ∧\n      ((∀ k y, |pd3 k F y| ≤ M) → ∀ i j : Fin 3, |pd3 i (pd3 j (newton3 F)) x| ≤\n          C * M / (1 + ‖x‖) ^ 3)\n\n  /-- A square integrable function that is weakly harmonic is zero almost everywhere. -/\n  weylLiouville_L2 : ∀ v : R3 → ℝ, MemLp v 2 volume →\n    (∀ φ : R3 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, v x * Δ φ x = 0) →\n    v =ᵐ[volume] 0",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Lit3.potential_theory_R3",
+        "module": "EulerBlowup.Ring3D.Lit3.PotentialTheory3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Lit3.potential_theory_R3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem potential_theory_R3 : PotentialTheoryR3 := by",
+            "line": 1486
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean",
+            "fragment": "L1486"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Lit3.Gdelta",
+        "module": "EulerBlowup.Ring3D.Lit3.PotentialTheory3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Lit3.Gdelta",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def Gdelta (δ : ℝ) (y : R3) : ℝ := -(4 * π)⁻¹ * (‖y‖ ^ 2 + δ ^ 2)⁻¹ ^ (1 / 2 : ℝ)",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Lit3.newton3_poisson",
+        "module": "EulerBlowup.Ring3D.Lit3.PotentialTheory3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Lit3.newton3_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem newton3_poisson (F : R3 → ℝ) (hF : ContDiff ℝ ∞ F) (hc : HasCompactSupport F) :\n    ∀ x, Δ (newton3 F) x = F x := by",
+            "line": 610
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean",
+            "fragment": "L610"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Lit3.weylLiouville3",
+        "module": "EulerBlowup.Ring3D.Lit3.PotentialTheory3"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Lit3.weylLiouville3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weylLiouville3 (v : R3 → ℝ) (hv : MemLp v 2 volume)\n    (hweak : ∀ φ : R3 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, v x * Δ φ x = 0) :\n    v =ᵐ[volume] 0 := by",
+            "line": 1469
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Lit3/PotentialTheory3.lean",
+            "fragment": "L1469"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.uDes",
+        "module": "EulerBlowup.Ring3D.Potential.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.uDes",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def uDes (r₀ z₀ : ℝ) (Γ Om : R2 → ℝ) (x : R3) : R3 :=\n  biotSavart3 (liftAzim r₀ z₀ Om) x + liftSwirl r₀ z₀ Γ x",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Potential/BiotSavart.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.uR3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.uR3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def uR3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) (t : ℝ) (x : R3) : R3 :=\n  uDes r₀ 0 (D.Gam t) (D.om t) x",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.uR3_facts",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.uR3_facts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uR3_facts {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ uR3 D z.1 z.2) (Ico 0 D.T ×ˢ univ) ∧\n    ∀ t ∈ Ico 0 D.T, ContDiff ℝ ∞ (uR3 D t) ∧ (∀ x, div3 (uR3 D t) x = 0) ∧\n    MemLp (uR3 D t) 2 volume ∧\n      Axisymmetric (uR3 D t) := by",
+            "line": 188
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L188"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.uR3_data",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.uR3_data",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uR3_data {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    uR3 D 0 = liftSwirl r₀ 0 (D.Gam 0) ∧ ContDiff ℝ ∞ (uR3 D 0) ∧ HasCompactSupport (uR3 D 0) ∧\n    (∀ x, cylR x < r₀ / 2 → uR3 D 0 x = 0) ∧ (∃ x, angMom (uR3 D 0) x ≠ 0) := by",
+            "line": 247
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L247"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.solidTorus",
+        "module": "EulerBlowup.Ring3D.Cyl.Calculus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.solidTorus",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def solidTorus (r₀ z₀ R₀ : ℝ) : Set R3 := {x | merid r₀ z₀ x ∈ closedBall (0 : R2) R₀}",
+            "line": 1034
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Calculus.lean",
+            "fragment": "L1034"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.lift_support",
+        "module": "EulerBlowup.Ring3D.Cyl.Identities"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.lift_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lift_support (r₀ z₀ R₀ : ℝ) (hR : R₀ < r₀) (G : R2 → ℝ)\n    (hG : tsupport G ⊆ closedBall (0 : R2) R₀) :\n    (∀ x, cylR x < r₀ - R₀ → liftFun r₀ z₀ G x = 0 ∧ liftAzim r₀ z₀ G x = 0 ∧\n      liftSwirl r₀ z₀ G x = 0) ∧\n    tsupport (liftFun r₀ z₀ G) ⊆ solidTorus r₀ z₀ R₀ ∧ tsupport (liftAzim r₀ z₀ G) ⊆\n      solidTorus r₀ z₀ R₀ ∧\n    tsupport (liftSwirl r₀ z₀ G) ⊆ solidTorus r₀ z₀ R₀ ∧ solidTorus r₀ z₀ R₀ ⊆ offAxis ∧\n    IsCompact (solidTorus r₀ z₀ R₀) ∧ solidTorus r₀ z₀ R₀ ⊆\n      closedBall (0 : R3) (|z₀| + r₀ + 2 * R₀) := by",
+            "line": 311
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Cyl/Identities.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.fR3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.fR3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def fR3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) (F₁ F₂ : ℝ × R2 → ℝ) (t : ℝ) (x : R3) : R3 :=\n  liftPol r₀ 0 (fun y ↦ (F₁ (t, y)) • e 0 + (F₂ (t, y)) • e 1) x\n    + liftSwirl r₀ 0 (fun y ↦ resGam (Kaxi r₀ 0) D.Gam D.om t y) x",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.PolPair",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.PolPair",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PolPair {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) (R : ℝ)\n    (F₁ F₂ : ℝ × R2 → ℝ) : Prop where\n  /-- The pair radius exceeds the core radius. -/\n  R_gt : D.R₀ < R\n  /-- Twice the pair radius is below the ring radius. -/\n  R_lt : 2 * R < r₀\n  /-- The axial component is a smooth force. -/\n  force₁ : SmoothForce D.T F₁\n  /-- The radial component is a smooth force. -/\n  force₂ : SmoothForce D.T F₂\n  /-- Both components are supported in the disc of radius `2R` at every time. -/\n  supp : ∀ t ∈ Ico 0 D.T, tsupport (fun y ↦ F₁ (t, y)) ⊆ closedBall (0 : R2) (2 * R) ∧\n    tsupport (fun y ↦ F₂ (t, y)) ⊆ closedBall (0 : R2) (2 * R)\n  /-- The planar curl of `F₁ e₀ + F₂ e₁` is the vorticity residual `resOm`. -/\n  curl_eq : ∀ t ∈ Ico 0 D.T, ∀ x,\n    curl2 (fun y ↦ (F₁ (t, y)) • e 0 + (F₂ (t, y)) • e 1) x = resOm r₀ (Kaxi r₀ 0) D.Gam D.om t x",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.resOm_moment",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.resOm_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem resOm_moment {r₀ : ℝ} {K : (R2 → ℝ) → (R2 → R2)} (hK : KaxiFacts r₀ K)\n    (D : RingDesignOutput r₀ K) : ∀ t ∈ Ico 0 D.T, ∫ x, resOm r₀ K D.Gam D.om t x = 0 := by",
+            "line": 553
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L553"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.RecData",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.RecData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure RecData (R : ℝ) (g : R2 → ℝ) : Prop where\n  /-- `g` is smooth with support in the open disc of radius `R`. -/\n  smooth : IsSmoothSupportedIn (ball (0 : R2) R) g\n  /-- `g` has integral zero. -/\n  meanZero : ∫ x, g x = 0",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.polRec",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.polRec",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def polRec (χ : R2 → ℝ) (B : (R2 → ℝ) → (R2 → R2)) (g : R2 → ℝ) (x : R2) : R2 :=\n  Jrot (CurlInversion.recOp χ B g x)",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Jrot",
+        "module": "BoussinesqBlowup.Hypotheses.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Jrot",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Jrot (ξ : R2) : R2 := -(ξ 1) • e 0 + (ξ 0) • e 1",
+            "line": 320
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Hypotheses/BiotSavart.lean",
+            "fragment": "L320"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.CurlInversion.recOp",
+        "module": "BoussinesqBlowup.CurlInversion.Basic.Construction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.CurlInversion.recOp",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def recOp (χ : R2 → ℝ) (B : (R2 → ℝ) → (R2 → R2)) (F : R2 → ℝ) (x : R2) : R2 :=\n  χ x • newtonGrad F x - B (cutoffError χ F) x",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/CurlInversion/Basic/Construction.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.force_recovery",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.force_recovery",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_recovery (R : ℝ) (hR : 0 < R) :\n    ∃ Rec : (R2 → ℝ) → (R2 → R2),\n      (∀ g₁ g₂ : R2 → ℝ, ∀ a b : ℝ, RecData R g₁ → RecData R g₂ →\n          Rec (a • g₁ + b • g₂) = a • Rec g₁ + b • Rec g₂) ∧\n      (∀ g : R2 → ℝ, RecData R g →\n          IsSmoothSupportedIn (ball (0 : R2) (2 * R)) (Rec g) ∧ ∀ x, curl2 (Rec g) x = g x) ∧\n      (∀ k : ℕ, ∃ C : ℝ≥0, ∀ g : R2 → ℝ, RecData R g →\n          ∀ i : Fin 2, cnorm k (fun x ↦ Rec g x i) ≤ C * cnorm k g) := by",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.force_recovery_param",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.force_recovery_param",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem force_recovery_param (R R₀ T : ℝ) (hR₀ : 0 < R₀) (hR : R₀ < R)\n    (G : ℝ × R2 → ℝ) (hG : SmoothForce T G)\n    (hsupp : ∀ t ∈ Ico 0 T, tsupport (fun y ↦ G (t, y)) ⊆ closedBall (0 : R2) R₀)\n    (hmom : ∀ t ∈ Ico 0 T, ∫ y, G (t, y) = 0) :\n    ∃ F₁ F₂ : ℝ × R2 → ℝ, SmoothForce T F₁ ∧ SmoothForce T F₂ ∧\n      (∀ t ∈ Ico 0 T, tsupport (fun y ↦ F₁ (t, y)) ⊆ closedBall (0 : R2) (2 * R) ∧\n        tsupport (fun y ↦ F₂ (t, y)) ⊆ closedBall (0 : R2) (2 * R)) ∧\n      (∀ t ∈ Ico 0 T, ∀ x, curl2 (fun y ↦ (F₁ (t, y)) • e 0 + (F₂ (t, y)) • e 1) x = G (t, x)) := by",
+            "line": 374
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L374"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.polPair_exists",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.polPair_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem polPair_exists {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ∃ F₁ F₂, PolPair D ((D.R₀ + r₀ / 2) / 2) F₁ F₂ := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_force3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_force3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_force3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0))\n    {R : ℝ} {F₁ F₂ : ℝ × R2 → ℝ} (hF : PolPair D R F₁ F₂) :\n    (∀ i : Fin 3, SmoothForce D.T (fun z : ℝ × R3 ↦ fR3 D F₁ F₂ z.1 z.2 i)) ∧\n    (∀ t ∈ Ico 0 D.T, Axisymmetric (fR3 D F₁ F₂ t)) ∧\n    (∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 D.T, ∀ x, cylR x < δ → fR3 D F₁ F₂ t x = 0) := by",
+            "line": 807
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L807"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.euler_residual_curl_free",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.euler_residual_curl_free",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem euler_residual_curl_free {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0))\n    {R : ℝ} {F₁ F₂ : ℝ × R2 → ℝ} (hF : PolPair D R F₁ F₂) :\n    let E : ℝ → R3 → R3 := fun t x ↦ fR3 D F₁ F₂ t x\n      - ((∑ i : Fin 3, (pdt3 (fun τ y ↦ uR3 D τ y i) t x) • e3 i)\n          + ∑ i : Fin 3, (advect3 (uR3 D t) (fun y ↦ uR3 D t y i) x) • e3 i)\n    ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ E z.1 z.2) (Ico 0 D.T ×ˢ univ) ∧\n      ∀ t ∈ Ico 0 D.T, ∀ x, curl3 (E t) x = 0 := by",
+            "line": 521
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L521"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.gradient_of_curl_free3_param",
+        "module": "EulerBlowup.Ring3D.Force"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.gradient_of_curl_free3_param",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradient_of_curl_free3_param (S : Set ℝ) (hS : Convex ℝ S) (hSo : (interior S).Nonempty)\n    (E : ℝ → R3 → R3) (hE : ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ E z.1 z.2) (S ×ˢ univ))\n    (hcurl : ∀ t ∈ S, ∀ x, curl3 (E t) x = 0) :\n    ∃ p : ℝ → R3 → ℝ, ContDiffOn ℝ ∞ (fun z : ℝ × R3 ↦ p z.1 z.2) (S ×ˢ univ) ∧\n      ∀ t ∈ S, ∀ x, ∀ i : Fin 3, pd3 i (p t) x = E t x i := by",
+            "line": 852
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Force.lean",
+            "fragment": "L852"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_classical3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_classical3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_classical3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0))\n    {R : ℝ} {F₁ F₂ : ℝ × R2 → ℝ} (hF : PolPair D R F₁ F₂) :\n    ∃ p : ℝ → R3 → ℝ, ClassicalEuler D.T (uR3 D) (fR3 D F₁ F₂) p := by",
+            "line": 767
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L767"
+          }
+        }
+      }
+    }
+  ]
+}

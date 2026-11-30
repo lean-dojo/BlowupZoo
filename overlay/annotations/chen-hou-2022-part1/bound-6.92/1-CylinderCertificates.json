@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.CylinderCertificates",
-        "module": "Euler.BoundaryBlowup.Stability.NonlinearStability",
+        "module": "EulerBlowup.Boundary.Stability.NonlinearStability",
         "lines": [204, 204]
       },
       "role": "support",
@@ -80,7 +80,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/NonlinearStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/NonlinearStability.lean",
             "fragment": "L204"
           }
         }
@@ -92,7 +92,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
-        "module": "Euler.BoundaryBlowup.Stability.FiniteRankVorticity"
+        "module": "EulerBlowup.Boundary.Stability.FiniteRankVorticity"
       },
       "role": "support",
       "extensions": {
@@ -107,7 +107,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/FiniteRankVorticity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FiniteRankVorticity.lean",
             "fragment": "L635"
           }
         }

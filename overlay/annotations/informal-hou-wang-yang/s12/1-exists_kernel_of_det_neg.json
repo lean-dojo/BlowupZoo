@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 15,
-        "rect": [0.117158, 0.212732, 0.530501, 0.060401]
+        "page": 13,
+        "rect": [0.117158, 0.360787, 0.530501, 0.060403]
       },
       "title": "Section 12: How a determinant detects an instability",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.166995, 0.212732, 0.647659, 0.212732, 0.647659, 0.243612, 0.166995, 0.243612],
-            [0.117158, 0.248565, 0.379385, 0.248565, 0.379385, 0.273133, 0.117158, 0.273133]
+            [0.166995, 0.360787, 0.647659, 0.360787, 0.647659, 0.391668, 0.166995, 0.391668],
+            [0.117158, 0.396622, 0.379385, 0.396622, 0.379385, 0.42119, 0.117158, 0.42119]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem exists_kernel_of_det_neg (D : Submodule ℝ E)\n    (L Lstar : D →ₗ[ℝ] StrongDual ℝ E) (J : E →L[ℝ] StrongDual ℝ E)\n    (ℓ : E →L[ℝ] EuclideanSpace ℝ (Fin m)) (Φ : EuclideanSpace ℝ (Fin m) →L[ℝ] E)\n    (hΦ : ∀ q, Φ q ∈ D) {θ δ ε tG cF : ℝ}\n    (hcapture : ∀ h : D, (1 - θ) * ‖(h : E)‖ ^ 2 ≤ L h h + ‖ℓ h‖ ^ 2)\n    (hres : ∀ h, ‖L ⟨Φ (ℓ h), hΦ (ℓ h)⟩ - coordTranspose ℓ (ℓ h)‖ ≤ δ * ‖h‖)\n    (htG : ∀ h, ‖h + Φ (ℓ h)‖ ≤ tG * ‖h‖)\n    (C : E →L[ℝ] StrongDual ℝ E) (hC : ∀ h : D, Lstar h = L h + C h) (hCnorm : ‖C‖ ≤ ε)\n    (hJ : ∀ h, 0 ≤ J h h) (hJℓ : ∀ h, ‖ℓ h‖ ^ 2 ≤ cF * J h h)\n    (hsolveL : ∀ μ : ℝ, 0 ≤ μ → ∀ f, ∃ h : D, L h + coordTranspose ℓ (ℓ h) + μ • J h = f)\n    (hκ : 0 < 1 - θ - ε) (hβ : 0 < 1 - θ - δ - ε * tG)\n    {Λ : Matrix (Fin m) (Fin m) ℝ} (hΛ : ∀ i j, Λ i j = ℓ (Φ (EuclideanSpace.single j 1)) i)\n    (hdet : (1 + Λ).det < 0) :\n    ∃ μ ∈ Ioo 0 cF, ∃ h : D, (h : E) ≠ 0 ∧ Lstar h + μ • J h = 0 := by",
-            "line": 569
+            "line": 884
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Operator/FiniteRankDeterminant.lean",
-            "fragment": "L569"
+            "fragment": "L884"
           }
         }
       }

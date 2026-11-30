@@ -1,0 +1,386 @@
+{
+  "id": "informal-torus-euler:s14",
+  "kind": "proof",
+  "note": "Section 14 of the proof in words, Why these initial data have no longer smooth solution: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/torus-euler.pdf",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
+      "citation": {
+        "id": "informal-torus-euler",
+        "type": "report",
+        "title": "Finite-time blowup for the Euler equations on the torus"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116516, 0.083773, 0.685951, 0.060402]
+      },
+      "title": "Section 14: Why these initial data have no longer smooth solution",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-torus-euler",
+          "bytes": 347551,
+          "physical_page_count": 38,
+          "quads": [
+            [0.166995, 0.083773, 0.802467, 0.083773, 0.802467, 0.114654, 0.166995, 0.114654],
+            [0.116516, 0.119607, 0.364995, 0.119607, 0.364995, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.FiniteTimeSingularity",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.FiniteTimeSingularity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FiniteTimeSingularity : Prop :=\n  ∃ (u₀ : Vec3 → Vec3) (T : ℝ) (u : Velocity) (p : Pressure), EulerSingularityWitness u₀ T u p",
+            "line": 208
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L208"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.EulerSingularityWitness",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.EulerSingularityWitness",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def EulerSingularityWitness (u₀ : Vec3 → Vec3) (T : ℝ) (u : Velocity) (p : Pressure) : Prop :=\n    ContDiff ℝ ∞ u₀ ∧ SpatiallyPeriodic u₀ ∧ Function.Odd u₀ ∧\n    (∀ x, divergence u₀ x = 0) ∧\n    IsMaximalEulerSolution T u p ∧\n    u 0 = u₀ ∧\n    (∀ t ∈ Ico 0 T, Function.Odd (u t)) ∧\n    (∫⁻ t in Ico 0 T, torusLInf (fderiv ℝ (u t))) = ⊤ ∧\n    (∫⁻ t in Ico 0 T, torusLInf (curl (u t))) = ⊤ ∧\n    (∃ C : ℝ, ∀ t ∈ Ico 0 T, torusLInf (u t) ≤ ENNReal.ofReal C) ∧\n    Tendsto (fun t => ‖curl (u t) 0‖) (𝓝[Ico 0 T] T) atTop ∧\n    HasOffOriginLimits T u ∧ HasOffOriginLimits T (timeDerivative T u)",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsEulerSolution",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsEulerSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsEulerSolution (T : ℝ) (u : Velocity) (p : Pressure) : Prop where\n  time_pos : 0 < T\n  smooth_velocity : ContDiffOn ℝ ∞ (Function.uncurry u) (Ico 0 T ×ˢ (univ : Set Vec3))\n  smooth_pressure : ContDiffOn ℝ ∞ (Function.uncurry p) (Ico 0 T ×ˢ (univ : Set Vec3))\n  periodic_velocity : ∀ t ∈ Ico 0 T, SpatiallyPeriodic (u t)\n  periodic_pressure : ∀ t ∈ Ico 0 T, SpatiallyPeriodic (p t)\n  mean_zero_pressure : ∀ t ∈ Ico 0 T, (∫ x in centeredCell, p t x) = 0\n  momentum : ∀ t ∈ Ico 0 T, ∀ x,\n    timeDerivative T u t x + fderiv ℝ (u t) x (u t x) + gradient (p t) x = 0\n  incompressible : ∀ t ∈ Ico 0 T, ∀ x, divergence (u t) x = 0",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.IsMaximalEulerSolution",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.IsMaximalEulerSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsMaximalEulerSolution (T : ℝ) (u : Velocity) (p : Pressure) : Prop :=\n  IsEulerSolution T u p ∧\n    ∀ S > T, ¬ ∃ (v : Velocity) (q : Pressure),\n      IsEulerSolution S v q ∧ ∀ t ∈ Ico 0 T, v t = u t",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.HasOffOriginLimits",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.HasOffOriginLimits",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasOffOriginLimits (T : ℝ) (f : Velocity) : Prop :=\n  ∀ K : Set Vec3, IsCompact K → K ⊆ offOrigin → ∀ m : ℕ,\n    ∃ (U : Set Vec3) (g : Vec3 → Vec3),\n      IsOpen U ∧ K ⊆ U ∧ U ⊆ offOrigin ∧ ContDiffOn ℝ m g U ∧\n        ∀ j ≤ m, TendstoUniformlyOn\n          (fun t => iteratedFDeriv ℝ j (f t)) (iteratedFDeriv ℝ j g) (𝓝[Ico 0 T] T) K",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.SpatiallyPeriodic",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.SpatiallyPeriodic",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SpatiallyPeriodic {α : Type*} (f : Vec3 → α) : Prop :=\n  ∀ (n : Fin 3 → ℤ) (x : Vec3), f (x + latticeVector n) = f x",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.centeredCell",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.centeredCell",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def centeredCell : Set Vec3 :=\n  {x | ∀ i, x i ∈ Icc (-(1 / 2 : ℝ)) (1 / 2)}",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.offOrigin",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.offOrigin",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def offOrigin : Set Vec3 :=\n  (range latticeVector)ᶜ",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.torusLInf",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.torusLInf",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def torusLInf {F : Type*} [NormedAddCommGroup F] (f : Vec3 → F) : ℝ≥0∞ :=\n  eLpNormEssSup f (volume.restrict centeredCell)",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.divergence",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.divergence",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def divergence (v : Vec3 → Vec3) (x : Vec3) : ℝ :=\n  ∑ i : Fin 3, (fderiv ℝ v x (EuclideanSpace.single i 1)) i",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.curl",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.curl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def curl (v : Vec3 → Vec3) (x : Vec3) : Vec3 :=\n  curlOfDerivative (fderiv ℝ v x)",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.timeDerivative",
+        "module": "Euler.Torus.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.timeDerivative",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def timeDerivative (T : ℝ) (u : Velocity) (t : ℝ) (x : Vec3) : Vec3 :=\n  derivWithin (fun r => u r x) (Ico 0 T) t",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Statement.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "TorusEuler.nonempty_laterPrimaryCosts",
+        "module": "Euler.Torus.FiniteTimeSingularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "TorusEuler.nonempty_laterPrimaryCosts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonempty_laterPrimaryCosts : Nonempty LaterPrimaryCosts := by",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/FiniteTimeSingularity.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    }
+  ]
+}

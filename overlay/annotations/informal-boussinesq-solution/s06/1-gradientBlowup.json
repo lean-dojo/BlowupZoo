@@ -1,0 +1,62 @@
+{
+  "id": "informal-boussinesq-solution:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The statement: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-solution.pdf",
+      "sha256": "69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7",
+      "citation": {
+        "id": "informal-boussinesq-solution",
+        "type": "report",
+        "title": "Forced Boussinesq blowup for every buoyancy constant"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.435353, 0.28903, 0.060402]
+      },
+      "title": "Section 6: The statement",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-solution",
+          "bytes": 137211,
+          "physical_page_count": 11,
+          "quads": [
+            [0.153798, 0.435353, 0.328128, 0.435353, 0.328128, 0.466234, 0.153798, 0.466234],
+            [0.116516, 0.471186, 0.405546, 0.471186, 0.405546, 0.495755, 0.116516, 0.495755]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.Cert.gradientBlowup",
+        "module": "BoussinesqBlowup.Num.Cert.Final01"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.Cert.gradientBlowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowup : GradientBlowup :=",
+            "line": 28
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Cert/Final01.lean",
+            "fragment": "L28"
+          }
+        }
+      }
+    }
+  ]
+}

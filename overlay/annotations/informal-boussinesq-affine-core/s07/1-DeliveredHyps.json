@@ -1,0 +1,386 @@
+{
+  "id": "informal-boussinesq-affine-core:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, The first frequency: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.116516, 0.750415, 0.281959, 0.060403]
+      },
+      "title": "Section 7: The first frequency",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.153798, 0.750415, 0.380801, 0.750415, 0.380801, 0.781296, 0.153798, 0.781296],
+            [0.116516, 0.786249, 0.398475, 0.786249, 0.398475, 0.810818, 0.116516, 0.810818]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.DeliveredHyps",
+        "module": "AffineCore.Interface.Statement.Hypotheses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.DeliveredHyps",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def DeliveredHyps (W : StageWindows) (Lc : Cascade.CascadeLetters) (C : ℕ → ℝ) (P : DesignParams)\n    (B : ProfileBounds) (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout)\n    (Cprime cj Kmaster : ℕ → ℝ) : Prop :=\n  ∀ m : ℕ, 1 ≤ m → DeliveredHypsAt W Lc C P B ε N1 k S m Cprime cj Kmaster",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Hypotheses.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.DeliveredSizesStatement.proof",
+        "module": "AffineCore.Interface.Proofs.DeliveredSizes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.DeliveredSizesStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem DeliveredSizesStatement.proof : DeliveredSizesStatement := by",
+            "line": 290
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Proofs/DeliveredSizes.lean",
+            "fragment": "L290"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.DeliveredFrameRelationsStatement.proof",
+        "module": "AffineCore.Interface.Proofs.DeliveredFrameRelations"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.DeliveredFrameRelationsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem DeliveredFrameRelationsStatement.proof : DeliveredFrameRelationsStatement := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Proofs/DeliveredFrameRelations.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.DeliveredHypsStatement",
+        "module": "AffineCore.Interface.Statement.Hypotheses"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.DeliveredHypsStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def DeliveredHypsStatement : Prop :=\n  ∀ (W : StageWindows) (Lc : Cascade.CascadeLetters) (A : TimeRegularity.Letters) (C : ℕ → ℝ)\n    (P : DesignParams) (B : ProfileBounds) (ε : ℝ), Lc.Valid →\n  (1 + W.COmHat) * Real.exp (W.Ghi + ε) ≤ W.CTheta →\n  ∃ cj Cprime : ℕ → ℝ,\n  ∀ Kmaster : ℕ → ℝ, MasterDominates (CRcOf P) Kmaster →\n  ∀ (N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout), StdHypA W A C P B ε N1 k S →\n  Largeness W P ε N1 Kmaster →\n  MasterSelected P N1 k Kmaster →\n  DeliveredHyps W Lc C P B ε N1 k S Cprime cj Kmaster",
+            "line": 245
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Hypotheses.lean",
+            "fragment": "L245"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.DeliveredHypsStatement.proof",
+        "module": "AffineCore.Interface.Proofs.DeliveredHyps"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.DeliveredHypsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem DeliveredHypsStatement.proof : DeliveredHypsStatement := by",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Proofs/DeliveredHyps.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.LargenessN1",
+        "module": "AffineCore.Interface.Statement.Threshold"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.LargenessN1",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def LargenessN1 (P : DesignParams) (N1 : ℝ) : Prop :=\n  (Q P 3 : ℝ) ^ 3 ≤ Real.log N1",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Threshold.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.LargenessN3",
+        "module": "AffineCore.Interface.Statement.Threshold"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.LargenessN3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def LargenessN3 (W : StageWindows) (P : DesignParams) (N1 : ℝ) : Prop :=\n  (∀ l : ℕ, 3 ≤ l →\n    160 * (Q P (l - 1) : ℝ) * Real.log (Real.log (N P N1 (l - 2))) ≤ Real.log (N P N1 (l - 2))) ∧\n  4 * Real.log W.CSig ≤ Real.log (Real.log N1)",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Threshold.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.StagesGauge",
+        "module": "AffineCore.Interface.Statement.Threshold"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.StagesGauge",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def StagesGauge (P : DesignParams) (N1 : ℝ) : Prop :=\n  ∀ m : ℕ, 1 ≤ m → gaugePi P N1 m ≤ N P N1 m ^ ((5 : ℝ) / (Q P m : ℝ))",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Threshold.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.Largeness",
+        "module": "AffineCore.Interface.Statement.Threshold"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.Largeness",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Largeness (W : StageWindows) (P : DesignParams) (ε N1 : ℝ) (K : ℕ → ℝ) : Prop :=\n  Real.exp 1 < N1 ∧ LargenessN1 P N1 ∧ LargenessN2 W ε N1 ∧ LargenessN3 W P N1 ∧\n  LargenessN4 W P N1 ∧ LargenessN5 W P N1 ∧ LargenessN6 W P N1 ∧ LargenessN7 P N1 ∧\n  LargenessN8 P N1 K ∧ LargenessN9 W P ε N1 ∧ LargenessLetters W P ε N1",
+            "line": 157
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Threshold.lean",
+            "fragment": "L157"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.ThresholdExists",
+        "module": "AffineCore.Interface.Statement.Threshold"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.ThresholdExists",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ThresholdExists : Prop :=\n  ∀ W : StageWindows, W.Valid → ∀ P : DesignParams, P.Admissible →\n    ∀ ε : ℝ, 0 < ε → ∀ K : ℕ → ℝ, ∃ Nstar : ℝ, ∀ N1 : ℝ, Nstar ≤ N1 → Largeness W P ε N1 K",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Statement/Threshold.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.ThresholdExists.proof",
+        "module": "AffineCore.Interface.Proofs.ThresholdExists"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.ThresholdExists.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ThresholdExists.proof : ThresholdExists := by",
+            "line": 604
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Proofs/ThresholdExists.lean",
+            "fragment": "L604"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.OrderOfChoice.proof",
+        "module": "AffineCore.Interface.Proofs.OrderOfChoice"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.OrderOfChoice.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem OrderOfChoice.proof : OrderOfChoice := by",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface/Proofs/OrderOfChoice.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Interface.closed",
+        "module": "AffineCore.Interface"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Interface.closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Interface.closed : Interface.DeliveredHypsStatement ∧ Interface.ThresholdExists ∧\n    Interface.OrderOfChoice :=",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Interface.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    }
+  ]
+}

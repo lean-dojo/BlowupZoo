@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 13,
-        "rect": [0.11625, 0.537776, 0.523884, 0.060402]
+        "page": 10,
+        "rect": [0.11625, 0.395129, 0.523884, 0.060402]
       },
       "title": "Section 10: Choosing the wavelengths and the times",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.166995, 0.537776, 0.640134, 0.537776, 0.640134, 0.568657, 0.166995, 0.568657],
-            [0.11625, 0.573609, 0.37325, 0.573609, 0.37325, 0.598178, 0.11625, 0.598178]
+            [0.166995, 0.395129, 0.640134, 0.395129, 0.640134, 0.42601, 0.166995, 0.42601],
+            [0.11625, 0.430963, 0.37325, 0.430963, 0.37325, 0.455531, 0.11625, 0.455531]
           ]
         }
       }
@@ -372,12 +372,12 @@
           },
           "snippet": {
             "text": "theorem activationTimes_converge {t τ : ℕ → ℝ} (ht0 : 0 ≤ t 0)\n    (hτ : ∀ j, 0 < τ j) (hquarter : ∀ j, 4 * τ (j + 1) ≤ τ j)\n    (hstep : ∀ j, 0 ≤ t (j + 1) - t j ∧ t (j + 1) - t j ≤ τ j)\n    (hlater : ∀ j, ∃ k, t j < t k) :\n    ∃ T : ℝ, 0 < T ∧ Tendsto t atTop (𝓝 T) ∧\n      ∀ j, 0 < T - t j ∧ T - t j ≤ (4 / 3 : ℝ) * τ j ∧ T < t j + 2 * τ j := by",
-            "line": 127
+            "line": 128
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ActivationTimes.lean",
-            "fragment": "L127"
+            "fragment": "L128"
           }
         }
       }

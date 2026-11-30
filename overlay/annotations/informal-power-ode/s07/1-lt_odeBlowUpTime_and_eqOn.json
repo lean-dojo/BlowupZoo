@@ -1,0 +1,62 @@
+{
+  "id": "informal-power-ode:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, The exact lifespan: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/power-ode.pdf",
+      "sha256": "991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27",
+      "citation": {
+        "id": "informal-power-ode",
+        "type": "report",
+        "title": "Finite-time blowup for a superlinear ordinary differential equation"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.117158, 0.787205, 0.253821, 0.060402]
+      },
+      "title": "Section 7: The exact lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-power-ode",
+          "bytes": 71086,
+          "physical_page_count": 5,
+          "quads": [
+            [0.153798, 0.787205, 0.370979, 0.787205, 0.370979, 0.818086, 0.153798, 0.818086],
+            [0.117158, 0.823038, 0.301429, 0.823038, 0.301429, 0.847607, 0.117158, 0.847607]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.lt_odeBlowUpTime_and_eqOn",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.lt_odeBlowUpTime_and_eqOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lt_odeBlowUpTime_and_eqOn (hp : 1 < p) (hu₀ : 0 < u₀) {T : ℝ} {u : ℝ → ℝ} (hT : 0 ≤ T)\n    (h0 : u 0 = u₀) (hc : ContinuousOn u (Icc 0 T))\n    (hd : ∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ p) (Ici t) t) :\n    T < odeBlowUpTime p u₀ ∧ EqOn u (odeSolution p u₀) (Icc 0 T) := by",
+            "line": 335
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    }
+  ]
+}

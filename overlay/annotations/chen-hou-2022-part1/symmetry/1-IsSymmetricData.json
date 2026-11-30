@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsSymmetricData",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.ProfileSpec"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.ProfileSpec"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/ProfileSpec.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/ProfileSpec.lean",
             "fragment": "L68"
           }
         }

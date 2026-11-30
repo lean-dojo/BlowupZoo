@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-5-text-explicit-datum",
+  "kind": "theorem",
+  "note": "Chapter 1 states the theorem of level 5 from an explicit datum in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-5.pdf",
+      "sha256": "68377aae5781902c10a220289a9c9c84a239cb3717769356a9c97c580432253b",
+      "citation": {
+        "id": "ladder-level-5",
+        "type": "report",
+        "title": "Level 5: The forced Boussinesq system in the plane"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.098044, 0.59913, 0.806499, 0.085029]
+      },
+      "title": "Level 5, chapter 1, from an explicit datum",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-5",
+          "bytes": 507972,
+          "physical_page_count": 4,
+          "quads": [
+            [0.098044, 0.59913, 0.903631, 0.59913, 0.903631, 0.622005, 0.098044, 0.622005],
+            [0.098044, 0.614225, 0.901966, 0.614225, 0.901966, 0.638266, 0.098044, 0.638266],
+            [0.098631, 0.62932, 0.901363, 0.62932, 0.901363, 0.655211, 0.098631, 0.655211],
+            [0.098631, 0.64619, 0.901354, 0.64619, 0.901354, 0.669065, 0.098631, 0.669065],
+            [0.098631, 0.661284, 0.904543, 0.661284, 0.904543, 0.684159, 0.098631, 0.684159]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "forced_boussinesq_affine_core_blowup",
+        "module": "AffineCore.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "forced_boussinesq_affine_core_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem forced_boussinesq_affine_core_blowup : AffineCore.External.ForcedBoussinesqBlowup :=",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Solution.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    }
+  ]
+}

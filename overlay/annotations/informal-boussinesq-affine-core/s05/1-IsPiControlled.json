@@ -1,0 +1,629 @@
+{
+  "id": "informal-boussinesq-affine-core:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The gauge: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 10,
+        "rect": [0.116516, 0.083773, 0.244464, 0.060402]
+      },
+      "title": "Section 5: The gauge",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.153798, 0.083773, 0.280026, 0.083773, 0.280026, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.36098, 0.119607, 0.36098, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Ladders.IsPiControlled",
+        "module": "AffineCore.Gauge.Statement.Ladders"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Ladders.IsPiControlled",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def IsPiControlled (C : ℕ → ℝ) (n : ℕ) (t₁ T : ℝ) {E : Type*} [NormedAddCommGroup E]\n    [NormedSpace ℝ E] (f : ℝ → E) (S P : ℝ) : Prop :=\n  ContDiffOn ℝ ∞ f (Ico t₁ T) ∧\n    ∀ k : ℕ, k ≤ n → ∀ t ∈ Ico t₁ T, ‖iteratedDerivWithin k f (Ico t₁ T) t‖ ≤ C k * P ^ k * S",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/Ladders.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.Statement",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.Statement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Statement : Prop :=\n  ∀ (W : StageWindows) (A : Letters) (P : DesignParams) (B : ProfileBounds),\n    W.Valid → A.Valid → P.Admissible → P.Compatible W → B.Holds P →\n      ∃ C : ℕ → ℝ,\n        IsConstSeq C ∧ C 0 = 1 ∧ Monotone C ∧\n          ∀ ε : ℝ, A.Order W P ε → EpsSmall W A P ε →\n            ∃ Nstar : ℝ, ∀ N1 : ℝ, Nstar ≤ N1 → ∀ (k : ℕ → ℕ) (S : SkeletonReadout),\n              StdHypS W P B ε N1 k S →\n                  SkeletonControl W A P B N1 k S C",
+            "line": 221
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.SkeletonControl",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.SkeletonControl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SkeletonControl (W : StageWindows) (A : Letters) (P : DesignParams) (B : ProfileBounds) (N1 : ℝ)\n    (k : ℕ → ℕ) (S : SkeletonReadout) (C : ℕ → ℝ) : Prop :=\n  ∀ m : ℕ, 1 ≤ m →\n    StrainFrameControl P N1 k S C m ∧ CoefficientControl W P B N1 k S C m ∧ AllOrdersControl P N1 k\n      S C m ∧ SteeringSumControl A P N1 k S m",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.StrainFrameControl",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.StrainFrameControl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def StrainFrameControl (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout)\n    (C : ℕ → ℝ)\n    (m : ℕ) : Prop :=\n  IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar (S.Dbelow P N1 k m) (gaugePi P N1 m)\n      (gaugePi P N1 m) ∧\n    (∃ K : ℝ, IsFrameBound S m K) ∧\n    (∀ K : ℝ, IsFrameBound S m K →\n      IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar (S.M m) K (gaugePi P N1 m) ∧\n        IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar (S.Minv m) K (gaugePi P N1 m))",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.CoefficientControl",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.CoefficientControl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def CoefficientControl (W : StageWindows) (P : DesignParams) (B : ProfileBounds) (N1 : ℝ)\n    (k : ℕ → ℕ)\n    (S : SkeletonReadout) (C : ℕ → ℝ) (m : ℕ) : Prop :=\n  IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar S.psidot (gaugePi P N1 m) (gaugePi P N1 m) ∧\n    (∀ i : ℕ, i ≤ m →\n      IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.ehat i) 1 (gaugePi P N1 m) ∧\n        IsPiControlled C (Q P m) (S.tIn m) S.Tstar (fun t ↦ Mat2.perp (S.ehat i t)) 1\n          (gaugePi P N1 m)) ∧\n    (ContDiffOn ℝ ∞ (S.ramp P N1 k m) (Ico (S.tIn m) S.Tstar) ∧\n      ∀ b : ℕ, b ≤ Q P m → ∀ t ∈ Ico (S.tIn m) S.Tstar,\n        ‖iteratedDerivWithin b (S.ramp P N1 k m) (Ico (S.tIn m) S.Tstar) t‖ ≤\n          gaugePi P N1 m ^ b * B.etaN b) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (fun t ↦ ‖S.zeta m t‖ ^ 2) (cZetaSq W)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (fun t ↦ (S.zeta m t) 0) (cZeta1 W)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.Theta m) (thetaStar P N1 W.CTheta m)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.OmegaHat P N1 m) (thetaStar P N1 W.CTheta m)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.Bamp P N1 m)\n      (thetaStar P N1 W.CTheta m / (cBden W * N P N1 m * S.sigma (m - 1))) (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.Gbelow P N1 k m)\n      (cGbelow * S.sigma (m - 1) ^ 2) (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar\n      (fun t ↦ inner ℝ (Mat2.perp (S.zeta m t)) (S.Gbelow P N1 k m t))\n      (cC1 W * S.sigma (m - 1) * gaugePi P N1 m) (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.ahat P N1 k m) (gaugePi P N1 m)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m) (S.tIn m) S.Tstar (S.bhat m) (gaugePi P N1 m) (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar\n      (fun t ↦ Mat2.transpose (S.M m t) (S.Gbelow P N1 k m t)) (gaugePi P N1 m ^ 2)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar\n      (fun t ↦ (S.Minv m t).comp (Mat2.transpose (S.Minv m t))) (gaugePi P N1 m)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar\n      (fun t ↦ ((S.Minv m t).comp (Mat2.transpose (S.Minv m t))) (S.p m)) (gaugePi P N1 m)\n      (gaugePi P N1 m) ∧\n    IsPiControlled C (Q P m - 1) (S.tIn m) S.Tstar (fun t ↦ S.Minv m t (e 0)) (gaugePi P N1 m)\n      (gaugePi P N1 m)",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.AllOrdersControl",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.AllOrdersControl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def AllOrdersControl (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout) (C : ℕ → ℝ)\n    (m : ℕ) :\n    Prop :=\n  (ContDiffOn ℝ ∞ S.psi (Ico 0 S.Tstar) ∧\n    ∀ n : ℕ, 1 ≤ n →\n      CrossSummable (steerWeight P.cLam P.sStar (S.varpi P N1 k))\n          (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k)) n ∧\n        ∀ t ∈ Ico 0 S.Tstar,\n          ‖iteratedDerivWithin n S.psi (Ico 0 S.Tstar) t‖ ≤\n            C n * crossSum (steerWeight P.cLam P.sStar (S.varpi P N1 k))\n              (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k)) n) ∧\n    (∀ t ∈ Ico 0 S.Tstar, ‖S.psidot t‖ ≤ P.Cpsi) ∧\n    (IsBoundedAllOrders (S.tIn m) S.Tstar (S.Dbelow P N1 k m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.M m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.Minv m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.zeta m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.Gbelow P N1 k m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.ahat P N1 k m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.bhat m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.Theta m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.Omega m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.Bamp P N1 m) ∧\n      IsBoundedAllOrders (S.tIn m) S.Tstar (S.ramp P N1 k m))",
+            "line": 152
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L152"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.SteeringSumControl",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.SteeringSumControl",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def SteeringSumControl (A : Letters) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ)\n    (S : SkeletonReadout)\n    (m : ℕ) : Prop :=\n  SteeringSumBound A P N1 k S m",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Main.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.StdHypS",
+        "module": "AffineCore.Skeleton.Statement.StdHypS"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.StdHypS",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StdHypS (W : StageWindows) (P : DesignParams) (B : ProfileBounds) (ε : ℝ) (N1 : ℝ)\n    (k : ℕ → ℕ) (S : SkeletonReadout) : Prop where\n\n  /-- The windows are in their range. -/\n  valid : W.Valid\n\n  /-- The design is admissible. -/\n  admissible : P.Admissible\n\n  /-- The design and the windows are compatible. -/\n  compatible : P.Compatible W\n\n  /-- `B` bounds every derivative of the design profiles. -/\n  holds : B.Holds P\n\n  /-- The error size is positive. -/\n  eps_pos : 0 < ε\n\n  /-- The error size is at most `1/4`, the first-stage tilt `s*` and the tail letter `Ctl`. -/\n  eps_le : ε ≤ min (min (1 / 4) P.sStar) W.Ctl\n\n  /-- The number of controlled derivatives of each stage is admissible. -/\n  kAdmissible : KAdmissible P k\n\n  /-- The readout satisfies the facts of Lemma S. -/\n  facts : StageAnalysis.ReadoutFacts W P ε N1 k S",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Skeleton/Statement/StdHypS.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.Letters",
+        "module": "AffineCore.Gauge.Statement.TimeRegularity.Letters"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.Letters",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Letters where\n\n  /-- A positive letter of the group, constrained only by `Valid`. -/\n  cTheta0 : ℝ\n\n  /-- The constant `c_unit` added to `c_Q^k` in the clock bound `unitTwo`. -/\n  cUnit : ℝ\n\n  /-- The constant `c_Q` with `crossSum ≤ c_Q^b Π_m^b` for the steering sums of Lemma 4.18(a). -/\n  cQ : ℝ\n\n  /-- A positive letter of the group, constrained only by `Valid`. -/\n  cDbelow : ℝ\n\n  /-- The constant in front of the derivative bounds on `‖ζ_m‖` and `‖ζ_m‖⁻¹` of Proposition\n  4.20. -/\n  cZetaDer : ℝ\n\n  /-- The constant `c_cross` of the truncated clock sums and tail sums of Lemma 4.18(b). -/\n  cCross : ℝ",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Statement/TimeRegularity/Letters.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.AngleFormStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.AngleForm"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.AngleFormStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem AngleFormStatement.proof : AngleFormStatement := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/AngleForm.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.AngleGapStepStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.AngleGapStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.AngleGapStepStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem AngleGapStepStatement.proof : AngleGapStepStatement :=",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/AngleGapStep.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.VorticityStepStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.VorticityStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.VorticityStepStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem VorticityStepStatement.proof : VorticityStepStatement := by",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/VorticityStep.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TiltStepStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TiltStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TiltStepStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem TiltStepStatement.proof : TiltStepStatement := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TiltStep.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.LadderBoundsStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.LadderBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.LadderBoundsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LadderBoundsStatement.proof : LadderBoundsStatement := by",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/LadderBounds.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.SizesClosed.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.OrderZeroSizes"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.SizesClosed.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SizesClosed.proof : SizesClosed := by",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/OrderZeroSizes.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.ClockSumsStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.ClockSums"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.ClockSumsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ClockSumsStatement.proof (ha : SteeringSumBoundStatement) : ClockSumsStatement := by",
+            "line": 499
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/ClockSums.lean",
+            "fragment": "L499"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.SteeringSumsStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.SteeringSums"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.SteeringSumsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SteeringSumsStatement.proof : SteeringSumsStatement := by",
+            "line": 800
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/SteeringSums.lean",
+            "fragment": "L800"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.CrossStageSumsStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.CrossStageSums"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.CrossStageSumsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CrossStageSumsStatement.proof : CrossStageSumsStatement := by",
+            "line": 31
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/CrossStageSums.lean",
+            "fragment": "L31"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.GaugeBoundsStatement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.GaugeBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.GaugeBoundsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem proof : GaugeBoundsStatement := by",
+            "line": 605
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/GaugeBounds.lean",
+            "fragment": "L605"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.Statement.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.TimeRegularity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.Statement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Statement.proof : Statement := by",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/TimeRegularity.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.TimeRegularity.LettersForInhabited.proof",
+        "module": "AffineCore.Gauge.Proofs.TimeRegularity.LettersForInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.TimeRegularity.LettersForInhabited.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LettersForInhabited.proof : LettersForInhabited := fun W _hW P ↦",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge/Proofs/TimeRegularity/LettersForInhabited.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Gauge.closed",
+        "module": "AffineCore.Gauge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Gauge.closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Gauge.closed : TimeRegularity.LettersForInhabited ∧ TimeRegularity.Statement :=",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Gauge.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    }
+  ]
+}

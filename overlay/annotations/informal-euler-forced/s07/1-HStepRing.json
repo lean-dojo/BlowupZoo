@@ -1,0 +1,776 @@
+{
+  "id": "informal-euler-forced:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, From one stage to the next: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 11,
+        "rect": [0.116516, 0.544652, 0.357981, 0.060403]
+      },
+      "title": "Section 7: From one stage to the next",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.544652, 0.474497, 0.544652, 0.474497, 0.575533, 0.153798, 0.575533],
+            [0.116516, 0.580487, 0.346237, 0.580487, 0.346237, 0.605055, 0.116516, 0.605055]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.HStepRing",
+        "module": "EulerBlowup.TowerData.Specification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.HStepRing",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def HStepRing {g : RingGeom} (Pr : Layer.Profiles) (κc : ℝ) (pde : PDEIface g κc Pr)\n    (K : (R2 → ℝ) → R2 → R2)\n    (NStar Cr Cd Cg Cε En : ℝ → ℝ) (b : RingBaseParams g) : Prop :=\n  ∀ (T₀ : Tower.TowerData g κc Pr) (k : ℕ) (βnext : ℝ), 1 ≤ k → T₀.BaseOKRing Cg b →\n    T₀.Ineq911At Cg b → T₀.State pde Cg k →\n    T₀.UsesKOn K (k - 1) (T₀.pl.t k) → T₀.SelfRun pde K k →\n    T₀.pl.base.firstFreeLength / Real.sqrt (κc * T₀.pl.base.A0) ≤ Real.log (T₀.pl.N 1) →\n    (T₀.pl.base.N0 ≤ Real.log (T₀.pl.N 1) ∧ T₀.pl.base.A0 ≤ Real.log (T₀.pl.N 1) ∧\n      Real.sqrt (κc * T₀.pl.base.A0) ≤ Real.log (T₀.pl.N 1) ∧ b.Gbar0 ≤ Real.log (T₀.pl.N 1) ∧\n      g.r₀⁻¹ ≤ Real.log (T₀.pl.N 1) ∧ g.r₀ ≤ Real.log (T₀.pl.N 1)) →\n    (∀ m, 1 ≤ m → m ≤ k → pde.childBuilt T₀ Cr m) →\n    (βnext = (T₀.pl.P k).β ∨ βnext = (T₀.pl.P k).β / 2) → (2 : ℝ) ^ (-((k : ℝ) - 1)) / 80 ≤ βnext →\n    (k = 1 → βnext = 1 / 80) →\n    (2 ≤ k →\n      (SolutionConstruction.Escalation.Esc NStar κc T₀.pl.frakA T₀.pl.rho k ((T₀.pl.P k).β / 2) →\n      βnext = (T₀.pl.P k).β / 2) ∧\n      (¬ SolutionConstruction.Escalation.Esc NStar κc T₀.pl.frakA T₀.pl.rho k ((T₀.pl.P k).β / 2) →\n        βnext = (T₀.pl.P k).β)) →\n    SolutionConstruction.Escalation.Esc NStar κc T₀.pl.frakA T₀.pl.rho k βnext →\n    (∀ m, 1 ≤ m → m ≤ k → NStar (T₀.pl.P m).β ≤ T₀.pl.N m) →\n    T₀.pl.Abs10Sched Cε (k + 1) →\n    (∀ i, i ≤ k → ∀ s ∈ Icc (T₀.pl.t i) (T₀.pl.t k), SiteJetBoundsRing T₀ (T₀.epsJRing Cε) i s) →\n    (0 ≤ T₀.epsJRing Cε 0 ∧ T₀.epsJRing Cε 0 ≤ 1e-10 ∧\n      T₀.epsJRing Cε 0 ≤ 2.7e-4 * (Real.exp (-0.05) * T₀.pl.psi0Sched 1) ^ 2) →\n    (∀ m, 1 ≤ m → m ≤ k → ‖T₀.nodeRel m (T₀.pl.t m)‖ ≤\n      T₀.pl.N m ^ (-2 + 2 * T₀.betaL m) * T₀.gaugeL Cd m ∧\n      |inner ℝ (T₀.pl.xi m (T₀.pl.t m)) (T₀.nodeRel m (T₀.pl.t m))| ≤\n          T₀.pl.N m ^ (-1 + T₀.betaL m) * T₀.gaugeL Cd m) →\n    (∀ m, 1 ≤ m → m ≤ k → T₀.pl.H2m m (T₀.pl.t k)) →\n    T₀.LjetsBase Cg 0 (T₀.pl.t k) →\n    (∀ m, 1 ≤ m → m + 1 ≤ k → T₀.Lnode En m (T₀.pl.tIn m) (T₀.pl.t k)) →\n    (1 ≤ k → T₀.LnodeGrow Cd k (T₀.pl.tIn k) (T₀.pl.t k)) →\n    (∀ m, 1 ≤ m → m ≤ k → T₀.Ljets En m (T₀.pl.tIn m) (T₀.pl.t k)) →\n    (∀ j, 1 ≤ j → j + 1 ≤ k → T₀.pl.N j ^ (-(T₀.pl.P j).β / 2) ≤\n          T₀.pl.psi0 (j + 1) * T₀.pl.gaugeJ Cg j) →\n    (∀ u ∈ Icc 0 (T₀.pl.t k), ‖T₀.xcDot u‖ ≤ 16 * T₀.pl.N 1 ^ (-2 + 2 * T₀.betaL 1) *\n          T₀.gaugeL (speedLetter En) 1 ^ 2) →\n    (∀ u ∈ Icc 0 (T₀.pl.t k), |T₀.basePhaseOff u| ≤\n          u * (T₀.pl.N 1 ^ (-2 + 2 * T₀.betaL 1) * T₀.gaugeL (phaseLetter En) 1)) →\n    (∀ u ∈ Icc 0 (T₀.pl.t k), T₀.dTot 0 u ≤\n          T₀.pl.N 1 ^ (-2 + 2 * T₀.betaL 1) * T₀.gaugeL (excLetter En) 1) →\n    (∀ m, 1 ≤ m → m ≤ k → 0 < T₀.pl.psi0 m ∧ T₀.pl.psi0 m ≤ 1 / 100 ∧ (T₀.pl.P m).gammaStar ≤\n          Real.log (T₀.pl.N m) ^ (8 / (T₀.pl.P m).β + 4)) →\n    (∀ m, 1 ≤ m → m ≤ k → ∃ C : ℝ, 0 < C ∧ 2 * C ≤ (T₀.pl.P m).gauge (Cr (T₀.pl.P m).β) ∧\n      T₀.pl.H1m m C (T₀.pl.t m) ∧ T₀.pl.H1m m (1.05 * C) (T₀.pl.t k)) →\n    ∃ T : Tower.TowerData g κc Pr, T₀.AgreesUpTo T k ∧ (T.pl.P (k + 1)).β = βnext ∧\n          StageFactsRing pde K NStar Cr Cd Cg Cε En b T k ∧\n      SolutionConstruction.Escalation.Esc NStar κc T.pl.frakA T.pl.rho (k + 1) βnext",
+            "line": 392
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Specification.lean",
+            "fragment": "L392"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.StageFactsRing",
+        "module": "EulerBlowup.TowerData.Specification"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.StageFactsRing",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def StageFactsRing {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pde : PDEIface g κc Pr)\n    (K : (R2 → ℝ) → R2 → R2)\n    (NStar Cr Cd Cg Cε En : ℝ → ℝ) (b : RingBaseParams g) (T : Tower.TowerData g κc Pr)\n    (k : ℕ) : Prop :=\n  T.State pde Cg (k + 1) ∧ T.UsesKOn K k (T.pl.t (k + 1)) ∧\n  (∃ h : Tower.flatScheme.u0 ≤ T.pl.Dsel k ∧ T.pl.Dsel k ≤ Tower.flatScheme.Dhi,\n    T.IsStageRun pde K T k ⟨T.pl.Dsel k, h.1, h.2⟩ (T.pl.P (k + 1)).β (T.pl.P (k + 1)).Λ\n      (T.pl.P (k + 1)).aPrev) ∧\n  (T.pl.whatD (k + 1) (T.pl.t (k + 1)) = 0 ∧ T.pl.Dsel k ∈ Icc (1.47 : ℝ) 1.60) ∧\n  ((Real.exp (T.pl.P (k + 1)).Λ ≤ T.pl.growth (k + 1) (T.pl.t (k + 1)) ∧\n      T.pl.growth (k + 1) (T.pl.t (k + 1)) * (T.pl.P (k + 1)).thetaSeed ≤\n        32 * (T.pl.P (k + 1)).thetaPark) ∧\n    (T.pl.P (k + 1)).aPrev = T.pl.frakAman k ∧ (T.pl.P (k + 1)).steer = T.pl.steerSched (k + 1)) ∧\n  (0.634 * T.pl.rho k ^ (1 / 2 : ℝ) ≤ (T.pl.P (k + 1)).Λ ∧\n    0 < T.pl.growth (k + 1) (T.pl.t (k + 1))) ∧\n  T.pl.t (k + 1) - T.pl.t k ≤ T.pl.varsigma k ∧\n  NStar (T.pl.P (k + 1)).β ≤ T.pl.N (k + 1) ∧\n  SolutionConstruction.Escalation.Esc NStar κc T.pl.frakA T.pl.rho k (T.pl.P (k + 1)).β ∧\n  (2 ≤ k → (SolutionConstruction.Escalation.Esc NStar κc T.pl.frakA T.pl.rho k ((T.pl.P k).β / 2) →\n      (T.pl.P (k + 1)).β = (T.pl.P k).β / 2) ∧\n    (¬ SolutionConstruction.Escalation.Esc NStar κc T.pl.frakA T.pl.rho k ((T.pl.P k).β / 2) →\n      (T.pl.P (k + 1)).β = (T.pl.P k).β)) ∧\n  (∀ t' ∈ Ico (T.pl.t k) (T.pl.t (k + 1)), ∀ m, m + 1 ≤ k → T.pl.WindowsB m (T.pl.tIn m) t') ∧\n  (∀ t' ∈ Icc (T.pl.t k) (T.pl.t (k + 1)), ∀ m, 1 ≤ m → m ≤ k →\n    T.IntervalLRing Cg m (T.pl.tIn m) t' ∧ (m + 1 ≤ k → T.pl.Abandoned m (T.pl.t (m + 1)) t') ∧\n    pde.stagePDE T Cr m t' ∧ pde.forceOK T m t' ∧ pde.sizes T Cr m t') ∧\n  (∀ t' ∈ Icc (T.pl.t k) (T.pl.t (k + 1)), T.Lnode0 Cg 0 t' ∧ T.LjetsBase Cg 0 t' ∧\n    T.dTot 0 t' ≤ T.pl.N 1 ^ (-2 + 2 * T.betaL 1) * T.gaugeL Cg 1) ∧\n  T.pl.Abs10Sched Cε (k + 2) ∧\n  (∀ i, i ≤ k + 1 → ∀ s ∈ Icc (T.pl.t i) (T.pl.t (k + 1)),\n    SiteJetBoundsRing T (T.epsJRing Cε) i s) ∧\n  (Tower.StagePDE pde Cr T k (T.pl.t (k + 1)) ∧ Tower.StageSizes pde Cr T k (T.pl.t (k + 1)) ∧\n    Tower.StageNodes En T k (T.pl.t (k + 1)) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → ‖T.nodeRel m (T.pl.t m)‖ ≤\n        T.pl.N m ^ (-2 + 2 * T.betaL m) * T.gaugeL Cd m ∧\n      |inner ℝ (T.pl.xi m (T.pl.t m)) (T.nodeRel m (T.pl.t m))| ≤\n          T.pl.N m ^ (-1 + T.betaL m) * T.gaugeL Cd m) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → T.pl.H2m m (T.pl.t (k + 1))) ∧\n      T.LjetsBase Cg 0 (T.pl.t (k + 1)) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → ∀ s ∈ Icc (T.pl.t k) (T.pl.t (k + 1)), (T.pl.N (m - 1))⁻¹ ≤\n          2 / (T.nbg m s).sigma κc) ∧\n      (∀ m, 1 ≤ m → m + 1 ≤ k + 1 → T.Lnode En m (T.pl.tIn m) (T.pl.t (k + 1))) ∧\n      (1 ≤ k + 1 → T.LnodeGrow Cd (k + 1) (T.pl.tIn (k + 1)) (T.pl.t (k + 1))) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → T.Ljets En m (T.pl.tIn m) (T.pl.t (k + 1))) ∧\n      (∀ j, 1 ≤ j → j + 1 ≤ k + 1 → T.pl.N j ^ (-(T.pl.P j).β / 2) ≤\n          T.pl.psi0 (j + 1) * T.pl.gaugeJ Cg j) ∧\n      (∀ u ∈ Icc 0 (T.pl.t (k + 1)), ‖T.xcDot u‖ ≤\n          16 * T.pl.N 1 ^ (-2 + 2 * T.betaL 1) * T.gaugeL (speedLetter En) 1 ^ 2) ∧\n      (∀ u ∈ Icc 0 (T.pl.t (k + 1)), |T.basePhaseOff u| ≤\n          u * (T.pl.N 1 ^ (-2 + 2 * T.betaL 1) * T.gaugeL (phaseLetter En) 1)) ∧\n      (∀ u ∈ Icc 0 (T.pl.t (k + 1)), T.dTot 0 u ≤\n          T.pl.N 1 ^ (-2 + 2 * T.betaL 1) * T.gaugeL (excLetter En) 1) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → 0 < T.pl.psi0 m ∧ T.pl.psi0 m ≤ 1 / 100 ∧ (T.pl.P m).gammaStar ≤\n          Real.log (T.pl.N m) ^ (8 / (T.pl.P m).β + 4)) ∧\n      (∀ m, 1 ≤ m → m ≤ k + 1 → ∃ C : ℝ, 0 < C ∧ 2 * C ≤ (T.pl.P m).gauge (Cr (T.pl.P m).β) ∧\n        T.pl.H1m m C (T.pl.t m) ∧ T.pl.H1m m (1.05 * C) (T.pl.t (k + 1)))) ∧\n  (∀ m, 1 ≤ m → m ≤ k + 1 → pde.childBuilt T Cr m) ∧ T.SelfRun pde K (k + 1) ∧\n      (∃ (c : Tower.ControlMember Tower.flatScheme) (t₁ : ℝ), T.pl.t k ≤ t₁ ∧ t₁ < T.pl.t (k + 1) ∧\n        T.IsPartialRun pde K T (k - 1) c (T.pl.P k).β (T.pl.P k).Λ (T.pl.P k).aPrev t₁ ∧\n          T.RunRegular (k - 1) t₁) ∧\n  …",
+            "line": 263,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Specification.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.hStep_of_theoremH_ring",
+        "module": "EulerBlowup.StageStep.NextStage.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.hStep_of_theoremH_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hStep_of_theoremH_ring {g : RingGeom} {κc : ℝ} (Pr : Profiles) (K : KOp)\n    (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (NStar Cr Cd Cn Cε En EnFloor NEn NCd Nrow : ℝ → ℝ)\n    (Kc : ThrConsts) (b : RingBaseParams g)\n    (CM : ℕ → ℝ)\n    (hthr : RingThresholdHyps κc Pr K hK χ₀ hχ η NStar Cr Cn Cε En EnFloor b CM)\n    (hglob : ∀ (T : TowerData g κc Pr) (k : ℕ) (βnext : ℝ), 1 ≤ k → T.BaseOKRing Cn b →\n      T.Ineq911At Cn b →\n      T.State (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) Cn k → T.UsesKOn K (k - 1) (T.pl.t k) →\n      T.SelfRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K k →\n      T.pl.base.firstFreeLength / Real.sqrt (κc * T.pl.base.A0) ≤ Real.log (T.pl.N 1) →\n      (T.pl.base.N0 ≤ Real.log (T.pl.N 1) ∧ T.pl.base.A0 ≤ Real.log (T.pl.N 1) ∧\n        Real.sqrt (κc * T.pl.base.A0) ≤ Real.log (T.pl.N 1) ∧ b.Gbar0 ≤ Real.log (T.pl.N 1) ∧\n  …",
+            "line": 94,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/NextStage/Statement.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Evolution.local_step",
+        "module": "EulerBlowup.Evolution.LocalStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Evolution.local_step",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem local_step {g : RingGeom} {κc : ℝ} {Pr : Profiles} (Cg : ℝ → ℝ) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop) (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (ηc : ℝ → ℝ)\n    (T : Tower.TowerData g κc Pr) (b : Tower.RingBaseParams g)\n    (hηb : ∀ s : ℝ, 0 ≤ s → b.η s = ηc (s / g.R₀)) (k : ℕ) (pn : LayerParams)\n    (c : Tower.ControlMember Tower.flatScheme) (Γ : StepConsts k) :\n    ∃ δ > 0, ∀ (T' : Tower.TowerData g κc Pr) (t₀ η : ℝ), 0 < η → η ≤ δ → T.pl.t k ≤ t₀ →\n    T.IsPartialRun (Tower.PDEIface.ofPDE g κc Pr Kop hK χ₀ hχ ηc b) Kop T' k c pn.β\n      pn.Λ pn.aPrev t₀ →\n      T'.BaseOKRing Cg b → T.BaseOKRing Cg b → T'.RunRegular k t₀ →\n      (∀ j, k + 2 ≤ j → ∀ t, T.pl.t k < t → t ≤ t₀ → T'.node j t = T'.xc t) →\n      (t₀ < T'.pl.manStart (k + 1) → t₀ + η ≤ T'.pl.manStart (k + 1)) →\n      StepFacts Kop χ₀ hχ T T' b k pn c t₀ Γ →\n      (t₀ = T.pl.t k → T.SelfRun (Tower.PDEIface.ofPDE g κc Pr Kop hK χ₀ hχ ηc b) Kop k) →\n      SolvesStagePre Kop χ₀ hχ T T' b k pn c t₀ Γ → SolvesStagePost Kop χ₀ hχ T T' b k pn c t₀ Γ →\n  …",
+            "line": 414,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/LocalStep.lean",
+            "fragment": "L414"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.stageSystemR_window",
+        "module": "EulerBlowup.StageStep.StageFamily.StageSystem.Landing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.stageSystemR_window",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stageSystemR_window\n    (hD : HStageHyps (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cd Cn Cε En Nrow\n      (thr4RingOf g K hK Pr Cr χ₀ hχ) Kc b T k βnext)\n    (c : Tower.ControlMember Tower.flatScheme) (pn : LayerParams)\n    (hINIT : ∃ T₀ : TowerData g κc Pr, T.IsPartialRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T₀ k\n      c pn.β pn.Λ pn.aPrev (T.pl.t k) ∧\n      T₀.BaseOKRing Cn b ∧ T₀.RunRegular k (T.pl.t k) ∧ T₀.pl.manStart (k + 1) = T.pl.t k + 1)\n    (Γ : Evolution.StepConsts k)\n    (hSF : ∀ (T' : TowerData g κc Pr) (t₀ : ℝ), T.pl.t k ≤ t₀ →\n      T.IsPartialRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T' k c pn.β pn.Λ pn.aPrev t₀ →\n      T'.BaseOKRing Cn b → T'.RunRegular k t₀ →\n      (∀ v ∈ Icc 0 t₀, |deriv T'.pl.ψ v| ≤ 1) →\n      (∀ s ∈ Icc (T.pl.t k) t₀, StageRecords (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) Cr Cε En T T' k\n        s ∧ StageCarried Cn T T' k s) →\n  …",
+            "line": 139,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/StageFamily/StageSystem/Landing.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.TowerData.varsigma",
+        "module": "BoussinesqBlowup.TowerData.State"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.TowerData.varsigma",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def varsigma (k' : ℕ) : ℝ :=\n  1.09 * T.frakA (k' - 1) ^ (-(1 / 2 : ℝ)) + 3.8 * (T.steerSched (k' + 1))⁻¹ *\n    T.frakA k' ^ (-(1 / 6 : ℝ))",
+            "line": 295
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/State.lean",
+            "fragment": "L295"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.flatScheme",
+        "module": "BoussinesqBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.flatScheme",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def flatScheme : ControlScheme where\n  IsExcursion ψ₀ D pe C SD :=\n    ∃ sv σv : ℝ, 0 < sv ∧\n      (∀ s ∈ Ico 0 sv, overTilt ψ₀ (flatControl s) (C s) < 1) ∧\n      overTilt ψ₀ (flatControl sv) (C sv) = 1 ∧\n      HasDerivWithinAt (fun s ↦ overTilt ψ₀ (flatControl s) (C s)) σv (Iic sv) sv ∧\n      (∀ s, 0 ≤ s → pe s = ψ₀ * flatRealizedControl ψ₀ σv D sv C s) ∧ SD = sv + D\n  Dhi := 1.60\n  u0 := 0.2\n  Dhi_eq := rfl\n  u0_eq := rfl",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.hfam_of_Lr",
+        "module": "EulerBlowup.StageStep.StageFamily.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.hfam_of_Lr",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hfam_of_Lr {g : RingGeom} {κc : ℝ} (Pr : Profiles) (K : KOp) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ)\n    (NStar Cr Cd Cn Cε En EnFloor NEn NCd Nrow : ℝ → ℝ)\n    (Kc : ThrConsts) (b : RingBaseParams g)\n    (hNR : NodeRowsBound g κc Pr K hK χ₀ hχ η b Cr Cd En EnFloor NEn NCd Nrow)\n    (Ct : ℝ → ℝ)\n    (hCt : TaylorRowsRing g κc Pr K hK χ₀ hχ (fun T τ ↦ T.SteerAlongRun η τ) b Cr Ct Nrow)\n    (hCgR : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → 0 ≤ Ct β ∧ CgLowerR Ct β ≤ Cr β)\n    (hηb : ∀ s ≥ 0, b.η s = η (s / g.R₀)) (CM : ℕ → ℝ)\n    (hthr : RingThresholdHyps κc Pr K hK χ₀ hχ η NStar Cr Cn Cε En EnFloor b CM)\n    (hhalf : ∀ (T' : TowerData g κc Pr) (j : ℕ), 1 ≤ j → NStar (T'.pl.P j).β ≤ T'.pl.N j →\n      T'.gaugeL En j ≤ T'.gaugeL Cn j / 2)\n    (hthrEn : ∀ (T' : TowerData g κc Pr) (j : ℕ), 1 ≤ j → NStar (T'.pl.P j).β ≤ T'.pl.N j →\n      NEn (T'.pl.P j).β ≤ T'.pl.N j)\n  …",
+            "line": 380,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/StageFamily/Family.lean",
+            "fragment": "L380"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.TowerData.landingFn",
+        "module": "BoussinesqBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.TowerData.landingFn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def landingFn (S : ControlScheme) (k : ℕ) (run : ControlMember S → TowerData κ Pr) (D : ℝ) : ℝ :=\n  if h : S.u0 ≤ D ∧ D ≤ S.Dhi then\n    (run ⟨D, h.1, h.2⟩).whatD (k + 1) ((run ⟨D, h.1, h.2⟩).t (k + 1))\n  else 0",
+            "line": 378
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L378"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.theoremH_ring",
+        "module": "EulerBlowup.StageStep.NextStage.Statement.SelectedMember"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.theoremH_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theoremH_ring (K : KOp) (hK : Ring3D.KaxiFacts g.r₀ K) (χ₀ : R2 → ℝ)\n  (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (NStar Cr Cd Cn Cε En EnFloor NEn NCd Nrow : ℝ → ℝ)\n    (Kc : ThrConsts) (b : RingBaseParams g)\n    (T : TowerData g κc Pr) (k : ℕ) (βnext : ℝ)\n    (hD : HStageHyps (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cd Cn Cε En Nrow\n      (thr4RingOf g K hK Pr Cr χ₀ hχ) Kc b T k βnext)\n    (CM : ℕ → ℝ)\n    (hthr : RingThresholdHyps κc Pr K hK χ₀ hχ η NStar Cr Cn Cε En EnFloor b CM)\n    (hhalf : ∀ (T' : TowerData g κc Pr) (j : ℕ), 1 ≤ j → j ≤ k + 1 →\n      NStar (T'.pl.P j).β ≤ T'.pl.N j →\n      T'.gaugeL En j ≤ T'.gaugeL Cn j / 2)\n    (hthrEn : ∀ (T' : TowerData g κc Pr) (j : ℕ), 1 ≤ j → j ≤ k + 1 → NStar (T'.pl.P j).β ≤\n      T'.pl.N j → NEn (T'.pl.P j).β ≤ T'.pl.N j)\n    (hthrCd : ∀ (T' : TowerData g κc Pr) (j : ℕ), 1 ≤ j → j ≤ k + 1 → NStar (T'.pl.P j).β ≤\n  …",
+            "line": 872,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/NextStage/Statement/SelectedMember.lean",
+            "fragment": "L872"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.growth_tail_ring",
+        "module": "EulerBlowup.StageStep.GrowthTailRing.GrowthTail.FlatManoeuvre"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.growth_tail_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem growth_tail_ring (hW : LandingWindowsW) (T' : TowerData g κc Pr) (k : ℕ) (hk : 1 ≤ k)\n    (c : Tower.ControlMember Tower.flatScheme)\n    (c₀ Θ₀ w : ℝ) (hbox : IsBoxPoint (T'.pl.psi0 (k + 1)) c₀ Θ₀ w)\n    (hψpos : T'.pl.psi0 (k + 1) ≤ 1 / 800)\n    (d : ReducedSystem.Dressing) (hd : d.IsC1) (hbig : k = 1 → d.InRealizedBigBox)\n    (hsmall : 2 ≤ k → d.InRealizedSmallBox)\n    (M : ReducedSystem.FlatManoeuvre (T'.pl.psi0 (k + 1)) c₀ Θ₀ w d) (hMD : M.D = c.D)\n    (htraj : ∀ s ∈ Icc 0 M.SD, M.traj s = T'.pl.zOf k s)\n    (hS : T'.pl.slow k (T'.pl.t (k + 1)) ≤ M.SD)\n    (hΘpos : ∀ s ∈ Icc 0 M.SD, 0 < (M.traj s).Θ) :\n    (∀ s ∈ Icc (8 / 5 : ℝ) (T'.pl.slow k (T'.pl.t (k + 1))),\n      Real.log (T'.pl.growth (k + 1) (T'.pl.ofSlow k s)) ≤\n        Real.log (T'.pl.growth (k + 1) (T'.pl.ofSlow k (8 / 5))) + 9 / 20) ∧\n    (∀ s ∈ Icc (8 / 5 : ℝ) (T'.pl.slow k (T'.pl.t (k + 1))),\n  …",
+            "line": 311,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/GrowthTailRing/GrowthTail/FlatManoeuvre.lean",
+            "fragment": "L311"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.hfam_of_Lr_aux_birth31_upper",
+        "module": "EulerBlowup.StageStep.StageFamily.SeededWindow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.hfam_of_Lr_aux_birth31_upper",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hfam_of_Lr_aux_birth31_upper {g : RingGeom} {κc : ℝ} {Pr : Profiles} (hW : LandingWindowsW)\n    (T' : TowerData g κc Pr) (k : ℕ) (hk : 1 ≤ k)\n    (c : Tower.ControlMember Tower.flatScheme)\n    (c₀ Θ₀ w : ℝ) (hbox : IsBoxPoint (T'.pl.psi0 (k + 1)) c₀ Θ₀ w)\n    (hψpos : T'.pl.psi0 (k + 1) ≤ 1 / 800)\n    (d : ReducedSystem.Dressing) (hd : d.IsC1) (hbig : k = 1 → d.InRealizedBigBox)\n    (hsmall : 2 ≤ k → d.InRealizedSmallBox)\n    (M : ReducedSystem.FlatManoeuvre (T'.pl.psi0 (k + 1)) c₀ Θ₀ w d) (hMD : M.D = c.D)\n    (htraj : ∀ s ∈ Icc 0 M.SD, M.traj s = T'.pl.zOf k s)\n    (hS : T'.pl.slow k (T'.pl.t (k + 1)) ≤ M.SD) (hϖ : 0 < T'.pl.varpiS k)\n    (hΘpos : ∀ s ∈ Icc 0 M.SD, 0 < (M.traj s).Θ)\n    (Λstar : ℝ) (hΛP : (T'.pl.P (k + 1)).Λ = Λstar)\n    (hΛge : T'.pl.growth (k + 1) (T'.pl.ofSlow k (8 / 5)) ≤ Real.exp Λstar)\n    (hmono : T'.pl.growth (k + 1) (T'.pl.ofSlow k (8 / 5)) ≤ T'.pl.growth (k + 1) (T'.pl.t (k + 1)))\n  …",
+            "line": 896,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/StageFamily/SeededWindow.lean",
+            "fragment": "L896"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.lemmaH0R_of_Lr_aux_land85",
+        "module": "EulerBlowup.StageStep.StageFamily.SeededFamily"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.lemmaH0R_of_Lr_aux_land85",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lemmaH0R_of_Lr_aux_land85 {g : RingGeom} {κc : ℝ} {Pr : Profiles} (hW : LandingWindowsW)\n    (K : KOp) (hK : Ring3D.KaxiFacts g.r₀ K)\n    (χ₀ : R2 → ℝ) (hχ : Layer.IsCorrectorBumpN g χ₀) (η : ℝ → ℝ) (Cn : ℝ → ℝ) (b : RingBaseParams g)\n    (T T₁ : TowerData g κc Pr) (k : ℕ) (hk : 1 ≤ k) (c : Tower.ControlMember Tower.flatScheme)\n    (pn : LayerParams) (hSR : T.StateRed Cn k)\n    (hsr : T.IsStageRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T₁ k c pn.β pn.Λ pn.aPrev)\n    (hp : T.IsPartialRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T₁ k c pn.β pn.Λ\n      pn.aPrev (T₁.pl.t (k + 1)))\n    (hrg : T₁.RunRegular k (T₁.pl.t (k + 1)))\n    (hψ : 0 < T₁.pl.psi0 (k + 1)) (hψ8 : T₁.pl.psi0 (k + 1) ≤ 1 / 800) (hϖ : 0 < T₁.pl.varpiS k)\n    (hΘ₀ : 0 < T₁.pl.growth (k + 1) (T₁.pl.manStart (k + 1)))\n    (hw : T₁.pl.levelScale k * T₁.pl.whatD (k + 1) (T₁.pl.manStart (k + 1)) / T₁.pl.growth (k + 1)\n      (T₁.pl.manStart (k + 1)) ∈\n      Icc (0 : ℝ) (3 / 2))\n  …",
+            "line": 88,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/StageFamily/SeededFamily.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.theoremR_ring",
+        "module": "EulerBlowup.TowerEstimates.Conclusion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.theoremR_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theoremR_ring {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pde : PDEIface g κc Pr)\n    (K : (R2 → ℝ) → R2 → R2)\n    (T₀ T : Tower.TowerData g κc Pr) (b : RingBaseParams g)\n    (Kth : ThrConsts) (k : ℕ) (c : Tower.ControlMember Tower.flatScheme)\n    (βnext Λnext aPrevNext t : ℝ)\n    (Cg Cε : ℝ → ℝ) (C : ℕ → ℝ)\n    (εring : ℝ) (H : RInputsRing pde K T₀ T b Kth k c βnext Λnext aPrevNext t Cg Cε C εring) :\n    Tower.StageCond T₀.pl T.pl k t ∧ WindowsEvalRing Cg T.pl k t ∧\n      (∀ t' ∈ Icc (T.pl.t k) t, (∀ i, i < k → 0 < T.pl.Omega i t') ∧\n        -(T₀.pl.sigmaFlat k * (T.pl.N k ^ (-1 : ℝ) * T.gaugeL Cg k)) ≤ T.pl.Omega k t' ∧\n        ∀ i, i < k → 0 < T.pl.delta i t') ∧\n      (∀ i, i < k → MonotoneOn (T.pl.Omega i) (Icc (T.pl.t k) t)) ∧\n      (∀ m, 1 ≤ m → m ≤ k →\n        T.pl.strain m (T.pl.t k) t ≤ (1 + 1.1e-5) * T.pl.incrLambda m k ∧ T.pl.H2m m t ∧\n  …",
+            "line": 319,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerEstimates/Conclusion.lean",
+            "fragment": "L319"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.SiteJetBoundsRing",
+        "module": "EulerBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.SiteJetBoundsRing",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SiteJetBoundsRing {g : RingGeom} {κc : ℝ} {Pr : Profiles} (T : TowerData g κc Pr)\n    (eps : ℕ → ℝ) (i' : ℕ)\n    (t' : ℝ) : Prop where\n  /-- The profile `θL i' t'` of the layer is differentiable at the centre. -/\n  diffθ : DifferentiableAt ℝ (T.pl.θL i' t') 0\n  /-- The velocity `uL i' t'` of the layer is differentiable at the centre. -/\n  diffu : DifferentiableAt ℝ (T.pl.uL i' t') 0\n  /-- The swirl gradient at the centre is `Θ ξ` up to `eps · A_grad`. -/\n  theta : ‖((pd 0 (T.pl.θL i' t') 0) • e 0 + (pd 1 (T.pl.θL i' t') 0) • e 1) -\n    T.pl.Theta i' t' • T.pl.xi i' t'‖ ≤\n    eps i' * T.pl.Agrad i' t'\n  /-- The conjugation factor is within `e^(±10⁻⁷)` of 1. -/\n  conj : Real.exp (-1e-7) ≤ T.conjFactor i' t' ∧ T.conjFactor i' t' ≤ Real.exp 1e-7\n  /-- The velocity gradient at the centre is the scaled shear along the crests up to `eps · σ`. -/\n  vel : ‖fderiv ℝ (T.pl.uL i' t') 0 -\n      (T.conjFactor i' t' * T.pl.Omega i' t') •\n        ContinuousLinearMap.smulRight (innerSL ℝ (‖T.pl.xi i' t'‖⁻¹ • T.pl.xi i' t'))\n          (perp (‖T.pl.xi i' t'‖⁻¹ • T.pl.xi i' t'))‖ ≤ eps i' * T.pl.sigmaFlat i'",
+            "line": 470
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L470"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.conjFactor",
+        "module": "EulerBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.conjFactor",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def TowerData.conjFactor {g : RingGeom} {κc : ℝ} {Pr : Profiles} (T : TowerData g κc Pr)\n    (i : ℕ) (u : ℝ) : ℝ :=\n  g.rad (T.node i u) / g.rad (T.node i (T.pl.tIn i))",
+            "line": 462
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L462"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.kappaC_close_at",
+        "module": "EulerBlowup.StageStep.NextStage.RecipeRow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.kappaC_close_at",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem kappaC_close_at\n    (hD : HStageHyps (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K NStar Cr Cd Cn Cε En Nrow\n      (thr4RingOf g K hK Pr Cr χ₀ hχ) Kc b T k βnext)\n    (c : Tower.ControlMember Tower.flatScheme) (T' : TowerData g κc Pr) (t₁ : ℝ)\n    (hrun : T.IsPartialRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T' k c\n      βnext Λnext aPrevNext t₁) (hB' : T'.BaseOKRing Cn b)\n    (hreg : T'.RunRegular k t₁) (w : ℝ) (hw : w ∈ Icc (T.pl.t k) t₁)\n    (hcar : ∀ s ∈ Icc (T.pl.t k) w, StageCarried Cn T T' k s)\n    (hpre : ∀ u ∈ Icc (T.pl.t k) w, StagePDE (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) Cr T' k u ∧\n      StageSizes (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) Cr T' k u ∧ StageJets Cε T' k u ∧\n      Tower.StageH2 T'.pl k u)\n    (hmuS : ∀ w' ∈ Ioc (T.pl.t k) w, ∫ t in (T'.nbg (k + 1) w').tIn..(T'.nbg (k + 1) w').τ,\n      |(T'.nbg (k + 1) w').mu t| ≤ 1e-7)\n    (hthrκ : 12 * (T'.pl.N 1 ^ (-2 + 2 * T'.betaL 1) * T'.gaugeL Cn 1 +\n  …",
+            "line": 83,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/NextStage/RecipeRow.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.hCH_of_chain_at",
+        "module": "EulerBlowup.StageStep.StageFamily.ChainStep"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.hCH_of_chain_at",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hCH_of_chain_at :\n    ∀ (T' : TowerData g κc Pr) (t₁ : ℝ),\n      T.IsPartialRun (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) K T' k c pn.β pn.Λ pn.aPrev t₁ →\n      T'.BaseOKRing Cn b → T'.RunRegular k t₁ →\n      t₁ ≤ T.pl.t k + (1.09 / T.pl.sigmaFlat (k - 1) +\n        3.75 / (T.pl.steerSched (k + 1) *\n          (κc * Real.exp (-(1e-6 : ℝ)) * T.pl.Aflat k) ^ (1 / 6 : ℝ))) →\n      ∀ ts ∈ Icc (T.pl.t k) t₁, (T'.pl.manStart (k + 1) ≤ ts → pn.aPrev = T'.pl.frakAman k) →\n      (T'.pl.manStart (k + 1) ≤ ts →\n        (ts - T'.pl.manStart (k + 1)) * (T'.pl.psi0 (k + 1) * T'.pl.sigmaFlat k) ≤ 3.8) →\n      (∀ sv : ℝ, Evolution.Tower.Crossed T'.pl k sv → T'.pl.slow k ts ≤ sv + c.D + 1 / 20) →\n      (∀ s ∈ Ico (T.pl.t k) ts, StageCarried Cn T T' k s ∧ GwClause T T' k pn.Λ s) →\n      StageRecords (PDEIface.ofPDE g κc Pr K hK χ₀ hχ η b) Cr Cε En T T' k ts ∧\n      StageCarried Cn T T' k ts ∧\n  …",
+            "line": 760,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/StageStep/StageFamily/ChainStep.lean",
+            "fragment": "L760"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData",
+        "module": "EulerBlowup.TowerData.State"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TowerData (g : RingGeom) (κc : ℝ) (Pr : Profiles) where\n  /-- The planar tower whose layers, read around the moving centre, make up the ring fields. -/\n  pl : BoussinesqBlowup.Tower.TowerData κc Pr\n  /-- Background swirl `Γ̄`. -/\n  GamBar : R2 → ℝ\n  /-- Steering velocity field at each time. -/\n  vSt : ℝ → R2 → R2\n  /-- Steering vorticity at each time. -/\n  omSt : ℝ → R2 → ℝ\n  /-- Centre the layers are placed around. -/\n  xc : ℝ → R2\n  /-- Node of layer `m`, the point its background is read from. -/\n  node : ℕ → ℝ → R2",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/State.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.nbg",
+        "module": "EulerBlowup.TowerData.ReducedLayer.NodeBackground"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.nbg",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def nbg (m : ℕ) (τ' : ℝ) : Layer.NodeBackground g :=\n  let cl : ℝ → ℝ := fun t ↦ max (min t τ') (T.pl.tIn m)\n  let v : ℝ → R2 := fun t ↦ derivWithin (T.node m) (Icc (T.pl.tIn m) τ') (cl t)\n  { tIn := T.pl.tIn m, τ := τ', ψ := fun t ↦ T.pl.ψ (min t τ'),\n    U := fun t x ↦ T.Vlt m (min t τ') (T.nodeRel m (cl t) + x) - v t,\n    Th := fun t x ↦ T.GamFlat m (min t τ') (T.nodeRel m (cl t) + x),\n    Om := fun t x ↦ T.Wlt m (min t τ') (T.nodeRel m (cl t) + x), frame := T.pl.frameAt m,\n    Xin := Tower.TowerData.entryXOf m, hXin := by unfold Tower.TowerData.entryXOf; split <;> simp,\n    xc := fun t ↦ T.node m (cl t) + (t - cl t) • v t }",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/ReducedLayer/NodeBackground.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.NodeKinematics",
+        "module": "EulerBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.NodeKinematics",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NodeKinematics (k : ℕ) (τ : ℝ) : Prop where\n  /-- The centre moves with the centre-weighted velocities of the inserted layers at the centre. -/\n  centre : ∀ t' ∈ Icc 0 τ,\n    HasDerivWithinAt T.xc (∑ m ∈ Finset.range (k + 2), if T.pl.tIn m ≤\n      t' then T.cwt m t' • T.pl.uL m t' 0 else 0) (Icc 0 τ) t'\n  /-- Node `j` moves with the velocity beneath layer `j` read at the node. -/\n  nodes : ∀ j, j ≤ k + 1 → ∀ t' ∈ Icc (T.pl.tIn j) τ, 0 ≤ t' →\n    HasDerivWithinAt (T.node j) (T.Vlt j t' (T.nodeRel j t')) (Icc (T.pl.tIn j) τ) t'\n  /-- Node `j ≥ 1` starts at the centre when layer `j` is inserted. -/\n  insert : ∀ j, 1 ≤ j → j ≤ k + 1 → T.pl.tIn j ≤ τ → T.node j (T.pl.tIn j) = T.xc (T.pl.tIn j)\n  /-- The centre velocity `xcDot` is continuous on `[0, τ]`. -/\n  centre_cont : ContinuousOn T.xcDot (Icc 0 τ)\n  /-- For `j ≤ k + 1`, the velocity `Vlt j` read at node `j` is continuous on `[tIn_j, τ]`. -/\n  nodes_cont : ∀ j, j ≤ k + 1 →\n    ContinuousOn (fun u ↦ T.Vlt j u (T.nodeRel j u)) (Icc (T.pl.tIn j) τ)\n  /-- Each node `j ≤ k + 1` is `C¹` on `[tIn_j, τ]`. -/\n  nodes_C1 : ∀ j, j ≤ k + 1 → ContDiffOn ℝ 1 (T.node j) (Icc (T.pl.tIn j) τ)\n  /-- The law of the centre also holds at `τ`, as a derivative within `[0, ∞)`. -/\n  centre_at : HasDerivWithinAt T.xc (∑ m ∈ Finset.range (k + 2), if T.pl.tIn m ≤\n    τ then T.cwt m τ • T.pl.uL m τ 0 else 0) (Ici 0) τ\n  /-- For `j ≤ k + 1` with `tIn_j < τ`, the law of node `j` also holds at `τ`, as a derivative\n  within `[0, ∞)`. -/\n  nodes_at : ∀ j, j ≤ k + 1 → T.pl.tIn j < τ →\n    HasDerivWithinAt (T.node j) (T.Vlt j τ (T.nodeRel j τ)) (Ici 0) τ",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.chiK",
+        "module": "EulerBlowup.TowerData.State"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.chiK",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def chiK (k : ℕ) (t : ℝ) : ℝ := flatStep ((T.pl.slow k t - 8 / 5) / (1 / 4))",
+            "line": 119
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/State.lean",
+            "fragment": "L119"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.cwt",
+        "module": "EulerBlowup.TowerData.State"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.cwt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def cwt (m : ℕ) (t : ℝ) : ℝ := if m = 0 then 1 else T.chiK (m - 1) t",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/State.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.TowerData.LnodeGrow",
+        "module": "EulerBlowup.TowerData.RunClass.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.TowerData.LnodeGrow",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure TowerData.LnodeGrow {g : RingGeom} {κc : ℝ} {Pr : Profiles} (T : TowerData g κc Pr)\n    (Cx : ℝ → ℝ) (m : ℕ) (s t' : ℝ) : Prop where\n  /-- If layer `m` has landed (`LandedR m`) and `t_m ≤ t'`, its velocity at its node is at most\n  `σ N_m^(-2+3β/2) P_m` on `[s, t']`. -/\n  vel : T.LandedR m → T.pl.t m ≤ t' → ∀ u ∈ Icc s t',\n    ‖T.vNode m u‖ ≤ T.pl.sigmaFlat m * T.pl.N m ^ (-2 + 3 / 2 * T.betaL m) * T.gaugeL Cx m\n  /-- If layer `m` has landed and `t_m ≤ t'`, the component of its node velocity across the\n  crests is at most `σ N_m^(-2+β) P_m` on `[s, t']`. -/\n  vel_normal : T.LandedR m → T.pl.t m ≤ t' → ∀ u ∈ Icc s t',\n    |inner ℝ (T.xiHat m u) (T.vNode m u)| ≤\n        T.pl.sigmaFlat m * T.pl.N m ^ (-2 + T.betaL m) * T.gaugeL Cx m\n  /-- If layer `m` has landed and `t_m ≤ t'`, the component of its node velocity across the\n  crests is at most `σ N_m^(-2+β/2) P_m` on `[s, t']`. -/\n  vel_normal_fine : T.LandedR m → T.pl.t m ≤ t' → ∀ u ∈ Icc s t',\n    |inner ℝ (T.xiHat m u) (T.vNode m u)| ≤\n        T.pl.sigmaFlat m * T.pl.N m ^ (-2 + T.betaL m / 2) * T.gaugeL Cx m\n  /-- Throughout `[s, t']`, `‖x_m - x_c‖ ≤ N_m^(-2+2β) P_m`. -/\n  dist : ∀ u ∈ Icc s t', ‖T.nodeRel m u‖ ≤ T.pl.N m ^ (-2 + 2 * T.betaL m) * T.gaugeL Cx m\n  /-- If `t_m ≤ t'`, the phase offset `|⟪ξ_m, x_m - x_c⟫|` is at most `N_m^(-1+β) P_m` on\n  `[s, t']`. -/\n  phase : T.pl.t m ≤ t' → ∀ u ∈ Icc s t', |inner ℝ (T.pl.xi m u) (T.nodeRel m u)| ≤\n        T.pl.N m ^ (-1 + T.betaL m) * T.gaugeL Cx m",
+            "line": 426
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/RunClass/Basic.lean",
+            "fragment": "L426"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.DriftHyps",
+        "module": "EulerBlowup.TowerData.Drift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.DriftHyps",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DriftHyps (N β P σ ψ0 ψ1 C a b : ℝ)\n    (δperp δpar Φ Np vn vt erow erowfine eold Λ αp spar Epar : ℝ → ℝ) :\n    Prop where\n  /-- The sizes: `N ≥ e`, `0 < β ≤ 1/80`, `P ≥ 1`, `σ`, `ψ0` and `ψ1` positive, `C ≥ 0` and\n  `a ≤ b`. -/\n  pos : Real.exp 1 ≤ N ∧ 0 < β ∧ β ≤ 1 / 80 ∧ 1 ≤ P ∧ 0 < σ ∧ 0 < ψ0 ∧ 0 < ψ1 ∧ 0 ≤ C ∧ a ≤ b\n  /-- The stage has length at most 2. -/\n  time : b - a ≤ 2\n  /-- `σ ≤ N^(β/2) P`, `ψ0⁻¹ ≤ P`, `ψ1⁻¹ ≤ N^(β/2) P` and `C ≤ P`. -/\n  gauge : σ ≤ N ^ (β / 2) * P ∧ ψ0⁻¹ ≤ P ∧ ψ1⁻¹ ≤ N ^ (β / 2) * P ∧ C ≤ P\n  /-- The stretched frequency satisfies `2^(-1/2) N ≤ N' ≤ 6.5 N/ψ0` on the stage. -/\n  stretch : ∀ s ∈ Icc a b, (2 : ℝ) ^ (-(1 / 2 : ℝ)) * N ≤ Np s ∧ Np s ≤ 6.5 * N / ψ0\n  /-- The phase offset is `Φ = N' δ_⊥` on the stage. -/\n  phase : ∀ s ∈ Icc a b, Φ s = Np s * δperp s\n  /-- On the stage the node velocities satisfy `|v_n| ≤ σ N^(-2+β) P` and\n  `|v_t| ≤ σ N^(-2+3β/2) P`. -/\n  nodevel : ∀ s ∈ Icc a b, |vn s| ≤ σ * N ^ (-2 + β) * P ∧ |vt s| ≤ σ * N ^ (-2 + 3 / 2 * β) * P\n\n  /-- `|erow| ≤ σ N^(-3β/2) P` on the stage. -/\n  erow_le : ∀ s ∈ Icc a b, |erow s| ≤ σ * N ^ (-(3 * β / 2)) * P\n  /-- `|erowfine| ≤ σ N^(-1+5β/2) P` on the stage. -/\n  erow_fine : ∀ s ∈ Icc a b, |erowfine s| ≤ σ * N ^ (-1 + 5 / 2 * β) * P\n  /-- `eold` is nonnegative and integrable on `[a, b]` with integral at most `10⁻⁶`. -/\n  eold : IntervalIntegrable eold volume a b ∧ (∀ s ∈ Icc a b, 0 ≤ eold s) ∧\n    (∫ s in a..b, eold s) ≤ 1e-6\n  /-- The cancelled equation for `Φ`: on the stage `Φ` has a derivative within `[a, b]` of size at\n  most `N' |v_n| + N' |erow| (|δ_⊥| + |δ_∥|) + N' C (3σ N') (|δ_⊥| + |δ_∥|)²`. -/\n  normal_eq : ∀ s ∈ Icc a b, ∃ Φ' : ℝ, HasDerivWithinAt Φ Φ' (Icc a b) s ∧\n    |Φ'| ≤ Np s * |vn s| + Np s * |erow s| * (|δperp s| + |δpar s|) +\n      Np s * (C * (3 * σ * Np s)) * (|δperp s| + |δpar s|) ^ 2\n  /-- The along-crest equation `δ_∥' = s_∥ + Λ δ_⊥ + α δ_∥ + E_∥` on the stage. -/\n  tangential_eq : ∀ s ∈ Icc a b,\n    HasDerivWithinAt δpar (spar s + Λ s * δperp s + αp s * δpar s + Epar s) (Icc a b) s\n  /-- `|E_∥| ≤ 2σ N^(-3β/2) P (|δ_⊥| + |δ_∥|) + 2C (2σ N') (|δ_⊥| + |δ_∥|)²` on the stage. -/\n  Epar_le : ∀ s ∈ Icc a b,\n    |Epar s| ≤ 2 * σ * N ^ (-(3 * β / 2)) * P * (|δperp s| + |δpar s|) +\n      2 * C * (2 * σ * Np s) * (|δperp s| + |δpar s|) ^ 2\n  /-- `s_∥`, `Λ`, `α` and `E_∥` are integrable on `[a, b]`, with `∫|s_∥| ≤ 2σ N^(-2+3β/2) P`,\n  `∫|Λ| ≤ 20/ψ1` and `∫|α| ≤ 0.9`. -/\n  integrals : IntervalIntegrable spar volume a b ∧ IntervalIntegrable Λ volume a b ∧\n    IntervalIntegrable αp volume a b ∧ IntervalIntegrable Epar volume a b ∧\n    (∫ s in a..b, |spar s|) ≤ 2 * σ * N ^ (-2 + 3 / 2 * β) * P ∧\n    (∫ s in a..b, |Λ s|) ≤ 20 / ψ1 ∧ (∫ s in a..b, |αp s|) ≤ 0.9\n  /-- The starting bounds `|δ_⊥ a| + |δ_∥ a| ≤ N^(-2+2β) P` and `|Φ a| ≤ N^(-1+β) P`. -/\n  datum : |δperp a| + |δpar a| ≤ N ^ (-2 + 2 * β) * P ∧ |Φ a| ≤ N ^ (-1 + β) * P\n  /-- `δ_⊥`, `δ_∥`, `N'` and `α` are continuous on the stage. -/\n  cont : ContinuousOn δperp (Icc a b) ∧ ContinuousOn δpar (Icc a b) ∧ ContinuousOn Np (Icc a b) ∧\n    ContinuousOn αp (Icc a b)",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Drift.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.pairing_integrated",
+        "module": "EulerBlowup.TowerData.Drift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.pairing_integrated",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem pairing_integrated (Φ Φ' g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b)\n    (hΦ : ∀ s ∈ Icc a b, HasDerivWithinAt Φ (Φ' s) (Icc a b) s) (hg : ∀ s ∈ Icc a b, |Φ' s| ≤ g s)\n    (hgi : IntervalIntegrable g volume a b) :\n    ∀ t ∈ Icc a b, |Φ t| ≤ |Φ a| + ∫ s in a..b, g s := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Drift.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.node_separation_le",
+        "module": "EulerBlowup.TowerData.Drift"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.node_separation_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem node_separation_le : ∃ c k : ℝ, 0 < c ∧ 0 < k ∧\n    ∀ (N β P σ ψ0 ψ1 C a b : ℝ) (δperp δpar Φ Np vn vt erow erowfine eold Λ αp spar Epar : ℝ → ℝ),\n      DriftHyps N β P σ ψ0 ψ1 C a b δperp δpar Φ Np vn vt erow erowfine eold Λ αp spar Epar →\n      c * P ^ k ≤ N ^ (β / 4) →\n      (∀ t ∈ Icc a b, Np t * |δperp t| ≤ c * P ^ k * N ^ (-1 + 3 / 2 * β)) ∧\n        (∀ t ∈ Icc a b, |δpar t| ≤ c * P ^ k * N ^ (-2 + 2 * β)) ∧\n        (∀ t ∈ Icc a b, |δperp t| + |δpar t| ≤ c * P ^ k * N ^ (-2 + 2 * β)) := by",
+            "line": 450
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/TowerData/Drift.lean",
+            "fragment": "L450"
+          }
+        }
+      }
+    }
+  ]
+}

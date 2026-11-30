@@ -70,7 +70,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_hessian_localizedStream_sub_le",
-        "module": "Euler.BoundaryBlowup.Localized.Hessian"
+        "module": "EulerBlowup.Boundary.Localized.Hessian"
       },
       "role": "key",
       "extensions": {
@@ -86,7 +86,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Hessian.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Hessian.lean",
             "fragment": "L1433"
           }
         }

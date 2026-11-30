@@ -2,7 +2,7 @@
   "id": "openai-ns:corollary-10.6",
   "kind": "theorem",
   "relation": "closeMatch",
-  "note": "Close match: Its statement is NavierStokes.PeriodicPaper.breakdownStatement. Fields on the torus are periodic fields on ℝ³, and the supports are intersected with the closed cube. The corollary speaks of the solution, and the statement asserts that one with these properties exists; a competing global solution must have periodic velocity and pressure.",
+  "note": "Close match: Its statement is NavierStokes.PeriodicPaper.BreakdownStatement. Fields on the torus are periodic fields on ℝ³, and the supports are intersected with the closed cube. The corollary speaks of the solution, and the statement asserts that one with these properties exists; a competing global solution must have periodic velocity and pressure.",
   "subject": [
     {
       "type": "pdf",
@@ -55,7 +55,7 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem periodic_corollary : breakdownStatement := by",
+            "text": "theorem periodic_corollary : BreakdownStatement := by",
             "line": 307
           },
           "destination": {

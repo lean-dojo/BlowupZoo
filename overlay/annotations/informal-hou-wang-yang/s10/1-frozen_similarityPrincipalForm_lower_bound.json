@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 12,
-        "rect": [0.116516, 0.716591, 0.525962, 0.060403]
+        "page": 11,
+        "rect": [0.116516, 0.630941, 0.525962, 0.060403]
       },
       "title": "Section 10: From a small residual to an exact profile",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.166995, 0.716591, 0.642478, 0.716591, 0.642478, 0.747472, 0.166995, 0.747472],
-            [0.116516, 0.752426, 0.369834, 0.752426, 0.369834, 0.776994, 0.116516, 0.776994]
+            [0.166995, 0.630941, 0.642478, 0.630941, 0.642478, 0.661822, 0.166995, 0.661822],
+            [0.116516, 0.666776, 0.369834, 0.666776, 0.369834, 0.691344, 0.116516, 0.691344]
           ]
         }
       }
@@ -255,7 +255,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.exists_weakProfileEquation_of_ball_corrections",
-        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.BallCorrection"
+        "module": "PDE.Fluid.NavierStokes.Nonuniqueness.ProfileWeakLimit"
       },
       "role": "key",
       "extensions": {
@@ -266,13 +266,13 @@
           },
           "snippet": {
             "text": "theorem exists_weakProfileEquation_of_ball_corrections {B E : ℝ^3 → ℝ^3}\n    (hB : IsEvenAxisymmetric B) (hBm : AEStronglyMeasurable B volume)\n    (hB2 : LocallyIntegrable (fun x ↦ ‖B x‖ ^ 2) volume)\n    (hE : ∀ φ, IsSolenoidalTestField φ → IsEvenAxisymmetric φ →\n      ∫ x, weakProfileDensity B φ x = ∫ x, ⟪E x, φ x⟫)\n    (q : F → M) (Φ : F → H) (f : F → ℝ^3 → ℝ^3)\n    (hΦ : ∀ j, Stationary.divergenceCLM (Φ j) = 0) (hΦe : ∀ j, Φ j ∈ evenSectorH1)\n    (hΦeq : ∀ j φ, IsSolenoidalTestField φ → IsEvenAxisymmetric φ →\n      ∫ x, ⟪Stationary.representative (Φ j) x, profileAdjoint B φ x⟫ = ∫ x, ⟪f j x, φ x⟫)\n    (ρ₀ : ℝ) (b : ∀ ρ : ℝ, Fin 3 → W^{1,∞}(Metric.ball (0 : ℝ^3) ρ))\n    (hb : ∀ ρ, ρ₀ ≤ ρ → ∀ i, (((b ρ i : WkpAmbientOn 3 1 ∞ (Metric.ball (0 : ℝ^3) ρ))\n      (baseIndex 3 1) : DerivLp 3 ∞ (Metric.ball (0 : ℝ^3) ρ)) : ℝ^3 → ℝ) =ᵐ[domainMeasure 3\n        (Metric.ball (0 : ℝ^3) ρ)] fun x ↦ B x i)\n    (hbdiv : ∀ ρ, ρ₀ ≤ ρ → ∑ i, (b ρ i : WkpAmbientOn 3 1 ∞ (Metric.ball (0 : ℝ^3) ρ))\n  …",
-            "line": 739,
+            "line": 281,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/BallCorrection.lean",
-            "fragment": "L739"
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/ProfileWeakLimit.lean",
+            "fragment": "L281"
           }
         }
       }
@@ -321,12 +321,12 @@
           },
           "snippet": {
             "text": "theorem exists_isExactCorrectionSplit_of_certificates {N K : ℕ}\n    (F : Fin 19 → DecayingCoefficients N K) (hF : ∀ j, 0 < (F j).scale)\n    (h : ProfileCertificates F)\n    (hmap : ∀ g : M, ‖Stationary.massCLM (∑ j, ⟪evenCaptureCoordinates j, g⟫ •\n      (F j).velocityH1 (hF j))‖ ≤ (Frozen.mapNorm : ℝ) * ‖g‖)\n    (hsup : ∀ g : M, ∀ᵐ x ∂volume, ‖Stationary.representative (∑ j,\n      ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (hF j)) x‖ ≤\n        (Frozen.pointwiseMapNorm : ℝ) * ‖g‖)\n    (hgrad : ∀ g : M, ∀ᵐ x ∂volume, gradientNorm (∑ j,\n      ⟪evenCaptureCoordinates j, g⟫ • (F j).velocityH1 (hF j)) x ≤\n        (Frozen.gradientMapNorm : ℝ) * ‖g‖) :\n    ∃ w₁ w₂, IsExactCorrectionSplit w₁ w₂ :=",
-            "line": 364
+            "line": 365
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
-            "fragment": "L364"
+            "fragment": "L365"
           }
         }
       }
@@ -337,7 +337,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.profileCertificates",
-        "module": "NavierStokes.Nonuniqueness.Proposition1"
+        "module": "NavierStokes.Nonuniqueness.ProfilePerturbation"
       },
       "role": "key",
       "extensions": {
@@ -352,7 +352,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ProfilePerturbation.lean",
             "fragment": "L60"
           }
         }
@@ -364,7 +364,7 @@
       "version": "main",
       "location": {
         "declaration": "NavierStokes.Nonuniqueness.exists_isExactCorrectionSplit",
-        "module": "NavierStokes.Nonuniqueness.Proposition1"
+        "module": "NavierStokes.Nonuniqueness.ProfilePerturbation"
       },
       "role": "key",
       "extensions": {
@@ -379,7 +379,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Proposition1.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ProfilePerturbation.lean",
             "fragment": "L70"
           }
         }

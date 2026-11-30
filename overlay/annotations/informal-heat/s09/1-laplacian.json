@@ -1,0 +1,116 @@
+{
+  "id": "informal-heat:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, Derivatives and exact computation: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.116516, 0.407008, 0.446683, 0.060402]
+      },
+      "title": "Section 9: Derivatives and exact computation",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.407008, 0.563199, 0.407008, 0.563199, 0.437889, 0.153798, 0.437889],
+            [0.116516, 0.442841, 0.38218, 0.442841, 0.38218, 0.46741, 0.116516, 0.46741]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.laplacian",
+        "module": "PDE.FDeriv.Operators"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.laplacian",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def PDE.laplacian\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : ℝ^n → E) (x : ℝ^n) : E :=\n  ∑ i : Fin n, partialDeriv (n := n) i (fun y ↦ partialDeriv (n := n) i f y) x",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Operators.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "EuclideanLaplacian.laplacian_congr_nhds",
+        "module": "PDE.FDeriv.Laplacian.Congruence"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EuclideanLaplacian.laplacian_congr_nhds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem laplacian_congr_nhds {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f g : ℝ^n → E} {x : ℝ^n}\n    (h : f =ᶠ[nhds x] g) :\n    laplacian f x = laplacian g x := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Laplacian/Congruence.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "CAS.Verified.Expr.laplacian_eval_paramEmbed_eq",
+        "module": "PDE.Symbolic.Calculus.ParameterEmbeddingOperators"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "CAS.Verified.Expr.laplacian_eval_paramEmbed_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem laplacian_eval_paramEmbed_eq (expr : Verified.Expr (Fin (n + k)))\n    (c : Fin k → ℝ) (p : ℝ^n)\n    (h0 : expr.ValidAt (paramEmbed c p))\n    (h1 : ∀ i : Fin n, (expr.diff (Fin.castAdd k i)).ValidAt (paramEmbed c p)) :\n    laplacian (fun q : ℝ^n ↦ expr.eval (paramEmbed c q)) p =\n      ∑ i : Fin n,\n        ((expr.diff (Fin.castAdd k i)).diff (Fin.castAdd k i)).eval (paramEmbed c p) := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Symbolic/Calculus/ParameterEmbeddingOperators.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    }
+  ]
+}

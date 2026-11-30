@@ -1,0 +1,711 @@
+{
+  "id": "informal-wave:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, The energy identity: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116516, 0.580426, 0.272021, 0.060402]
+      },
+      "title": "Section 4: The energy identity",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.580426, 0.388537, 0.580426, 0.388537, 0.611307, 0.153798, 0.611307],
+            [0.116516, 0.616259, 0.343858, 0.616259, 0.343858, 0.640828, 0.116516, 0.640828]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveEnergyDensity",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveEnergyDensity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def classicalWaveEnergyDensity (u : ℝ^(n + 1) → ℝ) (p : ℝ^(n + 1)) : ℝ :=\n  (1 / 2 : ℝ) * (((∂[0] u) p) ^ 2 + ‖classicalWaveSpatialGradient (n := n) u p‖ ^ 2)",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveEnergyFlux",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveEnergyFlux",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def classicalWaveEnergyFlux (u : ℝ^(n + 1) → ℝ) (i : Fin n) (p : ℝ^(n + 1)) : ℝ :=\n  (∂[0] u) p * (∂[i.succ] u) p",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveSpatialGradient",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveSpatialGradient",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def classicalWaveSpatialGradient (u : ℝ^(n + 1) → ℝ) (p : ℝ^(n + 1)) : ℝ^n :=\n  WithLp.toLp 2 fun i ↦ (∂[i.succ] u) p",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveEnergyBalanceResidual",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveEnergyBalanceResidual",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def classicalWaveEnergyBalanceResidual (u : ℝ^(n + 1) → ℝ) (p : ℝ^(n + 1)) : ℝ :=\n  (∂[0] (classicalWaveEnergyDensity (n := n) u)) p -\n    ∑ i : Fin n, (∂[i.succ] (classicalWaveEnergyFlux (n := n) u i)) p",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveEnergyBalanceResidual_eq_mul_waveOperator",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveEnergyBalanceResidual_eq_mul_waveOperator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classicalWaveEnergyBalanceResidual_eq_mul_waveOperator {u : ℝ^(n + 1) → ℝ}\n    {p : ℝ^(n + 1)} (hu : ContDiffAt ℝ 2 u p) :\n    classicalWaveEnergyBalanceResidual (n := n) u p = (∂[0] u) p * waveOperator (n := n) u p := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.classicalWaveEnergyDensity_nonneg",
+        "module": "PDE.Hyperbolic.Classical.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.classicalWaveEnergyDensity_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classicalWaveEnergyDensity_nonneg (u : ℝ^(n + 1) → ℝ) (p : ℝ^(n + 1)) :\n    0 ≤ classicalWaveEnergyDensity (n := n) u p := by",
+            "line": 174
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Classical/EnergyIdentity.lean",
+            "fragment": "L174"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveOperator",
+        "module": "PDE.Hyperbolic.NonlinearWave.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def semilinearWaveOperator\n    (V : ℝ → ℝ)\n    (u : ℝ^(n + 1) → ℝ)\n    (p : ℝ^(n + 1)) : ℝ :=\n  waveOperator (n := n) u p + deriv V (u p)",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/EnergyIdentity.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveEnergyDensity",
+        "module": "PDE.Hyperbolic.NonlinearWave.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveEnergyDensity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def semilinearWaveEnergyDensity\n    (V : ℝ → ℝ)\n    (u : ℝ^(n + 1) → ℝ)\n    (p : ℝ^(n + 1)) : ℝ :=\n  classicalWaveEnergyDensity (n := n) u p + V (u p)",
+            "line": 55
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/EnergyIdentity.lean",
+            "fragment": "L55"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveEnergyBalanceResidual",
+        "module": "PDE.Hyperbolic.NonlinearWave.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveEnergyBalanceResidual",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def semilinearWaveEnergyBalanceResidual\n    (V : ℝ → ℝ)\n    (u : ℝ^(n + 1) → ℝ)\n    (p : ℝ^(n + 1)) : ℝ :=\n  classicalWaveEnergyBalanceResidual (n := n) u p +\n    (∂[0] (fun q ↦ V (u q))) p",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/EnergyIdentity.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveEnergyBalanceResidual_eq_mul_operator",
+        "module": "PDE.Hyperbolic.NonlinearWave.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveEnergyBalanceResidual_eq_mul_operator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearWaveEnergyBalanceResidual_eq_mul_operator {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ}\n    {p : ℝ^(n + 1)} (hV : ContDiff ℝ 1 V) (hu : ContDiffAt ℝ 2 u p) :\n    semilinearWaveEnergyBalanceResidual (n := n) V u p = (∂[0] u) p *\n      semilinearWaveOperator (n := n) V u p := by",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/EnergyIdentity.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveEnergyBalanceResidual_eq_zero",
+        "module": "PDE.Hyperbolic.NonlinearWave.EnergyIdentity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveEnergyBalanceResidual_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearWaveEnergyBalanceResidual_eq_zero {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ} {p : ℝ^(n + 1)}\n    (hV : ContDiff ℝ 1 V) (hu : ContDiffAt ℝ 2 u p)\n    (hwave : semilinearWaveOperator (n := n) V u p = 0) :\n    semilinearWaveEnergyBalanceResidual (n := n) V u p = 0 := by",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/EnergyIdentity.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveSpatialEnergyDensity",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveSpatialEnergyDensity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def semilinearWaveSpatialEnergyDensity\n    (V : ℝ → ℝ)\n    (u : ℝ^(n + 1) → ℝ)\n    (t : ℝ) (x : ℝ^n) : ℝ :=\n  semilinearWaveEnergyDensity (n := n) V u\n    (PDE.Common.timeSpaceCons (n := n) t x)",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Basic.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveSpatialEnergy",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveSpatialEnergy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def semilinearWaveSpatialEnergy\n    (V : ℝ → ℝ)\n    (u : ℝ^(n + 1) → ℝ)\n    (t : ℝ) : ℝ :=\n  ∫ x, semilinearWaveSpatialEnergyDensity (n := n) V u t x",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Basic.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveSpatialEnergy_eq_integral_components",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveSpatialEnergy_eq_integral_components",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearWaveSpatialEnergy_eq_integral_components (V : ℝ → ℝ) (u : ℝ^(n + 1) → ℝ) (t : ℝ)\n    (hkinetic : Integrable (semilinearWaveSpatialKineticEnergyDensity (n := n) u t))\n    (hgradient : Integrable (semilinearWaveSpatialGradientEnergyDensity (n := n) u t))\n    (hpotential : Integrable (semilinearWaveSpatialPotentialEnergyDensity (n := n) V u t)) :\n    semilinearWaveSpatialEnergy (n := n) V u t =\n      (∫ x : ℝ^n,\n        semilinearWaveSpatialKineticEnergyDensity (n := n) u t x) +\n        ((∫ x : ℝ^n,\n          semilinearWaveSpatialGradientEnergyDensity (n := n) u t x) +\n          ∫ x : ℝ^n,\n            semilinearWaveSpatialPotentialEnergyDensity\n              (n := n) V u t x) := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Basic.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.waveOperator_add_eq_zero_of_mem_Icc",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.waveOperator_add_eq_zero_of_mem_Icc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem waveOperator_add_eq_zero_of_mem_Icc {f : ℝ → ℝ} (hf : Continuous f)\n    {u : ℝ^(n + 1) → ℝ} (hu : ContDiff ℝ 2 u) {S : ℝ} (hS : 0 < S) {x : ℝ^n}\n    (hwave : ∀ t ∈ Set.Ioo 0 S,\n      waveOperator u (PDE.Common.timeSpaceCons t x) + f (u (PDE.Common.timeSpaceCons t x)) = 0)\n    {t : ℝ} (ht : t ∈ Set.Icc 0 S) :\n    waveOperator u (PDE.Common.timeSpaceCons t x) + f (u (PDE.Common.timeSpaceCons t x)) = 0 := by",
+            "line": 140
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Basic.lean",
+            "fragment": "L140"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.hasDerivAt_semilinearWaveSpatialEnergy_eq_integral_balanceResidual",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Differentiation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.hasDerivAt_semilinearWaveSpatialEnergy_eq_integral_balanceResidual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_semilinearWaveSpatialEnergy_eq_integral_balanceResidual {V : ℝ → ℝ}\n    {u : ℝ^(n + 1) → ℝ} {t : ℝ} {s : Set ℝ} {bound : ℝ^n → ℝ} (hV : ContDiff ℝ 1 V)\n    (hu : ∀ᶠ r in 𝓝 t, ∀ x : ℝ^n, ContDiffAt ℝ 2 u (PDE.Common.timeSpaceCons (n := n) r x))\n    (hs : s ∈ 𝓝 t)\n    (henergyIntegrable : Integrable (semilinearWaveSpatialEnergyDensity (n := n) V u t))\n    (hdominated : ∀ᵐ x ∂(volume : Measure (ℝ^n)), ∀ r ∈ s,\n      ‖semilinearWaveSpatialEnergyTimeDerivative (n := n) V u r x‖ ≤ bound x)\n    (hboundIntegrable : Integrable bound)\n    (hfluxCompact : ∀ i, HasCompactSupport (semilinearWaveSpatialEnergyFlux (n := n) u i t)) :\n    HasDerivAt (semilinearWaveSpatialEnergy (n := n) V u)\n      (∫ x : ℝ^n,\n      semilinearWaveEnergyBalanceResidual (n := n) V u (PDE.Common.timeSpaceCons (n := n) t x)) t :=",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Differentiation.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.hasDerivAt_semilinearWaveSpatialEnergy_eq_zero",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Differentiation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.hasDerivAt_semilinearWaveSpatialEnergy_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_semilinearWaveSpatialEnergy_eq_zero {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ} {t : ℝ}\n    {s : Set ℝ} {bound : ℝ^n → ℝ} (hV : ContDiff ℝ 1 V)\n    (hu : ∀ᶠ r in 𝓝 t, ∀ x : ℝ^n, ContDiffAt ℝ 2 u (PDE.Common.timeSpaceCons (n := n) r x))\n    (hs : s ∈ 𝓝 t)\n    (henergyIntegrable : Integrable (semilinearWaveSpatialEnergyDensity (n := n) V u t))\n    (hdominated : ∀ᵐ x ∂(volume : Measure (ℝ^n)), ∀ r ∈ s,\n      ‖semilinearWaveSpatialEnergyTimeDerivative (n := n) V u r x‖ ≤ bound x)\n    (hboundIntegrable : Integrable bound)\n    (hwave : ∀ x, semilinearWaveOperator (n := n) V u (PDE.Common.timeSpaceCons (n := n) t x) = 0)\n    (hfluxCompact : ∀ i, HasCompactSupport (semilinearWaveSpatialEnergyFlux (n := n) u i t)) :\n    HasDerivAt (semilinearWaveSpatialEnergy (n := n) V u) 0 t :=",
+            "line": 259
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Differentiation.lean",
+            "fragment": "L259"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.semilinearWaveSpatialEnergy_eq_of_wave_on_uIcc",
+        "module": "PDE.Hyperbolic.NonlinearWave.GlobalEnergy.Conservation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.semilinearWaveSpatialEnergy_eq_of_wave_on_uIcc",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem semilinearWaveSpatialEnergy_eq_of_wave_on_uIcc\n    {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ} {t₀ t₁ : ℝ}\n    {s : ℝ → Set ℝ} {bound : ℝ → ℝ^n → ℝ}\n    (hV : ContDiff ℝ 1 V)\n    (hu : ∀ t ∈ uIcc t₀ t₁, ∀ᶠ r in 𝓝 t, ∀ x : ℝ^n,\n      ContDiffAt ℝ 2 u (PDE.Common.timeSpaceCons (n := n) r x))\n    (hwave :\n      ∀ t ∈ uIcc t₀ t₁, ∀ x : ℝ^n,\n        semilinearWaveOperator (n := n) V u\n          (PDE.Common.timeSpaceCons (n := n) t x) = 0)\n    (henergyIntegrable :\n      ∀ t ∈ uIcc t₀ t₁,\n        Integrable\n          (semilinearWaveSpatialEnergyDensity (n := n) V u t))\n  …",
+            "line": 54,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/GlobalEnergy/Conservation.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.DominatedEnergyData",
+        "module": "PDE.Hyperbolic.NonlinearWave.DominatedData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.DominatedEnergyData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DominatedEnergyData (V : ℝ → ℝ) (u : ℝ^(n + 1) → ℝ) (times : Set ℝ) where\n  /-- A time neighborhood for differentiating the energy at each included time. -/\n  neighborhood : ℝ → Set ℝ\n  /-- A spatial majorant for the energy time derivative. -/\n  bound : ℝ → ℝ^n → ℝ\n  /-- The energy density is integrable at every included time. -/\n  energy_integrable : ∀ t ∈ times,\n    Integrable (semilinearWaveSpatialEnergyDensity (n := n) V u t)\n  /-- Each domination set is a neighborhood of its differentiation time. -/\n  mem_nhds : ∀ t ∈ times, neighborhood t ∈ 𝓝 t\n  /-- One spatial exceptional null set suffices throughout the time neighborhood. -/\n  dominated : ∀ t ∈ times, ∀ᵐ x ∂(volume : Measure (ℝ^n)), ∀ r ∈ neighborhood t,\n    ‖semilinearWaveSpatialEnergyTimeDerivative (n := n) V u r x‖ ≤ bound t x\n  /-- The energy derivative majorant is integrable on space. -/\n  bound_integrable : ∀ t ∈ times, Integrable (bound t)\n  /-- Compact support eliminates each spatial flux integral. -/\n  flux_compact_support : ∀ t ∈ times, ∀ i,\n    HasCompactSupport (semilinearWaveSpatialEnergyFlux (n := n) u i t)",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DominatedData.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.DominatedVirialData",
+        "module": "PDE.Hyperbolic.NonlinearWave.DominatedData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.DominatedVirialData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DominatedVirialData (u : ℝ^(n + 1) → ℝ) (times : Set ℝ) where\n  /-- A time neighborhood for differentiating the quadratic mass. -/\n  massNeighborhood : ℝ → Set ℝ\n  /-- A spatial majorant for the mass derivative near each included time. -/\n  massBound : ℝ → ℝ^n → ℝ\n  /-- A time neighborhood for differentiating the quadratic momentum. -/\n  momentumNeighborhood : ℝ → Set ℝ\n  /-- A spatial majorant for the momentum derivative near each included time. -/\n  momentumBound : ℝ → ℝ^n → ℝ\n  /-- The field has compact support on each included spatial slice. -/\n  compact_support : ∀ t ∈ times,\n    HasCompactSupport (fun x : ℝ^n ↦ u (PDE.Common.timeSpaceCons (n := n) t x))\n  /-- Mass domination holds on a neighborhood of the differentiation time. -/\n  mass_mem_nhds : ∀ t ∈ times, massNeighborhood t ∈ 𝓝 t\n  /-- The exceptional spatial null set is independent of the nearby time. -/\n  mass_dominated : ∀ t ∈ times, ∀ᵐ x ∂(volume : Measure (ℝ^n)),\n    ∀ r ∈ massNeighborhood t,\n      ‖waveSpatialQuadraticMomentumDensity (n := n) u r x‖ ≤ massBound t x\n  /-- The mass derivative majorant is integrable on space. -/\n  mass_bound_integrable : ∀ t ∈ times, Integrable (massBound t)\n  /-- Momentum domination holds on a neighborhood of the differentiation time. -/\n  momentum_mem_nhds : ∀ t ∈ times, momentumNeighborhood t ∈ 𝓝 t\n  /-- Momentum differentiation uses a common spatial exceptional null set. -/\n  momentum_dominated : ∀ t ∈ times, ∀ᵐ x ∂(volume : Measure (ℝ^n)),\n    ∀ r ∈ momentumNeighborhood t,\n      ‖waveSpatialQuadraticMomentumDerivativeDensity (n := n) u r x‖ ≤ momentumBound t x\n  /-- The momentum derivative majorant is integrable on space. -/\n  momentum_bound_integrable : ∀ t ∈ times, Integrable (momentumBound t)",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DominatedData.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.DominatedEnergyData.mono",
+        "module": "PDE.Hyperbolic.NonlinearWave.DominatedData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.DominatedEnergyData.mono",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def DominatedEnergyData.mono {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ}\n    {times smaller : Set ℝ} (D : DominatedEnergyData V u times) (h : smaller ⊆ times) :\n    DominatedEnergyData V u smaller where\n  neighborhood := D.neighborhood\n  bound := D.bound\n  energy_integrable t ht := D.energy_integrable t (h ht)\n  mem_nhds t ht := D.mem_nhds t (h ht)\n  dominated t ht := D.dominated t (h ht)\n  bound_integrable t ht := D.bound_integrable t (h ht)\n  flux_compact_support t ht := D.flux_compact_support t (h ht)",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DominatedData.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.DominatedVirialData.mono",
+        "module": "PDE.Hyperbolic.NonlinearWave.DominatedData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.DominatedVirialData.mono",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def DominatedVirialData.mono {u : ℝ^(n + 1) → ℝ} {times smaller : Set ℝ}\n    (D : DominatedVirialData u times) (h : smaller ⊆ times) :\n    DominatedVirialData u smaller where\n  massNeighborhood := D.massNeighborhood\n  massBound := D.massBound\n  momentumNeighborhood := D.momentumNeighborhood\n  momentumBound := D.momentumBound\n  compact_support t ht := D.compact_support t (h ht)\n  mass_mem_nhds t ht := D.mass_mem_nhds t (h ht)\n  mass_dominated t ht := D.mass_dominated t (h ht)\n  mass_bound_integrable t ht := D.mass_bound_integrable t (h ht)\n  momentum_mem_nhds t ht := D.momentum_mem_nhds t (h ht)\n  momentum_dominated t ht := D.momentum_dominated t (h ht)\n  momentum_bound_integrable t ht := D.momentum_bound_integrable t (h ht)",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/DominatedData.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.dominatedEnergyDataOfConeSupport",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.Domination"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.dominatedEnergyDataOfConeSupport",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dominatedEnergyDataOfConeSupport\n    {V : ℝ → ℝ} {u : ℝ^(n + 1) → ℝ} {a R : ℝ}\n    (hV : ContDiff ℝ 1 V) (hVzero : V 0 = 0) (hu : ContDiff ℝ 2 u)\n    (hs : ∀ r, a < r → ∀ x, R + r < ‖x‖ → u (timeSpaceCons r x) = 0) :\n    DominatedEnergyData V u (Ioi a) := by\n  have henergy := contDiff_semilinearWaveEnergyDensity hV hu\n  have hezero (r : ℝ) (hr : a < r) (x : ℝ^n) (hx : R + r < ‖x‖) :=\n    semilinearWaveEnergyDensity_eventuallyEq_zero hVzero\n      (eventuallyEq_zero_of_cone_support hs hr hx)\n  choose s b hm hi hb using exists_integrable_majorants_of_cone_support (a := a) (R := R)\n    (PDE.contDiff_partialDeriv_of_succ (m := 0) (i := 0) henergy).continuous\n    (fun r hr x hx ↦ by rw [PDE.partialDeriv_congr_nhds 0 (hezero r hr x hx)]; simp)\n  exact {\n    neighborhood := s\n    bound := b\n    energy_integrable := fun t ht ↦\n      (contDiff_semilinearWaveSpatialEnergyDensity hV (fun _ ↦ hu.contDiffAt)).continuous\n        |>.integrable_of_hasCompactSupport (HasCompactSupport.intro\n          (isCompact_closedBall (0 : ℝ^n) (R + t)) (fun x hx ↦\n            (hezero t ht x (by simpa only [Metric.mem_closedBall, dist_zero_right, not_le]\n              using hx)).eq_of_nhds))\n    mem_nhds := fun t ht ↦ hm t ht\n    dominated := fun t ht ↦ Eventually.of_forall (fun x r hr ↦ hb t ht r hr x)\n    bound_integrable := fun t _ ↦ hi t\n    flux_compact_support := fun t ht i ↦ HasCompactSupport.intro\n      (isCompact_closedBall (0 : ℝ^n) (R + t)) (fun x hx ↦ by\n        have he := eventuallyEq_zero_of_cone_support hs ht\n          (show R + t < ‖x‖ by\n            simpa only [Metric.mem_closedBall, dist_zero_right, not_le] using hx)\n        simp [semilinearWaveSpatialEnergyFlux, classicalWaveEnergyFlux,\n          PDE.partialDeriv_congr_nhds 0 he]) }",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/Domination.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.dominatedVirialDataOfConeSupport",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.Domination"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.dominatedVirialDataOfConeSupport",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dominatedVirialDataOfConeSupport\n    {u : ℝ^(n + 1) → ℝ} {a R : ℝ} (hu : ContDiff ℝ 2 u)\n    (hs : ∀ r, a < r → ∀ x, R + r < ‖x‖ → u (timeSpaceCons r x) = 0) :\n    DominatedVirialData u (Ioi a) := by\n  have hu₁ : ContDiff ℝ 1 (∂[0] u) := PDE.contDiff_partialDeriv_of_succ hu\n  have hu₂ : Continuous (∂[0] (∂[0] u)) :=\n    (PDE.contDiff_partialDeriv_of_succ (m := 0) hu₁).continuous\n  have htime (r : ℝ) (hr : a < r) (x : ℝ^n) (hx : R + r < ‖x‖) :\n      (∂[0] u) (timeSpaceCons r x) = 0 := by\n    rw [PDE.partialDeriv_congr_nhds 0 (eventuallyEq_zero_of_cone_support hs hr hx)]\n    exact PDE.partialDeriv_const 0\n  choose sm bm hm him hbm using exists_integrable_majorants_of_cone_support (a := a) (R := R)\n    (hu.continuous.mul hu₁.continuous)\n    (fun r hr x hx ↦ by simp [hs r hr x hx])\n  choose sp bp hp hip hbp using exists_integrable_majorants_of_cone_support (a := a) (R := R)\n    ((hu₁.continuous.pow 2).add (hu.continuous.mul hu₂))\n    (fun r hr x hx ↦ by simp [hs r hr x hx, htime r hr x hx])\n  exact {\n    massNeighborhood := sm\n    massBound := bm\n    momentumNeighborhood := sp\n    momentumBound := bp\n    compact_support := fun t ht ↦ HasCompactSupport.intro\n      (isCompact_closedBall (0 : ℝ^n) (R + t)) (fun x hx ↦ hs t ht x\n        (by simpa only [Metric.mem_closedBall, dist_zero_right, not_le] using hx))\n    mass_mem_nhds := fun t ht ↦ hm t ht\n    mass_dominated := fun t ht ↦ Eventually.of_forall (fun x r hr ↦ hbm t ht r hr x)\n    mass_bound_integrable := fun t _ ↦ him t\n    momentum_mem_nhds := fun t ht ↦ hp t ht\n    momentum_dominated := fun t ht ↦ Eventually.of_forall (fun x r hr ↦ hbp t ht r hr x)\n    momentum_bound_integrable := fun t _ ↦ hip t }",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/Domination.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.exists_integrable_majorants_of_cone_support",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.Domination"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.exists_integrable_majorants_of_cone_support",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_integrable_majorants_of_cone_support {F : ℝ^(n + 1) → ℝ} {a R : ℝ}\n    (hF : Continuous F) (hs : ∀ r, a < r → ∀ x, R + r < ‖x‖ → F (timeSpaceCons r x) = 0) :\n    ∀ t, ∃ s : Set ℝ, ∃ b : ℝ^n → ℝ, (a < t → s ∈ 𝓝 t) ∧ Integrable b ∧\n      (a < t → ∀ r ∈ s, ∀ x, ‖F (timeSpaceCons r x)‖ ≤ b x) := by",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/Domination.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    }
+  ]
+}

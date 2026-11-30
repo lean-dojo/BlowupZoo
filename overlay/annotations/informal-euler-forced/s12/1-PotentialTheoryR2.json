@@ -1,0 +1,305 @@
+{
+  "id": "informal-euler-forced:s12",
+  "kind": "proof",
+  "note": "Section 12 of the proof in words, The analysis underneath: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.117158, 0.702173, 0.339851, 0.060404]
+      },
+      "title": "Section 12: The analysis underneath",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.166995, 0.702173, 0.457009, 0.702173, 0.457009, 0.733054, 0.166995, 0.733054],
+            [0.117158, 0.738008, 0.384343, 0.738008, 0.384343, 0.762577, 0.117158, 0.762577]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.PotentialTheoryR2",
+        "module": "BoussinesqBlowup.Hypotheses.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.PotentialTheoryR2",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure PotentialTheoryR2 : Prop where\n  /-- The Newtonian potential of a smooth compactly supported `F` is smooth, solves `Δ NF = F`, and\n  has gradient `∫ gradG (x - y) F y dy`. -/\n  newtonian : ∀ F : R2 → ℝ, ContDiff ℝ ∞ F → HasCompactSupport F →\n    ContDiff ℝ ∞ (newtonPotential F) ∧\n    (∀ x, Δ (newtonPotential F) x = F x) ∧\n    (∀ x, ∀ i : Fin 2, pd i (newtonPotential F) x = ∫ y, (gradG (x - y)) i * F y)\n  /-- The Schauder estimate: for `F` smooth and supported in `B_R` and `0 < α < 1`, each `∂ⱼ NF` has\n  `C^(k+1,α)` norm on `B_{2R}` at most `C` times the `C^(k,α)` norm of `F`. -/\n  schauder : ∀ R : ℝ, 0 < R → ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ F : R2 → ℝ, IsSmoothSupportedIn (ball (0 : R2) R) F → ∀ j : Fin 2,\n      cHolderNormOn (ball (0 : R2) (2 * R)) (k + 1) α (pd j (newtonPotential F))\n        ≤ C * cHolderNorm k α F\n  /-- Interior bounds: a harmonic function bounded by `M` on `Ω` has `|∂^w u x| ≤ (2|w| / d)^|w| M`\n  where the closed `d`-ball about `x` lies in `Ω`. -/\n  harmonicInterior : ∀ (u : R2 → ℝ) (Ω Ω' : Set R2) (d M : ℝ), 0 < d → IsOpen Ω →\n    HarmonicOnNhd u Ω → (∀ x ∈ Ω', closedBall x d ⊆ Ω) → (∀ x ∈ Ω, |u x| ≤ M) →\n    ∀ (w : List (Fin 2)) (x : R2), x ∈ Ω' →\n      |iteratedPartialDeriv w u x| ≤ (2 * (w.length : ℝ) / d) ^ w.length * M\n  /-- Weyl's lemma: a weakly harmonic locally integrable function is a.e. equal to a harmonic one.\n  -/\n  weyl : ∀ v : R2 → ℝ, LocallyIntegrable v volume →\n    (∀ φ : R2 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, v x * Δ φ x = 0) →\n    ∃ h : R2 → ℝ, HarmonicOnNhd h univ ∧ v =ᵐ[volume] h\n  /-- The Sobolev embedding: `|f|_{C^(k,α)} ≤ C |f|_{H^(k+2)}` for smooth compactly supported `f`\n  and `0 < α < 1`. -/\n  sobolevEmbedding : ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ f : R2 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n      cHolderNorm k α f ≤ C * sobolevNorm (k + 2) f",
+            "line": 366
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Hypotheses/BiotSavart.lean",
+            "fragment": "L366"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.potential_theory_R2",
+        "module": "BoussinesqBlowup.Lit.PotentialTheory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.potential_theory_R2",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem potential_theory_R2 : PotentialTheoryR2 := by",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/PotentialTheory.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.newtonian",
+        "module": "BoussinesqBlowup.Lit.Newtonian"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.newtonian",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem newtonian : ∀ F : R2 → ℝ, ContDiff ℝ ∞ F → HasCompactSupport F →\n    ContDiff ℝ ∞ (newtonPotential F) ∧\n    (∀ x, Δ (newtonPotential F) x = F x) ∧\n    (∀ x, ∀ i : Fin 2, pd i (newtonPotential F) x = ∫ y, (gradG (x - y)) i * F y) := by",
+            "line": 413
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/Newtonian.lean",
+            "fragment": "L413"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.schauder",
+        "module": "BoussinesqBlowup.Lit.Schauder"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.schauder",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem schauder : ∀ R : ℝ, 0 < R → ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ F : R2 → ℝ, IsSmoothSupportedIn (ball (0 : R2) R) F → ∀ j : Fin 2,\n      cHolderNormOn (ball (0 : R2) (2 * R)) (k + 1) α (pd j (newtonPotential F))\n        ≤ C * cHolderNorm k α F := by",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/Schauder.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.harmonicInterior",
+        "module": "BoussinesqBlowup.Lit.HarmonicInterior"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.harmonicInterior",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem harmonicInterior : ∀ (u : R2 → ℝ) (Ω Ω' : Set R2) (d M : ℝ), 0 < d → IsOpen Ω →\n    HarmonicOnNhd u Ω → (∀ x ∈ Ω', closedBall x d ⊆ Ω) → (∀ x ∈ Ω, |u x| ≤ M) →\n    ∀ (w : List (Fin 2)) (x : R2), x ∈ Ω' →\n      |iteratedPartialDeriv w u x| ≤ (2 * (w.length : ℝ) / d) ^ w.length * M := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/HarmonicInterior.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.weyl",
+        "module": "BoussinesqBlowup.Lit.Weyl"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.weyl",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem weyl : ∀ v : R2 → ℝ, LocallyIntegrable v volume →\n    (∀ φ : R2 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∫ x, v x * Δ φ x = 0) →\n    ∃ h : R2 → ℝ, HarmonicOnNhd h univ ∧ v =ᵐ[volume] h := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/Weyl.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.sobolevEmbedding",
+        "module": "BoussinesqBlowup.Lit.SobolevEmbedding"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.sobolevEmbedding",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sobolevEmbedding : ∀ k : ℕ, ∀ α : ℝ, 0 < α → α < 1 → ∃ C : ℝ≥0,\n    ∀ f : R2 → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n      cHolderNorm k α f ≤ C * sobolevNorm (k + 2) f := by",
+            "line": 177
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/SobolevEmbedding.lean",
+            "fragment": "L177"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.BogovskiiAnnulusR2",
+        "module": "BoussinesqBlowup.Hypotheses.BiotSavart"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.BogovskiiAnnulusR2",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def BogovskiiAnnulusR2 : Prop :=\n  ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ →\n    ∃ B : (R2 → ℝ) → (R2 → R2),\n      (∀ g h : R2 → ℝ, ∀ a b : ℝ,\n          IsSmoothSupportedIn (annulus r₁ r₂) g → IsSmoothSupportedIn (annulus r₁ r₂) h →\n          ∫ x, g x = 0 → ∫ x, h x = 0 → B (a • g + b • h) = a • B g + b • B h) ∧\n      (∀ g : R2 → ℝ, IsSmoothSupportedIn (annulus r₁ r₂) g → ∫ x, g x = 0 →\n          IsSmoothSupportedIn (annulus r₁ r₂) (B g) ∧ ∀ x, div2 (B g) x = g x) ∧\n      ∀ m : ℕ, ∃ C : ℝ≥0, ∀ g : R2 → ℝ, IsSmoothSupportedIn (annulus r₁ r₂) g → ∫ x, g x = 0 →\n          sobolevNorm (m + 1) (B g) ≤ C * sobolevNorm m g",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Hypotheses/BiotSavart.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.bogovskii_annulus_R2",
+        "module": "BoussinesqBlowup.Lit.BogovskiiAnnulus"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.bogovskii_annulus_R2",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bogovskii_annulus_R2 : BogovskiiAnnulusR2 := by",
+            "line": 1078
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/BogovskiiAnnulus.lean",
+            "fragment": "L1078"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IncompressibleFlow.hasGradientAt_normalizedPressure",
+        "module": "PDE.Fluid.Incompressible.ParametricPressure"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IncompressibleFlow.hasGradientAt_normalizedPressure",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasGradientAt_normalizedPressure\n    {s : Set (ℝ^n)} (hs : Convex ℝ s) (hso : IsOpen s) {a : ℝ^n} (ha : a ∈ s)\n    {g : ℝ → ℝ^n → ℝ^n} (t : ℝ) (hg : DifferentiableOn ℝ (g t) s)\n    (hsymm : ∀ x ∈ s, ∀ u v : ℝ^n,\n      inner ℝ ((fderiv ℝ (g t) x) u) v = inner ℝ ((fderiv ℝ (g t) x) v) u)\n    {x : ℝ^n} (hx : x ∈ s) :\n    HasGradientAt (normalizedPressure a g t) (g t x) x := by",
+            "line": 194
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Incompressible/ParametricPressure.lean",
+            "fragment": "L194"
+          }
+        }
+      }
+    }
+  ]
+}

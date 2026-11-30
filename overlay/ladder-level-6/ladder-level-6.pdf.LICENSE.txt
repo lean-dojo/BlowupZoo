@@ -1,0 +1,12 @@
+ladder-level-6.pdf
+
+"Level 6: The Euler equations, with and without a force" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/ladder/level-6.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+47967 bytes, sha256 66fdee3be9e1cdd1675e1a6dbe5a2fda5782f9d32db1552a973bf6bbc20e5bca.
+
+SPDX-License-Identifier: Apache-2.0

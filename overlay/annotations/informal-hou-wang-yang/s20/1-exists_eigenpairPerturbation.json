@@ -1,0 +1,198 @@
+{
+  "id": "informal-hou-wang-yang:s20",
+  "kind": "proof",
+  "note": "Section 20 of the proof in words, The unstable eigenpair by a fixed point: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.116516, 0.717514, 0.512437, 0.060402]
+      },
+      "title": "Section 20: The unstable eigenpair by a fixed point",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.717514, 0.628953, 0.717514, 0.628953, 0.748395, 0.166995, 0.748395],
+            [0.116516, 0.753348, 0.341133, 0.753348, 0.341133, 0.777916, 0.116516, 0.777916]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.Eigenpair.Fields.exists_eigenpairPerturbation",
+        "module": "NavierStokes.Nonuniqueness.Exact.Eigenpair.Conclusion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.Eigenpair.Fields.exists_eigenpairPerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_eigenpairPerturbation (D : Fields F Ubar ρ₀) {Ev : ℝ^3 → ℝ^3}\n    (hEv2 : MemLp Ev 2 volume) (hEv : D.Ev = Selfsimilar.massField Ev hEv2)\n    (b : Fin 3 → DerivLp 3 ∞ univ) (hb : ∀ i, (b i : ℝ^3 → ℝ) =ᵐ[volume] fun x ↦ Ubar x i)\n    (hUbarc : Continuous Ubar) (hUbar1 : ∀ x : ℝ^3, x ≠ 0 → ContDiffAt ℝ 1 Ubar x)\n    (hUbardiv : ∀ x : ℝ^3, x ≠ 0 → PDE.divergence Ubar x = 0)\n    (hUbarD : ∀ i j, LocallyIntegrable (PDE.partialDeriv j (fun x ↦ Ubar x i)) volume)\n    (hUbareven : IsEvenAxisymmetric Ubar) (hUeven : D.U ∈ evenSectorH1)\n    (hvbarodd : D.vbar ∈ oddSectorH1) (hvbardiv : Stationary.divergenceCLM D.vbar = 0)\n    (hΦodd : ∀ j, D.Φ j ∈ oddSectorH1)\n    (hΦorth : ∀ j, ⟪Stationary.massCLM (D.Φ j), Stationary.massCLM D.vbar⟫ = 0)\n    (hnorm : ‖Stationary.massCLM D.vbar‖ = 1)\n    (hEv0 : ⟪D.Ev, Stationary.massCLM D.vbar⟫ = 0)\n    (hres : WeakEigenResidual Ubar D.lambdabar D.vbar Ev)\n    (h449 : ∀ φ (hφ : IsSolenoidalTestField φ), IsOddAxisymmetric φ →\n  …",
+            "line": 617,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Eigenpair/Conclusion.lean",
+            "fragment": "L617"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.eigenpairBoundedMapping",
+        "module": "NavierStokes.Nonuniqueness.Exact.Constants.Eigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.eigenpairBoundedMapping",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eigenpairBoundedMapping (hs : s.Certified) (ht : t.Certified) :\n    EigenpairBoundedMapping etaV RV aV bV cV t.Θs t.M₅ (JU (t.pFeedback s) t.qFeedback) t.epsHat :=",
+            "line": 474
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Constants/Eigenpair.lean",
+            "fragment": "L474"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.le_finiteRankForm_odd",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.EigenpairPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.le_finiteRankForm_odd",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_finiteRankForm_odd (h70 : CompensationNonneg) (h71 : StrainCompensation)\n    (h72 : CompensationLe) (h75 : OddCaptureLe h70 h72) (h76 : GramErrorsLe h70 h72)\n    (h78 : OddResidualLe) {ρ : ℝ} (hρ : 32 ≤ ρ) (u : Vb ρ) (hu : u ∈ truncatedSpace vbarH1 ρ) :\n    (1 / 4 - eta1 - EigenpairInputs.printed.M2) *\n        ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n      (1 - EigenpairInputs.printed.M1) *\n        ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 ≤\n      similarityPrincipalForm Metric.isOpen_ball Metric.isBounded_ball\n          (profileFields.background ρ) 0 (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))\n          (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3)) +\n        ∑ j, ⟪qOddL2 j, Stationary.massCLM\n            (zeroExtendBall ρ (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3)))⟫ *\n          ⟪fOddL2 j, Stationary.massCLM\n            (zeroExtendBall ρ (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3)))⟫ := by",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/EigenpairPerturbation.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.propositions_of_printed",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.EigenpairPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.propositions_of_printed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem propositions_of_printed\n    (h65 : ProfileResidualLe) (h66 : EigenpairResidualLe) (h67 : EigenvalueLe) (h68 : NormVbarLe)\n    (h69 : NormGradVbarLe) (h70 : CompensationNonneg) (h71 : StrainCompensation)\n    (h72 : CompensationLe) (h74 : EvenCaptureLe h70 h72) (h75 : OddCaptureLe h70 h72)\n    (h76 : GramErrorsLe h70 h72) (h77 : EvenResidualLe) (h78 : OddResidualLe)\n    (h79 : EvenAmplificationLe) (h80 : EvenGradAmplificationLe) (h81 : OddAmplificationLe)\n    (h82 : OddGradAmplificationLe) (h83 : EvenForcingLe) (h84 : EvenCoefficientsLe)\n    (h85 : InteractionAggregateLe) (h86 : GradAggregateLe) (h87 : EigenvalueFunctionalLe)\n    (hΘs : ThetaSBound) :\n    ∃ U : H, ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U ∧\n      ∃ (lam : ℝ) (v : H), EigenpairPerturbation Ubar U lambdaBar vbarH1\n        (eigenResidual vbar qbar lambdaBar) epsU epsV 1700 lam v := by",
+            "line": 411
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/EigenpairPerturbation.lean",
+            "fragment": "L411"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.EigenpairPerturbation.exists_unstable",
+        "module": "NavierStokes.Nonuniqueness.Exact.Statement.Perturbations"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.EigenpairPerturbation.exists_unstable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable (h : EigenpairPerturbation Ubar U lambdabar vbar Ev epsU epsv C lam v)\n    (hres : WeakEigenResidual Ubar lambdabar vbar Ev) (hdiv : Stationary.divergenceCLM vbar = 0)\n    (hnorm : ‖Stationary.massCLM vbar‖ = 1) (hsmall : C * (epsv + epsU) < -lambdabar) :\n    ∃ μ : ℝ, 0 < μ ∧ ∃ w : H, w ≠ 0 ∧ Stationary.divergenceCLM w = 0 ∧\n      WeakEigenEquation (Ubar + Stationary.representative U) μ w :=",
+            "line": 325
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Statement/Perturbations.lean",
+            "fragment": "L325"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_unstable_of_printed",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.EigenpairPerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_unstable_of_printed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_unstable_of_printed\n    (h65 : ProfileResidualLe) (h66 : EigenpairResidualLe) (h67 : EigenvalueLe) (h68 : NormVbarLe)\n    (h69 : NormGradVbarLe) (h70 : CompensationNonneg) (h71 : StrainCompensation)\n    (h72 : CompensationLe) (h74 : EvenCaptureLe h70 h72) (h75 : OddCaptureLe h70 h72)\n    (h76 : GramErrorsLe h70 h72) (h77 : EvenResidualLe) (h78 : OddResidualLe)\n    (h79 : EvenAmplificationLe) (h80 : EvenGradAmplificationLe) (h81 : OddAmplificationLe)\n    (h82 : OddGradAmplificationLe) (h83 : EvenForcingLe) (h84 : EvenCoefficientsLe)\n    (h85 : InteractionAggregateLe) (h86 : GradAggregateLe) (h87 : EigenvalueFunctionalLe)\n    (hΘs : ThetaSBound) :\n    ∃ U : H, ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U ∧\n      ∃ μ : ℝ, 96 / 1000 < μ ∧ ∃ w : H, w ≠ 0 ∧ Stationary.divergenceCLM w = 0 ∧\n        WeakEigenEquation (Ubar + Stationary.representative U) μ w := by",
+            "line": 569
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/EigenpairPerturbation.lean",
+            "fragment": "L569"
+          }
+        }
+      }
+    }
+  ]
+}

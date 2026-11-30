@@ -1,0 +1,85 @@
+{
+  "id": "hwy:theorem-2",
+  "kind": "theorem",
+  "relation": "relatedMatch",
+  "note": "Related: Ũ = Ū + w₁ + w₂ lies in H¹_loc, is divergence free, even and axisymmetric, and weakly solves the profile equation; there are μ = −λ̃ > 0 and a nonzero, divergence-free, odd and axisymmetric ṽ ∈ H¹ that solve the weak eigenvalue equation. The Leray projection is removed by testing with divergence-free fields. The theorem adds the bounds of Proposition 1 on w₁ and w₂. The two further clauses of Theorem 2 are not clauses of this declaration: the smoothness of Ũ is NavierStokes.Nonuniqueness.smoothExactProfile_spec, and the far field (1.13), with its rate, is not proved.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "https://arxiv.org/pdf/2509.25116v3",
+      "version": "v3",
+      "sha256": "9f001e34d696578bd88e487289347d5c6edf3aa4c26c4a5d76fbf373c940779a",
+      "citation": {
+        "id": "hou-wang-yang-2026",
+        "type": "article",
+        "title": "Nonuniqueness of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation",
+        "author": [
+          {
+            "family": "Hou",
+            "given": "Thomas Y."
+          },
+          {
+            "family": "Wang",
+            "given": "Yixuan"
+          },
+          {
+            "family": "Yang",
+            "given": "Changhe"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [2026, 11, 20]
+          ]
+        },
+        "publisher": "arXiv",
+        "DOI": "10.48550/arXiv.2509.25116",
+        "URL": "https://arxiv.org/abs/2509.25116v3"
+      },
+      "identifiers": {
+        "arxiv": "2509.25116v3"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.105545, 0.694345, 0.788896, 0.157802]
+      },
+      "title": "Theorem 2",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "hou-wang-yang-2026",
+          "bytes": 2224976,
+          "physical_page_count": 81
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.hasUnstableCorrection",
+        "module": "NavierStokes.Nonuniqueness"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.hasUnstableCorrection",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasUnstableCorrection :\n    HasUnstableCorrection frozenCandidate.cartesianVelocity Frozen.r0 Frozen.r1\n      ((Frozen.mapNorm : ℝ) * Frozen.r0) ((Frozen.pointwiseMapNorm : ℝ) * Frozen.r0)\n      ((Frozen.gradientMapNorm : ℝ) * Frozen.r0) :=",
+            "line": 239
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
+            "fragment": "L239"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "informal-hou-wang-yang:s21",
+  "kind": "proof",
+  "note": "Section 21 of the proof in words, Smoothness and the far field: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 19,
+        "rect": [0.116516, 0.350492, 0.387751, 0.060403]
+      },
+      "title": "Section 21: Smoothness and the far field",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.350492, 0.504267, 0.350492, 0.504267, 0.381373, 0.166995, 0.381373],
+            [0.446413, 0.389078, 0.460049, 0.389078, 0.460049, 0.403771, 0.446413, 0.403771],
+            [0.116516, 0.386326, 0.299671, 0.386326, 0.299671, 0.410895, 0.116516, 0.410895]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.smoothProfile",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.Smoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.smoothProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def smoothProfile (Ubar : ℝ^3 → ℝ^3) (U : H) : ℝ^3 → ℝ^3 :=\n  continuousRepresentative volume (Ubar + Stationary.representative U)",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/Smoothness.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.smoothProfile_spec",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.Smoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.smoothProfile_spec",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem smoothProfile_spec :\n    ContDiff ℝ ∞ (smoothProfile Ubar U) ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (nearField Ubar U)) 2 volume) ∧\n      ContDiff ℝ ∞ (rieszPressure (smoothProfile Ubar U)) ∧\n      (∀ ξ, stationaryVelocityOperator (smoothProfile Ubar U) ξ +\n        gradient (rieszPressure (smoothProfile Ubar U)) ξ = 0) ∧\n      ∀ ξ, PDE.divergence (smoothProfile Ubar U) ξ = 0 := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/Smoothness.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.contDiff_smoothProfile",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.Smoothness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.contDiff_smoothProfile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_smoothProfile (hP : ApproximateSolution.Profile Ubar A)\n    (h1 : ProfilePerturbation Ubar EU epsU C U) (hres : WeakProfileResidual Ubar EU) :\n    ContDiff ℝ ∞ (smoothProfile Ubar U) ∧\n      smoothProfile Ubar U =ᵐ[volume] Ubar + Stationary.representative U :=",
+            "line": 235
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/Smoothness.lean",
+            "fragment": "L235"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.exists_wkpSpace_two_nearField",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.BaseCase"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.exists_wkpSpace_two_nearField",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_wkpSpace_two_nearField (i : Fin 3) :\n    ∃ V : W^{2,2}(ℝ^3), baseRepresentative V =ᵐ[volume] baseRepresentative (u i) := by",
+            "line": 922
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/BaseCase.lean",
+            "fragment": "L922"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.isBigO_smoothProfile_sub",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.FarFieldAsymptotics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.isBigO_smoothProfile_sub",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isBigO_smoothProfile_sub :\n    (fun ξ ↦ smoothProfile Ubar U ξ - ‖ξ‖⁻¹ • A ξ) =O[cocompact (ℝ^3)] fun ξ ↦ ‖ξ‖⁻¹ ^ 2 := by",
+            "line": 294
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/FarFieldAsymptotics.lean",
+            "fragment": "L294"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.unstableProfileOfWeak",
+        "module": "NavierStokes.Nonuniqueness.Exact.Regularity.ProfileEigenpair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.unstableProfileOfWeak",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def unstableProfileOfWeak\n    (hun : ∃ μ : ℝ, 0 < μ ∧ ∃ w : H, w ≠ 0 ∧ Stationary.divergenceCLM w = 0 ∧\n      WeakEigenEquation (Ubar + Stationary.representative U) μ w) : UnstableProfile where\n  U := smoothProfile Ubar U\n  P := rieszPressure (smoothProfile Ubar U)\n  contDiff_U := (smoothProfile_spec hP hUdiv hweak).1\n  contDiff_P := (smoothProfile_spec hP hUdiv hweak).2.2.1\n  divergence_eq_zero := (smoothProfile_spec hP hUdiv hweak).2.2.2.2\n  profile_eq := (smoothProfile_spec hP hUdiv hweak).2.2.2.1\n  bounded_derivatives := (smoothProfile_bounds hP hUdiv hweak).2.1\n  derivatives_tendsto_zero := (smoothProfile_bounds hP hUdiv hweak).2.2.2\n  derivatives_memLp_four := (smoothProfile_bounds hP hUdiv hweak).2.2.1\n  derivatives_memLp_two := (smoothProfile_bounds hP hUdiv hweak).1\n  pressure_memLp_two := memLp_two_rieszPressure _\n  pressure_gradient_memLp_two := memLp_fderiv_rieszPressure_smoothProfile hP hUdiv hweak\n  A := A\n  A_homogeneous := hP.A_homogeneous\n  A_contDiffAt := hP.A_contDiffAt\n  datum_divergenceFree := distributionallyDivergenceFree_datum hP.contDiffOn hP.divergenceFree\n    hP.A_homogeneous hP.A_contDiffAt hP.farField\n  nearField_memLp := memLp_smoothProfile_sub_datum hP hUdiv hweak\n  unstable := by\n    obtain ⟨μ, hμ, w, hw, hdw, he⟩ := hun\n    exact ⟨μ, hμ, w, hw, hdw, he.congr_ae (smoothProfile_ae_eq Ubar U).symm⟩",
+            "line": 267
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Regularity/ProfileEigenpair.lean",
+            "fragment": "L267"
+          }
+        }
+      }
+    }
+  ]
+}

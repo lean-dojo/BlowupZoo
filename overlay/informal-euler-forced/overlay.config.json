@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "informal-euler-forced",
+  "title": "Blowup for the Euler equations with a smooth force: the proof in words",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-informal-euler-forced",
+  "pdf": {
+    "file_name": "informal-euler-forced.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "informal-euler-forced/index.html",
+    "mount": "informal-euler-forced",
+    "link_text": "Open the annotated PDF"
+  }
+}

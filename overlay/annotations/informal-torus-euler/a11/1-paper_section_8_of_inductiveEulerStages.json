@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 41,
-        "rect": [0.117158, 0.312436, 0.642251, 0.026575]
+        "page": 34,
+        "rect": [0.117158, 0.83566, 0.642251, 0.026576]
       },
       "title": "Statement A.11: Proposition 8.2: the velocity and the vorticity at the origin",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.117158, 0.312436, 0.168409, 0.312436, 0.168409, 0.339011, 0.117158, 0.339011],
-            [0.181408, 0.312436, 0.759409, 0.312436, 0.759409, 0.339011, 0.181408, 0.339011]
+            [0.117158, 0.83566, 0.168409, 0.83566, 0.168409, 0.862236, 0.117158, 0.862236],
+            [0.181408, 0.83566, 0.759409, 0.83566, 0.759409, 0.862236, 0.181408, 0.862236]
           ]
         }
       }

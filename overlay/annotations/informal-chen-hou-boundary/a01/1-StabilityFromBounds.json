@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 23,
-        "rect": [0.117158, 0.5334, 0.554247, 0.026576]
+        "page": 16,
+        "rect": [0.117158, 0.447862, 0.554247, 0.026576]
       },
       "title": "Statement A.1: Theorem 3: stability of the profile in the half-plane",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.117158, 0.5334, 0.157411, 0.5334, 0.157411, 0.559976, 0.117158, 0.559976],
-            [0.17041, 0.5334, 0.671405, 0.5334, 0.671405, 0.559976, 0.17041, 0.559976]
+            [0.117158, 0.447862, 0.157411, 0.447862, 0.157411, 0.474438, 0.117158, 0.474438],
+            [0.17041, 0.447862, 0.671405, 0.447862, 0.671405, 0.474438, 0.17041, 0.474438]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.StabilityFromBounds",
-        "module": "Boussinesq.BoundaryBlowup.Statement"
+        "module": "BoussinesqBlowup.Boundary.Statement"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
             "fragment": "L95"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.NonlinearStability",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L184"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleData",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L102"
           }
         }
@@ -118,7 +118,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.StaysNearProfile",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -133,7 +133,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L158"
           }
         }

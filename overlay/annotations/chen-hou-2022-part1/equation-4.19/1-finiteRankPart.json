@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.finiteRankPart",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L386"
           }
         }

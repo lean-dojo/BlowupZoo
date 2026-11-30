@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 39,
-        "rect": [0.117158, 0.303877, 0.314284, 0.026576]
+        "page": 35,
+        "rect": [0.117158, 0.610115, 0.314284, 0.026576]
       },
       "title": "Statement A.9: The limiting datum (§6.1)",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.117158, 0.303877, 0.157411, 0.303877, 0.157411, 0.330453, 0.117158, 0.330453],
-            [0.17041, 0.303877, 0.431442, 0.303877, 0.431442, 0.330453, 0.17041, 0.330453]
+            [0.117158, 0.610115, 0.157411, 0.610115, 0.157411, 0.636691, 0.117158, 0.636691],
+            [0.17041, 0.610115, 0.431442, 0.610115, 0.431442, 0.636691, 0.17041, 0.636691]
           ]
         }
       }

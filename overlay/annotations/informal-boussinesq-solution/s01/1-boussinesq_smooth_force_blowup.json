@@ -1,0 +1,251 @@
+{
+  "id": "informal-boussinesq-solution:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-solution.pdf",
+      "sha256": "69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7",
+      "citation": {
+        "id": "informal-boussinesq-solution",
+        "type": "report",
+        "title": "Forced Boussinesq blowup for every buoyancy constant"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.11625, 0.557524, 0.240423, 0.060402]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-solution",
+          "bytes": 137211,
+          "physical_page_count": 11,
+          "quads": [
+            [0.153798, 0.557524, 0.30907, 0.557524, 0.30907, 0.588405, 0.153798, 0.588405],
+            [0.11625, 0.593358, 0.356673, 0.593358, 0.356673, 0.617926, 0.11625, 0.617926]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "boussinesq_smooth_force_blowup",
+        "module": "BoussinesqBlowup.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "boussinesq_smooth_force_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boussinesq_smooth_force_blowup :\n    ∀ κ : ℝ, 0 < κ →\n    ∃ (T : ℝ) (_ : 0 < T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),\n      ClassicalBoussinesq κ T θ p u fu fθ ∧\n      (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧ (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧\n      HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧\n      SmoothForce T (fun z ↦ fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z ↦ (fu z.1 z.2) i)) ∧\n      (∃ g : ℝ → ℝ, Tendsto g (𝓝[<] T) atTop ∧ ∀ τ ∈ Ico 0 T, ∃ x, gradSize (θ τ) x ≥ g τ) ∧\n      (∃ M : ℝ, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M) ∧\n      (∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M) ∧\n      (∀ T' < T, 0 < T' → InLipschitzClass κ T' θ u fθ fu) ∧\n      (∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass κ T' θ' u' fθ fu →\n          θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t) := by",
+            "line": 28
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Solution.lean",
+            "fragment": "L28"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ClassicalBoussinesq",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ClassicalBoussinesq",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ClassicalBoussinesq (κ T : ℝ) (θ p : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2)\n    (fθ : ℝ → R2 → ℝ) : Prop where\n  /-- `θ` is smooth on `[0, T) × ℝ²` as a function of `(t, x)`. -/\n  smoothθ : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ θ z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- `u` is smooth on `[0, T) × ℝ²` as a function of `(t, x)`. -/\n  smoothu : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ u z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- `p` is smooth on `[0, T) × ℝ²` as a function of `(t, x)`. -/\n  smoothp : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ p z.1 z.2) (Ico 0 T ×ˢ univ)\n  /-- `u t` is divergence free at every point, for every `t ∈ [0, T)`. -/\n  divFree : ∀ t ∈ Ico 0 T, ∀ x, div2 (u t) x = 0\n  /-- `u t` and `θ t` are square integrable for every `t ∈ [0, T)`. -/\n  finiteEnergy : ∀ t ∈ Ico 0 T, MemLp (u t) 2 volume ∧ MemLp (θ t) 2 volume\n  /-- The temperature equation `∂ₜθ + (u · ∇)θ = fθ` holds at every point of `[0, T) × ℝ²`,\n  with `∂ₜ` the time derivative `pdt`. -/\n  eqθ : ∀ t ∈ Ico 0 T, ∀ x, pdt θ t x + advect (u t) (θ t) x = fθ t x\n  /-- The momentum equation `∂ₜuᵢ + (u · ∇)uᵢ + ∂ᵢp = κ θ δᵢ₁ + (fu)ᵢ` holds for both components\n  `i` at every point of `[0, T) × ℝ²`, with `∂ₜ` the time derivative `pdt`. -/\n  equ : ∀ t ∈ Ico 0 T, ∀ x, ∀ i : Fin 2,\n    pdt (fun τ y ↦ (u τ y) i) t x + advect (u t) (fun y ↦ (u t y) i) x + pd i (p t) x\n      = κ * θ t x * (if i = 1 then 1 else 0) + (fu t x) i",
+            "line": 131
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L131"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.InClassP",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.InClassP",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def InClassP (θ : R2 → ℝ) (u : R2 → R2) : Prop :=\n  (∀ x, θ (-x) = -θ x) ∧ (∀ x, u (-x) = -u x)",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SmoothForce",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SmoothForce",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SmoothForce {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (T : ℝ) (F : ℝ × E → ℝ) : Prop where\n  /-- `F` is smooth on `[0, T) × E`. -/\n  smooth : ContDiffOn ℝ ∞ F (Ico 0 T ×ˢ univ)\n  /-- There is a radius outside of which `F (t, ·)` vanishes for every `t ∈ [0, T)`. -/\n  support : ∃ Rball : ℝ, ∀ t ∈ Ico 0 T, ∀ x : E, Rball < ‖x‖ → F (t, x) = 0\n  /-- Each iterated derivative of `F` within `[0, T) × E` is bounded on `[0, T) × E`. -/\n  bounded : ∀ k : ℕ, ∃ M : ℝ, ∀ z ∈ Ico 0 T ×ˢ (univ : Set E),\n    ‖iteratedFDerivWithin ℝ k F (Ico 0 T ×ˢ univ) z‖ ≤ M",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.InLipschitzClass",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.InLipschitzClass",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InLipschitzClass (κ T' : ℝ) (θ : ℝ → R2 → ℝ) (u : ℝ → R2 → R2)\n    (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2) : Prop where\n  /-- The pair `(θ, u)` is locally Lipschitz on `[0, T'] × ℝ²` as a function of `(t, x)`. -/\n  lip : LocallyLipschitzOn (Icc 0 T' ×ˢ univ) (fun z : ℝ × R2 ↦ (θ z.1 z.2, u z.1 z.2))\n  /-- `u t` and `θ t` are square integrable with `L²` norms at most one constant `M`, for every\n  `t ∈ [0, T']`. -/\n  energy : ∃ M, ∀ t ∈ Icc 0 T', MemLp (u t) 2 volume ∧ MemLp (θ t) 2 volume ∧\n    (eLpNorm (u t) 2 volume).toReal ≤ M ∧ (eLpNorm (θ t) 2 volume).toReal ≤ M\n  /-- The Fréchet derivatives of `θ t` and `u t` have norm at most one constant `M` at every\n  `t ∈ [0, T']` and `x`. -/\n  gradBounded : ∃ M, ∀ t ∈ Icc 0 T', ∀ x, ‖fderiv ℝ (θ t) x‖ ≤ M ∧ ‖fderiv ℝ (u t) x‖ ≤ M\n  /-- `u t` is divergence free at almost every point, for every `t ∈ [0, T']`. -/\n  divFree : ∀ t ∈ Icc 0 T', ∀ᵐ x ∂(volume : Measure R2), div2 (u t) x = 0\n  /-- The temperature equation `∂ₜθ + (u · ∇)θ = fθ` holds at almost every point of\n  `[0, T'] × ℝ²`, with `∂ₜ` the time derivative `pdt`. -/\n  solvesθAE : ∀ᵐ z : ℝ × R2 ∂(volume.restrict (Icc 0 T' ×ˢ univ)),\n    pdt θ z.1 z.2 + advect (u z.1) (θ z.1) z.2 = fθ z.1 z.2\n  /-- The momentum equation holds weakly: for every smooth compactly supported test field `φ` with\n  support in `(0, T') × ℝ²` and divergence free in space at each time, the integral over\n  `ℝ × ℝ²` of `u · ∂ₜφ + ∑ᵢⱼ uᵢ uⱼ ∂ⱼφᵢ + (κ θ e₁ + fu) · φ` is `0`. -/\n  solvesuWeak : ∀ φ : ℝ × R2 → R2, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n    tsupport φ ⊆ Ioo 0 T' ×ˢ univ → (∀ z : ℝ × R2, div2 (fun y ↦ φ (z.1, y)) z.2 = 0) →\n    ∫ z : ℝ × R2, ∑ i : Fin 2,\n      ( (u z.1 z.2) i * deriv (fun τ ↦ (φ (τ, z.2)) i) z.1\n        + ∑ j : Fin 2, (u z.1 z.2) i * (u z.1 z.2) j * pd j (fun y ↦ (φ (z.1, y)) i) z.2\n        + (κ * θ z.1 z.2 * (if i = 1 then 1 else 0) + (fu z.1 z.2) i) * (φ z) i ) = 0",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.gradSize",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.gradSize",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gradSize (g : R2 → ℝ) (x : R2) : ℝ := ‖fderiv ℝ g x‖",
+            "line": 97
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L97"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.curl2",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.curl2",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def curl2 (u : R2 → R2) (x : R2) : ℝ :=\n  pd 0 (fun y ↦ (u y) 1) x - pd 1 (fun y ↦ (u y) 0) x",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.pdt",
+        "module": "BoussinesqBlowup.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.pdt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def pdt (g : ℝ → R2 → ℝ) (t : ℝ) (x : R2) : ℝ := derivWithin (fun τ ↦ g τ x) (Ici 0) t",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Main.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    }
+  ]
+}

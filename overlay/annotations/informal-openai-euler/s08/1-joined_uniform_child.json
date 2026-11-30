@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 11,
-        "rect": [0.116516, 0.508591, 0.489323, 0.060403]
+        "page": 10,
+        "rect": [0.116516, 0.144301, 0.489323, 0.060403]
       },
       "title": "Section 8: What one exact wave does to the fluid",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.153798, 0.508591, 0.605839, 0.508591, 0.605839, 0.539472, 0.153798, 0.539472],
-            [0.116516, 0.544426, 0.38738, 0.544426, 0.38738, 0.568994, 0.116516, 0.568994]
+            [0.153798, 0.144301, 0.605839, 0.144301, 0.605839, 0.175182, 0.153798, 0.175182],
+            [0.116516, 0.180136, 0.38738, 0.180136, 0.38738, 0.204704, 0.116516, 0.204704]
           ]
         }
       }

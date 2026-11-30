@@ -1,0 +1,494 @@
+{
+  "id": "informal-heat:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The moment inequality: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.117158, 0.685691, 0.312706, 0.060402]
+      },
+      "title": "Section 5: The moment inequality",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.685691, 0.429864, 0.685691, 0.429864, 0.716572, 0.153798, 0.716572],
+            [0.117158, 0.721525, 0.27556, 0.721525, 0.27556, 0.746093, 0.117158, 0.746093]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.continuous_derivative",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.continuous_derivative",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.continuous_derivative\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω) :\n    ContinuousOn (fun q : ℝ × ℝ^n ↦ deriv (fun r ↦ u r q.2) q.1) (Ioo 0 T ×ˢ Ω) := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_continuous",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_continuous",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.compact_moment_continuous\n    (hu : IsInteriorDirichletSquareSolution Ω T g u)\n    {φ : ℝ^n → ℝ} (hφ : Continuous φ) (hcpt : HasCompactSupport φ)\n    (hsupp : tsupport φ ⊆ Ω) :\n    ContinuousOn (fun t ↦ ∫ x, φ x * u t x) (Icc 0 T) := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_regularity",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_regularity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.compact_moment_regularity\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    {φ : ℝ^n → ℝ} (hφ : Continuous φ) (hcpt : HasCompactSupport φ)\n    (hsupp : tsupport φ ⊆ Ω) {a b : ℝ} (ha : 0 < a) (hb : b < T) (hab : a ≤ b) :\n    AbsolutelyContinuousOnInterval (fun t ↦ ∫ x, φ x * u t x) a b ∧\n      ∀ t ∈ Ioo a b, HasDerivAt (fun r ↦ ∫ x, φ x * u r x)\n        (∫ x, φ x * deriv (fun r ↦ u r x) t) t := by",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.hasDerivAt_compact_moment",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.hasDerivAt_compact_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.hasDerivAt_compact_moment\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    {φ : ℝ^n → ℝ} (hφ : Continuous φ) (hcpt : HasCompactSupport φ)\n    (hsupp : tsupport φ ⊆ Ω) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun r ↦ ∫ x, φ x * u r x)\n      (∫ x, φ x * deriv (fun r ↦ u r x) t) t := by",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.continuousOn_setIntegral_of_compact_interval",
+        "module": "PDE.Analysis.Calculus.CompactParametricIntegral.Interval"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.continuousOn_setIntegral_of_compact_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuousOn_setIntegral_of_compact_interval\n    (hs : MeasurableSet s) (hK : IsCompact (closure s)) (hfinite : μ s ≠ ⊤)\n    (hf : ContinuousOn f.uncurry (Icc a b ×ˢ closure s)) :\n    ContinuousOn (fun t ↦ ∫ x in s, f t x ∂μ) (Icc a b) := by",
+            "line": 31
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/CompactParametricIntegral/Interval.lean",
+            "fragment": "L31"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.hasDerivAt_setIntegral_of_compact_interval",
+        "module": "PDE.Analysis.Calculus.CompactParametricIntegral.Interval"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.hasDerivAt_setIntegral_of_compact_interval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_setIntegral_of_compact_interval\n    (hs : MeasurableSet s) (hK : IsCompact (closure s)) (hfinite : μ s ≠ ⊤)\n    (hf : ContinuousOn f.uncurry (Icc a b ×ˢ closure s))\n    (hD : ContinuousOn D.uncurry (Icc a b ×ˢ closure s))\n    (hd : ∀ x ∈ s, ∀ t ∈ Ioo a b, HasDerivAt (fun r ↦ f r x) (D t x) t)\n    {t : ℝ} (ht : t ∈ Ioo a b) :\n    HasDerivAt (fun r ↦ ∫ x in s, f r x ∂μ) (∫ x in s, D t x ∂μ) t := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/CompactParametricIntegral/Interval.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.absolutelyContinuousOnInterval_of_eq_add_integral",
+        "module": "PDE.Analysis.Evolution.LionsMagenes.Basic.WeakDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.absolutelyContinuousOnInterval_of_eq_add_integral",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem absolutelyContinuousOnInterval_of_eq_add_integral\n    {X : Type*}\n    [NormedAddCommGroup X] [NormedSpace ℝ X]\n    {w dw : ℝ → X} {a b : ℝ}\n    (hdw : IntervalIntegrable dw volume a b)\n    (hw : ∀ t ∈ uIcc a b, w t = w a + ∫ r in a..t, dw r) :\n    AbsolutelyContinuousOnInterval w a b := by",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/LionsMagenes/Basic/WeakDerivative.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.integral_mul_laplacian_eq_interior",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.integral_mul_laplacian_eq_interior",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_mul_laplacian_eq_interior\n    {φ v : ℝ^n → ℝ} (hΩ : IsOpen Ω) (hφ : ContDiff ℝ 2 φ)\n    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) (hv : ContDiffOn ℝ 2 v Ω) :\n    (∫ x, φ x * laplacian v x) = ∫ x, laplacian φ x * v x :=",
+            "line": 206
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L206"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.DistributionTheory.integral_mul_laplacian_eq_of_contDiffAt",
+        "module": "PDE.DistributionTheory.TestFunction.IntegrationByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.DistributionTheory.integral_mul_laplacian_eq_of_contDiffAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_mul_laplacian_eq_of_contDiffAt\n    {f u : ℝ^n → ℝ} (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f)\n    (hu : ∀ x ∈ tsupport f, ContDiffAt ℝ 2 u x) :\n    (∫ x, f x * laplacian u x) = ∫ x, laplacian f x * u x := by",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/DistributionTheory/TestFunction/IntegrationByParts.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.DistributionTheory.integral_smul_secondPartialDeriv_eq",
+        "module": "PDE.DistributionTheory.TestFunction.IntegrationByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.DistributionTheory.integral_smul_secondPartialDeriv_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_smul_secondPartialDeriv_eq\n    {f : ℝ^n → ℝ} {g : ℝ^n → E} (i : Fin n)\n    (hf : ContDiff ℝ 2 f) (hg : ∀ x ∈ tsupport f, ContDiffAt ℝ 2 g x)\n    (hcompact : HasCompactSupport f) :\n    (∫ x, f x • (∂[i] (∂[i] g)) x) =\n      ∫ x, (∂[i] (∂[i] f)) x • g x := by",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/DistributionTheory/TestFunction/IntegrationByParts.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_bilinear_fderiv_eq_neg_of_contDiffAt",
+        "module": "PDE.Analysis.Integration.CompactByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_bilinear_fderiv_eq_neg_of_contDiffAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_bilinear_fderiv_eq_neg_of_contDiffAt\n    (B : E →L[ℝ] F →L[ℝ] G) {f : D → E} {g : D → F} (v : D)\n    (hf : ContDiff ℝ 1 f) (hg : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 g x)\n    (hcompact : HasCompactSupport f) :\n    (∫ x, B (f x) (fderiv ℝ g x v) ∂μ) =\n      -∫ x, B (fderiv ℝ f x v) (g x) ∂μ := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/CompactByParts.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_bilinear_partialDeriv_eq_neg_of_contDiffAt",
+        "module": "PDE.Analysis.Integration.CompactByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_bilinear_partialDeriv_eq_neg_of_contDiffAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_bilinear_partialDeriv_eq_neg_of_contDiffAt\n    (B : E →L[ℝ] F →L[ℝ] G) {f : ℝ^n → E} {g : ℝ^n → F} (i : Fin n)\n    (hf : ContDiff ℝ 1 f) (hg : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 g x)\n    (hcompact : HasCompactSupport f) :\n    (∫ x, B (f x) (∂[i] g x)) = -∫ x, B (∂[i] f x) (g x) :=",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/CompactByParts.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_smul_partialDeriv_eq_neg_of_contDiffAt",
+        "module": "PDE.Analysis.Integration.CompactByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_smul_partialDeriv_eq_neg_of_contDiffAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_smul_partialDeriv_eq_neg_of_contDiffAt\n    [NormedSpace 𝕜 F]\n    {f : ℝ^n → 𝕜} {g : ℝ^n → F} (i : Fin n)\n    (hf : ContDiff ℝ 1 f) (hg : ∀ x ∈ tsupport f, ContDiffAt ℝ 1 g x)\n    (hcompact : HasCompactSupport f) :\n    (∫ x, f x • ∂[i] g x) = -∫ x, ∂[i] f x • g x :=",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/CompactByParts.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HasCompactSupport.integrable_of_continuousOn_tsupport",
+        "module": "PDE.Analysis.Integration.CompactByParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HasCompactSupport.integrable_of_continuousOn_tsupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.HasCompactSupport.integrable_of_continuousOn_tsupport {f : D → E} {h : D → G}\n    (hf : HasCompactSupport f) (hh : ContinuousOn h (tsupport f))\n    (hzero : ∀ x, x ∉ tsupport f → h x = 0) : Integrable h μ :=",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Integration/CompactByParts.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.sq_integral_mul_le_of_mass_le_one",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.sq_integral_mul_le_of_mass_le_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sq_integral_mul_le_of_mass_le_one\n    {X : Type*} [MeasurableSpace X] {μ : Measure X} {φ v : X → ℝ}\n    (hφ : Integrable φ μ) (hv : Integrable (fun x ↦ φ x * v x) μ)\n    (hv2 : Integrable (fun x ↦ φ x * v x ^ 2) μ)\n    (hn : ∀ x, 0 ≤ φ x) (hmass : ∫ x, φ x ∂μ ≤ 1) :\n    (∫ x, φ x * v x ∂μ) ^ 2 ≤ ∫ x, φ x * v x ^ 2 ∂μ := by",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_reaction_le",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_reaction_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.compact_moment_reaction_le\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    {φ : ℝ^n → ℝ} (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ)\n    (hs : tsupport φ ⊆ Ω) (hφpos : ∀ x, 0 ≤ φ x) (hmass : ∫ x, φ x ≤ 1)\n    {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    (∫ x, φ x * u t x) ^ 2 ≤ deriv (fun r ↦ ∫ x, φ x * u r x) t -\n      ∫ x, laplacian φ x * u t x := by",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_inequality",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.compact_moment_inequality",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.compact_moment_inequality\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    (hb : Bornology.IsBounded Ω) {φ : ℝ^n → ℝ} {lambda δ C : ℝ}\n    (hφ : ContDiff ℝ 2 φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω)\n    (hφpos : ∀ x, 0 ≤ φ x) (hmass : ∫ x, φ x ≤ 1)\n    (hlap : ∀ x ∈ Ω, -lambda * φ x - δ ≤ laplacian φ x) (hδ : 0 ≤ δ)\n    {t : ℝ} (ht : t ∈ Ioo 0 T)\n    (hn : ∀ x ∈ Ω, 0 ≤ u t x) (hC : ∫ x in Ω, u t x ≤ C) :\n    (∫ x, φ x * u t x) ^ 2 ≤ deriv (fun r ↦ ∫ x, φ x * u r x) t +\n      lambda * (∫ x, φ x * u t x) + δ * C := by",
+            "line": 283
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L283"
+          }
+        }
+      }
+    }
+  ]
+}

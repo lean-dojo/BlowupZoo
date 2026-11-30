@@ -1,0 +1,62 @@
+{
+  "id": "informal-de-giorgi:a04",
+  "kind": "lemma",
+  "note": "Statement A.4 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.117158, 0.141218, 0.340812, 0.026576]
+      },
+      "title": "Statement A.4: No continuous representative",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.117158, 0.141218, 0.157411, 0.141218, 0.157411, 0.167794, 0.117158, 0.167794],
+            [0.17041, 0.141218, 0.45797, 0.141218, 0.45797, 0.167794, 0.17041, 0.167794]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.not_continuousAt",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.not_continuousAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_continuousAt (hn : 3 ≤ n) {v : ℝ^n → ℝ^n} {ε : ℝ} (hε : 0 < ε)\n    (hv : v =ᵐ[volume.restrict (ball 0 ε)] radial (exponent n)) : ¬ContinuousAt v 0 :=",
+            "line": 262
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L262"
+          }
+        }
+      }
+    }
+  ]
+}

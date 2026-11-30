@@ -55,7 +55,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.VelocityEstimates",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Bundle"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Bundle"
       },
       "role": "support",
       "extensions": {
@@ -70,7 +70,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Bundle.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Bundle.lean",
             "fragment": "L232"
           }
         }

@@ -1,0 +1,12 @@
+ladder-level-3.pdf
+
+"Level 3: The vortex stretching model" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/ladder/level-3.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+33635 bytes, sha256 5de68c7a0963fcab087b786d4ca59621962d6a003de2e5767b3179975d6272dd.
+
+SPDX-License-Identifier: Apache-2.0

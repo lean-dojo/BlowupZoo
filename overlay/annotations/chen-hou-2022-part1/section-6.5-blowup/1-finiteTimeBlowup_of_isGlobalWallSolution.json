@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
-        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+        "module": "EulerBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Physical.lean",
             "fragment": "L291"
           }
         }

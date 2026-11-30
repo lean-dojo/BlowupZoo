@@ -1,0 +1,62 @@
+{
+  "id": "informal-wave:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.116498, 0.588406, 0.289245, 0.060403]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.588406, 0.30907, 0.588406, 0.30907, 0.619287, 0.153798, 0.619287],
+            [0.116498, 0.62424, 0.405743, 0.62424, 0.405743, 0.648809, 0.116498, 0.648809]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) (hP : 0 < ∫ x, g x * h x) {T : ℝ}\n    {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :\n    T ≤ 2 * (∫ x, g x ^ 2) / ((p - 1) * ∫ x, g x * h x) := by",
+            "line": 438
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L438"
+          }
+        }
+      }
+    }
+  ]
+}

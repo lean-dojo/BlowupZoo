@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 32,
+        "page": 33,
         "rect": [0.117158, 0.348534, 0.54698, 0.026576]
       },
       "title": "Statement A.9: Propositions 3 and 4: smoothness and the far field",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
             [0.117158, 0.348534, 0.157411, 0.348534, 0.157411, 0.37511, 0.117158, 0.37511],
             [0.17041, 0.348534, 0.664138, 0.348534, 0.664138, 0.37511, 0.17041, 0.37511]
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem exactProfile_nearField_memLp :\n    MemLp (fun ξ ↦ exactProfile ξ - (1 - unitCutoff ξ) • (‖ξ‖⁻¹ • angularDatum ξ)) 2 volume := by",
-            "line": 393
+            "line": 394
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
-            "fragment": "L393"
+            "fragment": "L394"
           }
         }
       }

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 36,
-        "rect": [0.117158, 0.312244, 0.319168, 0.026575]
+        "page": 32,
+        "rect": [0.117158, 0.633383, 0.319168, 0.026575]
       },
       "title": "Statement A.8: The stages (§5.4 and §5.7)",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.117158, 0.312244, 0.157411, 0.312244, 0.157411, 0.338819, 0.117158, 0.338819],
-            [0.17041, 0.312244, 0.436326, 0.312244, 0.436326, 0.338819, 0.17041, 0.338819]
+            [0.117158, 0.633383, 0.157411, 0.633383, 0.157411, 0.659958, 0.117158, 0.659958],
+            [0.17041, 0.633383, 0.436326, 0.633383, 0.436326, 0.659958, 0.17041, 0.659958]
           ]
         }
       }

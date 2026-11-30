@@ -1,0 +1,91 @@
+{
+  "id": "ladder:level-7-text-torus",
+  "kind": "theorem",
+  "note": "Chapter 1 states the theorems of level 7 on the torus in words: the periodic blowup and alternative (D) of the Clay problem.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-7.pdf",
+      "sha256": "c2240c49788bf28f4e534466dda7c6843e76e339a78ba7ff6aa8a04c15400557",
+      "citation": {
+        "id": "ladder-level-7",
+        "type": "report",
+        "title": "Level 7: The forced Navier–Stokes equations"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.097361, 0.12745, 0.804006, 0.068159]
+      },
+      "title": "Level 7, chapter 1, torus",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-7",
+          "bytes": 42432,
+          "physical_page_count": 2,
+          "quads": [
+            [0.098631, 0.12745, 0.901364, 0.12745, 0.901364, 0.150325, 0.098631, 0.150325],
+            [0.098631, 0.142544, 0.901367, 0.142544, 0.901367, 0.165419, 0.098631, 0.165419],
+            [0.098631, 0.157639, 0.901358, 0.157639, 0.901358, 0.180514, 0.098631, 0.180514],
+            [0.097361, 0.172734, 0.363635, 0.172734, 0.363635, 0.195609, 0.097361, 0.195609]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.PeriodicPaper.periodic_corollary",
+        "module": "NavierStokes.Periodic.Paper.Theorem"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.PeriodicPaper.periodic_corollary",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem periodic_corollary : BreakdownStatement := by",
+            "line": 307
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Periodic/Paper/Theorem.lean",
+            "fragment": "L307"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+        "module": "NavierStokes.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Comparator.navier_stokes_breakdown_periodic",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem navier_stokes_breakdown_periodic (nu : ℝ) (hnu : nu > 0) :\n    ∃ (u₀ : ℝ³ → ℝ³) (f : ℝ³ → ℝ → ℝ³),\n    InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧\n    ¬ (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p) := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Comparator/Solution.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    }
+  ]
+}

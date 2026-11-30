@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 16,
-        "rect": [0.116498, 0.400915, 0.457883, 0.060403]
+        "page": 12,
+        "rect": [0.116498, 0.083773, 0.457883, 0.060402]
       },
       "title": "Section 12: Why the vorticity tends to infinity",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.166995, 0.400915, 0.574381, 0.400915, 0.574381, 0.431796, 0.166995, 0.431796],
-            [0.116498, 0.436749, 0.382946, 0.436749, 0.382946, 0.461318, 0.116498, 0.461318]
+            [0.166995, 0.083773, 0.574381, 0.083773, 0.574381, 0.114654, 0.166995, 0.114654],
+            [0.116498, 0.119607, 0.382946, 0.119607, 0.382946, 0.144175, 0.116498, 0.144175]
           ]
         }
       }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.InductiveEulerStages",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -210,12 +210,12 @@
           },
           "snippet": {
             "text": "structure InductiveEulerStages where\n  exponentParameter : ℕ\n  threshold : ℕ → ℝ\n  order : ℕ → ℕ\n  frequency : ℕ → ℝ\n  exponentParameter_ge : 1 ≤ exponentParameter\n  initial_order : order 1 = 1\n  initial_threshold : threshold 1 ≤ frequency 0\n  frequency_step : ∀ i, frequency (i + 1) = frequency i ^ frequencyExponent exponentParameter (order (i + 1))\n  order_maximum : ∀ i, IsGreatest {s | 1 ≤ s ∧ s ≤ order (i + 1) + 1 ∧ threshold s ≤ frequency i} (order (i + 2))\n  threshold_pos : ∀ s, 1 ≤ s → 0 < threshold s\n  threshold_floor : ∀ s, 1 ≤ s →\n    4 * (frequencyExponent exponentParameter (s + 1) : ℝ) ^ 3 ≤ Real.log (threshold s)\n  activation : ℕ → ℝ\n  slab : ℕ → ℝ\n  activation_zero : activation 0 = 0\n  first_activation : activation 1 = 0\n  second_activation : activation 2 = 0\n  slab_base : slab 0 = 1\n  slab_step : ∀ j, slab (j + 1) = activation (j + 1) + 2 * inductionHalfLength frequency j\n  activation_step : ∀ j, 0 ≤ activation (j + 2) - activation (j + 1) ∧\n    activation (j + 2) - activation (j + 1) ≤ inductionHalfLength frequency j\n  torusVelocity : ℕ → ℝ → C(Labels, Vec3)\n  residual : ℕ → Velocity\n  oscillation : ℕ → Velocity\n  smooth : ∀ n, ContDiffOn ℝ ∞ (fun p : ℝ × Vec3 => torusVelocity n p.1 (toUnitTorus p.2))\n    (Icc 0 (slab n) ×ˢ (univ : Set Vec3))\n  odd : ∀ n t, t ∈ Icc 0 (slab n) → Function.Odd (fun x => torusVelocity n t (toUnitTorus x))\n  divergence_free : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x,\n    divergence (fun y => torusVelocity n t (toUnitTorus y)) x = 0\n  velocity_bound : ∀ n t, t ∈ Icc 0 (slab n) → ‖torusVelocity n t‖ ≤ frequency n\n  velocity_band : ∀ n t, t ∈ Icc 0 (slab n) → RealTorusFourierBand (2 * frequency n ^ 5) (torusVelocity n t)\n  projected_residual : ∀ n t, t ∈ Icc 0 (slab n) →\n    closedSlabLerayMomentum 0 (slab n) (fun s x => torusVelocity n s (toUnitTorus x)) t = residual n t\n  residual_bound : ∀ n t, t ∈ Icc 0 (slab n) → ∀ x, ‖residual n t x‖ ≤ ((frequency (n + 1))⁻¹)^3\n  oscillation_bound : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x, ‖oscillation (n + 1) t x‖ ≤ (frequency (n + 1))⁻¹\n  correction_bound : ∀ n m, m ≤ order (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)),\n    let v := (fun y => torusVelocity (n + 1) t (toUnitTorus y)) -\n      (fun y => torusVelocity n t (toUnitTorus y)) - oscillation (n + 1) t\n    SpatialHolderHalf m v ∧ spatialHolderHalfNorm m v ≤ (frequency (n + 1))⁻¹\n  oscillation_vanishes : ∀ n ≥ 2, ∀ t ∈ Icc 0 (activation n), oscillation n t = 0\n  oscillation_support : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x, oscillation (n + 1) t x ≠ 0 →\n    ∃ z : Fin 3 → ℤ, dist (latticeVector z) x ≤ (frequency n)⁻¹",
-            "line": 178
+            "line": 179
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L178"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L179"
           }
         }
       }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.InductiveEulerCentralWaves",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -237,12 +237,12 @@
           },
           "snippet": {
             "text": "structure InductiveEulerCentralWaves (s : InductiveEulerStages) where\n  waveVector : ℕ → ℝ → Vec3\n  amplitude : ℕ → ℝ → Vec3\n  cutoff : ℕ → ℝ → ℝ\n  error : ℕ → ℝ → Vec3 →L[ℝ] Vec3\n  strengthConstant : ℝ\n  strengthConstant_ge : 2 ≤ strengthConstant\n  gradient_split : ∀ j t, t ∈ Icc (s.activation (j + 1)) (s.slab (j + 1)) →\n    fderiv ℝ (s.velocity (j + 1) t) 0 =\n      fderiv ℝ (s.velocity j t) 0 +\n        cutoff (j + 1) t • (innerSL ℝ (waveVector (j + 1) t)).smulRight (amplitude (j + 1) t) +\n        error (j + 1) t\n  error_bound : ∀ j t, t ∈ Icc (s.activation (j + 1)) (s.slab (j + 1)) →\n    ‖error (j + 1) t‖ ≤ s.frequency (j + 1) ^ (-1 / 4 : ℝ)\n  cutoff_complete : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 1)) → cutoff (j + 1) t = 1\n  strength_at_crossing : ∀ j,\n    strengthConstant⁻¹ * s.frequency (j + 1) ^ (1 / 4 : ℝ) ≤\n      ‖waveVector (j + 1) (s.activation (j + 2))‖ * ‖amplitude (j + 1) (s.activation (j + 2))‖ ∧\n    ‖waveVector (j + 1) (s.activation (j + 2))‖ * ‖amplitude (j + 1) (s.activation (j + 2))‖ ≤\n      strengthConstant * s.frequency (j + 1) ^ (1 / 4 : ℝ) *\n        (4 * Real.log (s.frequency (j + 3))) ^ 2\n  coupling_at_crossing : ∀ j,\n    let t := s.activation (j + 2)\n    let ν := entry (frame (waveVector (j + 1)) (amplitude (j + 1)) t)\n      (fderiv ℝ (s.velocity j t) 0) 0 1\n    Real.pi ≤ ν ∧ ν ≤ 4 * Real.pi\n  comparisonConstant : ℕ\n  comparisonConstant_ge : 240 ≤ comparisonConstant\n  window : ℕ → ℝ\n  physical : ∀ j, PhysicalAmplification (Icc (s.activation (j + 2)) (s.slab (j + 2))) (s.activation (j + 2))\n  crossing : ∀ j, (physical j).GrowingCrossing (window j) (s.frequency (j + 2))\n    (s.frequency (j + 2) ^ (-3 / 4 : ℝ)) (couplingRatioOfGain (4 * Real.log (s.frequency (j + 4))))\n  physical_window : ∀ j, (physical j).clock (window j) = s.slab (j + 2)\n  window_ge : ∀ j, 2 ≤ window j\n  preceding_vector : ∀ j, (physical j).kp = waveVector (j + 1)\n  preceding_amplitude : ∀ j, (physical j).ap = amplitude (j + 1)\n  older_gradient : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 2)) →\n    (physical j).B t = fderiv ℝ (s.velocity j t) 0\n  preceding_error : ∀ j t, t ∈ Icc (s.activation (j + 2)) (s.slab (j + 2)) → (physical j).E t = error (j + 1) t\n  current_vector : ∀ j, (crossing j).waveVector = waveVector (j + 2)\n  current_amplitude : ∀ j, (crossing j).amplitude = amplitude (j + 2)\n  crossing_time : ∀ j, (crossing j).crossing = s.activation (j + 3)\n  prescribed_ratio : ∀ j, (physical j).ratio = couplingRatioOfGain (4 * Real.log (s.frequency (j + 3)))\n  comparison_ratio : ∀ j, (comparisonConstant : ℝ) * (physical j).ratio ≤ 1\n  comparison_error : ∀ j, (comparisonConstant : ℝ) * window j ^ comparisonConstant *\n    (physical j).errorSize ≤ (physical j).ratio",
-            "line": 330
+            "line": 331
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L330"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L331"
           }
         }
       }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.frequencySchedule_commonLifetime_of_halfLength_bounds",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -264,12 +264,12 @@
           },
           "snippet": {
             "text": "theorem frequencySchedule_commonLifetime_of_halfLength_bounds {freq activation slab : ℕ → ℝ}\n    (hbase : (4 : ℝ) ^ (16 : ℕ) ≤ freq 0)\n    (hτ : ∀ j, 0 < inductionHalfLength freq j ∧\n      inductionHalfLength freq j ≤ freq j ^ (-1 / 16 : ℝ) ∧\n      4 * inductionHalfLength freq (j + 1) ≤ inductionHalfLength freq j)\n    (h₀ : activation 0 = 0) (h₁ : activation 1 = 0) (h₂ : activation 2 = 0)\n    (hstep : ∀ j, activation (j + 2) - activation (j + 1) ≤ inductionHalfLength freq j)\n    (hstrict : ∀ j, activation (j + 2) < activation (j + 3))\n    (hslab₀ : slab 0 = 1)\n    (hslab : ∀ j, slab (j + 1) = activation (j + 1) + 2 * inductionHalfLength freq j) :\n    ∃ T : ℝ, 0 < T ∧ Tendsto activation atTop (𝓝 T) ∧\n      (∀ n, activation n < T) ∧ (∀ n, T < slab n) ∧\n      (∀ j, T - activation (j + 1) ≤ (4 / 3 : ℝ) * inductionHalfLength freq j) := by",
-            "line": 425
+            "line": 426
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L425"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L426"
           }
         }
       }
@@ -619,12 +619,12 @@
           },
           "snippet": {
             "text": "theorem tendsto_atTop_of_activationBounds {t : ℕ → ℝ} {T : ℝ} {b : ℕ → ℝ} {f : ℝ → ℝ}\n    (htlim : Tendsto t atTop (𝓝 T)) (hbelow : ∀ j, t j < T)\n    (hb : Tendsto b atTop atTop)\n    (hf : ∀ᶠ j in atTop, ∀ r ∈ Ico (t j) (t (j + 1)), b j ≤ f r) :\n    Tendsto f (𝓝[Iio T] T) atTop := by",
-            "line": 176
+            "line": 177
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Schedule/ActivationTimes.lean",
-            "fragment": "L176"
+            "fragment": "L177"
           }
         }
       }
@@ -825,7 +825,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.inductiveEuler_terminal_trace_of_stage_limits",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -836,13 +836,13 @@
           },
           "snippet": {
             "text": "theorem inductiveEuler_terminal_trace_of_stage_limits\n    {T : ℝ} {slab freq radius : ℕ → ℝ} {q : ℕ → ℕ} {U O : ℕ → Velocity} {u : Velocity}\n    (hT : 0 < T) (hslab : ∀ n, T ≤ slab n) (hinit : 2 ≤ freq 0)\n    (hfreq : ∀ n, freq n ^ 2 ≤ freq (n + 1)) (hq : Tendsto q atTop atTop)\n    (hUstage : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (U n))\n      (Icc 0 (slab n) ×ˢ (univ : Set Vec3)))\n    (hper : ∀ n t, t ∈ Icc 0 (slab n) → SpatiallyPeriodic (U n t))\n    (hO : ∀ n t, t ∈ Icc 0 (slab (n + 1)) → ∀ x,\n      ‖O (n + 1) t x‖ ≤ (freq (n + 1))⁻¹)\n    (hB : ∀ n m, m ≤ q (n + 1) → ∀ t ∈ Icc 0 (slab (n + 1)), ∀ x,\n      ‖iteratedFDeriv ℝ m (U (n + 1) t - U n t - O (n + 1) t) x‖ ≤ (freq (n + 1))⁻¹)\n    (hChosen : TendstoUniformlyOn (fun n => Function.uncurry (U n)) (Function.uncurry u)\n      atTop (Icc 0 T ×ˢ (univ : Set Vec3)))\n    (hradius : Tendsto radius atTop (𝓝 0))\n  …",
-            "line": 486,
+            "line": 487,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L486"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L487"
           }
         }
       }
@@ -961,7 +961,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.IsEulerSolution.hasOffOriginLimits_timeDerivative_of_velocity_jets",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -972,12 +972,12 @@
           },
           "snippet": {
             "text": "theorem IsEulerSolution.hasOffOriginLimits_timeDerivative_of_velocity_jets\n    {T : ℝ} {u : Velocity} {p : Pressure} (h : IsEulerSolution T u p)\n    {w : Vec3 → Vec3} (hw : Continuous w) (hws : ContDiffOn ℝ ∞ w offOrigin)\n    (hwp : SpatiallyPeriodic w)\n    (hglobal : TendstoUniformlyOn u w (𝓝[Ico 0 T] T) (closure multiplierKernelCell))\n    (hlocal : ∀ S : Set Vec3, IsCompact S → S ⊆ offOrigin → ∀ d,\n      TendstoUniformlyOn (fun t => iteratedFDeriv ℝ d (u t)) (iteratedFDeriv ℝ d w)\n        (𝓝[Ico 0 T] T) S) :\n    HasOffOriginLimits T (timeDerivative T u) := by",
-            "line": 624
+            "line": 625
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L624"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L625"
           }
         }
       }
@@ -1015,7 +1015,7 @@
       "version": "main",
       "location": {
         "declaration": "TorusEuler.exists_theorem11Witness_of_inductiveEulerStages",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
@@ -1026,12 +1026,12 @@
           },
           "snippet": {
             "text": "theorem exists_theorem11Witness_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 → 2 ≤ s.frequency 0 ∧\n        ∃ (T : ℝ) (u : Velocity) (p : Pressure),\n          0 < T ∧ (∀ n, T < s.slab n) ∧ Tendsto s.activation atTop (𝓝 T) ∧\n          EulerSingularityWitness (u 0) T u p ∧\n          TendstoUniformlyOn (fun n => Function.uncurry (s.velocity n)) (Function.uncurry u)\n            atTop (Icc 0 T ×ˢ (univ : Set Vec3)) := by",
-            "line": 876
+            "line": 877
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L876"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L877"
           }
         }
       }
@@ -1041,24 +1041,24 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "TorusEuler.theorem11_of_inductiveEulerStages",
-        "module": "Euler.Torus.Limit.Theorem11FromInductiveStages"
+        "declaration": "TorusEuler.finiteTimeSingularity_of_inductiveEulerStages",
+        "module": "Euler.Torus.Limit.InductiveStages"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "TorusEuler.theorem11_of_inductiveEulerStages",
+            "id": "TorusEuler.finiteTimeSingularity_of_inductiveEulerStages",
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem theorem11_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 → Theorem11 := by",
-            "line": 968
+            "text": "theorem finiteTimeSingularity_of_inductiveEulerStages :\n    ∃ N₀ : ℝ, ∀ (s : InductiveEulerStages) (_w : InductiveEulerCentralWaves s),\n      N₀ ≤ s.frequency 0 → FiniteTimeSingularity := by",
+            "line": 969
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/Theorem11FromInductiveStages.lean",
-            "fragment": "L968"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Torus/Limit/InductiveStages.lean",
+            "fragment": "L969"
           }
         }
       }

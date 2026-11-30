@@ -1,0 +1,386 @@
+{
+  "id": "informal-power-ode:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The blowup time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/power-ode.pdf",
+      "sha256": "991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27",
+      "citation": {
+        "id": "informal-power-ode",
+        "type": "report",
+        "title": "Finite-time blowup for a superlinear ordinary differential equation"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.116516, 0.75946, 0.240843, 0.060403]
+      },
+      "title": "Section 3: The blowup time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-power-ode",
+          "bytes": 71086,
+          "physical_page_count": 5,
+          "quads": [
+            [0.153798, 0.75946, 0.357359, 0.75946, 0.357359, 0.790341, 0.153798, 0.790341],
+            [0.116516, 0.795295, 0.262659, 0.795295, 0.262659, 0.819863, 0.116516, 0.819863]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def odeBlowUpTime (p u₀ : ℝ) : ℝ :=\n  u₀ ^ (1 - p) / (p - 1)",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_pos",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_pos (hp : 1 < p) (hu₀ : 0 < u₀) : 0 < odeBlowUpTime p u₀ :=",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.odeBlowUpTime_le_of_le_initial",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.odeBlowUpTime_le_of_le_initial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_le_of_le_initial (hp : 1 < p) (ha : 0 < a) (h : a ≤ u₀) :\n    odeBlowUpTime p u₀ ≤ odeBlowUpTime p a :=",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.odeBlowUpTime_le_of_le_exponent",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.odeBlowUpTime_le_of_le_exponent",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_le_of_le_exponent (hu : 1 ≤ u₀) (hq : 1 < q) (h : q ≤ p) :\n    odeBlowUpTime p u₀ ≤ odeBlowUpTime q u₀ :=",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.odeBlowUpTime_le_of_le",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.odeBlowUpTime_le_of_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_le_of_le (hq : 1 < q) (hqp : q ≤ p) (ha : 1 ≤ a) (hau : a ≤ u₀) :\n    odeBlowUpTime p u₀ ≤ odeBlowUpTime q a :=",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.odeBlowUpTime_eq_exp",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.odeBlowUpTime_eq_exp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_eq_exp (hu : 0 < u₀) :\n    odeBlowUpTime p u₀ = Real.exp (Real.log u₀ * (1 - p)) / (p - 1) := by",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_two (u₀ : ℝ) : odeBlowUpTime 2 u₀ = u₀⁻¹ := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeSolution_two (u₀ t : ℝ) : odeSolution 2 u₀ t = (u₀⁻¹ - t)⁻¹ := by",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.blowupTime_five_quarters_two",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.blowupTime_five_quarters_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowupTime_five_quarters_two :\n    3.3635 < odeBlowUpTime (5 / 4) 2 ∧ odeBlowUpTime (5 / 4) 2 < 3.3636 := by",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.Example.T_le",
+        "module": "PowerODE.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.Example.T_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives powerode.T] theorem T_le (q a : ℝ) (hq : q ≤ p) (ha : a ≤ u₀) (h1 : 1 < q)\n    (h2 : 1 ≤ a) : odeBlowUpTime p u₀ ≤ Real.exp (Real.log a * (1 - q)) / (q - 1) :=",
+            "line": 134
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Constants.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.Example.le_T",
+        "module": "PowerODE.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.Example.le_T",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives powerode.Tlow] theorem le_T (r b q a : ℝ) (hr : p ≤ r) (hb : u₀ ≤ b) (hq : q ≤ p)\n    (ha : a ≤ u₀) (h1 : 1 < q) (h2 : 1 ≤ a) :\n    Real.exp (Real.log b * (1 - r)) / (r - 1) ≤ odeBlowUpTime p u₀ :=",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Constants.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.Example.lifespan_lt",
+        "module": "PowerODE.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.Example.lifespan_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives powerode.lifespan] theorem lifespan_lt (x q a : ℝ) (hx : odeBlowUpTime p u₀ ≤ x)\n    (hq : q ≤ p) (ha : a ≤ u₀) (h1 : 1 < q) (h0 : 0 < a) : powerode.lifespan.holds x := by",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Constants.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.Example.le_lifespan",
+        "module": "PowerODE.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.Example.le_lifespan",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives powerode.lifespanlow] theorem le_lifespan (x q a : ℝ) (hx : x ≤ odeBlowUpTime p u₀)\n    (hq : q ≤ p) (ha : a ≤ u₀) (h1 : 1 < q) (h0 : 0 < a) : powerode.lifespanlow.holds x := by",
+            "line": 160
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Constants.lean",
+            "fragment": "L160"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -7,6 +7,6 @@ where it is the file literature/informal/torus-euler.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-399561 bytes, sha256 5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01.
+347551 bytes, sha256 f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd.
 
 SPDX-License-Identifier: Apache-2.0

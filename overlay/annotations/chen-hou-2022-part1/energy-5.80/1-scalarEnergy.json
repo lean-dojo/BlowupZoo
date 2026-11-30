@@ -60,7 +60,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.scalarEnergy",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Energy"
       },
       "role": "key",
       "extensions": {
@@ -75,7 +75,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Energy.lean",
             "fragment": "L118"
           }
         }
@@ -87,7 +87,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.scalarFunctional",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Energy"
       },
       "role": "key",
       "extensions": {
@@ -102,7 +102,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Energy.lean",
             "fragment": "L108"
           }
         }

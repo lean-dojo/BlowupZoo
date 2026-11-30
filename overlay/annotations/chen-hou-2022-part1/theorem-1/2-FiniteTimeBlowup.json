@@ -65,7 +65,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteTimeBlowup",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -80,7 +80,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L217"
           }
         }

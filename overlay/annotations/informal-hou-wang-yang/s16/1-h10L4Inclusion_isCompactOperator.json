@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 19,
-        "rect": [0.116516, 0.417142, 0.463936, 0.060402]
+        "page": 16,
+        "rect": [0.116516, 0.729334, 0.463936, 0.060402]
       },
       "title": "Section 16: Why compactness on a ball suffices",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.166995, 0.417142, 0.580452, 0.417142, 0.580452, 0.448023, 0.166995, 0.448023],
-            [0.116516, 0.452975, 0.376945, 0.452975, 0.376945, 0.477544, 0.116516, 0.477544]
+            [0.166995, 0.729334, 0.580452, 0.729334, 0.580452, 0.760215, 0.166995, 0.760215],
+            [0.116516, 0.765167, 0.376945, 0.765167, 0.376945, 0.789736, 0.116516, 0.789736]
           ]
         }
       }

@@ -1,0 +1,62 @@
+{
+  "id": "informal-de-giorgi:a02",
+  "kind": "lemma",
+  "note": "Statement A.2 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 12,
+        "rect": [0.117158, 0.365641, 0.37197, 0.026576]
+      },
+      "title": "Statement A.2: The weak equation of the family",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.117158, 0.365641, 0.157411, 0.365641, 0.157411, 0.392217, 0.117158, 0.392217],
+            [0.17041, 0.365641, 0.489128, 0.365641, 0.489128, 0.392217, 0.17041, 0.392217]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.integral_coeff_radialGrad_eq_zero",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.integral_coeff_radialGrad_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_coeff_radialGrad_eq_zero (hn : 2 ≤ n) (hγ0 : γ ≠ 0) (hγ : γ < n)\n    (hchar : γ * (γ - n) + (a * n + c - (a + c) * γ) * (c * (n - 1) - (a + c) * γ) = 0)\n    {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) {φ : ℝ^n → ℝ^n} (hφ : ContDiff ℝ ∞ φ)\n    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :\n    ∫ x in Ω, coeff a c x (radialGrad γ x) (fderiv ℝ φ x) = 0 := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    }
+  ]
+}

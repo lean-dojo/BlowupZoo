@@ -1,0 +1,89 @@
+{
+  "id": "informal-hou-wang-yang:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 2,
+        "rect": [0.117158, 0.281601, 0.206537, 0.060404]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.153798, 0.281601, 0.30907, 0.281601, 0.30907, 0.312482, 0.153798, 0.312482],
+            [0.117158, 0.317436, 0.323695, 0.317436, 0.323695, 0.342005, 0.117158, 0.342005]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.exists_lerayHopfFamily",
+        "module": "NavierStokes.Nonuniqueness.LerayHopfFamily"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.exists_lerayHopfFamily",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_lerayHopfFamily : ∃ (u₀ : ℝ³ → ℝ³) (u : ℕ → ℝ → ℝ³ → ℝ³), LerayHopfFamily u₀ u :=",
+            "line": 414
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/LerayHopfFamily.lean",
+            "fragment": "L414"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.nonuniqueness",
+        "module": "NavierStokes.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.nonuniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.nonuniqueness : Statement :=",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    }
+  ]
+}

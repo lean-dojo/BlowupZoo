@@ -1,0 +1,359 @@
+{
+  "id": "informal-euler-forced:s10",
+  "kind": "proof",
+  "note": "Section 10 of the proof in words, Blowup and uniqueness in space: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 16,
+        "rect": [0.116516, 0.787562, 0.429571, 0.060403]
+      },
+      "title": "Section 10: Blowup and uniqueness in space",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.166995, 0.787562, 0.546087, 0.787562, 0.546087, 0.818443, 0.166995, 0.818443],
+            [0.116516, 0.823397, 0.346705, 0.823397, 0.346705, 0.847965, 0.116516, 0.847965]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.readout_grad3",
+        "module": "EulerBlowup.Ring3D.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.readout_grad3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_grad3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ∀ τ ∈ Ico 0 D.T, ∃ x : R3, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ D.R₀ ^ 2 ∧\n      D.S.A (D.S.stage τ) / 2 ≤ ‖fderiv ℝ (angMom (uR3 D τ)) x‖ := by",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.readout_vort3",
+        "module": "EulerBlowup.Ring3D.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.readout_vort3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_vort3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    (∀ τ ∈ Ico 0 D.T, D.S.A (D.S.stage τ) / (2 * r₀) ≤\n        max (‖curl3 (uR3 D τ) (embed0 r₀ 0 (D.xc τ))‖)\n          (‖curl3 (uR3 D τ) (embed0 r₀ 0 (D.xc τ + D.xt τ))‖)) ∧\n    (∀ τ ∈ Ico 0 D.T, ∃ x : R3, (cylR x - r₀) ^ 2 + (x 2) ^ 2 ≤ D.R₀ ^ 2 ∧\n      D.S.A (D.S.stage τ) / (2 * r₀) ≤ ‖curl3 (uR3 D τ) x‖) := by",
+            "line": 218
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean",
+            "fragment": "L218"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Staircase.tendsto_A_stage",
+        "module": "BoussinesqBlowup.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Staircase.tendsto_A_stage",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_A_stage {Tst : ℝ} (S : Staircase Tst) :\n    Tendsto (fun τ ↦ S.A (S.stage τ)) (𝓝[<] Tst) atTop :=",
+            "line": 264
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Basic.lean",
+            "fragment": "L264"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.readout_bkm3",
+        "module": "EulerBlowup.Ring3D.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.readout_bkm3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem readout_bkm3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ∀ M : ℝ, ∃ T' ∈ Ico 0 D.T, ∃ g : ℝ → ℝ,\n      (∀ τ ∈ Icc 0 T', 0 ≤ g τ ∧ ∃ x, ‖curl3 (uR3 D τ) x‖ ≥ g τ) ∧\n      IntervalIntegrable g volume 0 T' ∧ ∫ τ in (0 : ℝ)..T', g τ ≥ M := by",
+            "line": 316
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean",
+            "fragment": "L316"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_support3",
+        "module": "EulerBlowup.Ring3D.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_support3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_support3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ∀ t ∈ Ico 0 D.T, ∀ x : R3, D.R₀ ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 →\n      angMom (uR3 D t) x = 0 ∧ curl3 (uR3 D t) x = 0 := by",
+            "line": 253
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean",
+            "fragment": "L253"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_force_support3",
+        "module": "EulerBlowup.Ring3D.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_force_support3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_force_support3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0))\n    {R : ℝ} {F₁ F₂ : ℝ × R2 → ℝ} (hF : PolPair D R F₁ F₂) :\n    ∀ t ∈ Ico 0 D.T, ∀ x : R3, (2 * R) ^ 2 < (cylR x - r₀) ^ 2 + (x 2) ^ 2 →\n    fR3 D F₁ F₂ t x = 0 := by",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Readout.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_bounded3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_bounded3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_bounded3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0)) :\n    ∃ M : ℝ, ∀ τ ∈ Ico 0 D.T, ∀ x : R3,\n      |angMom (uR3 D τ) x - angMom (uR3 D 0) x| ≤ M ∧ |uR3 D τ x 2| ≤ M ∧\n      |x 0 * uR3 D τ x 0 + x 1 * uR3 D τ x 1| ≤ M * cylR x := by",
+            "line": 847
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L847"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.designed_lipschitz3",
+        "module": "EulerBlowup.Ring3D.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.designed_lipschitz3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designed_lipschitz3 {r₀ : ℝ} (D : RingDesignOutput r₀ (Kaxi r₀ 0))\n    {F₁ F₂ : ℝ × R2 → ℝ} (p : ℝ → R3 → ℝ)\n    (hsol : ClassicalEuler D.T (uR3 D) (fR3 D F₁ F₂) p) :\n    ∀ T' < D.T, 0 < T' → InLipschitzClass3 T' (uR3 D) (fR3 D F₁ F₂) := by",
+            "line": 1350
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Assembly.lean",
+            "fragment": "L1350"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.lerayQ3",
+        "module": "EulerBlowup.Ring3D.Uniqueness.Leray"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.lerayQ3",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def lerayQ3 : L2Vec3 →L[ℝ] L2Vec3 := curlFreeL2_3.subtypeL ∘L curlFreeL2_3.orthogonalProjectionOnto",
+            "line": 165
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Uniqueness/Leray.lean",
+            "fragment": "L165"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.s_unq_4_auxEnergy",
+        "module": "EulerBlowup.Ring3D.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.s_unq_4_auxEnergy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem s_unq_4_auxEnergy (M : NNReal) (u₁ u₂ : R3 → R3)\n    (hu₁ : LipschitzWith M u₁) (hu₂ : LipschitzWith M u₂)\n    (hu₁2 : MemLp u₁ 2 volume) (hu₂2 : MemLp u₂ 2 volume)\n    (hdiv₂ : ∀ᵐ x ∂(volume : Measure R3), div3 u₂ x = 0) :\n    2 *\n      (∫ x, ∑ i : Fin 3,\n        (-((∑ j : Fin 3, (u₂ x) j * pd3 j (fun y ↦ (u₂ y) i) x) -\n          (∑ j : Fin 3, (u₁ x) j * pd3 j (fun y ↦ (u₁ y) i) x))) * ((u₂ x) i - (u₁ x) i))\n      ≤ (6 * (M : ℝ)) * ∫ x, ∑ i : Fin 3, ((u₂ x) i - (u₁ x) i) ^ 2 := by",
+            "line": 693
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Uniqueness.lean",
+            "fragment": "L693"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.SolutionConstruction.eq_zero_of_energy_increment",
+        "module": "BoussinesqBlowup.Uniqueness.LipschitzSolutions"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.SolutionConstruction.eq_zero_of_energy_increment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem eq_zero_of_energy_increment (T K : ℝ) (y φ : ℝ → ℝ) (hy : ∀ s ∈ Icc 0 T, 0 ≤ y s)\n    (hφ : IntegrableOn φ (Icc 0 T) volume)\n    (hincr : ∀ s ∈ Icc 0 T, y s - y 0 = 2 * ∫ τ in (0 : ℝ)..s, φ τ) (hy0 : y 0 = 0)\n    (hineq : ∀ τ ∈ Icc 0 T, 2 * φ τ ≤ K * y τ) :\n    ∀ s ∈ Icc 0 T, y s = 0 := by",
+            "line": 505
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Uniqueness/LipschitzSolutions.lean",
+            "fragment": "L505"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.uniqueness_lipschitz3",
+        "module": "EulerBlowup.Ring3D.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.uniqueness_lipschitz3",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem uniqueness_lipschitz3 (T' : ℝ) (hT' : 0 < T')\n    (u u' f : ℝ → R3 → R3)\n    (hf : ContinuousOn (fun z : ℝ × R3 ↦ f z.1 z.2) (Icc 0 T' ×ˢ univ))\n    (h : InLipschitzClass3 T' u f) (h' : InLipschitzClass3 T' u' f) (h0 : u' 0 = u 0) :\n    ∀ t ∈ Icc 0 T', u' t = u t := by",
+            "line": 809
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Ring3D/Uniqueness.lean",
+            "fragment": "L809"
+          }
+        }
+      }
+    }
+  ]
+}

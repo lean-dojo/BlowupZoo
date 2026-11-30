@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 20,
+        "page": 14,
         "rect": [0.117158, 0.083773, 0.404175, 0.060402]
       },
       "title": "Section 15: Recovering swirl and vorticity",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
             [0.166995, 0.083773, 0.521333, 0.083773, 0.521333, 0.114654, 0.166995, 0.114654],
             [0.117158, 0.119607, 0.39603, 0.119607, 0.39603, 0.144175, 0.117158, 0.144175]
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_smooth_admissibleData",
-        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+        "module": "EulerBlowup.Boundary.Blowup.InitialData"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/InitialData.lean",
             "fragment": "L698"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.truncationLevel_pos",
-        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+        "module": "EulerBlowup.Boundary.Blowup.InitialData"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/InitialData.lean",
             "fragment": "L420"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.isSmallState_of_cutoff",
-        "module": "Euler.BoundaryBlowup.Blowup.InitialData"
+        "module": "EulerBlowup.Boundary.Blowup.InitialData"
       },
       "role": "key",
       "extensions": {
@@ -107,7 +107,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/InitialData.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/InitialData.lean",
             "fragment": "L588"
           }
         }
@@ -119,7 +119,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution",
-        "module": "Euler.BoundaryBlowup.Stability.GlobalSolution"
+        "module": "EulerBlowup.Boundary.Stability.GlobalSolution"
       },
       "role": "key",
       "extensions": {
@@ -134,7 +134,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Stability/GlobalSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/GlobalSolution.lean",
             "fragment": "L67"
           }
         }
@@ -146,7 +146,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution.eq_wallBlowupClock",
-        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+        "module": "EulerBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
@@ -161,7 +161,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Physical.lean",
             "fragment": "L116"
           }
         }
@@ -173,7 +173,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.IsGlobalWallSolution.blowup",
-        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+        "module": "EulerBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
@@ -188,7 +188,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Physical.lean",
             "fragment": "L143"
           }
         }
@@ -200,7 +200,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.cellLift",
-        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+        "module": "EulerBlowup.Boundary.Blowup.Lift"
       },
       "role": "key",
       "extensions": {
@@ -215,7 +215,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Lift.lean",
             "fragment": "L189"
           }
         }
@@ -227,7 +227,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.cellLift_eq",
-        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+        "module": "EulerBlowup.Boundary.Blowup.Lift"
       },
       "role": "key",
       "extensions": {
@@ -242,7 +242,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Lift.lean",
             "fragment": "L312"
           }
         }
@@ -254,7 +254,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.cellLift_eq_zero",
-        "module": "Euler.BoundaryBlowup.Blowup.Lift"
+        "module": "EulerBlowup.Boundary.Blowup.Lift"
       },
       "role": "key",
       "extensions": {
@@ -269,7 +269,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Lift.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Lift.lean",
             "fragment": "L338"
           }
         }
@@ -281,7 +281,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_carriedSwirl",
-        "module": "Euler.BoundaryBlowup.Normalization.Swirl"
+        "module": "EulerBlowup.Boundary.Normalization.Swirl"
       },
       "role": "key",
       "extensions": {
@@ -296,7 +296,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Normalization/Swirl.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Normalization/Swirl.lean",
             "fragment": "L333"
           }
         }
@@ -308,7 +308,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_physicalStream_of_hasWallSlicesOn",
-        "module": "Euler.BoundaryBlowup.LocalTheory.PhysicalStream"
+        "module": "EulerBlowup.Boundary.LocalTheory.PhysicalStream"
       },
       "role": "key",
       "extensions": {
@@ -323,7 +323,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/LocalTheory/PhysicalStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/LocalTheory/PhysicalStream.lean",
             "fragment": "L80"
           }
         }
@@ -335,7 +335,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.rescaledVelocity_wallChart_eq",
-        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+        "module": "EulerBlowup.Boundary.Blowup.LiftSolution"
       },
       "role": "key",
       "extensions": {
@@ -350,7 +350,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/LiftSolution.lean",
             "fragment": "L184"
           }
         }
@@ -362,7 +362,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.liftFields_swirl_equation",
-        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+        "module": "EulerBlowup.Boundary.Blowup.LiftSolution"
       },
       "role": "key",
       "extensions": {
@@ -377,7 +377,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/LiftSolution.lean",
             "fragment": "L396"
           }
         }
@@ -389,7 +389,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.liftFields_vorticity_equation",
-        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+        "module": "EulerBlowup.Boundary.Blowup.LiftSolution"
       },
       "role": "key",
       "extensions": {
@@ -404,7 +404,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/LiftSolution.lean",
             "fragment": "L475"
           }
         }
@@ -416,7 +416,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.isClassicalAxisymmetricSolutionOn_liftFields",
-        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+        "module": "EulerBlowup.Boundary.Blowup.LiftSolution"
       },
       "role": "key",
       "extensions": {
@@ -432,7 +432,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/LiftSolution.lean",
             "fragment": "L682"
           }
         }
@@ -444,7 +444,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_axisymmetricFields",
-        "module": "Euler.BoundaryBlowup.Blowup.LiftSolution"
+        "module": "EulerBlowup.Boundary.Blowup.LiftSolution"
       },
       "role": "key",
       "extensions": {
@@ -460,7 +460,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/LiftSolution.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/LiftSolution.lean",
             "fragment": "L763"
           }
         }
@@ -472,7 +472,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_isGlobalWallSolution",
-        "module": "Euler.BoundaryBlowup.Blowup.Physical"
+        "module": "EulerBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
@@ -487,7 +487,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/Physical.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Physical.lean",
             "fragment": "L291"
           }
         }
@@ -499,7 +499,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates",
-        "module": "Euler.BoundaryBlowup.Blowup.FiniteTime"
+        "module": "EulerBlowup.Boundary.Blowup.FiniteTime"
       },
       "role": "key",
       "extensions": {
@@ -514,7 +514,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Blowup/FiniteTime.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/FiniteTime.lean",
             "fragment": "L96"
           }
         }

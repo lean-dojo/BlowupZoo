@@ -1,0 +1,791 @@
+{
+  "id": "informal-burgers:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The characteristics and the shock time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.117158, 0.083773, 0.491072, 0.060402]
+      },
+      "title": "Section 3: The characteristics and the shock time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.083773, 0.60823, 0.083773, 0.60823, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.442237, 0.119607, 0.442237, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def ConservationFootRelationOn\n    (a u₀ : ℝ → ℝ) (ξ : ℝ^2 → ℝ) (U : Set ℝ^2) : Prop :=\n  ∀ x ∈ U, x 1 = ξ x + x 0 * a (u₀ (ξ x))",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationSolutionFromFoot",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationSolutionFromFoot",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationSolutionFromFoot (u₀ : ℝ → ℝ) (ξ : ℝ^2 → ℝ) : ℝ^2 → ℝ :=\n  fun x ↦ u₀ (ξ x)",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationDenom",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationDenom",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationDenom (a u₀ : ℝ → ℝ) (ξ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=\n  1 + x 0 * deriv a (u₀ (ξ x)) * deriv u₀ (ξ x)",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L68"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_mul_conservationDenom",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.partialDeriv_mul_conservationDenom",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem partialDeriv_mul_conservationDenom {a u₀ : ℝ → ℝ} {ξ : ℝ^2 → ℝ}\n    (ha : Differentiable ℝ a) (hu₀ : Differentiable ℝ u₀) (i : Fin 2) (x : ℝ^2)\n    (hξ : DifferentiableAt ℝ ξ x)\n    (hrel : (fun y : ℝ^2 ↦ y 1) =ᶠ[𝓝 x] fun y ↦ ξ y + y 0 * a (u₀ (ξ y))) :\n    (∂[i] ξ) x * conservationDenom a u₀ ξ x =\n      (∂[i] (fun y : ℝ^2 ↦ y 1)) x - (∂[i] (fun y : ℝ^2 ↦ y 0)) x * a (u₀ (ξ x)) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.denom_ne_zero",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.denom_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ConservationFootRelationOn.denom_ne_zero {a u₀ : ℝ → ℝ} {ξ : ℝ^2 → ℝ} {U : Set ℝ^2}\n    (hrel : ConservationFootRelationOn a u₀ ξ U) (hU : IsOpen U) (ha : Differentiable ℝ a)\n    (hu₀ : Differentiable ℝ u₀) {x : ℝ^2} (hx : x ∈ U) (hξ : DifferentiableAt ℝ ξ x) :\n    conservationDenom a u₀ ξ x ≠ 0 := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.partialDeriv_space",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.partialDeriv_space",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ConservationFootRelationOn.partialDeriv_space {a u₀ : ℝ → ℝ} {ξ : ℝ^2 → ℝ} {U : Set ℝ^2}\n    (hrel : ConservationFootRelationOn a u₀ ξ U) (hU : IsOpen U) (ha : Differentiable ℝ a)\n    (hu₀ : Differentiable ℝ u₀) {x : ℝ^2} (hx : x ∈ U) (hξ : DifferentiableAt ℝ ξ x) :\n    (∂[(1 : Fin 2)] ξ) x = 1 / conservationDenom a u₀ ξ x := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.satisfies_pde_at",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.satisfies_pde_at",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ConservationFootRelationOn.satisfies_pde_at {a u₀ : ℝ → ℝ} {ξ : ℝ^2 → ℝ} {U : Set ℝ^2}\n    (hrel : ConservationFootRelationOn a u₀ ξ U) (hU : IsOpen U) (ha : Differentiable ℝ a)\n    (hu₀ : Differentiable ℝ u₀) {x : ℝ^2} (hx : x ∈ U) (hξ : DifferentiableAt ℝ ξ x) :\n    (∂[(0 : Fin 2)] (conservationSolutionFromFoot u₀ ξ)) x +\n        a (conservationSolutionFromFoot u₀ ξ x) *\n          (∂[(1 : Fin 2)] (conservationSolutionFromFoot u₀ ξ)) x = 0 := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockSet",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockSet",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def conservationShockSet (a u₀ : ℝ → ℝ) : Set ℝ :=\n  {t | 0 ≤ t ∧ ∃ ξ : ℝ, 1 + t * deriv a (u₀ ξ) * deriv u₀ ξ = 0}",
+            "line": 173
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L173"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def conservationShockTime (a u₀ : ℝ → ℝ) : WithTop ℝ :=\n  by\n    classical\n    exact\n      if (conservationShockSet a u₀).Nonempty then\n        ↑(sInf (conservationShockSet a u₀))\n      else\n        ⊤",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.bddBelow_conservationShockSet",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.bddBelow_conservationShockSet",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem bddBelow_conservationShockSet (a u₀ : ℝ → ℝ) :\n    BddBelow (conservationShockSet a u₀) :=",
+            "line": 195
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L195"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationDenom_ne_zero_of_lt_shockTime",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationDenom_ne_zero_of_lt_shockTime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationDenom_ne_zero_of_lt_shockTime (a u₀ : ℝ → ℝ) {t : ℝ}\n    (ht0 : 0 ≤ t) (ht : (t : WithTop ℝ) < conservationShockTime a u₀) :\n    ∀ ξ : ℝ, 1 + t * deriv a (u₀ ξ) * deriv u₀ ξ ≠ 0 := by",
+            "line": 201
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L201"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime_eq_of_isGLB",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime_eq_of_isGLB",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationShockTime_eq_of_isGLB {a u₀ : ℝ → ℝ} {m : ℝ}\n    (hm : IsGLB (Set.range fun ξ ↦ deriv a (u₀ ξ) * deriv u₀ ξ) m) (hneg : m < 0) :\n    conservationShockTime a u₀ = ((-1 / m : ℝ) : WithTop ℝ) := by",
+            "line": 226
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L226"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def odeBlowUpTime (p u₀ : ℝ) : ℝ :=\n  u₀ ^ (1 - p) / (p - 1)",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_two (u₀ : ℝ) : odeBlowUpTime 2 u₀ = u₀⁻¹ := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.partialDeriv_time",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.ConservationFootRelationOn.partialDeriv_time",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ConservationFootRelationOn.partialDeriv_time {a u₀ : ℝ → ℝ} {ξ : ℝ^2 → ℝ} {U : Set ℝ^2}\n    (hrel : ConservationFootRelationOn a u₀ ξ U) (hU : IsOpen U) (ha : Differentiable ℝ a)\n    (hu₀ : Differentiable ℝ u₀) {x : ℝ^2} (hx : x ∈ U) (hξ : DifferentiableAt ℝ ξ x) :\n    (∂[(0 : Fin 2)] ξ) x = -(a (u₀ (ξ x))) / conservationDenom a u₀ ξ x := by",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime_eq_top_of_nonneg",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationShockTime_eq_top_of_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationShockTime_eq_top_of_nonneg {a u₀ : ℝ → ℝ}\n    (h : ∀ ξ, 0 ≤ deriv a (u₀ ξ) * deriv u₀ ξ) :\n    conservationShockTime a u₀ = ⊤ := by",
+            "line": 264
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics.lean",
+            "fragment": "L264"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.le_conservationShockTime",
+        "module": "Burgers.ShockTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.le_conservationShockTime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_conservationShockTime {m : ℝ} (h : ∀ ξ, m ≤ deriv a (u₀ ξ) * deriv u₀ ξ)\n    (hm : m < 0) : ((-1 / m : ℝ) : WithTop ℝ) ≤ conservationShockTime a u₀ := by",
+            "line": 69
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/ShockTime.lean",
+            "fragment": "L69"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.conservationShockTime_le",
+        "module": "Burgers.ShockTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.conservationShockTime_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem conservationShockTime_le {ξ k : ℝ} (h : deriv a (u₀ ξ) * deriv u₀ ξ ≤ k) (hk : k < 0) :\n    conservationShockTime a u₀ ≤ ((-1 / k : ℝ) : WithTop ℝ) := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/ShockTime.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.not_exists_global_solution",
+        "module": "Burgers.ShockTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.not_exists_global_solution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_exists_global_solution (ha : ContDiff ℝ 1 a) (hu₀ : Differentiable ℝ u₀) {ξ : ℝ}\n    (h : deriv a (u₀ ξ) * deriv u₀ ξ < 0) :\n    ¬ ∃ v : ℝ^2 → ℝ, (∀ p : ℝ^2, 0 ≤ p 0 → ContDiffAt ℝ 1 v p) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → (∂[(0 : Fin 2)] v) p + a (v p) * (∂[(1 : Fin 2)] v) p = 0) ∧\n      ∀ x, v !₂[0, x] = u₀ x := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/ShockTime.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.neg_three_mul_sqrt_three_div_eight_le",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.neg_three_mul_sqrt_three_div_eight_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem neg_three_mul_sqrt_three_div_eight_le (x : ℝ) :\n    -3 * √3 / 8 ≤ -2 * x / (1 + x ^ 2) ^ 2 := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.slope_inv_one_add_sq_sqrt_three_div_three",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.slope_inv_one_add_sq_sqrt_three_div_three",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem slope_inv_one_add_sq_sqrt_three_div_three :\n    -2 * (√3 / 3) / (1 + (√3 / 3) ^ 2) ^ 2 = -3 * √3 / 8 := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.shockTime_inv_one_add_sq",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.shockTime_inv_one_add_sq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem shockTime_inv_one_add_sq :\n    conservationShockTime id (fun x : ℝ ↦ (1 + x ^ 2)⁻¹) = ((8 * √3 / 9 : ℝ) : WithTop ℝ) ∧\n      (1.5396 < 8 * √3 / 9 ∧ 8 * √3 / 9 < 1.5397) ∧\n      Tendsto (fun t ↦ ‖(∂[(1 : Fin 2)]\n          (conservationClassicalSolution id fun x : ℝ ↦ (1 + x ^ 2)⁻¹))\n        !₂[t, √3 / 3 + t * (1 + (√3 / 3) ^ 2)⁻¹]‖) (𝓝[<] (8 * √3 / 9)) atTop := by",
+            "line": 104
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L104"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.sineExpCos",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.sineExpCos",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def sineExpCos (x : ℝ) : ℝ :=\n  ∑ k ∈ range 17, (sineExpCosValues.getD k 0 : ℝ) * Real.sin (k * x)",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.sineExpCosSlope_ge",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.sineExpCosSlope_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sineExpCosSlope_ge (x : ℝ) : -1.000000000001 ≤ sineExpCosSlope x := by",
+            "line": 203
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L203"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.sineExpCosSlope_pi_div_two_lt",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.sineExpCosSlope_pi_div_two_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sineExpCosSlope_pi_div_two_lt : sineExpCosSlope (Real.pi / 2) < -1 := by",
+            "line": 227
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L227"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.exists_forall_sineExpCosSlope_le",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.exists_forall_sineExpCosSlope_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_forall_sineExpCosSlope_le : ∃ ξ₀, ∀ x, sineExpCosSlope ξ₀ ≤ sineExpCosSlope x := by",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.abs_sineExpCos_le",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.abs_sineExpCos_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_sineExpCos_le (x : ℝ) : |sineExpCos x| ≤ 1.8313 := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Burgers.shockTime_sineExpCos",
+        "module": "Burgers.Data"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Burgers.shockTime_sineExpCos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem shockTime_sineExpCos :\n    ∃ ξ₀ T : ℝ, 0.999999999999 < T ∧ T < 1 ∧\n      conservationShockTime id sineExpCos = (T : WithTop ℝ) ∧\n      (∀ p, |conservationClassicalSolution id sineExpCos p| ≤ 1.8313) ∧\n      Tendsto (fun t ↦ ‖(∂[(1 : Fin 2)] (conservationClassicalSolution id sineExpCos))\n        !₂[t, ξ₀ + t * sineExpCos ξ₀]‖) (𝓝[<] T) atTop := by",
+            "line": 242
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Burgers/Data.lean",
+            "fragment": "L242"
+          }
+        }
+      }
+    }
+  ]
+}

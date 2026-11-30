@@ -1,0 +1,629 @@
+{
+  "id": "informal-euler-forced:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Swirl plays temperature: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116516, 0.286194, 0.321998, 0.060401]
+      },
+      "title": "Section 3: Swirl plays temperature",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.286194, 0.438514, 0.286194, 0.438514, 0.317075, 0.153798, 0.317075],
+            [0.116516, 0.322027, 0.366279, 0.322027, 0.366279, 0.346595, 0.116516, 0.346595]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.RingGeom",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.RingGeom",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure RingGeom where\n  /-- Distance of the ring's centre circle from the symmetry axis. -/\n  r₀ : ℝ\n  /-- Height of the ring along the axis. -/\n  z₀ : ℝ\n  /-- Radius of the core disc in meridional coordinates. -/\n  R₀ : ℝ\n  /-- The ring radius is positive. -/\n  r₀_pos : 0 < r₀\n  /-- The core radius is positive. -/\n  R₀_pos : 0 < R₀\n  /-- The core is at most a quarter of the ring radius, which keeps it away from the axis. -/\n  R₀_le : R₀ ≤ r₀ / 4\n  /-- The core has radius at least 1, the scale of the planar construction. -/\n  one_le_R₀ : 1 ≤ R₀",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.merid",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.merid",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def merid (g : RingGeom) (y : R3) : R2 := !₂[y 2 - g.z₀, cylR y - g.r₀]",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.resGam",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.resGam",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def resGam (K : (R2 → ℝ) → (R2 → R2)) (Γ Om : ℝ → R2 → ℝ) (t : ℝ) (x : R2) : ℝ :=\n  pdt Γ t x + advect (K (Om t)) (Γ t) x",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.resOm",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.resOm",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def resOm (r₀ : ℝ) (K : (R2 → ℝ) → (R2 → R2)) (Γ Om : ℝ → R2 → ℝ) (t : ℝ) (x : R2) : ℝ :=\n  pdt Om t x + advect (K (Om t)) (Om t) x - (K (Om t) x 1 / rr r₀ x) * Om t x\n    - (rr r₀ x)⁻¹ ^ 3 * pd 0 (fun y ↦ (Γ t y) ^ 2) x",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.torque",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.torque",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def torque (g : RingGeom) (Γ : R2 → ℝ) (x : R2) : ℝ := (g.rad x)⁻¹ ^ 3 * pd 0 (fun y ↦ Γ y ^ 2) x",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.kappaEff",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.kappaEff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def kappaEff (g : RingGeom) (Γb : R2 → ℝ) (x : R2) : ℝ := 2 * Γb x / g.rad x ^ 3",
+            "line": 275
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L275"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.gammaLt",
+        "module": "EulerBlowup.Geometry.Ledger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.gammaLt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gammaLt (Γb : R2 → ℝ) (Γ : ℕ → ℝ → R2 → ℝ) (m : ℕ) (t : ℝ) (x : R2) : ℝ :=\n  Γb x + ∑ i ∈ range m, Γ i t x",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Ledger.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.fGamma",
+        "module": "EulerBlowup.Geometry.Ledger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.fGamma",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def fGamma (Γb : R2 → ℝ) (vSt : ℝ → R2 → R2) (v : ℕ → ℝ → R2 → R2) (Γ : ℕ → ℝ → R2 → ℝ) (m : ℕ)\n    (t : ℝ) (x : R2) : ℝ :=\n  pdt (Γ m) t x + advect (Tower.velLt vSt v (m + 1) t) (Γ m t) x +\n    advect (v m t) (gammaLt Γb Γ m t) x",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Ledger.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.fOmega",
+        "module": "EulerBlowup.Geometry.Ledger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.fOmega",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def fOmega (g : RingGeom) (Γb : R2 → ℝ) (vSt : ℝ → R2 → R2) (omSt : ℝ → R2 → ℝ)\n    (v : ℕ → ℝ → R2 → R2) (Γ om : ℕ → ℝ → R2 → ℝ) (m : ℕ) (t : ℝ) (x : R2) : ℝ :=\n  pdt (om m) t x + advect (Tower.velLt vSt v (m + 1) t) (om m t) x +\n    advect (v m t) (Tower.omegaLt omSt om m t) x -\n    (Tower.velLt vSt v (m + 1) t x) 1 / g.rad x * om m t x -\n    (v m t x) 1 / g.rad x * Tower.omegaLt omSt om m t x -\n    (g.rad x)⁻¹ ^ 3 * pd 0 (fun y ↦ 2 * gammaLt Γb Γ m t y * Γ m t y + Γ m t y ^ 2) x",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Ledger.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Tower.sum_fOmega_eq",
+        "module": "EulerBlowup.Geometry.Ledger"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Tower.sum_fOmega_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sum_fOmega_eq (g : RingGeom) (Γb : R2 → ℝ) (vSt : ℝ → R2 → R2) (omSt : ℝ → R2 → ℝ)\n    (v : ℕ → ℝ → R2 → R2) (Γ om : ℕ → ℝ → R2 → ℝ) (n : ℕ) (t : ℝ) (x : R2)\n    (hωt : ∀ i < n, DifferentiableWithinAt ℝ (fun τ ↦ om i τ x) (Ici 0) t)\n    (hωx : ∀ i < n, DifferentiableAt ℝ (om i t) x)\n    (hΓx : ∀ i < n, DifferentiableAt ℝ (Γ i t) x) (hΓb : DifferentiableAt ℝ Γb x)\n    (hstt : DifferentiableWithinAt ℝ (fun τ ↦ omSt τ x) (Ici 0) t)\n    (hstx : DifferentiableAt ℝ (omSt t) x) :\n    ∑ m ∈ range n, fOmega g Γb vSt omSt v Γ om m t x =\n      pdt (Tower.omegaLt omSt om n) t x +\n        advect (Tower.velLt vSt v n t) (Tower.omegaLt omSt om n t) x\n        - (Tower.velLt vSt v n t x) 1 / g.rad x * Tower.omegaLt omSt om n t x\n        - torque g (gammaLt Γb Γ n t) x - rSteer g Γb vSt omSt t x := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Ledger.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.ReducedSystem.PsiSt",
+        "module": "EulerBlowup.Steering.Flow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.ReducedSystem.PsiSt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def PsiSt (g : RingGeom) (η : ℝ → ℝ) (xc : ℝ → R2) (ψ : ℝ → ℝ) (t : ℝ) (y : R2) : ℝ :=\n  -(deriv ψ t) * g.rc xc t * ReducedSystem.steerH η g.R₀ (y - xc t)",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Steering/Flow.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.ReducedSystem.SteerCutoff",
+        "module": "EulerBlowup.Steering.Flow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.ReducedSystem.SteerCutoff",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure SteerCutoff (η : ℝ → ℝ) : Prop where\n  /-- The cutoff is smooth. -/\n  smooth : ContDiff ℝ ∞ η\n  /-- It equals 1 on `|r| ≤ 1/2`. -/\n  one_on : ∀ r : ℝ, |r| ≤ 1 / 2 → η r = 1\n  /-- It vanishes on `|r| ≥ 1`. -/\n  zero_off : ∀ r : ℝ, 1 ≤ |r| → η r = 0",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Steering/Flow.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.ReducedSystem.vSt_localized_divFree",
+        "module": "EulerBlowup.Steering.Flow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.ReducedSystem.vSt_localized_divFree",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vSt_localized_divFree (g : RingGeom) (η : ℝ → ℝ) (hη : SteerCutoff η) (xc : ℝ → R2)\n    (ψ : ℝ → ℝ) (t : ℝ)\n    (hxc : ‖xc t‖ ≤ g.r₀ / 2) :\n    (ContDiff ℝ ∞ (vSt g η xc ψ t) ∧\n      (∀ y : R2, g.R₀ ≤ ‖y - xc t‖ → vSt g η xc ψ t y = 0) ∧\n      (∀ y : R2, ‖y - xc t‖ ≤ g.R₀ → g.r₀ / 4 ≤ g.rad y) ∧\n      (∀ y : R2, pd 0 (fun z ↦ g.rad z * (vSt g η xc ψ t z) 0) y\n          + pd 1 (fun z ↦ g.rad z * (vSt g η xc ψ t z) 1) y = 0)) ∧\n    (Axisymmetric (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) ∧\n      (∀ Y : R3, div3 (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) Y = 0) ∧\n      ContDiff ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) ∧\n      (∀ Y : R3, g.R₀ < ‖merid g Y - xc t‖ → liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t) Y = 0)) := by",
+            "line": 299
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Steering/Flow.lean",
+            "fragment": "L299"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.ReducedSystem.fPhiSt",
+        "module": "EulerBlowup.Steering.Flow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.ReducedSystem.fPhiSt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def fPhiSt (g : RingGeom) (η : ℝ → ℝ) (xc : ℝ → R2) (ψ : ℝ → ℝ) (Γbar : R2 → ℝ) (t : ℝ)\n    (y : R2) : ℝ :=\n  advect (vSt g η xc ψ t) Γbar y / g.rad y",
+            "line": 117
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Steering/Flow.lean",
+            "fragment": "L117"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.halfPlane",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.halfPlane",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def halfPlane (r₀ : ℝ) : Set R2 := {x | -r₀ < x 1}",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.AdmSrc",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.AdmSrc",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def AdmSrc (r₀ : ℝ) (f : R2 → ℝ) : Prop :=\n  ContDiff ℝ ∞ f ∧ HasCompactSupport f ∧ tsupport f ⊆ halfPlane r₀",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.streamVel",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.streamVel",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def streamVel (r₀ : ℝ) (Ψ : R2 → ℝ) (x : R2) : R2 := -((rr r₀ x)⁻¹) • perpGrad Ψ x",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.Lop",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.Lop",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Lop (r₀ : ℝ) (Ψ : R2 → ℝ) (x : R2) : ℝ :=\n  pd 1 (pd 1 Ψ) x - (rr r₀ x)⁻¹ * pd 1 Ψ x + pd 0 (pd 0 Ψ) x",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.KaxiFacts",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.KaxiFacts",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure KaxiFacts (r₀ : ℝ) (K : (R2 → ℝ) → (R2 → R2)) : Prop where\n  /-- `K` is linear on admissible sources. -/\n  linear : ∀ f g : R2 → ℝ, ∀ a b : ℝ, AdmSrc r₀ f → AdmSrc r₀ g →\n    K (a • f + b • g) = a • K f + b • K g\n  /-- `K f` is smooth on the half-plane for every admissible source `f`. -/\n  smooth : ∀ f : R2 → ℝ, AdmSrc r₀ f → ContDiffOn ℝ ∞ (K f) (halfPlane r₀)\n  /-- `K f` is the velocity of a stream function `Ψ`, smooth on the half-plane, with\n  `-Lop r₀ Ψ = r f`. -/\n  stream : ∀ f : R2 → ℝ, AdmSrc r₀ f → ∃ Ψ : R2 → ℝ, ContDiffOn ℝ ∞ Ψ (halfPlane r₀) ∧\n    (∀ x ∈ halfPlane r₀, K f x = streamVel r₀ Ψ x) ∧\n    (∀ x ∈ halfPlane r₀, -Lop r₀ Ψ x = rr r₀ x * f x)\n  /-- For sources supported in a disc of radius `R₀ < r₀`, each `C^j` norm of `K f` on the\n  half-plane is bounded by a constant times the `C^j` norm of `f`. -/\n  cbound : ∀ R₀ : ℝ, R₀ < r₀ → ∀ j : ℕ, ∃ C : ℝ≥0, ∀ f : R2 → ℝ,\n    IsSmoothSupportedIn (closedBall (0 : R2) R₀) f → ∀ i : Fin 2,\n      Analysis.cnormOn (halfPlane r₀) j (fun x ↦ K f x i) ≤ C * cnorm j f\n  /-- The same `C^j` bound for `K (h / r)` in terms of the `C^j` norm of `h`. -/\n  cbound_div : ∀ R₀ : ℝ, R₀ < r₀ → ∀ j : ℕ, ∃ C : ℝ≥0, ∀ h : R2 → ℝ,\n    IsSmoothSupportedIn (closedBall (0 : R2) R₀) h → ∀ i : Fin 2,\n      Analysis.cnormOn (halfPlane r₀) j (fun x ↦ K (fun y ↦ h y / rr r₀ y) x i) ≤ C * cnorm j h\n  /-- For an admissible stream function `Ψ`, `K` applied to `-Lop Ψ / r` gives back the velocity of\n  `Ψ`. -/\n  rep : ∀ Ψ : R2 → ℝ, AdmSrc r₀ Ψ →\n    ∀ x ∈ halfPlane r₀, K (fun y ↦ -((rr r₀ y)⁻¹ * Lop r₀ Ψ y)) x = streamVel r₀ Ψ x\n  /-- For sources supported in a disc of radius `R₀ < r₀`, `|f| ≤ M` gives `‖K f‖ ≤ C M` on the\n  half-plane. -/\n  sup_le : ∀ R₀ : ℝ, R₀ < r₀ → ∃ C : ℝ, ∀ f : R2 → ℝ,\n    IsSmoothSupportedIn (closedBall (0 : R2) R₀) f →\n    ∀ M : ℝ, (∀ y, |f y| ≤ M) → ∀ x ∈ halfPlane r₀, ‖K f x‖ ≤ C * M\n  /-- For a vorticity smooth in `(t, x)` and supported in a fixed disc, `K ω` is smooth in `(t, x)`\n  on `[0, T) × halfPlane r₀` and commutes with the time derivative. -/\n  param : ∀ (T R₀ : ℝ), R₀ < r₀ → ∀ Om : ℝ → R2 → ℝ,\n    ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Om z.1 z.2) (Ico 0 T ×ˢ univ) →\n    (∀ t ∈ Ico 0 T, tsupport (Om t) ⊆ closedBall (0 : R2) R₀) →\n      ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ K (Om z.1) z.2) (Ico 0 T ×ˢ halfPlane r₀) ∧\n      ∀ t ∈ Ico 0 T, ∀ x ∈ halfPlane r₀, ∀ i : Fin 2,\n        pdt (fun τ y ↦ K (Om τ) y i) t x = K (fun y ↦ pdt Om t y) x i",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.KaxiFacts.curl_eq",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.KaxiFacts.curl_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem KaxiFacts.curl_eq {r₀ : ℝ} {K : (R2 → ℝ) → (R2 → R2)} (hK : KaxiFacts r₀ K)\n    (f : R2 → ℝ) (hf : AdmSrc r₀ f) : ∀ x ∈ halfPlane r₀, curl2 (K f) x = f x := by",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring3D.KaxiFacts.div_eq",
+        "module": "EulerBlowup.Geometry.Merid"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring3D.KaxiFacts.div_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem KaxiFacts.div_eq {r₀ : ℝ} {K : (R2 → ℝ) → (R2 → R2)} (hK : KaxiFacts r₀ K)\n    (f : R2 → ℝ) (hf : AdmSrc r₀ f) : ∀ x ∈ halfPlane r₀, div2 (K f) x = -(K f x 1) / rr r₀ x := by",
+            "line": 242
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Merid.lean",
+            "fragment": "L242"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.div_vOfPsi",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.div_vOfPsi",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem div_vOfPsi (g : RingGeom) (Ψ : R2 → ℝ) (x : R2) (hΨ : ContDiffAt ℝ 2 Ψ x)\n    (hr : g.rad x ≠ 0) :\n    div2 (vOfPsi g Ψ) x = -((vOfPsi g Ψ x) 1) / g.rad x := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    }
+  ]
+}

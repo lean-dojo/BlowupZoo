@@ -7,6 +7,6 @@ where it is the file literature/informal/openai-euler.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-390284 bytes, sha256 806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc.
+359523 bytes, sha256 e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57.
 
 SPDX-License-Identifier: Apache-2.0

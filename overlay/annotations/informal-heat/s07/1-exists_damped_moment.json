@@ -1,0 +1,172 @@
+{
+  "id": "informal-heat:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, Kaplan's bound: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.475112, 0.225175, 0.060401]
+      },
+      "title": "Section 7: Kaplan's bound",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.475112, 0.342333, 0.475112, 0.342333, 0.505992, 0.153798, 0.505992],
+            [0.117158, 0.510945, 0.300568, 0.510945, 0.300568, 0.535513, 0.117158, 0.535513]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.exists_damped_moment",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.exists_damped_moment",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem exists_damped_moment\n    {g w : ℝ^n → ℝ} {u : ℝ → ℝ^n → ℝ} {lambda L m T T₁ : ℝ}\n    (hu : IsInteriorDirichletSquareSolution Ω T₁ g u)\n    (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (hb : Bornology.IsBounded Ω)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) (hwpos : ∀ x ∈ Ω, 0 ≤ w x)\n    (hunit : ∫ x in Ω, w x = 1)\n    (heigen : ∀ x ∈ Ω, laplacian w x = -lambda * w x)\n    (hlambda : 0 < lambda) (hg : ∀ x ∈ Ω, 0 ≤ g x)\n    (hlambdaL : lambda < L) (hLm : L < m) (hmM : m < ∫ x in Ω, w x * g x)\n    (hT : 0 < T) (hTT : T < T₁) :\n    ∃ y : ℝ → ℝ, ContinuousOn y (Icc 0 T) ∧\n      (∀ a ∈ Ioc 0 T, AbsolutelyContinuousOnInterval y a T) ∧ m ≤ y 0 ∧\n      (∀ᵐ t ∂volume.restrict (Ioc 0 T), 0 ≤ y t) ∧\n  …",
+            "line": 76,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletBlowup.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.le_of_continuousOn_deriv_pos_at_level",
+        "module": "PDE.Analysis.Calculus.AbsolutelyContinuous.PowerGrowth"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.le_of_continuousOn_deriv_pos_at_level",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_of_continuousOn_deriv_pos_at_level\n    {y : ℝ → ℝ} {T k : ℝ} (hy : ContinuousOn y (Icc 0 T)) (hzero : k < y 0)\n    (hd : ∀ t ∈ Ioo 0 T, DifferentiableAt ℝ y t)\n    (hlevel : ∀ t ∈ Ioo 0 T, y t = k → 0 < deriv y t) :\n    ∀ t ∈ Ico 0 T, k ≤ y t := by",
+            "line": 340
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/AbsolutelyContinuous/PowerGrowth.lean",
+            "fragment": "L340"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.lifespan_le",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.lifespan_le\n    {g w : ℝ^n → ℝ} {u : ℝ → ℝ^n → ℝ} {lambda T : ℝ}\n    (hu : IsInteriorDirichletSquareSolution Ω T g u)\n    (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (hb : Bornology.IsBounded Ω)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) (hwpos : ∀ x ∈ Ω, 0 ≤ w x)\n    (hunit : ∫ x in Ω, w x = 1)\n    (heigen : ∀ x ∈ Ω, laplacian w x = -lambda * w x)\n    (hlambda : 0 < lambda) (hg : ∀ x ∈ Ω, 0 ≤ g x)\n    (hlarge : lambda < ∫ x in Ω, w x * g x) :\n    T ≤ lambda⁻¹ * Real.log ((∫ x in Ω, w x * g x) / ((∫ x in Ω, w x * g x) - lambda)) := by",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletBlowup.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.not_global_interior_square_solution",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.not_global_interior_square_solution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_global_interior_square_solution\n    {g w : ℝ^n → ℝ} {lambda : ℝ}\n    (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (hb : Bornology.IsBounded Ω)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) (hwpos : ∀ x ∈ Ω, 0 ≤ w x)\n    (hunit : ∫ x in Ω, w x = 1)\n    (heigen : ∀ x ∈ Ω, laplacian w x = -lambda * w x)\n    (hlambda : 0 < lambda) (hg : ∀ x ∈ Ω, 0 ≤ g x)\n    (hlarge : lambda < ∫ x in Ω, w x * g x) :\n    ¬ ∀ T : ℝ, 0 < T → ∃ u, IsInteriorDirichletSquareSolution Ω T g u := by",
+            "line": 257
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletBlowup.lean",
+            "fragment": "L257"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.not_global_square_solution_of_contDiffOn",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.not_global_square_solution_of_contDiffOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_global_square_solution_of_contDiffOn\n    {g w : ℝ^n → ℝ} {lambda : ℝ}\n    (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (hb : Bornology.IsBounded Ω)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) (hwpos : ∀ x ∈ Ω, 0 ≤ w x)\n    (hunit : ∫ x in Ω, w x = 1)\n    (heigen : ∀ x ∈ Ω, laplacian w x = -lambda * w x)\n    (hlambda : 0 < lambda) (hg : ∀ x ∈ Ω, 0 ≤ g x)\n    (hlarge : lambda < ∫ x in Ω, w x * g x) :\n    ¬ ∀ T : ℝ, 0 < T → ∃ u : ℝ → ℝ^n → ℝ,\n      ContinuousOn u.uncurry (Icc 0 T ×ˢ closure Ω) ∧\n      ContDiffOn ℝ 2 u.uncurry (Ioo 0 T ×ˢ Ω) ∧\n      (∀ t ∈ Ioo 0 T, ∀ x ∈ Ω,\n        deriv (fun r ↦ u r x) t - laplacian (u t) x = u t x ^ 2) ∧\n  …",
+            "line": 279,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletBlowup.lean",
+            "fragment": "L279"
+          }
+        }
+      }
+    }
+  ]
+}

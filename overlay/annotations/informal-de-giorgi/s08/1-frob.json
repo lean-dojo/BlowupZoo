@@ -1,0 +1,413 @@
+{
+  "id": "informal-de-giorgi:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The notions of the statement: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.116516, 0.485971, 0.379898, 0.060402]
+      },
+      "title": "Section 8: The notions of the statement",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.485971, 0.496414, 0.485971, 0.496414, 0.516852, 0.153798, 0.516852],
+            [0.116516, 0.521805, 0.394657, 0.521805, 0.394657, 0.546373, 0.116516, 0.546373]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def frob {n m : ℕ} (ξ η : (ℝ^n) →L[ℝ] ℝ^m) : ℝ :=\n  ∑ i, ⟪ξ (EuclideanSpace.single i 1), η (EuclideanSpace.single i 1)⟫_ℝ",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Legendre {n m : ℕ} (A : Coeff n m) (lam Lam : ℝ) : Prop where\n  /-- `A(x)` is additive in its first argument. -/\n  add_left : ∀ x ξ₁ ξ₂ η, A x (ξ₁ + ξ₂) η = A x ξ₁ η + A x ξ₂ η\n  /-- `A(x)` is homogeneous in its first argument. -/\n  smul_left : ∀ x (t : ℝ) ξ η, A x (t • ξ) η = t * A x ξ η\n  /-- `A(x)` is additive in its second argument. -/\n  add_right : ∀ x ξ η₁ η₂, A x ξ (η₁ + η₂) = A x ξ η₁ + A x ξ η₂\n  /-- `A(x)` is homogeneous in its second argument. -/\n  smul_right : ∀ x (t : ℝ) ξ η, A x ξ (t • η) = t * A x ξ η\n  /-- Every coefficient is a measurable function of the point. -/\n  measurable : ∀ ξ η, Measurable fun x ↦ A x ξ η\n  /-- Ellipticity: `lam |ξ|² ≤ A(x)(ξ, ξ)`. -/\n  lower : ∀ x ξ, lam * frob ξ ξ ≤ A x ξ ξ\n  /-- Boundedness: `|A(x)(ξ, η)| ≤ Lam |ξ| |η|`. -/\n  upper : ∀ x ξ η, |A x ξ η| ≤ Lam * (√(frob ξ ξ) * √(frob η η))",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.HasWeakGradient",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.HasWeakGradient",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HasWeakGradient {n m : ℕ} (Ω : Set (ℝ^n)) (u : (ℝ^n) → ℝ^m)\n    (G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : Prop where\n  /-- `u` is locally integrable on `Ω`. -/\n  locallyIntegrable : LocallyIntegrableOn u Ω\n  /-- `G` is locally integrable on `Ω`. -/\n  locallyIntegrable_gradient : LocallyIntegrableOn G Ω\n  /-- Integration by parts against every test function, in every coordinate direction. -/\n  integral_eq : ∀ φ : (ℝ^n) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →\n    ∀ i : Fin n, ∫ x in Ω, fderiv ℝ φ x (EuclideanSpace.single i 1) • u x =\n      -∫ x in Ω, φ x • G x (EuclideanSpace.single i 1)",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsWeakSolution",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsWeakSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsWeakSolution {n m : ℕ} (Ω : Set (ℝ^n)) (A : Coeff n m) (u : (ℝ^n) → ℝ^m)\n    (G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : Prop where\n  /-- `G` is the weak gradient of `u` on `Ω`. -/\n  weakGradient : HasWeakGradient Ω u G\n  /-- `u` is square integrable on `Ω`. -/\n  memLp : MemLp u 2 (volume.restrict Ω)\n  /-- The gradient is square integrable on `Ω`. -/\n  memLp_gradient : MemLp G 2 (volume.restrict Ω)\n  /-- The integrand of the weak equation is integrable. -/\n  integrable : ∀ φ : (ℝ^n) → ℝ^m, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →\n    IntegrableOn (fun x ↦ A x (G x) (fderiv ℝ φ x)) Ω\n  /-- The weak equation. -/\n  equation : ∀ φ : (ℝ^n) → ℝ^m, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →\n    ∫ x in Ω, A x (G x) (fderiv ℝ φ x) = 0",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.MemH10",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.MemH10",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def MemH10 {n m : ℕ} (U : Set (ℝ^n)) (ψ : (ℝ^n) → ℝ^m) (H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : Prop :=\n  MemLp ψ 2 (volume.restrict U) ∧ MemLp H 2 (volume.restrict U) ∧\n    ∃ φ : ℕ → (ℝ^n) → ℝ^m,\n      (∀ k, ContDiff ℝ ∞ (φ k) ∧ HasCompactSupport (φ k) ∧ tsupport (φ k) ⊆ U) ∧\n      Tendsto (fun k ↦ eLpNorm (fun x ↦ ψ x - φ k x) 2 (volume.restrict U)) atTop (𝓝 0) ∧\n      Tendsto (fun k ↦ eLpNorm (fun x ↦ H x - fderiv ℝ (φ k) x) 2 (volume.restrict U)) atTop (𝓝 0)",
+            "line": 142
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L142"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsMinimizer",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsMinimizer",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsMinimizer {n m : ℕ} (Ω : Set (ℝ^n)) (A : Coeff n m)\n    (G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : Prop where\n  /-- The energy density of `u` is integrable. -/\n  integrable : IntegrableOn (fun x ↦ A x (G x) (G x)) Ω\n  /-- The energy density of `u + ψ` is integrable on `U`. -/\n  integrable_add : ∀ U ⊆ Ω, IsOpen U → ∀ ψ H, MemH10 U ψ H →\n    IntegrableOn (fun x ↦ A x (G x + H x) (G x + H x)) U\n  /-- On `U` the energy of `u` is at most that of `u + ψ`. -/\n  le : ∀ U ⊆ Ω, IsOpen U → ∀ ψ H, MemH10 U ψ H →\n    ∫ x in U, A x (G x) (G x) ≤ ∫ x in U, A x (G x + H x) (G x + H x)",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.UnboundedNear",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.UnboundedNear",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def UnboundedNear {n m : ℕ} (u : (ℝ^n) → ℝ^m) (x₀ : ℝ^n) : Prop :=\n  ∀ ε > 0, ∀ M : ℝ, ¬ ∀ᵐ x ∂volume.restrict (ball x₀ ε), ‖u x‖ ≤ M",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.outer",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.outer",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def outer {n : ℕ} (x : ℝ^n) : (ℝ^n) →L[ℝ] ℝ^n :=\n  InnerProductSpace.rankOne ℝ x x",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.radial",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.radial",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def radial {n : ℕ} (γ : ℝ) (x : ℝ^n) : ℝ^n :=\n  ‖x‖ ^ (-γ) • x",
+            "line": 176
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L176"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.radialGrad",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.radialGrad",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def radialGrad {n : ℕ} (γ : ℝ) (x : ℝ^n) : (ℝ^n) →L[ℝ] ℝ^n :=\n  ‖x‖ ^ (-γ) • (ContinuousLinearMap.id ℝ (ℝ^n) - (γ / ‖x‖ ^ 2) • outer x)",
+            "line": 180
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L180"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.weight",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.weight",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def weight {n : ℕ} (a c : ℝ) (x : ℝ^n) : (ℝ^n) →L[ℝ] ℝ^n :=\n  a • ContinuousLinearMap.id ℝ (ℝ^n) + (c / ‖x‖ ^ 2) • outer x",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.coeff",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.coeff",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def coeff {n : ℕ} (a c : ℝ) : Coeff n n :=\n  fun x ξ η ↦ frob ξ η + frob (weight a c x) ξ * frob (weight a c x) η",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.exponent",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.exponent",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def DeGiorgi.exponent (n : ℕ) : ℝ :=\n  n / 2 * (1 - 1 / √((2 * n - 2) ^ 2 + 1))",
+            "line": 193
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L193"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.HasWeakGradient.ae_eq",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.HasWeakGradient.ae_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasWeakGradient.ae_eq (Ω : Opens (ℝ^n)) {u : ℝ^n → ℝ^m} {G G' : ℝ^n → ℝ^n →L[ℝ] ℝ^m}\n    (h : HasWeakGradient (Ω : Set (ℝ^n)) u G) (h' : HasWeakGradient (Ω : Set (ℝ^n)) u G') :\n    ∀ᵐ x ∂volume.restrict (Ω : Set (ℝ^n)), G x = G' x := by",
+            "line": 258
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L258"
+          }
+        }
+      }
+    }
+  ]
+}

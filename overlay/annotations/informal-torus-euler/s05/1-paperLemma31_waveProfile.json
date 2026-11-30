@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 6,
-        "rect": [0.11625, 0.74424, 0.473602, 0.060403]
+        "rect": [0.11625, 0.197678, 0.473602, 0.060404]
       },
       "title": "Section 5: Confining the wave to a few particles",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.153798, 0.74424, 0.589852, 0.74424, 0.589852, 0.775121, 0.153798, 0.775121],
-            [0.11625, 0.780075, 0.362859, 0.780075, 0.362859, 0.804643, 0.11625, 0.804643]
+            [0.153798, 0.197678, 0.589852, 0.197678, 0.589852, 0.228559, 0.153798, 0.228559],
+            [0.11625, 0.233513, 0.362859, 0.233513, 0.362859, 0.258082, 0.11625, 0.258082]
           ]
         }
       }

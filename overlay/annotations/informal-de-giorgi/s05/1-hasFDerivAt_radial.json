@@ -1,0 +1,683 @@
+{
+  "id": "informal-de-giorgi:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The map and its gradient: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.083773, 0.337952, 0.060402]
+      },
+      "title": "Section 5: The map and its gradient",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.083773, 0.45511, 0.083773, 0.45511, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.377191, 0.119607, 0.377191, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.hasFDerivAt_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.hasFDerivAt_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasFDerivAt_radial (γ : ℝ) {x : ℝ^n} (hx : x ≠ 0) :\n    HasFDerivAt (radial γ) (radialGrad γ x) x := by",
+            "line": 84
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L84"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.contDiffAt_radial_apply",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.contDiffAt_radial_apply",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiffAt_radial_apply (γ : ℝ) (j : Fin n) {x : ℝ^n} (hx : x ≠ 0) {k : WithTop ℕ∞} :\n    ContDiffAt ℝ k (fun y ↦ radial γ y j) x := by",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.radialGrad_symm",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.radialGrad_symm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialGrad_symm (γ : ℝ) (x : ℝ^n) (i j : Fin n) :\n    radialGrad γ x (EuclideanSpace.single i 1) j =\n      radialGrad γ x (EuclideanSpace.single j 1) i := by",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.radialGrad_apply_self",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.radialGrad_apply_self",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialGrad_apply_self (γ : ℝ) {x : ℝ^n} (hx : x ≠ 0) :\n    radialGrad γ x x = (‖x‖ ^ (-γ) * (1 - γ)) • x := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob_id_radialGrad",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob_id_radialGrad",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frob_id_radialGrad (γ : ℝ) {x : ℝ^n} (hx : x ≠ 0) :\n    frob (ContinuousLinearMap.id ℝ (ℝ^n)) (radialGrad γ x) = (n - γ) * ‖x‖ ^ (-γ) := by",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.radialGrad_zero",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.radialGrad_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem radialGrad_zero (hγ : γ ≠ 0) : radialGrad γ (0 : ℝ^n) = 0 := by",
+            "line": 130
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L130"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.norm_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.norm_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_radial (γ : ℝ) {x : ℝ^n} (hx : x ≠ 0) : ‖radial γ x‖ = ‖x‖ ^ (1 - γ) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.norm_radial_le",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.norm_radial_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_radial_le (γ : ℝ) (x : ℝ^n) : ‖radial γ x‖ ≤ ‖x‖ ^ (1 - γ) := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.norm_radialGrad_le",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.norm_radialGrad_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem norm_radialGrad_le (γ : ℝ) (x : ℝ^n) : ‖radialGrad γ x‖ ≤ (1 + |γ|) * ‖x‖ ^ (-γ) := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.locallyIntegrable_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.locallyIntegrable_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem locallyIntegrable_radial (hn : 1 ≤ n) (hγ : γ < n) :\n    LocallyIntegrable (radial (n := n) γ) := by",
+            "line": 224
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L224"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.locallyIntegrable_norm_rpow_neg",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.locallyIntegrable_norm_rpow_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem locallyIntegrable_norm_rpow_neg (hn : 1 ≤ n) (hγ : γ < n) :\n    LocallyIntegrable fun x : ℝ^n ↦ ‖x‖ ^ (-γ) :=",
+            "line": 232
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L232"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.locallyIntegrable_radialGrad",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.locallyIntegrable_radialGrad",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem locallyIntegrable_radialGrad (hn : 1 ≤ n) (hγ : γ < n) :\n    LocallyIntegrable (radialGrad (n := n) γ) :=",
+            "line": 240
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L240"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.hasWeakDerivativeOn_partialDeriv_of_contDiffAt_off_zero",
+        "module": "PDE.Spaces.Sobolev.Calculus.IsolatedPoint"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.hasWeakDerivativeOn_partialDeriv_of_contDiffAt_off_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasWeakDerivativeOn_partialDeriv_of_contDiffAt_off_zero\n    {n : ℕ} [NeZero n] {f : ℝ^(n + 1) → ℝ}\n    (hf : ∀ x : ℝ^(n + 1), x ≠ 0 → ContDiffAt ℝ 1 f x)\n    (hlocal : LocallyIntegrableOn f univ volume) (i : Fin (n + 1))\n    (hpartial : LocallyIntegrableOn (PDE.partialDeriv i f) univ volume) :\n    HasWeakDerivativeOn univ [i] f (PDE.partialDeriv i f) :=",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Calculus/IsolatedPoint.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.hasWeakDerivativeOn_radial_apply",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.hasWeakDerivativeOn_radial_apply",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasWeakDerivativeOn_radial_apply (hn : 2 ≤ n) (hγ : γ < n) (i j : Fin n) :\n    SobolevSpace.HasWeakDerivativeOn univ [i] (fun x ↦ radial γ x j)\n      (fun x ↦ radialGrad γ x (EuclideanSpace.single i 1) j) := by",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.hasWeakGradient_of_partial",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.hasWeakGradient_of_partial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasWeakGradient_of_partial {Ω : Set (ℝ^n)} {u : ℝ^n → ℝ^m} {G : ℝ^n → ℝ^n →L[ℝ] ℝ^m}\n    (hu : LocallyIntegrableOn u Ω) (hG : LocallyIntegrableOn G Ω)\n    (h : ∀ i j, SobolevSpace.HasWeakDerivativeOn Ω [i] (fun x ↦ u x j)\n      (fun x ↦ G x (EuclideanSpace.single i 1) j)) :\n    HasWeakGradient Ω u G := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.hasWeakGradient_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.hasWeakGradient_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasWeakGradient_radial (hn : 2 ≤ n) (hγ : γ < n) {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) :\n    HasWeakGradient Ω (radial γ) (radialGrad γ) :=",
+            "line": 281
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L281"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "MeasureTheory.memLp_norm_sub_rpow_of_isBounded",
+        "module": "PDE.Analysis.MeasureTheory.Lp.RadialPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "MeasureTheory.memLp_norm_sub_rpow_of_isBounded",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_norm_sub_rpow_of_isBounded\n    (hd : 1 ≤ Module.finrank ℝ E) {p : ℝ≥0∞} (hp : p ≠ 0) (hp' : p ≠ ∞) {a : ℝ}\n    (ha : -a * p.toReal < (Module.finrank ℝ E : ℝ))\n    (z : E) {s : Set E} (hs : Bornology.IsBounded s) :\n    MemLp (fun x ↦ ‖x - z‖ ^ a) p (μ.restrict s) := by",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/MeasureTheory/Lp/RadialPower.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.memLp_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.memLp_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_radial (hn : 1 ≤ n) (hγ : 2 * (γ - 1) < n) {Ω : Set (ℝ^n)}\n    (hΩ : Bornology.IsBounded Ω) : MemLp (radial γ) 2 (volume.restrict Ω) := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.memLp_radialGrad",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.memLp_radialGrad",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_radialGrad (hn : 1 ≤ n) (hγ : 2 * γ < n) {Ω : Set (ℝ^n)}\n    (hΩ : Bornology.IsBounded Ω) : MemLp (radialGrad γ) 2 (volume.restrict Ω) := by",
+            "line": 301
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L301"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.unboundedNear_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.unboundedNear_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem unboundedNear_radial (hn : 1 ≤ n) (hγ : 1 < γ) : UnboundedNear (radial (n := n) γ) 0 := by",
+            "line": 317
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L317"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.not_continuousAt_of_ae_eq_ball",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.not_continuousAt_of_ae_eq_ball",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_continuousAt_of_ae_eq_ball {m : ℕ} {u : ℝ^n → ℝ^m} {x₀ : ℝ^n}\n    (h : ∀ w : ℝ^n → ℝ^m, w =ᵐ[volume] u → ¬ContinuousAt w x₀) {v : ℝ^n → ℝ^m} {ε : ℝ}\n    (hε : 0 < ε) (hv : v =ᵐ[volume.restrict (ball x₀ ε)] u) : ¬ContinuousAt v x₀ := by",
+            "line": 361
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L361"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.UnboundedNear.not_continuousAt",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.UnboundedNear.not_continuousAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem UnboundedNear.not_continuousAt {m : ℕ} {u : ℝ^n → ℝ^m} {x₀ : ℝ^n}\n    (h : UnboundedNear u x₀) {v : ℝ^n → ℝ^m} {ε : ℝ} (hε : 0 < ε)\n    (hv : v =ᵐ[volume.restrict (ball x₀ ε)] u) : ¬ContinuousAt v x₀ := by",
+            "line": 380
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L380"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.not_continuousAt_radial_one",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.not_continuousAt_radial_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_continuousAt_radial_one (hn : 1 ≤ n) {v : ℝ^n → ℝ^n} {ε : ℝ} (hε : 0 < ε)\n    (hv : v =ᵐ[volume.restrict (ball 0 ε)] radial 1) : ¬ContinuousAt v 0 :=",
+            "line": 482
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L482"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.continuous_radial",
+        "module": "Elliptic.Radial"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.continuous_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuous_radial (hγ : γ < 1) : Continuous (radial (n := n) γ) := by",
+            "line": 396
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Radial.lean",
+            "fragment": "L396"
+          }
+        }
+      }
+    }
+  ]
+}

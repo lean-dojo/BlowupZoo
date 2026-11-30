@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 6,
-        "rect": [0.116516, 0.727449, 0.482174, 0.060403]
+        "page": 7,
+        "rect": [0.116516, 0.183204, 0.482174, 0.060402]
       },
       "title": "Section 5: What the fluid sees at the initial time",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.153798, 0.727449, 0.59869, 0.727449, 0.59869, 0.75833, 0.153798, 0.75833],
-            [0.116516, 0.763283, 0.406352, 0.763283, 0.406352, 0.787852, 0.116516, 0.787852]
+            [0.153798, 0.183204, 0.59869, 0.183204, 0.59869, 0.214085, 0.153798, 0.214085],
+            [0.116516, 0.219037, 0.406352, 0.219037, 0.406352, 0.243606, 0.116516, 0.243606]
           ]
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem physical_lerayForm (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) {t : ℝ}\n    (ht : 0 < t) (ht1 : t ≤ 1) (x : ℝ^3) (j : Fin 3) :\n    -(physicalFactor (Real.log t) ^ 3 * ((1 / 2 : ℝ) *\n        SpectralProfile.velocityDrift D.U (physicalFactor (Real.log t) • x) j +\n        PDE.laplacian D.U (physicalFactor (Real.log t) • x) j)) +\n      classicalRepresentativeCLM (three_lt_two_mul_succ_sub_one\n        (by norm_num : (3 : ℝ) < 2 * ((3 : ℕ) : ℝ))) (leraySobolev 3 (3 + 1)\n          (physicalForcing D R s 3 (by norm_num) t) j) x =\n      -(PDE.advectiveDerivative (velocitySlice (physicalVelocity D R s) t)\n          (velocitySlice (physicalVelocity D R s) t) x j +\n        PDE.partialDeriv j (rieszPressure (velocitySlice (physicalVelocity D R s) t)) x) := by",
-            "line": 282
+            "line": 271
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalLerayForm.lean",
-            "fragment": "L282"
+            "fragment": "L271"
           }
         }
       }

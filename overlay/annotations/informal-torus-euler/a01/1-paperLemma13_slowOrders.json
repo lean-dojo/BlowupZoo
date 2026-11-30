@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 21,
-        "rect": [0.117158, 0.163357, 0.416196, 0.026576]
+        "page": 14,
+        "rect": [0.117158, 0.63375, 0.416196, 0.026576]
       },
       "title": "Statement A.1: Lemma 1.3: the orders and the gains",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.117158, 0.163357, 0.157411, 0.163357, 0.157411, 0.189933, 0.117158, 0.189933],
-            [0.17041, 0.163357, 0.533354, 0.163357, 0.533354, 0.189933, 0.17041, 0.189933]
+            [0.117158, 0.63375, 0.157411, 0.63375, 0.157411, 0.660326, 0.117158, 0.660326],
+            [0.17041, 0.63375, 0.533354, 0.63375, 0.533354, 0.660326, 0.17041, 0.660326]
           ]
         }
       }

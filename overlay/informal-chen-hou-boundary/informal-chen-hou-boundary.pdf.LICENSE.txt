@@ -7,6 +7,6 @@ where it is the file literature/informal/chen-hou-boundary.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-318132 bytes, sha256 7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2.
+263017 bytes, sha256 f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79.
 
 SPDX-License-Identifier: Apache-2.0

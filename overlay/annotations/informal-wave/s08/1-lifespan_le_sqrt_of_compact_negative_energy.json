@@ -1,0 +1,359 @@
+{
+  "id": "informal-wave:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, The lifespan: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.11625, 0.518941, 0.251866, 0.060402]
+      },
+      "title": "Section 8: The lifespan",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.518941, 0.301428, 0.518941, 0.301428, 0.549822, 0.153798, 0.549822],
+            [0.11625, 0.554775, 0.368116, 0.554775, 0.368116, 0.579343, 0.11625, 0.579343]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.lifespan_le_sqrt_of_compact_negative_energy",
+        "module": "Wave.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.lifespan_le_sqrt_of_compact_negative_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le_sqrt_of_compact_negative_energy {u : ℝ^(n + 1) → ℝ} {T e : ℝ}\n    (hV : ContDiff ℝ 2 V) (hVzero : V 0 = 0) (hΛ : 2 < Λ) (hgrowth : ∀ z, z * deriv V z ≤ Λ * V z)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (henergy :\n      (∫ x : ℝ^n, (1 / 2 : ℝ) * ((h x) ^ 2 + ∑ i : Fin n, ((∂[i] g) x) ^ 2) + V (g x)) ≤ e)\n    (he : e < 0) (hu : IsSolutionBefore (deriv V) g h T u) :\n    T ≤ 4 * (∫ x : ℝ^n, g x ^ 2) / ((Λ - 2) * (√((∫ x : ℝ^n, g x * h x) ^ 2 -\n      2 * e * ∫ x : ℝ^n, g x ^ 2) + ∫ x : ℝ^n, g x * h x)) := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Lifespan.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HasCompactSupport.exists_common_radius",
+        "module": "PDE.Analysis.Normed.Group.CompactSupport"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HasCompactSupport.exists_common_radius",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasCompactSupport.exists_common_radius {E α β : Type*} [NormedAddGroup E] [Zero α]\n    [Zero β] {g : E → α} {h : E → β} (hg : HasCompactSupport g) (hh : HasCompactSupport h) :\n    ∃ R, 0 < R ∧ (∀ x, R < ‖x‖ → g x = 0) ∧ ∀ x, R < ‖x‖ → h x = 0 := by",
+            "line": 24
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Normed/Group/CompactSupport.lean",
+            "fragment": "L24"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le_sqrt",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le_sqrt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le_sqrt [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) {e : ℝ} (hE : energy p g h ≤ e) (he : e < 0) {T : ℝ}\n    {u : ℝ^(n + 1) → ℝ} (hu : IsSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u) :\n    T ≤ 4 * (∫ x, g x ^ 2) /\n      ((p - 1) * (√((∫ x, g x * h x) ^ 2 - 2 * e * ∫ x, g x ^ 2) + ∫ x, g x * h x)) := by",
+            "line": 421
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L421"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.lifespan_le_of_compact_negative_energy",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.lifespan_le_of_compact_negative_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le_of_compact_negative_energy {u : ℝ^(n + 1) → ℝ} {T : ℝ} (hV : ContDiff ℝ 2 V)\n    (hVzero : V 0 = 0) (hΛ : 2 < Λ) (hgrowth : ∀ z, z * deriv V z ≤ Λ * V z)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (henergy :\n      (∫ x : ℝ^n, (1 / 2 : ℝ) * ((h x) ^ 2 + ∑ i : Fin n, ((∂[i] g) x) ^ 2) + V (g x)) < 0)\n    (hmomentum : 0 < ∫ x : ℝ^n, g x * h x) (hu : IsSolutionBefore (deriv V) g h T u) :\n    T ≤ 2 * (∫ x : ℝ^n, g x ^ 2) / ((Λ - 2) * ∫ x : ℝ^n, g x * h x) := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/Lifespan.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.bddAbove_existenceTimes_of_compact_negative_energy",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.Lifespan"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.bddAbove_existenceTimes_of_compact_negative_energy",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bddAbove_existenceTimes_of_compact_negative_energy (hV : ContDiff ℝ 2 V)\n    (hVzero : V 0 = 0) (hΛ : 2 < Λ) (hgrowth : ∀ z, z * deriv V z ≤ Λ * V z)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h)\n    (henergy :\n      (∫ x : ℝ^n, (1 / 2 : ℝ) * ((h x) ^ 2 + ∑ i : Fin n, ((∂[i] g) x) ^ 2) + V (g x)) < 0) :\n    BddAbove (existenceTimes (deriv V) g h) := by",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/Lifespan.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine [Fact (0 < n)] (hp : 1 < p) {g h : ℝ^n → ℝ} (hg : HasCompactSupport g)\n    (hh : HasCompactSupport h) (hE : energy p g h < 0) :\n    BddAbove (existenceTimes (fun z ↦ -(|z| ^ (p - 1) * z)) g h) := by",
+            "line": 403
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L403"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.lifespan_le_of_mul",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.lifespan_le_of_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lifespan_le_of_mul [Fact (0 < n)] (hp : 1 < p) {φ : ℝ^n → ℝ}\n    (hA : HasCompactSupport fun x ↦ A * φ x) (hB : HasCompactSupport fun x ↦ B * φ x)\n    (hφ : 0 < ∫ x, φ x ^ 2) (hAB : 0 < A * B)\n    (hE : energy p (fun x ↦ A * φ x) (fun x ↦ B * φ x) < 0) :\n    ∀ S ∈ existenceTimes (fun z ↦ -(|z| ^ (p - 1) * z)) (fun x ↦ A * φ x) (fun x ↦ B * φ x),\n      S ≤ 2 * A / ((p - 1) * B) := by",
+            "line": 456
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L456"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.energy_bump",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.energy_bump",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_bump (hR : 0 < R) (A B : ℝ) :\n    energy 3 (fun x ↦ A * bump R x) (fun x ↦ B * bump R x) = 65536 * π * R / 2078505 *\n      (B ^ 2 * R ^ 2 + 114 / 7 * A ^ 2 - 425984 / 2171085 * A ^ 4 * R ^ 2) := by",
+            "line": 659
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L659"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.bump_lifespan_le",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.bump_lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bump_lifespan_le (hR : 0 < R) (hAB : 0 < A * B)\n    (hE : B ^ 2 * R ^ 2 + 114 / 7 * A ^ 2 < 425984 / 2171085 * A ^ 4 * R ^ 2) {T : ℝ}\n    {u : ℝ^4 → ℝ}\n    (hu : IsSolutionBefore (fun z ↦ -z ^ 3) (fun x ↦ A * bump R x) (fun x ↦ B * bump R x) T u) :\n    T ≤ A / B := by",
+            "line": 709
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L709"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.Constants.bump_lifespan_le_one",
+        "module": "Wave.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.Constants.bump_lifespan_le_one",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds wave.bump.lifespan] theorem bump_lifespan_le_one :\n    ∀ T u, IsSolutionBefore (fun z ↦ -z ^ 3) (fun x ↦ 10 * bump 1 x)\n      (fun x ↦ 10 * bump 1 x) T u → T ≤ 1 := fun _ _ hu ↦",
+            "line": 281
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Constants.lean",
+            "fragment": "L281"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.Constants.bump_lifespan_le_levine",
+        "module": "Wave.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.Constants.bump_lifespan_le_levine",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds wave.bump.lifespan] theorem bump_lifespan_le_levine :\n    ∀ T u, IsSolutionBefore (fun z ↦ -z ^ 3) (fun x ↦ 10 * bump 1 x)\n      (fun x ↦ 10 * bump 1 x) T u →\n        T ≤ 20 / (√(425984 / 2171085 * 10 ^ 4 - 11400 / 7) + 10) := fun _ _ hu ↦",
+            "line": 288
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Constants.lean",
+            "fragment": "L288"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.levine_maximal",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.levine_maximal",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem levine_maximal (hp : 2 < p) {g h : ℝ^3 → ℝ} (hg : ContDiff ℝ 3 g) (hh : ContDiff ℝ 2 h)\n    (hgc : HasCompactSupport g) (hhc : HasCompactSupport h) (hE : energy p g h < 0) :\n    ∃ T u, IsMaximalSolutionBefore (fun z ↦ -(|z| ^ (p - 1) * z)) g h T u :=",
+            "line": 477
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L477"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "id": "informal-heat:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, Tests inside the domain: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.11625, 0.161408, 0.317693, 0.060403]
+      },
+      "title": "Section 4: Tests inside the domain",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.161408, 0.433943, 0.161408, 0.433943, 0.192289, 0.153798, 0.192289],
+            [0.11625, 0.197243, 0.323131, 0.197243, 0.323131, 0.221811, 0.11625, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.convexTruncation",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.convexTruncation",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def convexTruncation (ε s : ℝ) : ℝ :=\n  ∫ r in 0..s, Real.smoothTransition ((r - ε) / ε)",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.contDiff_transition",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.contDiff_transition",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem contDiff_transition (ε : ℝ) :\n    ContDiff ℝ 1 (fun r ↦ Real.smoothTransition ((r - ε) / ε)) :=",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.hasDerivAt_convexTruncation",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.hasDerivAt_convexTruncation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_convexTruncation (ε s : ℝ) :\n    HasDerivAt (convexTruncation ε) (Real.smoothTransition ((s - ε) / ε)) s := by",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.contDiff_convexTruncation",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.contDiff_convexTruncation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_convexTruncation (ε : ℝ) : ContDiff ℝ 2 (convexTruncation ε) := by",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.convexTruncation_eq_zero",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.convexTruncation_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem convexTruncation_eq_zero {ε s : ℝ} (hε : 0 < ε) (hs : s ≤ ε) :\n    convexTruncation ε s = 0 := by",
+            "line": 54
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.convexTruncation_bounds",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.convexTruncation_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem convexTruncation_bounds {ε s : ℝ} (hs : 0 ≤ s) :\n    0 ≤ convexTruncation ε s ∧ convexTruncation ε s ≤ s := by",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.sub_two_mul_le_convexTruncation",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.sub_two_mul_le_convexTruncation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sub_two_mul_le_convexTruncation {ε s : ℝ} (hε : 0 < ε) (hs : 0 ≤ s) :\n    s - 2 * ε ≤ convexTruncation ε s := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.deriv_deriv_convexTruncation_nonneg",
+        "module": "PDE.Parabolic.Heat.Nonlinear.ConvexTruncation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.deriv_deriv_convexTruncation_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deriv_deriv_convexTruncation_nonneg {ε : ℝ} (hε : 0 < ε) (s : ℝ) :\n    0 ≤ deriv (deriv (convexTruncation ε)) s := by",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/ConvexTruncation.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.dirichletTest",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.dirichletTest",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dirichletTest (Ω : Set (ℝ^n)) (w : ℝ^n → ℝ) (ε : ℝ) (x : ℝ^n) : ℝ :=\n  convexTruncation ε (Ω.indicator w x)",
+            "line": 33
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L33"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.dirichletTest_eventuallyEq",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.dirichletTest_eventuallyEq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dirichletTest_eventuallyEq (hΩ : IsOpen Ω) {x : ℝ^n} (hx : x ∈ Ω) :\n    dirichletTest Ω w ε =ᶠ[𝓝 x] fun y ↦ convexTruncation ε (w y) := by",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.tsupport_dirichletTest_subset",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.tsupport_dirichletTest_subset",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tsupport_dirichletTest_subset (hε : 0 < ε)\n    (hwc : ContinuousOn w (closure Ω)) (hwzero : ∀ x ∈ frontier Ω, w x = 0) :\n    tsupport (dirichletTest Ω w ε) ⊆ Ω := by",
+            "line": 43
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L43"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.hasCompactSupport_dirichletTest",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.hasCompactSupport_dirichletTest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasCompactSupport_dirichletTest (hb : Bornology.IsBounded Ω) (hε : 0 < ε)\n    (hwc : ContinuousOn w (closure Ω)) (hwzero : ∀ x ∈ frontier Ω, w x = 0) :\n    HasCompactSupport (dirichletTest Ω w ε) :=",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.contDiff_dirichletTest",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.contDiff_dirichletTest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_dirichletTest (hΩ : IsOpen Ω) (hε : 0 < ε)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) :\n    ContDiff ℝ 2 (dirichletTest Ω w ε) := by",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.dirichletTest_bounds",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.dirichletTest_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dirichletTest_bounds (hwpos : ∀ x ∈ Ω, 0 ≤ w x) (x : ℝ^n) :\n    0 ≤ dirichletTest Ω w ε x ∧ dirichletTest Ω w ε x ≤ Ω.indicator w x := by",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.sub_two_mul_le_dirichletTest",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.sub_two_mul_le_dirichletTest",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sub_two_mul_le_dirichletTest (hε : 0 < ε)\n    (hwpos : ∀ x ∈ Ω, 0 ≤ w x) {x : ℝ^n} (hx : x ∈ Ω) :\n    w x - 2 * ε ≤ dirichletTest Ω w ε x := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.neg_mul_dirichletTest_le_laplacian",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletTest"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.neg_mul_dirichletTest_le_laplacian",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem neg_mul_dirichletTest_le_laplacian {lambda : ℝ}\n    (hΩ : IsOpen Ω) (hε : 0 < ε) (hlambda : 0 ≤ lambda)\n    (hw : ContDiffOn ℝ 2 w Ω) (hwc : ContinuousOn w (closure Ω))\n    (hwzero : ∀ x ∈ frontier Ω, w x = 0) (hwpos : ∀ x ∈ Ω, 0 ≤ w x)\n    (heigen : ∀ x ∈ Ω, laplacian w x = -lambda * w x) (x : ℝ^n) :\n    -lambda * dirichletTest Ω w ε x - 2 * lambda * ε ≤\n      laplacian (dirichletTest Ω w ε) x := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletTest.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.laplacian_comp_real",
+        "module": "PDE.FDeriv.Calculus.ScalarComposition"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.laplacian_comp_real",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem laplacian_comp_real {n : ℕ} {g : ℝ → ℝ} {u : ℝ^n → ℝ} {x : ℝ^n}\n    (hg : ContDiffAt ℝ 2 g (u x)) (hu : ContDiffAt ℝ 2 u x) :\n    laplacian (fun y ↦ g (u y)) x =\n      deriv g (u x) * laplacian u x +\n        deriv (deriv g) (u x) * ‖∇ u x‖ ^ 2 := by",
+            "line": 38
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Calculus/ScalarComposition.lean",
+            "fragment": "L38"
+          }
+        }
+      }
+    }
+  ]
+}

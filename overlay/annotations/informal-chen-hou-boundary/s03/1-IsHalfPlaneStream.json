@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 4,
-        "rect": [0.116516, 0.598018, 0.328444, 0.060402]
+        "rect": [0.116516, 0.51248, 0.328444, 0.060402]
       },
       "title": "Section 3: Fixing the moving scales",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.153798, 0.598018, 0.44496, 0.598018, 0.44496, 0.628899, 0.153798, 0.628899],
-            [0.116516, 0.633852, 0.346077, 0.633852, 0.346077, 0.65842, 0.116516, 0.65842]
+            [0.153798, 0.51248, 0.44496, 0.51248, 0.44496, 0.543361, 0.153798, 0.543361],
+            [0.116516, 0.548314, 0.346077, 0.548314, 0.346077, 0.572882, 0.116516, 0.572882]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Velocity"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Velocity"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Velocity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Velocity.lean",
             "fragment": "L121"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L111"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.spatialRate",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L158"
           }
         }
@@ -118,7 +118,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.vorticityRate",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -133,7 +133,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L162"
           }
         }
@@ -145,7 +145,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.residual",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -160,7 +160,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L190"
           }
         }
@@ -172,7 +172,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.poissonError",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Profile"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Profile"
       },
       "role": "key",
       "extensions": {
@@ -187,7 +187,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Profile.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
             "fragment": "L200"
           }
         }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.PerturbationState",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Perturbation"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Perturbation"
       },
       "role": "key",
       "extensions": {
@@ -214,7 +214,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Perturbation.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Perturbation.lean",
             "fragment": "L84"
           }
         }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.perturbation",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -241,7 +241,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L146"
           }
         }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.holderWeight",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -268,7 +268,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L87"
           }
         }
@@ -280,7 +280,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.holderGap",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -295,7 +295,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L94"
           }
         }
@@ -307,7 +307,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.decayWeight",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -322,7 +322,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L101"
           }
         }
@@ -334,7 +334,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.growWeight",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -349,7 +349,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L111"
           }
         }
@@ -361,7 +361,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.axisWeight",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -376,7 +376,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L117"
           }
         }
@@ -388,7 +388,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.odeCutoff",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Weights"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Weights"
       },
       "role": "key",
       "extensions": {
@@ -403,7 +403,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Weights.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Weights.lean",
             "fragment": "L146"
           }
         }
@@ -415,7 +415,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.strainAtOrigin",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Norms"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Norms"
       },
       "role": "key",
       "extensions": {
@@ -430,7 +430,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Norms.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Norms.lean",
             "fragment": "L86"
           }
         }
@@ -442,7 +442,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.weightedNorm",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Energy"
       },
       "role": "key",
       "extensions": {
@@ -457,7 +457,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Energy.lean",
             "fragment": "L80"
           }
         }
@@ -469,7 +469,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.weightedHolder",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Energy"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Energy"
       },
       "role": "key",
       "extensions": {
@@ -484,7 +484,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Energy.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Energy.lean",
             "fragment": "L85"
           }
         }
@@ -496,7 +496,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.energyThreshold",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Parameters"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Parameters"
       },
       "role": "key",
       "extensions": {
@@ -511,7 +511,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Parameters.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Parameters.lean",
             "fragment": "L67"
           }
         }

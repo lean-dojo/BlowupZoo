@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SplitHistory.IsSplit.energy_lt",
-        "module": "Boussinesq.BoundaryBlowup.Stability.FiniteRankStability"
+        "module": "BoussinesqBlowup.Boundary.Stability.FiniteRankStability"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/FiniteRankStability.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
             "fragment": "L498"
           }
         }

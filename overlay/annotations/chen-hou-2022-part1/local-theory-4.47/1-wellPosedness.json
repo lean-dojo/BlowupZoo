@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.wellPosedness",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
             "fragment": "L581"
           }
         }
@@ -83,7 +83,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.WellPosedness",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.WellPosedness"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.WellPosedness"
       },
       "role": "key",
       "extensions": {
@@ -98,7 +98,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/WellPosedness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/WellPosedness.lean",
             "fragment": "L107"
           }
         }

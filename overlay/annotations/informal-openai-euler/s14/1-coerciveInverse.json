@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 20,
-        "rect": [0.117158, 0.435131, 0.633855, 0.060401]
+        "page": 16,
+        "rect": [0.117158, 0.786934, 0.633855, 0.060401]
       },
       "title": "Section 14: Why the pressure costs no derivative at top order",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.166995, 0.435131, 0.751013, 0.435131, 0.751013, 0.466011, 0.166995, 0.466011],
-            [0.117158, 0.470964, 0.52664, 0.470964, 0.52664, 0.495532, 0.117158, 0.495532]
+            [0.166995, 0.786934, 0.751013, 0.786934, 0.751013, 0.817814, 0.166995, 0.817814],
+            [0.117158, 0.822767, 0.52664, 0.822767, 0.52664, 0.847335, 0.117158, 0.847335]
           ]
         }
       }

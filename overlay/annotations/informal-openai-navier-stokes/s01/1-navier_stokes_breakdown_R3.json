@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-navier-stokes.pdf",
-      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "sha256": "81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e",
       "citation": {
         "id": "informal-openai-navier-stokes",
         "type": "report",
@@ -20,8 +20,8 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-navier-stokes",
-          "bytes": 521955,
-          "physical_page_count": 69,
+          "bytes": 480848,
+          "physical_page_count": 64,
           "quads": [
             [0.153798, 0.083773, 0.319478, 0.083773, 0.319478, 0.114654, 0.153798, 0.114654],
             [0.116498, 0.119607, 0.377871, 0.119607, 0.377871, 0.144175, 0.116498, 0.144175]
@@ -90,18 +90,18 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "NavierStokesR3.theorem_1_1_with_initial_rest",
+        "declaration": "NavierStokesR3.breakdown_with_initial_rest",
         "module": "NavierStokes.Outline"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "NavierStokesR3.theorem_1_1_with_initial_rest",
+            "id": "NavierStokesR3.breakdown_with_initial_rest",
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem theorem_1_1_with_initial_rest (ν : ℝ) (hν : 0 < ν) :\n    ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3,\n      CandidateProperties ν u p f K ∧\n      ¬ Nonempty (GlobalFiniteEnergySolution ν f) ∧\n      ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3,\n        u (t, x) = 0 ∧ p (t, x) = 0 := by",
+            "text": "theorem breakdown_with_initial_rest (ν : ℝ) (hν : 0 < ν) :\n    ∃ u : VelocityField, ∃ p : PressureField, ∃ f : VelocityField, ∃ K : Set ℝ^3,\n      CandidateProperties ν u p f K ∧\n      ¬ Nonempty (GlobalFiniteEnergySolution ν f) ∧\n      ∀ t : ℝ, |t| ≤ 3 / 8 → ∀ x : ℝ^3,\n        u (t, x) = 0 ∧ p (t, x) = 0 := by",
             "line": 276
           },
           "destination": {
@@ -117,18 +117,18 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "NavierStokesR3.theorem_1_1",
+        "declaration": "NavierStokesR3.breakdown",
         "module": "NavierStokes.R3.Theorem"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "NavierStokesR3.theorem_1_1",
+            "id": "NavierStokesR3.breakdown",
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem theorem_1_1 : ProblemStatement.breakdownStatement := by",
+            "text": "theorem breakdown : ProblemStatement.BreakdownStatement := by",
             "line": 52
           },
           "destination": {

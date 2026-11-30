@@ -7,6 +7,6 @@ where it is the file literature/informal/openai-navier-stokes.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-521955 bytes, sha256 95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d.
+480848 bytes, sha256 81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e.
 
 SPDX-License-Identifier: Apache-2.0

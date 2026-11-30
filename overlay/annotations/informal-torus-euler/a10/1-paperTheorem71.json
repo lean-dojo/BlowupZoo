@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 38,
-        "rect": [0.117158, 0.141218, 0.418521, 0.026576]
+        "page": 31,
+        "rect": [0.117158, 0.761859, 0.418521, 0.026575]
       },
       "title": "Statement A.10: Theorem 7.1: the common sequence",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.117158, 0.141218, 0.168409, 0.141218, 0.168409, 0.167794, 0.117158, 0.167794],
-            [0.181408, 0.141218, 0.535679, 0.141218, 0.535679, 0.167794, 0.181408, 0.167794]
+            [0.117158, 0.761859, 0.168409, 0.761859, 0.168409, 0.788434, 0.117158, 0.788434],
+            [0.181408, 0.761859, 0.535679, 0.761859, 0.535679, 0.788434, 0.181408, 0.788434]
           ]
         }
       }

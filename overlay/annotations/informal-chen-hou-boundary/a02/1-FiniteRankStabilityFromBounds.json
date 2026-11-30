@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 26,
-        "rect": [0.117158, 0.141218, 0.646802, 0.026576]
+        "page": 18,
+        "rect": [0.117158, 0.831256, 0.646802, 0.026576]
       },
       "title": "Statement A.2: Theorem 4: the energy of the split stays below the threshold",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.117158, 0.141218, 0.157411, 0.141218, 0.157411, 0.167794, 0.117158, 0.167794],
-            [0.17041, 0.141218, 0.76396, 0.141218, 0.76396, 0.167794, 0.17041, 0.167794]
+            [0.117158, 0.831256, 0.157411, 0.831256, 0.157411, 0.857832, 0.117158, 0.857832],
+            [0.17041, 0.831256, 0.76396, 0.831256, 0.76396, 0.857832, 0.17041, 0.857832]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds",
-        "module": "Boussinesq.BoundaryBlowup.Statement"
+        "module": "BoussinesqBlowup.Boundary.Statement"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Statement.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
             "fragment": "L102"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankStability",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Statements"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Statements.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
             "fragment": "L197"
           }
         }

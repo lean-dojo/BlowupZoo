@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 8,
+        "page": 7,
         "rect": [0.116516, 0.083773, 0.639607, 0.060402]
       },
       "title": "Section 6: Choosing the mean velocity by fixing the endpoints",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
             [0.153798, 0.083773, 0.756123, 0.083773, 0.756123, 0.114654, 0.153798, 0.114654],
             [0.116516, 0.119607, 0.391094, 0.119607, 0.391094, 0.144175, 0.116516, 0.144175]

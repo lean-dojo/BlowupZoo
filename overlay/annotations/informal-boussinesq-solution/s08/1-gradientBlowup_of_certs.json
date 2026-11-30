@@ -1,0 +1,199 @@
+{
+  "id": "informal-boussinesq-solution:s08",
+  "kind": "proof",
+  "note": "Section 8 of the proof in words, Where the Lean theorem differs from the paper: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-solution.pdf",
+      "sha256": "69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7",
+      "citation": {
+        "id": "informal-boussinesq-solution",
+        "type": "report",
+        "title": "Forced Boussinesq blowup for every buoyancy constant"
+      },
+      "location": {
+        "page": 9,
+        "rect": [0.116516, 0.320408, 0.596521, 0.060403]
+      },
+      "title": "Section 8: Where the Lean theorem differs from the paper",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-solution",
+          "bytes": 137211,
+          "physical_page_count": 11,
+          "quads": [
+            [0.153798, 0.320408, 0.713037, 0.320408, 0.713037, 0.351289, 0.153798, 0.351289],
+            [0.116516, 0.356243, 0.388141, 0.356243, 0.388141, 0.380811, 0.116516, 0.380811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.gradientBlowup_of_certs",
+        "module": "BoussinesqBlowup.Original.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.gradientBlowup_of_certs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowup_of_certs (tab : List HCell) (hs : TableSound tab)\n    (lU : List SubBoxCert) (hlU : ∀ S ∈ lU, S.Valid tab) (hcovU : subBoxesCover lU = true)\n    (lD : List DSubBoxCert) (hlD : ∀ S ∈ lD, S.Valid tab) (hcovD : dCellsCover lD = true) :\n    GradientBlowup := by",
+            "line": 390
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean",
+            "fragment": "L390"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.landingWindowsODE_of_certs",
+        "module": "BoussinesqBlowup.Original.Num.Final"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.landingWindowsODE_of_certs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem landingWindowsODE_of_certs (tab : List HCell) (hs : TableSound tab)\n    (lU : List SubBoxCert) (hlU : ∀ S ∈ lU, S.Valid tab) (hcovU : subBoxesCover lU = true)\n    (lD : List DSubBoxCert) (hlD : ∀ S ∈ lD, S.Valid tab) (hcovD : dCellsCover lD = true) :\n    LandingWindowsODE := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/Num/Final.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.gradientBlowupAt_of_windows",
+        "module": "BoussinesqBlowup.Original.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.gradientBlowupAt_of_windows",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowupAt_of_windows (hB : BogovskiiAnnulusR2) (hP : PotentialTheoryR2)\n    (hW : LandingWindowsW)\n    (hU : FlatWindowsUndressed) :\n    GradientBlowupAt 1e5 := by",
+            "line": 315
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean",
+            "fragment": "L315"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.theoremH",
+        "module": "BoussinesqBlowup.Original.StageStep.NextStage.Statement"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.theoremH",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem theoremH {κ : ℝ} {Pr : Profiles} (NStar Cg Cε Nrow : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNrow : ∀ β : ℝ, 0 < β → Nrow β ≤ NStar β)\n    (hNabs : ∀ β : ℝ, 0 < β → Tower.NthrAbs β (Cε β) ≤ NStar β)\n    (hCross : CrossRow (Pr := Pr) Cg NStar)\n    (hCg : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → 8 / β + 4 ≤ Cg β) (hCε : ∀ β : ℝ, Cg β ≤ Cε β)\n    (hRows : BackgroundGaugeRows (κ := κ) (Pr := Pr) Cg Nrow ∧ R1primeRow (κ := κ)\n      (Pr := Pr) Cg Cε Nrow)\n    (hTaylor : ∃ Ct : ℝ → ℝ, (∀ β : ℝ, 0 < β → β ≤ 1 / 80 → 0 ≤ Ct β ∧ Tower.CgLower Ct β ≤ Cg β) ∧\n      Tower.TaylorRows (κ := κ) (Pr := Pr) Cg Ct Nrow)\n    (hP : PotentialTheoryR2) (hB : BogovskiiAnnulusR2)\n    (hBump : tsupport Pr.χc ⊆ Metric.closedBall (0 : R2) 1)\n    (hlogκ : |Real.log κ| ≤ 30)\n  …",
+            "line": 393,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/StageStep/NextStage/Statement.lean",
+            "fragment": "L393"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Tower.towerExists",
+        "module": "BoussinesqBlowup.Original.Tower.Gluing"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Tower.towerExists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem towerExists {κ : ℝ} {Pr : Profiles} (NStar Cg Cε Nrow : ℝ → ℝ) (Kexp : ℕ)\n    (hNdom : ∀ β : ℝ, 0 < β → Tower.NStar (Tower.thr4Of Pr Cg Kexp) Cg β ≤ NStar β)\n    (hNuni : ∀ β : ℝ, 0 < β → Layer.NthrUniform Pr β (Cg β) ≤ NStar β)\n    (hNrow : ∀ β : ℝ, 0 < β → Nrow β ≤ NStar β)\n    (hNabs : ∀ β : ℝ, 0 < β → NthrAbs β (Cε β) ≤ NStar β)\n    (hCross : CrossRow (Pr := Pr) Cg NStar)\n    (hCg : ∀ β : ℝ, 0 < β → β ≤ 1 / 80 → 8 / β + 4 ≤ Cg β) (hCε : ∀ β : ℝ, Cg β ≤ Cε β)\n    (hRows : BackgroundGaugeRows (κ := κ) (Pr := Pr) Cg Nrow ∧ R1primeRow (κ := κ)\n      (Pr := Pr) Cg Cε Nrow)\n    (hTaylor : ∃ Ct : ℝ → ℝ, (∀ β : ℝ, 0 < β → β ≤ 1 / 80 → 0 ≤ Ct β ∧ Tower.CgLower Ct β ≤ Cg β) ∧\n      Tower.TaylorRows (κ := κ) (Pr := Pr) Cg Ct Nrow)\n    (hP : PotentialTheoryR2) (hB : BogovskiiAnnulusR2)\n    (hBump : tsupport Pr.χc ⊆ Metric.closedBall (0 : R2) 1)\n    (hκ : 0 < κ) (hlogκ : |Real.log κ| ≤ 30)\n  …",
+            "line": 1175,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/Tower/Gluing.lean",
+            "fragment": "L1175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.abs_log_1e5_le",
+        "module": "BoussinesqBlowup.Original.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.abs_log_1e5_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_log_1e5_le : |Real.log (1e5 : ℝ)| ≤ 30 := by",
+            "line": 268
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Original/Outline.lean",
+            "fragment": "L268"
+          }
+        }
+      }
+    }
+  ]
+}

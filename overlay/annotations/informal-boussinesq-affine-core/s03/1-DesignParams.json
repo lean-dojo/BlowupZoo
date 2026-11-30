@@ -1,0 +1,956 @@
+{
+  "id": "informal-boussinesq-affine-core:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The design: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116498, 0.083773, 0.260969, 0.060402]
+      },
+      "title": "Section 3: The design",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.153798, 0.083773, 0.286402, 0.083773, 0.286402, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.377467, 0.119607, 0.377467, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DesignParams where\n\n  /-- The amplitude `A₀` of the datum, whose temperature has gradient `-A₀ e₁` at the origin. -/\n  A0 : ℝ\n\n  /-- The radial cutoff `χ₀` of the datum. -/\n  chi0 : R2 → ℝ\n\n  /-- A radius `R₀` whose open ball holds the support of `χ₀`. -/\n  R0 : ℝ\n\n  /-- The half width `s₀` of the interval on which the profile `F` is the identity. -/\n  s0 : ℝ\n\n  /-- The wave profile that replaces the sine of the datum during the first unit of time. -/\n  F : ℝ → ℝ\n\n  /-- The envelope bump `f` that cuts each layer off to its tube. -/\n  fBump : R2 → ℝ\n\n  /-- The stream function profile of the stirring: the base stream function is `ψ'(t) H`. -/\n  H : R2 → ℝ\n\n  /-- The radius `R_H` of a ball that holds the support of `H`. -/\n  RH : ℝ\n\n  /-- The smooth step `η` in time. It runs the swap of the profile, the time ramp of each layer, the\n  blend and the turn of the covector in each steer phase. -/\n  eta : ℝ → ℝ\n\n  /-- The bump `η₂` of mass one that shapes the kick at the end of each steer phase. -/\n  eta2 : ℝ → ℝ\n\n  /-- A radial bump of mass one on the ball of radius `1/2`, the bump of the right inverse\n  `Planar.Rc` of the curl that builds the velocity force. -/\n  phi0 : R2 → ℝ\n\n  /-- The constant `C_cell` that sets the first tube size `ℓ₁ = s₀ / (C_cell N₀)`. -/\n  Cell : ℝ\n\n  /-- The tilt `s_*` of the first layer. -/\n  sStar : ℝ\n\n  /-- The offset `q₀` of the tower exponents `Q_m = q₀ + m`. -/\n  q0 : ℕ\n\n  /-- A bound `H₂` on `|η₂|`. -/\n  H2 : ℝ\n\n  /-- A bound `H₁'` on `|η'|`. -/\n  H1p : ℝ\n\n  /-- A bound `H₂'` on `|η₂'|`. -/\n  H2p : ℝ\n\n  /-- The factor `c_Λ` of the kick range: the largest kick searched at a stage is `c_Λ Λ sin s`. -/\n  cLam : ℝ\n\n  /-- The steering rate `Λ₁` of the first stage. -/\n  Lambda1 : ℝ",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.Admissible",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.Admissible",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Admissible (P : DesignParams) : Prop where\n\n  /-- The datum amplitude A₀ is at least one. -/\n  one_le_A0 : 1 ≤ P.A0\n\n  /-- `χ₀` is a radial cutoff in the sense of the published statement: smooth, compactly supported,\n  radial and equal to `1` on the ball of radius `2`. -/\n  chi0_cutoff : IsRadialCutoff P.chi0\n\n  /-- The support radius R₀ is strictly larger than the radius-two cutoff core. -/\n  two_lt_R0 : 2 < P.R0\n\n  /-- The closed support of χ₀ lies in the open ball of radius R₀. -/\n  chi0_support : tsupport P.chi0 ⊆ Metric.ball (0 : R2) P.R0\n\n  /-- The half-width s₀ of the linear strip is positive. -/\n  s0_pos : 0 < P.s0\n\n  /-- The linear strip has half-width less than one. -/\n  s0_lt_one : P.s0 < 1\n\n  /-- The periodic wave profile F is smooth on the real line. -/\n  F_smooth : ContDiff ℝ ∞ P.F\n\n  /-- The profile is odd, which keeps the base temperature odd in `x`. -/\n  F_odd : ∀ s : ℝ, P.F (-s) = -P.F s\n\n  /-- The wave profile F has period 2π. -/\n  F_periodic : Function.Periodic P.F (2 * π)\n\n  /-- The profile is exactly the identity on `|s| ≤ s₀`, which makes the base exactly linear in its\n  strip. -/\n  F_linear : ∀ s : ℝ, |s| ≤ P.s0 → P.F s = s\n\n  /-- The tube envelope is smooth on the plane. -/\n  fBump_smooth : ContDiff ℝ ∞ P.fBump\n\n  /-- The tube envelope depends only on distance from the origin. -/\n  fBump_radial : IsRadial P.fBump\n\n  /-- The tube envelope takes values in [0, 1] everywhere. -/\n  fBump_range : ∀ x : R2, 0 ≤ P.fBump x ∧ P.fBump x ≤ 1\n\n  /-- The envelope equals `1` on the ball of radius `1/2`, the flat core of every tube. -/\n  fBump_core : ∀ x : R2, ‖x‖ < 1 / 2 → P.fBump x = 1\n\n  /-- The envelope vanishes outside the unit ball, so a layer lives in its tube. -/\n  fBump_support : tsupport P.fBump ⊆ Metric.ball (0 : R2) 1\n\n  /-- The stirring stream-function profile H is smooth on the plane. -/\n  H_smooth : ContDiff ℝ ∞ P.H\n\n  /-- The stirring profile H depends only on distance from the origin. -/\n  H_radial : IsRadial P.H\n\n  /-- `H = |x|²/2` on the ball of radius `R₀ + 1`, so the stirring is a rigid rotation there. -/\n  H_core : ∀ x : R2, ‖x‖ < P.R0 + 1 → P.H x = ‖x‖ ^ 2 / 2\n\n  /-- The closed support of H lies in the open ball of radius RH. -/\n  H_support : tsupport P.H ⊆ Metric.ball (0 : R2) P.RH\n  …",
+            "line": 178,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Q",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Q",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Q (P : DesignParams) (m : ℕ) : ℕ := P.q0 + m",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.N",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.N",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def N (P : DesignParams) (N1 : ℝ) : ℕ → ℝ\n  | 0 => P.N0\n  | 1 => N1\n  | (m + 2) => N P N1 (m + 1) ^ Q P (m + 2)",
+            "line": 332
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L332"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.ell",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.ell",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ell (P : DesignParams) (N1 : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | 1 => P.s0 / (P.Cell * P.N0)\n  | (m + 2) => (N P N1 (m + 1)) ^ (-suppExp)",
+            "line": 339
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L339"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.gaugePi",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.gaugePi",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gaugePi (P : DesignParams) (N1 : ℝ) : ℕ → ℝ\n  | 0 => 0\n  | (m + 1) => N P N1 m ^ gaugeExpN * Real.log (N P N1 (m + 1)) ^ gaugeExpLog",
+            "line": 346
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L346"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.KAdmissible",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.KAdmissible",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def KAdmissible (P : DesignParams) (k : ℕ → ℕ) : Prop := ∀ m : ℕ, 1 ≤ m → k m ≤ Q P m / 120",
+            "line": 352
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L352"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.thetaSeed",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.thetaSeed",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def thetaSeed (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (m : ℕ) : ℝ :=\n  -((N P N1 m) ^ (-((k m : ℝ) + seedSlack)))",
+            "line": 363
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L363"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.logGain",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.logGain",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def logGain (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (m : ℕ) : ℝ :=\n  ((k m : ℝ) + 5 + beta) * Real.log (N P N1 m)",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.thetaStar",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.thetaStar",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def thetaStar (P : DesignParams) (N1 : ℝ) (CTheta : ℝ) (m : ℕ) : ℝ :=\n  CTheta * (N P N1 m) ^ (-thetaStarExp)",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.levelGain",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.levelGain",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def levelGain (P : DesignParams) (N1 : ℝ) (m : ℕ) : ℝ :=\n  gaugePi P N1 m ^ levelGainExp * (N P N1 m) ^ (-thetaStarExp)",
+            "line": 377
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L377"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.stageTilt",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.stageTilt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def stageTilt (P : DesignParams) (m : ℕ) (L σ'' σ' : ℝ) : ℝ :=\n  if m ≤ 1 then P.sStar else L * σ'' / σ'",
+            "line": 382
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L382"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.stageRate",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.stageRate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def stageRate (P : DesignParams) (m : ℕ) (L σ'' σ' : ℝ) : ℝ :=\n  σ' * Real.sin (stageTilt P m L σ'' σ')",
+            "line": 386
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L386"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.steerRate",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.steerRate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def steerRate (P : DesignParams) (m : ℕ) (L : ℝ) : ℝ := if m ≤ 1 then P.Lambda1 else L",
+            "line": 390
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L390"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.steerRange",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.steerRange",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def steerRange (P : DesignParams) (m : ℕ) (L σ'' σ' : ℝ) : ℝ :=\n  if m ≤\n    1 then P.cLam * P.Lambda1 * Real.sin P.sStar else P.cLam * L * Real.sin (stageTilt P m L σ'' σ')",
+            "line": 394
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L394"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.beta",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.beta",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def beta : ℝ := 1 / 8",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.suppExp",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.suppExp",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def suppExp : ℝ := 3",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.gaugeExpN",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.gaugeExpN",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gaugeExpN : ℕ := 4",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.gaugeExpLog",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.gaugeExpLog",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gaugeExpLog : ℕ := 10",
+            "line": 89
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L89"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.seedSlack",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.seedSlack",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def seedSlack : ℝ := 6",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.thetaStarExp",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.thetaStarExp",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def thetaStarExp : ℝ := 7 / 8",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.levelGainExp",
+        "module": "AffineCore.Design.Statement.Schedule"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.levelGainExp",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def levelGainExp : ℕ := 5",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Schedule.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.StageWindows",
+        "module": "AffineCore.Design.Statement.Windows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.StageWindows",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StageWindows where\n\n  /-- The kick window `v̄`. From stage `2` on, the kick strength is at most `v̄ L_m sin s_m` and the\n  growth of the stage at most `1 + v̄ + ε` in logarithm. -/\n  vbar : ℝ\n\n  /-- The steer constant `c_v`: from stage `2` on, `|Ω_m| ≤ (1 + ε) c_v N_m |Θ_m| / σ_{m-1}` during\n  the steer phase. -/\n  cv : ℝ\n\n  /-- The lower vorticity window `c_W`: an old layer keeps `Ω_j ≥ c_W σ_j` once the next layer has\n  landed. -/\n  cW : ℝ\n\n  /-- The upper vorticity window `C_W`: `Ω_j ≤ C_W σ_j` from the landing of layer `j` on. -/\n  CW : ℝ\n\n  /-- The bound `Ω_{m-1} ≤ C_{W,all} σ_{m-1}` on the previous layer during the steer phase of stage\n  `m`. -/\n  CWall : ℝ\n\n  /-- The lower window `ζ_lo ≤ ‖ζ_j‖` on the covector length of every layer. -/\n  zetaLo : ℝ\n\n  /-- The upper window `‖ζ_j‖ ≤ ζ_hi` on the covector length of every layer. -/\n  zetaHi : ℝ\n\n  /-- A floor for the vertical component `ζ_j 1` of every covector and for the cosine of its\n  angle. -/\n  zeta2Lo : ℝ\n\n  /-- The lower factor `c_ϑ` of the angle `ϑ_l` between layer `l` and layer `l - 1`: `ϑ_l ≥ c_ϑ s_l`\n  from stage `2` on. -/\n  cvth : ℝ\n\n  /-- The upper factor `C_ϑ` of the same angle: `ϑ_l ≤ C_ϑ s_l`. -/\n  Cvth : ℝ\n\n  /-- The angle constant `C_φ`: `|φ_m| ≤ C_φ ϖ_m` during the steer phase of a stage `m ≥ 2`. -/\n  Cphi : ℝ\n\n  /-- The stage length constant `C_S`. A stage `m ≥ 2` lasts at most `C_S / σ_{m-2}`, and `C_S` sets\n  the time horizon of each stage in `Protocol.scheduleOf`. -/\n  CS : ℝ\n\n  /-- The lower edge `G_lo ≤ log (|Θ_m(t_b)| / |Θ_m(t_a)|)` of the growth window of a stage. -/\n  Glo : ℝ\n\n  /-- The upper edge `G_hi` of the growth window of a stage. -/\n  Ghi : ℝ\n\n  /-- The lower edge of the growth window over the steer phase:\n  `G_{all,lo} ≤ log (|Θ_m(t)| / |Θ_m(t_a)|)` for `t` in `[t_1, t_b]`. -/\n  GallLo : ℝ\n\n  /-- The upper edge `G_{all,hi}` of the growth window over the steer phase. -/\n  GallHi : ℝ\n\n  /-- The amplitude floor: `c_A N_j ^ β ≤ N_j ‖ζ_j‖ |Θ_j|` from the target time `t_a` of layer `j`\n  on. -/\n  …",
+            "line": 98,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Windows.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.StageWindows.Valid",
+        "module": "AffineCore.Design.Statement.Windows"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.StageWindows.Valid",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Valid (W : StageWindows) : Prop where\n\n  /-- The upper kick coefficient is strictly greater than `3/2`. -/\n  vbar_gt : 3 / 2 < W.vbar\n\n  /-- The lower older-vorticity coefficient is positive. -/\n  cW_pos : 0 < W.cW\n\n  /-- `c_W < 1/3`, below the factor `1/3 - ε` of the lower bound on the old vorticities. -/\n  cW_lt : W.cW < 1 / 3\n\n  /-- `1 + v̄ < C_W`, above the factor `1 + v̄ + 2ε` of the upper bound on the old vorticities. -/\n  CW_gt : 1 + W.vbar < W.CW\n\n  /-- The covector-length floor is positive. -/\n  zetaLo_pos : 0 < W.zetaLo\n\n  /-- `ζ_lo < 1`, below the lower bound `1 - ε` on the covector lengths. -/\n  zetaLo_lt_one : W.zetaLo < 1\n\n  /-- `ζ_hi > 3/2`, above the upper bound `3/2 + ε` on the covector lengths. -/\n  zetaHi_gt : 3 / 2 < W.zetaHi\n\n  /-- The vertical-component floor is positive. -/\n  zeta2Lo_pos : 0 < W.zeta2Lo\n\n  /-- The vertical-component floor is strictly below the covector-length floor. -/\n  zeta2Lo_lt_zetaLo : W.zeta2Lo < W.zetaLo\n\n  /-- The vertical-component floor is strictly below `15/16`. -/\n  zeta2Lo_lt : W.zeta2Lo < 15 / 16\n\n  /-- The lower relative-tilt coefficient is positive. -/\n  cvth_pos : 0 < W.cvth\n\n  /-- `c_ϑ < 2/3`, below the factor `2/3 - ε` of the lower bound on the angles between layers. -/\n  cvth_lt : W.cvth < 2 / 3\n\n  /-- `C_ϑ > 1`, above the factor `1 + ε` of the upper bound on the angles between layers. -/\n  Cvth_gt : 1 < W.Cvth\n\n  /-- The stage-duration coefficient is strictly greater than one. -/\n  CS_gt : 1 < W.CS\n\n  /-- `G_lo < 1 + I₀`, below the lower bound `1 + I₀ - ε` on the growth of a stage after the\n  first. -/\n  Glo_lt : W.Glo < 1 + I0\n\n  /-- `G_hi > 1 + v̄`, above the upper bound `1 + v̄ + ε` on the growth of a stage after the\n  first. -/\n  Ghi_gt : 1 + W.vbar < W.Ghi\n\n  /-- The all-stage lower growth coefficient is strictly below one. -/\n  GallLo_lt : W.GallLo < 1\n\n  /-- The all-stage growth ceiling contains the later-stage ceiling `Ghi`. -/\n  GallHi_ge : W.Ghi ≤ W.GallHi\n\n  /-- The normalized gradient-amplitude floor is positive. -/\n  cA_pos : 0 < W.cA\n  …",
+            "line": 203,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/Windows.lean",
+            "fragment": "L203"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.Compatible",
+        "module": "AffineCore.Design.Statement.StageAnalysis"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.Compatible",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Compatible (P : DesignParams) (W : StageWindows) : Prop where\n\n  /-- The kick bound `v̄` of the windows lies below the kick range multiplier `cLam`. -/\n  vbar_lt_cLam : W.vbar < P.cLam\n\n  /-- The first-stage steering rate is at least `2 cLam H2`. -/\n  Lambda1_ge : 2 * P.cLam * P.H2 ≤ P.Lambda1\n\n  /-- The first-stage tilt is at most `1/8`. -/\n  sStar_le : P.sStar ≤ 1 / 8\n\n  /-- The largest first-stage kick times the bound of its bump, `z₊`, is at most `1/4`. -/\n  zPlus_le : P.zPlus ≤ 1 / 4\n\n  /-- The steer angle letter `Cphi` exceeds `cLam H2`. -/\n  Cphi_gt : P.cLam * P.H2 < W.Cphi\n\n  /-- The vorticity wall `CWall` exceeds `1 + cLam`. -/\n  CWall_gt : 1 + P.cLam < W.CWall\n\n  /-- The vorticity letter `cv` exceeds both `v̄` and `cLam - 1/2`. -/\n  cv_gt : max W.vbar (P.cLam - 1 / 2) < W.cv\n\n  /-- The vorticity cap `COmHat` exceeds `cv` and the first-stage letter `cv1`. -/\n  COmHat_gt : max W.cv P.cv1 < W.COmHat\n\n  /-- The steer integral bound `Cst` exceeds `4 + cLam + 1/Λ₁`. -/\n  Cst_gt : 4 + P.cLam + P.Lambda1⁻¹ < W.Cst\n\n  /-- The post-landing integral bound `Ch` exceeds the first-stage tilt. -/\n  Ch_gt : P.sStar < W.Ch",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/StageAnalysis.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.AdmissibleInhabited.designW",
+        "module": "AffineCore.Design.Proofs.DesignParams.AdmissibleInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.AdmissibleInhabited.designW",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def designW : DesignParams where\n  A0 := 1\n  chi0 := chi0W\n  R0 := 4\n  s0 := 1 / 2\n  sStar := 1 / (100 * H2W ^ 2)\n  F := FW\n  fBump := fBumpW\n  H := HW\n  RH := 7\n  eta := Real.smoothTransition\n  eta2 := eta2W\n  phi0 := phi0W\n  Cell := 4\n  q0 := 200\n  H2 := H2W\n  H1p := H1pW\n  H2p := H2pW\n  cLam := 3\n  Lambda1 := 6 * H2W",
+            "line": 354
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/AdmissibleInhabited.lean",
+            "fragment": "L354"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.AdmissibleInhabited.designW_admissible",
+        "module": "AffineCore.Design.Proofs.DesignParams.AdmissibleInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.AdmissibleInhabited.designW_admissible",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem designW_admissible : designW.Admissible where",
+            "line": 376
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/AdmissibleInhabited.lean",
+            "fragment": "L376"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.AdmissibleInhabited.FW",
+        "module": "AffineCore.Design.Proofs.DesignParams.AdmissibleInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.AdmissibleInhabited.FW",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FW (s : ℝ) : ℝ :=\n  Real.arctan (Real.sin s / Real.cos s) * Real.smoothTransition (4 * Real.cos s - 2)",
+            "line": 157
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/AdmissibleInhabited.lean",
+            "fragment": "L157"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.CompatibleInhabited.windowsW",
+        "module": "AffineCore.Design.Proofs.DesignParams.CompatibleInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.CompatibleInhabited.windowsW",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def windowsW : StageWindows where\n  vbar := 9 / 4\n  cv := 3\n  cW := 1 / 4\n  CW := 5\n  CWall := 5\n  zetaLo := 3 / 4\n  zetaHi := 2\n  zeta2Lo := 3 / 8\n  cvth := 1 / 2\n  Cvth := 2\n  Cphi := 7 * DesignParams.AdmissibleInhabited.H2W\n  CS := 2\n  Glo := 1 / 2\n  Ghi := 4\n  GallLo := 1 / 2\n  GallHi := 4\n  cA := 1 / 2\n  Ctl := 1\n  Cst := 9\n  Ch := 1\n  COmHat := 13\n  CTheta := 15 * Real.exp 4",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/CompatibleInhabited.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.CompatibleInhabited.proof",
+        "module": "AffineCore.Design.Proofs.DesignParams.CompatibleInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.CompatibleInhabited.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CompatibleInhabited.proof : CompatibleInhabited :=",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/CompatibleInhabited.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.DesignForInhabited",
+        "module": "AffineCore.Design.Statement.StageAnalysis"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.DesignForInhabited",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def DesignForInhabited : Prop :=\n  ∀ A₀ : ℝ, 1 ≤ A₀ → ∀ χ₀ : R2 → ℝ, IsRadialCutoff χ₀ →\n    ∃ (P : DesignParams) (W : StageWindows),\n      P.Admissible ∧ P.A0 = A₀ ∧ P.chi0 = χ₀ ∧ W.Valid ∧ P.Compatible W",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Statement/StageAnalysis.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.DesignParams.DesignForInhabited.proof",
+        "module": "AffineCore.Design.Proofs.DesignParams.DesignForInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.DesignParams.DesignForInhabited.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem DesignForInhabited.proof : DesignForInhabited := by",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/DesignParams/DesignForInhabited.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.ProfileBounds.HoldsInhabited.proof",
+        "module": "AffineCore.Design.Proofs.ProfileBounds.HoldsInhabited"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.ProfileBounds.HoldsInhabited.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HoldsInhabited.proof : HoldsInhabited := by",
+            "line": 127
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design/Proofs/ProfileBounds/HoldsInhabited.lean",
+            "fragment": "L127"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Design.closed",
+        "module": "AffineCore.Design"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Design.closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Design.closed : DesignParams.DesignForInhabited ∧ ProfileBounds.HoldsInhabited :=",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Design.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    }
+  ]
+}

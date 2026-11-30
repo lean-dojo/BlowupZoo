@@ -1,0 +1,25 @@
+{
+  "schema": "formal-companion/overlay-config",
+  "schema_version": 1,
+  "source_id": "informal-generalized-clm",
+  "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport",
+  "lede": "Our own text, a file of this repository. Each passage we link, with the Lean declarations that state it.",
+  "back_link": {
+    "href": "../../index.html",
+    "text": "Annotated PDFs"
+  },
+  "display": {},
+  "storage_key": "BlowupZoo-overlay-informal-generalized-clm",
+  "pdf": {
+    "file_name": "informal-generalized-clm.pdf",
+    "publish": {
+      "license": "Apache-2.0"
+    }
+  },
+  "site": {
+    "output_root": "docs/overlay",
+    "index": "informal-generalized-clm/index.html",
+    "mount": "informal-generalized-clm",
+    "link_text": "Open the annotated PDF"
+  }
+}

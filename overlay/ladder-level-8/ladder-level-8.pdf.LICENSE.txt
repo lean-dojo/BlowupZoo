@@ -1,0 +1,12 @@
+ladder-level-8.pdf
+
+"Level 8: Nonuniqueness for the Navier–Stokes equations" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/ladder/level-8.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+26493 bytes, sha256 bf0abba3de60a6604f8aafb85e5b68ebd958e93063c288fb83fdbef6b0a17c59.
+
+SPDX-License-Identifier: Apache-2.0

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-luo.pdf",
-      "sha256": "3f11f53ba802d7cd291e9bc38c07eb0290ce89c1c5f6941d0a4ef78808b6bcdf",
+      "sha256": "36e9ff23d28e74e5d46e732ee17eed6311bcb1fe2c4a35e43cae4388238a4385",
       "citation": {
         "id": "informal-hou-luo",
         "type": "report",
         "title": "Finite-time blowup for the Hou–Luo model on the circle"
       },
       "location": {
-        "page": 5,
-        "rect": [0.11625, 0.083773, 0.423484, 0.060402]
+        "page": 4,
+        "rect": [0.11625, 0.646969, 0.423484, 0.060403]
       },
       "title": "Section 4: Why the half period stays closed",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-luo",
-          "bytes": 193501,
-          "physical_page_count": 19,
+          "bytes": 179087,
+          "physical_page_count": 17,
           "quads": [
-            [0.153798, 0.083773, 0.539734, 0.083773, 0.539734, 0.114654, 0.153798, 0.114654],
-            [0.11625, 0.119607, 0.337242, 0.119607, 0.337242, 0.144175, 0.11625, 0.144175]
+            [0.153798, 0.646969, 0.539734, 0.646969, 0.539734, 0.67785, 0.153798, 0.67785],
+            [0.11625, 0.682804, 0.337242, 0.682804, 0.337242, 0.707372, 0.11625, 0.707372]
           ]
         }
       }

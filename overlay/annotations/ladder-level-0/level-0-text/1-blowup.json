@@ -1,0 +1,64 @@
+{
+  "id": "ladder:level-0-text",
+  "kind": "theorem",
+  "note": "Chapter 34 states the theorem of level 0 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-0.pdf",
+      "sha256": "37ed041e2d40a01e33e301a5b6b01e89ac89753d3e5f09c7bb5d2e1d4b0fbcb0",
+      "citation": {
+        "id": "ladder-level-0",
+        "type": "report",
+        "title": "Level 0: An ordinary differential equation"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.098044, 0.497977, 0.806507, 0.068161]
+      },
+      "title": "Level 0, chapter 34",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-0",
+          "bytes": 25112,
+          "physical_page_count": 1,
+          "quads": [
+            [0.098631, 0.497977, 0.901369, 0.497977, 0.901369, 0.520852, 0.098631, 0.520852],
+            [0.098044, 0.513073, 0.904551, 0.513073, 0.904551, 0.535948, 0.098044, 0.535948],
+            [0.098044, 0.528168, 0.901802, 0.528168, 0.901802, 0.551043, 0.098044, 0.551043],
+            [0.098631, 0.543263, 0.348747, 0.543263, 0.348747, 0.566138, 0.098631, 0.566138]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "PowerODE.blowup",
+        "module": "PowerODE.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PowerODE.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup (hp : 1 < p) (hu₀ : 0 < u₀) :\n    0 < odeBlowUpTime p u₀ ∧ odeSolution p u₀ 0 = u₀ ∧\n      (∀ t < odeBlowUpTime p u₀, HasDerivAt (odeSolution p u₀) (odeSolution p u₀ t ^ p) t) ∧\n      NormBlowsUpAt (odeSolution p u₀) (odeBlowUpTime p u₀) ∧\n      ∀ ⦃T : ℝ⦄ ⦃u : ℝ → ℝ⦄, 0 ≤ T → u 0 = u₀ → ContinuousOn u (Icc 0 T) →\n        (∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ p) (Ici t) t) →\n        T < odeBlowUpTime p u₀ ∧ EqOn u (odeSolution p u₀) (Icc 0 T) :=",
+            "line": 65
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/PowerODE/Blowup.lean",
+            "fragment": "L65"
+          }
+        }
+      }
+    }
+  ]
+}

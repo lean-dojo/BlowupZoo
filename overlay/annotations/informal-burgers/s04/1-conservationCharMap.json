@@ -1,0 +1,224 @@
+{
+  "id": "informal-burgers:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, A local inverse: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116516, 0.161408, 0.220458, 0.060403]
+      },
+      "title": "Section 4: A local inverse",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.161408, 0.330683, 0.161408, 0.330683, 0.192289, 0.153798, 0.192289],
+            [0.116516, 0.197243, 0.336974, 0.197243, 0.336974, 0.221811, 0.116516, 0.221811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharMap",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharMap",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def conservationCharMap (a u₀ : ℝ → ℝ) : ℝ^2 → ℝ^2 :=\n  fun p ↦ !₂[p 0, p 1 + p 0 * a (u₀ (p 1))]",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def conservationCharDenom (a u₀ : ℝ → ℝ) (p : ℝ^2) : ℝ :=\n  1 + p 0 * deriv a (u₀ (p 1)) * deriv u₀ (p 1)",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDeriv",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDeriv",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def conservationCharDeriv (a u₀ : ℝ → ℝ) (p : ℝ^2) : ℝ^2 →L[ℝ] ℝ^2 :=\n  (EuclideanSpace.equiv (ι := Fin 2) (𝕜 := ℝ)).symm.toContinuousLinearMap ∘L\n    ContinuousLinearMap.pi ![\n      EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2),\n      conservationCharDenom a u₀ p • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2) +\n        a (u₀ (p 1)) • EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)]",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L68"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.hasFDerivAt_conservationCharMap",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.hasFDerivAt_conservationCharMap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasFDerivAt_conservationCharMap {a u₀ : ℝ → ℝ} (ha : Differentiable ℝ a)\n    (hu₀ : Differentiable ℝ u₀) (p : ℝ^2) :\n    HasFDerivAt (conservationCharMap a u₀) (conservationCharDeriv a u₀ p) p := by",
+            "line": 76
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L76"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiff_conservationCharMap",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.contDiff_conservationCharMap",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem contDiff_conservationCharMap {a u₀ : ℝ → ℝ} (ha : ContDiff ℝ 1 a)\n    (hu₀ : ContDiff ℝ 1 u₀) :\n    ContDiff ℝ 1 (conservationCharMap a u₀) := by",
+            "line": 102
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L102"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom_continuous",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.conservationCharDenom_continuous",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem conservationCharDenom_continuous {a u₀ : ℝ → ℝ} (ha : ContDiff ℝ 1 a)\n    (hu₀ : ContDiff ℝ 1 u₀) :\n    Continuous (conservationCharDenom a u₀) := by",
+            "line": 112
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_local_contDiff_footpointMap_of_denom_ne_zero",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.LocalInverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.exists_local_contDiff_footpointMap_of_denom_ne_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_local_contDiff_footpointMap_of_denom_ne_zero (a u₀ : ℝ → ℝ) (p0 : ℝ^2)\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) (hnonzero : conservationCharDenom a u₀ p0 ≠ 0) :\n    ∃ U : Set ℝ^2, IsOpen U ∧ conservationCharMap a u₀ p0 ∈ U ∧ ∃ ξ : ℝ^2 → ℝ,\n      ξ (conservationCharMap a u₀ p0) = p0 1 ∧ ConservationFootRelationOn a u₀ ξ U ∧\n      (∀ x ∈ U, ContDiffAt ℝ 1 ξ x) := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/LocalInverse.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    }
+  ]
+}

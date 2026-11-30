@@ -1,0 +1,278 @@
+{
+  "id": "informal-generalized-clm:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The equation of level 0: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/generalized-clm.pdf",
+      "sha256": "bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56",
+      "citation": {
+        "id": "informal-generalized-clm",
+        "type": "report",
+        "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.116516, 0.209691, 0.309246, 0.060402]
+      },
+      "title": "Section 6: The equation of level 0",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-generalized-clm",
+          "bytes": 124924,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.209691, 0.425762, 0.209691, 0.425762, 0.240572, 0.153798, 0.240572],
+            [0.116516, 0.245525, 0.39817, 0.245525, 0.39817, 0.270093, 0.116516, 0.270093]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def odeBlowUpTime (p u₀ : ℝ) : ℝ :=\n  u₀ ^ (1 - p) / (p - 1)",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def odeSolution (p u₀ t : ℝ) : ℝ :=\n  ((p - 1) * (odeBlowUpTime p u₀ - t)) ^ (-1 / (p - 1))",
+            "line": 267
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L267"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeBlowUpTime_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeBlowUpTime_two (u₀ : ℝ) : odeBlowUpTime 2 u₀ = u₀⁻¹ := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeSolution_two (u₀ t : ℝ) : odeSolution 2 u₀ t = (u₀⁻¹ - t)⁻¹ := by",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_odeSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_odeSolution (hp : 1 < p) :\n    Tendsto (odeSolution p u₀) (𝓝[<] odeBlowUpTime p u₀) atTop :=",
+            "line": 308
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L308"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.constantBlowUp",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.constantBlowUp",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def constantBlowUp\n    (p T : ℝ) (_x : ℝ^n) (t : ℝ) : ℝ :=\n  ((p - 1) * (T - t)) ^ (-1 / (p - 1))",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_constantBlowUp_atTop",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_constantBlowUp_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_constantBlowUp_atTop\n    {p : ℝ} (hp : 1 < p) (T : ℝ) (x : ℝ^n) :\n    Tendsto (fun t ↦ constantBlowUp p T x t)\n      (nhdsWithin T (Set.Iio T)) atTop := by",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_zero",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.odeSolution_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem odeSolution_zero (hp : 1 < p) (hu₀ : 0 < u₀) : odeSolution p u₀ 0 = u₀ := by",
+            "line": 287
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L287"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.hasDerivAt_odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.hasDerivAt_odeSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_odeSolution (hp : 1 < p) (ht : t < odeBlowUpTime p u₀) :\n    HasDerivAt (odeSolution p u₀) (odeSolution p u₀ t ^ p) t := by",
+            "line": 296
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L296"
+          }
+        }
+      }
+    }
+  ]
+}

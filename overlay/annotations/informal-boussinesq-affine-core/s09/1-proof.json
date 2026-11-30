@@ -1,0 +1,1007 @@
+{
+  "id": "informal-boussinesq-affine-core:s09",
+  "kind": "proof",
+  "note": "Section 9 of the proof in words, The assembly: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-affine-core.pdf",
+      "sha256": "881948e0617a3c6e7ddf1c1c649ad6ee2f9b5d6b33f441feb4426c7bd8c59b04",
+      "citation": {
+        "id": "informal-boussinesq-affine-core",
+        "type": "report",
+        "title": "Forced Boussinesq blowup from an explicit datum"
+      },
+      "location": {
+        "page": 14,
+        "rect": [0.116498, 0.46817, 0.200472, 0.060402]
+      },
+      "title": "Section 9: The assembly",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-affine-core",
+          "bytes": 177986,
+          "physical_page_count": 18,
+          "quads": [
+            [0.153798, 0.46817, 0.31697, 0.46817, 0.31697, 0.499051, 0.153798, 0.499051],
+            [0.116498, 0.504003, 0.309828, 0.504003, 0.309828, 0.528572, 0.116498, 0.528572]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassBlowupOfPartsStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.XClassBlowupOfParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassBlowupOfPartsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem XClassBlowupOfPartsStatement.proof : XClassBlowupOfPartsStatement := by",
+            "line": 557
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassBlowupOfParts.lean",
+            "fragment": "L557"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.baseTheta",
+        "module": "AffineCore.Cascade.Statement.LayerFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.baseTheta",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def baseTheta (P : DesignParams) (S : SkeletonReadout) (t : ℝ) (x : R2) : ℝ :=\n  baseTheta0 P S t x + (1 - P.eta t) * (thetaIn P.A0 P.chi0 x - baseTheta0Sharp P x)",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Cascade/Statement/LayerFields.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.basePsi",
+        "module": "AffineCore.Cascade.Statement.LayerFields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.basePsi",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def basePsi (P : DesignParams) (S : SkeletonReadout) (t : ℝ) (x : R2) : ℝ :=\n  S.psidot t * P.H x",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Cascade/Statement/LayerFields.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.BaseProfileSwapStatement",
+        "module": "AffineCore.Assembly.Statement.Base"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.BaseProfileSwapStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def BaseProfileSwapStatement : Prop :=\n  ∀ (W : StageWindows) (A : TimeRegularity.Letters) (C : ℕ → ℝ) (P : DesignParams)\n    (B : ProfileBounds) (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout), StdHypA W A C P B ε N1 k S →\n    BaseProfileSwap P B S",
+            "line": 168
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Base.lean",
+            "fragment": "L168"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.BaseProfileSwapStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.BaseProfileSwap"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.BaseProfileSwapStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem BaseProfileSwapStatement.proof : BaseProfileSwapStatement := by",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/BaseProfileSwap.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.BaseVorticityVelocityForcesStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.BaseVorticityVelocityForces"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.BaseVorticityVelocityForcesStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem BaseVorticityVelocityForcesStatement.proof (hb : SubstForcesStatement)\n    (he : SubstNormBoundsStatement) : BaseVorticityVelocityForcesStatement := by",
+            "line": 49
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/BaseVorticityVelocityForces.lean",
+            "fragment": "L49"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.BaseLinearAtOriginStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.BaseLinearAtOrigin"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.BaseLinearAtOriginStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem BaseLinearAtOriginStatement.proof : BaseLinearAtOriginStatement := by",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/BaseLinearAtOrigin.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.thetaTot",
+        "module": "AffineCore.Assembly.Statement.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.thetaTot",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def thetaTot (P : DesignParams) (S : SkeletonReadout) (θL : ℕ → ℝ → R2 → ℝ) (t : ℝ) (x : R2) : ℝ :=\n  layerTotal (baseTheta P S) θL t x",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Fields.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.forceTheta",
+        "module": "AffineCore.Assembly.Statement.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.forceTheta",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def forceTheta (P : DesignParams) (S : SkeletonReadout) (θL ψL : ℕ → ℝ → R2 → ℝ) (t : ℝ)\n    (x : R2) : ℝ :=\n  Planar.Rtheta (thetaTot P S θL) (PsiTot P S ψL) t x",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Fields.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.forceU",
+        "module": "AffineCore.Assembly.Statement.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.forceU",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def forceU (P : DesignParams) (S : SkeletonReadout) (θL ψL : ℕ → ℝ → R2 → ℝ) (t : ℝ) (x : R2) :\n    R2 :=\n  Planar.substFu P.phi0 (thetaTot P S θL) (PsiTot P S ψL) t x",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Fields.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.pressure",
+        "module": "AffineCore.Assembly.Statement.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.pressure",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def pressure (P : DesignParams) (S : SkeletonReadout) (θL ψL : ℕ → ℝ → R2 → ℝ) (t : ℝ)\n    (x : R2) : ℝ :=\n  Planar.substP P.phi0 (thetaTot P S θL) (PsiTot P S ψL) t x",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Fields.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Fields.IsAssembledInhabitedClosed.proof",
+        "module": "AffineCore.Assembly.Proofs.Fields.IsAssembledInhabitedClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Fields.IsAssembledInhabitedClosed.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsAssembledInhabitedClosed.proof : IsAssembledInhabitedClosed := by",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/Fields/IsAssembledInhabitedClosed.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.CascadeFactsClosed.proof",
+        "module": "AffineCore.Assembly.Proofs.CascadeFactsClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.CascadeFactsClosed.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem CascadeFactsClosed.proof : CascadeFactsClosed := by",
+            "line": 368
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/CascadeFactsClosed.lean",
+            "fragment": "L368"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Planar.SubstForcesStatement.proof",
+        "module": "AffineCore.Cascade.Proofs.Planar.SubstForces"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Planar.SubstForcesStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SubstForcesStatement.proof (h31d : RotatedBogovskiiStatement)\n    (h31e : RotatedBogovskiiTimeStatement) : SubstForcesStatement := by",
+            "line": 114
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Cascade/Proofs/Planar/SubstForces.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Planar.SubstSolvesStatement.proof",
+        "module": "AffineCore.Cascade.Proofs.Planar.SubstSolves"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Planar.SubstSolvesStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SubstSolvesStatement.proof (hb : SubstForcesStatement) (hc : SubstPressureStatement) :\n    SubstSolvesStatement := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Cascade/Proofs/Planar/SubstSolves.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Planar.SubstVelocityStatement.proof",
+        "module": "AffineCore.Cascade.Proofs.Planar.SubstVelocity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Planar.SubstVelocityStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SubstVelocityStatement.proof : SubstVelocityStatement := by",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Cascade/Proofs/Planar/SubstVelocity.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.AssembledSolutionStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.AssembledSolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.AssembledSolutionStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem AssembledSolutionStatement.proof (hcf : CascadeFactsClosed) (h33b : SubstForcesStatement)\n    (h33c : SubstPressureStatement) (h33d : SubstSolvesStatement) :\n    AssembledSolutionStatement := by",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/AssembledSolution.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ForceSplittingStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.ForceSplitting"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ForceSplittingStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ForceSplittingStatement.proof (hcf : CascadeFactsClosed) (h33b : SubstForcesStatement)\n    (h33e : SubstNormBoundsStatement) : ForceSplittingStatement := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/ForceSplitting.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ForceNormBoundsStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.ForceNormBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ForceNormBoundsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ForceNormBoundsStatement.proof (ha : ForceSplittingStatement) (hCF : CascadeFactsClosed)\n    (h31d : RotatedBogovskiiStatement) : ForceNormBoundsStatement := by",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/ForceNormBounds.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ForcesAdmissibleStatement",
+        "module": "AffineCore.Assembly.Statement.Assembled"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ForcesAdmissibleStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ForcesAdmissibleStatement : Prop :=\n  ∀ (W : StageWindows) (A : TimeRegularity.Letters) (C : ℕ → ℝ) (P : DesignParams)\n      (B : ProfileBounds)\n    (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout), StdHypFull W A C P B ε N1 k S →\n      ∀ θL ψL : ℕ → ℝ → R2 → ℝ, Fields.LayersOf W P ε N1 k S θL ψL → ForcesAdmissible P S θL ψL",
+            "line": 275
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Assembled.lean",
+            "fragment": "L275"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ForcesAdmissibleStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.ForcesAdmissible"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ForcesAdmissibleStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ForcesAdmissibleStatement.proof (h33b : SubstForcesStatement)\n    (ho : AssembledSolutionStatement) (hb : ForceNormBoundsStatement) :\n      ForcesAdmissibleStatement := by",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/ForcesAdmissible.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.AssemblyFactsStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.AssemblyFacts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.AssemblyFactsStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem AssemblyFactsStatement.proof (ho : AssembledSolutionStatement)\n    (ha : ForceSplittingStatement)\n    (hb : ForceNormBoundsStatement) (hc : ForcesAdmissibleStatement) : AssemblyFactsStatement := by",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/AssemblyFacts.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.AssembledDataClassStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.AssembledDataClass"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.AssembledDataClassStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem AssembledDataClassStatement.proof (h33b : SubstForcesStatement)\n    (h33c : SubstPressureStatement) (h33d : SubstSolvesStatement)\n    (h71d : BaseVorticityVelocityForcesStatement) (h72o : AssembledSolutionStatement)\n    (hLip : LipschitzClassBelowStatement) (hcf : CascadeFactsClosed) :\n    AssembledDataClassStatement := by",
+            "line": 365
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/AssembledDataClass.lean",
+            "fragment": "L365"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.LipschitzClassBelowStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.LipschitzClassBelow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.LipschitzClassBelowStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LipschitzClassBelowStatement.proof (h72o : AssembledSolutionStatement)\n    (h33b : SubstForcesStatement) : LipschitzClassBelowStatement := by",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/LipschitzClassBelow.lean",
+            "fragment": "L68"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.TemperatureBoundedStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.TemperatureBounded"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.TemperatureBoundedStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem TemperatureBoundedStatement.proof (hcf : CascadeFactsClosed) :\n    TemperatureBoundedStatement := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/TemperatureBounded.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.GradientBlowupStatement",
+        "module": "AffineCore.Assembly.Statement.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.GradientBlowupStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def GradientBlowupStatement : Prop :=\n  ∀ (W : StageWindows) (A : TimeRegularity.Letters) (C : ℕ → ℝ) (P : DesignParams)\n      (B : ProfileBounds)\n    (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout), StdHypFull W A C P B ε N1 k S →\n    ∀ (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2), Fields.IsAssembled W P ε N1 k S θ p fθ u fu →\n      GradientBlowup W P ε N1 S θ",
+            "line": 128
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Readout.lean",
+            "fragment": "L128"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.GradientBlowupStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.GradientBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.GradientBlowupStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem GradientBlowupStatement.proof (h : AssembledDataClassStatement) :\n    GradientBlowupStatement := by",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/GradientBlowup.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.ReadoutInitialClosed.proof",
+        "module": "AffineCore.Assembly.Proofs.ReadoutInitialClosed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.ReadoutInitialClosed.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ReadoutInitialClosed.proof (h : AssembledDataClassStatement) : ReadoutInitialClosed := by",
+            "line": 124
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/ReadoutInitialClosed.lean",
+            "fragment": "L124"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.VorticityBlowupStatement",
+        "module": "AffineCore.Assembly.Statement.Readout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.VorticityBlowupStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def VorticityBlowupStatement : Prop :=\n  ∀ (W : StageWindows) (A : TimeRegularity.Letters) (C : ℕ → ℝ) (P : DesignParams)\n      (B : ProfileBounds)\n    (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout), StdHypFull W A C P B ε N1 k S →\n    ∀ (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2), Fields.IsAssembled W P ε N1 k S θ p fθ u fu →\n      VorticityBlowup W S u",
+            "line": 136
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Readout.lean",
+            "fragment": "L136"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.VorticityBlowupStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.VorticityBlowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.VorticityBlowupStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem VorticityBlowupStatement.proof (h : AssembledDataClassStatement) :\n    VorticityBlowupStatement := by",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/VorticityBlowup.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.BlowupReadoutStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.BlowupReadout"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.BlowupReadoutStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem BlowupReadoutStatement.proof (ha : TemperatureBoundedStatement)\n    (hb : GradientBlowupStatement)\n    (hc : VorticityBlowupStatement) : BlowupReadoutStatement := by",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/BlowupReadout.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassBlowupOfPartsStatement.t1pStairT",
+        "module": "AffineCore.Assembly.Proofs.XClassBlowupOfParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassBlowupOfPartsStatement.t1pStairT",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def t1pStairT (S : SkeletonReadout) (n : ℕ) : ℝ := if n = 0 then 0 else S.tA n",
+            "line": 270
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassBlowupOfParts.lean",
+            "fragment": "L270"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassBlowupOfPartsStatement.t1pStairA",
+        "module": "AffineCore.Assembly.Proofs.XClassBlowupOfParts"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassBlowupOfPartsStatement.t1pStairA",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def t1pStairA (W : StageWindows) (P : DesignParams) (ε N1 : ℝ) (n : ℕ) : ℝ :=\n  if n = 0 then 2 * (Real.cos ((1 + ε) * P.sStar) * P.A0)\n  else 2 * ((1 - ε ^ 2) * W.cA * N P N1 n ^ beta)",
+            "line": 274
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/XClassBlowupOfParts.lean",
+            "fragment": "L274"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.XClassBlowupStatement",
+        "module": "AffineCore.Assembly.Statement.Main"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.XClassBlowupStatement",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def XClassBlowupStatement : Prop :=\n  ∀ A₀ : ℝ, 1 ≤ A₀ → ∀ χ₀ : R2 → ℝ, IsRadialCutoff χ₀ →\n  ∃ (T : ℝ) (_ : 0 < T) (S : Staircase T)\n    (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),\n    ClassicalBoussinesq 1 T θ p u fu fθ ∧ (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧\n    (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧\n    (∀ T' < T, 0 < T' → InLipschitzClass 1 T' θ u fθ fu) ∧\n    HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧\n    θ 0 = thetaIn A₀ χ₀ ∧ u 0 = uIn ∧\n    SmoothForce T (fun z ↦ fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z ↦ (fu z.1 z.2) i)) ∧\n    (∃ R : ℝ, ∀ t ∈ Ico 0 T, ∀ x : R2, R < ‖x‖ →\n        θ t x = 0 ∧ curl2 (u t) x = 0 ∧ fθ t x = 0 ∧ fu t x = 0) ∧\n    (∀ t ∈ Ico 0 T, Differentiable ℝ (newtonPotential (curl2 (u t))) ∧\n        ∀ x : R2, u t x = biotSavart (curl2 (u t)) x) ∧\n    (∀ t ∈ Ico 0 T, p t 0 = 0) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, gradSize (θ τ) x ≥ S.A (S.stage τ) / 2) ∧\n    Tendsto (fun τ ↦ S.A (S.stage τ)) (𝓝[<] T) atTop ∧\n    (∀ M : ℝ, ∀ᶠ τ in 𝓝[<] T, ∃ x, gradSize (θ τ) x ≥ M) ∧\n    (∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M) ∧\n    (∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M) ∧\n    (∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass 1 T' θ' u' fθ fu →\n        θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t) ∧\n    (∀ τ : ℝ, 0 < τ → τ < T →\n      InXClass τ θ u ∧ SolvesX τ θ u fθ fu (θ 0) (u 0) ∧\n      ∀ (ϑ : ℝ → R2 → ℝ) (v : ℝ → R2 → R2), InXClass τ ϑ v → SolvesX τ ϑ v fθ fu (θ 0) (u 0) →\n        ∀ t ∈ Icc 0 τ, ϑ t = θ t ∧ v t = u t)",
+            "line": 80
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Statement/Main.lean",
+            "fragment": "L80"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.xClassBlowupStatement_of_steps",
+        "module": "AffineCore.Assembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.xClassBlowupStatement_of_steps",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Assembly.xClassBlowupStatement_of_steps (hDesign : DesignParams.DesignForInhabited)\n    (hProfiles : ProfileBounds.HoldsInhabited) (hS : StageAnalysis.Statement)\n    (hLet : TimeRegularity.LettersForInhabited) (hA : TimeRegularity.Statement)\n    (hCascade : Cascade.CascadeLemmaClosed) (hLevels : Cascade.LevelStructureStatement)\n    (hMaster : Cascade.MasterKIndependent) (hOrderChoice : Cascade.OrderChoiceStatement)\n    (hDelivered : Interface.DeliveredHypsStatement) (hThreshold : Interface.ThresholdExists)\n    (hOrder : Interface.OrderOfChoice) : Assembly.XClassBlowupStatement := by",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "AffineCore.Assembly.StaircaseBlowupOfXClassStatement.proof",
+        "module": "AffineCore.Assembly.Proofs.StaircaseBlowupOfXClass"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "AffineCore.Assembly.StaircaseBlowupOfXClassStatement.proof",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem StaircaseBlowupOfXClassStatement.proof : StaircaseBlowupOfXClassStatement := by",
+            "line": 35
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/AffineCore/Assembly/Proofs/StaircaseBlowupOfXClass.lean",
+            "fragment": "L35"
+          }
+        }
+      }
+    }
+  ]
+}

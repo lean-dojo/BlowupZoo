@@ -62,7 +62,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_weightedStream_sub_mixed_le",
-        "module": "Euler.BoundaryBlowup.Localized.Expansion"
+        "module": "EulerBlowup.Boundary.Localized.Expansion"
       },
       "role": "key",
       "extensions": {
@@ -77,7 +77,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Localized/Expansion.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Expansion.lean",
             "fragment": "L526"
           }
         }

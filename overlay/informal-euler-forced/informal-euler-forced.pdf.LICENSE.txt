@@ -1,0 +1,12 @@
+informal-euler-forced.pdf
+
+"Blowup for the Euler equations with a smooth force: the proof in words" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/euler-forced.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+201963 bytes, sha256 63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076.
+
+SPDX-License-Identifier: Apache-2.0

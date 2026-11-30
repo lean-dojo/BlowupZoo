@@ -1,0 +1,89 @@
+{
+  "id": "informal-boussinesq-solution:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Every buoyancy constant: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-solution.pdf",
+      "sha256": "69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7",
+      "citation": {
+        "id": "informal-boussinesq-solution",
+        "type": "report",
+        "title": "Forced Boussinesq blowup for every buoyancy constant"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.739381, 0.333976, 0.060403]
+      },
+      "title": "Section 5: Every buoyancy constant",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-solution",
+          "bytes": 137211,
+          "physical_page_count": 11,
+          "quads": [
+            [0.153798, 0.739381, 0.450492, 0.739381, 0.450492, 0.770261, 0.153798, 0.770261],
+            [0.116516, 0.775215, 0.434049, 0.775215, 0.434049, 0.799784, 0.116516, 0.799784]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.gradientBlowupAt_one_of_affineCore",
+        "module": "BoussinesqBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.gradientBlowupAt_one_of_affineCore",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowupAt_one_of_affineCore : GradientBlowupAt 1 := by",
+            "line": 138
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Outline.lean",
+            "fragment": "L138"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.gradientBlowup_of_affineCore",
+        "module": "BoussinesqBlowup.Outline"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.gradientBlowup_of_affineCore",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowup_of_affineCore : GradientBlowup :=",
+            "line": 147
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Outline.lean",
+            "fragment": "L147"
+          }
+        }
+      }
+    }
+  ]
+}

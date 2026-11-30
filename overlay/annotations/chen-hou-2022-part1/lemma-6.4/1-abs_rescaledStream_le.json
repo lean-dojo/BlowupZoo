@@ -62,7 +62,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.abs_rescaledStream_le",
-        "module": "Euler.BoundaryBlowup.StreamBounds"
+        "module": "EulerBlowup.Boundary.StreamBounds"
       },
       "role": "key",
       "extensions": {
@@ -77,7 +77,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/StreamBounds.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/StreamBounds.lean",
             "fragment": "L316"
           }
         }

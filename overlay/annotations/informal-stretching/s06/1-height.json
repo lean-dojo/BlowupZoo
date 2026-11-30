@@ -1,0 +1,467 @@
+{
+  "id": "informal-stretching:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The moving pole: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/stretching.pdf",
+      "sha256": "c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103",
+      "citation": {
+        "id": "informal-stretching",
+        "type": "report",
+        "title": "Finite-time blowup for the vortex stretching model"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.117158, 0.178517, 0.237271, 0.060402]
+      },
+      "title": "Section 6: The moving pole",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-stretching",
+          "bytes": 80118,
+          "physical_page_count": 6,
+          "quads": [
+            [0.153798, 0.178517, 0.354429, 0.178517, 0.354429, 0.209398, 0.153798, 0.209398],
+            [0.117158, 0.21435, 0.350583, 0.21435, 0.350583, 0.238919, 0.117158, 0.238919]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.height",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.height",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def height (A c t : ℝ) : ℝ :=\n  c - A * t / 2",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.vorticity",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.vorticity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def vorticity (A c x t : ℝ) : ℝ :=\n  -(A * x) / (x ^ 2 + height A c t ^ 2)",
+            "line": 74
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L74"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.velocity",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.velocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def velocity (A c x t : ℝ) : ℝ :=\n  A * Real.arctan (x / height A c t)",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.fields",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.fields",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def fields (A c : ℝ) : DeGregorio.Fields :=\n  ⟨vorticity A c, velocity A c⟩",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.height_pos",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.height_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem height_pos (hA : 0 < A) (ht : t < 2 * c / A) : 0 < height A c t := by",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.hasDerivAt_velocity",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.hasDerivAt_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_velocity (hb : 0 < height A c t) :\n    HasDerivAt (fun y ↦ velocity A c y t)\n      (A * height A c t / (x ^ 2 + height A c t ^ 2)) x := by",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.isHilbertPair",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.isHilbertPair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHilbertPair (hb : 0 < height A c t) :\n    IsHilbertPair (fun x ↦ vorticity A c x t) (deriv fun x ↦ velocity A c x t) := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.hasDerivAt_vorticity",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.hasDerivAt_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_vorticity (hb : 0 < height A c t) :\n    HasDerivAt (vorticity A c x)\n      (-(A ^ 2 * x * height A c t) / (x ^ 2 + height A c t ^ 2) ^ 2) t := by",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.isClassicalSolutionOn",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.isClassicalSolutionOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isClassicalSolutionOn (hA : 0 < A) :\n    DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 (2 * c / A)) where",
+            "line": 123
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L123"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.isGreatest_abs_vorticity",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.isGreatest_abs_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isGreatest_abs_vorticity (hb : 0 < height A c t) (hA : 0 < A) :\n    IsGreatest (range fun x ↦ |vorticity A c x t|) (A / (2 * height A c t)) := by",
+            "line": 155
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L155"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.solution_two_eq",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.solution_two_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem solution_two_eq (hA : 0 < A) (hc : 0 < c) (t : ℝ) :\n    NonlinearHeat.odeSolution 2 (A / (2 * c)) t = A / (2 * height A c t) := by",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.typeI_le",
+        "module": "Stretching.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.typeI_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds stretching.typeI] theorem typeI_le : stretching.typeI.holds 1 := by",
+            "line": 133
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Constants.lean",
+            "fragment": "L133"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.rate_ge",
+        "module": "Stretching.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.rate_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds stretching.rate] theorem rate_ge : stretching.rate.holds 1 := by",
+            "line": 139
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Constants.lean",
+            "fragment": "L139"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.velocity_le",
+        "module": "Stretching.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.velocity_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds stretching.velocity] theorem velocity_le : stretching.velocity.holds (Real.pi / 2) :=",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Constants.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.time_le",
+        "module": "Stretching.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.time_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives stretching.time] theorem time_le (C : ℝ) (hC : stretching.typeI.holds C) :\n    stretching.time.holds C := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Constants.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.gradient_ge",
+        "module": "Stretching.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.gradient_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives stretching.gradient] theorem gradient_ge (C : ℝ) (hC : stretching.rate.holds C) :\n    stretching.gradient.holds (2 * C) := by",
+            "line": 170
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Constants.lean",
+            "fragment": "L170"
+          }
+        }
+      }
+    }
+  ]
+}

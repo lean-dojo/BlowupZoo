@@ -1,0 +1,824 @@
+{
+  "id": "informal-heat:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Nonnegative data give nonnegative solutions: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/heat.pdf",
+      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "citation": {
+        "id": "informal-heat",
+        "type": "report",
+        "title": "Finite-time blowup for the heat equation with a quadratic source"
+      },
+      "location": {
+        "page": 3,
+        "rect": [0.116516, 0.511408, 0.55878, 0.060403]
+      },
+      "title": "Section 3: Nonnegative data give nonnegative solutions",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-heat",
+          "bytes": 107689,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.511408, 0.675296, 0.511408, 0.675296, 0.542289, 0.153798, 0.542289],
+            [0.116516, 0.547243, 0.451245, 0.547243, 0.451245, 0.571811, 0.116516, 0.571811]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsInteriorDirichletSquareSolution (Ω : Set (ℝ^n)) (T : ℝ)\n    (g : ℝ^n → ℝ) (u : ℝ → ℝ^n → ℝ) : Prop where\n  /-- Continuous initial and lateral values. -/\n  continuous : ContinuousOn u.uncurry (Icc 0 T ×ˢ closure Ω)\n  /-- Joint smoothness is required only inside the cylinder. -/\n  smooth : ContDiffOn ℝ 2 u.uncurry (Ioo 0 T ×ˢ Ω)\n  /-- The time derivative satisfies the PDE inside the cylinder. -/\n  equation : ∀ t ∈ Ioo 0 T, ∀ x ∈ Ω,\n    deriv (fun r ↦ u r x) t - laplacian (u t) x = u t x ^ 2\n  /-- Zero lateral values at interior times. -/\n  boundary : ∀ x ∈ frontier Ω, ∀ t ∈ Ioo 0 T, u t x = 0\n  /-- Initial values in the open spatial domain. -/\n  initial : ∀ x ∈ Ω, u 0 x = g x",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.space",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.space",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.space\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    {t : ℝ} (ht : t ∈ Ioo 0 T) : ContDiffOn ℝ 2 (u t) Ω := by",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.hasDerivAt",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.hasDerivAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.hasDerivAt\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hΩ : IsOpen Ω)\n    {x : ℝ^n} (hx : x ∈ Ω) {t : ℝ} (ht : t ∈ Ioo 0 T) :\n    HasDerivAt (fun r ↦ u r x) (deriv (fun r ↦ u r x) t) t := by",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.boundary_closed",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.boundary_closed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.boundary_closed\n    (hu : IsInteriorDirichletSquareSolution Ω T g u) (hT : 0 < T)\n    {x : ℝ^n} (hx : x ∈ frontier Ω) {t : ℝ} (ht : t ∈ Icc 0 T) : u t x = 0 := by",
+            "line": 90
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L90"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.nonneg",
+        "module": "PDE.Parabolic.Heat.Nonlinear.DirichletMoment"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.Nonlinear.IsInteriorDirichletSquareSolution.nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsInteriorDirichletSquareSolution.nonneg\n    (hu : IsInteriorDirichletSquareSolution Ω T g u)\n    (hΩ : IsOpen Ω) (hne : Ω.Nonempty) (hb : Bornology.IsBounded Ω) (hT : 0 < T)\n    (hg : ∀ x ∈ Ω, 0 ≤ g x) :\n    ∀ t ∈ Icc 0 T, ∀ x ∈ closure Ω, 0 ≤ u t x := by",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Nonlinear/DirichletMoment.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.heatParabolicOperator",
+        "module": "PDE.Parabolic.Heat.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.heatParabolicOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def heatParabolicOperator {n : ℕ}\n    (u : ℝ^n → ℝ → ℝ) (x : ℝ^n) (t : ℝ) : ℝ :=\n  deriv (u x) t - laplacian (fun y ↦ u y t) x",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/Equation.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.heatParabolicOperator_eq_factoredParabolicOperator",
+        "module": "PDE.Parabolic.Heat.MaximumPrinciple"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.heatParabolicOperator_eq_factoredParabolicOperator",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heatParabolicOperator_eq_factoredParabolicOperator {n : ℕ}\n    (u : ℝ^n → ℝ → ℝ) (x : ℝ^n) (t : ℝ)\n    (hu : ContDiffAt ℝ 2 (fun y ↦ u y t) x) :\n    heatParabolicOperator u x t =\n      factoredParabolicOperator (fun _ _ i ↦ EuclideanSpace.single i 1)\n        (fun _ _ ↦ 0) u x t := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/MaximumPrinciple.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.heatParabolicOperator_neg",
+        "module": "PDE.Parabolic.Heat.MaximumPrinciple"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.heatParabolicOperator_neg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heatParabolicOperator_neg {n : ℕ}\n    (u : ℝ^n → ℝ → ℝ)\n    (x : ℝ^n) (t : ℝ) :\n    heatParabolicOperator (fun y s ↦ -u y s) x t =\n      -heatParabolicOperator u x t := by",
+            "line": 121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/MaximumPrinciple.lean",
+            "fragment": "L121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.heat_subsolution_le_of_boundary_le",
+        "module": "PDE.Parabolic.Heat.MaximumPrinciple"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.heat_subsolution_le_of_boundary_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem heat_subsolution_le_of_boundary_le {n : ℕ}\n    {Ω : Set (ℝ^n)} {T M : ℝ}\n    (hΩopen : IsOpen Ω) (hΩne : Ω.Nonempty)\n    (hΩcompact : IsCompact (closure Ω)) (hT : 0 < T)\n    (u : ℝ^n → ℝ → ℝ)\n    (hucont :\n      ContinuousOn (fun p ↦ u p.1 p.2) (closedCylinder Ω T))\n    (huspace : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      ContDiffAt ℝ 2 (fun y ↦ u y t) x)\n    (hutime : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      DifferentiableAt ℝ (u x) t)\n    (hsub : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      heatParabolicOperator u x t ≤ 0)\n    (hboundary : ∀ p ∈ parabolicBoundary Ω T, u p.1 p.2 ≤ M) :\n  …",
+            "line": 167,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/MaximumPrinciple.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "HeatEquation.boundary_le_heat_supersolution",
+        "module": "PDE.Parabolic.Heat.MaximumPrinciple"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "HeatEquation.boundary_le_heat_supersolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boundary_le_heat_supersolution {n : ℕ}\n    {Ω : Set (ℝ^n)} {T M : ℝ}\n    (hΩopen : IsOpen Ω) (hΩne : Ω.Nonempty)\n    (hΩcompact : IsCompact (closure Ω)) (hT : 0 < T)\n    (u : ℝ^n → ℝ → ℝ)\n    (hucont :\n      ContinuousOn (fun p ↦ u p.1 p.2) (closedCylinder Ω T))\n    (huspace : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      ContDiffAt ℝ 2 (fun y ↦ u y t) x)\n    (hutime : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      DifferentiableAt ℝ (u x) t)\n    (hsuper : ∀ x ∈ Ω, ∀ t ∈ Ioo 0 T,\n      0 ≤ heatParabolicOperator u x t)\n    (hboundary : ∀ p ∈ parabolicBoundary Ω T, M ≤ u p.1 p.2) :\n  …",
+            "line": 213,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/Heat/MaximumPrinciple.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.closedCylinder",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.closedCylinder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def closedCylinder (Ω : Set E) (T : ℝ) : Set (E × ℝ) :=\n  closure Ω ×ˢ Icc 0 T",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.parabolicBoundary",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.parabolicBoundary",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def parabolicBoundary (Ω : Set E) (T : ℝ) : Set (E × ℝ) :=\n  (frontier Ω ×ˢ Icc 0 T) ∪ (closure Ω ×ˢ ({0} : Set ℝ))",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.factoredEllipticOperator",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.factoredEllipticOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def factoredEllipticOperator {m : ℕ}\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ) (x : E) (t : ℝ) : ℝ :=\n  -(∑ k, secondDirectionalDerivative (fun y ↦ u y t) x (σ x t k)) +\n    fderiv ℝ (fun y ↦ u y t) x (b x t)",
+            "line": 101
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L101"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.factoredParabolicOperator",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.factoredParabolicOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def factoredParabolicOperator {m : ℕ}\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ) (x : E) (t : ℝ) : ℝ :=\n  deriv (u x) t + factoredEllipticOperator σ b u x t",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.strict_maximum_core",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.strict_maximum_core",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem strict_maximum_core\n    {Ω : Set E} {T M : ℝ}\n    (hΩopen : IsOpen Ω) (hΩne : Ω.Nonempty)\n    (hΩcompact : IsCompact (closure Ω)) (hT : 0 < T)\n    (P : (E → ℝ → ℝ) → E → ℝ → ℝ)\n    (u : E → ℝ → ℝ)\n    (hucont :\n      ContinuousOn (fun p : E × ℝ ↦ u p.1 p.2) (closedCylinder Ω T))\n    (hoperator : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      IsLocalMax (fun y ↦ u y t) x →\n      IsMaxOn (u x) (Icc 0 T) t →\n      M < u x t → 0 ≤ P u x t)\n    (hsub : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, P u x t < 0)\n    (hboundary : ∀ p ∈ parabolicBoundary Ω T, u p.1 p.2 ≤ M) :\n  …",
+            "line": 134,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L134"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.factoredEllipticOperator_nonneg_at_localMax",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.factoredEllipticOperator_nonneg_at_localMax",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem factoredEllipticOperator_nonneg_at_localMax {m : ℕ}\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    {u : E → ℝ → ℝ} {x : E} {t : ℝ}\n    (hmax : IsLocalMax (fun y ↦ u y t) x)\n    (hu : ContDiffAt ℝ 2 (fun y ↦ u y t) x) :\n    0 ≤ factoredEllipticOperator σ b u x t := by",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.strict_subsolution_le_of_boundary_le",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.strict_subsolution_le_of_boundary_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem strict_subsolution_le_of_boundary_le {m : ℕ}\n    {Ω : Set E} {T M : ℝ}\n    (hΩopen : IsOpen Ω) (hΩne : Ω.Nonempty)\n    (hΩcompact : IsCompact (closure Ω)) (hT : 0 < T)\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ)\n    (hucont :\n      ContinuousOn (fun p : E × ℝ ↦ u p.1 p.2) (closedCylinder Ω T))\n    (huspace : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      ContDiffAt ℝ 2 (fun y ↦ u y t) x)\n    (hutime : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      DifferentiableAt ℝ (u x) t)\n    (hsub : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      factoredParabolicOperator σ b u x t < 0)\n  …",
+            "line": 196,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.factoredEllipticOperator_sub_time",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.factoredEllipticOperator_sub_time",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem factoredEllipticOperator_sub_time {m : ℕ}\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ) (ε : ℝ) (x : E) (t : ℝ) :\n    factoredEllipticOperator σ b (fun y s ↦ u y s - ε * s) x t =\n      factoredEllipticOperator σ b u x t := by",
+            "line": 225
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L225"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.factoredParabolicOperator_sub_time",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.factoredParabolicOperator_sub_time",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem factoredParabolicOperator_sub_time {m : ℕ}\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ) (ε : ℝ) (x : E) (t : ℝ)\n    (hut : DifferentiableAt ℝ (u x) t) :\n    factoredParabolicOperator σ b (fun y s ↦ u y s - ε * s) x t =\n      factoredParabolicOperator σ b u x t - ε := by",
+            "line": 237
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L237"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.subsolution_le_of_strict_perturbation",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.subsolution_le_of_strict_perturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem subsolution_le_of_strict_perturbation\n    {Ω : Set E} {T M : ℝ} (hT : 0 < T)\n    (P : (E → ℝ → ℝ) → E → ℝ → ℝ)\n    (hstrict : ∀ v : E → ℝ → ℝ,\n      ContinuousOn (fun p : E × ℝ ↦ v p.1 p.2) (closedCylinder Ω T) →\n      (∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, ContDiffAt ℝ 2 (fun y ↦ v y t) x) →\n      (∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, DifferentiableAt ℝ (v x) t) →\n      (∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, P v x t < 0) →\n      (∀ p ∈ parabolicBoundary Ω T, v p.1 p.2 ≤ M) →\n      ∀ p ∈ closedCylinder Ω T, v p.1 p.2 ≤ M)\n    (u : E → ℝ → ℝ)\n    (hucont : ContinuousOn (fun p : E × ℝ ↦ u p.1 p.2) (closedCylinder Ω T))\n    (huspace : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, ContDiffAt ℝ 2 (fun y ↦ u y t) x)\n    (hutime : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T, DifferentiableAt ℝ (u x) t)\n  …",
+            "line": 282,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L282"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "ParabolicMaximum.subsolution_le_of_boundary_le",
+        "module": "PDE.Parabolic.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "ParabolicMaximum.subsolution_le_of_boundary_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem subsolution_le_of_boundary_le {m : ℕ}\n    {Ω : Set E} {T M : ℝ}\n    (hΩopen : IsOpen Ω) (hΩne : Ω.Nonempty)\n    (hΩcompact : IsCompact (closure Ω)) (hT : 0 < T)\n    (σ : E → ℝ → Fin m → E) (b : E → ℝ → E)\n    (u : E → ℝ → ℝ)\n    (hucont :\n      ContinuousOn (fun p : E × ℝ ↦ u p.1 p.2) (closedCylinder Ω T))\n    (huspace : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      ContDiffAt ℝ 2 (fun y ↦ u y t) x)\n    (hutime : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      DifferentiableAt ℝ (u x) t)\n    (hsub : ∀ x ∈ Ω, ∀ t ∈ Ioc 0 T,\n      factoredParabolicOperator σ b u x t ≤ 0)\n  …",
+            "line": 332,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Parabolic/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L332"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "EllipticMaximum.factoredOperator",
+        "module": "PDE.Elliptic.Classical.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EllipticMaximum.factoredOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def factoredOperator (σ : E → ι → E) (b : E → E) (c : E → ℝ)\n    (u : E → ℝ) (x : E) : ℝ :=\n  -(∑ k, secondDirectionalDerivative u x (σ x k)) + fderiv ℝ u x (b x) + c x * u x",
+            "line": 64
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Classical/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L64"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "EllipticMaximum.factoredOperator_nonneg_at_localMax",
+        "module": "PDE.Elliptic.Classical.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EllipticMaximum.factoredOperator_nonneg_at_localMax",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem factoredOperator_nonneg_at_localMax\n    (σ : E → ι → E) (b : E → E) (c : E → ℝ)\n    {u : E → ℝ} {x : E} (hmax : IsLocalMax u x) (hu : ContDiffAt ℝ 2 u x)\n    (hcu : 0 ≤ c x * u x) :\n    0 ≤ factoredOperator σ b c u x := by",
+            "line": 70
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Classical/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L70"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "EllipticMaximum.factoredOperator_sub_const",
+        "module": "PDE.Elliptic.Classical.MaximumPrinciple.FactoredOperator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EllipticMaximum.factoredOperator_sub_const",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem factoredOperator_sub_const (σ : E → ι → E) (b : E → E) (c : E → ℝ)\n    (u : E → ℝ) (x : E) (a : ℝ) :\n    factoredOperator σ b c (fun y ↦ u y - a) x =\n      factoredOperator σ b c u x - c x * a := by",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Elliptic/Classical/MaximumPrinciple/FactoredOperator.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.secondDirectionalDerivative",
+        "module": "PDE.Analysis.Calculus.SecondDirectionalDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.secondDirectionalDerivative",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def secondDirectionalDerivative (f : E → ℝ) (x v : E) : ℝ :=\n  deriv (deriv (fun s : ℝ ↦ f (x + s • v))) 0",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SecondDirectionalDerivative.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.secondDirectionalDerivative_nonpos_at_localMax",
+        "module": "PDE.Analysis.Calculus.SecondDirectionalDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.secondDirectionalDerivative_nonpos_at_localMax",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem secondDirectionalDerivative_nonpos_at_localMax\n    {f : E → ℝ} {x : E}\n    (hmax : IsLocalMax f x) (hf : ContinuousAt f x) (v : E) :\n    secondDirectionalDerivative f x v ≤ 0 := by",
+            "line": 45
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SecondDirectionalDerivative.lean",
+            "fragment": "L45"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.secondDirectionalDerivative_eq_fderiv",
+        "module": "PDE.Analysis.Calculus.SecondDirectionalDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.secondDirectionalDerivative_eq_fderiv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem secondDirectionalDerivative_eq_fderiv\n    {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 2 f x) (v : E) :\n    secondDirectionalDerivative f x v = fderiv ℝ (fderiv ℝ f) x v v := by",
+            "line": 92
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SecondDirectionalDerivative.lean",
+            "fragment": "L92"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IsMaxOn.deriv_nonneg_of_left_lt",
+        "module": "PDE.Analysis.Calculus.LocalExtrema"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IsMaxOn.deriv_nonneg_of_left_lt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsMaxOn.deriv_nonneg_of_left_lt {f : ℝ → ℝ} {a b t : ℝ}\n    (hmax : IsMaxOn f (Set.Icc a b) t) (hat : a < t) (htb : t ≤ b)\n    (hf : DifferentiableAt ℝ f t) :\n    0 ≤ deriv f t := by",
+            "line": 24
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/LocalExtrema.lean",
+            "fragment": "L24"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "IsLocalMax.deriv_deriv_nonpos",
+        "module": "PDE.Analysis.Calculus.LocalExtrema"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "IsLocalMax.deriv_deriv_nonpos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsLocalMax.deriv_deriv_nonpos {f : ℝ → ℝ} {x : ℝ}\n    (hmax : IsLocalMax f x) (hf : ContinuousAt f x) :\n    deriv (deriv f) x ≤ 0 := by",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/LocalExtrema.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    }
+  ]
+}

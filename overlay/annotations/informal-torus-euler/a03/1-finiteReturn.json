@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 23,
-        "rect": [0.117158, 0.42816, 0.33712, 0.026576]
+        "page": 17,
+        "rect": [0.117158, 0.087206, 0.33712, 0.026576]
       },
       "title": "Statement A.3: Proposition 2.6: the crossing",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.117158, 0.42816, 0.157411, 0.42816, 0.157411, 0.454736, 0.117158, 0.454736],
-            [0.17041, 0.42816, 0.454278, 0.42816, 0.454278, 0.454736, 0.17041, 0.454736]
+            [0.117158, 0.087206, 0.157411, 0.087206, 0.157411, 0.113782, 0.117158, 0.113782],
+            [0.17041, 0.087206, 0.454278, 0.087206, 0.454278, 0.113782, 0.17041, 0.113782]
           ]
         }
       }

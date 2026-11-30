@@ -1,0 +1,143 @@
+{
+  "id": "informal-boussinesq-solution:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, The rescaling of the buoyancy: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/boussinesq-solution.pdf",
+      "sha256": "69da6d2602d7f806c34e3ffbd4a535ab4f38e9c6aa9e0eb58e188e8fac05d4b7",
+      "citation": {
+        "id": "informal-boussinesq-solution",
+        "type": "report",
+        "title": "Forced Boussinesq blowup for every buoyancy constant"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.748466, 0.389922, 0.060402]
+      },
+      "title": "Section 4: The rescaling of the buoyancy",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-boussinesq-solution",
+          "bytes": 137211,
+          "physical_page_count": 11,
+          "quads": [
+            [0.153798, 0.748466, 0.50708, 0.748466, 0.50708, 0.779347, 0.153798, 0.779347],
+            [0.117158, 0.7843, 0.380156, 0.7843, 0.380156, 0.808868, 0.117158, 0.808868]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.GradientBlowupAt",
+        "module": "BoussinesqBlowup.Rescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.GradientBlowupAt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def GradientBlowupAt (κ : ℝ) : Prop :=\n  ∃ (T : ℝ) (_ : 0 < T) (S : Staircase T)\n    (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),\n    ClassicalBoussinesq κ T θ p u fu fθ ∧ (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧\n    (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧\n    (∀ T' < T, 0 < T' → InLipschitzClass κ T' θ u fθ fu) ∧\n    HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧\n    SmoothForce T (fun z ↦ fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z ↦ (fu z.1 z.2) i)) ∧\n    (∀ τ ∈ Ico 0 T, ∃ x, gradSize (θ τ) x ≥ S.A (S.stage τ) / 2) ∧\n    Tendsto (fun τ ↦ S.A (S.stage τ)) (𝓝[<] T) atTop ∧\n    (∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M) ∧\n    (∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M) ∧\n    (∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass κ T' θ' u' fθ fu →\n        θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t)",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Rescaling.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.gradientBlowup_iff",
+        "module": "BoussinesqBlowup.Rescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.gradientBlowup_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem gradientBlowup_iff : GradientBlowup ↔ ∀ κ : ℝ, 0 < κ → GradientBlowupAt κ := by rfl",
+            "line": 83
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Rescaling.lean",
+            "fragment": "L83"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.boussinesq_rescale_aux_staircase",
+        "module": "BoussinesqBlowup.Rescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.boussinesq_rescale_aux_staircase",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boussinesq_rescale_aux_staircase {T : ℝ} (c : ℝ) (hc : 0 < c) (S : Staircase T) :\n    ∃ S' : Staircase T, (∀ τ, S'.stage τ = S.stage τ) ∧ ∀ n, S'.A n = c * S.A n := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Rescaling.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.boussinesq_rescale",
+        "module": "BoussinesqBlowup.Rescaling"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.boussinesq_rescale",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem boussinesq_rescale (κ κ' : ℝ) (hκ : 0 < κ) (hκ' : 0 < κ') (h : GradientBlowupAt κ') :\n    GradientBlowupAt κ := by",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Rescaling.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    }
+  ]
+}

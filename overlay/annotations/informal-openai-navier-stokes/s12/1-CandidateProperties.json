@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-navier-stokes.pdf",
-      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "sha256": "81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e",
       "citation": {
         "id": "informal-openai-navier-stokes",
         "type": "report",
         "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
       },
       "location": {
-        "page": 21,
-        "rect": [0.117158, 0.332484, 0.507036, 0.060403]
+        "page": 16,
+        "rect": [0.117158, 0.639458, 0.507036, 0.060403]
       },
       "title": "Section 12: The two forced breakdown alternatives",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-navier-stokes",
-          "bytes": 521955,
-          "physical_page_count": 69,
+          "bytes": 480848,
+          "physical_page_count": 64,
           "quads": [
-            [0.166995, 0.332484, 0.624194, 0.332484, 0.624194, 0.363365, 0.166995, 0.363365],
-            [0.117158, 0.368319, 0.390222, 0.368319, 0.390222, 0.392887, 0.117158, 0.392887]
+            [0.166995, 0.639458, 0.624194, 0.639458, 0.624194, 0.670338, 0.166995, 0.670338],
+            [0.117158, 0.675292, 0.390222, 0.675292, 0.390222, 0.699861, 0.117158, 0.699861]
           ]
         }
       }

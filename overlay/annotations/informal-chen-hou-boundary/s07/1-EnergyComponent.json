@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 10,
-        "rect": [0.116498, 0.083773, 0.353849, 0.060402]
+        "page": 7,
+        "rect": [0.116498, 0.690067, 0.353849, 0.060404]
       },
       "title": "Section 7: What the energy measures",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.153798, 0.083773, 0.470347, 0.083773, 0.470347, 0.114654, 0.153798, 0.114654],
-            [0.116498, 0.119607, 0.423342, 0.119607, 0.423342, 0.144175, 0.116498, 0.144175]
+            [0.153798, 0.690067, 0.470347, 0.690067, 0.470347, 0.720948, 0.153798, 0.720948],
+            [0.116498, 0.725902, 0.423342, 0.725902, 0.423342, 0.750471, 0.116498, 0.750471]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+        "module": "BoussinesqBlowup.Boundary.Analysis.EnergyBootstrap"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyBootstrap.lean",
             "fragment": "L111"
           }
         }
@@ -119,7 +119,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+        "module": "BoussinesqBlowup.Boundary.Analysis.EnergyBootstrap"
       },
       "role": "key",
       "extensions": {
@@ -135,7 +135,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyBootstrap.lean",
             "fragment": "L326"
           }
         }
@@ -147,7 +147,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.anisotropicWeight",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.AnisotropicWeight"
+        "module": "BoussinesqBlowup.Boundary.Analysis.AnisotropicWeight"
       },
       "role": "key",
       "extensions": {
@@ -162,7 +162,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/AnisotropicWeight.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/AnisotropicWeight.lean",
             "fragment": "L96"
           }
         }
@@ -174,7 +174,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.hasDerivWithinAt_holderGap",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderGapRate"
+        "module": "BoussinesqBlowup.Boundary.Analysis.HolderGapRate"
       },
       "role": "key",
       "extensions": {
@@ -189,7 +189,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderGapRate.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderGapRate.lean",
             "fragment": "L176"
           }
         }
@@ -201,7 +201,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.abs_holderGapRate_add_sub_le",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderGapRate"
+        "module": "BoussinesqBlowup.Boundary.Analysis.HolderGapRate"
       },
       "role": "key",
       "extensions": {
@@ -216,7 +216,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderGapRate.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderGapRate.lean",
             "fragment": "L217"
           }
         }
@@ -228,7 +228,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsEnergyRegularOn",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyContinuity"
+        "module": "BoussinesqBlowup.Boundary.Analysis.EnergyContinuity"
       },
       "role": "key",
       "extensions": {
@@ -243,7 +243,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyContinuity.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyContinuity.lean",
             "fragment": "L696"
           }
         }
@@ -255,7 +255,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.abs_component_mul_decayWeight_le",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyControl"
+        "module": "BoussinesqBlowup.Boundary.Analysis.EnergyControl"
       },
       "role": "key",
       "extensions": {
@@ -270,7 +270,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyControl.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyControl.lean",
             "fragment": "L173"
           }
         }
@@ -282,7 +282,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.directionalSeminorm_upperHalfPlane_le",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.AnisotropicWeight"
+        "module": "BoussinesqBlowup.Boundary.Analysis.AnisotropicWeight"
       },
       "role": "key",
       "extensions": {
@@ -297,7 +297,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/AnisotropicWeight.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/AnisotropicWeight.lean",
             "fragment": "L278"
           }
         }
@@ -309,7 +309,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.integrableOn_strainMajorant",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.StrainBound"
+        "module": "BoussinesqBlowup.Boundary.Analysis.StrainBound"
       },
       "role": "key",
       "extensions": {
@@ -324,7 +324,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/StrainBound.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/StrainBound.lean",
             "fragment": "L89"
           }
         }
@@ -336,7 +336,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.partialDeriv_vorticity_eq_of_weightedNorm_lt_top",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.InitialData"
+        "module": "BoussinesqBlowup.Boundary.Analysis.InitialData"
       },
       "role": "key",
       "extensions": {
@@ -351,7 +351,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/InitialData.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/InitialData.lean",
             "fragment": "L174"
           }
         }
@@ -363,7 +363,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.Weights.holder",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderWeightTerms"
+        "module": "BoussinesqBlowup.Boundary.Analysis.HolderWeightTerms"
       },
       "role": "key",
       "extensions": {
@@ -378,7 +378,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderWeightTerms.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderWeightTerms.lean",
             "fragment": "L76"
           }
         }
@@ -390,7 +390,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.Weights.holder_isRadialWeight",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.HolderWeightRates"
+        "module": "BoussinesqBlowup.Boundary.Analysis.HolderWeightRates"
       },
       "role": "key",
       "extensions": {
@@ -405,7 +405,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/HolderWeightRates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderWeightRates.lean",
             "fragment": "L88"
           }
         }

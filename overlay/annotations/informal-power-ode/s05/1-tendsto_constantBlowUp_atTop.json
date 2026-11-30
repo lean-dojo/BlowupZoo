@@ -1,0 +1,251 @@
+{
+  "id": "informal-power-ode:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, Blowup in norm: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/power-ode.pdf",
+      "sha256": "991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27",
+      "citation": {
+        "id": "informal-power-ode",
+        "type": "report",
+        "title": "Finite-time blowup for a superlinear ordinary differential equation"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116498, 0.3026, 0.230946, 0.060403]
+      },
+      "title": "Section 5: Blowup in norm",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-power-ode",
+          "bytes": 71086,
+          "physical_page_count": 5,
+          "quads": [
+            [0.153798, 0.3026, 0.347444, 0.3026, 0.347444, 0.333481, 0.153798, 0.333481],
+            [0.116498, 0.338435, 0.308175, 0.338435, 0.308175, 0.363003, 0.116498, 0.363003]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_constantBlowUp_atTop",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_constantBlowUp_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_constantBlowUp_atTop\n    {p : ℝ} (hp : 1 < p) (T : ℝ) (x : ℝ^n) :\n    Tendsto (fun t ↦ constantBlowUp p T x t)\n      (nhdsWithin T (Set.Iio T)) atTop := by",
+            "line": 190
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L190"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.tendsto_odeSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_odeSolution (hp : 1 < p) :\n    Tendsto (odeSolution p u₀) (𝓝[<] odeBlowUpTime p u₀) atTop :=",
+            "line": 308
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L308"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpWithinAt",
+        "module": "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpWithinAt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def NormBlowsUpWithinAt {E : Type*} [Norm E]\n    (u : ℝ → E) (s : Set ℝ) (T : ℝ) : Prop :=\n  Tendsto (fun t ↦ ‖u t‖) (nhdsWithin T s) atTop",
+            "line": 62
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+            "fragment": "L62"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt",
+        "module": "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def NormBlowsUpAt {E : Type*} [Norm E]\n    (u : ℝ → E) (T : ℝ) : Prop :=\n  NormBlowsUpWithinAt u (Set.Iio T) T",
+            "line": 73
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+            "fragment": "L73"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt.of_eventually_le",
+        "module": "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt.of_eventually_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem NormBlowsUpAt.of_eventually_le\n    {E : Type*} [Norm E] {u : ℝ → E} {T : ℝ}\n    {observable : ℝ → ℝ}\n    (hobservable :\n      Tendsto observable (nhdsWithin T (Set.Iio T)) atTop)\n    (hcontrol :\n      observable ≤ᶠ[nhdsWithin T (Set.Iio T)] fun t ↦ ‖u t‖) :\n    NormBlowsUpAt u T :=",
+            "line": 99
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+            "fragment": "L99"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt.of_tendsto_atTop",
+        "module": "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NormBlowsUpAt.of_tendsto_atTop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem NormBlowsUpAt.of_tendsto_atTop\n    {u : ℝ → ℝ} {T : ℝ}\n    (h : Tendsto u (nhdsWithin T (Set.Iio T)) atTop) :\n    NormBlowsUpAt u T :=",
+            "line": 113
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+            "fragment": "L113"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.normBlowsUpAt_odeSolution",
+        "module": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.ConstantBlowUp"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NonlinearHeat.normBlowsUpAt_odeSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem normBlowsUpAt_odeSolution (hp : 1 < p) :\n    NormBlowsUpAt (odeSolution p u₀) (odeBlowUpTime p u₀) :=",
+            "line": 313
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/NonlinearHeat/ConstantBlowUp.lean",
+            "fragment": "L313"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Solution.Singularity.FiniteTime.NormUnboundedAt",
+        "module": "PDE.Solution.Singularity.FiniteTime.Norm.Trajectory"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Solution.Singularity.FiniteTime.NormUnboundedAt",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def NormUnboundedAt {E : Type*} [Norm E]\n    (u : ℝ → E) (T : ℝ) : Prop :=\n  NormUnboundedWithinAt u (Set.Iio T) T",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Solution/Singularity/FiniteTime/Norm/Trajectory.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    }
+  ]
+}

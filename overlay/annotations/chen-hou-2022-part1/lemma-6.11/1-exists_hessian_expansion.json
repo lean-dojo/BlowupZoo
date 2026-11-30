@@ -56,7 +56,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.exists_hessian_expansion",
-        "module": "Euler.BoundaryBlowup.Velocity.HessianExpansion"
+        "module": "EulerBlowup.Boundary.Velocity.HessianExpansion"
       },
       "role": "key",
       "extensions": {
@@ -71,7 +71,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianExpansion.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
             "fragment": "L143"
           }
         }
@@ -83,7 +83,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.abs_coefficients_le",
-        "module": "Euler.BoundaryBlowup.Velocity.HessianExpansion"
+        "module": "EulerBlowup.Boundary.Velocity.HessianExpansion"
       },
       "role": "key",
       "extensions": {
@@ -98,7 +98,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Velocity/HessianExpansion.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
             "fragment": "L185"
           }
         }

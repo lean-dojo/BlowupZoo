@@ -1,0 +1,359 @@
+{
+  "id": "informal-de-giorgi:s06",
+  "kind": "proof",
+  "note": "Section 6 of the proof in words, The weak equation as one equation between numbers: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.083773, 0.660728, 0.060402]
+      },
+      "title": "Section 6: The weak equation as one equation between numbers",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.083773, 0.777244, 0.083773, 0.777244, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.31007, 0.119607, 0.31007, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.HasWeakGradient.integral_component",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.HasWeakGradient.integral_component",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasWeakGradient.integral_component {Ω : Set (ℝ^n)} {u : ℝ^n → ℝ^m}\n    {G : ℝ^n → ℝ^n →L[ℝ] ℝ^m} (h : HasWeakGradient Ω u G) {ψ : ℝ^n → ℝ} (hψ : ContDiff ℝ ∞ ψ)\n    (hc : HasCompactSupport ψ) (hs : tsupport ψ ⊆ Ω) (i : Fin n) (j : Fin m) :\n    ∫ x in Ω, fderiv ℝ ψ x (EuclideanSpace.single i 1) * u x j =\n      -∫ x in Ω, ψ x * G x (EuclideanSpace.single i 1) j := by",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.partialDeriv_partialDeriv_comm",
+        "module": "PDE.FDeriv.PartialDeriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.partialDeriv_partialDeriv_comm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem partialDeriv_partialDeriv_comm\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : ℝ^n → E} (i j : Fin n)\n    (hf : ContDiff ℝ 2 f) (x : ℝ^n) :\n    (∂[i] (fun y ↦ (∂[j] f) y)) x =\n      (∂[j] (fun y ↦ (∂[i] f) y)) x :=",
+            "line": 479
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/PartialDeriv.lean",
+            "fragment": "L479"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.HasWeakGradient.integral_pair",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.HasWeakGradient.integral_pair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasWeakGradient.integral_pair {Ω : Set (ℝ^n)} {u : ℝ^n → ℝ^n}\n    {G : ℝ^n → ℝ^n →L[ℝ] ℝ^n} (h : HasWeakGradient Ω u G) {φ : ℝ^n → ℝ^n}\n    (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) (i j : Fin n) :\n    ∫ x in Ω, G x (EuclideanSpace.single i 1) j * fderiv ℝ φ x (EuclideanSpace.single j 1) i =\n      ∫ x in Ω, G x (EuclideanSpace.single j 1) j * fderiv ℝ φ x (EuclideanSpace.single i 1) i := by",
+            "line": 273
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L273"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.HasWeakGradient.integral_frob_eq",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.HasWeakGradient.integral_frob_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasWeakGradient.integral_frob_eq {Ω : Set (ℝ^n)} {u : ℝ^n → ℝ^n}\n    {G : ℝ^n → ℝ^n →L[ℝ] ℝ^n} (h : HasWeakGradient Ω u G)\n    (hsymm : ∀ x (i j : Fin n),\n      G x (EuclideanSpace.single i 1) j = G x (EuclideanSpace.single j 1) i)\n    {φ : ℝ^n → ℝ^n} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :\n    ∫ x in Ω, frob (G x) (fderiv ℝ φ x) =\n      ∫ x in Ω, frob (ContinuousLinearMap.id ℝ (ℝ^n)) (G x) *\n        frob (ContinuousLinearMap.id ℝ (ℝ^n)) (fderiv ℝ φ x) := by",
+            "line": 315
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L315"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob_weight_radialGrad",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob_weight_radialGrad",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frob_weight_radialGrad (a c γ : ℝ) {x : ℝ^n} (hx : x ≠ 0) :\n    frob (weight a c x) (radialGrad γ x) = (a * n + c - (a + c) * γ) * ‖x‖ ^ (-γ) := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.coeff_radialGrad",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.coeff_radialGrad",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem coeff_radialGrad (hγ : γ ≠ 0) (a c : ℝ) (x : ℝ^n) (ξ : ℝ^n →L[ℝ] ℝ^n) :\n    γ * coeff a c x (radialGrad γ x) ξ =\n      (γ - (a * n + c - (a + c) * γ) * c) * frob (radialGrad γ x) ξ +\n        (a * n + c - (a + c) * γ) * (a * γ + c) *\n          (‖x‖ ^ (-γ) * frob (ContinuousLinearMap.id ℝ (ℝ^n)) ξ) := by",
+            "line": 191
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.integrableOn_frob_fderiv",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.integrableOn_frob_fderiv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrableOn_frob_fderiv {Ω : Set (ℝ^n)} {G : ℝ^n → ℝ^n →L[ℝ] ℝ^m}\n    (hG : LocallyIntegrableOn G Ω) {φ : ℝ^n → ℝ^m} (hφ : ContDiff ℝ ∞ φ)\n    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :\n    IntegrableOn (fun x ↦ frob (G x) (fderiv ℝ φ x)) Ω := by",
+            "line": 144
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L144"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.integrableOn_mul_div",
+        "module": "Elliptic.WeakGradient"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.integrableOn_mul_div",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrableOn_mul_div {Ω : Set (ℝ^n)} {f : ℝ^n → ℝ} (hf : LocallyIntegrableOn f Ω)\n    {φ : ℝ^n → ℝ^n} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :\n    IntegrableOn (fun x ↦ f x * frob (ContinuousLinearMap.id ℝ (ℝ^n)) (fderiv ℝ φ x)) Ω := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/WeakGradient.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.integral_coeff_radialGrad_eq_zero",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.integral_coeff_radialGrad_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_coeff_radialGrad_eq_zero (hn : 2 ≤ n) (hγ0 : γ ≠ 0) (hγ : γ < n)\n    (hchar : γ * (γ - n) + (a * n + c - (a + c) * γ) * (c * (n - 1) - (a + c) * γ) = 0)\n    {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) {φ : ℝ^n → ℝ^n} (hφ : ContDiff ℝ ∞ φ)\n    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :\n    ∫ x in Ω, coeff a c x (radialGrad γ x) (fderiv ℝ φ x) = 0 := by",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.isWeakSolution_radial",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.isWeakSolution_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isWeakSolution_radial (hn : 2 ≤ n) (hγ0 : γ ≠ 0) (hγ : 2 * γ < n)\n    (hchar : γ * (γ - n) + (a * n + c - (a + c) * γ) * (c * (n - 1) - (a + c) * γ) = 0)\n    {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) :\n    IsWeakSolution Ω (coeff a c) (radial γ) (radialGrad γ) := by",
+            "line": 261
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L261"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.isMinimizer_radial",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.isMinimizer_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isMinimizer_radial (hn : 2 ≤ n) (hγ0 : γ ≠ 0) (hγ : 2 * γ < n)\n    (hchar : γ * (γ - n) + (a * n + c - (a + c) * γ) * (c * (n - 1) - (a + c) * γ) = 0)\n    {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) :\n    IsMinimizer Ω (coeff a c) (radialGrad γ) :=",
+            "line": 281
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L281"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.counterexample_radial",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.counterexample_radial",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem counterexample_radial (hn : 2 ≤ n) (hγ1 : 1 ≤ γ) (hγ : 2 * γ < n)\n    (hchar : γ * (γ - n) + (a * n + c - (a + c) * γ) * (c * (n - 1) - (a + c) * γ) = 0)\n    {Ω : Set (ℝ^n)} (hΩ : IsOpen Ω) (hb : Bornology.IsBounded Ω) :\n    Legendre (coeff (n := n) a c) 1 (1 + (a ^ 2 * n + max (2 * a * c + c ^ 2) 0)) ∧\n      (∀ (x : ℝ^n) (ξ η : ℝ^n →L[ℝ] ℝ^n), coeff a c x ξ η = coeff a c x η ξ) ∧\n      IsWeakSolution Ω (coeff a c) (radial γ) (radialGrad γ) ∧\n      IsMinimizer Ω (coeff a c) (radialGrad γ) ∧\n      ∀ (v : ℝ^n → ℝ^n) (ε : ℝ), 0 < ε → v =ᵐ[volume.restrict (ball 0 ε)] radial γ →\n        ¬ContinuousAt v 0 :=",
+            "line": 300
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L300"
+          }
+        }
+      }
+    }
+  ]
+}

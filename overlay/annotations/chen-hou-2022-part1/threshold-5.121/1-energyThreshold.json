@@ -61,7 +61,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.energyThreshold",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Parameters"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Parameters"
       },
       "role": "key",
       "extensions": {
@@ -76,7 +76,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Parameters.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Parameters.lean",
             "fragment": "L67"
           }
         }

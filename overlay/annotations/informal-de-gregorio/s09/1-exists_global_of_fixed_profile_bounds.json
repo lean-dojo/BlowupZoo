@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/de-gregorio.pdf",
-      "sha256": "9573b5e3da7bb4b8cd8407eba79bd956109bc8283c796f248b38f99186ad9dce",
+      "sha256": "473c7a90d3cddaf12ee961b5479bfb11a7003fdb614774c9680f4cbeac6af1c8",
       "citation": {
         "id": "informal-de-gregorio",
         "type": "report",
         "title": "An expanding singularity for the De Gregorio model"
       },
       "location": {
-        "page": 12,
-        "rect": [0.116498, 0.195349, 0.555751, 0.060403]
+        "page": 9,
+        "rect": [0.116498, 0.703743, 0.555751, 0.060402]
       },
       "title": "Section 9: Why the rescaled solution exists for all time",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-de-gregorio",
-          "bytes": 328307,
-          "physical_page_count": 37,
+          "bytes": 291163,
+          "physical_page_count": 33,
           "quads": [
-            [0.153798, 0.195349, 0.672249, 0.195349, 0.672249, 0.22623, 0.153798, 0.22623],
-            [0.116498, 0.231184, 0.367797, 0.231184, 0.367797, 0.255752, 0.116498, 0.255752]
+            [0.153798, 0.703743, 0.672249, 0.703743, 0.672249, 0.734624, 0.153798, 0.734624],
+            [0.116498, 0.739576, 0.367797, 0.739576, 0.367797, 0.764145, 0.116498, 0.764145]
           ]
         }
       }

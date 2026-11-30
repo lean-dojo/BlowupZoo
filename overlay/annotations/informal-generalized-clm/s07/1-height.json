@@ -1,0 +1,899 @@
+{
+  "id": "informal-generalized-clm:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, The double pole: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/generalized-clm.pdf",
+      "sha256": "bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56",
+      "citation": {
+        "id": "informal-generalized-clm",
+        "type": "report",
+        "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport"
+      },
+      "location": {
+        "page": 6,
+        "rect": [0.117158, 0.473687, 0.230215, 0.060402]
+      },
+      "title": "Section 7: The double pole",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-generalized-clm",
+          "bytes": 124924,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.473687, 0.347373, 0.473687, 0.347373, 0.504568, 0.153798, 0.504568],
+            [0.117158, 0.509521, 0.347225, 0.509521, 0.347225, 0.534089, 0.117158, 0.534089]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.height",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.height",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def height (K b₀ t : ℝ) : ℝ :=\n  (b₀ ^ 3 - 3 * K * t / 8) ^ (1 / 3 : ℝ)",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.cube_pos",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.cube_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem cube_pos (hK : 0 < K) (ht : t < 8 * b₀ ^ 3 / (3 * K)) : 0 < b₀ ^ 3 - 3 * K * t / 8 := by",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.height_pos",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.height_pos",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem height_pos (hc : 0 < b₀ ^ 3 - 3 * K * t / 8) : 0 < height K b₀ t :=",
+            "line": 171
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L171"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.height_pow_three",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.height_pow_three",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem height_pow_three (hc : 0 < b₀ ^ 3 - 3 * K * t / 8) :\n    height K b₀ t ^ 3 = b₀ ^ 3 - 3 * K * t / 8 := by",
+            "line": 175
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L175"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.hasDerivAt_height",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.hasDerivAt_height",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_height (hc : 0 < b₀ ^ 3 - 3 * K * t / 8) :\n    HasDerivAt (height K b₀) (-K / (8 * height K b₀ t ^ 2)) t := by",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.vorticity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.vorticity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def vorticity (K b₀ x t : ℝ) : ℝ :=\n  -(2 * K * x) / (x ^ 2 + height K b₀ t ^ 2) ^ 2",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.velocity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.velocity",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def velocity (K b₀ x t : ℝ) : ℝ :=\n  K * x / (height K b₀ t * (x ^ 2 + height K b₀ t ^ 2))",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.fields",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.fields",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def fields (K b₀ : ℝ) : DeGregorio.Fields :=\n  ⟨vorticity K b₀, velocity K b₀⟩",
+            "line": 158
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L158"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.hasDerivAt_velocity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.hasDerivAt_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_velocity (hb : 0 < height K b₀ t) :\n    HasDerivAt (fun y ↦ velocity K b₀ y t)\n      (K / height K b₀ t * ((height K b₀ t ^ 2 - x ^ 2) / (height K b₀ t ^ 2 + x ^ 2) ^ 2)) x := by",
+            "line": 202
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L202"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.hasDerivAt_vorticity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.hasDerivAt_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_vorticity (hc : 0 < b₀ ^ 3 - 3 * K * t / 8) :\n    HasDerivAt (vorticity K b₀ x)\n      (-(K ^ 2 * x) / (height K b₀ t * (x ^ 2 + height K b₀ t ^ 2) ^ 3)) t := by",
+            "line": 188
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L188"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.isClassicalSolutionOn",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.isClassicalSolutionOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isClassicalSolutionOn (hK : 0 < K) :\n    DeGregorio.IsClassicalSolutionOn (1 / 2) (fields K b₀) (Iio (8 * b₀ ^ 3 / (3 * K))) where",
+            "line": 238
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L238"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.vorticity_eq_deriv_poisson",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.vorticity_eq_deriv_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vorticity_eq_deriv_poisson (hb : 0 < height K b₀ t) :\n    (fun x ↦ vorticity K b₀ x t) = fun x ↦ K / height K b₀ t *\n      (-(2 * height K b₀ t * x) / (height K b₀ t ^ 2 + x ^ 2) ^ 2) := by",
+            "line": 212
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L212"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.isHilbertPair",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.isHilbertPair",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHilbertPair (hb : 0 < height K b₀ t) :\n    IsHilbertPair (fun x ↦ vorticity K b₀ x t) (deriv fun x ↦ velocity K b₀ x t) := by",
+            "line": 223
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L223"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.hasHilbertPV",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.hasHilbertPV",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasHilbertPV (hb : 0 < height K b₀ t) (x : ℝ) :\n    HasHilbertPV (fun y ↦ vorticity K b₀ y t) x (deriv (fun y ↦ velocity K b₀ y t) x) := by",
+            "line": 231
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L231"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.isClassicalSolutionOn_translate",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.isClassicalSolutionOn_translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isClassicalSolutionOn_translate (hK : 0 < K) (x₀ : ℝ) :\n    DeGregorio.IsClassicalSolutionOn (1 / 2) ((fields K b₀).translate x₀)\n      (Iio (8 * b₀ ^ 3 / (3 * K))) :=",
+            "line": 268
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L268"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.hasHilbertPV_translate",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.hasHilbertPV_translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasHilbertPV_translate (hK : 0 < K) (x₀ : ℝ) (ht : t < 8 * b₀ ^ 3 / (3 * K)) (x : ℝ) :\n    HasHilbertPV (fun y ↦ ((fields K b₀).translate x₀).vorticity y t) x\n      (deriv (fun y ↦ ((fields K b₀).translate x₀).velocity y t) x) :=",
+            "line": 277
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L277"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.solution_two_eq",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.solution_two_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem solution_two_eq (hK : 0 < K) (hc : 0 < b₀ ^ 3 - 3 * K * t / 8) :\n    NonlinearHeat.odeSolution 2 (3 * K / (8 * b₀ ^ 3)) t = 3 * K / (8 * height K b₀ t ^ 3) := by",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.isGreatest_abs_vorticity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.isGreatest_abs_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isGreatest_abs_vorticity (hK : 0 < K) (hb : 0 < height K b₀ t) :\n    IsGreatest (range fun x ↦ |vorticity K b₀ x t|)\n      (√3 * (3 * K / (8 * height K b₀ t ^ 3))) := by",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.integral_sq_velocity",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.integral_sq_velocity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_sq_velocity (hb : 0 < height K b₀ t) :\n    Integrable (fun x ↦ velocity K b₀ x t ^ 2) ∧\n      ∫ x, velocity K b₀ x t ^ 2 = Real.pi * K ^ 2 / (2 * height K b₀ t ^ 3) := by",
+            "line": 316
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L316"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integral_sq_conjugate_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integral_sq_conjugate_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integral_sq_conjugate_poisson {ε : ℝ} (hε : 0 < ε) :\n    ∫ x, (x / (ε ^ 2 + x ^ 2)) ^ 2 = Real.pi / (2 * ε) := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.integral_sq_eq",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.integral_sq_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.integral_sq_eq (h : IsHilbertPair omega v) :\n    (∫ x, v x ^ 2) = ∫ x, omega x ^ 2 := by",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.profile",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.profile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def profile (K ξ : ℝ) : ℝ :=\n  -(2 * K * ξ) / (ξ ^ 2 + ((3 * K / 8) ^ (1 / 3 : ℝ)) ^ 2) ^ 2",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.vorticity_eq_profile",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.vorticity_eq_profile",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem vorticity_eq_profile (hK : 0 < K) (ht : t < 8 * b₀ ^ 3 / (3 * K)) :\n    vorticity K b₀ x t = (8 * b₀ ^ 3 / (3 * K) - t)⁻¹ *\n      profile K (x / (8 * b₀ ^ 3 / (3 * K) - t) ^ (1 / 3 : ℝ)) := by",
+            "line": 331
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L331"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.profile_sqrt",
+        "module": "GeneralizedCLM.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.profile_sqrt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profile_sqrt (ξ : ℝ) :\n    profile (√(3 / 8)) ξ = -(2 * √(3 / 8) * ξ) / (ξ ^ 2 + √(3 / 8) ^ 2) ^ 2 := by",
+            "line": 353
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Blowup.lean",
+            "fragment": "L353"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.timeLeft_eq",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.timeLeft_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem timeLeft_eq (hK : 0 < K) (ht : t < 8 * b₀ ^ 3 / (3 * K)) :\n    8 * b₀ ^ 3 / (3 * K) - t = 8 * height K b₀ t ^ 3 / (3 * K) := by",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.vorticity_le",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.vorticity_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds gclm.vorticity] theorem vorticity_le : gclm.vorticity.holds √3 := by",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.vorticity_ge",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.vorticity_ge",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[bounds gclm.vorticityLow] theorem vorticity_ge : gclm.vorticityLow.holds √3 := by",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.strain_eq",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.strain_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem strain_eq (hK : 0 < K) (x₀ : ℝ) (ht : t < 8 * b₀ ^ 3 / (3 * K)) :\n    (8 * b₀ ^ 3 / (3 * K) - t) * deriv (fun x ↦ ((fields K b₀).translate x₀).velocity x t) x₀ =\n      8 / 3 := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.energy_eq",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.energy_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem energy_eq (hK : 0 < K) (x₀ : ℝ) (ht : t < 8 * b₀ ^ 3 / (3 * K)) :\n    Integrable (fun x ↦ ((fields K b₀).translate x₀).velocity x t ^ 2) ∧\n      (8 * b₀ ^ 3 / (3 * K) - t) * ∫ x, ((fields K b₀).translate x₀).velocity x t ^ 2 =\n        4 * Real.pi / 3 * K := by",
+            "line": 220
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L220"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.IsSelfSimilar",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.IsSelfSimilar",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsSelfSimilar (β : ℝ) : Prop :=\n  ∀ K b₀ x₀ : ℝ, 0 < K → ∃ Ω : ℝ → ℝ, ∀ t x : ℝ, t < 8 * b₀ ^ 3 / (3 * K) →\n    ((fields K b₀).translate x₀).vorticity x t =\n      backwardSelfSimilarAnsatz Ω 1 β (8 * b₀ ^ 3 / (3 * K)) x₀ x t",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.isSelfSimilar_iff",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.isSelfSimilar_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSelfSimilar_iff {β : ℝ} : IsSelfSimilar β ↔ β = 1 / 3 := by",
+            "line": 260
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L260"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "GeneralizedCLM.lifespan_le",
+        "module": "GeneralizedCLM.Constants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "GeneralizedCLM.lifespan_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[derives gclm.lifespan] theorem lifespan_le (v : ℝ) (hv : gclm.vorticity.holds v) :\n    gclm.lifespan.holds v := by",
+            "line": 338
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/GeneralizedCLM/Constants.lean",
+            "fragment": "L338"
+          }
+        }
+      }
+    }
+  ]
+}

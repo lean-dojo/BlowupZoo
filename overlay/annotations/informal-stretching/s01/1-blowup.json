@@ -1,0 +1,62 @@
+{
+  "id": "informal-stretching:s01",
+  "kind": "theorem",
+  "note": "Section 1 of the proof in words, The theorem: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/stretching.pdf",
+      "sha256": "c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103",
+      "citation": {
+        "id": "informal-stretching",
+        "type": "report",
+        "title": "Finite-time blowup for the vortex stretching model"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.116498, 0.495761, 0.24114, 0.060403]
+      },
+      "title": "Section 1: The theorem",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-stretching",
+          "bytes": 80118,
+          "physical_page_count": 6,
+          "quads": [
+            [0.153798, 0.495761, 0.30907, 0.495761, 0.30907, 0.526641, 0.153798, 0.526641],
+            [0.116498, 0.531595, 0.357638, 0.531595, 0.357638, 0.556164, 0.116498, 0.556164]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Stretching.blowup",
+        "module": "Stretching.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Stretching.blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowup {A c : ℝ} (hA : 0 < A) (hc : 0 < c) :\n    let T := 2 * c / A\n    let w := NonlinearHeat.odeSolution 2 (A / (2 * c))\n    DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 T) ∧\n      (∀ x, (fields A c).vorticity x 0 = -(A * x) / (x ^ 2 + c ^ 2)) ∧\n      (∀ t, (fields A c).velocity 0 t = 0) ∧\n      (∀ x t, |(fields A c).velocity x t| ≤ A * (Real.pi / 2)) ∧\n      (∀ t ∈ Ico 0 T, IsGreatest (range fun x ↦ |(fields A c).vorticity x t|) (w t) ∧\n        deriv (fun x ↦ (fields A c).velocity x t) 0 = 2 * w t) ∧\n      T = NonlinearHeat.odeBlowUpTime 2 (A / (2 * c)) ∧ Tendsto w (𝓝[<] T) atTop := by",
+            "line": 178
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
+            "fragment": "L178"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-euler.pdf",
-      "sha256": "806621086ae130ceb7084a483dafebe8d72a8023e066024b9f8a4196821a58dc",
+      "sha256": "e1a05539ab15756b07f77603dbf7c24d02a709ae66c59b76afa84361c050bd57",
       "citation": {
         "id": "informal-openai-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations: the proof in words"
       },
       "location": {
-        "page": 23,
-        "rect": [0.117158, 0.158324, 0.42065, 0.026576]
+        "page": 19,
+        "rect": [0.117158, 0.519595, 0.42065, 0.026576]
       },
       "title": "Statement A.2: Lemma 3.2(b): the transverse inverse",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-euler",
-          "bytes": 390284,
-          "physical_page_count": 43,
+          "bytes": 359523,
+          "physical_page_count": 40,
           "quads": [
-            [0.117158, 0.158324, 0.157411, 0.158324, 0.157411, 0.1849, 0.117158, 0.1849],
-            [0.17041, 0.158324, 0.537808, 0.158324, 0.537808, 0.1849, 0.17041, 0.1849]
+            [0.117158, 0.519595, 0.157411, 0.519595, 0.157411, 0.546171, 0.117158, 0.546171],
+            [0.17041, 0.519595, 0.537808, 0.519595, 0.537808, 0.546171, 0.17041, 0.546171]
           ]
         }
       }

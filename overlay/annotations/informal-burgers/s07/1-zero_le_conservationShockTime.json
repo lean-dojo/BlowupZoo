@@ -1,0 +1,143 @@
+{
+  "id": "informal-burgers:s07",
+  "kind": "proof",
+  "note": "Section 7 of the proof in words, Breakdown at the shock time: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/burgers.pdf",
+      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "citation": {
+        "id": "informal-burgers",
+        "type": "report",
+        "title": "Gradient blowup for Burgers' equation"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116516, 0.144301, 0.383672, 0.060403]
+      },
+      "title": "Section 7: Breakdown at the shock time",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-burgers",
+          "bytes": 100319,
+          "physical_page_count": 7,
+          "quads": [
+            [0.153798, 0.144301, 0.500188, 0.144301, 0.500188, 0.175182, 0.153798, 0.175182],
+            [0.116516, 0.180136, 0.375555, 0.180136, 0.375555, 0.204704, 0.116516, 0.204704]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.zero_le_conservationShockTime",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.zero_le_conservationShockTime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem zero_le_conservationShockTime (a u₀ : ℝ → ℝ) :\n    (0 : WithTop ℝ) ≤ conservationShockTime a u₀ := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Breakdown.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_lifespan_le_conservationShockTime",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.classical_lifespan_le_conservationShockTime",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem classical_lifespan_le_conservationShockTime {a u₀ : ℝ → ℝ} {u : ℝ^2 → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : Differentiable ℝ u₀) {T : ℝ}\n    (hu : ∀ p : ℝ^2, p 0 ∈ Icc 0 T → ContDiffAt ℝ 1 u p)\n    (hpde : ∀ p : ℝ^2, p 0 ∈ Icc 0 T → (∂[(0 : Fin 2)] u) p + a (u p) * (∂[(1 : Fin 2)] u) p = 0)\n    (hinit : ∀ x : ℝ, u !₂[0, x] = u₀ x) :\n    (T : WithTop ℝ) ≤ conservationShockTime a u₀ := by",
+            "line": 67
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Breakdown.lean",
+            "fragment": "L67"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.tendsto_norm_partialDeriv_space_at_shock",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.tendsto_norm_partialDeriv_space_at_shock",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_norm_partialDeriv_space_at_shock {a u₀ : ℝ → ℝ} (ha : ContDiff ℝ 1 a)\n    (hu₀ : ContDiff ℝ 1 u₀) {T : ℝ} (hT : conservationShockTime a u₀ = (T : WithTop ℝ)) (ξ : ℝ)\n    (hzero : 1 + T * deriv a (u₀ ξ) * deriv u₀ ξ = 0) :\n    Tendsto (fun t : ℝ ↦ ‖(∂[(1 : Fin 2)] (conservationClassicalSolution a u₀))\n      !₂[t, conservationCharPosition a u₀ t ξ]‖) (𝓝[<] T) atTop := by",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Breakdown.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Hyperbolic.ConservationLaw.Scalar.not_exists_classical_continuation",
+        "module": "PDE.Hyperbolic.ConservationLaw.Scalar.Characteristics.Breakdown"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Hyperbolic.ConservationLaw.Scalar.not_exists_classical_continuation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem not_exists_classical_continuation {a u₀ : ℝ → ℝ}\n    (ha : ContDiff ℝ 1 a) (hu₀ : ContDiff ℝ 1 u₀) {s T : ℝ}\n    (hs0 : 0 < s) (hs : (s : WithTop ℝ) < conservationShockTime a u₀)\n    (hT : conservationShockTime a u₀ < (T : WithTop ℝ)) :\n    ¬ ∃ u : ℝ^2 → ℝ, (∀ p : ℝ^2, p 0 ∈ Icc s T → ContDiffAt ℝ 1 u p) ∧\n      (∀ p : ℝ^2, p 0 ∈ Icc s T → (∂[(0 : Fin 2)] u) p + a (u p) * (∂[(1 : Fin 2)] u) p = 0) ∧\n      (∀ x : ℝ, u !₂[s, x] = conservationClassicalSolution a u₀ !₂[s, x]) := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/ConservationLaw/Scalar/Characteristics/Breakdown.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    }
+  ]
+}

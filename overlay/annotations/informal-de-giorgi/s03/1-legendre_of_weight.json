@@ -1,0 +1,332 @@
+{
+  "id": "informal-de-giorgi:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, Elliptic and bounded coefficients: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116516, 0.083773, 0.420147, 0.060402]
+      },
+      "title": "Section 3: Elliptic and bounded coefficients",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.083773, 0.536663, 0.083773, 0.536663, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.364088, 0.119607, 0.364088, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.legendre_of_weight",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.legendre_of_weight",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem legendre_of_weight {b : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} {K : ℝ}\n    (hb : ∀ ξ, Measurable fun x ↦ frob (b x) ξ) (hK : ∀ x, frob (b x) (b x) ≤ K) :\n    Legendre (fun x ξ η ↦ frob ξ η + frob (b x) ξ * frob (b x) η) 1 (1 + K) where",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.abs_frob_add_mul_le",
+        "module": "Elliptic.Frob"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.abs_frob_add_mul_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_frob_add_mul_le (b ξ η : (ℝ^n) →L[ℝ] ℝ^m) :\n    |frob ξ η + frob b ξ * frob b η| ≤ (1 + frob b b) * (√(frob ξ ξ) * √(frob η η)) := by",
+            "line": 143
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Frob.lean",
+            "fragment": "L143"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob_weight_left",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob_weight_left",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frob_weight_left (a c : ℝ) (x : ℝ^n) (ξ : ℝ^n →L[ℝ] ℝ^n) :\n    frob (weight a c x) ξ =\n      a * frob (ContinuousLinearMap.id ℝ (ℝ^n)) ξ + c / ‖x‖ ^ 2 * ⟪x, ξ x⟫_ℝ := by",
+            "line": 91
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob_weight_self",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob_weight_self",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frob_weight_self (a c : ℝ) (x : ℝ^n) :\n    frob (weight a c x) (weight a c x) =\n      a ^ 2 * n + 2 * a * (c / ‖x‖ ^ 2 * ‖x‖ ^ 2) + (c / ‖x‖ ^ 2 * ‖x‖ ^ 2) ^ 2 := by",
+            "line": 98
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L98"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.frob_weight_self_le",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.frob_weight_self_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem frob_weight_self_le (a c : ℝ) (x : ℝ^n) :\n    frob (weight a c x) (weight a c x) ≤ a ^ 2 * n + max (2 * a * c + c ^ 2) 0 := by",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.legendre_coeff",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.legendre_coeff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem legendre_coeff (a c : ℝ) :\n    Legendre (coeff (n := n) a c) 1 (1 + (a ^ 2 * n + max (2 * a * c + c ^ 2) 0)) := by",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.coeff_symm",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.coeff_symm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem coeff_symm (a c : ℝ) (x : ℝ^n) (ξ η : ℝ^n →L[ℝ] ℝ^n) :\n    coeff a c x ξ η = coeff a c x η ξ := by",
+            "line": 85
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L85"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.bound_eq",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.bound_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem bound_eq (hn : 2 ≤ n) :\n    1 + (((n : ℝ) - 2) ^ 2 * n + max (2 * ((n : ℝ) - 2) * n + (n : ℝ) ^ 2) 0) =\n      1 + (n : ℝ) ^ 2 * ((n : ℝ) - 1) := by",
+            "line": 172
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L172"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.legendre",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.legendre",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem legendre (hn : 2 ≤ n) :\n    Legendre (coeff (n := n) ((n : ℝ) - 2) n) 1 (1 + (n : ℝ) ^ 2 * ((n : ℝ) - 1)) :=",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.le_of_legendre_coeff",
+        "module": "Elliptic.DeGiorgi.Family"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.le_of_legendre_coeff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_of_legendre_coeff (hn : 1 ≤ n) {lam Lam : ℝ}\n    (h : Legendre (coeff (n := n) a c) lam Lam) :\n    1 + (a ^ 2 * n + max (2 * a * c + c ^ 2) 0) ≤ Lam := by",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Family.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.DeGiorgi.le_of_legendre",
+        "module": "Elliptic.DeGiorgi.Counterexample"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.DeGiorgi.le_of_legendre",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem le_of_legendre (hn : 2 ≤ n) {lam Lam : ℝ}\n    (h : Legendre (coeff (n := n) ((n : ℝ) - 2) n) lam Lam) :\n    1 + (n : ℝ) ^ 2 * ((n : ℝ) - 1) ≤ Lam :=",
+            "line": 192
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/DeGiorgi/Counterexample.lean",
+            "fragment": "L192"
+          }
+        }
+      }
+    }
+  ]
+}

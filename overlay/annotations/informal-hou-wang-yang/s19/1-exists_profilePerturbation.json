@@ -1,0 +1,280 @@
+{
+  "id": "informal-hou-wang-yang:s19",
+  "kind": "proof",
+  "note": "Section 19 of the proof in words, The exact profile by a fixed point: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/hou-wang-yang.pdf",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "citation": {
+        "id": "informal-hou-wang-yang",
+        "type": "report",
+        "title": "One initial velocity, infinitely many Navier–Stokes flows"
+      },
+      "location": {
+        "page": 18,
+        "rect": [0.116516, 0.387199, 0.444198, 0.060403]
+      },
+      "title": "Section 19: The exact profile by a fixed point",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-hou-wang-yang",
+          "bytes": 344595,
+          "physical_page_count": 39,
+          "quads": [
+            [0.166995, 0.387199, 0.560714, 0.387199, 0.560714, 0.41808, 0.166995, 0.41808],
+            [0.116516, 0.423033, 0.371808, 0.423033, 0.371808, 0.447602, 0.116516, 0.447602]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.Profile.exists_profilePerturbation",
+        "module": "NavierStokes.Nonuniqueness.Exact.Profile.ProfilePerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.Profile.exists_profilePerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profilePerturbation (P : BallProblems F Ubar EU ρ₀) (hUbar : IsEvenAxisymmetric Ubar)\n    (hUbarm : AEStronglyMeasurable Ubar volume)\n    (hUbar2 : LocallyIntegrable (fun x ↦ ‖Ubar x‖ ^ 2) volume)\n    (hres : WeakProfileResidual Ubar EU)\n    {η₁ M₁ M₂ ΘQ G I εU a b Θφ : ℝ} (h6 : ProfileBoundedMapping η₁ M₁ M₂ (M3 ΘQ G I) εU a b)\n    (hεU : 0 ≤ εU) (hΘQ : 0 ≤ ΘQ) (hG : 0 ≤ G) (hI : 0 ≤ I)\n    (h423 : ∀ ρ, ρ₀ ≤ ρ → ∀ u ∈ evenSector ρ,\n      (1 / 4 - η₁ - M₂) *\n          ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n        (1 - M₁) *\n          ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 ≤\n            P.profileForm ρ u u)\n    (h465 : ∀ ρ, ρ₀ ≤ ρ → ∀ v ∈ evenSector ρ, |P.load ρ v| ≤\n      εU * ‖ZeroBoundaryVectorSpace.toLp (v : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖)\n  …",
+            "line": 323,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Profile/ProfilePerturbation.lean",
+            "fragment": "L323"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.Profile.Fields.exists_profilePerturbation",
+        "module": "NavierStokes.Nonuniqueness.Exact.Profile.Restriction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.Profile.Fields.exists_profilePerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profilePerturbation (D : Fields F Ubar EU ρ₀) (hUbar : IsEvenAxisymmetric Ubar)\n    (hUbarm : AEStronglyMeasurable Ubar volume)\n    (hUbar2 : LocallyIntegrable (fun x ↦ ‖Ubar x‖ ^ 2) volume)\n    (hres : WeakProfileResidual Ubar EU)\n    {η₁ M₁ M₂ ΘQ G I εU a b Θφ : ℝ} (h6 : ProfileBoundedMapping η₁ M₁ M₂ (M3 ΘQ G I) εU a b)\n    (hεU : 0 ≤ εU) (hΘQ : 0 ≤ ΘQ) (hG : 0 ≤ G) (hI : 0 ≤ I)\n    (h423 : ∀ ρ, ρ₀ ≤ ρ → ∀ u ∈ evenSector ρ,\n      (1 / 4 - η₁ - M₂) *\n          ‖ZeroBoundaryVectorSpace.toLp (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 +\n        (1 - M₁) *\n          ‖ZeroBoundaryVectorSpace.gradient (u : H¹₀(Metric.ball (0 : ℝ^3) ρ; ℝ^3))‖ ^ 2 ≤\n            D.ballProblems.profileForm ρ u u)\n    (hEU : MemLp EU 2 (volume : Measure (ℝ^3)))\n    (h465 : (eLpNorm EU 2 (volume : Measure (ℝ^3))).toReal ≤ εU)\n  …",
+            "line": 782,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Profile/Restriction.lean",
+            "fragment": "L782"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.profileBoundedMapping",
+        "module": "NavierStokes.Nonuniqueness.Exact.Constants.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.profileBoundedMapping",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profileBoundedMapping : ProfileBoundedMapping eta1 s.M1 s.M2 s.M3 epsU aU bU where",
+            "line": 164
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Constants/Profile.lean",
+            "fragment": "L164"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.aU",
+        "module": "NavierStokes.Nonuniqueness.Exact.Constants.Profile"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.aU",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def aU : ℝ := 541 / 10000",
+            "line": 82
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Constants/Profile.lean",
+            "fragment": "L82"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_profilePerturbation_of_inputs",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.ProfilePerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_profilePerturbation_of_inputs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profilePerturbation_of_inputs (h65 : ProfileResidualLe) (h70 : CompensationNonneg)\n    (h71 : StrainCompensation) (h72 : CompensationLe) (h74 : EvenCaptureLe h70 h72)\n    (h76 : GramErrorsLe h70 h72) (h77 : EvenResidualLe) (h79 : EvenAmplificationLe)\n    (h84 : EvenCoefficientsLe) (h85 : InteractionAggregateLe) (h86 : GradAggregateLe) :\n    ∃ U : H, ProfilePerturbation Ubar profile.stationaryResidual epsU\n      (2 * (1 + 429 / 100) / aU) U := by",
+            "line": 330
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/ProfilePerturbation.lean",
+            "fragment": "L330"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_correction",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.ProfilePerturbation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_correction",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_correction (h65 : ProfileResidualLe) (h70 : CompensationNonneg)\n    (h71 : StrainCompensation) (h72 : CompensationLe) (h74 : EvenCaptureLe h70 h72)\n    (h76 : GramErrorsLe h70 h72) (h77 : EvenResidualLe) (h79 : EvenAmplificationLe)\n    (h80 : EvenGradAmplificationLe) (h84 : EvenCoefficientsLe) (h85 : InteractionAggregateLe)\n    (h86 : GradAggregateLe) :\n    ∃ U₁ ∈ evenSectorH1,\n      aU / bU * ‖Stationary.massCLM U₁‖ ^ 2 + ‖Stationary.gradientCLM U₁‖ ^ 2 ≤\n        ProfileInputs.printed.R ^ 2 ∧\n      (∀ p q : ℝ, 0 ≤ p → 0 ≤ q →\n        p * ‖Stationary.massCLM U₁‖ + q * ‖Stationary.gradientCLM U₁‖ ≤ JU p q) ∧\n      Stationary.divergenceCLM U₁ = 0 ∧\n      ProfilePerturbationEquation Ubar profile.stationaryResidual\n        (Stationary.representative (U₁ + GEvenH1 U₁)) := by",
+            "line": 362
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/ProfilePerturbation.lean",
+            "fragment": "L362"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.even_residual_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.OperatorRows.EvenResidualBound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.even_residual_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_residual_le : EvenResidualLe :=",
+            "line": 166
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/OperatorRows/EvenResidualBound.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.even_amplification_le",
+        "module": "NavierStokes.Nonuniqueness.ExactCert.TrialGram.Bound"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.even_amplification_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem even_amplification_le : EvenAmplificationLe :=",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactCert/TrialGram/Bound.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.Nonuniqueness.Exact.November.exists_profilePerturbation",
+        "module": "NavierStokes.Nonuniqueness.Exact.Candidates.CertifiedBounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.Nonuniqueness.Exact.November.exists_profilePerturbation",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_profilePerturbation :\n    ∃ U, ProfilePerturbation Ubar profile.stationaryResidual epsU (2 * (1 + 429 / 100) / aU) U :=",
+            "line": 181
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/Exact/Candidates/CertifiedBounds.lean",
+            "fragment": "L181"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "id": "informal-wave:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The equation and its energy: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/wave.pdf",
+      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "citation": {
+        "id": "informal-wave",
+        "type": "report",
+        "title": "Finite-time blowup for the wave equation with a focusing power"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116516, 0.083773, 0.369608, 0.060402]
+      },
+      "title": "Section 3: The equation and its energy",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-wave",
+          "bytes": 118202,
+          "physical_page_count": 10,
+          "quads": [
+            [0.153798, 0.083773, 0.486124, 0.083773, 0.486124, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.369256, 0.119607, 0.369256, 0.144175, 0.116516, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.SmallData.Classical.IsSolutionBefore",
+        "module": "PDE.Hyperbolic.NonlinearWave.SmallData.Classical.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.SmallData.Classical.IsSolutionBefore",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsSolutionBefore\n    (f : ℝ → ℝ) (g h : ℝ^n → ℝ) (T : ℝ) (u : ℝ^(n + 1) → ℝ) : Prop where\n  /-- The terminal time `T` is positive. -/\n  time_pos : 0 < T\n  /-- The function `u` is twice continuously differentiable on the open half-space\n  `{p | p 0 < T}` of times before `T`, negative times included. -/\n  regular : ContDiffOn ℝ 2 u {p | p 0 < T}\n  /-- At every point `p` with time `p 0` in `[0, T)`, the wave operator `u_tt - Δu` of `u` equals\n  `-f (u p)`. -/\n  equation : ∀ p, p 0 ∈ Ico 0 T → waveOperator u p = -f (u p)\n  /-- At time zero `u` equals the initial displacement `g`. -/\n  position : ∀ x, u (timeSpaceCons 0 x) = g x\n  /-- At time zero the time derivative `∂[0] u` equals the initial velocity `h`. -/\n  velocity : ∀ x, (∂[0] u) (timeSpaceCons 0 x) = h x",
+            "line": 31
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/SmallData/Classical/Solution.lean",
+            "fragment": "L31"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.waveOperator",
+        "module": "PDE.Hyperbolic.Models.Wave.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.waveOperator",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def waveOperator\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (u : ℝ^(n + 1) → E) (xt : ℝ^(n + 1)) : E :=\n  (∂[0] (fun p ↦ (∂[0] u) p)) xt -\n    ∑ i : Fin n, (∂[i.succ] (fun p ↦ (∂[i.succ] u) p)) xt",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Models/Wave/Operator.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.continuous_waveOperator_of_contDiff_two",
+        "module": "PDE.Hyperbolic.Models.Wave.Operator"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.continuous_waveOperator_of_contDiff_two",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuous_waveOperator_of_contDiff_two {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {u : ℝ^(n + 1) → E} (hu : ContDiff ℝ 2 u) :\n    Continuous (waveOperator (n := n) u) := by",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Models/Wave/Operator.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.waveOperator_sub",
+        "module": "PDE.Hyperbolic.Models.Wave.Equation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.waveOperator_sub",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem waveOperator_sub {u v : ℝ^(n + 1) → ℝ} {xt : ℝ^(n + 1)} (hu : ContDiffAt ℝ 2 u xt)\n    (hv : ContDiffAt ℝ 2 v xt) :\n    waveOperator (n := n) (fun x ↦ u x - v x) xt =\n      waveOperator (n := n) u xt - waveOperator (n := n) v xt := by",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/Models/Wave/Equation.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.energy",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.energy",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def energy (p : ℝ) (g h : ℝ^n → ℝ) : ℝ :=\n  ∫ x, 1 / 2 * ((h x) ^ 2 + ∑ i, ((∂[i] g) x) ^ 2) - |g x| ^ (p + 1) / (p + 1)",
+            "line": 382
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L382"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.signedPowerPotential",
+        "module": "PDE.Analysis.Calculus.PowerPotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.signedPowerPotential",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def signedPowerPotential (r x : ℝ) : ℝ := |x| ^ (r + 1) / (r + 1)",
+            "line": 37
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PowerPotential.lean",
+            "fragment": "L37"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.signedPower",
+        "module": "PDE.Analysis.Calculus.SignedPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.signedPower",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def signedPower (r x : ℝ) : ℝ := |x| ^ (r - 1) * x",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SignedPower.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.signedPower_eq_posPart_sub_negPart",
+        "module": "PDE.Analysis.Calculus.SignedPower"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.signedPower_eq_posPart_sub_negPart",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem signedPower_eq_posPart_sub_negPart {r : ℝ} (hr : 0 < r) (x : ℝ) :\n    signedPower r x = x⁺ ^ r - x⁻ ^ r := by",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SignedPower.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasDerivAt_posPart_rpow",
+        "module": "PDE.Analysis.Calculus.PositivePartRpow"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasDerivAt_posPart_rpow",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_posPart_rpow {q : ℝ} (hq : 1 < q) (x : ℝ) :\n    HasDerivAt (fun y : ℝ ↦ y⁺ ^ q) (q * x⁺ ^ (q - 1)) x := by",
+            "line": 29
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PositivePartRpow.lean",
+            "fragment": "L29"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.hasDerivAt_signedPower",
+        "module": "PDE.Analysis.Calculus.SignedPower.Deriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.hasDerivAt_signedPower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_signedPower {r : ℝ} (hr : 1 ≤ r) (x : ℝ) :\n    HasDerivAt (signedPower r) (r * |x| ^ (r - 1)) x := by",
+            "line": 35
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SignedPower/Deriv.lean",
+            "fragment": "L35"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.contDiff_one_signedPower",
+        "module": "PDE.Analysis.Calculus.SignedPower.Deriv"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.contDiff_one_signedPower",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_one_signedPower {r : ℝ} (hr : 1 ≤ r) :\n    ContDiff ℝ 1 (signedPower r) := by",
+            "line": 54
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/SignedPower/Deriv.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.hasDerivAt_signedPowerPotential",
+        "module": "PDE.Analysis.Calculus.PowerPotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.hasDerivAt_signedPowerPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasDerivAt_signedPowerPotential {r : ℝ} (hr : 1 ≤ r) (x : ℝ) :\n    HasDerivAt (signedPowerPotential r) (signedPower r x) x := by",
+            "line": 46
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PowerPotential.lean",
+            "fragment": "L46"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.contDiff_two_signedPowerPotential",
+        "module": "PDE.Analysis.Calculus.PowerPotential.Classical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.contDiff_two_signedPowerPotential",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem contDiff_two_signedPowerPotential {p : ℝ} (hp : 1 ≤ p) :\n    ContDiff ℝ 2 (signedPowerPotential p) := by",
+            "line": 39
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PowerPotential/Classical.lean",
+            "fragment": "L39"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.signedPowerPotential_zero",
+        "module": "PDE.Analysis.Calculus.PowerPotential"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.signedPowerPotential_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "@[simp] theorem signedPowerPotential_zero {r : ℝ} (hr : 1 ≤ r) :\n    signedPowerPotential r 0 = 0 := by",
+            "line": 40
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PowerPotential.lean",
+            "fragment": "L40"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "Real.mul_signedPower_eq_abs_rpow",
+        "module": "PDE.Analysis.Calculus.PowerPotential.Classical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Real.mul_signedPower_eq_abs_rpow",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem mul_signedPower_eq_abs_rpow {p : ℝ} (hp : 1 ≤ p) (x : ℝ) :\n    x * signedPower p x = |x| ^ (p + 1) := by",
+            "line": 50
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/PowerPotential/Classical.lean",
+            "fragment": "L50"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Wave.potential_spec",
+        "module": "Wave.Blowup"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Wave.potential_spec",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem potential_spec (hp : 1 < p) :\n    ContDiff ℝ 2 (fun z ↦ -signedPowerPotential p z) ∧ -signedPowerPotential p 0 = 0 ∧\n      deriv (fun z ↦ -signedPowerPotential p z) = (fun z ↦ -(|z| ^ (p - 1) * z)) ∧\n      ∀ z, z * deriv (fun z ↦ -signedPowerPotential p z) z =\n        (p + 1) * -signedPowerPotential p z := by",
+            "line": 387
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Wave/Blowup.lean",
+            "fragment": "L387"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "WaveEquation.NegativeEnergy.deriv_potential_zero_of_growth",
+        "module": "PDE.Hyperbolic.NonlinearWave.NegativeEnergy.CompactData.GlobalObstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "WaveEquation.NegativeEnergy.deriv_potential_zero_of_growth",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem deriv_potential_zero_of_growth {V : ℝ → ℝ} {Λ : ℝ}\n    (hV : ContDiff ℝ 2 V) (hVzero : V 0 = 0) (hΛ : 2 < Λ)\n    (hgrowth : ∀ z, z * deriv V z ≤ Λ * V z) : deriv V 0 = 0 := by",
+            "line": 53
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Hyperbolic/NonlinearWave/NegativeEnergy/CompactData/GlobalObstruction.lean",
+            "fragment": "L53"
+          }
+        }
+      }
+    }
+  ]
+}

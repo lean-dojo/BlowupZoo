@@ -1,0 +1,386 @@
+{
+  "id": "informal-de-giorgi:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, Why a weak solution of a symmetric system is a minimizer: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.117158, 0.083773, 0.726425, 0.060402]
+      },
+      "title": "Section 4: Why a weak solution of a symmetric system is a minimizer",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.153798, 0.083773, 0.843583, 0.083773, 0.843583, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.425454, 0.119607, 0.425454, 0.144175, 0.117158, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.eq_sum_repr",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.eq_sum_repr",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.eq_sum_repr (hA : Legendre A lam Lam) {ι : Type*} [Fintype ι]\n    (b : Module.Basis ι ℝ ((ℝ^n) →L[ℝ] ℝ^m)) (x : ℝ^n) (ξ η : (ℝ^n) →L[ℝ] ℝ^m) :\n    A x ξ η = ∑ p, ∑ q, b.repr ξ p * b.repr η q * A x (b p) (b q) := by",
+            "line": 151
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L151"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.aestronglyMeasurable",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.aestronglyMeasurable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.aestronglyMeasurable (hA : Legendre A lam Lam) {μ : Measure (ℝ^n)}\n    {G H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hG : AEStronglyMeasurable G μ)\n    (hH : AEStronglyMeasurable H μ) : AEStronglyMeasurable (fun x ↦ A x (G x) (H x)) μ := by",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.sqrt_frob_self_le",
+        "module": "Elliptic.Frob"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.sqrt_frob_self_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem sqrt_frob_self_le (ξ : (ℝ^n) →L[ℝ] ℝ^m) : √(frob ξ ξ) ≤ √n * ‖ξ‖ := by",
+            "line": 137
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Frob.lean",
+            "fragment": "L137"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.abs_le_norm",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.abs_le_norm",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.abs_le_norm (hA : Legendre A lam Lam) (x : ℝ^n) (ξ η : (ℝ^n) →L[ℝ] ℝ^m) :\n    |A x ξ η| ≤ |Lam| * n * (‖ξ‖ * ‖η‖) := by",
+            "line": 166
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L166"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.integrable",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.integrable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.integrable (hA : Legendre A lam Lam) {μ : Measure (ℝ^n)}\n    {G H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hG : MemLp G 2 μ) (hH : MemLp H 2 μ) :\n    Integrable (fun x ↦ A x (G x) (H x)) μ := by",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.eNorm_integral_le",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.eNorm_integral_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.eNorm_integral_le (hA : Legendre A lam Lam) {μ : Measure (ℝ^n)}\n    {G H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hG : AEStronglyMeasurable G μ)\n    (hH : AEStronglyMeasurable H μ) :\n    ‖∫ x, A x (G x) (H x) ∂μ‖ₑ ≤ ENNReal.ofReal (|Lam| * n) * eLpNorm G 2 μ * eLpNorm H 2 μ := by",
+            "line": 221
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L221"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.memLp_fderiv_of_hasCompactSupport",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.memLp_fderiv_of_hasCompactSupport",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem memLp_fderiv_of_hasCompactSupport {φ : (ℝ^n) → ℝ^m} (hφ : ContDiff ℝ ∞ φ)\n    (hc : HasCompactSupport φ) (μ : Measure (ℝ^n)) [IsFiniteMeasureOnCompacts μ] :\n    MemLp (fderiv ℝ φ) 2 μ :=",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.sub_right",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.sub_right",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.sub_right (hA : Legendre A lam Lam) (x : ℝ^n) (ξ η₁ η₂ : (ℝ^n) →L[ℝ] ℝ^m) :\n    A x ξ (η₁ - η₂) = A x ξ η₁ - A x ξ η₂ :=",
+            "line": 146
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L146"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsWeakSolution.integral_eq_zero_of_memH10",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsWeakSolution.integral_eq_zero_of_memH10",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsWeakSolution.integral_eq_zero_of_memH10 {Ω U : Set (ℝ^n)} {u : (ℝ^n) → ℝ^m}\n    {G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hA : Legendre A lam Lam) (h : IsWeakSolution Ω A u G)\n    (hUΩ : U ⊆ Ω) {ψ : (ℝ^n) → ℝ^m} {H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hψ : MemH10 U ψ H) :\n    ∫ x in U, A x (G x) (H x) = 0 := by",
+            "line": 297
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L297"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.integral_add_eq",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.integral_add_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.integral_add_eq (hA : Legendre A lam Lam)\n    (hsymm : ∀ x ξ η, A x ξ η = A x η ξ) {μ : Measure (ℝ^n)} {G H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m}\n    (hG : MemLp G 2 μ) (hH : MemLp H 2 μ) (hcross : ∫ x, A x (G x) (H x) ∂μ = 0) :\n    ∫ x, A x (G x + H x) (G x + H x) ∂μ =\n      ∫ x, A x (G x) (G x) ∂μ + ∫ x, A x (H x) (H x) ∂μ := by",
+            "line": 252
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L252"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsWeakSolution.integral_add_eq",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsWeakSolution.integral_add_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsWeakSolution.integral_add_eq {Ω U : Set (ℝ^n)} {u : (ℝ^n) → ℝ^m}\n    {G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hA : Legendre A lam Lam)\n    (hsymm : ∀ x ξ η, A x ξ η = A x η ξ) (h : IsWeakSolution Ω A u G) (hUΩ : U ⊆ Ω)\n    {ψ : (ℝ^n) → ℝ^m} {H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hψ : MemH10 U ψ H) :\n    ∫ x in U, A x (G x + H x) (G x + H x) =\n      (∫ x in U, A x (G x) (G x)) + ∫ x in U, A x (H x) (H x) :=",
+            "line": 352
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L352"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.Legendre.integral_self_nonneg",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.Legendre.integral_self_nonneg",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Legendre.integral_self_nonneg (hA : Legendre A lam Lam) (hlam : 0 ≤ lam)\n    {μ : Measure (ℝ^n)} (H : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : 0 ≤ ∫ x, A x (H x) (H x) ∂μ :=",
+            "line": 275
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L275"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsWeakSolution.isMinimizer",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsWeakSolution.isMinimizer",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsWeakSolution.isMinimizer {Ω : Set (ℝ^n)} {u : (ℝ^n) → ℝ^m}\n    {G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hA : Legendre A lam Lam) (hlam : 0 ≤ lam)\n    (hsymm : ∀ x ξ η, A x ξ η = A x η ξ) (h : IsWeakSolution Ω A u G) : IsMinimizer Ω A G := by",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    }
+  ]
+}

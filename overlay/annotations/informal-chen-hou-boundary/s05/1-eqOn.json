@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "7aecc137f178d6ac60a1ebc3839bd99f943e47ecc2aeb9e3639a70fce1ed79a2",
+      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 7,
-        "rect": [0.11625, 0.349593, 0.360708, 0.060401]
+        "page": 6,
+        "rect": [0.11625, 0.441591, 0.360708, 0.060402]
       },
       "title": "Section 5: Starting the half-plane flow",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 318132,
-          "physical_page_count": 34,
+          "bytes": 263017,
+          "physical_page_count": 27,
           "quads": [
-            [0.153798, 0.349593, 0.476958, 0.349593, 0.476958, 0.380474, 0.153798, 0.380474],
-            [0.11625, 0.385426, 0.353855, 0.385426, 0.353855, 0.409994, 0.11625, 0.409994]
+            [0.153798, 0.441591, 0.476958, 0.441591, 0.476958, 0.472472, 0.153798, 0.472472],
+            [0.11625, 0.477425, 0.353855, 0.477425, 0.353855, 0.501993, 0.11625, 0.501993]
           ]
         }
       }
@@ -37,7 +37,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.eqOn",
-        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.HalfPlaneStream"
       },
       "role": "key",
       "extensions": {
@@ -52,7 +52,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/HalfPlaneStream.lean",
             "fragment": "L178"
           }
         }
@@ -64,7 +64,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_halfSpaceGreenPotential",
-        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.HalfPlaneStream"
       },
       "role": "key",
       "extensions": {
@@ -79,7 +79,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/HalfPlaneStream.lean",
             "fragment": "L106"
           }
         }
@@ -91,7 +91,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.isHalfPlaneStream_quadrantPotential",
-        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.DecayingStream"
       },
       "role": "key",
       "extensions": {
@@ -106,7 +106,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/DecayingStream.lean",
             "fragment": "L145"
           }
         }
@@ -118,7 +118,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq",
-        "module": "Boussinesq.BoundaryBlowup.Stream.HalfPlaneStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.HalfPlaneStream"
       },
       "role": "key",
       "extensions": {
@@ -133,7 +133,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/HalfPlaneStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/HalfPlaneStream.lean",
             "fragment": "L239"
           }
         }
@@ -145,7 +145,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq_of_decay",
-        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.DecayingStream"
       },
       "role": "key",
       "extensions": {
@@ -160,7 +160,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/DecayingStream.lean",
             "fragment": "L178"
           }
         }
@@ -172,7 +172,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.strain_eq",
-        "module": "Boussinesq.BoundaryBlowup.Stream.DecayingStream"
+        "module": "BoussinesqBlowup.Boundary.Stream.DecayingStream"
       },
       "role": "key",
       "extensions": {
@@ -187,7 +187,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/DecayingStream.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/DecayingStream.lean",
             "fragment": "L358"
           }
         }
@@ -199,7 +199,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsHalfPlaneStream.vanishesToOrder_strainFreeVelocity_of_quadratic",
-        "module": "Boussinesq.BoundaryBlowup.Stream.QuadraticVanishing"
+        "module": "BoussinesqBlowup.Boundary.Stream.QuadraticVanishing"
       },
       "role": "key",
       "extensions": {
@@ -214,7 +214,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stream/QuadraticVanishing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stream/QuadraticVanishing.lean",
             "fragment": "L518"
           }
         }
@@ -226,7 +226,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.wellPosedness",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
       },
       "role": "key",
       "extensions": {
@@ -241,7 +241,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
             "fragment": "L581"
           }
         }
@@ -253,7 +253,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.exists_normalizedSolution",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Existence"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Existence"
       },
       "role": "key",
       "extensions": {
@@ -268,7 +268,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Existence.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Existence.lean",
             "fragment": "L426"
           }
         }
@@ -280,7 +280,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleData.exists_isHolderDataOf",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Existence"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Existence"
       },
       "role": "key",
       "extensions": {
@@ -295,7 +295,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Existence.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Existence.lean",
             "fragment": "L126"
           }
         }
@@ -551,7 +551,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.isSolutionOn_reconstruction",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
       },
       "role": "key",
       "extensions": {
@@ -566,7 +566,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
             "fragment": "L258"
           }
         }
@@ -578,7 +578,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.rates_reconstruction",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
       },
       "role": "key",
       "extensions": {
@@ -593,7 +593,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
             "fragment": "L370"
           }
         }
@@ -605,7 +605,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.eq_of_normalizedRescaledSolutionOn",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.Uniqueness"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
       },
       "role": "key",
       "extensions": {
@@ -620,7 +620,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/Uniqueness.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
             "fragment": "L455"
           }
         }
@@ -632,7 +632,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.IsAdmissibleHistory.traces_eq_profile",
-        "module": "Boussinesq.BoundaryBlowup.Stability.SplitState"
+        "module": "BoussinesqBlowup.Boundary.Stability.SplitState"
       },
       "role": "key",
       "extensions": {
@@ -647,7 +647,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Stability/SplitState.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SplitState.lean",
             "fragment": "L211"
           }
         }
@@ -659,7 +659,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.vanishesToOrder_perturbation_of_traces",
-        "module": "Boussinesq.BoundaryBlowup.WellPosedness.PerturbationVanishing"
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.PerturbationVanishing"
       },
       "role": "key",
       "extensions": {
@@ -674,7 +674,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/WellPosedness/PerturbationVanishing.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/PerturbationVanishing.lean",
             "fragment": "L78"
           }
         }

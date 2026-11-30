@@ -1,0 +1,12 @@
+informal-wave.pdf
+
+"Finite-time blowup for the wave equation with a focusing power" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/wave.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+118202 bytes, sha256 c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73.
+
+SPDX-License-Identifier: Apache-2.0

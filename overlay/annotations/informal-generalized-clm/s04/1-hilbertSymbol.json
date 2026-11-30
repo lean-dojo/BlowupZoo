@@ -1,0 +1,792 @@
+{
+  "id": "informal-generalized-clm:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, The Hilbert pair of the differentiated Poisson kernel: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/generalized-clm.pdf",
+      "sha256": "bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56",
+      "citation": {
+        "id": "informal-generalized-clm",
+        "type": "report",
+        "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.117158, 0.422684, 0.647286, 0.060401]
+      },
+      "title": "Section 4: The Hilbert pair of the differentiated Poisson kernel",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-generalized-clm",
+          "bytes": 124924,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.422684, 0.764444, 0.422684, 0.764444, 0.453564, 0.153798, 0.453564],
+            [0.117158, 0.458517, 0.289274, 0.458517, 0.289274, 0.483085, 0.117158, 0.483085]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertSymbol",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertSymbol (ξ : ℝ) : ℂ :=\n  if ξ < 0 then Complex.I else if 0 < ξ then -Complex.I else 0",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertTransform : ComplexL2 →ₗᵢ[ℂ] ComplexL2 :=\n  (Lp.fourierTransformₗᵢ ℝ ℂ).symm.toLinearIsometry.comp\n    (hilbertMultiplier.comp (Lp.fourierTransformₗᵢ ℝ ℂ).toLinearIsometry)",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourier_hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourier_hilbertTransform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourier_hilbertTransform (f : ComplexL2) :\n    𝓕 (hilbertTransform f) = hilbertMultiplier (𝓕 f) := by",
+            "line": 219
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsHilbertPair (ω v : ℝ → ℝ) : Prop :=\n  ∃ f : ComplexL2,\n    (fun x ↦ (ω x : ℂ)) =ᵐ[volume] f ∧\n      (fun x ↦ (v x : ℂ)) =ᵐ[volume] hilbertTransform f",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.memLp_left",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.memLp_left",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.memLp_left (h : IsHilbertPair omega v) :\n    MemLp omega 2 (volume : Measure ℝ) := by",
+            "line": 60
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L60"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.memLp_right",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.memLp_right",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.memLp_right (h : IsHilbertPair omega v) :\n    MemLp v 2 (volume : Measure ℝ) := by",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L68"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.const_mul",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.const_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.const_mul {ω v : ℝ → ℝ} (h : IsHilbertPair ω v) (a : ℝ) :\n    IsHilbertPair (fun x ↦ a * ω x) (fun x ↦ a * v x) := by",
+            "line": 193
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L193"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_exp_neg_abs",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_exp_neg_abs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_exp_neg_abs {ε : ℝ} (hε : 0 < ε) (t : ℝ) :\n    𝓕⁻ (fun ξ : ℝ ↦ (Real.exp (-(2 * Real.pi * ε) * |ξ|) : ℂ)) t =\n      ((Real.pi⁻¹ * (ε / (ε ^ 2 + t ^ 2)) : ℝ) : ℂ) := by",
+            "line": 200
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L200"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_hilbertAbelSymbol",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_hilbertAbelSymbol",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_hilbertAbelSymbol {ε : ℝ} (hε : 0 < ε) (t : ℝ) :\n    𝓕⁻ (hilbertAbelSymbol ε) t = (hilbertAbelKernel ε t : ℂ) := by",
+            "line": 129
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L129"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierInv_eq_L2_ae",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierInv_eq_L2_ae",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierInv_eq_L2_ae {g : ℝ → ℂ} (hg : Integrable g)\n    (G : ComplexL2) (hG : g =ᵐ[volume] G) :\n    𝓕⁻ g =ᵐ[volume] (𝓕⁻ G : ComplexL2) :=",
+            "line": 466
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L466"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.isHilbertPair_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.isHilbertPair_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHilbertPair_poisson {ε : ℝ} (hε : 0 < ε) :\n    IsHilbertPair (fun x ↦ ε / (ε ^ 2 + x ^ 2)) (fun x ↦ x / (ε ^ 2 + x ^ 2)) := by",
+            "line": 57
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson.lean",
+            "fragment": "L57"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.deriv",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.deriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "protected theorem IsHilbertPair.deriv {f g : ℝ → ℝ} (h : IsHilbertPair f g)\n    (hf : ContDiff ℝ 1 f) (hf' : MemLp (deriv f) 2 volume) (hg : Continuous g) :\n    IsHilbertPair (deriv f) (deriv g) :=",
+            "line": 72
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Derivative.lean",
+            "fragment": "L72"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.deriv_of_weak",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.deriv_of_weak",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.deriv_of_weak {f f' g : ℝ → ℝ} (h : IsHilbertPair f g)\n    (hf' : MemLp f' 2 volume) (hweak : HasWeakTimeDerivativeOn univ f f') (hg : Continuous g) :\n    IsHilbertPair f' (deriv g) := by",
+            "line": 61
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Derivative.lean",
+            "fragment": "L61"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn",
+        "module": "PDE.Analysis.Evolution.Time.WeakDerivative.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HasWeakTimeDerivativeOn (U : Set ℝ) (f g : ℝ → X) : Prop where\n  /-- The trajectory is locally Bochner integrable in the time domain. -/\n  locallyIntegrable_f : LocallyIntegrableOn f U (volume : Measure ℝ)\n  /-- The proposed derivative is locally Bochner integrable there. -/\n  locallyIntegrable_g : LocallyIntegrableOn g U (volume : Measure ℝ)\n  /-- Distributional integration by parts against `C_c^∞(U)`. -/\n  integral_eq : ∀ (ell : StrongDual ℝ X) (φ : ℝ → ℝ),\n    ContDiff ℝ (⊤ : ℕ∞) φ →\n    HasCompactSupport φ →\n    closure (Function.support φ) ⊆ U →\n    (∫ t, ell (g t) * φ t) = -(∫ t, ell (f t) * deriv φ t)",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/WeakDerivative/Basic.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn.of_absolutelyContinuousOnInterval",
+        "module": "PDE.Analysis.Evolution.Time.WeakDerivative.AbsolutelyContinuous"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn.of_absolutelyContinuousOnInterval",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasWeakTimeDerivativeOn.of_absolutelyContinuousOnInterval\n    {f g : ℝ → X}\n    (hf : LocallyIntegrable f (volume : Measure ℝ))\n    (hg : LocallyIntegrable g (volume : Measure ℝ))\n    (hAC : ∀ a b : ℝ, AbsolutelyContinuousOnInterval f a b)\n    (hderiv : ∀ᵐ x ∂volume, HasDerivAt f (g x) x) :\n    HasWeakTimeDerivativeOn Set.univ f g := by",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Evolution/Time/WeakDerivative/AbsolutelyContinuous.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.exists_hasWeakTimeDerivativeOn",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.WeakDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.exists_hasWeakTimeDerivativeOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.exists_hasWeakTimeDerivativeOn\n    {omega eta v : ℝ → ℝ} (h : IsHilbertPair omega v)\n    (heta : MemLp eta 2 volume)\n    (hweak : HasWeakTimeDerivativeOn Set.univ omega eta) :\n    ∃ w : ℝ → ℝ, IsHilbertPair eta w ∧\n      HasWeakTimeDerivativeOn Set.univ v w := by",
+            "line": 48
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/WeakDerivative.lean",
+            "fragment": "L48"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.lineDeriv_of_hasWeakTimeDerivativeOn",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeakDerivative.RealLine"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.lineDeriv_of_hasWeakTimeDerivativeOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lineDeriv_of_hasWeakTimeDerivativeOn {f g : ℝ → ℝ} {F G : ComplexL2}\n    (hw : HasWeakTimeDerivativeOn Set.univ f g)\n    (hF : (fun x ↦ (f x : ℂ)) =ᵐ[volume] F)\n    (hG : (fun x ↦ (g x : ℂ)) =ᵐ[volume] G) :\n    ∂_{(1 : ℝ)} (F : 𝓢'(ℝ, ℂ)) = (G : 𝓢'(ℝ, ℂ)) := by",
+            "line": 118
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeakDerivative/RealLine.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.lineDeriv_toLp_of_hasWeakTimeDerivativeOn",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeakDerivative.RealLine"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.lineDeriv_toLp_of_hasWeakTimeDerivativeOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lineDeriv_toLp_of_hasWeakTimeDerivativeOn {f g : ℝ → ℝ}\n    (hf : MemLp f 2 volume) (hg : MemLp g 2 volume)\n    (hw : HasWeakTimeDerivativeOn Set.univ f g) :\n    ∂_{(1 : ℝ)} (hf.ofReal.toLp (fun x ↦ (f x : ℂ)) : 𝓢'(ℝ, ℂ)) =\n      (hg.ofReal.toLp (fun x ↦ (g x : ℂ)) : 𝓢'(ℝ, ℂ)) := by",
+            "line": 75
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeakDerivative/RealLine.lean",
+            "fragment": "L75"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.GraphSpace.mkWkpSpaceOnOfWeakDerivatives",
+        "module": "PDE.Spaces.Sobolev.Approximation.Density.Constructors"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.GraphSpace.mkWkpSpaceOnOfWeakDerivatives",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "noncomputable def mkWkpSpaceOnOfWeakDerivatives\n    (f : ℝ^n → ℝ) (d : DerivIndex n k → ℝ^n → ℝ)\n    (hbase : d (baseIndex n k) = f)\n    (hmem : ∀ a : DerivIndex n k,\n      MeasureTheory.MemLp (d a) p (domainMeasure n Ω))\n    (hweak : ∀ a : DerivIndex n k,\n      HasWeakDerivativeOn (n := n) Ω a.toList f (d a)) :\n    W^{k,p}(Ω) :=\n  let U : WkpAmbientOn n k p Ω :=\n    WithLp.toLp p (fun a ↦ (hmem a).toLp (d a))\n  ⟨U, by\n    intro a\n    have hbaseAe :\n        (U (baseIndex n k) : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] f := by\n      simpa [U, hbase] using (hmem (baseIndex n k)).coeFn_toLp\n    have haAe :\n        (U a : ℝ^n → ℝ) =ᵐ[domainMeasure n Ω] d a := by\n      simpa [U] using (hmem a).coeFn_toLp\n    exact ((hasWeakDerivativeOn_congr_ae (n := n) (Ω := Ω)\n      (α := a.toList) (f := (U (baseIndex n k) : ℝ^n → ℝ)) (g := f)\n      (f' := (U a : ℝ^n → ℝ)) (g' := d a) hbaseAe haAe).2 (hweak a))⟩",
+            "line": 237
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Approximation/Density/Constructors.lean",
+            "fragment": "L237"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Fractional.lineDeriv_baseL2",
+        "module": "PDE.Spaces.Sobolev.Fractional.Integer.Reverse"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Fractional.lineDeriv_baseL2",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lineDeriv_baseL2 {n : ℕ} (U : W^{1,2}(ℝ^n)) (i : Fin n) :\n    ∂_{EuclideanSpace.single i (1 : ℝ)} (baseL2 U : 𝓢'(ℝ^n, ℂ)) =\n      (pureDerivL2 U i : 𝓢'(ℝ^n, ℂ)) := by",
+            "line": 437
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Fractional/Integer/Reverse.lean",
+            "fragment": "L437"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "SobolevSpace.Approximation.globalApproximation_Wkp",
+        "module": "PDE.Spaces.Sobolev.Approximation.Mollification.SobolevApproximation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "SobolevSpace.Approximation.globalApproximation_Wkp",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem globalApproximation_Wkp (μ : Mollifier n) (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞) (k : ℕ)\n    (u : _root_.SobolevSpace.GlobalSobolevSpace n k p) :\n      ∃ u_m : ℕ → (ℝ^n → ℝ),\n        (∀ m, ContDiff ℝ (⊤ : ℕ∞) (u_m m)) ∧\n        (∀ m, HasCompactSupport (u_m m)) ∧\n        Filter.Tendsto\n          (fun m ↦ eLpNorm (fun x ↦ u_m m x - u.toFun x) p volume)\n          Filter.atTop (𝓝 0) ∧\n        (∀ α : List (Fin n), α.length ≤ k →\n          ∃ g : ℝ^n → ℝ,\n            MemLp g p (volume : Measure (ℝ^n)) ∧\n            HasWeakDerivativeOn (n := n) Set.univ α u.toFun g ∧\n            Filter.Tendsto\n              (fun m ↦\n  …",
+            "line": 54,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Approximation/Mollification/SobolevApproximation.lean",
+            "fragment": "L54"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.lineDeriv_hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Sobolev"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.lineDeriv_hilbertTransform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lineDeriv_hilbertTransform {f g : ComplexL2}\n    (hg : ∂_{(1 : ℝ)} (f : 𝓢'(ℝ, ℂ)) = (g : 𝓢'(ℝ, ℂ))) :\n    ∂_{(1 : ℝ)} (hilbertTransform f : 𝓢'(ℝ, ℂ)) =\n      (hilbertTransform g : 𝓢'(ℝ, ℂ)) := by",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Sobolev.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.fourierDerivative_hilbertTransform",
+        "module": "PDE.Analysis.Fourier.HilbertTransform"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.fourierDerivative_hilbertTransform",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem fourierDerivative_hilbertTransform (f : fourierDerivativeDomain) :\n    fourierDerivativeOnDomain\n        (hilbertTransformOnFourierDerivativeDomain f) =\n      hilbertTransform (fourierDerivativeOnDomain f) := by",
+            "line": 428
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform.lean",
+            "fragment": "L428"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasWeakTimeDerivativeOn_re_of_lineDeriv",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeakDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasWeakTimeDerivativeOn_re_of_lineDeriv",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasWeakTimeDerivativeOn_re_of_lineDeriv {f g : ComplexL2}\n    (hg : ∂_{(1 : ℝ)} (f : 𝓢'(ℝ, ℂ)) = (g : 𝓢'(ℝ, ℂ))) :\n    HasWeakTimeDerivativeOn Set.univ (fun x ↦ (f x).re) (fun x ↦ (g x).re) :=",
+            "line": 63
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeakDerivative.lean",
+            "fragment": "L63"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.ae_im_lineDeriv_eq_zero",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.WeakDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.ae_im_lineDeriv_eq_zero",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ae_im_lineDeriv_eq_zero {f g : ComplexL2}\n    (hg : ∂_{(1 : ℝ)} (f : 𝓢'(ℝ, ℂ)) = (g : 𝓢'(ℝ, ℂ)))\n    (hf : (fun x ↦ (f x).im) =ᵐ[volume] 0) :\n    (fun x ↦ (g x).im) =ᵐ[volume] 0 :=",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/WeakDerivative.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn.ae_hasDerivAt_of_continuous",
+        "module": "PDE.Spaces.Sobolev.Calculus.Slicing.LineRepresentative.ContinuousDerivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.Evolution.HasWeakTimeDerivativeOn.ae_hasDerivAt_of_continuous",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ae_hasDerivAt_of_continuous {f g : ℝ → ℝ}\n    (hw : HasWeakTimeDerivativeOn univ f g) (hf : Continuous f) :\n    ∀ᵐ x ∂volume, HasDerivAt f (g x) x := by",
+            "line": 30
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Spaces/Sobolev/Calculus/Slicing/LineRepresentative/ContinuousDerivative.lean",
+            "fragment": "L30"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.congr_right_ae",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.congr_right_ae",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.congr_right_ae {f g h : ℝ → ℝ}\n    (hp : IsHilbertPair f g) (heq : g =ᵐ[volume] h) : IsHilbertPair f h := by",
+            "line": 42
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L42"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.isHilbertPair_deriv_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.isHilbertPair_deriv_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isHilbertPair_deriv_poisson {ε : ℝ} (hε : 0 < ε) :\n    IsHilbertPair (fun x ↦ -(2 * ε * x) / (ε ^ 2 + x ^ 2) ^ 2)\n      (fun x ↦ (ε ^ 2 - x ^ 2) / (ε ^ 2 + x ^ 2) ^ 2) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson/Derivative.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    }
+  ]
+}

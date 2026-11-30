@@ -74,7 +74,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.FiniteRank"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
       },
       "role": "key",
       "extensions": {
@@ -89,7 +89,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/FiniteRank.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
             "fragment": "L315"
           }
         }
@@ -101,7 +101,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates"
       },
       "role": "key",
       "extensions": {
@@ -116,7 +116,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
             "fragment": "L477"
           }
         }
@@ -128,7 +128,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
-        "module": "Boussinesq.BoundaryBlowup.Interfaces.Certificates"
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates"
       },
       "role": "key",
       "extensions": {
@@ -143,7 +143,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Interfaces/Certificates.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
             "fragment": "L531"
           }
         }

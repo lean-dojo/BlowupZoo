@@ -1,0 +1,983 @@
+{
+  "id": "informal-euler-forced:s04",
+  "kind": "proof",
+  "note": "Section 4 of the proof in words, One stage is a dressed planar ODE: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 7,
+        "rect": [0.116498, 0.083773, 0.447686, 0.060402]
+      },
+      "title": "Section 4: One stage is a dressed planar ODE",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.083773, 0.564184, 0.083773, 0.564184, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.354689, 0.119607, 0.354689, 0.144175, 0.116498, 0.144175]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.Dressing",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.Dressing",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Dressing where\n  /-- Relative error of the rate `Φ' = sin (ψ₀ p) / ψ₀`, the drift of the parent's gradient\n  amplitude. -/\n  ε₁ : ℝ → ℝ\n  /-- Relative error of the Biot-Savart feed `Θ' = V / (ψ₀ ^ 2 + C ^ 2)`. -/\n  ε₂ : ℝ → ℝ\n  /-- Relative error of the torque term `V' = τ Θ`. -/\n  ε₃ : ℝ → ℝ\n  /-- Coefficient of the part of the error in `C'` that is proportional to `C`. -/\n  Λ : ℝ → ℝ\n  /-- Additive part of the error in `C'`. -/\n  ηadd : ℝ → ℝ",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.dressedRsField",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.dressedRsField",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def dressedRsField (ψ₀ : ℝ) (d : Dressing) (s p : ℝ) (x : St) : St :=\n  ![x.Φ + d.η s x.C, (1 + d.ε₁ s) * (sin (ψ₀ * p) / ψ₀), (1 + d.ε₂ s) * (x.V / feedDen ψ₀ x.C),\n    (1 + d.ε₃ s) * (torque ψ₀ p x.C * x.Θ)]",
+            "line": 141
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L141"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.SolvesDressedRs",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.SolvesDressedRs",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def SolvesDressedRs (ψ₀ : ℝ) (d : Dressing) (p : ℝ → ℝ) (x : ℝ → St) (a b : ℝ) : Prop :=\n  ContinuousOn x (Icc a b) ∧ ∀ s ∈ Ioo a b, HasDerivAt x (dressedRsField ψ₀ d s (p s) (x s)) s",
+            "line": 148
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L148"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.torque",
+        "module": "BoussinesqBlowup.Reduced"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.torque",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def torque (ψ₀ p C : ℝ) : ℝ := cos (ψ₀ * p) - C * sin (ψ₀ * p) / ψ₀",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Reduced.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.Dressing.InAdditiveBox",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.Dressing.InAdditiveBox",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InAdditiveBox (εbar ηbar : ℝ) (d : Dressing) : Prop where\n  /-- `|ε₁| ≤ εbar` at all times. -/\n  eps1 : ∀ s, |d.ε₁ s| ≤ εbar\n  /-- `|ε₂| ≤ εbar` at all times. -/\n  eps2 : ∀ s, |d.ε₂ s| ≤ εbar\n  /-- `|ε₃| ≤ εbar` at all times. -/\n  eps3 : ∀ s, |d.ε₃ s| ≤ εbar\n  /-- The proportional part `Λ` is identically zero. -/\n  lam : ∀ s, d.Λ s = 0\n  /-- `|ηadd| ≤ ηbar` at all times. -/\n  eta : ∀ s, |d.ηadd s| ≤ ηbar",
+            "line": 111
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L111"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedBigBox",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedBigBox",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InRealizedBigBox (d : Dressing) : Prop where\n  /-- `|ε₁| ≤ 0.0015` at all times. -/\n  eps1 : ∀ s, |d.ε₁ s| ≤ 0.0015\n  /-- `|ε₂| ≤ 0.0015` at all times. -/\n  eps2 : ∀ s, |d.ε₂ s| ≤ 0.0015\n  /-- `|ε₃| ≤ 0.0015` at all times. -/\n  eps3 : ∀ s, |d.ε₃ s| ≤ 0.0015\n  /-- `|Λ| ≤ 0.00032` at all times. -/\n  lam : ∀ s, |d.Λ s| ≤ 0.00032\n  /-- `|ηadd| ≤ 1e-10` at all times. -/\n  eta : ∀ s, |d.ηadd s| ≤ 1e-10",
+            "line": 125
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L125"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedSmallBox",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.Dressing.InRealizedSmallBox",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure ReducedSystem.Dressing.InRealizedSmallBox (d : Dressing) : Prop where\n  /-- `|ε₁| ≤ 0.0008`. -/\n  eps1 : ∀ s, |d.ε₁ s| ≤ 0.0008\n  /-- `|ε₂| ≤ 0.0008`. -/\n  eps2 : ∀ s, |d.ε₂ s| ≤ 0.0008\n  /-- `|ε₃| ≤ 0.0008`. -/\n  eps3 : ∀ s, |d.ε₃ s| ≤ 0.0008\n  /-- `|Λ| ≤ 4e-12`. -/\n  lam : ∀ s, |d.Λ s| ≤ 4e-12\n  /-- `|ηadd| ≤ 1e-10`. -/\n  eta : ∀ s, |d.ηadd s| ≤ 1e-10",
+            "line": 313
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L313"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.InBox",
+        "module": "BoussinesqBlowup.Reduced"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.InBox",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure InBox (ψ₀ c₀ w : ℝ) : Prop where\n  /-- `ψ₀` is positive. -/\n  ψ₀_pos : 0 < ψ₀\n  /-- `ψ₀` is at most `1/100`. -/\n  ψ₀_le : ψ₀ ≤ 1 / 100\n  /-- `c₀ ∈ [0, 1]`. -/\n  c₀_mem : c₀ ∈ Icc (0 : ℝ) 1\n  /-- `w ∈ [0, 3/2]`. -/\n  w_mem : w ∈ Icc (0 : ℝ) (3 / 2)\n  /-- `ψ₀ c₀` lies in the first cell `[0, 1/800]`. -/\n  cell : ψ₀ * c₀ ≤ 1 / 800",
+            "line": 135
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Reduced.lean",
+            "fragment": "L135"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.IsBoxPoint",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.IsBoxPoint",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def IsBoxPoint (ψ₀ c₀ Θ₀ w : ℝ) : Prop := InBox ψ₀ c₀ w ∧ 0 < Θ₀",
+            "line": 95
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L95"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.flatStep",
+        "module": "BoussinesqBlowup.Reduced"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.flatStep",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def flatStep (x : ℝ) : ℝ :=\n  (∫ y in (0 : ℝ)..(min (max x 0) 1), Real.exp (-1 / (y * (1 - y)))) / flatZ",
+            "line": 126
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Reduced.lean",
+            "fragment": "L126"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.flatZ",
+        "module": "BoussinesqBlowup.Reduced"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.flatZ",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def flatZ : ℝ := ∫ y in (0 : ℝ)..1, Real.exp (-1 / (y * (1 - y)))",
+            "line": 122
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Reduced.lean",
+            "fragment": "L122"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.ReducedSystem.FlatLandingSlope",
+        "module": "BoussinesqBlowup.ReducedSystem.Dressed.Manoeuvre.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.ReducedSystem.FlatLandingSlope",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def FlatLandingSlope (ψ₀ σv sv : ℝ) (d : Dressing) (xv : St) (D r : ℝ) : Prop :=\n  ∃ y, IsFlatOverTiltTrajectory ψ₀ σv D sv d xv y ∧ r = (y (sv + D)).V / (y (sv + D)).Θ",
+            "line": 204
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/Dressed/Manoeuvre/Basic.lean",
+            "fragment": "L204"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.rsZlo",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.rsZlo",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def rsZlo : ℝ := (6528239461 : ℝ) / 2 ^ 32",
+            "line": 193
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L193"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.rsZhi",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.rsZhi",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def rsZhi : ℝ := (6596958937 : ℝ) / 2 ^ 32",
+            "line": 196
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L196"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.FlatWindowsDressedSmall",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.FlatWindowsDressedSmall",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FlatWindowsDressedSmall : Prop where\n  /-- The crossing time lies in `[1.8994, 1.9084]`, the dressed coast slope in `[1.3965, 1.4112]`,\n  `V / Θ` in `[0.2912, 0.2977]` at the crossing and below `0.3012` before it. -/\n  crossing : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      R.sv ∈ Icc (1.8994 : ℝ) 1.9084 ∧ dressedCoastSigma ψ₀ d R.sv (R.x R.sv) ∈\n        Icc (1.3965 : ℝ) 1.4112 ∧\n      (R.x R.sv).V / (R.x R.sv).Θ ∈ Icc (0.2912 : ℝ) 0.2977 ∧\n      ∀ s ∈ Icc 0 R.sv, (R.x s).V / (R.x s).Θ ≤ 0.3012\n  /-- The landing value is positive below the bracket and negative at its upper end. -/\n  signs : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      (∀ D ∈ Ioc 0 rsZlo, ∀ r,\n        FlatLandingSlope ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) R.sv d (R.x R.sv)\n          D r → 0 < r) ∧\n      (∀ r, FlatLandingSlope ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) R.sv d (R.x R.sv)\n          rsZhi r → r < 0)\n  /-- `Θ` stays positive during the hump for every hump length up to `rsD2`. -/\n  thetaPos : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Ioc 0 rsD2, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          ∀ s ∈ Icc R.sv (R.sv + D), 0 < (y s).Θ\n  /-- W4: the stage ends by slow time `3.8`. -/\n  W4 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rsZlo rsZhi, R.sv + D ≤ 3.8\n  /-- The narrow hull of W4: the stage ends by slow time `3.5`. -/\n  W4_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rsZlo rsZhi, R.sv + D ≤ 3.5\n  /-- W1: `Φ` at the end of the hump lies in `[2.12, 2.42]`. -/\n  W1 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rsZlo rsZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).Φ ∈ Icc (2.12 : ℝ) 2.42\n  /-- The narrow hull of W1: `Φ` at the end of the hump lies in `[2.13, 2.41]`. -/\n  W1_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rsZlo rsZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).Φ ∈ Icc (2.13 : ℝ) 2.41\n  /-- W3: `C` at the end of the hump lies in `[3.2, 5.7]`. -/\n  W3 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rsZlo rsZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).C ∈ Icc (3.2 : ℝ) 5.7\n  /-- The narrow hull of W3: `C` at the end of the hump lies in `[3.90, 4.10]`. -/\n  W3_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0008 0.0002 →\n  …",
+            "line": 203,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L203"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.FlatWindowsDressedBig",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.FlatWindowsDressedBig",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FlatWindowsDressedBig : Prop where\n  /-- The landing value is positive below the bracket and negative at its upper end. -/\n  signs : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      (∀ D ∈ Ioc 0 rbZlo, ∀ r,\n        FlatLandingSlope ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) R.sv d (R.x R.sv)\n          D r → 0 < r) ∧\n      (∀ r, FlatLandingSlope ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) R.sv d (R.x R.sv)\n          rbZhi r → r < 0)\n  /-- `Θ` stays positive during the hump for every hump length up to `rbD2`. -/\n  thetaPos : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Ioc 0 rbD2, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          ∀ s ∈ Icc R.sv (R.sv + D), 0 < (y s).Θ\n  /-- The hump height `4 σ D / 27` lies in `[0.305, 0.3275]` on the bracket. -/\n  bhat : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, 4 * (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) *\n        D / 27 ∈ Icc (0.305 : ℝ) 0.3275\n  /-- W4: the stage ends by slow time `3.8`. -/\n  W4 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 → d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, R.sv + D ≤ 3.8\n  /-- The narrow hull of W4: the stage ends by slow time `3.5`. -/\n  W4_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, R.sv + D ≤ 3.5\n  /-- W1: `Φ` at the end of the hump lies in `[2.12, 2.42]`. -/\n  W1 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 → d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).Φ ∈ Icc (2.12 : ℝ) 2.42\n  /-- The narrow hull of W1: `Φ` at the end of the hump lies in `[2.13, 2.41]`. -/\n  W1_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).Φ ∈ Icc (2.13 : ℝ) 2.41\n  /-- W3: `C` at the end of the hump lies in `[3.2, 5.7]`. -/\n  W3 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 → d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).C ∈ Icc (3.2 : ℝ) 5.7\n  /-- The narrow hull of W3: `C` at the end of the hump lies in `[3.90, 4.10]`. -/\n  GT_hull : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 →\n    d.InAdditiveBox 0.0015 0.002 →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      ∀ D ∈ Icc rbZlo rbZhi, ∀ y : ℝ → St,\n        IsFlatOverTiltTrajectory ψ₀ (dressedCoastSigma ψ₀ d R.sv (R.x R.sv)) D R.sv d (R.x R.sv) y →\n          (y (R.sv + D)).C ∈ Icc (3.90 : ℝ) 4.10\n  /-- W2: the hold control at the end of the hump lies in `[0.175, 0.311]`. -/\n  W2 : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 → d.InAdditiveBox 0.0015 0.002 →\n  …",
+            "line": 108,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.FlatCrossingRealizedBig",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.FlatCrossingRealizedBig",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FlatCrossingRealizedBig : Prop where\n  /-- The crossing time lies in `[1.8990, 1.9087]`, the dressed coast slope in `[1.3965, 1.4112]`,\n  `V / Θ` in `[0.2908, 0.2981]` at the crossing and below `0.3015` before it. -/\n  crossing : ∀ ψ₀ c₀ Θ₀ w, IsBoxPoint ψ₀ c₀ Θ₀ w → ∀ d : Dressing, d.IsC1 → d.InRealizedBigBox →\n    ∀ R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d,\n      R.sv ∈ Icc (1.8990 : ℝ) 1.9087 ∧ dressedCoastSigma ψ₀ d R.sv (R.x R.sv) ∈\n        Icc (1.3965 : ℝ) 1.4112 ∧\n      (R.x R.sv).V / (R.x R.sv).Θ ∈ Icc (0.2908 : ℝ) 0.2981 ∧\n      ∀ s ∈ Icc 0 R.sv, (R.x s).V / (R.x s).Θ ≤ 0.3015",
+            "line": 182
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L182"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.LandingWindowsW",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.LandingWindowsW",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LandingWindowsW : Prop where\n  /-- The certified constant of the smooth step. -/\n  undressed : FlatWindowsUndressedZ\n  /-- The windows in the big additive box. -/\n  dressedBig : FlatWindowsDressedBig\n  /-- The crossing windows in the realized big box. -/\n  realizedBig : FlatCrossingRealizedBig\n  /-- The windows in the small additive box. -/\n  dressedSmall : FlatWindowsDressedSmall",
+            "line": 291
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L291"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.landingWindowsW_of_dressed",
+        "module": "BoussinesqBlowup.ReducedSystem.LandingWindows.Basic"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.landingWindowsW_of_dressed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem landingWindowsW_of_dressed (hB : FlatWindowsDressedBig) (hR : FlatCrossingRealizedBig)\n    (hS : FlatWindowsDressedSmall) : LandingWindowsW := by",
+            "line": 302
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/ReducedSystem/LandingWindows/Basic.lean",
+            "fragment": "L302"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Lit.flatZ_mem",
+        "module": "BoussinesqBlowup.Lit.FlatConstants"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Lit.flatZ_mem",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem flatZ_mem : flatZ ∈ Icc (0.0070298584058 : ℝ) 0.0070298584238 := by",
+            "line": 1121
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Lit/FlatConstants.lean",
+            "fragment": "L1121"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.tube_invariant_piece",
+        "module": "BoussinesqBlowup.Num.Tube"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.tube_invariant_piece",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tube_invariant_piece {n : ℕ} {x v lo hi lo' hi' : Fin n → ℝ → ℝ} {a b : ℝ}\n    (hxc : ∀ i, ContinuousOn (x i) (Icc a b))\n    (hxd : ∀ i, ∀ s ∈ Ioo a b, HasDerivAt (x i) (v i s) s)\n    (hlo : ∀ i, ∀ s ∈ Icc a b, HasDerivAt (lo i) (lo' i s) s)\n    (hhi : ∀ i, ∀ s ∈ Icc a b, HasDerivAt (hi i) (hi' i s) s)\n    (hinit : ∀ i, lo i a < x i a ∧ x i a < hi i a)\n    (hfaces : ∀ s ∈ Ioo a b, (∀ j, lo j s ≤ x j s ∧ x j s ≤ hi j s) →\n      ∀ i, (x i s = hi i s → v i s < hi' i s) ∧ (x i s = lo i s → lo' i s < v i s)) :\n    ∀ s ∈ Icc a b, ∀ i, lo i s ≤ x i s ∧ x i s ≤ hi i s := by",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Tube.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.evalI",
+        "module": "BoussinesqBlowup.Num.Expr"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.evalI",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def evalI : Expr → (ℕ → FixedInterval) → Option FixedInterval\n  | .var i, σ => some (σ i)\n  | .const q, _ => some (FixedInterval.const q)\n  | .add a b, σ =>\n    match evalI a σ, evalI b σ with\n    | some I, some J => some (I.add J)\n    | _, _ => none\n  | .sub a b, σ =>\n    match evalI a σ, evalI b σ with\n    | some I, some J => some (I.sub J)\n    | _, _ => none\n  | .mul a b, σ =>\n    match evalI a σ, evalI b σ with\n    | some I, some J => some (I.mul J)\n    | _, _ => none\n  | .neg a, σ =>\n    match evalI a σ with\n    | some I => some I.neg\n    | none => none\n  | .sqr a, σ =>\n    match evalI a σ with\n    | some I => some I.sqr\n    | none => none\n  | .div a b, σ =>\n    match evalI a σ, evalI b σ with\n    | some I, some J => if 0 < J.lo then some (I.div J) else none\n    | _, _ => none\n  | .sqrt a, σ =>\n    match evalI a σ with\n    | some I => if 0 ≤ I.lo then some I.sqrt else none\n    | none => none",
+            "line": 116
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Expr.lean",
+            "fragment": "L116"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.evalD",
+        "module": "BoussinesqBlowup.Num.Expr"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.evalD",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def evalD : Expr → (ℕ → FixedInterval × FixedInterval) → Option (FixedInterval × FixedInterval)\n  | .var i, σ => some (σ i)\n  | .const q, _ => some (FixedInterval.const q, ⟨0, 0⟩)\n  | .add a b, σ =>\n    match evalD a σ, evalD b σ with\n    | some (V₁, D₁), some (V₂, D₂) => some (V₁.add V₂, D₁.add D₂)\n    | _, _ => none\n  | .sub a b, σ =>\n    match evalD a σ, evalD b σ with\n    | some (V₁, D₁), some (V₂, D₂) => some (V₁.sub V₂, D₁.sub D₂)\n    | _, _ => none\n  | .mul a b, σ =>\n    match evalD a σ, evalD b σ with\n    | some (V₁, D₁), some (V₂, D₂) => some (V₁.mul V₂, (D₁.mul V₂).add (V₁.mul D₂))\n    | _, _ => none\n  | .neg a, σ =>\n    match evalD a σ with\n    | some (V, D) => some (V.neg, D.neg)\n    | none => none\n  | .sqr a, σ =>\n    match evalD a σ with\n    | some (V, D) => let P := V.mul D; some (V.sqr, P.add P)\n    | none => none\n  | .div a b, σ =>\n    match evalD a σ, evalD b σ with\n    | some (V₁, D₁), some (V₂, D₂) =>\n      if 0 < V₂.lo then\n        let Q := V₁.div V₂\n        some (Q, (D₁.sub (Q.mul D₂)).div V₂)\n      else none\n    | _, _ => none\n  | .sqrt a, σ =>\n    match evalD a σ with\n    | some (V, D) =>\n      if 0 ≤ V.lo then\n        let S := V.sqrt\n        if 0 < S.lo then some (S, D.div (S.add S)) else none\n      else none\n    | none => none",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Expr.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.TableSound",
+        "module": "BoussinesqBlowup.Num.FlatStepTable"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.TableSound",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def TableSound (tab : List HCell) : Prop :=\n  ∀ k : ℕ, k < 128 → ∀ y ∈ Icc ((k : ℝ) / 128) (((k : ℝ) + 1) / 128),\n    CellOK (tab.getD k HCell.dflt) k y",
+            "line": 525
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/FlatStepTable.lean",
+            "fragment": "L525"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.DSubBoxCert",
+        "module": "BoussinesqBlowup.Num.DressedAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.DSubBoxCert",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DSubBoxCert where\n  /-- The lower end of the cell on the `ψ₀ c₀` axis. -/\n  a : ℚ\n  /-- The upper end of the cell on the `ψ₀ c₀` axis. -/\n  b : ℚ\n  /-- The Big crossing data, with the bound `hr6`. -/\n  cB : DPreBox6\n  /-- The lower end of the Big landing bracket; `Valid.brB` requires it to be `rbZlo`. -/\n  zloB : ℚ\n  /-- The upper end of the Big landing bracket; `Valid.brB` requires it to be `rbZhi`. -/\n  zhiB : ℚ\n  /-- The Big θ chunks, which cover `[0.27, 6691448220 / 2^32]`. -/\n  thB : List ODChunk\n  /-- The Big positive chunks, which cover `[0.27, zloB]`. -/\n  posB : List ODChunk\n  /-- The Big landing chunks, which cover `[zloB, zhiB]`. -/\n  landB : List ODChunk\n  /-- The Big negative chunk, which contains `zhiB`. -/\n  negB : ODChunk\n  /-- The Small crossing data, with the bound `hr6`. -/\n  cS : DPreBox6\n  /-- The lower end of the Small landing bracket; `Valid.brS` requires it to be `rsZlo`. -/\n  zloS : ℚ\n  /-- The upper end of the Small landing bracket; `Valid.brS` requires it to be `rsZhi`. -/\n  zhiS : ℚ\n  /-- The Small θ chunks, which cover `[0.27, 6648498547 / 2^32]`. -/\n  thS : List ODChunk\n  /-- The Small positive chunks, which cover `[0.27, zloS]`. -/\n  posS : List ODChunk\n  /-- The Small negative chunks, which contain `zhiS`. -/\n  negS : List ODChunk\n  /-- The Small landing chunks, which cover `[zloS, zhiS]`. -/\n  landS : List ODChunk\n  /-- The realized crossing data of the cell. -/\n  cR : RPreBox",
+            "line": 77
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/DressedAssembly.lean",
+            "fragment": "L77"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.DSubBoxCert.Valid",
+        "module": "BoussinesqBlowup.Num.DressedAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.DSubBoxCert.Valid",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DSubBoxCert.Valid (tab : List HCell) (S : DSubBoxCert) : Prop where\n  /-- The Big crossing data covers the cell. -/\n  cellB : (S.cB.Clo : ℚ) / 2 ^ 60 ≤ S.a ∧ S.b ≤ (S.cB.Chi : ℚ) / 2 ^ 60\n  /-- The Small crossing data covers the cell. -/\n  cellS : (S.cS.Clo : ℚ) / 2 ^ 60 ≤ S.a ∧ S.b ≤ (S.cS.Chi : ℚ) / 2 ^ 60\n  /-- The realized crossing data covers the cell. -/\n  cellR : (S.cR.Clo : ℚ) / 2 ^ 60 ≤ S.a ∧ S.b ≤ (S.cR.Chi : ℚ) / 2 ^ 60\n  /-- The Big bracket constants are `rbZlo` and `rbZhi`. -/\n  brB : rbZlo = S.zloB ∧ rbZhi = S.zhiB\n  /-- The Small bracket constants are `rsZlo` and `rsZhi`. -/\n  brS : rsZlo = S.zloS ∧ rsZhi = S.zhiS\n  /-- The Big crossing data holds for `|εᵢ| ≤ 0.0015`, `|η| ≤ 0.002`. -/\n  holdsB : S.cB.Holds 0.0015 0.002\n  /-- The Big θ chunks cover `[0.27, 6691448220 / 2^32]`. -/\n  θcovB : dChunksCover S.thB 0.27 (6691448220 / 2 ^ 32) = true\n  /-- The Big positive chunks cover `[0.27, zloB]`. -/\n  pcovB : dChunksCover S.posB 0.27 S.zloB = true\n  /-- The Big landing chunks cover `[zloB, zhiB]`. -/\n  lcovB : dChunksCover S.landB S.zloB S.zhiB = true\n  /-- The Big negative chunk contains `zhiB`. -/\n  nzB : S.negB.Da ≤ S.zhiB ∧ S.zhiB ≤ S.negB.Db\n  /-- Every Big chunk passes `ODChunk.ok` and its pieces pass `pCheckPiece`. -/\n  okB : ∀ ch ∈ S.thB ++ S.posB ++ S.landB ++ [S.negB],\n    ch.ok tab S.cB.toDPreBox 0.0015 0.002 = true ∧\n    ∀ pc ∈ ch.pcs, pCheckPiece (otField3P tab) ch.Om ch.P pc = true\n  /-- Every Big positive chunk passes `posOK`. -/\n  posB' : ∀ ch ∈ S.posB, ch.posOK = true\n  /-- The Big negative chunk passes `negOK`. -/\n  negB' : S.negB.negOK = true\n  /-- Every Big landing chunk passes `landOK`. -/\n  landB' : ∀ ch ∈ S.landB, ch.landOK tab = true\n  /-- The Big bracket passes `dArithOK`. -/\n  arithB : dArithOK S.cB.toDPreBox 0.002 S.zloB S.zhiB = true\n  /-- The Small crossing data holds for `|εᵢ| ≤ 0.0008`, `|η| ≤ 0.0002`. -/\n  holdsS : S.cS.Holds 0.0008 0.0002\n  /-- The Small θ chunks cover `[0.27, 6648498547 / 2^32]`. -/\n  θcovS : dChunksCover S.thS 0.27 (6648498547 / 2 ^ 32) = true\n  /-- The Small positive chunks cover `[0.27, zloS]`. -/\n  pcovS : dChunksCover S.posS 0.27 S.zloS = true\n  /-- The Small negative chunks contain `zhiS`. -/\n  ncovS : dChunksCover S.negS S.zhiS S.zhiS = true\n  /-- The Small landing chunks cover `[zloS, zhiS]`. -/\n  lcovS : dChunksCover S.landS S.zloS S.zhiS = true\n  /-- Every Small chunk passes `ODChunk.ok` and its pieces pass `pCheckPiece`. -/\n  okS : ∀ ch ∈ S.thS ++ S.posS ++ S.negS ++ S.landS,\n    ch.ok tab S.cS.toDPreBox 0.0008 0.0002 = true ∧\n    ∀ pc ∈ ch.pcs, pCheckPiece (otField3P tab) ch.Om ch.P pc = true\n  /-- Every Small positive chunk passes `posOK`. -/\n  posS' : ∀ ch ∈ S.posS, ch.posOK = true\n  /-- Every Small negative chunk passes `negOK`. -/\n  negS' : ∀ ch ∈ S.negS, ch.negOK = true\n  /-- Every Small landing chunk passes `landOK`. -/\n  landS' : ∀ ch ∈ S.landS, ch.landOK tab = true\n  /-- The Small bracket passes `dsArithOK`. -/\n  arithS : dsArithOK S.cS.toDPreBox S.zloS S.zhiS = true\n  /-- The Small crossing data passes `dsCrossOK`. -/\n  crossS : dsCrossOK S.cS 0.0002 = true\n\n  /-- The realized crossing data holds. -/\n  holdsR : S.cR.Holds\n  …",
+            "line": 114,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/DressedAssembly.lean",
+            "fragment": "L114"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.dCellsCover",
+        "module": "BoussinesqBlowup.Num.DressedAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.dCellsCover",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def dCellsCover (l : List DSubBoxCert) : Bool :=\n  match l with\n  | [] => false\n  | S :: rest => decide (S.a ≤ 0) && go S rest\nwhere\n  /-- Checks that each cell starts exactly where the previous one ends and that the last ends at or\n  above `1/800`. -/\n  go : DSubBoxCert → List DSubBoxCert → Bool\n  | S, [] => decide ((1 : ℚ) / 800 ≤ S.b)\n  | S, S' :: rest => decide (S'.a = S.b) && go S' rest",
+            "line": 179
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/DressedAssembly.lean",
+            "fragment": "L179"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.dressedGroups_of_certs",
+        "module": "BoussinesqBlowup.Num.DressedAssembly"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.dressedGroups_of_certs",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dressedGroups_of_certs (tab : List HCell) (hs : TableSound tab) (l : List DSubBoxCert)\n    (hl : ∀ S ∈ l, S.Valid tab)\n    (hcov : dCellsCover l = true) : FlatWindowsDressedBig ∧ FlatWindowsDressedSmall ∧\n    FlatCrossingRealizedBig := by",
+            "line": 404
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/DressedAssembly.lean",
+            "fragment": "L404"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.landingWindowsW_of_dcerts",
+        "module": "BoussinesqBlowup.Num.Final"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.landingWindowsW_of_dcerts",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem landingWindowsW_of_dcerts (tab : List HCell) (hs : TableSound tab)\n    (lD : List DSubBoxCert) (hlD : ∀ S ∈ lD, S.Valid tab) (hcovD : dCellsCover lD = true) :\n    LandingWindowsW := by",
+            "line": 88
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Final.lean",
+            "fragment": "L88"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.hTab",
+        "module": "BoussinesqBlowup.Num.FlatStepTableData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.hTab",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def hTab : List HCell := hTabA ++ hTabB",
+            "line": 503
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/FlatStepTableData.lean",
+            "fragment": "L503"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.hTab_sound",
+        "module": "BoussinesqBlowup.Num.FlatStepTableData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.hTab_sound",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hTab_sound : TableSound hTab := by",
+            "line": 644
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/FlatStepTableData.lean",
+            "fragment": "L644"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.Cert.dSubBoxes",
+        "module": "BoussinesqBlowup.Num.Cert.DAll"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.Cert.dSubBoxes",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def dSubBoxes : List DSubBoxCert := [SubBox0.dsb0]",
+            "line": 27
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Cert/DAll.lean",
+            "fragment": "L27"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.Cert.dSubBoxes_ok",
+        "module": "BoussinesqBlowup.Num.Cert.DAll"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.Cert.dSubBoxes_ok",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dSubBoxes_ok : ∀ S ∈ dSubBoxes, S.Valid hTab := by",
+            "line": 34
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Cert/DAll.lean",
+            "fragment": "L34"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Num.Cert.dSubBoxes_cover",
+        "module": "BoussinesqBlowup.Num.Cert.DAll"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Num.Cert.dSubBoxes_cover",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem dSubBoxes_cover : dCellsCover dSubBoxes = true := by",
+            "line": 30
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Num/Cert/DAll.lean",
+            "fragment": "L30"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Num.Cert.landingWindowsW_cert",
+        "module": "EulerBlowup.Num.Cert.FinalPrime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Num.Cert.landingWindowsW_cert",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem landingWindowsW_cert : LandingWindowsW :=",
+            "line": 106
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Num/Cert/FinalPrime.lean",
+            "fragment": "L106"
+          }
+        }
+      }
+    }
+  ]
+}

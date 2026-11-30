@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 4,
-        "rect": [0.116498, 0.565146, 0.504508, 0.060403]
+        "page": 5,
+        "rect": [0.116498, 0.371732, 0.504508, 0.060401]
       },
       "title": "Section 3: Which modes can we follow backwards?",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.153798, 0.565146, 0.621006, 0.565146, 0.621006, 0.596027, 0.153798, 0.596027],
-            [0.116498, 0.60098, 0.370598, 0.60098, 0.370598, 0.625549, 0.116498, 0.625549]
+            [0.153798, 0.371732, 0.621006, 0.371732, 0.621006, 0.402612, 0.153798, 0.402612],
+            [0.116498, 0.407565, 0.370598, 0.407565, 0.370598, 0.432133, 0.116498, 0.432133]
           ]
         }
       }
@@ -156,12 +156,12 @@
           },
           "snippet": {
             "text": "theorem exists_unstable_splitting_of_linearIsometryEquiv (φ : E ≃ₗᵢ[ℝ] H) {C q ν ω₁ ω₂ : ℝ}\n    {v : E} (T T₀ K : E →L[ℝ] E)\n    (hT : T = T₀ + K) (hK : IsCompactOperator K) (hT₀ : ∀ n : ℕ, ‖T₀ ^ n‖ ≤ C * q ^ n)\n    (hv : v ≠ 0) (hν : 1 < ν) (hTv : T v = ν • v) (hω : Real.log q < ω₁) (hω₁₂ : ω₁ < ω₂)\n    (hω₂ : ω₂ ≤ Real.log ν) :\n    ∃ (P : E →L[ℝ] E) (ω : ℝ), ω₁ < ω ∧ ω < ω₂ ∧ IsIdempotentElem P ∧\n      FiniteDimensional ℝ (LinearMap.range P.toLinearMap) ∧ P v = v ∧\n      (∀ S : E →L[ℝ] E, Commute S T → Commute S P) ∧\n      (∃ M ω' : ℝ, 0 ≤ M ∧ ω' < ω ∧ ∀ n : ℕ, ‖T ^ n * (1 - P)‖ ≤ M * Real.exp (ω' * n)) ∧\n      ∃ W : E →L[ℝ] E, T * W = P ∧ W * T = P ∧ P * W = W ∧ W * P = W ∧\n        (∀ S : E →L[ℝ] E, Commute S T → Commute S W) ∧\n        ∃ M ω'' : ℝ, 0 ≤ M ∧ ω < ω'' ∧ ∀ n : ℕ, ‖W ^ n * P‖ ≤ M * Real.exp (-(ω'' * n)) := by",
-            "line": 281
+            "line": 289
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Spectral/UnstableSplitting.lean",
-            "fragment": "L281"
+            "fragment": "L289"
           }
         }
       }

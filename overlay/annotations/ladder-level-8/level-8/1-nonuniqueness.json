@@ -1,0 +1,65 @@
+{
+  "id": "ladder:level-8",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states level 8 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-8.pdf",
+      "sha256": "bf0abba3de60a6604f8aafb85e5b68ebd958e93063c288fb83fdbef6b0a17c59",
+      "citation": {
+        "id": "ladder-level-8",
+        "type": "report",
+        "title": "Level 8: Nonuniqueness for the Navier–Stokes equations"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.098044, 0.316027, 0.806498, 0.083254]
+      },
+      "title": "Level 8",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-8",
+          "bytes": 26493,
+          "physical_page_count": 1,
+          "quads": [
+            [0.1928, 0.316027, 0.901359, 0.316027, 0.901359, 0.338902, 0.1928, 0.338902],
+            [0.098631, 0.331121, 0.901354, 0.331121, 0.901354, 0.353996, 0.098631, 0.353996],
+            [0.098631, 0.346216, 0.904542, 0.346216, 0.904542, 0.370259, 0.098631, 0.370259],
+            [0.098044, 0.361311, 0.901961, 0.361311, 0.901961, 0.384186, 0.098044, 0.384186],
+            [0.098631, 0.376405, 0.678621, 0.376405, 0.678621, 0.399281, 0.098631, 0.399281]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "NavierStokes.nonuniqueness",
+        "module": "NavierStokes.Nonuniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "NavierStokes.nonuniqueness",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem _root_.NavierStokes.nonuniqueness : Statement :=",
+            "line": 250
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
+            "fragment": "L250"
+          }
+        }
+      }
+    }
+  ]
+}

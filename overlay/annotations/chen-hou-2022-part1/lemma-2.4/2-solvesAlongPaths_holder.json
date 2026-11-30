@@ -69,7 +69,7 @@
       "version": "main",
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.EnergyComponent.solvesAlongPaths_holder",
-        "module": "Boussinesq.BoundaryBlowup.Analysis.EnergyBootstrap"
+        "module": "BoussinesqBlowup.Boundary.Analysis.EnergyBootstrap"
       },
       "role": "key",
       "extensions": {
@@ -85,7 +85,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Boussinesq/BoundaryBlowup/Analysis/EnergyBootstrap.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyBootstrap.lean",
             "fragment": "L326"
           }
         }

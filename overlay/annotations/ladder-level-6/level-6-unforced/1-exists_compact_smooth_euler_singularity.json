@@ -1,0 +1,91 @@
+{
+  "id": "ladder:level-6-unforced",
+  "kind": "theorem",
+  "note": "The first part of the ladder text states the unforced Euler theorems of level 6 in words.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/ladder/level-6.pdf",
+      "sha256": "66fdee3be9e1cdd1675e1a6dbe5a2fda5782f9d32db1552a973bf6bbc20e5bca",
+      "citation": {
+        "id": "ladder-level-6",
+        "type": "report",
+        "title": "Level 6: The Euler equations, with and without a force"
+      },
+      "location": {
+        "page": 1,
+        "rect": [0.097801, 0.497894, 0.805832, 0.068161]
+      },
+      "title": "Level 6, without a force",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "ladder-level-6",
+          "bytes": 47967,
+          "physical_page_count": 2,
+          "quads": [
+            [0.097801, 0.497894, 0.901367, 0.497894, 0.901367, 0.520769, 0.097801, 0.520769],
+            [0.098208, 0.512989, 0.901961, 0.512989, 0.901961, 0.535864, 0.098208, 0.535864],
+            [0.098044, 0.528083, 0.903633, 0.528083, 0.903633, 0.550959, 0.098044, 0.550959],
+            [0.098044, 0.543179, 0.774779, 0.543179, 0.774779, 0.566055, 0.098044, 0.566055]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.exists_compact_smooth_euler_singularity",
+        "module": "Euler.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.exists_compact_smooth_euler_singularity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_compact_smooth_euler_singularity :\n    ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ),\n      InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧\n      0 < Tstar ∧ Tstar ≤ 1 ∧\n      EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧\n      (∃ E : ℝ, ∀ t ∈ Ico (0 : ℝ) Tstar, (∫ x : ℝ³, ‖v x t‖ ^ 2) < E) ∧\n      (∀ T : ℝ, 0 < T →\n        ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧\n      (∀ T ∈ Ioo 0 Tstar,\n        (⨆ t ∈ Icc (0 : ℝ) T, velocityC1Norm (v · t)) < ⊤ ∧\n        (∫⁻ t in Ico (0 : ℝ) T, vorticityNorm (v · t)) < ⊤) ∧\n      Filter.limsup (fun t : ℝ ↦ velocityC1Norm (v · t)) (𝓝[<] Tstar) = ⊤ ∧\n      (∫⁻ t in Ico (0 : ℝ) Tstar, vorticityNorm (v · t)) = ⊤ ∧\n      ¬ (∃ w q, EulerExistenceAndSmoothnessR3 u₀ w q) := by",
+            "line": 71
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Comparator/Solution.lean",
+            "fragment": "L71"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.exists_compact_smooth_euler_gradient_blowup",
+        "module": "Euler.Comparator.Solution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.exists_compact_smooth_euler_gradient_blowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_compact_smooth_euler_gradient_blowup :\n    ∃ (u₀ : ℝ³ → ℝ³) (Tstar : ℝ) (v : ℝ³ → ℝ → ℝ³) (p : ℝ³ → ℝ → ℝ),\n      InitialVelocityConditionDecay u₀ ∧ HasCompactSupport u₀ ∧ u₀ ≠ 0 ∧\n      0 < Tstar ∧ Tstar ≤ 1 ∧\n      EulerSobolevExistenceAndSmoothnessR3On (Ico 0 Tstar) u₀ v p ∧\n      (∀ T : ℝ, 0 < T →\n        ((∃ w q, EulerSobolevExistenceAndSmoothnessR3On (Icc 0 T) u₀ w q) ↔ T < Tstar)) ∧\n      (∀ T ∈ Ioo 0 Tstar,\n        (⨆ t ∈ Icc (0 : ℝ) T, ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖) < ⊤) ∧\n      Filter.limsup (fun t : ℝ ↦ ⨆ x, ENNReal.ofReal ‖fderiv ℝ (v · t) x‖)\n        (𝓝[<] Tstar) = ⊤ := by",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/Comparator/Solution.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    }
+  ]
+}

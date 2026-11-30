@@ -7,6 +7,6 @@ where it is the file literature/informal/alpoge-buckmaster-navier-stokes.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-249925 bytes, sha256 e6d861068f58987a28a87ae6d83dbf7867c3847ee9179e03165ec48371cdb0fe.
+217130 bytes, sha256 c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0.
 
 SPDX-License-Identifier: Apache-2.0

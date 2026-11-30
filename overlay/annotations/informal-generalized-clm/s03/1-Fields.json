@@ -1,0 +1,332 @@
+{
+  "id": "informal-generalized-clm:s03",
+  "kind": "proof",
+  "note": "Section 3 of the proof in words, The model and its translations: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/generalized-clm.pdf",
+      "sha256": "bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56",
+      "citation": {
+        "id": "informal-generalized-clm",
+        "type": "report",
+        "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport"
+      },
+      "location": {
+        "page": 4,
+        "rect": [0.116516, 0.083773, 0.399003, 0.061681]
+      },
+      "title": "Section 3: The model and its translations",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-generalized-clm",
+          "bytes": 124924,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.083773, 0.515519, 0.083773, 0.515519, 0.114654, 0.153798, 0.114654],
+            [0.116516, 0.119607, 0.302576, 0.119607, 0.302576, 0.145454, 0.116516, 0.145454]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Fields",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Fields",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Fields where\n  /-- Scalar vorticity. -/\n  vorticity : ℝ → ℝ → ℝ\n  /-- Scalar velocity. -/\n  velocity : ℝ → ℝ → ℝ",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.HasClassicalRegularityOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.HasClassicalRegularityOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure HasClassicalRegularityOn (fields : Fields) (times : Set ℝ) : Prop where\n  /-- Joint differentiability of vorticity at every admitted spacetime point. -/\n  vorticity_differentiableAt {x t : ℝ} (ht : t ∈ times) :\n    DifferentiableAt ℝ (Function.uncurry fields.vorticity) (x, t)\n  /-- Spatial differentiability of velocity at every admitted spacetime point. -/\n  velocity_differentiableAt {x t : ℝ} (ht : t ∈ times) :\n    DifferentiableAt ℝ (fun y ↦ fields.velocity y t) x",
+            "line": 66
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L66"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.SatisfiesTransportEquationOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.SatisfiesTransportEquationOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SatisfiesTransportEquationOn (a : ℝ) (fields : Fields) (times : Set ℝ) : Prop :=\n  ∀ ⦃x t : ℝ⦄, t ∈ times →\n    deriv (fields.vorticity x) t +\n        a * fields.velocity x t * deriv (fun y ↦ fields.vorticity y t) x =\n      deriv (fun y ↦ fields.velocity y t) x * fields.vorticity x t",
+            "line": 100
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L100"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.SatisfiesBiotSavartOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.SatisfiesBiotSavartOn",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def SatisfiesBiotSavartOn (fields : Fields) (times : Set ℝ) : Prop :=\n  ∀ ⦃t : ℝ⦄, t ∈ times →\n    IsHilbertPair (fun x ↦ fields.vorticity x t) (deriv (fun x ↦ fields.velocity x t))",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalSolutionOn",
+        "module": "PDE.Fluid.DeGregorio.Model"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalSolutionOn (a : ℝ) (fields : Fields) (times : Set ℝ) : Prop where\n  /-- The fields are differentiable where required. -/\n  regularity : HasClassicalRegularityOn fields times\n  /-- Vorticity evolves by transport and stretching. -/\n  transport : SatisfiesTransportEquationOn a fields times\n  /-- The velocity derivative is the Hilbert transform of vorticity. -/\n  biotSavart : SatisfiesBiotSavartOn fields times",
+            "line": 115
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Model.lean",
+            "fragment": "L115"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Fields.translate",
+        "module": "PDE.Fluid.DeGregorio.Translation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Fields.translate",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def Fields.translate (fields : Fields) (x₀ : ℝ) : Fields :=\n  ⟨fun x t ↦ fields.vorticity (x - x₀) t, fun x t ↦ fields.velocity (x - x₀) t⟩",
+            "line": 52
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Translation.lean",
+            "fragment": "L52"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.IsClassicalSolutionOn.translate",
+        "module": "PDE.Fluid.DeGregorio.Translation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.IsClassicalSolutionOn.translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsClassicalSolutionOn.translate {a : ℝ} {fields : Fields} {times : Set ℝ}\n    (h : IsClassicalSolutionOn a fields times) (x₀ : ℝ) :\n    IsClassicalSolutionOn a (fields.translate x₀) times where",
+            "line": 58
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Translation.lean",
+            "fragment": "L58"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "DeGregorio.Fields.hasHilbertPV_translate",
+        "module": "PDE.Fluid.DeGregorio.Translation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "DeGregorio.Fields.hasHilbertPV_translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Fields.hasHilbertPV_translate {fields : Fields} {x₀ x t : ℝ}\n    (h : HasHilbertPV (fun y ↦ fields.vorticity y t) (x - x₀)\n      (deriv (fun y ↦ fields.velocity y t) (x - x₀))) :\n    HasHilbertPV (fun y ↦ (fields.translate x₀).vorticity y t) x\n      (deriv (fun y ↦ (fields.translate x₀).velocity y t) x) := by",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/DeGregorio/Translation.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTransform_compMeasurePreserving_add_right",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.Translation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTransform_compMeasurePreserving_add_right",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertTransform_compMeasurePreserving_add_right (a : ℝ) (f : ComplexL2) :\n    hilbertTransform\n        (Lp.compMeasurePreserving (· + a) (measurePreserving_add_right volume a) f) =\n      Lp.compMeasurePreserving (· + a) (measurePreserving_add_right volume a)\n        (hilbertTransform f) := by",
+            "line": 59
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/Translation.lean",
+            "fragment": "L59"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.translate",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Translation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.translate {ω v : ℝ → ℝ} (h : IsHilbertPair ω v) (a : ℝ) :\n    IsHilbertPair (fun x ↦ ω (x - a)) (fun x ↦ v (x - a)) := by",
+            "line": 35
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Translation.lean",
+            "fragment": "L35"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.HasHilbertPV.translate",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.HasHilbertPV.translate",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasHilbertPV.translate {f : ℝ → ℝ} {a x h : ℝ}\n    (hf : HasHilbertPV f (x + a) h) :\n    HasHilbertPV (fun y ↦ f (y + a)) x h := by",
+            "line": 185
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L185"
+          }
+        }
+      }
+    }
+  ]
+}

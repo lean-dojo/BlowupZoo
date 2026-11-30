@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/torus-euler.pdf",
-      "sha256": "5fa9771425abb981d4189ef0234bdcaa847f6486e152cc250914902d7e8e3e01",
+      "sha256": "f9478adc617c00eb722e346a5d5ec1b0d13f1912a9a2205889ba035ce2415ecd",
       "citation": {
         "id": "informal-torus-euler",
         "type": "report",
         "title": "Finite-time blowup for the Euler equations on the torus"
       },
       "location": {
-        "page": 5,
-        "rect": [0.116498, 0.161408, 0.493983, 0.060403]
+        "page": 4,
+        "rect": [0.116498, 0.738408, 0.493983, 0.060402]
       },
       "title": "Section 4: How one shear amplifies the next wave",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-torus-euler",
-          "bytes": 399561,
-          "physical_page_count": 44,
+          "bytes": 347551,
+          "physical_page_count": 38,
           "quads": [
-            [0.153798, 0.161408, 0.610481, 0.161408, 0.610481, 0.192289, 0.153798, 0.192289],
-            [0.116498, 0.197243, 0.342606, 0.197243, 0.342606, 0.221811, 0.116498, 0.221811]
+            [0.153798, 0.738408, 0.610481, 0.738408, 0.610481, 0.769289, 0.153798, 0.769289],
+            [0.116498, 0.774242, 0.342606, 0.774242, 0.342606, 0.79881, 0.116498, 0.79881]
           ]
         }
       }

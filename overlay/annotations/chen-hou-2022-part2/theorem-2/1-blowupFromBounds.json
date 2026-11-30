@@ -65,7 +65,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.blowupFromBounds",
-        "module": "Euler.BoundaryBlowup.Outline"
+        "module": "EulerBlowup.Boundary.Outline"
       },
       "role": "key",
       "extensions": {
@@ -80,7 +80,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Outline.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Outline.lean",
             "fragment": "L107"
           }
         }
@@ -92,7 +92,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.BlowupFromBounds",
-        "module": "Euler.BoundaryBlowup.Statement"
+        "module": "EulerBlowup.Boundary.Statement"
       },
       "role": "key",
       "extensions": {
@@ -107,7 +107,7 @@
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Euler/BoundaryBlowup/Statement.lean",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Statement.lean",
             "fragment": "L92"
           }
         }

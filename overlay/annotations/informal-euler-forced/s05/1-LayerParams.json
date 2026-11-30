@@ -1,0 +1,1496 @@
+{
+  "id": "informal-euler-forced:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, A layer around a moving node: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/euler-forced.pdf",
+      "sha256": "63de56f3c7bb42e5505749021255d50015e0b17aba128ae071472aa1feedc076",
+      "citation": {
+        "id": "informal-euler-forced",
+        "type": "report",
+        "title": "Blowup for the Euler equations with a smooth force: the proof in words"
+      },
+      "location": {
+        "page": 8,
+        "rect": [0.117158, 0.698889, 0.394892, 0.060402]
+      },
+      "title": "Section 5: A layer around a moving node",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-euler-forced",
+          "bytes": 201963,
+          "physical_page_count": 19,
+          "quads": [
+            [0.153798, 0.698889, 0.51205, 0.698889, 0.51205, 0.72977, 0.153798, 0.72977],
+            [0.117158, 0.734723, 0.319213, 0.734723, 0.319213, 0.759291, 0.117158, 0.759291]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure LayerParams where\n  /-- The exponent of the layer. -/\n  β : ℝ\n  /-- The logarithm of the growth factor the layer gains during its stage. -/\n  Λ : ℝ\n  /-- The steering factor in the tilt `ψ₀`. -/\n  steer : ℝ\n  /-- The second number in the tilt, which enters as `aPrev^(-1/3)`. -/\n  aPrev : ℝ\n  /-- β is positive. -/\n  β_pos : 0 < β\n  /-- β is at most `1/80`. -/\n  β_le : β ≤ 1 / 80\n  /-- `aPrev` is positive. -/\n  aPrev_pos : 0 < aPrev",
+            "line": 189
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L189"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.m0",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.m0",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def m0 (p : LayerParams) : ℕ := Nat.floor (1 / (8 * p.β)) - 10",
+            "line": 209
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L209"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.M",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.M",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def M (p : LayerParams) : ℕ := Nat.ceil (1 / p.β ^ 2)",
+            "line": 211
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L211"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.N",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.N",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def N (p : LayerParams) : ℝ := Real.exp (p.Λ / (p.m0 + p.β))",
+            "line": 213
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L213"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.ell",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.ell",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ell (p : LayerParams) : ℝ := p.N ^ (-(2 * p.β))",
+            "line": 215
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L215"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.thetaSeed",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.thetaSeed",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def thetaSeed (p : LayerParams) : ℝ := p.N ^ (-(1 : ℝ) - p.m0)",
+            "line": 217
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L217"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.LayerParams.thetaPark",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.LayerParams.thetaPark",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def thetaPark (p : LayerParams) : ℝ := p.N ^ (-1 + p.β)",
+            "line": 219
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L219"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.ampGen",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.ampGen",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ampGen (a b : ℝ) : R2 →L[ℝ] R2 :=\n  (EuclideanSpace.proj (1 : Fin 2)).smulRight (a • e 0) +\n    (EuclideanSpace.proj (0 : Fin 2)).smulRight (b • e 1)",
+            "line": 416
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L416"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.aCoef",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.aCoef",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def aCoef {M : ℕ} (B : Background) (Xt : ℝ → Analysis.Poly M) (t : ℝ) : ℝ :=\n  -(inner ℝ (perp (xiN Xt t)) (B.G t)) / (‖xiN Xt t‖ ^ 2 * B.Aflat)",
+            "line": 425
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L425"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.bCoef",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.bCoef",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def bCoef {M : ℕ} (Xt : ℝ → Analysis.Poly M) (t : ℝ) : ℝ := xiN Xt t 0",
+            "line": 430
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L430"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.Background",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.Background",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure Background where\n  /-- The start time of the stage. -/\n  tIn : ℝ\n  /-- The end time of the stage. -/\n  τ : ℝ\n  /-- The stirrer angle as a function of time, which the construction of the layer does not read. -/\n  ψ : ℝ → ℝ\n  /-- The background velocity field. -/\n  U : ℝ → R2 → R2\n  /-- The background temperature. -/\n  Th : ℝ → R2 → ℝ\n  /-- The background vorticity. -/\n  Om : ℝ → R2 → ℝ\n  /-- The frame angle α, whose frame vectors are `e₁' = (cos α, sin α)` and\n  `e₂' = (-sin α, cos α)`. -/\n  frame : ℝ\n  /-- The flag that picks the initial wave direction `e₁' - Xin • e₂'`. -/\n  Xin : ℝ\n  /-- The flag is `0` or `1`. -/\n  hXin : Xin = 0 ∨ Xin = 1",
+            "line": 249
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L249"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeBackground",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeBackground",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NodeBackground (g : RingGeom) extends Layer.Background where\n  /-- The path of the node the background is read from. -/\n  xc : ℝ → R2",
+            "line": 86
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L86"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.RingGeom.mu",
+        "module": "EulerBlowup.Geometry.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.RingGeom.mu",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def RingGeom.mu (g : RingGeom) (xc : ℝ → R2) (t : ℝ) : ℝ := (nodeVel xc t) 1 / g.rc xc t",
+            "line": 295
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Geometry/Objects.lean",
+            "fragment": "L295"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeBackground.imu",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeBackground.imu",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def imu (t : ℝ) : ℝ := ∫ s in B.tIn..t, B.mu s",
+            "line": 109
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L109"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeBackground.kappaC",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeBackground.kappaC",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def kappaC (t : ℝ) : ℝ := 2 * B.GamC t / B.rc t ^ 3",
+            "line": 103
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L103"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeBackground.gz",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeBackground.gz",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def gz (t : ℝ) : ℝ := 2 * (B.G t 0) / B.rc t ^ 3",
+            "line": 107
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L107"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeBackground.H",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeBackground.H",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def H (t : ℝ) : R2 := (pd 0 (B.Om t) 0) • e 0 + (pd 1 (B.Om t) 0) • e 1",
+            "line": 105
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L105"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.ampGenRing",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.ampGenRing",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def ampGenRing (σa σb μ : ℝ) : R2 →L[ℝ] R2 :=\n  Layer.ampGen σa σb + (EuclideanSpace.proj (1 : Fin 2)).smulRight (μ • e 1)",
+            "line": 298
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L298"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.ampGenRing_apply",
+        "module": "EulerBlowup.Layer.Amplitude"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.ampGenRing_apply",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem ampGenRing_apply (σa σb μ : ℝ) (v : R2) :\n    ampGenRing σa σb μ v 0 = σa * v 1 ∧ ampGenRing σa σb μ v 1 = σb * v 0 + μ * v 1 := by",
+            "line": 110
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Amplitude.lean",
+            "fragment": "L110"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeRecipeKin",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeRecipeKin",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure NodeRecipeKin (κ : ℝ) (M : ℕ) {g : RingGeom} (B : NodeBackground g) where\n  /-- The polynomial phase at each time. -/\n  Xt : ℝ → Analysis.Poly M\n  /-- The linear flow of the background velocity gradient at the node. -/\n  Phi : ℝ → ℝ → (R2 →L[ℝ] R2)\n  /-- First amplitude coefficient, the planar `a`. -/\n  ad : ℝ → ℝ\n  /-- Second amplitude coefficient, the planar `b` scaled by the relative buoyancy at the node. -/\n  bd : ℝ → ℝ\n  /-- Propagator of the ring amplitude law. -/\n  Rhat : ℝ → ℝ → (R2 →L[ℝ] R2)\n  /-- The phase is transported by the background. -/\n  phase : Layer.IsTransportedPhase B.toBackground M Xt\n  /-- `Phi` is the propagator of the velocity gradient `D` on the window. -/\n  flow : Layer.IsLinPropagator (fun t ↦ B.D t) (Icc B.tIn B.τ) Phi\n  /-- `Rhat` is the propagator of `ampGenRing` with coefficients `σ ad`, `σ bd` and `μ`. -/\n  prop : Layer.IsLinPropagator (fun t ↦ ampGenRing (B.sigma κ * ad t) (B.sigma κ * bd t) (B.mu t))\n    (Icc B.tIn B.τ) Rhat",
+            "line": 305
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L305"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.NodeRecipeKin.Rtil",
+        "module": "EulerBlowup.Layer.Phase.NodeKinematics"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.NodeRecipeKin.Rtil",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Rtil (t s : ℝ) : R2 →L[ℝ] R2 :=\n  ((EuclideanSpace.proj (0 : Fin 2)).smulRight (e 0) +\n      (EuclideanSpace.proj (1 : Fin 2)).smulRight (Real.exp (-B.imu t) • e 1)).comp\n    ((R.Rhat t s).comp\n      ((EuclideanSpace.proj (0 : Fin 2)).smulRight (e 0) +\n        (EuclideanSpace.proj (1 : Fin 2)).smulRight (Real.exp (B.imu s) • e 1)))",
+            "line": 369
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Phase/NodeKinematics.lean",
+            "fragment": "L369"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Rtil_prop",
+        "module": "EulerBlowup.Layer.Amplitude"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Rtil_prop",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Rtil_prop {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g} (R : NodeRecipeKin κ M B)\n    (hμ : ContinuousOn B.mu (Icc B.tIn B.τ)) :\n    Layer.IsLinPropagator (fun t ↦ B.sigma κ • Layer.ampGen (R.ac t) (R.bc t))\n      (Icc B.tIn B.τ) R.Rtil := by",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Amplitude.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Rtil_design",
+        "module": "EulerBlowup.Layer.Amplitude"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Rtil_design",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Rtil_design {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g}\n    (R : NodeRecipeKin κ M B) :\n    ∀ t : ℝ, R.Rtil t B.tIn (e 0) 0 = R.growth t ∧ R.Rtil t B.tIn (e 0) 1 = R.whatDc t := by",
+            "line": 186
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Amplitude.lean",
+            "fragment": "L186"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Rhat_le_Rtil",
+        "module": "EulerBlowup.Layer.Amplitude"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Rhat_le_Rtil",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Rhat_le_Rtil {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g} (R : NodeRecipeKin κ M B)\n    (hμ : IntervalIntegrable B.mu volume B.tIn B.τ) :\n    ∀ s ∈ Icc B.tIn B.τ, ∀ t ∈ Icc B.tIn B.τ,\n      ‖R.Rhat t s‖ ≤ Real.exp (2 * ∫ τ in B.tIn..B.τ, |B.mu τ|) * ‖R.Rtil t s‖ := by",
+            "line": 263
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Amplitude.lean",
+            "fragment": "L263"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.DressHyp",
+        "module": "EulerBlowup.Layer.Amplitude"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.DressHyp",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure DressHyp {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g} (R : NodeRecipeKin κ M B)\n    (εring : ℝ) : Prop where\n  /-- The relative error bound is nonnegative. -/\n  εring_nonneg : 0 ≤ εring\n  /-- `a = a0 (1 + εa)` with `|εa| ≤ εring` on the window. -/\n  dress_a : ∀ t ∈ Icc B.tIn B.τ, ∃ εa : ℝ, |εa| ≤ εring ∧ R.a t = R.a0 t * (1 + εa)\n  /-- `b = b0 (1 + εb)` with `|εb| ≤ εring` on the window. -/\n  dress_b : ∀ t ∈ Icc B.tIn B.τ, ∃ εb : ℝ, |εb| ≤ εring ∧ R.b t = R.b0 t * (1 + εb)\n  /-- The stretching rate is integrable on the window. -/\n  mu_int : IntervalIntegrable B.mu volume B.tIn B.τ\n  /-- The stretching rate is continuous on the window. -/\n  mu_cont : ContinuousOn B.mu (Icc B.tIn B.τ)\n  /-- The total stretching `∫ |μ|` over the window is at most `10⁻⁷`. -/\n  mu_small : ∫ t in B.tIn..B.τ, |B.mu t| ≤ 1e-7",
+            "line": 93
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Amplitude.lean",
+            "fragment": "L93"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Evolution.Raw.adOf",
+        "module": "EulerBlowup.Evolution.RawRecipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Evolution.Raw.adOf",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def adOf (B : BgR g) (D : Evolution.KinData M) (t : ℝ) : ℝ := Layer.aCoef B.toBackground D.Xt t",
+            "line": 703
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/RawRecipe.lean",
+            "fragment": "L703"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Evolution.Raw.bdOf",
+        "module": "EulerBlowup.Evolution.RawRecipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Evolution.Raw.bdOf",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def bdOf (B : BgR g) (κc : ℝ) (D : Evolution.KinData M) (t : ℝ) : ℝ :=\n  Layer.bCoef D.Xt t * (B.kappaC t / κc)",
+            "line": 706
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Evolution/RawRecipe.lean",
+            "fragment": "L706"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.Ft",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.Ft",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def Ft (R : NodeRecipeKin κ M B) (N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) : Layer.Pres2 :=\n  ⟨FtG B R N Z j, Layer.trigToOm (FtOTrig B R N Z j)⟩",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.nextPiece",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.nextPiece",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def nextPiece (R : NodeRecipeKin κ M B) (N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) : Layer.Pres2 :=\n  Layer.duhamel R N (Layer.Pres2.neg (Ft B R N Z j))",
+            "line": 333
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L333"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.FtO_gzNodal",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.FtO_gzNodal",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FtO_gzNodal (_R : NodeRecipeKin κ M B) (_N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) : Analysis.Pres :=\n  Analysis.Pres.smulFun (fun t _ ↦ -B.gz t) (Z j).th",
+            "line": 294
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L294"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.FtO_Hline",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.FtO_Hline",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FtO_Hline (R : NodeRecipeKin κ M B) (N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) : Analysis.Pres :=\n  Analysis.Pres.add\n    (Analysis.Pres.add\n      (Analysis.Pres.smulFun (fun t _ ↦ B.H t 0) (Layer.uFrPres (R.xi N) (Z j).om 0))\n      (Analysis.Pres.smulFun (fun t _ ↦ B.H t 1) (Layer.uFrPres (R.xi N) (Z j).om 1)))\n    (Analysis.Pres.smulFun (fun t _ ↦ -(B.OmC t / B.rc t)) (Layer.uFrPres (R.xi N) (Z j).om 1))",
+            "line": 228
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L228"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.FtO_stretchV",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.FtO_stretchV",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def FtO_stretchV (_R : NodeRecipeKin κ M B) (_N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) :\n    Analysis.Pres :=\n  Analysis.Pres.smulFun\n    (fun t x ↦ -(B.PMU M t x 1 * B.PMinvR M t x) - B.mu t * (B.PMrcOverR M t x - 1))\n    (Layer.omToTrig (Z j).om)",
+            "line": 262
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L262"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.FtO_torqueJet",
+        "module": "EulerBlowup.Layer.Recipe.Definitions.Recipe"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.FtO_torqueJet",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def FtO_torqueJet (R : NodeRecipeKin κ M B) (N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) : Analysis.Pres :=\n  ⟨(Z j).th.L, fun l s t x ↦ ∑ q : Fin 2,\n    Layer.requad q 0\n      (-((B.PMkappa M t x - B.kappaC t) * ((Z j).th.g l q t x * (N * l * pd 0 (R.X t) x)))) s⟩",
+            "line": 271
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Definitions/Recipe.lean",
+            "fragment": "L271"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.Def46r.FgO_torqueRem",
+        "module": "EulerBlowup.Layer.Recipe.Smoothness.GoodForce"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.Def46r.FgO_torqueRem",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def FgO_torqueRem (R : NodeRecipeKin κ M B) (N : ℝ) (Z : ℕ → Layer.Pres2) (j : ℕ) (t : ℝ)\n    (x : R2) : ℝ :=\n  -((B.kappaEffN t x - B.PMkappa M t x) * pd 0 (Layer.Pres2.realTh R.X N (Z j) t) x) -\n    (B.gzField t x - B.PMgz M t x) * Layer.Pres2.realTh R.X N (Z j) t x -\n    ((B.rad t x ^ 3)⁻¹ - B.PMinvR3 M t x) *\n      pd 0 (fun y ↦ Layer.Pres2.realTh R.X N (Z j) t y *\n        (Layer.Pres2.realTh R.X N (sumTo Z (j - 1)) t y +\n          Layer.Pres2.realTh R.X N (sumTo Z j) t y)) x",
+            "line": 163
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Recipe/Smoothness/GoodForce.lean",
+            "fragment": "L163"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.parT",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.parT",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def parT (N : ℝ) (φl : R2 → ℝ) (a : R2 → ℂ) (x : R2) : ℂ :=\n  lapC a x + 2 * Complex.I * N * ((pd 0 φl x : ℂ) * pdC 0 a x + (pd 1 φl x : ℂ) * pdC 1 a x)\n    + Complex.I * N * a x * (lap φl x : ℂ)",
+            "line": 636
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L636"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.parA",
+        "module": "BoussinesqBlowup.Layer.Objects"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.parA",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def parA (N : ℝ) (φl : R2 → ℝ) (g : R2 → ℝ) : ℕ → R2 → ℂ\n  | 0 => fun x ↦ -((g x : ℂ) / ((N ^ 2 * gradSq φl x : ℝ) : ℂ))\n  | k + 1 => fun x ↦ parT N φl (parA N φl g k) x / ((N ^ 2 * gradSq φl x : ℝ) : ℂ)",
+            "line": 642
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Objects.lean",
+            "fragment": "L642"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.lap_psiK_eq_packet_add_rK",
+        "module": "BoussinesqBlowup.Layer.Velocity.Expansion"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.lap_psiK_eq_packet_add_rK",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem lap_psiK_eq_packet_add_rK (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseHyp X M γ CX ℓ')\n    (N : ℝ) (hN : 1 ≤ N) (l : ℕ) (hl : 1 ≤ l) (g : R2 → ℝ) (hg : ContDiff ℝ ∞ g)\n    (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ') (K : ℕ) (ϑ : ℝ) :\n    ∀ x, lap (psiK N (phiL l X) ϑ g K) x = packet N l X ϑ g x + rK N (phiL l X) ϑ g K x := by",
+            "line": 490
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/Velocity/Expansion.lean",
+            "fragment": "L490"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.TLop",
+        "module": "EulerBlowup.Layer.Velocity.Packet.StreamFunction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.TLop",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def TLop (rg : RingGeom) (xc : R2) (N : ℝ) (φl : R2 → ℝ) (a : R2 → ℂ) (x : R2) : ℂ :=\n  Layer.parT N φl a x -\n    (((rg.radN xc x)⁻¹ : ℝ) : ℂ) * (Layer.pdC 1 a x + Complex.I * N * (pd 1 φl x : ℂ) * a x)",
+            "line": 161
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Velocity/Packet/StreamFunction.lean",
+            "fragment": "L161"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.aRing",
+        "module": "EulerBlowup.Layer.Velocity.Packet.StreamFunction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.aRing",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "@[expose] def aRing (rg : RingGeom) (xc : R2) (N : ℝ) (φl : R2 → ℝ) (g : R2 → ℝ) : ℕ → R2 → ℂ\n  | 0 => fun x ↦ ((rg.radN xc x * g x : ℝ) : ℂ) / ((N ^ 2 * Layer.gradSq φl x : ℝ) : ℂ)\n  | k + 1 =>\n      fun x ↦ TLop rg xc N φl (aRing rg xc N φl g k) x / ((N ^ 2 * Layer.gradSq φl x : ℝ) : ℂ)",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Velocity/Packet/StreamFunction.lean",
+            "fragment": "L167"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.opLNC_mul_exp_phase_ring",
+        "module": "EulerBlowup.Layer.Velocity.Packet.StreamFunction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.opLNC_mul_exp_phase_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem opLNC_mul_exp_phase_ring (rg : RingGeom) (xc : R2) (N : ℝ) (φ : R2 → ℝ) (a : R2 → ℂ)\n    (hφ : ContDiff ℝ 2 φ) (ha : ContDiff ℝ 2 a) (x : R2) :\n    opLNC rg xc (fun y ↦ a y * Complex.exp (Complex.I * ((N * φ y : ℝ) : ℂ))) x =\n      Complex.exp (Complex.I * ((N * φ x : ℝ) : ℂ)) *\n        (TLop rg xc N φ a x - ((N ^ 2 * Layer.gradSq φ x : ℝ) : ℂ) * a x) := by",
+            "line": 284
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Velocity/Packet/StreamFunction.lean",
+            "fragment": "L284"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.neg_opLN_PsiK_ring_eq",
+        "module": "EulerBlowup.Layer.Velocity.Packet.StreamFunction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.neg_opLN_PsiK_ring_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem neg_opLN_PsiK_ring_eq (rg : RingGeom) (xc : R2) (hxc : rg.NodeOK xc)\n    (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseRegimeRing rg X M γ CX ℓ') (N : ℝ) (hN : 1 ≤ N)\n    (l : ℕ) (hl : 1 ≤ l)\n    (g : R2 → ℝ) (hg : ContDiff ℝ ∞ g) (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ')\n    (K : ℕ) (ϑ : ℝ) :\n    ∀ x, -opLN rg xc (PsiK_ring rg xc N (Layer.phiL l X) ϑ g K) x =\n      rg.radN xc x * Layer.packet N l X ϑ g x - rKRing rg xc N (Layer.phiL l X) ϑ g K x := by",
+            "line": 513
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Velocity/Packet/StreamFunction.lean",
+            "fragment": "L513"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.KN_packet_sub_vK_ring",
+        "module": "EulerBlowup.Layer.Velocity.Packet.StreamFunction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.KN_packet_sub_vK_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem KN_packet_sub_vK_ring (rg : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts rg.r₀ Kop)\n    (xc : R2) (hxc : rg.NodeOK xc)\n    (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseRegimeRing rg X M γ CX ℓ') (N : ℝ) (hN : 1 ≤ N)\n    (l : ℕ) (hl : 1 ≤ l)\n    (g : R2 → ℝ) (hg : ContDiff ℝ ∞ g) (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ')\n    (K : ℕ) (ϑ : ℝ) :\n    ∀ x ∈ halfPlaneN rg xc,\n      KN Kop xc (Layer.packet N l X ϑ g) x - vKRing rg xc N (Layer.phiL l X) ϑ g K x =\n        KN Kop xc (fun y ↦ rKRing rg xc N (Layer.phiL l X) ϑ g K y / rg.radN xc y) x := by",
+            "line": 656
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Velocity/Packet/StreamFunction.lean",
+            "fragment": "L656"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "BoussinesqBlowup.Layer.profiles_exist",
+        "module": "BoussinesqBlowup.Layer.ProfilesExist"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "BoussinesqBlowup.Layer.profiles_exist",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem profiles_exist : ∃ Pr : Profiles, tsupport Pr.χc ⊆ Metric.closedBall (0 : R2) 1 := by",
+            "line": 234
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Layer/ProfilesExist.lean",
+            "fragment": "L234"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.IsCorrectorBumpN",
+        "module": "EulerBlowup.Layer.Stage.Layer.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.IsCorrectorBumpN",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsCorrectorBumpN (g : RingGeom) (χ₀ : R2 → ℝ) : Prop where\n  /-- The bump is smooth. -/\n  smooth : ContDiff ℝ ∞ χ₀\n  /-- It is supported in the disc of radius `R₀ / 2`. -/\n  supp : tsupport χ₀ ⊆ Metric.ball (0 : R2) (g.R₀ / 2)\n  /-- Its integral is 1. -/\n  integral_one : ∫ x, χ₀ x = 1",
+            "line": 47
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Layer/Fields.lean",
+            "fragment": "L47"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.correctorBumpN_exists",
+        "module": "EulerBlowup.Layer.Stage.Layer.Fields"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.correctorBumpN_exists",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem correctorBumpN_exists (g : RingGeom) : ∃ χ₀ : R2 → ℝ, IsCorrectorBumpN g χ₀ := by",
+            "line": 56
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Layer/Fields.lean",
+            "fragment": "L56"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.StageOutputRing",
+        "module": "EulerBlowup.Layer.Stage.Output.Record"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.StageOutputRing",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure StageOutputRing (Kop : (R2 → ℝ) → R2 → R2) (Pr : Layer.Profiles) (p : Layer.LayerParams)\n    (B : NodeBackground g) (R : NodeRecipeKin κ M B) (Nprev : ℝ) (χ₀ : R2 → ℝ)\n    (tv T : ℝ) (Csz : ℕ → ℝ)\n    (Csh : ℝ) : Prop where\n  /-- Background plus layer solves the ring swirl and vorticity equations with the layer forces. -/\n  solves : ∀ t ∈ Icc B.tIn B.τ, ∀ x ∈ halfPlaneN g (B.xc t),\n    HasDerivWithinAt (fun s ↦ gamLayer Pr p R Nprev s x)\n      (FlayerGam Kop Pr p R Nprev χ₀ t x\n        - advect (fun y ↦ B.U t y + vLayer Kop Pr p R Nprev χ₀ t y) (gamLayer Pr p R Nprev t) x\n        - advect (vLayer Kop Pr p R Nprev χ₀ t) (B.Th t) x) (Icc B.tIn B.τ) t ∧\n    HasDerivWithinAt (fun s ↦ omegaLayerR Pr p R Nprev χ₀ s x)\n      (FlayerOm Kop Pr p R Nprev χ₀ t x\n        + (stretchFrame g B (fun y ↦ B.U t y + vLayer Kop Pr p R Nprev χ₀ t y) t x *\n              (B.Om t x + omegaLayerR Pr p R Nprev χ₀ t x)\n            - stretchFrame g B (B.U t) t x * B.Om t x)\n        + (torqueFrame g (B.xc t) (fun y ↦ B.Th t y + gamLayer Pr p R Nprev t y) x\n            - torqueFrame g (B.xc t) (B.Th t) x)\n        - advect (fun y ↦ B.U t y + vLayer Kop Pr p R Nprev χ₀ t y)\n          (omegaLayerR Pr p R Nprev χ₀ t) x\n        - advect (vLayer Kop Pr p R Nprev χ₀ t) (B.Om t) x) (Icc B.tIn B.τ) t\n  /-- The layer forces are small in the norm of the layer. -/\n  force : ∀ t ∈ Icc B.tIn B.τ,\n    Analysis.cnorm p.m0 (FlayerGam Kop Pr p R Nprev χ₀ t) +\n        velCnormRing g (B.xc t) p.m0 (velFormRing Kop (B.xc t) (FlayerOm Kop Pr p R Nprev χ₀ t)) ≤\n      ENNReal.ofReal (3 * p.N ^ (-(1 / 4 : ℝ)))\n  /-- The `C^k` norms of the layer swirl. -/\n  size_gam : ∀ k : ℕ, ∀ t ∈ Icc B.tIn B.τ, Analysis.cnorm k (gamLayer Pr p R Nprev t) ≤\n    ENNReal.ofReal (Csz k * Real.log p.N ^ Csz k * p.thetaPark * p.N ^ (k : ℝ))\n  /-- The `C^k` norms of the layer vorticity. -/\n  size_om : ∀ k : ℕ, ∀ t ∈ Icc B.tIn B.τ, Analysis.cnorm k (omegaLayerR Pr p R Nprev χ₀ t) ≤\n    ENNReal.ofReal (Csz k * Real.log p.N ^ Csz k * B.nu κ p.N * p.thetaPark * p.N ^ (k : ℝ))\n  /-- The swirl gradient at the node is `-Θ ξ` up to a small relative error. -/\n  site_grad : ∀ t ∈ Icc B.tIn B.τ,\n    ‖Layer.siteGrad (gamLayer Pr p R Nprev t) +\n        R.Theta (ramp Pr B Nprev) p.thetaSeed t • R.xi p.N t‖ ≤\n      Csh * Real.log p.N ^ Csh * p.N ^ (-(2 * p.β)) * (R.growth t * p.thetaSeed * ‖R.xi p.N t‖)\n  /-- The swirl gradient at the half-wavelength shift is `+Θ ξ` up to a small relative error. -/\n  site_grad_half : ∀ t ∈ Icc B.tIn B.τ,\n    ‖Layer.siteGrad (fun y ↦ gamLayer Pr p R Nprev t (xHalfR p R t + y)) -\n        R.Theta (ramp Pr B Nprev) p.thetaSeed t • R.xi p.N t‖ ≤\n      Csh * Real.log p.N ^ Csh * p.N ^ (-p.β) * (R.growth t * p.thetaSeed * ‖R.xi p.N t‖)\n  /-- The vorticity at the half-wavelength shift is `Ω` up to a small error. -/\n  site_vort_half : ∀ t ∈ Icc B.tIn B.τ,\n    |omegaLayerR Pr p R Nprev χ₀ t (xHalfR p R t) - R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t| ≤\n      Csh * Real.log p.N ^ Csh * p.N ^ (-p.β) * (B.nu κ p.N * (R.growth t * p.thetaSeed))\n  /-- The vorticity gradient at the node is small. -/\n  site_vort : ∀ t ∈ Icc B.tIn B.τ,\n    ‖Layer.siteGrad (omegaLayerR Pr p R Nprev χ₀ t)‖ ≤\n      Csh * Real.log p.N ^ Csh * sigmaNext κ Pr p R Nprev T * p.N ^ (3 * p.β / 2)\n  /-- The velocity gradient at the node is minus the shear `Ω shear(ξ)` up to a small error. -/\n  site_shear : ∀ t ∈ Icc B.tIn B.τ,\n    ‖fderiv ℝ (vLayer Kop Pr p R Nprev χ₀ t) 0 +\n        R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t • Layer.shearCLM (R.xi p.N t)‖ ≤\n      Csh * Real.log p.N ^ Csh * |R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t| *\n          (p.N ^ (-1 + 2 * p.β) + p.N ^ (-(4 * p.β))) + B.sigma κ * p.N ^ (-(p.β / 2))\n  /-- After the landing time the shear error at the node is of order `σ_next N ^ (-3β/2)`. -/\n  resid_shear : ∀ t ∈ Icc T B.τ,\n    ‖fderiv ℝ (vLayer Kop Pr p R Nprev χ₀ t) 0 +\n        R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t • Layer.shearCLM (R.xi p.N t)‖ ≤\n      Csh * Real.log p.N ^ Csh * sigmaNext κ Pr p R Nprev T * p.N ^ (-(3 * p.β / 2))\n  …",
+            "line": 91,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output/Record.lean",
+            "fragment": "L91"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.exists_stageOutputRing",
+        "module": "EulerBlowup.Layer.Stage.Output"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.exists_stageOutputRing",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_stageOutputRing (g : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop)\n    (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) (χ₀ : R2 → ℝ) (hχ : IsCorrectorBumpN g χ₀) :\n    ∃ (Nthr : ℝ) (Csz : ℕ → ℝ) (Csh : ℝ), ∀ (p : Layer.LayerParams), p.β = β → Nthr ≤ p.N →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const)\n      (Nprev tv T δ : ℝ),\n      RecipeHyp p R K Nprev Cg → S4GlobalHypRing B p K → AmpBound p R →\n      (∀ t ∈ Icc B.tIn B.τ, t ≤ B.tIn + Nprev⁻¹ → ‖R.Rtil t B.tIn‖ ≤ Real.exp 3) →\n      HabSelDip R tv T δ →\n      ReadsOffLambdaR p R T →\n      Nprev⁻¹ ≤ 2 / B.sigma κ → B.tIn + Nprev⁻¹ ≤ T → T ≤ B.τ →\n      StageOutputRing Kop Pr p B R Nprev χ₀ tv T Csz Csh := by",
+            "line": 1049
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output.lean",
+            "fragment": "L1049"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.fderiv_vLayer_approx",
+        "module": "EulerBlowup.Layer.Stage.Output"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.fderiv_vLayer_approx",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem fderiv_vLayer_approx (g : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop)\n    (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) (χ₀ : R2 → ℝ) (hχ : IsCorrectorBumpN g χ₀) :\n    ∃ Nthr C : ℝ, ∀ (p : Layer.LayerParams), p.β = β → Nthr ≤ p.N →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const) (Nprev : ℝ),\n      RecipeHyp p R K Nprev Cg → AmpBound p R →\n      ∀ t ∈ Icc B.tIn B.τ,\n        ‖fderiv ℝ (vLayer Kop Pr p R Nprev χ₀ t) 0 +\n            R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t • Layer.shearCLM (R.xi p.N t)‖ ≤\n          C * Real.log p.N ^ C * |R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t| *\n              (p.N ^ (-1 + 2 * p.β) + p.N ^ (-(4 * p.β))) + B.sigma κ * p.N ^ (-(p.β / 2)) := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.norm_vLayer_le",
+        "module": "EulerBlowup.Layer.Stage.Output"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.norm_vLayer_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem norm_vLayer_le (g : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop)\n    (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) (χ₀ : R2 → ℝ) (hχ : IsCorrectorBumpN g χ₀) :\n    ∃ Nthr C : ℝ, ∀ (p : Layer.LayerParams), p.β = β → Nthr ≤ p.N →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const) (Nprev : ℝ),\n      RecipeHyp p R K Nprev Cg → AmpBound p R →\n      ∀ t ∈ Icc B.tIn B.τ, ∀ x ∈ halfPlaneN g (B.xc t),\n        ‖vLayer Kop Pr p R Nprev χ₀ t x‖ ≤ C * Real.log p.N ^ C *\n          (B.nu κ p.N * (R.growth t * p.thetaSeed) +\n            |R.Omega p.N (ramp Pr B Nprev) p.thetaSeed t|) / p.N := by",
+            "line": 601
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output.lean",
+            "fragment": "L601"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.parked_amplitude_bounds",
+        "module": "EulerBlowup.Layer.Stage.Output"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.parked_amplitude_bounds",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "private theorem parked_amplitude_bounds {g : RingGeom} (Pr : Layer.Profiles)\n    (p : Layer.LayerParams) {κ : ℝ}\n    {B : NodeBackground g}\n    (R : NodeRecipeKin κ p.M B) (Nprev T : ℝ) (hN : 0 < Nprev) (hψ : 0 < p.psi0)\n    (hramp : B.tIn + Nprev⁻¹ ≤ T) (hT : T ∈ Icc B.tIn B.τ) (hA : AmpBound p R)\n    (hΛ : ReadsOffLambdaR p R T) :\n    (p.thetaPark ≤ R.Theta (ramp Pr B Nprev) p.thetaSeed T ∧\n      R.Theta (ramp Pr B Nprev) p.thetaSeed T ≤ 32 * p.thetaPark) ∧\n      (gammaHatR p R T * p.psi0⁻¹ * p.N ^ p.β ≤ R.Agrad p.N (ramp Pr B Nprev) p.thetaSeed T ∧\n        R.Agrad p.N (ramp Pr B Nprev) p.thetaSeed T ≤\n          32 * (gammaHatR p R T * p.psi0⁻¹ * p.N ^ p.β)) := by",
+            "line": 973
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output.lean",
+            "fragment": "L973"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.tsupport_layer_subset_ring",
+        "module": "EulerBlowup.Layer.Stage.Output"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.tsupport_layer_subset_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tsupport_layer_subset_ring (g : RingGeom) (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) :\n    ∀ (p : Layer.LayerParams), p.β = β →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const)\n      (Nprev : ℝ) (χ₀ : R2 → ℝ),\n      RecipeHyp p R K Nprev Cg →\n      ∀ t ∈ Icc B.tIn B.τ,\n        tsupport (gamLayer Pr p R Nprev t) ⊆ Metric.closedBall (0 : R2) (p.gammaStar * p.ell) ∧\n        tsupport (omegaLayerR Pr p R Nprev χ₀ t) ⊆\n          Metric.closedBall (0 : R2) (p.gammaStar * p.ell) ∪ tsupport χ₀ := by",
+            "line": 992
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Output.lean",
+            "fragment": "L992"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.layer_causal_congr",
+        "module": "EulerBlowup.Layer.Stage.Causal"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.layer_causal_congr",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem layer_causal_congr (Kop : (R2 → ℝ) → R2 → R2) (Pr : Layer.Profiles) (p : Layer.LayerParams)\n    {κ : ℝ} {g : RingGeom}\n    {B B' : NodeBackground g} (R : NodeRecipeKin κ p.M B) (R' : NodeRecipeKin κ p.M B')\n    (Nprev : ℝ) (χ₀ : R2 → ℝ)\n    (t : ℝ) (hB : BgAgreeRing B B' t) (hR : KinAgreeRing R R' t) (ht : B.tIn ≤ t) :\n    ∀ t' ∈ Icc B.tIn t,\n      gamLayer Pr p R Nprev t' = gamLayer Pr p R' Nprev t' ∧\n      omegaPiecesR Pr p R Nprev t' = omegaPiecesR Pr p R' Nprev t' ∧\n      corrCoeffN Pr p R Nprev t' = corrCoeffN Pr p R' Nprev t' ∧\n      omegaLayerR Pr p R Nprev χ₀ t' = omegaLayerR Pr p R' Nprev χ₀ t' ∧\n      vLayer Kop Pr p R Nprev χ₀ t' = vLayer Kop Pr p R' Nprev χ₀ t' ∧\n      FlayerGam Kop Pr p R Nprev χ₀ t' = FlayerGam Kop Pr p R' Nprev χ₀ t' ∧\n      FlayerOm Kop Pr p R Nprev χ₀ t' = FlayerOm Kop Pr p R' Nprev χ₀ t' := by",
+            "line": 1011
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/Stage/Causal.lean",
+            "fragment": "L1011"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.time_rates_force_good_ring",
+        "module": "EulerBlowup.Layer.TimeRates.Total"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.time_rates_force_good_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem time_rates_force_good_ring (g : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop)\n    (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) :\n    ∃ Nthr : ℝ, ∀ (p : Layer.LayerParams), p.β = β → Nthr ≤ p.N →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const) (Nprev : ℝ),\n      RecipeHyp p R K Nprev Cg → S4GlobalHypRing B p K → AmpBound p R →\n      (∀ t ∈ Icc B.tIn B.τ, t ≤ B.tIn + Nprev⁻¹ → ‖R.Rtil t B.tIn‖ ≤ Real.exp 3) →\n      Nprev⁻¹ ≤ 2 / B.sigma κ →\n      ∀ (j : ℕ) (L : ℝ), BgTimeDataRing κ p B K j L → Nprev ≤ L → ∀ j' ≤ j, j' ≤ p.m0 →\n      ∀ t ∈ Icc B.tIn B.τ,\n        ∀ jp, 1 ≤ jp → jp ≤ p.M →\n          Analysis.cnorm (p.m0 - j') (fun x ↦\n            iteratedDerivWithin j' (fun s ↦ FgoodG Kop Pr p R Nprev jp s x) (Icc B.tIn B.τ) t) +\n              velCnormRing g (B.xc t) (p.m0 - j')\n  …",
+            "line": 118,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/TimeRates/Total.lean",
+            "fragment": "L118"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "EulerBlowup.Ring.Layer.time_rates_force_ring",
+        "module": "EulerBlowup.Layer.TimeRates.Total"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "EulerBlowup.Ring.Layer.time_rates_force_ring",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem time_rates_force_ring (g : RingGeom) (Kop : (R2 → ℝ) → R2 → R2)\n    (hK : Ring3D.KaxiFacts g.r₀ Kop)\n    (Pr : Layer.Profiles) (β Cg : ℝ) (hCg : 0 ≤ Cg) (χ₀ : R2 → ℝ) (hχ : IsCorrectorBumpN g χ₀) :\n    ∃ Nthr : ℝ, ∀ (p : Layer.LayerParams), p.β = β → Nthr ≤ p.N →\n      ∀ {κ : ℝ} {B : NodeBackground g} (R : NodeRecipeKin κ p.M B) (K : Layer.S4Const) (Nprev : ℝ),\n      RecipeHyp p R K Nprev Cg → S4GlobalHypRing B p K → AmpBound p R →\n      (∀ t ∈ Icc B.tIn B.τ, t ≤ B.tIn + Nprev⁻¹ → ‖R.Rtil t B.tIn‖ ≤ Real.exp 3) →\n      Nprev⁻¹ ≤ 2 / B.sigma κ →\n      ∀ (j : ℕ) (L : ℝ), BgTimeDataRing κ p B K j L → Nprev ≤ L → ∀ j' ≤ j, j' ≤ p.m0 →\n      ∀ t ∈ Icc B.tIn B.τ,\n        Analysis.cnorm (p.m0 - j')\n              (fun x ↦ iteratedDerivWithin j' (fun s ↦\n                FlayerGam Kop Pr p R Nprev χ₀ s x) (Icc B.tIn B.τ) t) +\n            velCnormRing g (B.xc t) (p.m0 - j')\n  …",
+            "line": 365,
+            "truncated": true
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Layer/TimeRates/Total.lean",
+            "fragment": "L365"
+          }
+        }
+      }
+    }
+  ]
+}

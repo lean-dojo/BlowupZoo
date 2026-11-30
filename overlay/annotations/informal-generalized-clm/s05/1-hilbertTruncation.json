@@ -1,0 +1,521 @@
+{
+  "id": "informal-generalized-clm:s05",
+  "kind": "proof",
+  "note": "Section 5 of the proof in words, The principal value at every point: the Lean declarations it names.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/generalized-clm.pdf",
+      "sha256": "bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56",
+      "citation": {
+        "id": "informal-generalized-clm",
+        "type": "report",
+        "title": "Finite-time blowup for the generalized Constantin–Lax–Majda model at half transport"
+      },
+      "location": {
+        "page": 5,
+        "rect": [0.116516, 0.397744, 0.438502, 0.060402]
+      },
+      "title": "Section 5: The principal value at every point",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-generalized-clm",
+          "bytes": 124924,
+          "physical_page_count": 8,
+          "quads": [
+            [0.153798, 0.397744, 0.555018, 0.397744, 0.555018, 0.428625, 0.153798, 0.428625],
+            [0.116516, 0.433578, 0.362981, 0.433578, 0.362981, 0.458146, 0.116516, 0.458146]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertTruncation",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertTruncation",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertTruncation (f : ℝ → ℝ) (x ε : ℝ) : ℝ :=\n  Real.pi⁻¹ * ∫ t in {t : ℝ | ε < |t|}, f (x - t) / t",
+            "line": 32
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L32"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.HasHilbertPV",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.HasHilbertPV",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def HasHilbertPV (f : ℝ → ℝ) (x h : ℝ) : Prop :=\n  (∀ ε > 0, IntegrableOn (fun t ↦ f (x - t) / t) {t : ℝ | ε < |t|}) ∧\n    Tendsto (hilbertTruncation f x) (𝓝[>] 0) (𝓝 h)",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def hilbertPV (f : ℝ → ℝ) (x : ℝ) : ℝ :=\n  limUnder (𝓝[>] 0) (hilbertTruncation f x)",
+            "line": 41
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L41"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.HasHilbertPV.hilbertPV_eq",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.HasHilbertPV.hilbertPV_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasHilbertPV.hilbertPV_eq {f : ℝ → ℝ} {x h : ℝ} (hf : HasHilbertPV f x h) :\n    hilbertPV f x = h :=",
+            "line": 45
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L45"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.HasHilbertPV.const_mul",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.HasHilbertPV.const_mul",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem HasHilbertPV.const_mul {f : ℝ → ℝ} {x h : ℝ}\n    (hf : HasHilbertPV f x h) (c : ℝ) :\n    HasHilbertPV (fun y ↦ c * f y) x (c * h) := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.hasHilbertPV",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.hasHilbertPV",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.hasHilbertPV {f v : ℝ → ℝ} (h : IsHilbertPair f v) (hv : Continuous v)\n    (hf : Integrable f) (hlip : LocallyLipschitz f) (x : ℝ) : HasHilbertPV f x (v x) :=",
+            "line": 132
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/PrincipalValue.lean",
+            "fragment": "L132"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasHilbertPV_of_locallyLipschitz",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue.Continuity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasHilbertPV_of_locallyLipschitz",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasHilbertPV_of_locallyLipschitz {f : ℝ → ℝ} (hf : Integrable f)\n    (hlip : LocallyLipschitz f) (x : ℝ) : HasHilbertPV f x (hilbertPV f x) := by",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue/Continuity.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.continuous_hilbertPV",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.PrincipalValue.Continuity"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.continuous_hilbertPV",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem continuous_hilbertPV {f : ℝ → ℝ} (hf : Integrable f) (hlip : LocallyLipschitz f) :\n    Continuous (hilbertPV f) := by",
+            "line": 187
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/PrincipalValue/Continuity.lean",
+            "fragment": "L187"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.eq_hilbertPV_of_integrable",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.eq_hilbertPV_of_integrable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.eq_hilbertPV_of_integrable {f v : ℝ → ℝ} (h : IsHilbertPair f v)\n    (hv : Continuous v) (hf : Integrable f) (hlip : LocallyLipschitz f) : v = hilbertPV f := by",
+            "line": 120
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/PrincipalValue.lean",
+            "fragment": "L120"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "LocallyLipschitzOn.ae_differentiableAt",
+        "module": "PDE.Analysis.Calculus.Rademacher.Local"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "LocallyLipschitzOn.ae_differentiableAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem LocallyLipschitzOn.ae_differentiableAt\n    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {μ : Measure E} [IsAddHaarMeasure μ] {s : Set E} {f : E → F}\n    (hf : LocallyLipschitzOn s f) (hs : IsOpen s) :\n    ∀ᵐ x ∂μ.restrict s, DifferentiableAt ℝ f x := by",
+            "line": 36
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Calculus/Rademacher/Local.lean",
+            "fragment": "L36"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.of_integrable_memLp_ae_differentiableAt",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.PrincipalValue"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.of_integrable_memLp_ae_differentiableAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.of_integrable_memLp_ae_differentiableAt {omega : ℝ → ℝ}\n    (hint : Integrable omega) (hmem : MemLp omega 2 (volume : Measure ℝ))\n    (hdiff : ∀ᵐ x, DifferentiableAt ℝ omega x) :\n    IsHilbertPair omega (hilbertPV omega) := by",
+            "line": 87
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/PrincipalValue.lean",
+            "fragment": "L87"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralL2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertPV_eq_hilbertTransform_ae_of_ae_differentiableAt {f : ℝ → ℝ}\n    (hf : Integrable f) (hdiff : ∀ᵐ x, DifferentiableAt ℝ f x)\n    (F : ComplexL2) (hF : (fun x ↦ (f x : ℂ)) =ᵐ[volume] F) :\n    (fun x ↦ (hilbertPV f x : ℂ)) =ᵐ[volume] hilbertTransform F := by",
+            "line": 184
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralL2.lean",
+            "fragment": "L184"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_at_differentiable",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralL2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hilbertPV_eq_hilbertTransform_ae_at_differentiable",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hilbertPV_eq_hilbertTransform_ae_at_differentiable {f : ℝ → ℝ}\n    (hf : Integrable f) (F : ComplexL2) (hF : (fun x ↦ (f x : ℂ)) =ᵐ[volume] F) :\n    ∀ᵐ x, DifferentiableAt ℝ f x → (hilbertPV f x : ℂ) = hilbertTransform F x := by",
+            "line": 159
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralL2.lean",
+            "fragment": "L159"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.tendsto_hilbertAbelIntegral_of_differentiableAt",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralBridge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.tendsto_hilbertAbelIntegral_of_differentiableAt",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_hilbertAbelIntegral_of_differentiableAt {f : ℝ → ℝ} (hf : Integrable f)\n    {x : ℝ} (hdiff : DifferentiableAt ℝ f x) :\n    Tendsto (hilbertAbelIntegral f x) (𝓝[>] 0) (𝓝 (hilbertPV f x)) := by",
+            "line": 327
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralBridge.lean",
+            "fragment": "L327"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.tendsto_hilbertAbelMultiplier",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.SpectralL2"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.tendsto_hilbertAbelMultiplier",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem tendsto_hilbertAbelMultiplier (F : ComplexL2) :\n    Tendsto (fun ε ↦ hilbertAbelMultiplier ε F) (𝓝 (0 : ℝ≥0)) (𝓝 (hilbertMultiplier F)) := by",
+            "line": 78
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/SpectralL2.lean",
+            "fragment": "L78"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.IsHilbertPair.ae_eq_right",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.IsHilbertPair.ae_eq_right",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsHilbertPair.ae_eq_right (hv : IsHilbertPair omega v)\n    (hw : IsHilbertPair omega w) : v =ᵐ[volume] w := by",
+            "line": 183
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair.lean",
+            "fragment": "L183"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.integrable_deriv_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.integrable_deriv_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem integrable_deriv_poisson {ε : ℝ} (hε : 0 < ε) :\n    Integrable fun x : ℝ ↦ -(2 * ε * x) / (ε ^ 2 + x ^ 2) ^ 2 := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson/Derivative.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/PDEAtlas",
+      "version": "main",
+      "location": {
+        "declaration": "PDE.Analysis.hasHilbertPV_deriv_poisson",
+        "module": "PDE.Analysis.Fourier.HilbertTransform.RealPair.Poisson.Derivative"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "PDE.Analysis.hasHilbertPV_deriv_poisson",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem hasHilbertPV_deriv_poisson {ε : ℝ} (hε : 0 < ε) (x : ℝ) :\n    HasHilbertPV (fun y ↦ -(2 * ε * y) / (ε ^ 2 + y ^ 2) ^ 2) x\n      ((ε ^ 2 - x ^ 2) / (ε ^ 2 + x ^ 2) ^ 2) :=",
+            "line": 108
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Analysis/Fourier/HilbertTransform/RealPair/Poisson/Derivative.lean",
+            "fragment": "L108"
+          }
+        }
+      }
+    }
+  ]
+}

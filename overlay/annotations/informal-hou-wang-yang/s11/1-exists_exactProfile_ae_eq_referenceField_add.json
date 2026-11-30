@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "f41c6dd44df898b1dbf920c462ad0712c2179210da56e02a16efb879a6480068",
+      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
         "title": "One initial velocity, infinitely many Navier–Stokes flows"
       },
       "location": {
-        "page": 14,
-        "rect": [0.116516, 0.083773, 0.509975, 0.060402]
+        "page": 12,
+        "rect": [0.116516, 0.562907, 0.509975, 0.060403]
       },
       "title": "Section 11: Smoothness without losing the far field",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 350598,
-          "physical_page_count": 38,
+          "bytes": 344595,
+          "physical_page_count": 39,
           "quads": [
-            [0.166995, 0.083773, 0.626491, 0.083773, 0.626491, 0.114654, 0.166995, 0.114654],
-            [0.116516, 0.119607, 0.335343, 0.119607, 0.335343, 0.144175, 0.116516, 0.144175]
+            [0.166995, 0.562907, 0.626491, 0.562907, 0.626491, 0.593788, 0.166995, 0.593788],
+            [0.116516, 0.598742, 0.335343, 0.598742, 0.335343, 0.62331, 0.116516, 0.62331]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem exists_exactProfile_ae_eq_referenceField_add :\n    ∃ w₀ : H, Stationary.divergenceCLM w₀ = 0 ∧\n      exactProfile =ᵐ[volume] referenceField +\n        Stationary.representative (exactCorrection + w₀) := by",
-            "line": 381
+            "line": 382
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
-            "fragment": "L381"
+            "fragment": "L382"
           }
         }
       }
@@ -103,12 +103,12 @@
           },
           "snippet": {
             "text": "theorem exists_wkpSpace_of_weak_selfsimilarStokes (m : ℕ)\n    (v : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hv : divergenceCLM v = 0)\n    (g : Fin 3 → W^{m,2}(ℝ^3))\n    (heq : ∀ φ : ℝ^3 → ℝ^3, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n      (∀ x, PDE.divergence φ x = 0) →\n      ∑ i, ∫ x, baseRepresentative (v i) x *\n        (φ x i + (1 / 2) * fderiv ℝ φ x x i - PDE.laplacian (fun y ↦ φ y i) x) =\n      ∑ i, ∫ x, baseRepresentative (g i) x * φ x i) :\n    ∀ i, ∃ V : W^{m + 2,2}(ℝ^3), baseRepresentative V =ᵐ[volume] baseRepresentative (v i) := by",
-            "line": 208
+            "line": 202
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/HigherRegularity.lean",
-            "fragment": "L208"
+            "fragment": "L202"
           }
         }
       }
@@ -130,12 +130,12 @@
           },
           "snippet": {
             "text": "theorem exists_wkpSpace_of_weak_profile {W : ℝ^3 → ℝ^3} (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    {w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))} (hw : divergenceCLM w = 0)\n    (hweak : Nonuniqueness.WeakProfileEquation (W + representative w)) (m : ℕ) (i : Fin 3) :\n    ∃ V : W^{m,2}(ℝ^3), baseRepresentative V =ᵐ[volume] baseRepresentative (w i) := by",
-            "line": 133
+            "line": 149
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/ProfileSmoothness.lean",
-            "fragment": "L133"
+            "fragment": "L149"
           }
         }
       }
@@ -237,13 +237,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem contDiff_of_weak_profile (W : ℝ^3 → ℝ^3) (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hW4 : MemLp W 4 volume)\n    (hDk : ∀ k, 1 ≤ k → MemLp (iteratedFDeriv ℝ k W) 2 volume)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    (w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hw : divergenceCLM w = 0)\n    (hweak : Nonuniqueness.WeakProfileEquation (W + representative w)) :\n    ∃ U : ℝ^3 → ℝ^3, ContDiff ℝ (⊤ : ℕ∞) U ∧ U =ᵐ[volume] W + representative w ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (U - W)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure U) ∧\n      ∀ x, stationaryVelocityOperator U x + gradient (rieszPressure U) x = 0 := by",
-            "line": 326
+            "text": "theorem contDiff_of_weak_profile (W : ℝ^3 → ℝ^3) (hW : ContDiff ℝ (⊤ : ℕ∞) W)\n    (hWbd : ∀ k, ∃ C, ∀ x, ‖iteratedFDeriv ℝ k W x‖ ≤ C)\n    (hW4 : MemLp W 4 volume)\n    (hDk : ∀ k, 1 ≤ k → MemLp (iteratedFDeriv ℝ k W) 2 volume)\n    (hWdiv : ∀ x, PDE.divergence W x = 0)\n    (hF : ∀ k, MemLp (iteratedFDeriv ℝ k (stationaryVelocityOperator W)) 2 volume)\n    (w : PiLp 2 (fun _ : Fin 3 ↦ H¹(ℝ^3))) (hw : divergenceCLM w = 0)\n    (hweak : Nonuniqueness.WeakProfileEquation (W + representative w)) :\n    ∃ U : ℝ^3 → ℝ^3, ContDiff ℝ (⊤ : ℕ∞) U ∧ U =ᵐ[volume] W + representative w ∧\n      (∀ k, MemLp (iteratedFDeriv ℝ k (U - W)) 2 volume) ∧\n      ContDiff ℝ (⊤ : ℕ∞) (rieszPressure U) ∧\n      ∀ x, stationaryVelocityOperator U x + gradient (rieszPressure U) x = 0 :=",
+            "line": 394
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Stationary/ProfileSmoothness.lean",
-            "fragment": "L326"
+            "fragment": "L394"
           }
         }
       }
@@ -481,12 +481,12 @@
           },
           "snippet": {
             "text": "theorem exactProfile_nearField_memLp :\n    MemLp (fun ξ ↦ exactProfile ξ - (1 - unitCutoff ξ) • (‖ξ‖⁻¹ • angularDatum ξ)) 2 volume := by",
-            "line": 393
+            "line": 394
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/ExactProfile.lean",
-            "fragment": "L393"
+            "fragment": "L394"
           }
         }
       }

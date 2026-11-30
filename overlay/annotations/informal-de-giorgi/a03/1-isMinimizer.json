@@ -1,0 +1,89 @@
+{
+  "id": "informal-de-giorgi:a03",
+  "kind": "lemma",
+  "note": "Statement A.3 of the appendix, set against the Lean clause by clause in the PDF.",
+  "subject": [
+    {
+      "type": "pdf",
+      "uri": "../../../literature/informal/de-giorgi.pdf",
+      "sha256": "c7e82939c2b645499132674ae0944ac1d3fb58d6d079bb73b21bec2490bc72f3",
+      "citation": {
+        "id": "informal-de-giorgi",
+        "type": "report",
+        "title": "A discontinuous solution of an elliptic system: the proof in words"
+      },
+      "location": {
+        "page": 13,
+        "rect": [0.117158, 0.265513, 0.58185, 0.026575]
+      },
+      "title": "Statement A.3: A weak solution of a symmetric system is a minimizer",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "source_id": "informal-de-giorgi",
+          "bytes": 166958,
+          "physical_page_count": 14,
+          "quads": [
+            [0.117158, 0.265513, 0.157411, 0.265513, 0.157411, 0.292088, 0.117158, 0.292088],
+            [0.17041, 0.265513, 0.699008, 0.265513, 0.699008, 0.292088, 0.17041, 0.292088]
+          ]
+        }
+      }
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsWeakSolution.isMinimizer",
+        "module": "Elliptic.System"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsWeakSolution.isMinimizer",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsWeakSolution.isMinimizer {Ω : Set (ℝ^n)} {u : (ℝ^n) → ℝ^m}\n    {G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m} (hA : Legendre A lam Lam) (hlam : 0 ≤ lam)\n    (hsymm : ∀ x ξ η, A x ξ η = A x η ξ) (h : IsWeakSolution Ω A u G) : IsMinimizer Ω A G := by",
+            "line": 372
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/System.lean",
+            "fragment": "L372"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Elliptic.IsMinimizer",
+        "module": "Elliptic.Defs"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Elliptic.IsMinimizer",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsMinimizer {n m : ℕ} (Ω : Set (ℝ^n)) (A : Coeff n m)\n    (G : (ℝ^n) → (ℝ^n) →L[ℝ] ℝ^m) : Prop where\n  /-- The energy density of `u` is integrable. -/\n  integrable : IntegrableOn (fun x ↦ A x (G x) (G x)) Ω\n  /-- The energy density of `u + ψ` is integrable on `U`. -/\n  integrable_add : ∀ U ⊆ Ω, IsOpen U → ∀ ψ H, MemH10 U ψ H →\n    IntegrableOn (fun x ↦ A x (G x + H x) (G x + H x)) U\n  /-- On `U` the energy of `u` is at most that of `u + ψ`. -/\n  le : ∀ U ⊆ Ω, IsOpen U → ∀ ψ H, MemH10 U ψ H →\n    ∫ x in U, A x (G x) (G x) ≤ ∫ x in U, A x (G x + H x) (G x + H x)",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Elliptic/Defs.lean",
+            "fragment": "L153"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+informal-burgers.pdf
+
+"Gradient blowup for Burgers' equation" is a text of the repository BlowupZoo,
+https://github.com/lean-dojo/BlowupZoo,
+where it is the file literature/informal/burgers.pdf.
+
+It is distributed under the Apache License, Version 2.0, like the rest of the repository:
+https://www.apache.org/licenses/LICENSE-2.0
+
+100319 bytes, sha256 d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2.
+
+SPDX-License-Identifier: Apache-2.0

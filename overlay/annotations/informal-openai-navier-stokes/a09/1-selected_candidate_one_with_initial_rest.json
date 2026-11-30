@@ -6,22 +6,22 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/openai-navier-stokes.pdf",
-      "sha256": "95566008217b66cfd9efd3ac3625528712b795969c33707915c368d27bf8fc0d",
+      "sha256": "81a5149be019db534a3de07493da09201f148569106d86d75f603f4acf18791e",
       "citation": {
         "id": "informal-openai-navier-stokes",
         "type": "report",
         "title": "Finite-time blowup for the forced Navier–Stokes equations: the proof in words"
       },
       "location": {
-        "page": 60,
+        "page": 55,
         "rect": [0.117158, 0.714712, 0.714861, 0.026576]
       },
       "title": "Statement A.9: Proposition 10.1 and Lemmas 10.2 to 10.4: the flow at viscosity one",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-openai-navier-stokes",
-          "bytes": 521955,
-          "physical_page_count": 69,
+          "bytes": 480848,
+          "physical_page_count": 64,
           "quads": [
             [0.117158, 0.714712, 0.157411, 0.714712, 0.157411, 0.741288, 0.117158, 0.741288],
             [0.17041, 0.714712, 0.832019, 0.714712, 0.832019, 0.741288, 0.17041, 0.741288]
