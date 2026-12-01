@@ -203,9 +203,9 @@
         "sha256": "434530c1a18544755588ed422a7636bdd306ed95fcb612fc142ad379b3da6319"
       },
       {
-        "bytes": 4372,
+        "bytes": 4373,
         "path": "alpoge-buckmaster-navier-stokes-2026/lemma-2.3-torus/1-smoothPeriodicIsMild.json",
-        "sha256": "1753c56a6460625404b6337e80504095f51593872e5c7222f9f515ff0633dab2"
+        "sha256": "2c4230afdc0f2f5d8a2f9c9d550b2135b95c31bd0f2cc12aeef4798fe327b36c"
       },
       {
         "bytes": 4769,
@@ -1063,19 +1063,19 @@
         "sha256": "b25e9220f2b7c44a38ac579ff702634d3c7b618d7600ed00f73d271e7034ccb7"
       },
       {
-        "bytes": 4271,
+        "bytes": 4404,
         "path": "hou-wang-yang-2026/theorem-1/1-exists_lerayHopfFamily.json",
-        "sha256": "f6d8d5c76c4e7aec60d321e4937406478067f6312c9c88f977ffbd167323d21e"
+        "sha256": "1da9ef64d50879237875bdd8f72275e462b30c7f61486c7634b7821e71c1d350"
       },
       {
-        "bytes": 4123,
+        "bytes": 4256,
         "path": "hou-wang-yang-2026/theorem-1/2-nonuniqueness.json",
-        "sha256": "8a7dd3cf2e30fec0834d00aab90c7f5653e17494f63a9ef358231f5081d2ff07"
+        "sha256": "faa6fe942089f7d80eaa9e28b2d856da9f5086b8b858702781dc6a8bc3e9dfe6"
       },
       {
-        "bytes": 4237,
+        "bytes": 4370,
         "path": "hou-wang-yang-2026/theorem-1/3-of_unstableProfile.json",
-        "sha256": "fdca6fa8e76cf3f43fa28dfde9492290304dd2c6083b6a5a37697410302ce733"
+        "sha256": "19d513018b43b6c9fa30c6951d0e0c7f38088150e44b80fe86e49b9b3f2dd86a"
       },
       {
         "bytes": 3136,
@@ -1128,9 +1128,9 @@
         "sha256": "e23f8ef4e4fa493e24999d40fce96bdcd03b1ac17e284d03b6a256ad60c1e177"
       },
       {
-        "bytes": 22237,
+        "bytes": 22241,
         "path": "informal-alpoge-buckmaster-navier-stokes/s07/1-V.json",
-        "sha256": "10306f734b5fb8d1f51fdd91ffb24564961b46c0469d669ec73b58a3b8754190"
+        "sha256": "4a74bb2efb3e06cfd2f46517d3762c2fdb67eb35edc86053c5efd7d4d9ea3a9e"
       },
       {
         "bytes": 20925,
@@ -1660,7 +1660,7 @@
       {
         "bytes": 4366,
         "path": "informal-heat/s09/1-laplacian.json",
-        "sha256": "0b2f64df58983a1e08568d1fb250dd1c493267a3f1305132d96c7668d399b5e5"
+        "sha256": "1b4507ec77cae82745a6d365fad898a11296112034f682736d6029747518f153"
       },
       {
         "bytes": 7060,
@@ -1805,7 +1805,7 @@
       {
         "bytes": 23986,
         "path": "informal-hou-wang-yang/s05/1-exists_correctionLift.json",
-        "sha256": "da0ff111749dfb5afae3c47334e683f6a30b7d1d5e32257cdd17e8f753de4af2"
+        "sha256": "d8217b935c2340d6295ab84f93cec081cb64ab6bb783f5213e41fff6e41da109"
       },
       {
         "bytes": 12407,
@@ -2185,7 +2185,7 @@
       {
         "bytes": 2497,
         "path": "informal-stretching/s01/1-blowup.json",
-        "sha256": "de51040185da9d1519710ea4acb3d8643b73876c193b7506e4c0abbd06bb73b2"
+        "sha256": "63b68a6cdcbf315930cc67ea286e6418c313782b3b4f2f1199dab6cde926fb1c"
       },
       {
         "bytes": 6615,
@@ -2205,7 +2205,7 @@
       {
         "bytes": 14911,
         "path": "informal-stretching/s06/1-height.json",
-        "sha256": "48817060604fb25cd1f23a5eecdf1a9b30b83a20bb28b0ecd823b37abd03740f"
+        "sha256": "ef574c00d8b13f2e6ffad94674f3478c56684b76e769c0e55ac185c815a27717"
       },
       {
         "bytes": 2631,
@@ -2450,12 +2450,12 @@
       {
         "bytes": 2625,
         "path": "ladder-level-3/level-3-text/1-blowup.json",
-        "sha256": "7086b08af86aa25996a5db2ceefeaa16d98355e0441b138cf6a507e62eb65bc0"
+        "sha256": "5c59cc89907a381aee72ae2ca2b2fc1c9221c940b3999ef1e51d8593dcb417c5"
       },
       {
         "bytes": 2615,
         "path": "ladder-level-3/level-3/1-blowup.json",
-        "sha256": "20c46281d5622bc88b53c474582c9ce11ab027bd2b8d4ca6cd5a6713f7522729"
+        "sha256": "d077b48d1fd767f377f4ed30b9a0a678087582b0309e8905ff203532d6a11425"
       },
       {
         "bytes": 3380,
@@ -2545,7 +2545,7 @@
       {
         "bytes": 2161,
         "path": "ladder-level-8/level-8/1-nonuniqueness.json",
-        "sha256": "43caa73a844fe9e031a7fe5d6bb188327fe1eca2129f954b107ab7bf033be650"
+        "sha256": "9ee28db6979844e7fbb89eb2235a5b29344e81bcb2f7f12ec6402b913500be41"
       },
       {
         "bytes": 5053,
@@ -2593,12 +2593,12 @@
     {
       "bytes": 4987,
       "path": "GENERATED.json",
-      "sha256": "c46f4a8e2a9b2e790f320c3520b61ce8030b0b4ce69a9aa52ffc9063a5834261"
+      "sha256": "92b68a981bd45c62d553da42936e6a1017acd0b4ff47cd600aa9a623dc174133"
     },
     {
-      "bytes": 4325044,
+      "bytes": 4325448,
       "path": "annotations.bundle.json",
-      "sha256": "505636b300cf775044dfcd77ba0de365d624c4cf97a98535931c927d11442aba"
+      "sha256": "7e86c99705645fda950f24f2ec21ac204cfee3110574ce8da31e7cda6302adb6"
     },
     {
       "bytes": 71086,
@@ -2687,11 +2687,11 @@
     }
   ],
   "index": {
-    "bytes": 2819,
+    "bytes": 2769,
     "href": "viewer/index.html",
     "marker": "<!-- formal-companion-overlay-link -->",
     "path": "informal-power-ode/index.html",
-    "sha256": "945f464a24a5f48b8a84dcb78cdf18ade15fab21d35b2fd083c64880fa930a75"
+    "sha256": "d403e136ad8da2f52091014045a3bfa00ad25e1951844ea6deeb626cd3ffb38e"
   },
   "mount": "informal-power-ode",
   "schema": "formal-companion/overlay-site-receipt",

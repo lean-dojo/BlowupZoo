@@ -264,12 +264,12 @@
           },
           "snippet": {
             "text": "theorem isClassicalSolutionOn (hA : 0 < A) :\n    DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 (2 * c / A)) where",
-            "line": 123
+            "line": 124
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
-            "fragment": "L123"
+            "fragment": "L124"
           }
         }
       }
@@ -291,12 +291,12 @@
           },
           "snippet": {
             "text": "theorem isGreatest_abs_vorticity (hb : 0 < height A c t) (hA : 0 < A) :\n    IsGreatest (range fun x ↦ |vorticity A c x t|) (A / (2 * height A c t)) := by",
-            "line": 155
+            "line": 156
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
-            "fragment": "L155"
+            "fragment": "L156"
           }
         }
       }
@@ -318,12 +318,12 @@
           },
           "snippet": {
             "text": "theorem solution_two_eq (hA : 0 < A) (hc : 0 < c) (t : ℝ) :\n    NonlinearHeat.odeSolution 2 (A / (2 * c)) t = A / (2 * height A c t) := by",
-            "line": 146
+            "line": 147
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
-            "fragment": "L146"
+            "fragment": "L147"
           }
         }
       }

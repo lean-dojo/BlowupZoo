@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "noncomputable def PDE.laplacian\n    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : ℝ^n → E) (x : ℝ^n) : E :=\n  ∑ i : Fin n, partialDeriv (n := n) i (fun y ↦ partialDeriv (n := n) i f y) x",
-            "line": 137
+            "line": 139
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/FDeriv/Operators.lean",
-            "fragment": "L137"
+            "fragment": "L139"
           }
         }
       }

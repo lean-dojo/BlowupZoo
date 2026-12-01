@@ -50,12 +50,12 @@
           },
           "snippet": {
             "text": "theorem blowup {A c : ℝ} (hA : 0 < A) (hc : 0 < c) :\n    let T := 2 * c / A\n    let w := NonlinearHeat.odeSolution 2 (A / (2 * c))\n    DeGregorio.IsClassicalSolutionOn 0 (fields A c) (Ico 0 T) ∧\n      (∀ x, (fields A c).vorticity x 0 = -(A * x) / (x ^ 2 + c ^ 2)) ∧\n      (∀ t, (fields A c).velocity 0 t = 0) ∧\n      (∀ x t, |(fields A c).velocity x t| ≤ A * (Real.pi / 2)) ∧\n      (∀ t ∈ Ico 0 T, IsGreatest (range fun x ↦ |(fields A c).vorticity x t|) (w t) ∧\n        deriv (fun x ↦ (fields A c).velocity x t) 0 = 2 * w t) ∧\n      T = NonlinearHeat.odeBlowUpTime 2 (A / (2 * c)) ∧ Tendsto w (𝓝[<] T) atTop := by",
-            "line": 178
+            "line": 179
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/Stretching/Blowup.lean",
-            "fragment": "L178"
+            "fragment": "L179"
           }
         }
       }

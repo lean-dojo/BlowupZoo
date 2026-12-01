@@ -398,7 +398,7 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem glueMild (hR : RestrictStatement) (hC : ConcatStatement) (hS : ShiftStatement)\n    (hD : VarConstIntegralStatement) : GlueMild := by",
+            "text": "theorem glueMild (_hR : RestrictStatement) (hC : ConcatStatement) (_hS : ShiftStatement)\n    (_hD : VarConstIntegralStatement) : GlueMild := by",
             "line": 366
           },
           "destination": {
@@ -506,7 +506,7 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem smoothPeriodicIsMild (hK : KernelSharpBound) (hD : CoefDeriv) (hL : CoefSumSecondPartials)\n    (hG : CoefGradient) (hF : FreqTrSeriesSpec) (hA : CoefAdvection) (hT : CoefTimeDeriv)\n    (hC : ToVContinuous) : SmoothPeriodicIsMild := by",
+            "text": "theorem smoothPeriodicIsMild (hK : KernelSharpBound) (_hD : CoefDeriv) (hL : CoefSumSecondPartials)\n    (hG : CoefGradient) (hF : FreqTrSeriesSpec) (hA : CoefAdvection) (hT : CoefTimeDeriv)\n    (hC : ToVContinuous) : SmoothPeriodicIsMild := by",
             "line": 407
           },
           "destination": {

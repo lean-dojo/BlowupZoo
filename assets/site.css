@@ -222,7 +222,6 @@ pre code{font:inherit}
   font:var(--t2)/1.4 var(--text);font-variant-numeric:tabular-nums}
 .ladder-table .ladder-pdf,.ladder-table th:last-child{text-align:right}
 .ladder-table .ladder-result{width:100%;font-weight:400}
-.ladder-table .ladder-mechanism{min-width:13rem;font:var(--t2)/1.4 var(--text)}
 .ladder-result small{display:block;color:var(--muted);font:var(--t2)/1.4 var(--text);margin-top:.1rem}
 /* the link of a row to its proof graph, beside its statement */
 .ladder-table .ladder-graph{font:var(--t2)/1.4 var(--text);text-align:right;white-space:nowrap}
@@ -348,7 +347,7 @@ pre code{font:inherit}
   .zoo-panel{border-left:0;border-top:1px solid var(--rule);padding:.7rem}
   .zoo-group text{font-size:var(--t3)}
 }
-@media(max-width:680px){
+@media(max-width:590px){
   .ladder-spectrum{top:.65rem}
   .ladder-table,.ladder-table tbody{display:block}
   .ladder-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -357,8 +356,6 @@ pre code{font:inherit}
   .ladder-table td,.ladder-table th{padding:0}
   .ladder-table .ladder-number{width:auto;grid-row:span 2;padding-top:.19rem}
   .ladder-table .ladder-result{grid-column:2/-1}
-  .ladder-table .ladder-number{grid-row:span 3}
-  .ladder-table .ladder-mechanism{grid-column:2/-1;width:auto;min-width:0}
   .ladder-table .ladder-count{text-align:left}
   .ladder-table .ladder-graph{grid-column:3}
   .ladder-unit{display:inline;color:var(--muted)}

@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "theorem physical_time_regularity (D : UnstableProfile) (R s : ℝ) (hR : D.ancientThreshold ≤ R)\n    (hs : s ∈ Icc (0 : ℝ) 1) :\n    (∀ (j m : ℕ) (hm : (3 : ℝ) < 2 * m),\n        ContDiffOn ℝ j (physicalCorrection D R s m hm) (Ioo 0 1)) ∧\n      ∀ z ∈ IncompressibleFlow.finiteTimeDomain 3 1,\n        ContDiffAt ℝ (⊤ : ℕ∞) (physicalVelocity D R s) z := by",
-            "line": 443
+            "line": 445
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/NavierStokes/Nonuniqueness/PhysicalCutoffSmoothness.lean",
-            "fragment": "L443"
+            "fragment": "L445"
           }
         }
       }
@@ -399,12 +399,12 @@
           },
           "snippet": {
             "text": "theorem contDiffOn_physicalVelocity_Ioc (D : UnstableProfile) {R s : ℝ}\n    (hR : D.ancientThreshold ≤ R) (hs : s ∈ Icc (0 : ℝ) 1) :\n    ContDiffOn ℝ (⊤ : ℕ∞)\n      (fun p : ℝ × ℝ^3 ↦ physicalVelocity D R s (PDE.Common.timeSpaceCons p.1 p.2))\n      (Ioc 0 1 ×ˢ univ) := by",
-            "line": 490
+            "line": 488
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/TerminalRegularity.lean",
-            "fragment": "L490"
+            "fragment": "L488"
           }
         }
       }

@@ -30,14 +30,6 @@ function element(tag, className, label) {
   if (label != null) node.textContent = label;
   return node;
 }
-// A text of the data with its formulas typeset: data.html maps such a text to its HTML (math.js typesets it).
-const markup = data.html || {};
-function setText(node, label) {
-  if (label != null && Object.prototype.hasOwnProperty.call(markup, label)) node.innerHTML = markup[label];
-  else node.textContent = label == null ? '' : label;
-  return node;
-}
-function textElement(tag, className, label) { return setText(element(tag, className), label); }
 function start(row, paper) {
 const {record: R, papers, formulas, meanings, rows, locations, labels, guides, entries} = data;
 const up = section.dataset.up, reference = $('cw-reference');
@@ -387,7 +379,7 @@ function buildGraph(root) {
       button.style.left = left + 'px';
       button.style.top = top + 'px';
       const id = nodes.get(key).item.id;
-      const label = textElement('span', 'cw-node-id', labels[id] || id);
+      const label = element('span', 'cw-node-id', labels[id] || id);
       const value = element('span', 'cw-node-value');
       const status = element('span', 'cw-node-state');
       button.append(label, value, status);
@@ -522,7 +514,7 @@ function inspect(key) {
   const info = result(key);
   const root = key === trace.root;
   inspector.replaceChildren();
-  if (!root) inspector.append(textElement('h3', null, labels[item.id] || item.id));
+  if (!root) inspector.append(element('h3', null, labels[item.id] || item.id));
   if (!root || proofGuide()?.bounds[item.id]?.text) {
     const meaning = element('p');
     meaning.innerHTML = meanings[item.id];
@@ -549,7 +541,7 @@ function inspect(key) {
         }
       }
       if (!typeset && inputs.length) line.append(element('div', null, 'Uses ' + inputs.join(', ')));
-      if (relation.citation) line.append(textElement('div', null, relation.citation));
+      if (relation.citation) line.append(element('div', null, relation.citation));
       line.append(link);
       list.append(line);
     }
@@ -563,7 +555,7 @@ function inspect(key) {
   }
   if (!citations.some(place => place.basis === 'paper')) {
     const printed = [...new Set((item.sources || []).map(source => source.citation).filter(Boolean))];
-    for (const citation of printed) inspector.append(textElement('p', null, citation));
+    for (const citation of printed) inspector.append(element('p', null, citation));
   }
   const links = element('div', 'cw-passages');
   const record = element('a', null, 'Constant reference');
@@ -763,12 +755,12 @@ function showBoundGuide() {
   const baseline = element('small', 'cw-baseline', value ? 'Current ' + dir(id) + ' bound ' : 'No numerical baseline recorded');
   if (value) baseline.append(mathValue(value.num), ' \u00b7 ' + qualifier[value.status]);
   const explanation = element('p');
-  if (bound?.text) setText(explanation, bound.text);
+  if (bound?.text) explanation.textContent = bound.text;
   else explanation.innerHTML = meanings[id];
   explanation.id = 'cw-guide-explanation';
   guide.hidden = false;
   guide.replaceChildren(baseline, explanation);
-  if (bound?.note) guide.append(textElement('small', 'cw-guide-note', bound.note));
+  if (bound?.note) guide.append(element('small', 'cw-guide-note', bound.note));
   const outputs = [...(outgoing.get(constKey(id))?.keys() || [])].map(key => {
     const {item} = nodes.get(key);
     return labels[item.id] || item.text.split(': ', 1)[0].replace(/^the /i, '');
@@ -864,7 +856,7 @@ function choosePaper(paper, id) {
   pick.value = starting || pick.options[0].value;
   if (!dock) {
     const context = $('cw-context');
-    setText(context, paper.label);
+    context.textContent = paper.label;
     context.hidden = eligible.length > 1;
     const links = $('cw-paper-links');
     links.replaceChildren();
@@ -903,7 +895,7 @@ function chooseRow(row, requested, id = '') {
   paperButtons.clear();
   tabs.hidden = eligible.length < 2;
   for (const paper of eligible) {
-    const button = textElement('button', null, paper.label);
+    const button = element('button', null, paper.label);
     button.type = 'button';
     button.addEventListener('click', () => choosePaper(paper));
     tabs.append(button);
@@ -1007,7 +999,7 @@ if (dock) {
         if (entry.change || entry.state !== 'input') {
           const label = entry.state === 'input' ? 'Input' : entry.name;
           const change = element('div', 'cw-change');
-          change.append(textElement('span', 'cw-change-label', label));
+          change.append(element('span', 'cw-change-label', label));
           if (entry.change) change.append(element('span', 'cw-change-value', entry.change));
           if (entry.state === 'failed') change.append(element('small', 'cw-check-failed', entry.label));
           item.append(change);

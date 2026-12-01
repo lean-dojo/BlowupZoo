@@ -140,11 +140,11 @@
   "annotations": {
     "bundle": {
       "path": "annotations.bundle.json",
-      "sha256": "505636b300cf775044dfcd77ba0de365d624c4cf97a98535931c927d11442aba"
+      "sha256": "7e86c99705645fda950f24f2ec21ac204cfee3110574ce8da31e7cda6302adb6"
     },
     "count": 517,
     "directory": "annotations",
     "extension": "org.mathlib-initiative.formal-companion.overlay",
-    "manifest_sha256": "696595ad1f4043f6755048b3aa12941963fce448727bbb7eb1963cc30c6fa85c"
+    "manifest_sha256": "52307a9192e9ae917e97f04165670b56b92e7c7becf9479d594c68b1d35428ce"
   }
 }

@@ -30,8 +30,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const fmt = (n) => Number(n).toLocaleString('en-US');
 const counted = (n, one, many) => fmt(n) + ' ' + (n === 1 ? one : many);       // a number with its noun: 1 file, 2 files
 const plain = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
-// A text of the data as HTML: SITE.html holds the texts whose formulas are typeset (math.js), the rest is escaped.
-const rich = (t) => (SITE.html && Object.prototype.hasOwnProperty.call(SITE.html, t) ? SITE.html[t] : esc(t));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ---------- the tiles ----------
@@ -1134,7 +1132,7 @@ function sectionWords(list) {
   if (!list.length) return '';
   return '<h2>In the proofs in words</h2><ul class="pick">' + list.map((it) => '<li><a href="' + UP + esc(it.step.url) + '">'
     + (it.step.number === 'A' ? 'Background' : 'Step ' + esc(it.step.number)) + ': ' + esc(it.step.title) + '</a>'
-    + (it.step.page ? ' &middot; <a href="' + UP + esc(it.proof.pdf) + '#page=' + it.step.page + '">page ' + it.step.page + '</a>' : '') + ' <small>' + esc(it.proof.title) + '</small></li>').join('') + '</ul>';
+    + (it.step.page ? ' &middot; <a href="' + UP + esc(it.proof.pdf) + '#page=' + it.step.page + '">PDF, page ' + it.step.page + '</a>' : '') + ' <small>' + esc(it.proof.title) + '</small></li>').join('') + '</ul>';
 }
 const mainTheorems = (row) => (row.ids.length ? '<br><small>' + (row.ids.length === 1 ? 'main theorem' : 'main theorems') + '</small> '
   + row.ids.map((d, j) => at({ type: 'decl', id: d }, esc(row.theorems[j]), 'mono')).join(', ') : '');
@@ -1527,7 +1525,7 @@ function constantChange(item, i, ov, phrases) {
     words: ['', 'its proof rests on it', 'its statement or definition depends on it', 'a declaration of the web that involves it'],
     phrases: [null, phrases[1], phrases[2], ['declaration of the web involves it', 'declarations of the web involve it']],
     title: (item.kind === 'constant' ? 'The constant ' : 'The condition ') + item.id, key: (item.kind === 'constant' ? 'c:' : 'k:') + item.id,
-    constant: i, url: item.url, link: 'Its row on the page of the constants', lead: item.title,
+    constant: i, url: item.url, link: 'Its row on the page of the constants',
     note: item.title + '. ' + (item.ds.length ? 'The declarations of the web that involve it: ' + parts.join(', ') + '. The others are the declarations that reach these through uses in the kernel graph.'
       : 'No declaration of Lean involves it: its values and its relations are printed, not theorems, so nothing on the map depends on it.') };
 }
@@ -1599,7 +1597,7 @@ function applyNamed(kind, name) {
 
 function changeWords() {                        // what is on: its words, its counts, and the rows of the ladder that it touches
   const c = change;
-  let out = '<div class="on-note"><p><b>' + esc(c.title) + '</b></p><p class="s">' + (c.lead != null && c.note.startsWith(c.lead) ? rich(c.lead) + esc(c.note.slice(c.lead.length)) : esc(c.note)) + (c.url ? ' <a href="' + UP + esc(c.url) + '">' + (c.link || 'Its page') + '</a>' : '') + '</p><ul class="pick">';
+  let out = '<div class="on-note"><p><b>' + esc(c.title) + '</b></p><p class="s">' + esc(c.note) + (c.url ? ' <a href="' + UP + esc(c.url) + '">' + (c.link || 'Its page') + '</a>' : '') + '</p><ul class="pick">';
   for (let j = 1; j < c.classes.length; j++) {
     if (!c.classes[j]) continue;
     const phrase = c.phrases && c.phrases[j], one = c.classes[j] === 1;
@@ -1676,7 +1674,7 @@ function showChange() {
   TC.forEach((c, ci) => { let g = families.find((it) => it.name === c.group); if (!g) families.push(g = { name: c.group, items: [] }); g.items.push(ci); });
   if (TC.length) out += '<details' + (change && change.constant != null ? ' open' : '') + '><summary>Constants and conditions <small>' + TC.length + ', of the web of constants</small></summary>'
     + families.map((g) => '<p class="k">' + esc(g.name) + '</p><ul class="pick">' + g.items.map((ci) => '<li><a class="at mono' + (change && change.constant === ci ? ' on' : '') + '" data-act="const" data-i="' + ci + '">'
-      + esc(TC[ci].id) + '</a> <small>' + rich(TC[ci].title) + '</small></li>').join('') + '</ul>').join('') + '</details>';
+      + esc(TC[ci].id) + '</a> <small>' + esc(TC[ci].title) + '</small></li>').join('') + '</ul>').join('') + '</details>';
   out += '<details><summary>Any declaration</summary><p class="s">Choose a declaration on the map or with the search. Its panel has the buttons &ldquo;What depends on it&rdquo; and &ldquo;What it rests on&rdquo;, and for a structure the list of its fields.</p></details>';
   pane.innerHTML = out;
 }
