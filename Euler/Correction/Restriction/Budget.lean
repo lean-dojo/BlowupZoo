@@ -1,0 +1,124 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Correction.Energy.Data
+public import Euler.Correction.Restriction.Time
+
+/-!
+# Budgets on a shorter time interval
+
+Clamped restriction to a shorter interval agrees with the original path and keeps its time
+derivatives. Spatial and metric budgets restrict with the same numerical constants, so estimates
+proved on the full interval apply on every partial one.
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+  Section 3.6.
+* F. Zheng, *Finite-time blowup of the Euler equation without forcing*,
+  [arXiv:2610.02509v1](https://arxiv.org/abs/2610.02509v1). Sections 1.5 and 10.
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.CorrectionBudgetRestriction
+
+open Set Euler.CorrectionOperators Euler.CorrectionEnergyData Euler.QuadraticSource
+  Euler.VolterraConvolution
+open scoped Topology
+
+/-- Clamped restriction agrees with the original continuous path at every time in the shorter
+interval. -/
+private theorem extend_restriction_eq {E : Type*} [NormedAddCommGroup E] {T S : ℝ}
+    (hT : 0 ≤ T) (hS : 0 ≤ S) (hTS : T ≤ S) (f : C(Icc (0 : ℝ) S, E))
+    (t : ℝ) (ht : t ∈ Icc 0 T) :
+    extendPath T hT (f.comp (timeInclusion hTS)) t = extendPath S hS f t := by
+  unfold extendPath
+  simp only [projIcc_of_mem _ ht, projIcc_of_mem _ (show t ∈ Icc 0 S from ⟨ht.1,ht.2.trans hTS⟩)]
+  rfl
+
+/-- Restriction of a time derivative gives the same derivative in the shorter
+interval. -/
+private theorem hasDerivAt_restriction {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {T S : ℝ} (hT : 0 ≤ T) (hS : 0 ≤ S) (hTS : T ≤ S)
+    (f f' : C(Icc (0 : ℝ) S, E))
+    (hf : ∀ t ∈ Ioo 0 S, HasDerivAt (extendPath S hS f) (extendPath S hS f' t) t)
+    (t : ℝ) (ht : t ∈ Ioo 0 T) :
+    HasDerivAt (extendPath T hT (f.comp (timeInclusion hTS)))
+      (extendPath T hT (f'.comp (timeInclusion hTS)) t) t := by
+  rw [extend_restriction_eq hT hS hTS f' t ⟨ht.1.le,ht.2.le⟩]
+  apply (hf t ⟨ht.1,ht.2.trans_le hTS⟩).congr_of_eventuallyEq
+  filter_upwards [Ioo_mem_nhds ht.1 ht.2] with r hr
+  exact extend_restriction_eq hT hS hTS f r ⟨hr.1.le,hr.2.le⟩
+
+variable (period : ℝ) [Fact (0 < period)]
+
+/-- Every concrete spatial budget restricts with the same numerical constants. -/
+@[expose] def SpatialBudget.restrict {q : ℕ} {T S : ℝ} {hq : 6 ≤ q + 1}
+    {D : CorrectionData period (q + 1) (Icc (0 : ℝ) S)} {N : ℕ} {R : C(Icc (0 : ℝ) S, ℝ)}
+    (B : SpatialBudget period hq D N R) (hTS : T ≤ S) :
+    SpatialBudget period hq (D.comp period (timeInclusion hTS)) N (R.comp (timeInclusion hTS)) where
+  Rc := B.Rc
+  M := B.M
+  B := B.B
+  B0 := B.B0
+  B1 := B.B1
+  A0 := B.A0
+  A2 := B.A2
+  residual := B.residual
+  Rc_nonneg := B.Rc_nonneg
+  M_one_le := B.M_one_le
+  B_nonneg := B.B_nonneg
+  B0_nonneg := B.B0_nonneg
+  B1_nonneg := B.B1_nonneg
+  A0_nonneg := B.A0_nonneg
+  A2_nonneg := B.A2_nonneg
+  residual_pos := B.residual_pos
+  radius_pos t := B.radius_pos (timeInclusion hTS t)
+  inverse_five t := B.inverse_five (timeInclusion hTS t)
+  inverse_six t := B.inverse_six (timeInclusion hTS t)
+  radius_small t := B.radius_small (timeInclusion hTS t)
+  metric_derivatives t := B.metric_derivatives (timeInclusion hTS t)
+  metric_base t := B.metric_base (timeInclusion hTS t)
+  background t := B.background (timeInclusion hTS t)
+  background_derivative t := B.background_derivative (timeInclusion hTS t)
+  linear t := B.linear (timeInclusion hTS t)
+  quadratic t := B.quadratic (timeInclusion hTS t)
+  residual_bound t := B.residual_bound (timeInclusion hTS t)
+
+/-- The inverse metric and its derivative restrict with unchanged numerical budgets.
+-/
+@[expose] def MetricBudget.restrict {q : ℕ} {T S : ℝ} {hS : 0 ≤ S}
+    {D : CorrectionData period (q + 1) (Icc (0 : ℝ) S)}
+    (K : MetricBudget period S hS D) (hT : 0 ≤ T) (hTS : T ≤ S) :
+    MetricBudget period T hT (D.comp period (timeInclusion hTS)) where
+  metric t := K.metric (timeInclusion hTS t)
+  continuous := K.continuous.comp (timeInclusion hTS).continuous
+  derivative := K.derivative.comp (timeInclusion hTS)
+  hasDeriv t ht := by
+    exact hasDerivAt_restriction hT hS hTS (K.operatorPath period) K.derivative K.hasDeriv t ht
+  c := K.c
+  c_pos := K.c_pos
+  symmetric t := K.symmetric (timeInclusion hTS t)
+  coercive t := K.coercive (timeInclusion hTS t)
+  inverse t := K.inverse (timeInclusion hTS t)
+  bound := K.bound
+  first := K.first
+  time := K.time
+  bound_nonneg := K.bound_nonneg
+  first_nonneg := K.first_nonneg
+  time_nonneg := K.time_nonneg
+  bound_le t := K.bound_le (timeInclusion hTS t)
+  first_le t := K.first_le (timeInclusion hTS t)
+  time_le t := K.time_le (timeInclusion hTS t)
+
+end Euler.CorrectionBudgetRestriction

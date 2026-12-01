@@ -1,0 +1,225 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import BoussinesqBlowup.Boundary.Stability.HolderLargeDistance
+
+/-!
+# The two-point stability condition on far pairs
+
+## Motivation
+
+Why does the two-point stability condition (D.16) hold on the pairs of points that both lie
+outside the inner box `[0, Y₂]²`, without a check at every pair? This module derives it from
+finitely many far-field numbers (step 4 of the outline, the bootstrap; question `bb-steps`).
+
+## The idea
+
+Chen and Hou, Supplementary material I, Section 8.7 (case (b) of Section 8). The condition (D.16)
+of Part I, Appendix D.1 at a pair `(x, z)` is `λ E_* ≤ -d_{x,z} E_* - L - NF`: the two-point
+damping `d_{x,z}` must leave the margin `λ E_*` after the linear coefficient `L` and the nonlinear
+table `NF`. The two-point damping is the damping `d^num_{j,L}(ψⱼ)` of the Hölder weight at a base
+point, plus the rate of change of the gap weight `gⱼ(x - z)` along the numerical transport
+`b^N = c̄_l x + ū^N`. For pairs with both points outside the box `[0, Y₂]²` it is close to its
+limit `d_{j,M} - c̄_l/2`:
+
+* the damping `d^num_{j,L}(ψⱼ)` at the base point is at most `FarPairBudget.damping`, the limit
+  `d_{j,M} = c̄_l dⱼ + cⱼ c̄_ω^N` (`d = (-1/6, 1/6, 1/6)`, `c = (1, 2, 2)`) plus the far-field
+  velocity bounds (`FrozenProfile.dampingCoefficient_holderWeight_le`);
+* the gap rate of the numerical transport is at most `-c̄_l/2 + √2 (K₁ + K₂) Λ`
+  (`FarPairBudget.gapDamping`). The term `-c̄_l/2` comes from the dilation `c̄_l x`, because the gap
+  weight is homogeneous of degree `-1/2`. The rest is the increment of `ū^N` between the two
+  points, with the coordinate derivatives of `ū^N` bounded by `Λ` outside the box: the two points
+  are joined by two coordinate segments outside the box
+  (`PDE.Analysis.abs_sub_le_of_partialDeriv_le_offSquare`).
+
+With one number that bounds the linear coefficient on far pairs and one number for the nonlinear
+table, (D.16) on all far pairs follows from one inequality between numbers for each component.
+In the bundle `Y₂` is the edge `B.innerEdge` of the inner box.
+
+## Main results
+
+* `FarPairCertificates.holder_le`: (D.16) on the ordered far pairs for every base point,
+  `λ E_* ≤ -d_{x,z} E_* - linearHolderBound - b.nonlinear j`, with the linear coefficient and the
+  nonlinear table of `FarPairCertificates` (all profiles, velocity approximations, budgets and
+  edges `Y₂` with the hypothesis `FarPairCertificates`; all pairs `x₁ ≤ z₁` of distinct points
+  outside `[0, Y₂]²`).
+* `FarPairCertificates.holderDampingCoefficient_le`: the two-point damping of two distinct far
+  points with a far base point is at most `b.damping P j + b.gapDamping P j` (all such points,
+  same hypothesis).
+* `FarPairCertificates.dampingCoefficient_le`: `d^num_{j,L}(ψⱼ) ≤ b.damping P j` at every point
+  outside the box (all far points, same hypothesis).
+* `FarPairCertificates.abs_numericalVelocity_sub_le`:
+  `|ū^N_k(x) - ū^N_k(z)| ≤ Λ (|x₁ - z₁| + |x₂ - z₂|)` for two points outside the box (all far
+  points, same hypothesis).
+
+## Relations
+
+The hypothesis `FarPairCertificates` and the numbers `FarPairBudget.damping` and
+`FarPairBudget.gapDamping` are defined in `Interfaces/HolderFarFieldCertificates.lean`, the linear
+coefficient `FrozenProfile.linearHolderBound` in `Interfaces/HolderBounds.lean`, and the two-point
+damping `FrozenProfile.holderDampingCoefficient` in `Interfaces/Certificates.lean`. The damping at
+one point is bounded by `FrozenProfile.dampingCoefficient_holderWeight_le`
+(`Stability/FarFieldWeights.lean`). The gap rate is bounded by
+`FrozenProfile.holderGapRate_numericalTransport_le` and `holderGapRateModulus_mul_norm_le`
+(`Stability/HolderLargeDistance.lean`), with
+`PDE.Analysis.abs_sub_le_of_partialDeriv_le_offSquare` and
+`PDE.Analysis.abs_add_abs_le_sqrt_two_mul_norm` of PDEAtlas.
+
+`inequalityCertificates_glue` (`Stability/FarFieldGlue.lean`) uses
+`FarPairCertificates.holder_le` with the base point `x` on the pairs that are neither box pairs
+nor separated pairs. With `SeparatedPairCertificates.holder_le`
+(`Stability/HolderLargeDistance.lean`) and the inequalities on the box (`NumericalBounds.box`)
+this gives (D.16) on the whole quadrant, in `Certificates.inequality`, which the bootstrap
+`FrozenProfile.Spec.energy₄_lt_of_isBootstrapState` uses. The three bounds listed after
+`FarPairCertificates.holder_le` are used only in this module.
+
+## What stays open
+
+The hypothesis `FarPairCertificates` is not proved here; in the bundle it is the field
+`NumericalBounds.farPair`. It holds the bounds of the profile velocity and of its coordinate
+derivatives outside the box, the bound `b.linear` of the linear coefficient on far pairs, and the
+inequality between the far-field numbers. None of these numbers is computed. That the number
+`b.nonlinear j` dominates the bound of the nonlinear two-point forcing on far pairs is a separate
+hypothesis, `NumericalBounds.nonlinearHolder_far`.
+
+## Reference
+
+* J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
+  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix D.1, (D.16), and
+  Supplementary material I, Sections 8.7.3-8.7.4.
+-/
+
+@[expose] public noncomputable section
+
+namespace Boussinesq.BoundaryBlowup
+
+open PDE.Analysis
+
+set_option linter.missingDocs true
+
+namespace FarPairCertificates
+
+variable {P : FrozenProfile} {A : VelocityApproximation} {v : VelocityBudget A}
+  {b : FarPairBudget} {rate Y₂ : ℝ}
+
+/-- The damping at a far point is at most `b.damping P j`: outside `[0, Y₂]²`, the damping
+`d^num_{j,L}(ψⱼ)` of the Hölder weight is at most its limit `d_{j,M}` plus the slope bound of the
+weight times the bounds of `|ū^N₁/x₁|` and `|v̄^N|/|x|`, plus the bound of `|ū^N_x|` for the second
+and third components. It is the one-point half of the two-point damping on far pairs. Proof:
+`FrozenProfile.dampingCoefficient_holderWeight_le`, which holds at every point of the quadrant,
+and the three velocity bounds `FarPairCertificates.velocity` of the far region. -/
+theorem dampingCoefficient_le (hF : FarPairCertificates P A v b rate Y₂) (j : Fin 3) {x : ℝ^2}
+    (hx : x ∈ farRegion Y₂) :
+    P.dampingCoefficient j (holderWeight j) x ≤ b.damping P j := by
+  obtain ⟨h₀, h₁, h₂⟩ := hF.velocity x hx
+  have h := P.dampingCoefficient_holderWeight_le hF.spatialRate_nonneg j hx.1
+  have hs : 0 ≤ holderSlope j := by fin_cases j <;> norm_num [holderSlope]
+  have e₀ := mul_le_mul_of_nonneg_right h₀ hs
+  have e₁ := mul_le_mul_of_nonneg_right h₁ hs
+  have e₂ : (if j = 0 then 0 else |P.numericalVelocityDeriv 0 0 x|) ≤
+      if j = 0 then 0 else b.velocityStrain := by
+    split_ifs
+    · exact le_rfl
+    · exact h₂
+  unfold FarPairBudget.damping
+  linarith
+
+/-- On far pairs, `|ū^N_k(x) - ū^N_k(z)| ≤ Λ (|x₁ - z₁| + |x₂ - z₂|)`: the two coordinate legs
+between the points stay outside the box. Here `Λ = b.velocityGradient` bounds the coordinate
+derivatives of `ū^N` outside `[0, Y₂]²`. It controls the part of the gap rate that comes from the
+profile velocity. Proof: both points lie outside the open square `(0, ρ)²` for
+`ρ = min(max(x₁, x₂), max(z₁, z₂)) > Y₂`, the points of the quadrant outside that square are far
+points, and `PDE.Analysis.abs_sub_le_of_partialDeriv_le_offSquare` applies with the bounds
+`FarPairCertificates.velocityGradient`. -/
+theorem abs_numericalVelocity_sub_le (hF : FarPairCertificates P A v b rate Y₂) (k : Fin 2)
+    {x z : ℝ^2} (hx : x ∈ farRegion Y₂) (hz : z ∈ farRegion Y₂) :
+    |P.numericalVelocity x k - P.numericalVelocity z k| ≤
+      b.velocityGradient * |x 0 - z 0| + b.velocityGradient * |x 1 - z 1| := by
+  set ρ := min (max (x 0) (x 1)) (max (z 0) (z 1))
+  have hxρ : Y₂ < max (x 0) (x 1) := by
+    rcases hx.2 with h | h
+    · exact h.trans_le (le_max_left _ _)
+    · exact h.trans_le (le_max_right _ _)
+  have hzρ : Y₂ < max (z 0) (z 1) := by
+    rcases hz.2 with h | h
+    · exact h.trans_le (le_max_left _ _)
+    · exact h.trans_le (le_max_right _ _)
+  have hρ : Y₂ < ρ := lt_min hxρ hzρ
+  have hfar : ∀ y : ℝ^2, 0 < y 0 → 0 < y 1 → (ρ ≤ y 0 ∨ ρ ≤ y 1) → y ∈ farRegion Y₂ :=
+    fun y h0 h1 hy ↦ ⟨⟨h0, h1⟩, hy.imp (hρ.trans_le) (hρ.trans_le)⟩
+  have hmax : ∀ y : ℝ^2, ρ ≤ max (y 0) (y 1) → ρ ≤ y 0 ∨ ρ ≤ y 1 := fun y h ↦ by
+    rcases le_total (y 0) (y 1) with h' | h'
+    · exact Or.inr (by rwa [max_eq_right h'] at h)
+    · exact Or.inl (by rwa [max_eq_left h'] at h)
+  exact abs_sub_le_of_partialDeriv_le_offSquare (f := fun y ↦ P.numericalVelocity y k)
+    (fun y h0 h1 hy ↦ ((hF.velocityGradient y (hfar y h0 h1 hy)) k).1)
+    (fun y h0 h1 hy ↦ ((hF.velocityGradient y (hfar y h0 h1 hy)) k).2 0)
+    (fun y h0 h1 hy ↦ ((hF.velocityGradient y (hfar y h0 h1 hy)) k).2 1)
+    hx.1.1 hx.1.2 hz.1.1 hz.1.2 (hmax x (min_le_left _ _)) (hmax z (min_le_right _ _))
+
+/-- The two-point damping on far pairs is at most `b.damping P j + b.gapDamping P j`: for
+distinct points `x`, `z` and a base point `p`, all outside `[0, Y₂]²`, the sum
+`d^num_{j,L}(ψⱼ)(p) + r(x - z, b^N(x) - b^N(z))` of the damping at `p` and of the gap rate `r` is
+at most `d_{j,M} - c̄_l/2` plus the terms with the far-field velocity bounds. This is the damping
+term of (D.16) on far pairs. Proof: `dampingCoefficient_le` at the base point; for the gap rate,
+the dilation gives `-c̄_l/2` (`FrozenProfile.holderGapRate_numericalTransport_le`), and the
+modulus of the increment `e = ū^N(x) - ū^N(z)` satisfies `|h| κⱼ(h, e) ≤ K₁ |e₁| + K₂ |e₂|` with
+`|e_k| ≤ Λ (|h₁| + |h₂|)` and `|h₁| + |h₂| ≤ √2 |h|`, `h = x - z`. -/
+theorem holderDampingCoefficient_le (hF : FarPairCertificates P A v b rate Y₂) (j : Fin 3)
+    {p x z : ℝ^2} (hp : p ∈ farRegion Y₂) (hx : x ∈ farRegion Y₂) (hz : z ∈ farRegion Y₂)
+    (hxz : x ≠ z) :
+    P.holderDampingCoefficient j p x z ≤ b.damping P j + b.gapDamping P j := by
+  have hh : x - z ≠ 0 := sub_ne_zero.2 hxz
+  have hn : 0 < ‖x - z‖ := norm_pos_iff.2 hh
+  have hr := P.holderGapRate_numericalTransport_le j hxz
+  have hm := holderGapRateModulus_mul_norm_le j hh
+    (P.numericalVelocity x - P.numericalVelocity z)
+  have hK₀ : 0 ≤ holderGapLipschitz j 0 := by fin_cases j <;> norm_num [holderGapLipschitz]
+  have hK₁ : 0 ≤ holderGapLipschitz j 1 := by fin_cases j <;> norm_num [holderGapLipschitz]
+  have hΛ : 0 ≤ b.velocityGradient := (abs_nonneg _).trans
+    (((hF.velocityGradient x hx) 0).2 0)
+  have hsum := abs_add_abs_le_sqrt_two_mul_norm (x - z)
+  simp only [PiLp.sub_apply] at hm hsum
+  have h₀ := hF.abs_numericalVelocity_sub_le 0 hx hz
+  have h₁ := hF.abs_numericalVelocity_sub_le 1 hx hz
+  have hκ : holderGapRateModulus j (x - z) (P.numericalVelocity x - P.numericalVelocity z) ≤
+      √2 * (holderGapLipschitz j 0 + holderGapLipschitz j 1) * b.velocityGradient := by
+    rw [← mul_le_mul_iff_of_pos_right hn]
+    have e₀ := mul_le_mul_of_nonneg_left h₀ hK₀
+    have e₁ := mul_le_mul_of_nonneg_left h₁ hK₁
+    have e₂ := mul_le_mul_of_nonneg_left hsum
+      (mul_nonneg (add_nonneg hK₀ hK₁) hΛ)
+    linarith
+  have hd := hF.dampingCoefficient_le j hp
+  unfold FrozenProfile.holderDampingCoefficient FarPairBudget.gapDamping
+  linarith
+
+/-- **(D.16) on far pairs**, Supplement I, Section 8.7: for ordered pairs `x₁ ≤ z₁` with both
+points outside `[0, Y₂]²` and every base point,
+`λ E_* ≤ -d_{x,z} E_* - linearHolderBound - b.nonlinear j`, where `d_{x,z}` is the two-point
+damping at the base point and `linearHolderBound` is taken at the level `E_*`. It gives the
+two-point stability condition on the pairs that are neither box pairs nor separated pairs
+(`inequalityCertificates_glue`). Proof: `holderDampingCoefficient_le` for the damping, the bound
+`FarPairCertificates.linear` of the linear coefficient, and the inequality
+`FarPairCertificates.holder` between the far-field numbers. -/
+theorem holder_le (hF : FarPairCertificates P A v b rate Y₂) (j : Fin 3) {x z : ℝ^2}
+    (hx : x ∈ farRegion Y₂) (hz : z ∈ farRegion Y₂) (hxz₀ : x 0 ≤ z 0) (hxz : x ≠ z)
+    (base : Bool) :
+    rate * energyThreshold ≤
+      -P.holderDampingCoefficient j (if base then x else z) x z * energyThreshold -
+        P.linearHolderBound A v j base x z energyThreshold - b.nonlinear j := by
+  have hE : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
+  have hp : (if base then x else z) ∈ farRegion Y₂ := by split_ifs <;> assumption
+  have hd := mul_le_mul_of_nonneg_right (hF.holderDampingCoefficient_le j hp hx hz hxz) hE.le
+  have hl := hF.linear j x hx z hz hxz₀ hxz base
+  have hm := hF.holder j
+  linarith
+
+end FarPairCertificates
+
+end Boussinesq.BoundaryBlowup

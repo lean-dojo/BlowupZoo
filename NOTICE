@@ -1,0 +1,117 @@
+BlowupZoo: finite-time blowup and nonuniqueness for fluid equations in Lean
+
+This repository combines the Lean 4 formalisations of five projects. All but two are distributed under the terms of
+the Apache License, Version 2.0 (refer to the LICENSE file). The exceptions are the torus Euler formalisation and the
+Lean package on the Navier–Stokes equations without a force, which are included with the permission of their authors;
+their paragraphs below say what holds for them.
+
+The Boussinesq, Euler and affine-core formalisation, in BoussinesqBlowup/ and EulerBlowup/ (apart from the folder
+Boundary/ of each, which a paragraph below names), AffineCore/ and
+ComparatorChallenges/{BoussinesqBlowup,EulerBlowup,AffineCore}.*, comes from fluid_lean
+(https://github.com/tristanbuckmaster/fluid_lean), the project of Levent Alpöge and Tristan Buckmaster.
+Copyright 2026 Anthropic, PBC
+
+The Lean library Cm24, under BoussinesqBlowup/Analysis/, was developed by that project as a self-contained library on
+top of Mathlib. No code from any other formalisation is included in it.
+
+The Navier–Stokes and Euler formalisation, in Core/ (apart from Core/Algebra/AbsDiv.lean and
+Core/Integration/EndpointFlux.lean, which paragraphs below name), NavierStokes/ (apart from
+NavierStokes/Nonuniqueness/, NavierStokes/Nonuniqueness.lean, NavierStokes/Unforced/ and the eleven folders of
+further theorems that a paragraph below names), Euler/ (apart from Euler/Torus/) and
+ComparatorChallenges/{NavierStokes.*,Euler.*,NavierStokesAndEuler.yaml}, comes from OpenAI's NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler), distributed under the Apache License, Version 2.0.
+
+The torus Euler formalisation, in Euler/Torus/ and ComparatorChallenges/EulerTorus.lean, comes from EulerBlowupPublic
+(https://github.com/mcoiculescu/EulerBlowupPublic, commit 36d3961161f8e7bba9cc8f671e5d0c4a27281239), the project of
+Levent Alpöge, Tristan Buckmaster and Matei P. Coiculescu, and is included with the permission of the authors (20
+November 2026). The authors' repository states no license for it. The files of Euler/Torus/ were changed here, and
+each says so in its header; ComparatorChallenges/EulerTorus.lean repeats the definitions of the authors' statement
+file, with our name for one of them, and adds a placeholder theorem. Nine files of Euler/Torus/ carry the notice "Copyright 2026
+Anthropic, PBC, SPDX-License-Identifier: Apache-2.0" for declarations adapted from an earlier Lean development
+(CCPoint). The notice of that development is kept as Euler/Torus/NOTICE.ccpoint-lean, and its license is the Apache
+License, Version 2.0, the text of the LICENSE file. Euler/Torus/Outline.lean and Euler/Torus/Constants.lean were
+written for this repository, Copyright 2026 BlowupZoo Team, distributed under the Apache License, Version 2.0.
+
+The Lean package on the Navier–Stokes equations without a force, in NavierStokes/Unforced/ and
+ComparatorChallenges/NavierStokesUnforced/, is the package of Levent Alpöge and Tristan Buckmaster for their paper
+"Finite-time blow-up for the Navier–Stokes equations" (https://github.com/tristanbuckmaster/navier-stokes, folder
+lean/, commit ad53419). That repository has no license file; the package is included with the permission of the
+authors (20 November 2026). Its modules were ported here from Lean v4.33.1 to Lean v4.36.0 and renamed from
+Breakdown.* to NavierStokes.Unforced.*; the declarations keep their names. The lemmas of the package whose statements
+name no object of its construction are in PDEAtlas (https://github.com/lean-dojo/PDEAtlas), in 42 modules of
+PDE/Analysis/ that its NOTICE lists, with the proofs of the authors; there the lemmas that were proved next to one
+use have names that say what they state, in the namespace PDE.Analysis, and docstrings that were written for this
+repository and for PDEAtlas. Written for this repository, and not part of the package:
+NavierStokes/Unforced/Clay.lean, Constants.lean, Outline.lean and Relations.lean, the module documentation and the
+docstrings, the README files of the two folders and NavierStokes/Unforced/PORTING.md,
+ComparatorChallenges/NavierStokesUnforced/FractionalCellSystemTheorems.lean, and the proofs in
+NavierStokes/Unforced/Spectral/RealDichotomy.lean, Cert/FixedPointBox.lean and Held/ConvexCompactFixedPoint.lean,
+which take a theorem of PDEAtlas in place of the proof of the package. NavierStokes/Unforced/NOTICE is the NOTICE
+file of the package, unchanged: it says in words what each statement file contains and what is proved, under the file
+names of the package. Every theorem of this part on the breakdown of solutions is an implication from a profile, a
+certificate or data that the repository does not contain.
+
+ComparatorChallenges/NavierStokes.lean, ComparatorChallenges/Euler.lean, NavierStokes/Comparator/Definitions.lean and
+Euler/Comparator/Definitions.lean are modified from the Formal Conjectures project
+(https://github.com/google-deepmind/formal-conjectures), Copyright 2026 The Formal Conjectures Authors, licensed
+under the Apache License, Version 2.0. Each of these files carries that notice.
+
+The De Gregorio and Navier–Stokes nonuniqueness formalisations, in DeGregorio/, NavierStokes/Nonuniqueness/ and
+NavierStokes/Nonuniqueness.lean, come from LeanPDE (https://github.com/lean-dojo/PDEAtlas), where their headers named
+the LeanPDE Team. Since 28 November 2026 the header of each of these files names the BlowupZoo Team (Copyright 2026
+BlowupZoo Team); they are distributed under the Apache License, Version 2.0. Core/Integration/EndpointFlux.lean, a
+lemma on PDEAtlas that only the De Gregorio proof imports, belongs to the De Gregorio formalisation; it has no
+header. The numerical data of the nonuniqueness proof under NavierStokes/Nonuniqueness/ come from
+HouGroup2026/3d-navier-stokes-nonuniqueness (https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness, commit
+615ee6f3eca3abad7b5814fe9334bcd80bea0328), which has no license file; they are embedded with the project owner's
+approval and the provenance records next to them. The numerical data under NavierStokes/Nonuniqueness/Exact/Data/
+come from the same repository at commit 1e20aa460d161a20ac11737ef6b5bc03ccf3801f, which has no license file either;
+its README releases the code for academic use in connection with the paper. They are embedded with the project
+owner's approval and the provenance records next to them.
+
+Two folders of NavierStokes/Nonuniqueness/ do not come from LeanPDE. The formalisation of the nonuniqueness paper
+along the paper's own route (arXiv:2509.25116v3), in NavierStokes/Nonuniqueness/Exact/ and
+NavierStokes/Nonuniqueness/ExactCert/, was written for this repository, Copyright 2026 BlowupZoo Team, distributed
+under the Apache License, Version 2.0, each Lean file with that notice in its header. The general mathematics that
+this formalisation adds waits in Upstream/ for its move to PDEAtlas and SymLean: Upstream/PDEAtlas/, Copyright 2026
+BlowupZoo Team, and Upstream/SymLean/, Copyright 2026 SymLean Team or BlowupZoo Team as the header of each file says,
+all under the Apache License, Version 2.0, each file with its notice in its header.
+
+The De Gregorio reference profile, in DeGregorio/Profiles/, is the numerical profile that Jiajie Chen, Thomas Y. Hou
+and De Huang published with "On the finite time blowup of the De Gregorio model for the 3D Euler equations", Comm.
+Pure Appl. Math. 74 (2021), no. 6, 1282-1350 (arXiv:1905.06387v3): the file Post_Processing/w8000.mat of the public
+folder that the paper cites as reference [3]
+(https://www.dropbox.com/sh/jw3hkkgx9q6m9fj/AAC46ea4QorTCNAzVTkMQQnOa?dl=0), read with the post-processing codes of
+the same folder. The folder states no license; the profile is included with the permission of the authors (28
+November 2026). DeGregorio/Profiles/provenance.json records every file used, its SHA-256 hash and how each value was
+read.
+
+Levels 0 to 3.5 and 4.5 of the blowup ladder, in PowerODE/, Burgers/, Heat/, Wave/, Stretching/, GeneralizedCLM/ and
+HouLuo/, were written for this repository, Copyright 2026 BlowupZoo Team, distributed under the Apache License,
+Version 2.0.
+
+The elliptic systems beside the ladder, in Elliptic/, Questions/Elliptic.lean and
+ComparatorChallenges/DeGiorgiCounterexample.{lean,json}, were written for this repository, Copyright 2026 BlowupZoo
+Team, distributed under the Apache License, Version 2.0. They state the examples of De Giorgi and of Giusti and Miranda
+as later papers report them.
+
+Also written for this repository, Copyright 2026 BlowupZoo Team, distributed under the Apache License, Version 2.0,
+each file with that notice in its header: level 6.5 of the ladder, in BoussinesqBlowup/Boundary/ and
+EulerBlowup/Boundary/; the eleven libraries of further theorems on the forced Navier–Stokes blowup, in the folders
+Robustness/, Quantitative/, Relax/, LeiRen/, Regularity/, ForceCurl/, Hypo/, Experiments/, AnalyticForce/, Precision/
+and SelfSimilar/ of NavierStokes/; the questions and the web of constants, in Questions/ and Constants/; the modules
+that put the numbers of a level into that web, AffineCore/Constants.lean, BoussinesqBlowup/Num/Constants.lean,
+EulerBlowup/Constants.lean and Euler/Constants.lean; and Core/Algebra/AbsDiv.lean,
+Euler/Analysis/Calculus/DominantDiagonal.lean, Euler/Analysis/Time/H1/JacobiForm.lean and
+Euler/Analysis/Volterra/Bound.lean.
+
+This work depends on Lean 4 (https://github.com/leanprover/lean4), mathlib4
+(https://github.com/leanprover-community/mathlib4), SymLean (https://github.com/lean-dojo/SymLean), LeanPDE
+(https://github.com/lean-dojo/PDEAtlas) and FloatLib (https://github.com/lean-dojo/FloatLib), together with
+their own dependencies. The build tool retrieves them from their
+repositories at the revisions recorded in lake-manifest.json, and this repository includes none of them. Lean 4,
+mathlib4, SymLean, LeanPDE, batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible are
+available under the Apache License, Version 2.0. FloatLib and Cli (leanprover/lean4-cli) are available under the MIT
+License. The three patches in ComparatorChallenges/patches/ apply to comparator
+(https://github.com/leanprover/comparator) and lean4export (https://github.com/leanprover/lean4export), both
+available under the Apache License, Version 2.0; the build does not retrieve either.

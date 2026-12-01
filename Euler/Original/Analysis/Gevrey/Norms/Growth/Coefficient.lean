@@ -1,0 +1,91 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Original.Analysis.Gevrey.Transport.Metric.Estimate
+
+/-!
+# Viscosity-uniform growth coefficients
+
+The heat term of the regularized correction equation contributes `ν⟨Kh, Δh⟩ ≤ -½ν P⁻ᶜ ‖∇h‖² + ν Pᶜ
+‖h‖²` to the metric energy, as in §3.6. So for viscosities `ν ≤ 1` the growth coefficient has a
+constant part and a slope in the velocity bound that are both independent of `ν`. One positive
+constant absorbs all these scalar coefficients while keeping the signed radius term.
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+  Section 3.6.
+* F. Zheng, *Finite-time blowup of the Euler equation without forcing*,
+  [arXiv:2610.02509v1](https://arxiv.org/abs/2610.02509v1). Sections 1.5 and 10.
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.GevreyGrowthCoefficient
+
+open Euler.LiftedGradientSpace Euler.SpatialSobolevInverse Euler.CylinderSobolevSpace
+  Euler.CylinderViscousEnergy Euler.WeightedCylinderEnergy Euler.GevreyMetricEstimate
+open scoped Topology
+
+variable (period : ℝ) [Fact (0 < period)]
+
+/-- The viscosity-uniform constant part of the metric growth coefficient. -/
+@[expose] def growthBase (K : SmoothCoefficient period) (K' : LiftL2 period →L[ℝ] LiftL2 period)
+    (c : ℝ) : ℝ :=
+  (‖K'‖ + 2 * heatEnergyConstant period K c) / (2 * c ^ 2)
+
+/-- The exact slope of the metric growth coefficient with respect to the velocity bound. -/
+@[expose] def growthSlope (K : SmoothCoefficient period) (κ : ℝ) (m : ℝ^3) (c : ℝ) : ℝ :=
+  (K.firstBound : ℝ) * (|κ|+‖m‖) / (2 * c ^ 2)
+
+/-- Artificial viscosity contributes no unbounded constant to the energy estimate as it tends to
+zero. -/
+theorem viscousGrowth_uniform (K : SmoothCoefficient period)
+    (K' : LiftL2 period →L[ℝ] LiftL2 period)
+    (κ : ℝ) (m : ℝ^3) (c ν : ℝ) (B : NNReal) (hν : ν ≤ 1) :
+    viscousGrowthCoefficient period K K' κ m c ν B ≤
+      growthBase period K K' c + growthSlope period K κ m c * B := by
+  have hheat : 0 ≤ heatEnergyConstant period K c := by unfold heatEnergyConstant; positivity
+  have hv := mul_le_mul_of_nonneg_right hν hheat
+  have hn : ‖K'‖ + 2 * transportEnergyConstant period K κ m B +
+      2 * ν * heatEnergyConstant period K c ≤
+      ‖K'‖ + 2 * transportEnergyConstant period K κ m B +
+          2 * heatEnergyConstant period K c := by nlinarith only [hv]
+  have h := div_le_div_of_nonneg_right hn (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg c))
+  exact h.trans_eq (by unfold growthBase growthSlope transportEnergyConstant; ring)
+
+/-- Its NNReal coercion is exactly the intended positive metric-energy majorant. -/
+theorem metricVelocityBound_coe (c B X : ℝ) (hc : 0 < c) (hB : 0 ≤ B) (hX : 0 ≤ X) :
+    (metricVelocityBound period c B X : ℝ) =
+      sobolevEmbeddingConstant period 6 * (B + metricAmplification c * X) := by
+  exact Real.coe_toNNReal _ (mul_nonneg (sobolevEmbeddingConstant_nonneg period 6)
+    (add_nonneg hB (mul_nonneg (le_trans zero_le_one (metricAmplification_one_le hc)) hX)))
+
+/-- One positive constant absorbs every derived scalar growth coefficient while preserving the
+signed radius term. -/
+theorem absorb_scalar_coefficients (g0 g1 f0 f1 f2 d r X Y B R C : ℝ)
+    (hg0 : 0 ≤ g0) (hg1 : 0 ≤ g1) (hf0 : 0 ≤ f0) (hf1 : 0 ≤ f1) (hf2 : 0 ≤ f2) (hd : 0 ≤ d)
+    (hr : 0 ≤ r) (hX : 0 ≤ X) (hY : 0 ≤ Y) (hB : 0 ≤ B) (hR : 0 ≤ R)
+    (hC : 1 + g0 + g1 + f0 + f1 + f2 + d ≤ C) (b : ℝ) :
+    (g0 + g1 * X) * X + b * Y + (f0 * r + f1 * X + f2 * X ^ 2 + d * R * (B + X) * Y) ≤
+      C * (X + X ^ 2 + r) + (b + C * R * (B + X)) * Y := by
+  have hc0 : f0 ≤ C := by linarith
+  have hc1 : g0 + f1 ≤ C := by linarith
+  have hc2 : g1 + f2 ≤ C := by linarith
+  have hcd : d ≤ C := by linarith
+  have h0 := mul_le_mul_of_nonneg_right hc0 hr
+  have h1 := mul_le_mul_of_nonneg_right hc1 hX
+  have h2 := mul_le_mul_of_nonneg_right hc2 (sq_nonneg X)
+  have h3 := mul_le_mul_of_nonneg_right hcd (mul_nonneg (mul_nonneg hR (add_nonneg hB hX)) hY)
+  nlinarith only [h0, h1, h2, h3]
+
+end Euler.GevreyGrowthCoefficient

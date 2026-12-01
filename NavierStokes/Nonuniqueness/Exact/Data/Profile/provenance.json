@@ -1,0 +1,171 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "profile",
+  "object": "the approximate self-similar profile (U-bar, P-bar) in the compactified variables U-hat = U/cos(beta), P-hat = P/cos(beta)",
+  "loader": {
+    "call": "from_mat_file(\"../data/external/UP.mat\", 2; domain=\"frequency\")",
+    "file": "src/My_Vector.jl",
+    "boundarySet": 2
+  },
+  "coordinates": "physical radius = scl_fac * tan(beta), beta in [0, pi/2); the physical velocity and pressure are cos(beta) times the stored fields (docs/technical_notes/ns_terms.md, section 2)",
+  "normalization": "none: the profile is the candidate itself; its residual is bounded in (4.65)",
+  "trust": "Literal inputs only; no residual, stability, eigenpair or inverse bound. The bases and normalizations are those of the authors' loader and documents, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "UP.mat": "7dcbc200e3efece8bb76e24deace64e0b624551dc88e51c857253ec13d4e1679"
+  },
+  "components": {
+    "u1": {
+      "shape": [
+        700,
+        350
+      ],
+      "block": 350,
+      "role": "the radial component of the velocity, on the family Y of the vector spherical harmonics",
+      "basis": {
+        "radial": "sin((2m+1) beta)",
+        "angular": "P_{2l+2}(cos theta)"
+      },
+      "equations": "(5.15) and (5.17), where entry `(m, l)` is the coefficient `B^{U,Y}_{m+1,l+1}` of `Y_{2l+2}`"
+    },
+    "u2": {
+      "shape": [
+        701,
+        350
+      ],
+      "block": 350,
+      "role": "the polar component of the velocity, on the family X with the angular factor `-S_l'`",
+      "basis": {
+        "radial": "sin((2m+1) beta)",
+        "angular": "-d/dtheta P_{2l+2}(cos theta)"
+      },
+      "note": "The loader replaces these stored coefficients by the divergence-free ones that it computes from `u1` (`set_div_free!`); every notebook loads the file that way, so the computation of the paper does not read the stored `u2` coefficients.",
+      "equations": "(5.15), (5.17) and (5.18), where entry `(m, l)` is `-B^{U,X}_{m+1,l+1}`, the coefficient of `X_{2l+2}` with the other sign, and `M + 1` rows are needed"
+    },
+    "u3": {
+      "shape": [
+        700,
+        350
+      ],
+      "block": 350,
+      "role": "the azimuthal component of the velocity, the family Z, in a sine basis of the same span",
+      "basis": {
+        "radial": "sin((2m+1) beta)",
+        "angular": "sin((2l+1) theta)"
+      },
+      "equations": "(5.15), which expands the azimuthal component in `Z_1`, `Z_3` and so on; the table has the sine basis of the same span"
+    },
+    "p": {
+      "shape": [
+        700,
+        350
+      ],
+      "block": 350,
+      "role": "the pressure",
+      "basis": {
+        "radial": "cos((2m+1) beta)",
+        "angular": "cos(2l theta)"
+      },
+      "equations": "Section 5.5, the pressure `P-hat` of the compactified equations"
+    }
+  },
+  "arrays": {
+    "u1": {
+      "shape": [
+        700,
+        350
+      ],
+      "words": 245000,
+      "hexSHA256": "4e72caa9b07ed98b28502aaf84bfc019d4300f4a9766a67eeaaf1b5a73505b7c",
+      "rationalSHA256": "6342d274053c9c8947d3ff490cb7adf85ddd1d43a18ffb9ee973f21a08fc9048",
+      "bytes": 4165000,
+      "block": 350,
+      "source": "UP.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Profile.U1",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Profile.u1"
+    },
+    "u2": {
+      "shape": [
+        701,
+        350
+      ],
+      "words": 245350,
+      "hexSHA256": "4b1d141a384efd3b48746573df2bd50af65ac3abc65b9d7c79e000441105ebe2",
+      "rationalSHA256": "bc134773a9b5b9aac619ff084490dad67e60dfb55fc064624942e775e7ea4ced",
+      "bytes": 4170950,
+      "block": 350,
+      "source": "UP.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Profile.U2",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Profile.u2"
+    },
+    "u3": {
+      "shape": [
+        700,
+        350
+      ],
+      "words": 245000,
+      "hexSHA256": "84eafd4b2310076faef2e7ba154ec97b2d82fbd5445965bdaee77f7165cd1a2b",
+      "rationalSHA256": "59c467a69de65a43735e190d219a058771c35e5b12be74482f0545c0fcfb4fef",
+      "bytes": 4165000,
+      "block": 350,
+      "source": "UP.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Profile.U3",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Profile.u3"
+    },
+    "p": {
+      "shape": [
+        700,
+        350
+      ],
+      "words": 245000,
+      "hexSHA256": "4d7e26b6bbcea777406b93dcfcd185b1664fdb9da1449147eac5c8f078430f78",
+      "rationalSHA256": "a9e57be450e4ed0aef8a817ad48e549d20b5f7d155c01d81a73eaa31c7481f0b",
+      "bytes": 4165000,
+      "block": 350,
+      "source": "UP.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Profile.P",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Profile.p"
+    }
+  },
+  "scalars": {
+    "scl_fac": {
+      "source": "UP.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Profile",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Profile.scale"
+    }
+  },
+  "metadata": {
+    "UP.mat": {
+      "bytes": 7573442,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ]
+    }
+  }
+}

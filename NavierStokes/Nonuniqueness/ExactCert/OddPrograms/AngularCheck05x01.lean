@@ -1,0 +1,316 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.ExactCert.OddPrograms.AngularRows
+import Mathlib.Tactic.IntervalCases
+import CAS.Numerics.Tactic
+
+/-!
+# The stored angular rows `50` to `99` of the family `5` of the odd fields
+
+## Motivation
+
+The literal `oddLam5` (`AngularRows.lean`) was computed when its module was elaborated. Are its
+rows `50` to `99` the rows `oddAngRow 224 5 l` of the program?
+
+## The idea
+
+The kernel forms each row of the program and compares it with the stored row: one theorem a row,
+so that the kernel never holds more than one row of the program.
+
+## Main results
+
+* `oddLam5_row050` to `oddLam5_row099` (one example each): one stored row is the row of the
+  program.
+* `oddLam5_rows01`: the same for every row `l` with `50 ≤ l < 100`.
+
+## Relations
+
+`oddAngRow` (`Exact/OddPrograms/AngularRowPrograms.lean`); the literals of `AngularRows.lean`.
+Collected in `AngularRowsCheck.lean`. The twin of the even family is `November.opLamF_row`
+(`ExactCert/OperatorRows/LamRows.lean`).
+
+## What stays open
+
+Nothing beyond the checks.
+
+Written by `Computation/Exact/generate-odd-program-rows.py`; do not edit.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Exact.OddPrograms
+
+open CAS.Numerics
+
+/-- The stored row `50` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row050 :
+    slotLookup (224 * 601) 0 8 oddLam5 50 = oddAngRow 224 5 50 := by
+  cega
+
+/-- The stored row `51` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row051 :
+    slotLookup (224 * 601) 0 8 oddLam5 51 = oddAngRow 224 5 51 := by
+  cega
+
+/-- The stored row `52` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row052 :
+    slotLookup (224 * 601) 0 8 oddLam5 52 = oddAngRow 224 5 52 := by
+  cega
+
+/-- The stored row `53` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row053 :
+    slotLookup (224 * 601) 0 8 oddLam5 53 = oddAngRow 224 5 53 := by
+  cega
+
+/-- The stored row `54` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row054 :
+    slotLookup (224 * 601) 0 8 oddLam5 54 = oddAngRow 224 5 54 := by
+  cega
+
+/-- The stored row `55` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row055 :
+    slotLookup (224 * 601) 0 8 oddLam5 55 = oddAngRow 224 5 55 := by
+  cega
+
+/-- The stored row `56` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row056 :
+    slotLookup (224 * 601) 0 8 oddLam5 56 = oddAngRow 224 5 56 := by
+  cega
+
+/-- The stored row `57` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row057 :
+    slotLookup (224 * 601) 0 8 oddLam5 57 = oddAngRow 224 5 57 := by
+  cega
+
+/-- The stored row `58` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row058 :
+    slotLookup (224 * 601) 0 8 oddLam5 58 = oddAngRow 224 5 58 := by
+  cega
+
+/-- The stored row `59` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row059 :
+    slotLookup (224 * 601) 0 8 oddLam5 59 = oddAngRow 224 5 59 := by
+  cega
+
+/-- The stored row `60` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row060 :
+    slotLookup (224 * 601) 0 8 oddLam5 60 = oddAngRow 224 5 60 := by
+  cega
+
+/-- The stored row `61` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row061 :
+    slotLookup (224 * 601) 0 8 oddLam5 61 = oddAngRow 224 5 61 := by
+  cega
+
+/-- The stored row `62` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row062 :
+    slotLookup (224 * 601) 0 8 oddLam5 62 = oddAngRow 224 5 62 := by
+  cega
+
+/-- The stored row `63` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row063 :
+    slotLookup (224 * 601) 0 8 oddLam5 63 = oddAngRow 224 5 63 := by
+  cega
+
+/-- The stored row `64` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row064 :
+    slotLookup (224 * 601) 0 8 oddLam5 64 = oddAngRow 224 5 64 := by
+  cega
+
+/-- The stored row `65` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row065 :
+    slotLookup (224 * 601) 0 8 oddLam5 65 = oddAngRow 224 5 65 := by
+  cega
+
+/-- The stored row `66` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row066 :
+    slotLookup (224 * 601) 0 8 oddLam5 66 = oddAngRow 224 5 66 := by
+  cega
+
+/-- The stored row `67` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row067 :
+    slotLookup (224 * 601) 0 8 oddLam5 67 = oddAngRow 224 5 67 := by
+  cega
+
+/-- The stored row `68` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row068 :
+    slotLookup (224 * 601) 0 8 oddLam5 68 = oddAngRow 224 5 68 := by
+  cega
+
+/-- The stored row `69` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row069 :
+    slotLookup (224 * 601) 0 8 oddLam5 69 = oddAngRow 224 5 69 := by
+  cega
+
+/-- The stored row `70` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row070 :
+    slotLookup (224 * 601) 0 8 oddLam5 70 = oddAngRow 224 5 70 := by
+  cega
+
+/-- The stored row `71` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row071 :
+    slotLookup (224 * 601) 0 8 oddLam5 71 = oddAngRow 224 5 71 := by
+  cega
+
+/-- The stored row `72` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row072 :
+    slotLookup (224 * 601) 0 8 oddLam5 72 = oddAngRow 224 5 72 := by
+  cega
+
+/-- The stored row `73` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row073 :
+    slotLookup (224 * 601) 0 8 oddLam5 73 = oddAngRow 224 5 73 := by
+  cega
+
+/-- The stored row `74` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row074 :
+    slotLookup (224 * 601) 0 8 oddLam5 74 = oddAngRow 224 5 74 := by
+  cega
+
+/-- The stored row `75` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row075 :
+    slotLookup (224 * 601) 0 8 oddLam5 75 = oddAngRow 224 5 75 := by
+  cega
+
+/-- The stored row `76` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row076 :
+    slotLookup (224 * 601) 0 8 oddLam5 76 = oddAngRow 224 5 76 := by
+  cega
+
+/-- The stored row `77` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row077 :
+    slotLookup (224 * 601) 0 8 oddLam5 77 = oddAngRow 224 5 77 := by
+  cega
+
+/-- The stored row `78` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row078 :
+    slotLookup (224 * 601) 0 8 oddLam5 78 = oddAngRow 224 5 78 := by
+  cega
+
+/-- The stored row `79` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row079 :
+    slotLookup (224 * 601) 0 8 oddLam5 79 = oddAngRow 224 5 79 := by
+  cega
+
+/-- The stored row `80` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row080 :
+    slotLookup (224 * 601) 0 8 oddLam5 80 = oddAngRow 224 5 80 := by
+  cega
+
+/-- The stored row `81` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row081 :
+    slotLookup (224 * 601) 0 8 oddLam5 81 = oddAngRow 224 5 81 := by
+  cega
+
+/-- The stored row `82` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row082 :
+    slotLookup (224 * 601) 0 8 oddLam5 82 = oddAngRow 224 5 82 := by
+  cega
+
+/-- The stored row `83` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row083 :
+    slotLookup (224 * 601) 0 8 oddLam5 83 = oddAngRow 224 5 83 := by
+  cega
+
+/-- The stored row `84` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row084 :
+    slotLookup (224 * 601) 0 8 oddLam5 84 = oddAngRow 224 5 84 := by
+  cega
+
+/-- The stored row `85` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row085 :
+    slotLookup (224 * 601) 0 8 oddLam5 85 = oddAngRow 224 5 85 := by
+  cega
+
+/-- The stored row `86` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row086 :
+    slotLookup (224 * 601) 0 8 oddLam5 86 = oddAngRow 224 5 86 := by
+  cega
+
+/-- The stored row `87` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row087 :
+    slotLookup (224 * 601) 0 8 oddLam5 87 = oddAngRow 224 5 87 := by
+  cega
+
+/-- The stored row `88` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row088 :
+    slotLookup (224 * 601) 0 8 oddLam5 88 = oddAngRow 224 5 88 := by
+  cega
+
+/-- The stored row `89` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row089 :
+    slotLookup (224 * 601) 0 8 oddLam5 89 = oddAngRow 224 5 89 := by
+  cega
+
+/-- The stored row `90` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row090 :
+    slotLookup (224 * 601) 0 8 oddLam5 90 = oddAngRow 224 5 90 := by
+  cega
+
+/-- The stored row `91` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row091 :
+    slotLookup (224 * 601) 0 8 oddLam5 91 = oddAngRow 224 5 91 := by
+  cega
+
+/-- The stored row `92` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row092 :
+    slotLookup (224 * 601) 0 8 oddLam5 92 = oddAngRow 224 5 92 := by
+  cega
+
+/-- The stored row `93` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row093 :
+    slotLookup (224 * 601) 0 8 oddLam5 93 = oddAngRow 224 5 93 := by
+  cega
+
+/-- The stored row `94` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row094 :
+    slotLookup (224 * 601) 0 8 oddLam5 94 = oddAngRow 224 5 94 := by
+  cega
+
+/-- The stored row `95` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row095 :
+    slotLookup (224 * 601) 0 8 oddLam5 95 = oddAngRow 224 5 95 := by
+  cega
+
+/-- The stored row `96` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row096 :
+    slotLookup (224 * 601) 0 8 oddLam5 96 = oddAngRow 224 5 96 := by
+  cega
+
+/-- The stored row `97` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row097 :
+    slotLookup (224 * 601) 0 8 oddLam5 97 = oddAngRow 224 5 97 := by
+  cega
+
+/-- The stored row `98` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row098 :
+    slotLookup (224 * 601) 0 8 oddLam5 98 = oddAngRow 224 5 98 := by
+  cega
+
+/-- The stored row `99` of the family `5` of the odd fields is the row of the program. -/
+theorem oddLam5_row099 :
+    slotLookup (224 * 601) 0 8 oddLam5 99 = oddAngRow 224 5 99 := by
+  cega
+
+/-- The stored rows `50` to `99` of the family `5` of the odd fields are the rows of the program. -/
+theorem oddLam5_rows01 {l : ℕ} (h0 : 50 ≤ l) (h1 : l < 100) :
+    slotLookup (224 * 601) 0 8 oddLam5 l = oddAngRow 224 5 l := by
+  interval_cases l
+  exacts [oddLam5_row050, oddLam5_row051, oddLam5_row052, oddLam5_row053, oddLam5_row054,
+    oddLam5_row055, oddLam5_row056, oddLam5_row057, oddLam5_row058, oddLam5_row059,
+    oddLam5_row060, oddLam5_row061, oddLam5_row062, oddLam5_row063, oddLam5_row064,
+    oddLam5_row065, oddLam5_row066, oddLam5_row067, oddLam5_row068, oddLam5_row069,
+    oddLam5_row070, oddLam5_row071, oddLam5_row072, oddLam5_row073, oddLam5_row074,
+    oddLam5_row075, oddLam5_row076, oddLam5_row077, oddLam5_row078, oddLam5_row079,
+    oddLam5_row080, oddLam5_row081, oddLam5_row082, oddLam5_row083, oddLam5_row084,
+    oddLam5_row085, oddLam5_row086, oddLam5_row087, oddLam5_row088, oddLam5_row089,
+    oddLam5_row090, oddLam5_row091, oddLam5_row092, oddLam5_row093, oddLam5_row094,
+    oddLam5_row095, oddLam5_row096, oddLam5_row097, oddLam5_row098, oddLam5_row099]
+
+end NavierStokes.Nonuniqueness.Exact.OddPrograms

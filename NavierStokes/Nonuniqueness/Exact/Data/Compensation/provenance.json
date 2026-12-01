@@ -1,0 +1,267 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "compensation",
+  "object": "the six entries of the symmetric compensation matrix Q, supported in the ball of radius 32",
+  "loader": {
+    "call": "load_grad_U(\"../data/external/approx_Q.mat\")",
+    "file": "src/My_Vector.jl",
+    "boundarySet": null
+  },
+  "coordinates": "the radial argument is pi rho / 64 for the physical radius rho in [0, 32], and Q is zero outside the ball (Section 6.1); no compactification",
+  "normalization": "physical spherical components; the identity lift of Section 6.1 is included in the coefficients (docs/data.md)",
+  "trust": "Literal inputs only; neither Q >= 0 nor the compensation inequality (6.1) is claimed. The bases are those of the authors' loader, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "approx_Q.mat": "8dceac00bc2c9b8661436bc97d0a719282c1b3f92afe278a50f6e5c18cdaec38"
+  },
+  "components": {
+    "A11": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_11` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "cos(2l theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    },
+    "A12": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_12` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "sin((2l+2) theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    },
+    "A13": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_13` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "sin((2l+1) theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    },
+    "A22": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_22` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "cos(2l theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    },
+    "A23": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_23` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "cos((2l+1) theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    },
+    "A33": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the entry `Q_33` of the compensation matrix in the spherical frame, for the physical radius `rho` in `[0, 32]`",
+      "basis": {
+        "radial": "cos((2m+1) pi rho / 64)",
+        "angular": "cos(2l theta)"
+      },
+      "equations": "Section 6.1, the expansion of `Q_11` and the table of the angular bases; the conditions on `Q` are (6.1) and (4.70) to (4.72)"
+    }
+  },
+  "arrays": {
+    "A11": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b718a49fd6e05d5af1318973bb83e6a3eb9708bec24e9ada79c435a81e9bfa8d",
+      "rationalSHA256": "12bfe0e99ea9c2e9b534a359444e788f7367c9c24f372dddd60672fbf3b997c3",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A11",
+      "component": "A11",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a11"
+    },
+    "A12": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f073783972fa4e735cff832e1d5561ae081bca222214f13741d99ad98fedf505",
+      "rationalSHA256": "1f812a5f9fc52942aec57ec3053825969e78cba871fdb0c9601ea6ca76cd52ef",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A12",
+      "component": "A12",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a12"
+    },
+    "A13": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "5f3f3d7dd749e3e9601de230f6ab1486fadc90f1f528458cef8bcee1272c99a0",
+      "rationalSHA256": "e907d38ef1fb5243400b9a531f02dac7cb54335f29db6684f69241b1d0f81551",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A13",
+      "component": "A13",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a13"
+    },
+    "A22": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "37b13632e47414aaa0348fad4eddc29cb2f044af888d790606b314dcb6938680",
+      "rationalSHA256": "ed331c9de988b80a406fc58b75441134a659b2bc0de631e8a7dfe067677bd75d",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A22",
+      "component": "A22",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a22"
+    },
+    "A23": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "c84dec68e117dde5a08c50d847acf6bd654ea321263c58be94ccc2048fecbee2",
+      "rationalSHA256": "8da863ceceb4ab9bf0a9d37db83730e68fb3cc9266743461c58be88bf6b1157d",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A23",
+      "component": "A23",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a23"
+    },
+    "A33": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "4959f7b105275c731c77d638debc29e030f90e00f8bf6597e72ce2e70882f155",
+      "rationalSHA256": "8136b98e124e39cdacfb4404cbf02444a33b820213a89d8aeddc1b2ba990ed50",
+      "bytes": 765000,
+      "block": 150,
+      "source": "approx_Q.mat",
+      "variable": "A33",
+      "component": "A33",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.a33"
+    }
+  },
+  "scalars": {
+    "scl_fac": {
+      "source": "approx_Q.mat",
+      "variable": "scl_fac",
+      "word": "3ff0000000000000",
+      "value": "1/1",
+      "decimal": "1.0",
+      "role": "the scale of the radial variable of `Q`, which the loader reads",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.scale"
+    },
+    "physical_radius": {
+      "source": "approx_Q.mat",
+      "variable": "physical_radius",
+      "word": "4040000000000000",
+      "value": "32/1",
+      "decimal": "32.0",
+      "role": "the radius `R_0` of the support; the loader does not read it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.radius"
+    },
+    "cosine_identity_lift": {
+      "source": "approx_Q.mat",
+      "variable": "cosine_identity_lift",
+      "word": "3f2cd5f99c38b04b",
+      "value": "8116567392432203/36893488147419103232",
+      "decimal": "0.00022",
+      "role": "the size of the diagonal correction `cos(pi rho / 64) I` of Section 6.1, which is already in the coefficients; the loader does not read it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Compensation",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Compensation.lift"
+    }
+  },
+  "metadata": {
+    "approx_Q.mat": {
+      "bytes": 2167492,
+      "shape": [
+        4097,
+        2049
+      ],
+      "lift_included_in_coefficients": 1,
+      "radial_basis": [
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10"
+      ],
+      "angular_basis": [
+        "11",
+        "00",
+        "01",
+        "11",
+        "10",
+        "11"
+      ],
+      "radial_coordinate": "x_Q=pi*r_phy/64",
+      "representation_version": "symmetry_matched_Q_cosine_radial_v1",
+      "source_sha256": "882268ff1c2453c5bb24651683bef0cce164c790a03efb25430e87dba98a4502"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.DeGiorgiCounterexample",
+  "solution_module": "Elliptic.DeGiorgi.Counterexample",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "Elliptic.DeGiorgi.counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

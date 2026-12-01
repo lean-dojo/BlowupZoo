@@ -1,0 +1,1025 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+import NavierStokes.Waves.Physical.Particular
+import NavierStokes.Waves.Periodic.SourceSupport
+import CAS.ExactTactic
+
+/-!
+# Naturality of the lifted residual coefficients
+
+This is the coordinate-change part of Lemma 6.2 of the paper: the residual source of a harmonic
+block computed in one torus chart is a fixed multiple of the one computed in another chart, when
+the two lifts are related by a linear equivalence `e` of the free auxiliary variables. Equality
+on the physical graph alone would not suffice, since the source differentiates in the auxiliary
+directions.
+
+The source is `ParticularWaveAssembly.residualSource`, the velocity part of
+`HarmonicResidual.residualBlock`, including its real projection and its Gaussian and alias
+subtractions. The last part applies the result to the concrete common-cover charts and to
+states, through an invariant that is closed under addition of states.
+
+## Main definitions
+
+* `CoefficientsOn`, `ScalarOn`: equality of coefficients or scalar fields on `U` after pulling
+  back along `e`, with one weight.
+* `FrameOn`, `LabelOn`, `BlockFieldsOn`: the chart identities of the frame, of a label and of
+  the fields of a harmonic block.
+* `chartEquiv`, `commonFrame`: the chart change of the integer torus cover and its frame.
+* `TripleOn`, `StateOn`, `ContextOn`: the lift-coherence invariants of mean triples, states and
+  contexts.
+
+## Main results
+
+* `StateOn.source`: for coherent states and under `BlockFieldsOn U e c l b br G A Gr Ar n nr`,
+  `residualSource C s b G A j n x = (c * c * l) • residualSource Cr sr br Gr Ar j nr (e x)`
+  for `x ∈ U`.
+
+## References
+
+* OpenAI, *Finite time blowup for Navier–Stokes*,
+  [PDF](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
+  Lemma 6.2 and the compatibility (6.20): the residual source of a harmonic block under a
+  change of torus chart.
+-/
+
+open NavierStokes.PhysicalResidualBridge (Lift)
+
+noncomputable section
+
+namespace NavierStokes.PhysicalResidualNaturality
+
+open Set Filter
+open scoped Topology ComplexConjugate
+open HarmonicCalculus HarmonicFields
+
+variable {D E F : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Scalar multiplication by a nonzero real number, with its inverse. -/
+noncomputable def scalarEquiv (F : Type) [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (a : ℝ) (ha : a ≠ 0) : F ≃L[ℝ] F :=
+  { LinearEquiv.smulOfNeZero ℝ F a ha with
+    continuous_toFun := continuous_const.smul continuous_id
+    continuous_invFun := continuous_const.smul continuous_id }
+
+/-- `scalarEquiv a` multiplies by `a`. -/
+@[simp] theorem scalarEquiv_apply (a : ℝ) (ha : a ≠ 0) (x : F) :
+    scalarEquiv F a ha x = a • x := rfl
+
+/-- A constant scalar factor commutes with `fderiv`, with no differentiability hypothesis. -/
+private theorem fderiv_scalar (a : ℝ) (f : D → F) (x : D) :
+    fderiv ℝ (fun y ↦ a • f y) x = a • fderiv ℝ f x :=
+  congrFun (fderiv_const_smul_field a) x
+
+/-- Chain rule along a linear equivalence: if `e` maps `V` to `b • W`, then differentiating
+`a • f ∘ e` along `V` gives `(a * b) •` the derivative of `f` along `W`. -/
+theorem along_pull (e : D ≃L[ℝ] E) (a b : ℝ) (V : D → D) (W : E → E)
+    (f : E → F) (x : D) (hV : e (V x) = b • W (e x)) :
+    along V (fun y ↦ a • f (e y)) x = (a * b) • along W f (e x) := by
+  unfold along
+  rw [fderiv_scalar]
+  change a • ((fderiv ℝ (f ∘ e) x) (V x)) = _
+  rw [e.comp_right_fderiv, ContinuousLinearMap.comp_apply]
+  change a • (fderiv ℝ f (e x)) (e (V x)) = _
+  rw [hV, map_smul, smul_smul]
+
+/-- Equality of every coefficient on a full lifted open set, with one weight. -/
+def CoefficientsOn (U : Set D) (e : D ≃L[ℝ] E) (a : ℝ)
+    (c : Coefficients D) (d : Coefficients E) : Prop :=
+  ∀ j x, x ∈ U → c j x = a • d j (e x)
+
+namespace CoefficientsOn
+
+/-- Change the weight of a coefficient identity to an equal one. -/
+theorem reweight {U : Set D} {e : D ≃L[ℝ] E} {a b : ℝ}
+    {c : Coefficients D} {d : Coefficients E} (hc : CoefficientsOn U e a c d)
+    (hab : a = b) : CoefficientsOn U e b c d := hab ▸ hc
+
+/-- The zero coefficients are compatible with any weight. -/
+theorem zero (U : Set D) (e : D ≃L[ℝ] E) (a : ℝ) :
+    CoefficientsOn U e a 0 0 := by
+  intro j x _
+  simp
+
+/-- Compatibility is preserved by addition. -/
+theorem add {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c₁ c₂ : Coefficients D} {d₁ d₂ : Coefficients E}
+    (h₁ : CoefficientsOn U e a c₁ d₁) (h₂ : CoefficientsOn U e a c₂ d₂) :
+    CoefficientsOn U e a (c₁ + c₂) (d₁ + d₂) := by
+  intro j x hx
+  change c₁ j x + c₂ j x = a • (d₁ j (e x) + d₂ j (e x))
+  rw [h₁ j x hx, h₂ j x hx, smul_add]
+
+/-- Compatibility is preserved by subtraction. -/
+theorem sub {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c₁ c₂ : Coefficients D} {d₁ d₂ : Coefficients E}
+    (h₁ : CoefficientsOn U e a c₁ d₁) (h₂ : CoefficientsOn U e a c₂ d₂) :
+    CoefficientsOn U e a (c₁ - c₂) (d₁ - d₂) := by
+  intro j x hx
+  change c₁ j x - c₂ j x = a • (d₁ j (e x) - d₂ j (e x))
+  rw [h₁ j x hx, h₂ j x hx, smul_sub]
+
+/-- Compatibility is preserved by negation. -/
+theorem neg {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c : Coefficients D} {d : Coefficients E} (hc : CoefficientsOn U e a c d) :
+    CoefficientsOn U e a (-c) (-d) := by
+  intro j x hx
+  change -c j x = a • (-d j (e x))
+  rw [hc j x hx, smul_neg]
+
+/-- Constant coefficients are compatible when their values are. -/
+theorem constant {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {f : D → ℂ} {g : E → ℂ} (h : ∀ x ∈ U, f x = a • g (e x)) :
+    CoefficientsOn U e a (constantCoefficient f) (constantCoefficient g) := by
+  intro j x hx
+  by_cases hj : j = 0
+  · subst j
+    simpa only [constantCoefficient, AddMonoidAlgebra.coeff_single,
+      Finsupp.single_eq_same] using h x hx
+  · simp [constantCoefficient, hj]
+
+/-- The convolution of coefficients is a sum over any finite set containing the support of
+the first factor. -/
+private theorem convolution_sum {A : Type} (c d : Coefficients A) (S : Finset ℤ)
+    (hS : c.support ⊆ S) (j : ℤ) (x : A) :
+    (c * d) j x = ∑ k ∈ S, c k x * d (j-k) x := by
+  rw [convolution_apply]
+  exact Finset.sum_subset hS (by
+    intro k _ hkc
+    simp [Finsupp.notMem_support_iff.mp hkc])
+
+/-- Compatibility is preserved by convolution, with the product weight. -/
+theorem mul {U : Set D} {e : D ≃L[ℝ] E} {a b : ℝ}
+    {c₁ c₂ : Coefficients D} {d₁ d₂ : Coefficients E}
+    (h₁ : CoefficientsOn U e a c₁ d₁) (h₂ : CoefficientsOn U e b c₂ d₂) :
+    CoefficientsOn U e (a * b) (c₁ * c₂) (d₁ * d₂) := by
+  intro j x hx
+  let S := c₁.support ∪ d₁.support
+  rw [convolution_sum c₁ c₂ S Finset.subset_union_left,
+    convolution_sum d₁ d₂ S Finset.subset_union_right, Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [h₁ k x hx, h₂ (j-k) x hx]
+  simp only [Complex.real_smul, Complex.ofReal_mul]
+  ring
+
+/-- Compatibility is preserved by angular differentiation. -/
+theorem angular {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c : Coefficients D} {d : Coefficients E} (hc : CoefficientsOn U e a c d)
+    (k : ℤ) : CoefficientsOn U e a (angularDifferentiate k c) (angularDifferentiate k d) := by
+  intro j x hx
+  change _ * c j x = a • (_ * d j (e x))
+  rw [hc j x hx]
+  simp only [Complex.real_smul]
+  ring
+
+/-- Compatibility is preserved by taking real coefficients. -/
+theorem realCoefficients {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c : Coefficients D} {d : Coefficients E} (hc : CoefficientsOn U e a c d) :
+    CoefficientsOn U e a (HarmonicResidual.realCoefficients c)
+      (HarmonicResidual.realCoefficients d) := by
+  intro j x hx
+  simp only [HarmonicResidual.realCoefficients_apply, hc j x hx, hc (-j) x hx,
+    Complex.real_smul, map_mul, Complex.conj_ofReal]
+  ring
+
+/-- Compatibility is preserved by removing the constant mode. -/
+theorem nonconstant {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {c : Coefficients D} {d : Coefficients E} (hc : CoefficientsOn U e a c d) :
+    CoefficientsOn U e a (HarmonicResidual.nonconstant c) (HarmonicResidual.nonconstant d) := by
+  intro j x hx
+  by_cases hj : j = 0
+  · subst j
+    simp [HarmonicResidual.nonconstant]
+  · simpa only [HarmonicResidual.nonconstant, AddMonoidAlgebra.coeff_erase,
+      Finsupp.erase_ne hj] using hc j x hx
+
+/-- Carrier compatibility is an equality before restriction to the graph. -/
+theorem differentiate {U : Set D} (hU : IsOpen U) {e : D ≃L[ℝ] E}
+    {a b k kr : ℝ} {c : Coefficients D} {d : Coefficients E}
+    {V : D → D} {W : E → E} {Phi : D → ℝ} {Psi : E → ℝ}
+    (hc : CoefficientsOn U e a c d)
+    (hV : ∀ x ∈ U, e (V x) = b • W (e x))
+    (hphase : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    CoefficientsOn U e (a * b) (differentiate V k Phi c) (differentiate W kr Psi d) := by
+  intro j x hx
+  have hv := hV x hx
+  have he : c j =ᶠ[𝓝 x] (fun y ↦ a • d j (e y)) := by
+    filter_upwards [hU.mem_nhds hx] with y hy
+    exact hc j y hy
+  have hp : (fun y ↦ k * Phi y) =ᶠ[𝓝 x] (fun y ↦ kr * Psi (e y)) := by
+    filter_upwards [hU.mem_nhds hx] with y hy
+    exact hphase hy
+  have hd : along V (c j) x = (a * b) • along W (d j) (e x) := by
+    unfold along
+    rw [he.fderiv_eq]
+    exact along_pull e a b V W (d j) x hv
+  have hdp : k * along V Phi x = (kr * b) * along W Psi (e x) := by
+    have heq := congrArg (fun L : D →L[ℝ] ℝ ↦ L (V x)) hp.fderiv_eq
+    change along V (fun y ↦ k • Phi y) x = along V (fun y ↦ kr • Psi (e y)) x at heq
+    rw [along_pull e kr b V W Psi x hv] at heq
+    change (fderiv ℝ (fun y ↦ k • Phi y) x) (V x) = _ at heq
+    rw [fderiv_scalar] at heq
+    exact heq
+  simp only [differentiate_apply, derivativeCoefficient, hd, hc j x hx,
+    Complex.real_smul, phaseFactor, Complex.ofReal_mul]
+  have hz := congrArg Complex.ofReal hdp
+  simp only [Complex.ofReal_mul] at hz
+  calc
+    _ = (a : ℂ) * (b : ℂ) * along W (d j) (e x) +
+        (a : ℂ) * ((j : ℝ) : ℂ) * Complex.I *
+          ((k : ℂ) * ((along V Phi x : ℝ) : ℂ)) * d j (e x) := by ring
+    _ = _ := by rw [hz]; ring
+
+end CoefficientsOn
+
+/-! ## The cylindrical operator, including its frame terms -/
+
+/-- Primitive chart identities.  The time and viscosity identities include
+the slow-time sign and the physical viscosity normalization. -/
+structure FrameOn (U : Set D) (e : D ≃L[ℝ] E) (c l : ℝ)
+    (g : HarmonicResidual.Frame D) (r : HarmonicResidual.Frame E) : Prop where
+  /-- The chart map sends the radial vector field to `l` times the reference field. -/
+  radial : ∀ x ∈ U, e (g.radial x) = l • r.radial (e x)
+  /-- The chart map sends the axial vector field to `l` times the reference field. -/
+  axial : ∀ x ∈ U, e (g.axial x) = l • r.axial (e x)
+  /-- The chart map sends the time vector field to `c * l` times the reference field. -/
+  time : ∀ x ∈ U, e (g.time x) = (c * l) • r.time (e x)
+  /-- The reference radius pulled back to the source chart is `l` times the source radius. -/
+  radius : ∀ x ∈ U, r.radius (e x) = l * g.radius x
+  /-- The viscosities satisfy the compatibility law for spatial and velocity scaling. -/
+  viscosity : g.viscosity * l = c * r.viscosity
+
+namespace FrameOn
+
+variable {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+  {g : HarmonicResidual.Frame D} {r : HarmonicResidual.Frame E}
+
+/-- The inverse radius coefficients are compatible with weight `l`. -/
+private theorem inverseRadius (H : FrameOn U e c l g r) (hl : l ≠ 0) :
+    CoefficientsOn U e l
+      (constantCoefficient (fun x ↦ ((g.radius x)⁻¹ : ℝ) : D → ℂ))
+      (constantCoefficient (fun x ↦ ((r.radius x)⁻¹ : ℝ) : E → ℂ)) := by
+  apply CoefficientsOn.constant
+  intro x hx
+  have hrad : (g.radius x)⁻¹ = l * (r.radius (e x))⁻¹ := by
+    rw [H.radius x hx, mul_inv, ← mul_assoc, mul_inv_cancel₀ hl, one_mul]
+  simpa only [Complex.real_smul, ← Complex.ofReal_mul] using congrArg Complex.ofReal hrad
+
+/-- The inverse squared radius coefficients are compatible with weight `l * l`. -/
+private theorem inverseRadiusSq (H : FrameOn U e c l g r) (hl : l ≠ 0) :
+    CoefficientsOn U e (l * l)
+      (constantCoefficient (fun x ↦ (((g.radius x) ^ 2)⁻¹ : ℝ) : D → ℂ))
+      (constantCoefficient (fun x ↦ (((r.radius x) ^ 2)⁻¹ : ℝ) : E → ℂ)) := by
+  apply CoefficientsOn.constant
+  intro x hx
+  have hrad : ((g.radius x) ^ 2)⁻¹ = (l * l) * ((r.radius (e x)) ^ 2)⁻¹ := by
+    rw [H.radius x hx, mul_pow, mul_inv, ← mul_assoc, ← sq, mul_inv_cancel₀ (pow_ne_zero 2 hl),
+      one_mul]
+  simpa only [Complex.real_smul, ← Complex.ofReal_mul] using congrArg Complex.ofReal hrad
+
+/-- The scalar cylindrical Laplacian of compatible coefficients is compatible, with the
+weight multiplied by `l * l`. -/
+theorem scalarLaplacian (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {f : Coefficients D} {q : Coefficients E} (hf : CoefficientsOn U e a f q)
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    CoefficientsOn U e (a * (l * l))
+      (HarmonicResidual.scalarLaplacian g k Phi kp f)
+      (HarmonicResidual.scalarLaplacian r kr Psi kp q) := by
+  have hrr := (hf.differentiate hU H.radial hp).differentiate hU H.radial hp
+  have hr := (H.inverseRadius hl).mul (hf.differentiate hU H.radial hp)
+  have ht := (H.inverseRadiusSq hl).mul ((hf.angular kp).angular kp)
+  have hzz := (hf.differentiate hU H.axial hp).differentiate hU H.axial hp
+  have hrr' := hrr.reweight (b := a * (l * l)) (by ring)
+  have hr' := hr.reweight (b := a * (l * l)) (by ring)
+  have ht' := ht.reweight (b := a * (l * l)) (by ring)
+  have hzz' := hzz.reweight (b := a * (l * l)) (by ring)
+  exact ((hrr'.add hr').add ht').add hzz'
+
+/-- Compatibility is preserved by the frame rotation of vector coefficients. -/
+theorem rotate {a : ℝ} {f : HarmonicResidual.VectorCoefficients D}
+    {q : HarmonicResidual.VectorCoefficients E}
+    (hf : ∀ i, CoefficientsOn U e a (f i) (q i)) :
+    ∀ i, CoefficientsOn U e a (HarmonicResidual.rotate f i) (HarmonicResidual.rotate q i) := by
+  intro i
+  fin_cases i
+  · exact (hf 1).neg
+  · exact hf 0
+  · exact CoefficientsOn.zero U e a
+
+/-- The vector cylindrical Laplacian of compatible coefficients is compatible, with the
+weight multiplied by `l * l`. -/
+theorem vectorLaplacian (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {f : HarmonicResidual.VectorCoefficients D} {q : HarmonicResidual.VectorCoefficients E}
+    (hf : ∀ i, CoefficientsOn U e a (f i) (q i))
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    ∀ i, CoefficientsOn U e (a * (l * l))
+      (HarmonicResidual.vectorLaplacian g k Phi kp f i)
+      (HarmonicResidual.vectorLaplacian r kr Psi kp q i) := by
+  intro i
+  have htwo : CoefficientsOn U e 1
+      (constantCoefficient (fun _ : D ↦ (2 : ℂ)))
+      (constantCoefficient (fun _ : E ↦ (2 : ℂ))) :=
+    CoefficientsOn.constant (by intro x _; simp)
+  have ht := htwo.mul (rotate (fun i ↦ (hf i).angular kp) i)
+  have ht' := ht.reweight (b := a) (one_mul a)
+  have hframe := (H.inverseRadiusSq hl).mul (ht'.add (rotate (rotate hf) i))
+  have hframe' := hframe.reweight (b := a * (l * l)) (by ring)
+  exact (H.scalarLaplacian hU hl kp (hf i) hp).add hframe'
+
+/-- The transport of compatible vector coefficients is compatible, with weight `a * b * l`. -/
+theorem transport (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {a b k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {f v : HarmonicResidual.VectorCoefficients D} {q w : HarmonicResidual.VectorCoefficients E}
+    (hf : ∀ i, CoefficientsOn U e a (f i) (q i))
+    (hv : ∀ i, CoefficientsOn U e b (v i) (w i))
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    ∀ i, CoefficientsOn U e (a * b * l)
+      (HarmonicResidual.transport g k Phi kp f v i)
+      (HarmonicResidual.transport r kr Psi kp q w i) := by
+  intro i
+  have hr := (hf 0).mul ((hv i).differentiate hU H.radial hp)
+  have ht := ((hf 1).mul (H.inverseRadius hl)).mul ((hv i).angular kp |>.add (rotate hv i))
+  have hz := (hf 2).mul ((hv i).differentiate hU H.axial hp)
+  have hr' := hr.reweight (b := a * b * l) (by ring)
+  have ht' := ht.reweight (b := a * b * l) (by ring)
+  have hz' := hz.reweight (b := a * b * l) (by ring)
+  simpa only [HarmonicResidual.transport, Complex.ofReal_inv] using (hr'.add ht').add hz'
+
+/-- The gradient of compatible coefficients is compatible, with the weight multiplied by
+`l`. -/
+theorem gradient (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {f : Coefficients D} {q : Coefficients E} (hf : CoefficientsOn U e a f q)
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    ∀ i, CoefficientsOn U e (a * l)
+      (HarmonicResidual.gradient g k Phi kp f i)
+      (HarmonicResidual.gradient r kr Psi kp q i) := by
+  intro i
+  fin_cases i
+  · exact hf.differentiate hU H.radial hp
+  · have ht := (H.inverseRadius hl).mul (hf.angular kp)
+    exact ht.reweight (mul_comm l a)
+  · exact hf.differentiate hU H.axial hp
+
+/-- The linear residual coefficients of compatible data are compatible with weight `c * c *
+l`. -/
+theorem linearResidual (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {B f : HarmonicResidual.VectorCoefficients D} {Br q : HarmonicResidual.VectorCoefficients E}
+    {p : Coefficients D} {pr : Coefficients E}
+    (hB : ∀ i, CoefficientsOn U e c (B i) (Br i))
+    (hf : ∀ i, CoefficientsOn U e c (f i) (q i))
+    (hp : CoefficientsOn U e (c * c) p pr)
+    (hphase : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    ∀ i, CoefficientsOn U e (c * c * l)
+      (HarmonicResidual.linearResidual g k Phi kp B f p i)
+      (HarmonicResidual.linearResidual r kr Psi kp Br q pr i) := by
+  intro i
+  have htime := (hf i).differentiate hU H.time hphase
+  have htime' := htime.reweight (b := c * c * l) (by ring)
+  have hfirst := ((htime'.add (H.transport hU hl kp hB hf hphase i)).add
+    (H.transport hU hl kp hf hB hphase i)).add (H.gradient hU hl kp hp hphase i)
+  have hv : CoefficientsOn U e (c * c * l)
+      (constantCoefficient (fun _ ↦ (g.viscosity : ℂ)) *
+        HarmonicResidual.vectorLaplacian g k Phi kp f i)
+      (constantCoefficient (fun _ ↦ (r.viscosity : ℂ)) *
+        HarmonicResidual.vectorLaplacian r kr Psi kp q i) := by
+    intro j x hx
+    have he := H.vectorLaplacian hU hl kp hf hphase i j x hx
+    simp only [constantCoefficient, AddMonoidAlgebra.coeff_single_zero_mul, Pi.mul_apply,
+      he, Complex.real_smul, Complex.ofReal_mul]
+    have hvis := congrArg Complex.ofReal H.viscosity
+    simp only [Complex.ofReal_mul] at hvis
+    calc
+      _ = (c : ℂ) * (l : ℂ) * ((g.viscosity : ℂ) * (l : ℂ)) *
+          HarmonicResidual.vectorLaplacian r kr Psi kp q i j (e x) := by ring
+      _ = _ := by rw [hvis]; ring
+  exact hfirst.sub hv
+
+/-- The nonlinear residual coefficients of compatible data are compatible with weight `c * c
+* l`. -/
+theorem nonlinearResidual (H : FrameOn U e c l g r) (hU : IsOpen U) (hl : l ≠ 0)
+    {k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} (kp : ℤ)
+    {B f : HarmonicResidual.VectorCoefficients D} {Br q : HarmonicResidual.VectorCoefficients E}
+    {p : Coefficients D} {pr : Coefficients E}
+    (hB : ∀ i, CoefficientsOn U e c (B i) (Br i))
+    (hf : ∀ i, CoefficientsOn U e c (f i) (q i))
+    (hp : CoefficientsOn U e (c * c) p pr)
+    (hphase : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U) :
+    ∀ i, CoefficientsOn U e (c * c * l)
+      (HarmonicResidual.nonlinearResidual g k Phi kp B f p i)
+      (HarmonicResidual.nonlinearResidual r kr Psi kp Br q pr i) := by
+  intro i
+  exact (H.linearResidual hU hl kp hB hf hp hphase i).add
+    (H.transport hU hl kp hf hf hphase i)
+
+end FrameOn
+
+/-! ## Recovering the source from field compatibility -/
+
+omit [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup E] [NormedSpace ℝ E] in
+/-- Uniqueness at one full angular fiber.  Frequencies may differ, but the
+integer angular carrier and the complete slow carrier agree. -/
+private theorem coefficient_of_field {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ}
+    {kp : ℤ} (hkp : kp ≠ 0) (f : Coefficients D) (q : Coefficients E)
+    (x : D) (y : E) (hphase : k * Phi x = kr * Psi y)
+    (hfield : ∀ theta, field f k Phi kp (x, theta) =
+      a • field q kr Psi kp (y, theta)) (j : ℤ) : f j x = a • q j y := by
+  rw [← HarmonicResidual.extract_field f k Phi hkp j x,
+    ← HarmonicResidual.extract_field q kr Psi hkp j y]
+  unfold HarmonicResidual.extract
+  have htest (theta : ℝ) :
+      field (AddMonoidAlgebra.single (-j) (fun _ : D ↦ (1 : ℂ))) k Phi kp (x, theta) =
+      field (AddMonoidAlgebra.single (-j) (fun _ : E ↦ (1 : ℂ))) kr Psi kp (y, theta) := by
+    simp only [field, evaluate_single, hphase]
+  simp_rw [hfield, htest, Complex.real_smul]
+  simp only [angularMean]
+  simp_rw [mul_assoc]
+  rw [intervalIntegral.integral_const_mul]
+  ring
+
+/-- Compatibility of harmonic fields on the open set gives compatibility of their
+coefficients. -/
+theorem CoefficientsOn.of_fields {U : Set D} {e : D ≃L[ℝ] E}
+    {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} {kp : ℤ} (hkp : kp ≠ 0)
+    {f : Coefficients D} {q : Coefficients E}
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U)
+    (hf : ∀ x ∈ U, ∀ theta, field f k Phi kp (x, theta) =
+      a • field q kr Psi kp (e x, theta)) : CoefficientsOn U e a f q :=
+  fun j x hx ↦ coefficient_of_field hkp f q x (e x) (hp hx) (hf x hx) j
+
+/-- Compatibility of real harmonic fields gives compatibility of their real coefficients. -/
+private theorem CoefficientsOn.of_real_fields {U : Set D} {e : D ≃L[ℝ] E}
+    {a k kr : ℝ} {Phi : D → ℝ} {Psi : E → ℝ} {kp : ℤ} (hkp : kp ≠ 0)
+    {f : Coefficients D} {q : Coefficients E}
+    (hp : EqOn (fun x ↦ k * Phi x) (fun x ↦ kr * Psi (e x)) U)
+    (hf : ∀ x ∈ U, ∀ theta, (field f k Phi kp (x, theta)).re =
+      a * (field q kr Psi kp (e x, theta)).re) :
+    CoefficientsOn U e a (HarmonicResidual.realCoefficients f)
+      (HarmonicResidual.realCoefficients q) := by
+  apply CoefficientsOn.of_fields hkp hp
+  intro x hx theta
+  simp only [HarmonicResidual.field_realCoefficients, hf x hx theta,
+    Complex.real_smul, Complex.ofReal_mul]
+
+/-- Compatibility of a label's primitive fields.  Gaussian and alias inputs
+are compared as real fields, exactly as in the physical residual. -/
+structure LabelOn (U : Set D) (e : D ≃L[ℝ] E) (c l : ℝ)
+    (d : HarmonicResidual.LabelData D) (r : HarmonicResidual.LabelData E) : Prop where
+  /-- The frequency-weighted label phases agree after the chart change on the region. -/
+  phase : EqOn (fun x ↦ d.frequency * d.phase x)
+    (fun x ↦ r.frequency * r.phase (e x)) U
+  /-- The angular label frequencies agree in the two charts. -/
+  angular : d.angularFrequency = r.angularFrequency
+  /-- Each velocity coefficient family transforms with scalar weight `c`. -/
+  velocity : ∀ i, CoefficientsOn U e c (d.velocity i) (r.velocity i)
+  /-- The pressure coefficient family transforms with scalar weight `c * c`. -/
+  pressure : CoefficientsOn U e (c * c) d.pressure r.pressure
+  /-- The real Gaussian coefficient families transform with weight `c * c * l`. -/
+  gaussian : ∀ i, CoefficientsOn U e (c * c * l)
+    (HarmonicResidual.realCoefficients (d.gaussian i))
+    (HarmonicResidual.realCoefficients (r.gaussian i))
+  /-- The real alias-error coefficient families transform with weight `c * c * l`. -/
+  aliasError : ∀ i, CoefficientsOn U e (c * c * l)
+    (HarmonicResidual.realCoefficients (d.aliasError i))
+    (HarmonicResidual.realCoefficients (r.aliasError i))
+
+/-- The residual coefficients of compatible label data are compatible with weight `c * c *
+l`. -/
+theorem LabelOn.residualCoefficients {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+    {d : HarmonicResidual.LabelData D} {r : HarmonicResidual.LabelData E}
+    (H : LabelOn U e c l d r) (hU : IsOpen U) (hl : l ≠ 0)
+    {g : HarmonicResidual.Frame D} {gr : HarmonicResidual.Frame E}
+    (hg : FrameOn U e c l g gr)
+    {B M : D → ComplexVector} {Br Mr : E → ComplexVector}
+    (hB : ∀ x ∈ U, B x = c • Br (e x))
+    (hM : ∀ x ∈ U, M x = c • Mr (e x)) :
+    ∀ i, CoefficientsOn U e (c * c * l)
+      (d.residualCoefficients g B M i) (r.residualCoefficients gr Br Mr i) := by
+  have hbase : ∀ i, CoefficientsOn U e c
+      (HarmonicResidual.constantVector (B+M) i)
+      (HarmonicResidual.constantVector (Br+Mr) i) := by
+    intro i
+    apply CoefficientsOn.constant
+    intro x hx
+    have he := congrArg (fun z : ComplexVector ↦ z i) (congrArg₂ (·+·) (hB x hx) (hM x hx))
+    simpa only [Pi.add_apply, Pi.smul_apply, smul_add] using he
+  have hn := hg.nonlinearResidual hU hl d.angularFrequency hbase H.velocity H.pressure H.phase
+  rw [H.angular] at hn
+  intro i
+  simp only [HarmonicResidual.LabelData.residualCoefficients, HarmonicResidual.realCoefficients_sub]
+  rw [H.angular]
+  exact ((hn i).realCoefficients.sub (H.gaussian i)).sub (H.aliasError i)
+
+/-- The wave residual coefficients of compatible label data are compatible with weight `c *
+c * l`. -/
+private theorem LabelOn.waveResidualCoefficients {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+    {d : HarmonicResidual.LabelData D} {r : HarmonicResidual.LabelData E}
+    (H : LabelOn U e c l d r) (hU : IsOpen U) (hl : l ≠ 0)
+    {g : HarmonicResidual.Frame D} {gr : HarmonicResidual.Frame E}
+    (hg : FrameOn U e c l g gr)
+    {B M : D → ComplexVector} {Br Mr : E → ComplexVector}
+    (hB : ∀ x ∈ U, B x = c • Br (e x))
+    (hM : ∀ x ∈ U, M x = c • Mr (e x)) :
+    ∀ i, CoefficientsOn U e (c * c * l)
+      (d.waveResidualCoefficients g B M i) (r.waveResidualCoefficients gr Br Mr i) :=
+  fun i ↦ (H.residualCoefficients hU hl hg hB hM i).nonconstant
+
+/-- Only full-lift fields and their carrier are compared here.  In
+particular, this does not assume compatibility of an already computed source. -/
+structure BlockFieldsOn (U : Set D) (e : D ≃L[ℝ] E) (c l : ℝ)
+    (b : CorrectionState.HarmonicBlock D) (br : CorrectionState.HarmonicBlock E)
+    (G A : HarmonicResidual.BlockCoefficients D) (Gr Ar : HarmonicResidual.BlockCoefficients E)
+    (n nr : ℕ) : Prop where
+  /-- The frequency-weighted phases agree after the chart change on the region. -/
+  phase : EqOn (fun x ↦ b.frequency n * b.phase n x)
+    (fun x ↦ br.frequency nr * br.phase nr (e x)) U
+  /-- The angular frequencies agree in the two charts. -/
+  angular : b.angularFrequency n = br.angularFrequency nr
+  /-- The common angular frequency is nonzero. -/
+  angular_ne : b.angularFrequency n ≠ 0
+  /-- The oscillatory velocity transforms with scalar weight `c`. -/
+  velocity : ∀ x ∈ U, ∀ theta i, b.oscillation n (x, theta) i =
+    c * br.oscillation nr (e x, theta) i
+  /-- The oscillatory pressure transforms with scalar weight `c * c`. -/
+  pressure : ∀ x ∈ U, ∀ theta, b.oscillatoryPressure n (x, theta) =
+    (c * c) * br.oscillatoryPressure nr (e x, theta)
+  /-- The real Gaussian fields transform with scalar weight `c * c * l`. -/
+  gaussian : ∀ x ∈ U, ∀ theta i,
+    (field (G n i) (b.frequency n) (b.phase n) (b.angularFrequency n) (x, theta)).re =
+      (c * c * l) * (field (Gr nr i) (br.frequency nr) (br.phase nr)
+        (br.angularFrequency nr) (e x, theta)).re
+  /-- The real alias-error fields transform with scalar weight `c * c * l`. -/
+  aliasError : ∀ x ∈ U, ∀ theta i,
+    (field (A n i) (b.frequency n) (b.phase n) (b.angularFrequency n) (x, theta)).re =
+      (c * c * l) * (field (Ar nr i) (br.frequency nr) (br.phase nr)
+        (br.angularFrequency nr) (e x, theta)).re
+
+/-- Compatible block fields give compatible label data. -/
+private theorem BlockFieldsOn.labelOn {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+    {b : CorrectionState.HarmonicBlock D} {br : CorrectionState.HarmonicBlock E}
+    {G A : HarmonicResidual.BlockCoefficients D} {Gr Ar : HarmonicResidual.BlockCoefficients E}
+    {n nr : ℕ} (H : BlockFieldsOn U e c l b br G A Gr Ar n nr) :
+    LabelOn U e c l (HarmonicResidual.ofBlock b G A n) (HarmonicResidual.ofBlock br Gr Ar nr) := by
+  have hkp : br.angularFrequency nr ≠ 0 := H.angular ▸ H.angular_ne
+  refine ⟨H.phase, H.angular, ?_, ?_, ?_, ?_⟩
+  · exact fun i ↦ .of_real_fields hkp H.phase fun x hx theta ↦ by
+      simpa only [CorrectionState.HarmonicBlock.oscillation,
+        H.angular] using H.velocity x hx theta i
+  · exact .of_real_fields hkp H.phase fun x hx theta ↦ by
+      simpa only [CorrectionState.HarmonicBlock.oscillatoryPressure, H.angular] using
+        H.pressure x hx theta
+  · exact fun i ↦ .of_real_fields hkp H.phase fun x hx theta ↦ by
+      have he := H.gaussian x hx theta i
+      simp only [H.angular] at he
+      exact he
+  · exact fun i ↦ .of_real_fields hkp H.phase fun x hx theta ↦ by
+      have he := H.aliasError x hx theta i
+      simp only [H.angular] at he
+      exact he
+
+/-- Exact naturality of the source supplied to the Volterra solve. -/
+private theorem residualSource_naturality {U : Set D} (hU : IsOpen U) {e : D ≃L[ℝ] E}
+    {c l : ℝ} (hl : l ≠ 0)
+    {C : CorrectionState.Context D} {Cr : CorrectionState.Context E}
+    {s : CorrectionState.State D} {sr : CorrectionState.State E}
+    {b : CorrectionState.HarmonicBlock D} {br : CorrectionState.HarmonicBlock E}
+    {G A : HarmonicResidual.BlockCoefficients D} {Gr Ar : HarmonicResidual.BlockCoefficients E}
+    {n nr : ℕ}
+    (hg : FrameOn U e c l (HarmonicResidual.contextFrame C n) (HarmonicResidual.contextFrame Cr nr))
+    (hB : ∀ x ∈ U, HarmonicResidual.contextBase C n x = c •
+      HarmonicResidual.contextBase Cr nr (e x))
+    (hM : ∀ x ∈ U, HarmonicResidual.stateMean s n x = c • HarmonicResidual.stateMean sr nr (e x))
+    (H : BlockFieldsOn U e c l b br G A Gr Ar n nr)
+    (j : ℤ) {x : D} (hx : x ∈ U) :
+    ParticularWaveAssembly.residualSource C s b G A j n x =
+      (c * c * l) • ParticularWaveAssembly.residualSource Cr sr br Gr Ar j nr (e x) := by
+  ext i
+  exact H.labelOn.waveResidualCoefficients hU hl hg hB hM i j x hx
+
+/-! ## The concrete common-cover chart -/
+
+open PhysicalParticularWave CommonCoverSolve
+
+/-- Associated points: a particular-wave parameter and a torus plane point. -/
+abbrev Associated := PhysicalParticularWave.Parameter × Plane
+
+/-- The invertible real-lift map underlying the integer torus cover. -/
+noncomputable def chartEquiv (h : ℝ) {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr)
+    (gap : ℕ) : Lift ≃L[ℝ] Lift :=
+  (scalarEquiv ℝ (ratioPower Q Qr (1/2)) (ratioPower_pos hQ hQr _).ne').prodCongr
+    (((scalarEquiv ℝ (ratioPower Q Qr (CoordinateAlgebra.D h))
+      (ratioPower_pos hQ hQr _).ne').prodCongr
+      (scalarEquiv ℝ (ratioPower Q Qr 1) (ratioPower_pos hQ hQr _).ne')).prodCongr (coverPower gap))
+
+/-- The chart equivalence in coordinates. -/
+@[simp] theorem chartEquiv_apply (h : ℝ) {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr)
+    (gap : ℕ) (x : Lift) : chartEquiv h hQ hQr gap x = chartChange h Q Qr gap x := rfl
+
+/-- The graph directions on the free lift, before adjoining the angle. -/
+noncomputable def commonFrame (h Q : ℝ) (i : ℕ) : HarmonicResidual.Frame Lift where
+  radius := Prod.fst
+  radial x := ((PhysicalResidualBridge.commonGraph Q h i).radial (x, 0)).1
+  axial x := ((PhysicalResidualBridge.commonGraph Q h i).axial (x, 0)).1
+  time x := ((PhysicalResidualBridge.commonGraph Q h i).temporal (x, 0)).1
+  viscosity := Q ^ h
+
+/-- The velocity weight times the time ratio is the clock weight. -/
+private theorem weight_time {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr) (h : ℝ) :
+    velocityWeight h Q Qr * ratioPower Q Qr (1/2) = clockWeight h Q Qr :=
+  ratioPower_mul hQ hQr _ _
+
+/-- The squared velocity weight times the time ratio is the source weight. -/
+theorem weight_source {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr) (h : ℝ) :
+    velocityWeight h Q Qr * velocityWeight h Q Qr * ratioPower Q Qr (1/2) =
+      sourceWeight h Q Qr := by
+  rw [mul_assoc, weight_time hQ hQr, mul_comm, clock_mul_velocity hQ hQr]
+
+/-- The viscosity scale transforms with the velocity weight: `Q ^ h * (Q / Qr) ^ (1/2) =
+velocityWeight * Qr ^ h`. -/
+theorem weight_viscosity {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr) (h : ℝ) :
+    Q ^ h * ratioPower Q Qr (1/2) = velocityWeight h Q Qr * Qr ^ h := by
+  change Q ^ h * (Q ^ (1/2 : ℝ) / Qr ^ (1/2 : ℝ)) =
+    (Q ^ CoordinateAlgebra.A h / Qr ^ CoordinateAlgebra.A h) * Qr ^ h
+  unfold CoordinateAlgebra.A
+  cas
+
+/-- Association and the `(T,Z)` order used by the correction state. -/
+noncomputable def associatedToLift : Associated ≃ₗᵢ[ℝ] Lift :=
+  (ParticularWaveBounds.liftAssoc Plane).symm.trans PhysicalResidualTZ.swapSlow
+
+/-- `associatedToLift` in coordinates. -/
+@[simp] theorem associatedToLift_apply (x : Associated) :
+    associatedToLift x = (x.1.1, ((x.1.2.2,x.1.2.1),x.2)) := rfl
+
+/-- The chart equivalence read on associated points. -/
+noncomputable def associatedChart (h : ℝ) {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr)
+    (gap : ℕ) : Associated ≃L[ℝ] Associated :=
+  (associatedToLift.toContinuousLinearEquiv.trans (chartEquiv h hQ hQr gap)).trans
+    associatedToLift.symm.toContinuousLinearEquiv
+
+/-- `associatedChart` in coordinates. -/
+@[simp] theorem associatedChart_apply (h : ℝ) {Q Qr : ℝ} (hQ : 0 < Q) (hQr : 0 < Qr)
+    (gap : ℕ) (x : Associated) :
+    associatedChart h hQ hQr gap x = (parameterChange h Q Qr x.1, coverPower gap x.2) := rfl
+
+/-- The common frame read on associated points. -/
+noncomputable def associatedFrame (h Q : ℝ) (i : ℕ) : HarmonicResidual.Frame Associated :=
+  StateReindex.frame associatedToLift (commonFrame h Q i)
+
+/-! ## A lift-coherence invariant preserved by state addition -/
+
+/-- Equality of two scalar fields on `U` after pulling back along `e`, with weight `a`. -/
+def ScalarOn (U : Set D) (e : D ≃L[ℝ] E) (a : ℝ) (f : D → ℝ) (g : E → ℝ) : Prop :=
+  ∀ x ∈ U, f x = a * g (e x)
+
+namespace ScalarOn
+
+/-- Change the weight of a scalar identity to an equal one. -/
+theorem reweight {U : Set D} {e : D ≃L[ℝ] E} {a b : ℝ} {f : D → ℝ} {g : E → ℝ}
+    (hf : ScalarOn U e a f g) (hab : a = b) : ScalarOn U e b f g := hab ▸ hf
+
+/-- Scalar compatibility is preserved by addition. -/
+theorem add {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ} {f v : D → ℝ} {g w : E → ℝ}
+    (hf : ScalarOn U e a f g) (hv : ScalarOn U e a v w) : ScalarOn U e a (f+v) (g+w) := by
+  intro x hx
+  change f x + v x = a * (g (e x) + w (e x))
+  rw [hf x hx, hv x hx, mul_add]
+
+/-- Scalar compatibility is preserved by subtraction. -/
+theorem sub {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ} {f v : D → ℝ} {g w : E → ℝ}
+    (hf : ScalarOn U e a f g) (hv : ScalarOn U e a v w) : ScalarOn U e a (f-v) (g-w) := by
+  intro x hx
+  change f x - v x = a * (g (e x) - w (e x))
+  rw [hf x hx, hv x hx, mul_sub]
+
+/-- Scalar compatibility is preserved by multiplication, with the product weight. -/
+theorem mul {U : Set D} {e : D ≃L[ℝ] E} {a b : ℝ} {f v : D → ℝ} {g w : E → ℝ}
+    (hf : ScalarOn U e a f g) (hv : ScalarOn U e b v w) : ScalarOn U e (a * b) (f * v) (g * w) := by
+  intro x hx
+  change f x * v x = (a * b) * (g (e x) * w (e x))
+  rw [hf x hx, hv x hx]
+  ring
+
+/-- Scalar compatibility is preserved by scaling. -/
+theorem smul {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ} {f : D → ℝ} {g : E → ℝ}
+    (hf : ScalarOn U e a f g) (b : ℝ) : ScalarOn U e a (b • f) (b • g) := by
+  intro x hx
+  change b * f x = a * (b * g (e x))
+  rw [hf x hx]
+  ring
+
+/-- The derivative along compatible vector fields of a compatible scalar is compatible, with
+the weight multiplied by `b`. -/
+theorem along {U : Set D} (hU : IsOpen U) {e : D ≃L[ℝ] E} {a b : ℝ}
+    {f : D → ℝ} {g : E → ℝ} {V : D → D} {W : E → E}
+    (hf : ScalarOn U e a f g) (hV : ∀ x ∈ U, e (V x) = b • W (e x)) :
+    ScalarOn U e (a * b) (HarmonicCalculus.along V f) (HarmonicCalculus.along W g) := by
+  intro x hx
+  have he : f =ᶠ[𝓝 x] (fun y ↦ a • g (e y)) := by
+    filter_upwards [hU.mem_nhds hx] with y hy
+    exact hf y hy
+  change (fderiv ℝ f x) (V x) = _
+  rw [he.fderiv_eq]
+  exact along_pull e a b V W g x (hV x hx)
+
+end ScalarOn
+
+/-- Scalar compatibility of the three components of a mean triple. -/
+structure TripleOn (U : Set D) (e : D ≃L[ℝ] E) (a : ℝ)
+    (f : MeanIncrementBounds.Triple D) (g : MeanIncrementBounds.Triple E) (n nr : ℕ) : Prop where
+  /-- The radial components transform with the stated scalar weight. -/
+  radial : ScalarOn U e a (f.radial n) (g.radial nr)
+  /-- The angular components transform with the stated scalar weight. -/
+  angular : ScalarOn U e a (f.angular n) (g.angular nr)
+  /-- The axial components transform with the stated scalar weight. -/
+  axial : ScalarOn U e a (f.axial n) (g.axial nr)
+
+/-- Compatibility is preserved by updating a triple with an increment. -/
+theorem TripleOn.updated {U : Set D} {e : D ≃L[ℝ] E} {a : ℝ}
+    {f v : MeanIncrementBounds.Triple D} {g w : MeanIncrementBounds.Triple E} {n nr : ℕ}
+    (hf : TripleOn U e a f g n nr) (hv : TripleOn U e a v w n nr) :
+    TripleOn U e a (MeanIncrementBounds.updated f v) (MeanIncrementBounds.updated g w) n nr :=
+  ⟨hf.radial.add hv.radial, hf.angular.add hv.angular, hf.axial.add hv.axial⟩
+
+/-- The free-lift invariant of the physical fields of a state: the mean velocity, the mean
+pressure and the velocity oscillation of chart `n` are the rescaled fields of chart `nr` on `U`.
+These three fields are the only inputs of a later source (Section 8.7) that come from the state;
+the context and the data of each label are separate inputs with their own hypotheses. So the
+oscillatory pressure and the excluded errors of a state are not compared. It is stronger than a
+graph-only physical representation and is closed under addition. -/
+structure StateOn (U : Set D) (e : D ≃L[ℝ] E) (c : ℝ)
+    (s : CorrectionState.State D) (r : CorrectionState.State E) (n nr : ℕ) : Prop where
+  /-- The mean velocity triples transform with scalar weight `c`. -/
+  mean : TripleOn U e c s.mean r.mean n nr
+  /-- The mean pressure transforms with scalar weight `c * c`. -/
+  pressure : ScalarOn U e (c * c) (s.pressure n) (r.pressure nr)
+  /-- The oscillatory state velocity transforms with scalar weight `c`. -/
+  oscillation : ∀ x ∈ U, ∀ theta i, s.oscillation n (x, theta) i =
+    c * r.oscillation nr (e x, theta) i
+
+/-- The covariances of compatible states are compatible with weight `c * c`. -/
+theorem StateOn.covariance {U : Set D} {e : D ≃L[ℝ] E} {c : ℝ}
+    {s : CorrectionState.State D} {r : CorrectionState.State E} {n nr : ℕ}
+    (H : StateOn U e c s r n nr) (i j : Fin 3) :
+    ScalarOn U e (c * c) (s.covariance i j n) (r.covariance i j nr) := by
+  intro x hx
+  simp only [CorrectionState.State.covariance, CorrectionState.bilinearCovariance,
+    CorrectionState.angularAverage]
+  have he : (fun theta ↦ s.oscillation n (x, theta) i * s.oscillation n (x, theta) j) =
+      fun theta ↦ (c * c) *
+        (r.oscillation nr (e x, theta) i * r.oscillation nr (e x, theta) j) := by
+    funext theta
+    rw [H.oscillation x hx theta i, H.oscillation x hx theta j]
+    ring
+  rw [he, intervalIntegral.integral_const_mul]
+  ring
+
+/-- The context radial derivative is the derivative along the radial frame field. -/
+private theorem dr_eq_along (C : CorrectionState.Context D) (f : MeanIncrementBounds.Field D)
+    (n : ℕ) (x : D) : C.operators.dr f n x =
+      HarmonicCalculus.along (HarmonicResidual.contextFrame C n).radial (f n) x := by
+  simp only [MeanIncrementBounds.Operators.dr, WeightedClasses.graphDerivative,
+    HarmonicResidual.contextFrame, HarmonicCalculus.along, map_add, map_smul, smul_eq_mul]
+  ring
+
+/-- The context axial derivative is the derivative along the axial frame field. -/
+private theorem dz_eq_along (C : CorrectionState.Context D) (f : MeanIncrementBounds.Field D)
+    (n : ℕ) (x : D) : C.operators.dz f n x =
+      HarmonicCalculus.along (HarmonicResidual.contextFrame C n).axial (f n) x := by
+  simp only [MeanIncrementBounds.Operators.dz, HarmonicResidual.contextFrame,
+    HarmonicCalculus.along, map_smul, smul_eq_mul]
+
+/-- The context time derivative is the derivative along the time frame field. -/
+private theorem time_eq_along (C : CorrectionState.Context D) (f : MeanIncrementBounds.Field D)
+    (n : ℕ) (x : D) : C.operators.time f n x =
+      HarmonicCalculus.along (HarmonicResidual.contextFrame C n).time (f n) x := by
+  simp only [MeanIncrementBounds.Operators.time, MeanIncrementBounds.Operators.slowTime,
+    MeanIncrementBounds.Operators.fastTime, Pi.add_apply, HarmonicResidual.contextFrame,
+    HarmonicCalculus.along, map_sub, map_smul, smul_eq_mul]
+  ring
+
+namespace FrameOn
+
+variable {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+  {C : CorrectionState.Context D} {Cr : CorrectionState.Context E} {n nr : ℕ}
+  (H : FrameOn U e c l (HarmonicResidual.contextFrame C n) (HarmonicResidual.contextFrame Cr nr))
+
+include H
+
+/-- The radial derivative of compatible scalars is compatible, with the weight multiplied by
+`l`. -/
+private theorem scalarDr (hU : IsOpen U) {a : ℝ} {f : MeanIncrementBounds.Field D}
+    {g : MeanIncrementBounds.Field E} (hf : ScalarOn U e a (f n) (g nr)) :
+    ScalarOn U e (a * l) (C.operators.dr f n) (Cr.operators.dr g nr) := by
+  intro x hx
+  simpa only [dr_eq_along] using hf.along hU H.radial x hx
+
+/-- The axial derivative of compatible scalars is compatible, with the weight multiplied by
+`l`. -/
+private theorem scalarDz (hU : IsOpen U) {a : ℝ} {f : MeanIncrementBounds.Field D}
+    {g : MeanIncrementBounds.Field E} (hf : ScalarOn U e a (f n) (g nr)) :
+    ScalarOn U e (a * l) (C.operators.dz f n) (Cr.operators.dz g nr) := by
+  intro x hx
+  simpa only [dz_eq_along] using hf.along hU H.axial x hx
+
+/-- The time derivative of compatible scalars is compatible, with the weight multiplied by
+`c * l`. -/
+private theorem scalarTime (hU : IsOpen U) {a : ℝ} {f : MeanIncrementBounds.Field D}
+    {g : MeanIncrementBounds.Field E} (hf : ScalarOn U e a (f n) (g nr)) :
+    ScalarOn U e (a * (c * l)) (C.operators.time f n) (Cr.operators.time g nr) := by
+  intro x hx
+  simpa only [time_eq_along] using hf.along hU H.time x hx
+
+/-- The inverse radii are compatible with weight `l`. -/
+private theorem scalarInvRadius (hl : l ≠ 0) :
+    ScalarOn U e l (C.operators.invRadius n) (Cr.operators.invRadius nr) := by
+  intro x hx
+  have he := H.inverseRadius hl 0 x hx
+  simp only [constantCoefficient, AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same,
+    Complex.real_smul, ← Complex.ofReal_mul, Complex.ofReal_inj] at he
+  exact he
+
+/-- The radial divergence of compatible scalars is compatible, with the weight multiplied by
+`l`. -/
+private theorem scalarRadialDiv (hU : IsOpen U) (hl : l ≠ 0) {a : ℝ}
+    {f : MeanIncrementBounds.Field D} {g : MeanIncrementBounds.Field E}
+    (hf : ScalarOn U e a (f n) (g nr)) (b : ℝ) :
+    ScalarOn U e (a * l) (C.operators.radialDiv b f n) (Cr.operators.radialDiv b g nr) := by
+  have hprod := ((H.scalarInvRadius hl).mul hf).reweight (mul_comm l a)
+  exact (H.scalarDr hU hf).add (hprod.smul b)
+
+/-- The viscosity term of compatible scalars is compatible, with the weight multiplied by `c
+* l`. -/
+private theorem scalarViscosity (hU : IsOpen U) (hl : l ≠ 0) {a : ℝ}
+    {f : MeanIncrementBounds.Field D} {g : MeanIncrementBounds.Field E}
+    (hf : ScalarOn U e a (f n) (g nr)) (b : ℝ) :
+    ScalarOn U e (a * c * l) (C.operators.viscosity b f n) (Cr.operators.viscosity b g nr) := by
+  have hrr := (H.scalarDr hU (H.scalarDr hU hf)).reweight (b := a * (l * l)) (by ring)
+  have hr := ((H.scalarInvRadius hl).mul (H.scalarDr hU hf)).reweight (b := a * (l * l)) (by ring)
+  have hzz := (H.scalarDz hU (H.scalarDz hU hf)).reweight (b := a * (l * l)) (by ring)
+  have hi := ((H.scalarInvRadius hl).mul ((H.scalarInvRadius hl).mul hf)).reweight
+    (b := a * (l * l)) (by ring)
+  have hsum := ((hrr.add hr).add hzz).sub (hi.smul b)
+  intro x hx
+  simp only [MeanIncrementBounds.Operators.viscosity]
+  have he := hsum x hx
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Pi.smul_apply, smul_eq_mul] at he
+  rw [he]
+  have hvis : C.operators.epsilon n * l = c * Cr.operators.epsilon nr := H.viscosity
+  calc
+    _ = a * l * (C.operators.epsilon n * l) *
+      (Cr.operators.dr (Cr.operators.dr g) nr (e x) +
+        Cr.operators.invRadius nr (e x) * Cr.operators.dr g nr (e x) +
+        Cr.operators.dz (Cr.operators.dz g) nr (e x) -
+        b * (Cr.operators.invRadius nr (e x) *
+          (Cr.operators.invRadius nr (e x) * g nr (e x)))) := by ring
+    _ = _ := by rw [hvis]; ring
+
+end FrameOn
+
+namespace TripleOn
+
+variable {U : Set D} {e : D ≃L[ℝ] E} {c : ℝ} {n nr : ℕ}
+  {b m : MeanIncrementBounds.Triple D} {br mr : MeanIncrementBounds.Triple E}
+
+/-- The `θr` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem thetaRadial (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.thetaRadial b m n)
+      (MeanIncrementBounds.thetaRadial br mr nr) :=
+  ((hb.radial.mul hm.angular).add (hm.radial.mul hb.angular)).add (hm.radial.mul hm.angular)
+
+/-- The `θz` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem thetaAxial (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.thetaAxial b m n)
+      (MeanIncrementBounds.thetaAxial br mr nr) :=
+  ((hb.axial.mul hm.angular).add (hb.angular.mul hm.axial)).add (hm.axial.mul hm.angular)
+
+/-- The `zr` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem axialRadial (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.axialRadial b m n)
+      (MeanIncrementBounds.axialRadial br mr nr) :=
+  ((hb.radial.mul hm.axial).add (hm.radial.mul hb.axial)).add (hm.radial.mul hm.axial)
+
+/-- The `zz` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem axialAxial (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.axialAxial b m n)
+      (MeanIncrementBounds.axialAxial br mr nr) :=
+  ((hb.axial.mul hm.axial).smul 2).add (hm.axial.mul hm.axial)
+
+/-- The `rr` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem radialRadial (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.radialRadial b m n)
+      (MeanIncrementBounds.radialRadial br mr nr) :=
+  ((hb.radial.mul hm.radial).smul 2).add (hm.radial.mul hm.radial)
+
+/-- The `rθ` quadratic term of compatible triples is compatible with weight `c * c`. -/
+theorem radialAngular (hb : TripleOn U e c b br n nr) (hm : TripleOn U e c m mr n nr) :
+    ScalarOn U e (c * c) (MeanIncrementBounds.radialAngular b m n)
+      (MeanIncrementBounds.radialAngular br mr nr) :=
+  ((hb.angular.mul hm.angular).smul 2).add (hm.angular.mul hm.angular)
+
+/-- A compatible triple, as a complex vector, is `c` times the reference triple. -/
+private theorem complexValue (H : TripleOn U e c b br n nr) (x : D) (hx : x ∈ U) :
+    (![(b.radial n x : ℂ), (b.angular n x : ℂ), (b.axial n x : ℂ)] : ComplexVector) =
+      c • ![(br.radial nr (e x) : ℂ), (br.angular nr (e x) : ℂ), (br.axial nr (e x) : ℂ)] := by
+  ext i
+  fin_cases i <;> simp [H.radial x hx, H.angular x hx, H.axial x hx, Complex.real_smul]
+
+end TripleOn
+
+/-- Context coherence includes the virtual stress fields, not only
+the velocity carried by a state. -/
+structure ContextOn (U : Set D) (e : D ≃L[ℝ] E) (c l : ℝ)
+    (C : CorrectionState.Context D) (Cr : CorrectionState.Context E) (n nr : ℕ) : Prop where
+  /-- The differential frames obey the spatial and temporal chart scaling laws. -/
+  frame : FrameOn U e c l (HarmonicResidual.contextFrame C n) (HarmonicResidual.contextFrame Cr nr)
+  /-- The base velocity triples transform with scalar weight `c`. -/
+  base : TripleOn U e c C.base Cr.base n nr
+  /-- The virtual angular residual transforms with scalar weight `c * c`. -/
+  virtualTheta : ScalarOn U e (c * c) (C.virtualTheta n) (Cr.virtualTheta nr)
+  /-- The virtual axial residual transforms with scalar weight `c * c`. -/
+  virtualAxial : ScalarOn U e (c * c) (C.virtualAxial n) (Cr.virtualAxial nr)
+
+namespace StateOn
+
+variable {U : Set D} {e : D ≃L[ℝ] E} {c l : ℝ}
+  {C : CorrectionState.Context D} {Cr : CorrectionState.Context E}
+  {s : CorrectionState.State D} {r : CorrectionState.State E} {n nr : ℕ}
+  (H : StateOn U e c s r n nr) (G : ContextOn U e c l C Cr n nr)
+
+include H G
+
+/-- Naturality of the angular mean residual, including the
+recomputed covariance and virtual stress divergence. -/
+theorem thetaResidual (hU : IsOpen U) (hl : l ≠ 0) :
+    ScalarOn U e (c * c * l) (s.thetaResidual C n) (r.thetaResidual Cr nr) := by
+  have ht := (G.frame.scalarTime hU H.mean.angular).reweight (b := c * c * l) (by ring)
+  have hr := G.frame.scalarRadialDiv hU hl
+    (f := MeanIncrementBounds.thetaRadial C.base s.mean + s.covariance 0 1)
+    (g := MeanIncrementBounds.thetaRadial Cr.base r.mean + r.covariance 0 1)
+    ((G.base.thetaRadial H.mean).add (H.covariance 0 1)) 2
+  have hz := G.frame.scalarDz hU
+    (f := MeanIncrementBounds.thetaAxial C.base s.mean + s.covariance 2 1)
+    (g := MeanIncrementBounds.thetaAxial Cr.base r.mean + r.covariance 2 1)
+    ((G.base.thetaAxial H.mean).add (H.covariance 2 1))
+  have hv := G.frame.scalarViscosity hU hl H.mean.angular 1
+  have hs := G.frame.scalarRadialDiv hU hl G.virtualTheta 2
+  exact (((ht.add hr).add hz).sub hv).sub hs
+
+/-- Naturality of the axial mean residual, with pressure retained. -/
+theorem axialResidual (hU : IsOpen U) (hl : l ≠ 0) :
+    ScalarOn U e (c * c * l) (s.axialResidual C n) (r.axialResidual Cr nr) := by
+  have ht := (G.frame.scalarTime hU H.mean.axial).reweight (b := c * c * l) (by ring)
+  have hr := G.frame.scalarRadialDiv hU hl
+    (f := MeanIncrementBounds.axialRadial C.base s.mean + s.covariance 0 2)
+    (g := MeanIncrementBounds.axialRadial Cr.base r.mean + r.covariance 0 2)
+    ((G.base.axialRadial H.mean).add (H.covariance 0 2)) 1
+  have hz := G.frame.scalarDz hU
+    (f := MeanIncrementBounds.axialAxial C.base s.mean + s.covariance 2 2 + s.pressure)
+    (g := MeanIncrementBounds.axialAxial Cr.base r.mean + r.covariance 2 2 + r.pressure)
+    (((G.base.axialAxial H.mean).add (H.covariance 2 2)).add H.pressure)
+  have hv := G.frame.scalarViscosity hU hl H.mean.axial 0
+  have hs := G.frame.scalarRadialDiv hU hl G.virtualAxial 1
+  exact (((ht.add hr).add hz).sub hv).sub hs
+
+/-- Naturality of the radial mean stress `gr`. -/
+theorem gr (hU : IsOpen U) (hl : l ≠ 0) :
+    ScalarOn U e (c * c * l) (s.gr C n) (r.gr Cr nr) := by
+  have ht := (G.frame.scalarTime hU H.mean.radial).reweight (b := c * c * l) (by ring)
+  have hr := G.frame.scalarRadialDiv hU hl
+    (f := MeanIncrementBounds.radialRadial C.base s.mean + s.covariance 0 0)
+    (g := MeanIncrementBounds.radialRadial Cr.base r.mean + r.covariance 0 0)
+    ((G.base.radialRadial H.mean).add (H.covariance 0 0)) 1
+  have hz := G.frame.scalarDz hU
+    (f := MeanIncrementBounds.axialRadial C.base s.mean + s.covariance 2 0)
+    (g := MeanIncrementBounds.axialRadial Cr.base r.mean + r.covariance 2 0)
+    ((G.base.axialRadial H.mean).add (H.covariance 2 0))
+  have ha := ((G.frame.scalarInvRadius hl).mul
+    ((G.base.radialAngular H.mean).add (H.covariance 1 1))).reweight (b := c * c * l) (by ring)
+  have hv := G.frame.scalarViscosity hU hl H.mean.radial 1
+  have he := ((((ht.add hr).add hz).sub ha).sub hv).smul (-1)
+  simp only [neg_one_smul] at he
+  exact he
+
+/-- Naturality of the residual source of a harmonic block. -/
+theorem source (hU : IsOpen U) (hl : l ≠ 0)
+    {b : CorrectionState.HarmonicBlock D} {br : CorrectionState.HarmonicBlock E}
+    {ga al : HarmonicResidual.BlockCoefficients D} {gar alr : HarmonicResidual.BlockCoefficients E}
+    (hb : BlockFieldsOn U e c l b br ga al gar alr n nr) (j : ℤ) {x : D} (hx : x ∈ U) :
+    ParticularWaveAssembly.residualSource C s b ga al j n x =
+      (c * c * l) • ParticularWaveAssembly.residualSource Cr r br gar alr j nr (e x) :=
+  residualSource_naturality hU hl G.frame G.base.complexValue H.mean.complexValue hb j hx
+
+end StateOn
+
+end NavierStokes.PhysicalResidualNaturality

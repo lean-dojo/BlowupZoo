@@ -1,0 +1,31 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Zero.ResidualStages.Data2
+public import CAS.Numerics.Tactic
+
+-- Runtime producers for cega [fast] when cega.nativeCertificates is enabled.
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Zero.ResidualStages.Data2 -- shake: keep
+
+/-!
+# The weighted columns of the zero family, source 2, fields 2 to 3
+
+The check of the stored weighted columns of source `2` against the data rows, field by field, with
+`cega [fast]`. Written by `Computation/Shifted/residual-modules.py`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Shifted.Zero
+
+/-- The weighted columns of source `2` at the fields `2` to `3`. -/
+theorem stageLit2_check1 : ∀ a : Fin 25, 2 ≤ a.val → a.val < 4 →
+    resStageCheck residualData stageLit2 2 a = true := by
+  cega [fast, batch := 1]
+
+end NavierStokes.Nonuniqueness.Shifted.Zero

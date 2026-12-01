@@ -1,0 +1,184 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "eigenpair",
+  "object": "the raw approximate unstable eigenpair (v-bar, q-bar, lambda-bar) of the linearized operator, odd in z, before the normalization of Step 2",
+  "loader": {
+    "call": "from_mat_file(\"../data/external/up_eig.mat\", 1; domain=\"frequency\")",
+    "file": "src/My_Vector.jl",
+    "boundarySet": 1
+  },
+  "coordinates": "physical radius = scl_fac * tan(beta), beta in [0, pi/2); the physical velocity and pressure are cos(beta) times the stored fields (docs/technical_notes/ns_terms.md, section 2)",
+  "normalization": "raw: Step 2 of the authors' notebooks divides velocity and pressure by the L2 norm of the velocity (docs/data.md)",
+  "trust": "Literal inputs only; no residual, stability, eigenpair or inverse bound. The bases and normalizations are those of the authors' loader and documents, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "up_eig.mat": "0418522c863238ae3ccf03b9a3f892b49ba13d81bebb6ee5cfef47d6b57c230a"
+  },
+  "components": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the radial component of the velocity, on the family Y of the vector spherical harmonics",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "P_{2l+1}(cos theta)"
+      },
+      "equations": "(5.15) and the two displays before (5.19), where entry `(m, l)` is the coefficient `B^{v,Y}_{m+1,l+1}` of `Y_{2l+1}`"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "block": 150,
+      "role": "the polar component of the velocity, on the family X with the angular factor `-S_l'`",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "-d/dtheta P_{2l+1}(cos theta)"
+      },
+      "note": "The loader replaces these stored coefficients by the divergence-free ones that it computes from `u1` (`set_div_free!`); every notebook loads the file that way, so the computation of the paper does not read the stored `u2` coefficients.",
+      "equations": "(5.15) and (5.19), where entry `(m, l)` is `-B^{v,X}_{m+1,l+1}`, the coefficient of `X_{2l+1}` with the other sign, and `M + 1` rows are needed"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the azimuthal component of the velocity, the family Z, in a sine basis of the same span",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "sin((2l+2) theta)"
+      },
+      "equations": "(5.15), which expands the azimuthal component in `Z_2`, `Z_4` and so on; the table has the sine basis of the same span"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the pressure",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "cos((2l+1) theta)"
+      },
+      "equations": "Section 5.4, the pressure `q` of the eigenvalue problem, compactified"
+    }
+  },
+  "arrays": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f8fc90f656183b2c211d89b557cb42ce6f96e5a7a7b88dab16d1b30453b3a11e",
+      "rationalSHA256": "4735b5d2aa55ad09d34f5a783de22081b582ce35cf250542d2b59c465478612f",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_eig.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.u1"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "becf4ccb98342aab0a97a49c5d9ef4114e89a9f00c91f16113b3e4fd35bbbc1c",
+      "rationalSHA256": "fa2f5e14a407da732a41bee7753164f4347c91721d92451f219f6f169759797b",
+      "bytes": 767550,
+      "block": 150,
+      "source": "up_eig.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.u2"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f85b529b3b140c72f1d36be0f18866fff4f3ec6a68bd8c9f5ec622030449ecbd",
+      "rationalSHA256": "974ea39afe6de1bd8c96a82ec87b6dea58d57989919ca186e709c631e1f9dfc2",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_eig.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.u3"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b2cfbf5882e0c47eb6a2e944bba20b2f67bbf03d7d4f1e851952108485fa1186",
+      "rationalSHA256": "5e60ff210a287f9b34984e1b62bfedbe293bd35d329d61cb7dfb7b72717ceca1",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_eig.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.p"
+    }
+  },
+  "scalars": {
+    "scl_fac": {
+      "source": "up_eig.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.scale"
+    },
+    "lambda": {
+      "source": "up_eig.mat",
+      "variable": "lambda",
+      "word": "bfbcf837864c65ba",
+      "value": "-4077108353970909/36028797018963968",
+      "decimal": "-0.1131624892117519",
+      "role": "the raw candidate eigenvalue, in the stationary elliptic convention, where a negative value is growth; Step 2 corrects it, and the bound (4.67) is on the corrected value",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Eigenpair.eigenvalue"
+    }
+  },
+  "metadata": {
+    "up_eig.mat": {
+      "bytes": 1401060,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even"
+    }
+  }
+}

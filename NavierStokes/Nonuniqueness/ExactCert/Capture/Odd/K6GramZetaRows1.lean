@@ -1,0 +1,50 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.ExactCert.Capture.Odd.K6GramZetaData
+public import CAS.Numerics.Tactic
+public meta import NavierStokes.Nonuniqueness.ExactCert.Capture.Odd.K6GramZetaData
+
+/-!
+# Gram rows `8` to `16` of the scaled eigenvectors C̃, odd certificate of (4.75)
+
+## Motivation
+
+Are the stored Gram rows `8` to `16` the exact products?
+
+## The idea
+
+The kernel computes each row again from the stored columns and compares.
+
+## Main results
+
+* `oddK6GzRows_eq_1` (one example).
+
+## Relations
+
+`oddK6GzRows` (`K6GramZetaData.lean`); `K6.lean` joins the rows.
+
+## What stays open
+
+Nothing beyond the checks. Written by `Computation/Exact/generate-ball-capture.py`; do not edit.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Exact.November
+
+open CAS.Numerics NavierStokes.Nonuniqueness.Ball
+
+/-- The Gram rows `8 ≤ i < 17` are the exact packed products. -/
+theorem oddK6GzRows_eq_1 : ∀ i : Fin 25, 8 ≤ i.val → i.val < 17 →
+    oddK6GzRows i.val = packedMatMulRow 234
+      (fun (i : Fin 25) (k : Fin 1260) ↦ oddK6Cnum k i * 2 ^ oddCapP k)
+      (fun (k : Fin 1260) (j : Fin 25) ↦ oddK6Cnum k j * 2 ^ oddCapP k) i := by
+  cega [fast, batch := 25]
+
+end NavierStokes.Nonuniqueness.Exact.November

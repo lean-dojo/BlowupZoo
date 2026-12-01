@@ -1,0 +1,194 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+
+import Euler.Analysis.Energy.Coercivity.DNSelection
+import Mathlib.Analysis.InnerProductSpace.Calculus
+
+public import Euler.Transverse.Endpoint.Velocity
+public import Euler.Transverse.Activation.Trial
+import CAS.Continuum.Interval.Inclusion.Elementary
+import CAS.ExactTactic
+import Mathlib.Tactic.Inclusion.Extension.Core.Core
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+
+/-!
+# Selecting the activation endpoint
+
+The terminal displacement of the primary transverse coefficient on the history interval is chosen as
+in §4.2. The stationary path with prescribed endpoint solves the homogeneous problem of §3.2 and
+§3.4. Its endpoint map `Λ` is the Dirichlet-to-Neumann operator of that problem; it is positive, and
+`activation_endpoint_norm` bounds its norm by a multiple of `h`. The case analysis of §4.2 then
+gives an endpoint whose corrected velocity `η_t - M η` has `q`-component `1` and nonpositive
+`p`-component.
+
+## Main definitions
+
+* `activationConstant`: the constant `4 + 64 CM² + 2 CH` in the bound on `‖Λ‖`.
+* `terminalPerturbation`: the terminal matrix `Rᵀ M(T) R - h q pᵀ`.
+
+## Main results
+
+* `corrected_velocity_tangent`: a path tangent to the moving plane has tangent corrected
+  velocity `η_t - M η`.
+* `exists_activation_endpoint`: the choice of the activation endpoint.
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+  Sections 3.2, 3.4 and 4.2.
+* F. Zheng, *Finite-time blowup of the Euler equation without forcing*,
+  [arXiv:2610.02509v1](https://arxiv.org/abs/2610.02509v1). Section 6.3.
+-/
+
+public section
+
+noncomputable section
+
+
+namespace Euler.TransverseActivationSelection
+
+open MeasureTheory Set InnerProductSpace ContinuousLinearMap Euler.InitialTimePrimitive
+  Euler.VolterraConvolution Euler.TransverseEndpointEnergy Euler.TransverseEndpointVelocity
+  Euler.TransverseActivationTrial Euler.DNSelection
+
+variable {U E V : Type*}
+  [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+
+/-- The activation constant `4 + 64 CM² + 2 CH` in the endpoint-energy bound. -/
+@[expose] def activationConstant (CM CH : ℝ) : ℝ := 4 + 64 * CM ^ 2 + 2 * CH
+
+/-- The terminal matrix `Rᵀ M(T) R - h q pᵀ`: the parent velocity gradient at the activation time
+in the plane `R`, minus the prescribed shear `h q pᵀ`. -/
+@[expose] def terminalPerturbation (T : ℝ) (hT : 0 ≤ T) (R : V →ₗᵢ[ℝ] E)
+    (M : C(Icc (0 : ℝ) T, E →L[ℝ] E)) (p q : V) (h : ℝ) : V →L[ℝ] V :=
+  R.toContinuousLinearMap.adjoint.comp
+    ((M ⟨T, hT, le_rfl⟩).comp R.toContinuousLinearMap) - h • rankOne ℝ q p
+
+/-- If `η` stays orthogonal to `m` and `m_t = -Mᵀ m`, then the corrected velocity `η_t - M η` is
+orthogonal to `m`. -/
+theorem corrected_velocity_tangent (T : ℝ) (hT : 0 < T)
+    (m m₁ : C(Icc (0 : ℝ) T, E))
+    (M : C(Icc (0 : ℝ) T, E →L[ℝ] E))
+    (hdm : ∀ t : Icc (0 : ℝ) T,
+      HasDerivWithinAt (extendPath T hT.le m) (m₁ t) (Icc (0 : ℝ) T) t)
+    (hRay : ∀ t, m₁ t = -(M t).adjoint (m t))
+    (η v : ℝ → E)
+    (hdη : ∀ t : Icc (0 : ℝ) T, HasDerivWithinAt η (v t) (Icc (0 : ℝ) T) t)
+    (htan : ∀ t : Icc (0 : ℝ) T, ⟪m t, η t⟫_ℝ = 0)
+    (t : Icc (0 : ℝ) T) : ⟪m t, v t - M t (η t)⟫_ℝ = 0 := by
+  have hd := (hdm t).inner ℝ (hdη t)
+  have hz : HasDerivWithinAt (fun s ↦ ⟪extendPath T hT.le m s, η s⟫_ℝ)
+      (0 : ℝ) (Icc (0 : ℝ) T) t := by
+    apply (hasDerivWithinAt_const (t : ℝ) (Icc (0 : ℝ) T) (0 : ℝ)).congr_of_mem _ t.property
+    intro s hs
+    simpa only [extendPath, projIcc_of_mem hT.le hs] using htan ⟨s, hs⟩
+  have he := (hd.derivWithin ((uniqueDiffOn_Icc hT) t t.property)).symm.trans
+    (hz.derivWithin ((uniqueDiffOn_Icc hT) t t.property))
+  simp only [extendPath, projIcc_of_mem hT.le t.property, hRay,
+    inner_neg_left, adjoint_inner_left, inner_sub_right] at he ⊢
+  linarith only [he]
+
+/-- The choice of the activation endpoint (§4.2). If the terminal matrix
+`B = terminalPerturbation` has norm at most `ε h` and `⟪B p, p⟫ < 0`, there is an endpoint `Y`
+whose stationary path `η` runs from `0` to `R Y`, has continuous velocity `v`, and whose corrected
+velocity `w = v - M η` is tangent, with `⟪w T, R q⟫ = 1`, `-8 (C + 1) ≤ ⟪w T, R p⟫ ≤ 0` and
+`‖Y‖ ≤ 8 (C + 1) / h`, where `C = activationConstant CM CH`. -/
+theorem exists_activation_endpoint
+    (T : ℝ) (hT : 0 < T)
+    (Q Q₁ : C(Icc (0 : ℝ) T, U →L[ℝ] E))
+    (c : ℝ) (hc : 0 < c) (hQ : ∀ t x, c * ‖x‖ ^ 2 ≤ ‖Q t x‖ ^ 2)
+    (hdQ : ∀ t : Icc (0 : ℝ) T,
+      HasDerivWithinAt (extendPath T hT.le Q) (Q₁ t) (Icc (0 : ℝ) T) t)
+    (m m₁ : C(Icc (0 : ℝ) T, E)) (hne : ∀ t, m t ≠ 0)
+    (hdm : ∀ t : Icc (0 : ℝ) T,
+      HasDerivWithinAt (extendPath T hT.le m) (m₁ t) (Icc (0 : ℝ) T) t)
+    (hm : ∀ t x, ⟪m t, Q t x⟫_ℝ = 0)
+    (hRange : ∀ t η, ⟪m t, η⟫_ℝ = 0 → ∃ x : U, Q t x = η)
+    (R : V →ₗᵢ[ℝ] E) (hR : ∀ Y, ⟪m ⟨T, hT.le, le_rfl⟩, R Y⟫_ℝ = 0)
+    (H : C(Icc (0 : ℝ) T, E →L[ℝ] E)) (hHs : ∀ t, (H t).IsSymmetric)
+    (K : ℝ) (hK : 0 ≤ K) (hH : ∀ t x, ⟪H t x, x⟫_ℝ ≤ K * ‖x‖ ^ 2)
+    (hsmall : K * (T ^ 2 / 2) ≤ 1 / 2)
+    (M : C(Icc (0 : ℝ) T, E →L[ℝ] E))
+    (hRay : ∀ t, m₁ t = -(M t).adjoint (m t))
+    (h CM CH ε : ℝ) (hh : 0 < h) (hLayer : 1 ≤ h * T)
+    (hCM : 0 ≤ CM) (hCH : 0 ≤ CH) (hε : 0 ≤ ε)
+    (hM : ∀ t, ‖M t‖ ≤ CM * h) (hHnorm : ‖H‖ ≤ CH * h ^ 2)
+    (p q : V) (hp : ‖p‖ = 1) (hq : ‖q‖ = 1) (hpq : ⟪p, q⟫_ℝ = 0)
+    (hεsmall : 16 * (activationConstant CM CH + 1) * ε ≤ 1)
+    (hB : ‖terminalPerturbation T hT.le R M p q h‖ ≤ ε * h)
+    (hBpp : ⟪terminalPerturbation T hT.le R M p q h p, p⟫_ℝ < 0) :
+    ∃ Y : V,
+      let L := activationTrial T hT.le m m₁ hne R.toContinuousLinearMap h
+      let u := endpointDerivative T hT.le (fun t ↦ m t) H K hK hH hsmall L Y
+      let η := initialRealPrimitive T u
+      let v := physicalVelocityPath T hT.le Q Q₁ c hc hQ H u
+      let w := fun t ↦ v t - extendPath T hT.le M t (η t)
+      η 0 = 0 ∧ η T = R Y ∧ Continuous v ∧
+      (∀ t : Icc (0 : ℝ) T, HasDerivWithinAt η (v t) (Icc (0 : ℝ) T) t) ∧
+      (∀ t : Icc (0 : ℝ) T, ⟪m t, w t⟫_ℝ = 0) ∧
+      ⟪w T, R q⟫_ℝ = 1 ∧
+      -8 * (activationConstant CM CH + 1) ≤ ⟪w T, R p⟫_ℝ ∧
+      ⟪w T, R p⟫_ℝ ≤ 0 ∧
+      ‖Y‖ ≤ 8 * (activationConstant CM CH + 1) / h := by
+  let L := activationTrial T hT.le m m₁ hne R.toContinuousLinearMap h
+  let Λ := dirichletToNeumann T hT.le (fun t ↦ m t) H K hK hH hsmall L
+  let B := terminalPerturbation T hT.le R M p q h
+  have hΛ : Λ.IsPositive :=
+    dirichletToNeumann_positive T hT.le (fun t ↦ m t) H K hK hH hsmall hHs L
+  have hΛnorm : ‖Λ‖ ≤ activationConstant CM CH * h :=
+    activation_endpoint_norm T hT.le m m₁ hne R.toContinuousLinearMap hdm h hh hLayer
+      R.norm_toContinuousLinearMap_le CM CH hCM hCH M hRay hM H hHs hHnorm K hK hH hsmall
+  have hC : 1 ≤ activationConstant CM CH := by cas
+  obtain ⟨yp, yq, hwq, hwpl, hwpu, hY⟩ :=
+    select_endpoint_hilbert Λ B p q (activationConstant CM CH) ε h hΛ hp hq hpq
+      hC hε hh hεsmall hΛnorm hB hBpp
+  let Y := yp • p + yq • q
+  let u := endpointDerivative T hT.le (fun t ↦ m t) H K hK hH hsmall L Y
+  let η := initialRealPrimitive T u
+  let v := physicalVelocityPath T hT.le Q Q₁ c hc hQ H u
+  let w := fun t ↦ v t - extendPath T hT.le M t (η t)
+  have hLt : ∀ Z t, ⟪m t, initialPrimitive T hT.le (L Z) t⟫_ℝ = 0 :=
+    activationTrial_tangent T hT.le m m₁ hne R.toContinuousLinearMap hdm h
+  have hLT : ∀ Z, initialPrimitive T hT.le (L Z) ⟨T, hT.le, le_rfl⟩ = R Z :=
+    activationTrial_terminal T hT.le m m₁ hne R.toContinuousLinearMap hdm h hLayer hR
+  have hηT : η T = R Y :=
+    (endpointDisplacement_terminal T hT.le (fun t ↦ m t) H K hK hH hsmall L Y).trans (hLT Y)
+  have hdη : ∀ t : Icc (0 : ℝ) T, HasDerivWithinAt η (v t) (Icc (0 : ℝ) T) t :=
+    endpointDisplacement_hasDerivWithinAt T hT.le Q Q₁ c hc hQ H hdQ hT
+      (fun t ↦ m t) hm hRange K hK hH hsmall L hLt Y
+  have hηtan : ∀ t : Icc (0 : ℝ) T, ⟪m t, η t⟫_ℝ = 0 :=
+    endpointDisplacement_tangent T hT.le (fun t ↦ m t) H K hK hH hsmall L hLt Y
+  have hvt : R.toContinuousLinearMap.adjoint (v T) = Λ Y :=
+    (dirichletToNeumann_eq_terminal_velocity T hT.le Q Q₁ c hc hQ H hdQ hT
+      (fun t ↦ m t) hm hRange K hK hH hsmall L R.toContinuousLinearMap hLt hLT Y).symm
+  have hwt : R.toContinuousLinearMap.adjoint (w T) =
+      Λ Y - B Y - (h * ⟪p, Y⟫_ℝ) • q := by
+    dsimp only [w]
+    rw [map_sub, hvt, hηT]
+    simp only [B, terminalPerturbation, sub_apply, comp_apply, smul_apply, rankOne_apply,
+      smul_smul, extendPath, projIcc_of_mem hT.le (show T ∈ Icc (0 : ℝ) T from ⟨hT.le, le_rfl⟩)]
+    abel
+  have hwcoord (z : V) : ⟪w T, R z⟫_ℝ =
+      ⟪Λ Y - B Y - (h * ⟪p, Y⟫_ℝ) • q, z⟫_ℝ := by
+    change ⟪w T, R.toContinuousLinearMap z⟫_ℝ = _
+    rw [← R.toContinuousLinearMap.adjoint_inner_left, hwt]
+  refine ⟨Y, initialRealPrimitive_initial T u, hηT,
+    physicalVelocityPath_continuous T hT.le Q Q₁ c hc hQ H u, hdη, ?_, ?_, ?_, ?_, hY⟩
+  · intro t
+    simpa only [w, extendPath, projIcc_of_mem hT.le t.property] using
+      corrected_velocity_tangent T hT m m₁ M hdm hRay η v hdη hηtan t
+  · exact (hwcoord q).trans hwq
+  · exact (hwcoord p).symm ▸ hwpl
+  · exact (hwcoord p).symm ▸ hwpu
+
+end Euler.TransverseActivationSelection

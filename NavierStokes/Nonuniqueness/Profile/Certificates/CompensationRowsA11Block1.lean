@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Profile.PublishedCompensationData
+
+-- Runtime producers for cega [fast] when cega.nativeCertificates is enabled.
+meta import NavierStokes.Nonuniqueness.Profile.PublishedCompensationData -- shake: keep
+
+/-!
+# Exact compensation coefficient row sums: A11, rows 30 to 59
+
+Each generated exact dyadic row sum is checked against all 150 decoded source
+coefficients of its row with `cega [fast]`. No floating-point computation occurs
+in the proofs.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.SpectralProfile
+
+open scoped BigOperators
+
+/-- Exact row-sum block 1 for the A11 coefficient array. -/
+def publishedCompensationRowBlockA11_1 : Fin 30 → ℚ :=
+  ![490380332762087607849 / 37778931862957161709568,
+    1849229216791657605883 / 151115727451828646838272,
+    180699177634916216565 / 18889465931478580854784,
+    715261940153801633269 / 75557863725914323419136,
+    919643160025611306671 / 151115727451828646838272,
+    536710526295530729411 / 75557863725914323419136,
+    3510276418139754494231 / 604462909807314587353088,
+    421905721057797446069 / 75557863725914323419136,
+    973751918761909993429 / 151115727451828646838272,
+    358645902818362723265 / 75557863725914323419136,
+    215696382693409935037 / 37778931862957161709568,
+    173397683984512607613 / 37778931862957161709568,
+    67829110935132213569 / 18889465931478580854784,
+    543140858829702127125 / 151115727451828646838272,
+    201118241511034014195 / 75557863725914323419136,
+    238867809190205294797 / 75557863725914323419136,
+    413984564365391605911 / 151115727451828646838272,
+    194665769208165900705 / 75557863725914323419136,
+    3470751023307303548039 / 1208925819614629174706176,
+    368547758855495411085 / 151115727451828646838272,
+    761804584446965722653 / 302231454903657293676544,
+    38967304569959340243 / 18889465931478580854784,
+    1977043189407559315929 / 1208925819614629174706176,
+    309502194650127410647 / 151115727451828646838272,
+    125186139688402536669 / 75557863725914323419136,
+    542020344194977654649 / 302231454903657293676544,
+    262960489026861067833 / 151115727451828646838272,
+    7151860273907481073597 / 4835703278458516698824704,
+    142045736010760527991 / 75557863725914323419136,
+    3177162881991846079615 / 2417851639229258349412352]
+
+/-- Every row sum of block 1 agrees exactly with its full decoded A11 source row. -/
+theorem publishedCompensation_row_sum_A11Block1 (i : Fin 30) :
+    (∑ l : Fin 150,
+      |publishedCompensationCoefficient 0 ⟨30 + i.val, by have := i.isLt; omega⟩ l|) =
+        publishedCompensationRowBlockA11_1 i := by
+  have h : ∀ i : Fin 30, (∑ l : Fin 150,
+      |publishedCompensationCoefficient 0 ⟨30 + i.val, by have := i.isLt; omega⟩ l|) =
+        publishedCompensationRowBlockA11_1 i := by
+    cega [fast, batch := 1]
+  exact h i
+
+end NavierStokes.SpectralProfile

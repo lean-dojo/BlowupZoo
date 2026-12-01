@@ -1,0 +1,142 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "ball-eigenpairs",
+  "object": "the retained generalized eigenpairs (nu_j, psi_j) of Q on the ball of radius 32, 18 even and 25 odd, in the authors' packed Bessel basis",
+  "loader": {
+    "call": "read_matrix(\"../data/external/eig.mat\", ...)",
+    "file": "src/Matrix_Func.jl",
+    "boundarySet": null
+  },
+  "coordinates": "the modes b_p are the natural-traction Stokes modes of the ball of radius 32; their order is that of the authors' packing (src/My_Bessel.jl, src/My_Assembly.jl) and is not recorded in the file",
+  "normalization": "V^T B V is the identity up to the defect that Step 4A bounds, with B_pp = (eta_2 + (alpha_p / 32)^2) |b_p|^2 and eta_2 = 0.005 (docs/paper_code_map.md, section 3)",
+  "trust": "Literal inputs only; no eigenvalue, orthogonality or capture bound. The basis and the normalization are those of the authors' documents, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "eig.mat": "9ac06dbaf86e112bb2d71c4d59f2a4ff3fe773cfe2d20814198a4925aad80133"
+  },
+  "components": {
+    "eig_val_even": {
+      "shape": [
+        18,
+        1
+      ],
+      "block": 18,
+      "role": "the retained even eigenvalues, the paper's `lambda-bar_j^U`, in decreasing order",
+      "entry": "entry `j` of the one row is the eigenvalue `nu_j`",
+      "equations": "Section 6.3 and (6.6), the eigenvalue problem of `Q` on `V_N`; (4.13), (4.14) and (4.45) use the retained pairs"
+    },
+    "eig_vec_even": {
+      "shape": [
+        1257,
+        18
+      ],
+      "block": 18,
+      "role": "the coordinates `V` of the retained even eigenfunctions, `psi_j = sum_p V[p, j] b_p`",
+      "entry": "entry `(p, j)` is the coordinate of the retained eigenfunction `psi_j` on the raw mode `b_p` of the packed Bessel basis of the ball",
+      "equations": "Section 6.3 and (6.6), the eigenvalue problem of `Q` on `V_N`; (4.13), (4.14) and (4.45) use the retained pairs"
+    },
+    "eig_val_odd": {
+      "shape": [
+        25,
+        1
+      ],
+      "block": 25,
+      "role": "the retained odd eigenvalues, the paper's `lambda-bar_j^v`, in decreasing order",
+      "entry": "entry `j` of the one row is the eigenvalue `nu_j`",
+      "equations": "Section 6.3 and (6.6), the eigenvalue problem of `Q` on `V_N`; (4.13), (4.14) and (4.45) use the retained pairs"
+    },
+    "eig_vec_odd": {
+      "shape": [
+        1260,
+        25
+      ],
+      "block": 25,
+      "role": "the coordinates `V` of the retained odd eigenfunctions, `psi_j = sum_p V[p, j] b_p`",
+      "entry": "entry `(p, j)` is the coordinate of the retained eigenfunction `psi_j` on the raw mode `b_p` of the packed Bessel basis of the ball",
+      "equations": "Section 6.3 and (6.6), the eigenvalue problem of `Q` on `V_N`; (4.13), (4.14) and (4.45) use the retained pairs"
+    }
+  },
+  "arrays": {
+    "eig_val_even": {
+      "shape": [
+        18,
+        1
+      ],
+      "words": 18,
+      "hexSHA256": "5d240a4107341d257fdab3d56cb18bc8f89cef3e5483d7373e53f442751091f2",
+      "rationalSHA256": "161a5a6b1de4d3dfa0dcde2af1ec5ce64f2df35759736e2e4bb4c18374728ec0",
+      "bytes": 306,
+      "block": 18,
+      "source": "eig.mat",
+      "variable": "eig_val_even",
+      "component": "eig_val_even",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs.evenValues"
+    },
+    "eig_vec_even": {
+      "shape": [
+        1257,
+        18
+      ],
+      "words": 22626,
+      "hexSHA256": "c492f05ebe56f50237c686cd58f448f888f07074313bd128f6bf74482fcdf7c5",
+      "rationalSHA256": "166ecaeb65b74b406837c2a7209b1d842dc3fd9f3672d1639177c0d70df364d0",
+      "bytes": 384642,
+      "block": 18,
+      "source": "eig.mat",
+      "variable": "eig_vec_even",
+      "component": "eig_vec_even",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs.evenVectors"
+    },
+    "eig_val_odd": {
+      "shape": [
+        25,
+        1
+      ],
+      "words": 25,
+      "hexSHA256": "cde68dd0a5156f894da268d12786f47816b0b4e86542a51cac550bb5fb871067",
+      "rationalSHA256": "1474084386fc80829ca4c726996336a8bdd101e71d4e31553ca7c88aaa199a5b",
+      "bytes": 425,
+      "block": 25,
+      "source": "eig.mat",
+      "variable": "eig_val_odd",
+      "component": "eig_val_odd",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs.oddValues"
+    },
+    "eig_vec_odd": {
+      "shape": [
+        1260,
+        25
+      ],
+      "words": 31500,
+      "hexSHA256": "1fc612deb4656de425b3c3e20a20af526f770bcd7261cf77ceadac3e02fed21a",
+      "rationalSHA256": "0c08f1dfd3d4c8f03f99e8da35dd70db947d4ca9e47c2d523ec7cb682455cd47",
+      "bytes": 535500,
+      "block": 25,
+      "source": "eig.mat",
+      "variable": "eig_vec_odd",
+      "component": "eig_vec_odd",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.BallEigenpairs.oddVectors"
+    }
+  },
+  "scalars": {},
+  "metadata": {
+    "eig.mat": {
+      "bytes": 435912
+    }
+  }
+}

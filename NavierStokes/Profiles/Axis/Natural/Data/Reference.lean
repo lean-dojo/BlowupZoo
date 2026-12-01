@@ -1,0 +1,256 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import NavierStokes.Profiles.Axis.Natural.Data.Bridge
+public import NavierStokes.Profiles.Axis.Natural.Series
+
+/-!
+# The natural axis reference profile
+
+The reference profile is the image of the unit datum under the natural resolvent of
+`Profiles/Axis/Coefficients/Resolvent.lean`. Its coefficient recurrence identifies its
+evaluation with the comparison series `f₀(Yχ)` of Section B.3. Uniform estimates for the
+nonlinear profiles of Proposition B.2 then keep the profile positive and keep its logarithmic
+slope above a strict margin at one common parameter scale, as used in Proposition B.3.
+
+## Main definitions
+
+* `stabilityScale`: the parameter threshold for the value and slope estimates.
+
+## Main results
+
+* `referenceCoefficients_profile_eq_series`: the reference profile is the comparison series.
+* `positive_of_uniformMixedError`: nearby profiles stay positive.
+* `log_slope_of_uniformMixedError`: nearby profiles keep the slope margin.
+
+## References
+
+* OpenAI, *Finite time blowup for Navier–Stokes*,
+  [PDF](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
+  The proof of Proposition B.2: `Φ₀ = (1 + T)⁻¹ 1 = f₀(Yχ)`; the proof of Proposition B.3:
+  `Φ ≥ c₀ > 0` from (B.11) and (B.13), and `p₁ > 2.3` at `Y = 4`.
+-/
+
+public section
+
+noncomputable section
+
+namespace NavierStokes.AxisReference
+
+open Set AxisCoefficientSpace AxisWeightEstimates NaturalAxisBridge
+open scoped BigOperators Topology ContDiff
+
+
+/-- The constructed resolvent has the factorial coefficients of the regular Bessel-type
+reference. The recurrence is derived from the resolvent equation `R + Q R = e` rather than
+postulated: `Q` has zero constant coefficient, and for radially constant `χ` it raises the radial
+degree by one and divides by the radial divisor. -/
+private theorem reference_coefficient (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (χ e : AxisSpace I ε) (hχ : RadiallyConstant I ε χ)
+    (he : RadiallyConstant I ε e) {η : ℝ} (hη : η ∈ I.interval)
+    (he0 : coefficient I (weight ε) e 0 η = 1) (n : ℕ) :
+    coefficient I (weight ε) (AxisResolvent.naturalResolvent I hε χ e) n η =
+      (-coefficient I (weight ε) χ 0 η / 2) ^ n /
+        ((n.factorial : ℝ) * ((n + 1).factorial : ℝ)) := by
+  have heq : ∀ n, coefficient I (weight ε) (AxisResolvent.naturalResolvent I hε χ e) n η +
+      coefficient I (weight ε) (AxisResolvent.naturalOperator I hε χ
+        (AxisResolvent.naturalResolvent I hε χ e)) n η = coefficient I (weight ε) e n η := by
+    intro n
+    have h := congrArg (fun A : AxisSpace I ε ↦ coefficient I (weight ε) A n η)
+      (AxisResolvent.naturalResolvent_equation I hε χ e)
+    simp only [coefficient, Submodule.coe_add, jet_add] at h
+    exact h
+  have hQ0 : ∀ A, coefficient I (weight ε) (AxisResolvent.naturalOperator I hε χ A) 0 η = 0 := by
+    intro A
+    simp only [AxisResolvent.naturalOperator, _root_.smul_apply,
+      ContinuousLinearMap.comp_apply, coefficient, Submodule.coe_smul, jet_smul]
+    have hz := AxisOperators.jet_regularInverse_zero I hε 2 (by norm_num)
+      (AxisOperators.product I hε χ A) 0 hη
+    dsimp only [AxisOperators.inputJet] at hz
+    rw [hz, mul_zero]
+  have hQs : ∀ A n, coefficient I (weight ε) (AxisResolvent.naturalOperator I hε χ A) (n + 1) η =
+      (1 / 2 : ℝ) * (coefficient I (weight ε) χ 0 η *
+        coefficient I (weight ε) A n η / radialDivisor 2 n) := by
+    intro A n
+    simp only [AxisResolvent.naturalOperator, _root_.smul_apply,
+      ContinuousLinearMap.comp_apply, coefficient, Submodule.coe_smul, jet_smul]
+    have hs := AxisOperators.jet_regularInverse_succ I hε 2 (by norm_num)
+      (AxisOperators.product I hε χ A) n 0 hη
+    dsimp only [AxisOperators.inputJet] at hs
+    rw [hs]
+    change (1 / 2 : ℝ) *
+        (coefficient I (weight ε) (AxisOperators.product I hε χ A) n η /
+          radialDivisor 2 n) = _
+    rw [coefficient_product_constant I hε χ A hχ n hη]
+    rfl
+  induction n with
+  | zero =>
+      have h := heq 0
+      rw [hQ0, add_zero, he0] at h
+      simpa using h
+  | succ n ih =>
+      have h := heq (n + 1)
+      rw [hQs, he (n + 1) (by omega) η hη] at h
+      rw [show coefficient I (weight ε) (AxisResolvent.naturalResolvent I hε χ e) (n + 1) η =
+        (-coefficient I (weight ε) χ 0 η / 2) *
+          coefficient I (weight ε) (AxisResolvent.naturalResolvent I hε χ e) n η /
+            radialDivisor 2 n by linear_combination h, ih]
+      have hf : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
+      have hn1 : (n : ℝ) + 1 ≠ 0 := by positivity
+      have hn2 : (n : ℝ) + 2 ≠ 0 := by positivity
+      simp only [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
+        radialDivisor, Nat.cast_ofNat, pow_succ]
+      field_simp ; ring
+
+/-- Evaluation of the reference equals the entire leading series at every real radius. In
+particular, the leading pair used by the nonlinear existence theorem has exactly this angular
+series. -/
+theorem referenceCoefficients_profile_eq_series (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) {η : ℝ} (hη : η ∈ I.interval) (Y : ℝ) :
+    AxisEvaluation.profile I ε (referenceCoefficients I hε χ d).1 (Y, η) =
+      AxisSeries.profile (inputValue I ε χ η) Y := by
+  change AxisEvaluation.profile I ε (AxisResolvent.naturalResolvent I hε χ d.one) (Y, η) =
+    AxisSeries.profile (coefficient I (weight ε) χ 0 η) Y
+  rw [AxisEvaluation.profile, AxisSeries.profile_eq_tsum]
+  apply tsum_congr
+  intro n
+  rw [reference_coefficient I hε χ d.one hd.chi_radial hd.one_radial
+    hη (hd.one_value η hη) n, ← mul_div_assoc, ← mul_pow]
+  congr 2
+  ring
+
+/-- The radial derivative of the reference profile equals the derivative of the scalar comparison
+series at `χ`. -/
+theorem referenceCoefficients_deriv_Y_eq (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) {η : ℝ} (hη : η ∈ I.interval) (Y : ℝ) :
+    deriv (fun y ↦ AxisEvaluation.profile I ε
+      (referenceCoefficients I hε χ d).1 (y, η)) Y =
+        deriv (AxisSeries.profile (inputValue I ε χ η)) Y := by
+  congr 2
+  funext y
+  exact referenceCoefficients_profile_eq_series I hε χ d hd hη y
+
+/-- For compatible data, a point `η` of the window at which the input has a value in `[0, 1]`,
+and `0 ≤ Y ≤ 4.1`, the profile of the reference coefficients is greater than `1/4` at `(Y, η)`.
+The lower bound concerns the reference constructed by the resolvent, not a separately declared
+comparison function. -/
+theorem referenceCoefficients_gt_quarter (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) {η Y : ℝ} (hη : η ∈ I.interval)
+    (hχ0 : 0 ≤ inputValue I ε χ η) (hχ1 : inputValue I ε χ η ≤ 1)
+    (hY0 : 0 ≤ Y) (hY1 : Y ≤ 41 / 10) :
+    1 / 4 < AxisEvaluation.profile I ε (referenceCoefficients I hε χ d).1 (Y, η) := by
+  rw [referenceCoefficients_profile_eq_series I hε χ d hd hη]
+  exact AxisSeries.profile_gt_quarter _ Y hχ0 hχ1 hY0 hY1
+
+/-- For `0.99 ≤ χ ≤ 1`, the reference profile has logarithmic slope `-8 ∂_Y Φ / Φ > 2.36`
+at `Y = 4`. -/
+theorem referenceCoefficients_log_slope_at_four (I : Window) {ε : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) {η : ℝ} (hη : η ∈ I.interval)
+    (hχ99 : 99 / 100 ≤ inputValue I ε χ η) (hχ1 : inputValue I ε χ η ≤ 1) :
+    236 / 100 <
+      -8 * deriv (fun y ↦ AxisEvaluation.profile I ε
+        (referenceCoefficients I hε χ d).1 (y, η)) 4 /
+          AxisEvaluation.profile I ε (referenceCoefficients I hε χ d).1 (4, η) := by
+  rw [referenceCoefficients_deriv_Y_eq I hε χ d hd hη,
+    referenceCoefficients_profile_eq_series I hε χ d hd hη]
+  exact AxisSeries.profile_log_slope_at_four _ hχ99 hχ1
+
+/-- Quantitative stability of the strict slope margin under simultaneous
+value and first-derivative errors of at most `1/1000`. -/
+private theorem log_slope_stability {v₀ v d₀ d : ℝ}
+    (hv₀ : 1 / 4 < v₀) (hvalue : |v - v₀| ≤ 1 / 1000)
+    (hderiv : |d - d₀| ≤ 1 / 1000) (hslope : 236 / 100 < -8 * d₀ / v₀) :
+    1 / 8 < v ∧ 23 / 10 < -8 * d / v := by
+  have hv : 1 / 8 < v := by grind
+  refine ⟨hv, ?_⟩
+  have hvpos : 0 < v := by linarith
+  have hv₀pos : 0 < v₀ := by linarith
+  rw [lt_div_iff₀ hvpos]
+  rw [lt_div_iff₀ hv₀pos] at hslope
+  have he0 := (abs_le.mp hvalue).2
+  have he1 := (abs_le.mp hderiv).2
+  nlinarith
+
+/-- This explicit threshold controls both values and first radial derivatives
+on `|Y|≤5`, uniformly over the parameter interval. -/
+def stabilityScale (ε K : ℝ) : ℝ :=
+  1 + 500 * (AxisEvaluation.jetBound ε 5 0 0 + AxisEvaluation.jetBound ε 5 1 0) * K
+
+/-- Above the stability scale, the profile value and radial derivative errors are at most
+`1/1000` on `|Y| ≤ 5`. -/
+theorem value_deriv_error_le (I : Window) {ε K Λ : ℝ} (hε : 0 < ε) (hK : 0 ≤ K)
+    (hΛ : stabilityScale ε K ≤ Λ) {Φ u Φ₀ u₀ : ℝ × ℝ → ℝ}
+    (herr : UniformMixedError I ε (K / (2 * Λ)) Φ u Φ₀ u₀)
+    {p : ℝ × ℝ} (hY : |p.1| ≤ 5) (hη : p.2 ∈ Ioo I.left I.right) :
+    |Φ p - Φ₀ p| ≤ 1 / 1000 ∧ |partialY Φ p - partialY Φ₀ p| ≤ 1 / 1000 := by
+  have hC₀ := AxisEvaluation.jetBound_nonneg hε (by norm_num : (1 : ℝ) ≤ 5) 0 0
+  have hC₁ := AxisEvaluation.jetBound_nonneg hε (by norm_num : (1 : ℝ) ≤ 5) 1 0
+  -- A single lower bound on the scale makes both evaluation constants small enough.
+  have hscale : ∀ C, C ≤ AxisEvaluation.jetBound ε 5 0 0 + AxisEvaluation.jetBound ε 5 1 0 →
+      C * (K / (2 * Λ)) ≤ 1 / 1000 := by
+    intro C hC
+    have hsum := add_nonneg hC₀ hC₁
+    have hΛ' : 1 + 500 * (AxisEvaluation.jetBound ε 5 0 0 +
+        AxisEvaluation.jetBound ε 5 1 0) * K ≤ Λ := hΛ
+    have hΛpos : 0 < Λ := by nlinarith [mul_nonneg hsum hK]
+    rw [← mul_div_assoc, div_le_iff₀ (by positivity : 0 < 2 * Λ)]
+    nlinarith [mul_le_mul_of_nonneg_right hC hK]
+  constructor
+  · exact le_trans (by simpa only [mixedDerivative, iteratedDeriv_zero] using
+      (herr 5 (by norm_num) (by norm_num) 0 0 p hY hη).1)
+      (hscale _ (le_add_of_nonneg_right hC₁))
+  · exact le_trans (by simpa only [mixedDerivative, iteratedDeriv_zero, iteratedDeriv_one,
+      partialY] using (herr 5 (by norm_num) (by norm_num) 1 0 p hY hη).1)
+      (hscale _ (le_add_of_nonneg_left hC₀))
+
+/-- Uniform closeness to the reference preserves a positive margin
+on the full closed radial interval. -/
+theorem positive_of_uniformMixedError (I : Window) {ε K Λ : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) (hK : 0 ≤ K) (hΛ : stabilityScale ε K ≤ Λ)
+    {Φ u u₀ : ℝ × ℝ → ℝ}
+    (herr : UniformMixedError I ε (K / (2 * Λ)) Φ u
+      (AxisEvaluation.profile I ε (referenceCoefficients I hε χ d).1) u₀)
+    {Y η : ℝ} (hY0 : 0 ≤ Y) (hY1 : Y ≤ 41 / 10)
+    (hη : η ∈ Ioo I.left I.right)
+    (hχ0 : 0 ≤ inputValue I ε χ η) (hχ1 : inputValue I ε χ η ≤ 1) :
+    1 / 8 < Φ (Y, η) := by
+  have href := referenceCoefficients_gt_quarter I hε χ d hd
+    (show η ∈ I.interval from ⟨hη.1.le, hη.2.le⟩) hχ0 hχ1 hY0 hY1
+  have he := (value_deriv_error_le I hε hK hΛ herr
+    (p := (Y, η)) (by simpa only [abs_of_nonneg hY0] using (show Y ≤ 5 by linarith)) hη).1
+  have he' := (abs_le.mp he).1
+  linarith
+
+/-- The same scale preserves a strict slope greater than `2.3` wherever
+the parameter coefficient is at least `0.99`. -/
+theorem log_slope_of_uniformMixedError (I : Window) {ε K Λ : ℝ} (hε : 0 < ε)
+    (χ : AxisSpace I ε) (d : AxisContraction.AxisData (AxisSpace I ε))
+    (hd : CompatibleData I ε χ d) (hK : 0 ≤ K) (hΛ : stabilityScale ε K ≤ Λ)
+    {Φ u u₀ : ℝ × ℝ → ℝ}
+    (herr : UniformMixedError I ε (K / (2 * Λ)) Φ u
+      (AxisEvaluation.profile I ε (referenceCoefficients I hε χ d).1) u₀)
+    {η : ℝ} (hη : η ∈ Ioo I.left I.right)
+    (hχ99 : 99 / 100 ≤ inputValue I ε χ η) (hχ1 : inputValue I ε χ η ≤ 1) :
+    23 / 10 < -8 * partialY Φ (4, η) / Φ (4, η) := by
+  have hη' : η ∈ I.interval := ⟨hη.1.le, hη.2.le⟩
+  have href := referenceCoefficients_gt_quarter I hε χ d hd hη'
+    (by linarith : 0 ≤ inputValue I ε χ η) hχ1
+    (by norm_num : (0 : ℝ) ≤ 4) (by norm_num : (4 : ℝ) ≤ 41 / 10)
+  have hslope := referenceCoefficients_log_slope_at_four I hε χ d hd hη' hχ99 hχ1
+  have he := value_deriv_error_le I hε hK hΛ herr (p := (4, η)) (by norm_num) hη
+  exact (log_slope_stability href he.1 he.2 hslope).2
+
+end NavierStokes.AxisReference
+
+end

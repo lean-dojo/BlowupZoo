@@ -1,0 +1,2565 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "inverse-odd",
+  "object": "the 25 raw odd inverse trial fields Phi_j^v with their pressures and constraint multipliers",
+  "loader": {
+    "call": "from_mat_file(\"../data/external/phi_odd/up_phi_$(ind-1).mat\", 1; domain=\"frequency\")",
+    "file": "src/My_Vector.jl",
+    "boundarySet": 1
+  },
+  "coordinates": "physical radius = scl_fac * tan(beta), beta in [0, pi/2); the physical velocity and pressure are cos(beta) times the stored fields (docs/technical_notes/ns_terms.md, section 2)",
+  "normalization": "final; no sqrt(4*pi) coefficient conversion (the files' own record)",
+  "trust": "Literal inputs only; no residual, stability, eigenpair or inverse bound. The bases and normalizations are those of the authors' loader and documents, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "phi_odd/up_phi_0.mat": "2133055f4b12e2f60d86228ed01b37b41e9a89303af7ded9c24225ecd0f791a4",
+    "phi_odd/up_phi_1.mat": "8c0768955fa83e6866ebd36c3f9b89d3763673d9f08595c5b3c0d16ef360b810",
+    "phi_odd/up_phi_2.mat": "e71c9618a5e6891396828dd7772e70e0c110f1c5ce1a0cee5864f5fe58ad1361",
+    "phi_odd/up_phi_3.mat": "056b0d2d3c862c54d166dcfb5ea1f2e8842bb44365e1a39d8885fc147b82604c",
+    "phi_odd/up_phi_4.mat": "41c5d14e936aafbd4a53076a01252129f9182b855539b61d72b5f87d548c3233",
+    "phi_odd/up_phi_5.mat": "f63fcf10aee60de2bc659440f4c4158e9937bfffc1309bb80868fafcab99fd43",
+    "phi_odd/up_phi_6.mat": "95750728a3766b46789bd88c890bfca3457c2eb2f2f21d5802a7895e3c015110",
+    "phi_odd/up_phi_7.mat": "91c8e31cb23963b6e8a0039c8f00856dc5857fe89c6c2ff2446d61ccdc29bebd",
+    "phi_odd/up_phi_8.mat": "b8c210c5bf68db8adacb3c18816f6a279e37158cc73cfa3d9c0e407021fdec80",
+    "phi_odd/up_phi_9.mat": "468552270a05f23b084dca953189486bbb2eccb53f07e9e71aaaddf3b576dc02",
+    "phi_odd/up_phi_10.mat": "889d9bbac05c359ad5392712543fbd905858c3e1ce0dcf830b2a4a615208c085",
+    "phi_odd/up_phi_11.mat": "874a222c77e78bf660d4f251ac80a30c6cb30ab7d487cbe55b0f6c95367c97ef",
+    "phi_odd/up_phi_12.mat": "7470e91ff9f1e7b400dee903e140d870a243fbf0da17b312a926271a25e315dc",
+    "phi_odd/up_phi_13.mat": "94ede4917a775ce63d04f886029062d369d3f6594ade12d4aeb02c4c6ebced65",
+    "phi_odd/up_phi_14.mat": "f0fe17be8c56e216248148b6b78b056eaf4d2a5d69ab5fdc0b4d00cbc20068dd",
+    "phi_odd/up_phi_15.mat": "ff47a6ddb06873c86a6b4e3871d4ef54cf88707f77abe6484cb98ecdf242eeb5",
+    "phi_odd/up_phi_16.mat": "c81e563eaebc35345911acf056890b0b8ad5358cf2144839d3bc60966867c42f",
+    "phi_odd/up_phi_17.mat": "cdfb14f2d4c51b5b5df9ad3646764a548362499e5f686fb30cfc8463a8a197cc",
+    "phi_odd/up_phi_18.mat": "3c73f07080cf972dfb3af99d3b31dd93e9d4809c912e860656c330f6f2acf181",
+    "phi_odd/up_phi_19.mat": "fefffab85056ee56de8d74830b7dd146c972d2f2fee07401371016c3ea558f08",
+    "phi_odd/up_phi_20.mat": "1fe8a3c7b86ce69cdb454617adc24c34761dfa3f260378cbc1961bd67ce9cea2",
+    "phi_odd/up_phi_21.mat": "c34a97e456ff7cd8fffa827f06dc2f86002fcd66918f25b8ed219f431c35e96e",
+    "phi_odd/up_phi_22.mat": "e8137bab9ea0faeeb245020e84e4180182b2ca5f1c5acf0d54a2c6c38ae0612f",
+    "phi_odd/up_phi_23.mat": "171f13ba474669af699d9948afbf3bd2babe3b31a420b0f511eaa2e2c0e7c800",
+    "phi_odd/up_phi_24.mat": "9060477ccd999e9f6ac83347c6fff3c78aded61bc1410cf9d269660383a7f2b1"
+  },
+  "components": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the radial component of the velocity, on the family Y of the vector spherical harmonics",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "P_{2l+1}(cos theta)"
+      },
+      "equations": "Section 4.4 before (4.45) and Section 6.4, where the stored field is the raw trial `Phi_j^v` and the paper's inverse field is `phi_j^v = -P_v Phi_j^v`, with `P_v` the projection off the unit eigenfunction (`docs/paper_code_map.md`, section 1)"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "block": 150,
+      "role": "the polar component of the velocity, on the family X with the angular factor `-S_l'`",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "-d/dtheta P_{2l+1}(cos theta)"
+      },
+      "note": "The loader replaces these stored coefficients by the divergence-free ones that it computes from `u1` (`set_div_free!`); every notebook loads the file that way, so the computation of the paper does not read the stored `u2` coefficients.",
+      "equations": "Section 4.4 before (4.45) and Section 6.4, where the stored field is the raw trial `Phi_j^v` and the paper's inverse field is `phi_j^v = -P_v Phi_j^v`, with `P_v` the projection off the unit eigenfunction (`docs/paper_code_map.md`, section 1)"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the azimuthal component of the velocity, the family Z, in a sine basis of the same span",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "sin((2l+2) theta)"
+      },
+      "equations": "Section 4.4 before (4.45) and Section 6.4, where the stored field is the raw trial `Phi_j^v` and the paper's inverse field is `phi_j^v = -P_v Phi_j^v`, with `P_v` the projection off the unit eigenfunction (`docs/paper_code_map.md`, section 1)"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the pressure",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "cos((2l+1) theta)"
+      },
+      "equations": "Section 6.4, the pressure `q_j` of the odd inverse trial, with its stored sign"
+    }
+  },
+  "arrays": {
+    "j00.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "dae34bba44bba493c6f546c6c155b4961efd8f76a95cf97632175b106def705e",
+      "rationalSHA256": "a5e2a9f3134634ca2ced8ecd6d19b172517111de68f969d97ad610b86fd36a49",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.u1"
+    },
+    "j00.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "fdbee6bf28a5055dd371f8c31578d316c433bdaf652db53c29ead1e2acfeab6a",
+      "rationalSHA256": "d00afcdb99663615de109ee8146299756e868a189ddb6e35a073232dcfe88e47",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.u2"
+    },
+    "j00.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "9c12decb95f1ab1231c2b9f6e0545f4f4f05de4d9cb2eb49a0ddd15d1201034d",
+      "rationalSHA256": "a100ba220ef13c05e70e8cb645b69300bc6164f63246b463147cc1cc36085b69",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.u3"
+    },
+    "j00.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "744d7e4fa2ed982a5958709d90f69af51e68d0ba0b40a50a17ba1bbc7e06ff1e",
+      "rationalSHA256": "88c4cdc0f0a978b8c913780198bebfa817705f492c8e59905a5e158463080a67",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.p"
+    },
+    "j01.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "8e609780bcf205c7acf79d5052a7c22c9a9aa38057f37aa0d9edc520c7f20567",
+      "rationalSHA256": "99d1072c3a1ee9961ee7b7ed5023d1a8791b38fb4deff7dfddc98fcf8d0c51a7",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.u1"
+    },
+    "j01.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "e6f74d5f3c8accc48a4b9c9c3787fd7f8b98187e514af8a9dbfeb1b54892c424",
+      "rationalSHA256": "945d5649123803c7f26d06e42c3d93c49cad7c9a1503bd9f6b2e351c16d62666",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.u2"
+    },
+    "j01.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "4d7a36322248c7301d44d209da84111c64ef652029700aba4854eb0f2c5ede3e",
+      "rationalSHA256": "452dcc9f0bf2d647449753fd91befc5822bf4a4a9e6569fd3d98f7a9a5dd6f3a",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.u3"
+    },
+    "j01.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "1cf4f24eb844ca3a0d5e1c687118c7b7741e91077230f770dfd69312b36d3b11",
+      "rationalSHA256": "5df4028de55c14f911a93c7ae931f0d7ac8366a015f0de174bb5b4bf7a7455ec",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.p"
+    },
+    "j02.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "c098087720f2447951316dbda1a36443f59ccd235a06e48f7f68c0f45b1219ea",
+      "rationalSHA256": "b596cfe3ceeca2f1d3dd47d3bc8d5598bcec5b32127ab955d5e2f7961b0b8551",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.u1"
+    },
+    "j02.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "5e858abfeb2b894ff7973eda7e41ef5e1290db1f9c2297e58a2250933f122f89",
+      "rationalSHA256": "70107e9a36682e9de68dafff1220d5d52e47d877edef37ec6937cf91db4b6c35",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.u2"
+    },
+    "j02.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "8afbebd4b8c70853364f698e6099f6bfcb574a1e4fd9f424666081be8ce63db1",
+      "rationalSHA256": "bf16948e4b97b3ab18c6ebf7a4753adb71080ea79c3d885c59ec1297091d4b70",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.u3"
+    },
+    "j02.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "100a805ab86c58fbfe9d564f4b895cfa797bdf870c0cd3ce3cfaab3ee3a1fff6",
+      "rationalSHA256": "37059dc37d69e4ca4a8667c8789e7049c83a00c7ca38fbfcebf1a923aef8f283",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.p"
+    },
+    "j03.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f1c0d5a96c462662063802199d41b63ff28917ad6b39639a66ba4f76e906f5b3",
+      "rationalSHA256": "42d83a078d08b52328e123cd3219d6b3373d6043df668b98e237b10e662f7730",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.u1"
+    },
+    "j03.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "9e32444d77cdc94b58cbcf7699ab4265cad127b3cf1f45c39b044efe852ef6d3",
+      "rationalSHA256": "b4916b9d4106b33be017be48592c4099dc04c5b137349b287d45e7a2cbe5fc18",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.u2"
+    },
+    "j03.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "a2fd9e70657679901ec0666e305f78eadd2de24c491c3c446c733e5153e9ae75",
+      "rationalSHA256": "9dfdd5e0483deaec1e2cc48adb5291293998afd223284f810a6148b672578dab",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.u3"
+    },
+    "j03.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "821436f4e0a8f6b5d82d310c7d06b822b28eaaaff17125a2cb648000206d42cf",
+      "rationalSHA256": "0b71619eecd248efda96657d4eb60a23d86e29a8b81585cc1408087ff9c2dd75",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.p"
+    },
+    "j04.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "a9bd6770f937b2e2f83bea5e265f671264111f0c7522b0f5a1e74391449949d6",
+      "rationalSHA256": "7ef4b9c91a7492c3a13e019be2f6911c561e1adf1a0177ccee863cd0c187dc17",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.u1"
+    },
+    "j04.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "c39bfb3468ebebcb6efb4cb4f01bc1d69ffbbcb768bc114c391ba76b7938f91a",
+      "rationalSHA256": "c1a44e026e7df9ff51416f3b0367e1f0655465e55d06fefd1a82a6caecbbc991",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.u2"
+    },
+    "j04.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "2acdd04fa2a56381f91381b210d9202af2158ad61dd95002af4eb2c8de9f4fa0",
+      "rationalSHA256": "6e42744b4bcb4c15e0be1403e94a66d183444304b53aae921733dda137e6b13b",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.u3"
+    },
+    "j04.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "4ad44759bb9a5eee993f4ade00ed1c8c6c92aa7d95b71a56cfaf39638b1f204d",
+      "rationalSHA256": "65fdac1473dc7e823419c29a3b9116d0ebcaed6e27f66a8c0f6c96c4097c8894",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.p"
+    },
+    "j05.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "0a8e3b7c784bdc42d1a994d6b1d0242b739adb199c9ee55460599445358941c3",
+      "rationalSHA256": "67dc7904550a32c007e3b042e6d288432ec27ed518a73e3441785b633e5ae6f8",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.u1"
+    },
+    "j05.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "c39f83a38ed01bc0b15de94ae758feda7dc2c0065ab460e249551ff4c9101b2b",
+      "rationalSHA256": "3bf25108398440d02600aa01a8771564176f4b2f671301206492af267706a795",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.u2"
+    },
+    "j05.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "48b4d72ca2dcc93c148ec7b68a84e808795f8baedef8de0edd506028780491d3",
+      "rationalSHA256": "0f625ce46c64ba1f50c2c5de007b6f1c98c01fe728b9976cf4b5371c54685468",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.u3"
+    },
+    "j05.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "838fdcb252e8d0479179c6a50a9dbecdad5f602b6104680811f8d7fab1043758",
+      "rationalSHA256": "01f144d5a0400ab12e7f26931345e4a2902ecc4551cd40b30fa749b728b68224",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.p"
+    },
+    "j06.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "bae98fe78cd78d9c502e9a01ee6d964ef9c063439a9727f4d612f55b4cc085b2",
+      "rationalSHA256": "f3170dc655ee96ca155ccf536e6438ef014cc8443ccb1f8d403a6c35c71c93bd",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.u1"
+    },
+    "j06.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "ca4b01313a0d1b245852a850bdfc71aea7fe620e3933807641f3795a3b00a82b",
+      "rationalSHA256": "2328f6ada026717e3ffc26d3c7f54f0a4b95f7723ca29fa01edf10a334ba3e34",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.u2"
+    },
+    "j06.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "5e09a8f13574343ef84606caa4fa1259215582859554db26ac57c670c5079065",
+      "rationalSHA256": "f8856614d5c459e2ee0fa855eaa7dc7a84f2f373718d1a7b233523020cb869db",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.u3"
+    },
+    "j06.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "c0745a965b0156e327e7bcdff16d75a6f007881a60a410fd969f465d01c4547b",
+      "rationalSHA256": "850171cc426727a7222ae5263148a46610aef027b7c3f0068e38d07028df3728",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.p"
+    },
+    "j07.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "962e352d69ce15a6de6c148151c1de0f09f5a50cf5d99015ed6369588fa30dd5",
+      "rationalSHA256": "81f1a978c22aa369d46682b648a277404bb76223234173234c165a38fa71359a",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.u1"
+    },
+    "j07.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "308016ad642bdcb1635b6d0795b3bf49e3d859934081be69d741f6141f4b0aa5",
+      "rationalSHA256": "375dd12a647167b6fb963fc6ce5ceca6d735362795157455a290454603f0d6f0",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.u2"
+    },
+    "j07.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "0dfa21e6fb5a8976c6f541e2aff465df06a4a37a0f275748e831b70489aca655",
+      "rationalSHA256": "5fbbaf683cd89fe963291155b2b0d9bc384e8aa5aa3dbe400928b111e6aaf34c",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.u3"
+    },
+    "j07.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b44d5b9ee793a7b7d83cb5bae983f171257c967310655066abd78da8ddcdf746",
+      "rationalSHA256": "68c04cec711a132cdc94e9ad294ceef4a509d0b41ddf516f1b6e515bfc2488b9",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.p"
+    },
+    "j08.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "045710e574b6e421ecf320d533a9f60a44ea6fb79a91ab41afd7c98f07d5b1b9",
+      "rationalSHA256": "8744309a43aba1f6d64639635d4ceb5426b70a0484ab588b378e624517a38b59",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.u1"
+    },
+    "j08.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "f8926163a9dcca0f6b25a6821603003245dafaf4e13eba0cd1649f852a81cf25",
+      "rationalSHA256": "c25055517555258ddedd7fd253531e71761f9351b69c09b71166a86c4c70148e",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.u2"
+    },
+    "j08.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "c3f25fcf88c6ef65b160235e8cc9a6513f7238c1a533b7e0bd3eae080a70ea8d",
+      "rationalSHA256": "950c276ac4791ccb439ce01139b690ce90c56bafab2f1fb9dc1a3c57cd7117f2",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.u3"
+    },
+    "j08.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "9829ab995773d5590752dcbcbc8bf5a38400ae77b9acf7676ee5d592184e8e3b",
+      "rationalSHA256": "203bd9a1424e1ae3cfc2ea6b8a3dde42b41108d9a1390965b330b5e5cc81e9fc",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.p"
+    },
+    "j09.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "68cf3242fa3ba35295f777b3b56e49aecd4b10c02c21109197fd1f9c863fc0e5",
+      "rationalSHA256": "d06cdf5e7358eec91e9c806a98476afcf1a32343815b0980abe9eb01d0b9daa8",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.u1"
+    },
+    "j09.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "038799b1f1e0e25777dc081887633bb50c98ede1f9525755caf3ddc23cf5f036",
+      "rationalSHA256": "34e38b0d1232007601e9e0389b977dcdc592876719efd49f8530adc0ceb7598c",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.u2"
+    },
+    "j09.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "b006d8f97c8ad6e074d9756f8d6f219c362f61115dc5e431df753fb97ed858d8",
+      "rationalSHA256": "861bf72e4b610cb25e1e241e813468adf859e15d83e08d00c0bdf28cb356f672",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.u3"
+    },
+    "j09.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "fcf62d0c93b67ee60f8876f649929304cc402e19358ff13a6b53f29233d4eb33",
+      "rationalSHA256": "c7442ada3cb8e6873afbbd12a65053624c5b12ed2b32ea66056912d945eb4412",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.p"
+    },
+    "j10.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "9df411dac27599f923b860e0ea9e88002f1a7c764884a3bbda6c4abc478d0cff",
+      "rationalSHA256": "07405639066a9398160155ed19288e911ac71567c4e38f62cb9f40e369747b97",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.u1"
+    },
+    "j10.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "336df156faf63a5dcf7a390e60cf2eb7c32d9ad4197fd19a12b57514f8b03a3e",
+      "rationalSHA256": "0eb09ed91f480b15c1cc46d507b5068d004c83c5ae4321284e07b9a1925b503b",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.u2"
+    },
+    "j10.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "99dcec6915182f25ecb65c25c365ca485d60e2f97778330958b1d81191725295",
+      "rationalSHA256": "cd84c6c51dec2fe1bd321484bfb3e5e52dfcaefb9124c0f755be3a060efee9fa",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.u3"
+    },
+    "j10.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "eb5e06f60efec56fbef65cb4bde7e71fade294c2219e1c89dc4b8453024f3e23",
+      "rationalSHA256": "3aaf18d387ca021310eec1e51c85b5d38e72108836deab5eed533b2793d95d18",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.p"
+    },
+    "j11.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "072b2fec7b9a7883cecf81688febedb24beda6e6e4400d6aed6b0669f74af6ce",
+      "rationalSHA256": "173fc27c29d4565d0548a259201d18e95676863c29b4b8d4067a49dbe630d6d1",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.u1"
+    },
+    "j11.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "9051f4a534a5c58c91d6d8e121ba12d2d54d91bd2b278b24a39103a5d19da249",
+      "rationalSHA256": "98ab66cf1137bb14a81df6a64834ce19100391b9eb4380b5f3b7241d0a1920b5",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.u2"
+    },
+    "j11.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "68c541381bd081a5fe1a933e6f82dd3f6962778ee1a5b74db0e68f0a1f6155dd",
+      "rationalSHA256": "6adbb8f9f158fa2fa038f8d3534f28051e1384ec244b6cd4907fd2df8d611b59",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.u3"
+    },
+    "j11.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "3df4ee09f178267c870c52aa735ff031d21930ad41b7c137b16845206cbb61c6",
+      "rationalSHA256": "0554fd7d44dbb774aad7b544d9d78539ec5194eb81b462e1379b4d40d185d321",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.p"
+    },
+    "j12.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f1175112e9bcbe86ff4c44464223864f1927421b2cf02b47d540ee0d043d040f",
+      "rationalSHA256": "9e1f936b40715f4f25c33b22672b7320811978ae4e9ba782f4cd0cb295dbe3a0",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.u1"
+    },
+    "j12.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "d0f85d1f92f43033f268c61c147c28220ad116eae0332f525e93c8904bcfba45",
+      "rationalSHA256": "78ff972d46336c11ab4bd9d611e0ebf939f505c531e22b955926d625442de922",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.u2"
+    },
+    "j12.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "3a9377c30696c84dfc5301cfe183a0b0e28eb7c3c71940ec51c53aed7a094f66",
+      "rationalSHA256": "e808f8da76740947442cff0c23d567f11bb5109bd2bcc881795feb15ef408c82",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.u3"
+    },
+    "j12.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "fa723693e01671bcd167bfc897ac2449979899ebcb8e6770ef254bf7ae63881e",
+      "rationalSHA256": "743f2e106ca7588a932e88f7cb4634a1ea2b78c9b00f26ef6a5625939a5e9fb3",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.p"
+    },
+    "j13.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "ef28a49222bab289550b46948a283a39d57c5a8906ec50098644049b2c3d7c0c",
+      "rationalSHA256": "dc1e1b53b67fb003bcf34e6f4e4fa1d9934b607f624750fbc90cc3a4f7a01d81",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.u1"
+    },
+    "j13.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "53da82f1c23cb930ad68a1e9d7667a5dbe9727ca4a6de37e9df082a1cfd8de49",
+      "rationalSHA256": "cf94011d375610748b73b144071546ace8e16727beec2e332e1a3c4b1e96d3bc",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.u2"
+    },
+    "j13.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "ee7caaf347d39ce7a4ea8056f39e9d2c0022546d71dbcf98e2ce37c50c50c6cc",
+      "rationalSHA256": "2ad068acd1dfbeddc5084db874c8238595f078d9aaf3b040dd5e896807df5b36",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.u3"
+    },
+    "j13.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "cf950506742cf0610e9d390b9f7abd0134ddcd30457459f6813831042cb55766",
+      "rationalSHA256": "e8749d834dd1a63bf3d14ccb4f6d9d7ee839a80b27cf462be9523ae427670579",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.p"
+    },
+    "j14.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "3fd1a62494cf5c7e5dd060b35f22b62484c845fa618a5753783970bf3dee561b",
+      "rationalSHA256": "01fe1de7190500fb13378acd57b892a1ebea03523b3d9b8f3115ad29781d7a7e",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.u1"
+    },
+    "j14.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "45504a8e11a3d0a66f3daeb33b733e11e9447be75a8573951ec97d029a7710ca",
+      "rationalSHA256": "25eb6171696a2282a1c4d13de77dd603890341b2e9fc11abed788c6ee29080c0",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.u2"
+    },
+    "j14.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "562a73fb10bf5be8cb23421549ef20e8954389bb4c2253da078d6c03a5be5033",
+      "rationalSHA256": "e61d752057a55d61c64c753728bc07e7c9f5c3cadda99683bcf5e738b957774a",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.u3"
+    },
+    "j14.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "57c991c68007ef1b551d02ef251a9ab44e859b13e6e909caba67d31db5eb88ab",
+      "rationalSHA256": "c8f8236db8bdb0bb6d5761ec71e1e55625d556a497c0b8f1674c362f9f8990a4",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.p"
+    },
+    "j15.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "a239c75d960ed6a16e8473e39bb4a379c3e237c59eeb51b56097a4e9eae393be",
+      "rationalSHA256": "57e375f2586cf55cf31dd7320784df6677f0795eeeabe0fa1a760e09fb513ff8",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.u1"
+    },
+    "j15.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "4aace999c20929621e0f15b81fcbe5e468f7635c5eda9f83065d2056a04f723e",
+      "rationalSHA256": "adbe8c410b26b67473f7686f739b3ad38cc9da16d5d18d74bcca2abdd30ccafc",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.u2"
+    },
+    "j15.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "366fd245dd6ee039b820dea6c6032c761bde01226c79bd64a34353201c548c31",
+      "rationalSHA256": "c96a765146a4deb877dc05849c830cab50e9813cb4f10bdc7457416aae2073e1",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.u3"
+    },
+    "j15.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "d29eb7f881bc9d9bbdacef1addf4ce58be7abc6324a51a8788dbbaa11eb43096",
+      "rationalSHA256": "6ab1f4fc2d8688814d53d003070a1146ceb70716e7663df1c1d48a59c2893ce9",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.p"
+    },
+    "j16.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f793d37757a6cd46edc21c6d45d10c7e2439d82aecdd36871f6824dc74896927",
+      "rationalSHA256": "0e64ab49dbd698874849c683c0d0f323ca84e5dc9b3de2ec8816a4c9e2609856",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.u1"
+    },
+    "j16.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "5bacfc8fe56cc96415ac217fc05838ee1e767722d66ec72c4a0561b1bed3daff",
+      "rationalSHA256": "5055fcbc8a818f5d285172ee9ed03f782bcf0c92363afacdb4503afa3456f3ad",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.u2"
+    },
+    "j16.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "3fe04627f0b85c0d77cb5bcce73cff1af8db77528ceb1db09ece660d19f1cf08",
+      "rationalSHA256": "5beed2cb6a0bdac16e4f72e03ace11741037eac2e764cd262b7e5db01dbfc60f",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.u3"
+    },
+    "j16.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "dc4060713b431a334ec1123c067fb1ff081a44c76dc864f23437dd5a4401855f",
+      "rationalSHA256": "242fe996b680361c7b77d03d74a8f283157ab6ed6feabab7e8e70da7bc4768ed",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.p"
+    },
+    "j17.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "0208acee3c6f16ac822aafac1b1f717c2bd3746a741ef7501dc23392ec6ae28a",
+      "rationalSHA256": "698c31d4768c015a5ab5e618fcc00d314f4859c088cc1ed0786276ef10f4c0b0",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.u1"
+    },
+    "j17.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "4a88ecedcde97dc47df1414c1a198560c6264a4e578e2b48c309dcb8ebe4acb5",
+      "rationalSHA256": "a49a46c51146c18b3c8d37c5d98df136acbb02c846fec3fbddb32a89247abd75",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.u2"
+    },
+    "j17.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "941438d990a446d2731249aeeca332622d3ece0f59c5797cee39774f94d62719",
+      "rationalSHA256": "20134a4f1e5ce4f4570949f3de3d76aa9af8791954aa6647bb7a0af769836fc0",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.u3"
+    },
+    "j17.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "652065e1f6e2d93d726ff4f20157431281f077a92fcaa60a07e5959ebb2e8363",
+      "rationalSHA256": "7946faefe9ed2aceab8a60e9f4d9a2b1319effa4e91c6be1b63dd4b1ea229dc3",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.p"
+    },
+    "j18.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "fc6961d4f1f9afd885353a8ed69fc7fa68a540445485cc1e8475f7b63889ff04",
+      "rationalSHA256": "923b3d09b0b22104f6965c3beb616c7bbf06b624b0444b76092f1789ff149add",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.u1"
+    },
+    "j18.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "9b7bd500dcb83ab261e916e79455d43fc8a63903b48e2075dd5f714cbfdb95d3",
+      "rationalSHA256": "b6023990dcef41b0f87664452b519d568be6ac2599b0b156a910ab92e14bf2da",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.u2"
+    },
+    "j18.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "5dd5ec8160e2ad852169e3b24225c5cbf7de93fb61b7fef617303efbb2f28cf5",
+      "rationalSHA256": "42b62cf374e5320473ad4412ef1db053683abc4898279490ac9ef91d69ed5894",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.u3"
+    },
+    "j18.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "817f2f8e81ce9ebb3695c8c09193e48bb4fc686953773e586e443094a78c27ed",
+      "rationalSHA256": "4c2de42a6e3f9b0b3c17dc1f718b1b61dd3a61240322cbd2decfa2c637475a4b",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.p"
+    },
+    "j19.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "dcbd804de41ffac2637bb2902b3d19b9725c9deac6bd58e97539ab9cca95c19c",
+      "rationalSHA256": "8c29e1cb196be0f592bff2ac4004fa21c2aae30099a08d3f7bfbc1ce6667f066",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.u1"
+    },
+    "j19.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "894647fdc7e69aaf7f9fe9fba79053996ea3687fa41509a58769a5fc417c10b4",
+      "rationalSHA256": "1b8a2a76a88cb1146b2da7935e7e4338445466f038ac1c4ffaaff688c902619c",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.u2"
+    },
+    "j19.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "1fa4ee52ede9af23464e17a47c17629d8805b7dc0dfab482688794ae7fd3ff8f",
+      "rationalSHA256": "84b440991ca9c0e217cffa6aa673eef1c1be290781c4af6c7cceefb85c323842",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.u3"
+    },
+    "j19.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "a8b6d36faae5986dc1677bd60f5572aedbc8bf0b55906ac729e2f1d3d100a9dd",
+      "rationalSHA256": "e9c3f7d8ce628b9d02cd62a69628eb964e7be9f80e432a6d4de624bd27eb8cf9",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.p"
+    },
+    "j20.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "fa909be2649a5599bd7fa9e43e0869df7e597e9f02e8971c5ea1bb3fba2067f3",
+      "rationalSHA256": "20ffc27bff89274fb03486008a3e7485c48599062bfe4db39c9bf7b79ad4b2d8",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.u1"
+    },
+    "j20.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "66b520029e3f26ac2719a94b6dfd465344ab48ab2d78a2c153122add4f1d5eeb",
+      "rationalSHA256": "f3d72e03d664bf893ad6fd679c6ea3b7e83d092303b0816ccbc6fc20f05d6245",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.u2"
+    },
+    "j20.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "73cfe70478ff249302a21c3607c8644a74ec08f119daf501f27ae10224ec4d18",
+      "rationalSHA256": "af43d93b8f42638469337e0485f1a9e56d618c4ab82f67b00c723d49672dd46c",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.u3"
+    },
+    "j20.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "612540f7c4edac79136a78b974ce212c16142d7fd634a1b4f9899a45746b3d62",
+      "rationalSHA256": "cce356bb3ae5eb2e7b21f391868669fd56094d1ed112343a0b8ed04ef5803f71",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.p"
+    },
+    "j21.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "f67cc0f04cec2637c5fd03287cebe56961940c297b37ccbad32003e7a3a44944",
+      "rationalSHA256": "4d06aca29c7785ccb9ae9ed0a5067ec20f214fe748953dc0e769d24df10de611",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.u1"
+    },
+    "j21.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "2bd25eef8a0a85c88fe84f64266c494c6610e14e11ab698b958dedbb34703269",
+      "rationalSHA256": "f7ad77d93d5c8df110aafc7b15ae88c81d6b645634d7508a2090c8aaccf83036",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.u2"
+    },
+    "j21.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "e3b7148e22b5529cb2ae93919be6b5f6045474047a5d48c52da0f92b4db3a8e2",
+      "rationalSHA256": "79b8c91cb611cffe5b4f356b1fa31d254328f753bf817c1219dc62b776350c5e",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.u3"
+    },
+    "j21.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "53f4be717fe258fbb4de7859afb4a1bbed0e59c264ad2e5d80851ff01888644e",
+      "rationalSHA256": "527e537d8a9cb3113789f57f9a5e26fb085216c4027bc7e30b8cf1d16a9c30e2",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.p"
+    },
+    "j22.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "c8549178a65b5ef1672c229edd5363e0d732e7da461a799dd2ee6f93e343618c",
+      "rationalSHA256": "2b83d4c7c4bc685853d6efa1721df641885631cc0eb1b44a2af46188b2e7d980",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.u1"
+    },
+    "j22.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "340da76a32a373483e6eb28b474468d3caff1c79a5831a60f132adc2c4e8790f",
+      "rationalSHA256": "7115d1ca8be42f48a42726d53d693617082c7bb515628deb8a4a65a3d81edcf4",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.u2"
+    },
+    "j22.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "9e5950fb5c71a63331128ff4eaee7bb024e5356f728a0f950afd521ebebfa66e",
+      "rationalSHA256": "a3faee62cf1353a338edbc4a1800e19b346212b0bb080947843cbcf0645999a9",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.u3"
+    },
+    "j22.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "9482572a8ceafb0472e5578e0d7605414289e953be32eb7eb20d028f16496ebe",
+      "rationalSHA256": "d8472f03af07cd0915220303209c7bd478d1f0dbbbd16bcd0136c82a833b31f3",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.p"
+    },
+    "j23.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "025311f44bcd35145dec1b33f09d75bcf034e384bba87457d41006717a2be7ad",
+      "rationalSHA256": "20d4258bc08c805fe1db580420db8f2dc1fe9af542572ecea5931a94eb675142",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.u1"
+    },
+    "j23.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "1f11b313e7fda88ec4d60b63bb13ddb032adba64fcc85dab57c7c3ee8d72be45",
+      "rationalSHA256": "8849ed366750f9213bf65cf18f5a0ff69b8fcac5f82fafc53340985d39825727",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.u2"
+    },
+    "j23.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "aa8e6a84f48dcea58c751a09766aba7048f1135936739f0628160d51383143f0",
+      "rationalSHA256": "c47ab5989e3d504c9ae47cb9ceeb9824f46d268227fc9aae953d77263a090414",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.u3"
+    },
+    "j23.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "7eef930f214ec0761abdaa767c5592a3469aef8197428e6556304f679fbe3845",
+      "rationalSHA256": "1d9e15008eec61238f41de59e1c20bc051ac035608d792356c797ab169ccca7c",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.p"
+    },
+    "j24.u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "77017d96f6030500bd000ef2f733f168715d68de0cbafa11715dbadac7bf9716",
+      "rationalSHA256": "690c2ad082389f83254d81de8a684350affb198c25c15898436385cb7280637f",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.u1"
+    },
+    "j24.u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "c83648c7112ae0cfd72cb42ab72773fc77bc64b94221d0ab27ec4b00fbe82959",
+      "rationalSHA256": "495a28c87df9d1fb2d6335af955327587499484cd23e38e5b8dd07f5f2773d1c",
+      "bytes": 767550,
+      "block": 150,
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.u2"
+    },
+    "j24.u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "af1a0dcae27520af4e8e2ff4c8351355dd2898c2178e054569b87e7aaeea36d7",
+      "rationalSHA256": "29653d7c8729a57069204b94432c14ad6eedea8efb8b49e768c85ae52b94100e",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.u3"
+    },
+    "j24.p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "8cc9b88ff21f008f921b92b3d10c8174aa62dfde7c04d1d395a54cddd5efea95",
+      "rationalSHA256": "07b2184539db6a69d80b1bd1779321efb364e10722d5360dc6d56f881203d028",
+      "bytes": 765000,
+      "block": 150,
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.p"
+    }
+  },
+  "scalars": {
+    "j00.scl_fac": {
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.scale"
+    },
+    "j00.lambda": {
+      "source": "phi_odd/up_phi_0.mat",
+      "variable": "lambda",
+      "word": "c03236be8f67a9f0",
+      "value": "-320421353650847/17592186044416",
+      "decimal": "-18.21384521752219",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J00.multiplier"
+    },
+    "j01.scl_fac": {
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.scale"
+    },
+    "j01.lambda": {
+      "source": "phi_odd/up_phi_1.mat",
+      "variable": "lambda",
+      "word": "4034730c5942570e",
+      "value": "2877998204267399/140737488355328",
+      "decimal": "20.449407175728133",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J01.multiplier"
+    },
+    "j02.scl_fac": {
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.scale"
+    },
+    "j02.lambda": {
+      "source": "phi_odd/up_phi_2.mat",
+      "variable": "lambda",
+      "word": "400dc3c51e68c50b",
+      "value": "8378025710765323/2251799813685248",
+      "decimal": "3.7205908179972815",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J02.multiplier"
+    },
+    "j03.scl_fac": {
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.scale"
+    },
+    "j03.lambda": {
+      "source": "phi_odd/up_phi_3.mat",
+      "variable": "lambda",
+      "word": "c016ce50008116e4",
+      "value": "-1604823122199993/281474976710656",
+      "decimal": "-5.701477058295243",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J03.multiplier"
+    },
+    "j04.scl_fac": {
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.scale"
+    },
+    "j04.lambda": {
+      "source": "phi_odd/up_phi_4.mat",
+      "variable": "lambda",
+      "word": "c0108a9edd7cc02f",
+      "value": "-4656014552776751/1125899906842624",
+      "decimal": "-4.13537164758604",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J04.multiplier"
+    },
+    "j05.scl_fac": {
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.scale"
+    },
+    "j05.lambda": {
+      "source": "phi_odd/up_phi_5.mat",
+      "variable": "lambda",
+      "word": "40083ad1cdddaf93",
+      "value": "6820072217489299/2251799813685248",
+      "decimal": "3.028720482185187",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J05.multiplier"
+    },
+    "j06.scl_fac": {
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.scale"
+    },
+    "j06.lambda": {
+      "source": "phi_odd/up_phi_6.mat",
+      "variable": "lambda",
+      "word": "c00303b4519f1c08",
+      "value": "-669012194485121/281474976710656",
+      "decimal": "-2.3768087746316304",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J06.multiplier"
+    },
+    "j07.scl_fac": {
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.scale"
+    },
+    "j07.lambda": {
+      "source": "phi_odd/up_phi_7.mat",
+      "variable": "lambda",
+      "word": "3ffa2fc2e19a3da8",
+      "value": "921357931202485/562949953421312",
+      "decimal": "1.6366604626271997",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J07.multiplier"
+    },
+    "j08.scl_fac": {
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.scale"
+    },
+    "j08.lambda": {
+      "source": "phi_odd/up_phi_8.mat",
+      "variable": "lambda",
+      "word": "bffc05e1bd3d1c0a",
+      "value": "-3943883224288773/2251799813685248",
+      "decimal": "-1.7514359848153185",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J08.multiplier"
+    },
+    "j09.scl_fac": {
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.scale"
+    },
+    "j09.lambda": {
+      "source": "phi_odd/up_phi_9.mat",
+      "variable": "lambda",
+      "word": "3ffacc019f8d045b",
+      "value": "7542656738329691/4503599627370496",
+      "decimal": "1.6748062355475415",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J09.multiplier"
+    },
+    "j10.scl_fac": {
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.scale"
+    },
+    "j10.lambda": {
+      "source": "phi_odd/up_phi_10.mat",
+      "variable": "lambda",
+      "word": "bfec6e9221895c15",
+      "value": "-8002873254829077/9007199254740992",
+      "decimal": "-0.8884974150668109",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J10.multiplier"
+    },
+    "j11.scl_fac": {
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.scale"
+    },
+    "j11.lambda": {
+      "source": "phi_odd/up_phi_11.mat",
+      "variable": "lambda",
+      "word": "3feab378bcf57e37",
+      "value": "7515680542129719/9007199254740992",
+      "decimal": "0.8344081583599693",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J11.multiplier"
+    },
+    "j12.scl_fac": {
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.scale"
+    },
+    "j12.lambda": {
+      "source": "phi_odd/up_phi_12.mat",
+      "variable": "lambda",
+      "word": "3fea6dab68534a57",
+      "value": "7438932351601239/9007199254740992",
+      "decimal": "0.8258873975376656",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J12.multiplier"
+    },
+    "j13.scl_fac": {
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.scale"
+    },
+    "j13.lambda": {
+      "source": "phi_odd/up_phi_13.mat",
+      "variable": "lambda",
+      "word": "bfe4b86a5927ce93",
+      "value": "-5832266436038291/9007199254740992",
+      "decimal": "-0.6475116483038214",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J13.multiplier"
+    },
+    "j14.scl_fac": {
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.scale"
+    },
+    "j14.lambda": {
+      "source": "phi_odd/up_phi_14.mat",
+      "variable": "lambda",
+      "word": "bfe5c6ce5dda743a",
+      "value": "-3064782075542045/4503599627370496",
+      "decimal": "-0.6805183251450508",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J14.multiplier"
+    },
+    "j15.scl_fac": {
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.scale"
+    },
+    "j15.lambda": {
+      "source": "phi_odd/up_phi_15.mat",
+      "variable": "lambda",
+      "word": "bf614c5290459811",
+      "value": "-4868992095590417/2305843009213693952",
+      "decimal": "-0.0021115887231415516",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J15.multiplier"
+    },
+    "j16.scl_fac": {
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.scale"
+    },
+    "j16.lambda": {
+      "source": "phi_odd/up_phi_16.mat",
+      "variable": "lambda",
+      "word": "3fe86c6ab917047b",
+      "value": "6874605068682363/9007199254740992",
+      "decimal": "0.7632344832455965",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J16.multiplier"
+    },
+    "j17.scl_fac": {
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.scale"
+    },
+    "j17.lambda": {
+      "source": "phi_odd/up_phi_17.mat",
+      "variable": "lambda",
+      "word": "bfc9ecdcafd8f7b9",
+      "value": "-7297307004958649/36028797018963968",
+      "decimal": "-0.20254095636658834",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J17.multiplier"
+    },
+    "j18.scl_fac": {
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.scale"
+    },
+    "j18.lambda": {
+      "source": "phi_odd/up_phi_18.mat",
+      "variable": "lambda",
+      "word": "bfd9430ce30fda13",
+      "value": "-7110597045901843/18014398509481984",
+      "decimal": "-0.39471742795959236",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J18.multiplier"
+    },
+    "j19.scl_fac": {
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.scale"
+    },
+    "j19.lambda": {
+      "source": "phi_odd/up_phi_19.mat",
+      "variable": "lambda",
+      "word": "3fdd40102aa7e535",
+      "value": "8233212503909685/18014398509481984",
+      "decimal": "0.45703510442361345",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J19.multiplier"
+    },
+    "j20.scl_fac": {
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.scale"
+    },
+    "j20.lambda": {
+      "source": "phi_odd/up_phi_20.mat",
+      "variable": "lambda",
+      "word": "bfb8c0fb5baae3b1",
+      "value": "-6967585248306097/72057594037927936",
+      "decimal": "-0.09669466960885022",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J20.multiplier"
+    },
+    "j21.scl_fac": {
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.scale"
+    },
+    "j21.lambda": {
+      "source": "phi_odd/up_phi_21.mat",
+      "variable": "lambda",
+      "word": "bfdefe5538263a74",
+      "value": "-2180972817256093/4503599627370496",
+      "decimal": "-0.4842732475598617",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J21.multiplier"
+    },
+    "j22.scl_fac": {
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.scale"
+    },
+    "j22.lambda": {
+      "source": "phi_odd/up_phi_22.mat",
+      "variable": "lambda",
+      "word": "bfba3cf09255bc22",
+      "value": "-3692676669693457/36028797018963968",
+      "decimal": "-0.1024923665297455",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J22.multiplier"
+    },
+    "j23.scl_fac": {
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.scale"
+    },
+    "j23.lambda": {
+      "source": "phi_odd/up_phi_23.mat",
+      "variable": "lambda",
+      "word": "bfd5b515163a41e1",
+      "value": "-6110076682781153/18014398509481984",
+      "decimal": "-0.33917739077244674",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J23.multiplier"
+    },
+    "j24.scl_fac": {
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.scale"
+    },
+    "j24.lambda": {
+      "source": "phi_odd/up_phi_24.mat",
+      "variable": "lambda",
+      "word": "bf8b10226ff5d0b2",
+      "value": "-3808782232250457/288230376151711744",
+      "decimal": "-0.01321436790633643",
+      "role": "the constraint multiplier `mu_j` of the solve of Section 6.4, with its stored sign; Step 7 reads it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.InverseOdd.J24.multiplier"
+    }
+  },
+  "metadata": {
+    "phi_odd/up_phi_0.mat": {
+      "bytes": 1396069,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_1.mat": {
+      "bytes": 1396828,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_2.mat": {
+      "bytes": 1397013,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_3.mat": {
+      "bytes": 1396939,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_4.mat": {
+      "bytes": 1396658,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_5.mat": {
+      "bytes": 1396297,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_6.mat": {
+      "bytes": 1396454,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_7.mat": {
+      "bytes": 1395762,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_8.mat": {
+      "bytes": 1396514,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_9.mat": {
+      "bytes": 1396547,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_10.mat": {
+      "bytes": 1396228,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_11.mat": {
+      "bytes": 1395203,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_12.mat": {
+      "bytes": 1396115,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_13.mat": {
+      "bytes": 1394096,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_14.mat": {
+      "bytes": 1395414,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_15.mat": {
+      "bytes": 1394510,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_16.mat": {
+      "bytes": 1395315,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_17.mat": {
+      "bytes": 1394518,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_18.mat": {
+      "bytes": 1394760,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_19.mat": {
+      "bytes": 1395438,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_20.mat": {
+      "bytes": 1394412,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_21.mat": {
+      "bytes": 1395646,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_22.mat": {
+      "bytes": 1394651,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_23.mat": {
+      "bytes": 1395351,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    },
+    "phi_odd/up_phi_24.mat": {
+      "bytes": 1394401,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final; no sqrt(4*pi) coefficient conversion",
+      "pressure_boundary": [
+        "00",
+        "10"
+      ]
+    }
+  }
+}

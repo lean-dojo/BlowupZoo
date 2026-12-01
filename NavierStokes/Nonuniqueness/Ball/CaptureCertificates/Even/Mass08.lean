@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.MassDefs
+public import CAS.Numerics.Tactic
+public meta import NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.MassDefs
+
+/-!
+# Squared norms of the even modes `152` to `170`
+
+One of the 46 shards of the same form, one range of modes per file. The check `evenCapMass_08` is a
+computation that the kernel runs (`cega`). `evenCapMass_all` in
+`NavierStokes.Nonuniqueness.Ball.CaptureCertificates.Even.MassAll` joins the shards.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Ball
+
+open CAS.Numerics
+
+/-- The even mass check holds at each global mode `152 + a`, with local index
+`a < 19`. It compares the squared-norm enclosure with the tabulated bounds on
+the grid `2^(-40)`; the root numerator is rounded from 64 to 32 fractional bits. -/
+theorem evenCapMass_08 : ∀ a : Fin 19, evenCapMassOk (152 + a.val) = true := by
+  cega [fast, batch := 19]
+
+end NavierStokes.Nonuniqueness.Ball

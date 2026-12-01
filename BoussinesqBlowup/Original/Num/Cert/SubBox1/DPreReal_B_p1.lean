@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 Anthropic, PBC. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Levent Alpöge, Tristan Buckmaster
+
+This file has been modified from its original form in fluid_lean
+(https://github.com/tristanbuckmaster/fluid_lean).
+-/
+module
+
+public import BoussinesqBlowup.Original.Num.FlatStepTableData
+public import BoussinesqBlowup.Original.Num.Cert.SubBox0.DPreReal_Om
+public import BoussinesqBlowup.Original.Num.Cert.SubBox0.PreParams
+
+/-!
+# Dressed cell 1, realized pre-crossing phase B, part 1
+
+Piece certificates for the dressed pre-crossing run of cell 1, `ψ₀ c₀ ∈ [1/800, 2/800]`, with
+perturbations in the realized box `|εᵢ| ≤ 0.0015`, `|Λ| ≤ 0.00032`, `|η| ≤ 10⁻¹⁰`. `dpreR_B_p1`
+holds 1 piece of phase B on `u ∈ [0.59, 0.625]`, and `dpreR_B_p1_ok` has the kernel check it against
+`preFieldBP` (`C`, `Φ`, `r`) with `pCheckPiece`, the perturbation box `SubBox0.dpreR_OmB` and
+`e ∈ [0, 1/10000]`.
+-/
+
+public section
+
+open BoussinesqBlowup.Num
+namespace BoussinesqBlowup.Num.Cert.SubBox1
+
+/-- realized dressed phase B pieces of cell 1, part 1: 1 piece on `u ∈ [0.59, 0.625]`. -/
+@[expose] def dpreR_B_p1 : List PieceCert := [
+  { u0 := 680223687718039680, len := 40352252661239680,
+    lo := #[[15519085479244016, 129136221897393264, 417021543142605056, 437164901341774272, (-336130348363192576), (-646627829334756224), 733670724001049984],
+           [129152044827470528, 834084528190988800, 1311633997867296000, (-1344981942725375744), (-3201601424218649088), 3612774693035866112, 7489473460615859200],
+           [14565352299988194, 115713061324434704, 335820436449729344, 191918494575393920, (-619669237209380352), (-280963751991862976), 1630234499706746112]],
+    hi := #[[17020316529477904, 129568705740589056, 418330064084989376, 438579228656704192, (-337061434199173504), (-648592121168785920), 734813283036825984],
+           [129552882851752736, 836618644602713984, 1315609345268793088, (-1348985982849225728), (-3211415449632019456), 3623239348061268480, 7512322367448896512],
+           [20482457879031136, 53807756737862072, 1431989773457969152, (-16805298078113005568), 188044235039716442112, (-1350735529326119485440), 4797047114871363076096]],
+    cuts := [0, 1261007895663736, 2522015791327472, 3783023686991208, 5044031582654944, 6305039478318680, 7566047373982416,
+      8827055269646152, 10088063165309888, 11349071060973624, 12610078956637360, 13871086852301096, 15132094747964832, 16393102643628568,
+      17654110539292304, 18915118434956040, 20176126330619776, 21437134226283512, 22698142121947248, 23959150017610984, 25220157913274720,
+      26481165808938456, 27742173704602192, 29003181600265928, 30264189495929664, 31525197391593400, 32786205287257136, 34047213182920872,
+      35308221078584608, 36569228974248344, 37830236869912080, 39091244765575816, 40352252661239680] }]
+
+/-- The kernel checks this piece with `pCheckPiece` against `preFieldBP`, realized box. -/
+theorem dpreR_B_p1_ok : dpreR_B_p1.all (pCheckPiece (preFieldBP hTab) SubBox0.dpreR_OmB SubBox0.preP) = true := by
+  decide +kernel
+
+end BoussinesqBlowup.Num.Cert.SubBox1

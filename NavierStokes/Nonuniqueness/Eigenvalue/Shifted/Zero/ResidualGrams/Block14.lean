@@ -1,0 +1,36 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualGramBlocks
+public import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Zero.ResidualPairings
+public import CAS.Numerics.NatLiteral
+
+-- Compiled producers used by nat_literal% while elaborating these stored tables.
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.ResidualGramBlocks -- shake: keep
+meta import NavierStokes.Nonuniqueness.Eigenvalue.Shifted.Zero.ResidualPairings -- shake: keep
+
+/-!
+# The residual node sums of the zero family, nodes 700 to 749
+
+The node sums of the nodes `700` to `749` (`gramBlockLit14`), computed during elaboration by
+`gramBlockPack`; the kernel compares every slot with its node sum (`gramBlock14_spec`). Written by
+`Computation/Shifted/residual-modules.py`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Shifted.Zero
+
+/-- The node sums of the nodes `700` to `749`. -/
+def gramBlockLit14 : ℕ := nat_literal% (gramBlockPack residualNodes 700 50)
+
+/-- The block literal stores the node sums of its nodes. -/
+theorem gramBlock14_spec : GramBlockSpec residualNodes gramBlockLit14 700 50 :=
+  gramBlockSpec_of_check residualNodes (by decide +kernel)
+
+end NavierStokes.Nonuniqueness.Shifted.Zero

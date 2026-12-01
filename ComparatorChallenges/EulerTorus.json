@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.EulerTorus",
+  "solution_module": "Euler.Torus.FiniteTimeSingularity",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "TorusEuler.finiteTimeSingularity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

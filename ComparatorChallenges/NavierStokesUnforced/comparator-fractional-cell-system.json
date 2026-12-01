@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesUnforced.FractionalCellSystemTheorems",
+  "solution_module": "NavierStokes.Unforced.Solution",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "Breakdown.CellCert.CellSystem.fractional_breakdown_of_cell_system"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

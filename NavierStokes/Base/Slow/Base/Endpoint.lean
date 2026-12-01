@@ -1,0 +1,422 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+import NavierStokes.Base.Slow.Base.EndpointCoordinates
+import NavierStokes.Base.Construction.Exterior
+import NavierStokes.Base
+import NavierStokes.Iteration.Endpoint.JointResidualLimits
+import NavierStokes.Iteration.Endpoint.SpacetimeGluing
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+
+/-!
+# Endpoint extensions of the summed slow base
+
+The slow base of Proposition 5.5 is a locally finite sum of similarity profiles evaluated at
+`(q, η)`, defined for `t < 1`. Away from the central plane the stable endpoint coordinates of
+`EndpointCoordinates` keep `q > 0` across `t = 1`. The same coefficient series, with the same
+cutoff schedule, therefore gives a smooth field on an open neighbourhood of each such endpoint.
+No new summation or cutoff is chosen.
+
+A bump-and-Borel argument turns a closed-side continuation into an ambient one. Combined with
+the heat exterior on the central plane, this extends velocity and pressure at every nonzero
+point of the terminal slice.
+
+## Main definitions
+
+* `velocityNonzeroAxial`, `pressureNonzeroAxial`, `anchoredPotentialNonzeroAxial`: the
+  extensions across `t = 1` at points with `x₃ ≠ 0`.
+
+## Main results
+
+* `oneSidedExtension_of_closed_local`: a closed-side continuation gives an ambient one.
+* `final_fields_awayExtensions`: the final base velocity and pressure extend across `t = 1`
+  at every nonzero spatial point.
+
+## References
+
+* OpenAI, *Finite time blowup for Navier–Stokes*,
+  [PDF](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf).
+  Proposition 5.5: the base fields at `η = ±1`, that is at `t = 1` away from the origin.
+-/
+
+namespace NavierStokes.SlowBaseEndpoint
+
+noncomputable section
+
+open Set Filter Metric
+open ProblemStatement SimilarityProfile SlowBorelBase
+open scoped Topology ContDiff BigOperators
+
+section LocallyFiniteProfiles
+
+variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- The slow coefficient series `q^b · Σ_j f_j` evaluated at the stable endpoint
+coordinates `(q, η)` of a physical point, including the leading power `q^b`. -/
+noncomputable def profileExtension (a : ℕ → ℕ) (h b : ℝ) (f : ℕ → Inner → V)
+    (p : PhysicalPoint) : V :=
+  (EndpointCoordinates.chartExtension h p).1 ^ b •
+    slowSum a h f (EndpointCoordinates.chartExtension h p)
+
+/-- `profileExtension` composed with the map from Cartesian space-time to the
+physical profile point `(t, r, z)`. -/
+noncomputable def cartesianProfileExtension (a : ℕ → ℕ) (h b : ℝ)
+    (f : ℕ → Inner → V) (z : SpaceTime) : V :=
+  profileExtension a h b f (AxisymmetricFields.profilePoint z.1 z.2)
+
+/-- The extended series is smooth at every point of the endpoint coordinate domain,
+because the stable coordinate `q` is positive there. -/
+theorem profileExtension_smoothAt {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {f : ℕ → Inner → V}
+    (hf : ∀ j, ContDiff ℝ ∞ (f j)) (b : ℝ) {p : PhysicalPoint}
+    (hp : p ∈ EndpointCoordinates.domain h) :
+    ContDiffAt ℝ ∞ (profileExtension a h b f) p := by
+  have hc := EndpointCoordinates.chartExtension_smoothAt hh hh1 hp
+  have hq : 0 < (EndpointCoordinates.chartExtension h p).1 :=
+    EndpointCoordinates.qExtension_pos hp
+  exact (hc.fst.rpow_const_of_ne hq.ne').smul
+    ((slowSum_smoothAt ha hf h hq).comp p hc)
+
+/-- Before the terminal time the extension coincides with the physical profile. -/
+private theorem profileExtension_eq_physical (a : ℕ → ℕ) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (b : ℝ) (f : ℕ → Inner → V)
+    {p : PhysicalPoint} (hp : p.1 < 1) :
+    profileExtension a h b f p = physicalProfile a h b f p := by
+  simp only [profileExtension, EndpointCoordinates.chartExtension_eq_physical hh hh1 hp,
+    physicalProfile]
+
+/-- Near every point with `t < 1` the extension agrees with the physical profile. -/
+theorem profileExtension_eventuallyEq (a : ℕ → ℕ) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (b : ℝ) (f : ℕ → Inner → V)
+    {p : PhysicalPoint} (hp : p.1 < 1) :
+    profileExtension a h b f =ᶠ[𝓝 p] physicalProfile a h b f := by
+  filter_upwards [(isOpen_lt continuous_fst continuous_const).mem_nhds hp] with y hy
+  exact profileExtension_eq_physical a hh hh1 b f hy
+
+/-- The Cartesian extension is smooth on the Cartesian endpoint domain. -/
+private theorem cartesianProfileExtension_smoothOn {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {f : ℕ → Inner → V}
+    (hf : ∀ j, ContDiff ℝ ∞ (f j)) (b : ℝ) :
+    ContDiffOn ℝ ∞ (cartesianProfileExtension a h b f) (EndpointCoordinates.cartesianDomain h) :=
+  fun z hz ↦ ((profileExtension_smoothAt ha hh hh1 hf b hz).comp z
+    AxisymmetricFields.contDiff_profilePoint.contDiffAt).contDiffWithinAt
+
+end LocallyFiniteProfiles
+
+section Fields
+
+/-- Extension of the stream coefficient, with leading power `q^{-A}`. -/
+noncomputable def streamExtension (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : PhysicalProfile :=
+  profileExtension a h (-CoordinateAlgebra.A h) (bundleComponent C d 0)
+
+/-- Extension of the swirl potential coefficient, with leading power `q^{1/2 - A}`. -/
+noncomputable def swirlExtension (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : PhysicalProfile :=
+  profileExtension a h (1 / 2 - CoordinateAlgebra.A h) (bundleComponent C d 1)
+
+/-- The axisymmetric vector potential built from the extended stream and swirl
+coefficients. -/
+noncomputable def potentialExtension (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : VelocityField :=
+  AxisymmetricFields.potential (streamExtension a h C d) (swirlExtension a h C d)
+
+/-- The extended velocity, the spatial curl of `potentialExtension`. -/
+noncomputable def velocityExtension (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : VelocityField :=
+  SpatialCurl.spatialCurl (potentialExtension a h C d)
+
+/-- The extended pressure, with leading power `q^{-2A}`. -/
+noncomputable def pressureExtension (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : PressureField :=
+  cartesianProfileExtension a h (-2 * CoordinateAlgebra.A h) (bundleComponent C d 2)
+
+/-- The extended potential is smooth on the Cartesian endpoint domain. -/
+private theorem potentialExtension_smoothOn {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients}
+    (hd : SmoothCoefficients d) (C : ℝ) :
+    ContDiffOn ℝ ∞ (potentialExtension a h C d) (EndpointCoordinates.cartesianDomain h) := by
+  rw [potentialExtension, BaseResidual.potential_eq_scalars]
+  exact BaseResidual.potentialFromScalars_smooth
+    (cartesianProfileExtension_smoothOn ha hh hh1 (bundleComponent_smooth hd C 0) _)
+    (cartesianProfileExtension_smoothOn ha hh hh1 (bundleComponent_smooth hd C 1) _)
+
+/-- The extended velocity is smooth on the Cartesian endpoint domain. -/
+theorem velocityExtension_smoothOn {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients}
+    (hd : SmoothCoefficients d) (C : ℝ) :
+    ContDiffOn ℝ ∞ (velocityExtension a h C d) (EndpointCoordinates.cartesianDomain h) := by
+  intro z hz
+  exact (SpatialCurl.contDiffAt_spatialCurl
+    ((potentialExtension_smoothOn ha hh hh1 hd C).contDiffAt
+      ((EndpointCoordinates.cartesianDomain_open h).mem_nhds hz)) (by simp)).contDiffWithinAt
+
+/-- The extended pressure is smooth on the Cartesian endpoint domain. -/
+theorem pressureExtension_smoothOn {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients}
+    (hd : SmoothCoefficients d) (C : ℝ) :
+    ContDiffOn ℝ ∞ (pressureExtension a h C d) (EndpointCoordinates.cartesianDomain h) :=
+  cartesianProfileExtension_smoothOn ha hh hh1 (bundleComponent_smooth hd C 2) _
+
+/-- Before the terminal time the extended potential is the summed slow potential. -/
+private theorem potentialExtension_eq (a : ℕ → ℕ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
+    (C : ℝ) (d : Coefficients) {z : SpaceTime} (hz : z.1 < 1) :
+    potentialExtension a h C d z = BaseResidual.summedPotential a h C d z := by
+  have h0 := profileExtension_eq_physical a hh hh1 (-CoordinateAlgebra.A h)
+    (bundleComponent C d 0) (p := AxisymmetricFields.profilePoint z.1 z.2) hz
+  have h1 := profileExtension_eq_physical a hh hh1 (1 / 2 - CoordinateAlgebra.A h)
+    (bundleComponent C d 1) (p := AxisymmetricFields.profilePoint z.1 z.2) hz
+  simp only [potentialExtension, BaseResidual.summedPotential, AxisymmetricFields.potential,
+    streamExtension, swirlExtension, h0, h1, streamFactor, swirlPotential]
+
+/-- Near every point with `t < 1` the extended potential is the summed slow potential. -/
+private theorem potentialExtension_eventuallyEq (a : ℕ → ℕ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
+    (C : ℝ) (d : Coefficients) {z : SpaceTime} (hz : z.1 < 1) :
+    potentialExtension a h C d =ᶠ[𝓝 z] BaseResidual.summedPotential a h C d := by
+  filter_upwards [(isOpen_lt continuous_fst continuous_const).mem_nhds hz] with y hy
+  exact potentialExtension_eq a hh hh1 C d hy
+
+/-- Near every point with `t < 1` the extended velocity is the slow base velocity. -/
+theorem velocityExtension_eventuallyEq (a : ℕ → ℕ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
+    (C : ℝ) (d : Coefficients) {z : SpaceTime} (hz : z.1 < 1) :
+    velocityExtension a h C d =ᶠ[𝓝 z] baseVelocity a h C d :=
+  SpatialCurl.spatialCurl_eventuallyEq (potentialExtension_eventuallyEq a hh hh1 C d hz)
+
+/-- Near every point with `t < 1` the extended pressure is the slow base pressure. -/
+theorem pressureExtension_eventuallyEq (a : ℕ → ℕ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
+    (C : ℝ) (d : Coefficients) {z : SpaceTime} (hz : z.1 < 1) :
+    pressureExtension a h C d =ᶠ[𝓝 z] basePressure a h C d := by
+  filter_upwards [(isOpen_lt continuous_fst continuous_const).mem_nhds hz] with y hy
+  exact profileExtension_eq_physical a hh hh1 (-2 * CoordinateAlgebra.A h)
+    (bundleComponent C d 2) hy
+
+/-- At a terminal point with `x₃ ≠ 0` the slow base velocity has a one-sided smooth
+extension across `t = 1`, given by `velocityExtension`. -/
+noncomputable def velocityNonzeroAxial {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients} (hd : SmoothCoefficients d)
+    (C : ℝ) {x : ℝ^3} (hx : x 2 ≠ 0) :
+    JointResidualLimits.OneSidedExtension (baseVelocity a h C d) x where
+  value := velocityExtension a h C d
+  domain := EndpointCoordinates.cartesianDomain h
+  isOpen := EndpointCoordinates.cartesianDomain_open h
+  mem := EndpointCoordinates.cartesian_endpoint_mem hh1 hx
+  smooth := velocityExtension_smoothOn ha hh hh1 hd C
+  agrees := fun _ hz ↦ (velocityExtension_eventuallyEq a hh hh1 C d hz.2.1).self_of_nhds
+
+/-- At a terminal point with `x₃ ≠ 0` the slow base pressure has a one-sided smooth
+extension across `t = 1`, given by `pressureExtension`. -/
+noncomputable def pressureNonzeroAxial {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients} (hd : SmoothCoefficients d)
+    (C : ℝ) {x : ℝ^3} (hx : x 2 ≠ 0) :
+    JointResidualLimits.OneSidedExtension (basePressure a h C d) x where
+  value := pressureExtension a h C d
+  domain := EndpointCoordinates.cartesianDomain h
+  isOpen := EndpointCoordinates.cartesianDomain_open h
+  mem := EndpointCoordinates.cartesian_endpoint_mem hh1 hx
+  smooth := pressureExtension_smoothOn ha hh hh1 hd C
+  agrees := fun _ hz ↦ (pressureExtension_eventuallyEq a hh hh1 C d hz.2.1).self_of_nhds
+
+/-- The point at radius one with the same time and height, used to fix the gauge of
+the swirl potential. -/
+noncomputable def radialAnchor (p : PhysicalPoint) : PhysicalPoint := (p.1, (1, p.2.2))
+
+/-- The radial anchor map is smooth. -/
+private theorem radialAnchor_smooth : ContDiff ℝ ∞ radialAnchor :=
+  contDiff_fst.prodMk (contDiff_const.prodMk contDiff_snd.snd)
+
+/-- The slow potential whose swirl part is normalized to vanish at radius one:
+`ψ(t, r, z) - ψ(t, 1, z)`. Its curl is identified with the base velocity in the
+gauge modules. -/
+noncomputable def anchoredPotential (a : ℕ → ℕ) (h C : ℝ) (d : Coefficients) : VelocityField :=
+  AxisymmetricFields.potential (streamFactor a h C d)
+    (fun p ↦ swirlPotential a h C d p - swirlPotential a h C d (radialAnchor p))
+
+/-- `anchoredPotential` built from the extended stream and swirl coefficients. -/
+noncomputable def anchoredPotentialExtension (a : ℕ → ℕ) (h C : ℝ)
+    (d : Coefficients) : VelocityField :=
+  AxisymmetricFields.potential (streamExtension a h C d)
+    (fun p ↦ swirlExtension a h C d p - swirlExtension a h C d (radialAnchor p))
+
+/-- The extended anchored potential is smooth on the Cartesian endpoint domain. -/
+theorem anchoredPotentialExtension_smoothOn {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients}
+    (hd : SmoothCoefficients d) (C : ℝ) :
+    ContDiffOn ℝ ∞ (anchoredPotentialExtension a h C d)
+      (EndpointCoordinates.cartesianDomain h) := by
+  have hanchor : ContDiffOn ℝ ∞
+      (fun z : SpaceTime ↦ swirlExtension a h C d
+        (radialAnchor (AxisymmetricFields.profilePoint z.1 z.2)))
+      (EndpointCoordinates.cartesianDomain h) := by
+    intro z hz
+    have hz' : radialAnchor (AxisymmetricFields.profilePoint z.1 z.2) ∈
+        EndpointCoordinates.domain h := hz
+    exact ((profileExtension_smoothAt ha hh hh1 (bundleComponent_smooth hd C 1)
+      (1 / 2 - CoordinateAlgebra.A h) hz').comp z
+        (radialAnchor_smooth.comp
+          AxisymmetricFields.contDiff_profilePoint).contDiffAt).contDiffWithinAt
+  rw [anchoredPotentialExtension, BaseResidual.potential_eq_scalars]
+  exact BaseResidual.potentialFromScalars_smooth
+    (cartesianProfileExtension_smoothOn ha hh hh1 (bundleComponent_smooth hd C 0) _)
+    ((cartesianProfileExtension_smoothOn ha hh hh1 (bundleComponent_smooth hd C 1) _).sub hanchor)
+
+/-- Before the terminal time the extended anchored potential is the anchored potential. -/
+private theorem anchoredPotentialExtension_eq (a : ℕ → ℕ) {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 2)
+    (C : ℝ) (d : Coefficients) {z : SpaceTime} (hz : z.1 < 1) :
+    anchoredPotentialExtension a h C d z = anchoredPotential a h C d z := by
+  have h0 := profileExtension_eq_physical a hh hh1 (-CoordinateAlgebra.A h)
+    (bundleComponent C d 0) (p := AxisymmetricFields.profilePoint z.1 z.2) hz
+  have h1 := profileExtension_eq_physical a hh hh1 (1 / 2 - CoordinateAlgebra.A h)
+    (bundleComponent C d 1) (p := AxisymmetricFields.profilePoint z.1 z.2) hz
+  have hr := profileExtension_eq_physical a hh hh1 (1 / 2 - CoordinateAlgebra.A h)
+    (bundleComponent C d 1) (p := radialAnchor (AxisymmetricFields.profilePoint z.1 z.2)) hz
+  simp only [anchoredPotentialExtension, anchoredPotential, AxisymmetricFields.potential,
+    streamExtension, swirlExtension, h0, h1, hr, streamFactor, swirlPotential]
+
+/-- The anchored potential also extends across `t = 1` at every terminal point with
+`x₃ ≠ 0`, using the same sum and cutoff schedule. -/
+noncomputable def anchoredPotentialNonzeroAxial {a : ℕ → ℕ} (ha : StrictMono a) {h : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : Coefficients} (hd : SmoothCoefficients d)
+    (C : ℝ) {x : ℝ^3} (hx : x 2 ≠ 0) :
+    JointResidualLimits.OneSidedExtension (anchoredPotential a h C d) x where
+  value := anchoredPotentialExtension a h C d
+  domain := EndpointCoordinates.cartesianDomain h
+  isOpen := EndpointCoordinates.cartesianDomain_open h
+  mem := EndpointCoordinates.cartesian_endpoint_mem hh1 hx
+  smooth := anchoredPotentialExtension_smoothOn ha hh hh1 hd C
+  agrees := fun _ hz ↦ anchoredPotentialExtension_eq a hh hh1 C d hz.2.1
+
+end Fields
+
+section LocalClosedExtension
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+
+/-- A field that agrees before `t = 1` with a function smooth up to `t = 1` from the
+past near `(1, x)` has an ambient smooth extension at `x`: cut off with a bump
+around `(1, x)` and apply the space-time Borel extension across `t = 1`. -/
+private theorem oneSidedExtension_of_closed_local {f g : SpaceTime → V} {x : ℝ^3}
+    {U : Set SpaceTime} (hU : IsOpen U) (hxU : (1, x) ∈ U)
+    (hg : ContDiffOn ℝ ∞ g (U ∩ SpacetimeEndpoint.closedPast 1))
+    (he : EqOn g f (U ∩ SpacetimeEndpoint.openPast 1)) :
+    Nonempty (JointResidualLimits.OneSidedExtension f x) := by
+  obtain ⟨r, hr, hrU⟩ : ∃ r, 0 < r ∧ closedBall (1, x) r ⊆ U :=
+    nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds hxU)
+  let χ : ContDiffBump ((1 : ℝ), x) :=
+    { rIn := r / 2, rOut := r, rIn_pos := half_pos hr, rIn_lt_rOut := half_lt_self hr }
+  let cut : SpaceTime → V := fun z ↦ χ z • g z
+  have hlocal : ContDiffOn ℝ ∞ cut (SpacetimeEndpoint.closedPast 1) := by
+    intro z hz
+    by_cases hzU : z ∈ U
+    · have hgs : ContDiffWithinAt ℝ ∞ g (SpacetimeEndpoint.closedPast 1) z :=
+        (hg z ⟨hzU, hz⟩).mono_of_mem_nhdsWithin
+          (inter_mem (nhdsWithin_le_nhds (hU.mem_nhds hzU)) self_mem_nhdsWithin)
+      exact χ.contDiff.contDiffWithinAt.smul hgs
+    · have hzχ : z ∉ tsupport (χ : SpaceTime → ℝ) := by
+        rw [χ.tsupport_eq]
+        exact fun hzχ ↦ hzU (hrU hzχ)
+      have hz0 : (χ : SpaceTime → ℝ) =ᶠ[𝓝 z] 0 :=
+        notMem_tsupport_iff_eventuallyEq.mp hzχ
+      have hl0 : cut =ᶠ[𝓝 z] (fun _ ↦ 0) := by
+        filter_upwards [hz0] with y hy
+        change χ y = 0 at hy
+        simp only [cut, hy, zero_smul]
+      exact (contDiffAt_const.congr_of_eventuallyEq hl0).contDiffWithinAt
+  let G := SpacetimeGluing.smoothExtension 1 cut hlocal
+  refine ⟨⟨G, ball (1, x) (r / 2), isOpen_ball, mem_ball_self (half_pos hr),
+    (SpacetimeGluing.smoothExtension_contDiff hlocal).contDiffOn, ?_⟩⟩
+  intro z hz
+  have hzU : z ∈ U := hrU ((ball_subset_closedBall.trans
+    (closedBall_subset_closedBall (half_le_self hr.le))) hz.1)
+  have hzP : z ∈ SpacetimeEndpoint.closedPast 1 :=
+    ⟨(show z.1 < 1 from hz.2.1).le, hz.2.2⟩
+  change SpacetimeGluing.smoothExtension 1 cut hlocal z = f z
+  rw [SpacetimeGluing.smoothExtension_eqOn_past hlocal hzP]
+  change χ z • g z = f z
+  rw [χ.one_of_mem_closedBall (mem_closedBall.mpr (mem_ball.mp hz.1).le), one_smul]
+  exact he ⟨hzU, hz.2⟩
+
+end LocalClosedExtension
+
+/-- A nonzero point of the central plane `x₃ = 0` has positive squared radius
+`x₁² + x₂²`. -/
+theorem radialEnergy_pos_of_nonzero_of_axial_zero {x : ℝ^3} (hx : x ≠ 0) (hz : x 2 = 0) :
+    0 < AxisymmetricFields.radialEnergy x := by
+  by_contra h
+  have hr := AxisymmetricFields.radialEnergy_nonneg x
+  have he : AxisymmetricFields.radialEnergy x = 0 := le_antisymm (le_of_not_gt h) hr
+  have h0 : x 0 = 0 := by
+    dsimp only [AxisymmetricFields.radialEnergy] at he
+    nlinarith [sq_nonneg (x 1), sq_nonneg (x 0)]
+  have h1 : x 1 = 0 := by
+    dsimp only [AxisymmetricFields.radialEnergy] at he
+    nlinarith [sq_nonneg (x 1), sq_nonneg (x 0)]
+  apply hx
+  ext i
+  fin_cases i <;> simpa only [PiLp.zero_apply] using (show x _ = 0 from by assumption)
+
+section CompleteAwayExtensions
+
+open GlobalSlowProfiles AssembledSlowBase ModulatedExterior
+
+/-- For any slow scheme realized by the repaired profile, the base velocity and
+pressure have ambient smooth continuations at every nonzero point of the terminal
+slice: on the central plane from the heat exterior, elsewhere from the stable
+coordinates. -/
+private theorem realized_fields_awayExtensions {F : OutgoingProfile.Profile}
+    (W : NominalProfile.Witness F)
+    {D : ProfileHistories.RadialDomain} (Q : ProfileHistories.Profiles D)
+    {S : Set ℝ} {lo hi : ℝ} (M : FiniteModification W Q S lo hi)
+    {s : Scheme S F.data.h W.axis.normalization} {d : Coefficients}
+    (hd : RealizesScheme s M.contains d)
+    (hbase : s.base = (modifiedScheme W Q M).base) (houter : s.B = nominalOuterRadius W)
+    (hds : SmoothCoefficients d) (henergy : RestoredSquaredSwirl W Q (S := S))
+    {a : ℕ → ℕ} (ha : StrictMono a) :
+    JointResidualLimits.AwayExtensions (baseVelocity a F.data.h W.axis.normalization d) ∧
+      JointResidualLimits.AwayExtensions (basePressure a F.data.h W.axis.normalization d) := by
+  have hall (x : ℝ^3) (hx : x ≠ 0) :
+      Nonempty (JointResidualLimits.OneSidedExtension
+        (baseVelocity a F.data.h W.axis.normalization d) x) ∧
+      Nonempty (JointResidualLimits.OneSidedExtension
+        (basePressure a F.data.h W.axis.normalization d) x) := by
+    by_cases hz : x 2 = 0
+    · obtain ⟨U, hU, hxU, _, _, hu, hp⟩ := realized_terminal_extension W Q M hd hbase houter
+        hds henergy ha hz (radialEnergy_pos_of_nonzero_of_axial_zero hx hz)
+      constructor
+      · apply oneSidedExtension_of_closed_local hU hxU hu
+        exact fun _ hy ↦ completedVelocity_before _ _ _ hy.2.1
+      · apply oneSidedExtension_of_closed_local hU hxU hp
+        exact fun _ hy ↦ completedPressure_before _ _ _ hy.2.1
+    · exact ⟨⟨velocityNonzeroAxial ha F.data.h_pos F.data.h_lt_half hds W.axis.normalization hz⟩,
+        ⟨pressureNonzeroAxial ha F.data.h_pos F.data.h_lt_half hds W.axis.normalization hz⟩⟩
+  exact ⟨fun x hx ↦ (hall x hx).1, fun x hx ↦ (hall x hx).2⟩
+
+end CompleteAwayExtensions
+
+section FinalBase
+
+variable {F : OutgoingProfile.Profile} {W : NominalProfile.Witness F}
+    (H : NominalConeAssembly.Certificate W) {ld : ModulatedProfileAssembly.LoopData W}
+    (v : ModulatedProfileAssembly.Witness ld)
+
+/-- The extension of `pressureNonzeroAxial` for the final slow base. -/
+noncomputable def finalPressureNonzeroAxial (upper : ℝ) (B : ℕ) {x : ℝ^3}
+    (hx : x 2 ≠ 0) :
+    JointResidualLimits.OneSidedExtension (AnnularSlowBase.pressure H v upper B) x :=
+  pressureNonzeroAxial (AnnularSlowBase.scales_strictMono H v upper B)
+    F.data.h_pos F.data.h_lt_half (AnnularSlowBase.coefficients_smooth H v) W.axis.normalization hx
+
+/-- The final slow base velocity and pressure extend smoothly across `t = 1` at every
+nonzero spatial point, including the central plane and the axis away from the
+origin. -/
+theorem final_fields_awayExtensions (upper : ℝ) (B : ℕ) :
+    JointResidualLimits.AwayExtensions (AnnularSlowBase.velocity H v upper B) ∧
+      JointResidualLimits.AwayExtensions (AnnularSlowBase.pressure H v upper B) :=
+  realized_fields_awayExtensions W v.profiles v.finiteModification
+    (AnnularSlowBase.realizesScheme H v) (EntranceAlignedBase.modulated_base_eq H v)
+    (EntranceAlignedBase.modulated_outer H v) (AnnularSlowBase.coefficients_smooth H v)
+    (ModulatedExterior.squared_swirl_restored v) (AnnularSlowBase.scales_strictMono H v upper B)
+
+end FinalBase
+
+end
+
+end NavierStokes.SlowBaseEndpoint

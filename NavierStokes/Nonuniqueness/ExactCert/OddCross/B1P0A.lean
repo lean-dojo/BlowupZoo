@@ -1,0 +1,91 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.Exact.OddFields.BallCrossPrograms
+public import NavierStokes.Nonuniqueness.Ball.QGram.Nodes.OddP0
+public import CAS.Numerics.ComputedLiteral
+public meta import NavierStokes.Nonuniqueness.Exact.OddFields.BallCrossPrograms
+public meta import NavierStokes.Nonuniqueness.Ball.QGram.Nodes.OddP0
+
+/-!
+# The kernel of the cross pairs of the block `1` at nodes `0` to `15` of panel `0`
+
+## Motivation
+
+The cross matrix `X_ij = ∫ ⟨q_i, Φ_j⟩` behind the bound `Θ_s^v ≤ 33.6` of Hou, Wang and Yang
+(arXiv:2509.25116v3, Section 4.5.1, pp. 40 and 46) is computed by a rule on `1280` radial nodes,
+in five blocks of five stored fields `Φ_j`. What does the kernel give at these `16` nodes for the
+stored fields `5` to `9`?
+
+## The idea
+
+For each node the output of the kernel is computed once by compiled code when this module is
+elaborated. Nothing is trusted in that step: the kernel evaluates the same program on the same
+inputs and compares, tests the sums of the table rows of the five stored fields, and then reads
+the flag of the output.
+
+## Main results
+
+For each node `i` (one example each): `oddCrossLitB1P0N{i}`, `oddCrossB1P0N{i}` (the literal is
+`oddCrossOut 1 0 i`, and `oddCrossAbsOk 1 0 i` holds) and `oddCrossFlagB1P0N{i}` (its flag is
+`1`).
+
+## Relations
+
+The command `odd_cross_node` and the programs `oddCrossOut`, `oddCrossAbsOk` are of
+`Exact/OddFields/BallCrossPrograms.lean`; the node rows are level 8's literal `oddGramNodesP0`.
+`November.oddCross_node_cs` (`Exact/OddFields/BallCrossNode.lean`) says what the output of a node
+holds.
+
+## What stays open
+
+Nothing beyond the checks. Written by `Computation/Exact/generate-odd-cross.py`; do not edit.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Exact.November
+
+open CAS.Numerics
+open NavierStokes.Nonuniqueness.Ball NavierStokes.Nonuniqueness.Exact.Forcing
+
+odd_cross_node 1 0 0
+
+odd_cross_node 1 0 1
+
+odd_cross_node 1 0 2
+
+odd_cross_node 1 0 3
+
+odd_cross_node 1 0 4
+
+odd_cross_node 1 0 5
+
+odd_cross_node 1 0 6
+
+odd_cross_node 1 0 7
+
+odd_cross_node 1 0 8
+
+odd_cross_node 1 0 9
+
+odd_cross_node 1 0 10
+
+odd_cross_node 1 0 11
+
+odd_cross_node 1 0 12
+
+odd_cross_node 1 0 13
+
+odd_cross_node 1 0 14
+
+odd_cross_node 1 0 15
+
+end NavierStokes.Nonuniqueness.Exact.November

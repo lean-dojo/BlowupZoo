@@ -1,0 +1,50 @@
+--- a/Main.lean
++++ b/Main.lean
+@@ -21,6 +21,9 @@
+   whichLandrun : String
+   whichLean4Export : String
+   externalKernels : (Std.TreeMap String (Array String))
++  /-- Whether to replay the solution in Lean's kernel and the external kernels.
++  Set by the `kernel_replay` config option; defaults to `true`. -/
++  kernelReplay : Bool := true
+ 
+ abbrev M := ReaderT Context IO
+ 
+@@ -294,6 +297,9 @@
+   let targets := (← getTheoremNames) ++ (← getLegalAxioms)
+   IO.ofExcept <| Comparator.compareAt challenge solution targets definitionNames (← primitiveTargets)
+   IO.ofExcept <| Comparator.checkAxioms solution theoremNames definitionNames (← getLegalAxioms)
++  if !(← read).kernelReplay then
++    IO.println "Kernel replay skipped (kernel_replay = false): statements, definitions and axioms checked; kernel acceptance of the solution is not checked here."
++    return
+   let mut result := none
+   for (kernelName, kernelCommand) in ← getExternalKernels do
+     result := result <|> (← runExternalKernel kernelName kernelCommand solutionExport)
+@@ -315,7 +321,10 @@
+ 
+   verifyMatch challengeExport solutionExport
+ 
+-  IO.println "Your solution is okay!"
++  if (← read).kernelReplay then
++    IO.println "Your solution is okay!"
++  else
++    IO.println "Your solution's statements, definitions and axioms are okay (no kernel replay)."
+ 
+ structure Config where
+   challenge_module : String
+@@ -325,6 +334,7 @@
+   permitted_axioms : Array String
+   enable_nanoda? : Option Bool
+   external_kernels? : Option (Std.TreeMap String (Array String))
++  kernel_replay? : Option Bool
+   deriving Lean.FromJson, Lean.ToJson, Repr
+ 
+ def M.run (x : M α) (cfg : Config) : IO α := do
+@@ -362,6 +372,7 @@
+     whichLean4Export := whichLean4Export,
+     whichLandrun := whichLandrun,
+     externalKernels := externalKernels
++    kernelReplay := cfg.kernel_replay?.getD true
+   }
+ 
+ end Comparator

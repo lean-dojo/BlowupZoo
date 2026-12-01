@@ -1,0 +1,302 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import NavierStokes.Nonuniqueness.ExactCert.OddPairing.Nodes0264
+meta import NavierStokes.Nonuniqueness.ExactCert.OddPairing.NodeCheck
+
+/-!
+# The nodes `2208` to `2215` of the pairings of the odd residual columns
+
+## Motivation
+
+The pairings `⟨R_j, v_raw⟩`, the norms off the ball of the columns `T_j` and the norm of `v_raw`
+for
+(4.78) and (4.87) of Hou, Wang and Yang (arXiv:2509.25116v3, p. 43)
+are sums over the nodes `a π / 4016` of the mesh `2008`. What do the nodes `2208` to `2215`
+add?
+
+## The idea
+
+For each of these nodes the kernel computes the rows of the 25 residual tables and of the
+weighted velocity of the eigenfunction from the stored coefficients, and tests the stored
+value of the node: the form `⟨V, V⟩`, and for every field the forms `⟨R_j, V⟩` and
+`⟨T_j, T_j⟩`, each against a stored number with a tolerance, with the caps of the rows. The
+stored numbers are floating point values written here as literals; they prove nothing. A
+node is two declarations, because the kernel keeps every value that it computes until the
+end of a declaration. Each is closed by `cega`, which in the default build has the kernel
+evaluate the test.
+
+## Main results
+
+All for one example, the November data.
+
+* `node2208` to `node2215`: the stored value of a node, `54` signed slots of
+  width `96`.
+* `node2208_first`, `_second` to `node2215_first`, `_second`: the two tests of a
+  node.
+
+## Relations
+
+`firstCheck` and `fieldsCheck` are those of `NodeCheck.lean`. The import of an earlier module of
+nodes orders the build only: nothing of that module is used here.
+
+## What stays open
+
+That a passed test encloses the integrals in `θ` at the node is not proved in this module.
+Written by `Computation/Exact/generate-odd-pairing.py`; do not edit.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Exact.OddPairing
+
+open CAS.Numerics
+
+/-- The stored value of the node `2208`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2208 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffbc3b6937ffffffffffffffff8224c658000000000000000016eb25a <|
+  consChunk 288 0x7ffffffffffffffffdbed4948000000000000000026f14e3800000000000000003885da3 <|
+  consChunk 288 0x8000000000000000015a1b6c7fffffffffffffffff4b9b7a8000000000000000016e233d <|
+  consChunk 288 0x7fffffffffffffffffac6690800000000000000000cecda37fffffffffffffffff1a71ec <|
+  consChunk 288 0x80000000000000000089d39f8000000000000000006636287fffffffffffffffff80a516 <|
+  consChunk 288 0x8000000000000000002718477fffffffffffffffff9897d07fffffffffffffffffec39b8 <|
+  consChunk 288 0x80000000000000000015a1a87fffffffffffffffffb06da08000000000000000004bab82 <|
+  consChunk 288 0x8000000000000000003d36378000000000000000000cb7698000000000000000004a3156 <|
+  consChunk 288 0x8000000000003bc8c700873e80000000000879dbe446bd387ffffffffffffffffffc55d2 <|
+  consChunk 288 0x80000000000001ad0450a0fe80000000000003913df2f36d800000000000068185fe8b29 <|
+  consChunk 288 0x80000000000000df2453187c8000000000000074450ee2768000000000000132c65a9f6b <|
+  consChunk 288 0x8000000000000026d9b5373380000000000000343a3ef4a78000000000000075c8a557bf <|
+  consChunk 288 0x8000000000000009008d207d800000000000000e8a49f19b8000000000000006d8d39c1c <|
+  consChunk 288 0x80000000000000098855146280000000000000007336b7788000000000000010302183b5 <|
+  consChunk 288 0x800000000000000569533c51800000000000000545142c0d800000000000000153a1cb30 <|
+  consChunk 288 0x800000000000000044f0a14e8000000000000004d48ea56b8000000000000000fc7f50ad <|
+  consChunk 288 0x8000000000000000001475f7800000000000000018303f818000000000000003531cb078 <|
+  0x800000000000421a8a0bd4a08000000000000876407f909480000000000000000446103c
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2208` pass. -/
+theorem node2208_first : firstCheck 2208 node2208 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2208` pass. -/
+theorem node2208_second : fieldsCheck 13 12 2208 node2208 = true := by
+  cega
+
+/-- The stored value of the node `2209`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2209 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffb9f25fb7ffffffffffffffff7e0f41c8000000000000000017e66d5 <|
+  consChunk 288 0x7ffffffffffffffffdaabb9480000000000000000284c21a800000000000000003a6f28d <|
+  consChunk 288 0x80000000000000000166a1b67fffffffffffffffff454a8d8000000000000000017b6952 <|
+  consChunk 288 0x7fffffffffffffffffa9045b800000000000000000d67d027fffffffffffffffff11c089 <|
+  consChunk 288 0x8000000000000000008f0722800000000000000000695e2d7fffffffffffffffff7b9e1b <|
+  consChunk 288 0x80000000000000000028fd867fffffffffffffffff94df037fffffffffffffffffec0410 <|
+  consChunk 288 0x80000000000000000015f3187fffffffffffffffffad53dd8000000000000000004e0066 <|
+  consChunk 288 0x8000000000000000003f489f8000000000000000000cbf9c8000000000000000004cd73c <|
+  consChunk 288 0x8000000000003cbfe6371a06800000000008914ea460b6cd7ffffffffffffffffffc845a <|
+  consChunk 288 0x80000000000001bac9c019d880000000000003aca21e70f680000000000006ac032fba7f <|
+  consChunk 288 0x80000000000000e2636faf848000000000000078f0e2aaf6800000000000013da5928cdd <|
+  consChunk 288 0x80000000000000285fd758b780000000000000364af93dc6800000000000007a01076e22 <|
+  consChunk 288 0x800000000000000946e60994800000000000000f30ff1c0d800000000000000727c83923 <|
+  consChunk 288 0x8000000000000009e87115778000000000000000727a2eea8000000000000010e04b19c7 <|
+  consChunk 288 0x8000000000000005a7b5813280000000000000056bc348d8800000000000000167dc6686 <|
+  consChunk 288 0x800000000000000044495eed800000000000000504a8a2af8000000000000000fdbcb0da <|
+  consChunk 288 0x8000000000000000001519d5800000000000000017f233bb800000000000000370b0ae75 <|
+  0x800000000000424bd08adde98000000000000882b02b1f1e8000000000000000045092e9
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2209` pass. -/
+theorem node2209_first : firstCheck 2209 node2209 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2209` pass. -/
+theorem node2209_second : fieldsCheck 13 12 2209 node2209 = true := by
+  cega
+
+/-- The stored value of the node `2210`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2210 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffb77671d7ffffffffffffffff79ba1a080000000000000000190ad64 <|
+  consChunk 288 0x7ffffffffffffffffd9459d98000000000000000029cdbf6800000000000000003c85507 <|
+  consChunk 288 0x80000000000000000174f2587fffffffffffffffff3e41ec8000000000000000018a974e <|
+  consChunk 288 0x7fffffffffffffffffa4e46f800000000000000000df6a727fffffffffffffffff078a5c <|
+  consChunk 288 0x8000000000000000009520138000000000000000006c92be7fffffffffffffffff759130 <|
+  consChunk 288 0x8000000000000000002b82897fffffffffffffffff90a2827fffffffffffffffffec25f5 <|
+  consChunk 288 0x80000000000000000015f8277fffffffffffffffffa9a00e800000000000000000505dda <|
+  consChunk 288 0x800000000000000000418b848000000000000000000c78ed8000000000000000004fd6fd <|
+  consChunk 288 0x8000000000003dc1b2ef1082800000000008a8f5dbc82efa7ffffffffffffffffffcf4f2 <|
+  consChunk 288 0x80000000000001cad44e5e4d80000000000003cb77f42d5f80000000000006db78ea8234 <|
+  consChunk 288 0x80000000000000e5e147386c800000000000007ea5031fb1800000000000014a5df5216b <|
+  consChunk 288 0x800000000000002a451544378000000000000038e77e806e800000000000007f1b76a835 <|
+  consChunk 288 0x80000000000000098d9568c080000000000000100b9cc49c8000000000000007906cc979 <|
+  consChunk 288 0x800000000000000a5ce4fb9080000000000000006eff9a248000000000000011bf3f0de6 <|
+  consChunk 288 0x8000000000000005f8b14001800000000000000592799bf1800000000000000186042d2c <|
+  consChunk 288 0x8000000000000000422feecf80000000000000053e748ab28000000000000000fc21bdf8 <|
+  consChunk 288 0x80000000000000000015c2048000000000000000177acc2d800000000000000392275bed <|
+  0x800000000000427ce008d714800000000000088f1a6f11fa8000000000000000045b26e5
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2210` pass. -/
+theorem node2210_first : firstCheck 2210 node2210 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2210` pass. -/
+theorem node2210_second : fieldsCheck 13 12 2210 node2210 = true := by
+  cega
+
+/-- The stored value of the node `2211`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2211 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffb4d62887ffffffffffffffff7533d85800000000000000001a4a5b5 <|
+  consChunk 288 0x7ffffffffffffffffd7c68ba800000000000000002b69ef2800000000000000003ebb36d <|
+  consChunk 288 0x80000000000000000184725b7fffffffffffffffff36bb918000000000000000019b0850 <|
+  consChunk 288 0x7fffffffffffffffffa04c6a800000000000000000e927867ffffffffffffffffefc5858 <|
+  consChunk 288 0x8000000000000000009bcdc88000000000000000006fd7ee7fffffffffffffffff6edd0c <|
+  consChunk 288 0x8000000000000000002e6a037fffffffffffffffff8c0e6d7fffffffffffffffffec79fc <|
+  consChunk 288 0x80000000000000000015d1d57fffffffffffffffffa5898180000000000000000052c732 <|
+  consChunk 288 0x80000000000000000043f0ba8000000000000000000c048f8000000000000000005312e0 <|
+  consChunk 288 0x8000000000003ecb9d21b3a8800000000008c0d1e55756467ffffffffffffffffffd8c83 <|
+  consChunk 288 0x80000000000001dc740c1d5880000000000003ecb6e15d98800000000000070e72b3507a <|
+  consChunk 288 0x80000000000000e98c25ded98000000000000085112a4e4e80000000000001585de974fb <|
+  consChunk 288 0x800000000000002c6c81bf95800000000000003be6567aa18000000000000084d28f59a8 <|
+  consChunk 288 0x8000000000000009d558e2ed80000000000000110b40d2b380000000000000080b861640 <|
+  consChunk 288 0x800000000000000adf9ae43280000000000000006a7db3038000000000000012bef2a1e6 <|
+  consChunk 288 0x800000000000000656e577328000000000000005b9bd55688000000000000001ac03dd8e <|
+  consChunk 288 0x80000000000000003fb6e14b80000000000000057f26757b8000000000000000f94cb4bb <|
+  consChunk 288 0x800000000000000000166e9b800000000000000017325c468000000000000003b67b80f6 <|
+  0x80000000000042adbdb61c60800000000000089b80eaff6580000000000000000465cb7c
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2211` pass. -/
+theorem node2211_first : firstCheck 2211 node2211 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2211` pass. -/
+theorem node2211_second : fieldsCheck 13 12 2211 node2211 = true := by
+  cega
+
+/-- The stored value of the node `2212`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2212 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffb2254d17ffffffffffffffff7090639800000000000000001b91f91 <|
+  consChunk 288 0x7ffffffffffffffffd63e425800000000000000002d101378000000000000000040ff03c <|
+  consChunk 288 0x800000000000000001944f557fffffffffffffffff2f065c800000000000000001abdc60 <|
+  consChunk 288 0x7fffffffffffffffff9b9aa6800000000000000000f31e517ffffffffffffffffef0e46d <|
+  consChunk 288 0x800000000000000000a2a2c580000000000000000073331d7fffffffffffffffff68023b <|
+  consChunk 288 0x8000000000000000003160d87fffffffffffffffff875eb27fffffffffffffffffeccd8c <|
+  consChunk 288 0x80000000000000000015acc57fffffffffffffffffa15b458000000000000000005540d2 <|
+  consChunk 288 0x8000000000000000004664f38000000000000000000b8f6f80000000000000000056627c <|
+  consChunk 288 0x8000000000003fd9fcc70985800000000008d8e0219417607ffffffffffffffffffe2656 <|
+  consChunk 288 0x80000000000001eea0a83bac800000000000040edb8aa35b8000000000000742cc98ee3e <|
+  consChunk 288 0x80000000000000ed494b60b3800000000000008bb87dd53c8000000000000166cb56e3f2 <|
+  consChunk 288 0x800000000000002ea853bfc5800000000000003f049ec331800000000000008abae2522a <|
+  consChunk 288 0x800000000000000a1f21e3d2800000000000001216dee6e780000000000000088caccb8d <|
+  consChunk 288 0x800000000000000b67167cd8800000000000000066a502a98000000000000013c8d5b777 <|
+  consChunk 288 0x8000000000000006b95b51458000000000000005e23133748000000000000001d5256118 <|
+  consChunk 288 0x80000000000000003dd032ce8000000000000005c2519c018000000000000000f6f41099 <|
+  consChunk 288 0x800000000000000000171fb28000000000000000174f537c8000000000000003dc123989 <|
+  0x80000000000042de7bbf734b80000000000008a7e87f308f800000000000000004707e31
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2212` pass. -/
+theorem node2212_first : firstCheck 2212 node2212 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2212` pass. -/
+theorem node2212_second : fieldsCheck 13 12 2212 node2212 = true := by
+  cega
+
+/-- The stored value of the node `2213`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2213 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffaf789787ffffffffffffffff6be49a8800000000000000001ccdcc3 <|
+  consChunk 288 0x7ffffffffffffffffd4bd3f0800000000000000002eaec5380000000000000000433e053 <|
+  consChunk 288 0x800000000000000001a3acf87fffffffffffffffff2774f4800000000000000001bc28e2 <|
+  consChunk 288 0x7fffffffffffffffff9731d9800000000000000000fcb1d37ffffffffffffffffee5f15a <|
+  consChunk 288 0x800000000000000000a92c6180000000000000000076a9f27fffffffffffffffff618766 <|
+  consChunk 288 0x800000000000000000340ffe7fffffffffffffffff82d2147fffffffffffffffffecebb3 <|
+  consChunk 288 0x80000000000000000015b7b27fffffffffffffffff9d63f280000000000000000057cf52 <|
+  consChunk 288 0x80000000000000000048d3fd8000000000000000000b4893800000000000000000599b78 <|
+  consChunk 288 0x80000000000040e8c80856fb800000000008f11b7902b8d67ffffffffffffffffffe9bf3 <|
+  consChunk 288 0x800000000000020026a60e0180000000000004302c9d3d76800000000000077615746e41 <|
+  consChunk 288 0x80000000000000f0f9d6090f80000000000000920576e4868000000000000174a904fd7a <|
+  consChunk 288 0x8000000000000030c138722a8000000000000041f05180648000000000000090546f7ed7 <|
+  consChunk 288 0x800000000000000a6bd4b65080000000000000130edc80fe80000000000000090402b00d <|
+  consChunk 288 0x800000000000000be7e6ebcd8000000000000000649c00158000000000000014c1561d4f <|
+  consChunk 288 0x800000000000000714cf50f780000000000000060c5d91f98000000000000001fa7d7d94 <|
+  consChunk 288 0x80000000000000003cfb78c48000000000000006027fd85e8000000000000000f66cd318 <|
+  consChunk 288 0x80000000000000000017d562800000000000000017b684d4800000000000000400e4ce04 <|
+  0x800000000000430f7f2aff1880000000000008b46b979f5b8000000000000000047b3165
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2213` pass. -/
+theorem node2213_first : firstCheck 2213 node2213 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2213` pass. -/
+theorem node2213_second : fieldsCheck 13 12 2213 node2213 = true := by
+  cega
+
+/-- The stored value of the node `2214`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2214 : ℕ :=
+  consChunk 288 0x7fffffffffffffffface105d7ffffffffffffffff6741934800000000000000001ded828 <|
+  consChunk 288 0x7ffffffffffffffffd3510d1800000000000000003037b8b800000000000000004568e1e <|
+  consChunk 288 0x800000000000000001b1d6357fffffffffffffffff204b47800000000000000001cb2cf2 <|
+  consChunk 288 0x7fffffffffffffffff9363288000000000000000010560f17ffffffffffffffffedc1f52 <|
+  consChunk 288 0x800000000000000000af0c528000000000000000007a41327fffffffffffffffff5bdb5a <|
+  consChunk 288 0x800000000000000000362fd37fffffffffffffffff7e9c287fffffffffffffffffeca8df <|
+  consChunk 288 0x8000000000000000001619197fffffffffffffffff99e4328000000000000000005a7690 <|
+  consChunk 288 0x8000000000000000004b2d468000000000000000000b56ae8000000000000000005c9b03 <|
+  consChunk 288 0x80000000000041f484285fc1800000000009097d878bf8407ffffffffffffffffffecda7 <|
+  consChunk 288 0x800000000000020ff12d9145800000000000044f237bc7c180000000000007a6219d0883 <|
+  consChunk 288 0x80000000000000f4821ca76580000000000000976f152edc800000000000018113f36d88 <|
+  consChunk 288 0x80000000000000328473eb3f80000000000000445d4616f480000000000000952aa994b5 <|
+  consChunk 288 0x800000000000000abc174c498000000000000013d56eede6800000000000000962721a0b <|
+  consChunk 288 0x800000000000000c5777cddf800000000000000064f656b580000000000000158ef9953a <|
+  consChunk 288 0x80000000000000075ea6985a8000000000000006389192ee80000000000000021508aefc <|
+  consChunk 288 0x80000000000000003d562a1080000000000000063a85ebad8000000000000000f88b4ffb <|
+  consChunk 288 0x800000000000000000188fc58000000000000000181eff07800000000000000422f88224 <|
+  0x8000000000004340f9a4dd1680000000000008c1172ae8eb80000000000000000485de54
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2214` pass. -/
+theorem node2214_first : firstCheck 2214 node2214 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2214` pass. -/
+theorem node2214_second : fieldsCheck 13 12 2214 node2214 = true := by
+  cega
+
+/-- The stored value of the node `2215`: `54` signed slots of width `96`, written in
+chunks of `288` bits. Floating point values; the kernel tests them. -/
+def node2215 : ℕ :=
+  consChunk 288 0x7ffffffffffffffffaa67e267ffffffffffffffff62b08c7800000000000000001ee8234 <|
+  consChunk 288 0x7ffffffffffffffffd2012018000000000000000031a31098000000000000000047772f0 <|
+  consChunk 288 0x800000000000000001be672c7fffffffffffffffff19aec3800000000000000001d87e08 <|
+  consChunk 288 0x7fffffffffffffffff905b6c8000000000000000010ce4517ffffffffffffffffed3c6fb <|
+  consChunk 288 0x800000000000000000b40e748000000000000000007dfbc47fffffffffffffffff573b7e <|
+  consChunk 288 0x8000000000000000003798927fffffffffffffffff7ad9657fffffffffffffffffebecd5 <|
+  consChunk 288 0x80000000000000000016e66b7fffffffffffffffff96ffd08000000000000000005d38de <|
+  consChunk 288 0x8000000000000000004d67bc8000000000000000000bcf4a8000000000000000005f4de1 <|
+  consChunk 288 0x80000000000042fb3596322480000000000922002a9503bc7ffffffffffffffffffea9c6 <|
+  consChunk 288 0x800000000000021d5bb0c2de800000000000046adc8dbbc380000000000007d1a796e97b <|
+  consChunk 288 0x80000000000000f7d16f9543800000000000009ba3ddde30800000000000018b8703228e <|
+  consChunk 288 0x8000000000000033d42cf82480000000000000461df834dd8000000000000098f90056a1 <|
+  consChunk 288 0x800000000000000b103b7ce3800000000000001458c3094c80000000000000099eed69f4 <|
+  consChunk 288 0x800000000000000caf6829b6800000000000000067fab328800000000000001622add55c <|
+  consChunk 288 0x800000000000000790880abd800000000000000666e4c677800000000000000220871469 <|
+  consChunk 288 0x80000000000000003ee5984180000000000000066731072b8000000000000000fdc0f13a <|
+  consChunk 288 0x800000000000000000194ef780000000000000001858ddd38000000000000004410685f4 <|
+  0x80000000000043727790e2d680000000000008cdcce9eeca800000000000000004909478
+
+/-- The fields `0` to `12` and the form `⟨V, V⟩` of the node `2215` pass. -/
+theorem node2215_first : firstCheck 2215 node2215 = true := by
+  cega
+
+/-- The fields `13` to `24` of the node `2215` pass. -/
+theorem node2215_second : fieldsCheck 13 12 2215 node2215 = true := by
+  cega
+
+end NavierStokes.Nonuniqueness.Exact.OddPairing

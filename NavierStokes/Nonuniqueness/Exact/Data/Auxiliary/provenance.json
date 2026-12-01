@@ -1,0 +1,217 @@
+{
+  "repository": "https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness",
+  "commit": "1e20aa460d161a20ac11737ef6b5bc03ccf3801f",
+  "paper": "arXiv:2509.25116v3",
+  "license": "The source repository has no license file at this commit. Its README says: \"The code is released for academic use in connection with the accompanying paper. If you use this code, please cite the paper above.\" The data are embedded with the project owner's approval and this provenance record.",
+  "kind": "auxiliary",
+  "object": "the trial field w-bar with pressure p-bar and multiplier alpha-bar of the auxiliary problem eta_v w - Delta w + grad p + alpha v-bar = g_0",
+  "loader": {
+    "call": "from_mat_file(\"../data/external/up_w.mat\", 1)",
+    "file": "src/My_Vector.jl",
+    "boundarySet": 1
+  },
+  "coordinates": "physical radius = scl_fac * tan(beta), beta in [0, pi/2); the physical velocity and pressure are cos(beta) times the stored fields (docs/technical_notes/ns_terms.md, section 2)",
+  "normalization": "final, as the file records; Step 7 projects the trial velocity off the unit eigenfunction v",
+  "trust": "Literal inputs only; no residual, stability, eigenpair or inverse bound. The bases and normalizations are those of the authors' loader and documents, recorded here and not proved.",
+  "encoding": "one binary64 word per line: 16 lowercase hexadecimal digits, the most significant first, and a line feed; row-major in MATLAB's dimensions",
+  "extractor": {
+    "path": "NavierStokes/Nonuniqueness/Computation/Compensation/extract-word-inputs.py",
+    "sha256": "dde953d94e767747db6ba6e420669420cbc340c79c7a6b5f5d2eb4d249b7811a"
+  },
+  "tools": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "sourceSHA256": {
+    "up_w.mat": "b837844b14f501103dd78d1b3f32e0933d9352334d93f7f33371b00142e7e92b"
+  },
+  "components": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the radial component of the velocity, on the family Y of the vector spherical harmonics",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "P_{2l+1}(cos theta)"
+      },
+      "equations": "(4.50) and (4.51), the trial `w-bar` of the bound on `M_5^v`, (4.87)"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "block": 150,
+      "role": "the polar component of the velocity, on the family X with the angular factor `-S_l'`",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "radialFirstColumn": "cos((2m+1) beta)",
+        "angular": "-d/dtheta P_{2l+1}(cos theta)"
+      },
+      "note": "The loader replaces these stored coefficients by the divergence-free ones that it computes from `u1` (`set_div_free!`); every notebook loads the file that way, so the computation of the paper does not read the stored `u2` coefficients.",
+      "equations": "(4.50) and (4.51), the trial `w-bar` of the bound on `M_5^v`, (4.87)"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the azimuthal component of the velocity, the family Z, in a sine basis of the same span",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "sin((2l+2) theta)"
+      },
+      "equations": "(4.50) and (4.51), the trial `w-bar` of the bound on `M_5^v`, (4.87)"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "block": 150,
+      "role": "the pressure",
+      "basis": {
+        "radial": "sin((2m+2) beta)",
+        "angular": "cos((2l+1) theta)"
+      },
+      "equations": "(4.50), the pressure of the auxiliary trial"
+    }
+  },
+  "arrays": {
+    "u1": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "83da282ad839a8b59d422771671e89a12006c80eeb2b78254a6789a25c1515a1",
+      "rationalSHA256": "2b108cdd9816f1b0b4195bf0365c136e5dd3ae8b472fea434cca4b0b3f332fe8",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_w.mat",
+      "variable": "u1",
+      "component": "u1",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.u1"
+    },
+    "u2": {
+      "shape": [
+        301,
+        150
+      ],
+      "words": 45150,
+      "hexSHA256": "d110c4f0ec171efa87e37f78ea702ef545ff90c7c5c89dc869356211af813469",
+      "rationalSHA256": "1da3de6be9c77db10c789344c37a2ea1ee4f426e41c226a97ac0a4a4eda24b17",
+      "bytes": 767550,
+      "block": 150,
+      "source": "up_w.mat",
+      "variable": "u2",
+      "component": "u2",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.u2"
+    },
+    "u3": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "ed446bb7473c5250946ea2c7dd2b3e111283b46e50646e79b51f696a9b1b0e6a",
+      "rationalSHA256": "8aad85d75af36c1eeb878f07bfb79bce98b81f44c1e958142931c05815a05577",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_w.mat",
+      "variable": "u3",
+      "component": "u3",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.u3"
+    },
+    "p": {
+      "shape": [
+        300,
+        150
+      ],
+      "words": 45000,
+      "hexSHA256": "3261788e8dce5a16b94c36bc8b08570aee704eacaa77d0f483d73ceac78674bc",
+      "rationalSHA256": "cbb3720c3c9b1bc93e09993bb51a782ccbee93f953438c5d8819c4a61d64b365",
+      "bytes": 765000,
+      "block": 150,
+      "source": "up_w.mat",
+      "variable": "p",
+      "component": "p",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.p"
+    }
+  },
+  "scalars": {
+    "scl_fac": {
+      "source": "up_w.mat",
+      "variable": "scl_fac",
+      "word": "4036000000000000",
+      "value": "22/1",
+      "decimal": "22.0",
+      "role": "the scale `kappa` of the radius `kappa tan(beta)`, Section 7",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.scale"
+    },
+    "lambda": {
+      "source": "up_w.mat",
+      "variable": "lambda",
+      "word": "c0042d7d5063d9cc",
+      "value": "-1419878944274035/562949953421312",
+      "decimal": "-2.522211673781589",
+      "role": "the multiplier of `v-bar` in the residual (4.50); Step 7 reads it as the second value of `from_mat_file`",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.multiplier"
+    },
+    "eta": {
+      "source": "up_w.mat",
+      "variable": "eta",
+      "word": "3fcdadd996e9ae86",
+      "value": "4176962188007235/18014398509481984",
+      "decimal": "0.2318679797057152",
+      "role": "the recorded mass weight of the solve; Step 7 does not read it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.eta"
+    },
+    "alpha": {
+      "source": "up_w.mat",
+      "variable": "alpha",
+      "word": "bffb3e88d81173d1",
+      "value": "-7668581832684497/4503599627370496",
+      "decimal": "-1.7027672233737017",
+      "role": "the recorded multiplier of the solve; Step 7 does not read it",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.alpha"
+    },
+    "lambda_eta": {
+      "source": "up_w.mat",
+      "variable": "lambda_eta",
+      "word": "3fcdadea897635e7",
+      "value": "8353997164787175/36028797018963968",
+      "decimal": "0.23187",
+      "role": "the mass weight at which the multiplier `lambda` was computed; Step 7 does not read it and sets its own weight `0.23187`",
+      "module": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary",
+      "lean": "NavierStokes.Nonuniqueness.Exact.Data.Auxiliary.multiplierWeight"
+    }
+  },
+  "metadata": {
+    "up_w.mat": {
+      "bytes": 1394851,
+      "scl_fac": 22.0,
+      "shape": [
+        4097,
+        2049
+      ],
+      "p_radial_basis": "sine_even",
+      "normalization": "final",
+      "purpose": "Auxiliary Riesz only; fixed inverse phi untouched",
+      "lambda_convention": "Y=Hv-sum(cs*rhs/nu)-lambda*v; r=Y-eta*w_perp+lap(w_perp)-grad(p)"
+    }
+  }
+}

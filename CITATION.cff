@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If BlowupZoo is useful in your work, please cite the software version you used."
+title: "BlowupZoo: Singularity Formation in Differential Equations"
+abstract: >-
+  BlowupZoo is an open, Polymath-style collaboration to understand how singularities in different
+  differential equations are related. It compares classical and recent results on blowup and
+  nonuniqueness to find mechanisms and proof ideas that carry from one equation to another, with a
+  catalog of results and their sources and a ladder of Lean proofs from an ODE to the Navier-Stokes
+  equations.
+authors:
+  - family-names: "George"
+    given-names: "Robert Joseph"
+    affiliation: "California Institute of Technology"
+  - family-names: "Yang"
+    given-names: "Changhe"
+    affiliation: "California Institute of Technology"
+  - family-names: "Song"
+    given-names: "Peicong"
+    affiliation: "California Institute of Technology"
+  - family-names: "Hou"
+    given-names: "Thomas Y."
+    affiliation: "California Institute of Technology"
+  - family-names: "Anandkumar"
+    given-names: "Anima"
+    affiliation: "California Institute of Technology"
+version: "0.1.0"
+repository-code: "https://github.com/lean-dojo/BlowupZoo"
+license: "Apache-2.0"
+keywords:
+  - "Lean 4"
+  - "blowup"
+  - "nonuniqueness"
+  - "Navier-Stokes equations"
+  - "Euler equations"
+  - "formal verification"

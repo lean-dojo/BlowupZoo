@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.NavierStokesUnforced.FractionalCertificateChallenge",
+  "solution_module": "NavierStokes.Unforced.Solution",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "Breakdown.SteadyCert.fracCertificate_profile"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

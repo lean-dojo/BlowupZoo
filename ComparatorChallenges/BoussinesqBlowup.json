@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.BoussinesqBlowup",
+  "solution_module": "BoussinesqBlowup.Solution",
+  "theorem_names": [
+    "boussinesq_smooth_force_blowup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

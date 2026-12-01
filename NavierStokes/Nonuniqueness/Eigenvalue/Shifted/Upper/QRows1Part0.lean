@@ -1,0 +1,394 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+
+module
+
+public import CAS.Numerics.CompactRows
+public import CAS.Numerics.NatLiteralPrivate
+
+-- Private compiled producers used by nat_literal_priv% while elaborating these tables.
+meta import CAS.Numerics.PackedSlots -- shake: keep
+
+/-!
+# The table `Q` of the upper family, component 1, rows 0 to 79
+
+The component `1` of the tables `Q` subtracted from the residuals of the shifted fields of the upper
+endpoint: row `m` holds the coefficients of the `β` mode `m`, slot `150 a + l` of 128 bits for the
+field `a` and the angular index `l`, at `2^37`, read from the compact files
+`Computation/Determinant/Data/residual-p-upper` (written by `Computation/Shifted/shifted-tables.py`;
+any table is valid, the remainder check bounds it). Written by
+`Computation/Shifted/remainder-modules.py`.
+-/
+
+@[expose] public section
+
+set_option Elab.async false
+
+namespace NavierStokes.Nonuniqueness.Shifted.Upper
+
+open CAS.Numerics
+
+/-- The rows `0` to `9` of the component `1` of `Q`. -/
+def qBlock1_0 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-00.hex")
+
+/-- The rows `10` to `19` of the component `1` of `Q`. -/
+def qBlock1_1 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-01.hex")
+
+/-- The rows `20` to `29` of the component `1` of `Q`. -/
+def qBlock1_2 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-02.hex")
+
+/-- The rows `30` to `39` of the component `1` of `Q`. -/
+def qBlock1_3 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-03.hex")
+
+/-- The rows `40` to `49` of the component `1` of `Q`. -/
+def qBlock1_4 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-04.hex")
+
+/-- The rows `50` to `59` of the component `1` of `Q`. -/
+def qBlock1_5 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-05.hex")
+
+/-- The rows `60` to `69` of the component `1` of `Q`. -/
+def qBlock1_6 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-06.hex")
+
+/-- The rows `70` to `79` of the component `1` of `Q`. -/
+def qBlock1_7 : Binary64WordTree 10 :=
+  hex_rows% 128 3750
+    (include_str "../../../Computation/Determinant/Data/residual-p-upper/c1-07.hex")
+
+/-- Row `0` of the component `1` of `Q`. -/
+def qRow1_0 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 0)
+
+/-- Row `1` of the component `1` of `Q`. -/
+def qRow1_1 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 1)
+
+/-- Row `2` of the component `1` of `Q`. -/
+def qRow1_2 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 2)
+
+/-- Row `3` of the component `1` of `Q`. -/
+def qRow1_3 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 3)
+
+/-- Row `4` of the component `1` of `Q`. -/
+def qRow1_4 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 4)
+
+/-- Row `5` of the component `1` of `Q`. -/
+def qRow1_5 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 5)
+
+/-- Row `6` of the component `1` of `Q`. -/
+def qRow1_6 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 6)
+
+/-- Row `7` of the component `1` of `Q`. -/
+def qRow1_7 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 7)
+
+/-- Row `8` of the component `1` of `Q`. -/
+def qRow1_8 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 8)
+
+/-- Row `9` of the component `1` of `Q`. -/
+def qRow1_9 : ℕ :=
+  nat_literal_priv% (qBlock1_0.getNat 9)
+
+/-- Row `10` of the component `1` of `Q`. -/
+def qRow1_10 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 0)
+
+/-- Row `11` of the component `1` of `Q`. -/
+def qRow1_11 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 1)
+
+/-- Row `12` of the component `1` of `Q`. -/
+def qRow1_12 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 2)
+
+/-- Row `13` of the component `1` of `Q`. -/
+def qRow1_13 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 3)
+
+/-- Row `14` of the component `1` of `Q`. -/
+def qRow1_14 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 4)
+
+/-- Row `15` of the component `1` of `Q`. -/
+def qRow1_15 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 5)
+
+/-- Row `16` of the component `1` of `Q`. -/
+def qRow1_16 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 6)
+
+/-- Row `17` of the component `1` of `Q`. -/
+def qRow1_17 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 7)
+
+/-- Row `18` of the component `1` of `Q`. -/
+def qRow1_18 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 8)
+
+/-- Row `19` of the component `1` of `Q`. -/
+def qRow1_19 : ℕ :=
+  nat_literal_priv% (qBlock1_1.getNat 9)
+
+/-- Row `20` of the component `1` of `Q`. -/
+def qRow1_20 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 0)
+
+/-- Row `21` of the component `1` of `Q`. -/
+def qRow1_21 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 1)
+
+/-- Row `22` of the component `1` of `Q`. -/
+def qRow1_22 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 2)
+
+/-- Row `23` of the component `1` of `Q`. -/
+def qRow1_23 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 3)
+
+/-- Row `24` of the component `1` of `Q`. -/
+def qRow1_24 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 4)
+
+/-- Row `25` of the component `1` of `Q`. -/
+def qRow1_25 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 5)
+
+/-- Row `26` of the component `1` of `Q`. -/
+def qRow1_26 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 6)
+
+/-- Row `27` of the component `1` of `Q`. -/
+def qRow1_27 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 7)
+
+/-- Row `28` of the component `1` of `Q`. -/
+def qRow1_28 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 8)
+
+/-- Row `29` of the component `1` of `Q`. -/
+def qRow1_29 : ℕ :=
+  nat_literal_priv% (qBlock1_2.getNat 9)
+
+/-- Row `30` of the component `1` of `Q`. -/
+def qRow1_30 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 0)
+
+/-- Row `31` of the component `1` of `Q`. -/
+def qRow1_31 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 1)
+
+/-- Row `32` of the component `1` of `Q`. -/
+def qRow1_32 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 2)
+
+/-- Row `33` of the component `1` of `Q`. -/
+def qRow1_33 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 3)
+
+/-- Row `34` of the component `1` of `Q`. -/
+def qRow1_34 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 4)
+
+/-- Row `35` of the component `1` of `Q`. -/
+def qRow1_35 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 5)
+
+/-- Row `36` of the component `1` of `Q`. -/
+def qRow1_36 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 6)
+
+/-- Row `37` of the component `1` of `Q`. -/
+def qRow1_37 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 7)
+
+/-- Row `38` of the component `1` of `Q`. -/
+def qRow1_38 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 8)
+
+/-- Row `39` of the component `1` of `Q`. -/
+def qRow1_39 : ℕ :=
+  nat_literal_priv% (qBlock1_3.getNat 9)
+
+/-- Row `40` of the component `1` of `Q`. -/
+def qRow1_40 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 0)
+
+/-- Row `41` of the component `1` of `Q`. -/
+def qRow1_41 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 1)
+
+/-- Row `42` of the component `1` of `Q`. -/
+def qRow1_42 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 2)
+
+/-- Row `43` of the component `1` of `Q`. -/
+def qRow1_43 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 3)
+
+/-- Row `44` of the component `1` of `Q`. -/
+def qRow1_44 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 4)
+
+/-- Row `45` of the component `1` of `Q`. -/
+def qRow1_45 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 5)
+
+/-- Row `46` of the component `1` of `Q`. -/
+def qRow1_46 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 6)
+
+/-- Row `47` of the component `1` of `Q`. -/
+def qRow1_47 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 7)
+
+/-- Row `48` of the component `1` of `Q`. -/
+def qRow1_48 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 8)
+
+/-- Row `49` of the component `1` of `Q`. -/
+def qRow1_49 : ℕ :=
+  nat_literal_priv% (qBlock1_4.getNat 9)
+
+/-- Row `50` of the component `1` of `Q`. -/
+def qRow1_50 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 0)
+
+/-- Row `51` of the component `1` of `Q`. -/
+def qRow1_51 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 1)
+
+/-- Row `52` of the component `1` of `Q`. -/
+def qRow1_52 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 2)
+
+/-- Row `53` of the component `1` of `Q`. -/
+def qRow1_53 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 3)
+
+/-- Row `54` of the component `1` of `Q`. -/
+def qRow1_54 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 4)
+
+/-- Row `55` of the component `1` of `Q`. -/
+def qRow1_55 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 5)
+
+/-- Row `56` of the component `1` of `Q`. -/
+def qRow1_56 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 6)
+
+/-- Row `57` of the component `1` of `Q`. -/
+def qRow1_57 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 7)
+
+/-- Row `58` of the component `1` of `Q`. -/
+def qRow1_58 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 8)
+
+/-- Row `59` of the component `1` of `Q`. -/
+def qRow1_59 : ℕ :=
+  nat_literal_priv% (qBlock1_5.getNat 9)
+
+/-- Row `60` of the component `1` of `Q`. -/
+def qRow1_60 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 0)
+
+/-- Row `61` of the component `1` of `Q`. -/
+def qRow1_61 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 1)
+
+/-- Row `62` of the component `1` of `Q`. -/
+def qRow1_62 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 2)
+
+/-- Row `63` of the component `1` of `Q`. -/
+def qRow1_63 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 3)
+
+/-- Row `64` of the component `1` of `Q`. -/
+def qRow1_64 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 4)
+
+/-- Row `65` of the component `1` of `Q`. -/
+def qRow1_65 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 5)
+
+/-- Row `66` of the component `1` of `Q`. -/
+def qRow1_66 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 6)
+
+/-- Row `67` of the component `1` of `Q`. -/
+def qRow1_67 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 7)
+
+/-- Row `68` of the component `1` of `Q`. -/
+def qRow1_68 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 8)
+
+/-- Row `69` of the component `1` of `Q`. -/
+def qRow1_69 : ℕ :=
+  nat_literal_priv% (qBlock1_6.getNat 9)
+
+/-- Row `70` of the component `1` of `Q`. -/
+def qRow1_70 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 0)
+
+/-- Row `71` of the component `1` of `Q`. -/
+def qRow1_71 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 1)
+
+/-- Row `72` of the component `1` of `Q`. -/
+def qRow1_72 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 2)
+
+/-- Row `73` of the component `1` of `Q`. -/
+def qRow1_73 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 3)
+
+/-- Row `74` of the component `1` of `Q`. -/
+def qRow1_74 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 4)
+
+/-- Row `75` of the component `1` of `Q`. -/
+def qRow1_75 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 5)
+
+/-- Row `76` of the component `1` of `Q`. -/
+def qRow1_76 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 6)
+
+/-- Row `77` of the component `1` of `Q`. -/
+def qRow1_77 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 7)
+
+/-- Row `78` of the component `1` of `Q`. -/
+def qRow1_78 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 8)
+
+/-- Row `79` of the component `1` of `Q`. -/
+def qRow1_79 : ℕ :=
+  nat_literal_priv% (qBlock1_7.getNat 9)
+
+end NavierStokes.Nonuniqueness.Shifted.Upper

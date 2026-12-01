@@ -1,0 +1,133 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Analysis.Lp.Supported.Multiplier
+import Euler.Analysis.Bounded.Field.TimeDerivative
+public import Euler.Analysis.Linear.Duhamel.Basic
+
+/-!
+# Lifting the localized homogeneous propagator to spatial L²
+
+The homogeneous fundamental fields are multiplied against spatial L²
+functions supported in a fixed measurable set. The resulting continuous
+operator paths satisfy the homogeneous differential equation and inverse
+identities. Their propagator norm uses only the pointwise bound on that set,
+so the `C g(t)/g(s)` estimate is preserved exactly.
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.LpSupportedEvolution
+
+open Set MeasureTheory ContinuousLinearMap Euler.VolterraConvolution
+  Euler.LpSupportedSubspace Euler.LpSupportedMultiplier Euler.LinearDuhamel
+open scoped BoundedContinuousFunction
+
+variable {α V : Type*} [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α]
+  [SecondCountableTopology α] (μ : Measure α)
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+  (S : Set α) (hS : MeasurableSet S)
+
+private local instance : NormedRing (V →L[ℝ] V) := inferInstance
+private local instance : NormedRing (Field (α := α) (V := V)) := inferInstance
+private local instance : NormedAddCommGroup (Field (α := α) (V := V)) := inferInstance
+private local instance : NormedSpace ℝ (Field (α := α) (V := V)) := inferInstance
+private local instance : NormedAddCommGroup (Lp V 2 μ) := inferInstance
+private local instance : InnerProductSpace ℝ (Lp V 2 μ) := inferInstance
+private local instance : NormedAddCommGroup (supportedSpace (V := V) μ S hS) := inferInstance
+private local instance : InnerProductSpace ℝ (supportedSpace (V := V) μ S hS) := inferInstance
+private local instance : NormedSpace ℝ (supportedSpace (V := V) μ S hS) := inferInstance
+private local instance : NormedAddCommGroup
+    (supportedSpace (V := V) μ S hS →L[ℝ] supportedSpace (V := V) μ S hS) := inferInstance
+private local instance : NormedSpace ℝ
+    (supportedSpace (V := V) μ S hS →L[ℝ] supportedSpace (V := V) μ S hS) := inferInstance
+
+/-- The supported-space operator associated with a continuous field path. -/
+@[expose] def operatorPath (T : ℝ) (A : C(Icc (0 : ℝ) T, Field (α := α) (V := V))) :
+    C(Icc (0 : ℝ) T, supportedSpace (V := V) μ S hS →L[ℝ] supportedSpace (V := V) μ S hS) :=
+  ⟨fun t ↦ operator μ S hS (A t), (operatorMap μ S hS).continuous.comp A.continuous⟩
+
+omit [CompleteSpace V] in
+/-- The operator path at `t` is the supported operator of `A t`. -/
+@[simp] theorem operatorPath_apply (T : ℝ) (A : C(Icc (0 : ℝ) T, Field (α := α) (V := V)))
+    (t : Icc (0 : ℝ) T) : operatorPath μ S hS T A t = operator μ S hS (A t) := by rfl
+
+/-- Pointwise time derivatives lift to supported-L² operator derivatives. -/
+private theorem operatorPath_hasDerivWithinAt (T : ℝ) (hT : 0 ≤ T)
+    (A A' : C(Icc (0 : ℝ) T, Field (α := α) (V := V)))
+    (hpoint : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : α,
+      HasDerivWithinAt (fun s ↦ extendPath (Y := Field (α := α) (V := V)) T hT A s x)
+        (extendPath (Y := Field (α := α) (V := V)) T hT A' t x) (Icc (0 : ℝ) T) t)
+    (t : Icc (0 : ℝ) T) :
+    HasDerivWithinAt (extendPath T hT (operatorPath μ S hS T A))
+      (operatorPath μ S hS T A' t) (Icc (0 : ℝ) T) t := by
+  have hfield := Euler.BoundedFieldTimeDerivative.hasDerivWithinAt T hT A A' hpoint t t.property
+  have hlinear : HasFDerivAt (fun A : Field (α := α) (V := V) ↦ operatorMap μ S hS A)
+      (operatorMap μ S hS) (extendPath (Y := Field (α := α) (V := V)) T hT A t) :=
+    ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := Field (α := α) (V := V))
+      (F := supportedSpace (V := V) μ S hS →L[ℝ] supportedSpace (V := V) μ S hS)
+      (operatorMap μ S hS)
+  have hd : HasDerivWithinAt
+      (fun s ↦ operatorMap μ S hS (extendPath (Y := Field (α := α) (V := V)) T hT A s))
+      (operatorMap μ S hS (extendPath (Y := Field (α := α) (V := V)) T hT A' t))
+      (Icc (0 : ℝ) T) t := hlinear.comp_hasDerivWithinAt (t : ℝ) hfield
+  change HasDerivWithinAt (fun s ↦ operatorMap μ S hS (A (projIcc 0 T hT s)))
+    (operatorMap μ S hS (A' t)) (Icc (0 : ℝ) T) t
+  change HasDerivWithinAt (fun s ↦ operatorMap μ S hS (A (projIcc 0 T hT s)))
+    (operatorMap μ S hS (A' (projIcc 0 T hT t))) (Icc (0 : ℝ) T) t at hd
+  rwa [projIcc_of_mem hT t.property] at hd
+
+variable (T : ℝ) (hT : 0 ≤ T)
+  (B Φ Ψ : C(Icc (0 : ℝ) T, Field (α := α) (V := V)))
+  (hRight : ∀ t x, x ∈ S → (Φ t x).comp (Ψ t x) = ContinuousLinearMap.id ℝ V)
+  (hLeft : ∀ t x, x ∈ S → (Ψ t x).comp (Φ t x) = ContinuousLinearMap.id ℝ V)
+  (hΦ : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : α,
+    HasDerivWithinAt (fun s ↦ extendPath (Y := Field (α := α) (V := V)) T hT Φ s x)
+      ((extendPath (Y := Field (α := α) (V := V)) T hT B t x).comp
+          (extendPath (Y := Field (α := α) (V := V)) T hT Φ t x)) (Icc (0 : ℝ) T) t)
+
+/-- The pointwise homogeneous fields give a homogeneous evolution on
+the supported spatial L² space. -/
+@[expose] def liftEvolution : Evolution T hT (operatorPath μ S hS T B) where
+  forward := operatorPath μ S hS T Φ
+  backward := operatorPath μ S hS T Ψ
+  forward_backward := by
+    intro t
+    change (operator μ S hS (Φ t)).comp (operator μ S hS (Ψ t)) = _
+    rw [← operator_mul]
+    calc
+      operator μ S hS (Φ t * Ψ t) = operator μ S hS (1 : Field (α := α) (V := V)) :=
+        operator_congr_on μ S hS _ _ (fun x hx ↦ hRight t x hx)
+      _ = _ := operator_one μ S hS
+  backward_forward := by
+    intro t
+    change (operator μ S hS (Ψ t)).comp (operator μ S hS (Φ t)) = _
+    rw [← operator_mul]
+    calc
+      operator μ S hS (Ψ t * Φ t) = operator μ S hS (1 : Field (α := α) (V := V)) :=
+        operator_congr_on μ S hS _ _ (fun x hx ↦ hLeft t x hx)
+      _ = _ := operator_one μ S hS
+  derivative := by
+    intro t
+    let D : C(Icc (0 : ℝ) T, Field (α := α) (V := V)) :=
+      ⟨fun s ↦ B s * Φ s, B.continuous.mul Φ.continuous⟩
+    have hd := operatorPath_hasDerivWithinAt μ S hS T hT Φ D hΦ t
+    change HasDerivWithinAt (extendPath T hT (operatorPath μ S hS T Φ))
+      (operator μ S hS (B t * Φ t)) (Icc (0 : ℝ) T) t at hd
+    rw [operator_mul] at hd
+    exact hd
+
+end Euler.LpSupportedEvolution

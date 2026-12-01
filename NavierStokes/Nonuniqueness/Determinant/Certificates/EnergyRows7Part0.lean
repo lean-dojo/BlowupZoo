@@ -1,0 +1,39 @@
+/-
+Copyright (c) 2026 BlowupZoo Team. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: BlowupZoo Team
+-/
+module
+
+public import NavierStokes.Nonuniqueness.Determinant.Data.EnergyRows7
+public import CAS.Numerics.Tactic
+public import Mathlib.Tactic.Inclusion.Extension.Core.Core
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
+
+-- Runtime producers for cega [fast] when cega.nativeCertificates is enabled.
+meta import NavierStokes.Nonuniqueness.Determinant.Data.EnergyRows7 -- shake: keep
+
+/-!
+# The stored angular rows of family 7, indices 0 to 29
+
+Every stored row of family `7` in this range is its packed definition, every entry is at most
+`2 ^ 72` in absolute value and the absolute values sum to at most `301 * 2 ^ 64`.
+Written by `Computation/Determinant/energy-kernel-modules.py`.
+-/
+
+@[expose] public section
+
+namespace NavierStokes.Nonuniqueness.Determinant
+
+open CAS.Numerics
+
+/-- For energy family `7` and angular indices `0 ≤ l < 30`, the stored rows equal
+`energyRowPack` with `601` slots of `496` bits at scale `2^64`. Every integer entry has absolute
+value at most `2^72`, and their absolute values sum to at most `301 * 2^64`. -/
+theorem energyRows7_check0 (j : Fin 30) :
+    energyRows7At (0 + j) = energyRowPack 496 150 64 7 (0 + j) ∧
+      energyRowBound 150 64 (2 ^ 72) (301 * 2 ^ 64) 7 (0 + j) = true := by
+  revert j
+  cega [fast, batch := 10]
+
+end NavierStokes.Nonuniqueness.Determinant

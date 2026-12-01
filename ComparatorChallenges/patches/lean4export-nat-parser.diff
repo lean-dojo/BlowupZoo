@@ -1,0 +1,30 @@
+--- a/Export/Parse.lean
++++ b/Export/Parse.lean
+@@ -210,9 +210,26 @@
+ 
+   return .proj typeName projIdx struct
+ 
++/-- The value of a string of ASCII decimal digits, by divide and conquer on its length: below
++1001 digits the stock `String.toNat?`, above `value(uv) = value(u) * 10 ^ |v| + value(v)`. Leading
++zeros are allowed, as in `String.toNat?`. -/
++partial def decimalDigitsValue (s : String) : Option Nat :=
++  if s.length ≤ 1000 then s.toNat? else
++    let lo := s.length / 2
++    match decimalDigitsValue (s.take (s.length - lo)).toString,
++        decimalDigitsValue (s.drop (s.length - lo)).toString with
++    | some a, some b => some (a * 10 ^ lo + b)
++    | _, _ => none
++
++/-- `String.toNat?`, with a fast path for nonempty strings of ASCII digits, on which the stock
++digit-at-a-time accumulation is quadratic in the length. Every other string, among them those with
++`_` separators, goes to the stock `String.toNat?`. -/
++def natOfDecimal? (s : String) : Option Nat :=
++  if !s.isEmpty && s.all Char.isDigit then decimalDigitsValue s else s.toNat?
++
+ def parseExprNatLit (json : Json) : M Expr := do
+   let .str natValStr := json | fail s!"Expr.lit natVal invalid"
+-  let some natVal := String.toNat? natValStr | fail s!"Expr.lit natVal invalid"
++  let some natVal := natOfDecimal? natValStr | fail s!"Expr.lit natVal invalid"
+ 
+   return .lit (.natVal natVal)
+ 

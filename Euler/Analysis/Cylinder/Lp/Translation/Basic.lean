@@ -1,0 +1,218 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+module
+
+public import Euler.Analysis.Lp.Supported.Translation
+public import Euler.Analysis.Cylinder.Lifted.GradientSpace
+public import Euler.Analysis.Lp.Supported.Subspace
+
+/-!
+# Mixed spatial and angular translations on the cylinder
+
+The translation parameter is the covering space ℝ³ × ℝ. It acts on `L²(ℝ³ × T; V)` by the
+measure-preserving translation, for any Hilbert-valued field, strongly continuously and additively.
+`Euler.LiftedGradientSpace.translation` is the same map on vector fields, indexed by cylinder
+points. A spatial support condition is preserved under a qualitative margin; angular translation
+costs no margin.
+
+## Main definitions
+
+* `CylinderL2`: square integrable `V`-valued fields on the cylinder
+* `translate`: translation by a covering-space vector
+* `pathTranslate`: mixed translation acting pointwise on continuous time paths
+* `fieldLift`: an angle-independent coefficient on the cylinder
+* `fieldPathLift`: the bounded linear lift of an entire coefficient time path
+* `spatialSet`: support in a set of spatial labels, with arbitrary angular coordinate
+* `intoLarger`: isometric mixed translation into a larger spatial support region
+
+## Main results
+
+* `translate_ae`: translation agrees almost everywhere with the shifted function
+* `coveringMap_add`: the covering map is additive
+* `translate_add`: translations compose additively
+* `translate_continuous`: translation is a strongly continuous action on cylinder L²
+* `fieldLift_norm`: lifting an angle-independent coefficient is a contraction
+* `spatialSet_measurable`: the cylinder over a measurable spatial set is measurable
+* `translate_mem`: the mixed translated field lies in the spatially enlarged supporting set
+* `compact_support_mixed_margin`: angular displacement costs no support margin; the spatial margin
+  is purely qualitative
+
+## References
+
+* OpenAI, *Finite time blowup for the Euler equation*,
+  [PDF](https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf).
+-/
+
+public section
+
+noncomputable section
+
+namespace Euler.LpCylinderTranslation
+
+open Set MeasureTheory ContinuousLinearMap Euler.LiftedGradientSpace
+  Euler.LpSupportedSubspace
+open scoped Topology BoundedContinuousFunction
+
+variable (period : ℝ) [Fact (0 < period)]
+
+/-- Square integrable `V`-valued fields on the cylinder. -/
+abbrev CylinderL2 (V : Type*) [NormedAddCommGroup V] := Lp V 2 (liftMeasure period)
+
+section Translation
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+/-- Translation by a covering-space vector. -/
+@[expose] def translate (a : LiftTangent) : CylinderL2 period V →ₗᵢ[ℝ] CylinderL2 period V :=
+  Lp.compMeasurePreservingₗᵢ ℝ (fun x : LiftDomain period ↦ x+coveringMap period a)
+    (measurePreserving_translation period (coveringMap period a))
+
+/-- Translation agrees almost everywhere with the shifted function. -/
+theorem translate_ae (a : LiftTangent) (u : CylinderL2 period V) :
+    translate period a u =ᵐ[liftMeasure period] fun x ↦ u (x+coveringMap period a) :=
+  Lp.coeFn_compMeasurePreserving u (measurePreserving_translation period (coveringMap period a))
+
+/-- Translation by zero is the identity. -/
+@[simp] theorem translate_zero (u : CylinderL2 period V) : translate period 0 u = u := by
+  apply Lp.ext
+  filter_upwards [translate_ae period 0 u] with x hx
+  simpa only [coveringMap, Prod.fst_zero, Prod.snd_zero, AddCircle.coe_zero, Prod.mk_zero_zero,
+      add_zero] using hx
+
+omit [Fact (0 < period)] in
+/-- The covering map is additive. -/
+theorem coveringMap_add (a b : LiftTangent) :
+    coveringMap period (a+b) = coveringMap period a+coveringMap period b := by rfl
+
+/-- Translations compose additively. -/
+theorem translate_add (a b : LiftTangent) (u : CylinderL2 period V) :
+    translate period a (translate period b u) = translate period (a+b) u := by
+  apply Lp.ext
+  filter_upwards [translate_ae period a (translate period b u), translate_ae period (a+b) u,
+    (measurePreserving_translation period (coveringMap period a)).quasiMeasurePreserving.ae
+      (translate_ae period b u)] with x ha hab hb
+  rw [ha,hb,hab,coveringMap_add,add_assoc]
+
+/-- Translation is a strongly continuous action on cylinder L². -/
+theorem translate_continuous (u : CylinderL2 period V) :
+    Continuous (fun a : LiftTangent ↦ translate period a u) := by
+  let g : LiftTangent → C(LiftDomain period,LiftDomain period) := fun a ↦
+    ⟨fun x ↦ x+coveringMap period a, continuous_id.add continuous_const⟩
+  have hg : Continuous g := ContinuousMap.continuous_of_continuous_uncurry g
+    (continuous_snd.add ((coveringMap_isOpenQuotient period).continuous.comp continuous_fst))
+  exact continuous_const.compMeasurePreservingLp hg
+    (fun a ↦ measurePreserving_translation period (coveringMap period a)) (by norm_num)
+
+variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
+
+/-- Mixed translation acting pointwise on continuous time paths. -/
+@[expose]
+def pathTranslate (a : LiftTangent) : C(K,CylinderL2 period V) →L[ℝ] C(K,CylinderL2 period V) :=
+  (translate period a).toContinuousLinearMap.compLeftContinuous ℝ K
+
+omit [CompactSpace K] in
+/-- Pointwise formula for path translation. -/
+@[simp] theorem pathTranslate_apply (a : LiftTangent) (u : C(K, CylinderL2 period V)) (t : K) :
+    pathTranslate period a u t = translate period a (u t) := by rfl
+
+end Translation
+
+section Fields
+
+variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+
+/-- An angle-independent coefficient on the cylinder. -/
+@[expose] def fieldLift : (ℝ^3 →ᵇ W) →L[ℝ] (LiftDomain period →ᵇ W) :=
+  BoundedContinuousFunction.compContinuousCLM W ℝ ⟨Prod.fst,continuous_fst⟩
+
+omit [Fact (0 < period)] in
+/-- The lifted coefficient is the spatial coefficient at the spatial coordinate. -/
+@[simp] theorem fieldLift_apply (A : ℝ^3 →ᵇ W) (x : LiftDomain period) :
+    fieldLift period A x = A x.1 := by rfl
+
+omit [Fact (0 < period)] in
+/-- Lifting an angle-independent coefficient is a contraction. -/
+theorem fieldLift_norm : ‖fieldLift (W := W) period‖ ≤ 1 := by
+  apply opNorm_le_bound _ zero_le_one
+  intro A
+  rw [one_mul]
+  apply (BoundedContinuousFunction.norm_le (norm_nonneg A)).2
+  intro x
+  exact A.norm_coe_le_norm x.1
+
+variable {K : Type*} [TopologicalSpace K] [CompactSpace K]
+
+/-- The bounded linear lift of an entire coefficient time path. -/
+@[expose] def fieldPathLift : C(K,ℝ^3 →ᵇ W) →L[ℝ] C(K,LiftDomain period →ᵇ W) :=
+  (fieldLift period).compLeftContinuous ℝ K
+
+omit [CompactSpace K] [Fact (0 < period)] in
+/-- Pointwise formula for the lifted coefficient path. -/
+@[simp] theorem fieldPathLift_apply (A : C(K, ℝ^3 →ᵇ W)) (t : K) (x : LiftDomain period) :
+    fieldPathLift period A t x = A t x.1 := by rfl
+
+end Fields
+
+/-- Support in a set of spatial labels, with arbitrary angular coordinate. -/
+@[expose] def spatialSet (S : Set ℝ^3) : Set (LiftDomain period) := Prod.fst ⁻¹' S
+
+omit [Fact (0 < period)] in
+/-- The cylinder over a measurable spatial set is measurable. -/
+theorem spatialSet_measurable (S : Set ℝ^3) (hS : MeasurableSet S) :
+    MeasurableSet (spatialSet period S) := hS.preimage measurable_fst
+
+section Supported
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- The mixed translated field lies in the spatially enlarged supporting set. -/
+theorem translate_mem (a : LiftTangent) (S Ω : Set ℝ^3) (hS : MeasurableSet S)
+    (hΩ : MeasurableSet Ω)
+    (hsub : Euler.LpSupportedTranslation.shiftedSet a.1 S ⊆ Ω)
+    (u : supportedSpace (V := V) (liftMeasure period) (spatialSet period S)
+      (spatialSet_measurable period S hS)) :
+    translate period a (u : CylinderL2 period V) ∈
+      supportedSpace (liftMeasure period) (spatialSet period Ω)
+      (spatialSet_measurable period Ω hΩ) := by
+  apply (mem_supportedSpace_ae _ _ _ _).2
+  have hu := (mem_supportedSpace_ae _ _ _ (u : CylinderL2 period V)).1 u.property
+  filter_upwards [translate_ae period a (u : CylinderL2 period V),
+    (measurePreserving_translation period (coveringMap period a)).quasiMeasurePreserving.ae hu]
+      with x hx hout hnot
+  rw [hx]
+  apply hout
+  intro hs
+  exact hnot (hsub hs)
+
+/-- Isometric mixed translation into a larger spatial support region. -/
+@[expose]
+def intoLarger (a : LiftTangent) (S Ω : Set ℝ^3) (hS : MeasurableSet S) (hΩ : MeasurableSet Ω)
+    (hsub : Euler.LpSupportedTranslation.shiftedSet a.1 S ⊆ Ω) :
+    supportedSpace (V := V) (liftMeasure period) (spatialSet period S)
+    (spatialSet_measurable period S hS) →ₗᵢ[ℝ]
+      supportedSpace (V := V) (liftMeasure period) (spatialSet period Ω)
+      (spatialSet_measurable period Ω hΩ) where
+  toLinearMap := ((translate (V := V) period a).toLinearMap.comp
+    (supportedSpace (liftMeasure period) (spatialSet period S)
+      (spatialSet_measurable period S hS)).subtype).codRestrict
+      (supportedSpace (liftMeasure period) (spatialSet period Ω)
+          (spatialSet_measurable period Ω hΩ))
+      (translate_mem period a S Ω hS hΩ hsub)
+  norm_map' := fun u ↦ (translate period a).norm_map (u : CylinderL2 period V)
+
+end Supported
+
+/-- Angular displacement costs no support margin; the spatial margin is purely qualitative. -/
+theorem compact_support_mixed_margin (S Ω : Set ℝ^3) (hS : IsCompact S) (hΩ : IsOpen Ω)
+    (hsub : S ⊆ Ω) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ a : LiftTangent, ‖a‖ < δ → Euler.LpSupportedTranslation.shiftedSet a.1 S ⊆
+      Ω := by
+  obtain ⟨δ,hδ,hm⟩ := Euler.LpSupportedTranslation.compact_support_translation_margin S Ω hS hΩ hsub
+  exact ⟨δ,hδ,fun a ha ↦ hm a.1 ((norm_fst_le a).trans_lt ha)⟩
+
+end Euler.LpCylinderTranslation

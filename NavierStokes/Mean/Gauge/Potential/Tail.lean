@@ -1,0 +1,395 @@
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: OpenAI
+
+This file has been modified from its original form in NavierStokesAndEuler
+(https://github.com/openai/NavierStokesAndEuler).
+-/
+import NavierStokes.Base.Slow.Base.Endpoint
+
+/-!
+# A radial gauge for the slow-base potential
+
+Subtracting the swirl potential at the fixed physical coordinate `s = 1` removes every radial
+integration constant, including those of the positive slow orders. The subtracted term is a
+curl-free axial field, so the curl is unchanged. In the heat exterior the resulting potential is
+a finite heat primitive anchored at `s = 1`, which has a smooth extension through the terminal
+central plane.
+
+## Main definitions
+
+* `radialNormalize`: subtraction of the value at the anchor `s = 1`.
+* `potential`: the vector potential of the slow base in the anchored gauge.
+* `heatPrimitive`, `heatPotential`: the anchored heat primitive and its vector potential.
+* `entranceAlignedPotential`: the potential of the entrance-aligned slow base.
+
+## Main results
+
+* `spatialCurl_potential`: the anchored gauge does not change the curl, also on the axis.
+* `potential_eq_heatPotential`: in the heat exterior the potential is the heat potential.
+* `central_oneSidedExtension`: a smooth extension near each nonzero terminal central point.
+* `entranceAlignedPotential_sameCurl`, `entranceAlignedPotential_awayExtensions`: the curl of the
+  final potential is the final slow-base velocity, and the potential extends smoothly away from the
+  origin.
+-/
+
+noncomputable section
+
+namespace NavierStokes.TailGaugePotential
+
+open Set Filter MeasureTheory ProblemStatement
+open scoped Topology ContDiff
+
+/-- A profile point `(t, (s, z))`: time, radius and axial coordinate. -/
+abbrev Point := AxisymmetricFields.ProfilePoint
+
+/-- The radial anchor of a point: the radius is replaced by the physical value `s = 1`, which
+does not depend on the similarity scale. -/
+noncomputable def radialAnchor (p : Point) : Point := (p.1, (1, p.2.2))
+
+/-- Subtract the value of `K` at the anchor `s = 1`, removing radial integration constants. -/
+noncomputable def radialNormalize (K : Point → ℝ) (p : Point) : ℝ :=
+  K p - K (radialAnchor p)
+
+/-- The radial anchor map is smooth. -/
+private theorem radialAnchor_contDiff {n : WithTop ℕ∞} : ContDiff ℝ n radialAnchor :=
+  contDiff_fst.prodMk (contDiff_const.prodMk contDiff_snd.snd)
+
+/-- The radial slice of `K` through `p` has derivative `∂_s K`. -/
+private theorem radial_slice_hasDerivAt {K : Point → ℝ} {p : Point}
+    (hK : DifferentiableAt ℝ K p) :
+    HasDerivAt (fun s ↦ K (p.1, (s, p.2.2))) (AxisymmetricFields.partialS K p) p.2.1 := by
+  simpa only [AxisymmetricFields.partialS, Prod.eta, Function.comp_def, one_smul, id_eq] using
+    hK.hasFDerivAt.comp_hasDerivAt p.2.1
+      ((hasDerivAt_const p.2.1 p.1).prodMk
+        ((hasDerivAt_id p.2.1).prodMk (hasDerivAt_const p.2.1 p.2.2)))
+
+/-- The summed swirl potential of the slow base, normalized at the anchor, with all slow orders
+retained. -/
+noncomputable def gaugedSwirl (a : ℕ → ℕ) (h C : ℝ) (d : SlowBorelBase.Coefficients) : Point → ℝ :=
+  radialNormalize (SlowBorelBase.swirlPotential a h C d)
+
+/-- The vector potential of the slow base, built from the stream factor and the gauged swirl. -/
+noncomputable def potential (a : ℕ → ℕ) (h C : ℝ) (d : SlowBorelBase.Coefficients) :
+    VelocityField :=
+  AxisymmetricFields.potential (SlowBorelBase.streamFactor a h C d) (gaugedSwirl a h C d)
+
+/-- The gauged swirl is smooth before the terminal time. -/
+theorem gaugedSwirl_smoothAt {a : ℕ → ℕ} (ha : StrictMono a) {h C : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : SlowBorelBase.Coefficients}
+    (hd : SlowBorelBase.SmoothCoefficients d) {p : Point} (ht : p.1 < 1) :
+    ContDiffAt ℝ ∞ (gaugedSwirl a h C d) p :=
+  (SlowBorelBase.physicalProfile_smoothAt ha hh hh1
+      (SlowBorelBase.bundleComponent_smooth hd C 1) _ ht).sub
+    ((SlowBorelBase.physicalProfile_smoothAt ha hh hh1
+        (SlowBorelBase.bundleComponent_smooth hd C 1) _
+      (show (radialAnchor p).1 < 1 from ht)).comp p radialAnchor_contDiff.contDiffAt)
+
+/-- Equality of the Euclidean curls, also on the spatial axis. -/
+private theorem spatialCurl_potential {a : ℕ → ℕ} (ha : StrictMono a) {h C : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) {d : SlowBorelBase.Coefficients}
+    (hd : SlowBorelBase.SmoothCoefficients d) {w : SpaceTime} (ht : w.1 < 1) :
+    SpatialCurl.spatialCurl (potential a h C d) w = SlowBorelBase.baseVelocity a h C d w := by
+  have hH : DifferentiableAt ℝ (SlowBorelBase.streamFactor a h C d)
+      (AxisymmetricFields.profilePoint w.1 w.2) :=
+    (SlowBorelBase.physicalProfile_smoothAt ha hh hh1
+        (SlowBorelBase.bundleComponent_smooth hd C 0) _ ht).differentiableAt
+      (by simp)
+  have hK : DifferentiableAt ℝ (SlowBorelBase.swirlPotential a h C d)
+      (AxisymmetricFields.profilePoint w.1 w.2) :=
+    (SlowBorelBase.physicalProfile_smoothAt ha hh hh1
+        (SlowBorelBase.bundleComponent_smooth hd C 1) _ ht).differentiableAt
+      (by simp)
+  have hN := (gaugedSwirl_smoothAt (C := C) ha hh hh1 hd
+    (p := AxisymmetricFields.profilePoint w.1 w.2) ht).differentiableAt (by simp)
+  have he : AxisymmetricFields.partialS (gaugedSwirl a h C d)
+      (AxisymmetricFields.profilePoint w.1 w.2) =
+      AxisymmetricFields.partialS (SlowBorelBase.swirlPotential a h C d)
+          (AxisymmetricFields.profilePoint w.1 w.2) :=
+    (radial_slice_hasDerivAt hN).unique ((radial_slice_hasDerivAt hK).sub_const
+      (SlowBorelBase.swirlPotential a h C d
+          (radialAnchor (AxisymmetricFields.profilePoint w.1 w.2))))
+  change AxisymmetricFields.velocity _ _ w = AxisymmetricFields.velocity _ _ w
+  ext i
+  fin_cases i
+  · change AxisymmetricFields.velocity _ _ (w.1, w.2) 0 =
+      AxisymmetricFields.velocity _ _ (w.1, w.2) 0
+    rw [AxisymmetricFields.velocity_zero _ _ _ _ hH hN,
+        AxisymmetricFields.velocity_zero _ _ _ _ hH hK, he]
+  · change AxisymmetricFields.velocity _ _ (w.1, w.2) 1 =
+      AxisymmetricFields.velocity _ _ (w.1, w.2) 1
+    rw [AxisymmetricFields.velocity_one _ _ _ _ hH hN,
+        AxisymmetricFields.velocity_one _ _ _ _ hH hK, he]
+  · change AxisymmetricFields.velocity _ _ (w.1, w.2) 2 =
+      AxisymmetricFields.velocity _ _ (w.1, w.2) 2
+    rw [AxisymmetricFields.velocity_two _ _ _ _ hH hN,
+        AxisymmetricFields.velocity_two _ _ _ _ hH hK]
+
+/-! ## A smooth heat primitive through the terminal time -/
+
+/-- The heat profile uses its proved smooth extension at negative time
+remaining; on the past side this is exactly the original heat coefficient. -/
+noncomputable def extendedHeatCoefficient (C h : ℝ) (p : Point) : ℝ :=
+  C * (p.2.1 ^ RadialHeatProfile.spatialExponent (1 + h) *
+    HeatProfileExtension.extension (1 + h) (2 * (1 - p.1) / p.2.1)) /
+      Real.sqrt (2 * p.2.1)
+
+/-- On the past side the extended heat coefficient is the original one. -/
+private theorem extendedHeatCoefficient_eq (C h : ℝ) {p : Point}
+    (ht : p.1 ≤ 1) (hs : 0 < p.2.1) :
+    extendedHeatCoefficient C h p = BaseExterior.heatCoefficient C h p := by
+  rw [BaseExterior.heatCoefficient_eq]
+  unfold extendedHeatCoefficient TerminalStress.physicalHeat RadialHeatProfile.spatialProfile
+  rw [HeatProfileExtension.extension_eq_profile (1 + h)
+    (div_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr ht)) hs.le)]
+
+/-- Translating the radial variable by one makes the anchored integral a
+standard radial history on a domain stable under contraction to zero. -/
+noncomputable def shiftedRadialDomain : ProfileHistories.RadialDomain where
+  carrier := {p | -1 < p.1}
+  isOpen := isOpen_lt continuous_const continuous_fst
+  scale_mem := by
+    intro p hp v hv
+    change -1 < v * p.1
+    change -1 < p.1 at hp
+    by_cases hpos : 0 ≤ p.1
+    · exact lt_of_lt_of_le (by norm_num) (mul_nonneg hv.1 hpos)
+    · have hneg : p.1 ≤ 0 := le_of_not_ge hpos
+      have hle : p.1 ≤ v * p.1 :=
+          by nlinarith [mul_nonneg (sub_nonneg.mpr hv.2) (neg_nonneg.mpr hneg)]
+      exact hp.trans_le hle
+
+/-- The heat coefficient in the shifted radius `s - 1`, with time as the parameter. -/
+noncomputable def shiftedHeat (C h : ℝ) (p : ℝ × ℝ) : ℝ :=
+  extendedHeatCoefficient C h (p.2, (p.1 + 1, 0))
+
+/-- The shifted heat coefficient is smooth on the shifted radial domain. -/
+private theorem shiftedHeat_smooth (C : ℝ) {h : ℝ} (hh : 0 < h) :
+    ContDiffOn ℝ ∞ (shiftedHeat C h) shiftedRadialDomain.carrier := by
+  intro q hq
+  have hs : 0 < q.1 + 1 := by change -1 < q.1 at hq; linarith
+  set p : Point := (q.2, (q.1 + 1, 0))
+  have he : ContDiffAt ℝ ∞ (HeatProfileExtension.extension (1 + h))
+      (2 * (1 - p.1) / p.2.1) :=
+    (HeatProfileExtension.extension_contDiff (show 1 < 1 + h by linarith)).contDiffAt
+  have hg : ContDiffAt ℝ ∞ (fun q : Point ↦ 2 * (1 - q.1) / q.2.1) p :=
+    (contDiffAt_const.mul (contDiffAt_const.sub contDiffAt_fst)).div contDiffAt_snd.fst hs.ne'
+  have hE : ContDiffAt ℝ ∞ (extendedHeatCoefficient C h) p :=
+    (contDiffAt_const.mul ((contDiffAt_snd.fst.rpow_const_of_ne hs.ne').mul (he.comp p hg))).div
+      ((contDiffAt_const.mul contDiffAt_snd.fst).sqrt (by positivity))
+      (ne_of_gt (Real.sqrt_pos.mpr (by positivity)))
+  exact (hE.comp q (contDiffAt_snd.prodMk
+    ((contDiffAt_fst.add contDiffAt_const).prodMk contDiffAt_const))).contDiffWithinAt
+
+/-- A finite heat primitive anchored at physical `s = 1`, for every time.
+It equals `-∫ᵣ₌₁ˢ F(t,r)dr` and has no gauge divergence as `t → 1`. -/
+noncomputable def heatPrimitive (C h : ℝ) (p : Point) : ℝ :=
+  -ProfileHistories.primitive (shiftedHeat C h) (p.2.1 - 1, p.1)
+
+/-- The heat primitive placed in the axial component of the vector potential. -/
+noncomputable def heatPotential (C h : ℝ) : VelocityField :=
+  fun w ↦ heatPrimitive C h (AxisymmetricFields.profilePoint w.1 w.2) • coordinateVector 2
+
+/-- The heat potential is smooth away from the axis. -/
+private theorem heatPotential_smoothAt (C : ℝ) {h : ℝ} (hh : 0 < h) {w : SpaceTime}
+    (hs : 0 < AxisymmetricFields.radialEnergy w.2) :
+    ContDiffAt ℝ ∞ (heatPotential C h) w := by
+  have hH (p : Point) (hs : 0 < p.2.1) : ContDiffAt ℝ ∞ (heatPrimitive C h) p := by
+    have hp : (p.2.1 - 1, p.1) ∈ shiftedRadialDomain.carrier := by
+      change -1 < p.2.1 - 1
+      linarith
+    exact (((ProfileHistories.primitive_smooth shiftedRadialDomain
+        (shiftedHeat_smooth C hh)).contDiffAt
+      (shiftedRadialDomain.isOpen.mem_nhds hp)).comp p
+        ((contDiffAt_snd.fst.sub contDiffAt_const).prodMk contDiffAt_fst)).neg
+  exact ((hH _ hs).comp w AxisymmetricFields.contDiff_profilePoint.contDiffAt).smul contDiffAt_const
+
+/-! ## Identifying the complete summed potential in the heat exterior -/
+
+/-- In the heat exterior the gauged potential equals the heat potential. -/
+private theorem potential_eq_heatPotential {a : ℕ → ℕ} (ha : StrictMono a) {h C R E : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (hR : 0 ≤ R) {d : SlowBorelBase.Coefficients}
+    (hd : SlowBorelBase.SmoothCoefficients d) (hext : BaseExterior.ExteriorCoefficients d R)
+    (hheat : EqOn (BaseExterior.leadingAngular h C d) (BaseExterior.heatCoefficient E h)
+      (BaseExterior.exteriorDomain h R)) {w : SpaceTime} (ht : w.1 < 1)
+    (hs : 0 < AxisymmetricFields.radialEnergy w.2)
+    (hseg : ∀ r ∈ uIcc (1 : ℝ) (AxisymmetricFields.radialEnergy w.2),
+      (w.1, (r, w.2 2)) ∈ BaseExterior.exteriorDomain h R) :
+    potential a h C d w = heatPotential E h w := by
+  have hH := BaseExterior.exterior_stream_zero (a := a) (C := C) hh hh1 hR hext
+    (hseg _ (right_mem_uIcc))
+  -- Along a radial segment from the anchor in the heat exterior, the gauged swirl and the heat
+  -- primitive have the same radial derivative and both vanish at the anchor.
+  have hK (p : Point) (ht : p.1 < 1) (hs : 0 < p.2.1)
+      (hseg : ∀ r ∈ uIcc (1 : ℝ) p.2.1, (p.1, (r, p.2.2)) ∈ BaseExterior.exteriorDomain h R) :
+      gaugedSwirl a h C d p = heatPrimitive E h p := by
+    let f : ℝ → ℝ := fun r ↦ SlowBorelBase.swirlPotential a h C d (p.1, (r, p.2.2)) -
+      heatPrimitive E h (p.1, (r, p.2.2))
+    have hdf : ∀ r ∈ uIcc (1 : ℝ) p.2.1, HasDerivAt f 0 r := by
+      intro r hr
+      have hpos : 0 < r := (lt_min (by norm_num : (0 : ℝ) < 1) hs).trans_le hr.1
+      have hK : DifferentiableAt ℝ (SlowBorelBase.swirlPotential a h C d) (p.1, (r, p.2.2)) :=
+        (SlowBorelBase.physicalProfile_smoothAt (p := (p.1, (r, p.2.2))) ha hh hh1
+          (SlowBorelBase.bundleComponent_smooth hd C 1) _ ht).differentiableAt (by simp)
+      have hKd := radial_slice_hasDerivAt hK
+      rw [BaseExterior.exterior_swirl_derivative ha hh hh1 hd hext (hseg r hr),
+        hheat (hseg r hr)] at hKd
+      have hHd : HasDerivAt (fun r ↦ heatPrimitive E h (p.1, (r, p.2.2)))
+          (-extendedHeatCoefficient E h (p.1, (r, p.2.2))) r := by
+        have hp : (r - 1, p.1) ∈ shiftedRadialDomain.carrier := by
+          change -1 < r - 1
+          linarith
+        have hd := ProfileHistories.primitive_hasDerivAt shiftedRadialDomain
+            (shiftedHeat_smooth E hh) hp
+        simpa only [heatPrimitive, shiftedHeat, extendedHeatCoefficient, Function.comp_def,
+          sub_add_cancel, mul_one, id_eq] using (hd.comp r ((hasDerivAt_id r).sub_const 1)).fun_neg
+      -- On the past side the extended heat coefficient is the original one.
+      rw [extendedHeatCoefficient_eq (p := (p.1, (r, p.2.2))) E h ht.le hpos] at hHd
+      have he := hKd.fun_sub hHd
+      simp only [sub_self] at he
+      exact he
+    have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt hdf
+      (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ ↦ (0 : ℝ)) volume 1 p.2.1)
+    have h1 : heatPrimitive E h (p.1, (1, p.2.2)) = 0 := by
+      simp [heatPrimitive, ProfileHistories.primitive]
+    simp only [intervalIntegral.integral_zero, f, h1, sub_zero] at hi
+    change SlowBorelBase.swirlPotential a h C d p -
+      SlowBorelBase.swirlPotential a h C d (p.1, (1, p.2.2)) = heatPrimitive E h p
+    linarith
+  have hK := hK (AxisymmetricFields.profilePoint w.1 w.2) ht hs hseg
+  simp only [potential, AxisymmetricFields.potential, AxisymmetricFields.profilePoint,
+    hH, mul_zero, zero_smul, zero_add, heatPotential] at *
+  exact congrArg (fun r : ℝ ↦ r • coordinateVector 2) hK
+
+/-- A single full spacetime neighborhood places every point of the radial
+integration segment in the heat exterior on the past side. -/
+private theorem exists_terminal_segment_neighborhood {h R : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (hR : 0 ≤ R) {x : ℝ^3}
+    (hx : x 2 = 0) (hs : 0 < AxisymmetricFields.radialEnergy x) :
+    ∃ U : Set SpaceTime, IsOpen U ∧ (1, x) ∈ U ∧
+      (∀ w ∈ U, 0 < AxisymmetricFields.radialEnergy w.2) ∧
+      (∀ w ∈ U, w.1 < 1 → ∀ r ∈ uIcc (1 : ℝ) (AxisymmetricFields.radialEnergy w.2),
+        (w.1, (r, w.2 2)) ∈ BaseExterior.exteriorDomain h R) := by
+  let c : ℝ := min 1 (AxisymmetricFields.radialEnergy x / 2)
+  have hc : 0 < c := lt_min (by norm_num) (half_pos hs)
+  let b : ℝ := c / (R + 1)
+  have hb : 0 < b := div_pos hc (by positivity)
+  let U : Set SpaceTime := {w | AxisymmetricFields.radialEnergy x / 2 <
+      AxisymmetricFields.radialEnergy w.2 ∧
+    1 - w.1 < SimilarityCoordinates.forwardScalar (2 * h) (w.2 2) b}
+  have hfcont : Continuous (fun w : SpaceTime ↦
+      SimilarityCoordinates.forwardScalar (2 * h) (w.2 2) b) :=
+    continuous_const.sub
+      ((((AxisymmetricFields.projection 2).continuous.comp continuous_snd).pow 2).mul
+          continuous_const)
+  have hU : IsOpen U :=
+    (isOpen_lt continuous_const
+      ((AxisymmetricFields.contDiff_radialEnergy (n := ∞)).continuous.comp continuous_snd)).inter
+      (isOpen_lt (continuous_const.sub continuous_fst) hfcont)
+  have hxU : (1, x) ∈ U := by
+    constructor
+    · linarith
+    · simpa [SimilarityCoordinates.forwardScalar, hx] using hb
+  refine ⟨U, hU, hxU, ?_, ?_⟩
+  · intro w hw
+    exact (half_pos hs).trans hw.1
+  · intro w hw ht r hr
+    have hq : 0 < SimilarityProfile.q h (w.1, (r, w.2 2)) := SimilarityProfile.q_pos hh hh1 ht
+    have hqb : SimilarityProfile.q h (w.1, (r, w.2 2)) < b :=
+      ModulatedExterior.coordinateQ_lt_of_forward_lt (by linarith) (by linarith)
+        hb (sub_pos.mpr ht) hw.2
+    have hbeq : b * (R + 1) = c := div_mul_cancel₀ _ (by positivity)
+    have hc1 : c ≤ 1 := min_le_left _ _
+    have hcrad : c ≤ AxisymmetricFields.radialEnergy w.2 := (min_le_right _ _).trans hw.1.le
+    have hcr : c ≤ r := (le_min hc1 hcrad).trans hr.1
+    refine ⟨ht, ?_⟩
+    change R < r / SimilarityProfile.q h (w.1, (r, w.2 2))
+    apply (lt_div_iff₀ hq).mpr
+    calc
+      R * SimilarityProfile.q h (w.1, (r, w.2 2)) ≤ R * b :=
+        mul_le_mul_of_nonneg_left hqb.le hR
+      _ < c := by nlinarith
+      _ ≤ r := hcr
+
+/-- An explicit smooth ambient extension of the gauge-corrected potential
+near every nonzero point of the terminal central plane. -/
+private theorem central_oneSidedExtension {a : ℕ → ℕ} (ha : StrictMono a) {h C R E : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (hR : 0 ≤ R) {d : SlowBorelBase.Coefficients}
+    (hd : SlowBorelBase.SmoothCoefficients d) (hext : BaseExterior.ExteriorCoefficients d R)
+    (hheat : EqOn (BaseExterior.leadingAngular h C d) (BaseExterior.heatCoefficient E h)
+      (BaseExterior.exteriorDomain h R)) {x : ℝ^3}
+    (hx : x 2 = 0) (hs : 0 < AxisymmetricFields.radialEnergy x) :
+    Nonempty (JointResidualLimits.OneSidedExtension (potential a h C d) x) := by
+  obtain ⟨U, hU, hxU, hrad, hseg⟩ := exists_terminal_segment_neighborhood hh hh1 hR hx hs
+  refine ⟨{
+    value := heatPotential E h
+    domain := U
+    isOpen := hU
+    mem := hxU
+    smooth := fun w hw ↦ (heatPotential_smoothAt E hh (hrad w hw)).contDiffWithinAt
+    agrees := ?_ }⟩
+  intro w hw
+  exact (potential_eq_heatPotential ha hh hh1 hR hd hext hheat hw.2.1
+    (hrad w hw.1) (hseg w hw.1 hw.2.1)).symm
+
+/-! ## All terminal points away from the singular origin -/
+
+/-- Every terminal point away from the origin has a smooth one-sided extension of the gauged
+potential. -/
+theorem awayExtensions {a : ℕ → ℕ} (ha : StrictMono a) {h C R E : ℝ}
+    (hh : 0 < h) (hh1 : h < 1 / 2) (hR : 0 ≤ R) {d : SlowBorelBase.Coefficients}
+    (hd : SlowBorelBase.SmoothCoefficients d) (hext : BaseExterior.ExteriorCoefficients d R)
+    (hheat : EqOn (BaseExterior.leadingAngular h C d) (BaseExterior.heatCoefficient E h)
+      (BaseExterior.exteriorDomain h R)) :
+    JointResidualLimits.AwayExtensions (potential a h C d) := by
+  intro x hx
+  by_cases hz : x 2 = 0
+  · exact central_oneSidedExtension ha hh hh1 hR hd hext hheat hz
+      (SlowBaseEndpoint.radialEnergy_pos_of_nonzero_of_axial_zero hx hz)
+  · exact ⟨SlowBaseEndpoint.anchoredPotentialNonzeroAxial ha hh hh1 hd C hz⟩
+
+section FinalBase
+
+variable {F : OutgoingProfile.Profile} {W : NominalProfile.Witness F}
+    (H : NominalConeAssembly.Certificate W) {ld : ModulatedProfileAssembly.LoopData W}
+    (v : ModulatedProfileAssembly.Witness ld)
+
+/-- The entrance-aligned slow base with its selected cutoff schedule,
+in the anchored gauge. -/
+noncomputable def entranceAlignedPotential (upper : ℝ) (B : ℕ) : VelocityField :=
+  potential (AnnularSlowBase.scales H v upper B) F.data.h W.axis.normalization
+    (AnnularSlowBase.coefficients H v)
+
+/-- The final potential is smooth on the past. -/
+theorem entranceAlignedPotential_smooth (upper : ℝ) (B : ℕ) :
+    ContDiffOn ℝ ∞ (entranceAlignedPotential H v upper B) BaseResidual.past :=
+  AxisymmetricFields.contDiffOn_potential
+    (SlowBorelBase.physicalProfile_smoothOn (AnnularSlowBase.scales_strictMono H v upper B)
+      F.data.h_pos F.data.h_lt_half
+      (SlowBorelBase.bundleComponent_smooth (AnnularSlowBase.coefficients_smooth H v) _ 0) _)
+    (fun _ hp ↦ (gaugedSwirl_smoothAt (AnnularSlowBase.scales_strictMono H v upper B) F.data.h_pos
+      F.data.h_lt_half (AnnularSlowBase.coefficients_smooth H v) hp.1).contDiffWithinAt)
+
+/-- The curl of the final potential is the final slow-base velocity. -/
+theorem entranceAlignedPotential_sameCurl (upper : ℝ) (B : ℕ) {w : SpaceTime} (ht : w.1 < 1) :
+    SpatialCurl.spatialCurl (entranceAlignedPotential H v upper B) w =
+      AnnularSlowBase.velocity H v upper B w :=
+  spatialCurl_potential (AnnularSlowBase.scales_strictMono H v upper B) F.data.h_pos
+      F.data.h_lt_half
+    (AnnularSlowBase.coefficients_smooth H v) ht
+
+/-- The final potential has smooth one-sided extensions at every terminal point away from the
+origin. -/
+theorem entranceAlignedPotential_awayExtensions (upper : ℝ) (B : ℕ) :
+    JointResidualLimits.AwayExtensions (entranceAlignedPotential H v upper B) :=
+  awayExtensions (AnnularSlowBase.scales_strictMono H v upper B) F.data.h_pos F.data.h_lt_half
+    (BaseExterior.nominalExteriorRadius_pos W).le (AnnularSlowBase.coefficients_smooth H v)
+    (ModulatedExterior.realized_exterior_coefficients W v.profiles v.finiteModification
+      (AnnularSlowBase.realizesScheme H v) (EntranceAlignedBase.modulated_base_eq H v)
+      (EntranceAlignedBase.modulated_outer H v))
+    (fun _ hp ↦ ModulatedExterior.realized_angular_pure_heat W v.profiles v.finiteModification
+      (AnnularSlowBase.realizesScheme H v) (EntranceAlignedBase.modulated_base_eq H v) hp)
+
+end FinalBase
+
+end NavierStokes.TailGaugePotential

@@ -1,0 +1,223 @@
+/-
+Copyright (c) 2026 Anthropic, PBC. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Levent Alpöge, Tristan Buckmaster
+
+This file has been modified from its original form in fluid_lean
+(https://github.com/tristanbuckmaster/fluid_lean).
+-/
+import Mathlib
+
+/-!
+# The statement vocabulary of the AffineCore theorem
+
+The AffineCore challenge states its theorem with the planar definitions of the namespace
+`ChainPlanar` (the plane `R2`, partial derivatives, curl, divergence, advection, oddness, the
+smooth-force condition, classical solutions of the forced Boussinesq system and the Lipschitz
+uniqueness class), followed by the definitions of `AffineCore.External`: the Biot-Savart law, the
+initial temperature and the statement `ForcedBoussinesqBlowup`. The comparator needs these constants
+to exist in the proof development under the same names and with the same definitions, so they are
+repeated here verbatim and in the same order as in `ComparatorChallenges/AffineCore.lean`.
+
+The order matters beyond readability. Lean proves the small side conditions of a definition, such
+as `NeZero 2` behind the literal `(1 : Fin 2)`, in an auxiliary theorem named after the first
+declaration of the file that needs it, and later declarations reuse it. The challenge is one
+file, so its auxiliary theorem is `ChainPlanar.perpGrad._proof_1`. Splitting these declarations
+over two files would give the later definitions a differently named auxiliary theorem, and the
+comparator would reject them.
+
+The proof itself works with the equal definitions of the shared Boussinesq library
+(`BoussinesqBlowup.R2`, `BoussinesqBlowup.pd`, ...). The plain definitions agree with their
+library twins by `rfl`, and the three structures by `ChainPlanar.smoothForce_iff`,
+`ChainPlanar.classicalBoussinesq_iff` and `ChainPlanar.inLipschitzClass_iff`; with these bridges
+`AffineCore.External.ForcedBoussinesqBlowup.proof` carries the finished theorem over.
+-/
+
+noncomputable section
+open Real Set MeasureTheory Filter Topology
+open scoped ContDiff
+
+namespace ChainPlanar
+
+/-- The Euclidean plane ℝ², realized as EuclideanSpace ℝ (Fin 2); its coordinates are indexed by
+0 and 1 and written x₁, x₂ in prose, the direction of index 1 being the direction of gravity. -/
+abbrev R2 := EuclideanSpace ℝ (Fin 2)
+
+/-- The i-th standard basis vector of ℝ², for i ∈ {0, 1} corresponding to the coordinate
+directions of x₁, x₂. -/
+def e (i : Fin 2) : R2 := EuclideanSpace.single i (1 : ℝ)
+
+/-- The partial derivative of a scalar function g : ℝ² → ℝ at the point x in the i-th coordinate
+direction, defined as the Fréchet derivative of g at x evaluated at the i-th standard basis
+vector; by convention this value is 0 at points where g is not differentiable. -/
+def pd (i : Fin 2) (g : R2 → ℝ) (x : R2) : ℝ := fderiv ℝ g x (e i)
+
+/-- The time derivative at time t, at a fixed spatial point x, of a time-dependent scalar function
+g : ℝ → ℝ² → ℝ, defined as the derivative of τ ↦ g τ x within the half-line [0, ∞); at t = 0 this
+is a one-sided (right) derivative, and by convention the value is 0 where the map is not
+differentiable within [0, ∞). -/
+def pdt (g : ℝ → R2 → ℝ) (t : ℝ) (x : R2) : ℝ := derivWithin (fun τ ↦ g τ x) (Ici 0) t
+
+/-- The size of the gradient of a scalar function g : ℝ² → ℝ at the point x: the operator norm of
+the Fréchet derivative of g at x (by convention this derivative, hence the value, is 0 where g
+is not differentiable). -/
+def gradSize (g : R2 → ℝ) (x : R2) : ℝ := ‖fderiv ℝ g x‖
+
+/-- The rotated gradient ∇^⊥ψ = (−∂₂ψ, ∂₁ψ) of a scalar function ψ : ℝ² → ℝ at the point x, formed
+from the partial derivatives pd: the vector whose component of index 0 is −∂₂ψ(x) and whose
+component of index 1 is ∂₁ψ(x). -/
+def perpGrad (ψ : R2 → ℝ) (x : R2) : R2 := -(pd 1 ψ x) • e 0 + (pd 0 ψ x) • e 1
+
+/-- The planar curl (vorticity) ∂₁u₂ − ∂₂u₁ of a vector field u : ℝ² → ℝ² at the point x, formed
+from the partial derivatives pd of the components of u. -/
+def curl2 (u : R2 → R2) (x : R2) : ℝ :=
+  pd 0 (fun y ↦ (u y) 1) x - pd 1 (fun y ↦ (u y) 0) x
+
+/-- The divergence ∂₁u₁ + ∂₂u₂ of a vector field u : ℝ² → ℝ² at the point x, formed from the
+partial derivatives pd. -/
+def div2 (u : R2 → R2) (x : R2) : ℝ :=
+  pd 0 (fun y ↦ (u y) 0) x + pd 1 (fun y ↦ (u y) 1) x
+
+/-- The advective derivative (u · ∇)g at the point x of a scalar function g : ℝ² → ℝ along a vector
+field u : ℝ² → ℝ², namely u₁(x) · ∂₁g(x) + u₂(x) · ∂₂g(x), formed from the partial derivatives
+pd. -/
+def advect (u : R2 → R2) (g : R2 → ℝ) (x : R2) : ℝ := (u x) 0 * pd 0 g x + (u x) 1 * pd 1 g x
+
+/-- The parity class of a scalar field θ : ℝ² → ℝ and a vector field u : ℝ² → ℝ²: both are odd
+under the reflection x ↦ −x, that is, θ(−x) = −θ(x) and u(−x) = −u(x) for every x. -/
+def InClassP (θ : R2 → ℝ) (u : R2 → R2) : Prop :=
+  (∀ x, θ (-x) = -θ x) ∧ (∀ x, u (-x) = -u x)
+
+/-- The property that a function F : ℝ × E → ℝ, for a real normed space E and a time horizon T, is
+an admissible smooth forcing term on the time interval [0, T): F is infinitely differentiable on
+[0, T) × E; there is a radius R such that F(t, x) = 0 whenever t ∈ [0, T) and ‖x‖ > R (support
+in a fixed ball, uniformly in time); and for every natural number k there is a constant M such
+that the norm of the k-th iterated Fréchet derivative of F, taken within the set [0, T) × E, is
+at most M at every point of [0, T) × E. -/
+structure SmoothForce {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (T : ℝ) (F : ℝ × E → ℝ) : Prop where
+  smooth : ContDiffOn ℝ ∞ F (Ico 0 T ×ˢ univ)
+  support : ∃ Rball : ℝ, ∀ t ∈ Ico 0 T, ∀ x : E, Rball < ‖x‖ → F (t, x) = 0
+  bounded : ∀ k : ℕ, ∃ M : ℝ, ∀ z ∈ Ico 0 T ×ˢ (univ : Set E),
+    ‖iteratedFDerivWithin ℝ k F (Ico 0 T ×ˢ univ) z‖ ≤ M
+
+/-- The property that the triple (θ, p, u) is a classical solution on the time interval [0, T) of
+the two-dimensional inviscid Boussinesq system with buoyancy constant κ, scalar forcing fθ and
+vector forcing fu: the maps (t, x) ↦ θ(t, x), (t, x) ↦ u(t, x) and (t, x) ↦ p(t, x) are
+infinitely differentiable on [0, T) × ℝ²; for every t ∈ [0, T) the velocity field u(t) is
+divergence-free at every point of ℝ²; for every t ∈ [0, T) the fields u(t) and θ(t) are
+square-integrable with respect to Lebesgue measure (finite energy); for every t ∈ [0, T) and
+every x ∈ ℝ² the transport equation ∂ₜθ(t, x) + ((u(t) · ∇)θ(t))(x) = fθ(t, x) holds; and for
+every t ∈ [0, T), every x ∈ ℝ² and every component index i (the two components being indexed
+0, 1 in the Lean text and written with subscripts 1, 2 here), the momentum equation
+∂ₜuᵢ(t, x) + ((u(t) · ∇)uᵢ(t))(x) + ∂ᵢp(t, x) = κ · θ(t, x) · δ_{i,2} + (fu)ᵢ(t, x) holds
+pointwise (the buoyancy κθ acts in the direction of index 1, that is, of x₂), where the time
+derivatives are taken within [0, ∞) (so one-sided at t = 0) and the spatial derivatives are the
+partial derivatives pd. -/
+structure ClassicalBoussinesq (κ T : ℝ) (θ p : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2)
+    (fθ : ℝ → R2 → ℝ) : Prop where
+  smoothθ : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ θ z.1 z.2) (Ico 0 T ×ˢ univ)
+  smoothu : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ u z.1 z.2) (Ico 0 T ×ˢ univ)
+  smoothp : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ p z.1 z.2) (Ico 0 T ×ˢ univ)
+  divFree : ∀ t ∈ Ico 0 T, ∀ x, div2 (u t) x = 0
+  finiteEnergy : ∀ t ∈ Ico 0 T, MemLp (u t) 2 volume ∧ MemLp (θ t) 2 volume
+  eqθ : ∀ t ∈ Ico 0 T, ∀ x, pdt θ t x + advect (u t) (θ t) x = fθ t x
+  equ : ∀ t ∈ Ico 0 T, ∀ x, ∀ i : Fin 2,
+    pdt (fun τ y ↦ (u τ y) i) t x + advect (u t) (fun y ↦ (u t y) i) x + pd i (p t) x
+      = κ * θ t x * (if i = 1 then 1 else 0) + (fu t x) i
+
+/-- The property that a pair (θ, u) of a scalar field and a velocity field belongs, with buoyancy
+constant κ and forcing (fθ, fu), to a locally Lipschitz finite-energy class on the closed time
+interval [0, T']: the map (t, x) ↦ (θ(t, x), u(t, x)) is locally Lipschitz on [0, T'] × ℝ²;
+there is a constant M such that for every t ∈ [0, T'] the fields u(t) and θ(t) are
+square-integrable and their L² norms with respect to Lebesgue measure are at most M; there is a
+constant M such that for every t ∈ [0, T'] and every point x the operator norms of the Fréchet
+derivatives of θ(t) and of u(t) at x are at most M (with the convention that these derivatives
+are 0 where the field is not differentiable); for every t ∈ [0, T'] the field u(t) is
+divergence-free at Lebesgue-almost every point; the transport equation
+∂ₜθ + (u · ∇)θ = fθ holds at almost every point of [0, T'] × ℝ² with respect to Lebesgue measure
+restricted to that slab (time derivative within [0, ∞), spatial derivatives pd); and u is a
+weak solution of the forced momentum equation in the following sense: for every test field
+φ : ℝ × ℝ² → ℝ² that is infinitely differentiable, has compact support, has topological support
+contained in (0, T') × ℝ², and is divergence-free in its spatial variable at every point, the
+integral over ℝ × ℝ² of ∑ᵢ ( uᵢ · ∂ₜφᵢ + ∑ⱼ uᵢ · uⱼ · ∂ⱼφᵢ + (κ · θ · δ_{i,2} + (fu)ᵢ) · φᵢ )
+vanishes, where ∂ₜφᵢ is the ordinary time derivative and ∂ⱼφᵢ is the spatial partial
+derivative pd. The integral is the Bochner integral with respect to Lebesgue measure on
+ℝ × ℝ²; by the library's convention it takes the value 0 when the integrand is not integrable.
+In this weak formulation, tested against divergence-free fields, the pressure does not
+appear. -/
+structure InLipschitzClass (κ T' : ℝ) (θ : ℝ → R2 → ℝ) (u : ℝ → R2 → R2)
+    (fθ : ℝ → R2 → ℝ) (fu : ℝ → R2 → R2) : Prop where
+  lip : LocallyLipschitzOn (Icc 0 T' ×ˢ univ) (fun z : ℝ × R2 ↦ (θ z.1 z.2, u z.1 z.2))
+  energy : ∃ M, ∀ t ∈ Icc 0 T', MemLp (u t) 2 volume ∧ MemLp (θ t) 2 volume ∧
+    (eLpNorm (u t) 2 volume).toReal ≤ M ∧ (eLpNorm (θ t) 2 volume).toReal ≤ M
+  gradBounded : ∃ M, ∀ t ∈ Icc 0 T', ∀ x, ‖fderiv ℝ (θ t) x‖ ≤ M ∧ ‖fderiv ℝ (u t) x‖ ≤ M
+  divFree : ∀ t ∈ Icc 0 T', ∀ᵐ x ∂(volume : Measure R2), div2 (u t) x = 0
+  solvesθAE : ∀ᵐ z : ℝ × R2 ∂(volume.restrict (Icc 0 T' ×ˢ univ)),
+    pdt θ z.1 z.2 + advect (u z.1) (θ z.1) z.2 = fθ z.1 z.2
+  solvesuWeak : ∀ φ : ℝ × R2 → R2, ContDiff ℝ ∞ φ → HasCompactSupport φ →
+    tsupport φ ⊆ Ioo 0 T' ×ˢ univ → (∀ z : ℝ × R2, div2 (fun y ↦ φ (z.1, y)) z.2 = 0) →
+    ∫ z : ℝ × R2, ∑ i : Fin 2,
+      ( (u z.1 z.2) i * deriv (fun τ ↦ (φ (τ, z.2)) i) z.1
+        + ∑ j : Fin 2, (u z.1 z.2) i * (u z.1 z.2) j * pd j (fun y ↦ (φ (z.1, y)) i) z.2
+        + (κ * θ z.1 z.2 * (if i = 1 then 1 else 0) + (fu z.1 z.2) i) * (φ z) i ) = 0
+
+end ChainPlanar
+
+namespace AffineCore.External
+
+open ChainPlanar
+
+/-- The Newtonian kernel `G z = (2π)⁻¹ log ‖z‖` of the plane. -/
+def Gfun (z : R2) : ℝ := (2 * π)⁻¹ * Real.log ‖z‖
+
+/-- The Newtonian potential `∫ G (x - y) F y dy` of `F` at `x`. -/
+def newtonPotential (F : R2 → ℝ) (x : R2) : ℝ := ∫ y, Gfun (x - y) * F y
+
+/-- The Biot-Savart velocity of a vorticity `ζ`, the rotated gradient of its Newtonian potential. -/
+def biotSavart (ζ : R2 → ℝ) : R2 → R2 := perpGrad (newtonPotential ζ)
+
+/-- The frequency `N₀ = ⌈√A₀ / 2⌉` of the initial sine layering, a natural number. -/
+def datumN0 (A₀ : ℝ) : ℕ := ⌈Real.sqrt A₀ / 2⌉₊
+
+/-- Admissible cutoffs of the datum: `χ₀` is smooth, compactly supported, a function of `‖x‖` only,
+and equal to `1` on the disc `‖x‖ < 2`. -/
+def IsRadialCutoff (χ₀ : R2 → ℝ) : Prop :=
+  ContDiff ℝ ∞ χ₀ ∧ HasCompactSupport χ₀ ∧ (∀ x y : R2, ‖x‖ = ‖y‖ → χ₀ x = χ₀ y) ∧
+    ∀ x : R2, ‖x‖ < 2 → χ₀ x = 1
+
+/-- The initial temperature `-(A₀ / N₀) sin(N₀ x 1) χ₀ x` with `N₀ = datumN0 A₀`, a sine layering in
+the vertical coordinate `x 1` cut off by `χ₀`. -/
+def thetaIn (A₀ : ℝ) (χ₀ : R2 → ℝ) (x : R2) : ℝ :=
+  -(A₀ / (datumN0 A₀ : ℝ)) * Real.sin ((datumN0 A₀ : ℝ) * x 1) * χ₀ x
+
+/-- The initial velocity, identically zero: the fluid starts at rest. -/
+def uIn : R2 → R2 := fun _ ↦ 0
+
+/-- Forced Boussinesq gradient blowup from explicit data. For every `A₀ ≥ 1` and every radial cutoff
+`χ₀` there are `T > 0` and an odd classical solution with buoyancy constant `1` on `[0, T)` from
+`θ 0 = thetaIn A₀ χ₀` and `u 0 = uIn`, with smooth odd forces, the temperature, vorticity and forces
+supported in one fixed ball, the Biot-Savart velocity of its vorticity and `p t 0 = 0`, whose
+temperature stays bounded while its gradient tends to infinity and its vorticity is unbounded as
+`t → T`, and which is in the Lipschitz class and unique there up to every `T' < T`. -/
+def ForcedBoussinesqBlowup : Prop :=
+  ∀ A₀ : ℝ, 1 ≤ A₀ → ∀ χ₀ : R2 → ℝ, IsRadialCutoff χ₀ →
+  ∃ (T : ℝ) (_ : 0 < T) (θ p fθ : ℝ → R2 → ℝ) (u fu : ℝ → R2 → R2),
+    ClassicalBoussinesq 1 T θ p u fu fθ ∧ (∀ t ∈ Ico 0 T, InClassP (θ t) (u t)) ∧
+    (∀ t ∈ Ico 0 T, InClassP (fθ t) (fu t)) ∧
+    (∀ T' < T, 0 < T' → InLipschitzClass 1 T' θ u fθ fu) ∧
+    HasCompactSupport (θ 0) ∧ HasCompactSupport (u 0) ∧
+    θ 0 = thetaIn A₀ χ₀ ∧ u 0 = uIn ∧
+    SmoothForce T (fun z ↦ fθ z.1 z.2) ∧ (∀ i : Fin 2, SmoothForce T (fun z ↦ (fu z.1 z.2) i)) ∧
+    (∃ R : ℝ, ∀ t ∈ Ico 0 T, ∀ x : R2, R < ‖x‖ →
+        θ t x = 0 ∧ curl2 (u t) x = 0 ∧ fθ t x = 0 ∧ fu t x = 0) ∧
+    (∀ t ∈ Ico 0 T, Differentiable ℝ (newtonPotential (curl2 (u t))) ∧
+        ∀ x : R2, u t x = biotSavart (curl2 (u t)) x) ∧
+    (∀ t ∈ Ico 0 T, p t 0 = 0) ∧
+    (∀ M : ℝ, ∀ᶠ τ in 𝓝[<] T, ∃ x, gradSize (θ τ) x ≥ M) ∧
+    (∃ M, ∀ τ ∈ Ico 0 T, ∀ x, |θ τ x| ≤ M) ∧
+    (∀ M : ℝ, ∃ᶠ τ in 𝓝[<] T, ∃ x, |curl2 (u τ) x| ≥ M) ∧
+    (∀ T' < T, 0 < T' → ∀ θ' u', InLipschitzClass 1 T' θ' u' fθ fu →
+        θ' 0 = θ 0 → u' 0 = u 0 → ∀ t ∈ Icc 0 T', θ' t = θ t ∧ u' t = u t)
+
+end AffineCore.External
