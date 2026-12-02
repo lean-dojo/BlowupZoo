@@ -29,7 +29,7 @@ test does the kernel run at one node?
 ## The idea
 
 At a node the kernel computes the three rows of the residual table of every inverse field
-(hwy-x-odd's row program) and the three rows of the weighted velocity of the eigenfunction, once.
+(the odd row program) and the three rows of the weighted velocity of the eigenfunction, once.
 From them it forms, on integers, the rows of `T_j` (`subScaledRow` with the integer
 `μ_j · 484 · 2^142`) and three kinds of forms: `⟨R_j, V⟩`, `⟨T_j, T_j⟩` and `⟨V, V⟩`. Each form
 is tested against a stored number with a tolerance (`pairFormsCheck`); the stored numbers are
@@ -50,11 +50,11 @@ mesh 1410).
 Definitions only, for one example (the November data at the mesh `2008`).
 
 * `multiplierNumerator`: the integers `μ_j · 484 · 2^142`.
-* `fieldsKernel`, `velocityKernel`: the records of hwy-x-odd's programs at the mesh `2008`.
+* `fieldsKernel`, `velocityKernel`: the records of the odd row programs at the mesh `2008`.
 * `consChunk`, `storedForm`, `storedCapY`, `storedCapX`, `storedCapT`: the stored value of a
   node in chunks, and its slots.
 * `residualRows`, `velocityRows`, `columnRows`: the rows of `R_j`, `V` and `T_j` at a node.
-* `fieldsCheck`: for the fields `j₀, …, j₀ + n - 1`, the checks of the rows of hwy-x-odd's
+* `fieldsCheck`: for the fields `j₀, …, j₀ + n - 1`, the checks of the rows of the odd row
   programs and the forms `⟨R_j, V⟩` and `⟨T_j, T_j⟩`.
 * `normCheck`: the form `⟨V, V⟩`.
 * `firstCheck`: `fieldsCheck 0 13` and `normCheck`, one declaration of a node.
@@ -65,7 +65,7 @@ Definitions only, for one example (the November data at the mesh `2008`).
 `RowKernel.rowCheck`, `residualRow`, `weightedVelocityCheck`, `weightedVelocityRow`
 (`Exact/OddPrograms/RowPrograms.lean`, `VelocityRowPrograms.lean`) with the records
 `inverseRowKernel`, `eigenRowKernel` (`ExactCert/OddPrograms/Records.lean`) at the words
-`EigenResidual.trigTableLiteral2008` (hwy-x-odd names the records of the mesh `1410` only);
+`EigenResidual.trigTableLiteral2008` (the records there are named for the mesh `1410` only);
 `pairFormsCheck`, `subScaledRow` (`Exact/RowPairing/NodePrograms.lean`); the weights of the
 nodes are `EigenResidual.eigenWeightLower`, `eigenWeightUpper`
 (`ExactCert/EigenResidual/PeriodWeightBounds.lean`); the record of the moments is the one of the

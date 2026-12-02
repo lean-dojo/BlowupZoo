@@ -71,7 +71,7 @@ U, v and λ.
 | Mathlib | github.com/leanprover-community/mathlib4 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0) |
 | Lean | github.com/leanprover/lean4 | v4.36.0 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) |
 
-Below, "this commit" is that BlowupZoo commit. The commits on top of it change this file, three READMEs, docstrings in seven modules, the text of one message of `Constants` with its test, and the `fast` profile of `lakefile.lean`, which now checks every certificate in the kernel like the default profile. No statement or proof changed, and the default profile, which every result below uses, is unchanged. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
+Below, "this commit" is that BlowupZoo commit. The commits on top of it change this file, three READMEs, docstrings in eight modules, the text of one message of `Constants` with its test, and the `fast` profile of `lakefile.lean`, which now checks every certificate in the kernel like the default profile. No statement or proof changed, and the default profile, which every result below uses, is unchanged. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
 ProofWidgets4, plausible, import-graph, LeanSearchClient, lean4-cli).
 
 We checked the proof on two Linux machines. Machine 1 built and checked a working tree of BlowupZoo, and machine 2
