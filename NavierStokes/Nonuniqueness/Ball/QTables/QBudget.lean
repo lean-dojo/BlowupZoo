@@ -9,6 +9,7 @@ module
 public import NavierStokes.Nonuniqueness.Ball.QTables.GRowSound
 public import CAS.Numerics.Tactic
 public import CAS.Numerics.MatrixPositivity
+meta import CAS.Numerics.MatrixPositivity
 public meta import NavierStokes.Nonuniqueness.Ball.QTables.GRowSound
 public import Mathlib.Analysis.Real.Pi.Bounds
 
