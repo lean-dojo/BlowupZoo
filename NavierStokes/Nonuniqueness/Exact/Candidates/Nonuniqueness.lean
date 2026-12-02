@@ -77,13 +77,13 @@ No hypothesis is left. What the two statements do not say:
   `nonuniqueness` proves `Statement` from the November data all the same: the
   profile and the eigenpair of Theorem 2 are an unstable profile, and level 8 proves `Statement`
   for every unstable profile (`NumericalBounds.statement`).
-* Sharper numbers of Sections 4.5.2 and 4.5.3 are not in the conclusions: `‖U‖₂ < 0.000487`
-  (4.95), `‖∇U‖₂ < 0.000445` (4.96), `|λ| < 0.00243` (4.103) and `λ̃ < -0.1106` (p. 47). The
-  theorems give `‖U‖_{L²} ⩽ 2 (1 + 4.29) / a^U · ε_U`, `λ̃ < 0` and
-  `‖v‖_{L²} + |λ| ⩽ 1700 (ε_v + ε_U)`.
-* The statement file of `nonuniqueness` stands on Mathlib alone. No such file states
-  `exists_profileEigenpair` or `exists_lerayHopfFamily_bogovskii`: Theorem 2 is stated with the
-  Sobolev space and the weak equations of PDEAtlas and with the stored fields.
+* The sharper numbers of Sections 4.5.2 and 4.5.3, `‖U‖₂ < 0.000487` (4.95), `‖∇U‖₂ < 0.000445`
+  (4.96), `|λ| < 0.00243` (4.103) and `λ̃ < -0.1106` (p. 47), hold for the same `U`, `v` and `λ`:
+  `November.exists_profileEigenpair_sharp` in `SharpBounds.lean`. The theorems here keep the
+  printed `‖U‖_{L²} ⩽ 2 (1 + 4.29) / a^U · ε_U`, `λ̃ < 0` and `‖v‖_{L²} + |λ| ⩽ 1700 (ε_v + ε_U)`.
+* The statement file of `nonuniqueness` stands on Mathlib alone, and so does the Comparator
+  challenge `NavierStokesNonuniquenessExact`, which states Theorems 1 and 2 as printed. Comparator
+  accepts `NavierStokes.nonuniqueness_exact` (`Exact/Comparator/Solution.lean`), proved from both.
 * The first three theorems are about the stored fields of one computation.
 -/
 
