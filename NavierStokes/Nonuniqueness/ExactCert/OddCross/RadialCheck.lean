@@ -27,8 +27,8 @@ the November `Q` at the orders `e = 64` and `e = 1`, for the base rate
 With the table `gramTable` of the budgets in units of `2^-40` and `π < 3927 / 1250`, the sum of
 order `e` is at most the natural number `tableShiftNat gramTable 1577955 e` over
 `2^40 · 40000^e`: the numerator `1577955` is the base rate times `40000`, rounded up. The
-two natural numbers are evaluated by one loop over the table each, by `cega [fast]`: in the
-kernel in the default profile of `lakefile.lean`, by compiled code with `-Kcertificates=fast`.
+two natural numbers are evaluated by one loop over the table each, by `cega [fast]`, in the
+kernel in both profiles of `lakefile.lean`.
 
 ## Main results
 

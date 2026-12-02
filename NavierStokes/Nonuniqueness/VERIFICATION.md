@@ -9,9 +9,7 @@ Our paper prints no commands, so they are collected here: the final revision and
 numerical inputs, the build and its result, the printed axiom dependencies of the final theorems, and the Comparator
 checks, given separately for the November construction, for the determinant construction and for Theorems 1 and 2
 as HWY print them. Everything reported
-here comes from the default build profile, in which Lean's kernel checks every proof and every certificate. The
-optional faster profile (`-Kcertificates=fast`, which evaluates the `cega [fast]` certificates with compiled code and
-adds axioms for that code) was not used for any result below.
+here comes from the default build profile, in which Lean's kernel checks every proof and every certificate.
 
 ## 1. The theorems and the declarations that prove them
 
@@ -73,7 +71,7 @@ U, v and λ.
 | Mathlib | github.com/leanprover-community/mathlib4 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0) |
 | Lean | github.com/leanprover/lean4 | v4.36.0 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) |
 
-Below, "this commit" is that BlowupZoo commit. The commits on top of it change only this file. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
+Below, "this commit" is that BlowupZoo commit. The commits on top of it change this file, three READMEs, docstrings in six modules, the text of one message of `Constants` with its test, and the `fast` profile of `lakefile.lean`, which now checks every certificate in the kernel like the default profile. No statement or proof changed, and the default profile, which every result below uses, is unchanged. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
 ProofWidgets4, plausible, import-graph, LeanSearchClient, lean4-cli).
 
 We checked the proof on two Linux machines. Machine 1 built and checked a working tree of BlowupZoo, and machine 2
@@ -127,8 +125,7 @@ lake build NavierStokesNonuniqueness        # the determinant construction
 
 Neither library is a default target, so a plain `lake build` leaves them out. No `-K` option is given, so the
 certificate profile is the default `kernel`: every certificate, those written `cega [fast]` included, is checked by
-the kernel, and the build writes into `.lake/build` (the fast profile would write into `.lake/build-fast`, which our
-tree does not have). The certificate libraries are compiled with warnings as errors, so a `sorry` stops the build.
+the kernel, and the build writes into `.lake/build`. The certificate libraries are compiled with warnings as errors, so a `sorry` stops the build.
 
 ### Machine 1: the build of the working tree
 
@@ -259,7 +256,8 @@ commit (1 December 2026):
 `#print axioms` follows every constant that a proof uses, the certificates and the data included, down to Lean's
 primitives, so each line covers the whole proof of its theorem. `propext`, `Classical.choice` and `Quot.sound` are
 the three standard axioms of Lean and Mathlib. An incomplete proof anywhere below would add `sorryAx`, and a
-certificate accepted by compiled code (the fast profile, or `native_decide`) would add an axiom for that code.
+certificate accepted by compiled code (SymLean's option `cega.nativeCertificates`, or `native_decide`) would add an
+axiom for that code.
 
 Our axiom scripts (46 scripts, 14,034 theorems: the intermediate results of both constructions, among them Sections
 2 to 4 of HWY, the assembly, the certificates of every display and the data, and those of the other levels of the

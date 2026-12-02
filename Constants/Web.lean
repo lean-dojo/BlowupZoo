@@ -53,7 +53,7 @@ paper prints but that Lean does not prove is written with `printed_derivation` o
 
 A tag is refused when its theorem rests on an axiom other than `propext`, `Classical.choice` and
 `Quot.sound` (`sorryAx` included), except that a theorem whose certificates were checked by
-compiled code, as in the fast certificate profile, is left out with a message. A constant or a
+compiled code (option `cega.nativeCertificates`) is left out with a message. A constant or a
 condition may say under which hypothesis its values mean something (`assuming`): a bound for every
 object of a kind that Lean knows no instance of is proved, and holds vacuously as long as no
 instance is known. A source may also be a value chosen for a check (`chosen`), which is recorded
@@ -443,7 +443,7 @@ def checkAxioms (decl : Name) : CoreM Unit := do
     throwError "`{decl}` rests on {extra.toList}, beyond propext, Classical.choice and Quot.sound"
 
 /-- Whether an axiom is one that SymLean adds for a certificate checked by compiled code, which
-happens in the fast certificate profile (`cega.nativeCertificates`, for `cega [fast]` and the
+happens when the option `cega.nativeCertificates` is on (for `cega [fast]` and the
 tests of `cert_eval`): its name is `‹declaration›._native.cegaFast.ax_…`. -/
 def fastCertificateAxiom (name : Name) : Bool :=
   name.components.contains `_native && name.components.contains `cegaFast
@@ -451,14 +451,14 @@ def fastCertificateAxiom (name : Name) : Bool :=
 /-- The axiom check of a tag: `true` when `decl` rests on the three standard axioms only. When it
 rests besides only on axioms of certificates checked by compiled code (`fastCertificateAxiom`),
 the tag is left out with a message and the answer is `false`: the web is certified in the kernel
-profile only, and a build in the fast profile leaves out what rests on compiled code. On any other
+only, so it leaves out what rests on compiled code. On any other
 axiom, `sorryAx` included, the tag fails. -/
 def tagAxiomsAllowed (decl : Name) : CoreM Bool := do
   let extra := (← collectAxioms decl).filter (!standardAxiom ·)
   if extra.isEmpty then return true
   if extra.all fastCertificateAxiom then
-    logInfo m!"`{decl}` rests on certificates checked by compiled code (the fast certificate \
-      profile), so its tag is left out: the web of constants is certified in the kernel profile"
+    logInfo m!"`{decl}` rests on certificates checked by compiled code \
+      (`cega.nativeCertificates`), so its tag is left out: the web is certified in the kernel"
     return false
   throwError "`{decl}` rests on {extra.toList}, beyond propext, Classical.choice and Quot.sound"
 

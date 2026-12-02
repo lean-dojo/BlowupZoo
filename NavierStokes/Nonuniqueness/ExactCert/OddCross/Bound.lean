@@ -71,8 +71,8 @@ The twin for the Gram matrix `GQ` is `ExactCert/OddQGram/Bound.lean`. `OddMatrix
 Nothing in these statements: they have no hypothesis, and with this enclosure `Θ_s^v ≤ 33.6`
 is a theorem (`OddMatrix.thetaSBound`). The module imports the whole family, so it is built
 only when the `400` node modules and the five totals are built. The four checks on the totals
-call `cega [fast]`: kernel checks in the default profile of `lakefile.lean`, compiled code
-with `-Kcertificates=fast`. The centres are floating-point values of a quadrature outside
+call `cega [fast]`, which the kernel checks in both profiles of `lakefile.lean`.
+The centres are floating-point values of a quadrature outside
 Lean, rounded to the grid `2⁻³⁰`. They are not trusted: `oddCrossTotal_center` compares them
 with the matrix that the kernel computes. The room of the four checks was not measured.
 -/

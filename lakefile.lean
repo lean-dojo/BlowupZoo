@@ -3,19 +3,18 @@ import Lake
 open Lake DSL
 
 /-- The checking profile of the numerical certificates, which this package passes on to SymLean
-and LeanPDE. The default `kernel` checks every `cega [fast]` certificate in the kernel and builds
-into `.lake/build`; `fast` (alias `native`) evaluates them with compiled code, which also trusts
-Lean's compiler, and builds into `.lake/build-fast`. Select it with
-`lake build -R -Kcertificates=fast` and return with `lake build -R -Kcertificates=kernel`. -/
+and LeanPDE. Both profiles check every certificate, those written `cega [fast]` included, in Lean's
+kernel and build into `.lake/build`. `fast` (alias `native`) is kept so that
+`lake build -R -Kcertificates=fast` still works: evaluating these certificates with compiled code
+would run them in Lean's interpreter, which is slower than the kernel on them (176 s against 9 s on
+one certificate we timed). -/
 def certificatesMode : String :=
   match (get_config? certificates).getD "kernel" with
-  | "kernel" => "kernel"
-  | "fast" | "native" => "fast"
+  | "kernel" | "fast" | "native" => "kernel"
   | value => panic! s!"Unknown certificates profile '{value}'; use kernel or fast"
 
 package BlowupZoo where
   version := v!"0.1.0"
-  buildDir := if certificatesMode == "fast" then ".lake/build-fast" else ".lake/build"
 
 -- SymLean supplies the computer algebra system, with the `cas` and `cega` tactics. LeanPDE
 -- supplies the partial-derivative calculus and the fluid proof engines. FloatLib supplies the
@@ -55,8 +54,7 @@ def certificateLibArgs : Array String := #[
   "-DrelaxedAutoImplicit=false",
   "-Dweak.linter.mathlibStandardSet=true",
   "-DwarningAsError=true",
-  if certificatesMode == "fast" then "-Dweak.cega.nativeCertificates=true"
-  else "-Dweak.cega.nativeCertificates=false"]
+  "-Dweak.cega.nativeCertificates=false"]
 
 /-- The heartbeat budget of a declaration in the certificate libraries of
 `NavierStokes/Nonuniqueness/ExactCert/`: ten times Lean's default. `cega` charges the work of the

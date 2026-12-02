@@ -93,11 +93,9 @@ point such as 1/784). With `weak.cega.floatFallback` on, those few are checked i
 constructions, and every certificate passes. There the option changes only the enclosures of real expressions, like
 $\pi^2\le9.8697$; the big certificates are exact integer and rational tests either way.
 
-A second profile, `lake build -R -Kcertificates=fast`, checks the `cega [fast]` certificates with compiled code instead
-of the kernel, and builds into `.lake/build-fast`. `lake build -R -Kcertificates=kernel` returns to the default. A
-theorem proved that way also trusts Lean's compiler and runtime, and `#print axioms` shows one more axiom for each
-compiled check (see SymLean's `TRUST.md`). What these READMEs say about checks in the kernel is about the default
-profile.
+Every certificate, those written `cega [fast]` included, is checked in Lean's kernel. The profile
+`lake build -R -Kcertificates=fast` is still accepted and checks the same way: outside the kernel these certificates
+would run in Lean's interpreter, which is slower here than the kernel (176 s against 9 s on one certificate we timed).
 
 Module texts, `lakefile.lean` and READMEs name the Python scripts and the `scripts/` files that wrote a certificate or
 print its axioms. Those tools are kept out of the public repository, which holds the library only, and no build step

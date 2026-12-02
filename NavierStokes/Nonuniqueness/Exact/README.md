@@ -2492,10 +2492,10 @@ of the rows of `Rows*.lean`; they are removed from the tree now that the rows ar
 writes them again for a measurement.
 
 Modes (measured on 2026-11-26). Kernel: the six rows above and every other check of the family. Evaluation outside
-the kernel (`#eval eigenRowCheckAt j`, which is how the fast profile of the lakefile runs a `cega [fast]`
-certificate whose modules are not precompiled): the rows 3 and 1004 pass, about 110 seconds a row against 27 in the
-kernel. So the fast profile is not a faster screen for this family and was not run over all rows; no build in that
-profile exists. Floats: not tried. The exact Python mirror (stage `mirror`, 10 minutes with
+the kernel (`#eval eigenRowCheckAt j`, which is how `cega [fast]` runs a certificate with compiled code when its
+modules are not precompiled): the rows 3 and 1004 pass, about 110 seconds a row against 27 in the kernel. So
+evaluation outside the kernel is not a faster screen for this family, and it was not run over all rows. This is why
+the fast profile of the lakefile checks every certificate in the kernel too. Floats: not tried. The exact Python mirror (stage `mirror`, 10 minutes with
 8 processes) has the six sums of all 2009 rows. The stored numbers of `RowBounds.lean` are its numbers, and the
 exact comparison of the two bounds from them (stage `sums`) is the one that the kernel checks in
 `FinalBounds.lean`.
