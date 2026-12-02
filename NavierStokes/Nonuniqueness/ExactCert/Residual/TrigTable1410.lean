@@ -10,6 +10,7 @@ public import NavierStokes.Nonuniqueness.ExactCert.Residual.TrigTable1410Data
 public import CAS.Numerics.Finite
 public import CAS.Numerics.Tactic
 public import CAS.Numerics.TrigTableWords
+meta import CAS.Numerics.TrigTableWords -- shake: keep
 public import Mathlib.Tactic.Inclusion.Extension.Core.Core
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
 
