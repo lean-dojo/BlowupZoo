@@ -3,7 +3,7 @@
 This is the record of how the Lean proof was checked, for the paper *Formalizing Leray–Hopf Nonuniqueness for the
 Unforced Navier–Stokes Equations* (R. J. George, C. Yang, P. Song, T. Y. Hou and A. Anandkumar) and its readers. The paper formalized is T. Y. Hou, Y. Wang and C. Yang, *Nonuniqueness
 of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation*, arXiv:2509.25116v3, cited below as
-HWY. 1 December 2026.
+HWY. 1 December 2026; the clean rebuild from a fresh clone was added on 2 December 2026.
 
 Our paper prints no commands, so they are collected here: the final revision and its dependencies, the November
 numerical inputs, the build and its result, the printed axiom dependencies of the final theorems, and the Comparator
@@ -66,14 +66,15 @@ U, v and λ.
 
 | | Repository | Commit |
 |---|---|---|
-| BlowupZoo | github.com/lean-dojo/BlowupZoo | the commit of this file: the root commit "Fresh release" of `main`, 1 December 2026 |
-| PDEAtlas (Lake package `LeanPDE`) | github.com/lean-dojo/PDEAtlas | `c11d50e04cce483dad4da0d43d70e4bbec6150da` ("Fresh release", head of `main`, 1 December 2026) |
-| SymLean | github.com/lean-dojo/SymLean | `e3c3c6e4a711911446f1449986ab59d34fb3d60a` ("Fresh release", head of `main`, 1 December 2026) |
+| BlowupZoo | github.com/lean-dojo/BlowupZoo | `5fc473b5a8dddb4a254566e3237068ff90915bd2`, the root commit "Fresh release" of `main`, 1 December 2026 |
+| PDEAtlas (Lake package `LeanPDE`) | github.com/lean-dojo/PDEAtlas | `c11d50e04cce483dad4da0d43d70e4bbec6150da` ("Fresh release", 1 December 2026) |
+| SymLean | github.com/lean-dojo/SymLean | `e3c3c6e4a711911446f1449986ab59d34fb3d60a` ("Fresh release", 1 December 2026) |
 | FloatLib | github.com/lean-dojo/FloatLib | `977034049972c6d559debd6ba7603b9619ec98df` (tag v4.2.0) |
 | Mathlib | github.com/leanprover-community/mathlib4 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0) |
 | Lean | github.com/leanprover/lean4 | v4.36.0 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) |
 
-`lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
+Below, "this commit" is that BlowupZoo commit. The commit on top of it that adds the clean rebuild of Section 4
+changes only this file. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
 ProofWidgets4, plausible, import-graph, LeanSearchClient, lean4-cli).
 
 We built and checked a working tree of BlowupZoo rather than a clone of the public commit. Its Lean sources,
@@ -142,9 +143,52 @@ SymLean commits of Section 2, which differ from the commits built only in files 
 Two more `lake build` calls of the 68 libraries compiled the modules that these commits touched or that import
 them: the first, from 07:28 UTC, we stopped after two and a half minutes for the last comment fixes, and the second
 ended at 08:08 UTC with exit code 0. Then `lake build --no-build` over all 68 libraries reported every target up to
-date (73,767 jobs), so every module was compiled from the sources of this commit. We have not built a fresh clone.
+date (73,767 jobs), so every module was compiled from the sources of this commit. A clean rebuild from a fresh clone
+is in the next subsection.
 The single command `lake build NavierStokesNonuniquenessExact` compiles part of this build: the closure of Theorems
 1 and 2 and the other modules of that library.
+
+### A clean rebuild from a fresh clone
+
+On 1 and 2 December 2026 we built both libraries again, from a fresh clone of this repository at the commit
+`5fc473b5a8dddb4a254566e3237068ff90915bd2` ("Fresh release"), in one build with 64 compilers in parallel, one
+thread each. Only Mathlib's compiled files came from its official cache. Every other module, of BlowupZoo and of its
+packages, was compiled from source in that clone; no `.lake` folder was copied in, and `lake update` was not run.
+The clone had the toolchain `leanprover/lean4:v4.36.0` (Lake 5.0.0-src+611c117) and the packages at the commits that
+its `lake-manifest.json` pins: Mathlib `fc4f59e577fe`, PDEAtlas `c11d50e04cce`, SymLean `e3c3c6e4a711` and FloatLib
+`977034049972`, with Mathlib's own dependencies at their pinned commits.
+
+```sh
+git clone https://github.com/lean-dojo/BlowupZoo.git
+cd BlowupZoo
+git checkout 5fc473b5a8dddb4a254566e3237068ff90915bd2
+lake exe cache get                                                    # Mathlib's compiled files; exit code 0
+lake build NavierStokesNonuniquenessExact NavierStokesNonuniqueness    # one build, 64 compilers in parallel
+lake build --no-build NavierStokesNonuniquenessExact NavierStokesNonuniqueness
+```
+
+- The build ran from 1 December 2026, 20:34:47 UTC, to 2 December 2026, 09:52:01 UTC (13 h 17 min), and ended with
+  `Build completed successfully (52289 jobs)` and exit code 0. An earlier start of the first library in the same
+  clone, from 19:26 UTC, was stopped for this build, which kept its compiled files; the whole rebuild took about
+  14 h 25 min.
+- `lake build --no-build` of both libraries reported `All targets up-to-date (52289 jobs)`, exit code 0.
+- The nine `#print axioms` lines of Section 8, saved as `Axioms.lean`, print the three standard axioms for all nine
+  theorems. Here `lake env lean` was given a setup file that names the compiled files of the four imports
+  (`lake env lean --setup <file> Axioms.lean`); the output, exit code 0:
+
+```text
+'NavierStokes.Nonuniqueness.Exact.November.numericalBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.November.exists_lerayHopfFamily_bogovskii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.November.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.prodiSerrinUniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.Nonuniqueness.Exact.not_isProdiSerrin_of_lerayHopfFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NavierStokes.nonuniqueness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- After `Axioms.lean` was removed, `git status --short` printed nothing: the build left the clone unchanged.
 
 ### A second kernel check
 
@@ -168,8 +212,8 @@ declaration of the module to the kernel again.
 Lake prints a time for each module it compiles. Over the closure of Theorems 1 and 2 (13,070 BlowupZoo modules) these
 times add up to about 671 hours, 613.2 of them in the 7,885 certificate modules. Each module's time is that of its
 last compilation in the build above, which compiled every module of that closure. These are per-process times on a
-shared machine with up to 40 modules compiled at once, not the wall-clock time of a clean build, which we have not
-measured. The longest module took 25 minutes.
+shared machine with up to 40 modules compiled at once, not wall-clock times. The clean rebuild of both libraries
+from a fresh clone took 13 h 17 min of wall-clock time with 64 compilers in parallel (above). The longest module took 25 minutes.
 
 | Certificates of | Modules | Hours |
 |---|---:|---:|
@@ -352,7 +396,7 @@ Install [elan](https://github.com/leanprover/elan) and Git. Then:
 ```sh
 git clone https://github.com/lean-dojo/BlowupZoo.git
 cd BlowupZoo
-git checkout $(git rev-list --max-parents=0 HEAD)   # the root commit "Fresh release", the commit of this file
+git checkout 5fc473b5a8dddb4a254566e3237068ff90915bd2   # the root commit "Fresh release"
 lake exe cache get                          # Mathlib's compiled files; everything else is compiled from source
 lake build NavierStokesNonuniquenessExact   # Theorems 1 and 2
 lake build NavierStokesNonuniqueness        # the determinant construction
