@@ -73,11 +73,11 @@ U, v and λ.
 | Mathlib | github.com/leanprover-community/mathlib4 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0) |
 | Lean | github.com/leanprover/lean4 | v4.36.0 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) |
 
-Below, "this commit" is that BlowupZoo commit. The commit on top of it that adds the clean rebuild of Section 4
-changes only this file. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
+Below, "this commit" is that BlowupZoo commit. The commits on top of it change only this file. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
 ProofWidgets4, plausible, import-graph, LeanSearchClient, lean4-cli).
 
-We built and checked a working tree of BlowupZoo rather than a clone of the public commit. Its Lean sources,
+We checked the proof on two Linux machines. Machine 1 built and checked a working tree of BlowupZoo, and machine 2
+built a fresh clone of this commit (Section 4). The working tree's Lean sources,
 `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` are those of this commit, and its packages were checked
 out at the commits of the table (in the PDEAtlas checkout one script of its website,
 `Blueprint/Tools/optimize-site.mjs`, was an older copy; no Lean file differs). The working tree also has our Python
@@ -130,7 +130,7 @@ certificate profile is the default `kernel`: every certificate, those written `c
 the kernel, and the build writes into `.lake/build` (the fast profile would write into `.lake/build-fast`, which our
 tree does not have). The certificate libraries are compiled with warnings as errors, so a `sorry` stops the build.
 
-### Result
+### Machine 1: the build of the working tree
 
 The build of this tree was a sequence of `lake build` calls on the same working tree, each of all 68 libraries of
 the package, all in the default profile. The first started on 30 November 2026 at 04:30 UTC. We stopped and started
@@ -143,14 +143,12 @@ SymLean commits of Section 2, which differ from the commits built only in files 
 Two more `lake build` calls of the 68 libraries compiled the modules that these commits touched or that import
 them: the first, from 07:28 UTC, we stopped after two and a half minutes for the last comment fixes, and the second
 ended at 08:08 UTC with exit code 0. Then `lake build --no-build` over all 68 libraries reported every target up to
-date (73,767 jobs), so every module was compiled from the sources of this commit. A clean rebuild from a fresh clone
-is in the next subsection.
-The single command `lake build NavierStokesNonuniquenessExact` compiles part of this build: the closure of Theorems
+date (73,767 jobs), so every module was compiled from the sources of this commit. The single command `lake build NavierStokesNonuniquenessExact` compiles part of this build: the closure of Theorems
 1 and 2 and the other modules of that library.
 
-### A clean rebuild from a fresh clone
+### Machine 2: a clean rebuild from a fresh clone
 
-On 1 and 2 December 2026 we built both libraries again, from a fresh clone of this repository at the commit
+On 1 and 2 December 2026 machine 2 built both libraries again, from a fresh clone of this repository at the commit
 `5fc473b5a8dddb4a254566e3237068ff90915bd2` ("Fresh release"), in one build with 64 compilers in parallel, one
 thread each. Only Mathlib's compiled files came from its official cache. Every other module, of BlowupZoo and of its
 packages, was compiled from source in that clone; no `.lake` folder was copied in, and `lake update` was not run.
@@ -172,25 +170,12 @@ lake build --no-build NavierStokesNonuniquenessExact NavierStokesNonuniqueness
   clone, from 19:26 UTC, was stopped for this build, which kept its compiled files; the whole rebuild took about
   14 h 25 min.
 - `lake build --no-build` of both libraries reported `All targets up-to-date (52289 jobs)`, exit code 0.
-- The nine `#print axioms` lines of Section 8, saved as `Axioms.lean`, print the three standard axioms for all nine
-  theorems. Here `lake env lean` was given a setup file that names the compiled files of the four imports
-  (`lake env lean --setup <file> Axioms.lean`); the output, exit code 0:
-
-```text
-'NavierStokes.Nonuniqueness.Exact.November.numericalBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.November.exists_profileEigenpair_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.November.exists_lerayHopfFamily_bogovskii' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.November.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.prodiSerrinUniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.Nonuniqueness.Exact.not_isProdiSerrin_of_lerayHopfFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.nonuniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'NavierStokes.nonuniqueness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
+- The nine `#print axioms` lines of Section 8, saved as `Axioms.lean` and run with `lake env lean --setup <file>
+  Axioms.lean` (the setup file names the compiled files of the four imports), printed exactly the output quoted in
+  Section 5, exit code 0: `propext`, `Classical.choice` and `Quot.sound` for all nine theorems.
 - After `Axioms.lean` was removed, `git status --short` printed nothing: the build left the clone unchanged.
 
-### A second kernel check
+### A second kernel check (machine 1)
 
 The kernel checks each declaration when its module is compiled. We checked the proofs of the determinant
 construction a second time: for each module, in a process of its own, the function `replayFromImports` of the
@@ -200,9 +185,9 @@ declaration of the module to the kernel again.
 - All 4,438 BlowupZoo modules of the closure of `NavierStokes.Nonuniqueness`, the module of `NavierStokes.nonuniqueness`,
   pass (1 December 2026, 11:01 UTC to 14:03 UTC). 4,437 passed with a memory cap of 32 GB. One,
   `NavierStokes.Nonuniqueness.Determinant.OddBallVelTablesSpec`, needs more than 32 GB, and passed alone with a cap
-  of 96 GB (389 s, 44.3 GB at its largest).
-- The module of Theorems 1 and 2 passes too (1 December 2026, 13 s, 15.9 GB, with its imports loaded from their
-  compiled files).
+  of 96 GB (389 s).
+- The module of Theorems 1 and 2 passes too (1 December 2026, 13 s, with its imports loaded from their compiled
+  files).
 - Not replayed a second time: the packages (Mathlib, PDEAtlas, SymLean, FloatLib) and the other 8,631 BlowupZoo
   modules of the closure of Theorems 1 and 2, mostly the certificate modules of `NavierStokes/Nonuniqueness/ExactCert/`.
   The kernel checked them once, when they were compiled.
@@ -211,9 +196,9 @@ declaration of the module to the kernel again.
 
 Lake prints a time for each module it compiles. Over the closure of Theorems 1 and 2 (13,070 BlowupZoo modules) these
 times add up to about 671 hours, 613.2 of them in the 7,885 certificate modules. Each module's time is that of its
-last compilation in the build above, which compiled every module of that closure. These are per-process times on a
-shared machine with up to 40 modules compiled at once, not wall-clock times. The clean rebuild of both libraries
-from a fresh clone took 13 h 17 min of wall-clock time with 64 compilers in parallel (above). The longest module took 25 minutes.
+last compilation in the build above, which compiled every module of that closure. These are per-process times on
+machine 1, with up to 40 modules compiled at once, not wall-clock times. On machine 2 the clean rebuild of both
+libraries took 13 h 17 min of wall-clock time with 64 compilers in parallel. The longest module took 25 minutes.
 
 | Certificates of | Modules | Hours |
 |---|---:|---:|
@@ -235,11 +220,12 @@ arithmetic. The input coefficients, the statements and the large integer and rat
 same in both modes, and those checks are exact in both. We ran the entire verification in both modes, both
 constructions included, and every certificate passed. At this commit we compiled the modules that contain the
 real-expression enclosures again in both modes, and they pass in both: 103.1 seconds of user time in the default
-mode and 101.8 seconds with binary64, measured on one machine; a second run gave 93.3 and 94.1 seconds.
+mode and 101.8 seconds with binary64, on machine 1; a second run gave 93.3 and 94.1 seconds.
 
 ## 5. Axioms
 
-At this commit (1 December 2026, 10:58 UTC) the `#print axioms` lines of Section 8 print:
+At this commit (1 December 2026, 10:58 UTC, machine 1) the `#print axioms` lines of Section 8 print the following.
+On machine 2 they print the same (Section 4).
 
 ```text
 'NavierStokes.Nonuniqueness.Exact.November.numericalBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -305,10 +291,10 @@ with its `lean-toolchain` set to `leanprover/lean4:v4.36.0` and its dependency l
 
 The configurations `<Challenge>.statement.json` set `kernel_replay` to `false`. Comparator then checks the
 statements, the definitions and the axioms; the proofs are those that the kernel checked in the build, with the
-second replay of Section 4. Comparator's sandbox is landrun, which is not installed on the build machine. We used in
+second replay of Section 4. Comparator's sandbox is landrun, which is not installed on machine 1. We used in
 its place a short script that runs each command of Comparator under bubblewrap (bwrap) with the same file grants. It
 differs from landrun in three ways: a mount namespace takes the place of Landlock rules, there is no limit on which
-files may be executed, and there is no network. We ran Comparator in the tree of the build, after
+files may be executed, and there is no network. We ran Comparator on machine 1, in the tree of the build, after
 `lake build --no-build` had reported the challenge and the solution module up to date, so its own `lake build` calls
 compiled nothing and it read the compiled files of our build. Comparator's protection against a tampered build
 assumes a fresh clone in which it compiles the proof itself, which here means the whole build again.
@@ -333,7 +319,7 @@ acceptance of the solution is not checked here.` and then `Your solution's state
 | Solution module | `NavierStokes.Nonuniqueness.Exact.Candidates.Nonuniqueness` |
 | Theorem | `NavierStokes.Nonuniqueness.Exact.November.nonuniqueness` |
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` (nanoda off) |
-| Result | Passed, 1 December 2026, 08:10 to 13:43 UTC (5 h 33 min, largest resident set 37.0 GB): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
+| Result | Passed, 1 December 2026, 08:10 to 13:43 UTC (5 h 33 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
 
 The November theorem needs a name of its own because Comparator finds a theorem by its name, and the solution module
 of the November route imports the module of `NavierStokes.nonuniqueness`.
@@ -347,7 +333,7 @@ of the November route imports the module of `NavierStokes.nonuniqueness`.
 | Solution module | `NavierStokes.Nonuniqueness` |
 | Theorem | `NavierStokes.nonuniqueness` |
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` (nanoda off) |
-| Result | Passed, 1 December 2026, 08:10 to 09:30 UTC (1 h 20 min, largest resident set 13.8 GB): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
+| Result | Passed, 1 December 2026, 08:10 to 09:30 UTC (1 h 20 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
 
 ### The third challenge
 
@@ -368,14 +354,14 @@ those two theorems themselves. Its axioms, printed at this commit (Section 5):
 | Solution module | `NavierStokes.Nonuniqueness.Exact.Comparator.Solution` |
 | Theorem | `NavierStokes.nonuniqueness_exact` |
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` (nanoda off) |
-| Result | Passed, 1 December 2026, 08:10 to 14:09 UTC (6 h 0 min, largest resident set 37.2 GB): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
+| Result | Passed, 1 December 2026, 08:10 to 14:09 UTC (6 h 0 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
 
 It ran in the same working tree and the same way as the other two.
 
 The other challenges of the repository, none of which concerns this paper, were checked on the same tree on
-1 December 2026: `lake comparator`, with its full kernel replay, passes on all 14 of their configurations, and
-DeGregorioBlowupExtended with the patched comparator and `DeGregorioBlowupExtended.statement.json`
-(passed, 08:09 to 08:13 UTC).
+1 December 2026: `lake comparator`, with its full kernel replay, passes on all 14 of their configurations and on
+`DeGregorioBlowupExtended.statement.json` (16:36 to 17:34 UTC), which the patched comparator also passes without the
+replay (08:09 to 08:13 UTC).
 
 ## 7. The determinant construction
 
@@ -443,7 +429,8 @@ COMPARATOR_LANDRUN=<landrun> COMPARATOR_LEAN4EXPORT=<lean4export> \
   lake env <comparator> ComparatorChallenges/NavierStokesNonuniquenessExact.statement.json
 ```
 
-The cost is that of Section 4: about 671 hours of module time for Theorems 1 and 2. The largest memory peak we
+The cost is that of Section 4: about 671 hours of module time for Theorems 1 and 2, which machine 2 built in
+13 h 17 min with 64 compilers in parallel. The largest memory peak we
 measured for one module of the build was about 30 GB; not every module was measured. Lake compiles several modules at once, one for
 each hardware thread by default, so on a machine with less memory lower the number of threads with
 `LEAN_NUM_THREADS`.
