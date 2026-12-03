@@ -377,7 +377,10 @@ private theorem fan_sched_aux_sched (frakA rho : ℕ → ℝ) (h : Schedule.GapL
     intro m hm; rw [hs]; unfold Schedule.steerR; rw [ite_eq_left hm]
   have hθ2 : (0.3 : ℝ) ≤ 0.45 / Real.sqrt 2 := by cega
   have hθ2sq : (0.45 / Real.sqrt 2) ^ 2 = 0.10125 := by grind
-  have hAmono : ∀ n, frakA n ≤ frakA (n + 1) := by grind
+  have hAmono : ∀ n, frakA n ≤ frakA (n + 1) := fun n ↦ by
+    have h := hgrow (n + 1) (Nat.le_add_left 1 n)
+    rw [Nat.add_sub_cancel] at h
+    linarith only [h, hA n]
   have hA1 : ∀ n, (1 : ℝ) ≤ frakA n := fun n ↦ le_trans (by norm_num) (hfloor n)
   have hgap2 : ∀ n, 1 ≤ n → 16 * rho n ^ 2 ≤ rho (n + 1) := by
     intro n hn
@@ -847,7 +850,10 @@ theorem aflat_mul_psi0_le_quarter (NStar : ℝ → ℝ) (T : TowerData κ Pr)
   have hR : T.Aflat (m + 1) * T.psi0 (m + 1 + 1) =
       T.frakA (m + 1) ^ (1 / 2 : ℝ) * W1 / (κ * ρ₁ ^ 2) := by
     rw [hAf (m + 1), hψ₁, e (m + 1), div_mul_div_comm, mul_left_comm, hhalf (m + 1)]; ring
-  have hAmono : T.frakA m ≤ T.frakA (m + 1) := by grind
+  have hAmono : T.frakA m ≤ T.frakA (m + 1) := by
+    have h := hgrow (m + 1) (Nat.le_add_left 1 m)
+    rw [Nat.add_sub_cancel] at h
+    linarith only [h, hA m]
   have hB : T.frakA m ^ (1 / 2 : ℝ) ≤ T.frakA (m + 1) ^ (1 / 2 : ℝ) :=
     Real.rpow_le_rpow (hA m).le hAmono (by norm_num)
   have hB1 : 0 < T.frakA (m + 1) ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos (hA _) _

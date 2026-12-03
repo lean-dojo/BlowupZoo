@@ -83,7 +83,10 @@ theorem physical_frame_renewal (M : ℝ^3 →L[ℝ] ℝ^3) (m v r w : ℝ → �
   let V := scaledVelocity m v w t₀ a ε (y⁻¹/σ)
   have hp := scaled_power_le hΘ hK he (by decide : 5 ≤ 40)
   have hρ : 800*e*Θ^5 ≤ 1/2 := by nlinarith only [hsmall, hp]
-  have hNne : R 2 ≠ 0 := by grind
+  have hNne : R 2 ≠ 0 := by
+    have hh : -(800 * e * Θ ^ 5) ≤ R 2 - 1 := (abs_le.mp hN).1
+    have hR : 0 < R 2 := by linarith only [hh, hρ]
+    exact hR.ne'
   have hr : r (physicalTime t₀ a ε (y⁻¹/σ)) ≠ 0 := by
     intro hz
     apply hNne

@@ -425,7 +425,9 @@ theorem child_sweep_band_aux_consts {κ : ℝ} {Pr : Profiles} (Cg Cε : ℝ →
         have hρbig : (2.8e23 : ℝ) ≤ T.rho k := by
           rw [hk1']
           refine le_trans ?_ hρ1
-          have h5 : (1 : ℝ) ≤ κ * T.base.A0 / 1e5 := by grind
+          have h5 : (1 : ℝ) ≤ κ * T.base.A0 / 1e5 := by
+            rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 1e5), one_mul]
+            simpa only [hAflat0] using hκA0
           nlinarith [one_le_pow₀ (n := 2) h5]
         exact (WindowKit.window_jet_budget (T'.epsJ Cε k) (T'.psi0 (k + 1)) (T.rho k) (T.frakA k)
             (T'.frakAman k)

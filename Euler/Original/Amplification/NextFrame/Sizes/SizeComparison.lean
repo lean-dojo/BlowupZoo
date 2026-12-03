@@ -114,7 +114,10 @@ theorem physical_size_comparison (m v r w : ℝ → ℝ^3)
     have hh := (div_le_iff₀ hZ).mp hrel
     nlinarith only [hh]
   have hVp : 0 < V 1 := by have hh := (abs_le.mp hVdiff).1; linarith only [hh, hZ]
-  have hNne : R 2 ≠ 0 := by grind
+  have hNne : R 2 ≠ 0 := by
+    have hh : -ρ ≤ R 2 - 1 := (abs_le.mp hN).1
+    have hR : 0 < R 2 := by linarith only [hh, hρ]
+    exact hR.ne'
   have hpair := scaled_pairing_zero m v r w (ne_of_gt hs₀) (ne_of_gt hε) hm hv hmv hrw
   have hthird := thirdRatio_of_pairing R V hNne (ne_of_gt hVp) hpair
   obtain ⟨hrabs, _, hwabs, _⟩ := third_ratio_error hΘ hρ0 hρ hη0 hη hP₀ hQ₀ hP hQ hN hr₀ hratio
@@ -123,7 +126,10 @@ theorem physical_size_comparison (m v r w : ℝ → ℝ^3)
   have hEup : velocityDirectionNormSq ε (V 0/V 1) (V 2/V 1) ≤ 2 := by linarith
   obtain ⟨_, _, _, _, _, _, hDD⟩ := geometric_bounds (ε := ε) (U := V 0/V 1) (V := 1)
     hΘ hρ0 hρ hP₀ hQ₀ hP hQ hN
-  have hDsmall : |rayDenominator ε (R 0) (R 1) (R 2)-(1+P₀^2)| ≤ 1/2 := by grind
+  have hDsmall : |rayDenominator ε (R 0) (R 1) (R 2)-(1+P₀^2)| ≤ 1/2 := by
+    have hD : |rayDenominator ε (R 0) (R 1) (R 2)-(1+P₀^2)| ≤ 6*ρ*Θ^2 + 9*ε^2*Θ^4 := hDD
+    have h7 : ρ*Θ^2 = 800*(e*Θ^7) := by dsimp only [ρ]; ring
+    linarith only [hD, h7, hp 7 (by decide), hε4, hA]
   have hb := scalar_size_comparison hs₀.le (show 1 ≤ 1+P₀^2 by nlinarith [sq_nonneg P₀])
     hDsmall hE.1 hEup hZ hVdiff
   have hid := physical_primary_size m v r w hs₀ (ne_of_gt hε) hm hv hmv hVp

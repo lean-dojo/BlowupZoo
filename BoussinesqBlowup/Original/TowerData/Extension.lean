@@ -801,7 +801,9 @@ theorem parent_covector_transport_close_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ'
     have h2 : X ≤ cW * ‖ξ u‖ := hwin u hu uX huX
     have h3 : X ≤ 1.1312 * ‖ξ u‖ := le_trans h2 (mul_le_mul_of_nonneg_right hE1 (norm_nonneg _))
     have h4 : 0.0022 * Z ≤ 0.0022 * (X / 0.9978) := mul_le_mul_of_nonneg_left hZle (by norm_num)
-    have h5 : 0.0022 * (X / 0.9978) ≤ 0.0025 * ‖ξ u‖ := by grind
+    have h5 : 0.0022 * (X / 0.9978) ≤ 0.0025 * ‖ξ u‖ := by
+      rw [mul_div_assoc', div_le_iff₀ (by norm_num)]
+      linarith only [h3, norm_nonneg (ξ u)]
     linarith
   have hlow : ∀ u ∈ J, (1 - 0.0025) * ‖ξ u‖ ≤ ‖ζ u‖ := by
     intro u hu

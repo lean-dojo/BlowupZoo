@@ -96,7 +96,11 @@ private theorem frame_error_polynomial_bounds
   have hηb : η ≤ 1 / 2 := by have hh := hKp 29 (by decide); dsimp [η]; nlinarith only [hh, hMb]
   have hAb : 210 * e * Θ ^ 2 ≤ 1 := by have hh := hp 2 (by decide); nlinarith only [hh, hMb]
   have hEb : dE ≤ 1 := by have hh := hεp 4 (by decide); dsimp [dE]; nlinarith only [hh, hMb]
-  have hJbound : dJ ≤ 17490 * M := by grind
+  have hJbound : dJ ≤ 17490 * M := by
+    have hdJ : dJ = 1470 * (e * Θ ^ 4) + 16000 * (e * Θ ^ 5) + 20 * (K * e * Θ ^ 31) := by
+      dsimp only [dJ, ρ, η]; ring
+    rw [hdJ]
+    linarith only [hp 4 (by decide), hp 5 (by decide), hKp 31 (by decide)]
   have hJb : dJ ≤ P₀ / 4 := by nlinarith only [hJbound, hMb, hP₀]
   have hD0 : 0 ≤ dD := by dsimp [dD, ρ]; positivity
   have hE0 : 0 ≤ dE := by dsimp [dE]; positivity
@@ -115,7 +119,12 @@ private theorem frame_error_polynomial_bounds
     have h8 := hεp 8 (by decide)
     dsimp [dE] at hm ⊢
     nlinarith only [hm, h8]
-  have hSbound : dS ≤ 883420 * M := by grind
+  have hSbound : dS ≤ 883420 * M := by
+    have hdS : dS = 880000 * (e * Θ ^ 9) + 400 * (K * e * Θ ^ 33) + 2520 * (e * Θ ^ 6) +
+        500 * (ε ^ 2 * Θ ^ 4) := by
+      dsimp only [dS, ρ, η]; ring
+    rw [hdS]
+    linarith only [hp 9 (by decide), hKp 33 (by decide), hp 6 (by decide), hεp 4 (by decide)]
   have hEbound : dE ≤ 3681 * M := by grind
   have hJdiv : dJ / P₀ ≤ dJ := div_le_self hJ0 hP₀
   dsimp [M] at hJbound hPD hPE hSbound hEbound hM

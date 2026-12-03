@@ -621,7 +621,9 @@ theorem chain_drive_window_aux_consts0 {κ : ℝ} {Pr : Profiles} (NStar Cg Cε 
         have hρbig : (2.8e23 : ℝ) ≤ T.rho k := by
           rw [hk1']
           refine le_trans ?_ hρ1
-          have h5 : (1 : ℝ) ≤ κ * T.base.A0 / 1e5 := by grind
+          have h5 : (1 : ℝ) ≤ κ * T.base.A0 / 1e5 := by
+            rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 1e5), one_mul]
+            simpa only [hAflat0] using hκA0
           nlinarith [one_le_pow₀ (n := 2) h5]
         exact (WindowKit.window_jet_budget (T.epsJ Cε k) (T.psi0Sched (k + 1)) (T.rho k)
             (T.frakA k) (T.frakA k)
@@ -1034,7 +1036,8 @@ theorem steer_frakA_sizes_of_stage {κ : ℝ} {Pr : Profiles} (T T' : TowerData 
     have hampos : 0 < κ * T'.Agrad k (T'.manStart (k + 1)) := by linarith
     have hθk := hθb (k + 1) le_rfl
     have hψpos : 0 < T'.psi0 (k + 1) := hψ0
-    have h15 : (1e15 : ℝ) ≤ T.frakA k := by grind
+    have h15 : (1e15 : ℝ) ≤ T.frakA k := by
+      linarith only [hgr hk, (hfrak (k - 1) (Nat.sub_le k 1)).1]
     have hr : (κ * T'.Agrad k (T'.manStart (k + 1))) ^ (-(1 / 3 : ℝ)) ≤
         (9.99e14 : ℝ) ^ (-(1 / 3 : ℝ)) :=
       Real.rpow_le_rpow_of_nonpos (by norm_num) (by linarith) (by norm_num)
