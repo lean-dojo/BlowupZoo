@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
+      "sha256": "a7be4fc928b931364052285a9530bc82842e1f220d6506fff29f48b33319b76c",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
+        "title": "Unforced Navier–Stokes: breakdown from a certificate"
       },
       "location": {
-        "page": 14,
-        "rect": [0.116516, 0.161408, 0.314143, 0.060403]
+        "page": 13,
+        "rect": [0.116516, 0.553591, 0.314143, 0.060402]
       },
       "title": "Section 14: The libraries",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 218212,
+          "bytes": 217685,
           "physical_page_count": 22,
           "quads": [
-            [0.166995, 0.161408, 0.320814, 0.161408, 0.320814, 0.192289, 0.166995, 0.192289],
-            [0.116516, 0.197243, 0.430659, 0.197243, 0.430659, 0.221811, 0.116516, 0.221811]
+            [0.166995, 0.553591, 0.320814, 0.553591, 0.320814, 0.584472, 0.166995, 0.584472],
+            [0.116516, 0.589425, 0.430659, 0.589425, 0.430659, 0.613993, 0.116516, 0.613993]
           ]
         }
       }

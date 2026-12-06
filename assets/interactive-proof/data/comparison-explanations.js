@@ -375,9 +375,9 @@ window.proofComparisonExplanations = {
       "change": "Theorem 1.1 gives, for viscosity one, solutions that are smooth before a finite time and blow up there, with the rate $(T-t)^{-1/4}$ and convergence to the profile in self-similar variables. Lean states, for every viscosity, a datum from which no smooth solution exists for all time: of bounded energy in the whole space, with periodic velocity on the torus.",
       "why": "Nonexistence for all time is what the alternatives (C) and (D) ask. The Lean proof uses the convergence to the profile to exclude a continuation. Its statements name no solution, no blowup time and no rate, so in this they say less than Theorem 1.1."
     },
-    "The hypothesis of Theorem 1.1": {
+    "What Theorem 1.1 asks of the profile": {
       "change": "The paper asks the bounds (1.3) for $W$ and $\\nabla W$, and gets higher derivatives by an interior estimate. Lean asks bounds for $W$, $\\nabla W$, $\\nabla^2 W$ and $\\nabla q$.",
-      "why": "The two additional bounds are used to show that differences of time slices are square integrable. The library proves all four for the profile that comes from a weak profile, so the chain from a certificate does not assume them. It does not prove them for a profile of the paper."
+      "why": "The two additional bounds are used to show that differences of time slices are square integrable. The library proves all four for the profile that comes from a weak profile, so the chain from a certificate proves them on the way. It does not prove them for a profile of the paper."
     },
     "From the blowup to nonexistence": {
       "change": "The paper does not write this step out. Lean proves the scaling in the viscosity, uniqueness among smooth solutions of bounded energy when one of the two has bounded velocity and gradient, and on the torus the change of frame with uniqueness of mild solutions.",
@@ -417,7 +417,7 @@ window.proofComparisonExplanations = {
     },
     "A weak profile is a profile": {
       "change": "In the paper this is Proposition 7.11, inside the proof of Theorem 7.1, for the identity as the isometry, with regularity and decay theorems from the literature. In Lean it is a separate theorem for every isometry: Picard's iteration with a calculus of derivatives, an integral equation for the profile, a bootstrap of weights, and the pressure by its Newtonian potential.",
-      "why": "As a separate theorem it joins the certificate to the hypothesis of the breakdown theorems. It is an implication between two existence statements: it does not say that the profile equals the weak profile almost everywhere."
+      "why": "As a separate theorem it joins the certificate to the breakdown theorems, which start from a profile. It is an implication between two existence statements: it does not say that the profile equals the weak profile almost everywhere."
     },
     "The free equation": {
       "change": "The paper shows that $T_S$ is a bijection from a domain $D_S$ onto the divergence-free fields of $H$ (Proposition 7.5), with the energy identity from a lemma of Lions and Magenes. Lean defines no domain and proves no bijection: it gives a right inverse by an explicit formula with the free flow, with the same energy identity.",
@@ -433,18 +433,18 @@ window.proofComparisonExplanations = {
     },
     "The definition of a certificate": {
       "change": "The paper defines a certificate in Subsections 7.1 to 7.3. The Lean definition asks at least as much. The README of the package counts thirteen differences and names three. A reading for this site adds two: the weight is invariant under the symmetries, and the adjoint fields are bounded in $L^2$ of space at every time, with one constant for all parameters.",
-      "why": "A stronger hypothesis makes the Lean theorem say less: a certificate of the paper has to meet the Lean conditions before the theorem applies to it. Which Lean condition stands for which display of the paper is a reading of the two texts, which Lean does not check. The library also has an earlier definition, and Lean proves no relation between the two."
+      "why": "A stronger definition makes the Lean theorem say less: a certificate of the paper has to meet the Lean conditions before the theorem applies to it. Which Lean condition stands for which display of the paper is a reading of the two texts, which Lean does not check. The library also has an earlier definition, and Lean proves no relation between the two."
     },
     "Appendix B": {
       "change": "The paper proves Proposition B.14 except for Propositions B.1 and B.4, whose proofs it leaves to the formalization. In Lean both are theorems of the library. Lean takes the integrals in $[0,\\infty]$, of positive and negative parts apart, derives the bound for one cell from conditions on the cell, and supplies the decay constant of the certificate in the proof.",
       "why": "The cell system is the form in which the paper says that its certificate is given. So the theorem from a cell system to a certificate is the one that a check of released data would use."
     },
     "The certificate": {
-      "change": "The paper reports a certificate that was computed numerically, with its conditions verified by interval arithmetic outside Lean. It is not printed; the paper gives its hash. Lean has no data and no computation.",
-      "why": "Every Lean theorem of this proof is therefore an implication, and no instance of a hypothesis is known in Lean. Until the certificate is released and checked, the result is a claim."
+      "change": "The paper reports a certificate that was computed numerically, with its conditions verified by interval arithmetic outside Lean. Their profile and its certificate have not been released yet; the paper gives the hash of the certificate. Lean has no data and no computation.",
+      "why": "So the fifteen conditions can't be checked in Lean yet. Until the certificate is released and checked, the result is a claim."
     },
     "The Clay form": {
-      "change": "The paper says that its result disproves the statements (A) and (B) of the problem statement and proves (C) and (D). Lean states one proposition for a viscosity $\\nu$: a datum on $\\mathbb{R}^3$ and a periodic datum from which the equations with the force zero have no solution in the sense of level 7. The proposition is a definition, which Lean does not prove. The theorems that conclude it assume a certificate, a cell system or the two breakdown statements.",
+      "change": "The paper says that its result disproves the statements (A) and (B) of the problem statement and proves (C) and (D). Lean states one proposition for a viscosity $\\nu$: a datum on $\\mathbb{R}^3$ and a periodic datum from which the equations with the force zero have no solution in the sense of level 7. The proposition is a definition, which Lean does not prove. The theorems that conclude it start from a certificate, a cell system or the two breakdown statements.",
       "why": "Level 7 proves (C) and (D) with a force that is not zero, which does not give the statement with the force zero. The Lean conclusions are sufficient for the zero-force alternatives with stronger requirements: a datum of compact support, the equation asked only at positive times, and on the torus no periodic pressure. The converse is not proved, and without a checked certificate neither alternative is established.",
       "label": "Bridge to (C) and (D) with zero force, from a certificate",
       "bridge": true,
@@ -463,13 +463,13 @@ window.proofComparisonExplanations = {
         ]
       ]
     },
-    "Whether the hypotheses can hold": {
+    "Whether such a profile exists": {
       "change": "The paper recalls the results that exclude self-similar profiles and some discretely self-similar ones, and claims a certificate. Lean does not address the question.",
-      "why": "A reading of the statements found no result that excludes every profile of the Lean hypothesis. That the hypotheses can hold is not established in Lean."
+      "why": "A reading of the statements found no result that excludes every profile that the Lean theorems start from. That such a profile exists is not established in Lean: their profile and its certificate have not been released yet."
     },
     "Fractional dissipation": {
       "change": "The paper has no theorem on it: one sentence says that a blowup for the dissipation with the exponent $\\tfrac{501}{500}$ was produced first. The library has analogues of the chain for a fractional Laplacian.",
-      "why": "These theorems are implications from hypotheses of their own, for the fractional equations, and the main theorems do not use them."
+      "why": "These theorems start from data of their own, for the fractional equations, and the main theorems do not use them."
     }
   },
   "torus-euler": {

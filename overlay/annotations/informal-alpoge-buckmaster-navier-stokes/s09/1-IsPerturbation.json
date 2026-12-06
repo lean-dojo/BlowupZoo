@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
+      "sha256": "a7be4fc928b931364052285a9530bc82842e1f220d6506fff29f48b33319b76c",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
+        "title": "Unforced Navier–Stokes: breakdown from a certificate"
       },
       "location": {
         "page": 10,
-        "rect": [0.116498, 0.536849, 0.546304, 0.060402]
+        "rect": [0.116498, 0.083773, 0.546304, 0.060402]
       },
       "title": "Section 9: Correcting a profile and removing the force",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 218212,
+          "bytes": 217685,
           "physical_page_count": 22,
           "quads": [
-            [0.153798, 0.536849, 0.662802, 0.536849, 0.662802, 0.56773, 0.153798, 0.56773],
-            [0.116498, 0.572682, 0.395059, 0.572682, 0.395059, 0.597251, 0.116498, 0.597251]
+            [0.153798, 0.083773, 0.662802, 0.083773, 0.662802, 0.114654, 0.153798, 0.114654],
+            [0.116498, 0.119607, 0.395059, 0.119607, 0.395059, 0.144175, 0.116498, 0.144175]
           ]
         }
       }

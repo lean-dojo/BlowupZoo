@@ -1193,7 +1193,7 @@ function showFolder(pane, i, still) {
     out += '<h2>On the ladder</h2><ul class="pick">' + rows.map((r) => {
       const row = SITE.rows[r];
       return rowLine(r, (row.n != null ? ' <small>its main theorems reach ' + counted(row.n, 'declaration', 'declarations') + '</small>' : '')
-        + (row.proof ? ' &middot; <a href="' + UP + esc(row.proof[1]) + '">proof graph</a>' : '') + (row.assumed ? ' &middot; <a href="' + UP + esc(row.assumed[1]) + '">what it assumes</a>' : '') + mainTheorems(row));
+        + (row.proof ? ' &middot; <a href="' + UP + esc(row.proof[1]) + '">proof graph</a>' : '') + (row.assumed ? ' &middot; <a href="' + UP + esc(row.assumed[1]) + '">' + esc(row.assumed[2] || 'what it assumes') + '</a>' : '') + mainTheorems(row));
     }).join('') + '</ul><p><button class="go" type="button" data-act="level" data-level="' + esc(SITE.rows[rows[0]].level) + '">Colour by what this level reaches</button></p><div id="shares"></div>';
   }
   if (REPO[i] >= 0) out += '<p><a href="' + esc(FO.parent[i] === 0 ? SITE.links[REPO[i]].replace(/\/blob\/.*$/, '') : treeLink(REPO[i], FO.path[i])) + '">Open it on GitHub</a></p>';
@@ -1223,7 +1223,7 @@ function showLevel(pane, l) {
     const row = SITE.rows[r];
     return rowLine(r, (row.n != null ? ' <small>its main theorems reach ' + counted(row.n, 'declaration', 'declarations') + '</small>' : ' <small>not measured</small>')
       + (row.fid != null ? ' &middot; ' + at({ type: 'folder', id: row.fid }, 'its folder') : '') + (row.proof ? ' &middot; <a href="' + UP + esc(row.proof[1]) + '">proof graph</a>' : '')
-      + (row.assumed ? ' &middot; <a href="' + UP + esc(row.assumed[1]) + '">what it assumes</a>' : '') + mainTheorems(row));
+      + (row.assumed ? ' &middot; <a href="' + UP + esc(row.assumed[1]) + '">' + esc(row.assumed[2] || 'what it assumes') + '</a>' : '') + mainTheorems(row));
   }).join('') + '</ul>' + (level.rows.length > 1 ? '<h2>What the rows share</h2>' + (sharesOf(level.level) || '<p class="note">Loading</p>') : '')
     + '<p><a href="' + UP + esc(level.url) + '">Open the level</a></p><p class="note">The map is coloured by what the main theorems of this level reach. Choose another colouring above to leave it.</p>';
 }
@@ -1459,7 +1459,7 @@ function applyChange(spec) {
             ['declaration reads the field', 'declarations read the field'], ['declaration takes the structure apart', 'declarations take the structure apart'],
             ['declaration builds the structure, so it proves the field', 'declarations build the structure, so they prove the field']],
           words: ['', 'its proof rests on a reader', 'its statement or definition depends on a reader', 'reads the field', 'takes the structure apart', 'builds the structure'],
-          title: (level ? 'The hypothesis ' : 'The field ') + s.name.slice(s.name.lastIndexOf('.') + 1) + '.' + field[0], key: 'fld:' + field[0] + '@' + keyOf({ type: 'decl', id: spec.s }), at: { type: 'decl', id: spec.s },
+          title: (level ? 'The ' + (level.one || 'hypothesis') + ' ' : 'The field ') + s.name.slice(s.name.lastIndexOf('.') + 1) + '.' + field[0], key: 'fld:' + field[0] + '@' + keyOf({ type: 'decl', id: spec.s }), at: { type: 'decl', id: spec.s },
           level: level || null, depends: level ? level.theorems.map((t) => all[t[0]] === 1) : null,
           note: (seeds.length ? 'A field is read where a constant uses its projection or has a kernel projection of it (' + counted(declsOf(field[2]), 'declaration', 'declarations') + '). A declaration that takes the structure apart may read every field ('
             + shared(s.w, 4, 'reads the field and is', 'read the field and are') + '). What depends on these is touched with them.' : 'No declaration reads this field and none takes the structure apart: in the kernel graph nothing depends on it.')
@@ -1542,7 +1542,7 @@ function sig6(x) {                              // a number with six significant
 }
 function constantWords(item) {                  // its value and the status of that value, what it comes from and what it feeds
   const link = (id) => { const j = TC.findIndex((it) => it.id === id); return j < 0 ? '<code>' + esc(id) + '</code>' : '<a class="at mono" data-act="const" data-i="' + j + '">' + esc(id) + '</a>'; };
-  const status = item.status ? ', ' + esc(STATUSWORDS[item.status] || item.status) + (item.status === 'proved' && item.assuming ? ', assuming ' + esc(item.assuming) : '') : '';
+  const status = item.status ? ', ' + esc(STATUSWORDS[item.status] || item.status) + (item.status === 'proved' && item.assuming ? (item.said ? ', ' + esc(item.said) : ', assuming ' + esc(item.assuming)) : '') : '';
   let out = '<p class="s">' + (item.kind === 'constant' ? 'Its best value: ' : 'Its margin: ')
     + (item.value == null ? 'none' : sig6(item.value) + status) + '.</p>';
   if (item.come.length) out += '<p class="s">' + (item.kind === 'constant' ? 'It is derived from ' : 'It reads ') + item.come.map(link).join(', ') + '.</p>';
@@ -1610,7 +1610,7 @@ function changeWords() {                        // what is on: its words, its co
   }
   out += '</ul>';
   if (c.constant != null) out += constantWords(TC[c.constant]);
-  if (c.level) out += '<table class="bzm-lv"><thead><tr><th>Conditional theorem of level ' + esc(c.level.level) + '</th><th>Rests on a reader of the field</th></tr></thead><tbody>' + c.level.theorems.map((t, j) => '<tr'
+  if (c.level) out += '<table class="bzm-lv"><thead><tr><th>' + esc(c.level.theorem || 'Conditional theorem') + ' of level ' + esc(c.level.level) + '</th><th>Rests on a reader of the field</th></tr></thead><tbody>' + c.level.theorems.map((t, j) => '<tr'
     + (c.depends[j] ? ' class="hit"' : '') + '><td>' + at({ type: 'decl', id: t[0] }, esc(t[1]), 'mono') + (MAINROW.has(t[0]) ? '<br><small>a main theorem of the ladder</small>' : '') + '</td><td>' + (c.depends[j] ? 'yes' : 'no') + '</td></tr>').join('')
     + '</tbody></table>';
   if (c.steps) {
@@ -1664,8 +1664,8 @@ function showChange() {
       + x.settings.map((s, si) => '<button class="go' + (change && change.experiment && change.experiment.x === xi && change.experiment.s === si ? ' on' : '') + '" type="button" data-act="exp" data-x="' + xi + '" data-s="' + si + '">' + s.label + '</button>').join('') + '</p></details>').join('') + '</details>';
   out += '<details' + (change && change.question != null ? ' open' : '') + '><summary>Questions, and the theorems that answer them <small>' + T.questions.length + '</small></summary>' + groups.map((g) => '<p class="k">' + esc(g.name) + '</p><ul class="pick">'
     + g.items.map((qi) => '<li><a class="at" data-act="question" data-q="' + qi + '">' + esc(T.questions[qi].title) + '</a> <small>' + counted(T.questions[qi].answers.length, 'theorem', 'theorems') + '</small></li>').join('') + '</ul>').join('') + '</details>';
-  out += '<details><summary>Hypotheses of the conditional levels <small>' + T.hypotheses.reduce((n, h) => n + h.families.reduce((m, fam) => m + fam.fields.length, 0), 0) + ' fields</small></summary>'
-    + T.hypotheses.map((h) => '<details><summary>Level ' + esc(h.level) + ' <small>' + esc(h.title) + '</small></summary><p class="s"><a href="' + UP + esc(h.url) + '">The list of what the level assumes</a></p>'
+  out += '<details><summary>Hypotheses and conditions <small>' + T.hypotheses.reduce((n, h) => n + h.families.reduce((m, fam) => m + fam.fields.length, 0), 0) + ' fields</small></summary>'
+    + T.hypotheses.map((h) => '<details><summary>Level ' + esc(h.level) + ' <small>' + esc(h.title) + '</small></summary><p class="s"><a href="' + UP + esc(h.url) + '">' + esc(h.label || 'The list of what the level assumes') + '</a></p>'
       + h.families.map((fam) => '<details><summary>' + fam.title + ' <small>' + fam.fields.length + '</small></summary><ul class="pick">' + fam.fields.map((fl) => '<li><a class="at mono" data-act="field" data-s="' + fl[1] + '" data-f="' + fl[2] + '">'
         + esc(fl[0]) + '</a> <small>' + esc(fl[3]) + (fl[4] ? '; ' + esc(fl[4]) : '') + '</small></li>').join('') + '</ul></details>').join('') + '</details>').join('') + '</details>';
   const sets = [];

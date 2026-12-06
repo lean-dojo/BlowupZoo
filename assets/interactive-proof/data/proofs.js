@@ -7,5 +7,5 @@ PROOF_GRAPH.proofs = [
   { id: "hou-wang-yang", title: "Leray–Hopf nonuniqueness (Hou, Wang, Yang) · level 8" },
   { id: "hou-luo", title: "Hou–Luo model on the circle: blowup (Choi, Hou, Kiselev, Luo, Šverák, Yao) · level 4.5" },
   { id: "de-gregorio", title: "De Gregorio model: finite-time blowup (Chen, Hou, Huang) · level 4" },
-  { id: "alpoge-buckmaster-navier-stokes", title: "Unforced Navier–Stokes: breakdown of smooth solutions if a certificate exists, conditional (Alpöge, Buckmaster) · level 9" }
+  { id: "alpoge-buckmaster-navier-stokes", title: "Unforced Navier–Stokes: breakdown of smooth solutions from a certificate, profile not yet released (Alpöge, Buckmaster) · level 9" }
 ];

@@ -1083,89 +1083,89 @@
         "sha256": "06601780d990498721331a6ecfc55d7f1bedd6e0c211e138c078c437ba1571dc"
       },
       {
-        "bytes": 7774,
+        "bytes": 7757,
         "path": "informal-alpoge-buckmaster-navier-stokes/a01/1-breakdown_on_space.json",
-        "sha256": "0b90d6d1a48a459930ac71f8d4f1a6a1c7319f03bbe91d3ffd880b9a190bd10c"
+        "sha256": "cebc68964260ebb53d72d319999e3aaa7570b09f8fa8f00a4617f5a4dc7e70a7"
       },
       {
-        "bytes": 6832,
+        "bytes": 6815,
         "path": "informal-alpoge-buckmaster-navier-stokes/a02/1-ExtendedCertificateHypothesis.json",
-        "sha256": "0c1ad194e6593c1d7ec50787a8ec02488e19d2ac9083bb50c71eec2b51870256"
+        "sha256": "cdc97d26f82c9235e4b1998dbd4f69b82a7857b329a0ee7ce7ff4270d631ac26"
       },
       {
-        "bytes": 4771,
+        "bytes": 4759,
         "path": "informal-alpoge-buckmaster-navier-stokes/a03/1-extendedCertificate_of_cell_system_condition.json",
-        "sha256": "00983757fefadfe95eefaf206c50802c684bb0d7f143c82c48ff01a8cee99a47"
+        "sha256": "a94f26067288743a7841a21c526d76b05d08961a0f49cbe80124fe86245198c6"
       },
       {
-        "bytes": 8769,
+        "bytes": 8747,
         "path": "informal-alpoge-buckmaster-navier-stokes/a04/1-ClayBreakdown.json",
-        "sha256": "ed4b5990c36ba59349afaed0fae3732ccae40f5be46150fb1b568a3f58c8e084"
+        "sha256": "3de81a9ae29a4ef629d27550ebfe80026ebc5bb89c8909c9be2cdbb36d050456"
       },
       {
-        "bytes": 4485,
+        "bytes": 4468,
         "path": "informal-alpoge-buckmaster-navier-stokes/s01/1-breakdown_of_extendedCertificate.json",
-        "sha256": "aa2c4783113ad048f10acbb3537748950bae1e73070887390dd992219e9d9cbe"
+        "sha256": "18e659cb946a5d54d18970652231ca949eff2d828517603f15bd8ae26b06d2e6"
       },
       {
-        "bytes": 19920,
+        "bytes": 19901,
         "path": "informal-alpoge-buckmaster-navier-stokes/s03/1-MildFramework.json",
-        "sha256": "9beb7789b877ff3daee705b513dec7b6f5ae2ec168c1d8fe375b023b83ee26c3"
+        "sha256": "3ff8fcfc641dd143f0bf14a48e34bafb6397319c7e556cea4574fad6bf736951"
       },
       {
-        "bytes": 15154,
+        "bytes": 15141,
         "path": "informal-alpoge-buckmaster-navier-stokes/s04/1-IsSimilarityProfile.json",
-        "sha256": "3fab037b7a78a7c7bc40d4c24f5a439d30229ff6f019c2aa20ca82aa3af3e0c5"
+        "sha256": "b480af1076154d57ff546450023baf42b3149c502f10115ea91f89ee234c4597"
       },
       {
-        "bytes": 24595,
+        "bytes": 24578,
         "path": "informal-alpoge-buckmaster-navier-stokes/s05/1-DichotomyHolds.json",
-        "sha256": "c2bdfed612633875527e8394c867288808be75634f67081fdc850a5d7e8b884d"
+        "sha256": "c51abe51c989d33ffd1d3d811cfa6c464c671ab8837c89464a372c1ca3aa6a1a"
       },
       {
-        "bytes": 25905,
+        "bytes": 25888,
         "path": "informal-alpoge-buckmaster-navier-stokes/s06/1-exists_blowup_datum.json",
-        "sha256": "a0e9751e158af0628209eec219109661b7f15ea2d5c26888d2b5bc99775d5fe9"
+        "sha256": "6a387508c689d45cfca90b3223b79861e58b7f14a28ea3a4b02671f014a1ebb9"
       },
       {
-        "bytes": 22251,
+        "bytes": 22231,
         "path": "informal-alpoge-buckmaster-navier-stokes/s07/1-V.json",
-        "sha256": "5a8fb9680722cb14745856c14bf266db5d499a09b4e68bc786d558a2911a4143"
+        "sha256": "43e11609e4cfae17d8c40551da3a8a09d392bb8f1a3db578ef5f33c56cbe8393"
       },
       {
-        "bytes": 20930,
+        "bytes": 20915,
         "path": "informal-alpoge-buckmaster-navier-stokes/s08/1-WeakPeriodicSimilarityProfileExists.json",
-        "sha256": "7f0107e5fc23f9fbfe942a6621e737a9e68352a59659f5d732a4e9a47c57f92f"
+        "sha256": "77efe2b1eebec3ac31aab5ae25cd298ae18cfbd70afd86d0028bb42f5b683548"
       },
       {
-        "bytes": 32638,
+        "bytes": 32623,
         "path": "informal-alpoge-buckmaster-navier-stokes/s09/1-IsPerturbation.json",
-        "sha256": "2d877fa11e1c5ced3e432ae3f69c7451cbd5567dd302873c54eeee3fd138f369"
+        "sha256": "9b8931bf24460442ed181e7f1dbcaf8ed85025ba5222c4e4f4eafe6dc6a085eb"
       },
       {
-        "bytes": 30299,
+        "bytes": 30281,
         "path": "informal-alpoge-buckmaster-navier-stokes/s10/1-pieceMultiplierDensityWeakHolds_proof.json",
-        "sha256": "72d5d05eb1871b72825ec765fd64472ebb95edee024f41a507d6a1cada5a2bbf"
+        "sha256": "8b0e233169025e839ee20c18bb0a8761552bb425bb6d6d80829b5a2b94f67c73"
       },
       {
-        "bytes": 30288,
+        "bytes": 30268,
         "path": "informal-alpoge-buckmaster-navier-stokes/s11/1-IsSmoothSolution.json",
-        "sha256": "3dc7d0969221fdd4c1c6bf5222d55cc0f5d13465f1d53b13e3e69e9d10ee5404"
+        "sha256": "a6b368e37ced48a7ddb9f9c885617f7844b07daa741313c6073844bea7a2090a"
       },
       {
-        "bytes": 31381,
+        "bytes": 31366,
         "path": "informal-alpoge-buckmaster-navier-stokes/s12/1-ExtendedCertificateData.json",
-        "sha256": "fa999e36bb1af18b5b44f56fca09801c7ae2ce7b1f7c83cea53d95e024b7ed42"
+        "sha256": "2057356a5261953c92185a2a7155ba3dcbd2928fcf013190b246c126d7101c0f"
       },
       {
-        "bytes": 9063,
+        "bytes": 9045,
         "path": "informal-alpoge-buckmaster-navier-stokes/s13/1-inverseSquareBound.json",
-        "sha256": "98b722dd258419e8eaa4c088a313741b6b093808342cd18a7755dc6ac531f53f"
+        "sha256": "d8cad5d37d07344a7ba1aacba8e210826459c7a8ba97562d6e08ed28c71eb4a7"
       },
       {
-        "bytes": 10824,
+        "bytes": 10807,
         "path": "informal-alpoge-buckmaster-navier-stokes/s14/1-secondPartialDeriv_eq_iteratedFDeriv_apply.json",
-        "sha256": "8c3ed9e6fd2d1f9611e74760215e13bfcf663f246c8002e45fdd10ded37f2bbb"
+        "sha256": "358865fb2cb89130a4017cbdf5bee130b3842f9b4314cacf43b47f73d5fab0fc"
       },
       {
         "bytes": 18337,
@@ -1595,32 +1595,32 @@
       {
         "bytes": 2787,
         "path": "informal-generalized-clm/s01/1-blowup.json",
-        "sha256": "48ba7238deaaf450def8743fdc0a1346472e620ef80352156ccacc9744409820"
+        "sha256": "3d4da9d9ac04cdb8cf5655941d7f70c1e5427f9df2943b086b9ce5d145c46a2a"
       },
       {
         "bytes": 13051,
         "path": "informal-generalized-clm/s03/1-Fields.json",
-        "sha256": "c6a5314dc2db84ed675419ce26838bc23af424ce1cf3ab93bb1e5def32035cd7"
+        "sha256": "286651e887cdcc77340828ca042fa5e98104a3e38435fc500c9370e9e40ae12b"
       },
       {
         "bytes": 32706,
         "path": "informal-generalized-clm/s04/1-hilbertSymbol.json",
-        "sha256": "30d24dc8a31a0e43933d47396451c65a7d6c19325e6faec7ade7b1c3519c590d"
+        "sha256": "b116dec7abfb105ebf8c650ff2c5cae6c08d8e4eda08a144ba8a80c4bb2da053"
       },
       {
         "bytes": 20211,
         "path": "informal-generalized-clm/s05/1-hilbertTruncation.json",
-        "sha256": "14d4ae4fcab2aed6d771676febb00eecb4d8a6999d8ac6a387a97ba0df674156"
+        "sha256": "43e32625eff11c9c09aa88fc87b652b69d0ca68db3ca9ccaea0e6dde8cc8afeb"
       },
       {
         "bytes": 10593,
         "path": "informal-generalized-clm/s06/1-odeBlowUpTime.json",
-        "sha256": "b645c9a9c823d75aeb4d0c91d135e5c501284776d50ee8766f62e2e3c8227592"
+        "sha256": "d3e98671454c6bebfd78f2e9d2fe401d5c9bdce1344902329ef6e158175bb83c"
       },
       {
         "bytes": 30951,
         "path": "informal-generalized-clm/s07/1-height.json",
-        "sha256": "0cd1ba98c9049567c91129166dfd8a8af0b59e7c5970e29e341361b16283c71e"
+        "sha256": "2f3f95195914b9b7a70d1fd352ac4938f827d62d11b4f6fba000afba6c2f9c3a"
       },
       {
         "bytes": 3177,
@@ -2423,12 +2423,12 @@
     {
       "bytes": 4987,
       "path": "GENERATED.json",
-      "sha256": "17d78cb77f98b22cf34ee735bb39b7e4653509faef3fd28f8276f4e2456869b1"
+      "sha256": "d8356672e5fd4798d4f53c83f1a58cd7682fef740f5cc9bd6e267cc4097e6156"
     },
     {
-      "bytes": 4234677,
+      "bytes": 4234388,
       "path": "annotations.bundle.json",
-      "sha256": "87640bc0082699c76b9e0655ac9abc7e3cd2323512e46d0c1b85da97a437ae90"
+      "sha256": "28a87f491928109daea02747b6881fad12254f222bf15ec69e79012e4b125f0d"
     },
     {
       "bytes": 100347,

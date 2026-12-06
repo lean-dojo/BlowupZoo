@@ -1,12 +1,12 @@
 informal-alpoge-buckmaster-navier-stokes.pdf
 
-"Breakdown for the unforced Navier–Stokes equations from a certificate" is a text of the repository BlowupZoo,
+"Unforced Navier–Stokes: breakdown from a certificate" is a text of the repository BlowupZoo,
 https://github.com/lean-dojo/BlowupZoo,
 where it is the file literature/informal/alpoge-buckmaster-navier-stokes.pdf.
 
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-218212 bytes, sha256 2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a.
+217685 bytes, sha256 a7be4fc928b931364052285a9530bc82842e1f220d6506fff29f48b33319b76c.
 
 SPDX-License-Identifier: Apache-2.0

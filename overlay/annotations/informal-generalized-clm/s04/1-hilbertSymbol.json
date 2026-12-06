@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/generalized-clm.pdf",
-      "sha256": "b114b05ac78661002d8fc9bb2725aa3f15779df343d24cde18cf4a38b45d9894",
+      "sha256": "1364d857b1ca53f06d944cdf678dbcdf77bdde839bc1e2e6594d0c3de2b51d9a",
       "citation": {
         "id": "informal-generalized-clm",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-generalized-clm",
-          "bytes": 124914,
+          "bytes": 127609,
           "physical_page_count": 8,
           "quads": [
             [0.153798, 0.422684, 0.764444, 0.422684, 0.764444, 0.453564, 0.153798, 0.453564],
