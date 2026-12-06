@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "45aee06ff15bf1f28dfdc3e3b0f49c4c007bb84a4d1f131bf1d39c7013ec8704",
+      "sha256": "7ea7bd5ffe89b3427f35b4ea25388e3eceda53c33e2a095fb7fbc298d8c28f62",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem hasUnstableCorrection :\n    HasUnstableCorrection frozenCandidate.cartesianVelocity Frozen.r0 Frozen.r1\n      ((Frozen.mapNorm : ℝ) * Frozen.r0) ((Frozen.pointwiseMapNorm : ℝ) * Frozen.r0)\n      ((Frozen.gradientMapNorm : ℝ) * Frozen.r0) :=",
-            "line": 239
+            "line": 240
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
-            "fragment": "L239"
+            "fragment": "L240"
           }
         }
       }

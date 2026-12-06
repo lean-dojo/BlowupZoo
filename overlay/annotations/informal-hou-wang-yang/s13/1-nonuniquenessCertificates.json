@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "45aee06ff15bf1f28dfdc3e3b0f49c4c007bb84a4d1f131bf1d39c7013ec8704",
+      "sha256": "7ea7bd5ffe89b3427f35b4ea25388e3eceda53c33e2a095fb7fbc298d8c28f62",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem nonuniquenessCertificates : NonuniquenessCertificates frozenEvenFields where",
-            "line": 222
+            "line": 221
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
-            "fragment": "L222"
+            "fragment": "L221"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "def unstableProfileOfCertificates (h : NonuniquenessCertificates F) : UnstableProfile where\n  U := smoothExactProfile\n  P := rieszPressure smoothExactProfile\n  contDiff_U := (smoothExactProfile_spec_of_exists h.exists_isExactCorrectionSplit).1\n  contDiff_P := (smoothExactProfile_spec_of_exists h.exists_isExactCorrectionSplit).2.2.1\n  divergence_eq_zero := divergence_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit\n  profile_eq := (smoothExactProfile_spec_of_exists h.exists_isExactCorrectionSplit).2.2.2\n  bounded_derivatives :=\n    exists_bound_iteratedFDeriv_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit\n  derivatives_tendsto_zero :=\n    tendsto_iteratedFDeriv_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit\n  derivatives_memLp_four :=\n    memLp_four_iteratedFDeriv_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit\n  derivatives_memLp_two _ hk :=\n    memLp_iteratedFDeriv_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit hk\n  pressure_memLp_two := memLp_two_rieszPressure smoothExactProfile\n  pressure_gradient_memLp_two :=\n    memLp_fderiv_rieszPressure_smoothExactProfile_of_exists h.exists_isExactCorrectionSplit\n  A := angularDatum\n  A_homogeneous := angularDatum_homogeneous\n  A_contDiffAt := angularDatum_contDiffAt\n  A_axisymmetric := angularDatum_axisymmetric\n  datum_divergenceFree := datum_divergenceFree\n  nearField_memLp := smoothExactProfile_nearField_memLp\n  unstable := by\n    obtain ⟨μ, hμ, v, hv, hdiv, -, heig⟩ := h.exists_unstable_eigen h.exists_isExactCorrectionSplit\n    exact ⟨μ, hμ, v, hv, hdiv, heig.congr_ae smoothExactProfile_ae_eq.symm⟩",
-            "line": 176
+            "line": 175
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
-            "fragment": "L176"
+            "fragment": "L175"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "def unstableProfile : UnstableProfile :=\n  unstableProfileOfCertificates nonuniquenessCertificates",
-            "line": 233
+            "line": 232
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
-            "fragment": "L233"
+            "fragment": "L232"
           }
         }
       }

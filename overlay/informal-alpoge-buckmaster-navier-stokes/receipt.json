@@ -1070,7 +1070,7 @@
       {
         "bytes": 4256,
         "path": "hou-wang-yang-2026/theorem-1/2-nonuniqueness.json",
-        "sha256": "faa6fe942089f7d80eaa9e28b2d856da9f5086b8b858702781dc6a8bc3e9dfe6"
+        "sha256": "a23243ece84921ffb2dbe9f8d833563a9ff8d92152909be068b26ca39c1a2120"
       },
       {
         "bytes": 4370,
@@ -1080,7 +1080,7 @@
       {
         "bytes": 3136,
         "path": "hou-wang-yang-2026/theorem-2/1-hasUnstableCorrection.json",
-        "sha256": "06601780d990498721331a6ecfc55d7f1bedd6e0c211e138c078c437ba1571dc"
+        "sha256": "d01542b8d31cafa304c71569e9a6c9b9f9b3c63b712ecf1b869c5413f9d84205"
       },
       {
         "bytes": 7757,
@@ -1570,7 +1570,7 @@
       {
         "bytes": 66401,
         "path": "informal-euler-forced/s08/1-towerExists_ring.json",
-        "sha256": "a06ddf0339bba57acd80835dd391d54b2616d1772c606a0c0eb034622d70219b"
+        "sha256": "2fdcfa323c4a55ec29bcae028aba4f749cff3944a7d8f46ac911f7366d9e2b37"
       },
       {
         "bytes": 52426,
@@ -1740,167 +1740,167 @@
       {
         "bytes": 2134,
         "path": "informal-hou-wang-yang/a01/1-of_unstableProfile.json",
-        "sha256": "cc04a7492a84292ac5b925cfeb86e5874df5c91d7fc6325849b99cb71307e9af"
+        "sha256": "4c6bd7eaba520a66d455d41f96b4d8bb3d4845e1f71676ad7a74dd8dc2c2ddc4"
       },
       {
         "bytes": 5856,
         "path": "informal-hou-wang-yang/a04/1-refinedCandidate_compactifiedResidualEnergy_le.json",
-        "sha256": "43abb2e980c432bfafe206403a71ce6fa6312adf074c4aa9ce9c12b22b7f815c"
+        "sha256": "8f8d675c0c93af4485a6d98f732467d473f431b400aff23735cba9fa037346c9"
       },
       {
         "bytes": 5557,
         "path": "informal-hou-wang-yang/a05/1-frozen_fluid_compensation.json",
-        "sha256": "144f154e39f757d125778a1b9ddd251128b4fb20117a0b9cfd688965f30df889"
+        "sha256": "1cca131b5656ae300957f634940b1e1c3834c6363bf9f4bf3587d71715a457be"
       },
       {
         "bytes": 2921,
         "path": "informal-hou-wang-yang/a06/1-even_capture_of_certificates.json",
-        "sha256": "a30b597e7dcc1be0dfa98cfe2fc62b918f66c221f43fb4e71457d8e586bd7e2b"
+        "sha256": "34589ff50b8ea11d7ccc1b486ec891e1261548975d9722db3a1801b89e4d7e2a"
       },
       {
         "bytes": 5915,
         "path": "informal-hou-wang-yang/a07/1-ProfileCertificates.json",
-        "sha256": "b077631a0e2f02ae03344a480527d7b01d5b63ec0eba0e86d9a93eb272fa5df7"
+        "sha256": "e6b9a266dbe9e46dff4fd6ebec8bb7d7e9a0c3f2a75facb4b660b7b9948a3351"
       },
       {
         "bytes": 4383,
         "path": "informal-hou-wang-yang/a08/1-exists_isExactCorrectionSplit.json",
-        "sha256": "98ca89abdd44c8124d388f920d4c622d102768a8825b6c0d25b9f15f037bef05"
+        "sha256": "e378cbabbf32ebf06c208a1053abc82b2310fa34624ba8bed94b91fcb8012221"
       },
       {
         "bytes": 4651,
         "path": "informal-hou-wang-yang/a09/1-smoothExactProfile_spec_of_exists.json",
-        "sha256": "0c533d101bf345044faae68d70835c58552d796c461e990601bfd0592f9b1cd5"
+        "sha256": "e6348c7d8046a1734c86e318ce9d435451e8a264d855f2d023443bce31f0de75"
       },
       {
         "bytes": 5741,
         "path": "informal-hou-wang-yang/a11/1-exists_unstable_eigen_of_certificates.json",
-        "sha256": "48dc3a01d57f54459a36ac8198218e10e64d29eea31599abd5dc7dec5a95371f"
+        "sha256": "b6798efa6b4c9090fe4e174a1b4ac40fbf444353e7899fa84675190c5c060740"
       },
       {
         "bytes": 4369,
         "path": "informal-hou-wang-yang/a12/1-HasUnstableCorrection.json",
-        "sha256": "6b65d0f4f124a4a825240f9b43525d177360a27ce997cb55f2840fa756c98f49"
+        "sha256": "e015f881f26c80e363fb1e60664f59e6ea3d0bcc2352d5a0e2b882d4e8efea72"
       },
       {
         "bytes": 2347,
         "path": "informal-hou-wang-yang/a13/1-exists_unstable_eigen_mem_Ioo.json",
-        "sha256": "7bf70931279135b3d70380e0cdb3a45272a57f9609076c673606222ee0053d42"
+        "sha256": "44840bbdd3360cb8cc3f5d7f935531bb6ec82327ae47214bca6a0ff7b345167f"
       },
       {
         "bytes": 2937,
         "path": "informal-hou-wang-yang/s01/1-exists_lerayHopfFamily.json",
-        "sha256": "b36686977ebc1ea6a9777d96232c8c8cfad2f604caea80795bace09f6a584a8a"
+        "sha256": "3d802835ebe3c8c9569d7ee9752476dfca78eb369226d4f1074bbe6f70866db7"
       },
       {
         "bytes": 10960,
         "path": "informal-hou-wang-yang/s03/1-profileSemigroup.json",
-        "sha256": "963eec18f695d3162c95877fe13c37a3ed366b6299e65527f70b49f8bbbc1229"
+        "sha256": "db7cad7f175088977960476f7d5d0ae60004347495184a3134f39ea3a2c6ea78"
       },
       {
         "bytes": 13808,
         "path": "informal-hou-wang-yang/s04/1-distributionallyDivergenceFree_localizedDatum.json",
-        "sha256": "6cf9a18f45d3bfd795b2f19964e2bbd462149f4289bfcd0491370123c649ebf7"
+        "sha256": "a7e3ca6edfba953468c974c6f5bc791804ba1faa412f41d9da1f43a4b859dd35"
       },
       {
         "bytes": 23986,
         "path": "informal-hou-wang-yang/s05/1-exists_correctionLift.json",
-        "sha256": "a346a596427cf555b5cf80b2fcc37a639bfe8598b59b161fda5851f02a673758"
+        "sha256": "5eeac474ce1344902794fbc5dd5007a8a5473356efd065e8d6ba7d023a0a64a1"
       },
       {
         "bytes": 12407,
         "path": "informal-hou-wang-yang/s06/1-divergence_cartesianVelocity.json",
-        "sha256": "b7506588f86003d8ae36f51b1168c79badf00c6540aad00a55be08f396058955"
+        "sha256": "dbb211fc6ef6f21fe8d48f0420d2b42d60762e11f65780c748a54179f5f71065"
       },
       {
         "bytes": 12405,
         "path": "informal-hou-wang-yang/s07/1-frozen_fluid_compensation.json",
-        "sha256": "b31d7afd451ec18d0fe548c5ada6708b9c21ddfd0c51744551bfade266a8aa4c"
+        "sha256": "e8b67bfbf66eff41df13a91d430a554bc1e2ec396d21f32bfed21e6f41bb36e5"
       },
       {
         "bytes": 28025,
         "path": "informal-hou-wang-yang/s08/1-mode_stokes_eigen.json",
-        "sha256": "bf80c5e4babea4317b40fba148f4640fef7ea4014886dd466a44164c037113b2"
+        "sha256": "34456d8988bc0b445b69660dc6700050434b15a6b6a674e1d7042bdcc8d1c060"
       },
       {
         "bytes": 16993,
         "path": "informal-hou-wang-yang/s09/1-divergence_cartesianVelocity.json",
-        "sha256": "ab07e9169b183a317128e79c7e69a0950cd058c36ffd526a31a5256079b156da"
+        "sha256": "488088248fbfca1db1a842c333b757cfb44fbddcea0cb5a555a0f4f71fa2c9f9"
       },
       {
         "bytes": 19398,
         "path": "informal-hou-wang-yang/s10/1-frozen_similarityPrincipalForm_lower_bound.json",
-        "sha256": "27c668b5ce82d527dfe1265a6b9bce6e15ea91a6742ccc54133d058603c9f086"
+        "sha256": "24aeb0c697a0fecc533ccf122b490fc3f3a2638dfb4f2fcd4960838093cd64bb"
       },
       {
         "bytes": 23425,
         "path": "informal-hou-wang-yang/s11/1-exists_exactProfile_ae_eq_referenceField_add.json",
-        "sha256": "71b1df1649a1abe8bb2f91d5234dd35f521441705152533484ee3bebe58baa24"
+        "sha256": "e0ac4374b78a62f7a27c0482c2b9498c631ea58588056052aa831e31655344ca"
       },
       {
         "bytes": 53189,
         "path": "informal-hou-wang-yang/s12/1-exists_kernel_of_det_neg.json",
-        "sha256": "fef3b01c85a0930725ebeff8bb72554dabfa858c2858d304af2e26b8c33c9be8"
+        "sha256": "a0d0057a7bfca368f80306252a13b047f7b923eed20908a456569bf3d07258ef"
       },
       {
         "bytes": 5495,
         "path": "informal-hou-wang-yang/s13/1-nonuniquenessCertificates.json",
-        "sha256": "58d4fdf46e941b623768d1ac4f9cb618afd6f39106ccf2aa63a4929a9b66ddfc"
+        "sha256": "8c1cc99d122037a6a728baee40dd7e4a74e31a2e9b300a1f9b8574b4e9e62deb"
       },
       {
         "bytes": 4062,
         "path": "informal-hou-wang-yang/s14/1-integral_integral_sum_sq_mul_sin_eq_rule.json",
-        "sha256": "694891397217bab312ae0faece30ecff63a6446dfd0379de8c6f77b7f63421b0"
+        "sha256": "0754f65ab54bbd8b6acebd3a6b7239453464fac5fc60a04c3fcf3073c2f2c269"
       },
       {
         "bytes": 5353,
         "path": "informal-hou-wang-yang/s15/1-exists_unstable_eigen_mem_Ioo_of_fields.json",
-        "sha256": "3bb05f6c9566806d866760929a33be34afbd9c512688adb0a8f917b5eaec4c3e"
+        "sha256": "a7980316136258246dad3631634902640d16718c5e79b5f48e5ecb88cb64b49b"
       },
       {
         "bytes": 6144,
         "path": "informal-hou-wang-yang/s16/1-h10L4Inclusion_isCompactOperator.json",
-        "sha256": "e86af28437c4953cb800828ca0f697112a4f1c18407aacd466a1cd18cf64b8f9"
+        "sha256": "ba8aad26a124fbe816efa6ba9385b87918a6731e73e4579fa8092012d4a2a949"
       },
       {
         "bytes": 19151,
         "path": "informal-hou-wang-yang/s17/1-profile.json",
-        "sha256": "0d76953b8f6757f748b577037f44bd918cfa74160b8c848a2f74c7b7179ef632"
+        "sha256": "97d15d0f632d82ffb50b218be282a8e4938ad1428ed06eca01ccc79451aeea6d"
       },
       {
         "bytes": 18668,
         "path": "informal-hou-wang-yang/s18/1-Q.json",
-        "sha256": "9f86c7497d5bee632716ce5bb4ef2fc084066a6142e2394b3e00070442e237b0"
+        "sha256": "a54dc14502c3e618843b7ed2a3078a2247a6f7b7355b5d354b523f4ce14ab413"
       },
       {
         "bytes": 13070,
         "path": "informal-hou-wang-yang/s19/1-exists_profilePerturbation.json",
-        "sha256": "2bc471342c54b2aa7d01e4ed5312c70270ae82abe77961f88cbb909721638ea7"
+        "sha256": "5bb7970d3b087d518c2e0a99ff03b332d61d9c6ace9891ed9a4f4fd78843f0a4"
       },
       {
         "bytes": 11409,
         "path": "informal-hou-wang-yang/s20/1-exists_eigenpairPerturbation.json",
-        "sha256": "bfc177fcc7919a0160e2acc59af5fec46f94838b8959a1106b3deeb97fe77fca"
+        "sha256": "4b6cd528970129994b16fa9e13ad17041ff9ff0b96516ca5ed382bd4f09843b2"
       },
       {
         "bytes": 9170,
         "path": "informal-hou-wang-yang/s21/1-smoothProfile.json",
-        "sha256": "2246c4b9e7d69cb40ac2e51c1fcea8f20a8e8bf230bbc64c88ac2a8c40729f87"
+        "sha256": "bbefa09e69171515e7ffbe1700c6856fb07b96f023a6a82d2209118f8832571b"
       },
       {
         "bytes": 14259,
         "path": "informal-hou-wang-yang/s22/1-NumericalBounds.json",
-        "sha256": "ecad69fb4eac8a63b77ee4e65cad37a4e18ede9ae3645d86493954c0928f1b64"
+        "sha256": "efca384d284be400f2c69d0d1b4a24d3bef3cdc51ae10b555dbadd51b1b9ab5e"
       },
       {
         "bytes": 18999,
         "path": "informal-hou-wang-yang/s23/1-profileEigenpair_and_ne_zero.json",
-        "sha256": "77b85560088fdb6db402a2b96959732b9dc958b77e7d1d660c24051131af8ae1"
+        "sha256": "1e4461f0d3c7eaee090dbeefb91aab74ddf0b87f33f03e96b9d6377eb8f9db87"
       },
       {
         "bytes": 3163,
         "path": "informal-hou-wang-yang/s24/1-statement.json",
-        "sha256": "307bb429166a4bd7a07e32b35be94cb0a51439fb2a188ec1da003e77e0453187"
+        "sha256": "a611116df1fdaf7a90d1dcb89506b75a75fddb183dbad1114cf8a756e1aa16c3"
       },
       {
         "bytes": 2814,
@@ -2423,12 +2423,12 @@
     {
       "bytes": 4987,
       "path": "GENERATED.json",
-      "sha256": "d8356672e5fd4798d4f53c83f1a58cd7682fef740f5cc9bd6e267cc4097e6156"
+      "sha256": "3c71816d4e371ed0983fe9b0ef0f02d857950f2e21153f39fdc68909c8fcccdd"
     },
     {
       "bytes": 4234388,
       "path": "annotations.bundle.json",
-      "sha256": "28a87f491928109daea02747b6881fad12254f222bf15ec69e79012e4b125f0d"
+      "sha256": "0ddf87dc9053837b08f8a35b5d173c7db030a94f08ed4c464576a909538d04d4"
     },
     {
       "bytes": 217685,

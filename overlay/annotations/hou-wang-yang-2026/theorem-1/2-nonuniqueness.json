@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "theorem _root_.NavierStokes.nonuniqueness : Statement :=",
-            "line": 250
+            "line": 251
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness.lean",
-            "fragment": "L250"
+            "fragment": "L251"
           }
         }
       }

@@ -211,12 +211,12 @@
           },
           "snippet": {
             "text": "theorem beta_tendsto_zero (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho β : ℕ → ℝ)\n    (hgl : GapLaw frakA rho) (hH : HalvingRule NStar κ frakA rho β) :\n    Tendsto β atTop (𝓝 0) ∧ Tendsto (fun n ↦ (m0 (β n) : ℝ)) atTop atTop := by",
-            "line": 496
+            "line": 497
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/TowerData/Escalation.lean",
-            "fragment": "L496"
+            "fragment": "L497"
           }
         }
       }

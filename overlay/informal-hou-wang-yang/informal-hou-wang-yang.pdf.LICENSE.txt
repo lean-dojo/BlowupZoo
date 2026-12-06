@@ -7,6 +7,6 @@ where it is the file literature/informal/hou-wang-yang.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-344599 bytes, sha256 45aee06ff15bf1f28dfdc3e3b0f49c4c007bb84a4d1f131bf1d39c7013ec8704.
+344599 bytes, sha256 7ea7bd5ffe89b3427f35b4ea25388e3eceda53c33e2a095fb7fbc298d8c28f62.
 
 SPDX-License-Identifier: Apache-2.0
