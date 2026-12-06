@@ -7,6 +7,6 @@ where it is the file literature/informal/wave.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-118202 bytes, sha256 c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73.
+118198 bytes, sha256 f21b8ac58edf904641cc933004e0546f0b77865a77954af19f189f83e898f15a.
 
 SPDX-License-Identifier: Apache-2.0

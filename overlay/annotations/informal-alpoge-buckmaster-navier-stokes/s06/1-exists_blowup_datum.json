@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
+      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
       },
       "location": {
-        "page": 7,
-        "rect": [0.117158, 0.433656, 0.579259, 0.060402]
+        "page": 8,
+        "rect": [0.117158, 0.083773, 0.579259, 0.060402]
       },
       "title": "Section 6: Why the whole-space flow cannot stay smooth",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 217130,
+          "bytes": 218212,
           "physical_page_count": 22,
           "quads": [
-            [0.153798, 0.433656, 0.696417, 0.433656, 0.696417, 0.464537, 0.153798, 0.464537],
-            [0.117158, 0.469489, 0.241958, 0.469489, 0.241958, 0.494058, 0.117158, 0.494058]
+            [0.153798, 0.083773, 0.696417, 0.083773, 0.696417, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.241958, 0.119607, 0.241958, 0.144175, 0.117158, 0.144175]
           ]
         }
       }

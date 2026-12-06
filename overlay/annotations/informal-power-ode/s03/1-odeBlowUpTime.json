@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/power-ode.pdf",
-      "sha256": "991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27",
+      "sha256": "2b0eff13c8196542fef65732fe69bfabaa270ee32280b2a54fe177bf58a096b9",
       "citation": {
         "id": "informal-power-ode",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 2,
-        "rect": [0.116516, 0.75946, 0.240843, 0.060403]
+        "rect": [0.116516, 0.776569, 0.240843, 0.060401]
       },
       "title": "Section 3: The blowup time",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-power-ode",
-          "bytes": 71086,
+          "bytes": 70972,
           "physical_page_count": 5,
           "quads": [
-            [0.153798, 0.75946, 0.357359, 0.75946, 0.357359, 0.790341, 0.153798, 0.790341],
-            [0.116516, 0.795295, 0.262659, 0.795295, 0.262659, 0.819863, 0.116516, 0.819863]
+            [0.153798, 0.776569, 0.357359, 0.776569, 0.357359, 0.80745, 0.153798, 0.80745],
+            [0.116516, 0.812402, 0.262659, 0.812402, 0.262659, 0.83697, 0.116516, 0.83697]
           ]
         }
       }

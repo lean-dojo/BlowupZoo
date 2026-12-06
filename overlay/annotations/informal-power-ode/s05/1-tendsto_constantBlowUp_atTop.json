@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/power-ode.pdf",
-      "sha256": "991933bcd0b2685337ff0a21cb1bebb58c8c6ed429f94dd308b701016bb21f27",
+      "sha256": "2b0eff13c8196542fef65732fe69bfabaa270ee32280b2a54fe177bf58a096b9",
       "citation": {
         "id": "informal-power-ode",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-power-ode",
-          "bytes": 71086,
+          "bytes": 70972,
           "physical_page_count": 5,
           "quads": [
             [0.153798, 0.3026, 0.347444, 0.3026, 0.347444, 0.333481, 0.153798, 0.333481],

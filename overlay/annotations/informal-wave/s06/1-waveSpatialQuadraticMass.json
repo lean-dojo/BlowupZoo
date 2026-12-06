@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/wave.pdf",
-      "sha256": "c97fb24a383e080115b6125fb235b638427f8c45ae1a5ec415ad993293991a73",
+      "sha256": "f21b8ac58edf904641cc933004e0546f0b77865a77954af19f189f83e898f15a",
       "citation": {
         "id": "informal-wave",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-wave",
-          "bytes": 118202,
+          "bytes": 118198,
           "physical_page_count": 10,
           "quads": [
             [0.153798, 0.40408, 0.444585, 0.40408, 0.444585, 0.434961, 0.153798, 0.434961],

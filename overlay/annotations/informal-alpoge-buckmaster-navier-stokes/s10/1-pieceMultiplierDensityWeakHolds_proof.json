@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
+      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
       },
       "location": {
         "page": 11,
-        "rect": [0.116498, 0.14323, 0.531395, 0.060403]
+        "rect": [0.116498, 0.587085, 0.531395, 0.060403]
       },
       "title": "Section 10: Controlling every perturbation with cells",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 217130,
+          "bytes": 218212,
           "physical_page_count": 22,
           "quads": [
-            [0.166995, 0.14323, 0.647893, 0.14323, 0.647893, 0.174111, 0.166995, 0.174111],
-            [0.116498, 0.179065, 0.498598, 0.179065, 0.498598, 0.203633, 0.116498, 0.203633]
+            [0.166995, 0.587085, 0.647893, 0.587085, 0.647893, 0.617966, 0.166995, 0.617966],
+            [0.116498, 0.62292, 0.498598, 0.62292, 0.498598, 0.647488, 0.116498, 0.647488]
           ]
         }
       }

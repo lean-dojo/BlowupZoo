@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
+      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
       },
       "location": {
-        "page": 18,
-        "rect": [0.117158, 0.729932, 0.462611, 0.026576]
+        "page": 19,
+        "rect": [0.117158, 0.28262, 0.462611, 0.026576]
       },
       "title": "Statement A.3: Appendix B: from data on a mesh of cells",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 217130,
+          "bytes": 218212,
           "physical_page_count": 22,
           "quads": [
-            [0.117158, 0.729932, 0.157411, 0.729932, 0.157411, 0.756508, 0.117158, 0.756508],
-            [0.17041, 0.729932, 0.579769, 0.729932, 0.579769, 0.756508, 0.17041, 0.756508]
+            [0.117158, 0.28262, 0.157411, 0.28262, 0.157411, 0.309196, 0.117158, 0.309196],
+            [0.17041, 0.28262, 0.579769, 0.28262, 0.579769, 0.309196, 0.17041, 0.309196]
           ]
         }
       }

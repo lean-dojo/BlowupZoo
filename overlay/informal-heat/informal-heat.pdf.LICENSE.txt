@@ -7,6 +7,6 @@ where it is the file literature/informal/heat.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-107689 bytes, sha256 fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b.
+107668 bytes, sha256 97d4c02d29316257af13d0c41597c972f47d3196d215457a1f4f503b846ab0bf.
 
 SPDX-License-Identifier: Apache-2.0

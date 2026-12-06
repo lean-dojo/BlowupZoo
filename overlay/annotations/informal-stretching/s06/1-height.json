@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/stretching.pdf",
-      "sha256": "c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103",
+      "sha256": "d1fb24aca446e65a070d32855290e7365ef0316fc5078e822f58eb08d9f2c5b1",
       "citation": {
         "id": "informal-stretching",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-stretching",
-          "bytes": 80118,
+          "bytes": 80119,
           "physical_page_count": 6,
           "quads": [
             [0.153798, 0.178517, 0.354429, 0.178517, 0.354429, 0.209398, 0.153798, 0.209398],

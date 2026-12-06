@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
+      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
       },
       "location": {
-        "page": 12,
-        "rect": [0.11625, 0.594163, 0.469758, 0.060402]
+        "page": 13,
+        "rect": [0.11625, 0.229128, 0.469758, 0.060402]
       },
       "title": "Section 12: What is still needed for an example",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 217130,
+          "bytes": 218212,
           "physical_page_count": 22,
           "quads": [
-            [0.166995, 0.594163, 0.586008, 0.594163, 0.586008, 0.625044, 0.166995, 0.625044],
-            [0.11625, 0.629997, 0.422087, 0.629997, 0.422087, 0.654565, 0.11625, 0.654565]
+            [0.166995, 0.229128, 0.586008, 0.229128, 0.586008, 0.260009, 0.166995, 0.260009],
+            [0.11625, 0.264961, 0.422087, 0.264961, 0.422087, 0.28953, 0.11625, 0.28953]
           ]
         }
       }

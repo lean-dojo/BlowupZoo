@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/alpoge-buckmaster-navier-stokes.pdf",
-      "sha256": "c85bfd63bfdd0e5e77f3b1478fbb4334557fddeb64ca3c813f443c46d9a790c0",
+      "sha256": "2e393ad066e5f05c610f6a595692b7b48e94a89a11b8e1db4f494e46acb09b9a",
       "citation": {
         "id": "informal-alpoge-buckmaster-navier-stokes",
         "type": "report",
-        "title": "Conditional breakdown for the unforced Navier–Stokes equations"
+        "title": "Breakdown for the unforced Navier–Stokes equations from a certificate"
       },
       "location": {
         "page": 12,
-        "rect": [0.117158, 0.19695, 0.486525, 0.060402]
+        "rect": [0.117158, 0.652134, 0.486525, 0.060402]
       },
       "title": "Section 11: The Clay alternatives with zero force",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-alpoge-buckmaster-navier-stokes",
-          "bytes": 217130,
+          "bytes": 218212,
           "physical_page_count": 22,
           "quads": [
-            [0.166995, 0.19695, 0.603683, 0.19695, 0.603683, 0.227831, 0.166995, 0.227831],
-            [0.117158, 0.232783, 0.45662, 0.232783, 0.45662, 0.257352, 0.117158, 0.257352]
+            [0.166995, 0.652134, 0.603683, 0.652134, 0.603683, 0.683015, 0.166995, 0.683015],
+            [0.117158, 0.687968, 0.45662, 0.687968, 0.45662, 0.712536, 0.117158, 0.712536]
           ]
         }
       }

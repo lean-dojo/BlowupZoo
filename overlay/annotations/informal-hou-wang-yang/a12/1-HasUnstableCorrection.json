@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/hou-wang-yang.pdf",
-      "sha256": "bda1a098a7845685dd394980a67d3d3e1e998ca4dee562f3b228d3e57b9ae1ad",
+      "sha256": "45aee06ff15bf1f28dfdc3e3b0f49c4c007bb84a4d1f131bf1d39c7013ec8704",
       "citation": {
         "id": "informal-hou-wang-yang",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-hou-wang-yang",
-          "bytes": 344595,
+          "bytes": 344599,
           "physical_page_count": 39,
           "quads": [
             [0.117158, 0.722838, 0.168409, 0.722838, 0.168409, 0.749414, 0.117158, 0.749414],

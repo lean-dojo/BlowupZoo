@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/heat.pdf",
-      "sha256": "fed5f4652fec2e278b7932e87f81ba226ead85974ec307446bf4905110698c5b",
+      "sha256": "97d4c02d29316257af13d0c41597c972f47d3196d215457a1f4f503b846ab0bf",
       "citation": {
         "id": "informal-heat",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-heat",
-          "bytes": 107689,
+          "bytes": 107668,
           "physical_page_count": 8,
           "quads": [
             [0.153798, 0.546418, 0.301076, 0.546418, 0.301076, 0.577299, 0.153798, 0.577299],

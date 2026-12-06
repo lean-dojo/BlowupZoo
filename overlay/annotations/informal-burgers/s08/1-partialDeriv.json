@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/burgers.pdf",
-      "sha256": "d304c6f687b7f20c80770910f64e96182d3a9a0b0b109eaca2f1bc8c35a100f2",
+      "sha256": "54083c311836d12acfa046ebbb226497587101f99f616eb2052934bd46c17afd",
       "citation": {
         "id": "informal-burgers",
         "type": "report",
@@ -20,7 +20,7 @@
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-burgers",
-          "bytes": 100319,
+          "bytes": 100347,
           "physical_page_count": 7,
           "quads": [
             [0.153798, 0.634912, 0.583992, 0.634912, 0.583992, 0.665793, 0.153798, 0.665793],

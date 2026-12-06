@@ -7,6 +7,6 @@ where it is the file literature/informal/generalized-clm.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-124924 bytes, sha256 bc62bd0825c46639bfae81d043ac6aa8ce11259d733ca39e7adb5d773f8c3f56.
+124914 bytes, sha256 b114b05ac78661002d8fc9bb2725aa3f15779df343d24cde18cf4a38b45d9894.
 
 SPDX-License-Identifier: Apache-2.0

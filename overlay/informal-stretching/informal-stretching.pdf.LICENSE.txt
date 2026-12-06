@@ -7,6 +7,6 @@ where it is the file literature/informal/stretching.pdf.
 It is distributed under the Apache License, Version 2.0, like the rest of the repository:
 https://www.apache.org/licenses/LICENSE-2.0
 
-80118 bytes, sha256 c32b1f8248e395496264aff72e1f661d5923442145d709e446a3bb22dfc83103.
+80119 bytes, sha256 d1fb24aca446e65a070d32855290e7365ef0316fc5078e822f58eb08d9f2c5b1.
 
 SPDX-License-Identifier: Apache-2.0
