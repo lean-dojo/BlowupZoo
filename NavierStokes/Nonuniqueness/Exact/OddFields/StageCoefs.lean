@@ -62,9 +62,9 @@ first stage.
 
 ## What stays open
 
-Nothing in the scope of this module. The hypothesis `c < 3` of the lane's first statement of
-`abs_stageCoef_sub_le` is not needed and is not assumed: a component `c ≥ 3` is treated by the
-program and by `stageMode` as the radial one.
+Nothing in the scope of this module. `abs_stageCoef_sub_le` does not assume `c < 3`, which it
+does not need: a component `c ≥ 3` is treated by the program and by `stageMode` as the radial
+one.
 -/
 
 @[expose] public noncomputable section

@@ -123,7 +123,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 3, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-3/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-stretching/viewer/index.html)
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-3.pdf)
 - [Level 3 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-3.html)
 - [Previous level: wave equations with a power source](../Wave/README.md)

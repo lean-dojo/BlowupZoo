@@ -74,7 +74,7 @@ The separated integrand and the bounds of the angular integrals are those of
 (`Ball/Pairing/Entry.lean`) gives the rates of the radial functions of `Q`;
 `iteratedDerivBoundOn_basisFrameRadial`, `gramAmplitude`, `sum_sum_sum_weight_le`,
 `mem_Icc_of_mem_panel`, `radialRule`, `ballQuadratureValue`, `ballQuadratureError`, `tableSum`
-and `tableAll` are level 8's. `Sector` and `Sector.Valid` are the ball lane's
+and `tableAll` are level 8's. `Sector` and `Sector.Valid` are the ball part's
 (`Ball/Pairing/Sector.lean`), and `RowsOf`, `rowAbsSum` its coefficient rows. Level 8 proves the
 same statements for its own coefficient structure and its own two numbers
 (`iteratedDerivBoundOn_gramRadialFunction`, `integral_ball_gram_combination_mem`,

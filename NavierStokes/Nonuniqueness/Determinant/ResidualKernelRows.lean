@@ -465,7 +465,8 @@ def modeArray (tr j n : ℕ) : Array ℕ :=
 /-- The packed pairings at the node `j` with every intermediate row computed once: the compiled
 code of `nodePack`. It computes the first-stage vectors of the node itself, so it agrees with
 `nodePack st pst j` for `st = fun v ↦ K.stage1 v j` and `pst = fun v ↦ K.profStage1 v j`, the
-arguments of the node checks. -/
+arguments of the node checks. It ignores `st` and `pst`, so it is valid only for these arguments.
+The kernel never runs it: kernel checks reduce `nodePack` itself. -/
 def nodePackImpl (_st _pst : ℕ → ℕ) (j : ℕ) : ℕ :=
   let K := R.K
   let mF := spreadMasks K.w₁ K.Ws K.lg
@@ -526,7 +527,8 @@ def nodePackImpl (_st _pst : ℕ → ℕ) (j : ℕ) : ℕ :=
         (2 ^ (R.Wo - 2)))
       (R.gramFast 602 R.cr R.dM (r a 0 1) (r b 4 1) (s a 4 1) (s b 5 1))))
 
-/-- The packed pairings at the node `j`. -/
+/-- The packed pairings at the node `j`. Compiled code runs `nodePackImpl`, which agrees with this
+definition only for the arguments of the node checks; the kernel reduces this definition. -/
 @[implemented_by nodePackImpl]
 def nodePack (st pst : ℕ → ℕ) (j : ℕ) : ℕ := packNats R.Wo (R.nodeVals st pst j)
 

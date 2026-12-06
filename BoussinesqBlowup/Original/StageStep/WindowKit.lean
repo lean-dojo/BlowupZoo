@@ -385,7 +385,8 @@ theorem geometric_ladder_sums (A : ℕ → ℝ) (k : ℕ) (hk : 1 ≤ k) (hpos :
     (hρ : ∀ i, 1 ≤ i → i ≤ k → (1e10 : ℝ) * A (i - 1) ≤ A i) :
     (∑ i ∈ Finset.range k, A i) ≤ 1.1e-10 * A k ∧
     (∑ i ∈ Finset.range (k - 1), Real.sqrt (A i)) ≤ 1.1e-5 * Real.sqrt (A (k - 1)) := by
-  have hstepA : ∀ i, 1 ≤ i → i ≤ k → A (i - 1) ≤ 1e-10 * A i := by grind
+  have hstepA : ∀ i, 1 ≤ i → i ≤ k → A (i - 1) ≤ 1e-10 * A i := fun i hi hik ↦ by
+    linarith only [hρ i hi hik]
   have hA0 : ∀ i ≤ k, 0 ≤ A i := fun i hi ↦ (hpos i hi).le
   constructor
   · exact geometric_ladder_sums_aux A k 1e-10 1.1e-10 (by norm_num) hA0 hstepA (by norm_num)

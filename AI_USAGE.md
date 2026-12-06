@@ -9,9 +9,9 @@ sit next to the Lean proofs on [the website](https://lean-dojo.github.io/BlowupZ
 that open models can do this kind of work, and I'd like to thank SAIR and the teams behind these models.
 
 **Heavy formalization.** For the large formalizations, above all the proof of level 8 along the original arguments of
-Hou, Wang and Yang (about 13,000 modules), we used Claude Code and Codex.
+Hou, Wang and Yang (about 13,000 modules), we used Claude Code, Codex and ChatGPT.
 
 **What this means for the results.** Lean's kernel checks every proof here, whoever or whatever wrote it, and `#print axioms` on the main theorems shows only `propext`,
 `Classical.choice` and `Quot.sound`. Where a model could still mislead is the statement itself, a correct proof of the wrong theorem. So we compared the
-statements with the papers ourselves, and Comparator checks the proofs against the statement files of
-[`ComparatorChallenges/`](ComparatorChallenges/).
+statements with the papers ourselves, and Comparator checks the statements, the definitions and the axioms against
+the statement files of [`ComparatorChallenges/`](ComparatorChallenges/); Lean's kernel checks the proofs in the build.

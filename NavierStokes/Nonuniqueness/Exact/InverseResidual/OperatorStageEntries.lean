@@ -134,8 +134,8 @@ checked here: they are kernel checks of the eight data arrays. The sizes of the 
 which the leaf lemmas ask for as well, are not stated: the same weighted sums bound them,
 since every mode is at most its weight. The sizes of the modes belong next to their definitions
 (`EvenResidual/FieldRows.lean`, `EvenResidual/PressureLaurent.lean`,
-`Determinant/ProfileLaurent.lean`), which this lane does not edit; level 8 has the sizes of
-its own transforms in `Determinant.abs_resTransform_le`
+`Determinant/ProfileLaurent.lean`), modules of level 8 that are kept as published; level 8 has
+the sizes of its own transforms in `Determinant.abs_resTransform_le`
 (`Determinant/ResidualStageBounds.lean`).
 -/
 

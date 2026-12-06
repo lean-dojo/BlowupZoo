@@ -58,7 +58,7 @@ hypotheses.
 (`Candidates/FiniteRankBounds.lean`); `Selfsimilar.integral_norm_sq_sum_smul_le_upperMatrix`;
 `CAS.Numerics.dotProduct_mulVec_mulVec_le_of_ldltCheck`, `mulVec_surjective_of_ldltCheck` (staged,
 `Upstream/SymLean/Numerics/SandwichLDL.lean`). The numerators `evenK6Lam` of the eigenvalues are the
-ball lane's (`ExactCert/Capture/Even/Vectors.lean`), and `pairIdx` is level 8's. The enclosure
+ball part's (`ExactCert/Capture/Even/Vectors.lean`), and `pairIdx` is level 8's. The enclosure
 `henc` is `evenQ_gram_enclosure` (`Forcing/EvenQEnclosure.lean`), from the rule of
 `Forcing/EvenQRule.lean`; the total is `ExactCert/EvenQGram/Total.lean`, and
 `ExactCert/EvenQGram/Bound.lean` has the checks of `evenQCenter` and `evenQUpper`.

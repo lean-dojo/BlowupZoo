@@ -84,8 +84,8 @@ hypothesis on the centres.
 Nothing in these statements: they have no hypothesis. (4.87) itself is the theorem
 `OddMatrix.eigenvalue_functional_le` (`ExactCert/OddMatrix/OddFamilyBounds.lean`). The module
 imports the whole family, so it is built only when the `80` node modules and the total are
-built. The four checks on the total call `cega [fast]`: kernel checks in the default profile of
-`lakefile.lean`, compiled code with `-Kcertificates=fast`. The centres are floating-point
+built. The four checks on the total call `cega [fast]`, which the kernel checks in both
+profiles of `lakefile.lean`. The centres are floating-point
 values of a quadrature outside Lean, rounded to the grid `2⁻³⁰`. They are not trusted:
 `eigenCrossTotal_center_bounds` compares them with the numbers that the kernel computes. The
 room of the four checks was not measured.

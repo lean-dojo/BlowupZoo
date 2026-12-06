@@ -66,8 +66,8 @@ integral of the exact fields.
 
 ## What stays open
 
-Level 8 keeps its own copies of the twelve statements, because its files are not edited. They
-should become the case `isSin = entryIsSin` when the two proofs are merged.
+Level 8 keeps its own copies of the twelve statements, so that the released proof stays as
+published. Their content is the case `isSin = entryIsSin` of the statements here.
 -/
 
 @[expose] public section

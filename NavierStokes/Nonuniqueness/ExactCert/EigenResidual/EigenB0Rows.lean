@@ -35,8 +35,8 @@ numerators on the grid `2^-120` in biased slots of 224 bits. Nothing is proved h
 
 The words are `Data.Eigenpair` of the November data, read by `Data.word`. The row programs are in
 `EigenResidual.EigenDataRows` and `Residual.DataRows`. The (4.65) certificate stores the rows of the
-profile the same way (`ExactCert/Residual/RadRows.lean`). `EigenResidual.EigenRows` joins the
-families.
+profile the same way (`ExactCert/Residual/RadRows.lean`). `EigenResidual.RowBounds`,
+`GradProgram` and `SupProgram` import the six families.
 
 ## What stays open
 

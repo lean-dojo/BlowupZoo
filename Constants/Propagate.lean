@@ -590,7 +590,7 @@ def ratTree (q : ℚ) : Tree :=
   if q.den == 1 then .int q.num else .rat q.num q.den
 
 /-- A proof of a closed numerical statement by `cert_close` of `CAS.Cert`, whose test the kernel
-evaluates, also in the fast certificate profile: `cega.nativeCertificates` is off for it. -/
+evaluates, also when the option `cega.nativeCertificates` is on: it is off for this proof. -/
 def proveClosed (type : Lean.Expr) : TermElabM Lean.Expr := do
   let goal ← mkFreshExprSyntheticOpaqueMVar type
   let tac ← `(tactic| cert_close)

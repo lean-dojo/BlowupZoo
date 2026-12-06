@@ -800,7 +800,8 @@ private theorem base_slotbox_ring_s_lit3_1_aux_etaArith (εD εL ψ₀ σ₀ ϖ 
     rw [hϖ]
     apply div_le_div_of_nonneg_left (by positivity) (by positivity)
     nlinarith [mul_pos hψ hσ]
-  have hsum : (8 / ψ₀) / (1 - εL) + (8 / ψ₀) ^ 2 / (1 - εL) ^ 2 ≤ 72.021 / ψ₀ ^ 2 := by grind
+  have hsum : (8 / ψ₀) / (1 - εL) + (8 / ψ₀) ^ 2 / (1 - εL) ^ 2 ≤ 72.021 / ψ₀ ^ 2 :=
+    (add_le_add a1 a2).trans_eq (by ring)
   have b1 : 2 * εD * ((8 / ψ₀) / (1 - εL) + (8 / ψ₀) ^ 2 / (1 - εL) ^ 2) / σ₀ ≤
       2 * εD * (72.021 / ψ₀ ^ 2) / σ₀ :=
     div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hsum (by positivity)) hσ.le

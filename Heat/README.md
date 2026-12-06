@@ -133,7 +133,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 2, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-2/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-heat/viewer/index.html)
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-2.pdf)
 - [Level 2 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-2.html)
 - [Previous level: Burgers' equation](../Burgers/README.md)

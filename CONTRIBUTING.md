@@ -36,8 +36,10 @@ read the statements and the text before the pull request is opened.
    `#guard_msgs`, that the web of constants refuses a theorem that rests on `sorryAx` or on a compiled certificate.
 3. **Generality and reuse.** Use Mathlib, [PDEAtlas](https://github.com/lean-dojo/PDEAtlas),
    [SymLean](https://github.com/lean-dojo/SymLean) and [FloatLib](https://github.com/lean-dojo/FloatLib) before writing
-   new general mathematics. No second copy of an existing definition or theorem. State a result in the generality that
-   its proof gives, and keep special cases as short corollaries.
+   new general mathematics. No second copy of an existing definition or theorem. The one exception is level 8
+   (`NavierStokes/Nonuniqueness/`), whose modules keep the copies that their module texts name, so that the released
+   proof stays as published. State a result in the generality that its proof gives, and keep special cases as short
+   corollaries.
 4. **Documentation.** Every module has a docstring, and every public declaration says exactly what it proves and under
    which hypotheses. A new folder has a README in the form of the others, for example
    [the De Gregorio README](DeGregorio/README.md): what we prove, the comparison with the original result, the idea of

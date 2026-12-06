@@ -60,7 +60,7 @@ Uses `fderiv_phiOdd_apply`, `integrable_norm_sq_sum_smul_fderiv_phiOdd`,
 (`Upstream/PDEAtlas/Analysis/MeasureTheory/Lp/YoungCorrection.lean`), the inequality for a row
 of functions on a measure space corrected by a multiple of a second row, of which
 `dotProduct_gramGradOdd_mulVec_le_young` is a case, Mathlib's
-`Finset.sum_mul_sq_le_sq_mul_sq`, the even lane's
+`Finset.sum_mul_sq_le_sq_mul_sq`, the even family's
 `FiniteRank.dotProduct_smul_add_diagonal_mulVec` and `FiniteRank.sum_fin_const_le`
 (`Exact/Trial/MassFinal.lean`) and SymLean's
 `CAS.Analysis.Matrix.sum_sum_mul_mul_eq_dotProduct_mulVec`. The result is a hypothesis `hV` of

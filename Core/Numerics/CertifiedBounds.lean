@@ -21,7 +21,7 @@ proof. The Euler and chart bounds are proved by FloatLib's `interval` tactic
 (https://github.com/lean-dojo/FloatLib), which encloses each side with certified elementary
 functions on a grid of dyadic endpoints and checks the strict comparison in the kernel; the chart
 bound needs Taylor degree 32 for its twelve digits. The pulse and exterior bounds are `cega`
-certificates of SymLean (https://github.com/Robertboy18/SymLean). The six public bounds state the
+certificates of SymLean (https://github.com/lean-dojo/SymLean). The six public bounds state the
 certified rational constants directly.
 -/
 

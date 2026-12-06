@@ -97,7 +97,7 @@ are level 8's (`NavierStokes/Nonuniqueness/Ball/`); `radialRule_node_strict` is 
 (`CAS/Numerics/Binary64.lean`), `slotBias` and `signedSlot` (`CAS/Numerics/PackedSlots.lean`)
 are SymLean's. The weight `panelRuleWeight` has the body of `Forcing.gramRuleWeight`
 (`Exact/Forcing/GramRemainder.lean`), which is older: `panelRuleWeight_eq_gramRuleWeight` is the
-link, and one of the two definitions is to go when the lanes are merged.
+link. Both definitions are kept, so that the released proof stays as published.
 `Forcing.ballQuadratureError_le_of_constant` of the same module, stated for every `P`, is the
 case of `ballQuadratureError_le_of_panelRemainder_le` at the bounds `3 · 32² X K` and
 `3 · 32² X K₁` (an `example` here).
@@ -137,8 +137,8 @@ hypotheses `Z`, `Ra²`, `Rb²`. The scale is a natural number for each panel; a 
 node, or a scale that is not a natural number, has no statement here. The two comparisons of a
 slot of a total with the bias, which a test of a total makes, are staged for SymLean
 (`Upstream/SymLean/Numerics/SignedSlotBias.lean`). The weight `panelRuleWeight` and
-`Forcing.gramRuleWeight` are one definition written twice (`panelRuleWeight_eq_gramRuleWeight`);
-one of them goes when the lanes are merged, and `panelRuleWeight_nonneg` with it.
+`Forcing.gramRuleWeight` are one definition written twice (`panelRuleWeight_eq_gramRuleWeight`).
+Both are kept, with `panelRuleWeight_nonneg`, so that the released proof stays as published.
 -/
 
 @[expose] public noncomputable section

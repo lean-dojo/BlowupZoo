@@ -114,7 +114,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 0, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-0/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-power-ode/viewer/index.html)
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-0.pdf)
 - [Level 0 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-0.html)
 - [Next level: Burgers' equation](../Burgers/README.md)

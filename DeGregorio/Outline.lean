@@ -134,7 +134,7 @@ definitions of the Comparator statement file.
 ## Implementation notes
 
 The equation-level theory is LeanPDE's `PDE.Fluid.DeGregorio`
-(https://github.com/Robertboy18/PDEAtlas): the model with its Hilbert velocity, characteristics,
+(https://github.com/lean-dojo/PDEAtlas): the model with its Hilbert velocity, characteristics,
 Picard local existence, uniqueness, reflection, energy identities, dynamic rescaling and the
 smoothness bootstrap. This library adds the reference profile, its certificates, the weighted
 stability estimates and the blowup argument. Uniqueness in the class `IsClassicalSolutionFrom`
@@ -143,7 +143,7 @@ is LeanPDE's `PDE.Fluid.DeGregorio.Uniqueness.Classical`, applied in
 characteristics, `PDE.Fluid.DeGregorio.Iteration.Smoothness.Bootstrap`, applied slab by slab
 in `Dynamics.Classical.Smoothness`, and joint smoothness in space and time from
 `PDE.Fluid.DeGregorio.Regularity.Joint`. The `cas` and `cega` tactics and the exact rational
-and binary64 numerics are SymLean's (https://github.com/Robertboy18/SymLean), the binary64
+and binary64 numerics are SymLean's (https://github.com/lean-dojo/SymLean), the binary64
 formats in which we replay the published data are FloatLib's
 (https://github.com/lean-dojo/FloatLib), and the analysis rests on Mathlib. LeanPDE, SymLean and
 Mathlib are released under the Apache 2.0 license, FloatLib under the MIT license.

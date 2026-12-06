@@ -99,7 +99,7 @@ For the data of November 2026 they are `November.entryRowsAt_compensation`
 (`ExactCert/Forcing/EntryRows.lean`), `November.abs_fieldTrig_evenPsi_sub_le` with its odd twin
 (`Forcing/NovemberFieldRows.lean`) and `psiModel_reflect_le` again; `November.evenQ_node_cs`
 (`Forcing/EvenQNode.lean`) uses them. Level 8 keeps its own copies of the statements proved
-again here.
+again here, so that the released proof stays as published.
 -/
 
 @[expose] public noncomputable section

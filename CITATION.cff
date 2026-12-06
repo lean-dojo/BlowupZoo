@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If BlowupZoo is useful in your work, please cite the software version you used."
+message: "If BlowupZoo is useful in your work, please cite the software version you used, and for the proof of level 8 the paper below."
 title: "BlowupZoo: Singularity Formation in Differential Equations"
 abstract: >-
   BlowupZoo is an open, Polymath-style collaboration to understand how singularities in different
@@ -33,3 +33,24 @@ keywords:
   - "Navier-Stokes equations"
   - "Euler equations"
   - "formal verification"
+preferred-citation:
+  type: article
+  title: "Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations"
+  authors:
+    - family-names: "George"
+      given-names: "Robert Joseph"
+    - family-names: "Yang"
+      given-names: "Changhe"
+    - family-names: "Song"
+      given-names: "Peicong"
+    - family-names: "Hou"
+      given-names: "Thomas Y."
+    - family-names: "Anandkumar"
+      given-names: "Anima"
+  year: 2026
+  doi: "10.48550/arXiv.2612.04720"
+  url: "https://arxiv.org/abs/2612.04720"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.04720"
+      description: "The arXiv identifier of the paper"

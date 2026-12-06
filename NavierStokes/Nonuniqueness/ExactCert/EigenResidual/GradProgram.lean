@@ -8,7 +8,12 @@ module
 
 public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.Instance
 public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.ProgramCheck
-public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenRows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenRadRows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenPolRows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenSwRows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenPrRows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenA0Rows
+public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.EigenB0Rows
 public import NavierStokes.Nonuniqueness.ExactCert.EigenResidual.TrigTable2008Data
 public import NavierStokes.Nonuniqueness.ExactCert.Residual.Instance
 public import NavierStokes.Nonuniqueness.ExactCert.Residual.RadRows

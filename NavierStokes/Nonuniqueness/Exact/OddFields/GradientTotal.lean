@@ -74,9 +74,10 @@ statement here says what `gradientRowSum` bounds; that is
 form is bounded from above only. The step that the distances of the batches add up is a
 general lemma now, `CAS.Numerics.abs_sum_sub_mul_sum_le`: this module and
 `ExactCert/OddFields/CrossFinal.lean` use it. Three statements prove the same step for their
-own sums and are left as they are until the merge: `abs_rowSumOf_sub_le`
-(`Exact/Trial/MassFinal.lean`), `abs_gradRowSumOf_sub_le` (`Exact/Trial/GradRowSums.lean`) and
-level 8's `abs_evenMassRowSum_sub_le` (`Profile/FiniteRank/EvenMass/Final.lean`). The first is
+own sums and are kept as they are, so that the released proof stays as published:
+`abs_rowSumOf_sub_le` (`Exact/Trial/MassFinal.lean`), `abs_gradRowSumOf_sub_le`
+(`Exact/Trial/GradRowSums.lean`) and level 8's `abs_evenMassRowSum_sub_le`
+(`Profile/FiniteRank/EvenMass/Final.lean`). The first is
 linked with `abs_sum_sub_storedGram_le` by an `example` here. The second is not linked here,
 because its module is not imported: its stored matrix `storedGradOf n sums` is
 `storedGram 302 n` of the values `sums (a + 1)`.

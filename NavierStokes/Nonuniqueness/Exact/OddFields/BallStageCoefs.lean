@@ -99,9 +99,9 @@ within `1` unit where `abs_ballCosWeight_sub_le` states `2`. Level 8's
 `FiniteRank.abs_ballWeight_sub_le` is a case of `CAS.Numerics.abs_natSqrt_div_sub_le`
 (`a = (121 v²)² 2^158`, `d = 256 u² (121 v² + 256 u²)`), but the link is not proved here: this
 module does not import `Profile/FiniteRank/IntermediateBallSound.lean`, and level 8's proof
-keeps its own copy of the argument. `abs_slot_rotationRowsStrict_sub_le` is for the base of a
-ball node and slots of 74 bits; the statement for every base and precision of SymLean's
-rounded rotation is not written.
+keeps its own copy of the argument, so that it stays as published.
+`abs_slot_rotationRowsStrict_sub_le` is for the base of a ball node and slots of 74 bits; the
+statement for every base and precision of SymLean's rounded rotation is not written.
 -/
 
 @[expose] public noncomputable section

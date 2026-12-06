@@ -60,9 +60,9 @@ draw on the smooth-forcing IPM construction of Alpöge, Buckmaster and Coiculesc
 
 The proof is built on Mathlib, on the `BoussinesqBlowup` library of the same project (the planar
 definitions, curl inversion, potential theory and the uniqueness argument), on LeanPDE
-(https://github.com/Robertboy18/PDEAtlas) for partial derivatives, the regularity of the Laplacian,
+(https://github.com/lean-dojo/PDEAtlas) for partial derivatives, the regularity of the Laplacian,
 integration by parts for compactly supported functions and the smoothness of integrals in a
-parameter, and on SymLean (https://github.com/Robertboy18/SymLean), whose `cega` tactic proves
+parameter, and on SymLean (https://github.com/lean-dojo/SymLean), whose `cega` tactic proves
 numerical facts such as `Real.exp 1 ≤ 3` and `0 ≤ Real.log (3 / 4) + Real.log (3 / 2)`. SymLean
 evaluates elementary functions with interval kernels from FloatLib
 (https://github.com/lean-dojo/FloatLib). Our bounds for derivatives of compositions start from

@@ -98,7 +98,7 @@ stage.
 ## What stays open
 
 No coefficient function is written for `cosQuotModeDeriv`: the rows `evPressRow0` and
-`evPressRow1` do not use it. The mesh `1212` of this lane is too small for the operator
+`evPressRow1` do not use it. The mesh `1212` used here is too small for the operator
 family, which needs `N ≥ 1304`; the words of a larger mesh are not checked here.
 -/
 

@@ -75,7 +75,7 @@ Used as they are, from `NavierStokes/Nonuniqueness/Ball/QGram/`: `gFromMatrix_eq
 `zShift_signed_of_row`, `slot_litRow_biasRow`. Stated again with arguments: level 8's
 `zConv_qMatrixCoeff`, `gFromMatrix_qMatrix64`, `qTwoSidedZ_eq`, `gramQRows_eq`, `abs_gCoeff_le`,
 `abs_gCoeff_sub_le`, `abs_trigSum_qHat_sub_le`, `qMatrixLit_eq`. The coefficient rows and their
-budget are the ball lane's `RowsOf`, `numerator`, `sum_abs_numerator_le`, `rowsOf_of_checks`
+budget are the ball part's `RowsOf`, `numerator`, `sum_abs_numerator_le`, `rowsOf_of_checks`
 (`Exact/Ball/Pairing/`), and for November `rowsOf_compensation`, `coefficientRows_total`
 (`ExactCert/Ball/Rows.lean`). The generated modules `ExactCert/Forcing/EntryMatrices/` have the
 literals and their tests, and `ExactCert/Forcing/EntryRows.lean` closes `entryRowsAt_november`.

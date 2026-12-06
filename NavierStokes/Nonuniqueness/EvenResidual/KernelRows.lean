@@ -288,7 +288,8 @@ def evModeArray (tr j n : ℕ) : Array ℕ :=
 /-- The packed pairings at the node `j` with every intermediate row computed once: the compiled
 code of `evNodePack`, computing the first-stage vectors of the node itself (so it agrees with
 `evNodePack st pst j` for `st = fun v ↦ evStage1 K v j` and `pst = fun v ↦ K.profStage1 v j`,
-the arguments of the node checks). -/
+the arguments of the node checks). It ignores `st` and `pst`, so it is valid only for these
+arguments. The kernel never runs it: kernel checks reduce `evNodePack` itself. -/
 def evNodePackImpl (_st _pst : ℕ → ℕ) (j : ℕ) : ℕ :=
   let K := R.K
   let mF := ResidualRows.spreadMasks K.w₁ K.Ws K.lg
@@ -334,7 +335,8 @@ def evNodePackImpl (_st _pst : ℕ → ℕ) (j : ℕ) : ℕ :=
   ResidualRows.packNats R.Wo (evNodeValsOf K.F (fun a ↦ (rows[a]!).1) (fun a ↦ (rows[a]!).2.1)
     (fun a ↦ (rows[a]!).2.2.1) (fun a ↦ (rows[a]!).2.2.2.1) (fun a ↦ (rows[a]!).2.2.2.2))
 
-/-- The packed pairings at the node `j`. -/
+/-- The packed pairings at the node `j`. Compiled code runs `evNodePackImpl`, which agrees with
+this definition only for the arguments of the node checks; the kernel reduces this definition. -/
 @[implemented_by evNodePackImpl]
 def evNodePack (st pst : ℕ → ℕ) (j : ℕ) : ℕ := ResidualRows.packNats R.Wo (evNodeVals R st pst j)
 

@@ -140,7 +140,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 1, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-1/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-burgers/viewer/index.html)
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-1.pdf)
 - [Level 1 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-1.html)
 - [Previous level: an ordinary differential equation](../PowerODE/README.md)

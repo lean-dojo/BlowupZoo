@@ -47,7 +47,7 @@ A printed value is a source, not a proof, and so is an estimate. A value chosen 
 
 A proved value is a theorem tagged `@[bounds c]`. Its statement is `c.holds v` up to reducible definitions (`t ≤ v` for an upper bound `t`), with a closed real `v`. The tag can also be given later, from any module, with `attribute [bounds c] T`.
 
-Every tag (`bounds`, `derives`, `closes`) is refused when its theorem rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, `sorryAx` included. The one exception is the fast certificate profile (`lake build -R -Kcertificates=fast`), in which SymLean checks the certificates of some libraries with compiled code. There, a tag of a theorem that rests on such a certificate is left out with a message, so the web of that build is smaller. The web is certified in the kernel profile only.
+Every tag (`bounds`, `derives`, `closes`) is refused when its theorem rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, `sorryAx` included. The one exception is a certificate that SymLean checks with compiled code, which happens only when the option `cega.nativeCertificates` is on (BlowupZoo's lakefile never turns it on). A tag of a theorem that rests on such a certificate is left out with a message, so the web of that build is smaller. The web is certified in the kernel only.
 
 ## Derivations
 

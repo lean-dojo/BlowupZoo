@@ -1,9 +1,11 @@
 BlowupZoo: finite-time blowup and nonuniqueness for fluid equations in Lean
 
-This repository combines the Lean 4 formalisations of five projects. All but two are distributed under the terms of
-the Apache License, Version 2.0 (refer to the LICENSE file). The exceptions are the torus Euler formalisation and the
-Lean package on the Navier–Stokes equations without a force, which are included with the permission of their authors;
-their paragraphs below say what holds for them.
+This repository combines the Lean 4 formalisations of five projects with files adapted from three more (Formal
+Conjectures, the CCPoint development and a fork of NavierStokesAndEuler by Yuren Tang) and with work written for it. All
+but two of the five formalisations are distributed under the terms of the Apache License, Version 2.0 (refer to the
+LICENSE file). The exceptions are the torus Euler formalisation and the Lean package on the Navier–Stokes equations
+without a force, which are included with the permission of their authors; their paragraphs below say what holds for
+them.
 
 The Boussinesq, Euler and affine-core formalisation, in BoussinesqBlowup/ and EulerBlowup/ (apart from the folder
 Boundary/ of each, which a paragraph below names), AffineCore/ and
@@ -20,6 +22,13 @@ NavierStokes/Nonuniqueness/, NavierStokes/Nonuniqueness.lean, NavierStokes/Unfor
 further theorems that a paragraph below names), Euler/ (apart from Euler/Torus/) and
 ComparatorChallenges/{NavierStokes.*,Euler.*,NavierStokesAndEuler.yaml}, comes from OpenAI's NavierStokesAndEuler
 (https://github.com/openai/NavierStokesAndEuler), distributed under the Apache License, Version 2.0.
+
+Euler/Construction/Stage/Transition/Core.lean, the stage transition of the packet construction, was written by Yuren
+Tang in a fork of NavierStokesAndEuler (https://github.com/Yuren-Tang/navier-stokes, branch working-baseline, commit
+e8dbf3b9449db8fd4903eda319b6186261ea3438, file Euler/PacketStageTransitionCore.lean), distributed under the Apache
+License, Version 2.0, and keeps the author block of Yuren Tang. The parts of
+Euler/Construction/Stage/Successor/Forward.lean and Joined.lean that use it follow the changes of the same commit to
+PacketForwardSuccessor.lean and PacketJoinedSuccessor.lean.
 
 The torus Euler formalisation, in Euler/Torus/ and ComparatorChallenges/EulerTorus.lean, comes from EulerBlowupPublic
 (https://github.com/mcoiculescu/EulerBlowupPublic, commit 36d3961161f8e7bba9cc8f671e5d0c4a27281239), the project of
@@ -60,8 +69,8 @@ The De Gregorio and Navier–Stokes nonuniqueness formalisations, in DeGregorio/
 NavierStokes/Nonuniqueness.lean, come from LeanPDE (https://github.com/lean-dojo/PDEAtlas), where their headers named
 the LeanPDE Team. Since 28 November 2026 the header of each of these files names the BlowupZoo Team (Copyright 2026
 BlowupZoo Team); they are distributed under the Apache License, Version 2.0. Core/Integration/EndpointFlux.lean, a
-lemma on PDEAtlas that only the De Gregorio proof imports, belongs to the De Gregorio formalisation; it has no
-header. The numerical data of the nonuniqueness proof under NavierStokes/Nonuniqueness/ come from
+lemma on PDEAtlas that only the De Gregorio proof imports, belongs to the De Gregorio formalisation and has the
+same header. The numerical data of the nonuniqueness proof under NavierStokes/Nonuniqueness/ come from
 HouGroup2026/3d-navier-stokes-nonuniqueness (https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness, commit
 615ee6f3eca3abad7b5814fe9334bcd80bea0328), which has no license file; they are embedded with the project owner's
 approval and the provenance records next to them. The numerical data under NavierStokes/Nonuniqueness/Exact/Data/
@@ -103,7 +112,11 @@ and SelfSimilar/ of NavierStokes/; the questions and the web of constants, in Qu
 that put the numbers of a level into that web, AffineCore/Constants.lean, BoussinesqBlowup/Num/Constants.lean,
 EulerBlowup/Constants.lean and Euler/Constants.lean; and Core/Algebra/AbsDiv.lean,
 Euler/Analysis/Calculus/DominantDiagonal.lean, Euler/Analysis/Time/H1/JacobiForm.lean and
-Euler/Analysis/Volterra/Bound.lean.
+Euler/Analysis/Volterra/Bound.lean. So were, under the same terms, the statement files and configurations
+ComparatorChallenges/{DeGregorioBlowup,DeGregorioBlowupExtended,NavierStokesNonuniqueness,
+NavierStokesNonuniquenessNovember,NavierStokesNonuniquenessExact}.*, the configuration
+ComparatorChallenges/EulerTorus.json and ComparatorChallenges/README.md; the Lean files among them carry the notice
+in their header.
 
 This work depends on Lean 4 (https://github.com/leanprover/lean4), mathlib4
 (https://github.com/leanprover-community/mathlib4), SymLean (https://github.com/lean-dojo/SymLean), LeanPDE

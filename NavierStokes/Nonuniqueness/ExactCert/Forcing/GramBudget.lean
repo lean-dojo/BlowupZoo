@@ -44,7 +44,7 @@ All for one example, the November `Q`.
 ## Relations
 
 `coefficientRows`, `rowsOf_compensation` (`ExactCert/Ball/Rows.lean`) and `rowAbsSum`
-(`Exact/Ball/Pairing/RadialRows.lean`) are the ball lane's; `tableAll` is level 8's;
+(`Exact/Ball/Pairing/RadialRows.lean`) are the ball part's; `tableAll` is level 8's;
 `tableWeightNat`, `tableBudget`, `tableWeight_le_of_nat`, `sum_abs_coefficient_le_tableBudget`
 and `GramBudgets` are those of `Exact/Forcing/GramRemainder.lean`. Level 8 has the same three
 checks for its March matrix (`gramQTable_check`, `gramWeightNat_64_le`, `gramWeightNat_one_le`,

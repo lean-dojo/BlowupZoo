@@ -14,6 +14,11 @@ The project is inspired by Terence Tao's [Math 2.0](https://terrytao.wordpress.c
 becoming abundant, we formalize them and write them out in words to understand them more deeply, and to find what
 follows from them.
 
+**Paper.** Our paper
+[*Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations*](https://arxiv.org/abs/2612.04720)
+(arXiv:2612.04720) is about the Lean proof of level 8. Its certificate programs, verification scripts and build logs
+are archived on Zenodo ([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)).
+
 ## What is in BlowupZoo
 
 **The zoo** lists results and open questions with their sources, hypotheses and Lean status. **The ladder** has Lean
@@ -31,8 +36,10 @@ proves, on the ladder and beside it:
   hypothesis for the sentence ([`NavierStokes/Nonuniqueness/`](NavierStokes/Nonuniqueness/README.md)). How it was
   checked, with the commits, commands, axioms and Comparator results, is in
   [`VERIFICATION.md`](NavierStokes/Nonuniqueness/VERIFICATION.md).
-- **Navier–Stokes without a force.** The blowup that Alpöge and Buckmaster claim, on $\mathbb{R}^3$ and on the torus,
-  conditional on a certificate that is not released ([`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md)).
+- **Navier–Stokes without a force.** The blowup that Alpöge and Buckmaster claim, on $\mathbb{R}^3$ and on the torus.
+  The Lean proof is their own Lean package, included with their permission and ported to Lean v4.36.0. Their profile
+  and its certificate have not been released yet, so the fifteen conditions can't be checked in Lean yet
+  ([`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md)).
 - **Elliptic systems and Hilbert's 19th problem.** De Giorgi's 1968 example, in every dimension $n \ge 3$: a weak
   solution of a linear elliptic system with bounded measurable coefficients that is not continuous. So the theorem of
   De Giorgi and Nash, which settled Hilbert's 19th problem for one unknown function, has no analogue for systems. His
@@ -93,15 +100,14 @@ point such as 1/784). With `weak.cega.floatFallback` on, those few are checked i
 constructions, and every certificate passes. There the option changes only the enclosures of real expressions, like
 $\pi^2\le9.8697$; the big certificates are exact integer and rational tests either way.
 
-A second profile, `lake build -R -Kcertificates=fast`, checks the `cega [fast]` certificates with compiled code instead
-of the kernel, and builds into `.lake/build-fast`. `lake build -R -Kcertificates=kernel` returns to the default. A
-theorem proved that way also trusts Lean's compiler and runtime, and `#print axioms` shows one more axiom for each
-compiled check (see SymLean's `TRUST.md`). What these READMEs say about checks in the kernel is about the default
-profile.
+Every certificate, those written `cega [fast]` included, is checked in Lean's kernel. The profile
+`lake build -R -Kcertificates=fast` is still accepted and checks the same way: outside the kernel these certificates
+would run in Lean's interpreter, which is slower here than the kernel (176 s against 9 s on one certificate we timed).
 
 Module texts, `lakefile.lean` and READMEs name the Python scripts and the `scripts/` files that wrote a certificate or
 print its axioms. Those tools are kept out of the public repository, which holds the library only, and no build step
-runs them.
+runs them. The programs that wrote the certificates of level 8, the axiom scripts of `scripts/` and the build and
+Comparator logs of the two machines that checked level 8 are archived on Zenodo ([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)).
 
 ### Inspect the first theorem
 
@@ -143,9 +149,11 @@ PDE analysis, [SymLean](https://lean-dojo.github.io/SymLean/) for symbolic compu
 [FloatLib](https://lean-dojo.github.io/FloatLib/) for verified floating-point and interval arithmetic.
 
 You don't have to take our word for any of this. To check that a Lean solution proves the stated theorems, run a
-[comparator challenge](ComparatorChallenges/README.md#running-a-challenge) in a fresh clone: Comparator replays the
-proof in Lean's kernel and checks the axioms. You'll need Bubblewrap, with `bwrap` on your `PATH`. FWIW, the
-Navier–Stokes challenge is a large build.
+[comparator challenge](ComparatorChallenges/README.md#running-a-challenge) in a fresh clone: Comparator checks the
+statements, the definitions and the axioms, and Lean's kernel checks the proofs in the build. `lake comparator` also
+replays the proofs in the kernel; for the three challenges of level 8 we ran a patched comparator without that replay
+([VERIFICATION.md](NavierStokes/Nonuniqueness/VERIFICATION.md#6-comparator)). You'll need Bubblewrap, with `bwrap` on
+your `PATH`. FWIW, the Navier–Stokes challenge is a large build.
 
 ```sh
 lake exe cache get
@@ -174,7 +182,7 @@ lake comparator --config ComparatorChallenges/NavierStokes.json
 | 6.5 | axisymmetric Euler in a cylinder (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md) | [`Euler.BoundaryBlowup.blowupFromBounds`, `Euler.BoundaryBlowup.stabilityFromBounds`](EulerBlowup/Boundary/Outline.lean) |
 | 7 | forced Navier–Stokes | [`NavierStokes/`](NavierStokes/README.md) | [`NavierStokes.Comparator.navier_stokes_breakdown_R3`, `NavierStokes.Comparator.navier_stokes_breakdown_periodic`](NavierStokes/Comparator/Solution.lean) |
 | 8 | Navier–Stokes nonuniqueness | [`NavierStokes/Nonuniqueness/`](NavierStokes/Nonuniqueness/README.md) | [`NavierStokes.nonuniqueness`](NavierStokes/Nonuniqueness.lean) |
-| 9 | unforced Navier–Stokes (conditional on a certificate that is not released, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html)) | [`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md) | [`NavierStokes.Unforced.breakdown_of_extendedCertificate`, `NavierStokes.Unforced.breakdown_of_cellSystem`, `NavierStokes.Unforced.clay_of_cellSystem`](NavierStokes/Unforced/Outline.lean) |
+| 9 | unforced Navier–Stokes (proved in Lean from a certificate that is not released yet, [the fifteen conditions](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html)) | [`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md) | [`NavierStokes.Unforced.breakdown_of_extendedCertificate`, `NavierStokes.Unforced.breakdown_of_cellSystem`, `NavierStokes.Unforced.clay_of_cellSystem`](NavierStokes/Unforced/Outline.lean) |
 
 </details>
 
@@ -187,7 +195,8 @@ contribute, by hand or with an agent, and the quality passes that every contribu
 
 ## Citing
 
-Cite the original result and any Lean development you use.
+Cite the original result and any Lean development you use. For the proof of level 8, please cite our paper
+[*Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations*](https://arxiv.org/abs/2612.04720) (arXiv:2612.04720) as well.
 
 ```bibtex
 @misc{blowupzoo,
@@ -249,7 +258,7 @@ Cite the original result and any Lean development you use.
   [Giusti and Miranda](https://zbmath.org/?q=an:0155.44501) are stated as later papers report them.
 - Open models did a good part of the work here. We used SAIR's [Open Math Harness](https://openmathmodel.org) with
   Kimi, Inkling and DeepSeek to find and prove some of the equations of the ladder and to write their proofs in words,
-  and Claude Code and Codex for the heavy formalizations. [AI_USAGE.md](AI_USAGE.md) says more.
+  and Claude Code, Codex and ChatGPT for the heavy formalizations. [AI_USAGE.md](AI_USAGE.md) says more.
 - The overlay viewer of the website, which links passages of the papers to their Lean declarations, uses Jack
   McCarthy's [Literature Links](https://github.com/mathlib-initiative/literature-links), with
   [PDF.js](https://github.com/mozilla/pdf.js) and [KaTeX](https://katex.org).

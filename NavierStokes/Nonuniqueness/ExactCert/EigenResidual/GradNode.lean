@@ -88,9 +88,9 @@ The statements are at the nodes of the rows only. That the node bounds give (4.6
 point needs the grid bound for the nine tables and for the nine reflected tables, which is not
 in this module. The threshold and the error `10⁻¹⁴` are not sharp: the largest perturbation
 bound of an entry is about `3.14 · 10⁻¹⁵`, at the entry `(1, 1)` (the same sums of products of
-decimals, evaluated exactly), and the largest node values of a float survey of the lane are
-about `0.03832` for the tables and `0.03740` for the reflected tables, against `0.039` (not a
-proof). The step from a sign in front of the first part to the two differences is written out
+decimals, evaluated exactly), and the largest node values of a floating-point survey of the rows
+are about `0.03832` for the tables and `0.03740` for the reflected tables, against `0.039` (not
+a proof). The step from a sign in front of the first part to the two differences is written out
 in `abs_gradFormula_sub_le`; `EigenResidual.Chain` has it as a private lemma.
 -/
 

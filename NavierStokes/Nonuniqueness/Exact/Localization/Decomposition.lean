@@ -476,8 +476,9 @@ theorem IsBogovskiiShell.isLocalization {B : ℝ → (ℝ^3 → ℝ) → ℝ^3 �
           rw [hsplit]
           ring
 
-/-- **A Bogovskii operator of the shells exists** (the sobolev lane's
-`exists_bogovskii_shell`, in dimension three with the radii `12/13` and `28/13`). -/
+/-- **A Bogovskii operator of the shells exists** (`exists_bogovskii_shell`, staged in
+`Upstream/PDEAtlas/Analysis/Calculus/Bogovskii/Shell.lean`, in dimension three with the radii
+`12/13` and `28/13`). -/
 theorem exists_isBogovskiiShell : ∃ B : ℝ → (ℝ^3 → ℝ) → ℝ^3 → ℝ^3, IsBogovskiiShell B := by
   have h3 : √((3 : ℕ) : ℝ) * (12 / 13) < 28 / 13 := by
     have : √((3 : ℕ) : ℝ) < 7 / 3 := by

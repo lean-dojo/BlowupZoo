@@ -171,7 +171,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 2.5, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-2.5/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-wave/viewer/index.html)
 - [Comparison with the original theorems](https://lean-dojo.github.io/BlowupZoo/sheets/level-2.5.pdf)
 - [Level 2.5 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-2.5.html)
 - [Previous level: the heat equation with a quadratic source](../Heat/README.md)

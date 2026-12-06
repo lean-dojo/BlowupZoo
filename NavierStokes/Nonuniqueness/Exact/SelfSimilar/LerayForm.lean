@@ -56,9 +56,10 @@ everywhere exactly when the other does.
 
 ## Relations
 
-Uses PDEAtlas's `NavierStokes.lerayProjection_advective_ae_eq` and the regularity lane's
-`smoothProfile_spec`, `smoothProfile_bounds`, `memLp_four_bounded_smoothProfile`;
-`nearField_lerayProjection_ae` there is the same step for the near field.
+Uses PDEAtlas's `NavierStokes.lerayProjection_advective_ae_eq` and `smoothProfile_spec`,
+`smoothProfile_bounds`, `memLp_four_bounded_smoothProfile` (`Exact/Regularity/Smoothness.lean`);
+`nearField_lerayProjection_ae` (`Exact/Regularity/FarFieldAsymptotics.lean`) is the same step
+for the near field.
 `navierStokes_selfSimilar_iff` of `Exact.Setting` is the pressure form.
 
 ## What stays open

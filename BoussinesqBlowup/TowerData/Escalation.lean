@@ -203,13 +203,13 @@ theorem esc_gap (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho N Λ β steer gammaH
     linarith
   have hEa := hE.a
   have hmain : 67 + (2.5 + 3.17 * ((n : ℝ) - 1)) * Real.log (frakA n) + 1.5 * |Real.log κ| ≤
-      Real.log (rho (n + 1)) := by grind
+      Real.log (rho (n + 1)) := by linarith [abs_nonneg (Real.log κ)]
   have hexp : (2.5 : ℝ) ≤ 2.5 + 3.17 * ((n : ℝ) - 1) := by
     have : (1 : ℝ) ≤ n := by exact_mod_cast hn
     nlinarith
   have hgap : Real.exp 67 * frakA n ^ (2.5 + 3.17 * ((n : ℝ) - 1)) ≤ rho (n + 1) := by
     have h2 : 67 + (2.5 + 3.17 * ((n : ℝ) - 1)) * Real.log (frakA n) ≤ Real.log (rho (n + 1)) := by
-      grind
+      linarith [abs_nonneg (Real.log κ)]
     have h3 := Real.exp_le_exp.2 h2
     rw [Real.exp_add, Real.exp_log hρpos] at h3
     rw [Real.rpow_def_of_pos hAp, mul_comm (Real.log (frakA n))]
@@ -455,7 +455,8 @@ theorem beta_tendsto_zero_esc_aux (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho : 
     have hlogA1 : Real.log (frakA (n + 1)) = Real.log (frakA n) + Real.log (rho (n + 1)) := by
       rw [hgl.mult (n + 1) (by omega), Nat.add_sub_cancel, Real.log_mul (hA n).ne' hρ.ne']
     have h14 : Real.log (frakA (n + 1)) ≤ 1.4 * Real.log (rho (n + 1)) := by rw [hlogA1]; linarith
-    have h5n : (5 * ((n + 1 : ℕ) : ℝ) + 1) ≤ 0.1434 * Real.log (rho (n + 1)) + 11 := by grind
+    have h5n : (5 * ((n + 1 : ℕ) : ℝ) + 1) ≤ 0.1434 * Real.log (rho (n + 1)) + 11 := by
+      push_cast; linarith
     have hlogA10 : 0 ≤ Real.log (frakA (n + 1)) :=
       Real.log_nonneg (by have := hlin (n + 1); push_cast at this; linarith)
     rw [Real.rpow_two] at f1

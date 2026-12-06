@@ -38,9 +38,9 @@ No theorem of interest. The file checks that a constant cannot be registered twi
 attributes refuse an unknown constant, a constant without meaning in Lean, a statement that is
 no bound, a hypothesis that is neither a bound nor a relation, a theorem that rests on `sorryAx`,
 a condition without meaning in Lean and a conclusion that is not the condition; that a tag of a
-theorem whose certificate ran as compiled code (the fast certificate profile) is left out with a
-message, and that the propagation proves its side conditions in the kernel when the option of
-that profile is set; the table of
+theorem whose certificate ran as compiled code (`cega.nativeCertificates`) is left out with a
+message, and that the propagation proves its side conditions in the kernel when that option
+is set; the table of
 `#constants` before and after `propagate_constants`, with `toy.b ≤ 3/5`, `toy.c ≥ 17/20` (at
 `p = 1`), `toy.g ≤ 1/4`, `toy.n ≥ 50/3` and the conditions `toyB < toyC` and `toy.room` with
 margin `1/4`; that these theorems rest on the standard axioms only (`#constants_axioms`); that a
@@ -332,7 +332,7 @@ p = 1
         (first.getObjVal? k).toOption.isSome
       IO.println (Lean.Json.arr (keys.toArray.map Lean.Json.str)).compress
 
-/-! ## The fast certificate profile -/
+/-! ## Certificates checked by compiled code -/
 
 /-- A fourth invented quantity. -/
 noncomputable def toyF : ℝ := 1 / 7
@@ -342,13 +342,13 @@ register_constant toy.f "an invented quantity with a certificate checked by comp
 register_constant toy.h "twice toy.f" upper := 2 * toyF
 
 set_option cega.nativeCertificates true in
-/-- A value of `toy.f` whose certificate runs as compiled code, as in the fast profile. -/
+/-- A value of `toy.f` whose certificate runs as compiled code. -/
 theorem toyF_le_compiled : toyF ≤ 1 / 6 := by
   unfold toyF
   cert_close
 
 /--
-info: `Constants.Tests.toyF_le_compiled` rests on certificates checked by compiled code (the fast certificate profile), so its tag is left out: the web of constants is certified in the kernel profile
+info: `Constants.Tests.toyF_le_compiled` rests on certificates checked by compiled code (`cega.nativeCertificates`), so its tag is left out: the web is certified in the kernel
 -/
 #guard_msgs in
 attribute [bounds toy.f] toyF_le_compiled

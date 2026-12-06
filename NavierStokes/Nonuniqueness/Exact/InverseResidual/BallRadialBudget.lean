@@ -58,7 +58,7 @@ splits into three kinds of pairs.
 
 `inverseRadialBound`, `inverseTermAmp`, `inverseTermRate` (`BallRadialTerms.lean`); level 8's
 `abs_integral_mul_mul_sin_le`, `integral_sq_mul_sin_le_two`, `abs_thetaMode_le`,
-`sum_mul_weight_le`, `sum_sum_sum_weight_le`, `evenRate_le`; this lane's
+`sum_mul_weight_le`, `sum_sum_sum_weight_le`, `evenRate_le`; this library's
 `Expansion.integral_gramAngularTerm_sq_le`, `Expansion.gramTermWeight`,
 `Expansion.sum_gramTermWeight_le`, `evenMode_rate_add_le`, `evenPsi_gramAmplitude_le`,
 `gramBudgets_compensation`. The third part is the bound of

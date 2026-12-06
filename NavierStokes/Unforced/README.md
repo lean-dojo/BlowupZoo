@@ -10,9 +10,9 @@ on $\mathbb{R}^3$ and on the torus, with viscosity $\nu\gt 0$ and no force, have
 
 Their proof has an analytic part and a computer-assisted part. The analytic part shows that a certificate, an approximate solution that satisfies explicit inequalities, gives the profile of a blowup that repeats itself at smaller and smaller scales, and that such a profile rules out global smooth solutions. The computer-assisted part is the certificate itself, whose conditions, the paper says, were checked with interval arithmetic outside Lean.
 
-The Lean code of this level is the authors' own package. It formalizes the analytic part and takes the computer-assisted part as a hypothesis, the existence of a **certificate**. So its theorems are implications, and BlowupZoo counts the result as **formalized conditionally on a certificate that is not released**, not as formalized. The certificate of the paper is not public yet, Lean has checked none of its conditions, and the claim is not checked.
+The Lean proof of this level is the authors' own package, included with their permission and ported to Lean v4.36.0. It formalizes the analytic part, from a **certificate** to the breakdown. Their profile and its certificate have not been released yet, so the fifteen conditions can't be checked in Lean yet, and the claim is not checked. BlowupZoo counts the result as **proved in Lean from a certificate that is not released yet**, not as formalized.
 
-What it does give us is an exact list of what's still missing. Every arrow from a certificate to the two breakdown statements is a theorem of Lean, and the conditions of a certificate are written out one by one. Applied to data that Lean has checked, the theorem from a cell system would give the alternatives (C) and (D) of the Clay problem with zero force, with no hypothesis left.
+What it does give us is an exact list of what's still missing. Every arrow from a certificate to the two breakdown statements is a theorem of Lean, and the conditions of a certificate are written out one by one. Applied to data that Lean has checked, the theorem from a cell system would give the alternatives (C) and (D) of the Clay problem with zero force, outright.
 
 ## What we prove
 
@@ -66,7 +66,7 @@ Each hypothesis is a proposition that Lean does not prove. No instance of any of
 | [`ExtendedCertificateHypothesis`](Cert/ExtendedStatement.lean#L498) | The second form, `IsExtendedCertificate` (82 conditions). In this form the approximate profile is once continuously differentiable with a weak second derivative, the parameters range over a box in some coordinates and a ball in the others, the coercive estimate is made about a model profile near the approximate one, and the slope conditions are replaced by conditions on adjoint fields. Six of the conditions are estimates for every field of a class: four for every perturbation and two for every stationary field. Lean proves no implication between the two forms of a certificate. |
 | [`CellLayerSystem.CellSystemCondition`](CertCell/StatementDefs.lean#L6424) | Data of seven kinds on a mesh of cells (cell layer data, which contain the data of an extended certificate; instance data; a cell calculus entry; a tree entry; cell layer entries; coercive numbers; reduction entries) with fifteen conditions. No condition is an estimate for every field of a class: in summary they are inequalities between numbers, comparisons of matrices, identities between polynomials, bounds at every point of a set, bounds for integrals of the given functions, and regularity and bookkeeping conditions. This is the form that a check of a released certificate has to discharge. |
 
-The page [What the unforced Navier–Stokes blowup assumes](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html) lists the conditions of a certificate one by one.
+The page [The fifteen conditions of the certificate, one by one](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html) lists the conditions of a certificate one by one.
 
 ## Comparison with the original result
 
@@ -184,8 +184,8 @@ To build this part of the library:
 
 ## Further reading
 
-- [Proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-alpoge-buckmaster-navier-stokes/viewer/index.html): the proof of the implications, step by step
+- [Proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-alpoge-buckmaster-navier-stokes/viewer/index.html): the proof from a certificate, step by step
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-9.pdf)
 - [Level 9 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-9.html)
-- [What the unforced Navier–Stokes blowup assumes](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html): the conditions of a certificate, one by one
+- [The fifteen conditions of the certificate, one by one](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html): the conditions of a certificate in its three forms
 - [Previous level: nonuniqueness for the Navier–Stokes equations](../Nonuniqueness/README.md)

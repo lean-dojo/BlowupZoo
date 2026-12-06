@@ -61,7 +61,7 @@ certificate, used as they are. `FactorSpec` is level 8's. This module is the twi
   and second stages between factors by naming them (here there would be 9 first and 13 second
   stages for the 29 factors). Naming them has little to gain: formed in one declaration, the 29
   rows of the row 929 take 3.3 s in the kernel, against 9.9 s in all when each is formed in a
-  declaration of its own (scratch modules, 2026-11-27), so the kernel shares work between the
+  declaration of its own (measured in test modules), so the kernel shares work between the
   factors of a row. A change of `eigenRow` would change every row check of the family.
 * That `FactorSpec.approx` of a factor is the value of its table with the stored modes (the
   twins of `ThetaTables.Sound.form_*` and of `approxEval_*`), and the facts about `OddTables`

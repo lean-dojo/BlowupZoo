@@ -1,17 +1,17 @@
 # Verification summary: the Lean proof of Theorems 1 and 2 of Hou, Wang and Yang
 
 This is the record of how the Lean proof was checked, for the paper *Formalizing Leray–Hopf Nonuniqueness for the
-Unforced Navier–Stokes Equations* (R. J. George, C. Yang, P. Song, T. Y. Hou and A. Anandkumar) and its readers. The paper formalized is T. Y. Hou, Y. Wang and C. Yang, *Nonuniqueness
+Unforced Navier–Stokes Equations* (R. J. George, C. Yang, P. Song, T. Y. Hou and A. Anandkumar,
+[arXiv:2612.04720](https://arxiv.org/abs/2612.04720)) and its readers. The paper formalized is T. Y. Hou, Y. Wang and C. Yang, *Nonuniqueness
 of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation*, arXiv:2509.25116v3, cited below as
-HWY. 1 December 2026; the clean rebuild from a fresh clone was added on 2 December 2026.
+HWY. 1 December 2026; the clean rebuild from a fresh clone was added on 2 December 2026, and the build and the axioms
+of the release of 6 December 2026 on 6 December 2026.
 
 Our paper prints no commands, so they are collected here: the final revision and its dependencies, the November
 numerical inputs, the build and its result, the printed axiom dependencies of the final theorems, and the Comparator
 checks, given separately for the November construction, for the determinant construction and for Theorems 1 and 2
 as HWY print them. Everything reported
-here comes from the default build profile, in which Lean's kernel checks every proof and every certificate. The
-optional faster profile (`-Kcertificates=fast`, which evaluates the `cega [fast]` certificates with compiled code and
-adds axioms for that code) was not used for any result below.
+here comes from the default build profile, in which Lean's kernel checks every proof and every certificate.
 
 ## 1. The theorems and the declarations that prove them
 
@@ -73,8 +73,21 @@ U, v and λ.
 | Mathlib | github.com/leanprover-community/mathlib4 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0) |
 | Lean | github.com/leanprover/lean4 | v4.36.0 (`lean-toolchain`: `leanprover/lean4:v4.36.0`) |
 
-Below, "this commit" is that BlowupZoo commit. The commits on top of it change only this file. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
+Below, "this commit" is that BlowupZoo commit, and every result below is for this commit with the packages of the
+table, unless it says otherwise. `lake-manifest.json` at that commit pins these packages and the ones Mathlib depends on (batteries, aesop, Qq,
 ProofWidgets4, plausible, import-graph, LeanSearchClient, lean4-cli).
+
+The commits on top of it change documentation (this file, READMEs, NOTICE, `CITATION.cff`, module texts and file
+headers), add the Comparator configuration `DeGregorioBlowupExtended.json`, change the text of one message of
+`Constants` with its test, and change the `fast` profile of `lakefile.lean`, which now checks every certificate in the
+kernel like the default profile. One of them, on 3 December 2026, replaces sixteen `grind` steps in ten modules of
+levels 5 and 6 by `add_le_add`, `ring` and `linarith`, with the same statements:
+`BoussinesqBlowup/TowerData/Escalation.lean`, `EulerBlowup/Tower/BaseRun/RunFacts/SlotBox.lean` and eight modules of
+`BoussinesqBlowup/Original/` and `Euler/Original/`. None of these ten modules is in the closure of Theorems 1 and 2 or
+of the determinant construction. Another removes `ExactCert/EigenResidual/EigenRows.lean`, a module that only
+imported six modules of data rows, whose three importers now import the six directly. No statement or proof of the
+closure of Theorems 1 and 2 changed. The later commits of December 2026 also move the pins to FloatLib 4.3.0 and to
+the SymLean and PDEAtlas of December 2026. The default profile, which every result below uses, is unchanged.
 
 We checked the proof on two Linux machines. Machine 1 built and checked a working tree of BlowupZoo, and machine 2
 built a fresh clone of this commit (Section 4). The working tree's Lean sources,
@@ -82,7 +95,9 @@ built a fresh clone of this commit (Section 4). The working tree's Lean sources,
 out at the commits of the table (in the PDEAtlas checkout one script of its website,
 `Blueprint/Tools/optimize-site.mjs`, was an older copy; no Lean file differs). The working tree also has our Python
 generators and tool scripts, among them the axiom scripts quoted in Section 5; the public repository leaves them
-out, since it holds the library only.
+out, since it holds the library only. They are in the Zenodo archive of our paper ([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)), with the build
+and Comparator logs of both machines: the programs that the module texts of level 8 name are in its folder
+`generation/NavierStokes/Nonuniqueness/Computation/`, and the scripts in `verification/scripts/`.
 
 ## 3. The November numerical inputs
 
@@ -127,8 +142,7 @@ lake build NavierStokesNonuniqueness        # the determinant construction
 
 Neither library is a default target, so a plain `lake build` leaves them out. No `-K` option is given, so the
 certificate profile is the default `kernel`: every certificate, those written `cega [fast]` included, is checked by
-the kernel, and the build writes into `.lake/build` (the fast profile would write into `.lake/build-fast`, which our
-tree does not have). The certificate libraries are compiled with warnings as errors, so a `sorry` stops the build.
+the kernel, and the build writes into `.lake/build`. The certificate libraries are compiled with warnings as errors, so a `sorry` stops the build.
 
 ### Machine 1: the build of the working tree
 
@@ -222,6 +236,19 @@ constructions included, and every certificate passed. At this commit we compiled
 real-expression enclosures again in both modes, and they pass in both: 103.1 seconds of user time in the default
 mode and 101.8 seconds with binary64, on machine 1; a second run gave 93.3 and 94.1 seconds.
 
+### The release of 6 December 2026
+
+The release of 6 December 2026 is the commit of `main` that carries this version of this file. Its Lean sources are
+those of the commit of Section 2 with the changes listed there, and its `lake-manifest.json` pins PDEAtlas
+`69b65dd04186182aa355898ce14a82f2ba3a8834` and SymLean `27d1ee4cf3ecfca6255ab19679a7850be10caa10` (both of
+5 December 2026) and FloatLib `cae852a3ad458573386ec4574c0a46960fb5ac30` (tag v4.3.0), with Mathlib and Lean as in
+Section 2. We built it on machine 1 in the same working tree, with every package checked out at its pinned commit and
+none of them changed, again as a sequence of `lake build` calls of all 68 libraries in the default profile (Lake
+compiles again only what changed). The last call ran from 5 December 2026, 17:29 UTC, to 6 December 2026, 09:13:21
+UTC (15 h 43 min) and ended with `Build completed successfully (73765 jobs)` and exit code 0. Then
+`lake build --no-build` over all 68 libraries reported `All targets up-to-date (73765 jobs)`, so every module was
+compiled from the sources of this release.
+
 ## 5. Axioms
 
 At this commit (1 December 2026, 10:58 UTC, machine 1) the `#print axioms` lines of Section 8 print the following.
@@ -259,15 +286,25 @@ commit (1 December 2026):
 `#print axioms` follows every constant that a proof uses, the certificates and the data included, down to Lean's
 primitives, so each line covers the whole proof of its theorem. `propext`, `Classical.choice` and `Quot.sound` are
 the three standard axioms of Lean and Mathlib. An incomplete proof anywhere below would add `sorryAx`, and a
-certificate accepted by compiled code (the fast profile, or `native_decide`) would add an axiom for that code.
+certificate accepted by compiled code (SymLean's option `cega.nativeCertificates`, or `native_decide`) would add an
+axiom for that code.
 
 Our axiom scripts (46 scripts, 14,034 theorems: the intermediate results of both constructions, among them Sections
 2 to 4 of HWY, the assembly, the certificates of every display and the data, and those of the other levels of the
 repository) printed nothing but these three axioms, and for some theorems none, at this commit on 1 December 2026.
-The scripts are tools and are not in the public repository. Section 8
+The scripts are tools and are not in the public repository; the Zenodo archive has them, in
+`verification/scripts/`. Section 8
 gives the lines for the final theorems.
 
+At the release of 6 December 2026 (Section 4), after its build, the nine lines of Section 8 printed exactly the output
+quoted at the head of this section, and the same 46 axiom scripts, over the same 14,034 theorems, again printed
+nothing but these three axioms, and for some theorems none (6 December 2026, machine 1).
+
 ## 6. Comparator
+
+We ran Comparator on 1 December 2026 at the commit `5fc473b5a` of Section 2, and the independent kernels nanoda and
+con-ron on 3 December 2026 at the revision of that day that replaced the `grind` steps (end of this section); we did
+not run them again for the release of 6 December 2026.
 
 Comparator (github.com/leanprover/comparator) builds a statement file that imports only Mathlib, and the solution
 module, in a sandbox, and exports both with lean4export. It then checks that the solution proves the theorems named
@@ -358,10 +395,15 @@ those two theorems themselves. Its axioms, printed at this commit (Section 5):
 
 It ran in the same working tree and the same way as the other two.
 
-The other challenges of the repository, none of which concerns this paper, were checked on the same tree on
-1 December 2026: `lake comparator`, with its full kernel replay, passes on all 14 of their configurations and on
-`DeGregorioBlowupExtended.statement.json` (16:36 to 17:34 UTC), which the patched comparator also passes without the
-replay (08:09 to 08:13 UTC).
+The other challenges of the repository, none of which concerns this paper, were checked on the same tree, at this
+commit, on 1 December 2026. `lake comparator`, with its full kernel replay, passes on all fifteen of their
+configurations (16:36 to 17:34 UTC): the fourteen `<Challenge>.json` of that day and DeGregorioBlowupExtended, which it ran from
+`DeGregorioBlowupExtended.statement.json`, since it does not read `kernel_replay`. The patched comparator also passes
+DeGregorioBlowupExtended without the replay (08:09 to 08:13 UTC). `DeGregorioBlowupExtended.json`, the same
+configuration without the key, was added later. The commit of 3 December 2026 that replaced `grind` steps changed
+proofs in the closures of BoussinesqBlowup and EulerBlowup after these runs. On 3 December 2026, at that later
+revision, the same fourteen also passed Lean's independent kernels nanoda and con-ron
+(`ComparatorChallenges/README.md`); DeGregorioBlowupExtended has not been run through them yet.
 
 ## 7. The determinant construction
 

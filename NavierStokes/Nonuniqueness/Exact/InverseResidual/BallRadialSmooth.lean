@@ -23,7 +23,7 @@ bounded?
 `r` times a frame component of `P_a + Q ψ̄_a` on the meridian is a finite sum of products of a
 function of `r` and a function of `θ`. The table part has one term for each coefficient,
 `22 c_{k m l} cos β cos 2mβ · Θ_{k,l}(θ)` with `β = arctan (r / 22)`; the part of `Q ψ̄_a` has
-the terms of this lane's separation of the rows of `Q c`, times `r`. So the radial function is
+the terms of this library's separation of the rows of `Q c`, times `r`. So the radial function is
 a finite sum over the pairs of terms of a product of two radial factors and a constant, the
 integral of the two angular factors against `sin θ`. Every radial factor is smooth, hence the
 sum is. This is the proof of the smoothness of the Gram integrand of `⟨Q ψ̄_a, Q ψ̄_b⟩`, with

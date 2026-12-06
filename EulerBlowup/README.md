@@ -165,7 +165,7 @@ To build this part of the library:
 
 ## Further reading
 
-- [The ladder notes of level 6, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/ladder-level-6/viewer/index.html)
+- [The proof in words, with the Lean side by side](https://lean-dojo.github.io/BlowupZoo/overlay/informal-euler-forced/viewer/index.html)
 - [Comparison with the original theorem](https://lean-dojo.github.io/BlowupZoo/sheets/level-6.pdf)
 - [Level 6 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-6.html)
 - [The entry of the zoo](https://lean-dojo.github.io/BlowupZoo/zoo/euler-forced.html)

@@ -57,8 +57,8 @@ November table is in `ExactCert/Ball/`.
 
 ## What stays open
 
-Level 8 keeps its own copies of the statements proved here, because its files are not edited.
-They should become the case `g = gAt` when the two proofs are merged.
+Level 8 keeps its own copies of the statements proved here, so that the released proof stays as
+published. Their content is the case `g = gAt` of the statements here.
 -/
 
 @[expose] public section

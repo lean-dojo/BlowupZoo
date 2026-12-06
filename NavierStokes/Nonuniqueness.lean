@@ -30,9 +30,9 @@ unstable eigenvalue of the exact profile. Together they give a split of the exac
 (`NonuniquenessCertificates.exists_isExactCorrectionSplit`).
 
 From the certificates:
-- `hasUnstableCorrection_of_certificates`: Theorem 2 with the bounds of Proposition 1, the radii
-  `r₀`, `r₁` for the part `U₁` and the map-norm bounds `G^U r₀`, `G^U_∞ r₀`, `G^U_∇ r₀` for the
-  finite-rank part `U₂`;
+- `hasUnstableCorrection_of_certificates`: the existence part of Theorem 2 (determinant
+  construction) with the bounds of Proposition 1, the radii `r₀`, `r₁` for the part `U₁` and the
+  map-norm bounds `G^U r₀`, `G^U_∞ r₀`, `G^U_∇ r₀` for the finite-rank part `U₂`;
 - `unstableProfileOfCertificates`: the smooth exact profile, its Riesz pressure and the angular
   datum of the frozen candidate form an `UnstableProfile`;
 - `nonuniqueness_of_certificates`: Theorem 1, `NavierStokes.Nonuniqueness.Statement`.
@@ -83,24 +83,22 @@ module. `Eigenvalue.exists_unstable_eigen_mem_Ioo` also locates an unstable eige
 The numerical data are the binary64 words of the files of the authors' repository
 [HouGroup2026/3d-navier-stokes-nonuniqueness](https://github.com/HouGroup2026/3d-navier-stokes-nonuniqueness/tree/615ee6f3eca3abad7b5814fe9334bcd80bea0328)
 at commit `615ee6f3eca3abad7b5814fe9334bcd80bea0328`. That repository has no license file, and
-its data are embedded with recorded provenance: each folder of extracted words has a
-`provenance.json` with the digests of its files, `Computation/Spectral/source-data.json` records
-the SHA-256 of the 48 source files the programs read, and `Computation/profile-source.json`
-(written by `Computation/Compensation/inspect-profile.py`) the input mapping of `UP.mat`. Lean
-decodes each word as an exact dyadic rational and never reads the MAT files. That the tracked
-words are the source's is checked outside the build:
-`Computation/Compensation/extract-word-inputs.py --check`, with `--kind bessel-zeros` or
-`--kind ball-eigenvectors`, recomputes the digests of the ball tables, and with
-`--source` also regenerates them from the pinned source;
-`Computation/Closure/freeze-parameters.py` compares the words of the candidate with `UP.mat` bit
-for bit.
+its data are embedded with recorded provenance: each folder of extracted words (`Profile/Data/`,
+`Ball/Data/` and the `Data/` folders of `Computation/`) has a `provenance.json` with the digests
+of its files. Lean decodes each word as an exact dyadic rational and never reads the MAT files.
 
-`Computation/` holds the Python programs that extract the words, compute in floating point the
-refined candidate (`RefinedProfile/`), the ball eigenpairs (`BallEigenpairs/`) and
-the finite-rank fields (`FiniteRank/`, `Shifted/`), freeze the certificate parameters
-(`Closure/freeze-parameters.py`) and write the generated certificate modules. Their output is
-untrusted input: every table, row and bound they propose is checked by Lean, the `cega [fast]`
-checks in the kernel in the default build.
+`Computation/` holds data only, `.hex` and `.json` files that Python programs wrote: the refined
+candidate (`RefinedProfile/`), the finite-rank fields (`FiniteRank/`, `Shifted/`) and the inputs
+and certificates of the determinant route (`Determinant/`). They are untrusted input: every
+table, row and bound they propose is checked by Lean, the `cega [fast]` checks in the kernel in
+the default build. The programs are in the folder `NavierStokes/Nonuniqueness/Computation/` of
+the Zenodo archive of the paper (https://doi.org/10.5281/zenodo.24760820): the extraction of the
+words and its checks against the source (`Compensation/extract-word-inputs.py --check`, and
+`Closure/freeze-parameters.py`, which compares the words of the candidate with `UP.mat` bit for
+bit and freezes the certificate parameters), the floating-point computation of the refined
+candidate, the ball eigenpairs and the fields, and the generators of the certificate modules.
+The records of the 48 source files (`Spectral/source-data.json`) and of the input mapping of
+`UP.mat` (`profile-source.json`) are there too.
 -/
 
 @[expose] public noncomputable section
@@ -152,8 +150,9 @@ theorem NonuniquenessCertificates.exists_isExactCorrectionSplit
   exists_isExactCorrectionSplit_of_certificates F h.scale_pos h.profile h.norm_massCLM_le
     h.norm_representative_le h.gradientNorm_le
 
-/-- **Theorem 2 of Hou, Wang and Yang from the certificates.** The exact profile is
-`Ū + U₁ + U₂` with `‖U₁‖_{L²} ≤ r₀`, `‖∇U₁‖_{L²} ≤ r₁` and the finite-rank part bounded by
+/-- **The existence part of Theorem 2 of Hou, Wang and Yang from the certificates**
+(determinant construction). The exact profile is `Ū + U₁ + U₂` with `‖U₁‖_{L²} ≤ r₀`,
+`‖∇U₁‖_{L²} ≤ r₁` and the finite-rank part bounded by
 `‖U₂‖_{L²} ≤ G^U r₀`, `|U₂| ≤ G^U_∞ r₀`, `|∇U₂| ≤ G^U_∇ r₀`; it is an even axisymmetric weak
 profile, and its linearization has an unstable eigenvalue with an odd axisymmetric
 eigenfunction. -/
@@ -233,9 +232,11 @@ and the angular datum of the frozen candidate. -/
 def unstableProfile : UnstableProfile :=
   unstableProfileOfCertificates nonuniquenessCertificates
 
-/-- **Theorem 2 of Hou, Wang and Yang** with the bounds of Proposition 1: the radii `r₀`, `r₁`
-for the part `U₁` of the correction and `G^U r₀`, `G^U_∞ r₀`, `G^U_∇ r₀` for its finite-rank
-part `U₂`. -/
+/-- **The existence part of Theorem 2 of Hou, Wang and Yang** (determinant construction), with
+the bounds of Proposition 1: the radii `r₀`, `r₁` for the part `U₁` of the correction and
+`G^U r₀`, `G^U_∞ r₀`, `G^U_∇ r₀` for its finite-rank part `U₂`. The far field (1.13) of
+Theorem 2 is not part of it; `Exact.November.exists_profileEigenpair` proves Theorem 2 with
+(1.13) for the November profile. -/
 theorem hasUnstableCorrection :
     HasUnstableCorrection frozenCandidate.cartesianVelocity Frozen.r0 Frozen.r1
       ((Frozen.mapNorm : ℝ) * Frozen.r0) ((Frozen.pointwiseMapNorm : ℝ) * Frozen.r0)

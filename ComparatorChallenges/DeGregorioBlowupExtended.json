@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.DeGregorioBlowupExtended",
+  "solution_module": "DeGregorio.Comparator.Extended",
+  "enable_nanoda": false,
+  "theorem_names": [
+    "DeGregorioBlowup.deGregorio_blowup_extended"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
