@@ -187,5 +187,5 @@ The replaced steps are the library `NavierStokesOriginal`, which is not part of 
 - [Level 7 on BlowupZoo](https://lean-dojo.github.io/BlowupZoo/ladder/level-7.html)
 - [The proof graph, with its notes](https://lean-dojo.github.io/BlowupZoo/proofs/openai-navier-stokes/notes.html)
 - [What changes the blowup](https://lean-dojo.github.io/BlowupZoo/proofs/openai-navier-stokes/what-changes.html): the questions that the further libraries answer
-- [Previous level: the Boussinesq equations with a boundary](../BoussinesqBlowup/Boundary/README.md) and [the Euler equations in a cylinder](../EulerBlowup/Boundary/README.md)
+- [Previous level: the Boussinesq equations with a boundary](../BoussinesqBlowup/Boundary/README.md) and [the axisymmetric Euler equations in a cylinder](../EulerBlowup/Boundary/README.md)
 - [Next level: nonuniqueness of Leray–Hopf solutions](Nonuniqueness/README.md)

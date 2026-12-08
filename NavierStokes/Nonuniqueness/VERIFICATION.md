@@ -4,8 +4,9 @@ This is the record of how the Lean proof was checked, for the paper *Formalizing
 Unforced Navier–Stokes Equations* (R. J. George, C. Yang, P. Song, T. Y. Hou and A. Anandkumar,
 [arXiv:2612.04720](https://arxiv.org/abs/2612.04720)) and its readers. The paper formalized is T. Y. Hou, Y. Wang and C. Yang, *Nonuniqueness
 of Leray–Hopf solutions to the unforced incompressible 3D Navier–Stokes Equation*, arXiv:2509.25116v3, cited below as
-HWY. 1 December 2026; the clean rebuild from a fresh clone was added on 2 December 2026, and the build and the axioms
-of the release of 6 December 2026 on 6 December 2026.
+HWY. 1 December 2026; the clean rebuild from a fresh clone was added on 2 December 2026, the build and the axioms
+of the release of 6 December 2026 on 6 December 2026, and the checks of 8 December 2026 (Comparator, a second
+replay, the dependency closure of Theorems 1 and 2, and the theorems with every exponent) on 8 December 2026.
 
 Our paper prints no commands, so they are collected here: the final revision and its dependencies, the November
 numerical inputs, the build and its result, the printed axiom dependencies of the final theorems, and the Comparator
@@ -23,9 +24,9 @@ None of these declarations has a hypothesis. The first five are in the namespace
 |---|---|---|---|
 | `November.numericalBounds` | The record `NumericalBounds` (`Exact/Candidates/Printed.lean`): the displays (4.65) to (4.72) and (4.74) to (4.87) of HWY Section 4.5.1 and the bound Θ_s^v ≤ 33.6 of Section 4.5.3, as statements about the November fields. (4.73) is a separate theorem, proved for every field of its class and not only for the data. | Section 6 | hand, display by display (README of `NavierStokes/Nonuniqueness/Exact/`) |
 | `November.exists_profileEigenpair` | HWY Theorem 2 with Propositions 1 and 2, near the November data: a weak solution (Ũ, ṽ, λ̃) of (1.12) with λ̃ < 0, Ũ smooth with the far field (1.13), ṽ ≠ 0, ‖U‖_{L²} ≤ 2(1 + 4.29)ε_U/a^U and ‖v‖_{L²} + \|λ\| ≤ 1700(ε_v + ε_U). | Section 4 | hand |
-| `November.exists_profileEigenpair_sharp` | The same for the same U, v and λ, and moreover the sharper bounds of HWY Section 4.5: ‖U‖_{L²} < 0.000487 (4.95), ‖∇U‖_{L²} < 0.000445 (4.96), \|λ\| < 0.00243 (4.103) and λ̃ = λ̄ + λ < −0.1106 (Step 6, p. 47). In `Exact/Candidates/SharpBounds.lean`. | Theorem 4.3 | hand |
+| `November.exists_profileEigenpair_sharp` | There exist U, v and λ with every conclusion of `exists_profileEigenpair` and moreover the sharper bounds of HWY Section 4.5: ‖U‖_{L²} < 0.000487 (4.95), ‖∇U‖_{L²} < 0.000445 (4.96), \|λ\| < 0.00243 (4.103) and λ̃ = λ̄ + λ < −0.1106 (Step 6, p. 47). In `Exact/Candidates/SharpBounds.lean`. | Theorem 4.3 | hand |
 | `November.exists_lerayHopfFamily_bogovskii` | HWY Theorem 1 with its last sentence, along the original arguments, for the datum built from the far field of the November profile: infinitely many distinct suitable Leray–Hopf solutions, none of which satisfies (1.3) on any [0, T), T > 0. | Theorem 2.1, with clause (iv) | hand |
-| `November.nonuniqueness` | The proposition `NavierStokes.Nonuniqueness.Statement` of the independent statement file `ComparatorChallenges/NavierStokesNonuniqueness.lean`: HWY Theorem 1 without its last sentence, asking more than the printed words in three clauses (u_n(0) = u_in almost everywhere, the mixed norms also for infinite exponents, the datum in L^q also for q < 1); of the three, only the infinite exponents add mathematical content, since the exponents below one follow from the compact support of the datum and the initial value only fixes the representative at t = 0. Proved by the November route. | Listing 1 | Comparator, November configuration (Section 6) |
+| `November.nonuniqueness` | The proposition `NavierStokes.Nonuniqueness.Statement` of the independent statement file `ComparatorChallenges/NavierStokesNonuniqueness.lean`: HWY Theorem 1 without its last sentence, asking more than the printed words in three clauses (u_n(0) = u_in almost everywhere, the mixed norms also for infinite exponents, the datum in L^q also for q < 1); of the three, only the infinite exponents add mathematical content, since the exponents below one follow from the compact support of the datum and the initial value only fixes the representative at t = 0. The profile and the eigenpair of Theorem 2 come from the November data as in HWY. The step from them to the solutions is `Statement.of_unstableProfile`, the theorem of the determinant construction for every unstable profile, and not Section 2.2 of HWY. Section 2.2 is the route of `November.exists_lerayHopfFamily_bogovskii`, and the challenge NavierStokesNonuniquenessExact is the Comparator check of a theorem derived from it (Section 6). | Listing 1 | Comparator, November configuration (Section 6) |
 | `NavierStokes.nonuniqueness` | The same proposition, proved by the determinant construction with its own data (Section 7). | Listing 1, Section 5 | Comparator, determinant configuration (Section 6) |
 | `NavierStokes.Nonuniqueness.Exact.prodiSerrinUniqueness` | The uniqueness theorem of Prodi and Serrin for Definition 1: a Leray–Hopf solution on ℝ³ × [0, T) with (1.3) agrees almost everywhere with every Leray–Hopf solution with the same datum. With it, `NavierStokes.Nonuniqueness.LerayHopfFamily.not_isProdiSerrin` gives the failure of (1.3) at T = 1 for every datum and sequence of solutions with the other clauses of Theorem 1. | Section 2 | hand |
 
@@ -56,11 +57,18 @@ Theorem 2. Where the printed words leave a choice the statements fix one reading
 ones that matter: "distinct" is "differ on a set of positive measure of [0, 1] × ℝ³"; "on ℝ³ × [0, 1]" is Definition 1
 with T = 1 together with smoothness on (0, 1] × ℝ³; the datum is in L^q for real 1 ≤ q < 3; the mixed norms are finite
 for real q ≥ 2 and s ≥ 1 with 3/q + 2/s > 1; the last sentence is read as two halves, the mixed norms and the failure of
-(1.3); and the weak equations of Theorem 2 are tested with smooth, compactly supported, divergence-free fields. Lean
+(1.3); and the weak equations of Theorem 2 are tested with smooth, compactly supported, divergence-free fields. HWY
+print no lower bound on q for the datum or on s. Below the bounds 1 ≤ q and s ≥ 1 the clauses follow from the compact
+support of the datum and from the finite length of [0, 1], and `Exact/Candidates/AllExponents.lean`, added to `main`
+on 8 December 2026, proves them: `LerayHopfFamily.memLp_datum_of_lt` (the datum in L^q for every q < 3),
+`LerayHopfFamily.mixedNorm_of_pos` (the mixed norms for every real q ≥ 2 and s > 0 with 3/q + 2/s > 1), and
+`November.exists_lerayHopfFamily_bogovskii_of_pos`, Theorem 1 for the November data with both and with its last
+sentence. All three depend on `propext`, `Classical.choice` and `Quot.sound` only. Lean
 proves clause (iv) from a lower bound on ‖u_n(t)‖_{L^q} as t → 0, without a uniqueness theorem. The sharper numbers
-(4.95), (4.96), (4.103) and λ̃ < −0.1106 hold for the profile and the eigenpair of Theorem 2 itself:
-`November.exists_profileEigenpair_sharp` adds them to the conclusion of `November.exists_profileEigenpair`, for the same
-U, v and λ.
+(4.95), (4.96), (4.103) and λ̃ < −0.1106 are a separate existential statement: by
+`November.exists_profileEigenpair_sharp` there exist U, v and λ with every conclusion of
+`November.exists_profileEigenpair` and moreover ‖U‖_{L²} < 0.000487, ‖∇U‖_{L²} < 0.000445, \|λ\| < 0.00243 and
+λ̃ < −0.1106.
 
 ## 2. The final revision and its dependencies
 
@@ -85,12 +93,16 @@ levels 5 and 6 by `add_le_add`, `ring` and `linarith`, with the same statements:
 `BoussinesqBlowup/TowerData/Escalation.lean`, `EulerBlowup/Tower/BaseRun/RunFacts/SlotBox.lean` and eight modules of
 `BoussinesqBlowup/Original/` and `Euler/Original/`. None of these ten modules is in the closure of Theorems 1 and 2 or
 of the determinant construction. Another removes `ExactCert/EigenResidual/EigenRows.lean`, a module that only
-imported six modules of data rows, whose three importers now import the six directly. No statement or proof of the
-closure of Theorems 1 and 2 changed. The later commits of December 2026 also move the pins to FloatLib 4.3.0 and to
-the SymLean and PDEAtlas of December 2026. The default profile, which every result below uses, is unchanged.
+imported six modules of data rows, whose three importers now import the six directly. No statement or proof of a
+BlowupZoo module of the closure of Theorems 1 and 2 changed. The later commits of December 2026 also move the pins to
+FloatLib 4.3.0 and to the SymLean and PDEAtlas of December 2026. The new pins change the code of six package modules
+that the proofs of Theorems 1 and 2 use, five of FloatLib and one of SymLean (`CAS.Continuum.Quadrature.Gaussian.Remainder`),
+so the release of 6 December 2026 is a new build of the proof. It was checked by the build of machine 1 and the axioms
+(Sections 4 and 5), by Comparator on 8 December 2026 (Section 6), and in part by the replay of 8 December 2026
+(Section 4). The default profile, which every result below uses, is unchanged.
 
 We checked the proof on two Linux machines. Machine 1 built and checked a working tree of BlowupZoo, and machine 2
-built a fresh clone of this commit (Section 4). The working tree's Lean sources,
+built a fresh clone of this commit (Section 4). The Lean files of the working tree's libraries,
 `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` are those of this commit, and its packages were checked
 out at the commits of the table (in the PDEAtlas checkout one script of its website,
 `Blueprint/Tools/optimize-site.mjs`, was an older copy; no Lean file differs). The working tree also has our Python
@@ -164,7 +176,8 @@ date (73,767 jobs), so every module was compiled from the sources of this commit
 
 On 1 and 2 December 2026 machine 2 built both libraries again, from a fresh clone of this repository at the commit
 `5fc473b5a8dddb4a254566e3237068ff90915bd2` ("Fresh release"), in one build with 64 compilers in parallel, one
-thread each. Only Mathlib's compiled files came from its official cache. Every other module, of BlowupZoo and of its
+thread each, which the build driver LakeFleet distributed over 8 nodes of a cluster, 8 compilers on each node.
+Afterwards plain `lake build --no-build` reported every target up to date (below). Only Mathlib's compiled files came from its official cache. Every other module, of BlowupZoo and of its
 packages, was compiled from source in that clone; no `.lake` folder was copied in, and `lake update` was not run.
 The clone had the toolchain `leanprover/lean4:v4.36.0` (Lake 5.0.0-src+611c117) and the packages at the commits that
 its `lake-manifest.json` pins: Mathlib `fc4f59e577fe`, PDEAtlas `c11d50e04cce`, SymLean `e3c3c6e4a711` and FloatLib
@@ -175,7 +188,7 @@ git clone https://github.com/lean-dojo/BlowupZoo.git
 cd BlowupZoo
 git checkout 5fc473b5a8dddb4a254566e3237068ff90915bd2
 lake exe cache get                                                    # Mathlib's compiled files; exit code 0
-lake build NavierStokesNonuniquenessExact NavierStokesNonuniqueness    # one build, 64 compilers in parallel
+lake build NavierStokesNonuniquenessExact NavierStokesNonuniqueness    # one build, run by LakeFleet: 8 nodes, 8 compilers each
 lake build --no-build NavierStokesNonuniquenessExact NavierStokesNonuniqueness
 ```
 
@@ -203,8 +216,19 @@ declaration of the module to the kernel again.
 - The module of Theorems 1 and 2 passes too (1 December 2026, 13 s, with its imports loaded from their compiled
   files).
 - Not replayed a second time: the packages (Mathlib, PDEAtlas, SymLean, FloatLib) and the other 8,631 BlowupZoo
-  modules of the closure of Theorems 1 and 2, mostly the certificate modules of `NavierStokes/Nonuniqueness/ExactCert/`.
-  The kernel checked them once, when they were compiled.
+  modules that the module of Theorems 1 and 2 imports, mostly the certificate modules of
+  `NavierStokes/Nonuniqueness/ExactCert/`. The kernel checked them when they were compiled: in the build of machine 1,
+  and again in the clean rebuild of machine 2, which compiled every module from source except those of Mathlib, whose
+  compiled files came from its cache. For the release of 6 December 2026 the kernel checked them in the build of
+  machine 1 (below), which compiled again what had changed and what imports it.
+- The proofs use only part of what they import. The constants on which the proofs of Theorems 1 and 2
+  (`November.exists_lerayHopfFamily_bogovskii`, `November.exists_profileEigenpair`) depend, computed in Lean on
+  8 December 2026 at the Lean files of the release, lie in 13,235 modules, 9,495 of them BlowupZoo modules.
+  `#print axioms` and Comparator do not list these constants. The replay of 1 December 2026 re-checked 923 of the
+  9,495, at the version of that day, and none of the 7,868 of them in `ExactCert/`.
+- On 8 December 2026, at the Lean files of the release, the same replay re-checked 229 of the 9,495, among them the
+  module of Theorems 1 and 2, and all passed. The run was stopped before the end. The other modules of that closure were
+  kernel-checked only when they were compiled.
 
 ### Cost
 
@@ -238,7 +262,7 @@ mode and 101.8 seconds with binary64, on machine 1; a second run gave 93.3 and 9
 
 ### The release of 6 December 2026
 
-The release of 6 December 2026 is the commit of `main` that carries this version of this file. Its Lean sources are
+The release of 6 December 2026 is the commit `adaef563d` of `main`. Its Lean sources are
 those of the commit of Section 2 with the changes listed there, and its `lake-manifest.json` pins PDEAtlas
 `69b65dd04186182aa355898ce14a82f2ba3a8834` and SymLean `27d1ee4cf3ecfca6255ab19679a7850be10caa10` (both of
 5 December 2026) and FloatLib `cae852a3ad458573386ec4574c0a46960fb5ac30` (tag v4.3.0), with Mathlib and Lean as in
@@ -247,7 +271,9 @@ none of them changed, again as a sequence of `lake build` calls of all 68 librar
 compiles again only what changed). The last call ran from 5 December 2026, 17:29 UTC, to 6 December 2026, 09:13:21
 UTC (15 h 43 min) and ended with `Build completed successfully (73765 jobs)` and exit code 0. Then
 `lake build --no-build` over all 68 libraries reported `All targets up-to-date (73765 jobs)`, so every module was
-compiled from the sources of this release.
+compiled from the sources of this release. On 8 December 2026, at a tree with the Lean files, `lakefile.lean`,
+`lake-manifest.json` and `lean-toolchain` of the release, it reported the same. Since the release `main` has gained
+commits of documentation and one module, `Exact/Candidates/AllExponents.lean` (Section 1).
 
 ## 5. Axioms
 
@@ -298,13 +324,26 @@ gives the lines for the final theorems.
 
 At the release of 6 December 2026 (Section 4), after its build, the nine lines of Section 8 printed exactly the output
 quoted at the head of this section, and the same 46 axiom scripts, over the same 14,034 theorems, again printed
-nothing but these three axioms, and for some theorems none (6 December 2026, machine 1).
+nothing but these three axioms, and for some theorems none (6 December 2026, machine 1). On 8 December 2026, at the
+tree with the Lean files of the release of Section 4, the 46 scripts again printed the 14,034 theorems, none with an
+axiom beyond these three.
 
 ## 6. Comparator
 
-We ran Comparator on 1 December 2026 at the commit `5fc473b5a` of Section 2, and the independent kernels nanoda and
-con-ron on 3 December 2026 at the revision of that day that replaced the `grind` steps (end of this section); we did
-not run them again for the release of 6 December 2026.
+We ran Comparator on 1 December 2026, from 08:09 to 17:34 UTC, in the working tree of machine 1. These runs came
+before the commit `5fc473b5a` of Section 2 (17:30 UTC), and their logs name the commit `d154e0324` of that morning.
+The log of the last run of `lake comparator` (DeGregorioBlowupExtended, from 16:36 UTC) names `bc32f6774`, a commit
+of that afternoon. The Lean files of the libraries, `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` of both are
+those of `5fc473b5a`. The logs also warn that the PDEAtlas checkout had local changes: that is the older copy of
+one website script of Section 2. After these runs the release of 6 December 2026 changed 61 Lean files of the
+libraries and moved the pins of PDEAtlas, SymLean and FloatLib (Sections 2 and 4). On 8 December 2026 we ran the
+configurations NavierStokesNonuniquenessNovember and NavierStokesNonuniquenessExact again, in the same way, at a tree
+with the Lean files, `lakefile.lean`, `lake-manifest.json` and `lean-toolchain` of the release, and both passed.
+
+We ran the independent kernels nanoda and con-ron on 3 December 2026 at the revision of that day that replaced the
+`grind` steps, only on the fourteen challenges outside level 8 named at the end of this section. Of level 8, nanoda
+checked one certificate, one row of a node test (`ComparatorChallenges/README.md`). We did not run them again for
+the release of 6 December 2026.
 
 Comparator (github.com/leanprover/comparator) builds a statement file that imports only Mathlib, and the solution
 module, in a sandbox, and exports both with lean4export. It then checks that the solution proves the theorems named
@@ -327,8 +366,11 @@ with its `lean-toolchain` set to `leanprover/lean4:v4.36.0` and its dependency l
   the statement, definition and axiom checks and does not replay the proofs.
 
 The configurations `<Challenge>.statement.json` set `kernel_replay` to `false`. Comparator then checks the
-statements, the definitions and the axioms; the proofs are those that the kernel checked in the build, with the
-second replay of Section 4. Comparator's sandbox is landrun, which is not installed on machine 1. We used in
+statements, the definitions and the axioms. The proofs are those that the kernel checked in the build. The second
+kernel check of Section 4 replayed, on 1 December 2026, the 4,438 modules of the closure of the module
+`NavierStokes.Nonuniqueness` and the module of Theorems 1 and 2, and on 8 December 2026 229 of the 9,495 BlowupZoo
+modules that the proofs of Theorems 1 and 2 use. Neither run replayed a module of `ExactCert/`, which holds most of
+the certificates of the November construction. Comparator's sandbox is landrun, which is not installed on machine 1. We used in
 its place a short script that runs each command of Comparator under bubblewrap (bwrap) with the same file grants. It
 differs from landrun in three ways: a mount namespace takes the place of Landlock rules, there is no limit on which
 files may be executed, and there is no network. We ran Comparator on machine 1, in the tree of the build, after
@@ -356,7 +398,7 @@ acceptance of the solution is not checked here.` and then `Your solution's state
 | Solution module | `NavierStokes.Nonuniqueness.Exact.Candidates.Nonuniqueness` |
 | Theorem | `NavierStokes.Nonuniqueness.Exact.November.nonuniqueness` |
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` (nanoda off) |
-| Result | Passed, 1 December 2026, 08:10 to 13:43 UTC (5 h 33 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
+| Result | Passed, 1 December 2026, 08:10 to 13:43 UTC (5 h 33 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` Passed again at the Lean files of the release, 8 December 2026, 00:42 to 05:48 UTC (5 h 6 min), with the same output. |
 
 The November theorem needs a name of its own because Comparator finds a theorem by its name, and the solution module
 of the November route imports the module of `NavierStokes.nonuniqueness`.
@@ -375,10 +417,20 @@ of the November route imports the module of `NavierStokes.nonuniqueness`.
 ### The third challenge
 
 NavierStokesNonuniquenessExact states Theorems 1 and 2 as v3 prints them, with Mathlib alone and
-with the last sentence of Theorem 1, in the readings (E1) to (E11) at the head of its statement file. Its theorem
-`NavierStokes.nonuniqueness_exact` is derived in `NavierStokes/Nonuniqueness/Exact/Comparator/Solution.lean` from
-`November.exists_lerayHopfFamily_bogovskii` and `November.exists_profileEigenpair`, so it is the Comparator check of
-those two theorems themselves. Its axioms, printed at this commit (Section 5):
+with the last sentence of Theorem 1, in the readings (E1) to (E11) at the head of its statement file. Where the
+printed words leave a choice, these readings are those of the Lean proof (the README of
+`NavierStokes/Nonuniqueness/Exact/`). In three phrases of Theorem 1, the initial value, the infinite exponents and the
+exponents of the datum below one, the statement file reads the printed words, and so it asks less than
+`NavierStokes.Nonuniqueness.Statement` of Section 1. Both statement files take s ≥ 1 for the mixed norms (Section 1).
+The theorem of the challenge, `NavierStokes.nonuniqueness_exact`, is derived in `NavierStokes/Nonuniqueness/Exact/Comparator/Solution.lean` from
+`November.exists_lerayHopfFamily_bogovskii` and `November.exists_profileEigenpair`. Comparator, with no replay of the
+proofs and nanoda off, accepts the statement of `NavierStokes.nonuniqueness_exact`, the definitions it uses and its
+axioms. The dependency closure of its proof term, not Comparator, shows that it is proved from
+`November.exists_lerayHopfFamily_bogovskii` and `November.exists_profileEigenpair`. Of these,
+`November.exists_profileEigenpair` also states the bounds of Propositions 1 and 2, and
+`November.exists_lerayHopfFamily_bogovskii` the form of the datum, built with a Bogovskii operator from the far field
+of the November profile. The statement file states neither, and these, with the sharper bounds of
+`November.exists_profileEigenpair_sharp`, are compared with HWY by hand. Its axioms, printed at this commit (Section 5):
 
 ```text
 'NavierStokes.nonuniqueness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -391,13 +443,13 @@ those two theorems themselves. Its axioms, printed at this commit (Section 5):
 | Solution module | `NavierStokes.Nonuniqueness.Exact.Comparator.Solution` |
 | Theorem | `NavierStokes.nonuniqueness_exact` |
 | Permitted axioms | `propext`, `Quot.sound`, `Classical.choice` (nanoda off) |
-| Result | Passed, 1 December 2026, 08:10 to 14:09 UTC (6 h 0 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` |
+| Result | Passed, 1 December 2026, 08:10 to 14:09 UTC (6 h 0 min): `Your solution's statements, definitions and axioms are okay (no kernel replay).` Passed again at the Lean files of the release, 8 December 2026, 00:42 to 05:47 UTC (5 h 5 min), with the same output. |
 
 It ran in the same working tree and the same way as the other two.
 
-The other challenges of the repository, none of which concerns this paper, were checked on the same tree, at this
-commit, on 1 December 2026. `lake comparator`, with its full kernel replay, passes on all fifteen of their
-configurations (16:36 to 17:34 UTC): the fourteen `<Challenge>.json` of that day and DeGregorioBlowupExtended, which it ran from
+The other challenges of the repository, none of which concerns this paper, were checked on the same tree, at the
+commits named at the head of this section, on 1 December 2026. `lake comparator`, with its full kernel replay, passes
+on all fifteen of their configurations (08:09 to 17:34 UTC, one after another): the fourteen `<Challenge>.json` of that day and DeGregorioBlowupExtended, which it ran from
 `DeGregorioBlowupExtended.statement.json`, since it does not read `kernel_replay`. The patched comparator also passes
 DeGregorioBlowupExtended without the replay (08:09 to 08:13 UTC). `DeGregorioBlowupExtended.json`, the same
 configuration without the key, was added later. The commit of 3 December 2026 that replaced `grind` steps changed

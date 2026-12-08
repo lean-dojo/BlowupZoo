@@ -4,7 +4,21 @@ This folder states the items of Section 7 of [arXiv:2509.25116v3](https://arxiv.
 paper prints them, together with the K₆ test of p. 33 and Remark 8. The general mathematics behind them is in
 `Upstream/SymLean` and `Upstream/PDEAtlas`, written for those libraries. Nothing here is about the November data,
 except the two nodes of `Nodes.lean` and `ChainRule.lean`: every other theorem holds for all functions or matrices with
-the stated hypotheses. The certificates of Section 4.5 use these theorems with the data.
+the stated hypotheses. Of this folder, the proof of Theorems 1 and 2 uses declarations of `Matrix.lean`, `Measure.lean`
+and `TrigRepresentation.lean` only. The certificates of Section 4.5 use these and the general modules below with the
+data. The paragraph after the statement map says how the proof uses the method of each row.
+
+**Status.** Theorems 1 and 2 hold for the November data with no hypothesis:
+`Exact.November.exists_lerayHopfFamily_bogovskii` and `Exact.November.exists_profileEigenpair`
+(`Exact/Candidates/Nonuniqueness.lean`, lines 141 and 119). There Theorem 1 has the real exponents `q ≥ 2` and `s ≥ 1`.
+With every printed exponent it is `Exact.November.exists_lerayHopfFamily_bogovskii_of_pos`
+(`Exact/Candidates/AllExponents.lean`, line 126): the datum is in `L^q` for every `q < 3`, and the mixed norms are
+finite for every real `q ≥ 2` and `s > 0` with `3/q + 2/s > 1`. The end points `q = ∞` and `s = ∞` are in
+`Exact.November.nonuniqueness` (line 166 of the first file), for the solutions that level 8's theorem for every
+unstable profile builds from the same profile and eigenpair. In this file the words open, not formalized, not stated
+and hypothesis mark one of four things: a hypothesis of a theorem for all data that is a theorem for the November data
+(named), a printed step proved by another argument (named), a statement of the paper that the proof does not use, or
+the scope of one module. None of them marks a step of the proof of Theorems 1 and 2 that is not proved.
 
 ## Statement map
 
@@ -44,12 +58,32 @@ the stated hypotheses. The certificates of Section 4.5 use these theorems with t
 | `‖dᵏS_l/dθᵏ‖∞ ≤ lᵏ` | 69 | `PDE.Analysis.SpecialFunctions.abs_iteratedDeriv_zonalHarmonic_le`, and `abs_iteratedDeriv_zonalHarmonicDeriv_le` for `S_l'` | all `l`, `k` |
 | `‖∂_r^j ∂_θ^k ψ^Y‖ ≤ lᵏ M^Y + l^{k+1} M^X`, `‖∂_r^j ∂_θ^k ψ^Z‖ ≤ l^{k+1} M^Z` | 69 | `psiY_mixed_bound`, `psiZ_mixed_bound` | all orders, all points |
 | the bound of `∂_r^j ∂_θ^k ψ^{Q,i}` | 70 | `psiQ_mixed_bound` | all finite families of modes, all `r > 0` |
-| the enclosure of `J_{l+1/2}([a, b])` by the chord and `(b-a)²/8 · sup|J''|` | 70 | `PDE.Analysis.SpecialFunctions.abs_besselJ_add_half_sub_linearInterpolant_le`, `besselJ_add_half_mem_Icc_of_endpoints` (the hull of the endpoint values) | all `l`, all `0 < a < b` |
+| the enclosure of `J_{l+1/2}([a, b])` by the chord and `(b-a)²/8 · sup|J''|` | 70 | `PDE.Analysis.SpecialFunctions.abs_besselJ_add_half_sub_linearInterpolant_le`, `besselJ_add_half_mem_Icc_of_endpoints` (the hull of the endpoint values), with the explicit bound of `J''` of the next row in place of the supremum. The form with the supremum is the case of `PDE.Analysis.Approximation.abs_sub_linearInterpolant_le_uniform` (every `f` whose second derivative is bounded by `M` on the interval) where `M` is the supremum of `J''`, and is not stated for `J_{l+1/2}`. The proof of Theorems 1 and 2 does not use this row: no module of the library imports `Bessel.lean`, the only importer of `ChordEnclosure.lean` | all `l`, all `0 < a < b` |
 | the bound of `J''_{l+1/2}(z)` | 70 | `PDE.Analysis.SpecialFunctions.abs_iteratedDeriv_two_besselJ_add_half_le` | all `l`, all `z > 0` |
 | the support boundary `ρ = 32` as a node | 65 | `supportAngle`, `tan_supportAngle`, `supportAngle_trig`, `supportAngle_rotation` | one example, 80 bits |
 | the grid of `12000` steps on `[0, arctan(32/22)]` of the code | 65 | `supportStep`, `supportAngle_fraction_rotation` | one example, 120 bits |
 | an angle given as a fixed-point number (the route for the arguments of the compensation matrix at such nodes) | 65 | `halfAngleStep`, `halfAngle_taylor_rotation` | one example, the angle `1/2`, 80 bits; not a node of the paper |
 | the argument `(π/2)(22/32) tan β` of the compensation matrix at the middle node `β = arctan(32/22)/2` of that grid, and the basis at its multiples | 65 | `compensationArgumentMid`, `abs_compensationArgumentMid_sub_le`, `compensationArgumentMid_rotation` | one example, 120 bits |
+
+The proof of Theorems 1 and 2 meets the rows of this map in three ways.
+
+* The method is used through a general form. The inner products of p. 65, through `QuadrantIntegration.lean`.
+  The tables of Section 7.1, through `PDE.Analysis.TrigPoly2` of PDEAtlas, and the quotients of pp. 65-66, through its
+  `TrigPoly2Quotient.lean` (`divSinβ`, `divCosβ` and their values). The frequency ceilings, through
+  `TrigRepresentation.lean` (`weighted_eigen_residual_frequency_of_coeff`, applied in `Exact/Odd/ResidualTable.lean`).
+  The exact rules, through the two theorems of PDEAtlas in their row.
+  (7.1), through `PDE.Analysis.Approximation.abs_le_of_abs_corner_le`. Bernstein's inequality, (7.2) and its grid
+  condition, through `Bernstein.lean`, `TrigPoly2Bernstein.lean` and `FrequencyClosure.lean`. Section 7.4, through
+  `MatrixInterpolation.lean`. The K₆ test, through `k6_test_of_center` (used in `Exact/FiniteRank/MatrixTests.lean`) and
+  `CenterLDL.lean`. The upper bounds of Remark 8, through `FiniteRankNorms.lean`.
+* The method is replaced. Section 7.2: no certificate uses the seven-point rule. The certificates use the exact rules,
+  and on the ball a rational Hermite rule. The mean value display of p. 67: the certificates use the sharper lemma of
+  `FiniteDifference.lean` (see the readings). Section 7.5: the certificate of (6.6) encloses the radial factors at the
+  nodes of that Hermite rule (see the last section of this file). The chain rule of `ChainRule.lean`: the certificate
+  of (4.71) carries the cell bound of `Q` along `r = 22 tan β` one cell at a time
+  (`Exact.Expansion.matrixCellBound_comp_tan`, `Exact/Compensation/RadialBounds.lean`).
+* The rest is not needed: the remark on `cos(2mβ)/cos β`, the two equalities of Remark 8, and the four rows of nodes at
+  the end, whose examples no certificate uses.
 
 ## General theorems behind them
 
@@ -96,9 +130,9 @@ and 7 and Appendices C and D, and does not number them.
   say. The multiplied forms hold everywhere and are the theorems; the quotients are corollaries.
 * **p. 66, "smaller than `2M + 10`".** `M` is a frequency. The proved ceiling of the weighted residual of tables of
   degree `(M_β, M_θ)` is `(2M_β + 9, 2M_θ + 9)`.
-* **p. 66, "could be evaluated analytically".** The exact rules are this evaluation. The certificates use them
-  where the seven-point rule has no room at the code's derivative bounds ((4.65), (4.66), (4.77), (4.85): the
-  budget is 1.003 to 1.03 times the remainder). The components of the odd sector mix parities at `β = 0` (the
+* **p. 66, "could be evaluated analytically".** The exact rules are this evaluation. No certificate uses the
+  seven-point rule. The certificates use the exact rules, also where the seven-point rule would have no room at the
+  code's derivative bounds ((4.65), (4.66), (4.77), (4.85): the budget is 1.003 to 1.03 times the remainder). The components of the odd sector mix parities at `β = 0` (the
   authors' note `symmetry_and_domains.md`, lines 189-221), so their rule samples the full period in `β`
   (`integral_integral_sum_mul_mul_sin_eq_periodRule`, with `Mβ + Nβ < N` and `2N` nodes).
 * **p. 66, the remainder has `ξ` in the open interval.** The proof needs the Peano kernel to be negative inside the
@@ -113,7 +147,7 @@ and 7 and Appendices C and D, and does not number them.
 * **p. 67, the printed frequencies are below the wavenumbers of the arrays** (`M_β = 1400`, `M_θ = 700`; `600`,
   `300`). The code never uses them. Its ceilings are `(2810, 1410)`, `(610, 310)`, `(2010, 1010)`, `(1210, 610)`, and
   in Step 7 also `(2020, 1020)` and `(2040, 1040)`; for `Q` in the variable `s` the real frequencies `(300π, 300)`.
-  The theorems take the frequency as a real parameter. This is reading 17 of the plan.
+  The theorems take the frequency as a real parameter.
 * **p. 67, the refinement.** The paper prints a mean value argument (`FiniteDifferenceMeanValue`). The code uses a
   sharper lemma (`FiniteDifference`): the allowance is `(m+3)h²/24` instead of `((m+1)h)²/8`, a factor `243/11` at
   order 8. The certified numbers need the sharper one. The printed argument also loses the two end cells of the grid:
@@ -133,11 +167,13 @@ and 7 and Appendices C and D, and does not number them.
   `r^(l-1)` bounded on `0 < r ≤ ρ` for a radius `ρ` of one's choice (`1` in the paper, `1.1` in the code). At
   `r = 0` the printed formulas are `0/0`; the regular forms extend the factors to the line.
 * **p. 33, the K₆ test.** The paper prints a centre with an LDLᵀ decomposition and a small residue; the code runs an
-  interval LDLᵀ. Lean follows the paper (`k6_test_of_ldltRowCheck`). This is reading 18 of the plan.
+  interval LDLᵀ. Lean follows the paper (`k6_test_of_ldltRowCheck`).
 * **Remark 8.** The two equalities are stated as identities of best constants, without square roots: a number
   `t ≥ 0` bounds the left side for all `f` if and only if `(W y)ᵀ K (W y) ≤ t yᵀ W y` for all `y`
-  (`form_finiteRank_le_iff`, `abs_form_finiteRank_le_iff`). The link of this matrix inequality with Mathlib's
-  square root of a positive semidefinite matrix is not stated. The certificates use the upper bounds
+  (`form_finiteRank_le_iff`, `abs_form_finiteRank_le_iff`). PDEAtlas proves the two equalities with
+  Mathlib's square root of a positive semidefinite matrix (`PDE.Analysis.Operator.norm_finiteRank_sq`,
+  `norm_symmetricPart_finiteRank`, `PDE/Analysis/Operator/FiniteRankNormIdentities.lean`, lines 274 and 303). No
+  certificate needs the equalities. The certificates use the upper bounds
   (`norm_finiteRank_sq_le_of_upper`, `abs_inner_finiteRank_le_of_upper`), which is what the code tests.
 * **(4.16).** The paper prints `‖1 - G^{1/2} Λ⁻¹ G^{1/2}‖`; the code bounds the Frobenius norm of
   `1 - Λ^{-1/2} G Λ^{-1/2}`. `PDE.Analysis.abs_sub_sum_sq_div_le_of_relative` is the link.
@@ -151,24 +187,38 @@ and 7 and Appendices C and D, and does not number them.
   Measured in the kernel at the centre `50` with 121 degrees and the order 24: 13 s for the enclosures at the
   centre; at each node and degree 28 ms for the rational sum, about 4 ms for the integer form and about 1.8 ms
   for the form on natural numbers, also with the denominators of 95 bits that arguments `α r` need. Open: the
-  tables of the radial factors of the ball modes at the nodes of the quadrature (a certificate family, with its
+  tables of the radial factors of the ball modes at the nodes of the seven-point rule (a certificate family, with its
   own pilot and with enclosures of the roots and of the constants `A`, `B`), and a version that evaluates all
-  nodes of a cell at once on packed rows.
+  nodes of a cell at once on packed rows. This is the paper's own route of Section 7.5. No certificate needs it, and
+  Theorems 1 and 2 do not need it: the certificate of (6.6) uses the rational Hermite rule on 768 nodes (24 panels of 32), with kernel-checked
+  enclosures of both components of the radial factors of the 1257 even and the 1260 odd modes at every node
+  (`Ball.abs_evenRadialNodeValue_sub_le`, `Ball.abs_oddRadialNodeValue_sub_le`, level 8's
+  `Ball/RadialNodeValues.lean`, lines 196 and 222) and derivative bounds from `|j_l⁽ᵏ⁾| ≤ 1`
+  (`Ball.iteratedDerivBoundOn_basisFrameRadial`, `Ball/RadialBounds.lean`, line 112).
 * The frequency statement for the eigenvalue residual and the trial fields is proved for the operator side
   (`weighted_linearized_residual_frequency`, degrees `Kβ + Mβ + 3`, `Mβ + 4`, `Kθ + Mθ + 1`, below the code's
   ceilings `(2010, 1010)`, `(1210, 610)`, `(610, 310)`), and with the eigenvalue term for every field whose
   tables have only even sines in `β` (`weighted_eigen_residual_frequency_of_coeff`: the tables are then `cos β`
   times tables and the term does not raise the degree; without that the weighted term is `tan β` times a table,
-  `weighted_field_frame`). Open: the instances for the November tables of the odd sector. Level 8 proves the
-  coefficient property for its stored odd and decaying fields (`velocityTrig_coeff_of_even`), and the
-  certificate of (4.66) will state the instance with its own tables.
+  `weighted_field_frame`). Level 8 proves the coefficient property for its stored odd and decaying fields
+  (`velocityTrig_coeff_of_even`). The instance for the odd sector is proved for every stored odd field, so nothing
+  of this item is open: `Eigenpair.CandidateCoefficients.laterVelocityTrig_coeff_of_even`
+  (`Exact/Odd/SineTables.lean`, line 333) is the coefficient property, `inner_frame_laterResidual` applies
+  `weighted_eigen_residual_frequency_of_coeff` with it (`Exact/Odd/ResidualTable.lean`, line 182), and
+  `inner_frame_rawResidual` (line 206) gives the table of the whole residual. The certificate of (4.66) integrates
+  that table (`eval_rawResidualTrig_node`, `ExactCert/EigenResidual/Chain.lean`, line 593, and
+  `Exact.EigenResidual.eigenpair_residual_le`, `ExactCert/EigenResidual/Bound.lean`, line 83).
 
 ## Planning the grids (floating point, not a proof)
 
 For twelve numbers of Section 4.5.1 the saved output of the authors' notebooks holds the threshold that was tested,
 or one end of an enclosure, and not the value. A certificate cannot size its grid against a room it does not know.
 `NavierStokes/Nonuniqueness/Computation/Exact/plan-grids.py` recomputes these numbers in floating point from the
-tables of `Exact/Data` (Gauss-Legendre rules, numpy and scipy; (4.74) and (4.75) by `check-q-matrix.py`). Nothing is
+tables of `Exact/Data` (Gauss-Legendre rules, numpy and scipy; (4.74) and (4.75) by `check-q-matrix.py`). These two
+programs, `nc7_kernel.py` and the script `scripts/PrintAxiomsExactNumerics.lean` below are not in the public
+repository. They are in the Zenodo archive of the paper ([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)):
+the programs in its folder `generation/NavierStokes/Nonuniqueness/Computation/Exact/`, the script in
+`verification/scripts/`. Nothing is
 proved from them and no Lean file reads them: they size grids, and each certificate confirms its size with its own
 pilot. Values of 2026-11-26. From (4.77) on, two grids agree to ten digits or more; (4.71) is sampled on 9600 by
 4800 cell midpoints and on the edge of the ball (resolution `3e-5` in the ball), and (4.74), (4.75) are computed
@@ -213,7 +263,9 @@ Four things it found that a certificate has to know:
 lake build Upstream NavierStokesNonuniquenessExact
 ```
 
-`#print axioms` of each of the 148 theorems of these modules prints `propext`, `Classical.choice` and `Quot.sound` only.
+`scripts/PrintAxiomsExactNumerics.lean` prints the axioms of 148 theorems of this folder, of `../Construction/` and of
+the general modules behind them: `propext`, `Classical.choice` and `Quot.sound` only. It also walks the 1,674 theorems of
+these modules and finds none that depends on another axiom (the run is listed in [`../README.md`](../README.md)).
 [`VERIFICATION.md`](../../VERIFICATION.md) (Section 8) has a self-contained file that prints the axioms of the main theorems.
 
 The Bernstein table of the Peano kernel (54 natural numbers over `2370274099200`) is computed in exact rational

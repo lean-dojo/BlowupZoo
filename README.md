@@ -56,8 +56,8 @@ proves, on the ladder and beside it:
   ([`AffineCore/`](AffineCore/README.md)) and for every buoyancy constant $\kappa > 0$
   ([`BoussinesqBlowup/`](BoussinesqBlowup/README.md)). Blowup without a force in the half-plane, from smooth data,
   after Chen and Hou, conditional on stated numerical bounds ([`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md)).
-- **Classical examples and one-dimensional models.** The ODE $u' = u^p$ ([`PowerODE/`](PowerODE/README.md)), Burgers'
-  equation ([`Burgers/`](Burgers/README.md)), the heat equation with source $u^2$ on an interval ([`Heat/`](Heat/README.md))
+- **Classical examples and one-dimensional models.** The ODE $u' = u^p$ ([`PowerODE/`](PowerODE/README.md)), the inviscid
+  Burgers equation ([`Burgers/`](Burgers/README.md)), the heat equation with source $u^2$ on an interval ([`Heat/`](Heat/README.md))
   and wave equations with a power source ([`Wave/`](Wave/README.md)), and four one-dimensional models of the Euler
   equations: the vortex stretching model ([`Stretching/`](Stretching/README.md)), the generalized Constantin–Lax–Majda
   model with $a = 1/2$ ([`GeneralizedCLM/`](GeneralizedCLM/README.md)), the De Gregorio model
@@ -166,7 +166,7 @@ lake comparator --config ComparatorChallenges/NavierStokes.json
 | Level | Equation | Folder | Main theorems |
 | ---: | --- | --- | --- |
 | 0 | the ODE $u' = u^p$, $p > 1$ | [`PowerODE/`](PowerODE/README.md) | [`PowerODE.blowup`](PowerODE/Blowup.lean) |
-| 1 | Burgers' equation | [`Burgers/`](Burgers/README.md) | [`Burgers.gradient_blowup`](Burgers/Blowup.lean) |
+| 1 | the inviscid Burgers equation | [`Burgers/`](Burgers/README.md) | [`Burgers.gradient_blowup`](Burgers/Blowup.lean) |
 | 2 | the heat equation with source $u^2$ on an interval | [`Heat/`](Heat/README.md) | [`Heat.blowup`, `Heat.lifespan_le`](Heat/Blowup.lean) |
 | 2.5 | wave equations with a power source | [`Wave/`](Wave/README.md) | [`Wave.levine`, `Wave.lifespan_le`, `Wave.john`, `Wave.levine_unbounded`, `Wave.john_unbounded`](Wave/Blowup.lean) |
 | 3 | the vortex stretching model | [`Stretching/`](Stretching/README.md) | [`Stretching.blowup`](Stretching/Blowup.lean) |
@@ -179,7 +179,7 @@ lake comparator --config ComparatorChallenges/NavierStokes.json
 | 6 | unforced Euler | [`Euler/`](Euler/README.md) | [`Euler.exists_compact_smooth_euler_singularity`](Euler/Comparator/Solution.lean) |
 | 6 | unforced Euler on the torus | [`Euler/Torus/`](Euler/Torus/README.md) | [`TorusEuler.finiteTimeSingularity`](Euler/Torus/FiniteTimeSingularity.lean) |
 | 6.5 | Boussinesq in the half-plane (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md) | [`Boussinesq.BoundaryBlowup.blowupFromBounds`, `Boussinesq.BoundaryBlowup.stabilityFromBounds`, `Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds`](BoussinesqBlowup/Boundary/Outline.lean) |
-| 6.5 | axisymmetric Euler in a cylinder (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md) | [`Euler.BoundaryBlowup.blowupFromBounds`, `Euler.BoundaryBlowup.stabilityFromBounds`](EulerBlowup/Boundary/Outline.lean) |
+| 6.5 | 3D axisymmetric Euler in a periodic cylinder with a solid wall (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md) | [`Euler.BoundaryBlowup.blowupFromBounds`, `Euler.BoundaryBlowup.stabilityFromBounds`](EulerBlowup/Boundary/Outline.lean) |
 | 7 | forced Navier–Stokes | [`NavierStokes/`](NavierStokes/README.md) | [`NavierStokes.Comparator.navier_stokes_breakdown_R3`, `NavierStokes.Comparator.navier_stokes_breakdown_periodic`](NavierStokes/Comparator/Solution.lean) |
 | 8 | Navier–Stokes nonuniqueness | [`NavierStokes/Nonuniqueness/`](NavierStokes/Nonuniqueness/README.md) | [`NavierStokes.nonuniqueness`](NavierStokes/Nonuniqueness.lean) |
 | 9 | unforced Navier–Stokes (proved in Lean from a certificate that is not released yet, [the fifteen conditions](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html)) | [`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md) | [`NavierStokes.Unforced.breakdown_of_extendedCertificate`, `NavierStokes.Unforced.breakdown_of_cellSystem`, `NavierStokes.Unforced.clay_of_cellSystem`](NavierStokes/Unforced/Outline.lean) |

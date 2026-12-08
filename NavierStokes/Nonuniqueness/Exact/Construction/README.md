@@ -6,7 +6,21 @@ found the candidate. Most of it is a procedure and makes no claim that a proof u
 provenance. What it does claim (the gradient of the eigenvalue, the parities, the equations in spherical
 components and their weak forms, the vector harmonics and the divergence-free reconstruction) is proved here for
 all fields with the stated hypotheses. Nothing in this folder is about the November data. The general mathematics
-is in `Upstream/PDEAtlas`.
+is in `Upstream/PDEAtlas`. Of this folder, the proof of Theorems 1 and 2 uses two theorems only,
+`eigenScalarAngularBasis_eq_zonalHarmonic` and `eigenPolarAngularBasis_eq_neg_zonalHarmonicDeriv` (`Harmonics.lean`,
+lines 591 and 613: the angular tables of the stored eigenfunction are `S_{2l+1}` and `-S_{2l+1}'`).
+
+**Status.** Theorems 1 and 2 hold for the November data with no hypothesis:
+`Exact.November.exists_lerayHopfFamily_bogovskii` and `Exact.November.exists_profileEigenpair`
+(`Exact/Candidates/Nonuniqueness.lean`, lines 141 and 119). There Theorem 1 has the real exponents `q ≥ 2` and `s ≥ 1`.
+With every printed exponent it is `Exact.November.exists_lerayHopfFamily_bogovskii_of_pos`
+(`Exact/Candidates/AllExponents.lean`, line 126): the datum is in `L^q` for every `q < 3`, and the mixed norms are
+finite for every real `q ≥ 2` and `s > 0` with `3/q + 2/s > 1`. The end points `q = ∞` and `s = ∞` are in
+`Exact.November.nonuniqueness` (line 166 of the first file), for the solutions that level 8's theorem for every
+unstable profile builds from the same profile and eigenpair. In this file the words open, not formalized, not stated
+and hypothesis mark one of four things: a hypothesis of a theorem for all data that is a theorem for the November data
+(named), a printed step proved by another argument (named), a statement of the paper that the proof does not use, or
+the scope of one module. None of them marks a step of the proof of Theorems 1 and 2 that is not proved.
 
 ## Statement map
 
@@ -84,7 +98,8 @@ and 7 and Appendices C and D, and does not number them.
 * **p. 49, the tangent space.** It is defined inside the energy space. An increment that changes the far-field
   datum decays like `1/|x|`, is not in `L²(ℝ³)`, and is a direction `γ ∈ L∞` of the theorems, not an element of
   `tangentSpace`.
-* **p. 50, "a simple eigenvalue".** Read as: the eigenfunctions for `λ̃` are the multiples of one. The paper's
+* **p. 50, "a simple eigenvalue".** Read as: the eigenfunctions for `λ̃` are the multiples of one (the classical
+  eigenfunctions, among all `C²` solutions with no condition of decay, as in the fourth item of the last section). The paper's
   "algebraically simple" (p. 48) is stronger and is not needed for the remark.
 * **p. 50, the boundary conditions.** The conditions at `θ = 0`, at `θ = π/2` and at `r = 0` are consequences
   of the symmetry and are proved for every field with it. The Neumann conditions are statements about Mathlib's
@@ -143,16 +158,36 @@ These have no Lean counterpart. They say how the candidate was found, and the pr
 
 ## What stays open in this folder
 
+The proof of Theorems 1 and 2 needs none of these items. Each says why.
+
 * That (5.6) holds if and only if its weak form holds for all test fields (an integration by parts on the half
-  plane), and the strong form of the rescaled equation behind (5.7).
-* The limit `Û(β, θ) → A(θ)/κ` as `β → π/2` for a field with `r Ũ(r, θ) → A(θ)`.
+  plane), and the strong form of the rescaled equation behind (5.7). Not needed: the proof never passes between
+  (5.6) and a weak form in spherical components. Its equations are the Cartesian ones, and the residuals of the
+  stored fields are those of the Cartesian equations, read in frame components (for instance
+  `inner_frame_rawResidual`, `Exact/Odd/ResidualTable.lean`).
+* The limit `Û(β, θ) → A(θ)/κ` as `β → π/2` for a field with `r Ũ(r, θ) → A(θ)`. Not needed: the far field of the
+  November candidate is the angular datum of its tables (`Exact/Statement/CandidateProfile.lean`), and the far field
+  (1.13) of the exact profile is part of `Exact.November.exists_profileEigenpair`.
 * The existence and the continuity of the eigenvalue branch of Section 5.1, and the existence of the left
-  eigenvector.
-* The remark of p. 50 for weak eigenfunctions in `H¹`: it is proved for classical eigenfunctions (`C²` velocity,
-  differentiable pressure). The weak form needs that the reflection maps weak eigenfunctions to weak
-  eigenfunctions, which PDEAtlas has for test fields but not for a general weak solution.
-* The fourth boundary bullet of p. 50 (the far field) and the remark after (5.4) on the modes `m ≥ 2`.
-* (5.11) to (5.15) for infinite series, and the remark that (5.17) "lacks smoothness at the origin" (p. 55).
+  eigenvector. Not needed: Section 5.1 is how the candidate was found, and the paper calls the derivation formal
+  (p. 48). The proof starts from the stored candidate.
+* The remark of p. 50 that a simple eigenvalue at an even profile has an even or an odd eigenfunction.
+  `isEvenInZ_or_isOddInZ_of_simple` (`Symmetry.lean`, line 580) proves it for classical eigenfunctions (`C²` velocity,
+  differentiable pressure) under the hypothesis that the classical eigenfunctions for `λ`, among all `C²` solutions and
+  with no condition of decay, are the multiples of one. That hypothesis is strong: at `U = 0` every constant field is
+  an eigenfunction for every `λ`, with a linear pressure, so it fails there. The form for weak eigenfunctions in `H¹`
+  needs that the reflection maps weak eigenfunctions to weak eigenfunctions, which PDEAtlas has for test fields but not
+  for a general weak solution. Not needed: Section 4 restricts every space to the even or the odd axisymmetric class
+  (p. 28), so the parity of the eigenfunction is part of the setting and is not derived from simplicity.
+* The fourth boundary bullet of p. 50 (the far field) and the remark after (5.4) on the modes `m ≥ 2`. Not needed:
+  the far field of the profile is (1.13), as in the second item, and the eigenfunction of Theorem 2 is an element of
+  `H¹(ℝ³)³` in `exists_profileEigenpair`. The remark explains why the construction imposes (5.4), so that `ṽ ∈ H²`. The
+  proof checks the regularity clauses of Assumption 1 for the stored fields themselves
+  (`Exact/Candidates/ApproximateSolution.lean`).
+* (5.11) to (5.15) for infinite series, and the remark that (5.17) "lacks smoothness at the origin" (p. 55). Not
+  needed: the stored fields are finite expansions. Assumption 1 asks of `Ū` smoothness away from the origin and
+  `H¹_loc` (p. 10), which `ApproximateSolution.Profile.of_candidate` (`Exact/Statement/CandidateProfile.lean`) proves
+  for every array of the layout, and the smoothness of the exact profile is proved in `Exact/Regularity/`.
 
 ## Checking
 
@@ -160,5 +195,9 @@ These have no Lean counterpart. They say how the candidate was found, and the pr
 lake build Upstream NavierStokesNonuniquenessExact
 ```
 
-`#print axioms` of each of the 148 theorems of these modules prints `propext`, `Classical.choice` and `Quot.sound` only.
+`scripts/PrintAxiomsExactNumerics.lean` prints the axioms of 148 theorems of this folder, of `../Numerics/` and of the
+general modules behind them: `propext`, `Classical.choice` and `Quot.sound` only. It also walks the 1,674 theorems of
+these modules and finds none that depends on another axiom (the run is listed in [`../README.md`](../README.md)). The
+script is not in the public repository: it is in `verification/scripts/` of the Zenodo archive of the paper
+([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)).
 [`VERIFICATION.md`](../../VERIFICATION.md) (Section 8) has a self-contained file that prints the axioms of the main theorems.

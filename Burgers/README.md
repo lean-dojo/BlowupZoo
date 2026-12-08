@@ -1,6 +1,6 @@
-# Level 1: Burgers' equation
+# Level 1: The inviscid Burgers equation
 
-Level 0 was an ordinary differential equation. Our first partial differential equation is Burgers' equation,
+Level 0 was an ordinary differential equation. Our first partial differential equation is the inviscid Burgers equation,
 
 $$
 u_t+uu_x=0,\qquad u(0,x)=u_0(x).

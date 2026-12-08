@@ -32,7 +32,9 @@ theorem eigenvalue_eq :
   cega
 ```
 
-These are data. No residual and no bound of the paper is proved here, and the proof of level 8 does not import them.
+These are data. No residual and no bound of the paper is proved here. The certificates of `ExactCert/`, and with them
+the proof of Theorems 1 and 2 for the November data, read their numbers from these modules. The determinant route of
+level 8 (`NavierStokes.nonuniqueness`) does not import them.
 One thing to know before using them: the authors' loader recomputes `u2` from `u1` when it reads a field file, so the
 stored `u2` tables are not what their computation uses.
 
@@ -44,6 +46,13 @@ lake build NavierStokesNonuniquenessExactData
 
 builds the 56 modules. It is not a default target. Building them checks every text file against the length and the
 SHA-256 digest that its module gives, and the `provenance.json` of each folder records the SHA-256 digest of its MAT
-files, which can be compared with the files of the commit above. The comparison of all the words with the MAT files,
-as stored and as the kernel reads them from the compiled tables, uses tools outside this release, and so does writing
-the text files, the records and the modules again.
+files, which can be compared with the files of the commit above. Two tools that are not in the public repository
+compare all the words with the MAT files. `NavierStokes/Nonuniqueness/Computation/Exact/check-data.py` checks the
+SHA-256 digest of each of the 48 MAT files and compares every word of the text files and of the modules with the
+arrays of the MAT files. With `--dump` it compares the words that the kernel reduces the compiled tables to, which
+`scripts/DataWords.lean` writes: every one of the 9,411,269 entries of the tables and the 79 scalars. Writing the text
+files and the records again uses `Computation/Compensation/extract-word-inputs.py`, and writing the modules again
+uses `Computation/Exact/data-modules.py`. The three programs are in the folder
+`generation/NavierStokes/Nonuniqueness/Computation/` of the Zenodo archive of the paper
+([10.5281/zenodo.24760820](https://doi.org/10.5281/zenodo.24760820)), and the script is in its folder
+`verification/scripts/`. The header of `check-data.py` gives the commands.

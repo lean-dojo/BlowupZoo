@@ -1,4 +1,4 @@
-# Level 6.5: The 3D axisymmetric Euler equations in a cylinder
+# Level 6.5: The 3D axisymmetric Euler equations in a periodic cylinder with a solid wall
 
 Level 6 has blowups of the 3D Euler equations in all of $\mathbb{R}^3$ and on the torus. Can a smooth flow also break down inside a container, against a solid wall? Chen and Hou proved that the 3D axisymmetric Euler equations in the cylinder $r\le1$, periodic in $z$, blow up in finite time from smooth data supported near the wall. In the meridian variables $(r,z)$, with the swirl $u^\theta$ and the angular vorticity $\omega^\theta$, the equations are
 
