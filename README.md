@@ -263,7 +263,7 @@ Cite the original result and any Lean development you use. For the proof of leve
   McCarthy's [Literature Links](https://github.com/mathlib-initiative/literature-links), with
   [PDF.js](https://github.com/mozilla/pdf.js) and [KaTeX](https://katex.org).
 - Everything is built on [Mathlib](https://github.com/leanprover-community/mathlib4),
-  [PDEAtlas](https://github.com/lean-dojo/PDEAtlas) (Lake package `LeanPDE`, the name that the module docs use),
+  [PDEAtlas](https://github.com/lean-dojo/PDEAtlas) (Lake package `PDEAtlas`; the module docs still call it LeanPDE, its old name),
   [SymLean](https://github.com/lean-dojo/SymLean) and [FloatLib](https://github.com/lean-dojo/FloatLib).
 
 Thank you all for making your work open.

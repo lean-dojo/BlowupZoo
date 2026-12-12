@@ -3,7 +3,7 @@ import Lake
 open Lake DSL
 
 /-- The checking profile of the numerical certificates, which this package passes on to SymLean
-and LeanPDE. Both profiles check every certificate, those written `cega [fast]` included, in Lean's
+and PDEAtlas. Both profiles check every certificate, those written `cega [fast]` included, in Lean's
 kernel and build into `.lake/build`. `fast` (alias `native`) is kept so that
 `lake build -R -Kcertificates=fast` still works: evaluating these certificates with compiled code
 would run them in Lean's interpreter, which is slower than the kernel on them (176 s against 9 s on
@@ -16,14 +16,14 @@ def certificatesMode : String :=
 package BlowupZoo where
   version := v!"0.1.0"
 
--- SymLean supplies the computer algebra system, with the `cas` and `cega` tactics. LeanPDE
+-- SymLean supplies the computer algebra system, with the `cas` and `cega` tactics. PDEAtlas
 -- supplies the partial-derivative calculus and the fluid proof engines. FloatLib supplies the
 -- verified floating-point and interval arithmetic, on which `cega` runs, and the `interval`
 -- tactic. The three follow their `main` branches, and `lake-manifest.json` pins the commit of each.
 require SymLean from git "https://github.com/lean-dojo/SymLean.git" @ "main"
   with NameMap.empty.insert `certificates certificatesMode
 
-require LeanPDE from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
+require PDEAtlas from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
   with NameMap.empty.insert `certificates certificatesMode
 
 require floatlib from git "https://github.com/lean-dojo/FloatLib.git" @ "main"
@@ -44,9 +44,9 @@ names of the copied modules they import. -/
 def originalOptions : Array LeanOption :=
   standardOptions.push ⟨`weak.linter.style.longLine, false⟩
 
-/-- The Lean arguments of the libraries that use LeanPDE's certificates, as in LeanPDE: one
+/-- The Lean arguments of the libraries that use PDEAtlas's certificates, as in PDEAtlas: one
 thread per compiler, so a kernel-profile certificate module holds the checks of one declaration
-at a time, LeanPDE's linters with warnings as errors, and the certificate profile. -/
+at a time, PDEAtlas's linters with warnings as errors, and the certificate profile. -/
 def certificateLibArgs : Array String := #[
   "-j1",
   "-Dpp.unicode.fun=true",
@@ -657,7 +657,7 @@ slice (it is quartic in `Y`; the classical enstrophy inequality is cubic). The b
 `∫ ‖Δu‖²` assumes a `C¹` force slice; its inequality also assumes `ν > 0` and `L²` first spatial
 derivatives of the force. The proofs use Ladyzhenskaya's inequality with constant one for
 compactly supported `C¹` maps into an inner product space (`Ladyzhenskaya.lean`, from the line
-bound of LeanPDE) and Morrey's inequality of LeanPDE. This is known mathematics (classical a
+bound of PDEAtlas) and Morrey's inequality of PDEAtlas. This is known mathematics (classical a
 priori estimates), formalized; `‖f‖²_{L^(4/3) L²} ≤ F₁ F₂` (on paper) relates the product to a
 critical norm of the force, and no
 small-force existence theorem is proved or compared. The constants are not optimal. The modules
