@@ -224,7 +224,7 @@ private theorem shortLogInterval_eq {XN XD : ℕ} (hXD : 0 < XD) (hle : XD ≤ X
   simp only [FloatLib.Numerics.Enclosure.BinaryGrid.log_def,
     FloatLib.Numerics.Enclosure.BinaryGrid.logLarge_def, hnot, ↓reduceIte, hscale,
     logSeries_eq hXD hle, FloatLib.Numerics.Enclosure.BinaryGrid.toRationalInterval,
-    FloatLib.Numerics.Interval.BinaryGrid.toRat_eq_div]
+    FloatLib.Numerics.Interval.map, FloatLib.Numerics.Interval.BinaryGrid.toRat_eq_div]
   constructor <;> push_cast <;> ring
 
 /-! ### The anchored logarithm of `N / D ≥ 1` -/
