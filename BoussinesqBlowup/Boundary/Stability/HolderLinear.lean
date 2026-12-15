@@ -32,7 +32,7 @@ of the damping and the other point `p'`, it is
 `(B_mod,j ψⱼ (x) - B_mod,j ψⱼ (z)) gⱼ(x - z)`
 
 (`linearHolderForcing`): the damping difference of (5.45)-(5.46) and the bad terms of the
-modified system (5.102). The estimate bounds `μ_{h,j}` times it by the coefficient
+modified system (5.103). The estimate bounds `μ_{h,j}` times it by the coefficient
 `linearHolderBound` at every pair of distinct points of the open quadrant where the energy
 controls the estimate at level `E` (`IsHolderPairControlled`: `E₁` of `(ω₁, 0, 0)`, the Hölder
 seminorms, and the weighted sup bounds of the component and its coupling partner at the two
@@ -86,9 +86,12 @@ energy. The ingredients:
 * `FrozenProfile.abs_dampingDifference_le`: the damping difference of (5.45), (5.46) is at most
   `dampingDifferenceBound` (all profiles, all controlled pairs of the quadrant).
 * `abs_weightedRemainder_sub_le` and `abs_weightedRemainder_le`: the Hölder bound on a segment
-  and the sup bound of a weighted velocity remainder `ψ_f f_A(ω₁)` when the velocity control of
-  `ω₁` is at most `E` (all velocity approximations and budgets with `VelocityCertificates`, all
-  `ω₁` odd in `x₁` with a half-plane stream function).
+  and the sup bound of a weighted velocity remainder `ψ_f f_A(ω)` when the velocity control of
+  `ω` with one of the three weights of the certificates is at most `E` (all velocity
+  approximations and budgets with `VelocityCertificates`, all `ω` odd in `x₁` with a half-plane
+  stream function); `abs_supWeightedRemainder_le` is the sup bound of `ρ_f f_A(ω)`.
+  `Stability/ModeErrors.lean` uses them with the weight `φ_elli` for the Poisson error of the
+  modes, and also `le_max_mul_of_ofReal_le` and the product estimate `abs_mul_sub_mul_le_min`.
 * `holderScale_mul_abs_sub_le`: `μ_{h,j} |δ(W₁ⱼ ψⱼ)| gⱼ ≤ E` from the bound of the `j`-th Hölder
   seminorm (all states, all pairs of the quadrant).
 
@@ -130,7 +133,7 @@ bounded in `Stability/HolderEstimate.lean` and `Stability/NonlinearHolderForcing
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.26), (5.37)-(5.56), (D.12),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.26), (5.37)-(5.56), (D.12),
   (D.13), (D.15).
 -/
 
@@ -260,7 +263,7 @@ private theorem velocityControl_le {A : VelocityApproximation} {v : VelocityBudg
   exact h.trans (max_le ((weightedNorm_decayWeight_le_energy₁ W₁ 0).trans hE) hE)
 
 /-- An extended-real bound `ofReal a ≤ ofReal C * ofReal E` gives `a ≤ max C 0 * E`. -/
-private theorem le_max_mul_of_ofReal_le {a C E : ℝ} (hE0 : 0 ≤ E)
+theorem le_max_mul_of_ofReal_le {a C E : ℝ} (hE0 : 0 ≤ E)
     (h : ENNReal.ofReal a ≤ ENNReal.ofReal C * ENNReal.ofReal E) : a ≤ max C 0 * E := by
   rw [show ENNReal.ofReal C = ENNReal.ofReal (max C 0) from by
       rcases le_total C 0 with hC | hC
@@ -269,21 +272,38 @@ private theorem le_max_mul_of_ofReal_le {a C E : ℝ} (hE0 : 0 ≤ E)
     ← ENNReal.ofReal_mul (le_max_right _ _)] at h
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (le_max_right _ _) hE0)).1 h
 
+/-- The larger directional parameters in a growing sup receipt dominate the original control
+without changing the weighted supremum or the set of observation points. -/
+theorem VelocityBudget.velocityControl_le_supGamma {A : VelocityApproximation}
+    (v : VelocityBudget A) (k : Fin 3) (s : ℝ≥0∞) (φ ω : ℝ^2 → ℝ) (D₀ D₁ : Set (ℝ^2)) :
+    velocityControl v.gamma s φ ω D₀ D₁ ≤ velocityControl (v.supGamma k) s φ ω D₀ D₁ := by
+  refine max_le_max le_rfl (mul_le_mul' le_rfl (iSup_mono fun j ↦ mul_le_mul' ?_ le_rfl))
+  by_cases hg : 0 ≤ v.gamma j
+  · apply ENNReal.ofReal_le_ofReal
+    by_cases hk : k = 1
+    · simp only [supGamma, hk, ite_true]
+      exact le_div_self hg (by norm_num [growingDirectionDivisor])
+        (by norm_num [growingDirectionDivisor])
+    · simp [supGamma, hk]
+  · rw [ENNReal.ofReal_of_nonpos (le_of_not_ge hg)]
+    exact bot_le
+
 /-- **The Hölder bound of a velocity remainder on a segment**: for `a`, `c` in the quadrant that
 differ only in the coordinate `i`,
-`|ψ_f f_A(ω₁)(a) - ψ_f f_A(ω₁)(c)| ≤ max(C_{f,i}(a, c, φ₁), 0) E |a_i - c_i|^{1/2}` when the
-velocity control of `ω₁` is at most `E` (Part II, Lemma 2.3). The product estimate of the nonlocal
-terms on a segment reads the velocity factor in this form. Proof: the Hölder bound
-`VelocityCertificates.holder` of the remainder with the weight `φ₁`, which is stated with extended
-reals; a negative table value is replaced by zero. -/
+`|ψ_f f_A(ω)(a) - ψ_f f_A(ω)(c)| ≤ max(C_{f,i}(a, c, φ), 0) E |a_i - c_i|^{1/2}` when the
+velocity control of `ω` with the weight `φ` of index `k` (`φ₁`, `φ_{g,1}` or `φ_elli`) is at
+most `E` (Part II, Lemma 2.3). The product estimate of the nonlocal terms on a segment reads the
+velocity factor in this form, with `φ₁` for `ω₁` and with `φ_elli` for the Poisson error of the
+modes. Proof: the Hölder bound `VelocityCertificates.holder` of the remainder with the weight `φ`,
+which is stated with extended reals; a negative table value is replaced by zero. -/
 theorem abs_weightedRemainder_sub_le {A : VelocityApproximation} {v : VelocityBudget A}
     (hv : VelocityCertificates A v) {ω ψ : ℝ^2 → ℝ} (hodd : IsTangentiallyOdd ω)
-    (hψ : IsHalfPlaneStream ω ψ) (f : VelocityComponent) {E : ℝ} (hE0 : 0 ≤ E)
-    (hctrl : velocityControl v.gamma f.holderSwitch (decayWeight 0) ω quadrant upperHalfPlane ≤
-      ENNReal.ofReal E) (i : Fin 2) {a c : ℝ^2} (ha : a ∈ quadrant) (hc : c ∈ quadrant)
-    (hac : ∀ k ≠ i, a k = c k) :
+    (hψ : IsHalfPlaneStream ω ψ) (f : VelocityComponent) (k : Fin 3) {E : ℝ} (hE0 : 0 ≤ E)
+    (hctrl : velocityControl v.gamma f.holderSwitch (velocityNormWeight k) ω quadrant
+      upperHalfPlane ≤ ENNReal.ofReal E) (i : Fin 2) {a c : ℝ^2} (ha : a ∈ quadrant)
+    (hc : c ∈ quadrant) (hac : ∀ k ≠ i, a k = c k) :
     |f.seminormWeight a * A.remainder ω ψ f a - f.seminormWeight c * A.remainder ω ψ f c| ≤
-      max (v.holder f 0 i a c) 0 * E * |a i - c i| ^ (1 / 2 : ℝ) := by
+      max (v.holder f k i a c) 0 * E * |a i - c i| ^ (1 / 2 : ℝ) := by
   rcases eq_or_ne a c with rfl | hne
   · simp only [sub_self, abs_zero]
     positivity
@@ -291,30 +311,39 @@ theorem abs_weightedRemainder_sub_le {A : VelocityApproximation} {v : VelocityBu
     rw [← dist_eq_norm, HolderSpace.dist_eq_dist_apply hac, Real.dist_eq]
   have hpos : 0 < ‖a - c‖ := norm_pos_iff.2 (sub_ne_zero.2 hne)
   have hrev : a i.rev = c i.rev := hac _ (by fin_cases i <;> decide)
-  have hlt : velocityControl v.gamma f.holderSwitch (velocityNormWeight 0) ω quadrant
-      upperHalfPlane < ⊤ := lt_of_le_of_lt hctrl ENNReal.ofReal_lt_top
-  have h := (hv.holder f 0 i ω ψ hodd hψ hlt a ha c hc hrev hne).trans
+  have hlt := lt_of_le_of_lt hctrl ENNReal.ofReal_lt_top
+  have h := (hv.holder f k i ω ψ hodd hψ hlt a ha c hc hrev hne).trans
     (mul_le_mul' le_rfl hctrl)
   have h' := le_max_mul_of_ofReal_le hE0 h
   rw [div_le_iff₀ (Real.rpow_pos_of_pos hpos _), hdist] at h'
   exact h'
 
-/-- **The sup bound of a velocity remainder**: `|ψ_f f_A(ω₁)(a)| ≤ (ψ_f/ρ_f)(a) max(C_{f,∞}(a, φ₁),
-0) E` when the velocity control of `ω₁` is at most `E` (Part II, Lemma 2.3). It is the sup factor
-of the product estimate and of the sup alternative of the nonlocal terms. Proof: the sup bound
-`VelocityCertificates.sup` with the weight `φ₁` bounds `ρ_f f_A`; the quotient `ψ_f/ρ_f` changes the
-weight. -/
+/-- **The sup bound of a velocity remainder**: `|ρ_f f_A(ω)(a)| ≤ max(C_{f,∞}(a, φ), 0) E` when
+the velocity control of `ω` with the weight `φ` of index `k` is at most `E` (Part II, Lemma 2.3).
+Proof: the sup bound `VelocityCertificates.sup`, which is stated with extended reals; a negative
+table value is replaced by zero. -/
+theorem abs_supWeightedRemainder_le {A : VelocityApproximation} {v : VelocityBudget A}
+    (hv : VelocityCertificates A v) {ω ψ : ℝ^2 → ℝ} (hodd : IsTangentiallyOdd ω)
+    (hψ : IsHalfPlaneStream ω ψ) (f : VelocityComponent) (k : Fin 3) {E : ℝ} (hE0 : 0 ≤ E)
+    (hctrl : velocityControl (v.supGamma k) f.holderSwitch (velocityNormWeight k) ω quadrant
+      upperHalfPlane ≤ ENNReal.ofReal E) {a : ℝ^2} (ha : a ∈ quadrant) :
+    |f.supWeight a * A.remainder ω ψ f a| ≤ max (v.sup f k a) 0 * E :=
+  le_max_mul_of_ofReal_le hE0 ((hv.sup f k ω ψ hodd hψ
+    (lt_of_le_of_lt hctrl ENNReal.ofReal_lt_top) a ha).trans (mul_le_mul' le_rfl hctrl))
+
+/-- **The sup bound of a weighted velocity remainder**: `|ψ_f f_A(ω)(a)| ≤ (ψ_f/ρ_f)(a)
+max(C_{f,∞}(a, φ), 0) E` when the velocity control of `ω` with the weight `φ` of index `k` is at
+most `E` (Part II, Lemma 2.3). It is the sup factor of the product estimate and of the sup
+alternative of the nonlocal terms. Proof: the sup bound `abs_supWeightedRemainder_le` of
+`ρ_f f_A`; the quotient `ψ_f/ρ_f` changes the weight. -/
 theorem abs_weightedRemainder_le {A : VelocityApproximation} {v : VelocityBudget A}
     (hv : VelocityCertificates A v) {ω ψ : ℝ^2 → ℝ} (hodd : IsTangentiallyOdd ω)
-    (hψ : IsHalfPlaneStream ω ψ) (f : VelocityComponent) {E : ℝ} (hE0 : 0 ≤ E)
-    (hctrl : velocityControl v.gamma f.holderSwitch (decayWeight 0) ω quadrant upperHalfPlane ≤
-      ENNReal.ofReal E) {a : ℝ^2} (ha : a ∈ quadrant) :
+    (hψ : IsHalfPlaneStream ω ψ) (f : VelocityComponent) (k : Fin 3) {E : ℝ} (hE0 : 0 ≤ E)
+    (hctrl : velocityControl (v.supGamma k) f.holderSwitch (velocityNormWeight k) ω quadrant
+      upperHalfPlane ≤ ENNReal.ofReal E) {a : ℝ^2} (ha : a ∈ quadrant) :
     |f.seminormWeight a * A.remainder ω ψ f a| ≤
-      f.seminormWeight a / f.supWeight a * max (v.sup f 0 a) 0 * E := by
-  have hlt : velocityControl v.gamma f.holderSwitch (velocityNormWeight 0) ω quadrant
-      upperHalfPlane < ⊤ := lt_of_le_of_lt hctrl ENNReal.ofReal_lt_top
-  have h := (hv.sup f 0 ω ψ hodd hψ hlt a ha).trans (mul_le_mul' le_rfl hctrl)
-  have h' := le_max_mul_of_ofReal_le hE0 h
+      f.seminormWeight a / f.supWeight a * max (v.sup f k a) 0 * E := by
+  have h' := abs_supWeightedRemainder_le hv hodd hψ f k hE0 hctrl ha
   have hρ := f.supWeight_pos (ne_zero_of_mem_quadrant ha)
   have hψf := f.seminormWeight_pos (ne_zero_of_mem_quadrant ha)
   rw [abs_mul, abs_of_pos hρ] at h'
@@ -365,7 +394,7 @@ theorem numericalCoupling_mul_holderWeight (W : PerturbationState) (j : Fin 3) {
     rw [h12]; ring
 
 /-- The weighted velocity factor `ψ_f U_{f,A}` of the modified bad terms, with
-`U_A = u_A(ω₁) + u_A(ε̄₁)` (5.92a). -/
+`U_A = u_A(ω₁) + u_A(ε̄₁)` (5.93a). -/
 def weightedModifiedRemainder (A : VelocityApproximation) (ω₁ ψ₁ : ℝ^2 → ℝ)
     (f : VelocityComponent) (x : ℝ^2) : ℝ :=
   f.seminormWeight x * P.modifiedRemainder A ω₁ ψ₁ f x
@@ -375,7 +404,7 @@ def nonlocalSum (A : VelocityApproximation) (ω₁ ψ₁ : ℝ^2 → ℝ) (j : F
   ∑ m, P.weightedModifiedRemainder A ω₁ ψ₁ (velocityComponents m) x *
     P.nonlocalCoefficient j (velocityComponents m) x
 
-/-- **The weighted modified bad terms**, Part I (5.102), (D.12), (D.13): off the origin,
+/-- **The weighted modified bad terms**, Part I (5.103), (D.12), (D.13): off the origin,
 `B_mod,j ψⱼ = κⱼ (W₁,π(j) ψπ(j)) + Σ_f (ψ_f U_{f,A}) p_{j,f}`. It separates the local coupling
 term from the nonlocal terms, which are estimated in different ways. Proof: `B_mod` is the
 coupling `numericalCoupling` plus the bilinear operator of the remainder `U_A` and the profile
@@ -399,7 +428,7 @@ theorem modifiedBadTerm_mul_holderWeight (A : VelocityApproximation) (W₁ : Per
 
 /-- The product estimate (5.39) on one segment: from `|δV| ≤ Q_V r`, `|δp| ≤ Q_p r` and the sup
 bounds of `V`, `|δ(V p)| ≤ min(Q_V |p(a)| + Q_p S_V(c), Q_V |p(c)| + Q_p S_V(a)) r`. -/
-private theorem abs_mul_sub_mul_le_min {Va Vc pa pc QV Qp SVa SVc r : ℝ}
+theorem abs_mul_sub_mul_le_min {Va Vc pa pc QV Qp SVa SVc r : ℝ}
     (hV : |Va - Vc| ≤ QV * r) (hp : |pa - pc| ≤ Qp * r) (hVa : |Va| ≤ SVa) (hVc : |Vc| ≤ SVc)
     (hr : 0 ≤ r) :
     |Va * pa - Vc * pc| ≤ min (QV * |pa| + Qp * SVc) (QV * |pc| + Qp * SVa) * r := by
@@ -441,7 +470,7 @@ theorem abs_weightedModifiedRemainder_sub_le (hv : VelocityCertificates A v)
       P.velocityQuotientBound A v f i a c E * |a i - c i| ^ (1 / 2 : ℝ) := by
   have hdist : dist a c = |a i - c i| := by
     rw [HolderSpace.dist_eq_dist_apply hac, Real.dist_eq]
-  have h1 := abs_weightedRemainder_sub_le hv hodd hψ₁ f hE0 hctrl i ha hc hac
+  have h1 := abs_weightedRemainder_sub_le hv hodd hψ₁ f 0 hE0 hctrl i ha hc hac
   have h2 := HolderSpace.abs_sub_eq_holderQuotient_mul (α := 1 / 2)
     (f := P.poissonVelocityRemainder A f) (x := a) (z := c)
   rw [hdist] at h2
@@ -463,7 +492,7 @@ theorem abs_weightedModifiedRemainder_le (hv : VelocityCertificates A v)
     |P.weightedModifiedRemainder A ω₁ ψ₁ f a| ≤ P.velocitySupBound A v f a E := by
   rw [weightedModifiedRemainder_eq, velocitySupBound]
   exact (abs_add_le _ _).trans
-    (add_le_add (abs_weightedRemainder_le hv hodd hψ₁ f hE0 hctrl ha) le_rfl)
+    (add_le_add (abs_weightedRemainder_le hv hodd hψ₁ f 0 hE0 hctrl ha) le_rfl)
 
 /-- **The nonlocal terms on a segment** parallel to the axis `i`: the product estimate with the
 velocity certificates, summed over the five velocity quantities. For `a`, `c` in the quadrant

@@ -40,8 +40,7 @@ by `gⱼ(h) |h|^{1/2} ≤ Gⱼ`.
   `K ≥ 0` and `ν₁ > 0`, chosen before `ν`, `δ`, the history and the time, such that at every
   bootstrap time and for every half-plane stream `ψ` of `ω`,
   `|Tⱼ(x) ψⱼ(x) - Tⱼ(z) ψⱼ(z)| gⱼ(x - z) ≤ K (δ + ν^{-γ})` on the pairs of the active disc (all
-  profiles with `P.Spec`, all data and budgets with the bundle and the vorticity budgets of the
-  modes).
+  profiles with `P.Spec`, all data and budgets with the bundle).
 * `abs_mul_holderWeight_sub_le_of_near_far`: the case analysis of the pairs, for a function `F`
   with near bounds inside a radius `2a` and far bounds between `a` and `Rₐ` (all such functions;
   the constant `12 Kₙ + 2 K_f + 2 (Kₙ + K_f)/√(a/2)` is given).
@@ -58,13 +57,12 @@ forcing.
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants `K` and `ν₁` are not computed.
+`P.Spec` and the bundle are hypotheses. The constants `K` and `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -187,16 +185,15 @@ theorem abs_mul_holderWeight_sub_le_of_near_far {F : ℝ^2 → ℝ} {j : Fin 3} 
 
 /-- **The Hölder form of the finite-rank velocity comparison**, the hypothesis `hW` of
 `InnerComparisons.exists_tendencyComparison` (used in `exists_twoPointComparisons`),
-Part I, Section 6.4.9: from `P.Spec`, the
-certificates and the vorticity budgets of the modes, for `γ ≤ 1/32`, the jet-corrected
-velocity-term difference `T` on `Ŵ₂` has
+Part I, Section 6.4.9: from `P.Spec` and the
+certificates, for `γ ≤ 1/32`, the jet-corrected velocity-term difference `T` on `Ŵ₂` has
 `|Tⱼ(x) ψⱼ(x) - Tⱼ(z) ψⱼ(z)| gⱼ(x - z) ≤ K (δ + ν^{-γ})` on the pairs of the active disc:
 near the origin from the increments with the radial gain
 (`exists_velocityTermDifference_holder_near`), away from it from the velocity comparisons
 (`exists_velocityTermDifference_holder_far`), assembled by
 `abs_mul_holderWeight_sub_le_of_near_far` and the gap bound `holderGap_mul_sqrt_norm_le`. -/
 theorem exists_finiteRankVelocityHolder (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ}
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ}
     (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
@@ -209,9 +206,9 @@ theorem exists_finiteRankVelocityHolder (hP : P.Spec) (C : Certificates P D B)
                 (S.finiteRankPart P D χ ν t)).component j q.2 * holderWeight j q.2| *
             holderGap j (q.1 - q.2) ≤ K * (δ + ν ^ (-γ)) := by
   obtain ⟨Kn, νn, a, hKn, hνn, ha, ha8, hN⟩ :=
-    exists_velocityTermDifference_holder_near hP C hV (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_velocityTermDifference_holder_near hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨Kf, νf, hKf, hνf, hF⟩ :=
-    exists_velocityTermDifference_holder_far hP C hV (B := B) (χ := χ) (ν₂ := ν₂) hγ ha
+    exists_velocityTermDifference_holder_far hP C (B := B) (χ := χ) (ν₂ := ν₂) hγ ha
       (by linarith)
   set M := 12 * Kn + 2 * Kf + 2 * (Kn + Kf) / √(a / 2) with hMdef
   have hM : 0 ≤ M := by positivity

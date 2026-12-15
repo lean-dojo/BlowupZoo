@@ -25,7 +25,7 @@ the outline, the energy; question `bb-steps`).
 Lemma A.2 of Chen and Hou, Part I, needs every component of `E₄` in characteristic form
 (`PDE.Hyperbolic.Transport.SolvesAlongPaths`). For a one-point component `W₁ᵢ ρ` with a
 time-independent weight `ρ` (the decaying weights `φᵢ`, the axis weight `φ₄`, the growing weights
-`φ_{g,i}`), the weighted modified equation (5.104)-(5.106)
+`φ_{g,i}`), the weighted modified equation (5.105)-(5.107)
 `∂_t (W₁ᵢ ρ) + (c̄_l x + ū^N + U)·∇(W₁ᵢ ρ) = d^num_{i,L}(ρ) W₁ᵢ ρ + Fᵢ(ρ)`
 (`FrozenProfile.hasDerivWithinAt_mul_weight`, with right time derivatives) turns into the
 characteristic form with the damping `-d^num_{i,L}(ρ)` and the forcing `Fᵢ(ρ)`
@@ -67,7 +67,7 @@ and the weighted equation are hypotheses here; along a split they are proved in
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.104)-(5.106) and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.105)-(5.107) and Lemma A.2.
 -/
 
 @[expose] public noncomputable section
@@ -87,7 +87,7 @@ variable (P : FrozenProfile) (A : VelocityApproximation)
 /-- **The weighted equation in differential form.** Let the one-point component
 `(x, τ) ↦ W₁ᵢ(τ, x) ρ(x)` have the derivative `L` within `ℝ²₊₊ × [t, ∞)` at `(p, t)`, `p` in the
 open quadrant, and let its time slice at `p` have the right derivative of the weighted modified
-equation (5.104)-(5.106). Then
+equation (5.105)-(5.107). Then
 `L (c̄_l p + ū^N(p) + U(p), 1) = d^num_{i,L}(ρ)(p) W₁ᵢ(t, p) ρ(p) + Fᵢ(ρ)(p)`. Proof: `L(0, 1)`
 is the right time derivative and `L(v, 0)` is the spatial derivative along `v`; the transport
 terms cancel. -/
@@ -139,7 +139,7 @@ theorem weightedDerivative_apply {W₁ : ℝ → PerturbationState} {W W₂ R : 
 `c̄_l x + ū^N + U(t)` be a Lipschitz field on the closed quadrant tangent to its faces on
 `[0, T]`, and let the one-point component `W₁ᵢ ρ` be continuous on `ℝ²₊₊ × [0, T]`, have a joint
 derivative within `ℝ²₊₊ × [t, ∞)` at every `(p, t)` with `t ∈ [0, T)`, and satisfy the weighted
-modified equation (5.104)-(5.106) with right time derivatives there. Then `W₁ᵢ ρ` solves
+modified equation (5.105)-(5.107) with right time derivatives there. Then `W₁ᵢ ρ` solves
 `∂_t f + (c̄_l x + ū^N + U)·∇f = -a f + B` along the characteristics in the open quadrant, with the
 damping `a = -d^num_{i,L}(ρ)` and the forcing `B = Fᵢ(ρ)` of the bootstrap of Lemma A.2. Proof:
 the characteristic form of a tangent Lipschitz field, with `weightedDerivative_apply` for the

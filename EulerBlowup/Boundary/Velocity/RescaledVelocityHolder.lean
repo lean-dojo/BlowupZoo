@@ -93,7 +93,7 @@ norm `M` of the main source are hypotheses of (6.62c).
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.45)-(6.49), (6.60), (6.62).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.45)-(6.49), (6.60), (6.62).
 -/
 
 @[expose] public section
@@ -802,7 +802,7 @@ private theorem inv_holderWeight_zero_le {x : ℝ^2} (hx : x ≠ 0) :
     0 < holderWeight 0 x ∧ (holderWeight 0 x)⁻¹ ≤ ‖x‖ ^ 2 := by
   have hr : 0 < ‖x‖ := norm_pos_iff.2 hx
   have e2 : ‖x‖ ^ (-2 : ℝ) = (‖x‖ ^ 2)⁻¹ := by rw [Real.rpow_neg hr.le, Real.rpow_two]
-  have h1 : 0 ≤ 1 / 2 * ‖x‖ ^ (-1 : ℝ) := by positivity
+  have h1 : 0 ≤ 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) := by positivity
   have h2 : 0 ≤ 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by positivity
   have hge : (‖x‖ ^ 2)⁻¹ ≤ holderWeight 0 x := by rw [holderWeight_zero_eq, ← e2]; linarith
   have hpos : 0 < (‖x‖ ^ 2)⁻¹ := by positivity

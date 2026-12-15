@@ -24,7 +24,7 @@ equation belongs to the energy, the budget to the bootstrap; question `bb-steps`
 
 Chen and Hou, Part I, Section 5.4 and Appendix D.1.2. Along the two-point characteristics of the
 transport `b = c̄_l x + ū^N + U` (the perturbative velocity `U = u(ω + ε̄)` moved into the
-transport, (5.104)), Lemma 2.4 (`EnergyComponent.solvesAlongPaths_holder`) gives the Hölder
+transport, (5.105)), Lemma 2.4 (`EnergyComponent.solvesAlongPaths_holder`) gives the Hölder
 component `F = (J(x) - J(z)) gⱼ(x - z)`, `J = W₁ⱼ ψⱼ`, the damping
 `d_U(x) + r(h, b(x) - b(z))` with `d_U = d^N_j + ψⱼ⁻¹ b·∇ψⱼ` and `r = holderGapRate`. The damping
 of (D.16) is the linear coefficient `holderDampingCoefficient` at a base point `p ∈ {x, z}` chosen
@@ -33,7 +33,7 @@ by the table `StabilityTables.basePoint`. Exchanging the two splittings of the r
 
 `δ(d^num) g J(p') + δ(B_mod,j ψⱼ) g + δ(T J) g + Δr F + δ(R_N ψⱼ) g`,
 
-where `p'` is the other point, `T = T_{d,N}(ψⱼ) = ψⱼ⁻¹ U·∇ψⱼ` (5.106b), `Δr` is the change
+where `p'` is the other point, `T = T_{d,N}(ψⱼ) = ψⱼ⁻¹ U·∇ψⱼ` (5.107b), `Δr` is the change
 `r(h, b_N(x) - b_N(z) + U(x) - U(z)) - r(h, b_N(x) - b_N(z))` of the gap rate by the perturbative
 velocity, and `R_N = R - B_mod,j` collects the nonlinear terms, the local residual, the residual
 operator and the near-origin defect. The first two terms are the linear forcing bounded in
@@ -46,8 +46,7 @@ belongs to the nonlinear budget.
 For the nonlinear forcing, `holderScale_mul_abs_holderGapCorrection_le` bounds the gap-rate
 change by `holderGapRateModulus` times the energy, `holderScale_mul_abs_holderNonlinearForcing_le`
 puts the three pieces together, and `abs_sub_mul_holderGap_le_of_weightedHolder_le` turns a bound
-of a weighted Hölder seminorm (from the residual and space-time certificates) into a two-point
-bound (`holderScale_mul_abs_localResidual_sub_le` for the local residual).
+of a weighted Hölder seminorm into a two-point bound.
 
 All terms change sign when the two points are exchanged with the same base point, so the tables
 are needed on the ordered pairs `x₁ ≤ z₁` only; on pairs with `x₁ > z₁` the base point is the
@@ -74,8 +73,6 @@ hypothesis of Part I, Lemma A.2 (A.11): under `E₄ < E_*`, with the budget
 * `FrozenProfile.holderScale_mul_abs_holderForcing_le_add`: two forcings of the same component
   with different velocities and right sides differ by three terms that are bounded in the same
   way (all such pairs of forcings).
-* `FrozenProfile.holderScale_mul_abs_localResidual_sub_le`: the local residual term of (D.14)
-  (all profiles with the hypothesis `ResidualCertificates`).
 * `FrozenProfile.holderScale_mul_abs_holderForcing_le`: `μ_{h,j} |forcing| ≤ holderBudget` for all
   pairs of distinct points of the quadrant (all profiles with `VelocityCertificates` and
   `HolderLinearCertificates`, all states with the energy controls of the pair at `E_*` and the
@@ -102,10 +99,9 @@ pairs, by the exchange of the two points (`holderForcing_swap`).
 `Stability/TransportComponents.lean` uses `solvesAlongPaths_holder_table` for the equations of
 the three Hölder components along a split. `Stability/Bootstrap.lean` uses `holder_budget` in the
 bootstrap. `Stability/NonlinearHolderForcing.lean` uses
-`holderScale_mul_abs_holderNonlinearForcing_le` for the hypothesis on the nonlinear forcing, and
-`Stability/FiniteRankStability.lean` uses `holderScale_mul_abs_localResidual_sub_le` there.
-`Stability/Margins.lean` uses the two bounds of the budget. For 3D Euler,
-`EulerBlowup/Boundary/Stability/HolderComponents.lean` uses `solvesAlongPaths_holder_table`,
+`holderScale_mul_abs_holderNonlinearForcing_le` for the hypothesis on the nonlinear forcing.
+`Stability/Margins.lean` uses the two bounds of the budget. For 3D
+Euler, `EulerBlowup/Boundary/Stability/HolderComponents.lean` uses `solvesAlongPaths_holder_table`,
 `EulerBlowup/Boundary/Stability/TwoPointBounds.lean` uses
 `holderScale_mul_abs_holderForcing_le_add`, and
 `EulerBlowup/Boundary/Stability/PlanarTables.lean` uses `holderScale_mul_abs_holderForcing_le`.
@@ -123,7 +119,7 @@ are hypotheses of `solvesAlongPaths_holder_table`.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Lemma 2.4, Section 5.4,
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemma 2.4, Section 5.4,
   Appendix D.1.2, Lemma A.2.
 -/
 
@@ -137,7 +133,7 @@ open scoped ENNReal NNReal
 set_option linter.missingDocs true
 
 /-- The transport of the Hölder weight by a velocity field, `T_{d,N}(ψⱼ) = ψⱼ⁻¹ U·∇ψⱼ`, Part I
-(5.106b). -/
+(5.107b). -/
 def holderWeightTransport (j : Fin 3) (U : ℝ^2 → ℝ^2) (x : ℝ^2) : ℝ :=
   fderiv ℝ (holderWeight j) x (U x) / holderWeight j x
 
@@ -164,8 +160,8 @@ end StabilityTables
 
 /-- A bound `[f ψⱼ]_{C_{gⱼ}} ≤ C` of a weighted Hölder seminorm (`weightedHolder`) bounds the
 two-point term: `|f(x) ψⱼ(x) - f(z) ψⱼ(z)| gⱼ(x - z) ≤ max(C, 0)` on the quadrant. This is the form
-in which the residual certificates and the space-time certificates (`modeNorm` with the Hölder
-norm) enter the nonlinear Hölder forcing, Part I (D.14). Proof: the seminorm is the supremum of
+in which a space-time mode bound enters a two-point estimate. The local residual in (D.14a)
+instead uses its ordered-pair table. Proof: the seminorm is the supremum of
 the two-point terms over the pairs of the quadrant. -/
 theorem abs_sub_mul_holderGap_le_of_weightedHolder_le {j : Fin 3} {f : ℝ^2 → ℝ} {C : ℝ}
     (hf : weightedHolder j f ≤ ENNReal.ofReal C) {x z : ℝ^2} (hx : x ∈ quadrant)
@@ -396,19 +392,6 @@ theorem holderScale_mul_abs_holderForcing_le_add {A : VelocityApproximation} {j 
   have := mul_le_mul_of_nonneg_left htri hμ
   rw [mul_add, mul_add, mul_add] at this
   linarith
-
-/-! ### Terms bounded by a weighted Hölder seminorm -/
-
-/-- The local residual term of the nonlinear Hölder forcing, Part I (D.14): by the residual
-certificates (Part II, Appendix C.4), `μ_{h,j} |δ(F̄_loc,j ψⱼ) gⱼ| ≤ μ_{h,j} max(b_j, 0)`. -/
-theorem holderScale_mul_abs_localResidual_sub_le {A : VelocityApproximation}
-    {b : ResidualBudget} (hres : ResidualCertificates P A b) (j : Fin 3) {x z : ℝ^2}
-    (hx : x ∈ quadrant) (hz : z ∈ quadrant) :
-    (holderScale j : ℝ) * |((P.localResidual A).component j x * holderWeight j x -
-        (P.localResidual A).component j z * holderWeight j z) * holderGap j (x - z)| ≤
-      (holderScale j : ℝ) * max (b.holder j) 0 :=
-  mul_le_mul_of_nonneg_left (abs_sub_mul_holderGap_le_of_weightedHolder_le (hres.holder j) hx hz)
-    (by fin_cases j <;> norm_num [holderScale])
 
 /-! ### The two-point equation with the certified damping -/
 

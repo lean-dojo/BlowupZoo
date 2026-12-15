@@ -24,7 +24,7 @@ the elliptic estimates and the bootstrap; question `bb-euler`).
 
 ## The idea
 
-The Hölder weights `ψ₁ = |x|⁻² + 0.5 |x|⁻¹ + 0.2 |x|^{-1/6}` and
+The Hölder weights `ψ₁ = |x|⁻² + 0.5 |x|^{-1/2} + 0.2 |x|^{-1/6}` and
 `ψ₂ = 0.46 |x|^{-5/2} + 0.245 |x|⁻¹ + 0.3 |x|^{-1/2} + 0.112 |x|^{1/6}` of Part I (C.1a) are radial
 sums of powers with nonnegative coefficients and exponents of absolute value at most `5/2`, so
 `‖Dψᵢ(x)‖ ≤ (5/2) ψᵢ(x)/|x|` and `‖D(ψᵢ⁻¹)(x)‖ ≤ (5/2) ψᵢ(x)⁻¹/|x|`. With `m = min(|x|, 1)` and
@@ -129,9 +129,9 @@ theorem norm_fderiv_holderWeight_le (i : Fin 3) {x : ℝ^2} (hx : x ≠ 0) :
 
 /-! ### The values of the Hölder weights -/
 
-/-- `ψ₁ = |x|⁻² + 0.5 |x|⁻¹ + 0.2 |x|^{-1/6}`. -/
+/-- `ψ₁ = |x|⁻² + 0.5 |x|^{-1/2} + 0.2 |x|^{-1/6}`. -/
 theorem holderWeight_zero_eq (x : ℝ^2) :
-    holderWeight 0 x = ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) +
+    holderWeight 0 x = ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) +
       1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
   simp [holderWeight, Fin.sum_univ_four, holderWeightCoeff, holderWeightExponent]
   norm_num
@@ -164,14 +164,14 @@ theorem holderWeight_bounds {x : ℝ^2} (hx : x ≠ 0) :
   have p5 := Real.rpow_nonneg hr.le (-(1 / 2) : ℝ)
   have p6 := Real.rpow_nonneg hr.le (1 / 6 : ℝ)
   refine ⟨by linarith, by linarith, by linarith, by linarith, fun h1 ↦ ?_, fun h1 ↦ ?_⟩
-  · have a1 := rpow_le_rpow_of_exponent_ge hr h1 (show (-2 : ℝ) ≤ -1 by norm_num)
+  · have a1 := rpow_le_rpow_of_exponent_ge hr h1 (show (-2 : ℝ) ≤ -(1 / 2) by norm_num)
     have a2 := rpow_le_rpow_of_exponent_ge hr h1 (show (-2 : ℝ) ≤ -(1 / 6) by norm_num)
     have b1 := rpow_le_rpow_of_exponent_ge hr h1 (show (-(5 / 2) : ℝ) ≤ -1 by norm_num)
     have b2 := rpow_le_rpow_of_exponent_ge hr h1 (show (-(5 / 2) : ℝ) ≤ -(1 / 2) by norm_num)
     have b3 := rpow_le_rpow_of_exponent_ge hr h1 (show (-(5 / 2) : ℝ) ≤ 1 / 6 by norm_num)
     constructor <;> linarith
   · have a1 := rpow_le_rpow_of_exponent_le h1 (show (-2 : ℝ) ≤ -(1 / 6) by norm_num)
-    have a2 := rpow_le_rpow_of_exponent_le h1 (show (-1 : ℝ) ≤ -(1 / 6) by norm_num)
+    have a2 := rpow_le_rpow_of_exponent_le h1 (show (-(1 / 2) : ℝ) ≤ -(1 / 6) by norm_num)
     have b1 := rpow_le_rpow_of_exponent_le h1 (show (-(5 / 2) : ℝ) ≤ 1 / 6 by norm_num)
     have b2 := rpow_le_rpow_of_exponent_le h1 (show (-1 : ℝ) ≤ 1 / 6 by norm_num)
     have b3 := rpow_le_rpow_of_exponent_le h1 (show (-(1 / 2) : ℝ) ≤ 1 / 6 by norm_num)
@@ -346,7 +346,8 @@ theorem exists_le_holderWeight : ∃ K : ℝ, 0 < K ∧ ∀ x : ℝ^2, x ≠ 0 �
 
 /-! ### The decaying and growing weights -/
 
-private theorem decayWeight_zero_expand (x : ℝ^2) :
+/-- The vorticity weight in (C.3), with the angular singularity factored out. -/
+theorem decayWeight_zero_expand (x : ℝ^2) :
     decayWeight 0 x = |x 0| ^ (-(1 / 2) : ℝ) * (‖x‖ ^ (-(12 / 5) : ℝ) +
       3 / 5 * ‖x‖ ^ (-(1 / 2) : ℝ)) + 3 / 10 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
   simp [decayWeight, Fin.sum_univ_three, Fin.sum_univ_two, decayCoeff, decayExponent]

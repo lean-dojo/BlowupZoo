@@ -98,7 +98,7 @@ The bounds `TailStreamBounds` of the stream are a hypothesis of
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.59)-(6.62), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.59)-(6.62), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -441,26 +441,38 @@ private theorem isPowBound_tailOmega (h : TailStreamBounds ψ₁ Ψ m A) {cE C �
     exact mul_le_mul_of_nonneg_right hcE (by positivity)
   nlinarith
 
+/-- The smooth temperature tail in either coordinate, given a leading gradient bound `K`. -/
+private theorem isPowBound_tailSmooth (h : TailStreamBounds ψ₁ Ψ m A) (j : Fin 2) {cE C K : ℝ}
+    {g : ℝ^2 → ℝ}
+    (hcE : |cE| ≤ A) {T : ℝ^2 → ℝ} {x : ℝ^2} (hx : x ∈ upperHalfPlane)
+    (hg : IsPowBound g x K (-(2 / 3)))
+    (h2 : ∀ i j : Fin 2, IsPowBound (∂[j] (∂[i] T)) x C (-(5 / 3))) :
+    IsPowBound (fun y ↦
+      -(tailU Ψ m y * (∂[j] (∂[0] T)) y + tailV Ψ m y * (∂[j] (∂[1] T)) y) +
+        cE * (g y - y 0 * (∂[0] (∂[j] T)) y + y 1 * (∂[1] (∂[j] T)) y)) x
+        (A * (K + 16 * C)) (-(2 / 3)) := by
+  have hA := h.nonneg
+  have hC := (h2 0 0).nonneg
+  have e : ∀ {f : ℝ^2 → ℝ} {a : ℝ}, IsPowBound f x a (1 + (-(5 / 3))) →
+      IsPowBound f x a (-(2 / 3)) := fun hf ↦ hf.mono le_rfl (by norm_num)
+  have a := e ((h.isPowBound_tailU hx).mul (h2 0 j))
+  have b := e ((h.isPowBound_tailV hx).mul (h2 1 j))
+  have c1 := e ((IsPowBound.coord 0 x).mul (h2 j 0))
+  have c2 := e ((IsPowBound.coord 1 x).mul (h2 j 1))
+  have hL := ((hg.sub c1).add c2).const_mul cE
+  refine ((a.add b).neg.add hL).mono ?_ le_rfl
+  have hK := hg.nonneg
+  have := mul_le_mul_of_nonneg_right hcE (show 0 ≤ K + 2 * 1 * C + 2 * 1 * C by positivity)
+  nlinarith
+
 /-- Point bounds of the smooth part of `η` `(17 A C ⟨x⟩^{-2/3}, …)` from the bounds of `∂Δθ`. -/
 private theorem isPowBound_tailEtaSmooth (h : TailStreamBounds ψ₁ Ψ m A) {cE C : ℝ}
     (hcE : |cE| ≤ A) {T : ℝ^2 → ℝ} {x : ℝ^2} (hx : x ∈ upperHalfPlane)
     (h1 : ∀ i : Fin 2, IsPowBound (∂[i] T) x C (-(2 / 3)))
     (h2 : ∀ i j : Fin 2, IsPowBound (∂[j] (∂[i] T)) x C (-(5 / 3))) :
     IsPowBound (tailEtaSmooth Ψ m T cE) x (17 * A * C) (-(2 / 3)) := by
-  have hA := h.nonneg
-  have hC := (h1 0).nonneg
-  have e : ∀ {f : ℝ^2 → ℝ} {a : ℝ}, IsPowBound f x a (1 + (-(5 / 3))) →
-      IsPowBound f x a (-(2 / 3)) := fun hf ↦ hf.mono le_rfl (by norm_num)
-  have a := e ((h.isPowBound_tailU hx).mul (h2 0 0))
-  have b := e ((h.isPowBound_tailV hx).mul (h2 1 0))
-  have c1 := e ((IsPowBound.coord 0 x).mul (h2 0 0))
-  have c2 := e ((IsPowBound.coord 1 x).mul (h2 0 1))
-  have hL := (((h1 0).sub c1).add c2).const_mul cE
-  refine ((a.add b).neg.add hL).mono ?_ le_rfl
-  have : |cE| * (C + 2 * 1 * C + 2 * 1 * C) ≤ A * (5 * C) := by
-    rw [show C + 2 * 1 * C + 2 * 1 * C = 5 * C by ring]
-    exact mul_le_mul_of_nonneg_right hcE (by positivity)
-  nlinarith
+  rw [show 17 * A * C = A * (C + 16 * C) by ring]
+  exact h.isPowBound_tailSmooth 0 hcE hx (h1 0) h2
 
 /-- Point bounds of the smooth part of `ξ` `(19 A C ⟨x⟩^{-2/3}, …)` from the bounds of `∂Δθ`. -/
 private theorem isPowBound_tailXiSmooth (h : TailStreamBounds ψ₁ Ψ m A) {cE C : ℝ}
@@ -468,20 +480,8 @@ private theorem isPowBound_tailXiSmooth (h : TailStreamBounds ψ₁ Ψ m A) {cE 
     (h1 : ∀ i : Fin 2, IsPowBound (∂[i] T) x C (-(2 / 3)))
     (h2 : ∀ i j : Fin 2, IsPowBound (∂[j] (∂[i] T)) x C (-(5 / 3))) :
     IsPowBound (tailXiSmooth Ψ m T cE) x (19 * A * C) (-(2 / 3)) := by
-  have hA := h.nonneg
-  have hC := (h1 0).nonneg
-  have e : ∀ {f : ℝ^2 → ℝ} {a : ℝ}, IsPowBound f x a (1 + (-(5 / 3))) →
-      IsPowBound f x a (-(2 / 3)) := fun hf ↦ hf.mono le_rfl (by norm_num)
-  have a := e ((h.isPowBound_tailU hx).mul (h2 0 1))
-  have b := e ((h.isPowBound_tailV hx).mul (h2 1 1))
-  have c1 := e ((IsPowBound.coord 0 x).mul (h2 1 0))
-  have c2 := e ((IsPowBound.coord 1 x).mul (h2 1 1))
-  have hL := ((((h1 1).const_mul 3).sub c1).add c2).const_mul cE
-  refine ((a.add b).neg.add hL).mono ?_ le_rfl
-  have : |cE| * (|(3 : ℝ)| * C + 2 * 1 * C + 2 * 1 * C) ≤ A * (7 * C) := by
-    rw [show |(3 : ℝ)| * C + 2 * 1 * C + 2 * 1 * C = 7 * C by norm_num; ring]
-    exact mul_le_mul_of_nonneg_right hcE (by positivity)
-  nlinarith
+  rw [show 19 * A * C = A * (|(3 : ℝ)| * C + 16 * C) by norm_num; ring]
+  exact h.isPowBound_tailSmooth 1 hcE hx ((h1 1).const_mul 3) h2
 
 end TailStreamBounds
 

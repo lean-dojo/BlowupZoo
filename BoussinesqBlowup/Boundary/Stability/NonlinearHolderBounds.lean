@@ -36,7 +36,7 @@ by the endpoint values (Part I (5.41)-(5.42)), the statements here take any boun
 
 The terms are treated in the order of (D.14): the transport `T_{d,N}(ψᵢ) J` of the weight, split
 as `T_{d,N}(ψ) = U_x(0) (x ∂ₓψ - y ∂ᵧψ)/ψ + T(U_A, ψ) + T(U_FM, ψ)` for
-`U = U_A + U_x(0)(x, -y) + U_FM` (Part I (5.112), before (5.113)); the stretching `N_{W₁}`; the
+`U = U_A + U_x(0)(x, -y) + U_FM` (Part I (5.113), before (5.114)); the stretching `N_{W₁}`; the
 finite-rank nonlinearity `B_op(V, Ŵ₂) ψᵢ`, written as a sum of four products of a velocity
 factor and a state factor; and the change of the gap rate by the perturbative velocity. For the
 radial weights `|xⱼ ∂ⱼψᵢ/ψᵢ| ≤ Kᵢ xⱼ²/|x|²` with `K = (2, 5/2, 5/2)` the largest exponent
@@ -68,8 +68,6 @@ terms, which is what the estimates use.
 * `abs_jetCorrectedVelocityTerm_mul_sub_le`: the difference of the weighted finite-rank
   nonlinearity splits into the part with `Ũ` and the part with `U_x(0) Ŵ_{2,M}` (all velocity
   fields and states).
-* `holderGapRateModulus_le_of_abs_le`: the gap-rate change by `U` is controlled by bounds of
-  `|U(x) - U(z)|`, the nonlinear part of `d_{gᵢ,U}` (all increments).
 * `holderWeightExponentBound` (definition) and `abs_mul_partialDeriv_holderWeight_div_le`:
   `|xⱼ ∂ⱼψᵢ/ψᵢ| ≤ Kᵢ xⱼ²/|x|²` on the open quadrant (family: the three Hölder weights).
 
@@ -99,7 +97,7 @@ in this module.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.9.3, (D.14), (D.15), and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.9.3, (D.14), (D.15), and
   its Supplementary material I, Sections 8.2, 8.5.
 -/
 
@@ -152,7 +150,7 @@ theorem holderScale_mul_holderGap_mul_abs_sub_le {W₁ W : PerturbationState} {E
 
 /-! ### The transport of the weight -/
 
-/-- **The split of `T_{d,N}(ψ)`** before Part I (5.113): for `U = V + c (x, -y) + F` in the first
+/-- **The split of `T_{d,N}(ψ)`** before Part I (5.114): for `U = V + c (x, -y) + F` in the first
 two components, `T_{d,N}(ψ) = c (x ∂ₓψ - y ∂ᵧψ)/ψ + T(V, ψ) + T(F, ψ)`, the parts `T_{c_ω}`,
 `T_{uA}` and `T_{uR}` with `V = U_A` and `F = U_FM`. -/
 theorem weightRate_eq_add {U V F : VelocityComponent → ℝ^2 → ℝ} {c : ℝ} {ψ : ℝ^2 → ℝ}
@@ -242,7 +240,7 @@ def stretchHolderBound (U : VelocityComponent → ℝ^2 → ℝ) (c : ℝ) (x z 
 /-- **Part I (D.14c)**: the Hölder bound of `N_{W₁,i} ψᵢ`. With `Bⱼ = μ_{h,j} gⱼ(x - z) > 0`, the
 Hölder energies `Bⱼ |δ(W₁ⱼ ψⱼ)| ≤ E` and `|W₁ⱼ ψⱼ(z)| ≤ Rⱼ`,
 `Bᵢ |N_{W₁,i} ψᵢ(x) - N_{W₁,i} ψᵢ(z)| ≤ stretchHolderBound U c x z B R E i`. This is the
-stretching piece of the nonlinear Hölder forcing. Proof: by (5.107) each component of `N_{W₁}`
+stretching piece of the nonlinear Hölder forcing. Proof: by (5.108) each component of `N_{W₁}`
 is a combination of at most two components of `W₁` with coefficients in `c` and `Ũ`
 (`stretchTerm_eq_strainFreePart`); `mul_abs_add_mul_sub_le` bounds its difference, with
 `ψ₂ = ψ₃`. -/
@@ -356,7 +354,7 @@ theorem velocityTerm_zero_mul_eq_sum (V : VelocityComponent → ℝ^2 → ℝ) (
     ring
 
 /-- The weighted finite-rank nonlinearity `N_{Ŵ₂,i} ψ = B_op(Ũ, Ŵ₂)ᵢ ψ + U_x(0) Ŵ_{2,i,M} ψ`
-(Part I (5.109), (D.14d)): its difference at two points splits into the two parts. -/
+(Part I (5.110), (D.14d)): its difference at two points splits into the two parts. -/
 theorem abs_jetCorrectedVelocityTerm_mul_sub_le (U : VelocityComponent → ℝ^2 → ℝ) (c : ℝ)
     (W₂ : PerturbationState) (ψ : ℝ^2 → ℝ) (i : Fin 3) (x z : ℝ^2) :
     |(jetCorrectedVelocityTerm U c W₂).component i x * ψ x -
@@ -378,23 +376,6 @@ theorem abs_jetCorrectedVelocityTerm_mul_sub_le (U : VelocityComponent → ℝ^2
         c * ((strainFlowTerm W₂).component i x * ψ x -
           (strainFlowTerm W₂).component i z * ψ z)| := by ring_nf
     _ ≤ _ := abs_add_le _ _
-
-/-! ### The gap rate of the nonlinear velocity -/
-
-/-- The modulus of the gap rate is monotone in the increment: if `|e₀| ≤ ε₀` and `|e₁| ≤ ε₁` then
-`holderGapRateModulus i h e ≤ holderGapRateModulus i h ε`. With `e = U(x) - U(z)` this bounds
-the nonlinear part of the two-point damping `d_{gᵢ,U}` by bounds of the differences of the
-nonlinear velocity. Proof: the modulus is increasing in `|e₀|` and `|e₁|`. -/
-theorem holderGapRateModulus_le_of_abs_le (i : Fin 3) (h : ℝ^2) {e ε : ℝ^2}
-    (h0 : |e 0| ≤ ε 0) (h1 : |e 1| ≤ ε 1) :
-    holderGapRateModulus i h e ≤ holderGapRateModulus i h ε := by
-  have hq₁ := holderGapCoeff_pos i 0
-  have hq₂ := holderGapCoeff_pos i 1
-  have hq₃ := holderGapCoeff_pos i 2
-  have hε0 : |e 0| ≤ |ε 0| := h0.trans (le_abs_self _)
-  have hε1 : |e 1| ≤ |ε 1| := h1.trans (le_abs_self _)
-  simp only [holderGapRateModulus]
-  gcongr
 
 /-! ### The logarithmic derivatives of the Hölder weights -/
 

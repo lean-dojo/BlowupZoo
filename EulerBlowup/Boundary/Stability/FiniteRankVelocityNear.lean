@@ -37,9 +37,9 @@ with their Taylor bounds at the origin.
 
 * `exists_perturbationVelocity_increment`: at `x₁, z₁ > 0` with `32 |x - z| ≤ |x| < 1/4`, every
   entry of the gradient of `u_E(φ) - ∇^⊥ψ` has increment at most
-  `K σ |x|^{1/2} |x - z|^{1/2}` (all profiles with `P.Spec`, all data and budgets with the bundle
-  and the vorticity budgets of the modes, all bootstrap times and all half-plane streams `ψ` of
-  `ω`; `K` and the threshold are chosen before `ν`, `δ`, the history and the time).
+  `K σ |x|^{1/2} |x - z|^{1/2}` (all profiles with `P.Spec`, all data and budgets with the
+  bundle, all bootstrap times and all half-plane streams `ψ` of `ω`; `K` and the threshold are
+  chosen before `ν`, `δ`, the history and the time).
 * `exists_velocityTermDifference_near`: there is a radius `0 < a ≤ 1/8` with
   `|Tⱼ(y)| ≤ K σ y₀ |y|²` on the quadrant inside `2a` and
   `|Tⱼ(x) - Tⱼ(z)| ≤ K σ |x|^{5/2} |x - z|^{1/2}` for `32 |x - z| ≤ |x| < a` (the same scope).
@@ -65,13 +65,12 @@ to the strain is `exists_isVelocityStrainClose_remainder` and
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants and the radius `a` are not computed.
+`P.Spec` and the bundle are hypotheses. The constants and the radius `a` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -89,15 +88,14 @@ variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 /-! ### The velocity gradients of the perturbation near the origin -/
 
 /-- **The increments of the velocity gradients of the perturbation near the origin**: from
-`P.Spec`, the certificates and the vorticity budgets of the modes there are `K ≥ 0` and `ν₁ ≥ 1`
-such that at every bootstrap time, for every half-plane stream `ψ` of `ω`, at `x₁, z₁ > 0` with
-`32 |x - z| ≤ |x| < 1/4`, every entry of the gradient of `u_E(φ) - ∇^⊥ψ` has increment at most
-`K (δ + ν^{-γ}) |x|^{1/2} |x - z|^{1/2}`. The gradients split as those of the remainder
-(`φ₁`, `ψ - ψ₂`) and of the finite-rank part (`φ - φ₁`, `ψ₂`) (`velocityGradient_sub_add`); the
-second has increments `O(δ |x|^{3/2} |x - z|^{1/2})` after the vertical term `C_l m x₁`, whose
-increment is `C_l |m| |x - z| ≤ K δ |x - z|`. -/
+`P.Spec` and the certificates there are `K ≥ 0` and `ν₁ ≥ 1` such that at every bootstrap time, for
+every half-plane stream `ψ` of `ω`, at `x₁, z₁ > 0` with `32 |x - z| ≤ |x| < 1/4`, every entry of
+the gradient of `u_E(φ) - ∇^⊥ψ` has increment at most `K (δ + ν^{-γ}) |x|^{1/2} |x - z|^{1/2}`. The
+gradients split as those of the remainder (`φ₁`, `ψ - ψ₂`) and of the finite-rank part (`φ - φ₁`,
+`ψ₂`) (`velocityGradient_sub_add`); the second has increments `O(δ |x|^{3/2} |x - z|^{1/2})` after
+the vertical term `C_l m x₁`, whose increment is `C_l |m| |x - z| ≤ K δ |x - z|`. -/
 theorem exists_perturbationVelocity_increment (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
@@ -110,7 +108,7 @@ theorem exists_perturbationVelocity_increment (hP : P.Spec) (C : Certificates P 
   obtain ⟨K₁, ν₁, hK₁, hν₁, hrem⟩ :=
     exists_remainderVelocity_increment hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨Kv, νv, hKv, hνv, hexp⟩ :=
-    exists_finiteRankVelocity_expansion hP C hV (χ := χ) (ν₂ := ν₂)
+    exists_finiteRankVelocity_expansion hP C (χ := χ) (ν₂ := ν₂)
   refine ⟨K₁ + 2 * Kv, max ν₁ νv, by positivity, le_max_of_le_right hνv,
     fun ν hν δ hδ S t ht ψ hψ x z hx1 hz1 hx hxz ↦ ?_⟩
   have hν₁' : ν₁ ≤ ν := (le_max_left _ _).trans hν
@@ -226,8 +224,8 @@ theorem exists_perturbationVelocity_increment (hP : P.Spec) (C : Certificates P 
 
 /-! ### The velocity-term difference near the origin -/
 
-/-- **The velocity-term difference on `Ŵ₂` near the origin**: from `P.Spec`, the certificates and
-the vorticity budgets of the modes there are `K ≥ 0`, `ν₁ ≥ 1` and a radius `0 < a ≤ 1/8` such that
+/-- **The velocity-term difference on `Ŵ₂` near the origin**: from `P.Spec` and the certificates
+there are `K ≥ 0`, `ν₁ ≥ 1` and a radius `0 < a ≤ 1/8` such that
 at every bootstrap time, for every half-plane stream `ψ` of `ω`, the components of
 `T = velocityTermDifference c φ ψ Ŵ₂` have `|Tⱼ(y)| ≤ K σ y₀ |y|²` on the quadrant inside `2a`
 (`abs_velocityTermDifference_component_le`) and
@@ -239,7 +237,7 @@ second-order close to the strain by the two near-origin fields
 nonlinear ranges have the bounds of `SplitHistory.exists_finiteRankPart_jet_le` and
 `exists_abs_nonlinearRange_sub_jetMonomial_le`. -/
 theorem exists_velocityTermDifference_near (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁ a, 0 ≤ K ∧ 1 ≤ ν₁ ∧ 0 < a ∧ a ≤ 1 / 8 ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j : Fin 3,
@@ -256,11 +254,11 @@ theorem exists_velocityTermDifference_near (hP : P.Spec) (C : Certificates P D B
   obtain ⟨K₁, ν₁, r₁, hK₁, hν₁, hr₁, hrem⟩ :=
     exists_isVelocityStrainClose_remainder hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨K₂, ν₂', r₂, hK₂, hν₂', hr₂, hmode⟩ :=
-    exists_isVelocityStrainClose_finiteRankPart hP C hV (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_isVelocityStrainClose_finiteRankPart hP C (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨KI, νI, hKI, hνI, hinc⟩ :=
-    exists_perturbationVelocity_increment hP C hV (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_perturbationVelocity_increment hP C (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨Ks, νs, hKs, hνs, hstr⟩ :=
-    exists_strainComparison hP C hV (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_strainComparison hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨KG, νG, hKG, hνG, hG⟩ :=
     SplitHistory.exists_finiteRankPart_jet_le (χ := χ) (ν₂ := ν₂) hP C 1
   obtain ⟨KN, hKN, hN⟩ := exists_abs_nonlinearRange_sub_jetMonomial_le 1
@@ -422,7 +420,7 @@ theorem exists_velocityTermDifference_near (hP : P.Spec) (C : Certificates P D B
 `32 |x - z| ≤ |x| < a` (`abs_mul_holderWeight_sub_le_of_near`). It is the half of the Hölder
 form of the finite-rank velocity comparison near the origin. -/
 theorem exists_velocityTermDifference_holder_near (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁ a, 0 ≤ K ∧ 1 ≤ ν₁ ∧ 0 < a ∧ a ≤ 1 / 8 ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j : Fin 3,
@@ -437,7 +435,7 @@ theorem exists_velocityTermDifference_holder_near (hP : P.Spec) (C : Certificate
               (S.finiteRankPart P D χ ν t)).component j z * holderWeight j z| ≤
           K * (δ + ν ^ (-γ)) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
   obtain ⟨K, ν₁, a, hK, hν₁, ha, ha8, hT⟩ :=
-    exists_velocityTermDifference_near hP C hV (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_velocityTermDifference_near hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   refine ⟨482 * K, ν₁, a, by positivity, hν₁, ha, ha8, fun ν hν δ hδ S t ht ψ hψ j ↦ ?_⟩
   obtain ⟨h1, h2⟩ := hT ν hν δ hδ S t ht ψ hψ j
   have hν0 : 0 < ν := by linarith

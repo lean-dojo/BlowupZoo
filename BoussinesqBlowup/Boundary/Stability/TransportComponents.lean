@@ -70,7 +70,7 @@ split). The equations are on `[ε, T₀]` for `ε > 0`; nothing is said at `t = 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.103)-(5.106), Lemma 2.4 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.104)-(5.107), Lemma 2.4 and
   Lemma A.2.
 -/
 

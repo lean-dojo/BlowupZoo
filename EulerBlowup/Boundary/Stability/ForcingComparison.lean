@@ -6,6 +6,7 @@ Authors: BlowupZoo Team
 
 module
 
+public import BoussinesqBlowup.Boundary.FiniteRank.DuhamelVanishing
 public import EulerBlowup.Boundary.Stability.InnerComparisons
 public import EulerBlowup.Boundary.Stability.RemainderTendency
 public import EulerBlowup.Boundary.Stability.NonlinearModes
@@ -16,6 +17,7 @@ public import BoussinesqBlowup.Boundary.Stream.DecayingStream
 import PDE.Analysis.Calculus.HolderInterpolation
 import PDE.FDeriv.PartialDeriv.WithinVanishing
 import PDE.Fluid.Incompressible.HalfPlane.VelocityBoundary
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
 
 /-!
 # The one-point forcing of the Euler split as a Boussinesq forcing plus comparisons
@@ -97,7 +99,7 @@ needs the weight `ρ` to be nonzero at the point.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.73), (6.89)-(6.90) and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.73), (6.89)-(6.90) and
   Sections 6.4.4-6.4.9.
 -/
 
@@ -194,8 +196,8 @@ point lies in the open upper half-plane inside the wall radius; the rates are no
 additive in `φ = φ₁ + φ₂`; the streams, the profile and the temperature are regular at the point;
 `W = W₁ + Ŵ₂` with differentiable components; the linear part of the finite-rank tendency is
 `𝓛_2D Ŵ₂` with the stream `ψ₂`; the strains of the half-plane streams are the strain functionals;
-the jets of `W` are those of `Ŵ₂`; and the jets of the residual and of the operators on `Ŵ₂` are
-additive. -/
+the jets of `W` are those of `Ŵ₂`; the jets of the residual and of the operators on `Ŵ₂` are
+additive; and the coefficients of the nonlinear modes agree on the directions of each mode. -/
 structure IsComparisonPoint (ψ : ℝ^2 → ℝ) (t : ℝ) (x : ℝ^2) : Prop where
   /-- The point lies in the open upper half-plane. -/
   mem : x ∈ upperHalfPlane
@@ -265,15 +267,19 @@ structure IsComparisonPoint (ψ : ℝ^2 → ℝ) (t : ℝ) (x : ℝ^2) : Prop wh
       (rescaledLinearization P (truncatedProfile P χ ν) (S.scale t) (S.profileStream t)
           (fun y ↦ S.stream t y - S.remainderStream t y) (S.finiteRankPart P D χ ν t) -
         P.linearizedOperator (S.finiteRankPart P D χ ν t) (S.modeStream t)).originJet k
+  /-- The coefficient of the nonlinear mode of each direction is the jet of that direction: for
+  the two modes of Part I, Appendix C.2.1, `a^E_nl,3 = a^E_nl,2`. -/
+  coefficientGroup : ∀ j, S.coefficient P D χ ν (.inr (nonlinearGroup j)) t =
+    S.jetCoefficient P χ ν j t
 
 variable {S P D χ ν}
 
 /-- **The nonlinear-mode coefficients against the jets of the comparisons**: at a comparison
 point, `a^E_nl,k - a_nl,k(W) = D²ₖ(F̄ - F̄_2D)(0) + D²ₖ(𝓛Ŵ₂ - 𝓛_2D Ŵ₂)(0) +
-(u_x(φ)(0) - c_ω(ψ)) D²ₖŴ₂(0)`. -/
-theorem IsComparisonPoint.nonlinearCoefficient_sub {ψ : ℝ^2 → ℝ} {t : ℝ} {x : ℝ^2}
+(u_x(φ)(0) - c_ω(ψ)) D²ₖŴ₂(0)` in each of the three directions. -/
+theorem IsComparisonPoint.jetCoefficient_sub {ψ : ℝ^2 → ℝ} {t : ℝ} {x : ℝ^2}
     (h : S.IsComparisonPoint P D χ ν ψ t x) (k : Fin 3) :
-    S.nonlinearCoefficient P χ ν k t - P.nonlinearFunctional (S.perturbation P χ ν t) k =
+    S.jetCoefficient P χ ν k t - P.nonlinearFunctional (S.perturbation P χ ν t) k =
       (rescaledResidual P (truncatedProfile P χ ν) (S.scale t) (S.profileStream t) -
           P.residual).originJet k +
         (rescaledLinearization P (truncatedProfile P χ ν) (S.scale t) (S.profileStream t)
@@ -281,7 +287,7 @@ theorem IsComparisonPoint.nonlinearCoefficient_sub {ψ : ℝ^2 → ℝ} {t : ℝ
           P.linearizedOperator (S.finiteRankPart P D χ ν t) (S.modeStream t)).originJet k +
         (rescaledStrain (S.scale t) (S.stream t) - streamStrain ψ) *
           (S.finiteRankPart P D χ ν t).originJet k := by
-  rw [S.nonlinearCoefficient_sub_nonlinearFunctional, h.residualJet k, h.perturbationStrain,
+  rw [S.jetCoefficient_sub_nonlinearFunctional, h.residualJet k, h.perturbationStrain,
     h.originJet]
   ring
 
@@ -294,19 +300,20 @@ private theorem sum_smul_component_apply {ι : Type*} (s : Finset ι) (f : ι �
   rw [PerturbationState.smul_component, Pi.smul_apply, smul_eq_mul]
 
 /-- A component of the finite-rank forcing `∑_m a_m(t) F̄_m` at a point: the strain mode, the
-linear modes and the nonlinear mode of the component. -/
+linear modes and the nonlinear mode of the component, when the coefficient of the mode of the
+direction `j` is `c`. -/
 private theorem rangeForcing_component_apply (a : D.Mode → ℝ → ℝ) (t : ℝ) (j : Fin 3)
-    (x : ℝ^2) :
+    (x : ℝ^2) {c : ℝ} (ha : a (.inr (nonlinearGroup j)) t = c) :
     (D.rangeForcing P a t).component j x =
       a (.inl none) t * P.strainRange.component j x +
         ∑ i, a (.inl (some i)) t * (P.modeRange D.approx i).component j x +
-        a (.inr j) t * (nonlinearRange j).component j x := by
+        c * (nonlinearRange j).component j x := by
   rw [FiniteRankData.rangeForcing, sum_smul_component_apply, Fintype.sum_sum_type,
     Fintype.sum_option]
-  have h := sum_smul_nonlinearRange_component (fun k ↦ a (.inr k) t) j x
+  have h := sum_smul_nonlinearModeRange_component (fun k ↦ a (.inr k) t) j x
   rw [sum_smul_component_apply] at h
   simp only [FiniteRankData.range] at h ⊢
-  rw [h]
+  rw [h, ha]
 
 /-- **The vorticity part of the material tendency at a comparison point**: `T^E_ω` is the
 Boussinesq right side `(𝓛 - 𝓚₁ - 𝓚₂) W₁ + 𝓝(W) + F̄_2D - NF(W) - 𝓡` of the modified system with
@@ -360,9 +367,10 @@ theorem IsComparisonPoint.remainderTendency_omega (hP : P.Spec) {ψ : ℝ^2 → 
   have hl : (D.linearPart P (S.coefficient P D χ ν) t).omega x =
       (P.linearizedOperator (S.finiteRankPart P D χ ν t) (S.modeStream t)).omega x :=
     h.linearPart 0
-  have hb := h.nonlinearCoefficient_sub 0
+  have hb := h.jetCoefficient_sub 0
   rw [h.split] at hb
   have hr := rangeForcing_component_apply (P := P) (D := D) (S.coefficient P D χ ν) t 0 x
+    (h.coefficientGroup 0)
   simp only [PerturbationState.component_zero] at hr
   have hjc : ∀ G : PerturbationState, (jetCorrected G).omega x =
       G.omega x - G.originJet 0 * (nonlinearRange 0).omega x := fun G ↦ by
@@ -602,9 +610,10 @@ theorem IsComparisonPoint.remainderTendency_eta (hP : P.Spec)
   have hl : (D.linearPart P (S.coefficient P D χ ν) t).eta x =
       (P.linearizedOperator (S.finiteRankPart P D χ ν t) (S.modeStream t)).eta x :=
     h.linearPart 1
-  have hb := h.nonlinearCoefficient_sub 1
+  have hb := h.jetCoefficient_sub 1
   rw [h.split] at hb
   have hr := rangeForcing_component_apply (P := P) (D := D) (S.coefficient P D χ ν) t 1 x
+    (h.coefficientGroup 1)
   simp only [PerturbationState.component_one] at hr
   have hjc : ∀ G : PerturbationState, (jetCorrected G).eta x =
       G.eta x - G.originJet 1 * (nonlinearRange 1).eta x := fun G ↦ by
@@ -716,9 +725,10 @@ theorem IsComparisonPoint.remainderTendency_xi (hP : P.Spec)
   have hl : (D.linearPart P (S.coefficient P D χ ν) t).xi x =
       (P.linearizedOperator (S.finiteRankPart P D χ ν t) (S.modeStream t)).xi x :=
     h.linearPart 2
-  have hb := h.nonlinearCoefficient_sub 2
+  have hb := h.jetCoefficient_sub 2
   rw [h.split] at hb
   have hr := rangeForcing_component_apply (P := P) (D := D) (S.coefficient P D χ ν) t 2 x
+    (h.coefficientGroup 2)
   simp only [PerturbationState.component_two] at hr
   have hjc : ∀ G : PerturbationState, (jetCorrected G).xi x =
       G.xi x - G.originJet 2 * (nonlinearRange 2).xi x := fun G ↦ by
@@ -867,34 +877,6 @@ theorem IsComparisonPoint.weightedForcing_eq (hP : P.Spec)
   field_simp
   linear_combination ρ x * hT + ρ x * hms
 
-/-! ### The finite-rank part at the origin -/
-
-/-- **A Duhamel sum of the modes vanishes to second order at the origin**: with the certificate
-bundle and coefficients continuous on `[0, t]`, every component of
-`∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds` is `O(|x|²)` at the origin within the closed upper half-plane,
-since the values and the first derivatives of the modes vanish there. -/
-theorem _root_.Boussinesq.BoundaryBlowup.Certificates.vanishesToOrder_duhamelSum_component
-    {B : Budgets D} (C : Certificates P D B) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t)
-    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) (j : Fin 3) :
-    VanishesToOrder 2 ((D.duhamelSum a t).component j) := by
-  have hreg := C.contDiff_duhamelSum_component ht ha j
-  obtain ⟨Rs, -, -, -, -⟩ := C.separated.exists_separated
-  have hm : ∀ m τ, 0 ≤ τ → (D.solution m τ).component j 0 = 0 ∧
-      ∀ i : Fin 2, (∂[i] ((D.solution m τ).component j)) 0 = 0 := fun m τ hτ ↦
-    (C.spaceTime.vanishes m τ j hτ).eq_zero_of_two
-      (((C.spaceTime.regular m τ j hτ).1.differentiable (by norm_num)) 0)
-  have h0 : (D.duhamelSum a t).component j 0 = 0 :=
-    FiniteRankData.duhamelSum_component_eq_zero_of_forall ht j fun m τ hτ ↦ (hm m τ hτ).1
-  have hd : fderivWithin ℝ ((D.duhamelSum a t).component j) {x | 0 ≤ x 1} 0 = 0 := by
-    rw [((hreg.differentiable (by norm_num)) 0).hasFDerivAt.hasFDerivWithinAt.fderivWithin
-      (uniqueDiffOn_closedUpper 0 (by simp)), ← fderivWithin_univ]
-    refine PDE.fderivWithin_eq_zero_of_partialDerivWithin fun i ↦ ?_
-    rw [PDE.partialDerivWithin_univ]
-    exact Rs.partialDeriv_duhamelSum_eq_zero ht ha j i fun m τ hτ ↦ (hm m τ hτ).2 i
-  have hO := PDE.isBigO_sq_of_contDiffOn PDE.Analysis.convex_closedUpperHalfPlane
-    uniqueDiffOn_closedUpper (by simp) (hreg.contDiffOn.of_le (by norm_num)) h0 hd
-  simpa [VanishesToOrder] using hO
-
 /-! ### The comparison points of a supported history -/
 
 /-- The linearized operator depends on the stream only on the closed upper half-plane. -/
@@ -948,19 +930,13 @@ theorem IsSupportedHistory.isComparisonPoint {ν₂ δ : ℝ} (hS : S.IsSupporte
         rescaledVelocity (S.scale t) (S.profileStream t) y := by
     funext y
     exact rescaledVelocity_sub (S.scale t) hΦd hΨd y
-  have hu₂ : rescaledVelocity (S.scale t) (fun y ↦ S.stream t y - S.remainderStream t y) =
-      fun y ↦ rescaledVelocity (S.scale t) (S.stream t) y -
-        rescaledVelocity (S.scale t) (S.remainderStream t) y := by
-    funext y
-    exact rescaledVelocity_sub (S.scale t) hφd hφ₁d y
   have hvel : rescaledVelocity (S.scale t) (S.stream t) = fun y ↦
       rescaledVelocity (S.scale t) (S.remainderStream t) y +
         rescaledVelocity (S.scale t) (fun y ↦ S.stream t y - S.remainderStream t y) y := by
     funext y
-    ext i
-    have e := congrArg (fun v : ℝ^2 ↦ v i) (congrFun hu₂ y)
-    simp only [PiLp.add_apply, PiLp.sub_apply] at e ⊢
-    linarith
+    change _ = _ + rescaledVelocity (S.scale t) (S.stream t - S.remainderStream t) y
+    rw [rescaledVelocity_sub (S.scale t) hφd hφ₁d y]
+    abel
   have htr : transportField S.sol S.scale S.cl t = fun y ↦
       profileTransport P (S.scale t) (S.profileStream t) y +
         rescaledVelocity (S.scale t) (S.remainderStream t) y +
@@ -1038,6 +1014,43 @@ theorem IsSupportedHistory.isComparisonPoint {ν₂ δ : ℝ} (hS : S.IsSupporte
   have hψ₁ : IsHalfPlaneStream (S.remainder t).omega (fun y ↦ ψ y - S.modeStream t y) := by
     rw [hω₁]
     exact hψ.sub hψ₂
+  -- the jets of the residual and of the operators on `Ŵ₂`
+  have hφ₂' : IsRescaledStream (S.scale t) (S.finiteRankPart P D χ ν t).omega
+      (fun y ↦ S.stream t y - S.remainderStream t y) := by
+    rw [← hW₂, PerturbationState.sub_omega]; exact hφ₂
+  have hψ₂J := hψ₂.isJetStream_of_eq_zero (hreg 0) hodd₂ hL
+    fun y hy hyL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hy hyL
+  have hG := C.isQuadraticJetState_duhamelSum ht.1 hcoef
+  have hG0 : ∀ y : ℝ^2, 0 ≤ y 1 → 2 * max B.spaceTime.support 0 + 1 < ‖y‖ →
+      (S.finiteRankPart P D χ ν t).omega y = 0 :=
+    fun y hy hyL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hy hyL
+  -- `a^E_nl,3 = a^E_nl,2`: the jets `∂ₓ²(·)₃(0)` and `∂ₓ∂ᵧ(·)₂(0)` agree for `W`, `Ŵ₂`, the
+  -- profile and its residual
+  have hgroup : ∀ j, S.coefficient P D χ ν (.inr (nonlinearGroup j)) t =
+      S.jetCoefficient P χ ν j t := by
+    have hWξ : (S.perturbation P χ ν t).originJet 2 = (S.perturbation P χ ν t).originJet 1 :=
+      S.xxDerivAtOrigin_perturbation_xi hP hA.cutoff (hθ.of_le (by norm_num))
+    have h₂ : (D.duhamelSum (S.coefficient P D χ ν) t).originJet 2 =
+        (D.duhamelSum (S.coefficient P D χ ν) t).originJet 1 := by
+      change (S.finiteRankPart P D χ ν t).originJet 2 = (S.finiteRankPart P D χ ν t).originJet 1
+      rw [hS.originJet_finiteRankPart hP C hν ht hE]; exact hWξ
+    have hst : P.state.originJet 2 = P.state.originJet 1 := hP.xxDerivAtOrigin_state_xi
+    have hres : P.residual.originJet 2 = P.residual.originJet 1 := hP.xxDerivAtOrigin_residual_xi
+    have k₁ := jets_residual_add_sub hP hA.cutoff hν hc hΨ hG (hreg 0).contDiffOn hL hG0 hφ₂'
+      hψ₂J hψ₂.poisson 1
+    have k₂ := jets_residual_add_sub hP hA.cutoff hν hc hΨ hG (hreg 0).contDiffOn hL hG0 hφ₂'
+      hψ₂J hψ₂.poisson 2
+    rw [hst, h₂, hres] at k₂
+    simp only [show (1 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 0 by decide, ↓reduceIte,
+      add_zero] at k₁ k₂
+    have e : S.jetCoefficient P χ ν 2 t = S.jetCoefficient P χ ν 1 t := by
+      change rescaledStrain (S.scale t) (S.stream t) * (S.perturbation P χ ν t).originJet 2 +
+          S.residualJet P χ ν 2 t =
+        rescaledStrain (S.scale t) (S.stream t) * (S.perturbation P χ ν t).originJet 1 +
+          S.residualJet P χ ν 1 t
+      rw [SplitHistory.residualJet, SplitHistory.residualJet, hW₂, hWξ]
+      exact congrArg (_ + ·) (sub_left_inj.mp (k₂.trans k₁.symm))
+    exact apply_nonlinearGroup_castSucc (c := fun k ↦ S.jetCoefficient P χ ν k t) e
   exact
     { mem := hx
       cl := hcl
@@ -1083,19 +1096,13 @@ theorem IsSupportedHistory.isComparisonPoint {ν₂ δ : ℝ} (hS : S.IsSupporte
       jetDefect := hP.jetDefect_eq_zero_of_jets D.approx (hψ.streamStrain_eq_of_decay hDW)
         (hS.originJet_finiteRankPart hP C hν ht hE).symm
         (fun j ↦ Boussinesq.IsSmoothToBoundary.of_contDiff (hreg j))
-        (C.vanishesToOrder_duhamelSum_component ht.1 hcoef) C.approximation
+        (C.vanishesToOrder_duhamelSum_component ht.1 hcoef) (C.approximation hP)
       residualJet := fun k ↦ by
-        have key := jets_residual_add hP hA.cutoff hν hc hΨ
-          (C.isQuadraticJetState_duhamelSum ht.1 hcoef) (hreg 0).contDiffOn hL
-          (fun y hy hyL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hy hyL)
-          (show IsRescaledStream (S.scale t) (S.finiteRankPart P D χ ν t).omega
-            (fun y ↦ S.stream t y - S.remainderStream t y) by
-              rw [← hW₂, PerturbationState.sub_omega]; exact hφ₂)
-          (hψ₂.isJetStream_of_eq_zero (hreg 0) hodd₂ hL
-            fun y hy hyL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hy hyL)
-          hψ₂.poisson k
+        have key := jets_residual_add hP hA.cutoff hν hc hΨ hG (hreg 0).contDiffOn hL hG0 hφ₂'
+          hψ₂J hψ₂.poisson k
         rw [SplitHistory.residualJet, hW₂]
-        exact key }
+        exact key
+      coefficientGroup := hgroup }
 
 end SplitHistory
 

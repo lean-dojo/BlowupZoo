@@ -6,7 +6,8 @@ Authors: BlowupZoo Team
 
 module
 
-public import EulerBlowup.Boundary.Stability.ResidualFarCriteria
+public import EulerBlowup.Boundary.Stability.VelocityPairComparison
+import EulerBlowup.Boundary.LocalTheory.NearWallVelocitySize
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
 
@@ -31,7 +32,7 @@ The factors of the far part `(1 - ζ) R'` of the jet-corrected lower order part
   `truncatedProfile_axis`), and the point bounds of the ranges `F̄_{χ,k}`
   (`exists_hasPointBounds_nonlinearRange`);
 * the profile velocity comparisons inside `|x| ≤ 2ν + 1` (`IsProfileVelocityComparison`) and the
-  axis bound of `∂ₓ(δū)₁` from its oddness (`IsProfileVelocityComparison.abs_le_of_foot`);
+  axis bound of `∂ₓ(δū)₁` from its oddness (`IsVelocityPairComparison.abs_le_of_foot`);
 * the forms of the components of `R'` on the open upper half-plane
   (`residualLowerCorrected_omega_eq`, `partialDeriv_temperatureResidualLower_eq`) and the bound of
   the jets (`abs_residualDifferenceJet_le`).
@@ -46,7 +47,7 @@ The factors of the far part `(1 - ζ) R'` of the jet-corrected lower order part
   budgets, `χ` and `ν₂`).
 * `IsProfileVelocityComparison.hasPointBounds_velocity`,
   `IsProfileVelocityComparison.hasPointBounds_wallFactor`,
-  `IsProfileVelocityComparison.abs_le_of_foot`: the point bounds `(2 ε ⟨x⟩, 2 ε)` of `δūₖ`, the
+  `IsVelocityPairComparison.abs_le_of_foot`: the point bounds `(2 ε ⟨x⟩, 2 ε)` of `δūₖ`, the
   bounds `(V₀, V₀ ⟨x⟩^{-1})` of `r⁻⁴ - 1` with `V₀ = 256 c (ν + 1)`, and
   `|∂ₓ(δū)₁(x)| ≤ 5 ε x₀^{1/2} ⟨x⟩^{1/6}` (all streams with the predicate).
 * `exists_hasPointBounds_truncatedProfile`: uniformly in `ν ≥ 1`, on the open upper half-plane,
@@ -83,7 +84,7 @@ Nothing in this module beyond the hypothesis `P.Spec`. The constants are not com
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.81), (6.82), (6.87),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.81), (6.82), (6.87),
   Sections 6.4.5 and 6.4.9.
 -/
 
@@ -544,44 +545,6 @@ theorem le_radius (h : IsProfileVelocityComparison P ν c ε Ψ) {x : ℝ^2}
   unfold radius
   nlinarith
 
-/-- **Point bounds of the velocity difference** `δūₖ = u(Ψ)ₖ - ūₖ` on the quadrant inside
-`|x| ≤ 2ν + 1`: `(2 ε ⟨x⟩, 2 ε)`, and `|δūₖ| ≤ ε xₖ`. -/
-theorem hasPointBounds_velocity (hP : P.Spec) (h : IsProfileVelocityComparison P ν c ε Ψ)
-    {x : ℝ^2} (hx : x ∈ quadrant) (hxR : ‖x‖ ≤ 2 * ν + 1) (k : Fin 2) :
-    PDE.HasPointBounds
-        (fun y ↦ rescaledVelocity c Ψ y k - planarStreamVelocity P.streamFunction y k) x
-        (2 * ε * (1 + ‖x‖) ^ (1 : ℝ)) (2 * ε * (1 + ‖x‖) ^ ((1 : ℝ) - 1)) ∧
-      |rescaledVelocity c Ψ x k - planarStreamVelocity P.streamFunction x k| ≤ ε * x k := by
-  have hcl := h.close x hx hxR
-  have hε := h.error_nonneg
-  have hr : radius c x ≠ 0 := (lt_of_lt_of_le (by norm_num) (h.le_radius hxR)).ne'
-  have hu := differentiableAt_rescaledVelocity_apply h.contDiff hr k
-  have hw : DifferentiableAt ℝ (fun y ↦ planarStreamVelocity P.streamFunction y k) x :=
-    (hP.contDiffAt_velocity_apply hx.2 k).differentiableAt (by norm_num)
-  have hv : P.velocity x = planarStreamVelocity P.streamFunction x := P.velocity_eqOn hx.2
-  have hval : |rescaledVelocity c Ψ x k - planarStreamVelocity P.streamFunction x k| ≤
-      ε * x k := by
-    rw [← hv]
-    fin_cases k
-    · exact hcl.horizontal
-    · exact hcl.vertical
-  have hxk : x k ≤ 1 + ‖x‖ := (le_abs_self _).trans ((abs_apply_le_norm x k).trans (by linarith))
-  refine ⟨⟨hu.sub hw, ?_, ?_⟩, hval⟩
-  · rw [Real.rpow_one]
-    calc _ ≤ ε * x k := hval
-      _ ≤ ε * (1 + ‖x‖) := mul_le_mul_of_nonneg_left hxk hε
-      _ ≤ 2 * ε * (1 + ‖x‖) := by nlinarith [norm_nonneg x]
-  · rw [sub_self, Real.rpow_zero, mul_one]
-    refine (norm_fderiv_le_sum_norm_partialDeriv _ x).trans ?_
-    rw [Fin.sum_univ_two, Real.norm_eq_abs, Real.norm_eq_abs]
-    have e : ∀ j : Fin 2, (∂[j] fun y ↦ rescaledVelocity c Ψ y k -
-        planarStreamVelocity P.streamFunction y k) x =
-        (∂[j] fun y ↦ rescaledVelocity c Ψ y k) x - (∂[j] fun y ↦ P.velocity y k) x := by
-      intro j
-      rw [partialDeriv_sub hu hw, partialDeriv_velocity_eq P hx.2]
-    rw [e 0, e 1]
-    linarith [hcl.partialDeriv 0 k, hcl.partialDeriv 1 k]
-
 /-- **Point bounds of the wall factor** `r⁻⁴ - 1` on the quadrant inside `|x| ≤ 2ν + 1`:
 `(V₀, V₀ ⟨x⟩^{-1})` with `V₀ = 256 c (ν + 1)`. -/
 theorem hasPointBounds_wallFactor (h : IsProfileVelocityComparison P ν c ε Ψ)
@@ -680,149 +643,49 @@ theorem _root_.Boussinesq.BoundaryBlowup.IsTangentiallyOdd.partialDeriv_zero_zer
   exact (show PDE.Common.IsReflectionEigenfunctionOn upperHalfPlane 0 (-1) (∂[0] (∂[0] g)) by
     simpa using h2).eq_zero_of_apply_eq_zero hp hp0
 
-/-- **The axis bound of `∂ₓ(δū)₁`**: on the quadrant inside `|x| ≤ 2ν + 1`,
-`|∂ₓ(u(Ψ)₁ - ū₁)(x)| ≤ 5 ε x₀^{1/2} ⟨x⟩^{1/6}`. The function `∂ₓ(δū)₁ = Ψ_xx - ψ̄_xx` is odd in
-`x₀`, so it vanishes at the foot `(0, x₁)`; the near two-point comparison (for `|x| ≤ 2`), the far
-one with `ψ₁ ≥ |x|^{-1/6}/5` (for `x₁ ≥ 1`) and the pointwise one with `x₀ ≥ √3` (otherwise) give
-the bound, passing to the foot along `(s, x₁)`, `s → 0⁺`. -/
+/-- The profile comparison gives a comparison of the two velocity fields on the same ball,
+with the same error. Tangential oddness of both streams gives the zero derivative at the foot. -/
+theorem toVelocityPairComparison (h : IsProfileVelocityComparison P ν c ε Ψ) (hP : P.Spec) :
+    IsVelocityPairComparison ν ε (rescaledVelocity c Ψ) P.velocity := by
+  refine ⟨h.error_nonneg, ?_, h.close, h.holder, ?_⟩
+  · intro y hy hyR j
+    have hr := h.le_radius hyR
+    unfold radius at hr
+    have hu := contDiffAt_rescaledVelocity_of_mul_ne h.contDiff (show c * y 1 ≠ 1 by linarith)
+    refine ⟨(EuclideanSpace.proj (𝕜 := ℝ) j).contDiff.contDiffAt.comp y hu, ?_⟩
+    have hp := (hP.contDiffAt_velocity_apply hy j).of_le (show (1 : ℕ∞ω) ≤ 3 by norm_num)
+    apply hp.congr_of_eventuallyEq
+    filter_upwards [isOpen_upperHalfPlane.mem_nhds hy] with z hz
+    exact congrArg (fun v : ℝ^2 ↦ v j) (P.velocity_eqOn hz)
+  · intro p hp0 hpH _
+    have eu : (fun z ↦ rescaledVelocity c Ψ z 1) = ∂[0] Ψ := by funext z; simp [rescaledVelocity]
+    simp only [eu, partialDeriv_velocity_eq P (show p ∈ upperHalfPlane from hpH),
+      planarStreamVelocity_apply_one]
+    rw [Boussinesq.BoundaryBlowup.IsTangentiallyOdd.partialDeriv_zero_zero_axis h.odd
+      (fun y _ ↦ h.contDiff.contDiffAt) hpH hp0,
+      Boussinesq.BoundaryBlowup.IsTangentiallyOdd.partialDeriv_zero_zero_axis hP.stream.odd
+        (fun y hy ↦ (hP.contDiffAt_streamFunction hy).of_le (by norm_num)) hpH hp0, sub_zero]
+
+/-- The horizontal derivative of the vertical velocity difference gains `x₀^{1/2}` at the axis. -/
 theorem abs_le_of_foot (hP : P.Spec) (h : IsProfileVelocityComparison P ν c ε Ψ) {x : ℝ^2}
     (hx : x ∈ quadrant) (hxR : ‖x‖ ≤ 2 * ν + 1) :
     |(∂[0] fun y ↦ rescaledVelocity c Ψ y 1) x - (∂[0] fun y ↦ P.velocity y 1) x| ≤
-      5 * ε * x 0 ^ (1 / 2 : ℝ) * (1 + ‖x‖) ^ (1 / 6 : ℝ) := by
-  set D : ℝ^2 → ℝ := fun y ↦
-    (∂[0] fun z ↦ rescaledVelocity c Ψ z 1) y - (∂[0] fun z ↦ P.velocity z 1) y with hD
-  change |D x| ≤ _
-  have hε := h.error_nonneg
-  have hx0 : 0 < x 0 := hx.1
-  have hx1 : 0 < x 1 := hx.2
-  have ht1 := (show (1 : ℝ) ≤ 1 + ‖x‖ by linarith [norm_nonneg x])
-  have hs0 : 0 ≤ x 0 ^ (1 / 2 : ℝ) := Real.rpow_nonneg hx0.le _
-  have ht6 : 1 ≤ (1 + ‖x‖) ^ (1 / 6 : ℝ) := Real.one_le_rpow ht1 (by norm_num)
-  set p : ℝ^2 := EuclideanSpace.single 1 (x 1) with hpdef
-  have hp0 : p 0 = 0 := by simp [hpdef]
-  have hp1 : p 1 = x 1 := by simp [hpdef]
-  have hpH : p ∈ upperHalfPlane := by change 0 < p 1; rw [hp1]; exact hx1
-  -- the function near the foot
-  have eu : (fun z ↦ rescaledVelocity c Ψ z 1) = ∂[0] Ψ := by
-    funext z; simp [rescaledVelocity]
-  have hΨ2 : ∀ y ∈ upperHalfPlane, ContDiffAt ℝ 2 Ψ y := fun y _ ↦ h.contDiff.contDiffAt
-  have hψ2 : ∀ y ∈ upperHalfPlane, ContDiffAt ℝ 2 P.streamFunction y := fun y hy ↦
-    (hP.contDiffAt_streamFunction hy).of_le (by norm_num)
-  have hDeq : ∀ y ∈ upperHalfPlane,
-      D y = (∂[0] (∂[0] Ψ)) y - (∂[0] (∂[0] P.streamFunction)) y := by
-    intro y hy
-    simp only [hD, eu, partialDeriv_velocity_eq P hy, planarStreamVelocity_apply_one]
-  have hDcont : ContinuousAt D p := by
-    have h1 : ContinuousAt (∂[0] (∂[0] Ψ)) p :=
-      ((contDiff_partialDeriv_of_succ (m := 0) (i := 0)
-        (contDiff_partialDeriv_of_succ (m := 1) (i := 0) h.contDiff)).continuous).continuousAt
-    have h2 : ContinuousAt (∂[0] (∂[0] P.streamFunction)) p :=
-      (((hP.contDiffAt_streamFunction hpH).partialDeriv 0 (k := 3) (by norm_num)).partialDeriv 0
-        (k := 2) (by norm_num)).continuousAt
-    refine (h1.sub h2).congr ?_
-    filter_upwards [isOpen_upperHalfPlane.mem_nhds hpH] with y hy
-    exact (hDeq y hy).symm
-  have hDp : D p = 0 := by
-    rw [hDeq p hpH,
-      Boussinesq.BoundaryBlowup.IsTangentiallyOdd.partialDeriv_zero_zero_axis h.odd hΨ2 hpH hp0,
-      Boussinesq.BoundaryBlowup.IsTangentiallyOdd.partialDeriv_zero_zero_axis hP.stream.odd hψ2
-        hpH hp0, sub_zero]
-  -- the horizontal path to the foot
-  set z : ℝ → ℝ^2 := fun s ↦ x - (x 0 - s) • EuclideanSpace.single 0 1 with hzdef
-  have hz0 : ∀ s, z s 0 = s := fun s ↦ by simp [hzdef]
-  have hz1 : ∀ s, z s 1 = x 1 := fun s ↦ by simp [hzdef]
-  have hzp : z 0 = p := by
-    ext i; fin_cases i <;> simp [hzdef, hpdef]
-  have hzc : Continuous z := continuous_const.sub
-    ((continuous_const.sub continuous_id).smul continuous_const)
-  have hzt : Tendsto z (𝓝[>] 0) (𝓝 p) := by
-    rw [← hzp]; exact (hzc.tendsto 0).mono_left nhdsWithin_le_nhds
-  have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo 0 (x 0) := Ioo_mem_nhdsGT hx0
-  have hzq : ∀ s ∈ Ioo 0 (x 0), z s ∈ quadrant := fun s hs ↦
-    ⟨by rw [hz0]; exact hs.1, by rw [hz1]; exact hx1⟩
-  have hzn : ∀ s ∈ Ioo 0 (x 0), ‖z s‖ ≤ ‖x‖ := by
-    intro s hs
-    have e1 := EuclideanSpace.norm_sq_fin_two (z s)
-    have e2 := EuclideanSpace.norm_sq_fin_two x
-    rw [hz0, hz1] at e1
-    have : ‖z s‖ ^ 2 ≤ ‖x‖ ^ 2 := by rw [e1, e2]; nlinarith [hs.1, hs.2]
-    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) (by norm_num)).1 this
-  have hzn1 : ∀ s, x 1 ≤ ‖z s‖ := fun s ↦ by
-    rw [← hz1 s]; exact (le_abs_self _).trans (abs_apply_le_norm _ 1)
-  have hdist : ∀ s ∈ Ioo 0 (x 0), ‖x - z s‖ = x 0 - s := by
-    intro s hs
-    have e : x - z s = (x 0 - s) • EuclideanSpace.single 0 (1 : ℝ) := by simp [hzdef]
-    rw [e, norm_smul, PiLp.norm_single, norm_one, mul_one, Real.norm_eq_abs,
-      abs_of_pos (by linarith [hs.2])]
-  have hroot : Tendsto (fun s : ℝ ↦ (x 0 - s) ^ (1 / 2 : ℝ)) (𝓝[>] 0)
-      (𝓝 (x 0 ^ (1 / 2 : ℝ))) := by
-    have hc : ContinuousAt (fun s : ℝ ↦ (x 0 - s) ^ (1 / 2 : ℝ)) 0 :=
-      (continuousAt_const.sub continuousAt_id).rpow_const (Or.inr (by norm_num))
-    have := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
-    simpa using this
-  have hcl := h.close x hx hxR
-  by_cases h2 : ‖x‖ ≤ 2
-  · -- the near form
-    have hlim : Tendsto (fun s ↦ |D x - D (z s)|) (𝓝[>] 0) (𝓝 |D x - D p|) :=
-      (tendsto_const_nhds.sub ((hDcont.tendsto).comp hzt)).abs
-    have hle : ∀ᶠ s in 𝓝[>] (0 : ℝ), |D x - D (z s)| ≤ ε * (x 0 - s) ^ (1 / 2 : ℝ) := by
-      filter_upwards [hev] with s hs
-      have hn := (h.holder x hx (z s) (hzq s hs) hxR ((hzn s hs).trans hxR)).near h2
-        ((hzn s hs).trans h2) 0 1
-      rw [hdist s hs] at hn
-      exact hn
-    have h3 := le_of_tendsto_of_tendsto hlim (hroot.const_mul ε) hle
-    rw [hDp, sub_zero] at h3
-    nlinarith [mul_nonneg (mul_nonneg hε hs0) (by linarith : (0 : ℝ) ≤ (1 + ‖x‖) ^ (1 / 6 : ℝ) - 1)]
-  push Not at h2
-  by_cases h1 : 1 ≤ x 1
-  · -- the far form
-    have hψc : ContinuousAt (holderWeight 0) p :=
-      (holderWeight_bounds 0 (fun h0 ↦ by
-        have := congrArg (fun v : ℝ^2 ↦ v 1) h0; simp [hp1] at this; linarith)).1.continuousAt
-    have hlim : Tendsto (fun s ↦ |holderWeight 0 x * D x - holderWeight 0 (z s) * D (z s)|)
-        (𝓝[>] 0) (𝓝 |holderWeight 0 x * D x - holderWeight 0 p * D p|) :=
-      (tendsto_const_nhds.sub (((hψc.tendsto).comp hzt).mul ((hDcont.tendsto).comp hzt))).abs
-    have hle : ∀ᶠ s in 𝓝[>] (0 : ℝ),
-        |holderWeight 0 x * D x - holderWeight 0 (z s) * D (z s)| ≤
-          ε * (x 0 - s) ^ (1 / 2 : ℝ) := by
-      filter_upwards [hev] with s hs
-      have hn := (h.holder x hx (z s) (hzq s hs) hxR ((hzn s hs).trans hxR)).far
-        (by linarith) (h1.trans (hzn1 s)) 0 1
-      rw [hdist s hs] at hn
-      exact hn
-    have h3 := le_of_tendsto_of_tendsto hlim (hroot.const_mul ε) hle
-    rw [hDp, mul_zero, sub_zero, abs_mul] at h3
-    have hne : x ≠ 0 := fun h0 ↦ by rw [h0] at hx0; simp at hx0
-    have hψpos := holderWeight_pos 0 hne
-    have hψlow := rpow_le_holderWeight_zero x
-    have hr0 : 0 < ‖x‖ := norm_pos_iff.2 hne
-    have hrr : ‖x‖ ^ (1 / 6 : ℝ) * ‖x‖ ^ (-(1 / 6) : ℝ) = 1 := by
-      rw [← Real.rpow_add hr0]; norm_num
-    have hrt : ‖x‖ ^ (1 / 6 : ℝ) ≤ (1 + ‖x‖) ^ (1 / 6 : ℝ) :=
-      Real.rpow_le_rpow (norm_nonneg _) (by linarith) (by norm_num)
-    rw [abs_of_pos hψpos] at h3
-    -- `|D x| ≤ ε x₀^{1/2} / ψ₁(x) ≤ 5 ε x₀^{1/2} |x|^{1/6}`
-    have hkey : |D x| * (‖x‖ ^ (-(1 / 6) : ℝ) / 5) ≤ ε * x 0 ^ (1 / 2 : ℝ) := by
-      calc |D x| * (‖x‖ ^ (-(1 / 6) : ℝ) / 5) ≤ |D x| * holderWeight 0 x :=
-            mul_le_mul_of_nonneg_left hψlow (abs_nonneg _)
-        _ = holderWeight 0 x * |D x| := mul_comm _ _
-        _ ≤ ε * x 0 ^ (1 / 2 : ℝ) := h3
-    have hpow : 0 ≤ ‖x‖ ^ (1 / 6 : ℝ) := Real.rpow_nonneg hr0.le _
-    calc |D x| = |D x| * (‖x‖ ^ (-(1 / 6) : ℝ) / 5) * (5 * ‖x‖ ^ (1 / 6 : ℝ)) := by
-          rw [show |D x| * (‖x‖ ^ (-(1 / 6) : ℝ) / 5) * (5 * ‖x‖ ^ (1 / 6 : ℝ)) =
-            |D x| * (‖x‖ ^ (1 / 6 : ℝ) * ‖x‖ ^ (-(1 / 6) : ℝ)) by ring, hrr, mul_one]
-      _ ≤ ε * x 0 ^ (1 / 2 : ℝ) * (5 * ‖x‖ ^ (1 / 6 : ℝ)) :=
-          mul_le_mul_of_nonneg_right hkey (by positivity)
-      _ ≤ ε * x 0 ^ (1 / 2 : ℝ) * (5 * (1 + ‖x‖) ^ (1 / 6 : ℝ)) := by gcongr
-      _ = 5 * ε * x 0 ^ (1 / 2 : ℝ) * (1 + ‖x‖) ^ (1 / 6 : ℝ) := by ring
-  · -- far from the axis: `x₀ ≥ 1`
-    push Not at h1
-    have hsq := EuclideanSpace.norm_sq_fin_two x
-    have hx0' : 1 ≤ x 0 := by nlinarith
-    have hs1 : 1 ≤ x 0 ^ (1 / 2 : ℝ) := Real.one_le_rpow hx0' (by norm_num)
-    have hDx : |D x| ≤ ε := hcl.partialDeriv 0 1
-    nlinarith [mul_le_mul hs1 ht6 zero_le_one hs0]
+      5 * ε * x 0 ^ (1 / 2 : ℝ) * (1 + ‖x‖) ^ (1 / 6 : ℝ) :=
+  (h.toVelocityPairComparison hP).abs_le_of_foot hx hxR
+
+/-- **Point bounds of the velocity difference** `δūₖ = u(Ψ)ₖ - ūₖ` on the quadrant inside
+`|x| ≤ 2ν + 1`: `(2 ε ⟨x⟩, 2 ε)`, and `|δūₖ| ≤ ε xₖ`. -/
+theorem hasPointBounds_velocity (hP : P.Spec) (h : IsProfileVelocityComparison P ν c ε Ψ)
+    {x : ℝ^2} (hx : x ∈ quadrant) (hxR : ‖x‖ ≤ 2 * ν + 1) (k : Fin 2) :
+    PDE.HasPointBounds
+        (fun y ↦ rescaledVelocity c Ψ y k - planarStreamVelocity P.streamFunction y k) x
+        (2 * ε * (1 + ‖x‖) ^ (1 : ℝ)) (2 * ε * (1 + ‖x‖) ^ ((1 : ℝ) - 1)) ∧
+      |rescaledVelocity c Ψ x k - planarStreamVelocity P.streamFunction x k| ≤ ε * x k := by
+  obtain ⟨hb, hv⟩ := (h.toVelocityPairComparison hP).hasPointBounds_velocity hx hxR k
+  refine ⟨hb.congr ?_, ?_⟩
+  · filter_upwards [isOpen_upperHalfPlane.mem_nhds (show x ∈ upperHalfPlane from hx.2)] with y hy
+    rw [P.velocity_eqOn hy]
+  · rwa [P.velocity_eqOn (show x ∈ upperHalfPlane from hx.2)] at hv
 
 end IsProfileVelocityComparison
 

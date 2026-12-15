@@ -40,7 +40,7 @@ the scale `C_l(t)` of the dilated source `ω(s)(l ·)`, with the same strain and
 main source up to the rank-one term of the profile `κ` (`mainSource_mul_comp_smul`). The
 difference `ω(t) - ω(s)(l ·)` is small in `C³` on bounded sets; after subtracting the dilations of
 the correctors `x χ` and `x y χ` with its two jets `∂ₓ(0)`, `∂ₓ∂ᵧ(0)`, which are small, it is a
-small jet, and the estimates (6.42) and (6.106) bound its main source and the strain of its stream
+small jet, and the estimates (6.42) and (6.107) bound its main source and the strain of its stream
 (`exists_abs_functional_mainSource_le`, `exists_abs_rescaledStrain_le_of_fderiv`). The remaining
 terms are the velocity functionals of the dilations `G(l ·)` of finitely many fixed functions:
 the main sources at the time `s` of `ω(s)` and of the correctors, and `-Δκ`. These are of class
@@ -89,8 +89,8 @@ The velocity bounds `VelocityCertificates` are a hypothesis: in the bundle they 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.65), (6.40), (6.42), (6.89)
-  and (6.106).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.65), (6.40), (6.42), (6.89)
+  and (6.107).
 -/
 
 @[expose] public noncomputable section

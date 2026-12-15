@@ -30,11 +30,9 @@ from admissible data with `E_in < E_*` on its life span, splitting its perturbat
 of Lemma A.2 for `E₄(W₁, W)`. This module fixes the objects of that argument. It contains
 definitions only.
 
-The pieces of `NonlinearHolderBudget` are tables whose sum the final inequality bounds
-(`Certificates.nonlinearHolder`). That the actual pieces are within the individual tables needs
-the comparison of each table with its formula (`NumericalBounds.nonlinearTables`): a bundle with
-`stretch = -1` and the difference moved into `finiteRank` satisfies the other hypotheses. Under
-the bootstrap assumption `SplitHistory.IsSplit.nonlinearBounded` proves the bounds.
+The nominal transport, stretching, finite-rank and velocity-increment costs are defined at the
+ordered pair. The residual price and the regional bounds on the assembled total are still inputs.
+Under the bootstrap assumption `SplitHistory.IsSplit.nonlinearBounded` bounds the actual pieces.
 
 ## Main results
 
@@ -82,7 +80,7 @@ above.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 4-5, Lemma 4.7,
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 4-5, Lemma 4.7,
   Lemma A.2 and Supplementary material I, Section 8.
 -/
 
@@ -168,12 +166,12 @@ def stream (t : ℝ) : ℝ^2 → ℝ :=
 def remainderStream (t : ℝ) : ℝ^2 → ℝ :=
   fun y ↦ S.stream t y - finiteRankStream P D S.remainder S.perturbation t y
 
-/-- The vector field `(U, V)` of the combined velocity `U = u(ω + ε̄)` of (5.92). -/
+/-- The vector field `(U, V)` of the combined velocity `U = u(ω + ε̄)` of (5.93). -/
 def velocity (t : ℝ) : ℝ^2 → ℝ^2 :=
   P.modifiedVelocityField (S.stream t)
 
 /-- The forcing `RH_j` of `∂ₜW₁ⱼ + (b_N + U)·∇W₁ⱼ = d^N_j W₁ⱼ + RH_j`: the forcing of the modified
-system (5.103) plus the transport of `W₁ⱼ` by `U`, which the modified nonlinearity contains. -/
+system (5.104) plus the transport of `W₁ⱼ` by `U`, which the modified nonlinearity contains. -/
 def holderForcing (j : Fin 3) (x : ℝ^2) (t : ℝ) : ℝ :=
   P.modifiedForcing D.approx (S.remainder t) (S.perturbation t) (S.finiteRankPart t) (S.residual t)
       (S.remainderStream t) (S.stream t) j x +
@@ -199,16 +197,23 @@ structure IsSplit : Prop where
   /-- `W₁ = W - Ŵ₂` on `[0, T₀]`. -/
   eq_sub : ∀ t ∈ Icc 0 S.horizon, S.remainder t = S.perturbation t - S.finiteRankPart t
 
-/-- **The nonlinear bounds at the time `t`**: the ratios and the
-strain-free gradient of the combined velocity `U` (Part I (5.107), (5.114)), the strain-free
-velocity `Ũ` and `Ŵ_{2,M}` of the finite-rank nonlinearity (Part I (5.109)), and the transport,
-stretching, finite-rank and velocity-increment pieces of the nonlinear Hölder forcing (Part I
-(D.14) and Supplementary material I, Sections 8.4-8.5, 8.9), each within its table of `B`. -/
+/-- **The nonlinear bounds at the time `t`**: the ratios, the ratios of the strain-free part and
+the strain-free gradient of the combined velocity `U` (Part I (5.108), (5.115), Appendix D.1.3),
+the strain-free velocity `Ũ` and `Ŵ_{2,M}` of the finite-rank nonlinearity (Part I (5.110)), and
+the transport, stretching, finite-rank and velocity-increment pieces of the nonlinear Hölder
+forcing (Part I (D.14) and Supplementary material I, Sections 8.4-8.5, 8.9), each within its table
+of `B`. -/
 structure IsNonlinearBounded (B : Budgets D) (t : ℝ) : Prop where
   /-- `|U/x₁|` and `|V/x₂|` within the forcing tables. -/
   transportRatio : ∀ x ∈ quadrant,
     |P.modifiedVelocity (S.stream t) .u x / x 0| ≤ B.forcing.transportRatio 0 x ∧
       |P.modifiedVelocity (S.stream t) .v x / x 1| ≤ B.forcing.transportRatio 1 x
+  /-- `|Ũ/x₁|` and `|Ṽ/x₂|` within the forcing tables. -/
+  strainFreeRatio : ∀ x ∈ quadrant,
+    |(P.modifiedVelocity (S.stream t) .u x - P.modifiedStrain (S.stream t) * x 0) / x 0| ≤
+        B.forcing.strainFreeRatio 0 x ∧
+      |(P.modifiedVelocity (S.stream t) .v x + P.modifiedStrain (S.stream t) * x 1) / x 1| ≤
+        B.forcing.strainFreeRatio 1 x
   /-- `|U_x - U_x(0)|`, `|V_x|` and `|U_y|` within the forcing tables. -/
   strainFreeGradient : ∀ x ∈ quadrant,
     |P.modifiedVelocity (S.stream t) .ux x - P.modifiedStrain (S.stream t)| ≤
@@ -231,7 +236,7 @@ structure IsNonlinearBounded (B : Budgets D) (t : ℝ) : Prop where
             ((S.remainder t).component j x * holderWeight j x) -
           holderWeightTransport j (S.velocity t) z *
             ((S.remainder t).component j z * holderWeight j z)) * holderGap j (x - z)| ≤
-      B.nonlinearHolder.transport j x z
+      (B.nonlinearHolder P).transport j x z
   /-- The stretching piece `μ_{h,j} gⱼ |δ(N_{W₁,j} ψⱼ)|` of (D.14c) on the ordered pairs. -/
   holderStretch : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     (holderScale j : ℝ) * holderGap j (x - z) *
@@ -239,7 +244,7 @@ structure IsNonlinearBounded (B : Budgets D) (t : ℝ) : Prop where
             (S.remainder t)).component j x * holderWeight j x -
         (stretchTerm (P.modifiedVelocity (S.stream t)) (P.modifiedStrain (S.stream t))
             (S.remainder t)).component j z * holderWeight j z| ≤
-      B.nonlinearHolder.stretch j x z
+      (B.nonlinearHolder P).stretch j x z
   /-- The finite-rank piece `μ_{h,j} gⱼ |δ(N_{Ŵ₂,j} ψⱼ)|` of (D.14d)-(D.14e) on the ordered
   pairs. -/
   holderFiniteRank : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
@@ -249,13 +254,13 @@ structure IsNonlinearBounded (B : Budgets D) (t : ℝ) : Prop where
         (jetCorrectedVelocityTerm (P.modifiedVelocity (S.stream t))
             (P.modifiedStrain (S.stream t)) (S.finiteRankPart t)).component j z *
           holderWeight j z| ≤
-      B.nonlinearHolder.finiteRank j x z
+      (B.nonlinearHolder P).finiteRank j x z
   /-- The increments `|U(x) - U(z)|`, `|V(x) - V(z)|` on the ordered pairs. -/
   velocityIncrement : ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     |P.modifiedVelocity (S.stream t) .u x - P.modifiedVelocity (S.stream t) .u z| ≤
-        B.nonlinearHolder.velocityIncrement x z 0 ∧
+        (B.nonlinearHolder P).velocityIncrement x z 0 ∧
       |P.modifiedVelocity (S.stream t) .v x - P.modifiedVelocity (S.stream t) .v z| ≤
-        B.nonlinearHolder.velocityIncrement x z 1
+        (B.nonlinearHolder P).velocityIncrement x z 1
 
 end SplitHistory
 

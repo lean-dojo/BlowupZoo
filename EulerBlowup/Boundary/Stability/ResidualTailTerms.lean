@@ -14,10 +14,11 @@ public import PDE.Fluid.Incompressible.HalfPlane.DecayingHessian
 public import PDE.FDeriv.PointBounds
 public import PDE.Spaces.Holder.ProductDifference
 public import BoussinesqBlowup.Boundary.Stability.VelocityFunctionals
+public import BoussinesqBlowup.Boundary.Stream.ProfileStream
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 
 /-!
-# The terms of the truncation tail of the residual of 3D Euler
+# The terms in the residual produced by the wall-profile cutoff
 
 ## Motivation
 
@@ -65,9 +66,8 @@ stream function in the weighted class.
   `|∇ū| ≲ 1`, the point bounds `|ūᵢ| ≤ C ⟨x⟩`, and the `1/2`-Hölder bound of the Hessian of the
   profile stream (Part I (6.60), (6.61a)) (all profiles with `P.Spec`).
 * `FrozenProfile.Spec.exists_sourceNorm_weight_vorticity_le`,
-  `FrozenProfile.Spec.exists_vorticity_holder`, `FrozenProfile.Spec.isDecayingVorticity`,
-  `FrozenProfile.Spec.streamFunction_eqOn`, `FrozenProfile.Spec.exists_abs_temperature_le`: the
-  profile vorticity in the weighted class, its Hölder bound, and `|θ̄| ≲ ⟨x⟩^{1/3}`.
+  `FrozenProfile.Spec.exists_vorticity_holder`, `FrozenProfile.Spec.exists_abs_temperature_le`:
+  the profile vorticity in the weighted class, its Hölder bound, and `|θ̄| ≲ ⟨x⟩^{1/3}`.
 * `hasPointBounds_of_contDiffAt`, `hasPointBounds_partialDeriv`,
   `hasPointBounds_partialDeriv_partialDeriv`, `hasPointBounds_coord`,
   `abs_sub_le_of_norm_fderiv_le_of_upper`, `contDiffAt_tails`: point bounds from iterated
@@ -78,7 +78,9 @@ stream function in the weighted class.
 The cutoff `truncationCutoff` and the class of the truncated vorticity are in
 `ProfileBounds.lean`, the truncation level `truncationLevel` in `TruncatedProfile.lean`. The
 decay of the profile comes from `P.Spec`. The estimates of the planar velocity of a decaying
-vorticity are those of PDEAtlas and of `Velocity/HessianExpansion.lean`.
+vorticity are those of PDEAtlas and of `Velocity/HessianExpansion.lean`. That `ω̄` is a decaying
+vorticity and `ψ̄` its quadrant potential is `FrozenProfile.Spec.isDecayingVorticity` and
+`FrozenProfile.Spec.streamFunction_eqOn` (`BoussinesqBlowup/Boundary/Stream/ProfileStream.lean`).
 
 `ResidualTail.lean` uses the bounds for `‖T‖_{Xᵢ} ≲ ν^{-1/6}`. The tails `vorticityTail` and
 `temperatureTail` are used in eight modules, among them `CouplingTail.lean`,
@@ -92,7 +94,7 @@ Nothing in this module beyond the hypothesis `P.Spec`. The constants are not com
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.64), (6.81), (6.82).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.64), (6.81), (6.82).
 -/
 
 @[expose] public noncomputable section
@@ -478,23 +480,6 @@ theorem exists_norm_iteratedFDeriv_temperatureTail_le (hP : P.Spec)
 
 /-! ### The planar velocity of the profile -/
 
-/-- The profile vorticity is a decaying vorticity (`C²`, odd, `|ω̄| ≲ ⟨x⟩^{ᾱ₁}`). -/
-theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.isDecayingVorticity (hP : P.Spec) :
-    IncompressibleFlow.IsDecayingVorticity P.vorticity := by
-  obtain ⟨C, hC⟩ := hP.vorticity_decay
-  refine isDecayingVorticity_of_decay (hP.vorticity_regular.contDiffOn.of_le (by norm_num))
-    hP.symmetric.vorticity_odd (C := C) (β := -P.farFieldExponent)
-    (by linarith [hP.farFieldExponent_mem.2]) fun y hy ↦ ?_
-  have h := hC 0 (by norm_num) y hy
-  rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h
-  simpa using h
-
-/-- The exact stream function of the profile is the grouped quadrant potential of `ω̄` on the
-closed upper half-plane. -/
-theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.streamFunction_eqOn (hP : P.Spec) :
-    EqOn P.streamFunction (GreenFunction.quadrantPotential P.vorticity) {x | 0 ≤ x 1} :=
-  IsHalfPlaneStream.eqOn_quadrantPotential hP.isDecayingVorticity hP.stream
-
 /-- **The profile vorticity in the weighted class**: `‖w₂ ω̄‖_{X₁} ≤ M` and `|ω̄(y)| ≤ M |y|`, from
 the truncation at `ν = 1` and its tail. -/
 theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_sourceNorm_weight_vorticity_le
@@ -640,14 +625,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_vorticity_hol
       calc |P.vorticity y - P.vorticity z| ≤ |P.vorticity y| + |P.vorticity z| := abs_sub _ _
         _ ≤ C + C := add_le_add (hbound y hy) (hbound z hz)
         _ ≤ 3 * C * ‖y - z‖ ^ (1 / 2 : ℝ) := by nlinarith
-  refine ⟨C, 3 * C, hC0, by positivity, ?_, hbound, hhol⟩
-  exact { exponent_pos := by norm_num
-          exponent_lt_one := by norm_num
-          continuousOn := hcont
-          odd := hP.symmetric.vorticity_odd
-          decay := ⟨C, -P.farFieldExponent, by linarith [hα.2], fun y hy ↦ by
-            simpa using hdecay y hy⟩
-          holder := fun _ ↦ ⟨3 * C, fun y z hy hz _ _ ↦ hhol y z hy hz⟩ }
+  exact ⟨C, 3 * C, hC0, by positivity, hP.isHolderVorticity, hbound, hhol⟩
 
 /-- **The Hessian of the profile stream is `1/2`-Hölder** on the open upper half-plane, Part I
 (6.60) (`IncompressibleFlow.exists_abs_hessian_sub_le_of_holder`). -/

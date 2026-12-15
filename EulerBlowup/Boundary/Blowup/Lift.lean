@@ -26,7 +26,7 @@ regularity and the symmetries that a classical axisymmetric solution and the dat
 
 A field `f` of the wall coordinates `x = z`, `y = 1 - r` is carried to the meridian plane of
 `(r, z)` by its periodized cell profile, `cellLift f (r, z) = G(r², z)` with
-`G = periodizeZ 2 (cellProfile 1 f)`: for `0 ≤ r ≤ 1` and `|z| < 1` this is `f(z, 1 - r)` when
+`G = periodizeZ 2 (cellProfile 1 f)`: for `0 ≤ r ≤ 1` and `|z| ≤ 1` this is `f(z, 1 - r)` when
 `f` vanishes on the closed upper half-plane outside the disk of radius `1/8` (`cellLift_eq`),
 it depends on `r` through `r²`, so `r ↦ r G(r², z)` is odd in `r`, and it has period `2` in `z`.
 These are the fields of the physical solution in `LiftSolution.lean`.
@@ -47,9 +47,10 @@ that vanishes for `r ≤ 1/4`.
 * `cellLift f` (definition, **construction**): the periodized cell profile of `f` at `(r², z)`;
   `periodShift z₀` is the shift `d` of the period of `z₀`.
 * `cellLift_eq`, `cellLift_eq_zero`, `cellLift_eq_zero_of_far`: the lift is `f(z, 1 - r)` for
-  `0 ≤ r ≤ 1`, `|z| < 1`; it vanishes for `0 ≤ r < 7/8`; and it vanishes within one period away
-  from the wall point when `f` vanishes outside the disk of radius `1/16` (**all** fields with
-  the stated support).
+  `0 ≤ r ≤ 1`, `|z| ≤ 1`; it vanishes for `0 ≤ r < 7/8`; and it vanishes within one period at
+  distance at least `1/8` from the wall point when `f` vanishes outside the disk of radius `1/16`
+  (**all** fields with the stated support).
+* `cellLift_eq_zero_of_abs_eq_one`: the lift of every field vanishes on the lines `|z| = 1`.
 * `eventually_cellLift_eq`: the formula of the lift near a point, for all fields at once.
 * `contDiffOn_cellLift`, `contDiff_cellLift`: the lift of a jointly `C¹` family is jointly `C¹`,
   and the lift of a smooth field is smooth.
@@ -307,11 +308,35 @@ theorem contDiff_cellLift {f : ℝ^2 → ℝ} (hf : ContDiff ℝ ∞ f) : ContDi
       (proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).contDiff
   exact hG.comp hq
 
-/-- **The cell lift near the wall**: for `0 ≤ r ≤ 1` and `|z| < 1`, if `f` vanishes on the closed
-upper half-plane outside the disk of radius `1/8`, then `cellLift f (r, z) = f(z, 1 - r)`. -/
+/-- `1 mod 2` in `[-1, 1)` is `-1`. -/
+private theorem toIcoMod_one : toIcoMod two_pos (-(2 / 2 : ℝ)) 1 = -1 := by
+  rw [toIcoMod_eq_iff]
+  refine ⟨⟨by norm_num, by norm_num⟩, 1, ?_⟩
+  norm_num
+
+/-- The cell lift vanishes on the lines `|z| = 1`. -/
+theorem cellLift_eq_zero_of_abs_eq_one (f : ℝ^2 → ℝ) {p : ℝ^2} (h1 : |p 1| = 1) :
+    cellLift f p = 0 := by
+  have hw : toIcoMod two_pos (-(2 / 2 : ℝ)) (p 1) = -1 := by
+    rcases abs_eq (show (0 : ℝ) ≤ 1 by norm_num) |>.1 h1 with h | h
+    · rw [h, toIcoMod_one]
+    · rw [h]
+      exact (toIcoMod_eq_self two_pos).2 ⟨by norm_num, by norm_num⟩
+  simp only [cellLift, periodizeZ, hw]
+  exact cellProfile_eq_zero_of_lt f _ _ (by norm_num)
+
+/-- **The cell lift on the closed cell**: for `0 ≤ r ≤ 1` and `|z| ≤ 1`, if `f` vanishes on the
+closed upper half-plane outside the disk of radius `1/8`, then `cellLift f (r, z) = f(z, 1 - r)`.
+-/
 theorem cellLift_eq {f : ℝ^2 → ℝ} (hf : ∀ x : ℝ^2, 0 ≤ x 1 → 1 / 8 ≤ ‖x‖ → f x = 0)
-    {p : ℝ^2} (hp0 : 0 ≤ p 0) (hp1 : p 0 ≤ 1) (hz : |p 1| < 1) :
+    {p : ℝ^2} (hp0 : 0 ≤ p 0) (hp1 : p 0 ≤ 1) (hz : |p 1| ≤ 1) :
     cellLift f p = f (WithLp.toLp 2 ![p 1, 1 - p 0]) := by
+  rcases eq_or_lt_of_le hz with h1 | hz
+  · -- at `|z| = 1` both sides vanish
+    have h0 : |p 1| ≤ ‖(WithLp.toLp 2 ![p 1, 1 - p 0] : ℝ^2)‖ := by
+      simpa using PiLp.norm_apply_le (p := 2) (WithLp.toLp 2 ![p 1, 1 - p 0] : ℝ^2) 0
+    rw [cellLift_eq_zero_of_abs_eq_one f h1,
+      hf (WithLp.toLp 2 ![p 1, 1 - p 0]) (by simp; linarith) (by linarith)]
   rw [cellLift, periodizeZ_of_abs_lt two_pos (by norm_num; exact hz)]
   simp only [cellProfile, div_one, Real.sqrt_sq hp0]
   set x : ℝ^2 := WithLp.toLp 2 ![p 1, 1 - p 0] with hx
@@ -467,30 +492,18 @@ theorem wallVorticityData_add (g : ℝ^2 → ℝ) (p : ℝ^2) :
     wallVorticityData g (p + single 1 2) = wallVorticityData g p := by
   simp [wallVorticityData, cellLift_add]
 
-/-- `1 mod 2` in `[-1, 1)` is `-1`. -/
-private theorem toIcoMod_one : toIcoMod two_pos (-(2 / 2 : ℝ)) 1 = -1 := by
-  rw [toIcoMod_eq_iff]
-  refine ⟨⟨by norm_num, by norm_num⟩, 1, ?_⟩
-  norm_num
-
 /-- **The lift vanishes away from the wall point within one period**: for `r > 0`, `|z| ≤ 1` and
-`(r - 1)² + z² ≥ 1/4`, if `f` vanishes outside the disk of radius `1/16`, then
+`(r - 1)² + z² ≥ 1/64`, if `f` vanishes outside the disk of radius `1/16`, then
 `cellLift f (r, z) = 0`. -/
 theorem cellLift_eq_zero_of_far {f : ℝ^2 → ℝ} (hf : ∀ x : ℝ^2, 1 / 16 ≤ ‖x‖ → f x = 0)
-    {p : ℝ^2} (hp0 : 0 < p 0) (hz : |p 1| ≤ 1) (hfar : 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
+    {p : ℝ^2} (hp0 : 0 < p 0) (hz : |p 1| ≤ 1) (hfar : 1 / 64 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
     cellLift f p = 0 := by
   rcases eq_or_lt_of_le hz with h1 | h1
-  · have hw : toIcoMod two_pos (-(2 / 2 : ℝ)) (p 1) = -1 := by
-      rcases abs_eq (show (0 : ℝ) ≤ 1 by norm_num) |>.1 h1 with h | h
-      · rw [h, toIcoMod_one]
-      · rw [h]
-        exact (toIcoMod_eq_self two_pos).2 ⟨by norm_num, by norm_num⟩
-    simp only [cellLift, periodizeZ, hw]
-    exact cellProfile_eq_zero_of_lt f _ _ (by norm_num)
+  · exact cellLift_eq_zero_of_abs_eq_one f h1
   · rw [cellLift, periodizeZ_of_abs_lt two_pos (by norm_num; exact h1)]
     simp only [cellProfile, div_one, Real.sqrt_sq hp0.le]
     set x : ℝ^2 := WithLp.toLp 2 ![p 1, 1 - p 0] with hx
-    have hn : 1 / 2 ≤ ‖x‖ := by
+    have hn : 1 / 8 ≤ ‖x‖ := by
       have hsq : ‖x‖ ^ 2 = p 1 ^ 2 + (1 - p 0) ^ 2 := by
         rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity), Fin.sum_univ_two]
         simp [hx]
@@ -498,18 +511,20 @@ theorem cellLift_eq_zero_of_far {f : ℝ^2 → ℝ} (hf : ∀ x : ℝ^2, 1 / 16 
     rw [hf x (by linarith)]
     ring
 
-/-- **The data vanish away from the wall point within one period**, for every real `r`. -/
+/-- **The data vanish away from the wall point within one period**: for every real `r`, `|z| ≤ 1`
+and `(r - 1)² + z² ≥ 1/64`. -/
 theorem wallSwirlData_eq_zero {a : ℝ^2 → ℝ} (ha : ∀ x : ℝ^2, 1 / 16 ≤ ‖x‖ → a x = 0)
-    {p : ℝ^2} (hz : |p 1| ≤ 1) (hfar : 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
+    {p : ℝ^2} (hz : |p 1| ≤ 1) (hfar : 1 / 64 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
     wallSwirlData a p = 0 := by
   by_cases hp : p 0 ≤ 1 / 4
   · simp [wallSwirlData, radialStep_eq_zero hp]
   · push Not at hp
     simp [wallSwirlData, cellLift_eq_zero_of_far ha (by linarith) hz hfar]
 
-/-- **The data vanish away from the wall point within one period**, for every real `r`. -/
+/-- **The data vanish away from the wall point within one period**: for every real `r`, `|z| ≤ 1`
+and `(r - 1)² + z² ≥ 1/64`. -/
 theorem wallVorticityData_eq_zero {g : ℝ^2 → ℝ} (hg : ∀ x : ℝ^2, 1 / 16 ≤ ‖x‖ → g x = 0)
-    {p : ℝ^2} (hz : |p 1| ≤ 1) (hfar : 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
+    {p : ℝ^2} (hz : |p 1| ≤ 1) (hfar : 1 / 64 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2) :
     wallVorticityData g p = 0 := by
   by_cases hp : p 0 ≤ 1 / 4
   · simp [wallVorticityData, radialStep_eq_zero hp]

@@ -70,7 +70,7 @@ radius is a hypothesis of the two vanishing lemmas.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.12) and Definition 6.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.12) and Definition 6.2.
 -/
 
 @[expose] public section

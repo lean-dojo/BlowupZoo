@@ -36,7 +36,8 @@ argument.
   of the rate when an increment is added to the velocity difference.
 * The modulus is of order `1/|h|`: `|h| κⱼ(h, e) ≤ K₁ |e₁| + K₂ |e₂|`
   (`holderGapRateModulus_mul_norm_le`). With a Lipschitz bound `Λ` of `ū^N` on the pairs
-  considered, the gap rate is at most `-c̄_l/2 + (K₁ + K₂) Λ`.
+  considered, the gap rate is at most `-c̄_l/2 + (K₁ + K₂) Λ`. The separated-pair consumer
+  uses the tighter common-direction charge `separatedGapPrice` with distinct component caps.
 * The weight is of order `|h|^{-1/2}`: `gⱼ(h) |h|^{1/2} ≤ Gⱼ` with `Gⱼ = gⱼ(0, 1)`
   (`holderGap_mul_sqrt_norm_le`). At distance at least `ρ` a difference
   `|F(x) - F(z)| gⱼ(x - z)` is then at most `Gⱼ ρ^{-1/2} (|F(x)| + |F(z)|)`: the Hölder estimate
@@ -81,13 +82,10 @@ beyond the box.
 * `FrozenProfile.holderDampingCoefficient_le_of_lipschitz`: the two-point damping is at most
   `d^num(p) - c̄_l/2 + (K₁ + K₂) Λ` on a pair where `Λ` is a Lipschitz bound of `ū^N` (all
   profiles, base points and such pairs).
-* `SeparatedPairCertificates.holder_le`: (D.16) on separated pairs (case (c) of Supplement I,
-  Section 8; also case (a.3) and far block pairs with their own separation), for any base point,
-  from the per-point conditions (all profiles, velocity approximations and budgets with the
-  hypothesis `SeparatedPairCertificates`; all separated pairs).
-* `SeparatedPairCertificates.offDiagonal_le`: on separated pairs the linear coefficient plus the
-  separated nonlinear table is at most the number `b.offDiagonal Y Y₂ j` (same scope).
-  `SeparatedPairCertificates.partner_le` is the part of the point other than the base point.
+* `SeparatedPairCertificates.of_component_secants` (all): upper-principal comparisons and
+  componentwise secants suffice for the first-base margin on the ordered separated pairs.
+* `SeparatedEndpointTables.upperPrincipal_le` (all): the four optional endpoint comparisons
+  pay the upper principal at either base; `toSeparatedPairCertificates` selects the first.
 
 ## Relations
 
@@ -104,7 +102,7 @@ Later modules use these results as follows. `Stability/HolderFarPairs.lean` prov
 `FarPairCertificates.holder_le`, (D.16) on pairs outside `[0, Y₂]²` (case (b)), from
 `FrozenProfile.holderGapRate_numericalTransport_le` and `holderGapRateModulus_mul_norm_le`.
 `inequalityCertificates_glue` (`Stability/FarFieldGlue.lean`) uses
-`SeparatedPairCertificates.holder_le` and `SeparatedPairCertificates.offDiagonal_le` on the
+`SeparatedPairCertificates.holder` and the H1 damping floor on the
 separated pairs, and the region lemmas `boxRegion_mono`, `mem_boxRegion_or_mem_farRegion` and
 `not_mem_boxRegion_of_mem_farRegion` of this module; it gives `Certificates.inequality`, which the
 bootstrap uses. For 3D Euler, `EulerBlowup/Boundary/Stability/ComponentBounds.lean`,
@@ -121,18 +119,14 @@ The hypothesis `SeparatedPairCertificates` is not proved here; in the bundle it 
 `NumericalBounds.separatedPair`, with `Y = B.boxEdge` and `Y₂ = B.innerEdge`. Its numbers and
 tables are not computed: the sup bounds of the per-point quantities on the box and beyond it, the
 condition at every base point of the box, and the scalar condition for the base points beyond the
-box. The Lipschitz bound of `ū^N` at large distance that `SeparatedPairCertificates` assumes
-follows from derivative bounds outside a corner square and value bounds by
-`PDE.Analysis.abs_sub_le_of_separated` of PDEAtlas, Supplement I (8.68); that lemma is not applied
-in this library. That the table `separatedNonlinearHolder`, with the per-point table `N` and the
-numbers `Θⱼ`, bounds the nonlinear Hölder forcing on separated pairs is not proved in this module:
-in the bundle the bound of the nonlinear Hölder budget is compared with this table by the field
-`NumericalBounds.nonlinearHolder_separated`.
+box. These endpoint comparisons and the secant estimate (8.68) are an optional constructor,
+not separate inputs to the rate test. The actual nominal damping and the two forcing costs
+must satisfy one margin at the same ordered pair.
 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix D.1, (D.12)-(D.16), and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix D.1, (D.12)-(D.16), and
   Supplementary material I, Sections 8.6.1, 8.7 and 8.8, (8.60), (8.63)-(8.69).
 -/
 
@@ -166,28 +160,10 @@ theorem holderGapRate_smul_self (i : Fin 3) {h : ℝ^2} (hh : h ≠ 0) (c : ℝ)
     · simp [h0]
     · rw [abs_of_pos hp]
     · rw [abs_of_neg (lt_of_le_of_ne (not_lt.1 hp) h0)]; ring
-  -- since `h ≠ 0`, both square roots in the denominator of `gᵢ` are positive
-  have hpos : 0 < |h 0| + |h 1| := by
-    by_contra hcon
-    have h0 : h 0 = 0 := abs_eq_zero.1 (le_antisymm (by linarith [abs_nonneg (h 1)])
-      (abs_nonneg _))
-    have h1 : h 1 = 0 := abs_eq_zero.1 (le_antisymm (by linarith [abs_nonneg (h 0)])
-      (abs_nonneg _))
-    exact hh (by ext j; fin_cases j <;> simp [h0, h1])
   set a := |h 0|
   set b := |h 1|
-  have ha : 0 ≤ a := abs_nonneg _
-  have hb : 0 ≤ b := abs_nonneg _
-  have hA : 0 < a + (holderGapCoeff i 0 : ℝ) * b := by
-    rcases eq_or_lt_of_le ha with h0 | h0
-    · have : 0 < b := by linarith
-      rw [← h0]; positivity
-    · positivity
-  have hB : 0 < b + (holderGapCoeff i 1 : ℝ) * a := by
-    rcases eq_or_lt_of_le hb with h0 | h0
-    · have : 0 < a := by linarith
-      rw [← h0]; positivity
-    · positivity
+  have hA : 0 < a + (holderGapCoeff i 0 : ℝ) * b := (holderGap_radicands_pos i hh).1
+  have hB : 0 < b + (holderGapCoeff i 1 : ℝ) * a := (holderGap_radicands_pos i hh).2
   have hs₁ := Real.sqrt_pos.2 hA
   have hs₂ := Real.sqrt_pos.2 hB
   have e₁ := Real.sq_sqrt hA.le
@@ -568,6 +544,46 @@ theorem holderGapRateModulus_le_of_lipschitz (j : Fin 3) {h e : ℝ^2} (hh : h �
   rw [← mul_le_mul_iff_of_pos_right hn]
   linarith
 
+/-- The old uniform directional majorants also bound the single-direction price. -/
+theorem separatedGapPrice_le_uniform (j : Fin 3) (L : ℝ^2) :
+    separatedGapPrice j L ≤ holderGapLipschitz j 0 * |L 0| + holderGapLipschitz j 1 * |L 1| := by
+  have : Nonempty {h : ℝ^2 // h ≠ 0} := by
+    exact ⟨⟨!₂[1, 0], by intro h; have := congrArg (· 0) h; norm_num at this⟩⟩
+  exact ciSup_le (fun h ↦ holderGapRateModulus_mul_norm_le j h.property L)
+
+/-- Componentwise Lipschitz bounds control the modulus on one direction. -/
+theorem holderGapRateModulus_le_separatedGapPrice (j : Fin 3) {h e L : ℝ^2} (hh : h ≠ 0)
+    (he : ∀ k, |e k| ≤ L k * ‖h‖) : holderGapRateModulus j h e ≤ separatedGapPrice j L := by
+  have ub : BddAbove (Set.range (fun u : {u : ℝ^2 // u ≠ 0} ↦
+      holderGapRateModulus j u L * ‖u.val‖)) :=
+    ⟨_, by rintro _ ⟨u, rfl⟩; exact holderGapRateModulus_mul_norm_le j u.property L⟩
+  have hcoord (k : Fin 2) : |e k| ≤ (‖h‖ • L) k := by simpa [PiLp.smul_apply, mul_comm] using he k
+  calc _ ≤ holderGapRateModulus j h (‖h‖ • L) :=
+          holderGapRateModulus_le_of_abs_le j h (hcoord 0) (hcoord 1)
+       _ = holderGapRateModulus j h L * ‖h‖ := by
+          rw [holderGapRateModulus_smul j h L (norm_nonneg _), mul_comm]
+       _ ≤ _ := le_ciSup ub (⟨h, hh⟩ : {u : ℝ^2 // u ≠ 0})
+
+/-- The full non-dilation velocity is charged once, also when a displacement coordinate vanishes. -/
+theorem holderGapRate_le_of_joint_velocity (j : Fin 3) {h e L : ℝ^2} (hh : h ≠ 0)
+    (c : ℝ) (he : ∀ k, |e k| ≤ L k * ‖h‖) :
+    FrozenProfile.holderGapRate j h (c • h + e) ≤ -(c / 2) + separatedGapPrice j L := by
+  have bound := (le_abs_self _).trans (abs_holderGapRate_add_sub_le j h (c • h) e)
+  rw [holderGapRate_smul_self j hh] at bound
+  linarith only [bound, holderGapRateModulus_le_separatedGapPrice j hh he]
+
+/-- On a separated pair the two numerical velocity caps use a common displacement direction. -/
+theorem FrozenProfile.holderDampingCoefficient_le_of_component_lipschitz (P : FrozenProfile)
+    (j : Fin 3) (p : ℝ^2) {x z L : ℝ^2} (hxz : x ≠ z)
+    (hL : ∀ k, |P.numericalVelocity x k - P.numericalVelocity z k| ≤ L k * ‖x - z‖) :
+    P.holderDampingCoefficient j p x z ≤ P.dampingCoefficient j (holderWeight j) p +
+      (-(P.spatialRate / 2) + separatedGapPrice j L) := by
+  have hd := P.holderGapRate_numericalTransport_le j hxz
+  have hm := holderGapRateModulus_le_separatedGapPrice j (sub_ne_zero.mpr hxz)
+    (e := P.numericalVelocity x - P.numericalVelocity z) hL
+  unfold holderDampingCoefficient
+  linarith only [hd, hm]
+
 /-! ### Regions -/
 
 /-- The box regions grow with the side: a point of `boxRegion Y₂` is in `boxRegion Y` when `Y₂ ≤ Y`.
@@ -635,6 +651,38 @@ private theorem holderGap_le_far {Y Y₂ : ℝ} (hY : √2 * Y₂ < Y) (j : Fin 
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hhn) (Real.sqrt_pos.2 hqn), mul_assoc]
   exact mul_le_mul_of_nonneg_left (by linarith) hG
 
+/-- Two nonnegative endpoint costs obey the exterior gap bound in (8.67). -/
+theorem holderGap_mul_add_le_exterior {Y Y₂ M N : ℝ} (hY : √2 * Y₂ < Y) (j : Fin 3)
+    {p q : ℝ^2} (hp : p ∈ boxRegion Y₂) (hq : q ∈ farRegion Y) {a b : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hM : a ≤ M) (hN : b / √‖q‖ ≤ N) :
+    holderGap j (p - q) * (a + b) ≤
+      holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) * (M / √Y + N) := by
+  have hY₂ := hp.1.1.le.trans hp.2.1
+  have hy : 0 < Y := lt_of_le_of_lt (by positivity) hY
+  have hr := lt_norm_of_mem_farRegion hq
+  have hpq : p ≠ q := fun he ↦ (not_lt_of_ge (norm_le_of_mem_boxRegion hp))
+    (he.symm ▸ hY.trans hr : √2 * Y₂ < ‖p‖)
+  have hG := holderGap_le_far hY j hp hq hpq
+  let C := holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂)
+  have hgn : 0 ≤ C := by
+    simpa using (le_div_iff₀ (Real.sqrt_pos.2 (hy.trans hr))).mp ((holderGap_nonneg j _).trans hG)
+  have hdiv := div_le_div_of_nonneg_left (ha.trans hM) (Real.sqrt_pos.2 hy)
+    (Real.sqrt_le_sqrt hr.le)
+  calc _ ≤ C / √‖q‖ * (a + b) := mul_le_mul_of_nonneg_right hG (add_nonneg ha hb)
+       _ = C * (a / √‖q‖ + b / √‖q‖) := by ring
+       _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add
+         ((div_le_div_of_nonneg_right hM (Real.sqrt_nonneg _)).trans hdiv) hN) hgn
+
+/-- Supplement I (8.67) for the assembled forcing field itself. The inner value and the
+normalized exterior value suffice; no triangle inequality between its summands is needed. -/
+theorem holderGap_mul_abs_sub_le_of_exterior {Y Y₂ M N : ℝ} (hY : √2 * Y₂ < Y) (j : Fin 3)
+    {p q : ℝ^2} (hp : p ∈ boxRegion Y₂) (hq : q ∈ farRegion Y) (F : ℝ^2 → ℝ)
+    (hM : |F p| ≤ M) (hN : |F q| / √‖q‖ ≤ N) :
+    holderGap j (p - q) * |F p - F q| ≤
+      holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) * (M / √Y + N) := by
+  exact (mul_le_mul_of_nonneg_left (abs_sub ..) (holderGap_nonneg j _)).trans
+    (holderGap_mul_add_le_exterior hY j hp hq (abs_nonneg _) (abs_nonneg _) hM hN)
+
 /-! ### Separated pairs -/
 
 /-- The bound of the two-point damping with the numerical transport on a pair with
@@ -647,21 +695,12 @@ theorem FrozenProfile.holderDampingCoefficient_le_of_lipschitz (P : FrozenProfil
     (hΛ : ∀ k, |P.numericalVelocity x k - P.numericalVelocity z k| ≤ Λ * ‖x - z‖) :
     P.holderDampingCoefficient j p x z ≤ P.dampingCoefficient j (holderWeight j) p +
       (-(P.spatialRate / 2) + (holderGapLipschitz j 0 + holderGapLipschitz j 1) * Λ) := by
-  have hh : x - z ≠ 0 := sub_ne_zero.2 hxz
-  have hn : 0 < ‖x - z‖ := norm_pos_iff.2 hh
   have hr := P.holderGapRate_numericalTransport_le j hxz
-  have hm := holderGapRateModulus_mul_norm_le j hh (P.numericalVelocity x - P.numericalVelocity z)
-  have hK₀ : 0 ≤ holderGapLipschitz j 0 := by fin_cases j <;> norm_num [holderGapLipschitz]
-  have hK₁ : 0 ≤ holderGapLipschitz j 1 := by fin_cases j <;> norm_num [holderGapLipschitz]
-  have h₀ := mul_le_mul_of_nonneg_left (hΛ 0) hK₀
-  have h₁ := mul_le_mul_of_nonneg_left (hΛ 1) hK₁
-  simp only [PiLp.sub_apply] at hm
-  have hκ : holderGapRateModulus j (x - z) (P.numericalVelocity x - P.numericalVelocity z) ≤
-      (holderGapLipschitz j 0 + holderGapLipschitz j 1) * Λ := by
-    rw [← mul_le_mul_iff_of_pos_right hn]
-    linarith
-  unfold FrozenProfile.holderDampingCoefficient
-  linarith
+  have hm := holderGapRateModulus_le_of_lipschitz j
+    (e := P.numericalVelocity x - P.numericalVelocity z)
+    (sub_ne_zero.mpr hxz) hΛ
+  unfold holderDampingCoefficient
+  linarith only [hr, hm]
 
 private theorem sum_le_of_three {μ g Tp Tq Dp Qq E α β γ : ℝ} (hμ : 0 ≤ μ)
     (hD : 0 ≤ Dp) (hE : 0 ≤ E) (hα : g * Tp ≤ α) (hβ : g * Tq ≤ β) (hγ : g * Qq ≤ γ) :
@@ -677,23 +716,70 @@ namespace SeparatedPairCertificates
 variable {P : FrozenProfile} {A : VelocityApproximation} {v : VelocityBudget A}
   {b : SeparatedPairBudget} {rate Y Y₂ : ℝ}
 
-/-- **(D.16) on separated pairs**, Supplement I, Section 8.8 (case (c); for another separation
-`ρ`, case (a.3) and the far block pairs of the cell-pair checks): for every pair at distance at
-least `ρ` with one point in `[0, Y₂]²` and every base point, the damping, the linear two-point
-coefficient and the separated nonlinear table satisfy
-`λ E_* ≤ -d_{x,z} E_* - linearHolderBound - separatedNonlinearHolder`, from the per-point
-conditions of `SeparatedPairCertificates`. `inequalityCertificates_glue` uses it for the two-point
-stability condition on the separated pairs. Proof: the damping by the Lipschitz bound of `ū^N`;
-the linear and nonlinear bounds as per-point terms at the base point `p` and its partner `q`,
-times `gⱼ(x - z)`. This factor is at most `Gⱼ/√ρ`, and at most `Gⱼ √c/|y|^{1/2}` when the point
-`y` of the pair lies beyond the box, with the factor `c` of (8.67). Then `boxCondition` at `p`
-concludes if `p` lies in the box, and `farCondition` if it lies beyond. -/
-theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 3) {x z : ℝ^2}
+/-- The upper-principal check together with the component secants implies the physical margin.
+Neither independent velocity comparison is required by the physical test. -/
+theorem of_component_secants (domain : SeparatedPairDomain b Y Y₂)
+    (hv : b.IsVelocityLipschitz P Y₂)
+    (paid : ∀ j x z, IsSeparatedPair b.separation Y₂ x z → x 0 ≤ z 0 → x ≠ z →
+      rate * energyThreshold ≤ -(P.dampingCoefficient j (holderWeight j) x +
+        b.toSeparatedPairGeometry.gapDamping P j) * energyThreshold -
+        P.linearHolderBound A v j true x z energyThreshold - b.nonlinear j x z) :
+    SeparatedPairCertificates P A v b rate Y Y₂ := by
+  refine ⟨domain, fun j x z hsep order distinct ↦ ?_⟩
+  have upper := P.holderDampingCoefficient_le_of_component_lipschitz j x distinct (hv x z hsep)
+  change _ ≤ P.dampingCoefficient j (holderWeight j) x + b.toSeparatedPairGeometry.gapDamping P j
+    at upper
+  linarith only [paid j x z hsep order distinct, mul_le_mul_of_nonneg_right upper
+    energyThreshold_nonneg]
+
+/-- An error in the archived row may consume part of its remainder, but not the target rate.
+Price the error at the same ordered pair and the fixed bootstrap threshold. -/
+theorem of_archive_residual (domain : SeparatedPairDomain b Y Y₂)
+    (principal movement cost excess : Fin 3 → ℝ)
+    (checked : ∀ j, principal j + movement j + cost j + excess j ≤ -rate)
+    (transfer : ∀ j x z, IsSeparatedPair b.separation Y₂ x z → x 0 ≤ z 0 → x ≠ z →
+      (P.holderDampingCoefficient j x x z - (principal j + movement j)) * energyThreshold +
+        P.linearHolderBound A v j true x z energyThreshold +
+        b.nonlinear j x z ≤ (cost j + excess j) * energyThreshold) :
+    SeparatedPairCertificates P A v b rate Y Y₂ := by
+  refine ⟨domain, fun j x z hsep order hne ↦ ?_⟩
+  linarith only [transfer j x z hsep order hne,
+    mul_le_mul_of_nonneg_right (checked j) energyThreshold_nonneg]
+
+/-- Three strictly positive remainders after the physical comparison give one positive
+rate on the separated region. The other regions must still admit the same rate. -/
+theorem exists_rate_of_archive_residual (domain : SeparatedPairDomain b Y Y₂)
+    (principal movement cost excess : Fin 3 → ℝ)
+    (paid : ∀ j, excess j < -(principal j + movement j + cost j))
+    (transfer : ∀ j x z, IsSeparatedPair b.separation Y₂ x z → x 0 ≤ z 0 → x ≠ z →
+      (P.holderDampingCoefficient j x x z - (principal j + movement j)) * energyThreshold +
+        P.linearHolderBound A v j true x z energyThreshold +
+        b.nonlinear j x z ≤ (cost j + excess j) * energyThreshold) :
+    ∃ rate > 0, SeparatedPairCertificates P A v b rate Y Y₂ := by
+  let remainder (j : Fin 3) := -(principal j + movement j + cost j) - excess j
+  let rate := Finset.univ.inf' Finset.univ_nonempty remainder
+  refine ⟨rate, (Finset.lt_inf'_iff _).mpr (fun j _ ↦ sub_pos.mpr (paid j)),
+    of_archive_residual domain principal movement cost excess (fun j ↦ ?_) transfer⟩
+  have least : rate ≤ remainder j := Finset.inf'_le remainder (Finset.mem_univ j)
+  dsimp [remainder] at least
+  linarith only [least]
+
+end SeparatedPairCertificates
+
+namespace SeparatedEndpointTables
+
+variable {P : FrozenProfile} {A : VelocityApproximation} {v : VelocityBudget A}
+  {b : SeparatedEndpointBudget} {rate Y Y₂ : ℝ}
+
+/-- The separate endpoint tables already pay the upper principal, before using a velocity
+secant. The base in the box uses its own damping; outside it the table bounds that damping. -/
+theorem upperPrincipal_le (tables : SeparatedEndpointTables P A v b rate Y Y₂)
+    (hS : SeparatedPairDomain b.toSeparatedPairBudget Y Y₂) (j : Fin 3) {x z : ℝ^2}
     (hxz : x ≠ z) (hsep : IsSeparatedPair b.separation Y₂ x z) (base : Bool) :
-    rate * energyThreshold ≤
-      -P.holderDampingCoefficient j (if base then x else z) x z * energyThreshold -
-        P.linearHolderBound A v j base x z energyThreshold -
-        separatedNonlinearHolder b.nonlinearPoint b.gapModulus j x z := by
+    rate * energyThreshold ≤ -(P.dampingCoefficient j (holderWeight j)
+      (if base then x else z) + b.gapDamping P j) * energyThreshold -
+      P.linearHolderBound A v j base x z energyThreshold -
+      separatedNonlinearHolder b.nonlinearPoint b.gapModulus j x z := by
   obtain ⟨hx, hz, hρ, hbox⟩ := hsep
   have hE : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
   have hμ := holderScale_nonneg j
@@ -716,9 +802,6 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
   have hgsym : holderGap j (x - z) = holderGap j (p - q) := by
     rw [hp_def, hq_def]; split_ifs <;> [rfl; exact (holderGap_sub_comm j x z).symm]
   have hpq : p ≠ q := by rw [hp_def, hq_def]; split_ifs <;> [exact hxz; exact hxz.symm]
-  -- the damping
-  have hdamp := P.holderDampingCoefficient_le_of_lipschitz j p hxz
-    (hS.velocityLipschitz x z ⟨hx, hz, hρ, hbox⟩)
   -- the linear and nonlinear bounds as per-point terms at `p` and `q`
   have hlin := P.linearHolderBound_le_pointBound A v j base hx hz hE.le
   have htot : P.linearHolderBound A v j base x z energyThreshold +
@@ -727,7 +810,8 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
         (b.baseTotal P A v j p + b.pointTotal P A v j q +
           P.holderDampingGap j p * holderWeightRatio j q * energyThreshold) +
         b.gapModulus j * energyThreshold := by
-    unfold separatedNonlinearHolder SeparatedPairBudget.pointTotal SeparatedPairBudget.baseTotal
+    unfold separatedNonlinearHolder SeparatedEndpointBudget.pointTotal
+      SeparatedEndpointBudget.baseTotal
     have : P.holderPointBound A v j x energyThreshold + P.holderPointBound A v j z energyThreshold
         + (P.holderDampingGap j x + P.holderDampingGap j z) * holderWeightRatio j q *
           energyThreshold + (b.nonlinearPoint j x + b.nonlinearPoint j z) =
@@ -740,14 +824,14 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
     linarith
   have hDp : 0 ≤ P.holderDampingGap j p := abs_nonneg _
   have hTp : 0 ≤ b.baseTotal P A v j p :=
-    add_nonneg (P.holderPointBound_nonneg A v j hp hE.le) (hS.nonneg j p hp)
+    add_nonneg (P.holderPointBound_nonneg A v j hp hE.le) (tables.nonneg j p hp)
   have hTq : 0 ≤ b.pointTotal P A v j q := add_nonneg
-    (add_nonneg (P.holderPointBound_nonneg A v j hq hE.le) (hS.nonneg j q hq))
+    (add_nonneg (P.holderPointBound_nonneg A v j hq hE.le) (tables.nonneg j q hq))
     (mul_nonneg (mul_nonneg (abs_nonneg _) (holderWeightRatio_nonneg j hq)) hE.le)
   have hQq : 0 ≤ holderWeightRatio j q := holderWeightRatio_nonneg j hq
   rcases mem_boxRegion_or_mem_farRegion (Y := Y) hp with hpY | hpY
   · -- the base point lies in the box
-    have hcond := hS.boxCondition j p hpY
+    have hcond := tables.boxCondition j p hpY
     -- the term of the base point, with the gap weight at most `G/√ρ`
     have hα : holderGap j (x - z) * b.baseTotal P A v j p ≤
         holderGapBound j * (b.baseTotal P A v j p / √b.separation) := by
@@ -760,7 +844,7 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
           holderGapBound j * b.otherTerm Y Y₂ j ∧
         holderGap j (x - z) * holderWeightRatio j q ≤ holderGapBound j * b.crossRatio Y Y₂ j := by
       rcases mem_boxRegion_or_mem_farRegion (Y := Y) hq with hqY | hqY
-      · obtain ⟨hb₁, hb₂, -⟩ := hS.box j q hqY
+      · obtain ⟨hb₁, hb₂, -⟩ := tables.box j q hqY
         constructor
         · calc holderGap j (x - z) * b.pointTotal P A v j q
               ≤ holderGapBound j / √b.separation * b.boxPoint j :=
@@ -789,9 +873,9 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
         -- by (8.67) the gap weight is at most `G √c/|q|^{1/2}`
         have hgq := holderGap_le_far hS.farFactor_pos j hpY₂ hqY hpq
         rw [← hgsym] at hgq
-        obtain ⟨hf₁, hf₂, -, -, -⟩ := hS.far j q hqY
+        obtain ⟨hf₁, hf₂, -, -, -⟩ := tables.far j q hqY
         have hqn : 0 < √‖q‖ := Real.sqrt_pos.2 (lt_of_le_of_lt (by
-          have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_nonneg; linarith [hS.farFactor_pos])
+          have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_pos.le; linarith [hS.farFactor_pos])
           (lt_norm_of_mem_farRegion hqY))
         constructor
         · calc holderGap j (x - z) * b.pointTotal P A v j q
@@ -814,10 +898,7 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
             _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_right _ _) hG
     have hsum := sum_le_of_three hμ hDp hE.le hα hβγ.1 hβγ.2
     -- the condition at the base point `p` of the box
-    unfold SeparatedPairBudget.BoxCondition at hcond
-    have h₁ : P.holderDampingCoefficient j p x z * energyThreshold ≤
-        (P.dampingCoefficient j (holderWeight j) p + b.gapDamping P j) * energyThreshold :=
-      mul_le_mul_of_nonneg_right (by unfold SeparatedPairBudget.gapDamping; linarith) hE.le
+    unfold SeparatedEndpointBudget.BoxCondition at hcond
     have h₂ : (holderScale j : ℝ) * (holderGapBound j * (b.baseTotal P A v j p /
         √b.separation) + holderGapBound j * b.otherTerm Y Y₂ j + P.holderDampingGap j p *
           (holderGapBound j * b.crossRatio Y Y₂ j) * energyThreshold) =
@@ -842,16 +923,16 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
           · exfalso; exact hpn (by simpa [hp_def, hb] using h)
         rw [this]; exact h
     have hqY : q ∈ boxRegion Y := boxRegion_mono hY₂Y hqY₂
-    have hcond := hS.farCondition j
-    obtain ⟨-, -, hfb, hfd, hfg⟩ := hS.far j p hpY
-    obtain ⟨hb₁, hb₂, -⟩ := hS.box j q hqY
+    have hcond := tables.farCondition j
+    obtain ⟨-, -, hfb, hfd, hfg⟩ := tables.far j p hpY
+    obtain ⟨hb₁, hb₂, -⟩ := tables.box j q hqY
     -- by (8.67) the gap weight is at most `G √c/|p|^{1/2}`
     have hgp : holderGap j (x - z) ≤
         holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) / √‖p‖ := by
       have h := holderGap_le_far hS.farFactor_pos j hqY₂ hpY hpq.symm
       rwa [← neg_sub, holderGap_neg, ← hgsym] at h
     have hpn : 0 < √‖p‖ := Real.sqrt_pos.2 (lt_of_le_of_lt (by
-      have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_nonneg; linarith [hS.farFactor_pos])
+      have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_pos.le; linarith [hS.farFactor_pos])
       (lt_norm_of_mem_farRegion hpY))
     -- the term of the base point by its far bound, the terms of the partner by the box bounds
     have hα : holderGap j (x - z) * b.baseTotal P A v j p ≤
@@ -884,10 +965,8 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
           (b.boxRatio j / √b.separation)) * energyThreshold :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hfg hγ0) hE.le
     -- the scalar condition for the base points beyond the box
-    unfold SeparatedPairBudget.FarCondition at hcond
-    have h₁ : P.holderDampingCoefficient j p x z * energyThreshold ≤
-        (b.farDamping j + b.gapDamping P j) * energyThreshold :=
-      mul_le_mul_of_nonneg_right (by unfold SeparatedPairBudget.gapDamping; linarith) hE.le
+    unfold SeparatedEndpointBudget.FarCondition at hcond
+    have h₁ := mul_le_mul_of_nonneg_right (add_le_add_right hfd (b.gapDamping P j)) hE.le
     have h₂ : (holderScale j : ℝ) * (holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) *
         b.farBase j) + holderGapBound j * (b.boxPoint j / √b.separation) + b.farDampingGap j *
           (holderGapBound j * (b.boxRatio j / √b.separation)) * energyThreshold) =
@@ -898,196 +977,15 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
     have := mul_le_mul_of_nonneg_left hcross hμ
     linarith
 
-/-- The partner of a separated pair (either point) contributes at most `G otherTerm` and its
-weight ratio at most `G crossRatio`: for a separated pair `(p, q)`,
-`gⱼ(p - q) (S + N + D Q E_*)(q) ≤ Gⱼ otherTerm` and `gⱼ(p - q) Q(q) ≤ Gⱼ crossRatio`. The
-off-diagonal bound `offDiagonal_le` uses it. Proof: if `q` lies in the box, the sup bounds of the
-box with `gⱼ ≤ Gⱼ/√ρ`; if not, `p` lies in `[0, Y₂]²` and the bounds divided by `|q|^{1/2}` apply
-with (8.67). -/
-theorem partner_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 3)
-    {p q : ℝ^2} (hpq : p ≠ q) (hsep : IsSeparatedPair b.separation Y₂ p q) :
-    holderGap j (p - q) * b.pointTotal P A v j q ≤ holderGapBound j * b.otherTerm Y Y₂ j ∧
-      holderGap j (p - q) * holderWeightRatio j q ≤ holderGapBound j * b.crossRatio Y Y₂ j := by
-  obtain ⟨hp, hq, hρ, hbox⟩ := hsep
-  have hE : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
-  have hg := holderGap_nonneg j (p - q)
-  have hh : p - q ≠ 0 := sub_ne_zero.2 hpq
-  have hρ0 := hS.separation_pos
-  have hG : 0 ≤ holderGapBound j := (mul_nonneg hg (Real.sqrt_nonneg _)).trans
-    (holderGap_mul_sqrt_norm_le j (p - q))
-  -- at distance at least `ρ` the gap weight is at most `G/√ρ`
-  have hgρ : holderGap j (p - q) ≤ holderGapBound j / √b.separation :=
-    (holderGap_le_div_sqrt j hh).trans
-      (div_le_div_of_nonneg_left hG (Real.sqrt_pos.2 hρ0) (Real.sqrt_le_sqrt hρ))
-  have hY₂Y : Y₂ ≤ Y := by linarith [hS.cover]
-  have hTq : 0 ≤ b.pointTotal P A v j q := add_nonneg
-    (add_nonneg (P.holderPointBound_nonneg A v j hq hE.le) (hS.nonneg j q hq))
-    (mul_nonneg (mul_nonneg (abs_nonneg _) (holderWeightRatio_nonneg j hq)) hE.le)
-  have hQq := holderWeightRatio_nonneg j hq
-  rcases mem_boxRegion_or_mem_farRegion (Y := Y) hq with hqY | hqY
-  -- the partner lies in the box: the sup bounds of the box
-  · obtain ⟨hb₁, hb₂, -⟩ := hS.box j q hqY
-    constructor
-    · calc holderGap j (p - q) * b.pointTotal P A v j q
-          ≤ holderGapBound j / √b.separation * b.boxPoint j :=
-            mul_le_mul hgρ hb₁ hTq (by positivity)
-        _ = holderGapBound j * (b.boxPoint j / √b.separation) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_left _ _) hG
-    · calc holderGap j (p - q) * holderWeightRatio j q
-          ≤ holderGapBound j / √b.separation * b.boxRatio j :=
-            mul_le_mul hgρ hb₂ hQq (by positivity)
-        _ = holderGapBound j * (b.boxRatio j / √b.separation) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_left _ _) hG
-  -- the partner lies beyond the box: then `p` lies in `[0, Y₂]²` and (8.67) applies
-  · have hpY₂ : p ∈ boxRegion Y₂ := hbox.resolve_right fun h ↦
-      not_mem_boxRegion_of_mem_farRegion hqY (boxRegion_mono hY₂Y h)
-    have hgq := holderGap_le_far hS.farFactor_pos j hpY₂ hqY hpq
-    obtain ⟨hf₁, hf₂, -, -, -⟩ := hS.far j q hqY
-    have hqn : 0 < √‖q‖ := Real.sqrt_pos.2 (lt_of_le_of_lt (by
-      have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_nonneg; linarith [hS.farFactor_pos])
-      (lt_norm_of_mem_farRegion hqY))
-    constructor
-    · calc holderGap j (p - q) * b.pointTotal P A v j q
-          ≤ holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) / √‖q‖ *
-              b.pointTotal P A v j q := mul_le_mul_of_nonneg_right hgq hTq
-        _ = holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) *
-              (b.pointTotal P A v j q / √‖q‖)) := by ring
-        _ ≤ holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) * b.farPoint j) := by
-            gcongr
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_right _ _) hG
-    · calc holderGap j (p - q) * holderWeightRatio j q
-          ≤ holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) / √‖q‖ *
-              holderWeightRatio j q := mul_le_mul_of_nonneg_right hgq hQq
-        _ = holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) *
-              (holderWeightRatio j q / √‖q‖)) := by ring
-        _ ≤ holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) * b.farRatio j) := by
-            gcongr
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_right _ _) hG
+/-- Select the first base of the older sufficient endpoint estimate without adding any
+spatial supremum or requiring the bootstrap to store the optional endpoint prices. -/
+theorem toSeparatedPairCertificates (tables : SeparatedEndpointTables P A v b rate Y Y₂)
+    (domain : SeparatedPairDomain b.toSeparatedPairBudget Y Y₂)
+    (secants : b.toSeparatedPairBudget.IsVelocityLipschitz P Y₂) :
+    SeparatedPairCertificates P A v b.toSeparatedPairBudget rate Y Y₂ :=
+  .of_component_secants domain secants fun j _ _ hsep _ hne ↦
+    tables.upperPrincipal_le domain j hne hsep true
 
-/-- **The off-diagonal bound on separated pairs** (Lemma A.2 (A.11)): for every base point,
-`linearHolderBound + separatedNonlinearHolder ≤ b.offDiagonal Y Y₂ j`. Lemma A.2 asks for one
-number above all budgets; `inequalityCertificates_glue` uses this bound on the separated pairs.
-Proof: as for `holder_le`, with the terms of the base point bounded by the larger of its box
-bound and its far bound, and the terms of the partner by `partner_le`. -/
-theorem offDiagonal_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 3)
-    {x z : ℝ^2} (hxz : x ≠ z) (hsep : IsSeparatedPair b.separation Y₂ x z) (base : Bool) :
-    P.linearHolderBound A v j base x z energyThreshold +
-        separatedNonlinearHolder b.nonlinearPoint b.gapModulus j x z ≤
-      b.offDiagonal Y Y₂ j := by
-  obtain ⟨hx, hz, hρ, hbox⟩ := hsep
-  have hE : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
-  have hμ := holderScale_nonneg j
-  have hg := holderGap_nonneg j (x - z)
-  have hh : x - z ≠ 0 := sub_ne_zero.2 hxz
-  have hρ0 := hS.separation_pos
-  have hG : 0 ≤ holderGapBound j := (mul_nonneg hg (Real.sqrt_nonneg _)).trans
-    (holderGap_mul_sqrt_norm_le j (x - z))
-  -- at distance at least `ρ` the gap weight is at most `G/√ρ`
-  have hgρ : holderGap j (x - z) ≤ holderGapBound j / √b.separation :=
-    (holderGap_le_div_sqrt j hh).trans
-      (div_le_div_of_nonneg_left hG (Real.sqrt_pos.2 hρ0) (Real.sqrt_le_sqrt hρ))
-  have hY₂Y : Y₂ ≤ Y := by linarith [hS.cover]
-  -- the base point `p` and the partner `q`; the pair `(p, q)` is separated as well
-  set p := if base then x else z with hp_def
-  set q := if base then z else x with hq_def
-  have hp : p ∈ quadrant := by rw [hp_def]; split_ifs <;> assumption
-  have hq : q ∈ quadrant := by rw [hq_def]; split_ifs <;> assumption
-  have hgsym : holderGap j (x - z) = holderGap j (p - q) := by
-    rw [hp_def, hq_def]; split_ifs
-    · rfl
-    · exact (holderGap_sub_comm j x z).symm
-  have hpq : p ≠ q := by rw [hp_def, hq_def]; split_ifs <;> [exact hxz; exact hxz.symm]
-  have hsep' : IsSeparatedPair b.separation Y₂ p q := by
-    refine ⟨hp, hq, ?_, ?_⟩
-    · rw [hp_def, hq_def]; split_ifs
-      · exact hρ
-      · rwa [norm_sub_rev]
-    · rw [hp_def, hq_def]; split_ifs
-      · exact hbox
-      · exact hbox.symm
-  -- the terms of the partner
-  obtain ⟨hβ, hγ⟩ := hS.partner_le j hpq hsep'
-  rw [← hgsym] at hβ hγ
-  -- the linear and nonlinear bounds as per-point terms at `p` and `q`
-  have hlin := P.linearHolderBound_le_pointBound A v j base hx hz hE.le
-  have htot : P.linearHolderBound A v j base x z energyThreshold +
-      separatedNonlinearHolder b.nonlinearPoint b.gapModulus j x z ≤
-      holderScale j * holderGap j (x - z) *
-        (b.baseTotal P A v j p + b.pointTotal P A v j q +
-          P.holderDampingGap j p * holderWeightRatio j q * energyThreshold) +
-        b.gapModulus j * energyThreshold := by
-    unfold separatedNonlinearHolder SeparatedPairBudget.pointTotal SeparatedPairBudget.baseTotal
-    have : P.holderPointBound A v j x energyThreshold + P.holderPointBound A v j z energyThreshold
-        + (P.holderDampingGap j x + P.holderDampingGap j z) * holderWeightRatio j q *
-          energyThreshold + (b.nonlinearPoint j x + b.nonlinearPoint j z) =
-        P.holderPointBound A v j p energyThreshold + b.nonlinearPoint j p +
-          (P.holderPointBound A v j q energyThreshold + b.nonlinearPoint j q +
-            P.holderDampingGap j q * holderWeightRatio j q * energyThreshold) +
-          P.holderDampingGap j p * holderWeightRatio j q * energyThreshold := by
-      rw [hp_def, hq_def]; split_ifs <;> ring
-    have e := congrArg (fun t ↦ (holderScale j : ℝ) * holderGap j (x - z) * t) this
-    linarith
-  have hDp : 0 ≤ P.holderDampingGap j p := abs_nonneg _
-  have hTp : 0 ≤ b.baseTotal P A v j p :=
-    add_nonneg (P.holderPointBound_nonneg A v j hp hE.le) (hS.nonneg j p hp)
-  -- the base point
-  have hα : holderGap j (x - z) * b.baseTotal P A v j p ≤ holderGapBound j *
-      max (b.boxPoint j / √b.separation) (√(SeparatedPairBudget.farFactor Y Y₂) * b.farBase j) ∧
-      P.holderDampingGap j p ≤ max (b.boxDampingGap j) (b.farDampingGap j) := by
-    rcases mem_boxRegion_or_mem_farRegion (Y := Y) hp with hpY | hpY
-    -- in the box: the sup bounds of the box, with the gap weight at most `G/√ρ`
-    · obtain ⟨hb₁, -, hb₃⟩ := hS.box j p hpY
-      have hTb : b.baseTotal P A v j p ≤ b.boxPoint j := by
-        refine le_trans ?_ hb₁
-        unfold SeparatedPairBudget.pointTotal
-        have := mul_nonneg (mul_nonneg hDp (holderWeightRatio_nonneg j hp)) hE.le
-        linarith
-      refine ⟨?_, hb₃.trans (le_max_left _ _)⟩
-      calc holderGap j (x - z) * b.baseTotal P A v j p
-          ≤ holderGapBound j / √b.separation * b.boxPoint j :=
-            mul_le_mul hgρ hTb hTp (by positivity)
-        _ = holderGapBound j * (b.boxPoint j / √b.separation) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_left _ _) hG
-    -- beyond the box: the partner lies in `[0, Y₂]²`, and (8.67) applies with the far bounds
-    · have hqY₂ : q ∈ boxRegion Y₂ := hsep'.2.2.2.resolve_left fun h ↦
-        not_mem_boxRegion_of_mem_farRegion hpY (boxRegion_mono hY₂Y h)
-      obtain ⟨-, -, hfb, -, hfg⟩ := hS.far j p hpY
-      have hgp : holderGap j (x - z) ≤
-          holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) / √‖p‖ := by
-        have h := holderGap_le_far hS.farFactor_pos j hqY₂ hpY hpq.symm
-        rwa [← neg_sub, holderGap_neg, ← hgsym] at h
-      have hpn : 0 < √‖p‖ := Real.sqrt_pos.2 (lt_of_le_of_lt (by
-        have := mul_nonneg (Real.sqrt_nonneg 2) hS.inner_nonneg; linarith [hS.farFactor_pos])
-        (lt_norm_of_mem_farRegion hpY))
-      refine ⟨?_, hfg.trans (le_max_right _ _)⟩
-      calc holderGap j (x - z) * b.baseTotal P A v j p
-          ≤ holderGapBound j * √(SeparatedPairBudget.farFactor Y Y₂) / √‖p‖ *
-              b.baseTotal P A v j p := mul_le_mul_of_nonneg_right hgp hTp
-        _ = holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) *
-              (b.baseTotal P A v j p / √‖p‖)) := by ring
-        _ ≤ holderGapBound j * (√(SeparatedPairBudget.farFactor Y Y₂) * b.farBase j) := by
-            gcongr
-        _ ≤ _ := mul_le_mul_of_nonneg_left (le_max_right _ _) hG
-  have hsum := sum_le_of_three hμ hDp hE.le hα.1 hβ hγ
-  have hγ0 : 0 ≤ holderGapBound j * b.crossRatio Y Y₂ j :=
-    (mul_nonneg hg (holderWeightRatio_nonneg j hq)).trans hγ
-  -- the cross term: the damping gap of the base point times the weight ratio of the partner
-  have hcross : P.holderDampingGap j p * (holderGapBound j * b.crossRatio Y Y₂ j) *
-      energyThreshold ≤ max (b.boxDampingGap j) (b.farDampingGap j) *
-        (holderGapBound j * b.crossRatio Y Y₂ j) * energyThreshold :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hα.2 hγ0) hE.le
-  have hc := mul_le_mul_of_nonneg_left hcross hμ
-  unfold SeparatedPairBudget.offDiagonal
-  have e : (holderScale j : ℝ) * holderGapBound j *
-      (max (b.boxPoint j / √b.separation) (√(SeparatedPairBudget.farFactor Y Y₂) * b.farBase j) +
-        b.otherTerm Y Y₂ j + max (b.boxDampingGap j) (b.farDampingGap j) *
-          b.crossRatio Y Y₂ j * energyThreshold) =
-      holderScale j * (holderGapBound j * max (b.boxPoint j / √b.separation)
-        (√(SeparatedPairBudget.farFactor Y Y₂) * b.farBase j) +
-        holderGapBound j * b.otherTerm Y Y₂ j + max (b.boxDampingGap j) (b.farDampingGap j) *
-          (holderGapBound j * b.crossRatio Y Y₂ j) * energyThreshold) := by ring
-  linarith
-
-end SeparatedPairCertificates
+end SeparatedEndpointTables
 
 end Boussinesq.BoundaryBlowup

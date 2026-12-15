@@ -23,13 +23,13 @@ Part I, Section 6.5; questions `bb-steps` and `bb-euler`)
 ## The idea
 
 Chen and Hou, Part I, Section 6.5, improve the bootstrap assumptions on the support
-(Assumption 1', (6.113)) and on the flow (Assumption 2, (6.71)) along the solution, and conclude
+(Assumption 1', (6.114)) and on the flow (Assumption 2, (6.71)) along the solution, and conclude
 that they hold for all rescaled times. This file is the continuity argument behind that
 conclusion, for a solution of the rescaled system with its life span `[0, T)`.
 
 Let `Q(t)` be Assumption 1' and Assumption 2 at time `t`. If `Q` holds on `[0, t₀)`, then for every
 `t < t₀` the split history with horizon `t` (`ClosingEstimates.split`) is a bootstrap history, so
-the energy estimate gives `E_{4,m} < E_*` and (6.91) on `[0, t]`, and the growth estimate (6.115)
+the energy estimate gives `E_{4,m} < E_*` and (6.91) on `[0, t]`, and the growth estimate (6.116)
 holds at `t` (`VelocityGrowth`); at `t₀ = 0` the growth estimate holds by the data.
 The growth gives the margins: `C_l (1 + S) ≤ m/2` on `[0, t₀)` with `m = min(δ, ν₂, 4⁻⁶)` (the
 support control) and a uniform positive margin `μ` in Assumption 2. By continuity in time,
@@ -130,7 +130,7 @@ def SplitHistory.withSplit (S : SplitHistory) (t : ℝ) (W₁ : ℝ → Perturba
 
 section Persistence
 
-variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
+variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
   {ν ν₂ δ ν₁ νG A δu μ : ℝ} {S₀ : ℝ} {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ} {T : ℝ≥0∞}
 
 /-- A history keeps its admissibility when the horizon and the split change. -/
@@ -165,10 +165,10 @@ support and the continuity of the flow extend both assumptions to a right neighb
 `t₀`. -/
 theorem forall_isSupportSmall_and_isOutgoing (hadm : S.IsAdmissible P χ ν S₀ k α ω₀ θ₀ T)
     (E : ClosingEstimates P D χ ν₂ ν₁) (hν : ν₁ ≤ ν) (hδ : δ ≤ ν₁⁻¹)
-    (hG : VelocityGrowth P D χ ν₂ νG A δu) (hGν : νG ≤ ν) (hGδ : δ ≤ νG⁻¹)
+    (hG : VelocityGrowth P D B χ ν₂ νG A δu) (hGν : νG ≤ ν) (hGδ : δ ≤ νG⁻¹)
     (hboot : ∀ S' : SplitHistory, S'.IsBootstrapHistory P D χ ν ν₂ δ →
       ∀ t ∈ Icc 0 S'.horizon, S'.energy P χ ν t < ENNReal.ofReal energyThreshold ∧
-        ∀ k, |S'.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k)
+        ∀ k, |S'.nonlinearCoefficient P χ ν k t| < B.scalar.nonlinearModeBound k)
     (hcont : ∀ S' : SplitHistory, S'.IsBootstrapHistory P D χ ν ν₂ δ →
       ContinuousOn (S'.energy P χ ν) (Icc 0 S'.horizon))
     (hsupp0 : ν ≤ S.support 0)
@@ -205,7 +205,7 @@ theorem forall_isSupportSmall_and_isOutgoing (hadm : S.IsAdmissible P χ ν S₀
       ⟨S₀, k, α, ω₀, θ₀, T, hadm.withSplit _ _ _ _, ht⟩
     have hrun : runningMax (S'.energy P χ ν) S'.horizon < ENNReal.ofReal energyThreshold ∧
         ∀ s ∈ Ico 0 S'.horizon, ∀ k,
-          |S'.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
+          |S'.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k := by
       rcases hcase with rfl | hA2'
       · refine ⟨?_, fun s hs ↦ absurd hs.2 (not_lt.2 hs.1)⟩
         have h0 : runningMax (S'.energy P χ ν) 0 = S'.energy P χ ν 0 := by

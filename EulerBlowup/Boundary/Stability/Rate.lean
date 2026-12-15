@@ -16,19 +16,19 @@ public import BoussinesqBlowup.Boundary.Stability.SplitState
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 
 /-!
-# The rate of a bootstrap history of 3D Euler
+# The vorticity rescaling rate in the wall-coordinate bootstrap
 
 ## Motivation
 
 The blowup needs the rate `c_ω` of the rescaled Euler solution to stay negative. The Boussinesq
 inequalities bound the rate of the Boussinesq profile, and the energy bounds the 2D strain of
 the perturbation. How far is the rate of the Euler solution from the sum of these two? (step 4
-of the Euler outline, the rate estimate behind Part I (6.111); questions `bb-steps` and
+of the Euler outline, the rate estimate behind Part I (6.112); questions `bb-steps` and
 `bb-euler`)
 
 ## The idea
 
-The rate estimate behind Part I (6.111): along a bootstrap history the total rate `c_ω` of the
+The rate estimate behind Part I (6.112): along a bootstrap history the total rate `c_ω` of the
 rescaled Euler system is within `C₂ (δ + ν^{-γ})` of `c̄_ω,2D + c_ω,2D(ω)`, the rate of the 2D
 Boussinesq profile plus the 2D strain of the perturbation. With `c_l = c̄_l`, the normalization
 `c_ω = c̄_l/2 + u_x(0)` and `c̄_ω,2D = c̄_l/2 + c_ω,2D(ω̄)`, the difference splits as
@@ -46,7 +46,7 @@ weighted bound (`FiniteRankVorticityBound`).
 ## Main results
 
 * `exists_rateEstimate`: the rate estimate. For `0 < γ ≤ 1/3` there are `C₂` and `ν₁' ≥ ν₁`
-  with `RateEstimate P D χ ν₂ C₂ ν₁' γ` (all profiles with `P.Spec`, all `χ`, `ν₂`, `ν₁ ≥ 1`
+  with `RateEstimate P D B χ ν₂ C₂ ν₁' γ` (all profiles with `P.Spec`, all `χ`, `ν₂`, `ν₁ ≥ 1`
   and all `C_V` with `FiniteRankVorticityBound`).
 * `RateEstimate` (definition): the estimate `|c_ω - c̄_ω,2D - c_ω,2D(ω)| ≤ C₂ (δ + ν^{-γ})` for
   every bootstrap history under the bootstrap assumption; `RateEstimate.mono` for a larger
@@ -56,8 +56,13 @@ weighted bound (`FiniteRankVorticityBound`).
   `finiteRankVorticityBound_of_certificates` proves it.
 * `exists_abs_rescaledStrain_perturbation_le`: `|u_x(φ)(0) - c_ω,2D(ω)| ≤ 2 C_F M δ` with
   `M = perturbationClassBound C_V` (all supported histories with `ν ≥ 1` and `δ ≤ ν_F/4`).
-* `exists_abs_rescaledStrain_profileStream_sub_le`: `|u_x(Ψ̄)(0) - c_ω(ω̄)| ≤ K (δ + ν^{-1/3})`
-  (all supported histories with `ν ≥ 1` and `δ ≤ ν_P`).
+* `exists_abs_rescaledStrain_truncatedProfile_sub_le`: `|u_x(Ψ)(0) - c_ω(ω̄)| ≤ K (c ν + ν^{-1/3})`
+  for every rescaled stream `Ψ` of `ω̄₀` at a scale `c` with `c (1 + 2ν) < ν_P` (all `ν ≥ 1`);
+  the Lean Theorem 5 uses it at `c = C_l(0)` to pass from the centre `c̄_ω,2D` of the estimate
+  to the centre `ū_x(0)` of its strain bound and of its rate bound about `c̄_ω`.
+  `exists_abs_rescaledStrain_profileStream_sub_le`: the same along a supported history,
+  `|u_x(Ψ̄)(0) - c_ω(ω̄)| ≤ K (δ + ν^{-1/3})` (all supported histories with `ν ≥ 1` and
+  `δ ≤ ν_P`).
 * `sourceNorm_omega_le_of_modifiedEnergy₄`: `‖ω₁‖_{X₁} ≲ E_{4,m}` and `|ω₁(y)| ≤ (5/3) E_{4,m} |y|`
   (all states).
 * `SplitHistory.IsSupportedHistory.perturbation_omega_eq_zero`: the perturbation vanishes beyond
@@ -65,7 +70,9 @@ weighted bound (`FiniteRankVorticityBound`).
   vorticity is in the weighted class with the bound `perturbationClassBound C_V` (definition);
   `SplitHistory.IsSupportedHistory.isSupportedRescaledStream_perturbation` and
   `SplitHistory.IsSupportedHistory.isSupportedRescaledStream_profile`: the perturbation and the
-  truncated profile as supported sources of their rescaled streams (all supported histories).
+  truncated profile as supported sources of their rescaled streams (all supported histories);
+  `isSupportedRescaledStream_truncatedProfile`: the truncated profile as a supported source of
+  any of its rescaled streams, at any scale.
 * `rescaledStrain_sub`, `rescaledStrain_sum_smul`: the strain `u_x(0)` is linear in the stream
   function; `SplitHistory.support_zero_le`, `isTangentiallyOdd_sub`, `sourceNorm_neg`: small
   facts used in many modules.
@@ -79,23 +86,23 @@ and `exists_abs_strainAtOrigin_truncatedProfile_sub_le` (`ProfileBounds.lean`). 
 and the split are defined in `SplitHistory.lean`.
 
 `exists_modifiedEnergy₄_lt_of_certificates` (`NonlinearStability.lean`) uses
-`exists_rateEstimate` for the rate (6.111), and `JetScalars.lean` and
-`FarFieldCharacteristics.lean` use `RateEstimate`. `FiniteRankVorticityBound` is used in sixteen
-modules and proved in `FiniteRankVorticity.lean`. The two strain comparisons are used by
-`InnerComparisons.lean`, `NonlinearModes.lean`, `ResidualJets.lean`, `EnergyRegularity.lean`
-and `ScalarBounds.lean`.
+`exists_rateEstimate` for the rate (6.112), and `JetScalars.lean` and
+`FarFieldCharacteristics.lean` use `RateEstimate`. `FiniteRankVorticityBound` is used in fifteen
+modules and proved in `FiniteRankVorticityBound.lean`. The two strain comparisons along a history
+are used by `InnerComparisons.lean`, `NonlinearModes.lean`, `ResidualJets.lean`,
+`EnergyRegularity.lean` and `ScalarBounds.lean`; the comparison at one scale by `Closing.lean`.
 
 ## What stays open
 
-`FiniteRankVorticityBound` is a hypothesis of `exists_rateEstimate`; it follows from the bundle
-and the vorticity budgets of the modes in `FiniteRankVorticity.lean`. The constants `C₂` and
-`ν₁'` are not computed.
+`FiniteRankVorticityBound` is a hypothesis of `exists_rateEstimate`; it follows from `P.Spec`
+and the bundle in `FiniteRankVorticityBound.lean`. The constants `C₂` and `ν₁'` are not
+computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.69), (6.92), Section 6.4.7
-  (the estimate of `I₁`, `I₂` in the proof of (6.99)) and (6.111).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.69), (6.92), Section 6.4.7
+  (the estimate of `I₁`, `I₂` in the proof of (6.99)) and (6.112).
 -/
 
 @[expose] public noncomputable section
@@ -114,22 +121,22 @@ set_option linter.missingDocs true
 
 local notation "𝐑" => PDE.Common.coordinateReflection
 
-/-- **The rate estimate** behind Part I (6.111): for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and bootstrap
+/-- **The rate estimate** behind Part I (6.112): for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and bootstrap
 history, under the bootstrap assumption and (6.91) on `[0, t]`,
 `|c_ω(t) - c̄_ω,2D - c_ω,2D(ω(t))| ≤ C₂ (δ + ν^{-γ})` for the total rate `c_ω(t)` of the solution
 and the two-dimensional strain `c_ω,2D(ω)` of the perturbation. -/
-def RateEstimate (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ C₂ ν₁ γ : ℝ) :
-    Prop :=
+def RateEstimate (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ C₂ ν₁ γ : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
     ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       |S.cω t - P.vorticityRate - strainAtOrigin (S.perturbation P χ ν t).omega| ≤
         C₂ * (δ + ν ^ (-γ))
 
 /-- The rate estimate for a larger `ν₁`. -/
-theorem RateEstimate.mono {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
-    {ν₂ C₂ ν₁ ν₁' γ : ℝ} (h : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
-    RateEstimate P D χ ν₂ C₂ ν₁' γ :=
+theorem RateEstimate.mono {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
+    {ν₂ C₂ ν₁ ν₁' γ : ℝ} (h : RateEstimate P D B χ ν₂ C₂ ν₁ γ) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
+    RateEstimate P D B χ ν₂ C₂ ν₁' γ :=
   fun ν hν δ hδ ↦ h ν (hle.trans hν) δ (hδ.trans (inv_anti₀ hν₁ hle))
 
 /-- **The vorticity of `Ŵ₂` in the weighted class**, the consequence of Part I (6.92) that the rate
@@ -138,14 +145,15 @@ needed), under the bootstrap
 assumption and (6.91) on `[0, t)`, `‖w₂ ω̂₂(t)‖_{X₁} ≤ C_V` with `w₂(x) = |x|²/(1 + |x|²)` and
 `|ω̂₂(t, y)| ≤ C_V |y|` on the open upper half-plane. An unweighted `X₁` bound is false: the
 nonlinear modes carry the quadratic jet `x y` at the origin, against the weight `|x|^{-29/10}`.
-It follows from the coefficient bounds of the split and time-integrated budgets of the modes
-(`finiteRankVorticityBound_of_certificates`); (6.91) on `[0, t)` suffices, so that the
+It follows from the coefficient bounds of the split and the uniform `C⁴` bound of `Ŵ₂`, its fixed
+support and the oddness of `ω̂₂` (`finiteRankVorticityBound_of_certificates`); (6.91) on `[0, t)`
+suffices, so that the
 comparison of the nonlinear modes can use it without circularity. -/
-def FiniteRankVorticityBound (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ)
+def FiniteRankVorticityBound (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (χ : ℝ → ℝ)
     (ν₂ CV ν₁ : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ →
     ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (S.finiteRankPart P D χ ν t).omega x) ≤
           ENNReal.ofReal CV ∧
         ∀ y : ℝ^2, 0 < y 1 → |(S.finiteRankPart P D χ ν t).omega y| ≤ CV * ‖y‖
@@ -293,6 +301,28 @@ theorem perturbationClassBound_nonneg (CV : ℝ) : 0 ≤ perturbationClassBound 
   unfold perturbationClassBound
   positivity
 
+/-- **The truncated profile as a supported source**: for `ν ≥ 1`, every rescaled stream `Ψ` of
+`ω̄₀` at a scale `c > 0` is a rescaled stream of the even extension of `ω̄₀` with support size
+`2ν`, continuous and odd in `x₁`. -/
+theorem isSupportedRescaledStream_truncatedProfile {P : FrozenProfile} {χ : ℝ → ℝ} {ν c : ℝ}
+    {Ψ : ℝ^2 → ℝ} (hP : P.Spec) (hχ : IsTruncationCutoff χ) (hν : 1 ≤ ν) (hc : 0 < c)
+    (hΨ : IsRescaledStream c (truncatedProfile P χ ν).1 Ψ) :
+    IsSupportedRescaledStream c (2 * ν)
+      (PDE.Analysis.evenReflection (truncatedProfile P χ ν).1) Ψ := by
+  have hω' : ∀ y : ℝ^2, 0 ≤ y 1 → (truncatedProfile P χ ν).1 y =
+      PDE.Analysis.evenReflection (truncatedProfile P χ ν).1 y := fun y hy ↦
+    (PDE.Analysis.evenReflection_of_nonneg hy).symm
+  exact
+    { scale_pos := hc
+      one_le := by linarith
+      stream := hΨ.congr_vorticity fun x hx ↦ (hω' x hx.2.1.le).symm
+      continuous := continuous_evenReflection_truncatedProfile hP hχ ν
+      odd := isTangentiallyOdd_evenReflection
+        (isTangentiallyOdd_truncatedProfile_fst (χ := χ) (ν := ν) hP)
+      support := fun x hx hxS ↦ by
+        rw [← hω' x hx]
+        exact truncatedProfile_fst_eq_zero hχ (zero_lt_one.trans_le hν) hxS }
+
 namespace SplitHistory
 
 variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ} {ν : ℝ}
@@ -301,6 +331,36 @@ variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ �
 theorem support_zero_le (S : SplitHistory) (t : ℝ) : S.support 0 ≤ S.support t := by
   unfold support supportSize
   exact max_le_max (max_le (le_max_right _ _) (le_max_right _ _)) le_rfl
+
+/-- Beyond twice the support size both physical fields vanish, inside the cell by the support
+size and outside it by the rescaled solution support. -/
+theorem IsSupportedHistory.solution_eq_zero_of_two_mul_support_le {ν₂ δ : ℝ}
+    (h : S.IsSupportedHistory P D χ ν ν₂ δ)
+    {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2} (hx : 0 ≤ x 1) (hxS : 2 * S.support t ≤ ‖x‖) :
+    S.sol.temperature x t = 0 ∧ S.sol.vorticity x t = 0 := by
+  obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
+  have ht' := Icc_subset_lifeSpan hT ht
+  have hsol := hA.solution
+  have hc := hsol.scale_pos t ht'
+  have hS1 : 1 ≤ S.support t := one_le_supportSize _ _ _ _
+  have hlt : S.support t < ‖x‖ := by linarith
+  by_cases hcell : x ∈ cell 2 (S.scale t)
+  · refine eq_zero_of_supportSize_lt ⟨1 / (2 * S.scale t), by positivity, fun y hy hρ ↦ ?_⟩
+      hcell hlt
+    have := hsol.support t ht' y hy.2.1 hρ
+    exact ⟨this.2, this.1⟩
+  · have hfar : 1 / S.scale t < ‖x‖ := by
+      simp only [cell, mem_ofPred_eq, not_and_or, not_le] at hcell
+      rcases hcell with h0 | h1 | h1
+      · rw [show (2 : ℝ) / (2 * S.scale t) = 1 / S.scale t by field_simp] at h0
+        exact h0.trans_le (abs_apply_le_norm x 0)
+      · exact absurd hx (not_le.2 h1)
+      · exact h1.trans_le ((le_abs_self _).trans (abs_apply_le_norm x 1))
+    have h2 : 1 / (2 * S.scale t) ≤ ‖x‖ := by
+      refine le_trans ?_ hfar.le
+      rw [div_le_div_iff₀ (by positivity) hc]
+      linarith
+    exact (hsol.support t ht' x hx h2).symm
 
 /-- **The perturbation vanishes beyond twice the support size**: on the closed upper half-plane
 outside the disc of radius `2 S(t)`, both the solution (beyond `S(t)`, Definition 6.2, and beyond
@@ -311,34 +371,12 @@ theorem IsSupportedHistory.perturbation_omega_eq_zero {ν₂ δ : ℝ}
     {x : ℝ^2} (hx : 0 ≤ x 1) (hxS : 2 * S.support t ≤ ‖x‖) :
     (S.perturbation P χ ν t).omega x = 0 := by
   obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
-  have ht' := Icc_subset_lifeSpan hT ht
-  have hsol := hA.solution
-  have hc := hsol.scale_pos t ht'
-  have hS1 : 1 ≤ S.support t := one_le_supportSize _ _ _ _
   have hprof : (truncatedProfile P χ ν).1 x = 0 := by
     refine truncatedProfile_fst_eq_zero hA.cutoff hν ?_
     have := h.support_ge
     have := S.support_zero_le t
     linarith
-  have hω : S.sol.vorticity x t = 0 := by
-    have hlt : S.support t < ‖x‖ := by linarith
-    by_cases hcell : x ∈ cell 2 (S.scale t)
-    · refine (eq_zero_of_supportSize_lt ⟨1 / (2 * S.scale t), by positivity, fun y hy hρ ↦ ?_⟩
-        hcell hlt).2
-      have := hsol.support t ht' y hy.2.1 hρ
-      exact ⟨this.2, this.1⟩
-    · have hfar : 1 / S.scale t < ‖x‖ := by
-        simp only [cell, mem_ofPred_eq, not_and_or, not_le] at hcell
-        rcases hcell with h0 | h1 | h1
-        · rw [show (2 : ℝ) / (2 * S.scale t) = 1 / S.scale t by field_simp] at h0
-          exact h0.trans_le (abs_apply_le_norm x 0)
-        · exact absurd hx (not_le.2 h1)
-        · exact h1.trans_le ((le_abs_self _).trans (abs_apply_le_norm x 1))
-      have h2 : 1 / (2 * S.scale t) ≤ ‖x‖ := by
-        refine le_trans ?_ hfar.le
-        rw [div_le_div_iff₀ (by positivity) hc]
-        linarith
-      exact (hsol.support t ht' x hx h2).1
+  have hω := (h.solution_eq_zero_of_two_mul_support_le ht hx hxS).2
   change S.sol.vorticity x t - (truncatedProfile P χ ν).1 x = 0
   rw [hω, hprof, sub_zero]
 
@@ -452,19 +490,8 @@ theorem IsSupportedHistory.isSupportedRescaledStream_profile {ν₂ δ : ℝ}
       (PDE.Analysis.evenReflection (truncatedProfile P χ ν).1) (S.profileStream t) := by
   obtain ⟨_, _, _, _, _, T, hA, hT₀⟩ := h.admissible
   have ht' := Icc_subset_lifeSpan hT₀ ht
-  have hω' : ∀ y : ℝ^2, 0 ≤ y 1 → (truncatedProfile P χ ν).1 y =
-      PDE.Analysis.evenReflection (truncatedProfile P χ ν).1 y := fun y hy ↦
-    (PDE.Analysis.evenReflection_of_nonneg hy).symm
-  exact
-    { scale_pos := hA.solution.scale_pos t ht'
-      one_le := by linarith
-      stream := (hA.profileStream t ht').congr_vorticity fun x hx ↦ (hω' x hx.2.1.le).symm
-      continuous := continuous_evenReflection_truncatedProfile hP hA.cutoff ν
-      odd := isTangentiallyOdd_evenReflection
-        (isTangentiallyOdd_truncatedProfile_fst (χ := χ) (ν := ν) hP)
-      support := fun x hx hxS ↦ by
-        rw [← hω' x hx]
-        exact truncatedProfile_fst_eq_zero hA.cutoff (zero_lt_one.trans_le hν) hxS }
+  exact isSupportedRescaledStream_truncatedProfile hP hA.cutoff hν
+    (hA.solution.scale_pos t ht') (hA.profileStream t ht')
 
 end SplitHistory
 
@@ -512,7 +539,7 @@ theorem rescaledStrain_sum_smul {c : ℝ} {ι : Type*} (s : Finset ι) (q : ι �
   rw [partialDeriv_rescaledVelocity_zero_zero (h i hi)]
   ring
 
-variable {P : FrozenProfile} {D : FiniteRankData}
+variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-- **The 3D strain of the perturbation**: there are `ν_F > 0` and `C_F ≥ 0` such that for every
 supported history with `ν ≥ 1` and `δ ≤ ν_F/4` and every time of the horizon with
@@ -566,44 +593,32 @@ theorem exists_abs_rescaledStrain_perturbation_le (hP : P.Spec) :
     _ ≤ CF * M * (2 * δ) := mul_le_mul_of_nonneg_left hcS' (mul_nonneg hCF hM0)
     _ = 2 * CF * M * δ := by ring
 
-/-- **The 3D strain of the truncated profile against the 2D strain of the profile**: there are
-`K ≥ 0` and `ν_P > 0` such that for every supported history with `ν ≥ 1`, `δ ≤ ν_P` and every
-time of its horizon, `|u_x(Ψ̄)(0) - c_ω(ω̄)| ≤ K (δ + ν^{-1/3})`: the weighted strain comparison
-for the truncated profile (supported in `2ν ≤ 2 S(t)`, `C_l (1 + 2ν) < 2δ`) and the truncation
-error `|c_ω(ω̄₀) - c_ω(ω̄)| ≲ ν^{-1/3}`. -/
-theorem exists_abs_rescaledStrain_profileStream_sub_le (hP : P.Spec) {χ : ℝ → ℝ}
+/-- **The 3D strain of the truncated profile against the 2D strain of the profile, at one
+scale**: there are `K ≥ 0` and `ν_P > 0` such that for `ν ≥ 1`, every scale `c > 0` with
+`c (1 + 2ν) < ν_P` and every rescaled stream `Ψ` of `ω̄₀` at the scale `c`,
+`|u_x(Ψ)(0) - c_ω(ω̄)| ≤ K (c ν + ν^{-1/3})`: the weighted strain comparison for the truncated
+profile (supported in `2ν`) and the truncation error `|c_ω(ω̄₀) - c_ω(ω̄)| ≲ ν^{-1/3}`
+(`exists_abs_strainAtOrigin_truncatedProfile_sub_le`). -/
+theorem exists_abs_rescaledStrain_truncatedProfile_sub_le (hP : P.Spec) {χ : ℝ → ℝ}
     (hχ : IsTruncationCutoff χ) :
-    ∃ K νP : ℝ, 0 ≤ K ∧ 0 < νP ∧ ∀ ⦃ν ν₂ δ : ℝ⦄ ⦃S : SplitHistory⦄,
-      S.IsSupportedHistory P D χ ν ν₂ δ → 1 ≤ ν → δ ≤ νP → ∀ t ∈ Icc 0 S.horizon,
-        |rescaledStrain (S.scale t) (S.profileStream t) - strainAtOrigin P.vorticity| ≤
-          K * (δ + ν ^ (-(1 / 3 : ℝ))) := by
+    ∃ K νP : ℝ, 0 ≤ K ∧ 0 < νP ∧ ∀ ⦃ν c : ℝ⦄ ⦃Ψ : ℝ^2 → ℝ⦄, 1 ≤ ν → 0 < c →
+      c * (1 + 2 * ν) < νP → IsRescaledStream c (truncatedProfile P χ ν).1 Ψ →
+        |rescaledStrain c Ψ - strainAtOrigin P.vorticity| ≤
+          K * (c * ν + ν ^ (-(1 / 3 : ℝ))) := by
   -- the weighted strain comparison, the weighted class of `ω̄₀` and the truncation error
   obtain ⟨νF, CF, hνF, -, hCF, hF⟩ := exists_abs_rescaledStrain_sub_strainAtOrigin_le
   obtain ⟨MP, hMP, hPM⟩ := exists_sourceNorm_truncatedProfile_le hP hχ
   obtain ⟨CT, hCT, hT⟩ := exists_abs_strainAtOrigin_truncatedProfile_sub_le hP hχ
-  refine ⟨2 * CF * MP + CT, νF / 4, by positivity, by positivity,
-    fun ν ν₂ δ S hS hν1 hδF t ht ↦ ?_⟩
+  refine ⟨2 * CF * MP + CT, νF, by positivity, hνF, fun ν c Ψ hν1 hc hc2ν hΨ ↦ ?_⟩
   have hν0 : 0 < ν := lt_of_lt_of_le one_pos hν1
-  have hδ0 : 0 ≤ δ := hS.delta_pos.le
-  have hIP := hS.isSupportedRescaledStream_profile hP hν1 ht
-  set c := S.scale t with hcdef
-  have hc : 0 < c := hIP.scale_pos
-  -- `C_l (1 + 2ν) ≤ 2 C_l (1 + S(t)) < 2δ`, since the support reaches `ν`
-  have hνS : ν ≤ S.support t := hS.support_ge.trans (S.support_zero_le t)
-  have hcS : c * (1 + S.support t) < δ := (hS.support t ht).trans_le (min_le_left _ _)
-  have hc2ν : c * (1 + 2 * ν) < νF := by
-    have : c * (1 + 2 * ν) ≤ 2 * (c * (1 + S.support t)) := by
-      have := mul_le_mul_of_nonneg_left (show 1 + 2 * ν ≤ 2 * (1 + S.support t) by
-        linarith) hc.le
-      linarith
-    linarith
+  have hIP := isSupportedRescaledStream_truncatedProfile hP hχ hν1 hc hΨ
   set ωp := (truncatedProfile P χ ν).1
   set ωp' := PDE.Analysis.evenReflection ωp
   have hωp' : ∀ y : ℝ^2, 0 ≤ y 1 → ωp y = ωp' y := fun y hy ↦
     (PDE.Analysis.evenReflection_of_nonneg hy).symm
   have hqP : EqOn ωp ωp' quadrant := fun y hy ↦ hωp' y hy.2.le
   obtain ⟨hPX, hPL⟩ := hPM ν hν1
-  -- the 3D strain of the profile stream against the 2D strain of `ω̄₀`
+  -- the 3D strain of `Ψ` against the 2D strain of `ω̄₀`
   have h₂ := hF hIP hc2ν
     (by rwa [sourceNorm_congr (g := fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * ωp x)
       fun y hy ↦ by simp only [hqP hy]])
@@ -612,38 +627,64 @@ theorem exists_abs_rescaledStrain_profileStream_sub_le (hP : P.Spec) {χ : ℝ �
   -- the 2D strain of `ω̄₀` against the 2D strain of `ω̄`: the truncation error
   have h₃ : |strainAtOrigin ωp - strainAtOrigin P.vorticity| ≤ CT * ν ^ (-(1 / 3 : ℝ)) :=
     hT ν hν1
-  have hcν' : c * (2 * ν) ≤ 2 * δ := by
-    have : c * ν ≤ c * (1 + S.support t) := mul_le_mul_of_nonneg_left (by linarith) hc.le
-    linarith
-  have hb₂ : CF * c * (2 * ν) * MP ≤ 2 * CF * MP * δ := by
-    calc CF * c * (2 * ν) * MP = CF * MP * (c * (2 * ν)) := by ring
-      _ ≤ CF * MP * (2 * δ) := mul_le_mul_of_nonneg_left hcν' (mul_nonneg hCF hMP)
-      _ = 2 * CF * MP * δ := by ring
   have hν3 : 0 ≤ ν ^ (-(1 / 3 : ℝ)) := Real.rpow_nonneg hν0.le _
-  have hsplit : rescaledStrain c (S.profileStream t) - strainAtOrigin P.vorticity =
-      (rescaledStrain c (S.profileStream t) - strainAtOrigin ωp) +
+  have hcν : 0 ≤ c * ν := mul_nonneg hc.le hν0.le
+  have hsplit : rescaledStrain c Ψ - strainAtOrigin P.vorticity =
+      (rescaledStrain c Ψ - strainAtOrigin ωp) +
         (strainAtOrigin ωp - strainAtOrigin P.vorticity) := by ring
   rw [hsplit]
-  calc |(rescaledStrain c (S.profileStream t) - strainAtOrigin ωp) +
+  calc |(rescaledStrain c Ψ - strainAtOrigin ωp) +
         (strainAtOrigin ωp - strainAtOrigin P.vorticity)|
-      ≤ 2 * CF * MP * δ + CT * ν ^ (-(1 / 3 : ℝ)) :=
-        (abs_add_le _ _).trans (add_le_add (h₂.trans hb₂) h₃)
-    _ ≤ (2 * CF * MP + CT) * (δ + ν ^ (-(1 / 3 : ℝ))) := by
+      ≤ CF * c * (2 * ν) * MP + CT * ν ^ (-(1 / 3 : ℝ)) :=
+        (abs_add_le _ _).trans (add_le_add h₂ h₃)
+    _ ≤ (2 * CF * MP + CT) * (c * ν + ν ^ (-(1 / 3 : ℝ))) := by
         have h1 := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hCF) hMP) hν3
-        have h2 := mul_nonneg hCT hδ0
+        have h2 := mul_nonneg hCT hcν
         nlinarith
 
-/-- **The rate estimate behind Part I (6.111)**, from `P.Spec` and the weighted bound of the
+/-- **The 3D strain of the truncated profile against the 2D strain of the profile**: there are
+`K ≥ 0` and `ν_P > 0` such that for every supported history with `ν ≥ 1`, `δ ≤ ν_P` and every
+time of its horizon, `|u_x(Ψ̄)(0) - c_ω(ω̄)| ≤ K (δ + ν^{-1/3})`: the strain of the truncated
+profile at one scale (`exists_abs_rescaledStrain_truncatedProfile_sub_le`) at `C_l(t)`, where
+`C_l (1 + 2ν) ≤ 2 C_l (1 + S(t)) < 2δ` since the support reaches `ν`. -/
+theorem exists_abs_rescaledStrain_profileStream_sub_le (hP : P.Spec) {χ : ℝ → ℝ}
+    (hχ : IsTruncationCutoff χ) :
+    ∃ K νP : ℝ, 0 ≤ K ∧ 0 < νP ∧ ∀ ⦃ν ν₂ δ : ℝ⦄ ⦃S : SplitHistory⦄,
+      S.IsSupportedHistory P D χ ν ν₂ δ → 1 ≤ ν → δ ≤ νP → ∀ t ∈ Icc 0 S.horizon,
+        |rescaledStrain (S.scale t) (S.profileStream t) - strainAtOrigin P.vorticity| ≤
+          K * (δ + ν ^ (-(1 / 3 : ℝ))) := by
+  obtain ⟨K, νP, hK, hνP, hstr⟩ := exists_abs_rescaledStrain_truncatedProfile_sub_le hP hχ
+  refine ⟨K, νP / 2, hK, by positivity, fun ν ν₂ δ S hS hν1 hδP t ht ↦ ?_⟩
+  obtain ⟨_, _, _, _, _, T, hA, hT₀⟩ := hS.admissible
+  have ht' := Icc_subset_lifeSpan hT₀ ht
+  set c := S.scale t with hcdef
+  have hc : 0 < c := hA.solution.scale_pos t ht'
+  -- `C_l (1 + 2ν) ≤ 2 C_l (1 + S(t)) < 2δ`, since the support reaches `ν`
+  have hνS : ν ≤ S.support t := hS.support_ge.trans (S.support_zero_le t)
+  have hcS : c * (1 + S.support t) < δ := (hS.support t ht).trans_le (min_le_left _ _)
+  have hc2S : c * (1 + 2 * ν) ≤ 2 * (c * (1 + S.support t)) := by
+    have := mul_le_mul_of_nonneg_left (show 1 + 2 * ν ≤ 2 * (1 + S.support t) by
+      linarith) hc.le
+    linarith
+  have hcν : c * ν ≤ δ := by
+    have : c * ν ≤ c * (1 + S.support t) := mul_le_mul_of_nonneg_left (by linarith) hc.le
+    linarith
+  calc |rescaledStrain c (S.profileStream t) - strainAtOrigin P.vorticity|
+      ≤ K * (c * ν + ν ^ (-(1 / 3 : ℝ))) :=
+        hstr hν1 hc (by linarith) (hA.profileStream t ht')
+    _ ≤ K * (δ + ν ^ (-(1 / 3 : ℝ))) := mul_le_mul_of_nonneg_left (by linarith) hK
+
+/-- **The rate estimate behind Part I (6.112)**, from `P.Spec` and the weighted bound of the
 vorticity of `Ŵ₂`, for `0 < γ ≤ 1/3`: there are `C₂` (depending on the profile, the cutoff and
-`C_V` only) and `ν₁' ≥ ν₁` such that `RateEstimate P D χ ν₂ C₂ ν₁' γ`. With `c = C_l(t)` and the
+`C_V` only) and `ν₁' ≥ ν₁` such that `RateEstimate P D B χ ν₂ C₂ ν₁' γ`. With `c = C_l(t)` and the
 rescaled streams `φ` of the perturbation and `Ψ̄` of the truncated profile,
 `c_ω - c̄_ω,2D - c_ω,2D(ω) = [u_x(φ)(0) - c_ω,2D(ω)] + [u_x(Ψ̄)(0) - c_ω,2D(ω̄₀)]
 + [c_ω,2D(ω̄₀) - c_ω,2D(ω̄)]`: the first is at most `2 C_F M δ`
 (`exists_abs_rescaledStrain_perturbation_le`), the last two together at most
 `K (δ + ν^{-1/3}) ≤ K (δ + ν^{-γ})` (`exists_abs_rescaledStrain_profileStream_sub_le`). -/
 theorem exists_rateEstimate (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ CV ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)
-    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) :
-    ∃ C₂ ν₁', ν₁ ≤ ν₁' ∧ RateEstimate P D χ ν₂ C₂ ν₁' γ := by
+    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁) :
+    ∃ C₂ ν₁', ν₁ ≤ ν₁' ∧ RateEstimate P D B χ ν₂ C₂ ν₁' γ := by
   by_cases hχ : IsTruncationCutoff χ
   swap
   · refine ⟨0, ν₁, le_rfl, fun ν _ δ _ S hS ↦ ?_⟩

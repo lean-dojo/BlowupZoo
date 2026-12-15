@@ -45,9 +45,9 @@ of the profile velocity expansion: the expansion of `exists_finiteRankVelocity_e
 
 * `SplitHistory.exists_finiteRankVelocityComparison`: the one-point and two-point comparisons of
   `u(φ₂)` and `∇^⊥ψ₂` with the error `K δ` on the quadrant inside `|x| ≤ 2ν + 1`, at the times of
-  the bootstrap premise (all profiles with `P.Spec`, all data and budgets with the bundle and
-  the vorticity budgets of the modes, all cutoffs and histories; `K` and the threshold are
-  chosen before `ν`, `δ`, the history and the time).
+  the bootstrap premise (all profiles with `P.Spec`, all data and budgets with the bundle, all
+  cutoffs and histories; `K` and the threshold are chosen before `ν`, `δ`, the history and the
+  time).
 * `centredVelocityDifference` (definition) and `IsVelocityExpansion` (a structure): a velocity
   difference centred at a strain, `(u₀ - w₀ - s x₀, u₁ - w₁ + s x₁)`, and its near bounds: the
   orders `5/2` and `3/2` for the two parts, `3/2` and `1/2` for their gradients;
@@ -60,7 +60,7 @@ of the profile velocity expansion: the expansion of `exists_finiteRankVelocity_e
 The comparisons of the velocities of a weighted source are in
 `Velocity/RescaledVelocityComparison.lean` and `Velocity/RescaledVelocityHolderComparison.lean`.
 The weighted class and the Hölder constants of `ω̂₂` are
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`) and
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`) and
 `SplitHistory.exists_finiteRankPart_omega_le` (`FiniteRankSpan.lean`); the streams are those of
 `SplitHistory.IsSupportedHistory.finiteRankStreams` (`FiniteRankComparison.lean`); the
 expansion near the origin is `exists_finiteRankVelocity_expansion` (`FiniteRankVelocity.lean`);
@@ -73,13 +73,12 @@ uses both for the strain difference `s`.
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants `K` and the thresholds are not computed.
+`P.Spec` and the bundle are hypotheses. The constants `K` and the thresholds are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.92), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.92), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -750,16 +749,16 @@ private theorem NearVelocityData.isVelocityExpansion {u w : ℝ^2 → ℝ^2} {s 
     (by linarith), fun k ↦ (h.vertical_deriv k).mono (by linarith)⟩
 
 /-- **The velocity of the finite-rank part against its planar velocity**, Part I,
-Section 6.4.9: from `P.Spec`, the certificate bundle and the vorticity budgets of the modes there
-are `K` and `ν₁` such that at every time of the bootstrap premise with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, the
-3D velocity of `φ₂ = φ - φ₁` and the planar velocity of the mode stream `ψ₂` are `K δ`-close at
-the points and the pairs of the quadrant in `|x| ≤ 2ν + 1` (`IsVelocityClose`,
-`IsVelocityHolderClose`). The far part of the corrected nonlocal part needs this closeness.
-Proof: on the closed upper half-plane `ω̂₂` is a supported source of radius
-`S' = 2 S(t) + 2 L + 1` in the weighted class, with a Hölder bound uniform in the history and
-the time; the comparisons of the velocities of such a source give the error `C_l S' ≲ δ`. -/
+Section 6.4.9: from `P.Spec` and the certificate bundle there are `K` and `ν₁` such that at every
+time of the bootstrap premise with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, the 3D velocity of `φ₂ = φ - φ₁` and the
+planar velocity of the mode stream `ψ₂` are `K δ`-close at the points and the pairs of the quadrant
+in `|x| ≤ 2ν + 1` (`IsVelocityClose`, `IsVelocityHolderClose`). The far part of the corrected
+nonlocal part needs this closeness. Proof: on the closed upper half-plane `ω̂₂` is a supported
+source of radius `S' = 2 S(t) + 2 L + 1` in the weighted class, with a Hölder bound uniform in the
+history and the time; the comparisons of the velocities of such a source give the error
+`C_l S' ≲ δ`. -/
 theorem SplitHistory.exists_finiteRankVelocityComparison (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         (∀ x ∈ quadrant, ‖x‖ ≤ 2 * ν + 1 →
@@ -777,7 +776,7 @@ theorem SplitHistory.exists_finiteRankVelocityComparison (hP : P.Spec) (C : Cert
   have hL0 : 0 ≤ L := le_max_right _ _
   set νm := min (min νp νh) (1 / 2048) with hνm
   have hνm0 : 0 < νm := lt_min (lt_min hνp hνh) (by norm_num)
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 1 (2 * (1 + L) / νm)) (le_max_left _ _)
   have hν₁1 : 1 ≤ ν₁ := (le_max_left _ _).trans hν₁
   set MV := max CV 0 with hMV
@@ -794,7 +793,7 @@ theorem SplitHistory.exists_finiteRankVelocityComparison (hP : P.Spec) (C : Cert
     have h := hδ.trans (inv_anti₀ (by positivity) ((le_max_right _ _).trans hν₁))
     rw [inv_div, le_div_iff₀ (by positivity)] at h
     linarith
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   obtain ⟨-, -, -, hcS', -, -, -⟩ := hS.remainder_omega_mem_weighted hP C hν0 ht.mem hEt
   obtain ⟨hIS₂, h₂⟩ := hS.isSupportedRescaledStream_finiteRankPart hP C hν0 ht.mem hEt
   set c := S.scale t with hcdef
@@ -874,16 +873,15 @@ theorem SplitHistory.exists_finiteRankVelocityComparison (hP : P.Spec) (C : Cert
 
 
 /-- **The near bounds of the velocity of the finite-rank part against its planar velocity**,
-Part I, Section 6.4.9: from `P.Spec`, the certificate bundle and the vorticity budgets of the
-modes there are `K` and `ν₁` such that at every time of the bootstrap premise with `ν ≥ ν₁`,
-`δ ≤ ν₁⁻¹`, the difference `u(φ₂) - ∇^⊥ψ₂` centred at the difference of the strains
-`s = u_x(φ₂)(0) - c_ω(ψ₂)` has the near bounds of `IsVelocityExpansion` with the constant `K δ`,
-and `|s| ≤ K δ`: the expansion near the origin (`exists_finiteRankVelocity_expansion`) glued with
-the comparisons on `|x| ≤ 2` (`SplitHistory.exists_finiteRankVelocityComparison`). The near part
-of the corrected nonlocal part needs these orders of vanishing at the origin. -/
+Part I, Section 6.4.9: from `P.Spec` and the certificate bundle there are `K` and `ν₁` such that at
+every time of the bootstrap premise with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, the difference `u(φ₂) - ∇^⊥ψ₂`
+centred at the difference of the strains `s = u_x(φ₂)(0) - c_ω(ψ₂)` has the near bounds of
+`IsVelocityExpansion` with the constant `K δ`, and `|s| ≤ K δ`: the expansion near the origin
+(`exists_finiteRankVelocity_expansion`) glued with the comparisons on `|x| ≤ 2`
+(`SplitHistory.exists_finiteRankVelocityComparison`). The near part of the corrected nonlocal part
+needs these orders of vanishing at the origin. -/
 theorem SplitHistory.exists_isVelocityExpansion_finiteRankPart (hP : P.Spec)
-    (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b)
-    {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    (C : Certificates P D B) {χ : ℝ → ℝ} {ν₂ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         |rescaledStrain (S.scale t) (fun y ↦ S.stream t y - S.remainderStream t y) -
@@ -894,9 +892,9 @@ theorem SplitHistory.exists_isVelocityExpansion_finiteRankPart (hP : P.Spec)
           (rescaledStrain (S.scale t) (fun y ↦ S.stream t y - S.remainderStream t y) -
             streamStrain (S.modeStream t)) (K * δ) := by
   obtain ⟨Kv, νe, hKv, hνe, hexp⟩ :=
-    exists_finiteRankVelocity_expansion hP C hV (χ := χ) (ν₂ := ν₂)
+    exists_finiteRankVelocity_expansion hP C (χ := χ) (ν₂ := ν₂)
   obtain ⟨Kc, νc, hKc, hνc, hcmp⟩ :=
-    SplitHistory.exists_finiteRankVelocityComparison (χ := χ) (ν₂ := ν₂) hP C hV
+    SplitHistory.exists_finiteRankVelocityComparison (χ := χ) (ν₂ := ν₂) hP C
   refine ⟨64 * (Kv + Kc), max (max νe νc) 1024, by positivity,
     (le_max_right _ _).trans' (by norm_num), fun ν hν δ hδ S t ht ↦ ?_⟩
   have hνe' : νe ≤ ν := ((le_max_left _ _).trans (le_max_left _ _)).trans hν

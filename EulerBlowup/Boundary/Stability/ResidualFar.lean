@@ -40,7 +40,7 @@ in every norm `Xᵢ` (`exists_isComponentBounded_residualFar`).
 * The axis factor `x₀^{1/2}` of the sup weights: from the vanishing of a profile factor on the
   axis and the mean value inequality from the foot (`abs_le_mul_of_foot_of_pointBounds`), or for
   `∂ₓ(δū)₁ ∂ᵧθ̄₀` from the vanishing of `∂ₓ(δū)₁` on the axis and its two-point bounds
-  (`IsProfileVelocityComparison.abs_le_of_foot`).
+  (`IsVelocityPairComparison.abs_le_of_foot`).
 * The hypotheses are collected in `IsProfileVelocityComparison` (the profile velocity
   comparisons inside `|x| ≤ 2ν + 1` with an error `ε`); `exists_isComponentBounded_residualFar`
   instantiates them at the comparison times.
@@ -81,7 +81,7 @@ Nothing in this module beyond the hypothesis `P.Spec`. The constants are not com
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.81), (6.82), (6.87),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.81), (6.82), (6.87),
   Sections 6.4.5 and 6.4.9.
 -/
 
@@ -374,7 +374,7 @@ variable {P : FrozenProfile} {χ : ℝ → ℝ}
 
 /-- **The `η` component of the far part**: `(1 - ζ) R'_η` is bounded in `X₂` by `K ε` under the
 profile velocity comparisons with the error `ε`, for `ν ≥ 16`. The term `∂ₓ(δū)₁ ∂ᵧθ̄₀` takes its
-axis factor from `∂ₓ(δū)₁` (`IsProfileVelocityComparison.abs_le_of_foot`), since `∂ᵧθ̄₀` does
+axis factor from `∂ₓ(δū)₁` (`IsVelocityPairComparison.abs_le_of_foot`), since `∂ᵧθ̄₀` does
 not vanish on the axis in the annulus `ν ≤ |x| ≤ 2ν`. -/
 theorem exists_isComponentBounded_residualFar_eta (hP : P.Spec) (hχ : IsTruncationCutoff χ) :
     ∃ K, 0 ≤ K ∧ ∀ ⦃ν c ε : ℝ⦄ ⦃Ψ : ℝ^2 → ℝ⦄, 16 ≤ ν → IsProfileVelocityComparison P ν c ε Ψ →
@@ -434,7 +434,7 @@ theorem exists_isComponentBounded_residualFar_eta (hP : P.Spec) (hχ : IsTruncat
       (mul_le_mul_of_nonneg_right h5 (hpw x z)))
     (fun x hx ↦ ((hQ' x hx).2.2.1 1).mono le_rfl (by norm_num))
     (fun x hx ↦ ((hsupp x hx).2.2.1 1).self_of_nhds)
-    (fun x hx _ _ hxR ↦ Or.inl (h.abs_le_of_foot hP hx (by linarith)))
+    (fun x hx _ _ hxR ↦ Or.inl ((h.toVelocityPairComparison hP).abs_le_of_foot hx (by linarith)))
   have hB3 := isComponentBounded_far_smoothTerm (ν := ν) hν2 1 hB hη hη0
     (v := fun y ↦ rescaledVelocity c Ψ y 0 - planarStreamVelocity P.streamFunction y 0)
     (g := ∂[0] (∂[0] (truncatedProfile P χ ν).2)) (V₀ := 2 * ε) (G := C) (p := 1)

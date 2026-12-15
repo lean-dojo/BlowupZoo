@@ -16,11 +16,12 @@ import PDE.FDeriv.Laplacian.Congruence
 import PDE.Analysis.Calculus.LocalExtension
 
 /-!
-# Dynamic rescaling of axisymmetric Euler near the wall
+# Dynamic rescaling in wall coordinates
 
 ## Motivation
 
-If fields solve the Euler system near the wall in the physical variables, do the dynamically
+For the inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder
+with a solid wall, if fields solve the wall system in physical variables, do the dynamically
 rescaled fields solve the two transport equations of the rescaled system (6.13) of Part I, and
 with which term for the vorticity rate? (the rescaling of the Euler part, used in step 1 of the
 Euler outline; question `bb-steps`)
@@ -46,10 +47,10 @@ point `C_l x` and time `t(τ)`:
 temperature:  C_θ C_ω,     vorticity:  C_ω².
 ```
 
-The vorticity identity includes the term `c_ω ω`, which the printed (6.13) drops: the
-time derivative of the amplitude `C_ω` produces it, exactly as in the Boussinesq equation
-(2.8). The radius is invariant, `1 - C_l y = 1 - (C_l x)_y`, so the cylindrical coefficients
-`C_l / r` and `r⁻⁴` of the two equations transform with the right powers of `C_l`.
+The vorticity identity includes the term `c_ω ω` of (6.13), which the version of 9 December 2026
+prints: the time derivative of the amplitude `C_ω` produces it, exactly as in the Boussinesq
+equation (2.8). The radius is invariant, `1 - C_l y = 1 - (C_l x)_y`, so the cylindrical
+coefficients `C_l / r` and `r⁻⁴` of the two equations transform with the right powers of `C_l`.
 
 ## Main results
 
@@ -86,7 +87,7 @@ function of the cell.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.8)-(6.13).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.8)-(6.13).
 -/
 
 @[expose] public section

@@ -237,7 +237,7 @@ Duhamel terms; for the functionals of the velocity approximation it is linearity
 theorem admitsSplitOn (R : D.SeparatedVorticity) {P : FrozenProfile}
     {W : ℝ → PerturbationState} {S : Set ℝ} (hS : ∀ t ∈ S, 0 ≤ t)
     (hlin : ∀ l, ContinuousOn (fun t ↦ D.linearFunctional l (W t).omega) S)
-    (hnl : ∀ k, ContinuousOn (fun t ↦ P.nonlinearFunctional (W t) k) S)
+    (hnl : ∀ k : Fin 2, ContinuousOn (fun t ↦ P.nonlinearFunctional (W t) k.castSucc) S)
     (hW : ∀ t ∈ S, IntegrableOn (fun y ↦ strainKernel y * (W t).omega y) quadrant) :
     D.AdmitsSplitOn P W S where
   continuousOn_linearFunctional := hlin

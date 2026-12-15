@@ -28,7 +28,7 @@ blowup; question `bb-steps`).
 
 ## The idea
 
-Every term of the energy `E₄` of Part I (5.80) is a weighted sup norm, a weighted Hölder
+Every term of the energy `E₄` of Part I (5.81) is a weighted sup norm, a weighted Hölder
 seminorm, a strain functional or a Taylor coefficient at the origin of one of the components
 `ω, η, ξ`. All the weights are sums of powers `|x|^p`, possibly times `|x₁|^{-1/2}`, with
 exponents in a bounded range. So a single pointwise bound
@@ -749,26 +749,32 @@ private theorem ofReal_le_energyConstant (hδ : 0 ≤ δ) {K : ℝ} (hK : K ≤ 
     ENNReal.ofReal (K * δ) ≤ ENNReal.ofReal (energyConstant * δ) :=
   ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hK hδ)
 
-private theorem weightedNorm_decay_le (h : IsSmallState δ W) (i : Fin 3) :
-    weightedNorm (W.component i) (decayWeight i) ≤ ENNReal.ofReal (decayConstant i * δ) := by
+/-- The decaying component norm at its printed weight is bounded by the first jet price. -/
+theorem IsSmallJet.weightedNorm_decay_le (i : Fin 3) {f : ℝ^2 → ℝ}
+    (h : IsSmallJet (jetExponent i) δ f) :
+    weightedNorm f (decayWeight i) ≤ ENNReal.ofReal (decayConstant i * δ) := by
   obtain ⟨hin, hout, -, -⟩ := exponents_mem i
   obtain ⟨hb0, hb1⟩ := jetExponent_mem i
   exact supNormOn_le_ofReal fun x hx ↦
-    (h.component i).abs_mul_decayWeight_le hb0.le hb1 i hin hout hx
+    h.abs_mul_decayWeight_le hb0.le hb1 i hin hout hx
 
-private theorem weightedNorm_grow_le (h : IsSmallState δ W) (i : Fin 3) :
-    weightedNorm (W.component i) (growWeight i) ≤ ENNReal.ofReal (growConstant i * δ) := by
+/-- The growing component norm at its printed weight is bounded by the same first jet price. -/
+theorem IsSmallJet.weightedNorm_grow_le (i : Fin 3) {f : ℝ^2 → ℝ}
+    (h : IsSmallJet (jetExponent i) δ f) :
+    weightedNorm f (growWeight i) ≤ ENNReal.ofReal (growConstant i * δ) := by
   obtain ⟨hin, hout, hgrow, -⟩ := exponents_mem i
   obtain ⟨hb0, hb1⟩ := jetExponent_mem i
   refine supNormOn_le_ofReal fun x hx ↦ ?_
-  have := (h.component i).abs_mul_growWeight_le hb0.le hb1 i hin hout hgrow hx
+  have := h.abs_mul_growWeight_le hb0.le hb1 i hin hout hgrow hx
   rw [growConstant, decayConstant]
   linarith
 
-private theorem weightedHolder_le (h : IsSmallState δ W) (i : Fin 3) :
-    weightedHolder i (W.component i) ≤ ENNReal.ofReal (holderConstant i * δ) := by
+/-- The printed Hölder seminorm of the component is bounded by its first jet price. -/
+theorem IsSmallJet.weightedHolder_component_le (i : Fin 3) {f : ℝ^2 → ℝ}
+    (h : IsSmallJet (jetExponent i) δ f) :
+    weightedHolder i f ≤ ENNReal.ofReal (holderConstant i * δ) := by
   obtain ⟨-, -, -, he⟩ := exponents_mem i
-  refine ((h.component i).weightedHolder_le i he).trans (le_of_eq ?_)
+  refine (h.weightedHolder_le i he).trans (le_of_eq ?_)
   rw [holderConstant]
   ring_nf
 
@@ -851,9 +857,9 @@ theorem energy₄_le_of_isSmallState {δ : ℝ} {W : PerturbationState} (h : IsS
     have := hsum i; have := hd i; have := hg i; unfold energyConstant; linarith [hh 0]
   -- E₁
   have hE₁ : energy₁ W ≤ ENNReal.ofReal (energyConstant * δ) := by
-    refine max_le (iSup_le fun i ↦ (weightedNorm_decay_le h i).trans
+    refine max_le (iSup_le fun i ↦ ((h.component i).weightedNorm_decay_le i).trans
       (ofReal_le_energyConstant hδ (hpieceD i))) ?_
-    have hholder := weightedHolder_le h 0
+    have hholder := (h.component 0).weightedHolder_component_le 0
     have haxis := weightedNorm_axis_le h
     calc ENNReal.ofReal (1 / (holderCoupling : ℝ)) *
           max (weightedHolder 0 W.omega) (ENNReal.ofReal √2 * weightedNorm W.omega axisWeight)
@@ -879,7 +885,7 @@ theorem energy₄_le_of_isSmallState {δ : ℝ} {W : PerturbationState} (h : IsS
         ≤ ENNReal.ofReal 1 * ENNReal.ofReal (holderConstant i * δ) := by
           gcongr
           · fin_cases i <;> norm_num [holderScale]
-          · exact weightedHolder_le h i
+          · exact (h.component i).weightedHolder_component_le i
       _ ≤ _ := by rw [ENNReal.ofReal_one, one_mul]; exact ofReal_le_energyConstant hδ (hpieceH i)
   -- E₃
   have hE₃ : energy₃ W ≤ ENNReal.ofReal (energyConstant * δ) := by
@@ -888,7 +894,7 @@ theorem energy₄_le_of_isSmallState {δ : ℝ} {W : PerturbationState} (h : IsS
         ≤ ENNReal.ofReal 1 * ENNReal.ofReal (growConstant i * δ) := by
           gcongr
           · fin_cases i <;> norm_num [growScale]
-          · exact weightedNorm_grow_le h i
+          · exact (h.component i).weightedNorm_grow_le i
       _ ≤ _ := by rw [ENNReal.ofReal_one, one_mul]; exact ofReal_le_energyConstant hδ (hpieceG i)
   -- the scalar part
   have hS : scalarEnergy W W ≤ ENNReal.ofReal (energyConstant * δ) := by

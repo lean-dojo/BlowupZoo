@@ -22,7 +22,7 @@ together, for every split of an admissible history (step 3 of the outline, the e
 
 ## The idea
 
-Lemma A.2 for `E₄` (Part I, (5.121)-(5.122)) needs every component of the energy in
+Lemma A.2 for `E₄` (Part I, (5.122)-(5.123)) needs every component of the energy in
 characteristic form on `[ε, T₀]` for every `ε ∈ (0, T₀]`, along every split of an admissible
 history. The components are of three kinds. The ten transported components (seven weighted
 norms, three Hölder seminorms) follow from the transport field and the modified system
@@ -59,8 +59,8 @@ Nothing in this module. The equations take the hypotheses of the three groups: t
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.78), (5.79),
-  (5.103)-(5.106), Lemma 2.4 and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.79), (5.80),
+  (5.104)-(5.107), Lemma 2.4 and Lemma A.2.
 -/
 
 @[expose] public noncomputable section

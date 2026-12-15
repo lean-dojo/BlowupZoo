@@ -8,6 +8,7 @@ module
 
 public import BoussinesqBlowup.Boundary.Stability.StrainIntegrability
 public import BoussinesqBlowup.Boundary.Stability.SplitHistory
+public import BoussinesqBlowup.Boundary.FiniteRank.Corrections
 import PDE.Analysis.Calculus.HolderInterpolation
 import PDE.Analysis.Calculus.MeanValue.LinearGrowth
 import PDE.FDeriv.PartialDeriv.WithinVanishing
@@ -17,6 +18,7 @@ import BoussinesqBlowup.Boundary.Stability.SolutionTransport
 import BoussinesqBlowup.Boundary.Stability.SplitEvolution
 import BoussinesqBlowup.Boundary.Stability.SplitState
 import BoussinesqBlowup.Boundary.WellPosedness.PerturbationVanishing
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 import PDE.Fluid.Incompressible.HalfPlane.VelocityTangential
 import PDE.Fluid.Incompressible.HalfPlane.VelocityBoundary
 
@@ -33,12 +35,13 @@ question `bb-steps`).
 
 ## The idea
 
-Part I differentiates the strain pairings `⟨W₁ⱼ, q f_*⟩` of the energy component in time, (5.68)
-and (5.78), integrates the transport by parts (5.69) and bounds the forcing `⟨Gⱼ, q f_*⟩` in
-Appendix D.1. Each step needs the integrability conditions `FrozenProfile.IsStrainRegular` at the
-time considered. This module proves them along every split of an admissible history at every
-time of the horizon, without the bootstrap premise that the running maximum of `E₄` is below
-`E_*` (`SplitHistory.IsSplit.strainRegular`), so the bootstrap needs no hypothesis on them.
+Part I differentiates the strain pairings `⟨W₁ⱼ, q f_*⟩` of the energy component in time, (5.68),
+and the total strain `c_ω(ω)`, (5.79), whose right side has an `η₁` pairing; it integrates the
+transport by parts (5.69) and bounds the forcing `⟨Gⱼ, q f_*⟩` in Appendix D.1. Each step needs the
+integrability conditions `FrozenProfile.IsStrainRegular` at the time considered. This module proves
+them along every split of an admissible history at every time of the horizon, without the bootstrap
+premise that the running maximum of `E₄` is below `E_*` (`SplitHistory.IsSplit.strainRegular`), so
+the bootstrap needs no hypothesis on them.
 
 The estimates are spatial, at one time `t`:
 
@@ -75,7 +78,7 @@ The estimates are spatial, at one time `t`:
 * `SplitHistory.IsSplit.isStrainRegular`: the conditions `IsStrainRegular` at every time of the
   horizon for every weight of the strain pairings, without the bootstrap premise (the same
   scope).
-* `SplitHistory.IsSplit.strainRegular`: the same for the four pairings of (5.68) and (5.78), with
+* `SplitHistory.IsSplit.strainRegular`: the same for the four pairings of (5.68) and (5.79), with
   the weights `χ_ode` and `1` (the same scope).
 
 ## Relations
@@ -90,9 +93,8 @@ velocity are of PDEAtlas.
 
 `Stability/FiniteRankStability.lean` uses `SplitHistory.IsSplit.strainRegular` and
 `SplitHistory.IsSplit.isStrainRegular` for the hypotheses of the bootstrap, and
-`Stability/SplitNonlinearBounds.lean` uses `isStrainRegular` for the strain bound (5.81). The
-lemma `IsTangentiallyEven.partialDeriv_zero_eq_zero` is used by modules of
-`EulerBlowup/Boundary/Stability/`.
+`Stability/SplitNonlinearBounds.lean` uses `isStrainRegular` for the strain bound (5.82). The
+lemma `IsTangentiallyEven.partialDeriv_zero_eq_zero` is from `FiniteRank/Corrections.lean`.
 
 ## What stays open
 
@@ -102,7 +104,7 @@ split). The constants `K` are not computed and depend on the time.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.6, Lemma 4.7 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.6, Lemma 4.7 and
   Appendix D.1.
 -/
 
@@ -123,35 +125,6 @@ theorem VanishesToOrder.apply_zero {n : ℕ} {f : ℝ^2 → ℝ} (hf : VanishesT
   have h : f =O[𝓝[{x : ℝ^2 | 0 ≤ x 1}] 0] fun x ↦ ‖x - 0‖ ^ n := by
     simp only [sub_zero]; exact hf
   exact h.eq_zero_of_norm_pow_within (by simp) hn
-
-/-- An even function in `x₁` (on the closed upper half-plane) differentiable at a point `x` of the
-vertical axis `x₁ = 0`, `x₂ ≥ 0`, has `∂ₓf(x) = 0`: along the horizontal line through `x` it is
-even about `x`. -/
-theorem IsTangentiallyEven.partialDeriv_zero_eq_zero {f : ℝ^2 → ℝ} (hf : IsTangentiallyEven f)
-    {x : ℝ^2} (hx0 : x 0 = 0) (hx1 : 0 ≤ x 1) (hd : DifferentiableAt ℝ f x) : (∂[0] f) x = 0 := by
-  set e : ℝ^2 := EuclideanSpace.single 0 1
-  set g : ℝ → ℝ := fun s ↦ f (x + s • e)
-  have hline : HasDerivAt (fun s : ℝ ↦ x + s • e) e 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const e).const_add x
-  have hg : HasDerivAt g (fderiv ℝ f x e) 0 := by
-    have h0 : x + (0 : ℝ) • e = x := by simp
-    exact hd.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hline h0.symm
-  have heven : (fun s ↦ g (-s)) = g := by
-    funext s
-    have h := hf (x + s • e) (by simpa [e] using hx1)
-    have hr : coordinateReflection (0 : Fin 2) (x + s • e) = x + (-s) • e := by
-      ext i; fin_cases i <;> simp [e, coordinateReflection_apply_same,
-        coordinateReflection_apply_of_ne, hx0]
-    simp only [g]
-    rw [← hr, h]
-  have hneg : HasDerivAt (fun s ↦ g (-s)) (-(fderiv ℝ f x e)) 0 := by
-    have hg' : HasDerivAt g (fderiv ℝ f x e) (-0) := by rw [neg_zero]; exact hg
-    have := hg'.comp (0 : ℝ) (hasDerivAt_neg (0 : ℝ))
-    simpa [Function.comp_def] using this
-  rw [heven] at hneg
-  have := hg.unique hneg
-  change fderiv ℝ f x e = 0
-  linarith
 
 /-- **The velocity of a half-plane stream of a compactly supported odd vorticity grows at most
 linearly on the quadrant**: `‖∇^⊥ψ(y)‖ ≤ C |y|`, from `∇^⊥ψ(0) = 0` and `C¹` near the origin
@@ -693,7 +666,8 @@ theorem exists_strainForcing_le {t : ℝ} (ht : t ∈ Icc 0 S.horizon) :
     rw [← hH₂ i y]
     exact (hP.finiteRankRemainderDeriv_eq Rs h.solution ht.1 hc htL (hS.eq_sub t ht)
       ((hθ4.of_le (by norm_num)).contDiffOn) hW₂ hψ₂ hs₁
-      hP.streamStrain_poissonErrorRemainderStream hy i).symm
+      hP.streamStrain_poissonErrorRemainderStream
+      (hP.nonlinearFunctional_perturbation_group hω3 hθ4) hy i).symm
   have hN0 : ∀ y ∈ upperHalfPlane,
       (P.residual + P.linearizedOperator (S.perturbation t) (S.stream t) +
         nonlinearTerm (S.perturbation t) (S.stream t)).component 0 y =
@@ -858,7 +832,7 @@ theorem isStrainRegular {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {q : ℝ^2 → �
     (fun y hy hy1 ↦ by rw [e]; exact (hGf y hy hy1).trans (by gcongr))
 
 /-- **The strain pairings are regular at every time of the horizon**: the pairings of `ω₁` and
-`η₁` with the weights `χ_ode` and `1` of (5.68) and (5.78) satisfy `IsStrainRegular`. -/
+`η₁` with the weights `χ_ode` and `1` of (5.68) and (5.79) satisfy `IsStrainRegular`. -/
 theorem strainRegular {t : ℝ} (ht : t ∈ Icc 0 S.horizon) :
     P.IsStrainRegular D.approx (S.remainder t) (S.perturbation t) (S.finiteRankPart t)
         (S.residual t) (S.remainderStream t) (S.stream t) odeCutoff 0 ∧

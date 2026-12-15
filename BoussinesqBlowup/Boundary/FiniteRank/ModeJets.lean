@@ -45,14 +45,12 @@ the origin, so no first-order jet of `G` appears. The jets of the strain range `
 `ω̄_xy(0)`, `θ̄_xyx(0)`, `θ̄_xyx(0)`.
 
 The jets are identified for any state `g` that is `C²` on the plane with `g - 𝓛G = O(|x|³)`, as
-derivatives of `g` at the origin. This is the form of the hypothesis on the approximate
-solutions of the modes, `(∂_t - 𝓛) F̂_m = O(|x|³)` (`SpaceTimeSpec.residual_vanishes`), with
-`g = ∂_t F̂_m`.
+derivatives of `g` at the origin, so a residual `(∂_t - 𝓛) F̂_m = O(|x|³)` with `g = ∂_t F̂_m`
+gives the jet equations of `F̂_m`. The rates `λ₁ = FrozenProfile.jetRateOmega` and
+`λ₂ = FrozenProfile.jetRateTheta` are defined in `Interfaces/Profile.lean`.
 
 ## Main results
 
-* `FrozenProfile.jetRateOmega`, `FrozenProfile.jetRateTheta`: the rates `λ₁ = c̄_ω - 2 c̄_l` and
-  `λ₂ = λ₃ = 2 c̄_ω - 2 c̄_l - ū_x(0)` of Part II (3.28) (definitions).
 * `FrozenProfile.linearizedOperator_omega_eq`, `FrozenProfile.linearizedOperator_eta_eq`,
   `FrozenProfile.linearizedOperator_xi_eq`: on the open upper half-plane each component of
   `𝓛(G, ψ)` is the rescaled tendency with the profile stream, plus `c_ω(ψ)` times the strain
@@ -82,27 +80,25 @@ tendencies are `Boussinesq.tendsto_mixedDeriv_vorticityTendency`,
 bound to equal jets is `Boussinesq.IsSmoothToBoundary.partialDeriv_partialDeriv_eq_of_isBigO` of
 PDEAtlas.
 
-Later modules use the results as follows. `FiniteRank/KernelJets.lean` applies
-`FrozenProfile.Spec.jets_of_linearizedOperator` to the approximate solutions of the modes and
-gets the equation of their jet kernels
-(`FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq`), which
-`FiniteRank/JetEvolution.lean` uses for the jets of `W₁`. The rates appear in the jet equations
-of `FiniteRank/JetEvolution.lean` and in the equations of the scalar components `ω_xy(0)` and
-`θ_xxy(0)` in `Stability/ScalarComponents.lean`. `Stability/JetDefect.lean` uses
-`FrozenProfile.Spec.velocityTerms_isBigO` for the velocity remainder of the Poisson error. For
-3D Euler, `EulerBlowup/Boundary/Stability/PlanarJets.lean` uses the three decompositions of `𝓛`
-to get the same jets as limits of the operator, and `FiniteRankComparison.lean`,
-`JetIdentity.lean` and `RemainderJets.lean` in `EulerBlowup/Boundary/Stability/` use the rates.
-`FrozenProfile.velocityDeriv_zero_one` is also used in
+Later modules use the results as follows. The equation of the jet kernels of the approximate
+solutions of the modes (`FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq` of
+`FiniteRank/KernelJets.lean`) is not drawn from `FrozenProfile.Spec.jets_of_linearizedOperator`
+but from the equations (3.21) of the amplitudes (`SpaceTimeSpec.amplitude_deriv`). The rates
+appear in the jet equations of `FiniteRank/JetEvolution.lean` and in the equations of the scalar
+components `ω_xy(0)` and `θ_xxy(0)` in `Stability/ScalarComponents.lean`.
+`Stability/JetDefect.lean` uses `FrozenProfile.Spec.velocityTerms_isBigO` for the velocity
+remainder of the Poisson error. For 3D Euler, `EulerBlowup/Boundary/Stability/PlanarJets.lean`
+uses the three decompositions of `𝓛` to get the same jets as limits of the operator, and
+`FiniteRankComparison.lean`, `JetIdentity.lean` and `RemainderJets.lean` in
+`EulerBlowup/Boundary/Stability/` use the rates. `FrozenProfile.velocityDeriv_zero_one` is also
+used in
 `EulerBlowup/Boundary/Stability/FarXiProfileComparison.lean`.
 
 ## What stays open
 
 `FrozenProfile.Spec` is a hypothesis: it is not proved here for any profile, and the values of
-the rates `λ₁`, `λ₂` are not computed. The hypotheses on `G` and `g` are not proved here for the
-approximate solutions of the modes: there they are fields of `SpaceTimeSpec` (`vanishes`, `odd`,
-`even`, `regular`, `support`, `stream`, `residual_vanishes`), a hypothesis of the bundle
-(`FiniteRankData.Spec.spaceTimeSpec`).
+the rates `λ₁`, `λ₂` are not computed. The hypothesis `g - 𝓛G = O(|x|³)` is not asked of the
+approximate solutions of the modes.
 -/
 
 @[expose] public noncomputable section
@@ -119,13 +115,6 @@ set_option linter.missingDocs true
 namespace FrozenProfile
 
 variable (P : FrozenProfile)
-
-/-- The decay rate `λ₁ = c̄_ω - 2 c̄_l` of the jet `ω_xy(0)`, Part II (3.28). -/
-def jetRateOmega : ℝ := P.vorticityRate - 2 * P.spatialRate
-
-/-- The decay rate `λ₂ = λ₃ = 2 c̄_ω - 2 c̄_l - ū_x(0)` of the jets `η_xy(0)`, `ξ_xx(0)`, Part II
-(3.28). -/
-def jetRateTheta : ℝ := 2 * P.vorticityRate - 2 * P.spatialRate - originLimit (P.velocityDeriv 0 0)
 
 /-- `v̄_x = ψ̄_xx`. -/
 theorem velocityDeriv_zero_one :
@@ -210,6 +199,28 @@ namespace FrozenProfile.Spec
 variable {P : FrozenProfile} (hP : P.Spec)
 include hP
 
+/-- The components of the strain range `f̄_{c_ω}` are `C²` up to the boundary. The initial jets
+of the strain mode are read from it. Proof: `f̄_{c_ω}` is a combination of the profile fields and
+of their first derivatives with the coordinates as coefficients, and the profile is `C⁴` up to
+the boundary. -/
+theorem isSmoothToBoundary_strainRange (j : Fin 3) :
+    IsSmoothToBoundary 2 (P.strainRange.component j) := by
+  have sc := fun i : Fin 2 ↦ (IsSmoothToBoundary.coord (k := 2) i)
+  have sω := (hP.oddVorticity.smooth.mono (m := 2) (by norm_num))
+  have sω' := fun i : Fin 2 ↦ ((hP.oddVorticity.smooth.partialDeriv (k := 3) i).mono
+    (m := 2) (by norm_num))
+  have sθ' := fun i : Fin 2 ↦ ((hP.evenTemperature.smooth.partialDeriv (k := 3) i).mono
+    (m := 2) (by norm_num))
+  have sθ'' := fun i j : Fin 2 ↦ (((hP.evenTemperature.smooth.partialDeriv (k := 3) j).partialDeriv
+    (k := 2) i))
+  fin_cases j
+  · exact ((sω.sub ((sc 0).mul (sω' 0))).add ((sc 1).mul (sω' 1))).congr
+      (P.strainRange_eqOn.1).symm
+  · exact (((sθ' 0).sub ((sc 0).mul (sθ'' 0 0))).add ((sc 1).mul (sθ'' 1 0))).congr
+      (P.strainRange_eqOn.2.1).symm
+  · exact ((((sθ' 1).const_mul 3).sub ((sc 0).mul (sθ'' 0 1))).add ((sc 1).mul (sθ'' 1 1))).congr
+      (P.strainRange_eqOn.2.2).symm
+
 /-- `∇θ̄ = O(|x|)` at the origin from the upper half-plane. -/
 theorem isBigO_partialDeriv_temperature (i : Fin 2) :
     (∂[i] P.temperature) =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ := by
@@ -242,31 +253,32 @@ private theorem pow_three_eq (x : ℝ^2) : ‖x‖ ^ 2 * ‖x‖ = ‖x‖ ^ 3 :
 omit hP in
 private theorem pow_three_eq' (x : ℝ^2) : ‖x‖ ^ 3 * 1 = ‖x‖ ^ 3 := by ring
 
-/-- **The velocity terms of `𝓛` vanish to third order** on the upper half-plane: if the velocity
-of `ψ` without its linear part satisfies `ũ, ṽ = O(|x|³)` and `ũ_x, ũ_y, ṽ_x = O(|x|²)` at the
+/-- **The velocity terms of `𝓛` vanish to third order** on the upper half-plane: if five fields
+`U` in the places of the velocity quantities, such as the velocity of `ψ` without its linear part
+or the fields of a mode, satisfy `ũ, ṽ = O(|x|³)` and `ũ_x, ũ_y, ṽ_x = O(|x|²)` at the
 origin, then `ũ·∇ω̄`, `ũ_x·∇θ̄ + ũ·∇θ̄_x` and `ũ_y·∇θ̄ + ũ·∇θ̄_y` are `O(|x|³)`. So these terms do
 not contribute to the second-order jets of `𝓛G`; `Stability/JetDefect.lean` uses the same bound
 for the velocity remainder of the Poisson error. Proof: the derivatives of `ω̄` and the second
 derivatives of `θ̄` are bounded near the origin, and `∇θ̄ = O(|x|)` since `θ̄` is even in `x₁`
 and zero on the vertical axis. -/
-theorem velocityTerms_isBigO {ψ : ℝ^2 → ℝ}
-    (hu : VanishesToOrder 3 (strainFreeVelocity ψ .u))
-    (hv : VanishesToOrder 3 (strainFreeVelocity ψ .v))
-    (hux : VanishesToOrder 2 (strainFreeVelocity ψ .ux))
-    (huy : VanishesToOrder 2 (strainFreeVelocity ψ .uy))
-    (hvx : VanishesToOrder 2 (strainFreeVelocity ψ .vx)) :
-    (fun x ↦ strainFreeVelocity ψ .u x * (∂[0] P.vorticity) x +
-        strainFreeVelocity ψ .v x * (∂[1] P.vorticity) x) =O[𝓝[upperHalfPlane] 0]
+theorem velocityTerms_isBigO {U : VelocityComponent → ℝ^2 → ℝ}
+    (hu : VanishesToOrder 3 (U .u))
+    (hv : VanishesToOrder 3 (U .v))
+    (hux : VanishesToOrder 2 (U .ux))
+    (huy : VanishesToOrder 2 (U .uy))
+    (hvx : VanishesToOrder 2 (U .vx)) :
+    (fun x ↦ U .u x * (∂[0] P.vorticity) x +
+        U .v x * (∂[1] P.vorticity) x) =O[𝓝[upperHalfPlane] 0]
         (fun x ↦ ‖x‖ ^ 3) ∧
-      (fun x ↦ (strainFreeVelocity ψ .ux x * (∂[0] P.temperature) x +
-          strainFreeVelocity ψ .vx x * (∂[1] P.temperature) x) +
-        (strainFreeVelocity ψ .u x * (∂[0] (∂[0] P.temperature)) x +
-          strainFreeVelocity ψ .v x * (∂[1] (∂[0] P.temperature)) x)) =O[𝓝[upperHalfPlane] 0]
+      (fun x ↦ (U .ux x * (∂[0] P.temperature) x +
+          U .vx x * (∂[1] P.temperature) x) +
+        (U .u x * (∂[0] (∂[0] P.temperature)) x +
+          U .v x * (∂[1] (∂[0] P.temperature)) x)) =O[𝓝[upperHalfPlane] 0]
         (fun x ↦ ‖x‖ ^ 3) ∧
-      (fun x ↦ (strainFreeVelocity ψ .uy x * (∂[0] P.temperature) x -
-          strainFreeVelocity ψ .ux x * (∂[1] P.temperature) x) +
-        (strainFreeVelocity ψ .u x * (∂[0] (∂[1] P.temperature)) x +
-          strainFreeVelocity ψ .v x * (∂[1] (∂[1] P.temperature)) x)) =O[𝓝[upperHalfPlane] 0]
+      (fun x ↦ (U .uy x * (∂[0] P.temperature) x -
+          U .ux x * (∂[1] P.temperature) x) +
+        (U .u x * (∂[0] (∂[1] P.temperature)) x +
+          U .v x * (∂[1] (∂[1] P.temperature)) x)) =O[𝓝[upperHalfPlane] 0]
         (fun x ↦ ‖x‖ ^ 3) := by
   have hω := hP.oddVorticity.smooth
   have hθ := hP.evenTemperature.smooth
@@ -374,13 +386,6 @@ theorem jets_of_linearizedOperator {G g : PerturbationState} {ψ : ℝ^2 → ℝ
   have sG : ∀ (f : ℝ^2 → ℝ), ContDiff ℝ 3 f → ∀ i : Fin 2, IsSmoothToBoundary 2 (∂[i] f) :=
     fun f hf i ↦ IsSmoothToBoundary.of_contDiff (contDiff_partialDeriv_of_succ (m := 2) hf)
   have sc := fun i : Fin 2 ↦ (IsSmoothToBoundary.coord (k := 2) i)
-  have sω := (hP.oddVorticity.smooth.mono (m := 2) (by norm_num))
-  have sω' := fun i : Fin 2 ↦ ((hP.oddVorticity.smooth.partialDeriv (k := 3) i).mono
-    (m := 2) (by norm_num))
-  have sθ' := fun i : Fin 2 ↦ ((hP.evenTemperature.smooth.partialDeriv (k := 3) i).mono
-    (m := 2) (by norm_num))
-  have sθ'' := fun i j : Fin 2 ↦ (((hP.evenTemperature.smooth.partialDeriv (k := 3) j).partialDeriv
-    (k := 2) i))
   set c := streamStrain ψ
   -- the three components follow the same steps; the comments are in the first one
   refine ⟨?_, ?_, ?_⟩
@@ -400,8 +405,7 @@ theorem jets_of_linearizedOperator {G g : PerturbationState} {ψ : ℝ^2 → ℝ
         ((((sc 0).const_mul _).sub (sψ [1] (by norm_num))).mul (sG _ hGω 0) |>.add
           ((((sc 1).const_mul _).add (sψ [0] (by norm_num))).mul (sG _ hGω 1)))
     have hFs : IsSmoothToBoundary 2 P.strainRange.omega :=
-      ((sω.sub ((sc 0).mul (sω' 0))).add ((sc 1).mul (sω' 1))).congr
-        (P.strainRange_eqOn.1).symm
+      hP.isSmoothToBoundary_strainRange 0
     have hLs : IsSmoothToBoundary 2 (fun x ↦ R x + c * P.strainRange.omega x) :=
       hRs.add (hFs.const_mul c)
     -- `g_ω` differs from the local part by `O(|x|³)`: the hypothesis on `g` and the velocity term
@@ -445,8 +449,7 @@ theorem jets_of_linearizedOperator {G g : PerturbationState} {ψ : ℝ^2 → ℝ
         ((((sc 0).const_mul _).sub (sψ [1] (by norm_num))).mul (sG _ hGη 0) |>.add
           ((((sc 1).const_mul _).add (sψ [0] (by norm_num))).mul (sG _ hGη 1)))
     have hFs : IsSmoothToBoundary 2 P.strainRange.eta :=
-      (((sθ' 0).sub ((sc 0).mul (sθ'' 0 0))).add ((sc 1).mul (sθ'' 1 0))).congr
-        (P.strainRange_eqOn.2.1).symm
+      hP.isSmoothToBoundary_strainRange 1
     have hLs : IsSmoothToBoundary 2 (fun x ↦ R x + c * P.strainRange.eta x) :=
       hRs.add (hFs.const_mul c)
     have ho : (fun x ↦ g.eta x - (R x + c * P.strainRange.eta x)) =O[𝓝[upperHalfPlane] 0]
@@ -486,8 +489,7 @@ theorem jets_of_linearizedOperator {G g : PerturbationState} {ψ : ℝ^2 → ℝ
         ((((sc 0).const_mul _).sub (sψ [1] (by norm_num))).mul (sG _ hGξ 0) |>.add
           ((((sc 1).const_mul _).add (sψ [0] (by norm_num))).mul (sG _ hGξ 1)))
     have hFs : IsSmoothToBoundary 2 P.strainRange.xi :=
-      ((((sθ' 1).const_mul 3).sub ((sc 0).mul (sθ'' 0 1))).add ((sc 1).mul (sθ'' 1 1))).congr
-        (P.strainRange_eqOn.2.2).symm
+      hP.isSmoothToBoundary_strainRange 2
     have hLs : IsSmoothToBoundary 2 (fun x ↦ R x + c * P.strainRange.xi x) :=
       hRs.add (hFs.const_mul c)
     have ho : (fun x ↦ g.xi x - (R x + c * P.strainRange.xi x)) =O[𝓝[upperHalfPlane] 0]

@@ -1,0 +1,5 @@
+{
+  "crossFuel": 500,
+  "crossHeadRoot": "1/65536",
+  "crossTailRoot": 65536
+}

@@ -12,12 +12,13 @@ public import EulerBlowup.Boundary.LocalTheory.WallLawHolder
 public import PDE.Fluid.HalfPlaneSystem.PersistenceMaximal
 
 /-!
-# Local well-posedness of axisymmetric Euler near the wall
+# Local well-posedness in wall coordinates
 
 ## Motivation
 
-Are the axisymmetric Euler equations with swirl locally well posed for Hölder data supported
-near the wall of the cylinder, with a continuation criterion? Chen and Hou use this in Part I,
+Are the inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder
+with a solid wall locally well posed for Hölder data in the axial reflection class supported
+near the wall, with a continuation criterion? Chen and Hou use this in Part I,
 Section 6; here it is a theorem (step 1 of the Euler outline, the local theory near the wall;
 question `bb-steps`).
 
@@ -74,7 +75,7 @@ open scoped NNReal ENNReal
 
 set_option linter.missingDocs true
 
-/-- **Local well-posedness of axisymmetric Euler near the wall**, Part I, Section 6: Hölder data
+/-- **Local well-posedness in the wall reflection class**, Part I, Section 6: Hölder data
 in the reflection class supported in a half-disc of radius below `1/16` at the wall point have a
 solution on a maximal life span, with slices in the class, a particle field, jointly continuous
 spatial derivatives and the continuation alternative, and solutions in the class are unique.

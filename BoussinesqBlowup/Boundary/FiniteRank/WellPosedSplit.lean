@@ -69,7 +69,8 @@ profile with `ᾱ₁ < 0` is enough.
   (all profiles with `P.Spec`; solutions as in the second item).
 * `admitsSplitOn_perturbation`: `FiniteRankData.AdmitsSplitOn` for the perturbation on `[0, t₀]`,
   from a separated representation of the vorticities of the modes and the continuity in time of
-  the velocity functionals and of three jets at the origin (all such solutions and data).
+  the velocity functionals and of the two jets `ω_xy(t, 0)`, `η_xy(t, 0)` at the origin (all such
+  solutions and data).
 * `isEnergyRegularOn_of_solution`: `IsEnergyRegularOn` on `[0, t₀]` for `W₁ = W - Ŵ₂`, from the
   differentiability of `W₁`, the near-field bounds of its time differences and the continuity of
   two jets at the origin; `continuousOn_energy₄_of_solution`: the continuity of `E₄` that follows
@@ -423,7 +424,7 @@ theorem integrableOn_strainKernel_mul_perturbation_omega {P : FrozenProfile} (hP
 /-- **The admissibility of the split for a well-posed solution** (`AdmitsSplitOn` for the
 full perturbation `W(t)` on `[0, t₀]` inside the life span). With a separated representation of
 the vorticities of the modes, it remains to know that the velocity functionals `aᵢ(ω(t))` and the
-jets `ω_xy(t, 0)`, `η_xy(t, 0)`, `ξ_xx(t, 0)` of the nonlinear functionals are continuous in time;
+jets `ω_xy(t, 0)`, `η_xy(t, 0)` of the two nonlinear functionals are continuous in time;
 the integrability of `f_* ω(t)` and the continuity of `c_ω(ω(t))` come from the solution. The
 split of an admissible history uses it through `admitsSplitOn_perturbation_of_jets`. Proof:
 `FiniteRankData.SeparatedVorticity.admitsSplitOn`; each nonlinear functional is `c_ω(ω(t))` times
@@ -436,8 +437,7 @@ theorem admitsSplitOn_perturbation {P : FrozenProfile} (hP : P.Spec) {D : Finite
     (hvel : ∀ i, ContinuousOn (fun t ↦ D.approx.functional i (perturbation P sol t).omega)
       (Icc 0 t₀))
     (hjet : ContinuousOn (fun t ↦ mixedDerivAtOrigin (perturbation P sol t).omega) (Icc 0 t₀) ∧
-      ContinuousOn (fun t ↦ mixedDerivAtOrigin (perturbation P sol t).eta) (Icc 0 t₀) ∧
-      ContinuousOn (fun t ↦ xxDerivAtOrigin (perturbation P sol t).xi) (Icc 0 t₀)) :
+      ContinuousOn (fun t ↦ mixedDerivAtOrigin (perturbation P sol t).eta) (Icc 0 t₀)) :
     D.AdmitsSplitOn P (perturbation P sol) (Icc 0 t₀) := by
   have hstrain := continuousOn_strainAtOrigin_perturbation_omega hP hreg ht₀ hodd hsupp
   refine R.admitsSplitOn (fun t ht ↦ ht.1) (fun l ↦ ?_) (fun k ↦ ?_) fun t ht ↦ ?_
@@ -446,8 +446,7 @@ theorem admitsSplitOn_perturbation {P : FrozenProfile} (hP : P.Spec) {D : Finite
     · exact hvel i
   · fin_cases k
     · exact (hstrain.mul hjet.1).add continuousOn_const
-    · exact (hstrain.mul hjet.2.1).add continuousOn_const
-    · exact (hstrain.mul hjet.2.2).add continuousOn_const
+    · exact (hstrain.mul hjet.2).add continuousOn_const
   · exact integrableOn_strainKernel_mul_perturbation_omega hP
       (hreg.vorticity_spatial_contDiff (Icc_subset_lifeSpan ht₀ ht)) (hodd t ht) (hsupp t ht)
 

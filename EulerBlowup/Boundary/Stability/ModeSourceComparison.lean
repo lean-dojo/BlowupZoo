@@ -27,8 +27,7 @@ error source `Ω(ω̂₂) - ω̂₂`, which they bound in `X₁` by `C_l S ‖|x
 vanishing of `ω̂₂` at the origin: `ω̂₂` may have a nonzero quadratic jet `x y` and need not lie in
 `X₁`.
 This file proves the field `modeSource` of `InnerComparisons`, the unweighted bound
-`‖Ω(ω̂₂) - ω̂₂‖_{X₁} ≤ K (δ + ν^{-γ})` under the bootstrap premise, from `P.Spec`, the bundle and
-the vorticity budgets of the modes:
+`‖Ω(ω̂₂) - ω̂₂‖_{X₁} ≤ K (δ + ν^{-γ})` under the bootstrap premise, from `P.Spec` and the bundle:
 
 * the one-order gain at the wall (`exists_sourceNorm_mainSource_sub_le_of_height`):
   `‖Ω(f) - f‖_{X₁} ≲ C_l (S ‖w₂ f‖ + ‖x₁ f‖_{X₁})` in the weighted class;
@@ -44,14 +43,13 @@ The bound is `O(δ)`; `ν^{-γ}` is not needed.
 * `exists_modeSourceComparison`: the field `modeSource` of `InnerComparisons`. There are `K ≥ 0`
   and `ν₁ ≥ 1` such that for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, split history and time `t` with the
   bootstrap premise on `[0, t]`, `‖Ω(ω̂₂) - ω̂₂‖_{X₁} ≤ K (δ + ν^{-γ})` (all profiles with
-  `P.Spec`, all data and budgets with the bundle, all budgets `b` with
-  `ModeVorticityCertificates D b`, all `χ`, `ν₂` and `γ`).
+  `P.Spec`, all data and budgets with the bundle, all `χ`, `ν₂` and `γ`).
 
 ## Relations
 
 The gain at the wall is `exists_sourceNorm_mainSource_sub_le_of_height`
 (`Velocity/MainTermsWeighted.lean`). The weighted class of `ω̂₂` is
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`) with
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`) with
 `SplitHistory.IsBootstrapTime.finiteRankPart_omega_le` (`InnerComparisons.lean`); the bound of
 `x₁ ω̂₂` and the supported rescaled stream of `ω̂₂` are
 `SplitHistory.exists_finiteRankPart_omega_le` and
@@ -61,14 +59,12 @@ field `modeSource`. No other module uses it.
 
 ## What stays open
 
-`ModeVorticityCertificates D b`, the time-integrated bounds of the vorticities of the modes in
-the weighted class, is a hypothesis (the field `modeVorticity` of `CylinderCertificates`); so
-are `P.Spec` and the bundle. The constants `K` and `ν₁` are not computed.
+`P.Spec` and the bundle are hypotheses. The constants `K` and `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.40)-(6.42), (6.92),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.40)-(6.42), (6.92),
   Section 6.4.9.
 -/
 
@@ -83,17 +79,17 @@ set_option linter.missingDocs true
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
-/-- **The field `modeSource` of `InnerComparisons`**, Part I, Section 6.4.9: from `P.Spec`, the
-bundle and the vorticity budgets of the modes, under the bootstrap premise on `[0, t]` the main
-source `Ω` of `ω̂₂` with the stream `φ - φ₁` satisfies `‖Ω(ω̂₂) - ω̂₂‖_{X₁} ≤ K (δ + ν^{-γ})`. It
-matters because the main part of the 3D velocity of `ω̂₂` minus its planar velocity is the planar
-velocity of this difference. Proof: on the closed upper half-plane `ω̂₂` is the difference of the
-even extensions of `ω` and `ω₁`, a supported source with radius `S' = 2 S(t) + 2 L + 1`, in the
-weighted class with `‖w₂ ω̂₂‖_{X₁}, |ω̂₂(y)|/|y| ≤ C_V` (`IsBootstrapTime.finiteRankPart_omega_le`)
-and with `‖x₁ ω̂₂‖_{X₁} ≤ C₁ C_V` (`exists_finiteRankPart_omega_le`); the one-order gain at the wall
+/-- **The field `modeSource` of `InnerComparisons`**, Part I, Section 6.4.9: from `P.Spec` and the
+bundle, under the bootstrap premise on `[0, t]` the main source `Ω` of `ω̂₂` with the stream
+`φ - φ₁` satisfies `‖Ω(ω̂₂) - ω̂₂‖_{X₁} ≤ K (δ + ν^{-γ})`. It matters because the main part of the
+3D velocity of `ω̂₂` minus its planar velocity is the planar velocity of this difference. Proof: on
+the closed upper half-plane `ω̂₂` is the difference of the even extensions of `ω` and `ω₁`, a
+supported source with radius `S' = 2 S(t) + 2 L + 1`, in the weighted class with
+`‖w₂ ω̂₂‖_{X₁}, |ω̂₂(y)|/|y| ≤ C_V` (`IsBootstrapTime.finiteRankPart_omega_le`) and with
+`‖x₁ ω̂₂‖_{X₁} ≤ C₁ C_V` (`exists_finiteRankPart_omega_le`); the one-order gain at the wall
 (`exists_sourceNorm_mainSource_sub_le_of_height`) gives `O(C_l (S' + C₁) C_V) ⊂ O(δ)`. -/
-theorem exists_modeSourceComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+theorem exists_modeSourceComparison (hP : P.Spec) (C : Certificates P D B)
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         sourceNorm (fun x ↦ mainSource (S.scale t) (S.finiteRankPart P D χ ν t).omega
@@ -103,7 +99,7 @@ theorem exists_modeSourceComparison (hP : P.Spec) (C : Certificates P D B) {b : 
   obtain ⟨C₁, Lh, hC₁, -, hU⟩ := SplitHistory.exists_finiteRankPart_omega_le C
   set L := max B.spaceTime.support 0 with hL
   have hL0 : 0 ≤ L := le_max_right _ _
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 1 (2 * (1 + L) / νw)) (le_max_left _ _)
   have hν₁1 : 1 ≤ ν₁ := (le_max_left _ _).trans hν₁
   set M := max CV 0 with hMdef
@@ -119,7 +115,7 @@ theorem exists_modeSourceComparison (hP : P.Spec) (C : Certificates P D B) {b : 
     have h := hδ.trans (inv_anti₀ (by positivity) ((le_max_right _ _).trans hν₁))
     rw [inv_div, le_div_iff₀ (by positivity)] at h
     linarith
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   obtain ⟨-, -, -, hcS', -, -, -⟩ := hS.remainder_omega_mem_weighted hP C hν0 ht.mem hEt
   obtain ⟨hIS₂, h₂⟩ := hS.isSupportedRescaledStream_finiteRankPart hP C hν0 ht.mem hEt
   set c := S.scale t with hcdef

@@ -9,6 +9,7 @@ module
 public import BoussinesqBlowup.Boundary.Stability.Margins
 public import BoussinesqBlowup.Boundary.Stability.NonlinearSupBounds
 import BoussinesqBlowup.Boundary.Stability.NonlinearTables
+import Upstream.PDEAtlas.Analysis.Integration.EnvelopeBudget
 
 /-!
 # The nonlinear tables for coefficients above their group bounds
@@ -25,7 +26,7 @@ bootstrap of 3D Euler, the Boussinesq bootstrap has `q = 1`; question `bb-steps`
 
 The hypotheses on the nonlinear tables (`NonlinearTableCertificates`,
 `FiniteRankNonlinearCertificates`, `NonlinearHolderCertificates`) are stated for a finite-rank part
-whose coefficients obey the group bounds `|a_m| ≤ c_m E_*` of Part I (5.88). The coefficients of
+whose coefficients obey the group bounds `|a_m| ≤ c_m E_*` of Part I (5.89). The coefficients of
 the 3D Euler split exceed these bounds by `O(δ)` relative to them (Part I, Section 6.4): they obey
 `|a_m| ≤ q c_m E_*` with `q = 1 + O(δ)`. This module states the hypotheses for such a state. The
 tables that are linear in the finite-rank part (its values, derivatives, strain flow, the velocity
@@ -33,7 +34,8 @@ of its stream) and the tables built from them by the formulas of `Interfaces/Non
 grow at most by the factor `q`; the tables of the finite-rank nonlinearity `N_{Ŵ₂}`, a product of
 the combined velocity and `Ŵ₂`, grow by `q²`. The other inputs (the velocity remainder of `ω₁`,
 the functionals `aᵢ(ω₁)` of the velocity approximation, the Poisson error, the strain bound and
-the local residual) do not involve the coefficients and stay as they are; all tables are
+the fixed local residual) do not involve the coefficients. The shared residual allowance grows
+by `q` to cover its evolving part. All tables are
 nonnegative, so the relaxed formulas are at most `q` (resp. `q²`) times the original ones.
 
 ## Main results
@@ -41,9 +43,8 @@ nonnegative, so the relaxed formulas are at most `q` (resp. `q²`) times the ori
 * `NonlinearTableBudget.scale`, `FiniteRankNonlinearBudget.scale`: all tables multiplied by `q`
   (constructions).
 * `ForcingBudget.relax`, `NonlinearHolderBudget.relax`: the state tables multiplied by `q`, the
-  tables of `N_{Ŵ₂}` by `q²`, the tables of the velocity remainder, the Poisson error and the local
-  residual unchanged (constructions).
-* `Certificates.nonlinearTables_relax`, `Certificates.finiteRankNonlinear_relax`,
+  tables of `N_{Ŵ₂}` by `q²`, and the shared two-point residual allowance by `q` (constructions).
+* `Certificates.nonlinearTables_relax` and
   `Certificates.nonlinearHolder_relax`: the three hypotheses for the relaxed budgets, with the
   stability tables of `Budgets.scaleNonlinear` for the factor `q²` (all profiles, data and
   budgets with the bundle `Certificates P D B`, all `q ≥ 1`).
@@ -51,8 +52,11 @@ nonnegative, so the relaxed formulas are at most `q` (resp. `q²`) times the ori
   domination by `ForcingBudget.scaleState (q²)` (all nonnegative forcing budgets).
 * `ForcingBudget.Dominates.scaleState_mono`: domination by `ForcingBudget.scaleState s` is
   monotone in `s > 0` (all forcing budgets, points of the quadrant).
-* `StrainCertificates.nonlinear_relax_le`: the nonlinear strain budget for the relaxed forcing
-  budget is at most `q² N_k` (all data with the hypothesis `StrainCertificates`).
+* `ForcingBudget.strainTransportBound_relax`: the transport bound of the relaxed forcing budget
+  is `q` times that of the budget.
+* `StrainBounds.joint_relax_le`: the nonlinear strain budget for the relaxed forcing
+  budget is at most `q² N_k` (all data with the hypothesis `StrainBounds`, nonnegative
+  forcing budgets with nonnegative strain-free ratio tables).
 
 ## Relations
 
@@ -67,7 +71,7 @@ field from the lemmas `..._relax_le` of this module on the envelopes.
 with the scaled budgets. For 3D Euler, `EulerBlowup/Boundary/Stability/PlanarTables.lean` and
 `EulerBlowup/Boundary/Stability/FarXiForcing.lean` use the three theorems,
 `EulerBlowup/Boundary/Stability/StrainForcingEstimate.lean` uses
-`StrainCertificates.nonlinear_relax_le`, and `EulerBlowup/Boundary/Stability/InnerInputs.lean`
+`StrainBounds.joint_relax_le`, and `EulerBlowup/Boundary/Stability/InnerInputs.lean`
 uses `ForcingBudget.Dominates.scaleState_mono`.
 
 ## What stays open
@@ -79,7 +83,7 @@ larger coefficients is within the relaxed tables is not proved in this module.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.88), (D.3), (D.14), Section 6.4.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.89), (D.3), (D.14), Section 6.4.
 -/
 
 @[expose] public noncomputable section
@@ -94,11 +98,12 @@ set_option linter.missingDocs true
 
 /-- The tables of the finite-mode velocity and of the segment maxima multiplied by `q`. -/
 def NonlinearTableBudget.scale (bn : NonlinearTableBudget) (q : ℝ) : NonlinearTableBudget where
+  toNonlinearTableInput := {
+    gradientMax := fun k x z ↦ q * bn.gradientMax k x z
+    derivativeMax := fun j n x z ↦ q * bn.derivativeMax j n x z }
   finiteVelocity f x := q * bn.finiteVelocity f x
   finiteVelocityIncrement f x z := q * bn.finiteVelocityIncrement f x z
   strainFlowIncrement j x z := q * bn.strainFlowIncrement j x z
-  gradientMax k x z := q * bn.gradientMax k x z
-  derivativeMax j n x z := q * bn.derivativeMax j n x z
 
 /-- The tables of the inputs of `N_{Ŵ₂}` multiplied by `q`. -/
 def FiniteRankNonlinearBudget.scale (bw : FiniteRankNonlinearBudget) (q : ℝ) :
@@ -109,27 +114,26 @@ def FiniteRankNonlinearBudget.scale (bw : FiniteRankNonlinearBudget) (q : ℝ) :
   strainFlow j x := q * bw.strainFlow j x
 
 /-- The forcing budget for coefficients at most `q` times their group bounds: the transport
-ratios, the strain-free gradient and the local residual operator multiplied by `q`, the
-finite-rank nonlinearity by `q²`, the tables of the velocity remainder of `ω₁` and of the Poisson
-error unchanged. -/
+ratios, the strain-free ratios, the strain-free gradient and the local residual operator
+multiplied by `q`, the finite-rank nonlinearity by `q²`, the tables of the velocity remainder of
+`ω₁` and of the Poisson error unchanged. -/
 def ForcingBudget.relax (bf : ForcingBudget) (q : ℝ) : ForcingBudget where
   vorticityVelocity := bf.vorticityVelocity
-  vorticityNonlocal := bf.vorticityNonlocal
   poissonVelocity := bf.poissonVelocity
   transportRatio j x := q * bf.transportRatio j x
+  strainFreeRatio j x := q * bf.strainFreeRatio j x
   strainFreeGradient j x := q * bf.strainFreeGradient j x
   finiteRankNonlinear i x := q ^ 2 * bf.finiteRankNonlinear i x
   residualOperator i x := q * bf.residualOperator i x
 
 /-- The nonlinear Hölder budget for coefficients at most `q` times their group bounds: the
-transport, stretching, residual-operator and velocity-increment tables multiplied by `q`, the
-finite-rank table by `q²`, the local-residual table unchanged. -/
+transport, stretching, common residual and velocity-increment tables multiplied by `q`, and
+the finite-rank table by `q²`. The physical profile is fixed. -/
 def NonlinearHolderBudget.relax (bh : NonlinearHolderBudget) (q : ℝ) : NonlinearHolderBudget where
   transport j x z := q * bh.transport j x z
   stretch j x z := q * bh.stretch j x z
   finiteRank j x z := q ^ 2 * bh.finiteRank j x z
-  localResidual := bh.localResidual
-  residualOperator j x z := q * bh.residualOperator j x z
+  residualPair j x z := q * bh.residualPair j x z
   velocityIncrement x z := q • bh.velocityIncrement x z
 
 section Projections
@@ -191,6 +195,10 @@ remainder of `ω₁`. -/
 @[simp] theorem ForcingBudget.relax_transportRatio (j : Fin 2) (x : ℝ^2) :
     (bf.relax q).transportRatio j x = q * bf.transportRatio j x := rfl
 
+/-- The table `strainFreeRatio` of the relaxed forcing budget is `q` times that of the budget. -/
+@[simp] theorem ForcingBudget.relax_strainFreeRatio (j : Fin 2) (x : ℝ^2) :
+    (bf.relax q).strainFreeRatio j x = q * bf.strainFreeRatio j x := rfl
+
 /-- The table `strainFreeGradient` of the relaxed forcing budget is `q` times that of the budget. -/
 @[simp] theorem ForcingBudget.relax_strainFreeGradient (k : Fin 3) (x : ℝ^2) :
     (bf.relax q).strainFreeGradient k x = q * bf.strainFreeGradient k x := rfl
@@ -223,14 +231,9 @@ relaxation leaves as they are. -/
 @[simp] theorem NonlinearHolderBudget.relax_finiteRank (j : Fin 3) (x z : ℝ^2) :
     (bh.relax q).finiteRank j x z = q ^ 2 * bh.finiteRank j x z := rfl
 
-/-- Relaxing a nonlinear Hölder budget does not change the table `localResidual`. -/
-@[simp] theorem NonlinearHolderBudget.relax_localResidual :
-    (bh.relax q).localResidual = bh.localResidual := rfl
-
-/-- The table `residualOperator` of the relaxed nonlinear Hölder budget is `q` times that of the
-budget. -/
-@[simp] theorem NonlinearHolderBudget.relax_residualOperator (j : Fin 3) (x z : ℝ^2) :
-    (bh.relax q).residualOperator j x z = q * bh.residualOperator j x z := rfl
+/-- Scaling the common budget by `q ≥ 1` covers the fixed profile and the relaxed response. -/
+@[simp] theorem NonlinearHolderBudget.relax_residualPair (j : Fin 3) (x z : ℝ^2) :
+    (bh.relax q).residualPair j x z = q * bh.residualPair j x z := rfl
 
 /-- The table `velocityIncrement` of the relaxed nonlinear Hölder budget is `q` times that of the
 budget. -/
@@ -240,7 +243,8 @@ budget. -/
 /-- Scaling the tables of the finite-mode velocity and of the segment maxima by `1` gives the budget
 back. -/
 @[simp] theorem NonlinearTableBudget.scale_one : bn.scale 1 = bn := by
-  cases bn; simp [NonlinearTableBudget.scale]
+  obtain ⟨⟨_, _⟩, _, _, _⟩ := bn
+  simp [NonlinearTableBudget.scale]
 
 /-- Scaling the tables of the inputs of `N_{Ŵ₂}` by `1` gives the budget back. -/
 @[simp] theorem FiniteRankNonlinearBudget.scale_one : bw.scale 1 = bw := by
@@ -286,12 +290,6 @@ theorem productBound_mul_left {r : ℝ} (hr : 0 ≤ r) (df fx fz dg gx gz : ℝ)
   unfold productBound
   rw [mul_min_of_nonneg _ _ hr, mul_min_of_nonneg _ _ hr]
   ring_nf
-
-/-- The modulus of the gap rate is positively homogeneous in the increment. -/
-theorem holderGapRateModulus_smul (i : Fin 3) (h e : ℝ^2) {q : ℝ} (hq : 0 ≤ q) :
-    holderGapRateModulus i h (q • e) = q * holderGapRateModulus i h e := by
-  simp only [holderGapRateModulus, PiLp.smul_apply, smul_eq_mul, abs_mul, abs_of_nonneg hq]
-  ring
 
 /-- The product estimate is positively homogeneous in the inputs of the second factor. -/
 theorem productBound_mul_right {r : ℝ} (hr : 0 ≤ r) (df fx fz dg gx gz : ℝ) :
@@ -393,24 +391,24 @@ private theorem finiteModeIncrementBase_nonneg (C : Certificates P D B) (f : Vel
 /-- **The finite-mode value for coefficients `q` times their bounds**: nonnegative and at most `q`
 times the value of the bundle. -/
 theorem finiteModeValue_scale_le (C : Certificates P D B) (hq : 1 ≤ q) (f : VelocityComponent)
-    {y : ℝ^2} (hy : y ∈ quadrant) :
+    {y : ℝ^2} (_hy : y ∈ quadrant) :
     0 ≤ (B.nonlinearTables.scale q).finiteModeValue B.velocity B.poissonError f y ∧
       (B.nonlinearTables.scale q).finiteModeValue B.velocity B.poissonError f y ≤
         q * B.nonlinearTables.finiteModeValue B.velocity B.poissonError f y := by
   have hA := C.finiteModeBase_nonneg f y
-  have hv := (C.nonlinearTables.finiteVelocity_ge f y hy).2
+  have hv : 0 ≤ B.nonlinearTables.finiteVelocity f y := ENNReal.toReal_nonneg
   simp only [NonlinearTableBudget.finiteModeValue, NonlinearTableBudget.scale_finiteVelocity]
   exact ⟨add_nonneg hA (mul_nonneg (zero_le_one.trans hq) hv), add_mul_le_mul_add hA hq⟩
 
 /-- **The finite-mode increment for coefficients `q` times their bounds**. -/
 theorem finiteModeIncrement_scale_le (C : Certificates P D B) (hq : 1 ≤ q)
-    (f : VelocityComponent) {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant)
-    (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
+    (f : VelocityComponent) {x z : ℝ^2} (_hx : x ∈ quadrant) (_hz : z ∈ quadrant)
+    (_hxz : x 0 ≤ z 0) (_hne : x ≠ z) :
     0 ≤ (B.nonlinearTables.scale q).finiteModeIncrement B.velocity B.poissonError f x z ∧
       (B.nonlinearTables.scale q).finiteModeIncrement B.velocity B.poissonError f x z ≤
         q * B.nonlinearTables.finiteModeIncrement B.velocity B.poissonError f x z := by
   have hA := C.finiteModeIncrementBase_nonneg f x z
-  have hv := (C.nonlinearTables.finiteVelocityIncrement_ge f x hx z hz hxz hne).2
+  have hv : 0 ≤ B.nonlinearTables.finiteVelocityIncrement f x z := ENNReal.toReal_nonneg
   simp only [NonlinearTableBudget.finiteModeIncrement,
     NonlinearTableBudget.scale_finiteVelocityIncrement]
   exact ⟨add_nonneg hA (mul_nonneg (zero_le_one.trans hq) hv), add_mul_le_mul_add hA hq⟩
@@ -438,17 +436,21 @@ theorem velocityEnvelope_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (g : V
 theorem weightedGradientIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (k : Fin 3)
     {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
     0 ≤ (B.nonlinearTables.scale q).weightedGradientIncrement B.velocity B.poissonError
+      (P.poissonLegPrice D.approx)
         (B.forcing.relax q) k x z ∧
       (B.nonlinearTables.scale q).weightedGradientIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx)
           (B.forcing.relax q) k x z ≤
-        q * B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError B.forcing k x
+        q * B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError
+          (P.poissonLegPrice D.approx) B.forcing k x
           z := by
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have hψx := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)).le
   have hψz := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)).le
   have hgx := (C.forcing_nonneg x hx).2.2.2.1 k
   have hgz := (C.forcing_nonneg z hz).2.2.2.1 k
-  have hR := remainderPathBound_nonneg B.velocity B.poissonError (gradientComponent k) x z
+  have hR := remainderPathBound_nonneg B.velocity
+    (P.poissonLegPrice D.approx) (gradientComponent k) x z
   obtain ⟨hI0, hI⟩ := C.finiteModeIncrement_scale_le hq (gradientComponent k) hx hz hxz hne
   obtain ⟨hVx0, hVx⟩ := C.finiteModeValue_scale_le hq (gradientComponent k) hx
   obtain ⟨hVz0, hVz⟩ := C.finiteModeValue_scale_le hq (gradientComponent k) hz
@@ -474,10 +476,13 @@ theorem weightedGradientIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ 
 theorem gradientIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (k : Fin 3)
     {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
     0 ≤ (B.nonlinearTables.scale q).gradientIncrement B.velocity B.poissonError
+      (P.poissonLegPrice D.approx)
         (B.forcing.relax q) k x z ∧
       (B.nonlinearTables.scale q).gradientIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx)
           (B.forcing.relax q) k x z ≤
-        q * B.nonlinearTables.gradientIncrement B.velocity B.poissonError B.forcing k x z := by
+        q * B.nonlinearTables.gradientIncrement B.velocity B.poissonError
+          (P.poissonLegPrice D.approx) B.forcing k x z := by
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have hψx := holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)
   have hψz := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)).le
@@ -490,8 +495,10 @@ theorem gradientIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (k : 
     (add_nonneg (div_nonneg hW0 hψx.le) (mul_nonneg (mul_nonneg (mul_nonneg hq0 hgz) hψz)
       (abs_nonneg _))), min_le_min (le_of_eq (by ring)) ?_⟩
   have h1 : (B.nonlinearTables.scale q).weightedGradientIncrement B.velocity B.poissonError
+    (P.poissonLegPrice D.approx)
       (B.forcing.relax q) k x z / holderWeight 0 x ≤
-      q * (B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError B.forcing k x z /
+      q * (B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx) B.forcing k x z /
         holderWeight 0 x) := by
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right hW hψx.le
@@ -541,8 +548,10 @@ bounds**. -/
 theorem transportRateIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (j : Fin 3)
     {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
     (B.nonlinearTables.scale q).transportRateIncrement B.velocity B.poissonError
+      (P.poissonLegPrice D.approx)
         (B.forcing.relax q) (B.finiteRankNonlinear.scale q) j x z ≤
-      q * B.nonlinearTables.transportRateIncrement B.velocity B.poissonError B.forcing
+      q * B.nonlinearTables.transportRateIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx) B.forcing
         B.finiteRankNonlinear j x z := by
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have hrv : ∀ f {y : ℝ^2}, y ∈ quadrant → 0 ≤ B.forcing.remainderValue f y := fun f y hy ↦
@@ -563,7 +572,7 @@ theorem transportRateIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q) 
     (abs_nonneg (weightRateCoefficient j l x)) (abs_nonneg (weightRateCoefficient j l z))
     hI hVx hVz (one_mul _).ge (one_mul _).ge (one_mul _).ge
   rw [mul_one] at hp
-  have hR := productBound_nonneg (remainderPathBound_nonneg B.velocity B.poissonError
+  have hR := productBound_nonneg (remainderPathBound_nonneg B.velocity (P.poissonLegPrice D.approx)
     (planarComponent l) x z) (hrv (planarComponent l) hx) (hrv (planarComponent l) hz)
     (abs_nonneg (remainderRateCoefficient j l x - remainderRateCoefficient j l z))
     (abs_nonneg (remainderRateCoefficient j l x)) (abs_nonneg (remainderRateCoefficient j l z))
@@ -607,10 +616,13 @@ theorem velocityFactorIncrement_relax_le (C : Certificates P D B) (hq : 1 ≤ q)
     {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z)
     (k : Fin 4) :
     0 ≤ (B.nonlinearTables.scale q).velocityFactorIncrement B.velocity B.poissonError
+      (P.poissonLegPrice D.approx)
         (B.forcing.relax q) (B.finiteRankNonlinear.scale q) j x z k ∧
       (B.nonlinearTables.scale q).velocityFactorIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx)
           (B.forcing.relax q) (B.finiteRankNonlinear.scale q) j x z k ≤
-        q * B.nonlinearTables.velocityFactorIncrement B.velocity B.poissonError B.forcing
+        q * B.nonlinearTables.velocityFactorIncrement B.velocity B.poissonError
+          (P.poissonLegPrice D.approx) B.forcing
           B.finiteRankNonlinear j x z k := by
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have hu : ∀ {y : ℝ^2}, y ∈ quadrant → 0 ≤ velocityHolderWeight y := fun hy ↦
@@ -714,6 +726,7 @@ theorem finiteRankEnvelope_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (j :
         (mul_nonneg hn (hdm 2 0)) (hr 2 hx).1 (hr 2 hz).1)
   have hterm : ∀ k : Fin 4,
       productBound ((B.nonlinearTables.scale q).velocityFactorIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx)
           (B.forcing.relax q) (B.finiteRankNonlinear.scale q) j x z k)
         (NonlinearTableBudget.velocityFactorValue (B.forcing.relax q)
           (B.finiteRankNonlinear.scale q) j x k)
@@ -723,6 +736,7 @@ theorem finiteRankEnvelope_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (j :
         (NonlinearTableBudget.stateFactorValue (B.finiteRankNonlinear.scale q) j x k)
         (NonlinearTableBudget.stateFactorValue (B.finiteRankNonlinear.scale q) j z k) ≤
       q * q * productBound (B.nonlinearTables.velocityFactorIncrement B.velocity B.poissonError
+        (P.poissonLegPrice D.approx)
           B.forcing B.finiteRankNonlinear j x z k)
         (NonlinearTableBudget.velocityFactorValue B.forcing B.finiteRankNonlinear j x k)
         (NonlinearTableBudget.velocityFactorValue B.forcing B.finiteRankNonlinear j z k)
@@ -740,7 +754,7 @@ theorem finiteRankEnvelope_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (j :
       (mul_nonneg hq0 (hsv k hz)) hI le_rfl le_rfl le_rfl le_rfl le_rfl
   have hsum := Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) ↦ hterm k
   rw [← Finset.mul_sum] at hsum
-  have hS := (C.nonlinearTables.strainFlowIncrement_ge j x hx z hz hxz hne).2
+  have hS : 0 ≤ B.nonlinearTables.strainFlowIncrement j x z := ENNReal.toReal_nonneg
   simp only [NonlinearTableBudget.finiteRankEnvelope,
     NonlinearTableBudget.scale_strainFlowIncrement]
   have hq2 : q * q = q ^ 2 := by ring
@@ -750,7 +764,8 @@ theorem finiteRankEnvelope_relax_le (C : Certificates P D B) (hq : 1 ≤ q) (j :
     have := mul_le_mul_of_nonneg_right (le_sq_of_one_le hq) (mul_nonneg ha hS)
     nlinarith
   calc _ ≤ holderFactor j x z * (q ^ 2 * (∑ k, productBound
-          (B.nonlinearTables.velocityFactorIncrement B.velocity B.poissonError B.forcing
+          (B.nonlinearTables.velocityFactorIncrement B.velocity B.poissonError
+            (P.poissonLegPrice D.approx) B.forcing
             B.finiteRankNonlinear j x z k)
           (NonlinearTableBudget.velocityFactorValue B.forcing B.finiteRankNonlinear j x k)
           (NonlinearTableBudget.velocityFactorValue B.forcing B.finiteRankNonlinear j z k)
@@ -773,25 +788,18 @@ its split. Proof: field by field; a table multiplied by `q ≥ 1` still dominate
 dominated, and each envelope with relaxed inputs is at most `q` or `q²` times the original. -/
 theorem nonlinearTables_relax (C : Certificates P D B) (hq : 1 ≤ q) :
     NonlinearTableCertificates P D B.velocity B.poissonError B.spaceTime (B.forcing.relax q)
-      (B.finiteRankNonlinear.scale q) (B.nonlinearHolder.relax q) (B.nonlinearTables.scale q) := by
+      (B.finiteRankNonlinear.scale q) ((B.nonlinearHolder P).relax q) (B.nonlinearTables.scale q)
+        := by
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have L := C.nonlinearTables
   have hup : ∀ {a : ENNReal} {b : ℝ}, a ≤ ENNReal.ofReal b → 0 ≤ b →
       a ≤ ENNReal.ofReal (q * b) ∧ 0 ≤ q * b := fun h hb ↦
     ⟨h.trans (ENNReal.ofReal_le_ofReal (le_mul_of_one_le_left hb hq)), mul_nonneg hq0 hb⟩
-  refine ⟨fun f x hx ↦ ?_, fun f x hx z hz hxz hne ↦ ?_, fun j x hx ↦ ?_,
-    fun j x hx z hz hxz hne ↦ ?_, fun k x hx z hz hxz hne y hy ↦ ?_,
-    fun j n x hx z hz hxz hne y hy ↦ ?_, fun k x hx ↦ ?_, fun l x hx ↦ ?_, fun x hx ↦ ?_,
-    fun x hx z hz hxz hne l ↦ ?_, fun j x hx z hz hxz hne ↦ ?_, fun j x hx z hz hxz hne ↦ ?_,
-    fun j x hx z hz hxz hne ↦ ?_⟩
-  -- the four tables of the finite-rank stream and of the strain flow: multiplied by `q ≥ 1`
-  · obtain ⟨h, h0⟩ := L.finiteVelocity_ge f x hx
-    exact hup h h0
-  · obtain ⟨h, h0⟩ := L.finiteVelocityIncrement_ge f x hx z hz hxz hne
-    exact hup h h0
+  refine ⟨⟨⟨fun j x hx ↦ ?_, fun k x hx z hz hxz hne y hy ↦ ?_,
+    fun j n x hx z hz hxz hne y hy ↦ ?_⟩, fun x hx ↦ ?_, fun x hx ↦ ?_,
+    fun k x hx ↦ ?_, fun l x hx ↦ ?_⟩, fun x hx z hz hxz hne l ↦ ?_,
+    fun j x hx z hz hxz hne ↦ ?_, fun j x hx z hz hxz hne ↦ ?_, fun j x hx z hz hxz hne ↦ ?_⟩
   · obtain ⟨h, h0⟩ := L.strainFlow_ge j x hx
-    exact hup h h0
-  · obtain ⟨h, h0⟩ := L.strainFlowIncrement_ge j x hx z hz hxz hne
     exact hup h h0
   -- the segment maxima of the gradient tables and of the derivatives of `Ŵ₂`
   · rw [ForcingBudget.relax_strainFreeGradient, NonlinearTableBudget.scale_gradientMax]
@@ -803,6 +811,17 @@ theorem nonlinearTables_relax (C : Certificates P D B) (hq : 1 ≤ q) :
       mul_nonneg energyThreshold_nonneg (Finset.sum_nonneg fun m _ ↦
         mul_nonneg (C.coefficient_nonneg m) (C.spaceTime.derivative_nonneg m j _ y))
     exact h.trans (le_mul_of_one_le_left (h0.trans h) hq)
+  · intro axis
+    simp only [ForcingBudget.relax_transportRatio, ForcingBudget.relax_strainFreeGradient,
+      FiniteRankNonlinearBudget.scale_velocity, mul_div_assoc]
+    exact (L.transportRatio_ge x hx axis).scale (zero_lt_one.trans_le hq)
+      (add_mul_le_mul_add P.strainBound_nonneg hq)
+      (fun _ _ ↦ add_mul_le_mul_add P.strainBound_nonneg hq)
+  · intro axis
+    simp only [ForcingBudget.relax_strainFreeRatio, ForcingBudget.relax_strainFreeGradient,
+      FiniteRankNonlinearBudget.scale_velocity, mul_div_assoc]
+    exact (L.strainFreeRatio_ge x hx axis).scale (zero_lt_one.trans_le hq) le_rfl
+      (fun _ _ ↦ le_rfl)
   -- the velocity envelope against the gradient and velocity tables
   · rw [ForcingBudget.relax_strainFreeGradient]
     exact (C.velocityEnvelope_relax_le hq _ hx).trans
@@ -810,30 +829,6 @@ theorem nonlinearTables_relax (C : Certificates P D B) (hq : 1 ≤ q) :
   · rw [FiniteRankNonlinearBudget.scale_velocity]
     exact (C.velocityEnvelope_relax_le hq _ hx).trans
       (mul_le_mul_of_nonneg_left (L.velocity_ge l x hx) hq0)
-  -- the transport ratios: the strain bound is not relaxed, the rest grows by `q`
-  · have ha := P.strainBound_nonneg
-    obtain ⟨h₀, h₁⟩ := L.transportRatio_ge x hx
-    simp only [ForcingBudget.relax_transportRatio, ForcingBudget.relax_strainFreeGradient,
-      FiniteRankNonlinearBudget.scale_velocity]
-    constructor
-    · rcases h₀ with h | h
-      · left
-        rw [mul_div_assoc]
-        have := add_mul_le_mul_add (b := B.finiteRankNonlinear.velocity 0 x / x 0) ha hq
-        nlinarith
-      · right
-        intro s hs
-        have := add_mul_le_mul_add (b := B.forcing.strainFreeGradient 0 !₂[s * x 0, x 1]) ha hq
-        nlinarith [h s hs]
-    · rcases h₁ with h | h
-      · left
-        rw [mul_div_assoc]
-        have := add_mul_le_mul_add (b := B.finiteRankNonlinear.velocity 1 x / x 1) ha hq
-        nlinarith
-      · right
-        intro s hs
-        have := add_mul_le_mul_add (b := B.forcing.strainFreeGradient 0 !₂[x 0, s * x 1]) ha hq
-        nlinarith [h s hs]
   -- the four Hölder pieces: velocity increments, stretching, transport and finite rank
   · rw [NonlinearHolderBudget.relax_velocityIncrement, PiLp.smul_apply, smul_eq_mul]
     exact (B.nonlinearTables.velocityIncrementEnvelope_scale_le P B.finiteRankNonlinear hq l x
@@ -848,55 +843,12 @@ theorem nonlinearTables_relax (C : Certificates P D B) (hq : 1 ≤ q) :
     exact (C.finiteRankEnvelope_relax_le hq j hx hz hxz hne).trans
       (mul_le_mul_of_nonneg_left (L.holderFiniteRank_ge j x hx z hz hxz hne) (sq_nonneg q))
 
-/-- **The finite-rank nonlinearity link for coefficients `q` times their group bounds**: the
-formula (D.3), lines 5-7, with the relaxed inputs is at most `q²` times the original one. Proof:
-each term of the formula contains at most two relaxed tables as factors, and `q ≤ q²`. -/
-theorem finiteRankNonlinear_relax (C : Certificates P D B) (hq : 1 ≤ q) :
-    FiniteRankNonlinearCertificates P (B.forcing.relax q) (B.finiteRankNonlinear.scale q) := by
-  refine ⟨fun i x hx ↦ ?_⟩
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
-  set a : ℝ := scalarScale 2 * energyThreshold + |P.poissonStrain| with ha_def
-  have ha : 0 ≤ a := add_nonneg (mul_nonneg (by norm_num [scalarScale]) energyThreshold_nonneg)
-    (abs_nonneg _)
-  have hg := (C.forcing_nonneg x hx).2.2.2.1
-  have hv := fun l ↦ C.finiteRankVelocity_nonneg l hx
-  have hr := fun j ↦ (C.range_nonneg j hx).1
-  have hd := fun j ↦ (C.range_nonneg j hx).2
-  have hm := fun j ↦ (C.nonlinearTables.strainFlow_ge j x hx).2
-  have hφ := (decayWeight_pos i hx).le
-  have hb : (B.finiteRankNonlinear.scale q).bound (B.forcing.relax q) a i x ≤
-      q ^ 2 * B.finiteRankNonlinear.bound B.forcing a i x := by
-    have hq2 : q ≤ q ^ 2 := le_sq_of_one_le hq
-    have key : ∀ m : ℝ, 0 ≤ m → a * (q * m) ≤ q ^ 2 * (a * m) := fun m hm0 ↦ by
-      have := mul_le_mul_of_nonneg_right hq2 (mul_nonneg ha hm0)
-      nlinarith
-    fin_cases i <;>
-      simp only [FiniteRankNonlinearBudget.bound, finiteRankNonlinearBound, Fin.zero_eta,
-        Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
-        ForcingBudget.relax_strainFreeGradient, FiniteRankNonlinearBudget.scale_velocity,
-        FiniteRankNonlinearBudget.scale_range, FiniteRankNonlinearBudget.scale_rangeDeriv,
-        FiniteRankNonlinearBudget.scale_strainFlow]
-    · have := key _ (hm 0)
-      nlinarith
-    · have := key _ (hm 1)
-      nlinarith
-    · have := key _ (hm 2)
-      nlinarith
-  rw [ForcingBudget.relax_finiteRankNonlinear]
-  calc (B.finiteRankNonlinear.scale q).bound (B.forcing.relax q) a i x * decayWeight i x
-      ≤ q ^ 2 * B.finiteRankNonlinear.bound B.forcing a i x * decayWeight i x :=
-        mul_le_mul_of_nonneg_right hb hφ
-    _ = q ^ 2 * (B.finiteRankNonlinear.bound B.forcing a i x * decayWeight i x) := by ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left (C.finiteRankNonlinear.finiteRankNonlinear i x hx)
-        (sq_nonneg q)
-
 /-- **The nonlinear Hölder link for coefficients `q` times their group bounds**: the relaxed
 Hölder budget is dominated by the nonlinear Hölder tables multiplied by `q²`. Proof: each piece
 of the relaxed budget is at most `q²` times the piece of the bundle, because `q ≤ q²` and the
 pieces are nonnegative. -/
 theorem nonlinearHolder_relax (C : Certificates P D B) (hq : 1 ≤ q) :
-    NonlinearHolderCertificates (B.nonlinearHolder.relax q)
+    NonlinearHolderCertificates ((B.nonlinearHolder P).relax q)
       (B.stability.scaleNonlinear (q ^ 2)) := by
   refine ⟨fun j x hx z hz hxz hne ↦ ?_⟩
   have hq0 : 0 ≤ q := zero_le_one.trans hq
@@ -908,48 +860,53 @@ theorem nonlinearHolder_relax (C : Certificates P D B) (hq : 1 ≤ q) :
     (L.holderStretch_ge j x hx z hz hxz hne)
   have hF := (C.finiteRankEnvelope_nonneg j hx hz hxz hne).trans
     (L.holderFiniteRank_ge j x hx z hz hxz hne)
-  have hL := (mul_nonneg (by fin_cases j <;> norm_num [holderScale] : (0 : ℝ) ≤ holderScale j)
-    (le_max_right _ _)).trans (C.holderLocalResidual_ge j x hx z hz hxz hne)
-  have hR := (C.holderResidualOperator_ge j x hx z hz hxz hne).2
-  have hK := mul_nonneg (holderGapRateModulus_nonneg j (x - z) (B.nonlinearHolder.velocityIncrement
+  have hR : 0 ≤ (B.nonlinearHolder P).residualPair j x z :=
+    (C.holderResidualEdge j x hx z hz hxz hne).nonneg C.coefficient_nonneg
+  have hK := mul_nonneg (holderGapRateModulus_nonneg j (x - z) ((B.nonlinearHolder
+    P).velocityIncrement
     x z)) energyThreshold_nonneg
   have hb := C.nonlinearHolder.nonlinearHolder j x hx z hz hxz hne
-  have e : (B.nonlinearHolder.relax q).bound j x z ≤ q ^ 2 * B.nonlinearHolder.bound j x z := by
+  have e : ((B.nonlinearHolder P).relax q).bound j x z ≤
+      q ^ 2 * (B.nonlinearHolder P).bound j x z := by
     simp only [NonlinearHolderBudget.bound, NonlinearHolderBudget.relax_transport,
       NonlinearHolderBudget.relax_stretch, NonlinearHolderBudget.relax_finiteRank,
-      NonlinearHolderBudget.relax_localResidual, NonlinearHolderBudget.relax_residualOperator,
+      NonlinearHolderBudget.relax_residualPair,
       NonlinearHolderBudget.relax_velocityIncrement, holderGapRateModulus_smul j _ _ hq0]
     have h1 := mul_le_mul_of_nonneg_right hq2 hT
     have h2 := mul_le_mul_of_nonneg_right hq2 hK
     have h3 := mul_le_mul_of_nonneg_right hq2 hS
-    have h4 := le_mul_of_one_le_left hL (one_le_pow₀ hq : (1 : ℝ) ≤ q ^ 2)
     have h5 := mul_le_mul_of_nonneg_right hq2 hR
     nlinarith
   exact e.trans (mul_le_mul_of_nonneg_left hb (sq_nonneg q))
 
 end Certificates
 
-/-- **Domination by the relaxed forcing budget gives domination by the scaled forcing budget**:
-the relaxed budget multiplies the state tables by `q` or `q²`, both at most `s` for `q ≥ 1` and
-`q² ≤ s`, and the tables are nonnegative. -/
-theorem ForcingBudget.Dominates.scaleState_of_relax {bf : ForcingBudget} (hn : bf.Nonneg)
-    {P : FrozenProfile} {A : VelocityApproximation} {W₂ R : PerturbationState} {ψ : ℝ^2 → ℝ}
-    {x : ℝ^2} (hx : x ∈ quadrant) {q s : ℝ} (hq : 1 ≤ q) (hs : q ^ 2 ≤ s)
-    (h : (bf.relax q).Dominates P A W₂ R ψ x) : (bf.scaleState s).Dominates P A W₂ R ψ x := by
-  obtain ⟨-, -, htr, hsg, hfr, -⟩ := hn x hx
-  have hqs : q ≤ s := (le_sq_of_one_le hq).trans hs
-  have up : ∀ {v b : ℝ}, 0 ≤ b → v ≤ q * b → v ≤ s * b := fun hb h ↦
-    h.trans (mul_le_mul_of_nonneg_right hqs hb)
-  obtain ⟨hp, ⟨h0, h1⟩, ⟨g0, g1, g2⟩, hN, hR⟩ := h
-  exact ⟨hp, ⟨up (htr 0) h0, up (htr 1) h1⟩, ⟨up (hsg 0) g0, up (hsg 1) g1, up (hsg 2) g2⟩,
-    fun i ↦ (hN i).trans (mul_le_mul_of_nonneg_right hs (hfr i).1),
-    fun i ↦ up (hfr i).2 (hR i)⟩
-
 /-- A bound `0 ≤ a ≤ s T` with `s > 0` holds with every larger `s`. -/
 private theorem le_mul_of_le_mul_of_le {a s s' T : ℝ} (h : a ≤ s * T) (ha : 0 ≤ a) (hs : 0 < s)
     (hss : s ≤ s') : a ≤ s' * T := by
   have hT : 0 ≤ T := le_of_mul_le_mul_left (by rw [mul_zero]; linarith) hs
   exact h.trans (mul_le_mul_of_nonneg_right hss hT)
+
+/-- **Domination by the relaxed forcing budget gives domination by the scaled forcing budget**:
+the relaxed budget multiplies the state tables by `q` or `q²`, both at most `s` for `q ≥ 1` and
+`q² ≤ s`, and the tables are nonnegative (the strain-free ratios because they bound absolute
+values). -/
+theorem ForcingBudget.Dominates.scaleState_of_relax {bf : ForcingBudget} (hn : bf.Nonneg)
+    {P : FrozenProfile} {A : VelocityApproximation} {W₂ R : PerturbationState} {ψ : ℝ^2 → ℝ}
+    {x : ℝ^2} (hx : x ∈ quadrant) {q s : ℝ} (hq : 1 ≤ q) (hs : q ^ 2 ≤ s)
+    (h : (bf.relax q).Dominates P A W₂ R ψ x) : (bf.scaleState s).Dominates P A W₂ R ψ x := by
+  obtain ⟨-, -, htr, hsg, hfr⟩ := hn x hx
+  have hqs : q ≤ s := (le_sq_of_one_le hq).trans hs
+  have hq0 : 0 < q := zero_lt_one.trans_le hq
+  have up : ∀ {v b : ℝ}, 0 ≤ b → v ≤ q * b → v ≤ s * b := fun hb h ↦
+    h.trans (mul_le_mul_of_nonneg_right hqs hb)
+  obtain ⟨hp, ⟨h0, h1⟩, ⟨r0, r1⟩, ⟨g0, g1, g2⟩, hN, hR⟩ := h
+  exact ⟨hp, ⟨up (htr 0) h0, up (htr 1) h1⟩,
+    ⟨le_mul_of_le_mul_of_le r0 (abs_nonneg _) hq0 hqs,
+      le_mul_of_le_mul_of_le r1 (abs_nonneg _) hq0 hqs⟩,
+    ⟨up (hsg 0) g0, up (hsg 1) g1, up (hsg 2) g2⟩,
+    fun i ↦ (hN i).trans (mul_le_mul_of_nonneg_right hs (hfr i).1),
+    fun i ↦ up (hfr i).2 (hR i)⟩
 
 /-- **Domination by the scaled tables is monotone in the scale** `s > 0` at a point of the
 quadrant: the scaled tables bound absolute values, so they are nonnegative. -/
@@ -961,6 +918,8 @@ theorem ForcingBudget.Dominates.scaleState_mono {bf : ForcingBudget} {P : Frozen
   poissonVelocity := h.poissonVelocity
   transportRatio := ⟨le_mul_of_le_mul_of_le h.transportRatio.1 (abs_nonneg _) hs hss,
     le_mul_of_le_mul_of_le h.transportRatio.2 (abs_nonneg _) hs hss⟩
+  strainFreeRatio := ⟨le_mul_of_le_mul_of_le h.strainFreeRatio.1 (abs_nonneg _) hs hss,
+    le_mul_of_le_mul_of_le h.strainFreeRatio.2 (abs_nonneg _) hs hss⟩
   strainFreeGradient := ⟨le_mul_of_le_mul_of_le h.strainFreeGradient.1 (abs_nonneg _) hs hss,
     le_mul_of_le_mul_of_le h.strainFreeGradient.2.1 (abs_nonneg _) hs hss,
     le_mul_of_le_mul_of_le h.strainFreeGradient.2.2 (abs_nonneg _) hs hss⟩
@@ -971,15 +930,26 @@ theorem ForcingBudget.Dominates.scaleState_mono {bf : ForcingBudget} {P : Frozen
 
 /-! ### The strain budgets for the relaxed forcing budget -/
 
+/-- The transport bound of the relaxed forcing budget is `q` times that of the budget: it is
+positively homogeneous in all the ratio tables together. -/
+theorem ForcingBudget.strainTransportBound_relax (bf : ForcingBudget) {q : ℝ} (hq : 0 ≤ q)
+    (k : Fin 4) (y : ℝ^2) :
+    (bf.relax q).strainTransportBound k y = q * bf.strainTransportBound k y := by
+  unfold ForcingBudget.strainTransportBound
+  split_ifs <;> simp only [ForcingBudget.relax_transportRatio, ForcingBudget.relax_strainFreeRatio]
+  · ring
+  · rw [← mul_add, PDE.Analysis.boxStripSupport_scale hq]
+
 /-- **The nonlinear strain integrand of the relaxed forcing budget** is at most `q²` times the
 integrand of the budget: it is linear in the transport, gradient and residual-operator tables
 (multiplied by `q`) and in the finite-rank table (multiplied by `q²`), and the local residual
-budget is nonnegative. -/
+budget and the strain-free ratio tables are nonnegative. -/
 theorem strainNonlinearIntegrand_relax_le {P : FrozenProfile} {A : VelocityApproximation}
     {r : ResidualBudget} (hR : ResidualCertificates P A r) {bf : ForcingBudget}
-    (hn : bf.Nonneg) {q : ℝ} (hq : 1 ≤ q) (k : Fin 4) {y : ℝ^2} (hy : y ∈ quadrant) :
+    (hn : bf.Nonneg) (hs : ∀ y ∈ quadrant, ∀ j, 0 ≤ bf.strainFreeRatio j y) {q : ℝ} (hq : 1 ≤ q)
+    (k : Fin 4) {y : ℝ^2} (hy : y ∈ quadrant) :
     strainNonlinearIntegrand r (bf.relax q) k y ≤ q ^ 2 * strainNonlinearIntegrand r bf k y := by
-  obtain ⟨-, -, htr, hsg, hfr, -⟩ := hn y hy
+  obtain ⟨-, -, htr, hsg, hfr⟩ := hn y hy
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   have hq2 : q ≤ q ^ 2 := le_sq_of_one_le hq
   have h1q2 : 1 ≤ q ^ 2 := one_le_pow₀ hq
@@ -989,19 +959,17 @@ theorem strainNonlinearIntegrand_relax_le {P : FrozenProfile} {A : VelocityAppro
   have hE : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hφ := (decayWeight_pos (Fin.castSucc j) hy).le
   have hφM := fun i ↦ (strainWeight_pos i hy).le
-  set h : ℝ^2 → ℝ := fun z ↦ strainCutoff k z * strainKernel z
   set w := |strainCutoff k y * strainKernel y|
   have hw : 0 ≤ w := abs_nonneg _
-  set a₀ := |y 0 * ∂[0] h y|
-  set a₁ := |y 1 * ∂[1] h y|
+  have hT : 0 ≤ bf.strainTransportBound k y :=
+    ForcingBudget.strainTransportBound_nonneg htr (hs y hy)
   have hpi : (0 : ℝ) ≤ 4 / Real.pi := by positivity
   have key : ∀ {u v : ℝ}, 0 ≤ v → u ≤ q * v → u ≤ q ^ 2 * v := fun hv h ↦
     h.trans (mul_le_mul_of_nonneg_right hq2 hv)
-  have t1 : energyThreshold * (q * bf.transportRatio 0 y * a₀ + q * bf.transportRatio 1 y * a₁) /
-      strainWeight (Fin.castSucc j) y ≤ q ^ 2 * (energyThreshold * (bf.transportRatio 0 y * a₀ +
-        bf.transportRatio 1 y * a₁) / strainWeight (Fin.castSucc j) y) := by
-    refine key (div_nonneg (mul_nonneg hE (add_nonneg (mul_nonneg (htr 0) (abs_nonneg _))
-      (mul_nonneg (htr 1) (abs_nonneg _)))) (hφM _)) (le_of_eq ?_)
+  have t1 : energyThreshold * (q * bf.strainTransportBound k y) /
+      strainWeight (Fin.castSucc j) y ≤ q ^ 2 * (energyThreshold * bf.strainTransportBound k y /
+        strainWeight (Fin.castSucc j) y) := by
+    refine key (div_nonneg (mul_nonneg hE hT) (hφM _)) (le_of_eq ?_)
     ring
   have t2 : w * ((r.decay (Fin.castSucc j) y + q ^ 2 * bf.finiteRankNonlinear (Fin.castSucc j) y +
       q * bf.residualOperator (Fin.castSucc j) y) / decayWeight (Fin.castSucc j) y) ≤
@@ -1026,47 +994,27 @@ theorem strainNonlinearIntegrand_relax_le {P : FrozenProfile} {A : VelocityAppro
       (div_nonneg (mul_nonneg hE (hsg 1)) (hφM 2)))) (le_of_eq ?_)
     ring
   unfold strainNonlinearIntegrand
-  simp only [ForcingBudget.relax_transportRatio, ForcingBudget.relax_finiteRankNonlinear,
-    ForcingBudget.relax_residualOperator, ForcingBudget.relax_strainFreeGradient]
+  simp only [ForcingBudget.strainTransportBound_relax _ hq0,
+    ForcingBudget.relax_finiteRankNonlinear, ForcingBudget.relax_residualOperator,
+    ForcingBudget.relax_strainFreeGradient]
   split_ifs with hj
   · rw [add_zero, add_zero]
     nlinarith [mul_le_mul_of_nonneg_left (add_le_add t1 t2) hpi]
   · nlinarith [mul_le_mul_of_nonneg_left (add_le_add (add_le_add t1 t2) t3) hpi]
 
-/-- **The nonlinear strain budget for the relaxed forcing budget**: under the strain
-certificates of `bf`, the constant and the integral of the relaxed nonlinear integrand are at most
-`q² N_k`. -/
-theorem StrainCertificates.nonlinear_relax_le {P : FrozenProfile} {D : FiniteRankData}
+/-- Scaling the nonlinear tables by `q` costs at most `q²` times the joint price, including
+the origin multiplier; the linear density uses the unchanged remainder tables. -/
+theorem StrainBounds.joint_relax_le {P : FrozenProfile} {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
-    {bf : ForcingBudget} (hS : StrainCertificates P D lbar bs br bt bf)
-    (hR : ResidualCertificates P D.approx br) (hn : bf.Nonneg) {q : ℝ} (hq : 1 ≤ q) (k : Fin 4) :
-    ENNReal.ofReal (strainEnergyScale k *
-        (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) +
-      ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand br (bf.relax q) k y) ≤
-      ENNReal.ofReal (q ^ 2 * bs.strainNonlinear k) := by
-  have hq2 : (0 : ℝ) ≤ q ^ 2 := sq_nonneg q
-  have h1 : ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand br (bf.relax q) k y) ≤
-      ENNReal.ofReal (q ^ 2) *
-        ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand br bf k y) := by
-    rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    refine setLIntegral_mono' isOpen_quadrant.measurableSet fun y hy ↦ ?_
-    rw [← ENNReal.ofReal_mul hq2]
-    exact ENNReal.ofReal_le_ofReal (strainNonlinearIntegrand_relax_le hR hn hq k hy)
-  have h2 : ENNReal.ofReal (strainEnergyScale k *
+    {bf : ForcingBudget} (hS : StrainBounds P D lbar bs br bt bf)
+    (hR : ResidualCertificates P D.approx br) (hn : bf.Nonneg)
+    (hs : ∀ y ∈ quadrant, ∀ j, 0 ≤ bf.strainFreeRatio j y) {q : ℝ} (hq : 1 ≤ q) (k : Fin 4) :
+    (∫⁻ y in quadrant, ENNReal.ofReal (P.strainLinearIntegrand (bf.relax q) k y +
+      strainNonlinearIntegrand br (bf.relax q) k y)) + ENNReal.ofReal (strainEnergyScale k *
       (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) ≤
-      ENNReal.ofReal (q ^ 2) * ENNReal.ofReal (strainEnergyScale k *
-        (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) :=
-    le_mul_of_one_le_left zero_le (by
-      rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal (one_le_pow₀ hq))
-  calc _ ≤ ENNReal.ofReal (q ^ 2) * ENNReal.ofReal (strainEnergyScale k *
-          (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) +
-        ENNReal.ofReal (q ^ 2) *
-          ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand br bf k y) := add_le_add h2 h1
-    _ = ENNReal.ofReal (q ^ 2) * (ENNReal.ofReal (strainEnergyScale k *
-          (scalarScale 2 * energyThreshold + |P.poissonStrain|) * energyThreshold) +
-        ∫⁻ y in quadrant, ENNReal.ofReal (strainNonlinearIntegrand br bf k y)) := by ring
-    _ ≤ ENNReal.ofReal (q ^ 2) * ENNReal.ofReal (bs.strainNonlinear k) :=
-        mul_le_mul' le_rfl (hS.nonlinear_le k)
-    _ = _ := (ENNReal.ofReal_mul hq2).symm
+      ENNReal.ofReal (q ^ 2 * (bs.strainLinear k + bs.strainNonlinear k)) := by
+  apply PDE.Analysis.lintegral_joint_relax_le (one_le_pow₀ hq) _ (hS.joint_le k)
+  filter_upwards [ae_restrict_mem (μ := volume) isOpen_quadrant.measurableSet] with y hy
+  exact strainNonlinearIntegrand_relax_le hR hn hs hq k hy
 
 end Boussinesq.BoundaryBlowup

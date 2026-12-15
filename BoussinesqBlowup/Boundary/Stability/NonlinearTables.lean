@@ -17,6 +17,7 @@ public import BoussinesqBlowup.Boundary.Stability.HolderLinear
 public import BoussinesqBlowup.Boundary.Stability.NonlinearHolderForcing
 import BoussinesqBlowup.Boundary.Analysis.HolderGap
 import BoussinesqBlowup.Boundary.Stability.RemainderTables
+import BoussinesqBlowup.Boundary.Stability.AxisMean.Formal.Stream
 import PDE.Analysis.Calculus.HalfSpaceGluing
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
 
@@ -29,7 +30,7 @@ Why are the nonlinear terms within their tables? (step 4 of the outline, questio
 
 ## The idea
 
-Part I (5.103)-(5.114) and Appendix D.1 bound these terms through the split (5.92) `Ũ = U_A + U_FM`
+Part I (5.104)-(5.115) and Appendix D.1 bound these terms through the split (5.93) `Ũ = U_A + U_FM`
 of the strain-free velocity and the product estimates of Supplementary material I, Sections 8.2-8.5.
 With `E₄ ≤ E_*` at one time, each piece is within its envelope of `Interfaces/NonlinearTables.lean`.
 
@@ -38,7 +39,8 @@ With `E₄ ≤ E_*` at one time, each piece is within its envelope of `Interface
 * `NonlinearTableInputs`: the velocity hypotheses; `NonlinearTableState`: the facts at one time
   (`E₄ ≤ E_*`, the split stream `ψ = ψ₁ + Ψ̂₂`, the bounds of `Ψ̂₂` and of `Ŵ₂`) (definitions).
 * At one point (all states): `NonlinearTableState.abs_strainFreePart_le`,
-  `abs_strainFreeGradient_le`, `abs_strainFreeVelocity_le`, `abs_transportRatio_le`.
+  `abs_strainFreeGradient_le`, `abs_strainFreeVelocity_le`, `abs_transportRatio_le`,
+  `abs_strainFreeRatio_le`.
 * At two points (all states): `abs_strainFreeVelocity_sub_le`, `abs_modifiedVelocity_sub_le`,
   `holderStretch_le` (D.14c), `holderTransport_le` (D.14b), `holderFiniteRank_le` (D.14d)-(D.14e).
 
@@ -54,7 +56,7 @@ The pointwise inequalities are in `Stability/NonlinearHolderBounds.lean` and
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.92)-(5.114), Appendix D.1, and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.93)-(5.115), Appendix D.1, and
   its Supplementary material I, Sections 8.1-8.5.
 -/
 
@@ -70,7 +72,7 @@ set_option linter.missingDocs true
 /-- **The velocity hypotheses of the nonlinear tables**: the velocity certificates of Part II, Lemma
 2.3 with `γ ≤ (1/τ₁, g₁(0, 1)/τ₁)`, the coefficient table of the velocity remainder under `E₃ ≤ E`
 (Part I (5.60)-(5.61)), nonnegative functional bounds, the Poisson-error certificates and the bound
-of `u_A(ε̄₁)` by the forcing table (5.95): `Certificates.nonlinearTableInputs` in the bundle. -/
+of `u_A(ε̄₁)` by the forcing table (5.96): `Certificates.nonlinearTableInputs` in the bundle. -/
 structure NonlinearTableInputs (P : FrozenProfile) (A : VelocityApproximation)
     (v : VelocityBudget A) (e : PoissonErrorBudget v) (bf : ForcingBudget) : Prop where
   /-- The velocity certificates. -/
@@ -88,10 +90,6 @@ structure NonlinearTableInputs (P : FrozenProfile) (A : VelocityApproximation)
   poissonVelocity : ∀ g, ∀ y ∈ quadrant,
     |g.supWeight y * A.remainder P.poissonErrorRemainder P.poissonErrorRemainderStream g y| ≤
       bf.poissonVelocity g y
-  /-- The localized Hölder bound of the weighted remainder of the Poisson error. -/
-  poissonHolder : ∀ f i, ∀ a ∈ quadrant, ∀ c ∈ quadrant, a i.rev = c i.rev → a ≠ c →
-    |P.poissonVelocityRemainder A f a - P.poissonVelocityRemainder A f c| ≤
-      poissonQuotientBound v e f i a c * ‖a - c‖ ^ (1 / 2 : ℝ)
 
 /-- **The facts at one time of the bootstrap that the nonlinear tables use**, for the energy
 component `W₁`, the perturbation `W`, the finite-rank part `W₂ = Ŵ₂`, and the streams `ψ₁` of `ω₁`,
@@ -136,96 +134,6 @@ structure NonlinearTableState (bw : FiniteRankNonlinearBudget) (bn : NonlinearTa
   strainFlow_sub_le : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     |(strainFlowTerm W₂).component j x * holderWeight j x -
         (strainFlowTerm W₂).component j z * holderWeight j z| ≤ bn.strainFlowIncrement j x z
-
-private theorem toLp_eq_add (a b : ℝ) :
-    (!₂[a, b] : ℝ^2) = a • EuclideanSpace.single 0 1 + b • EuclideanSpace.single 1 1 := by
-  ext i; fin_cases i <;> simp
-
-/-- **The mean value theorem towards the vertical axis**: a function `C¹` on the closed upper
-half-plane that vanishes at `(0, x₂)` is `x₁` times its horizontal derivative at a point
-`(s x₁, x₂)` with `0 < s < 1`, for `x` in the open quadrant. -/
-theorem exists_eq_mul_partialDerivWithin_zero {Φ : ℝ^2 → ℝ} (hΦ : ContDiffOn ℝ 1 Φ {y | 0 ≤ y 1})
-    {x : ℝ^2} (hx : x ∈ quadrant) (h0 : Φ !₂[0, x 1] = 0) :
-    ∃ s ∈ Ioo (0 : ℝ) 1, Φ x = x 0 * partialDerivWithin 0 Φ {y | 0 ≤ y 1} !₂[s * x 0, x 1] := by
-  set γ : ℝ → ℝ^2 := fun s ↦ !₂[s, x 1] with hγ
-  have hγ' : ∀ s, γ s = s • EuclideanSpace.single 0 1 + x 1 • EuclideanSpace.single 1 1 :=
-    fun s ↦ toLp_eq_add s (x 1)
-  have hup : ∀ s, γ s ∈ upperHalfPlane := fun s ↦ by
-    change 0 < (γ s) 1; simpa [γ] using hx.2
-  have hmem : ∀ s, γ s ∈ {y : ℝ^2 | 0 ≤ y 1} := fun s ↦
-    Boussinesq.upperHalfPlane_subset_closed (hup s)
-  have hH : ∀ s, {y : ℝ^2 | 0 ≤ y 1} ∈ 𝓝 (γ s) := fun s ↦
-    FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem (hup s)
-  have hd : ∀ s, HasDerivAt (fun r ↦ Φ (γ r)) (partialDerivWithin 0 Φ {y | 0 ≤ y 1} (γ s)) s := by
-    intro s
-    have hdiff : DifferentiableAt ℝ Φ (γ s) :=
-      ((hΦ.differentiableOn one_ne_zero) (γ s) (hmem s)).differentiableAt (hH s)
-    have hg : HasDerivAt γ (EuclideanSpace.single 0 1) s := by
-      have : γ = fun r ↦ r • EuclideanSpace.single 0 1 + x 1 • EuclideanSpace.single 1 1 :=
-        funext hγ'
-      rw [this]
-      simpa using ((hasDerivAt_id s).smul_const
-        (EuclideanSpace.single (0 : Fin 2) (1 : ℝ))).add_const
-        (x 1 • EuclideanSpace.single (1 : Fin 2) (1 : ℝ))
-    have := hdiff.hasFDerivAt.comp_hasDerivAt s hg
-    rw [PDE.partialDerivWithin_of_mem_nhds 0 (hH s)]
-    exact this
-  have hc : Continuous (fun r ↦ Φ (γ r)) := by
-    refine hΦ.continuousOn.comp_continuous ?_ hmem
-    exact (continuous_id.smul continuous_const).add continuous_const |>.congr fun s ↦ (hγ' s).symm
-  have hx0 := hx.1
-  obtain ⟨c, hc', hcd⟩ := exists_hasDerivAt_eq_slope (fun r ↦ Φ (γ r))
-    (fun r ↦ partialDerivWithin 0 Φ {y | 0 ≤ y 1} (γ r)) hx0 hc.continuousOn
-    fun s _ ↦ hd s
-  have hγx : γ (x 0) = x := by ext i; fin_cases i <;> simp [γ]
-  have hγ0 : γ 0 = !₂[0, x 1] := rfl
-  refine ⟨c / x 0, ⟨div_pos hc'.1 hx0, (div_lt_one hx0).2 hc'.2⟩, ?_⟩
-  rw [div_mul_cancel₀ _ hx0.ne']
-  change Φ x = x 0 * partialDerivWithin 0 Φ {y | 0 ≤ y 1} (γ c)
-  rw [hcd, hγx, hγ0, h0, sub_zero, sub_zero, mul_div_cancel₀ _ hx0.ne']
-
-/-- **The mean value theorem towards the boundary**: a function `C¹` on the closed upper
-half-plane that vanishes at `(x₁, 0)` is `x₂` times its vertical derivative at a point
-`(x₁, s x₂)` with `0 < s < 1`, for `x` in the open quadrant. -/
-theorem exists_eq_mul_partialDerivWithin_one {Φ : ℝ^2 → ℝ} (hΦ : ContDiffOn ℝ 1 Φ {y | 0 ≤ y 1})
-    {x : ℝ^2} (hx : x ∈ quadrant) (h0 : Φ !₂[x 0, 0] = 0) :
-    ∃ s ∈ Ioo (0 : ℝ) 1, Φ x = x 1 * partialDerivWithin 1 Φ {y | 0 ≤ y 1} !₂[x 0, s * x 1] := by
-  set γ : ℝ → ℝ^2 := fun s ↦ !₂[x 0, s] with hγ
-  have hγ' : ∀ s, γ s = x 0 • EuclideanSpace.single 0 1 + s • EuclideanSpace.single 1 1 :=
-    fun s ↦ toLp_eq_add (x 0) s
-  have hup : ∀ s, 0 < s → γ s ∈ upperHalfPlane := fun s hs ↦ by
-    change 0 < (γ s) 1; simpa [γ] using hs
-  have hmem : ∀ s, 0 ≤ s → γ s ∈ {y : ℝ^2 | 0 ≤ y 1} := fun s hs ↦ by
-    change 0 ≤ (γ s) 1; simpa [γ] using hs
-  have hd : ∀ s, 0 < s →
-      HasDerivAt (fun r ↦ Φ (γ r)) (partialDerivWithin 1 Φ {y | 0 ≤ y 1} (γ s)) s := by
-    intro s hs
-    have hH := FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem (hup s hs)
-    have hdiff : DifferentiableAt ℝ Φ (γ s) :=
-      ((hΦ.differentiableOn one_ne_zero) (γ s) (hmem s hs.le)).differentiableAt hH
-    have hg : HasDerivAt γ (EuclideanSpace.single 1 1) s := by
-      have : γ = fun r ↦ x 0 • EuclideanSpace.single 0 1 + r • EuclideanSpace.single 1 1 :=
-        funext hγ'
-      rw [this]
-      simpa using ((hasDerivAt_id s).smul_const
-        (EuclideanSpace.single (1 : Fin 2) (1 : ℝ))).const_add
-        (x 0 • EuclideanSpace.single (0 : Fin 2) (1 : ℝ))
-    have := hdiff.hasFDerivAt.comp_hasDerivAt s hg
-    rw [PDE.partialDerivWithin_of_mem_nhds 1 hH]
-    exact this
-  have hγc : Continuous γ :=
-    (continuous_const.add (continuous_id.smul continuous_const)).congr fun s ↦ (hγ' s).symm
-  have hc : ContinuousOn (fun r ↦ Φ (γ r)) (Icc 0 (x 1)) :=
-    hΦ.continuousOn.comp hγc.continuousOn fun s hs ↦ hmem s hs.1
-  have hx1 := hx.2
-  obtain ⟨c, hc', hcd⟩ := exists_hasDerivAt_eq_slope (fun r ↦ Φ (γ r))
-    (fun r ↦ partialDerivWithin 1 Φ {y | 0 ≤ y 1} (γ r)) hx1 hc fun s hs ↦ hd s hs.1
-  have hγx : γ (x 1) = x := by ext i; fin_cases i <;> simp [γ]
-  have hγ0 : γ 0 = !₂[x 0, 0] := rfl
-  refine ⟨c / x 1, ⟨div_pos hc'.1 hx1, (div_lt_one hx1).2 hc'.2⟩, ?_⟩
-  rw [div_mul_cancel₀ _ hx1.ne']
-  change Φ x = x 1 * partialDerivWithin 1 Φ {y | 0 ≤ y 1} (γ c)
-  rw [hcd, hγx, hγ0, h0, sub_zero, sub_zero, mul_div_cancel₀ _ hx1.ne']
 
 /-- **The mean value theorem on a segment, coordinatewise**: if `f` has the derivative `L y` at
 every point of the segment `[x, z]` and `|L y e₀| ≤ M₀`, `|L y e₁| ≤ M₁` there, then
@@ -317,6 +225,24 @@ theorem holderFactor_pos (j : Fin 3) {x z : ℝ^2} (hne : x ≠ z) :
     0 < holderFactor j x z :=
   mul_pos (holderScale_pos j) (holderGap_pos j (sub_ne_zero.2 hne))
 
+/-- The Hölder factor `B_j` is nonnegative. -/
+theorem holderFactor_nonneg (j : Fin 3) (x z : ℝ^2) : 0 ≤ holderFactor j x z :=
+  mul_nonneg (holderScale_pos j).le (holderGap_nonneg j _)
+
+/-- State factors have nonnegative prices whenever their pointwise range tables do. -/
+theorem NonlinearTableBudget.stateFactorValue_nonneg (bw : FiniteRankNonlinearBudget)
+    (j : Fin 3) {y : ℝ^2} (hy : y ∈ quadrant)
+    (hr : ∀ k, 0 ≤ bw.range k y ∧ ∀ l, 0 ≤ bw.rangeDeriv k l y) (q : Fin 4) :
+    0 ≤ stateFactorValue bw j y q := by
+  have hψ := fun k ↦ (holderWeight_pos k (ne_zero_of_mem_quadrant hy)).le
+  have hu := (velocityHolderWeight_pos (ne_zero_of_mem_quadrant hy)).le
+  unfold NonlinearTableBudget.stateFactorValue
+  fin_cases q
+  · exact mul_nonneg (div_nonneg (hψ j) hu) ((hr j).2 0)
+  · exact mul_nonneg (div_nonneg (hψ j) hu) ((hr j).2 1)
+  · exact mul_nonneg (div_nonneg (hψ j) (hψ 0)) (hr 1).1
+  · exact mul_nonneg (mul_nonneg (abs_nonneg _) (div_nonneg (hψ j) (hψ 0))) (hr 2).1
+
 /-- The bound `R_j` is nonnegative on the quadrant. -/
 theorem holderValue_nonneg (j : Fin 3) {y : ℝ^2} (hy : y ∈ quadrant) :
     0 ≤ holderValue j y :=
@@ -352,6 +278,21 @@ theorem abs_mul_holderWeight_le_holderValue {f : ℝ^2 → ℝ} (j : Fin 3) {y :
   rw [holderValue, abs_mul, abs_of_pos hψ, div_mul_eq_mul_div, le_div_iff₀ hM]
   nlinarith
 
+/-- The logarithmic weight derivative of the corrected flow splits into its linear strain
+and its strain-free part at each interior observation. -/
+theorem FrozenProfile.holderWeightTransport_modifiedVelocity_eq (P : FrozenProfile)
+    (stream : ℝ^2 → ℝ) (j : Fin 3) {y : ℝ^2} (hy : y ∈ quadrant) :
+    holderWeightTransport j (velocityField (P.modifiedVelocity stream)) y =
+      P.modifiedStrain stream * strainWeightRate j y +
+        weightRate (strainFreePart (P.modifiedVelocity stream) (P.modifiedStrain stream))
+          (holderWeight j) y := by
+  let vel := P.modifiedVelocity stream
+  let strain := P.modifiedStrain stream
+  rw [holderWeightTransport_eq_weightRate j _ hy.2,
+    weightRate_eq_add (V := strainFreePart vel strain) (F := 0) (c := strain)
+      (by simp [vel, strainFreePart]) (by simp [vel, strainFreePart])]
+  simp [vel, strain, weightRate, transportTerm, strainWeightRate, mul_div_assoc]
+
 namespace NonlinearTableState
 
 variable {P : FrozenProfile} {A : VelocityApproximation} {v : VelocityBudget A}
@@ -376,7 +317,7 @@ theorem abs_modifiedStrain_le (hP : P.Spec) : |P.modifiedStrain ψ| ≤ P.strain
   P.abs_modifiedStrain_le S.strain (hP.streamStrain_poissonErrorStream.trans
     hP.poissonStrain_eq.symm) S.energy_le energyThreshold_nonneg
 
-/-- **Part I (5.92)** for the state: `Ũ = U_A + U_FM` on the closed upper half-plane. -/
+/-- **Part I (5.93)** for the state: `Ũ = U_A + U_FM` on the closed upper half-plane. -/
 theorem strainFreePart_eq (hP : P.Spec) (A : VelocityApproximation) (g : VelocityComponent)
     {y : ℝ^2} (hy : 0 ≤ y 1) :
     strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) g y =
@@ -590,15 +531,37 @@ private theorem abs_ux_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx v e
         |(P.modifiedVelocity ψ .ux y - P.modifiedStrain ψ) + P.modifiedStrain ψ| := by ring_nf
     _ ≤ _ := (abs_add_le _ _).trans (by linarith)
 
+/-- Apply the stopped mesh average to the actual combined stream, with any constant strain
+subtracted. Both axes use the same mixed derivative. -/
+private theorem ratio_of_average (hP : P.Spec) (axis : Fin 2) {y : ℝ^2} (hy : y ∈ quadrant)
+    {strain price : ℝ} {cost : ℝ → ℝ}
+    (test : PDE.Analysis.Approximation.RayAverageBound cost (y axis) price)
+    (height : ∀ t, 0 < t → |P.modifiedVelocity ψ .ux (PDE.coordinateLine axis y t) - strain| ≤
+      cost t) : |strainFreePart (P.modifiedVelocity ψ) strain (planarComponent axis) y / y axis| ≤
+        price := by
+  obtain ⟨regular, horizontal, vertical⟩ := S.combinedStream hP
+  have trace : ∀ z : ℝ^2, z axis = 0 → 0 < z axis.rev → ψ z + P.poissonErrorStream z = 0 := by
+    fin_cases axis
+    · exact horizontal
+    · exact fun z hz _ ↦ vertical z hz
+  have bound := abs_strainFreeRatio_le_rayAverage axis hy regular trace test (strain := strain)
+    (fun t ht ↦ by
+      have positive := (coordinateLine_mem_quadrant axis hy ht).2.le
+      rw [← hP.modifiedVelocity_eq S.contDiffOn_stream positive]
+      exact height t ht)
+  generalize planarComponent axis = component at bound ⊢
+  cases component <;> simpa only [strainFreePart,
+    hP.modifiedVelocity_eq S.contDiffOn_stream hy.2.le] using bound
+
 /-- **The transport ratios** `|U/x₁|`, `|V/x₂|` within their tables. -/
 theorem abs_transportRatio_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx v e bf)
     (L : NonlinearTableCertificates P D v e st bf bw bh bn) {y : ℝ^2} (hy : y ∈ quadrant) :
     |P.modifiedVelocity ψ .u y / y 0| ≤ bf.transportRatio 0 y ∧
       |P.modifiedVelocity ψ .v y / y 1| ≤ bf.transportRatio 1 y := by
   have hc := S.abs_modifiedStrain_le hP
-  obtain ⟨h₀, h₁⟩ := L.transportRatio_ge y hy
+  have legs := L.transportRatio_ge y hy
   constructor
-  · rcases h₀ with h | h
+  · apply legs 0
     · have hv := S.abs_strainFreeVelocity_le hP I L 0 hy
       change |P.modifiedVelocity ψ .u y - P.modifiedStrain ψ * y 0| ≤ _ at hv
       have hy0 := hy.1
@@ -611,12 +574,13 @@ theorem abs_transportRatio_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx
       have : |P.modifiedVelocity ψ .u y - P.modifiedStrain ψ * y 0| / y 0 ≤
           bw.velocity 0 y / y 0 := div_le_div_of_nonneg_right hv hy0.le
       linarith
-    · obtain ⟨s, hs, hEq⟩ := S.exists_modifiedVelocity_u_div_eq hP hy
-      have hq : (!₂[s * y 0, y 1] : ℝ^2) ∈ quadrant := ⟨by simpa using mul_pos hs.1 hy.1,
-        by simpa using hy.2⟩
-      rw [hEq]
-      exact (S.abs_ux_le hP I L hq).trans (by linarith [h s hs])
-  · rcases h₁ with h | h
+    · intro price hpaid
+      have paid := S.ratio_of_average hP 0 hy hpaid (strain := 0) (fun t ht ↦ by
+        rw [sub_zero]
+        exact S.abs_ux_le hP I L (coordinateLine_mem_quadrant 0 hy ht))
+      simpa only [planarComponent, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        strainFreePart, zero_mul, sub_zero, add_zero] using paid
+  · apply legs 1
     · have hv := S.abs_strainFreeVelocity_le hP I L 1 hy
       change |P.modifiedVelocity ψ .v y + P.modifiedStrain ψ * y 1| ≤ _ at hv
       have hy1 := hy.2
@@ -629,11 +593,38 @@ theorem abs_transportRatio_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx
       have : |P.modifiedVelocity ψ .v y + P.modifiedStrain ψ * y 1| / y 1 ≤
           bw.velocity 1 y / y 1 := div_le_div_of_nonneg_right hv hy1.le
       linarith
-    · obtain ⟨s, hs, hEq⟩ := S.exists_modifiedVelocity_v_div_eq hP hy
-      have hq : (!₂[y 0, s * y 1] : ℝ^2) ∈ quadrant := ⟨by simpa using hy.1,
-        by simpa using mul_pos hs.1 hy.2⟩
-      rw [hEq, abs_neg]
-      exact (S.abs_ux_le hP I L hq).trans (by linarith [h s hs])
+    · intro price hpaid
+      have paid := S.ratio_of_average hP 1 hy hpaid (strain := 0) (fun t ht ↦ by
+        rw [sub_zero]
+        exact S.abs_ux_le hP I L (coordinateLine_mem_quadrant 1 hy ht))
+      simpa only [planarComponent, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+        strainFreePart, zero_mul, sub_zero, add_zero] using paid
+
+/-- The strain-free quotients are bounded either by the velocity height or by integrating
+the mixed derivative on the stopped coordinate ray. -/
+theorem abs_strainFreeRatio_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx v e bf)
+    (L : NonlinearTableCertificates P D v e st bf bw bh bn) {y : ℝ^2} (hy : y ∈ quadrant) :
+    |(P.modifiedVelocity ψ .u y - P.modifiedStrain ψ * y 0) / y 0| ≤ bf.strainFreeRatio 0 y ∧
+      |(P.modifiedVelocity ψ .v y + P.modifiedStrain ψ * y 1) / y 1| ≤
+        bf.strainFreeRatio 1 y := by
+  have legs := L.strainFreeRatio_ge y hy
+  constructor
+  · apply legs 0
+    · have hv := S.abs_strainFreeVelocity_le hP I L 0 hy
+      change |P.modifiedVelocity ψ .u y - P.modifiedStrain ψ * y 0| ≤ _ at hv
+      rw [abs_div, abs_of_pos hy.1]
+      exact div_le_div_of_nonneg_right hv hy.1.le
+    · intro price paid
+      exact S.ratio_of_average hP 0 hy paid (fun t ht ↦
+        S.abs_strainFreeGradient_le hP I L 0 (coordinateLine_mem_quadrant 0 hy ht))
+  · apply legs 1
+    · have hv := S.abs_strainFreeVelocity_le hP I L 1 hy
+      change |P.modifiedVelocity ψ .v y + P.modifiedStrain ψ * y 1| ≤ _ at hv
+      rw [abs_div, abs_of_pos hy.2]
+      exact div_le_div_of_nonneg_right hv hy.2.le
+    · intro price paid
+      exact S.ratio_of_average hP 1 hy paid (fun t ht ↦
+        S.abs_strainFreeGradient_le hP I L 0 (coordinateLine_mem_quadrant 1 hy ht))
 
 /-- **The increments of `Ũ` and `Ṽ`**: the endpoint values, or the mean value theorem on the
 segment with `DŨ = (Ũ_x, U_y)`, `DṼ = (V_x, -Ũ_x)` of the actual combined velocity and the segment
@@ -740,7 +731,7 @@ theorem abs_weightedModifiedRemainder_sub_le (I : NonlinearTableInputs P A v e b
     (hac : ∀ k ≠ i, a k = c k) :
     |P.weightedModifiedRemainder A W₁.omega ψ₁ f a -
         P.weightedModifiedRemainder A W₁.omega ψ₁ f c| ≤
-      remainderQuotientBound v e f i a c * |a i - c i| ^ (1 / 2 : ℝ) := by
+      remainderQuotientBound v (P.poissonLegPrice A) f i a c * |a i - c i| ^ (1 / 2 : ℝ) := by
   have hdist : dist a c = |a i - c i| := by
     rw [HolderSpace.dist_eq_dist_apply hac, Real.dist_eq]
   have hr : 0 ≤ |a i - c i| ^ (1 / 2 : ℝ) := Real.rpow_nonneg (abs_nonneg _) _
@@ -771,13 +762,9 @@ theorem abs_weightedModifiedRemainder_sub_le (I : NonlinearTableInputs P A v e b
     rw [hnorm] at h₀ h₁
     rw [min_mul_of_nonneg _ _ hr]
     exact le_min h₀ h₁
-  have hP2 : |P.poissonVelocityRemainder A f a - P.poissonVelocityRemainder A f c| ≤
-      poissonQuotientBound v e f i a c * |a i - c i| ^ (1 / 2 : ℝ) := by
-    rcases eq_or_ne a c with rfl | hne
-    · simp
-    have hrev : a i.rev = c i.rev := hac _ (by fin_cases i <;> decide)
-    have h := I.poissonHolder f i a ha c hc hrev hne
-    rwa [← dist_eq_norm, hdist] at h
+  have hP2 := HolderSpace.abs_sub_eq_holderQuotient_mul (α := 1 / 2)
+    (f := P.poissonVelocityRemainder A f) (x := a) (z := c)
+  rw [hdist] at hP2
   rw [FrozenProfile.weightedModifiedRemainder_eq, FrozenProfile.weightedModifiedRemainder_eq,
     remainderQuotientBound, add_mul]
   calc |f.seminormWeight a * A.remainder W₁.omega ψ₁ f a + P.poissonVelocityRemainder A f a -
@@ -786,14 +773,15 @@ theorem abs_weightedModifiedRemainder_sub_le (I : NonlinearTableInputs P A v e b
           f.seminormWeight c * A.remainder W₁.omega ψ₁ f c) +
           (P.poissonVelocityRemainder A f a - P.poissonVelocityRemainder A f c)| := by
         congr 1; ring
-    _ ≤ _ := (abs_add_le _ _).trans (add_le_add hmin hP2)
+    _ ≤ _ := (abs_add_le _ _).trans (add_le_add hmin hP2.le)
 
 /-- **The Hölder bound of the weighted remainder on the rectangular paths**:
 `|ψ_f U_{f,A}(x) - ψ_f U_{f,A}(z)| ≤ remainderPathBound`. -/
 theorem abs_weightedModifiedRemainder_sub_le_path (I : NonlinearTableInputs P A v e bf)
     (f : VelocityComponent) {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) :
     |P.weightedModifiedRemainder A W₁.omega ψ₁ f x -
-        P.weightedModifiedRemainder A W₁.omega ψ₁ f z| ≤ remainderPathBound v e f x z := by
+        P.weightedModifiedRemainder A W₁.omega ψ₁ f z| ≤ remainderPathBound v
+          (P.poissonLegPrice A) f x z := by
   set W := P.weightedModifiedRemainder A W₁.omega ψ₁ f
   have hw : (!₂[z 0, x 1] : ℝ^2) ∈ quadrant := ⟨by simpa using hz.1, by simpa using hx.2⟩
   have hw' : (!₂[x 0, z 1] : ℝ^2) ∈ quadrant := ⟨by simpa using hx.1, by simpa using hz.2⟩
@@ -824,7 +812,8 @@ theorem abs_weightedGradient_sub_le (hP : P.Spec) (I : NonlinearTableInputs P D.
     |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k) x *
           holderWeight 0 x -
         strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k) z *
-          holderWeight 0 z| ≤ bn.weightedGradientIncrement v e bf k x z := by
+          holderWeight 0 z| ≤ bn.weightedGradientIncrement v e
+            (P.poissonLegPrice D.approx) bf k x z := by
   have hψx := holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)
   have hψz := holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)
   refine le_min ?_ ?_
@@ -862,7 +851,7 @@ theorem abs_strainFreeGradient_sub_le (hP : P.Spec) (I : NonlinearTableInputs P 
     (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
     |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k) x -
         strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k) z| ≤
-      bn.gradientIncrement v e bf k x z := by
+      bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf k x z := by
   set f := strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k)
   have hψx := holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)
   have hψz := holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)
@@ -950,7 +939,7 @@ theorem stretchHolderBound_le_stretchEnvelope (hP : P.Spec)
       x| ≤ bf.strainFreeGradient k x := fun k ↦ S.abs_strainFreeGradient_le hP I L k hx
   have hΔ : ∀ k, |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k)
       x - strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (gradientComponent k) z| ≤
-      bn.gradientIncrement v e bf k x z := fun k ↦
+      bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf k x z := fun k ↦
     S.abs_strainFreeGradient_sub_le hP I L k hx hz hxz hne
   have hB := fun k ↦ (holderFactor_pos k (x := x) (z := z) hne).le
   have hR := fun k ↦ holderValue_nonneg k hz
@@ -973,9 +962,11 @@ theorem stretchHolderBound_le_stretchEnvelope (hP : P.Spec)
           holderFactor 1 x z * |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .vx x -
             strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .vx z| * holderValue 2 z) ≤
       (P.strainBound + bf.strainFreeGradient 0 x) * energyThreshold +
-        holderFactor 1 x z * bn.gradientIncrement v e bf 0 x z * holderValue 1 z +
+        holderFactor 1 x z * bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf 0 x z
+          * holderValue 1 z +
       (holderFactor 1 x z / holderFactor 2 x z * bf.strainFreeGradient 1 x * energyThreshold +
-        holderFactor 1 x z * bn.gradientIncrement v e bf 1 x z * holderValue 2 z)
+        holderFactor 1 x z * bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf 1 x z
+          * holderValue 2 z)
     have h1 : |P.modifiedStrain ψ -
         strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .ux x| ≤
         P.strainBound + bf.strainFreeGradient 0 x := (abs_sub _ _).trans (add_le_add hc hG0)
@@ -989,9 +980,11 @@ theorem stretchHolderBound_le_stretchEnvelope (hP : P.Spec)
           holderFactor 2 x z * |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .uy x -
             strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .uy z| * holderValue 1 z) ≤
       (3 * P.strainBound + bf.strainFreeGradient 0 x) * energyThreshold +
-        holderFactor 2 x z * bn.gradientIncrement v e bf 0 x z * holderValue 2 z +
+        holderFactor 2 x z * bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf 0 x z
+          * holderValue 2 z +
       (holderFactor 2 x z / holderFactor 1 x z * bf.strainFreeGradient 2 x * energyThreshold +
-        holderFactor 2 x z * bn.gradientIncrement v e bf 2 x z * holderValue 1 z)
+        holderFactor 2 x z * bn.gradientIncrement v e (P.poissonLegPrice D.approx) bf 2 x z
+          * holderValue 1 z)
     have h1 : |3 * P.modifiedStrain ψ +
         strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) .ux x| ≤
         3 * P.strainBound + bf.strainFreeGradient 0 x := by
@@ -1042,7 +1035,7 @@ theorem abs_weightRate_sub_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx
     |weightRate (strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ)) (holderWeight j) x -
         weightRate (strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ))
           (holderWeight j) z| ≤
-      bn.transportRateIncrement v e bf bw j x z := by
+      bn.transportRateIncrement v e (P.poissonLegPrice D.approx) bf bw j x z := by
   rw [weightRate_eq_sum, weightRate_eq_sum, ← Finset.sum_sub_distrib]
   refine le_min ?_ ?_
   · refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun l _ ↦ ?_)
@@ -1119,11 +1112,8 @@ theorem holderTransport_le_of_bounds_add (hP : P.Spec)
   set c := P.modifiedStrain ψ
   set V := strainFreePart (P.modifiedVelocity ψ) c
   have hT : ∀ y ∈ quadrant, holderWeightTransport j (velocityField (P.modifiedVelocity ψ)) y =
-      c * strainWeightRate j y + weightRate V (holderWeight j) y := fun y hy ↦ by
-    rw [holderWeightTransport_eq_weightRate j _ hy.2,
-      weightRate_eq_add (V := V) (F := 0) (c := c) (by simp [V, strainFreePart])
-        (by simp [V, strainFreePart])]
-    simp [weightRate, transportTerm, strainWeightRate, mul_div_assoc]
+      c * strainWeightRate j y + weightRate V (holderWeight j) y :=
+    fun _ hy ↦ P.holderWeightTransport_modifiedVelocity_eq ψ j hy
   have hc := S.abs_modifiedStrain_le hP
   have hE := energyThreshold_nonneg
   have hg := holderGap_nonneg j (x - z)
@@ -1290,7 +1280,7 @@ theorem abs_velocityFactor_sub_le (hP : P.Spec) (I : NonlinearTableInputs P D.ap
           velocityHolderWeight (holderWeight 0) j q x -
         velocityFactor (strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ))
           velocityHolderWeight (holderWeight 0) j q z| ≤
-      bn.velocityFactorIncrement v e bf bw j x z q := by
+      bn.velocityFactorIncrement v e (P.poissonLegPrice D.approx) bf bw j x z q := by
   have hux := velocityHolderWeight_pos (ne_zero_of_mem_quadrant hx)
   have huz := velocityHolderWeight_pos (ne_zero_of_mem_quadrant hz)
   have hp : ∀ l, |strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (planarComponent l)
@@ -1424,7 +1414,7 @@ theorem holderFiniteRank_le (hP : P.Spec) (I : NonlinearTableInputs P D.approx v
         stateFactor W₂ (holderWeight j) velocityHolderWeight (holderWeight 0) j q x -
       velocityFactor V velocityHolderWeight (holderWeight 0) j q z *
         stateFactor W₂ (holderWeight j) velocityHolderWeight (holderWeight 0) j q z)| ≤
-      ∑ q, productBound (bn.velocityFactorIncrement v e bf bw j x z q)
+      ∑ q, productBound (bn.velocityFactorIncrement v e (P.poissonLegPrice D.approx) bf bw j x z q)
         (NonlinearTableBudget.velocityFactorValue bf bw j x q)
         (NonlinearTableBudget.velocityFactorValue bf bw j z q)
         (bn.stateFactorIncrement bw j x z q) (NonlinearTableBudget.stateFactorValue bw j x q)

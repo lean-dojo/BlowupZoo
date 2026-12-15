@@ -28,8 +28,10 @@ Euler outline, the elliptic estimates, Part I, Lemma 6.11; question `bb-steps`)
 For an `X₁` source `Ω` (`IsSource Ω M`: continuous on the closed upper half-plane, odd in `x₀`,
 `‖Ω‖_{X₁} ≤ M`, Part I (6.33)), the stream function is the grouped quadrant potential
 `Ψ = quadrantPotential Ω`, the canonical solution of `-ΔΨ = Ω` that vanishes on the boundary, is
-odd in `x₀` and grows slower than `|x|²`; the bare equation `-ΔΨ = Ω` of the printed lemma does
-not fix `Ψ` (adding `x₀ x₁` changes the coefficients). Write
+odd in `x₀` and grows slower than `|x|²`. The bare equation `-ΔΨ = Ω` does not fix `Ψ` (adding
+`x₀ x₁` changes the coefficients); the version of 9 December 2026 gives `Ψ` in the lemma by the
+Green formula (6.20), and the grouped potential is that formula with the four images of the odd
+extension in one integrand, which converges for every `X₁` source. Write
 `c = mixedCoefficient Ω = (4/π) ∫_Q K₁ Ω` and `d = quarticCoefficient Ω`. The estimates are the
 general weighted Hessian estimates of PDEAtlas for a source with a power bound and a local
 Hölder bound, applied with the exponents that the `X₁` norm gives.
@@ -82,7 +84,7 @@ the bounds `66 M` and `77 M`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Lemma 6.11, (4.26), (6.33),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemma 6.11, (4.26), (6.33),
   (6.57), (6.59)-(6.61), App. C.3.3.
 -/
 

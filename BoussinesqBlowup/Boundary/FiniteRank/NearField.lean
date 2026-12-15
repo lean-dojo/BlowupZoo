@@ -8,6 +8,7 @@ module
 
 public import BoussinesqBlowup.Boundary.FiniteRank.WellPosedSplit
 public import BoussinesqBlowup.Boundary.FiniteRank.Operator
+public import BoussinesqBlowup.Boundary.FiniteRank.Corrections
 import BoussinesqBlowup.Boundary.Analysis.InitialData
 import PDE.FDeriv.Reflection.Coordinate
 import PDE.FDeriv.Calculus
@@ -1091,6 +1092,6 @@ theorem admitsSplitOn_perturbation_of_jets {P : FrozenProfile} (hP : P.Spec)
       (Icc 0 t₀)) :
     D.AdmitsSplitOn P (perturbation P sol) (Icc 0 t₀) :=
   admitsSplitOn_perturbation hP R hreg ht₀ hodd hsupp hvel
-    (continuousOn_jets_perturbation hP hω hθ hjets)
+    ((continuousOn_jets_perturbation hP hω hθ hjets).imp_right And.left)
 
 end Boussinesq.BoundaryBlowup

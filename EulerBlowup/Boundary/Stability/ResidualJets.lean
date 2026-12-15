@@ -6,6 +6,7 @@ Authors: BlowupZoo Team
 
 module
 
+public import BoussinesqBlowup.Boundary.FiniteRank.DuhamelVanishing
 public import EulerBlowup.Boundary.Stability.NonlinearModes
 public import BoussinesqBlowup.Boundary.Stream.HalfPlaneStream
 public import BoussinesqBlowup.Boundary.FiniteRank.KernelJets
@@ -63,9 +64,8 @@ error), `|d₂| ≲ δ` (the weighted strain comparisons of `ω` and `ω₁`, an
   `Δₖ = d (D²ₖW̄(0) + D²ₖŴ₂(0)) + d₂ D²ₖW̄(0) + [k = 0] 4 C_l θ̄_xx(0)` on the horizon of every
   supported history. It is a predicate; `residualJetIdentity_of_certificates` proves it.
 * `residualJetEstimate_of_identity`: from the identity there are `C₃` and `ν₁' ≥ ν₁` with
-  `ResidualJetEstimate P D χ ν₂ C₃ ν₁' γ` for every `0 < γ ≤ 1/3` (all profiles with `P.Spec`,
-  all data and budgets with the bundle, all budgets `bV` with
-  `ModeVorticityCertificates D bV`).
+  `ResidualJetEstimate P D B χ ν₂ C₃ ν₁' γ` for every `0 < γ ≤ 1/3` (all profiles with `P.Spec`,
+  all data and budgets with the bundle).
 * `exists_abs_modeStrain_sub_le`: `|u_x(φ₂)(0) - c_ω,2D(ψ₂)| ≤ K δ` under the bootstrap
   assumption and (6.91) on `[0, t)` (the same scope, all supported histories).
 * `SplitHistory.IsSupportedHistory.originJet_finiteRankPart`: when `E_{4,m}` is finite the jets
@@ -84,7 +84,7 @@ error), `|d₂| ≲ δ` (the weighted strain comparisons of `ω` and `ω₁`, an
 The jets `SplitHistory.residualJet` and the estimate `ResidualJetEstimate` are defined in
 `NonlinearModes.lean`. The strain comparisons are `exists_abs_rescaledStrain_perturbation_le`
 and `exists_abs_rescaledStrain_profileStream_sub_le` (`Rate.lean`), and the weighted class of
-`ω̂₂` is `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`). The identity
+`ω̂₂` is `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`). The identity
 is proved in `JetIdentity.lean`.
 
 `exists_modifiedEnergy₄_lt_of_certificates` (`NonlinearStability.lean`) and `Closing.lean` use
@@ -97,14 +97,13 @@ comparison.
 ## What stays open
 
 `ResidualJetIdentity` is a hypothesis of `residualJetEstimate_of_identity`; `JetIdentity.lean`
-proves it. `ModeVorticityCertificates D bV` (the field `modeVorticity` of
-`CylinderCertificates`), `P.Spec` and the bundle are hypotheses. The constants `C₃` and `ν₁'`
-are not computed.
+proves it. `P.Spec` and the bundle are hypotheses. The constants `C₃` and `ν₁'` are not
+computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.5 after (6.87),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.5 after (6.87),
   (6.89)-(6.91), Section 6.4.9.
 -/
 
@@ -201,48 +200,29 @@ theorem _root_.Boussinesq.BoundaryBlowup.IsHalfPlaneStream.streamStrain_eq_of_eq
 
 /-! ### The finite-rank part and the strain of its streams -/
 
-/-- With the bundle, every component of a Duhamel sum
-`∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds` of the modes, for coefficients continuous on `[0, t]`, is a finite
-combination of the `C³` spatial states of a separated representation, hence `C³`. -/
-theorem _root_.Boussinesq.BoundaryBlowup.Certificates.contDiff_duhamelSum_component
-    (C : Certificates P D B) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t)
-    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) (j : Fin 3) :
-    ContDiff ℝ 3 ((D.duhamelSum a t).component j) := by
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
-  have heq : (D.duhamelSum a t).component j = fun y ↦ ∑ m, ∑ k,
-      (∫ r in 0..t, a m r * R.coeff m k (t - r)) * (R.field m k).component j y := by
-    funext y
-    rw [FiniteRankData.duhamelSum, PerturbationState.sum_component, Finset.sum_apply]
-    refine Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [R.duhamel_eq ht (ha m) m, PerturbationState.sum_component, Finset.sum_apply]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rw [PerturbationState.smul_component, Pi.smul_apply, smul_eq_mul]
-  rw [heq]
-  exact ContDiff.sum fun m _ ↦ ContDiff.sum fun k _ ↦ contDiff_const.mul (hfield m k j)
-
 /-- On the horizon of a split history the coefficients are continuous on every `[0, t]`. -/
 theorem SplitHistory.IsSplit.continuousOn_coefficient_Icc {χ : ℝ → ℝ} {ν : ℝ}
     {S : SplitHistory} (h : S.IsSplit P D χ ν) {t : ℝ} (ht : t ∈ Icc 0 S.horizon) (m : D.Mode) :
     ContinuousOn (S.coefficient P D χ ν m) (Icc 0 t) :=
   (h.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.2)
 
-/-- **The 3D and 2D strains of the streams of `Ŵ₂`**: from `P.Spec`, the bundle and the
-vorticity budgets of the modes there are `K ≥ 0` and `ν₁' ≥ ν₁` such that for `ν ≥ ν₁'`,
+/-- **The 3D and 2D strains of the streams of `Ŵ₂`**: from `P.Spec` and the bundle there are
+`K ≥ 0` and `ν₁' ≥ ν₁` such that for `ν ≥ ν₁'`,
 `δ ≤ ν₁'⁻¹`, every supported history and every time of its horizon under the bootstrap assumption
 and (6.91) on `[0, t)`, `|u_x(φ₂)(0) - c_ω,2D(ψ₂)| ≤ K δ`. With `φ₂ = φ - φ₁`,
 `u_x(φ₂)(0) = u_x(φ)(0) - u_x(φ₁)(0)`; with `c_ω,2D(ψ₂) = c_ω(ω̂₂) = c_ω(ω) - c_ω(ω₁)`
 (`IsHalfPlaneStream.streamStrain_eq_of_eq_zero`); and each 3D strain is within `C δ` of the 2D
 strain (the weighted strain comparisons of `ω` and of `ω₁`). -/
-theorem exists_abs_modeStrain_sub_le (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
+theorem exists_abs_modeStrain_sub_le (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
+    {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
     ∃ K ν₁', 0 ≤ K ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon,
         runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         |rescaledStrain (S.scale t) (fun x ↦ S.stream t x - S.remainderStream t x) -
             streamStrain (S.modeStream t)| ≤ K * δ := by
   obtain ⟨CV, νV, hνV, hFV⟩ := finiteRankVorticityBound_of_certificates (χ := χ) (ν₂ := ν₂)
-    hP C hV hν₁
+    hP C hν₁
   obtain ⟨νF', CF', hνF', hCF', hPS⟩ := exists_abs_rescaledStrain_perturbation_le (D := D) hP
   obtain ⟨νF, CF, hνF, -, hCF, hF⟩ := exists_abs_rescaledStrain_sub_strainAtOrigin_le
   set E : ℝ := (energyThreshold : ℝ) with hEdef
@@ -450,24 +430,24 @@ theorem SplitHistory.IsSupportedHistory.originJet_finiteRankPart (hP : P.Spec)
 
 /-! ### The residual-jet estimate -/
 
-/-- **The residual-jet estimate from the jet identity**: from `P.Spec`, the bundle, the
-vorticity budgets of the modes and `ResidualJetIdentity` there are `C₃` and `ν₁' ≥ ν₁` with
-`ResidualJetEstimate P D χ ν₂ C₃ ν₁' γ` for every `0 < γ ≤ 1/3`. With it the coefficients of the
+/-- **The residual-jet estimate from the jet identity**: from `P.Spec`, the bundle and
+`ResidualJetIdentity` there are `C₃` and `ν₁' ≥ ν₁` with
+`ResidualJetEstimate P D B χ ν₂ C₃ ν₁' γ` for every `0 < γ ≤ 1/3`. With it the coefficients of the
 nonlinear modes of the Euler split are compared with the Boussinesq functionals. Proof: in
 `Δₖ = d (D²ₖW̄(0) + D²ₖŴ₂(0)) + d₂ D²ₖW̄(0) + [k = 0] 4 C_l θ̄_xx(0)`,
 `|d| ≤ K (δ + ν^{-1/3})`, `|d₂| ≤ K₂ δ`, `|D²ₖŴ₂(0)| = |D²ₖW(0)| ≤ 10 E_*` (the jets of `W₁`
 vanish), `|D²ₖW̄(0)|` is a constant of the profile and `C_l < δ`. -/
 theorem residualJetEstimate_of_identity (hP : P.Spec) (C : Certificates P D B)
-    {bV : D.Mode → ℝ} (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ ν₁ γ : ℝ}
-    (hν₁ : 1 ≤ ν₁) (hγ3 : γ ≤ 1 / 3) (hI : ResidualJetIdentity P D χ ν₂ ν₁) :
-    ∃ C₃ ν₁', ν₁ ≤ ν₁' ∧ ResidualJetEstimate P D χ ν₂ C₃ ν₁' γ := by
+    {χ : ℝ → ℝ} {ν₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ3 : γ ≤ 1 / 3)
+    (hI : ResidualJetIdentity P D χ ν₂ ν₁) :
+    ∃ C₃ ν₁', ν₁ ≤ ν₁' ∧ ResidualJetEstimate P D B χ ν₂ C₃ ν₁' γ := by
   by_cases hχ : IsTruncationCutoff χ
   swap
   · refine ⟨0, ν₁, le_rfl, fun ν _ δ _ S hS ↦ ?_⟩
     obtain ⟨_, _, _, _, _, _, hA, _⟩ := hS.admissible
     exact absurd hA.cutoff hχ
   obtain ⟨Kd, νP, hKd, hνP, hd⟩ := exists_abs_rescaledStrain_profileStream_sub_le (D := D) hP hχ
-  obtain ⟨K₂, ν₂', hK₂, hν₂', hd₂⟩ := exists_abs_modeStrain_sub_le hP C hV (χ := χ) (ν₂ := ν₂) hν₁
+  obtain ⟨K₂, ν₂', hK₂, hν₂', hd₂⟩ := exists_abs_modeStrain_sub_le hP C (χ := χ) (ν₂ := ν₂) hν₁
   set E : ℝ := (energyThreshold : ℝ) with hEdef
   have hE0 : 0 ≤ E := by rw [hEdef]; norm_num [energyThreshold]
   set Kp := ∑ k, |P.state.originJet k| with hKpdef

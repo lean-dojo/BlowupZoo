@@ -22,7 +22,7 @@ of Part I, Sections 6.4.4-6.4.9; question `bb-euler`)
 ## The idea
 
 The strain scalars of `E_{4,m}` are forced by the pairings of `∂ₜ⁺W₁ⱼ - T^B_j`, where `T^B` is
-the right side of the modified Boussinesq system (5.103) at the Euler state (Chen and Hou,
+the right side of the modified Boussinesq system (5.104) at the Euler state (Chen and Hou,
 Part I, Section 6.4.9). This module writes that difference pointwise as the comparison forcing
 of the one-point estimates minus the transport of `W₁` by the velocity difference,
 
@@ -72,7 +72,7 @@ Nothing in this module beyond the hypotheses `P.Spec` and the bundle `Certificat
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.103), (6.89),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.104), (6.89),
   Sections 6.4.4-6.4.9.
 -/
 

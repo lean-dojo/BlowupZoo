@@ -12,9 +12,10 @@ public import EulerBlowup.Boundary.Stability.NonlinearModes
 public import EulerBlowup.Boundary.Stability.HistoryRegularity
 public import BoussinesqBlowup.Boundary.FiniteRank.JetEvolution
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
 
 /-!
-# The jets of the energy component `W₁` of a 3D Euler split vanish
+# Vanishing jets of the energy component `W₁` in wall coordinates
 
 ## Motivation
 
@@ -47,7 +48,10 @@ both equations and cancel. The difference `V = J(W) - J(Ŵ₂) = J(W₁)` solves
 `V' = (M + d) V`, `M = [[λ₁, 1, 0], [0, λ₂, 0], [0, 0, λ₂]]`, at the times of `(0, T₀)` other
 than the stopping times of the modes, and `V(0) = J(W(0)) = 0` for data of finite energy. With
 the bound of `d` on the horizon, `V` vanishes
-(`PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable`).
+(`PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable`). The last two nonlinear
+directions form one mode (`nonlinearGroup`, Part I, Appendix C.2.1), so both last jets of `Ŵ₂`
+are driven by `b_{nl,2}`; their difference solves `V' = λ₂ V` from zero, so they agree, and the
+third component of `V` is the second.
 
 The statement proved here is about the total state `A = (ω, ∂ₓθ, ∂ᵧθ)` of the solution:
 the jets of `A(t) - Ŵ₂(t)` stay those of the profile `W̄`. Since `W₁ = A - W̄ - Ŵ₂` near the
@@ -93,7 +97,7 @@ The bound of the 3D strain of the profile stream on the horizon is a hypothesis 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.73), (6.89)-(6.90), Lemma 4.7.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.73), (6.89)-(6.90), Lemma 4.7.
 -/
 
 @[expose] public noncomputable section
@@ -374,13 +378,9 @@ private theorem residual_originJet_eq (hP : P.Spec) :
         mixedDerivAtOrigin P.state.eta ∧
       P.residual.originJet 1 = (2 * P.vorticityRate - 2 * P.spatialRate -
           originLimit (P.velocityDeriv 0 0)) * mixedDerivAtOrigin P.state.eta -
-        2 * xDerivAtOrigin P.vorticity * xxDerivAtOrigin P.temperature ∧
-      P.residual.originJet 2 = (2 * P.vorticityRate - 2 * P.spatialRate -
-          originLimit (P.velocityDeriv 0 0)) * mixedDerivAtOrigin P.state.eta -
         2 * xDerivAtOrigin P.vorticity * xxDerivAtOrigin P.temperature :=
   ⟨originLimit_eq_of_tendsto hP.tendsto_mixedDeriv_residual_omega,
-    originLimit_eq_of_tendsto hP.tendsto_mixedDeriv_residual_eta,
-    originLimit_eq_of_tendsto hP.tendsto_xxDeriv_residual_xi⟩
+    originLimit_eq_of_tendsto hP.tendsto_mixedDeriv_residual_eta⟩
 
 /-- **The strain of the mode stream** along a bootstrap history is the strain at the origin of
 the Duhamel sum `Ŵ₂(t)` of the split. -/
@@ -444,8 +444,8 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
   have hχ := hA.cutoff
   have hsub := Icc_subset_lifeSpan hT
   have hk := hA.order
-  obtain ⟨R, hfield, hcoef, hstrain, -⟩ := C.separated.exists_separated
-  have hrange := C.approximation.range_vanishes
+  obtain ⟨R, hfield, hcoef, hstrain, hstream⟩ := C.separated.exists_separated
+  have hrange := hP.originJet_modeRange_eq_zero (C.approximation hP)
   have hT₀ := h.horizon_nonneg
   set b := S.coefficient P D χ ν with hbdef
   have hb : ∀ m, ContinuousOn (b m) (Icc 0 S.horizon) := h.split.continuousOn_coefficient
@@ -462,7 +462,7 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
       (S.finiteRankPart P D χ ν s).component j = R.remainderField b s j :=
     fun s hs j ↦ R.duhamelSum_component_eq hs.1 (hbt s hs) j
   -- the unknowns
-  obtain ⟨hr0, hr1, hr2⟩ := residual_originJet_eq hP
+  obtain ⟨hr0, hr1⟩ := residual_originJet_eq hP
   set a := mixedDerivAtOrigin P.vorticity with ha
   set c := mixedDerivAtOrigin P.state.eta with hc
   set X : ℝ → ℝ := fun s ↦ (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] fun y ↦ S.sol.vorticity y s)) 0
@@ -471,7 +471,6 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
     (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (∂[(0 : Fin 2)] fun y ↦ S.sol.temperature y s))) 0 with hY
   set U₀ : ℝ → ℝ := fun s ↦ X s - a - R.remainderJet b 0 s with hU₀
   set U₁ : ℝ → ℝ := fun s ↦ Y s - c - R.remainderJet b 1 s with hU₁
-  set U₂ : ℝ → ℝ := fun s ↦ Y s - c - R.remainderJet b 2 s with hU₂
   -- the jets of `W` and of `Ŵ₂`
   have hWjet : ∀ s ∈ Icc 0 S.horizon,
       (S.perturbation P χ ν s).originJet 0 = X s - a ∧
@@ -493,8 +492,6 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
     simp only [hU₀, remainderJet_zero R b, sub_zero]; rw [← hX0]; exact hW0.1
   have hU₁0 : U₁ 0 = 0 := by
     simp only [hU₁, remainderJet_zero R b, sub_zero]; rw [← hY0]; exact hW0.2
-  have hU₂0 : U₂ 0 = 0 := by
-    simp only [hU₂, remainderJet_zero R b, sub_zero]; rw [← hY0]; exact hW0.2
   -- continuity on the horizon
   have hXc : ContinuousOn X (Icc 0 S.horizon) :=
     IsSmoothFamilyOn.continuousOn_iteratedPartialDeriv_apply [0, 1]
@@ -508,6 +505,20 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
     continuousOn_partialDeriv_partialDeriv_remainderField R hfield hb 1 0 1
   have hZc2 : ContinuousOn (R.remainderJet b 2) (Icc 0 S.horizon) :=
     continuousOn_partialDeriv_partialDeriv_remainderField R hfield hb 2 0 0
+  -- the last two jets of `Ŵ₂` solve the same equation from zero, so their difference solves
+  -- `V' = λ₂ V` and vanishes
+  have hZ21 : EqOn (R.remainderJet b 2) (R.remainderJet b 1) (Icc 0 S.horizon) := by
+    intro s hs
+    have hV := PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable (E := ℝ)
+      (K := ‖P.jetRateTheta‖) (Set.countable_range D.stoppingTime) (hZc2.sub hZc1)
+      (by simp only [Pi.sub_apply, remainderJet_zero R b, sub_self]) fun τ hτ ↦ by
+        have hτT : ∀ m, τ ≠ D.stoppingTime m := fun m he ↦ hτ.2 ⟨m, he.symm⟩
+        obtain ⟨-, hZ1, hZ2⟩ := R.hasDerivAt_remainderJet hP C.spaceTime hcoef hfield hstrain
+          hstream hrange hb hτ.1 hτT
+        simp only [nonlinearGroup_one, nonlinearGroup_two] at hZ1 hZ2
+        exact ⟨P.jetRateTheta * (R.remainderJet b 2 τ - R.remainderJet b 1 τ),
+          (hZ2.sub hZ1).congr_deriv (by ring), (norm_mul _ _).le⟩
+    exact sub_eq_zero.mp (hV hs)
   -- the equations at the times of `(0, T₀)` other than the stopping times
   obtain ⟨K, hK⟩ := hd
   set ux := strainAtOrigin P.vorticity with hux
@@ -523,17 +534,15 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
       HasDerivAt U₀ ((P.jetRateOmega + (rescaledStrain (S.scale s) (S.profileStream s) - ux)) *
           U₀ s + U₁ s) s ∧
         HasDerivAt U₁ ((P.jetRateTheta + (rescaledStrain (S.scale s) (S.profileStream s) - ux))
-          * U₁ s) s ∧
-        HasDerivAt U₂ ((P.jetRateTheta + (rescaledStrain (S.scale s) (S.profileStream s) - ux))
-          * U₂ s) s := by
+          * U₁ s) s := by
     intro s hs
     have hsI : s ∈ Icc 0 S.horizon := Ioo_subset_Icc_self hs.1
     have hsL := hsub hsI
     have htT : ∀ m, s ≠ D.stoppingTime m := fun m he ↦ hs.2 ⟨m, he.symm⟩
     have hXd := h.toIsSupportedHistory.hasDerivAt_vorticityXY hs.1
     have hYd := h.hasDerivAt_temperatureXYX hν hs.1
-    obtain ⟨hZ0, hZ1, hZ2⟩ := R.hasDerivAt_remainderJet hP C.spaceTime hcoef hfield hstrain
-      hrange hb hs.1 htT
+    obtain ⟨hZ0, hZ1, -⟩ := R.hasDerivAt_remainderJet hP C.spaceTime hcoef hfield hstrain
+      hstream hrange hb hs.1 htT
     obtain ⟨tr1, tr2⟩ := h.toIsSupportedHistory.traces_eq hP hν hsI
     obtain ⟨-, -, hcω, hcθ⟩ := hA.solution.normalization s hsL
     have hcl : S.cl s = P.spatialRate := hA.spatialRate s hsL
@@ -554,8 +563,9 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
       streamStrain_modeStream_eq h C hsI
     -- the coefficients of the split
     have hb0 : b (.inl none) s = rescaledStrain c₀ (S.remainderStream s) := rfl
-    have hbk : ∀ k, b (.inr k) s = rescaledStrain c₀ (S.stream s) *
-        (S.perturbation P χ ν s).originJet k + S.residualJet P χ ν k s := fun k ↦ rfl
+    have hbk : ∀ k : Fin 2, b (.inr k) s = rescaledStrain c₀ (S.stream s) *
+        (S.perturbation P χ ν s).originJet k.castSucc + S.residualJet P χ ν k.castSucc s :=
+      fun k ↦ rfl
     have hres : ∀ k, S.residualJet P χ ν k s = P.residual.originJet k +
         ((rescaledStrain c₀ (S.profileStream s) - ux) *
             (P.state.originJet k + (S.finiteRankPart P D χ ν s).originJet k) +
@@ -567,34 +577,32 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
     -- the jets of the profile and of its residual
     have hs0 : P.state.originJet 0 = a := rfl
     have hs1 : P.state.originJet 1 = c := rfl
-    have hs2 : P.state.originJet 2 = c := hP.xxDerivAtOrigin_state_xi
     have hvR : P.vorticityRate = P.spatialRate / 2 + originLimit (P.velocityDeriv 0 0) := rfl
     have hux' : originLimit (P.velocityDeriv 0 0) = ux := hP.strain_eq
-    obtain ⟨hW0', hW1', hW2'⟩ := hWjet s hsI
+    obtain ⟨hW0', hW1', -⟩ := hWjet s hsI
     have hG0 := hGjet s hsI 0
     have hG1 := hGjet s hsI 1
-    have hG2 := hGjet s hsI 2
     have hcω' : S.cω s = S.cl s / 2 + rescaledStrain c₀ (fun q ↦ S.sol.streamFunction q s) :=
       hcω
-    simp only [FrozenProfile.jetRateOmega, FrozenProfile.jetRateTheta] at hZ0 hZ1 hZ2 ⊢
-    refine ⟨((hXd.sub_const a).sub hZ0).congr_deriv ?_, ((hYd.sub_const c).sub hZ1).congr_deriv ?_,
-      ((hYd.sub_const c).sub hZ2).congr_deriv ?_⟩
-    · have e : (if (0 : Fin 3) = 0 then 4 * c₀ * xxDerivAtOrigin P.temperature else 0) =
-          4 * c₀ * xxDerivAtOrigin P.temperature := by simp
-      rw [tr1, tr2, hb0, hbk, hres, e, hs0, hW0', hG0, hr0, eφ₂, eψ₂, etot, hcω', hcl, hvR, hux']
-      simp only [hU₀, hU₁]
-      ring
-    · have e : (if (1 : Fin 3) = 0 then 4 * c₀ * xxDerivAtOrigin P.temperature else 0) = 0 := by
+    simp only [nonlinearGroup_zero, nonlinearGroup_one] at hZ0 hZ1
+    have d₁ : HasDerivAt U₁ ((P.jetRateTheta + (rescaledStrain c₀ (S.profileStream s) - ux)) *
+        U₁ s) s := by
+      simp only [FrozenProfile.jetRateTheta] at hZ1 ⊢
+      refine ((hYd.sub_const c).sub hZ1).congr_deriv ?_
+      have e : (if (1 : Fin 3) = 0 then 4 * c₀ * xxDerivAtOrigin P.temperature else 0) = 0 := by
         simp
-      rw [tr1, tr2, hb0, hbk, hres, e, hs1, hW1', hG1, hr1, eφ₂, eψ₂, etot, hcθ, hcω', hcl, hvR,
-        hux']
+      rw [tr1, tr2, hb0, hbk, Fin.castSucc_one, hres, e, hs1, hW1', hG1, hr1, eφ₂, eψ₂, etot, hcθ,
+        hcω', hcl, hvR, hux']
       simp only [hU₁]
       ring
-    · have e : (if (2 : Fin 3) = 0 then 4 * c₀ * xxDerivAtOrigin P.temperature else 0) = 0 := by
-        simp
-      rw [tr1, tr2, hb0, hbk, hres, e, hs2, hW2', hG2, hr2, eφ₂, eψ₂, etot, hcθ, hcω', hcl, hvR,
-        hux']
-      simp only [hU₂]
+    refine ⟨?_, d₁⟩
+    · simp only [FrozenProfile.jetRateOmega] at hZ0 ⊢
+      refine ((hXd.sub_const a).sub hZ0).congr_deriv ?_
+      have e : (if (0 : Fin 3) = 0 then 4 * c₀ * xxDerivAtOrigin P.temperature else 0) =
+          4 * c₀ * xxDerivAtOrigin P.temperature := by simp
+      rw [tr1, tr2, hb0, hbk, Fin.castSucc_zero, hres, e, hs0, hW0', hG0, hr0, eφ₂, eψ₂, etot,
+        hcω', hcl, hvR, hux']
+      simp only [hU₀, hU₁]
       ring
   -- the bounded coefficients
   have hcoefθ : ∀ s ∈ Ioo 0 S.horizon,
@@ -607,11 +615,7 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
       (by rw [hL]; linarith [abs_nonneg P.jetRateTheta])
   have hS : (Set.range D.stoppingTime).Countable := Set.countable_range _
   have hU₁z := PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable (E := ℝ) (K := L)
-    hS ((hYc.sub continuousOn_const).sub hZc1) hU₁0 fun s hs ↦ ⟨_, (key s hs).2.1, by
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
-      exact mul_le_mul_of_nonneg_right (hcoefθ s hs.1) (abs_nonneg _)⟩
-  have hU₂z := PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable (E := ℝ) (K := L)
-    hS ((hYc.sub continuousOn_const).sub hZc2) hU₂0 fun s hs ↦ ⟨_, (key s hs).2.2, by
+    hS ((hYc.sub continuousOn_const).sub hZc1) hU₁0 fun s hs ↦ ⟨_, (key s hs).2, by
       rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
       exact mul_le_mul_of_nonneg_right (hcoefθ s hs.1) (abs_nonneg _)⟩
   have hU₀z := PDE.Analysis.Evolution.eqOn_zero_of_norm_deriv_le_off_countable (E := ℝ) (K := L)
@@ -627,17 +631,15 @@ theorem jets_totalState_sub_finiteRankPart (h : S.IsBootstrapHistory P D χ ν �
     rw [hG t ht j]
     rfl
   rw [hw]
-  have u0 := hU₀z ht
-  have u1 := hU₁z ht
-  have u2 := hU₂z ht
-  simp only [Pi.sub_apply, Pi.zero_apply] at u0 u1 u2
+  have u0 : X t - a - R.remainderJet b 0 t = 0 := hU₀z ht
+  have u1 : Y t - c - R.remainderJet b 1 t = 0 := hU₁z ht
   fin_cases j
   · change X t - R.remainderJet b 0 t = a
     linarith
   · change Y t - R.remainderJet b 1 t = c
     linarith
   · change Y t - R.remainderJet b 2 t = P.state.originJet 2
-    rw [show P.state.originJet 2 = c from hP.xxDerivAtOrigin_state_xi]
+    rw [show P.state.originJet 2 = c from hP.xxDerivAtOrigin_state_xi, hZ21 ht]
     linarith
 
 end IsBootstrapHistory

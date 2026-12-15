@@ -107,7 +107,7 @@ bounded by `exists_abs_coefficient_le` (`FiniteRankVorticity.lean`).
 coefficients of a split history.
 
 Later modules use the results as follows. With the pointwise bound of `ω̂₂` from
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`),
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`),
 `SplitHistory.exists_finiteRankPart_omega_le` and
 `SplitHistory.IsSupportedHistory.isSupportedRescaledStream_finiteRankPart` enter
 `exists_modeSourceComparison` (`ModeSourceComparison.lean`, the field `modeSource` of
@@ -132,7 +132,7 @@ results.
 The bundle `Certificates P D B` is a hypothesis, and so is `P.Spec` in the statements on
 supported histories. The pointwise bound `|ω̂₂(t, y)| ≤ A |y|` is a hypothesis of
 `exists_duhamelSum_omega_le` and of `SplitHistory.exists_finiteRankPart_omega_le`; under the
-bootstrap assumption it follows from the vorticity budgets of the modes
+bootstrap assumption it follows from `P.Spec` and the bundle
 (`finiteRankVorticityBound_of_certificates`). The constants are not computed: the functions `vᵢ`
 and the points come from a basis of a finite-dimensional space, which is not explicit. The bounds
 of the derivatives hold on the closed upper half-plane, not on the whole plane.
@@ -140,7 +140,7 @@ of the derivatives hold on the closed upper half-plane, not on the whole plane.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.92), Sections 6.4.8, 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.92), Sections 6.4.8, 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -1060,7 +1060,7 @@ theorem exists_finiteRankPart_iteratedFDeriv_le (hP : P.Spec) (C : Certificates 
     ∃ K ν₁', 0 ≤ K ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ → ∀ S : SplitHistory,
       S.IsSupportedHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon,
       runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       ∀ j, ContDiff ℝ 4 ((S.finiteRankPart P D χ ν t).component j) ∧
         (∀ k ≤ 4, ∀ x : ℝ^2, 0 ≤ x 1 →
           ‖iteratedFDeriv ℝ k ((S.finiteRankPart P D χ ν t).component j) x‖ ≤ K) ∧

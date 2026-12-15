@@ -44,8 +44,8 @@ derivatives of two streams, and each stream is a sum of potentials by the unique
 half-plane streams:
 
 * the stream `ψ` of the perturbation is the sum of the potentials of `ω₁`, an `X₁` source by
-  `E_{4,m}`, and of `ω̂₂`, which is in the weighted class and globally Hölder by the vorticity
-  budgets of the modes;
+  `E_{4,m}`, and of `ω̂₂`, which is in the weighted class and globally Hölder under the
+  bootstrap assumption;
 * the Poisson-error stream `ψ̄ - φ̄^N` is the sum of the potentials of the truncated profile at
   `ν = 1`, in the weighted class and globally Hölder, and of its `X₁` tail, minus `φ̄^N`, whose
   second and third derivatives are bounded.
@@ -66,8 +66,8 @@ and its transport rate is the strain rate `(x ∂ₓψⱼ - y ∂ᵧψⱼ)/ψⱼ
 * `exists_holderWeight_mul_abs_modifiedVelocity_sub_le`: there are `C₀ ≥ 0` and `ν₁ ≥ 1` such
   that `ψ₁(z) |U_g(x) - U_g(z)| ≤ C₀ |x - z|^{1/2}` for the three gradient quantities of the
   combined velocity of every half-plane stream of `ω`, at the points of the quadrant with
-  `|x|, |z| ≥ 1` (all profiles with `P.Spec`, all data and budgets with the bundle and the
-  vorticity budgets of the modes, all `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, all bootstrap histories and
+  `|x|, |z| ≥ 1` (all profiles with `P.Spec`, all data and budgets with the bundle,
+  all `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, all bootstrap histories and
   bootstrap times). The constants exist and are chosen before `ν`, `δ`, the history and the time.
 * `exists_holderWeight_mul_abs_hessian_stream_sub_le`: the same bound for the second derivatives
   of a half-plane stream `ψ` of the perturbation vorticity, at points of the open upper
@@ -97,7 +97,7 @@ The potential estimates are `exists_abs_weighted_hessian_sub_le_of_one_le`
 half-plane streams is `IsHalfPlaneStream.eqOn`
 (`BoussinesqBlowup/Boundary/Stream/HalfPlaneStream.lean`). The sources come from
 `SplitHistory.IsSupportedHistory.remainder_omega_mem_weighted` and
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`),
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`),
 `SplitHistory.IsBootstrapTime.finiteRankPart_omega_le` (`InnerComparisons.lean`),
 `SplitHistory.exists_finiteRankPart_omega_le` (`FiniteRankSpan.lean`), and, for the profile,
 `exists_sourceNorm_truncatedProfile_le`, `exists_holder_truncatedProfile_fst` and
@@ -119,16 +119,15 @@ uses them.
 
 ## What stays open
 
-`P.Spec`, the bundle `Certificates P D B` and the vorticity budgets of the modes
-(`ModeVorticityCertificates D b`, the field `modeVorticity` of `CylinderCertificates`) are
-hypotheses. The constants `C₀` and `ν₁` are not computed. The velocity bound is proved for
+`P.Spec` and the bundle `Certificates P D B` are hypotheses. The constants `C₀` and `ν₁` are not
+computed. The velocity bound is proved for
 `|x|, |z| ≥ 1` only: near the origin `ψ₁ ~ |x|⁻²` is singular, and the estimates on the pairs
 reaching far do not need it there. The transport bound needs an endpoint beyond `|y| = 2`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.59a), (6.60), (6.62a),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.59a), (6.60), (6.62a),
   Section 6.4.8.
 -/
 
@@ -386,8 +385,8 @@ private theorem mul_abs_add_sub_le {w a b a' b' : ℝ} (hw : 0 ≤ w) :
   rw [show a + b - (a' + b') = (a - a') + (b - b') by ring]
   exact abs_add_le _ _
 
-/-- **The perturbation stream away from the origin**: from `P.Spec`, the certificate bundle and
-the vorticity budgets of the modes there are `C ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`,
+/-- **The perturbation stream away from the origin**: from `P.Spec` and the certificate bundle
+there are `C ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`,
 `δ ≤ ν₁⁻¹`, every bootstrap history and bootstrap time, every half-plane stream `ψ` of the
 perturbation vorticity `ω` and `x`, `z` in the open upper half-plane with `|x|, |z| ≥ 1`,
 `ψ₁(z) |∂ₗ∂ₖψ(x) - ∂ₗ∂ₖψ(z)| ≤ C |x - z|^{1/2}`. It is the part of the perturbation in the
@@ -396,8 +395,7 @@ gradient of the combined velocity. Proof: on the closed half-plane `ψ = Ψ(ω�
 source by `E_{4,m}` (`remainder_omega_mem_weighted`) and `ω̂₂'` is of the weighted class and
 globally Hölder (`FiniteRankVorticityBound`, `exists_finiteRankPart_omega_le`). -/
 theorem exists_holderWeight_mul_abs_hessian_stream_sub_le {P : FrozenProfile} {D : FiniteRankData}
-    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ} {ν₂ : ℝ} :
     ∃ C₀ ν₁, 0 ≤ C₀ ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
@@ -405,7 +403,7 @@ theorem exists_holderWeight_mul_abs_hessian_stream_sub_le {P : FrozenProfile} {D
           holderWeight 0 z * |(∂[l] (∂[k] ψ)) x - (∂[l] (∂[k] ψ)) z| ≤
             C₀ * ‖x - z‖ ^ (1 / 2 : ℝ) := by
   -- the weighted bound of `ω̂₂`, its Hölder constant, and the bounds of the two kinds of potentials
-  obtain ⟨CV, ν₁', hν₁', hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁', hν₁', hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := 1) le_rfl
   obtain ⟨C₁, L, hC₁, hL, hU⟩ := SplitHistory.exists_finiteRankPart_omega_le C
   obtain ⟨Cs, hCs, hsrc⟩ := exists_holderWeight_mul_abs_hessian_sub_le_of_isSource
@@ -431,7 +429,7 @@ theorem exists_holderWeight_mul_abs_hessian_stream_sub_le {P : FrozenProfile} {D
   set F₁ := PDE.Analysis.evenReflection (S.remainder t).omega with hF₁def
   have hF₁ : IsSource F₁ M₀ := ⟨hM₀, hIS₁.continuous.continuousOn, hIS₁.odd, hsn₁⟩
   -- the finite-rank part: weighted class and globally Hölder
-  obtain ⟨-, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨-, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   obtain ⟨hIS₂, h₂⟩ := hS.isSupportedRescaledStream_finiteRankPart hP C hν0 ht.mem hEt
   set F₂ : ℝ^2 → ℝ := fun y ↦
     PDE.Analysis.evenReflection (S.perturbation P χ ν t).omega y -
@@ -513,8 +511,8 @@ private theorem streamVelocity_gradientComponent_eq {Φ : ℝ^2 → ℝ} {x : �
     rw [h 1 1]; rfl
 
 /-- **The gradient of the combined velocity away from the origin**, the regularity behind the
-stretching estimate of Part I, Section 6.4.8: from `P.Spec`, the certificate bundle and the
-vorticity budgets of the modes there are `C ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`,
+stretching estimate of Part I, Section 6.4.8: from `P.Spec` and the certificate bundle there
+are `C ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`,
 `δ ≤ ν₁⁻¹`, every bootstrap history and bootstrap time, every half-plane stream `ψ` of `ω` and
 `x`, `z` in the quadrant with `|x|, |z| ≥ 1`, the gradient quantities `U_x`, `V_x`, `U_y` of
 `U = u(ω + ε̄)` obey `ψ₁(z) |U_g(x) - U_g(z)| ≤ C |x - z|^{1/2}`: `U = ∇^⊥(ψ + ψ̄ - φ̄^N)` and the
@@ -524,8 +522,8 @@ two streams are treated by `exists_holderWeight_mul_abs_hessian_stream_sub_le` a
 gives only the decay of `ξ₁ ψ₃`. If `χ` is not a truncation cutoff there is no bootstrap history
 and the statement is empty. -/
 theorem exists_holderWeight_mul_abs_modifiedVelocity_sub_le {P : FrozenProfile}
-    {D : FiniteRankData} {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    {D : FiniteRankData} {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
+    {ν₂ : ℝ} :
     ∃ C₀ ν₁, 0 ≤ C₀ ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ (k : Fin 3) (x z : ℝ^2),
@@ -539,7 +537,7 @@ theorem exists_holderWeight_mul_abs_modifiedVelocity_sub_le {P : FrozenProfile}
     obtain ⟨_, _, _, _, _, _, hA, _⟩ := ht.history.toIsSupportedHistory.admissible
     exact absurd hA.cutoff hχ
   -- the constants of the stream of the perturbation and of the Poisson-error stream
-  obtain ⟨C₁, ν₁, hC₁, hν₁, hS⟩ := exists_holderWeight_mul_abs_hessian_stream_sub_le hP C hV
+  obtain ⟨C₁, ν₁, hC₁, hν₁, hS⟩ := exists_holderWeight_mul_abs_hessian_stream_sub_le hP C
     (χ := χ) (ν₂ := ν₂)
   obtain ⟨C₂, hC₂, hε⟩ :=
     FrozenProfile.Spec.exists_holderWeight_mul_abs_hessian_poissonErrorStream_sub_le hP hχ

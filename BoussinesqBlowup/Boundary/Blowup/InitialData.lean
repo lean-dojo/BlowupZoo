@@ -107,6 +107,23 @@ set_option linter.missingDocs true
 
 /-! ### Small jets from vanishing jets -/
 
+/-- The cubic value and quadratic derivative Taylor bounds absorb the singular jet weight. -/
+theorem jetTerm_le_of_cubic {b K : ℝ} (hb : 0 ≤ b) (hK : 0 ≤ K) {x : ℝ^2}
+    (hr : 0 < ‖x‖) (hx : ‖x‖ ≤ 1) {v d : ℝ} (hv0 : 0 ≤ v) (hd0 : 0 ≤ d)
+    (hv : v ≤ K * ‖x‖ ^ 3) (hd : d ≤ K * ‖x‖ ^ 2) :
+    jetWeight b x * (v + ‖x‖ * d) ≤ 4 * K := by
+  have hw : jetWeight b x ≤ ‖x‖ ^ (-3 : ℝ) + 1 :=
+    add_le_add_right (Real.rpow_le_one (norm_nonneg _) hx hb) _
+  have hinv : ‖x‖ ^ (-3 : ℝ) * ‖x‖ ^ 3 = 1 := by
+    rw [Real.rpow_neg hr.le, show ‖x‖ ^ (3 : ℝ) = ‖x‖ ^ (3 : ℕ) by norm_cast,
+      inv_mul_cancel₀ (by positivity)]
+  calc jetWeight b x * (v + ‖x‖ * d) ≤
+      (‖x‖ ^ (-3 : ℝ) + 1) * (K * ‖x‖ ^ 3 + ‖x‖ * (K * ‖x‖ ^ 2)) := by gcongr
+    _ = 2 * K * (‖x‖ ^ (-3 : ℝ) * ‖x‖ ^ 3) + 2 * K * ‖x‖ ^ 3 := by ring
+    _ ≤ 4 * K := by
+      rw [hinv]
+      nlinarith [show ‖x‖ ^ 3 ≤ 1 from pow_le_one₀ (norm_nonneg x) hx]
+
 /-- **Small jets from vanishing jets.** Let `f` be `C³` on `ℝ²`, vanishing on the vertical axis,
 with `f(0) = 0` and vanishing first and second coordinate derivatives at the origin, with all
 third coordinate derivatives at most `e` on the closed upper half of the unit disc, and with
@@ -164,24 +181,13 @@ theorem isSmallJet_of_jets {b e e' : ℝ} (hb : 0 ≤ b) (he : 0 ≤ e) (he' : 0
   refine ⟨fun x _ ↦ (hd1 _ (hf.of_le (by norm_num)) x).differentiableWithinAt, haxis,
     fun x hx ↦ ?_⟩
   have hr := norm_pos_of_mem_upperHalfPlane hx
-  have hw := jetWeight_pos b hr
   rcases le_or_gt ‖x‖ 1 with hx1 | hx1
   · have hxS : x ∈ S := ⟨le_of_lt hx, hx1⟩
     have hv := hzero x hxS
     have hDf := hfirst x hxS
-    have hwle : jetWeight b x ≤ ‖x‖ ^ (-3 : ℝ) + 1 := by
-      unfold jetWeight
-      gcongr
-      exact Real.rpow_le_one (norm_nonneg _) hx1 hb
-    have hinv : ‖x‖ ^ (-3 : ℝ) * ‖x‖ ^ 3 = 1 := by
-      rw [Real.rpow_neg hr.le, show ‖x‖ ^ (3 : ℝ) = ‖x‖ ^ (3 : ℕ) by norm_cast,
-        inv_mul_cancel₀ (by positivity)]
-    have hx3 : ‖x‖ ^ 3 ≤ 1 := pow_le_one₀ (norm_nonneg _) hx1
-    calc jetWeight b x * (|f x| + ‖x‖ * ‖fderiv ℝ f x‖)
-        ≤ (‖x‖ ^ (-3 : ℝ) + 1) * (8 * e * ‖x‖ ^ 3 + ‖x‖ * (8 * e * ‖x‖ ^ 2)) := by
-          gcongr
-      _ = 16 * e * (‖x‖ ^ (-3 : ℝ) * ‖x‖ ^ 3) + 16 * e * ‖x‖ ^ 3 := by ring
-      _ ≤ 32 * e + e' := by rw [hinv]; nlinarith
+    have hjet := jetTerm_le_of_cubic hb (by positivity : 0 ≤ 8 * e) hr hx1
+      (abs_nonneg _) (norm_nonneg _) hv hDf
+    linarith
   · linarith [hfar x hx hx1.le]
 
 /-! ### Polynomial corrections -/
@@ -348,6 +354,35 @@ theorem jetTerm_le_of_decay {b β K R : ℝ} (hb : 0 ≤ b) (hbβ : b + β ≤ 0
     _ = 4 * K * ‖x‖ ^ (b + β) := by rw [Real.rpow_add hr]; ring
     _ ≤ 4 * K * R ^ (b + β) :=
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hR0 hxR hbβ) (by positivity)
+
+/-- Local Taylor, annular and homogeneous exterior enclosures give a single finite jet price
+without transporting a Hölder bound between different weights. -/
+theorem exists_isSmallJet_of_radial_enclosures {b β a R K A T : ℝ}
+    (hb : 0 ≤ b) (hβ : b + β ≤ 0) (ha : 0 < a) (ha1 : a ≤ 1) (hR : 1 ≤ R)
+    (hK : 0 ≤ K) (hT : 0 ≤ T) {f : ℝ^2 → ℝ}
+    (hf : DifferentiableOn ℝ f upperHalfPlane) (haxis : ∀ x : ℝ^2, x 0 = 0 → 0 < x 1 → f x = 0)
+    (hnear : ∀ x ∈ upperHalfPlane, ‖x‖ ≤ a →
+      |f x| ≤ K * ‖x‖ ^ 3 ∧ ‖fderiv ℝ f x‖ ≤ K * ‖x‖ ^ 2)
+    (hmid : ∀ x ∈ upperHalfPlane, a ≤ ‖x‖ → ‖x‖ ≤ R → |f x| ≤ A ∧ ‖fderiv ℝ f x‖ ≤ A)
+    (hfar : ∀ x ∈ upperHalfPlane, R ≤ ‖x‖ →
+      |f x| ≤ T * ‖x‖ ^ β ∧ ‖fderiv ℝ f x‖ ≤ T * ‖x‖ ^ (β - 1)) :
+    ∃ δ, IsSmallJet b δ f := by
+  refine ⟨max (4 * K) (max ((a ^ (-3 : ℝ) + R ^ b) * (A + R * A))
+    (4 * T * R ^ (b + β))), hf, haxis, fun x hx ↦ ?_⟩
+  rcases le_or_gt ‖x‖ a with hn | hn
+  · obtain ⟨hv, hd⟩ := hnear x hx hn
+    exact (jetTerm_le_of_cubic hb hK (norm_pos_of_mem_upperHalfPlane hx) (hn.trans ha1)
+      (abs_nonneg _) (norm_nonneg _) hv hd).trans (le_max_left _ _)
+  rcases le_or_gt ‖x‖ R with hm | he
+  · obtain ⟨hv, hd⟩ := hmid x hx hn.le hm
+    have hw : jetWeight b x ≤ a ^ (-3 : ℝ) + R ^ b := add_le_add
+      (Real.rpow_le_rpow_of_nonpos ha hn.le (by norm_num))
+      (Real.rpow_le_rpow (norm_nonneg _) hm hb)
+    exact (mul_le_mul hw (add_le_add hv (mul_le_mul hm hd (norm_nonneg _) (by linarith)))
+      (by positivity) (by positivity)).trans ((le_max_left _ _).trans (le_max_right _ _))
+  · obtain ⟨hv, hd⟩ := hfar x hx he.le
+    exact (jetTerm_le_of_decay hb hβ hT hR he.le (abs_nonneg _) (norm_nonneg _) hv hd).trans
+      ((le_max_right _ _).trans (le_max_right _ _))
 
 /-- The jet term of a combination of four pieces with coefficients at most `η`. -/
 theorem jetTerm_le_of_pieces {b A P Q D η c₁ c₂ : ℝ} {a p q d : ℝ^2 → ℝ} {x : ℝ^2}

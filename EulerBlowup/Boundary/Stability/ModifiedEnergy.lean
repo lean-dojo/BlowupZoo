@@ -82,7 +82,7 @@ outer components are in the modules named above.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.74), (6.75), Proposition 6.15
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.74), (6.75), Proposition 6.15
   and Section 6.5.
 -/
 

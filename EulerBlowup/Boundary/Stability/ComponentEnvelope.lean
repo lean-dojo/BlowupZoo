@@ -49,8 +49,8 @@ and positive off the origin.
   the weighted bounds of `W₁` on the whole quadrant, and `|W₁ⱼ| ≤ 16750 E e` (all states with
   `E_{4,m}(W₁, W) ≤ E`; the second for `ν ≥ 2`).
 * `exists_isComponentBounded_modeRange`: the ranges of the linear modes are bounded in `X₁` and
-  `X₂` by one constant (all profiles, data and budgets with the bundle, all `ν`; the constant
-  exists and is not computed).
+  `X₂` by one constant (all profiles with `P.Spec`, data and budgets with the bundle, all `ν`;
+  the constant exists and is not computed).
 * `Boussinesq.BoundaryBlowup.strainEnvelope_eq_of_le_one`,
   `Boussinesq.BoundaryBlowup.strainEnvelope_eq_of_one_le`, `le_mul_strainEnvelope_of_mul_le`: the
   envelope is `|y|²` on the unit disc and `|y|^{-1/16}` outside it, and a value with the two
@@ -81,7 +81,7 @@ bounds.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.65), (6.74)-(6.76), (C.1)-(C.4).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.65), (6.74)-(6.76), (C.1)-(C.4).
 -/
 
 @[expose] public noncomputable section
@@ -400,11 +400,11 @@ one constant bounds the weighted sup norms (`exists_abs_modeRange_mul_le`) and t
 seminorms (`exists_holder_modeRange_le`) of the `ω` and `η` components of every range `F̄ᵢ`, for
 every `ν` (the weights of these components do not depend on `ν`). The comparison of the strain
 forcing uses it for the differences of the linear modes. -/
-theorem exists_isComponentBounded_modeRange (C : Certificates P D B) :
+theorem exists_isComponentBounded_modeRange (hP : P.Spec) (C : Certificates P D B) :
     ∃ M, 0 ≤ M ∧ ∀ (ν : ℝ) i (j : Fin 3), j ≠ 2 →
       IsComponentBounded ν j ((P.modeRange D.approx i).component j) M := by
-  obtain ⟨K, hK, hKb⟩ := exists_abs_modeRange_mul_le C
-  obtain ⟨M, hM, hMb⟩ := exists_holder_modeRange_le C
+  obtain ⟨K, hK, hKb⟩ := exists_abs_modeRange_mul_le hP C
+  obtain ⟨M, hM, hMb⟩ := exists_holder_modeRange_le hP C
   refine ⟨max K M, le_max_of_le_left hK, fun ν i j hj ↦ ?_⟩
   have hw : componentDecayWeight ν j = decayWeight j ∧ componentGrowWeight ν j = growWeight j := by
     fin_cases j

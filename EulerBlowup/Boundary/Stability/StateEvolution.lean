@@ -86,7 +86,7 @@ constructed for the solution near the wall in `WallHistory.lean`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.13) and the proof of
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.13) and the proof of
   Proposition 6.15.
 -/
 
@@ -237,11 +237,10 @@ namespace IsSupportedHistory
 variable (h : S.IsSupportedHistory P D χ ν ν₂ δ)
 include h
 
-/-- Assumption 1' on `[0, T₀]` gives the support radius `4⁻⁶ / C_l`: the temperature vanishes near
-every point `x` of the open upper half-plane with `4⁻⁶ / C_l(t) < ‖x‖`. -/
-theorem temperature_eventuallyEq_zero {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2}
+/-- Both solution fields vanish near any point strictly outside the support disc. -/
+theorem state_eventuallyEq_zero {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2}
     (hx : 0 < x 1) (hxr : 1 / 4 ^ 6 / S.scale t < ‖x‖) :
-    (fun y ↦ S.sol.temperature y t) =ᶠ[𝓝 x] 0 := by
+    ∀ᶠ y in 𝓝 x, S.sol.temperature y t = 0 ∧ S.sol.vorticity y t = 0 := by
   obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
   have hsol := hA.solution
   have ht' := Icc_subset_lifeSpan hT ht
@@ -251,13 +250,19 @@ theorem temperature_eventuallyEq_zero {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x 
     (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2) :
       ℝ^2 →L[ℝ] ℝ).continuous).inter (isOpen_lt continuous_const continuous_norm)
   filter_upwards [hopen.mem_nhds ⟨hx, hxr⟩] with y hy
-  exact (hsol.eq_zero_of_scale_mul_lt ht' hsmall hy.1.le hy.2.le).1
+  exact hsol.eq_zero_of_scale_mul_lt ht' hsmall hy.1.le hy.2.le
 
-/-- Near a point of the open upper half-plane outside the disc of radius `1 / (8 C_l(s))`, at a
-time `s ∈ (0, T₀)`, the temperature vanishes for all nearby times. -/
-theorem temperature_time_eventuallyEq_zero {s : ℝ} (hs : s ∈ Ioo 0 S.horizon) {x : ℝ^2}
+/-- Assumption 1' on `[0, T₀]` gives the support radius `4⁻⁶ / C_l`: the temperature vanishes near
+every point `x` of the open upper half-plane with `4⁻⁶ / C_l(t) < ‖x‖`. -/
+theorem temperature_eventuallyEq_zero {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2}
+    (hx : 0 < x 1) (hxr : 1 / 4 ^ 6 / S.scale t < ‖x‖) :
+    (fun y ↦ S.sol.temperature y t) =ᶠ[𝓝 x] 0 :=
+  (h.state_eventuallyEq_zero ht hx hxr).mono fun _ hy ↦ hy.1
+
+/-- Outside the larger support disc both fields vanish for all nearby times. -/
+theorem state_time_eventuallyEq_zero {s : ℝ} (hs : s ∈ Ioo 0 S.horizon) {x : ℝ^2}
     (hx : 0 < x 1) (hxr : 1 / (8 * S.scale s) ≤ ‖x‖) :
-    (fun r ↦ S.sol.temperature x r) =ᶠ[𝓝 s] 0 := by
+    ∀ᶠ r in 𝓝 s, S.sol.temperature x r = 0 ∧ S.sol.vorticity x r = 0 := by
   obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
   have hsol := hA.solution
   have hsL : s ∈ lifeSpan T := Icc_subset_lifeSpan hT (Ioo_subset_Icc_self hs)
@@ -272,7 +277,14 @@ theorem temperature_time_eventuallyEq_zero {s : ℝ} (hs : s ∈ Ioo 0 S.horizon
     refine lt_of_lt_of_le ?_ hxr
     rw [div_lt_div_iff₀ hcr (by positivity)]
     nlinarith
-  exact (h.temperature_eventuallyEq_zero hrI hx hlt).self_of_nhds
+  exact (h.state_eventuallyEq_zero hrI hx hlt).self_of_nhds
+
+/-- Near a point of the open upper half-plane outside the disc of radius `1 / (8 C_l(s))`, at a
+time `s ∈ (0, T₀)`, the temperature vanishes for all nearby times. -/
+theorem temperature_time_eventuallyEq_zero {s : ℝ} (hs : s ∈ Ioo 0 S.horizon) {x : ℝ^2}
+    (hx : 0 < x 1) (hxr : 1 / (8 * S.scale s) ≤ ‖x‖) :
+    (fun r ↦ S.sol.temperature x r) =ᶠ[𝓝 s] 0 :=
+  (h.state_time_eventuallyEq_zero hs hx hxr).mono fun _ hy ↦ hy.1
 
 /-- On the open upper half-plane, at the times of `(0, T₀)`, the time derivative of the
 temperature is the tendency with the particle field. The tendency is a smooth family
@@ -326,37 +338,15 @@ theorem hasDerivAt_temperature {s : ℝ} (hs : s ∈ Ioo 0 S.horizon)
 vanishes near every point `x` of the open upper half-plane with `4⁻⁶ / C_l(t) < ‖x‖`. -/
 theorem vorticity_eventuallyEq_zero {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2}
     (hx : 0 < x 1) (hxr : 1 / 4 ^ 6 / S.scale t < ‖x‖) :
-    (fun y ↦ S.sol.vorticity y t) =ᶠ[𝓝 x] 0 := by
-  obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
-  have hsmall : S.scale t * (1 + supportSize S.sol 2 S.scale t) < 1 / 4 ^ 6 :=
-    (h.support t ht).trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  have hopen : IsOpen {y : ℝ^2 | 0 < y 1 ∧ 1 / 4 ^ 6 / S.scale t < ‖y‖} :=
-    (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2) :
-      ℝ^2 →L[ℝ] ℝ).continuous).inter (isOpen_lt continuous_const continuous_norm)
-  filter_upwards [hopen.mem_nhds ⟨hx, hxr⟩] with y hy
-  exact (hA.solution.eq_zero_of_scale_mul_lt (Icc_subset_lifeSpan hT ht) hsmall hy.1.le
-    hy.2.le).2
+    (fun y ↦ S.sol.vorticity y t) =ᶠ[𝓝 x] 0 :=
+  (h.state_eventuallyEq_zero ht hx hxr).mono fun _ hy ↦ hy.2
 
 /-- Near a point of the open upper half-plane outside the disc of radius `1 / (8 C_l(s))`, at a
 time `s ∈ (0, T₀)`, the vorticity vanishes for all nearby times. -/
 theorem vorticity_time_eventuallyEq_zero {s : ℝ} (hs : s ∈ Ioo 0 S.horizon) {x : ℝ^2}
     (hx : 0 < x 1) (hxr : 1 / (8 * S.scale s) ≤ ‖x‖) :
-    (fun r ↦ S.sol.vorticity x r) =ᶠ[𝓝 s] 0 := by
-  obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
-  have hsol := hA.solution
-  have hsL : s ∈ lifeSpan T := Icc_subset_lifeSpan hT (Ioo_subset_Icc_self hs)
-  have hc := hsol.scale_pos s hsL
-  have hcont : ContinuousAt S.scale s := (hsol.scale_hasDerivAt s hsL).continuousAt
-  have hnear : ∀ᶠ r in 𝓝 s, S.scale s / 2 < S.scale r :=
-    hcont.eventually (lt_mem_nhds (half_lt_self hc))
-  filter_upwards [hnear, isOpen_Ioo.mem_nhds hs] with r hr hrs
-  have hrI : r ∈ Icc 0 S.horizon := Ioo_subset_Icc_self hrs
-  have hcr : 0 < S.scale r := (half_pos hc).trans hr
-  have hlt : 1 / 4 ^ 6 / S.scale r < ‖x‖ := by
-    refine lt_of_lt_of_le ?_ hxr
-    rw [div_lt_div_iff₀ hcr (by positivity)]
-    nlinarith
-  exact (h.vorticity_eventuallyEq_zero hrI hx hlt).self_of_nhds
+    (fun r ↦ S.sol.vorticity x r) =ᶠ[𝓝 s] 0 :=
+  (h.state_time_eventuallyEq_zero hs hx hxr).mono fun _ hy ↦ hy.2
 
 /-- On the open upper half-plane, at the times of `(0, T₀)`, the time derivative of the
 vorticity is the tendency with the particle field: inside the disc of radius `1/(8 C_l)` by the

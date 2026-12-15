@@ -16,23 +16,23 @@ import PDE.FDeriv.Calculus
 
 How does the nonlinearity of the modified system separate into the part with the strain `U_x(0)`
 at the origin and the part with the strain-free velocity `Ũ`, which the velocity estimates bound?
-This module proves the two splittings of Part I (5.107) and (5.109) for an arbitrary velocity
+This module proves the two splittings of Part I (5.108) and (5.110) for an arbitrary velocity
 field (step 4 of the outline, the bootstrap: the tables of the nonlinear terms follow these
 splittings; question `bb-steps`).
 
 ## The idea
 
-In the modified system (5.103) the nonlinearity is `Ñᵢ = B_op(U, W)ᵢ - U_x(0) D²ᵢWᵢ(0) f_{χ,i}`
-(Part I (5.99b)) with the combined velocity `U = u(ω + ε̄)` of (5.92) and the full perturbation
+In the modified system (5.104) the nonlinearity is `Ñᵢ = B_op(U, W)ᵢ - U_x(0) D²ᵢWᵢ(0) f_{χ,i}`
+(Part I (5.100b)) with the combined velocity `U = u(ω + ε̄)` of (5.93) and the full perturbation
 `W = W₁ + Ŵ₂`. `FrozenProfile.modifiedNonlinearTerm_component` splits it into the transport of `W₁`,
-the stretching `stretchTerm` of `W₁` (`N_{W₁}`, (5.107)) and the finite-rank nonlinearity `N_{Ŵ₂}`
-of (5.109), which is `FrozenProfile.modifiedNonlinearTerm` applied to `Ŵ₂`. This module writes both
-pieces with `U = Ũ + U_x(0)(x, -y)`, Part I (5.107)-(5.110) and Supplementary material I,
+the stretching `stretchTerm` of `W₁` (`N_{W₁}`, (5.108)) and the finite-rank nonlinearity `N_{Ŵ₂}`
+of (5.110), which is `FrozenProfile.modifiedNonlinearTerm` applied to `Ŵ₂`. This module writes both
+pieces with `U = Ũ + U_x(0)(x, -y)`, Part I (5.108)-(5.111) and Supplementary material I,
 (8.10)-(8.13):
 
-* `N_{W₁} = (U_x(0) ω₁, U_x(0) η₁ - Ũ_x η₁ - Ṽ_x ξ₁, 3 U_x(0) ξ₁ - Ũ_y η₁ + Ũ_x ξ₁)` (5.107),
+* `N_{W₁} = (U_x(0) ω₁, U_x(0) η₁ - Ũ_x η₁ - Ṽ_x ξ₁, 3 U_x(0) ξ₁ - Ũ_y η₁ + Ũ_x ξ₁)` (5.108),
   using `Ṽ_y = -Ũ_x`;
-* `N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + U_x(0) Ŵ_{2,M}` (5.109), where `B_op(Ũ, ·)` has strain `Ũ_x(0) = 0`
+* `N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + U_x(0) Ŵ_{2,M}` (5.110), where `B_op(Ũ, ·)` has strain `Ũ_x(0) = 0`
   and `Ŵ_{2,M} = B_op((x, -y), Ŵ₂) - D²Ŵ₂(0) f_χ` is
   `(ω̂₂ - x ∂ₓω̂₂ + y ∂ᵧω̂₂ - ω̂_{2,xy}(0) f_{χ,1}, η̂₂ - x ∂ₓη̂₂ + y ∂ᵧη̂₂ - η̂_{2,xy}(0) f_{χ,2},
   3 ξ̂₂ - x ∂ₓξ̂₂ + y ∂ᵧξ̂₂ - ξ̂_{2,xx}(0) f_{χ,3})`.
@@ -43,7 +43,7 @@ explicit. The strain `U_x(0)` is a number bounded by the energy, and `Ũ` vanish
 at the origin, where the weights are singular.
 
 In Supplementary material I, (8.13), the first entry of the line defining `Ŵ_{2,·,M}` reads
-`(ω̂₂, η̂₂, ξ̂₂)`; the entries defined next to it, and Part I (5.109), are the ones used here.
+`(ω̂₂, η̂₂, ξ̂₂)`; the entries defined next to it, and Part I (5.110), are the ones used here.
 
 The jet-corrected velocity term is stated for an arbitrary velocity field `U` given by its five
 quantities `(u, v, u_x, u_y, v_x)` and an arbitrary number `c` in the role of the strain `U_x(0)`.
@@ -54,14 +54,14 @@ The modified nonlinearity and the finite-rank nonlinearity are the cases `U = u(
 
 * `strainFreePart U c`: `Ũ = U - c (x, -y)`; `linearStrain c`: the field `c (x, -y)`
   (definitions).
-* `weightRate U ρ`: `T_{d,N}(ρ) = ρ⁻¹ U·∇ρ`, Part I (5.106b) (definition).
+* `weightRate U ρ`: `T_{d,N}(ρ) = ρ⁻¹ U·∇ρ`, Part I (5.107b) (definition).
 * `jetCorrectedVelocityTerm U c G`: `B_op(U, G) - c D²G(0) f_χ` (definition).
 * `strainFlowTerm G`: `Ŵ_{2,M}` for `G = Ŵ₂` (definition); `strainFlowTerm_component`: its three
   components (all states, all points).
-* `jetCorrectedVelocityTerm_eq_add_strainFlowTerm`: the split (5.109),
+* `jetCorrectedVelocityTerm_eq_add_strainFlowTerm`: the split (5.110),
   `B_op(U, G) - c D²G(0) f_χ = B_op(Ũ, G) + c Ŵ_{2,M}(G)` (all velocity fields, numbers `c` and
   states).
-* `stretchTerm_eq_strainFreePart`: (5.107) in the strain-free velocity (all velocity fields,
+* `stretchTerm_eq_strainFreePart`: (5.108) in the strain-free velocity (all velocity fields,
   numbers `c` and states).
 
 ## Relations
@@ -86,7 +86,7 @@ states. No term is bounded here.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.99)-(5.110), and its
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.100)-(5.111), and its
   Supplementary material I, Section 8.1.
 -/
 
@@ -101,7 +101,7 @@ set_option linter.missingDocs true
 
 /-! ### Velocity fields with a strain -/
 
-/-- The velocity `Ũ = U - c (x, -y)` with the linear strain `c` removed, Part I (5.92) and
+/-- The velocity `Ũ = U - c (x, -y)` with the linear strain `c` removed, Part I (5.93) and
 (4.8): `(u - c x₁, v + c x₂, u_x - c, u_y, v_x)`. -/
 def strainFreePart (U : VelocityComponent → ℝ^2 → ℝ) (c : ℝ) : VelocityComponent → ℝ^2 → ℝ
   | .u => fun x ↦ U .u x - c * x 0
@@ -139,22 +139,22 @@ end Strain
 /-! ### The weight rate and the jet-corrected velocity term -/
 
 /-- The rate `T_{d,N}(ρ) = ρ⁻¹ U·∇ρ` that the transport by `U` of a weighted field adds to its
-damping, Part I (5.106b). -/
+damping, Part I (5.107b). -/
 def weightRate (U : VelocityComponent → ℝ^2 → ℝ) (ρ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=
   transportTerm (U .u) (U .v) ρ x / ρ x
 
 /-- The velocity term with its near-origin jet correction, `B_op(U, G) - c D²G(0) f_χ`: Part I
-(5.99b) with `U` in the role of `u(ω + ε̄)` and `c` in the role of `U_x(0)`. -/
+(5.100b) with `U` in the role of `u(ω + ε̄)` and `c` in the role of `U_x(0)`. -/
 def jetCorrectedVelocityTerm (U : VelocityComponent → ℝ^2 → ℝ) (c : ℝ) (G : PerturbationState) :
     PerturbationState :=
   velocityTerm U c G - ∑ k, (c * G.originJet k) • nonlinearRange k
 
-/-- The modification `Ŵ_{2,M}` of Part I (5.109b): the action `B_op((x, -y), G)` of the unit
+/-- The modification `Ŵ_{2,M}` of Part I (5.110b): the action `B_op((x, -y), G)` of the unit
 linear strain, minus the near-origin jet correction `D²G(0) f_χ`. -/
 def strainFlowTerm (G : PerturbationState) : PerturbationState :=
   jetCorrectedVelocityTerm (linearStrain 1) 1 G
 
-/-- The components of `Ŵ_{2,M}`, Part I (5.109b):
+/-- The components of `Ŵ_{2,M}`, Part I (5.110b):
 `G₁ - x ∂ₓG₁ + y ∂ᵧG₁ - G₁,xy(0) f_{χ,1}`, `G₂ - x ∂ₓG₂ + y ∂ᵧG₂ - G₂,xy(0) f_{χ,2}` and
 `3 G₃ - x ∂ₓG₃ + y ∂ᵧG₃ - G₃,xx(0) f_{χ,3}`, with the derivatives within the closed upper
 half-plane. This is the explicit form that the tables of `Ŵ_{2,M}` bound. Proof: the definition
@@ -189,7 +189,7 @@ theorem smul_strainFlowTerm (c : ℝ) (G : PerturbationState) :
 
 /-! ### The split of the finite-rank nonlinearity -/
 
-/-- **The split form of Part I (5.109)**: `B_op(U, G) - c D²G(0) f_χ = B_op(Ũ, G) + c Ŵ_{2,M}(G)`,
+/-- **The split form of Part I (5.110)**: `B_op(U, G) - c D²G(0) f_χ = B_op(Ũ, G) + c Ŵ_{2,M}(G)`,
 with strain `0` in `B_op(Ũ, ·)`. It separates the part of the finite-rank nonlinearity that the
 velocity tables bound from the part that is the number `c` times a fixed function of `G`. Proof:
 `B_op` is additive in the velocity (`velocityTerm_eq_strainFreePart_add`), and the action of the
@@ -202,7 +202,7 @@ theorem jetCorrectedVelocityTerm_eq_add_strainFlowTerm (U : VelocityComponent �
     velocityTerm_eq_strainFreePart_add U c G]
   abel
 
-/-- **`N_{W₁}` in the strain-free velocity**, Part I (5.107) and Supplementary material I (8.11):
+/-- **`N_{W₁}` in the strain-free velocity**, Part I (5.108) and Supplementary material I (8.11):
 with `c = U_x(0)`, the stretching part of `B_op(U, W₁)` is
 `(c ω₁, c η₁ - Ũ_x η₁ - Ṽ_x ξ₁, 3 c ξ₁ - Ũ_y η₁ + Ũ_x ξ₁)`, the paper's `-Ṽ_y ξ₁` being
 `Ũ_x ξ₁`. The bounds of `N_{W₁}` use this form. Proof: the definitions and algebra in each

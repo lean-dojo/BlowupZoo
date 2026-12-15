@@ -7,6 +7,7 @@ Authors: BlowupZoo Team
 module
 
 public import EulerBlowup.Boundary.LocalTheory.WellPosednessSolution
+public import PDE.Fluid.HalfPlaneSystem.BoussinesqInstance
 import PDE.FDeriv.Laplacian.Congruence
 
 /-!
@@ -39,9 +40,15 @@ fields vanish at all times.
   radius at most `1`.
 * `IsWallSolutionOn.isSolutionOn`: **all** solutions of the physical system near the wall whose
   slices are in the class of the local theory solve the half-plane system with `wallLaw` and
-  `wallCoefficient` (their fields are `halfPlaneFields sol`).
+  `wallCoefficient` (their fields are `HalfPlaneSystem.fieldsOfBoussinesq sol`).
 * `IsWallSolutionOn.eq_of_hasInitialData`: two such solutions with the same data agree on `H̄`
   at every common time (**all** pairs of solutions in the class).
+* `HasWallSupportsOn` (a definition): on every compact interval of times the fields vanish on
+  `H̄` outside one disc of radius below `1/16`, the support part of the class with no Hölder
+  class; `HasWallSlicesOn.hasWallSupportsOn` (slices in the class have it).
+* `IsWallSolutionOn.isSolutionOn_of_supports` and `IsWallSolutionOn.eq_of_hasWallSupportsOn`:
+  the two results above with `HasWallSupportsOn` in place of the class of the slices (**all**
+  solutions, and all pairs of solutions, with these supports).
 * `deriv_eq_zero_of_eqOn_lifeSpan`: a function of time that vanishes on `[0, T)` has derivative zero
   there (**all** such functions).
 
@@ -55,14 +62,17 @@ system is `HalfPlaneSystem.IsSolutionOn.eq_of_hasDataAt` with `isVelocityLaw_wal
 `isForcingCoefficient_wallCoefficient`.
 
 `WellPosedness.lean` uses `IsWallSolutionOn.eq_of_hasInitialData` for the uniqueness clause of
-`wallWellPosedness`. `PhysicalStream.lean` uses `IsRescaledStream.isTangentiallyOdd`.
+`wallWellPosedness`. `Normalization/Uniqueness.lean` uses
+`IsWallSolutionOn.eq_of_hasWallSupportsOn` for the uniqueness of the rescaled solution of
+Theorem 5. `PhysicalStream.lean` uses `IsRescaledStream.isTangentiallyOdd`.
 `IsWallSolutionOn.isSolutionOn` is the converse of `isWallSolutionOn_cellStreamFields`
 (`WellPosednessSolution.lean`).
 
 ## What stays open
 
-Uniqueness is in the class of the local theory: slices in `C^{k,α} × C^{k+1,α}` with supports
-in half-discs of radius below `1/16`. Other classes are not treated.
+Uniqueness is in the class of the local theory, slices in `C^{k,α} × C^{k+1,α}` with supports
+in half-discs of radius below `1/16`, and in the class of the solutions of the physical system
+with such supports. Other classes are not treated.
 -/
 
 @[expose] public noncomputable section
@@ -132,42 +142,52 @@ theorem deriv_eq_zero_of_eqOn_lifeSpan {g : ℝ → ℝ} {T : ℝ≥0∞} {t : �
     (hasDerivWithinAt_const t _ (0 : ℝ)).congr (fun s hs ↦ h0 s hs) (h0 t ht)
   exact (Boussinesq.HalfPlane.uniqueDiffOn_lifeSpan T t ht).eq_deriv _ h1 h2
 
-/-- The fields of the half-plane system of fields of the physical system. -/
-def halfPlaneFields (sol : VorticityStreamFields) : HalfPlaneSystem.Fields where
-  vorticity := sol.vorticity
-  temperature := sol.temperature
+/-- On every `[0, t₀] ⊂ [0, T)` the fields of `sol` vanish on the closed upper half-plane outside
+one disk of radius `ρ < 1/16` around the wall point: the support part of `HasWallSlicesOn`, with
+no Hölder class. -/
+def HasWallSupportsOn (sol : VorticityStreamFields) (T : ℝ≥0∞) : Prop :=
+  ∀ t₀ ∈ lifeSpan T, ∃ ρ < (1 / 16 : ℝ), ∀ t ∈ Icc 0 t₀, IsWallSupportedAt sol ρ t
+
+/-- The vorticity and temperature of a wall solution as fields on the upper half-plane. -/
+abbrev halfPlaneFields (sol : VorticityStreamFields) : HalfPlaneSystem.Fields :=
+  HalfPlaneSystem.fieldsOfBoussinesq sol
 
 variable {sol : VorticityStreamFields} {k : ℕ} {α : ℝ≥0} {T : ℝ≥0∞}
 
-/-- **A solution of the physical system in the class of the local theory solves the wall
-system.** -/
-theorem IsWallSolutionOn.isSolutionOn (h : IsWallSolutionOn sol (lifeSpan T))
-    (hs : HasWallSlicesOn k α sol T) :
-    HalfPlaneSystem.IsSolutionOn wallLaw wallCoefficient (1 / 16) (halfPlaneFields sol)
-      (Boussinesq.HalfPlane.lifeSpan T) := by
+/-- Slices in the class of the local theory have the supports of the class. -/
+theorem HasWallSlicesOn.hasWallSupportsOn (h : HasWallSlicesOn k α sol T) :
+    HasWallSupportsOn sol T := fun t₀ ht₀ ↦ by
+  obtain ⟨ρ, hρ, hsl⟩ := h t₀ ht₀
+  exact ⟨ρ, hρ, fun t ht x hx hxρ ↦ ((hsl t ht).support x hx hxρ).symm⟩
+
+/-- **A solution of the physical system with supports below `1/16` solves the wall system**: the
+Hölder class of the slices is not used. -/
+theorem IsWallSolutionOn.isSolutionOn_of_supports (h : IsWallSolutionOn sol (lifeSpan T))
+    (hs : HasWallSupportsOn sol T) :
+    HalfPlaneSystem.IsSolutionOn wallLaw wallCoefficient (1 / 16)
+      (HalfPlaneSystem.fieldsOfBoussinesq sol) (Boussinesq.HalfPlane.lifeSpan T) := by
   have hreg := h.regularity
-  -- At every time the slice is in the class, with support in a disc of radius below `1/16`.
-  have hslice : ∀ t ∈ lifeSpan T, ∃ ρ < (1 / 16 : ℝ),
-      IsWallSlice k α ρ (fun x ↦ sol.vorticity x t) (fun x ↦ sol.temperature x t) :=
-    fun t ht ↦ by
-      obtain ⟨ρ, hρ, h'⟩ := hs t ht
-      exact ⟨ρ, hρ, h' t ⟨ht.1, le_rfl⟩⟩
+  -- At every time the fields vanish outside a disc of radius below `1/16`.
+  have hsupp : ∀ t ∈ lifeSpan T, ∃ ρ < (1 / 16 : ℝ), ∀ y : ℝ^2, 0 ≤ y 1 → ρ ≤ ‖y‖ →
+      sol.vorticity y t = 0 ∧ sol.temperature y t = 0 := fun t ht ↦ by
+    obtain ⟨ρ, hρ, h'⟩ := hs t ht
+    exact ⟨ρ, hρ, fun y hy hyρ ↦ (h' t ⟨ht.1, le_rfl⟩ y hy hyρ).symm⟩
   have hω1 : ∀ t ∈ lifeSpan T, ContDiff ℝ 1 (fun y ↦ sol.vorticity y t) := fun t ht ↦
     contDiffOn_univ.1 (hreg.vorticity_contDiffOn.comp
       (contDiff_id.prodMk contDiff_const).contDiffOn fun _ _ ↦ ⟨mem_univ _, ht⟩)
   have hz : ∀ t ∈ lifeSpan T, ∃ ρ < (1 / 16 : ℝ), ∀ y : ℝ^2, 0 ≤ y 1 → ρ < ‖y‖ →
       sol.vorticity y t = 0 ∧ sol.temperature y t = 0 := fun t ht ↦ by
-    obtain ⟨ρ, hρ, hsl⟩ := hslice t ht
-    exact ⟨ρ, hρ, fun y hy hyρ ↦ hsl.support y hy hyρ.le⟩
+    obtain ⟨ρ, hρ, hsl⟩ := hsupp t ht
+    exact ⟨ρ, hρ, fun y hy hyρ ↦ hsl y hy hyρ.le⟩
   -- The vorticity is odd in `x`, because its stream function is.
   have hodd : ∀ t ∈ lifeSpan T, IsTangentiallyOdd (fun y ↦ sol.vorticity y t) := fun t ht ↦ by
-    obtain ⟨ρ, hρ, hsl⟩ := hslice t ht
+    obtain ⟨ρ, hρ, hsl⟩ := hsupp t ht
     exact (h.stream t ht).isTangentiallyOdd (hω1 t ht).continuous (by linarith)
-      fun y hy hyρ ↦ (hsl.support y hy hyρ).1
+      fun y hy hyρ ↦ (hsl y hy hyρ).1
   have hfar : ∀ s ∈ lifeSpan T, ∀ y : ℝ^2, 0 ≤ y 1 → 1 / 16 ≤ ‖y‖ →
-      sol.vorticity y s = 0 ∧ sol.temperature y s = 0 := fun s hs y hy hy16 ↦ by
-    obtain ⟨ρ, hρ, hsl⟩ := hslice s hs
-    exact hsl.support y hy (by linarith)
+      sol.vorticity y s = 0 ∧ sol.temperature y s = 0 := fun s hs' y hy hy16 ↦ by
+    obtain ⟨ρ, hρ, hsl⟩ := hsupp s hs'
+    exact hsl y hy (by linarith)
   -- Regularity, then the two equations at a point of the open upper half-plane: in the cell the
   -- velocity acts as the wall law and the coefficient is `r⁻⁴`; outside the cell every term
   -- vanishes. Last, the support.
@@ -215,28 +235,51 @@ theorem IsWallSolutionOn.isSolutionOn (h : IsWallSolutionOn sol (lifeSpan T))
     · have hb : b ∈ lifeSpan T := hab ⟨hab', le_rfl⟩
       have ha : 0 ≤ a := (hab ⟨le_rfl, hab'⟩).1
       obtain ⟨ρ, hρ, hsl⟩ := hs b hb
-      exact ⟨ρ, hρ, fun t ht y hy hyρ ↦ (hsl t ⟨ha.trans ht.1, ht.2⟩).support y hy hyρ.le⟩
+      exact ⟨ρ, hρ, fun t ht y hy hyρ ↦ (hsl t ⟨ha.trans ht.1, ht.2⟩ y hy hyρ.le).symm⟩
     · refine ⟨0, by norm_num, fun t ht ↦ absurd (ht.1.trans ht.2) hab'⟩
 
-/-- **Uniqueness in the class of the local theory.** Two solutions of the physical system near the
-wall with the same data whose slices are in the class agree on `H̄` at every common time. It is
-the uniqueness clause of the well-posedness near the wall. Proof: both solve the half-plane
-system with the wall law, for which uniqueness is known. -/
-theorem IsWallSolutionOn.eq_of_hasInitialData {ω₀ θ₀ : ℝ^2 → ℝ} {T' : ℝ≥0∞}
+/-- **A solution of the physical system in the class of the local theory solves the wall
+system.** Proof: `isSolutionOn_of_supports` with the supports of the slices. -/
+theorem IsWallSolutionOn.isSolutionOn (h : IsWallSolutionOn sol (lifeSpan T))
+    (hs : HasWallSlicesOn k α sol T) :
+    HalfPlaneSystem.IsSolutionOn wallLaw wallCoefficient (1 / 16)
+      (HalfPlaneSystem.fieldsOfBoussinesq sol) (Boussinesq.HalfPlane.lifeSpan T) :=
+  h.isSolutionOn_of_supports hs.hasWallSupportsOn
+
+/-- **Uniqueness with supports below `1/16`.** Two solutions of the physical system near the wall
+with the same data whose fields vanish outside a disk of radius below `1/16` on every compact
+interval of times agree on `H̄` at every common time. Proof: both solve the half-plane system with
+the wall law (`isSolutionOn_of_supports`), for which uniqueness is known. -/
+theorem IsWallSolutionOn.eq_of_hasWallSupportsOn {ω₀ θ₀ : ℝ^2 → ℝ} {T' : ℝ≥0∞}
     {sol' : VorticityStreamFields} (h : IsWallSolutionOn sol (lifeSpan T))
-    (hd : HasInitialData sol ω₀ θ₀) (hs : HasWallSlicesOn k α sol T)
+    (hd : HasInitialData sol ω₀ θ₀) (hs : HasWallSupportsOn sol T)
     (h' : IsWallSolutionOn sol' (lifeSpan T')) (hd' : HasInitialData sol' ω₀ θ₀)
-    (hs' : HasWallSlicesOn k α sol' T') :
+    (hs' : HasWallSupportsOn sol' T') :
     ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →
       sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by
   intro t ht x hx
-  have hS := (h.isSolutionOn hs).mono (Boussinesq.HalfPlane.lifeSpan_mono (min_le_left T T'))
-  have hS' := (h'.isSolutionOn hs').mono (Boussinesq.HalfPlane.lifeSpan_mono (min_le_right T T'))
+  have hS := (h.isSolutionOn_of_supports hs).mono
+    (Boussinesq.HalfPlane.lifeSpan_mono (min_le_left T T'))
+  have hS' := (h'.isSolutionOn_of_supports hs').mono
+    (Boussinesq.HalfPlane.lifeSpan_mono (min_le_right T T'))
   have h0 : (0 : ℝ) ∈ Boussinesq.HalfPlane.lifeSpan (min T T') :=
     ⟨le_rfl, (ENNReal.ofReal_le_ofReal ht.1).trans_lt ht.2⟩
   exact hS.eq_of_hasDataAt isVelocityLaw_wall isForcingCoefficient_wallCoefficient hS'
     (Boussinesq.HalfPlane.ordConnected_lifeSpan _) h0
     (fun y hy ↦ ⟨(hd y hy).1.trans (hd' y hy).1.symm, (hd y hy).2.trans (hd' y hy).2.symm⟩)
     ht ht.1 hx
+
+/-- **Uniqueness in the class of the local theory.** Two solutions of the physical system near the
+wall with the same data whose slices are in the class agree on `H̄` at every common time. It is
+the uniqueness clause of the well-posedness near the wall. Proof: `eq_of_hasWallSupportsOn` with
+the supports of the slices. -/
+theorem IsWallSolutionOn.eq_of_hasInitialData {ω₀ θ₀ : ℝ^2 → ℝ} {T' : ℝ≥0∞}
+    {sol' : VorticityStreamFields} (h : IsWallSolutionOn sol (lifeSpan T))
+    (hd : HasInitialData sol ω₀ θ₀) (hs : HasWallSlicesOn k α sol T)
+    (h' : IsWallSolutionOn sol' (lifeSpan T')) (hd' : HasInitialData sol' ω₀ θ₀)
+    (hs' : HasWallSlicesOn k α sol' T') :
+    ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →
+      sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t :=
+  h.eq_of_hasWallSupportsOn hd hs.hasWallSupportsOn h' hd' hs'.hasWallSupportsOn
 
 end Euler.BoundaryBlowup

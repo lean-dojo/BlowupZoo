@@ -28,7 +28,7 @@ This module defines those coefficient functions, `FrozenProfile.linearHolderBoun
 structure `HolderLinearCertificates` that links them to the table
 `StabilityTables.linearHolder` of the final inequality (D.16).
 
-For the `j`-th component the weighted bad term of the modified system (5.102) is
+For the `j`-th component the weighted bad term of the modified system (5.103) is
 `B_mod,j ψ_j = κ_j (W₁,π(j) ψ_π(j)) + Σ_f (ψ_f f_A) p_{j,f}`: the coupling coefficient
 `κ = (ψ₁/ψ₂, -v̄^N_x, -ū^N_y)` multiplies `η₁ψ₂`, `ξ₁ψ₃`, `η₁ψ₂` (`ψ₂ = ψ₃`), and the
 coefficient `p_{j,f}` (`nonlocalCoefficient`) multiplies the weighted remainder `ψ_f f_A` of the
@@ -66,6 +66,11 @@ bounds of the same quantity.
   `FrozenProfile.nonlocalSupBound`, `FrozenProfile.nonlocalHolderBound`,
   `FrozenProfile.localHolderBound`, `FrozenProfile.dampingDifferenceBound`: the bounds of the
   pieces (definitions).
+* `FrozenProfile.remainderLegBound`, `FrozenProfile.remainderSegmentBound`,
+  `FrozenProfile.remainderSupBound`, `FrozenProfile.remainderHolderBound`: the same bounds of
+  `B_op(u_A(ω), W̄)ⱼ ψⱼ` for a vorticity `ω` whose velocity control with one of the weights of the
+  certificates is at most `E`, without the Poisson error of the profile (definitions); the bundle
+  uses them with the weight `φ_elli` for the Poisson error of the modes.
 * `FrozenProfile.linearHolderBound`: the linear coefficient of the Hölder estimate (definition).
 * `HolderLinearCertificates`: the parameters `γ` of the velocity control are at most
   `(1/τ₁, g₁(0, 1)/τ₁)`, and the table `linearHolder` dominates `linearHolderBound` at `E_*` on the
@@ -96,7 +101,7 @@ proved in `Stability/FarFieldGlue.lean` from the fields `NumericalBounds.box` an
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.4 and Appendix D.1.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.4 and Appendix D.1.2.
 -/
 
 @[expose] public noncomputable section
@@ -113,7 +118,7 @@ def velocityComponents : Fin 5 → VelocityComponent :=
   ![.u, .v, .ux, .uy, .vx]
 
 /-- The partner `π(j)` of the coupling term of the `j`-th bad term: `η₁` in `B_mod,1`, `ξ₁` in
-`B_mod,2` and `η₁` in `B_mod,3` (Part I (5.102)). -/
+`B_mod,2` and `η₁` in `B_mod,3` (Part I (5.103)). -/
 def couplingIndex : Fin 3 → Fin 3 :=
   ![1, 2, 1]
 
@@ -122,7 +127,7 @@ namespace FrozenProfile
 variable (P : FrozenProfile) (A : VelocityApproximation) (v : VelocityBudget A)
 
 /-- The profile factor of the velocity quantity `f` in the `j`-th component of `B_op(U, W̄)`
-without strain, Part I (5.5), (5.102): `-ω̄_x`, `-ω̄_y` for `u, v` in the first component;
+without strain, Part I (5.5), (5.103): `-ω̄_x`, `-ω̄_y` for `u, v` in the first component;
 `-∂_x θ̄_x`, `-∂_y θ̄_x`, `-θ̄_x`, `-θ̄_y` for `u, v, u_x, v_x` in the second; `-∂_x θ̄_y`,
 `-∂_y θ̄_y`, `-θ̄_x`, `θ̄_y` for `u, v, u_y, u_x` in the third. The derivatives are taken within
 the closed upper half-plane. -/
@@ -139,13 +144,13 @@ def nonlocalCoefficient (j : Fin 3) (f : VelocityComponent) (x : ℝ^2) : ℝ :=
   P.profileFactor j f x * holderWeight j x / f.seminormWeight x
 
 /-- The coupling coefficient `κ_j = (ψ₁/ψ₂, -v̄^N_x, -ū^N_y)ⱼ`: the coupling term of
-`B_mod,j ψ_j` is `κ_j (W₁,π(j) ψ_π(j))`, Part I (5.102), (D.13). -/
+`B_mod,j ψ_j` is `κ_j (W₁,π(j) ψ_π(j))`, Part I (5.103), (D.13). -/
 def couplingCoefficient (j : Fin 3) (x : ℝ^2) : ℝ :=
   ![holderWeight 0 x / holderWeight 1 x, -P.numericalVelocityDeriv 0 1 x,
     -P.numericalVelocityDeriv 1 0 x] j
 
 /-- The weighted remainder `ψ_f f_A(ε̄₁)` of the velocity approximation applied to the Poisson
-error `ε̄₁` with its stream function, the explicit part of `ψ_f U_{f,A}` (Part I (5.92a)). -/
+error `ε̄₁` with its stream function, the explicit part of `ψ_f U_{f,A}` (Part I (5.93a)). -/
 def poissonVelocityRemainder (f : VelocityComponent) (x : ℝ^2) : ℝ :=
   f.seminormWeight x * A.remainder P.poissonErrorRemainder P.poissonErrorRemainderStream f x
 
@@ -193,6 +198,47 @@ def nonlocalHolderBound (j : Fin 3) (x z : ℝ^2) (E : ℝ) : ℝ :=
       (P.nonlocalSegmentBound A v j 1 x !₂[x 0, z 1] E * |x 1 - z 1| ^ (1 / 2 : ℝ) +
         P.nonlocalSegmentBound A v j 0 !₂[x 0, z 1] z E * |x 0 - z 0| ^ (1 / 2 : ℝ)))
     (P.nonlocalSupBound A v j x E + P.nonlocalSupBound A v j z E)
+
+/-- The product estimate (Part I (5.39)) of `(ψ_f f_A(ω)) p_{j,f}` on a segment from `a` to `c`
+parallel to the coordinate axis `i`, per unit of `|a - c|^{1/2}`, for a vorticity `ω` whose velocity
+control with the weight of index `k` of the certificates is at most `E`: the better of the two
+splittings, with the velocity factor bounded by the certificates, `max(C_{f,i}(a, c), 0) E` for its
+Hölder quotient and `(ψ_f/ρ_f) max(C_{f,∞}, 0) E` for its values. With `k = 2`, the weight `φ_elli`,
+it is the bound of the velocity remainder of the Poisson error of the modes, Part I, Section 5.8. -/
+def remainderLegBound (k j : Fin 3) (f : VelocityComponent) (i : Fin 2) (a c : ℝ^2) (E : ℝ) :
+    ℝ :=
+  min (max (v.holder f k i a c) 0 * E * |P.nonlocalCoefficient j f a| +
+      HolderSpace.holderQuotient (1 / 2) (P.nonlocalCoefficient j f) a c *
+        (f.seminormWeight c / f.supWeight c * max (v.sup f k c) 0 * E))
+    (max (v.holder f k i a c) 0 * E * |P.nonlocalCoefficient j f c| +
+      HolderSpace.holderQuotient (1 / 2) (P.nonlocalCoefficient j f) a c *
+        (f.seminormWeight a / f.supWeight a * max (v.sup f k a) 0 * E))
+
+/-- The sum over the five velocity quantities of `remainderLegBound`. -/
+def remainderSegmentBound (k j : Fin 3) (i : Fin 2) (a c : ℝ^2) (E : ℝ) : ℝ :=
+  ∑ m, P.remainderLegBound A v k j (velocityComponents m) i a c E
+
+/-- The sup-norm bound `Σ_f (ψ_f/ρ_f)(a) max(C_{f,∞}(a), 0) E |p_{j,f}(a)|` of
+`B_op(u_A(ω), W̄)ⱼ ψⱼ` at a point, for a vorticity `ω` whose velocity control with the weight of
+index `k` is at most `E`. -/
+def remainderSupBound (k j : Fin 3) (a : ℝ^2) (E : ℝ) : ℝ :=
+  ∑ m, (velocityComponents m).seminormWeight a / (velocityComponents m).supWeight a *
+    max (v.sup (velocityComponents m) k a) 0 * E *
+      |P.nonlocalCoefficient j (velocityComponents m) a|
+
+/-- The bound of `|δ(B_op(u_A(ω), W̄)ⱼ ψⱼ)(x, z)|` for a vorticity `ω` whose velocity control with
+the weight of index `k` is at most `E`: the better of the rectangular paths through `(z₁, x₂)` and
+through `(x₁, z₂)`, Part I (5.40)-(5.42), and of the sup-norm bound at the two points, as
+`nonlocalHolderBound` without the Poisson error of the profile. With `k = 2` it bounds the action
+on the profile of the velocity remainder of the Poisson error `ε̂₁` of the modes, which Part I,
+Section 5.8 puts into `U_A`. -/
+def remainderHolderBound (k j : Fin 3) (x z : ℝ^2) (E : ℝ) : ℝ :=
+  min
+    (min (P.remainderSegmentBound A v k j 0 x !₂[z 0, x 1] E * |x 0 - z 0| ^ (1 / 2 : ℝ) +
+        P.remainderSegmentBound A v k j 1 !₂[z 0, x 1] z E * |x 1 - z 1| ^ (1 / 2 : ℝ))
+      (P.remainderSegmentBound A v k j 1 x !₂[x 0, z 1] E * |x 1 - z 1| ^ (1 / 2 : ℝ) +
+        P.remainderSegmentBound A v k j 0 !₂[x 0, z 1] z E * |x 0 - z 0| ^ (1 / 2 : ℝ)))
+    (P.remainderSupBound A v k j x E + P.remainderSupBound A v k j z E)
 
 /-- The bound of `g_j(h) |δ(κ_j W₁,π(j) ψ_π(j))(x, z)|`, `h = x - z`, Part I (D.13) with
 (5.48)-(5.51): with the coefficient at `x`,

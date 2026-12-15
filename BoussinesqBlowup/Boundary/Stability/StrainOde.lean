@@ -28,18 +28,18 @@ equations (step 3 of the outline, the energy; question `bb-steps`).
 
 Chen and Hou estimate the strain functionals of the energy `E₄` by ODEs (Part I, Section 5.6).
 For the energy component `W₁ = (ω₁, η₁, ξ₁)` of the split, which solves the modified system
-(5.103), the pairings `⟨ω₁, q f_*⟩` and `⟨η₁, q f_*⟩` with a weight `q` satisfy (5.68) in the
+(5.104), the pairings `⟨ω₁, q f_*⟩` and `⟨η₁, q f_*⟩` with a weight `q` satisfy (5.68) in the
 modified form of Part I, Appendix D.1:
 `d/dt ⟨ω₁, q f_*⟩ = c̄_ω^N ⟨ω₁, q f_*⟩ + ⟨η₁, q f_*⟩ + ⟨G₁, q f_*⟩` and
 `d/dt ⟨η₁, q f_*⟩ = 2 c̄_ω^N ⟨η₁, q f_*⟩ + ⟨G₂, q f_*⟩`, where `G₁`, `G₂` are the remaining
 terms of the right side (`FrozenProfile.strainForcing`); `G₂` keeps `-ū^N_x η₁`. The identities
-proved here are the pairings of the right side of (5.103): the terms `c̄_ω^N ω₁ + η₁` and
+proved here are the pairings of the right side of (5.104): the terms `c̄_ω^N ω₁ + η₁` and
 `2 c̄_ω^N η₁` are taken out, and the rest is the forcing.
 
 The strain of the full perturbation is `c_ω(ω) = c_ω(ω₁) + c_ω(ω̂₂)`, and `c_ω(ω̂₂)` is a sum of
 scalar Duhamel integrals of the kernels `k_m = c_ω(ω̂_m)`. Its right derivative minus
 `λ̄ c_ω(ω̂₂)` is the term of the strain mode at time zero plus a forcing
-(`FiniteRankData.strainResponseForcing`). With the ODE of `c_ω(ω₁)` this is the ODE (5.78) of
+(`FiniteRankData.strainResponseForcing`). With the ODE of `c_ω(ω₁)` this is the ODE (5.79) of
 `c_ω(ω)` with the damping `λ̄`:
 `d/dt c_ω(ω) = λ̄ c_ω(ω) + F + (c̄_ω^N + c_ω(ω̂_strain(0)) - λ̄) c_ω(ω₁) + R(t)`, with the
 finite-rank forcing `R`.
@@ -50,12 +50,12 @@ finite-rank forcing `R`.
   within the closed upper half-plane (definition); `divergence_streamField`,
   `contDiffOn_streamField`: `∇^⊥ψ` is divergence free and `C¹` on the quadrant (all `ψ` that are
   `C²` up to the boundary).
-* `FrozenProfile.modifiedTendency`: the right side of (5.103) for `W₁` (definition).
+* `FrozenProfile.modifiedTendency`: the right side of (5.104) for `W₁` (definition).
 * `FrozenProfile.strainForcing`: the forcing `G₁`, `G₂` of (5.68) (definition).
 * `FrozenProfile.strainPairing_modifiedTendency_omega`,
   `FrozenProfile.strainPairing_modifiedTendency_eta`: (5.68) for the pairings of the right side
   (all states for which the three integrands are integrable on the quadrant).
-* `FiniteRankData.strainResponseForcing`: the finite-rank forcing of the ODE (5.78) (definition).
+* `FiniteRankData.strainResponseForcing`: the finite-rank forcing of the ODE (5.79) (definition).
 * `FiniteRankData.SeparatedVorticity.sum_responseDeriv_sub_eq`: the right derivative of
   `c_ω(ω̂₂)` minus `λ̄ c_ω(ω̂₂)` is the term of the strain mode plus the finite-rank forcing (all
   separated representations, all coefficients continuous on `[0, t]`, all kernels that are
@@ -155,7 +155,7 @@ namespace FrozenProfile
 
 variable (P : FrozenProfile)
 
-/-- The right side of the modified system (5.103) for the energy component `W₁`, with the full
+/-- The right side of the modified system (5.104) for the energy component `W₁`, with the full
 perturbation `W`, the finite-rank part `W₂`, the residual operator `R` and the stream functions
 `ψ₁`, `ψ` of `ω₁` and `ω`:
 `-(c̄_l x + ū^N)·∇W₁ⱼ + d^N_j W₁ⱼ + (B_mod + Ñ + F̄_loc - R_loc)ⱼ + κⱼ f_{χ,j}`. Along a split it
@@ -170,7 +170,7 @@ def modifiedTendency (A : VelocityApproximation) (W₁ W W₂ R : PerturbationSt
     P.jetDefect A W W₂ ψ j * (nonlinearRange j).component j x
 
 /-- The forcing `G₁`, `G₂` of the strain ODEs (5.68) in the modified form of Part I,
-Appendix D.1: the right side of (5.103) minus `c̄_ω^N ω₁ + η₁` for `ω₁`, and minus
+Appendix D.1: the right side of (5.104) minus `c̄_ω^N ω₁ + η₁` for `ω₁`, and minus
 `2 c̄_ω^N η₁` for `η₁` (the term `-ū^N_x η₁` stays in `G₂`). -/
 def strainForcing (A : VelocityApproximation) (W₁ W W₂ R : PerturbationState)
     (ψ₁ ψ : ℝ^2 → ℝ) : Fin 2 → ℝ^2 → ℝ :=
@@ -182,7 +182,7 @@ end FrozenProfile
 
 /-! ### Differentiation of the pairings -/
 
-/-- **The ODE of `⟨ω₁, q f_*⟩`**, (5.68): the pairing of the right side of (5.103) for `ω₁` is
+/-- **The ODE of `⟨ω₁, q f_*⟩`**, (5.68): the pairing of the right side of (5.104) for `ω₁` is
 `c̄_ω^N ⟨ω₁, q f_*⟩ + ⟨η₁, q f_*⟩ + ⟨G₁, q f_*⟩`. With the time derivative of the pairing this
 is the ODE of the first strain scalars. Proof: the definition of `G₁` and the linearity of the
 integral for integrable integrands. -/
@@ -211,7 +211,7 @@ theorem FrozenProfile.strainPairing_modifiedTendency_omega (P : FrozenProfile)
   · exact hT.sub (hω.const_mul _)
   · exact hη
 
-/-- **The ODE of `⟨η₁, q f_*⟩`**, (5.68): the pairing of the right side of (5.103) for `η₁` is
+/-- **The ODE of `⟨η₁, q f_*⟩`**, (5.68): the pairing of the right side of (5.104) for `η₁` is
 `2 c̄_ω^N ⟨η₁, q f_*⟩ + ⟨G₂, q f_*⟩`. Proof: the definition of `G₂` and the linearity of the
 integral for integrable integrands. -/
 theorem FrozenProfile.strainPairing_modifiedTendency_eta (P : FrozenProfile)
@@ -235,13 +235,13 @@ theorem FrozenProfile.strainPairing_modifiedTendency_eta (P : FrozenProfile)
   · exact hT
   · exact hη.const_mul _
 
-/-! ### The ODE of `c_ω(ω)`, Part I (5.74)-(5.78) -/
+/-! ### The ODE of `c_ω(ω)`, Part I (5.74)-(5.79) -/
 
 namespace FiniteRankData
 
 variable (D : FiniteRankData)
 
-/-- The finite-rank forcing of the ODE (5.78) of `c_ω(ω)` with damping `λ̄`, for the kernels
+/-- The finite-rank forcing of the ODE (5.79) of `c_ω(ω)` with damping `λ̄`, for the kernels
 `k_m = c_ω(ω̂_m)` with derivatives `k'_m` and jumps `J_m` at the stopping times and the
 coefficients `b_m` of the modes: `∑_{m ≠ strain} b_m(t) k_m(0) + ∑_m (∫₀ᵗ b_m(s) (k'_m(t - s) -
 λ̄ k_m(t - s)) ds + 1_{T_m ≤ t} b_m(t - T_m) J_m)`. The coefficients are any functions of time:
@@ -262,7 +262,7 @@ variable {D}
 and kernels `k_m = c_ω(ω̂_m)` that are primitives of `k'_m` with jumps `J_m`, the right derivative
 `∑_m (b_m(t) k_m(0) + ∫₀ᵗ b_m(s) k'_m(t - s) ds + 1_{T_m ≤ t} b_m(t - T_m) J_m)` of
 `c_ω(ω̂₂) = ∑_m ∫₀ᵗ b_m(s) k_m(t - s) ds` minus `λ̄ c_ω(ω̂₂)` is the strain mode's own term
-`b_strain(t) k_strain(0)` plus `strainResponseForcing`. It gives the ODE (5.78) of `c_ω(ω)` its
+`b_strain(t) k_strain(0)` plus `strainResponseForcing`. It gives the ODE (5.79) of `c_ω(ω)` its
 damping `λ̄`. Proof: the two time integrals of each mode are combined, and the term of the strain
 mode at time zero is taken out of the sum. -/
 theorem SeparatedVorticity.sum_responseDeriv_sub_eq (R : D.SeparatedVorticity)

@@ -69,9 +69,9 @@ exist, are chosen before `ν`, `δ`, the history and the time, and are not compu
   scope, at the points with `|x| ≤ 2 S(t)`).
 * `exists_norm_iteratedFDeriv_truncationCutoff_le`: the cutoff `χ_ν` to second order (all
   truncation cutoffs, all `ν ≥ 1`, all `x ≠ 0`).
-* `temperatureLevel`: the level `m_ν` (definition); `truncatedProfile_snd`:
-  `θ̄₀ = χ_ν (m_ν + θ̄)`.
-* `FrozenProfile.Spec.exists_temperature_bounds`, `temperatureLevel_le`,
+* `truncatedProfile_snd`: `θ̄₀ = χ_ν (m_ν + θ̄)` with the level `m_ν = truncationLevel P ν`
+  (`TruncatedProfile.lean`).
+* `FrozenProfile.Spec.exists_temperature_bounds`, `truncationLevel_le`,
   `exists_norm_iteratedFDeriv_truncatedTemperature_le`: the profile temperature, the level `m_ν`
   and the truncated temperature to second order (all profiles with `P.Spec`, all truncation
   cutoffs, all `ν ≥ 1`).
@@ -112,7 +112,7 @@ the sublinear growth of the velocity (`exists_velocityGrowth`). `FarCouplingComp
 uses the truncated temperature, `farWeight_le_rpow`, `one_add_norm_rpow_le`, the identity of the
 temperature gradient and the far bound of `ξ₁`. That far bound is also used in
 `FarXiProfileComparison.lean`, `ComparisonForcingHolder.lean` and `TwoPointTendency.lean`.
-`ProfileDerivatives.lean` uses `temperatureLevel`, `temperatureLevel_le` and
+`ProfileDerivatives.lean` uses `truncationLevel_le` and
 `FrozenProfile.Spec.exists_temperature_bounds`; `LowerComparison.lean` uses `farWeight_le_rpow`;
 `OnePointBounds.lean`, `StrainForcingComparison.lean` and `TwoPointTendency.lean` use
 `SplitHistory.IsSupportedHistory.norm_lt_cutoffRadius`. No other module uses
@@ -123,18 +123,17 @@ temperature gradient and the far bound of `ξ₁`. That far bound is also used i
 
 The weighted bound `FiniteRankVorticityBound` of `ω̂₂` is a hypothesis of `exists_abs_velocity_le`,
 `exists_abs_velocity_le_of_outerDomain` and `exists_abs_outerForcing_le`.
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`) proves it from `P.Spec`,
-the bundle and the vorticity budgets `ModeVorticityCertificates` of the modes, which are a
-hypothesis of the Euler theorems (the field `modeVorticity` of `CylinderCertificates`). The
-support of the modes enters through the hypothesis `SpaceTimeCertificates`, which the bundle
-provides (`Certificates.spaceTime`). The constants and the thresholds are not computed. The
-velocity decay and the forcing bound are proved on the active support `|x| ≤ 2 S(t)` only; beyond
-it the outer component vanishes, and `FarFieldCharacteristics.lean` treats that region.
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`) proves it from
+`P.Spec` and the bundle. The support of the modes enters through the hypothesis
+`SpaceTimeCertificates`, which the bundle provides (`Certificates.spaceTime`). The constants and the
+thresholds are not computed. The velocity decay and the forcing bound are proved on the active
+support `|x| ≤ 2 S(t)` only; beyond it the outer component vanishes, and
+`FarFieldCharacteristics.lean` treats that region.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.61b), (6.64), (6.92),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.61b), (6.64), (6.92),
   (6.94)-(6.101), Proposition 6.15.
 -/
 
@@ -233,7 +232,7 @@ theorem IsSupportedHistory.total_vorticity_mem_weighted {ν₂ δ : ℝ}
 
 end SplitHistory
 
-variable {P : FrozenProfile} {D : FiniteRankData}
+variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-- **The disc of (6.61b) contains the active support**: on the horizon of a supported history,
 `|x| ≤ 2 S(t)` implies `|x| < R₄ = (4⁴ C_l)⁻¹`, since `C_l (1 + S(t)) < 4⁻⁶`. The velocity
@@ -267,11 +266,11 @@ Proof: `total_vorticity_mem_weighted` and the estimate (6.61b) of the weighted c
 (`exists_abs_rescaledVelocity_le_of_weight`) for the solution stream; the threshold `ν₁'` is
 chosen so that `C_l (1 + 2 S(t)) < 2δ` is below the smallness threshold of that estimate. -/
 theorem exists_abs_velocity_le (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ CV ν₁ : ℝ} (hν₁ : 1 ≤ ν₁)
-    (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) :
+    (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁) :
     ∃ Cu ν₁', 0 ≤ Cu ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ →
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ x : ℝ^2, 0 < x 1 → ‖x‖ < cutoffRadius (S.scale t) 4 →
           (∀ k j : Fin 2, |(∂[k] (fun y ↦ S.velocity t y j)) x| ≤
               Cu * (1 + ‖x‖) ^ (-(1 / 32) : ℝ)) ∧
@@ -343,11 +342,11 @@ the support only; beyond it the outer component vanishes. `outerEstimate_of_char
 support. Proof: `exists_abs_velocity_le` and `⟨x⟩^{-1/32} ≤ 2 ν^{-1/32}` for `|x| ≥ ν/2`
 (`one_add_norm_rpow_le`), with the constant `2 C_u`. -/
 theorem exists_abs_velocity_le_of_outerDomain (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ CV ν₁ : ℝ}
-    (hν₁ : 1 ≤ ν₁) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) :
+    (hν₁ : 1 ≤ ν₁) (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁) :
     ∃ Cu ν₁', 0 ≤ Cu ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ →
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ x ∈ outerDomain ν, ‖x‖ ≤ 2 * S.support t →
           (∀ k j : Fin 2, |(∂[k] (fun y ↦ S.velocity t y j)) x| ≤ Cu * ν ^ (-(1 / 32) : ℝ)) ∧
             |S.velocity t x 0| ≤ Cu * ν ^ (-(1 / 32) : ℝ) * x 0 ∧
@@ -566,14 +565,14 @@ end Cutoff
 
 section Temperature
 
-/-- The level `m_ν = 2 max_{|x| ≤ 2ν} |θ̄(x)|` of the truncated temperature, Part I (6.64). -/
-def temperatureLevel (P : FrozenProfile) (ν : ℝ) : ℝ :=
-  2 * ⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1}, |P.temperature x|
+/-- The level `m_ν` of the truncated temperature in Part I (6.64). -/
+abbrev temperatureLevel (P : FrozenProfile) (ν : ℝ) : ℝ := truncationLevel P ν
 
-/-- The truncated temperature is `θ̄₀ = χ_ν (m_ν + θ̄)`. -/
+/-- The truncated temperature is `θ̄₀ = χ_ν (m_ν + θ̄)` with the level `m_ν = truncationLevel P ν`,
+Part I (6.64). -/
 theorem truncatedProfile_snd (P : FrozenProfile) (χ : ℝ → ℝ) (ν : ℝ) :
     (truncatedProfile P χ ν).2 =
-      fun x ↦ truncationCutoff χ ν x * (temperatureLevel P ν + P.temperature x) :=
+      fun x ↦ truncationCutoff χ ν x * (truncationLevel P ν + P.temperature x) :=
   rfl
 
 variable {P : FrozenProfile}
@@ -616,10 +615,10 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_temperature_b
 
 /-- **The level `m_ν` of the truncated temperature**: `0 ≤ m_ν ≤ 2 C (1 + 2ν)^{1/3}` with the
 constant of `exists_temperature_bounds`. -/
-theorem temperatureLevel_le {C : ℝ} (hC : 0 ≤ C)
+theorem truncationLevel_le {C : ℝ} (hC : 0 ≤ C)
     (hθ : ∀ x : ℝ^2, 0 ≤ x 1 → |P.temperature x| ≤ C * (1 + ‖x‖) ^ (1 / 3 : ℝ)) {ν : ℝ}
     (hν : 0 ≤ ν) :
-    0 ≤ temperatureLevel P ν ∧ temperatureLevel P ν ≤ 2 * (C * (1 + 2 * ν) ^ (1 / 3 : ℝ)) := by
+    0 ≤ truncationLevel P ν ∧ truncationLevel P ν ≤ 2 * (C * (1 + 2 * ν) ^ (1 / 3 : ℝ)) := by
   have hb : 0 ≤ C * (1 + 2 * ν) ^ (1 / 3 : ℝ) := by positivity
   have hsup : (⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1}, |P.temperature x|) ≤
       C * (1 + 2 * ν) ^ (1 / 3 : ℝ) := by
@@ -631,7 +630,14 @@ theorem temperatureLevel_le {C : ℝ} (hC : 0 ≤ C)
   have hnn : 0 ≤ (⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1},
       |P.temperature x|) :=
     Real.iSup_nonneg fun x ↦ Real.iSup_nonneg fun _ ↦ abs_nonneg _
-  exact ⟨by unfold temperatureLevel; positivity, by unfold temperatureLevel; linarith⟩
+  exact ⟨by unfold truncationLevel; positivity, by unfold truncationLevel; linarith⟩
+
+/-- The temperature shift is at most twice the amplitude bound on the truncation disk. -/
+theorem temperatureLevel_le {C : ℝ} (hC : 0 ≤ C)
+    (hθ : ∀ x : ℝ^2, 0 ≤ x 1 → |P.temperature x| ≤ C * (1 + ‖x‖) ^ (1 / 3 : ℝ)) {ν : ℝ}
+    (hν : 0 ≤ ν) :
+    0 ≤ temperatureLevel P ν ∧ temperatureLevel P ν ≤ 2 * (C * (1 + 2 * ν) ^ (1 / 3 : ℝ)) :=
+  truncationLevel_le hC hθ hν
 
 /-- `a^e / a^n = a^{e - n}` for `a > 0`. -/
 theorem rpow_div_pow_eq_rpow_sub {a : ℝ} (ha : 0 < a) (e : ℝ) (n : ℕ) :
@@ -646,7 +652,7 @@ half-plane, `θ̄₀ = χ_ν (m_ν + θ̄)` is `C²` at `x` with `‖∇θ̄₀(
 `|x| ≥ ν`, where `m_ν + |θ̄| ≲ ⟨x⟩^{1/3}`. The forcing bound `exists_abs_outerForcing_le` and the
 comparison `exists_farXiComparison` (`FarCouplingComparison.lean`) use these bounds. Proof: the
 Leibniz rule for the product `χ_ν (m_ν + θ̄)`, with the cutoff bounds
-`exists_norm_iteratedFDeriv_truncationCutoff_le`, the level bound `temperatureLevel_le` and the
+`exists_norm_iteratedFDeriv_truncationCutoff_le`, the level bound `truncationLevel_le` and the
 decay `exists_temperature_bounds` of `θ̄`. -/
 theorem exists_norm_iteratedFDeriv_truncatedTemperature_le (hP : P.Spec)
     (hχ : IsTruncationCutoff χ) :
@@ -665,8 +671,8 @@ theorem exists_norm_iteratedFDeriv_truncatedTemperature_le (hP : P.Spec)
   set r := ‖x‖ with hr
   have hr1 : 0 < 1 + r := by positivity
   -- the two factors: `θ̄₀ = c g` with `c = χ_ν` and `g = m_ν + θ̄`
-  set m := temperatureLevel P ν with hm
-  obtain ⟨hm0, hmle⟩ := temperatureLevel_le hC hθ0 hν0.le
+  set m := truncationLevel P ν with hm
+  obtain ⟨hm0, hmle⟩ := truncationLevel_le hC hθ0 hν0.le
   set g : ℝ^2 → ℝ := fun y ↦ m + P.temperature y with hg
   set c := truncationCutoff χ ν with hc
   have hU := isOpen_upperHalfPlane.mem_nhds hx
@@ -868,7 +874,7 @@ def outerForcing (j : Fin 2) (x : ℝ^2) (t : ℝ) : ℝ :=
       (∂[(1 : Fin 2)] (fun y ↦ S.velocity t y 1)) x *
         (∂[(1 : Fin 2)] (fun y ↦ S.sol.temperature y t)) x))
 
-variable {S P χ ν} {D : FiniteRankData}
+variable {S P χ ν} {D : FiniteRankData} {B : Budgets D}
 
 /-- **The temperature gradient beyond the modes**: on the horizon of a bootstrap history, at a
 point of the open upper half-plane outside the disc of radius `2 L₂` (where `Ŵ₂ = 0`),
@@ -999,11 +1005,11 @@ forcing bound of the far-field estimate `OuterEstimate`; `outerEstimate_of_chara
 the modes vanish on the outer domain. -/
 theorem exists_abs_outerForcing_le (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b) {χ : ℝ → ℝ} {ν₂ CV ν₁ : ℝ} (hν₁ : 1 ≤ ν₁)
-    (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) :
+    (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁) :
     ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ j : Fin 2, ∀ x ∈ outerDomain ν, ‖x‖ ≤ 2 * S.support t →
           outerScale j * |S.outerForcing P χ ν j x t| ≤ CG * ν ^ (-(1 / 32) : ℝ) := by
   -- if `χ` is not a truncation cutoff, no history is admissible and nothing is to prove

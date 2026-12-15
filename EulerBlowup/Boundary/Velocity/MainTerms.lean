@@ -15,7 +15,7 @@ import PDE.Spaces.Sobolev.Boundary.Geometry.HalfSpace
 import PDE.Fluid.Euler.Axisymmetric.CylinderStreamExistence
 
 /-!
-# The main stream and the main source of the 3D Euler problem (Part I, (6.40)-(6.43))
+# The main stream and source in wall coordinates (Part I, (6.40)-(6.43))
 
 ## Motivation
 
@@ -81,7 +81,7 @@ Nothing in this module. The constant of `exists_abs_mixedDeriv_le` is not comput
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.3, (6.40)-(6.43).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.3, (6.40)-(6.43).
 -/
 
 @[expose] public noncomputable section
@@ -252,14 +252,6 @@ theorem mainStream_eqOn_quadrantPotential (hS : IsSupportedRescaledStream c S ω
     (hasCompactSupport_mainSource hc ω φ) (fun y hy ↦ mainSource_coordinateReflection hS hy) x
 
 /-! ### The mixed derivative at the origin, (6.43) -/
-
-/-- The cubic `t ↦ -(t³/6)`. -/
-private def cubic (t : ℝ) : ℝ := -(t ^ 3 / 6)
-
-private theorem hasDerivAt_cubic (t : ℝ) : HasDerivAt cubic (-(t ^ 2 / 2)) t := by
-  have := ((hasDerivAt_pow 3 t).div_const 6).neg
-  unfold cubic
-  convert this using 1; norm_num; ring
 
 open scoped ContDiff in
 /-- The coordinates are smooth. -/

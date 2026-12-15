@@ -67,7 +67,7 @@ The forcing bounds and the evolution of the scalars are hypotheses of
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.4-6.4.9 and 6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.4-6.4.9 and 6.5.
 -/
 
 @[expose] public noncomputable section
@@ -80,6 +80,29 @@ open scoped NNReal
 set_option linter.missingDocs true
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
+
+/-- The seven one-point characteristic equations and the six scalar equations need no
+two-point forcing comparison. -/
+theorem SplitHistory.IsBootstrapHistory.nonHolderEstimate_of_forcings {S : SplitHistory}
+    {ν ν₂ δ e : ℝ} (hS : S.IsBootstrapHistory P D χ ν ν₂ δ) (hP : P.Spec)
+    (C : Certificates P D B) (hνL : 4 * B.spaceTime.support < ν) (hν0 : 0 < ν) (he : 0 ≤ e)
+    (hdecay : ∀ i, S.IsActiveBound P D B χ ν (decayWeight i) i 1
+      (P.componentBudget D B (.decay i)) (innerDomain ν (.decay i)) e)
+    (haxis : S.IsActiveBound P D B χ ν axisWeight 0 (√2 / holderCoupling)
+      (P.componentBudget D B .axis) (innerDomain ν .axis) e)
+    (hgrow : ∀ i, S.IsActiveBound P D B χ ν (growWeight i) i (growScale i)
+      (P.componentBudget D B (.grow i)) (innerDomain ν (.grow i)) e)
+    (hscalar : ∃ G : Fin 6 → ℝ → ℝ, S.HasScalarEvolution P χ ν G ∧
+      ∀ k, S.IsScalarBound P B χ ν G k e) (c : EnergyComponent) (hc : ∀ j, c ≠ .holder j) :
+    ∃ a F, S.IsComponentEstimate P B χ ν c a F e := by
+  cases c with
+  | decay i => exact ⟨_, _, hS.isComponentEstimate_decay hP C hνL hν0 i he (hdecay i)⟩
+  | axis => exact ⟨_, _, hS.isComponentEstimate_axis hP C hνL hν0 he haxis⟩
+  | grow i => exact ⟨_, _, hS.isComponentEstimate_grow hP C hνL hν0 i he (hgrow i)⟩
+  | holder j => exact (hc j rfl).elim
+  | scalar k =>
+    obtain ⟨G, hG, hGb⟩ := hscalar
+    exact ⟨_, _, SplitHistory.isComponentEstimate_scalar hG k he (hGb k)⟩
 
 /-- **The inner estimate from the forcing bounds.** Let `γ ≤ γ₀`, `K ≥ 0`, `ν₁ ≥ 1` with
 `4 L₂ < ν₁`, and `ζ` a ball cutoff equal to `1` on `|y| ≤ 1/1024` and `0` beyond `1/512`. For every
@@ -120,17 +143,12 @@ theorem innerEstimate_of_forcingBounds {ν₂ γ γ₀ K ν₁ : ℝ} (hP : P.Sp
   have hνL : 4 * B.spaceTime.support < ν := hν₁L.trans_le hν
   have he : 0 ≤ K * (δ + ν ^ (-γ₀)) :=
     mul_nonneg hK (add_nonneg hS.toIsSupportedHistory.delta_pos.le (Real.rpow_nonneg hν0.le _))
-  cases c with
-  | decay i => exact ⟨_, _, hS.isComponentEstimate_decay hP C hνL hν0 i he
-      (hdecay ν hν δ hδ S hS i)⟩
-  | axis => exact ⟨_, _, hS.isComponentEstimate_axis hP C hνL hν0 he
-      (haxis ν hν δ hδ S hS)⟩
-  | grow i => exact ⟨_, _, hS.isComponentEstimate_grow hP C hνL hν0 i he
-      (hgrow ν hν δ hδ S hS i)⟩
-  | holder j => exact ⟨_, _, hS.isComponentEstimate_holder hP C hνL hν0 hζ (by norm_num)
+  by_cases hh : ∃ j, c = .holder j
+  · obtain ⟨j, rfl⟩ := hh
+    exact ⟨_, _, hS.isComponentEstimate_holder hP C hνL hν0 hζ (by norm_num)
       (by norm_num) hwL hw₀ hw₁ (fun _ _ ↦ 0) j he (hholder ν hν δ hδ S hS j)⟩
-  | scalar k =>
-    obtain ⟨G, hG, hGb⟩ := hscalar ν hν δ hδ S hS
-    exact ⟨_, _, SplitHistory.isComponentEstimate_scalar hG k he (hGb k)⟩
+  · exact hS.nonHolderEstimate_of_forcings hP C hνL hν0 he (hdecay ν hν δ hδ S hS)
+      (haxis ν hν δ hδ S hS) (hgrow ν hν δ hδ S hS) (hscalar ν hν δ hδ S hS) c
+      (fun j hj ↦ hh ⟨j, hj⟩)
 
 end Euler.BoundaryBlowup

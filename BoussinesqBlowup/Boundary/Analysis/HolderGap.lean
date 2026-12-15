@@ -28,8 +28,8 @@ homogeneity of `g₁`. The weight `ψ₁` is radial, so `ω₁ ψ₁` is odd in 
 
 For the gap weight `g₁` of Part I (C.1b), with `q₁ = (0.12, 0.01, 0.25)`,
 `g₁(0, 1) = 1.025 / (√0.12 + 0.25)`, and the ratio `τ = g₁(1, 0) / g₁(0, 1)` is the parameter of
-Lemmas 3.4 and 3.5 of Part I. The paper prints `τ = g₁(0, 1) / g₁(1, 0) ≈ 0.582`; the value
-`0.582` is that of the inverse quotient `g₁(1, 0) / g₁(0, 1) = (√0.12 + 0.25) / 1.025`.
+Lemmas 3.4 and 3.5 of Part I. The version of 9 December 2026 defines it so, "τ = g₁(1,0)/g₁(0,1)
+exactly, whose value is about 0.582": `(√0.12 + 0.25) / 1.025 ≈ 0.58186`.
 
 ## Main results
 

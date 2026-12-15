@@ -24,7 +24,7 @@ Lemma A.2 needs every component of `E₄` in characteristic form (`SolvesAlongPa
 proves it for the two Taylor components `θ_xxy(0)/μ₇` and `ω_xy(0)/μ₈`: along an admissible history
 the jets `η_xy(0)` and `ω_xy(0)` of the perturbation solve the jet equations of Part II (3.28)
 (`hasDerivAt_perturbationJets`, from the jet evolution of local well-posedness), which are the
-ODEs (5.79) with the dampings `3 c̄_l/2 - c̄_ω` and `2 c̄_l - c̄_ω`
+ODEs (5.80) with the dampings `3 c̄_l/2 - c̄_ω` and `2 c̄_l - c̄_ω`
 (`FrozenProfile.hasDerivAt_scalarFunctional_four`,
 `FrozenProfile.hasDerivAt_scalarFunctional_five`).
 
@@ -46,7 +46,7 @@ on `[ε, T₀]` with `ε > 0`, and the horizon `T₀` is first enlarged inside t
 ## Relations
 
 The jet equations are `hasDerivAt_perturbationJets` (`FiniteRank/JetEvolution.lean`), and their
-form as the ODEs (5.79) is `FrozenProfile.hasDerivAt_scalarFunctional_four` and
+form as the ODEs (5.80) is `FrozenProfile.hasDerivAt_scalarFunctional_four` and
 `FrozenProfile.hasDerivAt_scalarFunctional_five` (`Stability/ScalarComponents.lean`). The dampings
 are `FrozenProfile.componentDamping` (`Stability/Bootstrap.lean`) and the forcings
 `SplitHistory.componentForcing` (`Stability/SplitHistory.lean`). The passage from an ODE to the
@@ -68,7 +68,7 @@ numerical bound. The bounds of the forcings of the two ODEs are proved in
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.79), Lemma A.2; *II: Rigorous
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.80), Lemma A.2; *II: Rigorous
   Numerics*, arXiv:2305.05660v3, (3.28).
 -/
 
@@ -85,7 +85,7 @@ set_option linter.missingDocs true
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {k : ℕ} {α : ℝ≥0}
   {ω₀ θ₀ : ℝ^2 → ℝ} {T : ℝ≥0∞} {cl cω cθ : ℝ → ℝ}
 
-/-- **The Taylor components along a split** (Part I (5.79)): on `[ε, T₀]` for every `ε > 0`, the
+/-- **The Taylor components along a split** (Part I (5.80)): on `[ε, T₀]` for every `ε > 0`, the
 scalar components `θ_xxy(0)/μ₇` (index `4`) and `ω_xy(0)/μ₈` (index `5`) of `E₄` solve their ODEs
 with the dampings and forcings of `componentDamping` and `SplitHistory.componentForcing`. They
 are two of the sixteen equations that Lemma A.2 asks for

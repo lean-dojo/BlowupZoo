@@ -12,7 +12,7 @@ public import BoussinesqBlowup.Boundary.FiniteRank.Regularity
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
 
 /-!
-# Regularity of the split histories of 3D Euler
+# Regularity of split histories in wall coordinates
 
 ## Motivation
 
@@ -65,7 +65,7 @@ statements about histories; admissible histories have it.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.64), (6.92), Section 6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.64), (6.92), Section 6.5.
 -/
 
 @[expose] public noncomputable section

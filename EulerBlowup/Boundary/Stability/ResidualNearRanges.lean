@@ -60,7 +60,7 @@ Nothing in this module. The constant `1280` is not sharp.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.11), (4.18), Section 6.4.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.11), (4.18), Section 6.4.5.
 -/
 
 @[expose] public noncomputable section

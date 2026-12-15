@@ -13,6 +13,7 @@ import PDE.Analysis.MeasureTheory.Lp.RadialPower.NearFarIntegrable
 import BoussinesqBlowup.Boundary.FiniteRank.WellPosedSplit
 import BoussinesqBlowup.Boundary.FiniteRank.KernelJets
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
 
 /-!
 # The strain components of `E₄` along their ODEs
@@ -27,7 +28,7 @@ the outline, the energy; question `bb-steps`).
 ## The idea
 
 The four strain scalars of `E₄`, `c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(ω)` and `c_ω(η₁)`, solve
-their ODEs (5.68), (5.78) from the right at every time of `[ε, T₀)`, for every split of an
+their ODEs (5.68), (5.79) from the right at every time of `[ε, T₀)`, for every split of an
 admissible history. The pairings `⟨W₁ⱼ, q f_*⟩` converge (`|W₁| ≲ x₁ |x|²` near the origin by
 Lemma 4.7, `W₁ = -W̄` and `W̄` decays in the far field), they are continuous in time, and they
 are differentiated from the right under the integral sign: the right time derivative of `W₁ⱼ` is
@@ -35,7 +36,7 @@ the modified tendency, which vanishes outside a disc and is `O(x₁)` on it unif
 `C |y|⁻¹ 1_{|y| < R}` dominates. The pairing of the modified tendency is then (5.68) by
 `FrozenProfile.strainPairing_modifiedTendency_omega` and
 `FrozenProfile.strainPairing_modifiedTendency_eta`, and the strain of the full perturbation adds
-the strain response of the finite-rank part, (5.74)-(5.78).
+the strain response of the finite-rank part, (5.74)-(5.79).
 
 The strain response is a sum of scalar Duhamel integrals of the kernels `k_m = c_ω(ω̂_m)`. Each
 kernel is the integral of its derivative plus a jump at the stopping time, so the right
@@ -84,7 +85,7 @@ forcings are not bounded here: their bounds are in `Stability/ScalarComponents.l
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.74)-(5.78), Lemma 4.7
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.74)-(5.79), Lemma 4.7
   and Lemma A.2.
 -/
 
@@ -198,10 +199,10 @@ theorem exists_abs_remainder_le (hS : S.IsSplit) (hP : P.Spec) (C : Certificates
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T) :
     ∃ K, ∀ t ∈ Icc 0 S.horizon, ∀ i, ∀ x ∈ quadrant,
       |(S.remainder t).component i x| ≤ K * min (x 0 * ‖x‖ ^ 2) 1 := by
-  obtain ⟨R, hfield, hcoef, hstrain, -⟩ := C.separated.exists_separated
+  obtain ⟨R, hfield, hcoef, hstrain, hstream⟩ := C.separated.exists_separated
   obtain ⟨ρ, hρ⟩ := h.exists_support hT₀
-  exact exists_abs_finiteRankRemainder_le_of_normalizedSolution hP R hfield hcoef hstrain
-    C.spaceTime C.approximation.range_vanishes h.solution hT₀
+  exact exists_abs_finiteRankRemainder_le_of_normalizedSolution hP R hfield hcoef hstrain hstream
+    C.spaceTime (hP.originJet_modeRange_eq_zero (C.approximation hP)) h.solution hT₀
     (fun t ht ↦ h.contDiff_vorticity (Icc_subset_lifeSpan hT₀ ht))
     (fun t ht ↦ h.contDiff_temperature (Icc_subset_lifeSpan hT₀ ht)) (h.jets_Icc hT₀)
     (fun t ht ↦ h.origin t (Icc_subset_lifeSpan hT₀ (Ioo_subset_Icc_self ht)) ht.1)
@@ -305,15 +306,16 @@ theorem continuousOn_scalarFunctional (hS : S.IsSplit) (hP : P.Spec) (C : Certif
     (l : Fin 6) :
     ContinuousOn (fun t ↦ scalarFunctional (S.remainder t) (S.perturbation t) l)
       (Icc 0 S.horizon) := by
-  obtain ⟨R, hfield, hcoef, hstrain, -⟩ := C.separated.exists_separated
+  obtain ⟨R, hfield, hcoef, hstrain, hstream⟩ := C.separated.exists_separated
   obtain ⟨ρ, hρ⟩ := h.exists_support hT₀
   have hω : ∀ t ∈ Icc 0 S.horizon, ContDiff ℝ 3 fun y ↦ S.sol.vorticity y t :=
     fun t ht ↦ h.contDiff_vorticity (Icc_subset_lifeSpan hT₀ ht)
   have hθ : ∀ t ∈ Icc 0 S.horizon, ContDiff ℝ 4 fun y ↦ S.sol.temperature y t :=
     fun t ht ↦ h.contDiff_temperature (Icc_subset_lifeSpan hT₀ ht)
   have hsym := fun t (ht : t ∈ Icc 0 S.horizon) ↦ h.symmetric (Icc_subset_lifeSpan hT₀ ht)
-  have hjet := tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hcoef hstrain C.spaceTime
-    C.approximation.range_vanishes h.solution hT₀ hω hθ (h.jets_Icc hT₀)
+  have hjet := tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hcoef hstrain hstream
+    C.spaceTime (hP.originJet_modeRange_eq_zero (C.approximation hP)) h.solution hT₀ hω hθ
+    (h.jets_Icc hT₀)
     (fun t ht ↦ h.origin t (Icc_subset_lifeSpan hT₀ (Ioo_subset_Icc_self ht)) ht.1) hsym hρ
     h.energy₁_zero_lt_top hS.eq_sub hS.continuousOn_coefficient
   have hE := isEnergyRegularOn_of_solution hP h.solution.regularity hT₀
@@ -494,12 +496,12 @@ theorem solvesAlongPaths_strainRemainder (hS : S.IsSplit) (hP : P.Spec) (C : Cer
       -(4 / Real.pi) * strainPairing 1 (S.remainder s).eta from strainAtOrigin_eq _]
     ring
 
-/-- **The ODE of `c_ω(ω)` from the right** (5.74)-(5.78): the strain of the full perturbation
+/-- **The ODE of `c_ω(ω)` from the right** (5.74)-(5.79): the strain of the full perturbation
 (index `2`) solves `f' = λ̄ f + B₂` from the right on `[ε, T₀]`, `ε > 0`, with the strain response
 of the finite-rank part in `B₂`; the stopping times are included. Proof: `c_ω(ω)` is `c_ω(ω₁)`
 plus the strain of the finite-rank part; the first is differentiated as a pairing, the second
 as a sum of Duhamel integrals of the kernels (`Certificates.hasDerivWithJump_kernel`), and the
-terms are regrouped as in (5.78). -/
+terms are regrouped as in (5.79). -/
 theorem solvesAlongPaths_strainPerturbation (hS : S.IsSplit) (hP : P.Spec)
     (C : Certificates P D B) (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
     (hT₀ : S.horizon ∈ lifeSpan T) {ε : ℝ} (hε : 0 < ε) :
@@ -604,7 +606,7 @@ theorem solvesAlongPaths_strainPerturbation (hS : S.IsSplit) (hP : P.Spec)
         S.remainderStream S.stream (fun m ↦ deriv (D.kernel none m))
         (fun m ↦ strainAtOrigin (D.jump m).omega) t 2) (Ici t) t
   refine hsum.congr_deriv ?_
-  -- the algebra of (5.78)
+  -- the algebra of (5.79)
   have hm0 : a (.inl none) t = strainAtOrigin (S.remainder t).omega := rfl
   have key := Rv.sum_responseDeriv_sub_eq (b := a) (lbar := B.strainDamping) hk ht0.le hct
   simp only [FrozenProfile.scalarDamping, FrozenProfile.scalarForcing, Matrix.cons_val]

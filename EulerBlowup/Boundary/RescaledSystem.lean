@@ -11,13 +11,14 @@ public import PDE.Fluid.Boussinesq.VorticityStream.Model
 import PDE.FDeriv.Calculus
 
 /-!
-# The rescaled axisymmetric Euler system near the wall
+# The rescaled transport equations in wall coordinates
 
 ## Motivation
 
-Which equations do the angular vorticity over `r` and the square of the angular momentum of an
-axisymmetric Euler flow solve near the wall in the rescaled variables, and in which terms do
-they differ from the rescaled Boussinesq equations of the half-plane? (the equations of the
+For the inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder
+with a solid wall, which equations do the angular vorticity over `r` and the square of the
+angular momentum solve in rescaled wall coordinates? How do they differ from the rescaled,
+inviscid, unforced 2D Boussinesq equations in the upper half-plane? (the equations of the
 Euler part, used in step 1 of the Euler outline; question `bb-euler`)
 
 ## The idea
@@ -34,8 +35,8 @@ Chen and Hou, Part I (6.13), write the axisymmetric Euler equations near the poi
 u = -φ_y + (C_l / r) φ,   v = φ_x,
 ```
 
-on the strip `0 < y < 1 / C_l`. The printed (6.13) omits `c_ω ω`, which the line above it and
-(6.73) contain; the change of variables produces it (`DynamicRescaling.lean`). The source
+on the strip `0 < y < 1 / C_l`, as the version of 9 December 2026 prints it, with the term
+`c_ω ω` that the change of variables produces (`DynamicRescaling.lean`). The source
 `θ_x / r⁴ = θ_x + ((1 - r⁴) / r⁴) θ_x` is the Boussinesq source plus a perturbation that is small
 when `C_l y` is small. The velocity is the Boussinesq velocity `(-φ_y, φ_x)` plus the wall
 correction `(C_l / r) φ` in the first component. These two terms and the lower-order terms of
@@ -81,7 +82,7 @@ support control and the normalization is `IsRescaledSolutionOn` there.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.13) and (6.73).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.13) and (6.73).
 -/
 
 @[expose] public section

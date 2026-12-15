@@ -8,6 +8,7 @@ module
 
 public import BoussinesqBlowup.Boundary.Interfaces.Certificates
 public import PDE.Hyperbolic.Transport.WeightedDifference
+public import Upstream.PDEAtlas.Analysis.Scalar.AbsoluteLoss
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import BoussinesqBlowup.Boundary.Analysis.HolderGap
@@ -29,7 +30,9 @@ differentiable on the gap axes `h₁ = 0`, `h₂ = 0`. Along a pair of character
 `s ↦ |y(s)|` has the right derivative `|y'|` where `y = 0`. `holderGapRate i h h'` (the damping
 `d_{g_i}` of (D.16)) is the logarithmic right derivative: this is the rate `r` of the two-point
 transport identity `IsTangentLipschitzField.solvesAlongPaths_weightedDifference` (Part I,
-Lemma 2.4).
+Lemma 2.4). The version of 9 December 2026 asks the weight of Lemma 2.4 to be Lipschitz away from
+the origin, `g ∈ C^{0,1}`; the gap weights are not `C¹`, and the identity here uses the
+continuity of `g_i` and this right derivative.
 
 At a cusp the rate is not additive in the increment `h'`: for `h = (0, 1)` the rate of `(1, 0)`
 and of `(-1, 0)` are both negative while the rate of their sum is zero. The damping of the tables
@@ -135,7 +138,7 @@ theorem holderGapRate_neg (i : Fin 3) (h δ : ℝ^2) :
   simp only [PiLp.neg_apply, abs_neg, absRate_neg]
 
 /-- The positive denominator terms of `g_i` away from the origin. -/
-private theorem sqrt_terms_pos (i : Fin 3) {h : ℝ^2} (hh : h ≠ 0) :
+theorem holderGap_radicands_pos (i : Fin 3) {h : ℝ^2} (hh : h ≠ 0) :
     0 < |h 0| + (holderGapCoeff i 0 : ℝ) * |h 1| ∧
       0 < |h 1| + (holderGapCoeff i 1 : ℝ) * |h 0| := by
   have hq₀ := holderGapCoeff_pos i 0
@@ -162,7 +165,7 @@ theorem continuousOn_holderGap (i : Fin 3) : ContinuousOn (holderGap i) {h | h �
   refine continuousOn_const.div (Continuous.continuousOn
     (((hc 0).add (continuous_const.mul (hc 1))).sqrt.add
       (continuous_const.mul ((hc 1).add (continuous_const.mul (hc 0))).sqrt))) fun h hh ↦ ?_
-  obtain ⟨hA, hB⟩ := sqrt_terms_pos i hh
+  obtain ⟨hA, hB⟩ := holderGap_radicands_pos i hh
   have := Real.sqrt_pos.mpr hA
   have := Real.sqrt_pos.mpr hB
   positivity
@@ -186,7 +189,7 @@ theorem hasDerivWithinAt_holderGap {i : Fin 3} {h : ℝ → ℝ^2} {δ : ℝ^2} 
     (hcoord 0).hasDerivWithinAt_abs_Ici
   have hb : HasDerivWithinAt (fun u ↦ |h u 1|) (absRate (h s 1) (δ 1)) (Ici s) s :=
     (hcoord 1).hasDerivWithinAt_abs_Ici
-  obtain ⟨hA, hB⟩ := sqrt_terms_pos i h0
+  obtain ⟨hA, hB⟩ := holderGap_radicands_pos i h0
   have hs₁ := (ha.add (hb.const_mul (holderGapCoeff i 0 : ℝ))).sqrt hA.ne'
   have hs₂ := (hb.add (ha.const_mul (holderGapCoeff i 1 : ℝ))).sqrt hB.ne'
   have hS₁ := Real.sqrt_pos.mpr hA
@@ -243,5 +246,61 @@ theorem abs_holderGapRate_add_sub_le (i : Fin 3) (h d e : ℝ^2) :
           N₂ * |absRate (h 1) (d 1 + e 1) - absRate (h 1) (d 1)| := by
         rw [abs_mul, abs_mul, abs_of_nonneg hN₁, abs_of_nonneg hN₂]
     _ ≤ N₁ * |e 0| + N₂ * |e 1| := by gcongr
+
+/-- The signed damping loss on a zero coordinate costs at most the smaller of the numerical
+increment and the perturbation budget; other coordinates pay the full budget. Unlike the
+absolute estimate this retains the sign of an improvement in the damping. -/
+theorem holderGapRate_add_sub_le_signed (i : Fin 3) (h d e b : ℝ^2) (hb : ∀ k, |e k| ≤ b k) :
+    FrozenProfile.holderGapRate i h (d + e) - FrozenProfile.holderGapRate i h d ≤
+      holderGapRateModulus i h (WithLp.toLp 2 fun k ↦
+        if h k = 0 then min |d k| (b k) else b k) := by
+  let loss (k : Fin 2) := if h k = 0 then min |d k| (b k) else b k
+  have hp k : 0 ≤ loss k := by
+    have hk := (abs_nonneg _).trans (hb k)
+    dsimp [loss]; split
+    · exact le_min (abs_nonneg _) hk
+    · exact hk
+  have hl k : absRate (h k) (d k) - absRate (h k) (d k + e k) ≤ loss k := by
+    by_cases hz : h k = 0
+    · simpa [loss, hz, absRate] using (PDE.Analysis.isGreatest_abs_loss (d k)
+        ((abs_nonneg _).trans (hb k))).2 ⟨e k, hb k, rfl⟩
+    · rw [show loss k = b k by simp [loss, hz]]
+      have hb' := (abs_le.mp ((abs_absRate_add_sub_le (h k) (d k) (e k)).trans (hb k))).1
+      linarith
+  change _ ≤ holderGapRateModulus i h (WithLp.toLp 2 loss)
+  rw [holderGapRate_eq, holderGapRate_eq, holderGapRateModulus, ← sub_div, div_neg, ← neg_div]
+  simp only [PiLp.add_apply, abs_of_nonneg (hp _)]
+  have hq₁ := holderGapCoeff_pos i 0
+  have hq₂ := holderGapCoeff_pos i 1
+  have hq₃ := holderGapCoeff_pos i 2
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  set s₁ := √(|h 0| + (holderGapCoeff i 0 : ℝ) * |h 1|)
+  set s₂ := √(|h 1| + (holderGapCoeff i 1 : ℝ) * |h 0|)
+  set N₁ := 1 / (2 * s₁) + (holderGapCoeff i 2 : ℝ) * (holderGapCoeff i 1 : ℝ) / (2 * s₂)
+  set N₂ := (holderGapCoeff i 0 : ℝ) / (2 * s₁) + (holderGapCoeff i 2 : ℝ) / (2 * s₂)
+  have h₀ := mul_le_mul_of_nonneg_left (hl 0) (by positivity : 0 ≤ N₁)
+  have h₁ := mul_le_mul_of_nonneg_left (hl 1) (by positivity : 0 ≤ N₂)
+  linarith
+
+/-- The modulus of the gap rate is positively homogeneous in the increment. -/
+theorem holderGapRateModulus_smul (i : Fin 3) (h e : ℝ^2) {q : ℝ} (hq : 0 ≤ q) :
+    holderGapRateModulus i h (q • e) = q * holderGapRateModulus i h e := by
+  simp only [holderGapRateModulus, PiLp.smul_apply, smul_eq_mul, abs_mul, abs_of_nonneg hq]
+  ring
+
+/-- The modulus of the gap rate is monotone in the increment: if `|e₀| ≤ ε₀` and `|e₁| ≤ ε₁` then
+`holderGapRateModulus i h e ≤ holderGapRateModulus i h ε`. With `e = U(x) - U(z)` this bounds
+the nonlinear part of the two-point damping `d_{gᵢ,U}` by bounds of the differences of the
+nonlinear velocity. Proof: the modulus is increasing in `|e₀|` and `|e₁|`. -/
+theorem holderGapRateModulus_le_of_abs_le (i : Fin 3) (h : ℝ^2) {e ε : ℝ^2}
+    (h0 : |e 0| ≤ ε 0) (h1 : |e 1| ≤ ε 1) :
+    holderGapRateModulus i h e ≤ holderGapRateModulus i h ε := by
+  have hq₁ := holderGapCoeff_pos i 0
+  have hq₂ := holderGapCoeff_pos i 1
+  have hq₃ := holderGapCoeff_pos i 2
+  have hε0 : |e 0| ≤ |ε 0| := h0.trans (le_abs_self _)
+  have hε1 : |e 1| ≤ |ε 1| := h1.trans (le_abs_self _)
+  simp only [holderGapRateModulus]
+  gcongr
 
 end Boussinesq.BoundaryBlowup

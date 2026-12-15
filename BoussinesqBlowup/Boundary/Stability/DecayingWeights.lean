@@ -30,13 +30,12 @@ modified equation (`FrozenProfile.weightedForcing`). The forcing is a sum of pie
 is at most the sum of their absolute values (`FrozenProfile.abs_weightedForcing_le`). Each piece is
 bounded at the point `x` by a formula in the profile, the weights and tables.
 
-* The linear part is the modified bad term `B_mod,i` of (5.102), bounded by `badTermBound` with the
+* The linear part is the modified bad term `B_mod,i` of (5.103), bounded by `badTermBound` with the
   coupling bounds `|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E₁` and `|ω₁| φ₄ ≤ (τ₁/√2) E₁`. The remainder of the velocity
-  approximation enters through `IsRemainderBound` and the table of `u_A(ε̄₁)`, and for the decaying
-  weights also through the table of the nonlocal parts (`IsNonlocalBound`), whichever bound is
-  smaller (`abs_modifiedBadTerm_mul_le_decayLinearBound`).
+  approximation enters through `IsRemainderBound` and the table of `u_A(ε̄₁)`
+  (`abs_modifiedBadTerm_mul_le_decayLinearBound`).
 * The nonlinear part is `T_{d,N}(ρ) W₁ᵢ ρ + N_{W₁,i} ρ + N_{Ŵ₂,i} ρ + (F̄_loc,i - R_loc,i) ρ`
-  ((5.106)-(5.110)), bounded by the transport of the weight, the stretching bound and the tables of
+  ((5.107)-(5.111)), bounded by the transport of the weight, the stretching bound and the tables of
   a dominating `ForcingBudget`.
 
 These are the bounds (D.2), (D.3) and (D.5) at an energy level `E`. Under the bootstrap assumption
@@ -51,9 +50,9 @@ of `E₄`. The inequalities are weak ones; Part I (A.11) is printed with strict 
 * `abs_mul_decayWeight_le_decayCoupling`, `abs_mul_axisWeight_le_axisCoupling`: the coupling
   bounds `|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E` and `|W₁ⱼ| φ₄ ≤ axisCoupling E x j` when `E₃ ≤ E` (all states and
   all points of the quadrant).
-* `abs_modifiedBadTerm_mul_le_decayLinearBound`: `|B_mod,i| φᵢ ≤ Lᵢ(φᵢ)` at one point, for the
-  smaller of the two bounds of (D.2) (all profiles, velocity approximations, forcing budgets and
-  states; all points of the quadrant where the stated bounds hold).
+* `abs_modifiedBadTerm_mul_le_decayLinearBound`: `|B_mod,i| φᵢ ≤ Lᵢ(φᵢ)` at one point, the bound
+  of (D.2) (all profiles, velocity approximations, forcing budgets and states; all points of the
+  quadrant where the stated bounds hold).
 * `abs_weightedForcing_decayWeight_le_of_couplings`,
   `abs_weightedForcing_axisWeight_le_of_couplings`: the pointwise forms of (D.2), (D.3) and (D.5):
   the forcing at `x` from the values of the state at `x` (the couplings, the remainder velocity,
@@ -80,12 +79,11 @@ of `E₄`. The inequalities are weak ones; Part I (A.11) is printed with strict 
 The couplings `decayCoupling`, `axisCoupling`, the bounds `FrozenProfile.decayLinearBound`,
 `FrozenProfile.axisLinearBound`, `decayNonlinearBound`, `axisNonlinearBound` and the hypothesis
 `DecayingWeightLinks` are defined in `Interfaces/DecayingWeightLinks.lean`. The formulas
-`FrozenProfile.badTermBound`, `stretchBound`, `weightTransportBound` and the hypotheses
-`VelocityApproximation.IsRemainderBound`, `FrozenProfile.IsNonlocalBound` are defined in
-`Interfaces/ForcingBounds.lean`, and `InequalityCertificates`, `ResidualCertificates` in
-`Interfaces/Certificates.lean`. The bounds of the pieces of the forcing are
-`FrozenProfile.abs_weightedForcing_le`, `FrozenProfile.abs_modifiedBadTerm_mul_le`,
-`FrozenProfile.abs_modifiedBadTerm_mul_le_add`, `abs_stretchTerm_mul_le` and
+`FrozenProfile.badTermBound`, `stretchBound`, `weightTransportBound` and the hypothesis
+`VelocityApproximation.IsRemainderBound` are defined in `Interfaces/ForcingBounds.lean`, and
+`InequalityCertificates`, `ResidualCertificates` in `Interfaces/Certificates.lean`. The bounds of
+the pieces of the forcing are `FrozenProfile.abs_weightedForcing_le`,
+`FrozenProfile.abs_modifiedBadTerm_mul_le`, `abs_stretchTerm_mul_le` and
 `abs_weightTransport_le` of `Stability/WeightedForcing.lean`, which also defines
 `ForcingBudget.Dominates`, `ForcingBudget.scaleState` and `IsSplitState`. The energy gives
 `|W₁ⱼ| φⱼ ≤ E` by `abs_mul_decayWeight_le` and `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|` by
@@ -110,12 +108,13 @@ scaling lemmas. The other results are used only in this module.
 
 No table is computed here. The final inequalities (`InequalityCertificates`), the links
 (`DecayingWeightLinks`), the residual tables (`ResidualCertificates`) and the tables of the
-velocity remainder (`IsRemainderBound`, `IsNonlocalBound`) are hypotheses. For the bundle the first
-two are the theorems `Certificates.inequality` and `Certificates.decayingWeight` of
+velocity remainder (`IsRemainderBound`) are hypotheses. For the bundle the first two are the
+theorems `Certificates.inequality` and `Certificates.decayingWeight` of
 `Stability/FarFieldGlue.lean`, which prove them for the glued tables from the fields `box`,
-`farField`, `separatedPair`, `farPair` and `forcing_nonneg` of `NumericalBounds`; the others are
-the fields `NumericalBounds.residual`, `VelocityEstimates.velocityRemainder` and
-`VelocityEstimates.nonlocalBound`.
+`farField`, `separatedPair`, `farPair` and `profileVelocity` of `NumericalBounds` and the theorem
+`Certificates.forcing_nonneg`; the residual
+tables follow from `Certificates.residual`, and the table of the remainder is the theorem
+`Certificates.velocityRemainder` (`Stability/RemainderTables.lean`).
 
 That the state is split (`IsSplitState`) and that the forcing budget dominates
 (`ForcingBudget.Dominates`) are hypotheses here; along a split history they are
@@ -130,8 +129,8 @@ characteristics is not proved here; along a split history it is
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.3, (5.11)-(5.31),
-  (5.104)-(5.114), Appendix D.1, (D.1)-(D.6), and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.3, (5.11)-(5.31),
+  (5.105)-(5.115), Appendix D.1, (D.1)-(D.6), and Lemma A.2.
 -/
 
 @[expose] public noncomputable section
@@ -241,7 +240,7 @@ section Forcing
 variable {P : FrozenProfile} {A : VelocityApproximation} {br : ResidualBudget}
   {bf : ForcingBudget} {bs : StabilityTables} {W₁ W W₂ R : PerturbationState} {ψ₁ ψ : ℝ^2 → ℝ}
 
-/-- The combined remainder `U_A = u_A(ω₁) + u_A(ε̄₁)` within the velocity bounds of (5.95) at `x`,
+/-- The combined remainder `U_A = u_A(ω₁) + u_A(ε̄₁)` within the velocity bounds of (5.96) at `x`,
 from the bound of the remainder of `ω₁` at `x` and the table of `u_A(ε̄₁)`. -/
 private theorem abs_supWeight_mul_modifiedRemainder_le {E : ℝ}
     (hc : ∀ f, |f.supWeight x * A.remainder W₁.omega ψ₁ f x| ≤ bf.vorticityVelocity f x * E)
@@ -253,32 +252,26 @@ private theorem abs_supWeight_mul_modifiedRemainder_le {E : ℝ}
   exact (abs_add_le _ _).trans (add_le_add (hc f) (hB.poissonVelocity f))
 
 /-- **The bad term within (D.2) at one point**: at a point `x` of the quadrant where the forcing
-budget dominates, if the couplings `|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E` hold, the velocity remainder of `ω₁` is
-within `c_f E` and its nonlocal part within `Uᵢ E`, then `|B_mod,i| φᵢ ≤ Lᵢ(φᵢ)`: the bad term is
-within both the term-by-term bound and the combined bound of `decayLinearBound`. This is the
-linear half of the bound of the forcing, and a table of (D.2) may use the smaller bound at each
-point. Proof: `FrozenProfile.abs_modifiedBadTerm_mul_le` gives the term-by-term bound and
-`FrozenProfile.abs_modifiedBadTerm_mul_le_add` the combined bound. -/
+budget dominates, if the couplings `|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E` hold and the velocity remainder of `ω₁`
+is within `c_f E`, then `|B_mod,i| φᵢ ≤ Lᵢ(φᵢ)`, the bound of `decayLinearBound` term by term.
+This is the linear half of the bound of the forcing. Proof:
+`FrozenProfile.abs_modifiedBadTerm_mul_le` with the velocity bounds of (5.96). -/
 theorem abs_modifiedBadTerm_mul_le_decayLinearBound {E : ℝ} (hx : x ∈ quadrant)
     {i : Fin 3} (hX : ∀ j, |W₁.component j x| * decayWeight i x ≤ decayCoupling i E x j)
     (hc : ∀ f, |f.supWeight x * A.remainder W₁.omega ψ₁ f x| ≤ bf.vorticityVelocity f x * E)
-    (hU : |(velocityTerm (A.remainder W₁.omega ψ₁) 0 P.state).component i x| * decayWeight i x ≤
-      bf.vorticityNonlocal i x * E)
     (hB : bf.Dominates P A W₂ R ψ x) :
     |(P.modifiedBadTerm A W₁ ψ₁).component i x| * decayWeight i x ≤
-      P.decayLinearBound bf E i x := by
-  have hρ := (decayWeight_pos i hx).le
-  exact le_min (P.abs_modifiedBadTerm_mul_le A W₁ ψ₁ hx hρ hX
-      (abs_supWeight_mul_modifiedRemainder_le hc hB) i)
-    (P.abs_modifiedBadTerm_mul_le_add A W₁ ψ₁ hx hρ hX hB.poissonVelocity hU)
+      P.decayLinearBound bf E i x :=
+  P.abs_modifiedBadTerm_mul_le A W₁ ψ₁ hx (decayWeight_pos i hx).le hX
+    (abs_supWeight_mul_modifiedRemainder_le hc hB) i
 
 /-- **The decaying-weight forcing at one point, (D.2) and (D.3)**: at a point `x` of the quadrant,
 for `W = W₁ + Ŵ₂` with components differentiable within the closed upper half-plane at `x`, the
 defect `κᵢ = 0` and `D²ᵢWᵢ(0) = D²ᵢŴ₂,ᵢ(0)`, if at `x` the couplings
-`|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E` hold, the velocity remainder of `ω₁` is within `c_f E` and its nonlocal
-part within `Uᵢ E`, `|U_x(0)| ≤ a` and the forcing budget dominates, then
-`|Fᵢ(φᵢ)| ≤ Lᵢ(φᵢ) + NFᵢ(φᵢ)`, the bounds (D.2) and (D.3) at the level `E`. Only values at `x`
-enter: an energy controls the state through the couplings, the two remainder bounds and `a`. So
+`|W₁ⱼ| φᵢ ≤ (φᵢ/φⱼ) E` hold, the velocity remainder of `ω₁` is within `c_f E`, `|U_x(0)| ≤ a` and
+the forcing budget dominates, then `|Fᵢ(φᵢ)| ≤ Lᵢ(φᵢ) + NFᵢ(φᵢ)`, the bounds (D.2) and (D.3) at
+the level `E`. Only values at `x` enter: an energy controls the state through the couplings, the
+remainder bound and `a`. So
 the bootstrap applies it with the couplings that `E₄` gives, and the 3D Euler estimate with those
 of its own energy. Proof: the forcing is at most the sum of its six pieces
 (`FrozenProfile.abs_weightedForcing_le`); the bad term is within `Lᵢ(φᵢ)`, and the bounds of the
@@ -291,15 +284,13 @@ theorem abs_weightedForcing_decayWeight_le_of_couplings (hR : ResidualCertificat
     (hκ : P.jetDefect A W W₂ ψ i = 0) (hJ : W.originJet i = W₂.originJet i)
     (hX : ∀ j, |W₁.component j x| * decayWeight i x ≤ decayCoupling i E x j)
     (hc : ∀ f, |f.supWeight x * A.remainder W₁.omega ψ₁ f x| ≤ bf.vorticityVelocity f x * E)
-    (hU : |(velocityTerm (A.remainder W₁.omega ψ₁) 0 P.state).component i x| * decayWeight i x ≤
-      bf.vorticityNonlocal i x * E)
     (ha : |P.modifiedStrain ψ| ≤ a) (hB : bf.Dominates P A W₂ R ψ x) :
     |P.weightedForcing A W₁ W W₂ R ψ₁ ψ (decayWeight i) i x| ≤
       P.decayLinearBound bf E i x + decayNonlinearBound br bf a E i x := by
   have hρ := decayWeight_pos i hx
   have hmain := P.abs_weightedForcing_le A (R := R) (ψ₁ := ψ₁) hW hx.2.le hW₁ hW₂ hρ.le hκ hJ
   -- (D.2): the modified bad term
-  have hlin := abs_modifiedBadTerm_mul_le_decayLinearBound hx hX hc hU hB
+  have hlin := abs_modifiedBadTerm_mul_le_decayLinearBound hx hX hc hB
   -- (D.3): the stretching `N_{W₁}`, the finite-rank nonlinearity, the residuals
   have hst := abs_stretchTerm_mul_le (k := fun j ↦ bf.strainFreeGradient j x) hρ.le ha
     hB.strainFreeGradient hX i
@@ -324,17 +315,15 @@ a split state, at a point of the quadrant where the forcing budget dominates the
 error pieces, the forcing of the weighted modified equation for `W₁ᵢ φᵢ` satisfies
 `|Fᵢ(φᵢ)| ≤ Lᵢ(φᵢ) + NFᵢ(φᵢ)` with the tables of (D.4). The inputs are the decaying-weight links,
 the residual certificates (the table `|F̄_loc,i φᵢ|`), a coefficient table for the velocity
-remainder of `ω₁` (`IsRemainderBound`; in the bundle the field
-`VelocityEstimates.velocityRemainder`), a table of its nonlocal parts (`IsNonlocalBound`) and the
-identification `u_x(ε̄)(0)` of the strain of the Poisson-error stream. This is the first
-inequality of (A.11) for the decaying-weight components.
+remainder of `ω₁` (`IsRemainderBound`; in the bundle the theorem
+`Certificates.velocityRemainder`) and the identification `u_x(ε̄)(0)` of the strain of the
+Poisson-error stream. This is the first inequality of (A.11) for the decaying-weight components.
 Proof: the pointwise form `abs_weightedForcing_decayWeight_le_of_couplings` at the level `E_*`,
-where `E₄ ≤ E_*` gives the couplings, the two remainder bounds and
+where `E₄ ≤ E_*` gives the couplings, the remainder bound and
 `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (`FrozenProfile.abs_modifiedStrain_le`); then the tables
 dominate the two bounds (`DecayingWeightLinks.linear`, `DecayingWeightLinks.nonlinear`). -/
 theorem abs_weightedForcing_decayWeight_le (hR : ResidualCertificates P A br)
     (hL : DecayingWeightLinks P br bf bs) (hc : A.IsRemainderBound bf.vorticityVelocity)
-    (hU : P.IsNonlocalBound A bf.vorticityNonlocal)
     (hε : streamStrain P.poissonErrorStream = P.poissonStrain)
     (hS : IsSplitState P A W₁ W W₂ ψ₁ ψ) (hE : energy₄ W₁ W ≤ ENNReal.ofReal energyThreshold)
     (hx : x ∈ quadrant) (hB : bf.Dominates P A W₂ R ψ x) (i : Fin 3) :
@@ -347,18 +336,17 @@ theorem abs_weightedForcing_decayWeight_le (hR : ResidualCertificates P A br)
     (hS.differentiable₁ x hx) (hS.differentiable₂ x hx) (hS.jetDefect i)
     (congrFun hS.originJet i) (fun j ↦ abs_mul_decayWeight_le_decayCoupling hE₃ hE0 hx i j)
     (fun f ↦ hc W₁ ψ₁ E hE0 hS.odd hS.stream hE₃ x hx f)
-    (hU W₁ ψ₁ E hE0 hS.odd hS.stream hE₃ x hx i)
     (P.abs_modifiedStrain_le hS.strain hε hE hE0) hB).trans
     (add_le_add (hL.linear i x hx) (hL.nonlinear i x hx))
 
 /-- **The axis forcing at one point, (D.5)**: in the situation of
 `abs_weightedForcing_decayWeight_le_of_couplings` for the component `ω₁` with the axis weight
 `φ₄`, with the couplings `|W₁ⱼ| φ₄ ≤ axisCoupling E x j` at `x`,
-`|F₁(φ₄)| ≤ L₁(φ₄) + NF₁(φ₄)`, the unscaled bounds of (D.5) at the level `E`. No table of the
-nonlocal parts enters. The bootstrap and the 3D Euler estimate apply it as they apply the
-decaying-weight form. Proof: as for the decaying weights, with the term-by-term bound of the bad
-term; the tables of `N_{Ŵ₂,1}` and `R_loc,1`, which are given in the weight `φ₁`, are multiplied
-by `φ₄/φ₁`, and the local residual has its own table `|F̄_loc,1 φ₄|`. -/
+`|F₁(φ₄)| ≤ L₁(φ₄) + NF₁(φ₄)`, the unscaled bounds of (D.5) at the level `E`. The bootstrap and
+the 3D Euler estimate apply it as they apply the decaying-weight form. Proof: as for the decaying
+weights, with the term-by-term bound of the bad term; the tables of `N_{Ŵ₂,1}` and `R_loc,1`,
+which are given in the weight `φ₁`, are multiplied by `φ₄/φ₁`, and the local residual has its own
+table `|F̄_loc,1 φ₄|`. -/
 theorem abs_weightedForcing_axisWeight_le_of_couplings (hR : ResidualCertificates P A br)
     {E a : ℝ} (hW : W = W₁ + W₂) (hx : x ∈ quadrant)
     (hW₁ : ∀ j, DifferentiableWithinAt ℝ (W₁.component j) {y | 0 ≤ y 1} x)
@@ -380,7 +368,8 @@ theorem abs_weightedForcing_axisWeight_le_of_couplings (hR : ResidualCertificate
     hB.strainFreeGradient hX 0
   have hN := abs_mul_le_div_mul_of_abs_mul_le hφ hρ.le (hB.finiteRankNonlinear 0)
   have hRo := abs_mul_le_div_mul_of_abs_mul_le hφ hρ.le (hB.residualOperator 0)
-  have hF : |(P.localResidual A).component 0 x| * axisWeight x ≤ br.axis x := hR.axis x hx
+  have hF : |(P.localResidual A).component 0 x| * axisWeight x ≤ br.axis x :=
+    hR.axis x hx
   have hT := abs_weightTransport_le (ρ := axisWeight) (r := fun j ↦ bf.transportRatio j x)
     (Uu := P.modifiedVelocity ψ .u x) (Uv := P.modifiedVelocity ψ .v x) hx hB.transportRatio
   have hT0 := (abs_nonneg _).trans hT
@@ -433,7 +422,7 @@ is (D.4) for the table `dampDecay`, which bounds the damping coefficient from ab
 (`InequalityCertificates.decay`, `InequalityCertificates.dampDecay_le`). -/
 theorem decayBudget_le {rate : ℝ} (hI : InequalityCertificates P rate bs)
     (hR : ResidualCertificates P A br) (hL : DecayingWeightLinks P br bf bs)
-    (hc : A.IsRemainderBound bf.vorticityVelocity) (hU : P.IsNonlocalBound A bf.vorticityNonlocal)
+    (hc : A.IsRemainderBound bf.vorticityVelocity)
     (hε : streamStrain P.poissonErrorStream = P.poissonStrain)
     (hS : IsSplitState P A W₁ W W₂ ψ₁ ψ) (hE : energy₄ W₁ W ≤ ENNReal.ofReal energyThreshold)
     (hx : x ∈ quadrant) (hB : bf.Dominates P A W₂ R ψ x) (i : Fin 3) :
@@ -442,7 +431,7 @@ theorem decayBudget_le {rate : ℝ} (hI : InequalityCertificates P rate bs)
       bs.linearDecay i x + bs.nonlinearDecay i x ≤ bs.offDiagonalBound ∧
       bs.linearDecay i x + bs.nonlinearDecay i x ≤
         -P.dampingCoefficient i (decayWeight i) x * energyThreshold - rate * energyThreshold := by
-  refine ⟨abs_weightedForcing_decayWeight_le hR hL hc hU hε hS hE hx hB i,
+  refine ⟨abs_weightedForcing_decayWeight_le hR hL hc hε hS hE hx hB i,
     (hI.bounded.1 i x hx).1, ?_⟩
   have hd := hI.decay i x hx
   have hdd := hI.dampDecay_le i x hx
@@ -516,7 +505,7 @@ running maximum, so `decayBudget_le` applies at every point of the quadrant; the
 components in `E₄` is `1`. -/
 theorem decayBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)
     (hR : ResidualCertificates P A br) (hL : DecayingWeightLinks P br bf bs)
-    (hc : A.IsRemainderBound bf.vorticityVelocity) (hU : P.IsNonlocalBound A bf.vorticityNonlocal)
+    (hc : A.IsRemainderBound bf.vorticityVelocity)
     (hε : streamStrain P.poissonErrorStream = P.poissonStrain)
     {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {T : ℝ}
     (hstate : ∀ t ∈ Icc 0 T,
@@ -535,7 +524,7 @@ theorem decayBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)
               rate * energyThreshold := by
   intro t ht hmax i x hx
   obtain ⟨hS, hB⟩ := hstate t ht hmax
-  have h := decayBudget_le hI hR hL hc hU hε hS (energy₄_le_of_runningMax_lt ht.1 hmax) hx
+  have h := decayBudget_le hI hR hL hc hε hS (energy₄_le_of_runningMax_lt ht.1 hmax) hx
     (hB x hx) i
   simp only [EnergyComponent.scale, one_mul]
   exact h

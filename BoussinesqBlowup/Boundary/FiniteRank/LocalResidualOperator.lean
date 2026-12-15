@@ -6,7 +6,7 @@ Authors: BlowupZoo Team
 
 module
 
-public import BoussinesqBlowup.Boundary.Interfaces.LocalEvolution
+public import BoussinesqBlowup.Boundary.Interfaces.StoppedBracket
 public import BoussinesqBlowup.Boundary.FiniteRank.Bounds
 public import PDE.Analysis.Evolution.FiniteRankResponse.Separated
 public import BoussinesqBlowup.Boundary.Stability.NonlinearJets
@@ -20,15 +20,15 @@ import PDE.Common.Euclidean.HalfSpace
 
 How large is the forcing of `W₁` by the local residual operator `R_loc` while the coefficients of
 the modes are bounded? This module writes `R_loc` as a sum over the modes and takes the
-coefficients out of the time integrals, in the norms of the energy and pointwise (step 2 of the
+coefficients out of the time integrals, at each point and on each pair of points (step 2 of the
 outline, the finite-rank split; the bounds are used in step 4; question `bb-steps`).
 
 ## The idea
 
-In the modified system of Part I (5.103) the energy component `W₁` is forced by the local
+In the modified system of Part I (5.104) the energy component `W₁` is forced by the local
 residual operator `R_loc = 𝓡 + R_ε̄ - D²R_ε̄(0) f_χ`, where `𝓡` is the residual operator (4.20) of
-the split, `R_ε̄ = B_op(u(ε̄), Ŵ₂)` is the nonlocal error of the profile Poisson error (5.85), and
-the jets of `R_ε̄` at the origin are removed with the nonlinear ranges (5.87), (5.101). Chen and
+the split, `R_ε̄ = B_op(u(ε̄), Ŵ₂)` is the nonlocal error of the profile Poisson error (5.86), and
+the jets of `R_ε̄` at the origin are removed with the nonlinear ranges (5.88), (5.102). Chen and
 Hou bound `R_loc` mode by mode: `B_op(u(ε̄), ·)` is linear, so `R_ε̄` and its jets are the Duhamel
 integrals of the same quantities for the modes, and
 
@@ -36,12 +36,20 @@ integrals of the same quantities for the modes, and
 `          + 1_{T_m ≤ t} a_m(t - T_m)(F̂_m(T_m) - F̂_m(T_m⁻))]`
 
 with the local evolution residuals `R_loc(F̂_m) = (∂_t - 𝓛^N)F̂_m - D²B_op(u(ε̄), F̂_m)(0) f_χ` of
-the modes, where `𝓛^N = 𝓛 - B_op(u(ε̄), ·)`. This is (5.85), (5.87) and (5.101) mode by mode with
-`ε̂ = 0` (the mode streams are exact). Part II's `𝓡_num` of a mode carries the initial mismatch
-and the stop as atoms at `t = 0` and `t = T_m`, which appear here as the first and last terms,
-and removes the jets with the cutoffs `χ_{·2}`; the densities `R_loc(F̂_m)` remove them with
-`f_χ`, so they also contain the term `D²B_op(u(ε̄), F̂_m)(0)(f_χ - χ_{·2})` that (5.101) keeps
-separately.
+the modes, where `𝓛^N = 𝓛 - B_op(u(ε̄), ·)`. This is (5.86), (5.88) and (5.102) mode by mode with
+the exact mode streams. Part II's `𝓡_num` of a mode carries the initial mismatch and the stop as
+atoms at `t = 0` and `t = T_m`, which appear here as the first and last terms, and removes the
+jets with the cutoffs `χ_{·2}`; the densities `R_loc(F̂_m)` remove them with `f_χ`, so they also
+contain the term `D²B_op(u(ε̄), F̂_m)(0)(f_χ - χ_{·2})` that (5.102) keeps separately.
+
+The densities whose time integrals the tables bound, in the form of (5.87), are those with the
+numerical streams, `R^p_m = R_loc(F̂_m) + V_m` (`FrozenProfile.numericalResidual`), with `V_m` the
+action on the profile of the velocity remainder of the jet-corrected Poisson error of the mode.
+`R^p_m` is the density of the mode in the modified residual (5.102); (5.87) itself bounds the
+residual `R_num` and the Poisson errors of the mode separately. The bracket of a
+mode is therefore defined for any density `G` (`FiniteRankData.localResidualTerm`), and the sum of
+the brackets with the densities `R^p_m` is `R_loc(t) + V(t)`, `V(t) = B_op(u_A(ε̂₁(t)), W̄)`, as in
+Part I, Section 5.8; `Stability/ModeErrors.lean` proves this identity and bounds `V`.
 
 The residual operator enters `R_loc` additively, so only the Poisson-error correction
 `R_loc(0, G) = B_op(u(ε̄), G) - D²B_op(u(ε̄), G)(0) f_χ` has to be moved through the Duhamel
@@ -53,11 +61,16 @@ separated representation `F̂_m(τ) = ∑_k φ_{mk}(τ) G_{mk}` the Duhamel inte
 finite combination of the fixed spatial states `G_{mk}`, with scalar time integrals as
 coefficients.
 
-The bound is then the argument of (5.89): if `|a_m(s)| ≤ C_m` on `[0, t]`, a norm of `R_loc(t)`
-is at most `∑_m C_m (‖F̂_m(0) - F̄_m‖ + ∫₀^∞ ‖R_loc(F̂_m)(τ)‖ dτ + ‖F̂_m(T_m) - F̂_m(T_m⁻)‖)`,
-uniformly in `t`, because a weighted sup norm or a weighted Hölder seminorm of a time integral is
-at most the time integral of the norms. The same holds for the derivatives at a point near which
-the local residuals of the modes are finite sums of time coefficients times spatial factors.
+The bound is then the argument of (5.90) at each point: if `|a_m(s)| ≤ C_m` on `[0, t]`, the
+`k`-th derivative of the sum `S(t)` of the brackets with the densities `G_m` at `x` is at most
+`∑_m C_m (|∇ᵏ(F̂_m(0) - F̄_m)(x)| + ∫₀^∞ |∇ᵏG_m(τ)(x)| dτ + |∇ᵏ(F̂_m(T_m) - F̂_m(T_m⁻))(x)|)`,
+uniformly in `t`, at a point near which the densities are finite sums of time coefficients times
+spatial factors; for `G_m = R^p_m` these time integrals are the tables of
+`LocalEvolutionBounds`. For a pair of points
+the bounds of the orders zero and one give the two-point bound of `S_j ψ` for a weight `ψ`: the
+values at the two points, or the mean value theorem on the segment. This is how Part I,
+Section 5.8 derives the Hölder estimate of `R_loc,i ψᵢ` from the weighted `L∞` and `C¹` bounds
+of `R_loc,i`.
 
 ## Main results
 
@@ -67,27 +80,31 @@ the local residuals of the modes are finite sums of time coefficients times spat
 * `FrozenProfile.Spec.localResidualOperator_zero_sum_smul`: the Poisson-error correction
   `R_ε̄ - D²R_ε̄(0) f_χ` is linear on states `C³` on the closed upper half-plane (all profiles
   with `P.Spec`).
-* `FiniteRankData.localResidualTerm`: the contribution of one mode to `R_loc`, the bracket of
-  the identity above (a definition).
+* `FiniteRankData.localResidualTerm`: the contribution of one mode with a density `G`, the
+  bracket of the identity above (a definition).
 * `FiniteRankData.SeparatedSolution.localResidualOperator_residualOperator`: the identity above,
   the transfer from the residual operator of the split to the local residuals of the modes (all
-  data with the weak evolution `FiniteRankData.HasWeakEvolution`, all coefficients continuous on
-  `[0, t]`).
-* `FiniteRankData.SeparatedSolution.modeNorm_localResidualOperator_le`:
-  `‖R_loc(t)ⱼ‖ ≤ ∑_m C_m (initial_m + local residual_m + jump_m)` in each of the three norms of
-  the energy, uniformly in `t`, when `|a_m| ≤ C_m` on `[0, t]` (all data with the hypotheses
-  `SpaceTimeCertificates` and `LocalEvolutionCertificates`).
-* `FiniteRankData.SeparatedSolution.enorm_iteratedFDeriv_localResidualOperator_le`: Part I
-  (5.89) for the derivatives of `R_loc`, at a point where the local residuals of the modes are
-  separated with `Cⁿ` factors and the initial mismatches and the jumps are `Cⁿ` (all data with
-  the weak evolution, all orders `n`, all such points).
-* `FiniteRankData.SeparatedSolution.enorm_iteratedFDeriv_localResidualOperator_le_of_certificates`:
-  the same on the quadrant for the orders up to two, against the pointwise tables of the local
-  evolution budget (all data with `SpaceTimeCertificates` and `LocalEvolutionCertificates`).
-
-The statements about `R_loc`, from the transfer on, are for all profiles with `P.Spec` and all
-separated representations of the modes whose spatial states are `C³` on the closed upper
-half-plane; the scope words name the further hypotheses.
+  profiles with `P.Spec`, all separated representations whose spatial states are `C³` on the
+  closed upper half-plane, all data with the weak evolution `FiniteRankData.HasWeakEvolution`,
+  all coefficients continuous on `[0, t]`).
+* `enorm_sub_mul_le_twoPointBound`: `|Fψ(x) - Fψ(z)| ≤ twoPointBound ψ e⁰ e¹ x z` when
+  `|F| ≤ e⁰` and `|∇F| ≤ e¹` on the segment (all functions and weights differentiable on the
+  segment).
+* `FiniteRankData.contDiffAt_sum_localResidualTerm`: the sum of the brackets is `Cⁿ` at a point
+  where the densities are separated with `Cⁿ` factors and the initial mismatches and the jumps
+  are `Cⁿ` (all densities, all orders `n`, all such points).
+* `FiniteRankData.enorm_iteratedFDeriv_sum_localResidualTerm_le`: Part I (5.90) for the
+  derivatives of the sum, at the same points (all densities, all orders `n`, all such points).
+* `FiniteRankData.enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates`: the same on
+  the quadrant for the densities `R^p_m` and the orders up to two, against the pointwise tables of
+  the local evolution budget (all data with `SpaceTimeCertificates` and
+  `LocalEvolutionCertificates`).
+* `FiniteRankData.enorm_sub_sum_localResidualTerm_mul_le`: `|S_j ψ(x) - S_j ψ(z)| ≤
+  increment(x, z)` for the densities `R^p_m`, the two-point bound by the envelopes of the orders
+  zero and one, for every pair whose segment lies in the quadrant and every weight `ψ`
+  differentiable on the segment (the same data).
+* `LocalEvolutionBudget.envelope_const_mul`, `LocalEvolutionBudget.increment_const_mul`: the
+  envelope and the increment scale with the coefficient bounds (all budgets, all `q ≥ 0`).
 
 ## Relations
 
@@ -98,44 +115,45 @@ linearity rests on `PDE.partialDerivWithin_sum_smul` of PDEAtlas and on the jets
 within the closed half-plane (`mixedDerivAtOrigin_eq_partialDerivWithin`,
 `Stability/NonlinearJets.lean`). The transfer uses `FiniteRankData.SeparatedSolution.duhamel_eq`
 (`FiniteRank/Operator.lean`), which writes the Duhamel integral of a mode as a combination of its
-spatial states, and `PDE.Analysis.Evolution.integral_smul_eq_sum_smul` of PDEAtlas. The bound in the
-norms uses `modeNorm_sum_le` and `modeNorm_integral_mul_le` of `FiniteRank/Bounds.lean`. The
+spatial states, and `PDE.Analysis.Evolution.integral_smul_eq_sum_smul` of PDEAtlas. The
 derivative bound uses `PDE.Analysis.Evolution.IsSeparatedAt.enorm_iteratedFDeriv_integral_smul_le`
-of PDEAtlas; `enorm_iteratedFDeriv_localResidualOperator_le_of_certificates` is its corollary with
-the tables of `LocalEvolutionBounds`.
+of PDEAtlas; `enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates` is its corollary
+with the tables of `LocalEvolutionBounds`, and the two-point bound uses it with
+`enorm_sub_mul_le_twoPointBound`, which rests on the mean value theorem
+`Convex.norm_image_sub_le_of_norm_fderiv_le` of Mathlib. The envelope, the increment and
+`twoPointBound` are in `Interfaces/LocalEvolution.lean`.
 
-Later modules use these results as follows. `FiniteRank/CoefficientBounds.lean` inserts the
-coefficient bounds of the bootstrap into `modeNorm_localResidualOperator_le` and into
-`enorm_iteratedFDeriv_localResidualOperator_le_of_certificates`
-(`FiniteRankData.modeNorm_localResidualOperator_le_of_bounds`,
-`FiniteRankData.abs_localResidualOperator_le_of_bounds`), and `Stability/FiniteRankStability.lean`
-compares the results with the tables of the forcing (`SplitHistory.IsSplit.holderNonlinear`,
-`SplitHistory.IsSplit.dominates`). For 3D Euler,
-`EulerBlowup/Boundary/Stability/PlanarTables.lean` uses the same two bounds with the Euler
-coefficients, `EulerBlowup/Boundary/Stability/PlanarTail.lean` uses
-`modeNorm_localResidualOperator_le`, and `EulerBlowup/Boundary/Stability/SplitConstruction.lean`
-uses `originJet_sum_smul`. The other results are used only inside this module.
+Later modules use these results as follows. `Stability/ModeErrors.lean` writes `R_loc(t)` as the
+sum of the brackets with the densities `R^p_m` minus `V(t)`, with the transfer
+`localResidualOperator_residualOperator_component`, and bounds the Poisson error `ε̂₁(t)` with
+`enorm_sub_mul_le_twoPointBound`; it bounds `R_loc` at a point and on a pair of points by the two
+bounds of the sum (`enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates`,
+`enorm_sub_sum_localResidualTerm_mul_le`) and those of `V(t)`.
+`Stability/FiniteRankStability.lean` inserts the coefficient bounds of the bootstrap and compares
+the results with the tables of the forcing (`SplitHistory.IsSplit.dominates`,
+`SplitHistory.IsSplit.holderNonlinear`). For 3D Euler,
+`EulerBlowup/Boundary/Stability/PlanarTables.lean` does the same with the Euler coefficients and
+`LocalEvolutionBudget.envelope_const_mul`, `LocalEvolutionBudget.increment_const_mul`, and
+`EulerBlowup/Boundary/Stability/SplitConstruction.lean` uses `originJet_sum_smul`. The other
+results are used only inside this module.
 
 ## What stays open
 
 The coefficient bounds `|a_m(s)| ≤ C_m` are hypotheses of every bound here; under the bootstrap
-assumption they are proved in `SplitHistory.IsSplit.coefficientBounds`. The norms and the time
-integrals of the initial mismatches, of the local residuals and of the jumps of the modes are not
-computed: their budgets and tables are the hypotheses `SpaceTimeCertificates` and
-`LocalEvolutionCertificates`, which the bundle provides (`Certificates.spaceTime`,
-`Certificates.localEvolution`). The separated representation of the modes with `C³` spatial
-states is a hypothesis too (`FiniteRankData.Spec.separated`). The terms of (5.101) with the
-Poisson error `ε̂` of numerical mode streams are left out: the modes carry their exact stream
-functions (`SpaceTimeSpec.stream`). The residual `𝓡_num` of Part II is not defined in this
-library: its relation to the densities `R_loc(F̂_m)` is the remark above, and no identity with a
-numerical stream of a mode is proved. The axis norm `‖· φ₄‖` of `R_loc` is not bounded here. The
-derivative bound says nothing at a point where the local residual of a mode is not separated to
-that order.
+assumption they are proved in `SplitHistory.IsSplit.coefficientBounds`. The derivatives of the
+initial mismatches and of the jumps and the time integrals of the derivatives of the local
+residuals of the modes are not computed: their tables are the hypotheses
+`LocalEvolutionCertificates` of this separate-envelope estimate, not headline inputs. The
+separated representation of the modes with `C³` spatial states is a hypothesis too
+(`FiniteRankData.Spec.separated`). The residual `𝓡_num` of Part II is not defined in this
+library: its relation to the densities is the remark above. The derivative bound says nothing at
+a point where a density is not separated to that order, and the two-point bound needs the order
+one on the whole segment.
 
 ## References
 
 Chen and Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with
-smooth data I: Analysis*, arXiv:2210.07191v4, (5.84)-(5.89), (5.101), (5.103); *II: Rigorous
+smooth data I: Analysis*, arXiv:2210.07191, (5.85)-(5.90), (5.102), (5.104); *II: Rigorous
 Numerics*, arXiv:2305.05660v3, (3.35)-(3.40).
 -/
 
@@ -346,14 +364,6 @@ namespace FiniteRankData
 
 variable (D : FiniteRankData) (P : FrozenProfile)
 
-/-- The contribution of one mode to the local residual operator `R_loc`: the initial mismatch,
-the Duhamel integral of the local evolution residual of the mode, and the stopping jump with the
-right-continuous indicator `1_{T_m ≤ t}` of `residualOperator`. -/
-def localResidualTerm (a : D.Mode → ℝ → ℝ) (m : D.Mode) (t : ℝ) : PerturbationState :=
-  a m t • (D.solution m 0 - D.range P m) +
-    duhamel (a m) (P.localEvolutionResidual (D.solution m) (D.solutionStream m)) t +
-    if D.stoppingTime m ≤ t then a m (t - D.stoppingTime m) • D.jump m else 0
-
 namespace SeparatedSolution
 
 variable {D P}
@@ -443,12 +453,12 @@ theorem intervalIntegrable_localEvolutionResidual (hP : P.Spec) (R : D.Separated
     IntervalIntegrable (fun s ↦ a s *
       (P.localEvolutionResidual (D.solution m) (D.solutionStream m) (t - s)).component j x)
       volume 0 t := by
-  simp only [FrozenProfile.localEvolutionResidual_eq_add, PerturbationState.add_component,
-    Pi.add_apply, mul_add]
-  exact (intervalIntegrable_mul_comp_sub ht (hE.integrableOn_evolutionResidual m j x t) ha).add
-    (R.intervalIntegrable_localResidualOperator_zero hP hreg ht ha m j x)
+  simpa only [FrozenProfile.localEvolutionResidual_eq_add, PerturbationState.add_component,
+    Pi.add_apply, Pi.add_def, mul_add] using
+    (intervalIntegrable_mul_comp_sub ht (hE.integrableOn_evolutionResidual m j x t) ha).add
+      (R.intervalIntegrable_localResidualOperator_zero hP hreg ht ha m j x)
 
-/-- **The transfer to the local residuals of the modes**, Part I (5.85), (5.87) and (5.101) mode
+/-- **The transfer to the local residuals of the modes**, Part I (5.86), (5.88) and (5.102) mode
 by mode. For a separated representation of the modes with spatial states `C³` on the closed upper
 half-plane and coefficients continuous on `[0, t]`, the local residual operator of the finite-rank
 part is the sum over the modes of the initial mismatch, the Duhamel integral of the local
@@ -465,7 +475,9 @@ theorem localResidualOperator_residualOperator (hP : P.Spec) (R : D.SeparatedSol
     (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) (j : Fin 3) (x : ℝ^2) :
     (P.localResidualOperator (residualOperator P D a t)
         (∑ m, duhamel (a m) (D.solution m) t)).component j x =
-      (∑ m, D.localResidualTerm P a m t).component j x := by
+      (∑ m, D.localResidualTerm P a
+        (fun m ↦ P.localEvolutionResidual (D.solution m) (D.solutionStream m)) m t).component j
+          x := by
   rw [P.localResidualOperator_eq_add, PerturbationState.add_component, Pi.add_apply,
     R.localResidualOperator_zero_sum_duhamel hP hreg ht ha j x, residualOperator,
     PerturbationState.sum_component, Finset.sum_apply, PerturbationState.sum_component,
@@ -490,11 +502,95 @@ end SeparatedSolution
 
 end FiniteRankData
 
-/-! ### Bounds of the local residual operator -/
+/-! ### Bounds of the contributions of the modes -/
 
-namespace FiniteRankData.SeparatedSolution
+/-- **The two-point bound of a product** `F ψ` by the mean value theorem: if `F` and `ψ` are
+differentiable on the segment from `x` to `z` and `|F| ≤ e⁰`, `|∇F| ≤ e¹` there, then
+`|F ψ(x) - F ψ(z)|` is at most `twoPointBound ψ e⁰ e¹ x z`, the smaller of the bound by the values
+at the two points and the bound by the derivative `F ∇ψ + ψ ∇F` on the segment. Proof: the
+triangle inequality, and the mean value theorem `Convex.norm_image_sub_le_of_norm_fderiv_le` of
+Mathlib. -/
+theorem enorm_sub_mul_le_twoPointBound {F ψ : ℝ^2 → ℝ} {e₀ e₁ : ℝ^2 → ℝ≥0∞} {x z : ℝ^2}
+    (hF : ∀ y ∈ segment ℝ x z, DifferentiableAt ℝ F y)
+    (hψ : ∀ y ∈ segment ℝ x z, DifferentiableAt ℝ ψ y)
+    (h0 : ∀ y ∈ segment ℝ x z, ‖F y‖ₑ ≤ e₀ y)
+    (h1 : ∀ y ∈ segment ℝ x z, ‖fderiv ℝ F y‖ₑ ≤ e₁ y) :
+    ‖F x * ψ x - F z * ψ z‖ₑ ≤ twoPointBound ψ e₀ e₁ x z := by
+  unfold twoPointBound
+  refine le_min ?_ ?_
+  -- the values at the two points
+  · refine eNorm_sub_le.trans (add_le_add ?_ ?_)
+    · rw [eNorm_mul, mul_comm]
+      exact mul_le_mul' le_rfl (h0 x (left_mem_segment ℝ x z))
+    · rw [eNorm_mul, mul_comm]
+      exact mul_le_mul' le_rfl (h0 z (right_mem_segment ℝ x z))
+  -- the mean value theorem on the segment
+  set S := ⨆ y ∈ segment ℝ x z, (‖fderiv ℝ ψ y‖ₑ * e₀ y + ‖ψ y‖ₑ * e₁ y)
+  rcases eq_or_ne S ⊤ with hS | hS
+  · rcases eq_or_ne x z with rfl | hxz
+    · simp
+    · rw [hS, ENNReal.mul_top (eNorm_ne_zero.2 (sub_ne_zero.2 hxz))]
+      exact le_top
+  have hbound : ∀ y ∈ segment ℝ x z, ‖fderiv ℝ (fun y ↦ F y * ψ y) y‖ ≤ S.toReal := by
+    intro y hy
+    rw [← ENNReal.ofReal_le_iff_le_toReal hS, ofReal_norm, fderiv_fun_mul (hF y hy) (hψ y hy)]
+    refine le_trans (eNorm_add_le (F y • fderiv ℝ ψ y) (ψ y • fderiv ℝ F y))
+      (le_trans (add_le_add ?_ ?_) (le_iSup₂ (f := fun y (_ : y ∈ segment ℝ x z) ↦
+        ‖fderiv ℝ ψ y‖ₑ * e₀ y + ‖ψ y‖ₑ * e₁ y) y hy))
+    · rw [eNorm_smul, mul_comm]
+      exact mul_le_mul' le_rfl (h0 y hy)
+    · rw [eNorm_smul]
+      exact mul_le_mul' le_rfl (h1 y hy)
+  have hmvt := (convex_segment x z).norm_image_sub_le_of_norm_fderiv_le
+    (f := fun y ↦ F y * ψ y) (fun y hy ↦ (hF y hy).mul (hψ y hy)) hbound
+    (right_mem_segment ℝ x z) (left_mem_segment ℝ x z)
+  rw [← ofReal_norm]
+  calc ENNReal.ofReal ‖F x * ψ x - F z * ψ z‖ ≤ ENNReal.ofReal (S.toReal * ‖x - z‖) :=
+        ENNReal.ofReal_le_ofReal hmvt
+    _ = ‖x - z‖ₑ * S := by
+        rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hS, ofReal_norm,
+          mul_comm]
+
+namespace FiniteRankData
 
 variable {P : FrozenProfile} {D : FiniteRankData}
+
+/-- A component of the contribution of a mode: the initial mismatch, the Duhamel integral of the
+component of the density, and the jump. -/
+theorem localResidualTerm_component (a : D.Mode → ℝ → ℝ) (G : D.Mode → ℝ → PerturbationState)
+    (m : D.Mode) (t : ℝ) (j : Fin 3) :
+    (D.localResidualTerm P a G m t).component j =
+      a m t • (D.solution m 0 - D.range P m).component j +
+        (fun y ↦ ∫ s in 0..t, a m s • (G m (t - s)).component j y) +
+        if D.stoppingTime m ≤ t then a m (t - D.stoppingTime m) • (D.jump m).component j
+        else 0 := by
+  funext y
+  simp only [FiniteRankData.localResidualTerm, PerturbationState.add_component,
+    PerturbationState.smul_component, Pi.add_apply, Pi.smul_apply, duhamel_component,
+    smul_eq_mul]
+  split_ifs <;> simp [PerturbationState.zero_component, PerturbationState.smul_component]
+
+/-- **The sum of the contributions of the modes is `Cᵏ` at a point** where the initial mismatches
+and the jumps of the modes are `Cᵏ` and the densities `G_m` are separated to order `k`, when the
+coefficients are continuous on `[0, t]`. The two-point bound below needs it at the order one.
+Proof: the initial mismatch and the jump of a mode enter with constant factors, and the Duhamel
+integral of a separated field is `Cᵏ` (`IsSeparatedAt.contDiffAt_integral_smul` of PDEAtlas). -/
+theorem contDiffAt_sum_localResidualTerm {a : D.Mode → ℝ → ℝ}
+    {G : D.Mode → ℝ → PerturbationState} {t : ℝ} (ht : 0 ≤ t)
+    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) {k : ℕ} (j : Fin 3) {x : ℝ^2}
+    (hinit : ∀ m, ContDiffAt ℝ k ((D.solution m 0 - D.range P m).component j) x)
+    (hjump : ∀ m, ContDiffAt ℝ k ((D.jump m).component j) x)
+    (hsep : ∀ m, IsSeparatedAt k (fun τ ↦ (G m τ).component j) x) :
+    ContDiffAt ℝ k ((∑ m, D.localResidualTerm P a G m t).component j) x := by
+  rw [PerturbationState.sum_component, Finset.sum_fn]
+  refine ContDiffAt.sum fun m _ ↦ ?_
+  rw [localResidualTerm_component]
+  refine (((hinit m).const_smul (a m t)).add ((hsep m).contDiffAt_integral_smul ht (ha m))).add ?_
+  split_ifs
+  · exact (hjump m).const_smul (a m (t - D.stoppingTime m))
+  · exact contDiffAt_const
+
+namespace SeparatedSolution
 
 /-- The local residual operator of the finite-rank part as a function, componentwise. -/
 theorem localResidualOperator_residualOperator_component (hP : P.Spec) (R : D.SeparatedSolution)
@@ -503,80 +599,82 @@ theorem localResidualOperator_residualOperator_component (hP : P.Spec) (R : D.Se
     (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) (j : Fin 3) :
     (P.localResidualOperator (residualOperator P D a t)
         (∑ m, duhamel (a m) (D.solution m) t)).component j =
-      ∑ m, (D.localResidualTerm P a m t).component j := by
+      ∑ m, (D.localResidualTerm P a (fun m ↦
+        P.localEvolutionResidual (D.solution m) (D.solutionStream m)) m t).component j := by
   funext x
   rw [R.localResidualOperator_residualOperator hP hreg hE ht ha j x,
     PerturbationState.sum_component]
 
-/-- **`R_loc` in the norms of the energy**, Part I (5.89) with the local residual budgets: if
-`|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, then in each of the norms `‖· φ_j‖`,
-`‖· φ_{g,j}‖`, `[· ψ_j]_{g_j}`,
-`‖R_loc(t)ⱼ‖ ≤ ∑_m C_m (initial_m + local residual_m + jump_m)`, with the budgets of the initial
-mismatch and the jump from the space-time certificates and the budget of the local evolution
-residual from the local evolution certificates. The bootstrap uses it for the Hölder seminorm of
-the forcing by `R_loc` (`SplitHistory.IsSplit.holderNonlinear`), and the estimates of 3D Euler
-use it also for the growing weights. Proof: the transfer
-`localResidualOperator_residualOperator`; each norm is subadditive and passes under the time
-integral (`modeNorm_integral_mul_le`); the three terms of each mode are bounded by
-`SpaceTimeBounds.initial_le`, `LocalEvolutionBounds.residual_le` and `SpaceTimeBounds.jump_le`. -/
-theorem modeNorm_localResidualOperator_le (hP : P.Spec) (R : D.SeparatedSolution)
-    (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})
-    {strainDamping : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D strainDamping b)
-    {bL : LocalEvolutionBudget D} (hL : LocalEvolutionCertificates P D bL)
-    {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) {C : D.Mode → ℝ}
+end SeparatedSolution
+
+/-- **Part I (5.90) for the derivatives of the sum of the contributions of the modes.** At a point
+`x` where the initial mismatches and the jumps of the modes are `Cᵏ` and the densities `G_m` are
+separated to order `k`, if `|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, then the `k`-th
+derivative of the component `j` of `∑_m localResidualTerm_m(t)` at `x` is at most
+`∑_m C_m (‖∇ᵏ(F̂_m(0) - F̄_m)ⱼ(x)‖ + ∫₀^∞ ‖∇ᵏG_m(τ)ⱼ(x)‖ dτ + ‖∇ᵏ(F̂_m(T_m) - F̂_m(T_m⁻))ⱼ(x)‖)`. It
+is the general form of the bound with tables that follows. Proof: each of the three terms of a
+mode is `Cᵏ` at `x`, so the derivative of the sum is the sum of the derivatives; for a separated
+field the derivative passes under the time integral
+(`IsSeparatedAt.enorm_iteratedFDeriv_integral_smul_le` of PDEAtlas). -/
+theorem enorm_iteratedFDeriv_sum_localResidualTerm_le {a : D.Mode → ℝ → ℝ}
+    {G : D.Mode → ℝ → PerturbationState} {t : ℝ} (ht : 0 ≤ t)
+    (hT : ∀ m, 0 ≤ D.stoppingTime m) {C : D.Mode → ℝ}
     (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ C m) (ha : ∀ m, ContinuousOn (a m) (Icc 0 t))
-    (n j : Fin 3) :
-    modeNorm n j ((P.localResidualOperator (residualOperator P D a t)
-        (∑ m, duhamel (a m) (D.solution m) t)).component j) ≤
-      ∑ m, ENNReal.ofReal (C m) * (ENNReal.ofReal (b.initial m n j) +
-        ENNReal.ofReal (bL.residual m n j) + ENNReal.ofReal (b.jump m n j)) := by
-  have hE := hb.hasWeakEvolution
-  -- `R_loc` is the sum over the modes of the three terms of `localResidualTerm`
-  rw [R.localResidualOperator_residualOperator_component hP hreg hE ht ha j]
-  refine (modeNorm_sum_le _ _ n j).trans (Finset.sum_le_sum fun m _ ↦ ?_)
-  have henorm : ∀ s ∈ Icc 0 t, ‖a m s‖ₑ ≤ ENNReal.ofReal (C m) := fun s hs ↦ by
+    {k : ℕ} (j : Fin 3) {x : ℝ^2}
+    (hinit : ∀ m, ContDiffAt ℝ k ((D.solution m 0 - D.range P m).component j) x)
+    (hjump : ∀ m, ContDiffAt ℝ k ((D.jump m).component j) x)
+    (hsep : ∀ m, IsSeparatedAt k (fun τ ↦ (G m τ).component j) x) :
+    ‖iteratedFDeriv ℝ k ((∑ m, D.localResidualTerm P a G m t).component j) x‖ₑ ≤
+      ∑ m, ENNReal.ofReal (C m) *
+        (‖iteratedFDeriv ℝ k ((D.solution m 0 - D.range P m).component j) x‖ₑ +
+          (∫⁻ τ in Ioi 0, ‖iteratedFDeriv ℝ k ((G m τ).component j) x‖ₑ) +
+          ‖iteratedFDeriv ℝ k ((D.jump m).component j) x‖ₑ) := by
+  -- the sum of the three terms of `localResidualTerm` over the modes
+  rw [PerturbationState.sum_component]
+  set J : D.Mode → ℝ^2 → ℝ := fun m ↦
+    if D.stoppingTime m ≤ t then a m (t - D.stoppingTime m) • (D.jump m).component j else 0
+  have hterm : ∀ m, (D.localResidualTerm P a G m t).component j =
+      a m t • (D.solution m 0 - D.range P m).component j +
+        (fun y ↦ ∫ s in 0..t, a m s • (G m (t - s)).component j y) + J m :=
+    fun m ↦ localResidualTerm_component a G m t j
+  -- each of the three terms of a mode is `Cᵏ` at `x`
+  have hJ : ∀ m, ContDiffAt ℝ k (J m) x := fun m ↦ by
+    simp only [J]
+    split_ifs
+    · exact (hjump m).const_smul (a m (t - D.stoppingTime m))
+    · exact contDiffAt_const
+  have hD : ∀ m, ContDiffAt ℝ k (fun y ↦ ∫ s in 0..t, a m s • (G m (t - s)).component j y) x :=
+    fun m ↦ (hsep m).contDiffAt_integral_smul ht (ha m)
+  have hI : ∀ m, ContDiffAt ℝ k (a m t • (D.solution m 0 - D.range P m).component j) x :=
+    fun m ↦ (hinit m).const_smul (a m t)
+  have henorm : ∀ m, ∀ s ∈ Icc 0 t, ‖a m s‖ₑ ≤ ENNReal.ofReal (C m) := fun m s hs ↦ by
     rw [Real.eNorm_eq_ofReal_abs]
     exact ENNReal.ofReal_le_ofReal (hC m s hs)
-  have hduh : (duhamel (a m)
-      (P.localEvolutionResidual (D.solution m) (D.solutionStream m)) t).component j =
-      fun x ↦ ∫ s in 0..t, a m s *
-        (P.localEvolutionResidual (D.solution m) (D.solutionStream m) (t - s)).component j x := by
-    funext x
-    exact duhamel_component _ _ _ _ _
-  simp only [FiniteRankData.localResidualTerm, PerturbationState.add_component,
-    PerturbationState.smul_component, hduh]
-  rw [mul_add, mul_add]
-  refine (modeNorm_add_le n j _ _).trans (add_le_add ((modeNorm_add_le n j _ _).trans
-    (add_le_add ?_ ?_)) ?_)
-  -- the initial mismatch
-  · exact (modeNorm_smul_le n j _ _).trans (mul_le_mul' (henorm t ⟨ht, le_rfl⟩)
-      (hb.initial_le m n j))
-  -- the time integral of the local residual: the norm passes under the integral
-  · refine (modeNorm_integral_mul_le
-      (F := fun τ ↦
-        (P.localEvolutionResidual (D.solution m) (D.solutionStream m) τ).component j)
-      ht (hC m) (fun x ↦ R.intervalIntegrable_localEvolutionResidual hP hreg hE ht (ha m) m j x)
-      n j).trans ?_
-    gcongr
-    exact hL.residual_le m n j
-  -- the jump at the stopping time
-  · split_ifs with hlt
-    · rw [PerturbationState.smul_component]
-      exact (modeNorm_smul_le n j _ _).trans (mul_le_mul' (henorm _
-        ⟨sub_nonneg.2 hlt, sub_le_self t (hb.stoppingTime_pos m).le⟩) (hb.jump_le m n j))
-    · rw [PerturbationState.zero_component, modeNorm_zero]
+  -- the derivative of the sum over the modes is the sum of the derivatives of the modes
+  rw [iteratedFDeriv_sum_apply fun m _ ↦ by rw [hterm m]; exact ((hI m).add (hD m)).add (hJ m)]
+  refine (eNorm_sum_le _ _).trans (Finset.sum_le_sum fun m _ ↦ ?_)
+  have hID : ContDiffAt ℝ k (a m t • (D.solution m 0 - D.range P m).component j +
+      fun y ↦ ∫ s in 0..t, a m s • (G m (t - s)).component j y) x := (hI m).add (hD m)
+  rw [hterm m, iteratedFDeriv_add_apply hID (hJ m),
+    iteratedFDeriv_add_apply (hI m) (hD m), iteratedFDeriv_const_smul_apply (hinit m),
+    mul_add, mul_add]
+  refine (eNorm_add_le _ _).trans (add_le_add ((eNorm_add_le _ _).trans (add_le_add ?_ ?_)) ?_)
+  -- the initial mismatch, with the coefficient at time `t`
+  · rw [eNorm_smul]
+    exact mul_le_mul' (henorm m t ⟨ht, le_rfl⟩) le_rfl
+  -- the Duhamel integral: the derivative passes under the time integral of a separated field
+  · exact (hsep m).enorm_iteratedFDeriv_integral_smul_le ht (ha m) (hC m)
+  -- the jump, present when `T_m ≤ t`, with the coefficient at time `t - T_m`
+  · simp only [J]
+    split_ifs with hlt
+    · rw [iteratedFDeriv_const_smul_apply (hjump m), eNorm_smul]
+      exact mul_le_mul' (henorm m _ ⟨sub_nonneg.2 hlt, sub_le_self t (hT m)⟩) le_rfl
+    · rw [iteratedFDeriv_zero, Pi.zero_apply, eNorm_zero]
       exact zero_le
 
-/-- **Part I (5.89) for the derivatives of `R_loc`.** At a point `x` where the initial mismatches
-and the jumps of the modes are `Cᵏ` and their local evolution residuals are separated to order
-`k`, if `|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, then
-`‖∇ᵏR_loc(t)ⱼ(x)‖ ≤ ∑_m C_m (‖∇ᵏ(F̂_m(0) - F̄_m)ⱼ(x)‖ + ∫₀^∞ ‖∇ᵏR_loc(F̂_m)(τ)ⱼ(x)‖ dτ
-+ ‖∇ᵏ(F̂_m(T_m) - F̂_m(T_m⁻))ⱼ(x)‖)`. It is the general form of the bound with tables that
-follows. Proof: the transfer `localResidualOperator_residualOperator`; each of the three terms
-of a mode is `Cᵏ` at `x`, so the derivative of the sum is the sum of the derivatives; for a
-separated field the derivative passes under the time integral
-(`IsSeparatedAt.enorm_iteratedFDeriv_integral_smul_le` of PDEAtlas). -/
-theorem enorm_iteratedFDeriv_localResidualOperator_le (hP : P.Spec) (R : D.SeparatedSolution)
+/-- The derivative bound for the local residual operator uses the exact local evolution density. -/
+theorem SeparatedSolution.enorm_iteratedFDeriv_localResidualOperator_le
+    (hP : P.Spec) (R : D.SeparatedSolution)
     (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})
     (hE : D.HasWeakEvolution P) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) {C : D.Mode → ℝ}
     (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ C m) (ha : ∀ m, ContinuousOn (a m) (Icc 0 t))
@@ -592,80 +690,32 @@ theorem enorm_iteratedFDeriv_localResidualOperator_le (hP : P.Spec) (R : D.Separ
           (∫⁻ τ in Ioi 0, ‖iteratedFDeriv ℝ k ((P.localEvolutionResidual (D.solution m)
             (D.solutionStream m) τ).component j) x‖ₑ) +
           ‖iteratedFDeriv ℝ k ((D.jump m).component j) x‖ₑ) := by
-  -- `R_loc` is the sum over the modes of the three terms of `localResidualTerm`
-  rw [R.localResidualOperator_residualOperator_component hP hreg hE ht ha j]
-  set G : D.Mode → ℝ → ℝ^2 → ℝ := fun m τ ↦
-    (P.localEvolutionResidual (D.solution m) (D.solutionStream m) τ).component j
-  set J : D.Mode → ℝ^2 → ℝ := fun m ↦
-    if D.stoppingTime m ≤ t then a m (t - D.stoppingTime m) • (D.jump m).component j else 0
-  have hterm : ∀ m, (D.localResidualTerm P a m t).component j =
-      a m t • (D.solution m 0 - D.range P m).component j +
-        (fun y ↦ ∫ s in 0..t, a m s • G m (t - s) y) + J m := by
-    intro m
-    funext y
-    simp only [FiniteRankData.localResidualTerm, PerturbationState.add_component,
-      PerturbationState.smul_component, Pi.add_apply, Pi.smul_apply, duhamel_component,
-      smul_eq_mul, J, G]
-    split_ifs <;> simp [PerturbationState.zero_component, PerturbationState.smul_component]
-  -- each of the three terms of a mode is `Cᵏ` at `x`
-  have hJ : ∀ m, ContDiffAt ℝ k (J m) x := fun m ↦ by
-    simp only [J]
-    split_ifs
-    · exact (hjump m).const_smul (a m (t - D.stoppingTime m))
-    · exact contDiffAt_const
-  have hD : ∀ m, ContDiffAt ℝ k (fun y ↦ ∫ s in 0..t, a m s • G m (t - s) y) x :=
-    fun m ↦ (hsep m).contDiffAt_integral_smul ht (ha m)
-  have hI : ∀ m, ContDiffAt ℝ k (a m t • (D.solution m 0 - D.range P m).component j) x :=
-    fun m ↦ (hinit m).const_smul (a m t)
-  have henorm : ∀ m, ∀ s ∈ Icc 0 t, ‖a m s‖ₑ ≤ ENNReal.ofReal (C m) := fun m s hs ↦ by
-    rw [Real.eNorm_eq_ofReal_abs]
-    exact ENNReal.ofReal_le_ofReal (hC m s hs)
-  -- the derivative of the sum over the modes is the sum of the derivatives of the modes
-  rw [iteratedFDeriv_sum_apply fun m _ ↦ by rw [hterm m]; exact ((hI m).add (hD m)).add (hJ m)]
-  refine (eNorm_sum_le _ _).trans (Finset.sum_le_sum fun m _ ↦ ?_)
-  have hID : ContDiffAt ℝ k (a m t • (D.solution m 0 - D.range P m).component j +
-      fun y ↦ ∫ s in 0..t, a m s • G m (t - s) y) x := (hI m).add (hD m)
-  rw [hterm m, iteratedFDeriv_add_apply hID (hJ m),
-    iteratedFDeriv_add_apply (hI m) (hD m), iteratedFDeriv_const_smul_apply (hinit m),
-    mul_add, mul_add]
-  refine (eNorm_add_le _ _).trans (add_le_add ((eNorm_add_le _ _).trans (add_le_add ?_ ?_)) ?_)
-  -- the initial mismatch, with the coefficient at time `t`
-  · rw [eNorm_smul]
-    exact mul_le_mul' (henorm m t ⟨ht, le_rfl⟩) le_rfl
-  -- the Duhamel integral: the derivative passes under the time integral of a separated field
-  · exact (hsep m).enorm_iteratedFDeriv_integral_smul_le ht (ha m) (hC m)
-  -- the jump, present when `T_m ≤ t`, with the coefficient at time `t - T_m`
-  · simp only [J]
-    split_ifs with hlt
-    · rw [iteratedFDeriv_const_smul_apply (hjump m), eNorm_smul]
-      exact mul_le_mul' (henorm m _ ⟨sub_nonneg.2 hlt, sub_le_self t (hE.stoppingTime_pos m).le⟩)
-        le_rfl
-    · rw [iteratedFDeriv_zero, Pi.zero_apply, eNorm_zero]
-      exact zero_le
+  rw [R.localResidualOperator_residualOperator_component hP hreg hE ht ha j,
+    ← PerturbationState.sum_component]
+  exact enorm_iteratedFDeriv_sum_localResidualTerm_le ht (fun m ↦ (hE.stoppingTime_pos m).le)
+    hC ha j hinit hjump hsep
 
-/-- **Part I (5.89) for `R_loc` with the local evolution budgets.** On the quadrant, for
-`k ≤ 2`, if `|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, then
-`‖∇ᵏR_loc(t)ⱼ(x)‖ ≤ ∑_m C_m (initial_m(x) + local residual_m(x) + jump_m(x))` with the pointwise
-derivative tables of the local evolution certificates. At `k = 0` this is the pointwise bound of
-`R_loc` that the weighted estimates refine region by region; the bootstrap compares it with the
-table of `|R_loc,j φⱼ|` (`NumericalBounds.residualOperator_ge`). Proof: the bound
-`enorm_iteratedFDeriv_localResidualOperator_le`, whose regularity hypotheses are the fields of
+/-- **Part I (5.90) with the local evolution budgets.** On the quadrant, for `k ≤ 2`, if
+`|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, the `k`-th derivative of the component `j`
+of the sum of the contributions of the modes with the densities `R^p_m` is at most the envelope
+`∑_m C_m (initial_m(x) + density_m(x) + jump_m(x))` of the pointwise derivative tables of the
+local evolution certificates. This sum is `R_loc` plus the velocity of the Poisson errors of the
+modes (`Stability/ModeErrors.lean`). Proof: the bound
+`enorm_iteratedFDeriv_sum_localResidualTerm_le`, whose regularity hypotheses are the fields of
 `LocalEvolutionSpec`, then the tables of `LocalEvolutionBounds`. -/
-theorem enorm_iteratedFDeriv_localResidualOperator_le_of_certificates (hP : P.Spec)
-    (R : D.SeparatedSolution)
-    (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})
+theorem enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates
     {strainDamping : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D strainDamping b)
     {bL : LocalEvolutionBudget D} (hL : LocalEvolutionCertificates P D bL)
     {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) {C : D.Mode → ℝ}
     (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ C m) (ha : ∀ m, ContinuousOn (a m) (Icc 0 t))
     (k : Fin 3) (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :
-    ‖iteratedFDeriv ℝ k ((P.localResidualOperator (residualOperator P D a t)
-        (∑ m, duhamel (a m) (D.solution m) t)).component j) x‖ₑ ≤
-      ∑ m, ENNReal.ofReal (C m) * (ENNReal.ofReal (bL.initialDerivative m j k x) +
-        ENNReal.ofReal (bL.derivative m j k x) + ENNReal.ofReal (bL.jumpDerivative m j k x)) := by
+    ‖iteratedFDeriv ℝ k
+        ((∑ m, D.localResidualTerm P a (P.numericalResidual D) m t).component j) x‖ₑ ≤
+      bL.envelope C k j x := by
   have hk : (k : ℕ) ≤ 2 := Nat.lt_succ_iff.1 k.isLt
-  refine (R.enorm_iteratedFDeriv_localResidualOperator_le hP hreg hb.hasWeakEvolution ht hC ha j
-    (fun m ↦ (hL.contDiffAt_initial m j x hx).of_le (by exact_mod_cast hk))
+  unfold LocalEvolutionBudget.envelope
+  refine (enorm_iteratedFDeriv_sum_localResidualTerm_le ht (fun m ↦ (hb.stoppingTime_pos m).le)
+    hC ha j (fun m ↦ (hL.contDiffAt_initial m j x hx).of_le (by exact_mod_cast hk))
     (fun m ↦ (hL.contDiffAt_jump m j x hx).of_le (by exact_mod_cast hk))
     (fun m ↦ (hL.separated m j x hx).of_le hk)).trans (Finset.sum_le_sum fun m _ ↦ ?_)
   gcongr
@@ -673,6 +723,70 @@ theorem enorm_iteratedFDeriv_localResidualOperator_le_of_certificates (hP : P.Sp
   · exact hL.derivative_le m j k x hx
   · exact hL.jumpDerivative_le m j k x hx
 
-end FiniteRankData.SeparatedSolution
+/-- **The two-point bound with the local evolution budgets**, Part I, Section 5.8: for a pair
+`x, z` whose segment lies in the quadrant and a weight `ψ` differentiable on it, if
+`|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`, then for the component `F` of the sum of the
+contributions of the modes with the densities `R^p_m`, `|F ψ(x) - F ψ(z)|` is at most the
+increment of the local evolution budget: the smaller of `|ψ(x)| e⁰(x) + |ψ(z)| e⁰(z)` and
+`|x - z| sup_{y ∈ [x, z]} (|∇ψ(y)| e⁰(y) + |ψ(y)| e¹(y))`, with the envelopes `eᵏ` of (5.90) at
+the orders zero and one. These are the weighted `L∞` and `C¹` bounds from which the paper derives
+the Hölder estimate of `R_loc,i ψᵢ` (with the method of Part II, Appendix E). Proof: the envelopes
+bound `F` and its first derivative at every point of the segment
+(`enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates`), `F` is differentiable there
+(`contDiffAt_sum_localResidualTerm`), and `enorm_sub_mul_le_twoPointBound`. -/
+theorem enorm_sub_sum_localResidualTerm_mul_le
+    {strainDamping : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D strainDamping b)
+    {bL : LocalEvolutionBudget D} (hL : LocalEvolutionCertificates P D bL)
+    {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) {C : D.Mode → ℝ}
+    (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ C m) (ha : ∀ m, ContinuousOn (a m) (Icc 0 t))
+    (j : Fin 3) {ψ : ℝ^2 → ℝ} {x z : ℝ^2} (hseg : segment ℝ x z ⊆ quadrant)
+    (hψ : ∀ y ∈ segment ℝ x z, DifferentiableAt ℝ ψ y) :
+    ‖(∑ m, D.localResidualTerm P a (P.numericalResidual D) m t).component j x * ψ x -
+        (∑ m, D.localResidualTerm P a (P.numericalResidual D) m t).component j z * ψ z‖ₑ ≤
+      bL.increment C ψ j x z := by
+  refine enorm_sub_mul_le_twoPointBound (fun y hy ↦ ?_) hψ (fun y hy ↦ ?_) (fun y hy ↦ ?_)
+  · exact (contDiffAt_sum_localResidualTerm ht ha (k := 1) j
+      (fun m ↦ (hL.contDiffAt_initial m j y (hseg hy)).of_le
+        (by exact_mod_cast (by norm_num : 1 ≤ 2)))
+      (fun m ↦ (hL.contDiffAt_jump m j y (hseg hy)).of_le
+        (by exact_mod_cast (by norm_num : 1 ≤ 2)))
+      (fun m ↦ (hL.separated m j y (hseg hy)).of_le (by norm_num))).differentiableAt
+        (by norm_num)
+  · have h := enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates hb hL ht hC ha 0 j
+      (hseg hy)
+    rw [show ((0 : Fin 3) : ℕ) = 0 from rfl, ← ofReal_norm, norm_iteratedFDeriv_zero,
+      ofReal_norm] at h
+    exact h
+  · have h := enorm_iteratedFDeriv_sum_localResidualTerm_le_of_certificates hb hL ht hC ha 1 j
+      (hseg hy)
+    rw [show ((1 : Fin 3) : ℕ) = 1 from rfl, ← ofReal_norm, norm_iteratedFDeriv_one,
+      ofReal_norm] at h
+    exact h
+
+end FiniteRankData
+
+namespace LocalEvolutionBudget
+
+variable {D : FiniteRankData} (b : LocalEvolutionBudget D)
+
+/-- The envelope is linear in the coefficient bounds: scaling every `C_m` by `q ≥ 0` scales the
+envelope by `q`. The 3D Euler estimates use it for the coefficient bounds `(1 + K δ) c_m E_*`. -/
+theorem envelope_const_mul {q : ℝ} (hq : 0 ≤ q) (C : D.Mode → ℝ) (k j : Fin 3) (x : ℝ^2) :
+    b.envelope (fun m ↦ q * C m) k j x = ENNReal.ofReal q * b.envelope C k j x := by
+  simp only [envelope, ENNReal.ofReal_mul hq, mul_assoc, Finset.mul_sum]
+
+/-- The increment is linear in the coefficient bounds: scaling every `C_m` by `q ≥ 0` scales the
+increment by `q`. -/
+theorem increment_const_mul {q : ℝ} (hq : 0 ≤ q) (C : D.Mode → ℝ) (ψ : ℝ^2 → ℝ) (j : Fin 3)
+    (x z : ℝ^2) :
+    b.increment (fun m ↦ q * C m) ψ j x z = ENNReal.ofReal q * b.increment C ψ j x z := by
+  have e : ∀ (u : ℝ≥0∞) (k : Fin 3) (y : ℝ^2), u * b.envelope (fun m ↦ q * C m) k j y =
+      ENNReal.ofReal q * (u * b.envelope C k j y) := fun u k y ↦ by
+    rw [b.envelope_const_mul hq]
+    ring
+  simp only [increment, twoPointBound, e, ← mul_add, ← ENNReal.mul_iSup]
+  rw [mul_left_comm ‖x - z‖ₑ, mul_min_of_nonneg _ _ zero_le]
+
+end LocalEvolutionBudget
 
 end Boussinesq.BoundaryBlowup

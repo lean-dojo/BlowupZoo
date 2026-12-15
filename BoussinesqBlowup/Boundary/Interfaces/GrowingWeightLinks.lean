@@ -38,7 +38,7 @@ weight.
 * `FrozenProfile.growLinearBound`, `growNonlinearBound`: the bounds `Lᵢ(φ_{g,i})` of (D.7) and
   the scaled `μ_{g,i} NFᵢ(φ_{g,i})` of (D.9) at the energy level `E` (definitions).
 * `GrowingWeightLinks`: the tables `linearGrow` and `nonlinearGrow` dominate (D.7) and (D.9) at
-  `E = E_*` with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.112)) at every point of the
+  `E = E_*` with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.113)) at every point of the
   quadrant, and the forcing tables are nonnegative (definition; fields `nonneg`, `linear`,
   `nonlinear`).
 
@@ -59,13 +59,13 @@ growing-weight components of `E₄` (`growBudget_le`).
 ## What stays open
 
 This module has definitions only. `GrowingWeightLinks` is not a field of the bundle: it is proved
-in `Stability/FarFieldGlue.lean` from the fields `NumericalBounds.box` and
-`NumericalBounds.forcing_nonneg`.
+in `Stability/FarFieldGlue.lean` from the field `NumericalBounds.box` and the theorem
+`Certificates.forcing_nonneg`.
 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.5, (5.57)-(5.64), and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.5, (5.57)-(5.64), and
   Appendix D.1, (D.7)-(D.10).
 -/
 
@@ -82,7 +82,7 @@ def growRatio (i j : Fin 3) (x : ℝ^2) : ℝ :=
 
 /-- The linear bound `Lᵢ(φ_{g,i})` of Part I (D.7) at the energy level `E`: `badTermBound` with the
 weight `φ_{g,i}`, the coupling bounds `|W₁ⱼ φ_{g,i}| ≤ W_{j,g,i} E` and the velocity bounds
-`|ρ_f U_{A,f}| ≤ c_f E + C_ε̄,f` of (5.95), `U_A = u_A(ω₁) + u_A(ε̄₁)`. -/
+`|ρ_f U_{A,f}| ≤ c_f E + C_ε̄,f` of (5.96), `U_A = u_A(ω₁) + u_A(ε̄₁)`. -/
 def FrozenProfile.growLinearBound (P : FrozenProfile) (bf : ForcingBudget) (E : ℝ) (i : Fin 3)
     (x : ℝ^2) : ℝ :=
   P.badTermBound (growWeight i) (fun j ↦ growRatio j i x * E)
@@ -93,11 +93,10 @@ def FrozenProfile.growLinearBound (P : FrozenProfile) (bf : ForcingBudget) (E : 
 and `μ_{g,i}` times the bound of `|N_{W₁,i}| φ_{g,i}` with `|W₁ⱼ φ_{g,i}| ≤ W_{j,g,i} E`, the bounds
 `(φ_{g,i}/φᵢ)(|N_{Ŵ₂,i} φᵢ| + |R_loc,i φᵢ|)` and the growing-weight residual table
 `|F̄_loc,i φ_{g,i}|` of `ResidualCertificates.grow` (in place of the paper's
-`(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`). The table of `|R_loc,i φᵢ|` is pointwise and can be taken as `φᵢ(x)`
-times the envelope of `NumericalBounds.residualOperator_ge`; the term is then `φ_{g,i}(x)` times
-the
-envelope at `x`, so the growing-weight residuals of the modes enter (D.10) point by point. A check
-per cell that encloses the ratio and the table separately loses their correlation. -/
+`(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`). The decaying table bounds the corrected numerical brackets minus
+the action of the assembled Poisson velocity at this point (`Certificates.residualOperator_ge`).
+The ratio converts that bound to the growing weight before maximizing over a cell.
+A check per cell that encloses the ratio and the table separately loses their correlation. -/
 def growNonlinearBound (br : ResidualBudget) (bf : ForcingBudget) (a E : ℝ) (i : Fin 3)
     (x : ℝ^2) : ℝ :=
   weightTransportBound (fun j ↦ bf.transportRatio j x) (growWeight i) x * E +
@@ -108,7 +107,7 @@ def growNonlinearBound (br : ResidualBudget) (bf : ForcingBudget) (a E : ℝ) (i
 
 /-- **The growing-weight links**: the forcing tables are nonnegative, and the tables `linearGrow`
 and `nonlinearGrow` of the stability condition (D.10) dominate the bounds (D.7) and (D.9) at
-`E = E_*`, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.112)). -/
+`E = E_*`, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.113)). -/
 structure GrowingWeightLinks (P : FrozenProfile) (br : ResidualBudget) (bf : ForcingBudget)
     (bs : StabilityTables) : Prop where
   /-- The tables of the forcing budget are nonnegative at every point of the quadrant. The papers do
@@ -120,7 +119,7 @@ structure GrowingWeightLinks (P : FrozenProfile) (br : ResidualBudget) (bf : For
   linear : ∀ i, ∀ x ∈ quadrant, P.growLinearBound bf energyThreshold i x ≤ bs.linearGrow i x
   /-- At every point of the quadrant `μ_{g,i}` times the table `nonlinearGrow` dominates the bound
   of the nonlinear and error terms in the growing weight `φ_{g,i}` at the level `E_*`. Part I (D.9),
-  with (D.8) and (5.112). The paper prints no table. -/
+  with (D.8) and (5.113). The paper prints no table. -/
   nonlinear : ∀ i, ∀ x ∈ quadrant,
     growNonlinearBound br bf (scalarScale 2 * energyThreshold + |P.poissonStrain|)
       energyThreshold i x ≤ growScale i * bs.nonlinearGrow i x

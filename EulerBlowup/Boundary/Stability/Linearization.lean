@@ -52,7 +52,6 @@ where `Ŵ₂ = W - W₁` makes the definition explicit (Part I, after (6.90)).
 
 This module has definitions only.
 
-* `rescaledStrain c φ`: the strain `u_x(0)` of the rescaled velocity of `φ` at the scale `c`.
 * `profileTransport`, `profileVorticityRate`: `c̄_l x + ū` and `c̄_ω` at the scale `c`.
 * `rescaledLinearization`: the linear operator `𝓛` of (6.73).
 * `profileTemperatureResidual`, `rescaledResidual`: the temperature residual and the residual
@@ -62,13 +61,14 @@ This module has definitions only.
 
 ## Relations
 
-The rescaled velocity `rescaledVelocity` and the wall radius `radius` are in
+The rescaled velocity `rescaledVelocity`, its strain `rescaledStrain` (the rate `c_ω` of the
+normalization (6.69), which Theorem 5 states) and the wall radius `radius` are in
 `Interfaces/Statements.lean`, the main source `mainSource` in `Velocity/MainTerms.lean`, the
 Boussinesq operator `FrozenProfile.linearizedOperator` and the modes in the Boussinesq library.
 `SplitHistory.lean` builds the coefficients, the finite-rank part and the energy of a history
-from these definitions. Nearly every module of this folder uses `rescaledStrain`; the operator
-and the residual are compared with the Boussinesq ones in `OperatorDifference.lean`,
-`OperatorJets.lean`, `ResidualComparison.lean` and `ForcingComparison.lean`.
+from these definitions. The operator and the residual are compared with the Boussinesq ones in
+`OperatorDifference.lean`, `OperatorJets.lean`, `ResidualComparison.lean` and
+`ForcingComparison.lean`.
 
 ## What stays open
 
@@ -77,7 +77,7 @@ Nothing in this module: it has no theorem.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.40), (6.69), (6.73),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.40), (6.69), (6.73),
   (6.89)-(6.91).
 -/
 
@@ -89,11 +89,6 @@ open Set Boussinesq Boussinesq.BoundaryBlowup
 open PDE (advectiveDerivative)
 
 set_option linter.missingDocs true
-
-/-- The strain `u_x(0)` of the rescaled velocity `(u, v) = (-φ_y + (C_l/r) φ, φ_x)` of the stream
-`φ` at the scale `c`: the rate `c_ω` of the normalization (6.69). -/
-def rescaledStrain (c : ℝ) (φ : ℝ^2 → ℝ) : ℝ :=
-  (∂[(0 : Fin 2)] (fun x ↦ rescaledVelocity c φ x 0)) 0
 
 /-- The transport field `c̄_l x + ū` of the profile with the stream `Ψ̄` at the scale `c`. -/
 def profileTransport (P : FrozenProfile) (c : ℝ) (Ψ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ^2 :=
@@ -160,8 +155,8 @@ def nonlinearCoefficient (P : FrozenProfile) (Q : (ℝ^2 → ℝ) × (ℝ^2 → 
 /-- **The coefficients of the modified finite-rank decomposition**, Part I (6.89)-(6.90), for
 `ω₁` with the rescaled stream `φ₁` at the scale `c` and the coefficients `a` of the nonlinear
 modes: `c_ω(ω₁) = u_x(ω₁)(0)` for the strain mode, `aᵢ(Ω(ω₁))` with the main source `Ω` of (6.40)
-for the modes of the velocity approximation, and `aₖ` for the nonlinear modes. -/
-def modifiedCoefficient (D : FiniteRankData) (c : ℝ) (ω₁ φ₁ : ℝ^2 → ℝ) (a : Fin 3 → ℝ) :
+for the modes of the velocity approximation, and `aₖ` for the two nonlinear modes. -/
+def modifiedCoefficient (D : FiniteRankData) (c : ℝ) (ω₁ φ₁ : ℝ^2 → ℝ) (a : Fin 2 → ℝ) :
     D.Mode → ℝ
   | .inl none => rescaledStrain c φ₁
   | .inl (some i) => D.approx.functional i (mainSource c ω₁ φ₁)

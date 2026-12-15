@@ -59,7 +59,7 @@ as a theorem here.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.5) and (6.14).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.5) and (6.14).
 -/
 
 @[expose] public section

@@ -16,8 +16,8 @@ public import PDE.Analysis.Evolution.FiniteRankResponse.Volterra
 
 Given the perturbation `W` of the profile, is there a part `W₁` with `W = W₁ + Ŵ₂`, when the
 finite-rank part `Ŵ₂` is defined through functionals of `W₁` itself? This module proves that it
-exists, for all times and on every finite horizon (step 2 of the outline, the finite-rank split;
-question `bb-steps`).
+exists, for all times and on every finite horizon, and that it is unique for all times (step 2 of
+the outline, the finite-rank split; question `bb-steps`).
 
 ## The idea
 
@@ -42,7 +42,10 @@ continuous forcing `f` it has a continuous solution. The kernel may jump in time
 the approximate solutions do at their stopping times. Conversely, a continuous solution `c`
 defines `W₁ = W - ∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds`, with `a_l = c_l` for the linear modes and
 `a_k = a_{nl,k}(W)` for the nonlinear modes. Then `ℓ_l(ω₁) = c_l`, so the Duhamel sum is the
-finite-rank part of this `W₁`.
+finite-rank part of this `W₁`. In the other direction the linear coefficients of every split solve
+the system, and a linear Volterra equation has only one continuous solution (Gronwall), so the
+split is unique. This needs the split as an equation of states, on the whole plane: the
+functionals `ℓ_l` read the whole vorticity field.
 
 The interface allows any linear map as a functional of the velocity approximation and defines
 `c_ω` as a Bochner integral, so two hypotheses are explicit:
@@ -71,6 +74,10 @@ The interface allows any linear map as a functional of the velocity approximatio
   `W₁(t) = W(t) - Ŵ₂(t)` as states for all `t ≥ 0`; `exists_finiteRank_split_Icc` is the same on a
   finite horizon `[0, T₀]`, for the continuation argument (all data and perturbations with the
   two hypotheses; existence statements).
+* `FiniteRankData.linearCoefficients_eq_add_responseIntegral`: the linear coefficients of a split
+  solve the Volterra system (all splits at all times `t ≥ 0` of the time set).
+* `IsFiniteRankSplit.unique`: two splits of the same perturbation agree at all times `t ≥ 0`
+  (all data and perturbations with the two hypotheses).
 
 ## Relations
 
@@ -82,8 +89,9 @@ of PDEAtlas, by Picard iteration. `exists_finiteRank_split` and `exists_finiteRa
 corollaries of `FiniteRankData.exists_split_of_volterra`.
 
 `Stability/FiniteRankStability.lean` uses `exists_finiteRank_split_Icc` for the split on every
-horizon of the life span (`IsAdmissibleHistory.exists_isSplit`) and `exists_finiteRank_split` for
-the global split (`IsAdmissibleHistory.exists_globalSplit`). `FiniteRank/Representation.lean`
+horizon of the life span (`IsAdmissibleHistory.exists_isSplit`) and `exists_finiteRank_split` and
+`IsFiniteRankSplit.unique` for the global split and its uniqueness
+(`IsAdmissibleHistory.exists_globalSplit`). `FiniteRank/Representation.lean`
 proves the first hypothesis from a separated representation of the vorticity of the modes
 (`FiniteRankData.SeparatedVorticity.hasVolterraKernel`) and reduces the second one to the
 continuity of the functionals of `W` and the integrability of the integrand of `c_ω`
@@ -103,13 +111,14 @@ The two hypotheses are not proved in this module. `FiniteRankData.HasVolterraKer
 from the separated representation of the modes, which is the field
 `FiniteRankData.Spec.separated` of the bundle; `FiniteRankData.AdmitsSplitOn` is proved for the
 perturbation of a solution in `FiniteRank/NearField.lean`. The split gives no bound of `W₁` or
-of `Ŵ₂`: the bounds are proved in `FiniteRank/Bounds.lean` and in the bootstrap. Uniqueness of
-the split is not proved in this module.
+of `Ŵ₂`: the bounds are proved in `FiniteRank/Bounds.lean` and in the bootstrap. Uniqueness is
+proved for all times only; on a finite horizon the bootstrap uses the split that the construction
+gives.
 
 ## References
 
 Chen and Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with
-smooth data I: Analysis*, arXiv:2210.07191v4, (4.14)-(4.21), Remark 4.3 and Lemma 4.7.
+smooth data I: Analysis*, arXiv:2210.07191, (4.14)-(4.21), Remark 4.3 and Lemma 4.7.
 -/
 
 @[expose] public noncomputable section
@@ -207,9 +216,9 @@ structure AdmitsSplitOn (P : FrozenProfile) (W : ℝ → PerturbationState) (S :
   /-- The linear functionals of `W` are continuous on `S`. -/
   continuousOn_linearFunctional : ∀ l,
     ContinuousOn (fun t ↦ D.linearFunctional l (W t).omega) S
-  /-- The nonlinear functionals of `W` are continuous on `S`. -/
-  continuousOn_nonlinearFunctional : ∀ k,
-    ContinuousOn (fun t ↦ P.nonlinearFunctional (W t) k) S
+  /-- The nonlinear functionals `a_nl,k(W)` of the two nonlinear modes are continuous on `S`. -/
+  continuousOn_nonlinearFunctional : ∀ k : Fin 2,
+    ContinuousOn (fun t ↦ P.nonlinearFunctional (W t) k.castSucc) S
   /-- The linear functionals are additive on `W(t)` minus Duhamel integrals of the modes. -/
   linearFunctional_sub_sum : ∀ l, ∀ t ∈ S, ∀ a : D.Mode → ℝ → ℝ,
     (∀ m, ContinuousOn (a m) (Icc 0 t)) →
@@ -247,7 +256,8 @@ theorem coefficientKernel_apply (τ : ℝ) (c : Option (Fin D.approx.rank) → �
 def coefficientForcing (P : FrozenProfile) (W : ℝ → PerturbationState) (t : ℝ)
     (l : Option (Fin D.approx.rank)) : ℝ :=
   D.linearFunctional l (W t).omega -
-    ∑ k, ∫ s in 0..t, P.nonlinearFunctional (W s) k * D.kernel l (.inr k) (t - s)
+    ∑ k : Fin 2, ∫ s in 0..t,
+      P.nonlinearFunctional (W s) k.castSucc * D.kernel l (.inr k) (t - s)
 
 variable {D}
 
@@ -308,7 +318,7 @@ variable (D) in
 nonlinear functionals of `W`. -/
 def modeCoefficient (P : FrozenProfile) (W : ℝ → PerturbationState)
     (c : ℝ → Option (Fin D.approx.rank) → ℝ) : D.Mode → ℝ → ℝ :=
-  Sum.elim (fun l s ↦ c s l) (fun k s ↦ P.nonlinearFunctional (W s) k)
+  Sum.elim (fun l s ↦ c s l) (fun k s ↦ P.nonlinearFunctional (W s) k.castSucc)
 
 /-- The Volterra system in components: `f_l(t) + (∫₀ᵗ K(t - s) c(s) ds)_l` is
 `ℓ_l(ω(t)) - ∑_m ∫₀ᵗ a_m(s) K_{l m}(t - s) ds` with the coefficients `a_m` of `modeCoefficient`. -/
@@ -380,6 +390,32 @@ theorem exists_split_of_volterra {P : FrozenProfile} {W : ℝ → PerturbationSt
   refine ⟨W₁, fun m ↦ (ha m).congr fun s hs ↦ hcoef s hs m, hlin, fun t ht ↦ ?_⟩
   rw [hpart t ht]
 
+/-- Conversely, the linear coefficients `c_l(s) = ℓ_l(ω₁(s))` of a split solve the Volterra
+system: if `W(t) = W₁(t) + Ŵ₂(t)` as states at a time `t ≥ 0` of `S` and the coefficients of the
+modes are continuous on `[0, t]`, then `c(t) = f(t) + ∫₀ᵗ K(t - s) c(s) ds`. Proof: apply `ℓ_l` to
+the vorticity of `W₁(t) = W(t) - Ŵ₂(t)`; `ℓ_l` is additive there (`AdmitsSplitOn`) and commutes
+with the Duhamel integrals of the modes, and `coefficientForcing_add_responseIntegral` is the
+result. -/
+theorem linearCoefficients_eq_add_responseIntegral {P : FrozenProfile}
+    {W W₁ : ℝ → PerturbationState} {S : Set ℝ} (hD : D.HasVolterraKernel)
+    (hW : D.AdmitsSplitOn P W S) {t : ℝ} (htS : t ∈ S) (ht : 0 ≤ t)
+    (hcont : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Icc 0 t))
+    (heq : W t = W₁ t + finiteRankPart P D W₁ W t) :
+    (fun l ↦ D.linearFunctional l (W₁ t).omega) = D.coefficientForcing P W t +
+      responseIntegral D.coefficientKernel (fun s l ↦ D.linearFunctional l (W₁ s).omega) t := by
+  funext l
+  have hc : ContinuousOn (fun s l ↦ D.linearFunctional l (W₁ s).omega) (Icc 0 t) :=
+    continuousOn_pi.2 fun l ↦ hcont (.inl l)
+  rw [coefficientForcing_add_responseIntegral hD ht hc l]
+  conv_lhs => rw [eq_sub_of_add_eq heq.symm]
+  simp only [finiteRankPart, FiniteRankData.duhamelSum, PerturbationState.sub_omega,
+    PerturbationState.sum_omega]
+  rw [hW.linearFunctional_sub_sum l t htS _ hcont]
+  congr 1
+  refine Finset.sum_congr rfl fun m _ ↦ ?_
+  rw [hD.linearFunctional_duhamel l m _ t ht (hcont m)]
+  rcases m with l' | k <;> rfl
+
 end FiniteRankData
 
 open FiniteRankData in
@@ -406,9 +442,42 @@ theorem exists_finiteRank_split {P : FrozenProfile} {D : FiniteRankData}
     hD.aestronglyMeasurable_coefficientKernel hD.bounded_coefficientKernel hf
   obtain ⟨W₁, hcont, -, heq⟩ := exists_split_of_volterra hD hW
     (fun t ht ↦ ⟨ht, Icc_subset_Ici_self⟩) hc hceq
-  refine ⟨W₁, ⟨hcont, fun t ht j x _ ↦ ?_⟩, heq⟩
-  rw [heq t ht, PerturbationState.sub_component]
-  simp
+  exact ⟨W₁, ⟨hcont, fun t ht ↦ by rw [heq t ht, sub_add_cancel]⟩, heq⟩
+
+open FiniteRankData in
+/-- **Uniqueness of the finite-rank split.** Under the hypotheses of `exists_finiteRank_split`,
+two splits `W₁` and `W₁'` of the same perturbation `W` agree at all times `t ≥ 0`: the solution
+`W₁, Ŵ₂` of (4.21) in Part I, Theorem 4 is unique. Proof: the linear coefficients of both splits
+are continuous solutions of the same linear Volterra system
+(`FiniteRankData.linearCoefficients_eq_add_responseIntegral`), so they agree by Gronwall's
+inequality (`eqOn_of_eq_add_responseIntegral` of PDEAtlas); the coefficients of the nonlinear
+modes are functionals of `W`. So the two finite-rank parts agree, and so do `W₁ = W - Ŵ₂` and
+`W₁' = W - Ŵ₂'`. -/
+theorem IsFiniteRankSplit.unique {P : FrozenProfile} {D : FiniteRankData}
+    {W W₁ W₁' : ℝ → PerturbationState} (hD : D.HasVolterraKernel)
+    (hW : D.AdmitsSplitOn P W (Ici 0)) (h : IsFiniteRankSplit P D W W₁)
+    (h' : IsFiniteRankSplit P D W W₁') : EqOn W₁ W₁' (Ici 0) := by
+  have hvolterra : ∀ {V : ℝ → PerturbationState}, IsFiniteRankSplit P D W V → ∀ t, 0 ≤ t →
+      (fun l ↦ D.linearFunctional l (V t).omega) = D.coefficientForcing P W t +
+        responseIntegral D.coefficientKernel (fun s l ↦ D.linearFunctional l (V s).omega) t :=
+    fun hV t ht ↦ linearCoefficients_eq_add_responseIntegral hD hW ht ht
+      (fun m ↦ (hV.continuousOn_coefficient m).mono Icc_subset_Ici_self) (hV.eq_add t ht)
+  have hc := eqOn_of_eq_add_responseIntegral hD.aestronglyMeasurable_coefficientKernel
+    hD.bounded_coefficientKernel
+    (continuousOn_pi.2 fun l ↦ h.continuousOn_coefficient (.inl l))
+    (continuousOn_pi.2 fun l ↦ h'.continuousOn_coefficient (.inl l)) (hvolterra h) (hvolterra h')
+  have hcoef : ∀ s, 0 ≤ s → ∀ m,
+      D.coefficient P (W₁ s) (W s) m = D.coefficient P (W₁' s) (W s) m := by
+    rintro s hs (l | k)
+    · exact congrFun (hc hs) l
+    · rfl
+  intro t ht
+  have hpart : finiteRankPart P D W₁ W t = finiteRankPart P D W₁' W t := by
+    rw [finiteRankPart, finiteRankPart, FiniteRankData.duhamelSum, FiniteRankData.duhamelSum]
+    exact Finset.sum_congr rfl fun m _ ↦ duhamel_congr _ ht fun s hs ↦ hcoef s hs.1 m
+  have e := h.eq_add t ht
+  rw [hpart, h'.eq_add t ht] at e
+  exact (add_right_cancel e).symm
 
 open FiniteRankData in
 /-- **The finite-rank split on a finite horizon `[0, T₀]`**, for the continuation argument: the

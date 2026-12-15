@@ -17,28 +17,28 @@ import PDE.FDeriv.Calculus
 import PDE.FDeriv.PartialDeriv.OpenSet
 
 /-!
-# The well-posedness interface for axisymmetric Euler near the wall
+# The well-posedness statement in wall coordinates
 
 ## Motivation
 
-Which local theory of the Euler equations in the cylinder does the blowup proof rest on: for
-which data, in which class of solutions, with which continuation criterion? This module is the
-exact statement (question `bb-assumed`; it is proved in the folder `LocalTheory`, so it is not a
+For the inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder with
+a solid wall, which axial reflection class and continuation criterion does the proof use? This is
+the exact statement (question `bb-assumed`; it is proved in the folder `LocalTheory`, so it is not a
 hypothesis of the theorems).
 
 ## The idea
 
 Chen and Hou, Part I, Section 6, use local well-posedness of the axisymmetric Euler equations
-with swirl in the cylinder for data supported near the wall point `(r, z) = (1, 0)` (the footnote
-before (6.63) and the citation of [chen2019finite2] in Section 6.5). This module states it for
+with swirl in the cylinder for data supported near the wall point `(r, z) = (1, 0)` without a
+proof (Section 6.5 follows the argument of [chen2019finite2], and footnote 99 obtains the local
+theory of the `W₁` equation by following Section 4.4.3). This module states it for
 the physical system in the wall coordinates `x = z`, `y = 1 - r` of Part I (6.7): the unknowns
 are `θ = (r u^θ)²` and `ω = ω^θ / r`, without a sign condition on `θ`: the local theory does not
-use the square root `θ₀ = a₀²` that the data of Theorem 5 carry (`IsAdmissibleData.swirl`), and
-the angular momentum `a = r u^θ` is transported separately. This is the rescaled system (6.13) at
-the constant scale `C_l = 1` with zero rates (`IsWallSolutionOn`). As in `IsRescaledStream`, the
-vorticity is the compactly supported representative on one period: the equations are imposed on
-the central cell `|x| < 1`, `0 < y < 1`, and the stream function is the periodic stream function
-of the periodic extension.
+use a square root of `θ₀`, and the angular momentum `a = r u^θ` is transported separately. This
+is the rescaled system (6.13) at the constant scale `C_l = 1` with zero rates
+(`IsWallSolutionOn`). As in `IsRescaledStream`, the vorticity is the compactly supported
+representative on one period: the equations are imposed on the central cell `|x| < 1`,
+`0 < y < 1`, and the stream function is the periodic stream function of the periodic extension.
 
 The local theory lives in the half-disk of radius `1/16` at the wall point, away from the axis
 and from the period seams. `WallWellPosedness` asserts, for data `ω₀ ∈ C^{k,α}`, `θ₀ ∈ C^{k+1,α}`
@@ -100,7 +100,7 @@ Nothing in this module. `WallWellPosedness` is a statement here and a theorem in
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.7), (6.13), (6.14).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.7), (6.13), (6.14).
 * J. Chen and T. Y. Hou, *Finite time blowup of 2D Boussinesq and 3D Euler equations with
   C^{1,α} velocity and boundary*, Comm. Math. Phys. 383 (2021).
 -/
@@ -125,8 +125,9 @@ set_option linter.missingDocs true
 def IsWallSupportedAt (sol : VorticityStreamFields) (ρ t : ℝ) : Prop :=
   ∀ x : ℝ^2, 0 ≤ x 1 → ρ ≤ ‖x‖ → sol.temperature x t = 0 ∧ sol.vorticity x t = 0
 
-/-- **The physical axisymmetric Euler system near the wall**, Part I (6.7) in the wall
-coordinates: classical regularity, `θ_t + u · ∇θ = 0` and `ω_t + u · ∇ω = θ_x / r⁴` on the
+/-- **The physical equations in wall coordinates**, Part I (6.7) for the inviscid, unforced 3D
+axisymmetric Euler equations with swirl in a periodic cylinder with a solid wall:
+classical regularity, `θ_t + u · ∇θ = 0` and `ω_t + u · ∇ω = θ_x / r⁴` on the
 central cell, with `r = 1 - y` and `u = (-φ_y + φ / r, φ_x)`, and `φ` the stream function of the
 cell at the scale `1`. This is the rescaled system (6.13) at the constant scale `1` with zero
 rates. -/
@@ -200,7 +201,7 @@ structure IsWallParticleField (sol : VorticityStreamFields) (v : ℝ → ℝ^2 �
   eq_velocity : ∀ t ∈ lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ < 1 / 4 →
     v t x = rescaledVelocity 1 (fun q ↦ sol.streamFunction q t) x
 
-/-- **Local well-posedness of axisymmetric Euler near the wall** (the interface).
+/-- **Local existence, uniqueness and continuation in the wall reflection class.**
 
 * Existence: data `ω₀ ∈ C^{k,α}`, `θ₀ ∈ C^{k+1,α}`, `k ≥ 2`, `α ∈ (0, 1)`, in the reflection class
   and supported in the half-disk of radius `ρ₀ < 1/16`, have a solution on a life span

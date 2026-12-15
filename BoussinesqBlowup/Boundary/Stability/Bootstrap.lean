@@ -7,6 +7,7 @@ Authors: BlowupZoo Team
 module
 
 public import BoussinesqBlowup.Boundary.Stability.FarFieldGlue
+public import BoussinesqBlowup.Boundary.Stability.RemainderTables
 public import BoussinesqBlowup.Boundary.Stability.DecayingWeights
 public import BoussinesqBlowup.Boundary.Stability.GrowingWeights
 public import BoussinesqBlowup.Boundary.Stability.ScalarComponents
@@ -26,11 +27,11 @@ bootstrap for all histories with these properties (step 4 of the outline, the bo
 
 ## The idea
 
-Chen and Hou close the nonlinear stability estimate (Part I, Section 5.10, (5.121)-(5.122)) by
+Chen and Hou close the nonlinear stability estimate (Part I, Section 5.9.4, (5.122)-(5.123)) by
 Lemma A.2 for the sixteen components of `E₄` (`EnergyComponent`), each a solution of its transport
-equation or ODE with a damping and a forcing: the weighted modified system (5.103)-(5.106) for
+equation or ODE with a damping and a forcing: the weighted modified system (5.104)-(5.107) for
 the decaying, axis and growing weights, the two-point equations of Lemma 2.4 for the Hölder
-seminorms, and the ODEs (5.68), (5.78), (5.79) of the six scalars. Appendix D.1 bounds the
+seminorms, and the ODEs (5.68), (5.79), (5.80) of the six scalars. Appendix D.1 bounds the
 forcing of each component by a budget that is at most `d E_* - λ E_*` under the bootstrap
 assumption. This module assembles these budgets from the estimates of Part I, Section 5 and the
 certificate bundle.
@@ -58,9 +59,9 @@ six scalar budgets and zero; the margin is `ε₀ = λ E_*` with `λ > 0` from `
   strain pairings (definition).
 * `energy₄_lt_of_bootstrap_of_pos`: Lemma A.2 for `E₄` with the equations of the components
   required only at positive times (all histories, dampings, forcings and budgets).
-* `FrozenProfile.Spec.energy₄_lt_of_isBootstrapState`: **the bootstrap (5.122)**: if the
+* `FrozenProfile.Spec.energy₄_lt_of_isBootstrapState`: **the bootstrap (5.123)**: if the
   components solve their equations at positive times, `E₄` is continuous with `E₄(0) < E_*`, and
-  the state satisfies `IsBootstrapState` with the coefficient bounds (5.88) whenever the running
+  the state satisfies `IsBootstrapState` with the coefficient bounds (5.89) whenever the running
   maximum of `E₄` is below `E_*`, then `E₄ < E_*` on `[0, T]` (all profiles with `P.Spec`, all
   finite-rank data and budgets with `Certificates P D B`, all histories with these properties).
 
@@ -98,17 +99,17 @@ the bundle without a state (`Certificates.componentBudget_le`). For 3D Euler, th
 
 The hypotheses of the bootstrap are not proved here: the equations of the components along
 characteristics, the continuity of `E₄`, and the bootstrap state with the coefficient bounds
-(5.88) under the bootstrap assumption. For a split of an admissible history they are proved in
+(5.89) under the bootstrap assumption. For a split of an admissible history they are proved in
 the modules named above. The inequalities between budgets and dampings are hypotheses: the
-bootstrap reads the fields `scalar` and `residual` of `NumericalBounds`, the fields `velocity`,
-`velocityRemainder` and `nonlocalBound` of `VelocityEstimates`, and the other fields through the
-theorems of the bundle named above and `Certificates.strain` and `Certificates.spaceTime`. No
-budget and no table is computed.
+bootstrap reads the fields `scalar` and `residual` of `NumericalBounds`, the field `velocity` of
+`VelocityEstimates`, and the other fields through the theorems of the bundle named above,
+`Certificates.velocityRemainder` (`Stability/RemainderTables.lean`), `Certificates.strain` and
+`Certificates.spaceTime`. No budget and no table is computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5, (5.121)-(5.122),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5, (5.122)-(5.123),
   Lemma A.2 and Appendix D.1.
 -/
 
@@ -166,7 +167,7 @@ def componentDamping : (c : EnergyComponent) → c.Point → ℝ → ℝ
       (if B.stability.holderBase i q.1 q.2 then q.1 else q.2) q.1 q.2
   | .scalar k => fun _ _ ↦ P.scalarDamping B.strainDamping k
 
-/-- The forcings `B_k` of the six scalar ODEs at time `t` (Part I (5.68), (5.78), (5.79)), for the
+/-- The forcings `B_k` of the six scalar ODEs at time `t` (Part I (5.68), (5.79), (5.80)), for the
 histories `W₁`, `W`, the finite-rank part `Ŵ₂`, the residual operator `R`, the streams `ψ₁`, `ψ`,
 and the derivative `k'` and jumps `J` of the strain kernels of the modes. -/
 def scalarForcing (W₁ W W₂ R : ℝ → PerturbationState) (ψ₁ ψ : ℝ → ℝ^2 → ℝ)
@@ -189,7 +190,7 @@ def scalarForcing (W₁ W W₂ R : ℝ → PerturbationState) (ψ₁ ψ : ℝ �
       P.nonlinearFunctional (W t) 0]
 
 /-- The forcings of the sixteen components of `E₄`: the weighted forcing of the modified system
-(5.104)-(5.106) for the one-point components, the two-point forcing of Lemma 2.4 for the Hölder
+(5.105)-(5.107) for the one-point components, the two-point forcing of Lemma 2.4 for the Hölder
 components with the velocity `U` of the transport `b_N + U` and the forcings `RH j` of
 `∂ₜW₁ⱼ + (b_N + U)·∇W₁ⱼ = d^N_j W₁ⱼ + RH j`, and `scalarForcing` for the scalars. -/
 def componentForcing (W₁ W W₂ R : ℝ → PerturbationState) (ψ₁ ψ : ℝ → ℝ^2 → ℝ)
@@ -223,22 +224,13 @@ def budgetBound : ℝ :=
   max (max B.stability.offDiagonalBound (Finset.univ.sup' Finset.univ_nonempty
     (P.scalarBudget B.scalar))) 0
 
-/-- **The state of the bootstrap at one time**: the split state, the domination of the forcing
-tables on the quadrant, the nonlinear Hölder bound (D.14) with the gap-rate change on the ordered
-pairs, for the velocity `U` and the Hölder forcings `RH`, and the regularity of the four strain
-pairings of (5.68) and (5.78). -/
-structure IsBootstrapState (W₁ W W₂ R : PerturbationState) (ψ₁ ψ : ℝ^2 → ℝ) (U : ℝ^2 → ℝ^2)
-    (RH : Fin 3 → ℝ^2 → ℝ) : Prop where
+/-- The facts used by the seven one-point and six scalar rows at one bootstrap time.
+No estimate of the two-point forcing or its change of damping enters these rows. -/
+structure IsOnePointState (W₁ W W₂ R : PerturbationState) (ψ₁ ψ : ℝ^2 → ℝ) : Prop where
   /-- The split state. -/
   split : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ
   /-- The forcing tables dominate on the quadrant. -/
   dominates : ∀ x ∈ quadrant, B.forcing.Dominates P D.approx W₂ R ψ x
-  /-- The nonlinear Hölder bound (D.14) on the ordered pairs. -/
-  holder : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
-    (holderScale j : ℝ) * |P.holderNonlinearForcing j U
-      (fun y ↦ W₁.component j y * holderWeight j y)
-      (fun y ↦ RH j y - (P.modifiedBadTerm D.approx W₁ ψ₁).component j y) x z| ≤
-        B.stability.nonlinearHolder j x z
   /-- The pairing of `ω₁` with `χ_ode f_*` is regular. -/
   strainCutoffOmega : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ odeCutoff 0
   /-- The pairing of `η₁` with `χ_ode f_*` is regular. -/
@@ -248,9 +240,55 @@ structure IsBootstrapState (W₁ W W₂ R : PerturbationState) (ψ₁ ψ : ℝ^2
   /-- The pairing of `η₁` with `f_*` is regular. -/
   strainEta : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ 1 1
 
+/-- **The state of the bootstrap at one time**: the split state, the domination of the forcing
+tables on the quadrant, the nonlinear Hölder bound (D.14) with the gap-rate change on the ordered
+pairs, for the velocity `U` and the Hölder forcings `RH`, and the regularity of the four strain
+pairings of (5.68) and (5.79). -/
+structure IsBootstrapState (W₁ W W₂ R : PerturbationState) (ψ₁ ψ : ℝ^2 → ℝ) (U : ℝ^2 → ℝ^2)
+    (RH : Fin 3 → ℝ^2 → ℝ) : Prop where
+  /-- The one-point estimates and strain pairings in the same state. -/
+  toIsOnePointState : P.IsOnePointState D B W₁ W W₂ R ψ₁ ψ
+  /-- The nonlinear Hölder bound (D.14) on the ordered pairs. -/
+  holder : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
+    (holderScale j : ℝ) * |P.holderNonlinearForcing j U
+      (fun y ↦ W₁.component j y * holderWeight j y)
+      (fun y ↦ RH j y - (P.modifiedBadTerm D.approx W₁ ψ₁).component j y) x z| ≤
+        B.stability.nonlinearHolder j x z
+
 /-! ### The bootstrap -/
 
 variable {P D B}
+
+section
+
+variable {W₁ W W₂ R : PerturbationState} {ψ₁ ψ : ℝ^2 → ℝ} {U : ℝ^2 → ℝ^2}
+  {RH : Fin 3 → ℝ^2 → ℝ} (self : P.IsBootstrapState D B W₁ W W₂ R ψ₁ ψ U RH)
+
+@[inherit_doc IsOnePointState.split]
+abbrev IsBootstrapState.split :=
+  self.toIsOnePointState.split
+
+@[inherit_doc IsOnePointState.dominates]
+abbrev IsBootstrapState.dominates :=
+  self.toIsOnePointState.dominates
+
+@[inherit_doc IsOnePointState.strainCutoffOmega]
+abbrev IsBootstrapState.strainCutoffOmega :=
+  self.toIsOnePointState.strainCutoffOmega
+
+@[inherit_doc IsOnePointState.strainCutoffEta]
+abbrev IsBootstrapState.strainCutoffEta :=
+  self.toIsOnePointState.strainCutoffEta
+
+@[inherit_doc IsOnePointState.strainOmega]
+abbrev IsBootstrapState.strainOmega :=
+  self.toIsOnePointState.strainOmega
+
+@[inherit_doc IsOnePointState.strainEta]
+abbrev IsBootstrapState.strainEta :=
+  self.toIsOnePointState.strainEta
+
+end
 
 /-- The scalar budgets are within the common bound. -/
 theorem scalarBudget_le_budgetBound (k : Fin 6) : P.scalarBudget B.scalar k ≤ P.budgetBound D B :=
@@ -261,13 +299,81 @@ theorem scalarBudget_le_budgetBound (k : Fin 6) : P.scalarBudget B.scalar k ≤ 
 theorem offDiagonalBound_le_budgetBound : B.stability.offDiagonalBound ≤ P.budgetBound D B :=
   (le_max_left _ _).trans (le_max_left _ _)
 
-/-- **The bootstrap (5.122) from the certificate bundle.** Let `W₁`, `W`, `Ŵ₂`, `R`, `ψ₁`, `ψ`,
+/-- Every non-Hölder component satisfies its cap and its damping margin using only the
+one-point state and the coefficient bounds. Both forms of the two-point equation can thus
+use the same thirteen rows. -/
+theorem Spec.component_budget_of_onePointState (hP : P.Spec) (C : Certificates P D B)
+    {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {U : ℝ → ℝ^2 → ℝ^2}
+    {RH : Fin 3 → ℝ^2 → ℝ → ℝ} {k' : D.Mode → ℝ → ℝ} {J : D.Mode → ℝ} {T : ℝ}
+    (hk' : ∀ m, k' m =ᵐ[volume.restrict (Ioi 0)] deriv (D.kernel none m))
+    (hJ : ∀ m, J m = strainAtOrigin (D.jump m).omega)
+    (hstate : ∀ t ∈ Icc 0 T, runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t <
+        ENNReal.ofReal energyThreshold →
+      P.IsOnePointState D B (W₁ t) (W t) (W₂ t) (R t) (ψ₁ t) (ψ t) ∧
+        ∀ m, ∀ s ∈ Icc 0 t, |D.coefficient P (W₁ s) (W s) m| ≤
+          B.spaceTime.coefficient m * energyThreshold)
+    {t : ℝ} (ht : t ∈ Icc 0 T) (hmax : runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t <
+      ENNReal.ofReal energyThreshold) (c : EnergyComponent) (hn : ∀ j, c ≠ .holder j)
+    (p : c.Point) (hp : p ∈ c.domain) :
+    c.scale * |P.componentForcing D B W₁ W W₂ R ψ₁ ψ U RH k' J c p t| ≤
+        P.componentBudget D B c p t ∧
+      P.componentBudget D B c p t ≤ P.budgetBound D B ∧
+      P.componentBudget D B c p t ≤ P.componentDamping D B c p t * energyThreshold -
+        B.rate * energyThreshold := by
+  have hI := C.inequality hP
+  have hε : streamStrain P.poissonErrorStream = P.poissonStrain :=
+    hP.streamStrain_poissonErrorStream.trans hP.poissonStrain_eq.symm
+  -- under the bootstrap assumption the state is split and the forcing tables dominate
+  have hsplit : ∀ t ∈ Icc 0 T, runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t <
+      ENNReal.ofReal energyThreshold →
+      IsSplitState P D.approx (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧
+        ∀ x ∈ quadrant, B.forcing.Dominates P D.approx (W₂ t) (R t) (ψ t) x :=
+    fun t ht h ↦ ⟨(hstate t ht h).1.split, (hstate t ht h).1.dominates⟩
+  -- the three inequalities of the one-point components: decaying, axis and growing weights
+  have hdec := decayBudget hI C.residual C.decayingWeight C.velocityRemainder hε
+    hsplit
+  have hax := axisBudget hI C.residual C.decayingWeight C.velocityRemainder hε hsplit
+  have hgr := growBudget hI C.residual C.growingWeight C.velocityRemainder hε hsplit
+  have hoff := offDiagonalBound_le_budgetBound (P := P) (D := D) (B := B)
+  have hE₄ : energy₄ (W₁ t) (W t) ≤ ENNReal.ofReal energyThreshold :=
+    (le_iSup₂ (f := fun s (_ : s ∈ Icc 0 t) ↦ energy₄ (W₁ s) (W s)) t ⟨ht.1, le_rfl⟩).trans
+      hmax.le
+  obtain ⟨hS, hC⟩ := hstate t ht hmax
+  -- the budgets of the tables are at most the off-diagonal bound, so at most `M`; then the scalars
+  cases c with
+  | decay i =>
+    obtain ⟨h₁, h₂, h₃⟩ := hdec t ht hmax i p hp
+    exact ⟨h₁, h₂.trans hoff, h₃⟩
+  | axis =>
+    obtain ⟨h₁, h₂, h₃⟩ := hax t ht hmax p hp
+    exact ⟨h₁, h₂.trans hoff, h₃⟩
+  | grow i =>
+    obtain ⟨h₁, h₂, h₃⟩ := hgr t ht hmax i p hp
+    exact ⟨h₁, h₂.trans hoff, h₃⟩
+  | holder i => exact (hn i rfl).elim
+  | scalar k =>
+    refine ⟨?_, scalarBudget_le_budgetBound k, P.scalarBudget_le C.scalar k⟩
+    simp only [EnergyComponent.scale, componentForcing, componentBudget]
+    fin_cases k
+    · exact hP.abs_scalarForcing_zero_le_of_certificates C.residual C.strain C.velocityRemainder
+        hS.split hS.dominates hE₄ hS.strainCutoffOmega
+    · exact hP.abs_scalarForcing_one_le_of_certificates C.residual C.strain C.velocityRemainder
+        hS.split hS.dominates hE₄ hS.strainCutoffEta
+    · exact hP.abs_scalarForcing_two_le_of_certificates C.residual C.strain C.spaceTime
+        C.coefficient_nonneg C.velocityRemainder ht.1 hS.split hS.dominates hE₄ hS.strainOmega
+        hk' hJ hC
+    · exact hP.abs_scalarForcing_three_le_of_certificates C.residual C.strain
+        C.velocityRemainder hS.split hS.dominates hE₄ hS.strainEta
+    · exact P.abs_scalarForcing_four_le B.scalar ((scalarEnergy_le_energy₄ _ _).trans hE₄)
+    · exact P.abs_scalarForcing_five_le B.scalar ((scalarEnergy_le_energy₄ _ _).trans hE₄)
+
+/-- **The bootstrap (5.123) from the certificate bundle.** Let `W₁`, `W`, `Ŵ₂`, `R`, `ψ₁`, `ψ`,
 `U`, `RH` be histories on `[0, T]` such that the sixteen components of `E₄` solve their equations
 with the dampings `componentDamping` and the forcings `componentForcing` on `[ε, T]` for every
 `ε ∈ (0, T]`, `t ↦ E₄(W₁(t), W(t))` is continuous with `E₄(0) < E_*`, `ω₁` is odd in `x₁` with the
 half-plane stream `ψ₁`, `k'` and `J` are the derivative and the jumps of the strain kernels of the
 modes, and whenever the running maximum of `E₄` is below `E_*` the state is a bootstrap state
-and the coefficients of the modes obey (5.88) on `[0, t]`. Then `E₄ < E_*` on `[0, T]`. Here the
+and the coefficients of the modes obey (5.89) on `[0, t]`. Then `E₄ < E_*` on `[0, T]`. Here the
 final inequalities and the scalar inequalities of the bundle are applied to a solution:
 `SplitHistory.IsSplit.energy_lt` is this theorem for a split of an admissible history. Proof:
 Lemma A.2 in the form `energy₄_lt_of_bootstrap_of_pos`, with the margin `ε₀ = λ E_*` and the
@@ -293,65 +399,26 @@ theorem Spec.energy₄_lt_of_isBootstrapState (hP : P.Spec) (C : Certificates P 
         ∀ m, ∀ s ∈ Icc 0 t, |D.coefficient P (W₁ s) (W s) m| ≤
           B.spaceTime.coefficient m * energyThreshold) :
     ∀ t ∈ Icc 0 T, energy₄ (W₁ t) (W t) < ENNReal.ofReal energyThreshold := by
-  have hI := C.inequality
-  have hε : streamStrain P.poissonErrorStream = P.poissonStrain :=
-    hP.streamStrain_poissonErrorStream.trans hP.poissonStrain_eq.symm
-  have hstar : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
-  -- under the bootstrap assumption the state is split and the forcing tables dominate
-  have hsplit : ∀ t ∈ Icc 0 T, runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t <
-      ENNReal.ofReal energyThreshold →
-      IsSplitState P D.approx (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧
-        ∀ x ∈ quadrant, B.forcing.Dominates P D.approx (W₂ t) (R t) (ψ t) x :=
-    fun t ht h ↦ ⟨(hstate t ht h).1.split, (hstate t ht h).1.dominates⟩
-  -- the three inequalities of the one-point components: decaying, axis and growing weights
-  have hdec := decayBudget hI C.residual C.decayingWeight C.velocityRemainder C.nonlocalBound hε
-    hsplit
-  have hax := axisBudget hI C.residual C.decayingWeight C.velocityRemainder hε hsplit
-  have hgr := growBudget hI C.residual C.growingWeight C.velocityRemainder hε hsplit
   -- and of the Hölder components, from the nonlinear Hölder bound of the bootstrap state
-  have hho (j : Fin 3) := FrozenProfile.holder_budget (P := P) hI C.holderLinear C.velocity
+  have hho (j : Fin 3) := FrozenProfile.holder_budget (P := P) (C.inequality hP)
+    C.holderLinear C.velocity
     (W := W) (j := j) (U := U) (R := RH j) hodd hψ₁ fun t ht h ↦ (hstate t ht h).1.holder j
   have hoff := offDiagonalBound_le_budgetBound (P := P) (D := D) (B := B)
   -- Lemma A.2 with the margin `ε₀ = λ E_*` and the common bound `M` of the budgets
   refine energy₄_lt_of_bootstrap_of_pos (damp := P.componentDamping D B)
     (forcing := P.componentForcing D B W₁ W W₂ R ψ₁ ψ U RH k' J)
     (budget := P.componentBudget D B) (ε₀ := B.rate * energyThreshold)
-    (M := P.budgetBound D B) hsol hE ?_ (mul_pos C.scalar.rate_pos hstar) (le_max_right _ _) h0
+    (M := P.budgetBound D B) hsol hE ?_ (mul_pos C.scalar.rate_pos energyThreshold_pos)
+    (le_max_right _ _) h0
   -- it remains to check the inequalities of each component at a time with the assumption
   intro t ht hmax c p hp
-  have hE₄ : energy₄ (W₁ t) (W t) ≤ ENNReal.ofReal energyThreshold :=
-    (le_iSup₂ (f := fun s (_ : s ∈ Icc 0 t) ↦ energy₄ (W₁ s) (W s)) t ⟨ht.1, le_rfl⟩).trans
-      hmax.le
-  obtain ⟨hS, hC⟩ := hstate t ht hmax
-  -- the budgets of the tables are at most the off-diagonal bound, so at most `M`; then the scalars
-  cases c with
-  | decay i =>
-    obtain ⟨h₁, h₂, h₃⟩ := hdec t ht hmax i p hp
+  by_cases hh : ∃ j, c = .holder j
+  · obtain ⟨j, rfl⟩ := hh
+    obtain ⟨h₁, h₂, h₃⟩ := hho j t ht hmax p hp
     exact ⟨h₁, h₂.trans hoff, h₃⟩
-  | axis =>
-    obtain ⟨h₁, h₂, h₃⟩ := hax t ht hmax p hp
-    exact ⟨h₁, h₂.trans hoff, h₃⟩
-  | grow i =>
-    obtain ⟨h₁, h₂, h₃⟩ := hgr t ht hmax i p hp
-    exact ⟨h₁, h₂.trans hoff, h₃⟩
-  | holder i =>
-    obtain ⟨h₁, h₂, h₃⟩ := hho i t ht hmax p hp
-    exact ⟨h₁, h₂.trans hoff, h₃⟩
-  | scalar k =>
-    refine ⟨?_, scalarBudget_le_budgetBound k, P.scalarBudget_le C.scalar k⟩
-    simp only [EnergyComponent.scale, componentForcing, componentBudget]
-    fin_cases k
-    · exact hP.abs_scalarForcing_zero_le_of_certificates C.residual C.strain C.velocityRemainder
-        hS.split hS.dominates hE₄ hS.strainCutoffOmega
-    · exact hP.abs_scalarForcing_one_le_of_certificates C.residual C.strain C.velocityRemainder
-        hS.split hS.dominates hE₄ hS.strainCutoffEta
-    · exact hP.abs_scalarForcing_two_le_of_certificates C.residual C.strain C.spaceTime
-        C.coefficient_nonneg C.velocityRemainder ht.1 hS.split hS.dominates hE₄ hS.strainOmega
-        hk' hJ hC
-    · exact hP.abs_scalarForcing_three_le_of_certificates C.residual C.strain
-        C.velocityRemainder hS.split hS.dominates hE₄ hS.strainEta
-    · exact P.abs_scalarForcing_four_le B.scalar ((scalarEnergy_le_energy₄ _ _).trans hE₄)
-    · exact P.abs_scalarForcing_five_le B.scalar ((scalarEnergy_le_energy₄ _ _).trans hE₄)
+  · exact hP.component_budget_of_onePointState C hk' hJ (fun s hs hm ↦
+      ⟨(hstate s hs hm).1.toIsOnePointState, (hstate s hs hm).2⟩) ht hmax c
+      (fun j hj ↦ hh ⟨j, hj⟩) p hp
 
 end FrozenProfile
 

@@ -47,9 +47,8 @@ history and the time, and the difference `Ω(ω̂₂) - ω̂₂` of the main sou
 
 * `exists_finiteRankVelocity_expansion`: the expansion above, with `|s| ≤ K δ`, `|C_l m| ≤ K δ`,
   the bound `K δ |x₀| |x|²` of the horizontal component and the Hölder increments of the
-  gradient (all profiles with `P.Spec`, all data and budgets with the bundle and the vorticity
-  budgets of the modes, all cutoffs and histories; `K` and the threshold are chosen before `ν`,
-  `δ`, the history and the time).
+  gradient (all profiles with `P.Spec`, all data and budgets with the bundle, all cutoffs and
+  histories; `K` and the threshold are chosen before `ν`, `δ`, the history and the time).
 * `IsHalfPlaneStream.exists_abs_partialDeriv_le`: for `R₀ > 0` there is `C` such that the second
   and third derivatives of every half-plane stream of a `C²` vorticity, odd in `x₀`, vanishing
   on the closed upper half-plane beyond `R₀` and with `C^{1,1/2}` norm `N` there, are at most
@@ -68,7 +67,7 @@ The expansion of a rescaled stream against a half-plane stream and its increment
 Biot-Savart law in `PDE/Fluid/HalfPlaneSystem/BiotSavartLaw.lean`. The bounds of `Ŵ₂` are
 `SplitHistory.exists_finiteRankPart_iteratedFDeriv_le` and
 `SplitHistory.exists_finiteRankPart_omega_le` (`FiniteRankSpan.lean`), its weighted class
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`), and the strain
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`), and the strain
 difference `exists_abs_modeStrain_sub_le` (`ResidualJets.lean`).
 
 `exists_finiteRankVelocity_expansion` is used by `FiniteRankNonlocalVelocity.lean` (the near
@@ -79,13 +78,12 @@ bounds of the centred velocity difference), `FiniteRankVelocityStrain.lean` and
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis of the
-expansion, with `P.Spec` and the bundle. The constants are not computed.
+`P.Spec` and the bundle are hypotheses of the expansion. The constants are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.92), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.92), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -480,20 +478,19 @@ private theorem modeStream_facts (C : Certificates P D B) {χ : ℝ → ℝ} {ν
   exact ⟨hψF, hodd, hsupp, hψF.isJetStream_of_eq_zero hreg3 hodd hR hsupp⟩
 
 /-- **The second-order expansion of the velocities of the finite-rank part near the origin**,
-Part I, Section 6.4.9: from `P.Spec`, the certificate bundle and the vorticity budgets of the modes
-there are `K ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and every time of the bootstrap
-premise, the 3D velocity `u` of `φ₂ = φ - φ₁` and the planar velocity `u_2D` of `ψ₂` satisfy, at
-every `x` with `x₁ > 0` and `|x| < 1/2`, with `s = -φ₂,xy(0) - c_ω(ψ₂)` and `m = φ₂,xy(0)`:
-the gradient of `u - u_2D - s (x₀, -x₁) - (0, (C_l m/2) x₁²)` is at most `K δ |x|²` and the
-difference itself at most `K δ |x|³`, its horizontal component at most `K δ |x₀| |x|²` (it vanishes
-on the axis); moreover `|s| ≤ K δ` (`exists_abs_modeStrain_sub_le`) and `|C_l m| ≤ K δ`. The error
-source `Ω(ω̂₂) - ω̂₂` is `O(δ)` in `X₁` (the
-estimate of the field `modeSource`), and the planar stream of `ω̂₂` has uniformly bounded second
-and third derivatives (`IsHalfPlaneStream.exists_abs_partialDeriv_le` with the uniform `C^{4,1}`
-bounds of `Ŵ₂`). The comparisons of `Ŵ₂` near the origin, where the weights are singular, rest on
-this expansion. -/
+Part I, Section 6.4.9: from `P.Spec` and the certificate bundle there are `K ≥ 0` and `ν₁ ≥ 1` such
+that for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and every time of the bootstrap premise, the 3D velocity `u` of
+`φ₂ = φ - φ₁` and the planar velocity `u_2D` of `ψ₂` satisfy, at every `x` with `x₁ > 0` and
+`|x| < 1/2`, with `s = -φ₂,xy(0) - c_ω(ψ₂)` and `m = φ₂,xy(0)`: the gradient of
+`u - u_2D - s (x₀, -x₁) - (0, (C_l m/2) x₁²)` is at most `K δ |x|²` and the difference itself at
+most `K δ |x|³`, its horizontal component at most `K δ |x₀| |x|²` (it vanishes on the axis);
+moreover `|s| ≤ K δ` (`exists_abs_modeStrain_sub_le`) and `|C_l m| ≤ K δ`. The error source
+`Ω(ω̂₂) - ω̂₂` is `O(δ)` in `X₁` (the estimate of the field `modeSource`), and the planar stream of
+`ω̂₂` has uniformly bounded second and third derivatives
+(`IsHalfPlaneStream.exists_abs_partialDeriv_le` with the uniform `C^{4,1}` bounds of `Ŵ₂`). The
+comparisons of `Ŵ₂` near the origin, where the weights are singular, rest on this expansion. -/
 theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
       |-(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (fun w ↦ S.stream t w - S.remainderStream t w))) 0 -
@@ -562,14 +559,14 @@ theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D 
   have hL0 : 0 ≤ L := le_max_right _ _
   obtain ⟨CS, hCS, hSb⟩ := IsHalfPlaneStream.exists_abs_partialDeriv_le
     (R₀ := 2 * L + 1) (by positivity)
-  obtain ⟨CV, ν₀, hν₀, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₀, hν₀, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 1 (2 * (1 + L) / min (min νw νE) (min νI 1))) (le_max_left _ _)
   have hν₀1 : 1 ≤ ν₀ := (le_max_left _ _).trans hν₀
   obtain ⟨K₄, ν₁, hK₄, hν₀₁, hreg4⟩ := SplitHistory.exists_finiteRankPart_iteratedFDeriv_le
     (χ := χ) (ν₂ := ν₂) hP C hν₀1
   have hν₁1 : 1 ≤ ν₁ := hν₀1.trans hν₀₁
   obtain ⟨Ks, νs, hKs, hν₁s, hstrain⟩ :=
-    exists_abs_modeStrain_sub_le hP C hV (χ := χ) (ν₂ := ν₂) hν₁1
+    exists_abs_modeStrain_sub_le hP C (χ := χ) (ν₂ := ν₂) hν₁1
   set M := max CV 0 with hMdef
   have hM0 : 0 ≤ M := le_max_right _ _
   set N := 2 * K₄ with hNdef
@@ -598,7 +595,7 @@ theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D 
     have h := hδ₀.trans (inv_anti₀ (by positivity) ((le_max_right _ _).trans hν₀))
     rw [inv_div, le_div_iff₀ (by positivity)] at h
     rw [hA]; linarith
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν₀ν hδ₀
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν₀ν hδ₀
   obtain ⟨-, -, -, hcS', -, -, -⟩ := hS.remainder_omega_mem_weighted hP C hν0 ht.mem hEt
   obtain ⟨hIS₂, h₂⟩ := hS.isSupportedRescaledStream_finiteRankPart hP C hν0 ht.mem hEt
   set c := S.scale t with hcdef
@@ -628,12 +625,9 @@ theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D 
   have hψf : IsHalfPlaneStream f (S.modeStream t) :=
     hψF.congr_vorticity fun x hx ↦ h₂ x (le_of_lt hx)
   -- the second and third derivatives of `ψ₂`
-  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
-    intro s hs k
-    refine (ht.nonlinear_lt s (Ico_subset_Icc_self hs) k).trans_le ?_
-    have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    simpa [nonlinearModeBound] using h
+  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k :=
+    fun s hs k ↦ ht.nonlinear_lt s (Ico_subset_Icc_self hs) k
   obtain ⟨hC4, hbd4, -⟩ := hreg4 ν hν δ hδ S hS t ht.mem ht.energy_lt hmode 0
   have hb2 : ∀ k ≤ 2, ∀ x : ℝ^2, 0 ≤ x 1 → ‖iteratedFDeriv ℝ k ω₂ x‖ ≤ K₄ :=
     fun k hk x hx ↦ hbd4 k (by omega) x hx

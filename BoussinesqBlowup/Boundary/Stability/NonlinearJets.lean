@@ -28,7 +28,7 @@ system, Part I, Section 5.8; question `bb-steps`).
 
 ## The idea
 
-Part I, Section 5.8, after (5.99b), uses `D²ᵢ B_op,ᵢ(U, (ω, η, ξ))(0) = U_x(0) Vᵢ` with
+Part I, Section 5.8, after (5.100b), uses `D²ᵢ B_op,ᵢ(U, (ω, η, ξ))(0) = U_x(0) Vᵢ` with
 `V = (ω_xy(0), η_xy(0), ξ_xx(0))`, so that the modified nonlinearity `Ñᵢ = Iᵢ - D²ᵢIᵢ(0) f_{χ,i}`,
 `I = B_op(U, W)`, is `B_op(U, W) - U_x(0) D²W(0) f_χ`. The jets are the interior limits
 `originJet` of the second derivatives. Two inputs of that identity are proved here.
@@ -85,7 +85,7 @@ this module. The symmetry of the state and `∂ₓω(0) = ∂ₓη(0) = 0` are h
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.8, (5.99).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.8, (5.100).
 -/
 
 @[expose] public noncomputable section

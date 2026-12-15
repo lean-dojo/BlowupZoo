@@ -23,8 +23,9 @@ the wall is singular on the axis. Which coefficient does the local theory near t
 
 ## The idea
 
-In the wall coordinates `(x, y) = (z, 1 - r)` the vorticity equation of the axisymmetric Euler
-equations near the wall is forced by `r⁻⁴ ∂ₓθ`, `r = 1 - y`. The coefficient `r⁻⁴` is singular
+In the inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder with
+a solid wall, the swirl supplies a source for the vorticity; it is not an external force. In wall
+coordinates `(x, y) = (z, 1 - r)` this source is `r⁻⁴ ∂ₓθ`. The coefficient `r⁻⁴` is singular
 on the axis `y = 1`; the local theory only uses it near the support of the data. The forcing
 coefficient of the wall is
 

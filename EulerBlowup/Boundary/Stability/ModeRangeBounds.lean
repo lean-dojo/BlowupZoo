@@ -12,6 +12,7 @@ public import EulerBlowup.Boundary.Velocity.SourceBounds
 public import BoussinesqBlowup.Boundary.Stability.NonlinearVanishing
 public import PDE.Analysis.Calculus.Taylor.Quadratic
 public import BoussinesqBlowup.Boundary.Stability.HolderEstimate
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
 
 /-!
 # The ranges of the linear modes in the weights of `E_{4,m}` (the field `modeRange`)
@@ -43,8 +44,10 @@ or decay hypothesis. The hypotheses on the approximate space-time solutions
   (`IsComponentBounded.abs_mul_axisWeight_le`, which needs neither parity nor continuity);
 * the solution `F̂_m(0)` is `C⁴`, vanishes on the closed upper half-plane outside the box of the
   modes, is odd in `x₀` or vanishes on the axis, and vanishes to third order at the origin, since
-  the mismatch and the range do (`SpaceTimeSpec.initial_vanishes`,
-  `VelocityApproximation.IsRegular`). Its jets of order at most two therefore vanish
+  it has the jets of the range (`SpaceTimeCertificates.vanishesToOrder_solution_zero`, from the
+  amplitudes of its second correction at time zero) and these vanish
+  (`FrozenProfile.Spec.originJet_modeRange_eq_zero`, from `VelocityApproximation.IsRegular`).
+  Its jets of order at most two therefore vanish
   (`VanishesToOrder.iteratedFDeriv_eq_zero`, a Taylor expansion along rays), so
   `|F̂_m(0)(x)| ≤ δ x₀ |x|²` near the origin, which every sup weight absorbs
   (`exists_abs_mul_le_of_jets`).
@@ -53,7 +56,7 @@ or decay hypothesis. The hypotheses on the approximate space-time solutions
 
 * `exists_abs_modeRange_mul_le`: the field `modeRange` of `OnePointComparisons`. There is `K ≥ 0`
   with `|F̄ᵢⱼ| φⱼ ≤ K`, `|F̄ᵢⱼ| φ_{g,j} ≤ K` and `|F̄ᵢ,ω| φ₄ ≤ K` on the quadrant for all `i`, `j`
-  (all profiles, data and budgets with the bundle).
+  (all profiles with `P.Spec`, data and budgets with the bundle).
 * `exists_holder_modeRange_le`: there is `M ≥ 0` that bounds the two-point quotients
   `|F̄ᵢⱼ ψⱼ (x) - F̄ᵢⱼ ψⱼ (z)| gⱼ(x - z)` on the quadrant (the same scope).
 * `VanishesToOrder.iteratedFDeriv_eq_zero`: a `C²` function that is `O(|x|³)` at the origin on
@@ -66,12 +69,15 @@ or decay hypothesis. The hypotheses on the approximate space-time solutions
 ## Relations
 
 The module takes from the bundle the theorem `Certificates.spaceTime` (regularity, parity,
-support, the vanishing of the initial mismatch and its norms) and the field `approximation` of
-`FiniteRankData.Spec` (the ranges vanish to third order). The bounds of the weights on a disc,
-`exists_decayWeight_le`, `exists_growWeight_le`, `exists_axisWeight_le`, the Taylor bound
-`abs_le_and_norm_fderiv_le_of_vanishing` and the Hölder bound `exists_holder_sub_le` are in
-`BoussinesqBlowup/Boundary/Analysis/EnergyContinuity.lean`. The axis weight of a function
-bounded in `X₁` is `IsComponentBounded.abs_mul_axisWeight_le` (`AxisBounds.lean`).
+support, the jets at time zero and the norms of the initial mismatch, with
+`SpaceTimeCertificates.vanishesToOrder_solution_zero` of `FiniteRank/Corrections.lean`) and the
+field `approximation` of `FiniteRankData.Spec` (the ranges vanish to third order, so their jets
+vanish: `FrozenProfile.Spec.originJet_modeRange_eq_zero`, `Stability/JetDefect.lean`). The bounds
+of the weights on a disc, `exists_decayWeight_le`, `exists_growWeight_le`, `exists_axisWeight_le`,
+the Taylor bound `abs_le_and_norm_fderiv_le_of_vanishing` and the Hölder bound
+`exists_holder_sub_le` are in `BoussinesqBlowup/Boundary/Analysis/EnergyContinuity.lean`. The
+axis weight of a function bounded in `X₁` is `IsComponentBounded.abs_mul_axisWeight_le`
+(`AxisBounds.lean`).
 
 `exists_onePointComparisons` (`InnerInputs.lean`) uses `exists_abs_modeRange_mul_le` for the
 field `modeRange`, and `InnerInputs.lean` passes `exists_holder_modeRange_le` to
@@ -88,7 +94,7 @@ solutions are taken from the bundle.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.13), (4.16), (4.22),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.13), (4.16), (4.22),
   Section 6.4.6.
 -/
 
@@ -229,10 +235,12 @@ theorem exists_abs_mul_le_of_jets {g : ℝ^2 → ℝ} (hg : ContDiff ℝ 3 g)
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-- The solution `F̂_m(0)` of the mode of the `i`-th functional, component `j`, is bounded in the
-sup weights: it is `C⁴`, vanishes to third order at the origin (the range and the initial
-mismatch do), vanishes on the axis and outside the box of the modes. -/
-private theorem exists_abs_solution_mul_le (C : Certificates P D B) (i : Fin D.approx.rank)
-    (j : Fin 3) : ∃ δ R, 0 ≤ δ ∧ 0 ≤ R ∧ ∀ {ρ : ℝ^2 → ℝ} {B' : ℝ}, 0 ≤ B' →
+sup weights: it is `C⁴`, vanishes to third order at the origin (it is odd or vanishes on the
+axis, and has the jets of the range, which vanish), vanishes on the axis and outside the box of
+the modes. -/
+private theorem exists_abs_solution_mul_le (hP : P.Spec) (C : Certificates P D B)
+    (i : Fin D.approx.rank) (j : Fin 3) :
+    ∃ δ R, 0 ≤ δ ∧ 0 ≤ R ∧ ∀ {ρ : ℝ^2 → ℝ} {B' : ℝ}, 0 ≤ B' →
       (∀ y : ℝ^2, y ≠ 0 → ‖y‖ ≤ R →
         |ρ y| ≤ B' * (|y 0| ^ (-(1 / 2 : ℝ)) + 1) * ‖y‖ ^ (-(5 / 2 : ℝ))) →
       ∀ x ∈ quadrant, |(D.solution (.inl (some i)) 0).component j x * ρ x| ≤
@@ -241,11 +249,9 @@ private theorem exists_abs_solution_mul_le (C : Certificates P D B) (i : Fin D.a
   set g := (D.solution m 0).component j with hgdef
   have hC := C.spaceTime
   have hg4 : ContDiff ℝ 4 g := (hC.regular m 0 j le_rfl).1
-  have hv : VanishesToOrder 3 g := by
-    refine ((hC.initial_vanishes m j).add (C.approximation.range_vanishes i j)).congr ?_
-    intro x _
-    simp only [m, PerturbationState.sub_component, FiniteRankData.range, Pi.sub_apply]
-    ring
+  have hv : VanishesToOrder 3 g :=
+    hC.vanishesToOrder_solution_zero (m := m)
+      (hP.originJet_modeRange_eq_zero (C.approximation hP) i) j
   have h0 := hv.iteratedFDeriv_eq_zero (hg4.of_le (by norm_num))
   have haxis : ∀ y : ℝ^2, y 0 = 0 → 0 ≤ y 1 → g y = 0 := by
     intro y hy0 hy1
@@ -328,7 +334,7 @@ must be finite in these weights. Proof: with `m` the mode of `aᵢ`,
 `F̄ᵢ = F̂_m(0) - (F̂_m(0) - F̄ᵢ)`: the solution is bounded by `exists_abs_solution_mul_le` (with the
 weight bounds `exists_decayWeight_le`, `exists_growWeight_le`, `exists_axisWeight_le` on the disc
 of the modes), the mismatch by the bounds of its mode norms in the bundle. -/
-theorem exists_abs_modeRange_mul_le (C : Certificates P D B) :
+theorem exists_abs_modeRange_mul_le (hP : P.Spec) (C : Certificates P D B) :
     ∃ K, 0 ≤ K ∧ ∀ i j, ∀ x ∈ quadrant,
       |(P.modeRange D.approx i).component j x| * decayWeight j x ≤ K ∧
         |(P.modeRange D.approx i).component j x| * growWeight j x ≤ K ∧
@@ -339,8 +345,8 @@ theorem exists_abs_modeRange_mul_le (C : Certificates P D B) :
         |(P.modeRange D.approx i).component j x| * growWeight j x ≤ k ∧
         |(P.modeRange D.approx i).omega x| * axisWeight x ≤ k := by
     intro i j
-    obtain ⟨δ, R, hδ, hR, hsol⟩ := exists_abs_solution_mul_le C i j
-    obtain ⟨δ₀, R₀, hδ₀, hR₀, hsol₀⟩ := exists_abs_solution_mul_le C i 0
+    obtain ⟨δ, R, hδ, hR, hsol⟩ := exists_abs_solution_mul_le hP C i j
+    obtain ⟨δ₀, R₀, hδ₀, hR₀, hsol₀⟩ := exists_abs_solution_mul_le hP C i 0
     obtain ⟨Bd, hBd, hd⟩ := exists_decayWeight_le j hR
     obtain ⟨Bg, hBg, hgw⟩ := exists_growWeight_le j hR
     obtain ⟨Ba, hBa, ha⟩ := exists_axisWeight_le hR₀
@@ -400,8 +406,9 @@ weighted Hölder seminorm: it is `C⁴`, its jets of order at most two vanish at
 vanishes on the closed upper half-plane outside the box of the modes, so `|F̂| ≤ δ |x|³` and
 `‖DF̂‖ ≤ δ |x|²` on the quadrant (`abs_le_and_norm_fderiv_le_of_jets`), which bounds the
 two-point quotients of `F̂ ψⱼ` (`exists_holder_sub_le`). -/
-private theorem exists_holder_solution_le (C : Certificates P D B) (i : Fin D.approx.rank)
-    (j : Fin 3) : ∃ M, 0 ≤ M ∧ ∀ x ∈ quadrant, ∀ z ∈ quadrant,
+private theorem exists_holder_solution_le (hP : P.Spec) (C : Certificates P D B)
+    (i : Fin D.approx.rank) (j : Fin 3) :
+    ∃ M, 0 ≤ M ∧ ∀ x ∈ quadrant, ∀ z ∈ quadrant,
       |((D.solution (.inl (some i)) 0).component j x * holderWeight j x -
           (D.solution (.inl (some i)) 0).component j z * holderWeight j z) *
         holderGap j (x - z)| ≤ M := by
@@ -409,11 +416,9 @@ private theorem exists_holder_solution_le (C : Certificates P D B) (i : Fin D.ap
   set g := (D.solution m 0).component j with hgdef
   have hC := C.spaceTime
   have hg4 : ContDiff ℝ 4 g := (hC.regular m 0 j le_rfl).1
-  have hv : VanishesToOrder 3 g := by
-    refine ((hC.initial_vanishes m j).add (C.approximation.range_vanishes i j)).congr ?_
-    intro x _
-    simp only [m, PerturbationState.sub_component, FiniteRankData.range, Pi.sub_apply]
-    ring
+  have hv : VanishesToOrder 3 g :=
+    hC.vanishesToOrder_solution_zero (m := m)
+      (hP.originJet_modeRange_eq_zero (C.approximation hP) i) j
   have h0 := hv.iteratedFDeriv_eq_zero (hg4.of_le (by norm_num))
   set L := max B.spaceTime.support 0 with hL
   have hL0 : 0 ≤ L := le_max_right _ _
@@ -459,7 +464,7 @@ private theorem exists_holder_solution_le (C : Certificates P D B) (i : Fin D.ap
 on the quadrant. Proof: with `m` the mode of `aᵢ`, `F̄ᵢ = F̂_m(0) - (F̂_m(0) - F̄ᵢ)`: the initial
 mismatch is bounded by the hypothesis on its weighted Hölder norm (`SpaceTimeBounds.initial_le`),
 the solution by `exists_holder_solution_le`. -/
-theorem exists_holder_modeRange_le (C : Certificates P D B) :
+theorem exists_holder_modeRange_le (hP : P.Spec) (C : Certificates P D B) :
     ∃ M, 0 ≤ M ∧ ∀ i j, ∀ x ∈ quadrant, ∀ z ∈ quadrant,
       |(P.modeRange D.approx i).component j x * holderWeight j x -
           (P.modeRange D.approx i).component j z * holderWeight j z| * holderGap j (x - z) ≤ M := by
@@ -468,7 +473,7 @@ theorem exists_holder_modeRange_le (C : Certificates P D B) :
           (P.modeRange D.approx i).component j z * holderWeight j z| * holderGap j (x - z) ≤ k := by
     intro i j
     set m : D.Mode := .inl (some i)
-    obtain ⟨M, hM0, hM⟩ := exists_holder_solution_le C i j
+    obtain ⟨M, hM0, hM⟩ := exists_holder_solution_le hP C i j
     set f := (D.solution m 0 - D.range P m).component j with hf
     have hfH : weightedHolder j f ≤ ENNReal.ofReal (B.spaceTime.initial m 2 j) :=
       (show modeNorm 2 j f = weightedHolder j f by simp [modeNorm]) ▸ C.spaceTime.initial_le m 2 j

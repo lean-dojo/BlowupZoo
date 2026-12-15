@@ -21,12 +21,13 @@ the split and the closing; question `bb-steps`)
 ## The idea
 
 Chen and Hou, Part I, Section 6.5, close the bootstrap of the Euler perturbation with three
-inputs besides the energy estimates of `BootstrapEstimates`, all proved from `P.Spec`, the
-bundle and the vorticity budgets of the modes: the sublinear growth (6.115) of the velocity
+inputs besides the energy estimates of `BootstrapEstimates`, all proved from `P.Spec` and the
+bundle: the sublinear growth (6.116) of the velocity
 (`exists_velocityGrowth`), the bounds of the finite-rank part (`exists_finiteRankBound`, from
 `residualJetIdentity_of_certificates` and `residualJetEstimate_of_identity`: `|Ŵ₂| < 133 E_*`,
-which with `|W₁| ≤ 67 E_{4,m}` gives the `200 E_*` of Theorem 5; `exists_finiteRankLipschitz`: a
-Lipschitz bound of `ω̂₂` on balls up to any time, for the continuation criterion), and the split.
+which with `|W₁| ≤ 67 E_{4,m}` gives the `200 E_*` of the Lean Theorem 5;
+`exists_finiteRankLipschitz`: a Lipschitz bound of `ω̂₂` on balls up to any time, for the
+continuation criterion), and the split.
 
 `ClosingEstimates` states the split, with the threshold fixed before `ν`, as the input of the
 closing argument: the decomposition `W = W₁ + Ŵ₂` of (6.89) exists on every horizon of the life
@@ -51,7 +52,7 @@ of the bundle: the scale functionals of the admissible histories are continuous
 `forall_isSupportSmall_and_isOutgoing` (`Persistence.lean`) and by `exists_isGlobalWallSolution`
 (`Closing.lean`), which need a bootstrap history with every horizon of the life span.
 `exists_closing_of_certificates` takes `ClosingEstimates` as a hypothesis, and
-`stability_of_certificates` gets it from `exists_closingEstimates`. The objects
+`exists_stabilityAt_of_certificates` gets it from `exists_closingEstimates`. The objects
 `SplitHistory.IsAdmissible`, `SplitHistory.IsSupportSmall` and `SplitHistory.IsSplit` are in
 `SplitHistory.lean`.
 
@@ -63,7 +64,7 @@ threshold `ν₁` is not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.89)-(6.92), (6.115) and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.89)-(6.92), (6.116) and
   Section 6.5.
 -/
 

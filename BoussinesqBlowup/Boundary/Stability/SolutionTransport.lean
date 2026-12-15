@@ -11,6 +11,7 @@ public import PDE.Fluid.Incompressible.HalfPlane.VelocityField
 public import PDE.Hyperbolic.Transport.QuadrantFlow
 import BoussinesqBlowup.Boundary.Stability.CombinedVelocity
 import BoussinesqBlowup.Boundary.Stability.VelocityFunctionals
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 import PDE.Analysis.Calculus.SliceDerivative
 import PDE.Analysis.Calculus.HolderInterpolation
 import PDE.Elliptic.PotentialTheory.GreenFunction.HalfSpace.FirstDerivative
@@ -27,9 +28,9 @@ to the faces of the quadrant (step 3 of the outline, the energy; question `bb-st
 
 ## The idea
 
-The weighted modified equations (5.104)-(5.106) and the two-point equations of Lemma 2.4 transport
+The weighted modified equations (5.105)-(5.107) and the two-point equations of Lemma 2.4 transport
 the energy component `W₁` along `c̄_l x + ū^N + U`, with `U = u(ω + ε̄)` the combined velocity
-(5.92). On the closed upper half-plane `ū^N + U = ∇^⊥ψ` for the stream function `ψ` of the
+(5.93). On the closed upper half-plane `ū^N + U = ∇^⊥ψ` for the stream function `ψ` of the
 solution, and `∇^⊥ψ` is the half-plane Biot-Savart velocity of the vorticity of the solution; with
 `c_l(t) = c̄_l` this is the transport field of the rescaled equations themselves.
 
@@ -80,7 +81,7 @@ transport, `P.Spec`. The Lipschitz constant depends on the horizon `t₀` and is
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.92), (5.104) and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.93), (5.105) and Lemma A.2.
 -/
 
 @[expose] public noncomputable section

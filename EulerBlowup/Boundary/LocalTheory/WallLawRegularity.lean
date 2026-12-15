@@ -298,10 +298,10 @@ theorem exists_isVelocityLaw_wall :
 def wallLawConst : ℕ → ℝ → ℝ :=
   exists_isVelocityLaw_wall.choose
 
-/-- **The wall law is a velocity law** for data supported in the disc of radius `1/16`, with the
-constants `wallLawConst`. This is what lets the general local theory of the half-plane system
-run for the Euler equations near the wall. Proof: the fields are the estimates of orders zero
-and one of `WallLaw.lean` and `WallLawDerivative.lean` and the higher regularity
+/-- **The wall law is a velocity law** for data on the closed upper half-plane that vanish
+outside the disc of radius `1/16`, with constants `wallLawConst`. This supplies the velocity-law
+hypothesis of the local theory. Proof: the fields are the estimates of orders zero and one of
+`WallLaw.lean` and `WallLawDerivative.lean` and the higher regularity
 `exists_wallLaw_higher`, with one choice of constants. -/
 theorem isVelocityLaw_wall : HalfPlaneSystem.IsVelocityLaw wallLaw (1 / 16) wallLawConst :=
   exists_isVelocityLaw_wall.choose_spec

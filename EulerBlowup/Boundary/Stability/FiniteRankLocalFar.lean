@@ -105,8 +105,8 @@ criteria and the far cutoff `exists_hasPointBounds_one_sub_radialCutoff` are in
 `exists_hasPointBounds_nonlinearRange` and the comparisons at comparison times
 `SplitHistory.exists_isProfileVelocityComparison` are in `ResidualFarTerms.lean`. The bounds of
 `Ŵ₂` are `SplitHistory.exists_finiteRankPart_iteratedFDeriv_le` (`FiniteRankSpan.lean`), its
-support `Certificates.duhamelSum_component_eq_zero_of_lt_norm` (`JetIdentity.lean`) with the
-radius `finiteRankRadius` (`VelocityTermSupport.lean`), its jets and axis values
+support `Certificates.duhamelSum_component_eq_zero_of_lt_norm` (`FiniteRankVorticity.lean`)
+with the radius `finiteRankRadius` (`VelocityTermSupport.lean`), its jets and axis values
 `SplitHistory.exists_hasNearBounds_finiteRankPart` (`FiniteRankLocalNear.lean`). The point bounds
 `PDE.HasPointBounds` and the cutoff `radialCutoff` are of PDEAtlas.
 
@@ -127,11 +127,9 @@ its three components, `SplitHistory.exists_hasFarBounds_finiteRankPart` or
 
 ## What stays open
 
-`P.Spec` and the bundle `Certificates P D B` are hypotheses. This module uses directly the field
-`nonlinearMode_le` of the scalar inequalities (`NumericalBounds.scalar`), which puts the
-coefficients of the bootstrap premise below the bounds `nonlinearModeBound` of the nonlinear
-modes, and the support of the modes; the rest of the bundle enters through the theorems named
-above. The profile velocity comparisons are a hypothesis of
+`P.Spec` and the bundle `Certificates P D B` are hypotheses. This module uses directly the
+support of the modes; the rest of the bundle enters through the theorems named above. The
+profile velocity comparisons are a hypothesis of
 `exists_isComponentBounded_correctedLocalFar`; at the times of the bootstrap premise they are
 proved in `ResidualFarTerms.lean`. The constants `K`, `M` and `ν₁` exist and are not computed.
 The exponent is restricted to `γ ≤ 1/32`. The corrected nonlocal part of the operator difference
@@ -140,7 +138,7 @@ is bounded in `FiniteRankEstimate.lean`, not here.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -501,20 +499,17 @@ theorem exists_isComponentBounded_correctedLocalFar_omega (hP : P.Spec) {R M : �
     PiLp.sub_apply, P.velocity_eqOn hx.2, profileVorticityRate_sub_eq hP, hd]
   ring
 
-/-- **The `η` component of the far part**: `(1 - ζ) L_η` is `K ε`-bounded in `X₂`
-under the profile velocity comparisons with the error `ε`, for a state with far bounds `(R, M)`,
-jets at most `M`, `ν ≥ 16` and `R ≤ ν`. It is one of the three components of
-`exists_isComponentBounded_correctedLocalFar`. Proof: on the quadrant
-`L_η = -δū·∇W_η + 2 d W_η - ∂ₓδū₀ W_η - ∂ₓδū₁ W_ξ - d D²₁W(0) f_{χ,1}`; the two products with a
-derivative of `δū`, which is only Hölder in the two-point forms of the comparison, are bounded by
-`isComponentBounded_far_roughTerm`, the four others by `isComponentBounded_far_smoothTerm`. -/
-theorem exists_isComponentBounded_correctedLocalFar_eta (hP : P.Spec) {R M : ℝ} (hR : 1 ≤ R)
+/-- The far correction to either temperature-gradient component is bounded by a constant
+times the velocity-comparison error. The derivative index selects the row of the velocity
+gradient; its two entries act on the same pair of temperature components in either case. -/
+theorem exists_isComponentBounded_correctedLocalFar_gradient (j : Fin 2)
+    (hP : P.Spec) {R M : ℝ} (hR : 1 ≤ R)
     (hM : 0 ≤ M) :
     ∃ K, 0 ≤ K ∧ ∀ ⦃ν c ε : ℝ⦄ ⦃Ψ : ℝ^2 → ℝ⦄ ⦃W : PerturbationState⦄, 16 ≤ ν → R ≤ ν →
       IsProfileVelocityComparison P ν c ε Ψ → W.HasFarBounds R M →
       (∀ j, |W.originJet j| ≤ M) →
-      IsComponentBounded ν 1 (fun x ↦ (1 - radialCutoff (1 / 2) x) *
-        (correctedLocalDifference P c Ψ W).component 1 x) (K * ε) := by
+      IsComponentBounded ν j.succ (fun x ↦ (1 - radialCutoff (1 / 2) x) *
+        (correctedLocalDifference P c Ψ W).component j.succ x) (K * ε) := by
   obtain ⟨Bζ, Bκ, CF, Gm, hBζ, hBκ, hCF, hGm, hη, hη0, hκ, hF, hGi⟩ := exists_farTermsConstants
   set G := M * (1 + Bκ) * (1 + 2 * R) ^ 3 with hGdef
   have hG : 0 ≤ G := by positivity
@@ -527,10 +522,9 @@ theorem exists_isComponentBounded_correctedLocalFar_eta (hP : P.Spec) {R M : ℝ
   have hTε : 0 ≤ T * ε := mul_nonneg hT0 hε
   have hκ' := hκ R hR
   have hpb := fun j (x : ℝ^2) (hx : x ∈ upperHalfPlane) ↦ hW.hasPointBounds hR hM hκ' j hx
-  have hpa : ∀ a : ℝ, a ≤ -(2 / 3) → a ≤ -envelopeExponent 1 := fun a ha ↦ by
-    norm_num [envelopeExponent, growExponent]; linarith
+  have hpa : ∀ a : ℝ, a ≤ -(2 / 3) → a ≤ -envelopeExponent j.succ := fun a ha ↦ by
+    fin_cases j <;> norm_num [envelopeExponent, growExponent] <;> linarith
   have hεle : 2 * ε ≤ 256 * (1 + M) * ε := by nlinarith
-  -- the gradient of the velocity difference
   have hD : ∀ k l : Fin 2, ∀ x ∈ quadrant, ‖x‖ ≤ 2 * R + 1 →
       |(∂[k] fun z ↦ rescaledVelocity c Ψ z l) x - (∂[k] fun z ↦ P.velocity z l) x| ≤ ε :=
     fun k l x hx hxR ↦ (h.close x hx (by linarith)).partialDeriv k l
@@ -548,93 +542,116 @@ theorem exists_isComponentBounded_correctedLocalFar_eta (hP : P.Spec) {R M : ℝ
         ε * ‖x - z‖ ^ (1 / 2 : ℝ) :=
     fun k l x hx z hz hx2 hz2 ↦
       (h.holder x hx z hz (by linarith) (by linarith)).near hx2 hz2 k l
-  -- the six terms
-  -- the transport terms `δū₀ ∂₀W_η` and `δū₁ ∂₁W_η`
-  have hA1 := isComponentBounded_far_smoothTerm (ν := ν) hν2 1 hBζ hη hη0
+  have hA1 := isComponentBounded_far_smoothTerm (ν := ν) hν2 j.succ hBζ hη hη0
     (v := fun y ↦ rescaledVelocity c Ψ y 0 - planarStreamVelocity P.streamFunction y 0)
-    (g := fun y ↦ radialCutoff R y * (∂[0] (W.component 1)) y) (V₀ := 2 * ε) (G := G)
+    (g := fun y ↦ radialCutoff R y * (∂[0] (W.component j.succ)) y) (V₀ := 2 * ε) (G := G)
     (p := 1) (a := -2) (R := 2 * R) (by positivity) hG (by norm_num) le_rfl
     (hpa _ (by norm_num)) (fun x hx hxR ↦ (h.hasPointBounds_velocity hP hx (by linarith) 0).1)
-    (fun x hx ↦ (hpb 1 x hx).2 0) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
+    (fun x hx ↦ (hpb j.succ x hx).2 0) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
     (fun x hx _ _ hxR ↦ Or.inl (by
       have := (h.hasPointBounds_velocity hP hx (by linarith) 0).2
       rw [sub_self, Real.rpow_zero, mul_one]; nlinarith [hx.1]))
-  have hA2 := isComponentBounded_far_smoothTerm (ν := ν) hν2 1 hBζ hη hη0
+  have hA2 := isComponentBounded_far_smoothTerm (ν := ν) hν2 j.succ hBζ hη hη0
     (v := fun y ↦ rescaledVelocity c Ψ y 1 - planarStreamVelocity P.streamFunction y 1)
-    (g := fun y ↦ radialCutoff R y * (∂[1] (W.component 1)) y) (V₀ := 2 * ε) (G := G)
+    (g := fun y ↦ radialCutoff R y * (∂[1] (W.component j.succ)) y) (V₀ := 2 * ε) (G := G)
     (p := 1) (a := -2) (R := 2 * R) (by positivity) hG (by norm_num) le_rfl
     (hpa _ (by norm_num)) (fun x hx hxR ↦ (h.hasPointBounds_velocity hP hx (by linarith) 1).1)
-    (fun x hx ↦ (hpb 1 x hx).2 1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 1 hx).2)
-  -- `W_η`, for the term `2 d W_η`
-  have hA3 := isComponentBounded_far_smoothTerm (ν := ν) hν2 1 hBζ hη hη0
-    (v := fun _ ↦ 1) (g := fun y ↦ radialCutoff R y * W.component 1 y) (V₀ := 1) (G := G)
+    (fun x hx ↦ (hpb j.succ x hx).2 1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
+    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero j.succ hx).2)
+  have hA3 := isComponentBounded_far_smoothTerm (ν := ν) hν2 j.succ hBζ hη hη0
+    (v := fun _ ↦ 1) (g := fun y ↦ radialCutoff R y * W.component j.succ y) (V₀ := 1) (G := G)
     (p := 0) (a := -2) (R := 2 * R) zero_le_one hG le_rfl le_rfl (hpa _ (by norm_num))
     (fun x _ _ ↦ (PDE.HasPointBounds.const (x := x) (1 : ℝ)).mono (by simp) (by positivity))
-    (fun x hx ↦ (hpb 1 x hx).1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 1 hx).1)
-  -- `∂ₓδū₀ W_η` and `∂ₓδū₁ W_ξ`: a derivative of the velocity difference, which is only Hölder
-  have hA4 := isComponentBounded_far_roughTerm (ν := ν) hν2 1 hBζ hη hη0
-    (D := fun y ↦ (∂[0] fun z ↦ rescaledVelocity c Ψ z 0) y -
-      (∂[0] fun z ↦ P.velocity z 0) y)
+    (fun x hx ↦ (hpb j.succ x hx).1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
+    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero j.succ hx).1)
+  have hA4 := isComponentBounded_far_roughTerm (ν := ν) hν2 j.succ hBζ hη hη0
+    (D := fun y ↦ (∂[j] fun z ↦ rescaledVelocity c Ψ z 0) y -
+      (∂[j] fun z ↦ P.velocity z 0) y)
     (g := fun y ↦ radialCutoff R y * W.component 1 y) (ε := ε) (G := G) (a := -2)
-    (R := 2 * R) hε hG le_rfl (by norm_num) (hD 0 0) (hfar 0 0)
-    (hnear 0 0) (fun x hx ↦ (hpb 1 x hx).1)
+    (R := 2 * R) hε hG le_rfl (by norm_num) (hD j 0) (hfar j 0)
+    (hnear j 0) (fun x hx ↦ (hpb 1 x hx).1)
     (fun x hx ↦ (radialCutoff_mul_eventuallyEq_zero hR0 hx).self_of_nhds)
     (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 1 hx).1)
-  have hA5 := isComponentBounded_far_roughTerm (ν := ν) hν2 1 hBζ hη hη0
-    (D := fun y ↦ (∂[0] fun z ↦ rescaledVelocity c Ψ z 1) y -
-      (∂[0] fun z ↦ P.velocity z 1) y)
+  have hA5 := isComponentBounded_far_roughTerm (ν := ν) hν2 j.succ hBζ hη hη0
+    (D := fun y ↦ (∂[j] fun z ↦ rescaledVelocity c Ψ z 1) y -
+      (∂[j] fun z ↦ P.velocity z 1) y)
     (g := fun y ↦ radialCutoff R y * W.component 2 y) (ε := ε) (G := G) (a := -2)
-    (R := 2 * R) hε hG le_rfl (by norm_num) (hD 0 1) (hfar 0 1)
-    (hnear 0 1) (fun x hx ↦ (hpb 2 x hx).1)
+    (R := 2 * R) hε hG le_rfl (by norm_num) (hD j 1) (hfar j 1)
+    (hnear j 1) (fun x hx ↦ (hpb 2 x hx).1)
     (fun x hx ↦ (radialCutoff_mul_eventuallyEq_zero hR0 hx).self_of_nhds)
     (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 2 hx).1)
-  -- the range `f_{χ,1}`, for the jet correction `d D²₁W(0) f_{χ,1}`
-  have hA6 := isComponentBounded_far_smoothTerm (ν := ν) hν2 1 hBζ hη hη0
-    (v := fun _ ↦ 1) (g := (nonlinearRange 1).component 1) (V₀ := 1) (G := CF) (p := 0)
+  have hA6 := isComponentBounded_far_smoothTerm (ν := ν) hν2 j.succ hBζ hη hη0
+    (v := fun _ ↦ 1) (g := (nonlinearRange j.succ).component j.succ) (V₀ := 1) (G := CF) (p := 0)
     (a := -(2 / 3)) (R := 15) zero_le_one hCF le_rfl (by norm_num) (hpa _ (by norm_num))
     (fun x _ _ ↦ (PDE.HasPointBounds.const (x := x) (1 : ℝ)).mono (by simp) (by positivity))
-    (fun x _ ↦ ((hF 1).1 x).mono le_rfl (by norm_num))
-    (fun x hx ↦ (hF 1).2.1 x hx)
-    (fun x hx _ _ _ ↦ Or.inr ((hF 1).2.2 _ (by simp)))
-  -- the constants
+    (fun x _ ↦ ((hF j.succ).1 x).mono le_rfl (by norm_num))
+    (fun x hx ↦ (hF j.succ).2.1 x hx)
+    (fun x hx _ _ _ ↦ Or.inr ((hF j.succ).2.2 _ (by simp)))
   set d := rescaledStrain c Ψ - strainAtOrigin P.vorticity with hd
   have hdε : |2 * d| ≤ 256 * (1 + M) * ε := by
     have := h.rate; rw [profileVorticityRate_sub_eq hP] at this
     rw [abs_mul, abs_two]; nlinarith
-  have hjε : |d * W.originJet 1| ≤ 256 * (1 + M) * ε := by
+  have hjε : |d * W.originJet j.succ| ≤ 256 * (1 + M) * ε := by
     have := h.rate; rw [profileVorticityRate_sub_eq hP] at this
-    rw [abs_mul]; nlinarith [abs_nonneg d, abs_nonneg (W.originJet 1), hjet 1]
+    rw [abs_mul]; nlinarith [abs_nonneg d, abs_nonneg (W.originJet j.succ), hjet j.succ]
   have hGp : G ≤ G + CF := by linarith
   have hCFp : CF ≤ G + CF := by linarith
-  have k1 := hA1.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi 1) (by positivity)
+  have k1 := hA1.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) (by positivity)
     hεle hG hGp)
-  have k2 := hA2.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi 1) (by positivity)
+  have k2 := hA2.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) (by positivity)
     hεle hG hGp)
-  have k3 : IsComponentBounded ν 1 _ (T * ε) := (hA3.const_mul (2 * d)).mono (by
-    rw [show |2 * d| * ((48 + 576 * holderGapBound 1) * (8 * (2 + Bζ) * 1 * G)) =
-      (48 + 576 * holderGapBound 1) * (8 * (2 + Bζ) * |2 * d| * G) by ring]
-    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi 1) (abs_nonneg _) hdε hG hGp)
-  have k4 := hA4.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi 1) hG hGp)
-  have k5 := hA5.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi 1) hG hGp)
-  have k6 : IsComponentBounded ν 1 _ (T * ε) := (hA6.const_mul (d * W.originJet 1)).mono (by
-    rw [show |d * W.originJet 1| * ((48 + 576 * holderGapBound 1) * (8 * (2 + Bζ) * 1 * CF)) =
-      (48 + 576 * holderGapBound 1) * (8 * (2 + Bζ) * |d * W.originJet 1| * CF) by ring]
-    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi 1) (abs_nonneg _) hjε hCF hCFp)
-  -- the sum of the six terms is `(1 - ζ) L_η` on the quadrant, where `κ Wⱼ = Wⱼ`
+  have k3 : IsComponentBounded ν j.succ _ (T * ε) := (hA3.const_mul (2 * d)).mono (by
+    rw [show |2 * d| * ((48 + 576 * holderGapBound j.succ) * (8 * (2 + Bζ) * 1 * G)) =
+      (48 + 576 * holderGapBound j.succ) * (8 * (2 + Bζ) * |2 * d| * G) by ring]
+    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) (abs_nonneg _) hdε hG hGp)
+  have k4 := hA4.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) hG hGp)
+  have k5 := hA5.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) hG hGp)
+  have k6 : IsComponentBounded ν j.succ _ (T * ε) :=
+    (hA6.const_mul (d * W.originJet j.succ)).mono (by
+    rw [show |d * W.originJet j.succ| * ((48 + 576 * holderGapBound j.succ) *
+      (8 * (2 + Bζ) * 1 * CF)) =
+      (48 + 576 * holderGapBound j.succ) * (8 * (2 + Bζ) * |d * W.originJet j.succ| * CF) by ring]
+    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi j.succ) (abs_nonneg _) hjε hCF hCFp)
   have hsum := (((((k1.add k2).neg.add k3).sub k4).sub k5).sub k6)
   refine (hsum.congr fun x hx ↦ ?_).mono (by linarith)
-  obtain ⟨e0, e0d⟩ := hW.radialCutoff_mul_eq hR0 hx 1
-  obtain ⟨e1, -⟩ := hW.radialCutoff_mul_eq hR0 hx 2
   have v1 := hP.velocityDeriv_eq_partialDeriv hx.2
-  beta_reduce
-  rw [e0, e0d 0, e0d 1, e1, correctedLocalDifference_component]
-  simp only [PerturbationState.component_one, PerturbationState.component_two, localDifference,
-    (v1 0 0).1, (v1 0 1).1,
-    PDE.advectiveDerivative, fderiv_apply_eq_sum_partialDeriv_mul, Fin.sum_univ_two,
-    PiLp.sub_apply, P.velocity_eqOn hx.2, profileVorticityRate_sub_eq hP, hd]
-  ring
+  obtain ⟨eη, eηd⟩ := hW.radialCutoff_mul_eq hR0 hx 1
+  obtain ⟨eξ, eξd⟩ := hW.radialCutoff_mul_eq hR0 hx 2
+  have e00 : P.velocityDeriv 0 0 x = -(∂[1] fun y ↦ P.velocity y 1) x := by
+    linarith [(v1 0 0).2]
+  fin_cases j
+  · change _ = (1 - radialCutoff (1 / 2) x) * (correctedLocalDifference P c Ψ W).component 1 x
+    beta_reduce
+    rw [show (⟨0, by decide⟩ : Fin 2) = 0 by rfl, Fin.succ_zero_eq_one]
+    rw [eη, eηd 0, eηd 1, eξ, correctedLocalDifference_component]
+    simp only [PerturbationState.component_one, PerturbationState.component_two, localDifference,
+      (v1 0 0).1, (v1 0 1).1, PDE.advectiveDerivative, fderiv_apply_eq_sum_partialDeriv_mul,
+      Fin.sum_univ_two, PiLp.sub_apply, P.velocity_eqOn hx.2, profileVorticityRate_sub_eq hP, hd]
+    ring
+  · change _ = (1 - radialCutoff (1 / 2) x) * (correctedLocalDifference P c Ψ W).component 2 x
+    beta_reduce
+    rw [show (⟨1, by decide⟩ : Fin 2) = 1 by rfl, show (1 : Fin 2).succ = 2 by rfl]
+    rw [eξ, eξd 0, eξd 1, eη, correctedLocalDifference_component]
+    simp only [PerturbationState.component_one, PerturbationState.component_two, localDifference,
+      e00, (v1 1 0).1, PDE.advectiveDerivative, fderiv_apply_eq_sum_partialDeriv_mul,
+      Fin.sum_univ_two, PiLp.sub_apply, P.velocity_eqOn hx.2, profileVorticityRate_sub_eq hP, hd]
+    ring
+
+/-- **The `η` component of the far part**: `(1 - ζ) L_η` is `K ε`-bounded in `X₂`
+under the profile velocity comparisons with the error `ε`, for a state with far bounds `(R, M)`,
+jets at most `M`, `ν ≥ 16` and `R ≤ ν`. It is one of the three components of
+`exists_isComponentBounded_correctedLocalFar`. Proof: on the quadrant
+`L_η = -δū·∇W_η + 2 d W_η - ∂ₓδū₀ W_η - ∂ₓδū₁ W_ξ - d D²₁W(0) f_{χ,1}`; the two products with a
+derivative of `δū`, which is only Hölder in the two-point forms of the comparison, are bounded by
+`isComponentBounded_far_roughTerm`, the four others by `isComponentBounded_far_smoothTerm`. -/
+theorem exists_isComponentBounded_correctedLocalFar_eta (hP : P.Spec) {R M : ℝ} (hR : 1 ≤ R)
+    (hM : 0 ≤ M) :
+    ∃ K, 0 ≤ K ∧ ∀ ⦃ν c ε : ℝ⦄ ⦃Ψ : ℝ^2 → ℝ⦄ ⦃W : PerturbationState⦄, 16 ≤ ν → R ≤ ν →
+      IsProfileVelocityComparison P ν c ε Ψ → W.HasFarBounds R M →
+      (∀ j, |W.originJet j| ≤ M) →
+      IsComponentBounded ν 1 (fun x ↦ (1 - radialCutoff (1 / 2) x) *
+        (correctedLocalDifference P c Ψ W).component 1 x) (K * ε) :=
+  exists_isComponentBounded_correctedLocalFar_gradient 0 hP hR hM
 
 /-- **The `ξ` component of the far part**: `(1 - ζ) L_ξ` is `K ε`-bounded in `X₃`
 under the profile velocity comparisons with the error `ε`, for a state with far bounds `(R, M)`,
@@ -649,129 +666,8 @@ theorem exists_isComponentBounded_correctedLocalFar_xi (hP : P.Spec) {R M : ℝ}
       IsProfileVelocityComparison P ν c ε Ψ → W.HasFarBounds R M →
       (∀ j, |W.originJet j| ≤ M) →
       IsComponentBounded ν 2 (fun x ↦ (1 - radialCutoff (1 / 2) x) *
-        (correctedLocalDifference P c Ψ W).component 2 x) (K * ε) := by
-  obtain ⟨Bζ, Bκ, CF, Gm, hBζ, hBκ, hCF, hGm, hη, hη0, hκ, hF, hGi⟩ := exists_farTermsConstants
-  set G := M * (1 + Bκ) * (1 + 2 * R) ^ 3 with hGdef
-  have hG : 0 ≤ G := by positivity
-  set T := farTermsConstant Gm Bζ (G + CF) M with hT
-  have hT0 : 0 ≤ T := by rw [hT]; unfold farTermsConstant; positivity
-  refine ⟨6 * T, by positivity, fun ν c ε Ψ W hν hRν h hW hjet ↦ ?_⟩
-  have hR0 : 0 < R := by linarith
-  have hν2 : 2 ≤ ν := by linarith
-  have hε := h.error_nonneg
-  have hTε : 0 ≤ T * ε := mul_nonneg hT0 hε
-  have hκ' := hκ R hR
-  have hpb := fun j (x : ℝ^2) (hx : x ∈ upperHalfPlane) ↦ hW.hasPointBounds hR hM hκ' j hx
-  have hpa : ∀ a : ℝ, a ≤ -(2 / 3) → a ≤ -envelopeExponent 2 := fun a ha ↦ by
-    norm_num [envelopeExponent, growExponent]; linarith
-  have hεle : 2 * ε ≤ 256 * (1 + M) * ε := by nlinarith
-  -- the gradient of the velocity difference
-  have hD : ∀ k l : Fin 2, ∀ x ∈ quadrant, ‖x‖ ≤ 2 * R + 1 →
-      |(∂[k] fun z ↦ rescaledVelocity c Ψ z l) x - (∂[k] fun z ↦ P.velocity z l) x| ≤ ε :=
-    fun k l x hx hxR ↦ (h.close x hx (by linarith)).partialDeriv k l
-  have hfar : ∀ k l : Fin 2, ∀ x ∈ quadrant, ∀ z ∈ quadrant, 1 ≤ ‖x‖ → 1 ≤ ‖z‖ →
-      ‖x‖ ≤ 2 * R + 1 → ‖z‖ ≤ 2 * R + 1 →
-      |holderWeight 0 x * ((∂[k] fun y ↦ rescaledVelocity c Ψ y l) x -
-          (∂[k] fun y ↦ P.velocity y l) x) -
-        holderWeight 0 z * ((∂[k] fun y ↦ rescaledVelocity c Ψ y l) z -
-          (∂[k] fun y ↦ P.velocity y l) z)| ≤ ε * ‖x - z‖ ^ (1 / 2 : ℝ) :=
-    fun k l x hx z hz hx1 hz1 hxR hzR ↦
-      (h.holder x hx z hz (by linarith) (by linarith)).far hx1 hz1 k l
-  have hnear : ∀ k l : Fin 2, ∀ x ∈ quadrant, ∀ z ∈ quadrant, ‖x‖ ≤ 2 → ‖z‖ ≤ 2 →
-      |((∂[k] fun y ↦ rescaledVelocity c Ψ y l) x - (∂[k] fun y ↦ P.velocity y l) x) -
-        ((∂[k] fun y ↦ rescaledVelocity c Ψ y l) z - (∂[k] fun y ↦ P.velocity y l) z)| ≤
-        ε * ‖x - z‖ ^ (1 / 2 : ℝ) :=
-    fun k l x hx z hz hx2 hz2 ↦
-      (h.holder x hx z hz (by linarith) (by linarith)).near hx2 hz2 k l
-  -- the six terms
-  -- the transport terms `δū₀ ∂₀W_ξ` and `δū₁ ∂₁W_ξ`
-  have hA1 := isComponentBounded_far_smoothTerm (ν := ν) hν2 2 hBζ hη hη0
-    (v := fun y ↦ rescaledVelocity c Ψ y 0 - planarStreamVelocity P.streamFunction y 0)
-    (g := fun y ↦ radialCutoff R y * (∂[0] (W.component 2)) y) (V₀ := 2 * ε) (G := G)
-    (p := 1) (a := -2) (R := 2 * R) (by positivity) hG (by norm_num) le_rfl
-    (hpa _ (by norm_num)) (fun x hx hxR ↦ (h.hasPointBounds_velocity hP hx (by linarith) 0).1)
-    (fun x hx ↦ (hpb 2 x hx).2 0) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
-    (fun x hx _ _ hxR ↦ Or.inl (by
-      have := (h.hasPointBounds_velocity hP hx (by linarith) 0).2
-      rw [sub_self, Real.rpow_zero, mul_one]; nlinarith [hx.1]))
-  have hA2 := isComponentBounded_far_smoothTerm (ν := ν) hν2 2 hBζ hη hη0
-    (v := fun y ↦ rescaledVelocity c Ψ y 1 - planarStreamVelocity P.streamFunction y 1)
-    (g := fun y ↦ radialCutoff R y * (∂[1] (W.component 2)) y) (V₀ := 2 * ε) (G := G)
-    (p := 1) (a := -2) (R := 2 * R) (by positivity) hG (by norm_num) le_rfl
-    (hpa _ (by norm_num)) (fun x hx hxR ↦ (h.hasPointBounds_velocity hP hx (by linarith) 1).1)
-    (fun x hx ↦ (hpb 2 x hx).2 1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 2 hx).2)
-  -- `W_ξ`, for the term `2 d W_ξ`
-  have hA3 := isComponentBounded_far_smoothTerm (ν := ν) hν2 2 hBζ hη hη0
-    (v := fun _ ↦ 1) (g := fun y ↦ radialCutoff R y * W.component 2 y) (V₀ := 1) (G := G)
-    (p := 0) (a := -2) (R := 2 * R) zero_le_one hG le_rfl le_rfl (hpa _ (by norm_num))
-    (fun x _ _ ↦ (PDE.HasPointBounds.const (x := x) (1 : ℝ)).mono (by simp) (by positivity))
-    (fun x hx ↦ (hpb 2 x hx).1) (fun x hx ↦ radialCutoff_mul_eventuallyEq_zero hR0 hx)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 2 hx).1)
-  -- `∂ᵧδū₁ W_ξ` and `∂ᵧδū₀ W_η`: a derivative of the velocity difference, which is only Hölder
-  have hA4 := isComponentBounded_far_roughTerm (ν := ν) hν2 2 hBζ hη hη0
-    (D := fun y ↦ (∂[1] fun z ↦ rescaledVelocity c Ψ z 1) y -
-      (∂[1] fun z ↦ P.velocity z 1) y)
-    (g := fun y ↦ radialCutoff R y * W.component 2 y) (ε := ε) (G := G) (a := -2)
-    (R := 2 * R) hε hG le_rfl (by norm_num) (hD 1 1) (hfar 1 1)
-    (hnear 1 1) (fun x hx ↦ (hpb 2 x hx).1)
-    (fun x hx ↦ (radialCutoff_mul_eventuallyEq_zero hR0 hx).self_of_nhds)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 2 hx).1)
-  have hA5 := isComponentBounded_far_roughTerm (ν := ν) hν2 2 hBζ hη hη0
-    (D := fun y ↦ (∂[1] fun z ↦ rescaledVelocity c Ψ z 0) y -
-      (∂[1] fun z ↦ P.velocity z 0) y)
-    (g := fun y ↦ radialCutoff R y * W.component 1 y) (ε := ε) (G := G) (a := -2)
-    (R := 2 * R) hε hG le_rfl (by norm_num) (hD 1 0) (hfar 1 0)
-    (hnear 1 0) (fun x hx ↦ (hpb 1 x hx).1)
-    (fun x hx ↦ (radialCutoff_mul_eventuallyEq_zero hR0 hx).self_of_nhds)
-    (fun x hx _ _ _ ↦ Or.inr (hW.foot_eq_zero 1 hx).1)
-  -- the range `f_{χ,2}`, for the jet correction `d D²₂W(0) f_{χ,2}`
-  have hA6 := isComponentBounded_far_smoothTerm (ν := ν) hν2 2 hBζ hη hη0
-    (v := fun _ ↦ 1) (g := (nonlinearRange 2).component 2) (V₀ := 1) (G := CF) (p := 0)
-    (a := -(2 / 3)) (R := 15) zero_le_one hCF le_rfl (by norm_num) (hpa _ (by norm_num))
-    (fun x _ _ ↦ (PDE.HasPointBounds.const (x := x) (1 : ℝ)).mono (by simp) (by positivity))
-    (fun x _ ↦ ((hF 2).1 x).mono le_rfl (by norm_num))
-    (fun x hx ↦ (hF 2).2.1 x hx)
-    (fun x hx _ _ _ ↦ Or.inr ((hF 2).2.2 _ (by simp)))
-  -- the constants
-  set d := rescaledStrain c Ψ - strainAtOrigin P.vorticity with hd
-  have hdε : |2 * d| ≤ 256 * (1 + M) * ε := by
-    have := h.rate; rw [profileVorticityRate_sub_eq hP] at this
-    rw [abs_mul, abs_two]; nlinarith
-  have hjε : |d * W.originJet 2| ≤ 256 * (1 + M) * ε := by
-    have := h.rate; rw [profileVorticityRate_sub_eq hP] at this
-    rw [abs_mul]; nlinarith [abs_nonneg d, abs_nonneg (W.originJet 2), hjet 2]
-  have hGp : G ≤ G + CF := by linarith
-  have hCFp : CF ≤ G + CF := by linarith
-  have k1 := hA1.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi 2) (by positivity)
-    hεle hG hGp)
-  have k2 := hA2.mono (smooth_le_farTermsConstant hBζ hGm hM hε (hGi 2) (by positivity)
-    hεle hG hGp)
-  have k3 : IsComponentBounded ν 2 _ (T * ε) := (hA3.const_mul (2 * d)).mono (by
-    rw [show |2 * d| * ((48 + 576 * holderGapBound 2) * (8 * (2 + Bζ) * 1 * G)) =
-      (48 + 576 * holderGapBound 2) * (8 * (2 + Bζ) * |2 * d| * G) by ring]
-    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi 2) (abs_nonneg _) hdε hG hGp)
-  have k4 := hA4.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi 2) hG hGp)
-  have k5 := hA5.mono (rough_le_farTermsConstant hBζ hGm hM hε (hGi 2) hG hGp)
-  have k6 : IsComponentBounded ν 2 _ (T * ε) := (hA6.const_mul (d * W.originJet 2)).mono (by
-    rw [show |d * W.originJet 2| * ((48 + 576 * holderGapBound 2) * (8 * (2 + Bζ) * 1 * CF)) =
-      (48 + 576 * holderGapBound 2) * (8 * (2 + Bζ) * |d * W.originJet 2| * CF) by ring]
-    exact smooth_le_farTermsConstant hBζ hGm hM hε (hGi 2) (abs_nonneg _) hjε hCF hCFp)
-  -- the sum of the six terms is `(1 - ζ) L_ξ` on the quadrant, where `κ Wⱼ = Wⱼ`
-  have hsum := (((((k1.add k2).neg.add k3).sub k4).sub k5).sub k6)
-  refine (hsum.congr fun x hx ↦ ?_).mono (by linarith)
-  obtain ⟨e0, e0d⟩ := hW.radialCutoff_mul_eq hR0 hx 2
-  obtain ⟨e1, -⟩ := hW.radialCutoff_mul_eq hR0 hx 1
-  have v1 := hP.velocityDeriv_eq_partialDeriv hx.2
-  beta_reduce
-  rw [e0, e0d 0, e0d 1, e1, correctedLocalDifference_component]
-  have e00 : P.velocityDeriv 0 0 x = -(∂[1] fun y ↦ P.velocity y 1) x := by
-    linarith [(v1 0 0).2]
-  simp only [PerturbationState.component_one, PerturbationState.component_two, localDifference,
-    e00, (v1 1 0).1,
-    PDE.advectiveDerivative, fderiv_apply_eq_sum_partialDeriv_mul, Fin.sum_univ_two,
-    PiLp.sub_apply, P.velocity_eqOn hx.2, profileVorticityRate_sub_eq hP, hd]
-  ring
+        (correctedLocalDifference P c Ψ W).component 2 x) (K * ε) :=
+  exists_isComponentBounded_correctedLocalFar_gradient 1 hP hR hM
 
 end FarComponents
 
@@ -845,12 +741,9 @@ theorem SplitHistory.exists_hasFarBounds_finiteRankPart (hP : P.Spec) (C : Certi
   have hδW : δ ≤ νW⁻¹ := hδ.trans (inv_anti₀ (by linarith) (le_max_right _ _))
   have hS := ht.history.toIsSupportedHistory
   -- the coefficients of the nonlinear modes are below their bounds on `[0, t)`
-  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
-    intro s hs k
-    refine (ht.nonlinear_lt s (Ico_subset_Icc_self hs) k).trans_le ?_
-    have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    simpa [nonlinearModeBound] using h
+  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k :=
+    fun s hs k ↦ ht.nonlinear_lt s (Ico_subset_Icc_self hs) k
   -- the uniform `C⁴` bounds of `Ŵ₂`, then its jets and axis values
   have hbd := fun j ↦ hreg ν hν4 δ hδ4 S hS t ht.mem ht.energy_lt hmode j
   obtain ⟨hjet, hN⟩ := hW ν hνW' δ hδW S t ht

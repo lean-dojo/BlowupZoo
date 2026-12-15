@@ -44,8 +44,7 @@ segment stays beyond `|z|/2` and `|T(x) - T(z)| ≤ 132 ε |h|/|z|`, or `|h| > |
 
 * `exists_transportComparison`: the field `transport` of `TwoPointComparisons`, for
   `γ ≤ 1/32`, with `K ≥ 0` and `ν₁ ≥ 1` chosen before `ν`, `δ`, the history and the time (all
-  profiles with `P.Spec`, all data and budgets with the bundle `Certificates P D B`, all `b`
-  with `ModeVorticityCertificates D b`).
+  profiles with `P.Spec`, all data and budgets with the bundle `Certificates P D B`).
 * `holderWeightTransport_eq_sum`: `T = Σₗ Aₗ Uₗ` on the quadrant (all fields `U`).
 * `abs_holderWeightTransport_sub_le`: for a `C¹` field `V` with `|Vₗ| ≤ ε xₗ` and `|∂Vₗ| ≤ ε`
   on the quadrant inside a radius, `|T_V(x) - T_V(z)| ≤ 132 ε |x - z|/|z|` if
@@ -72,13 +71,13 @@ field `transport`. `FarXiLinear.lean` and `FarXiVelocity.lean` use
 
 ## What stays open
 
-Nothing in this module beyond its hypotheses: `P.Spec`, the bundle and
-`ModeVorticityCertificates D b`. The constants `K` and `ν₁` are not computed.
+Nothing in this module beyond its hypotheses: `P.Spec` and the bundle. The constants `K` and
+`ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.106b), Section 6.4.9;
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.107b), Section 6.4.9;
   Supplementary material I, (8.14).
 -/
 
@@ -363,7 +362,7 @@ theorem holderWeight_le_mul_sqrt_mul_decayWeight (j : Fin 3) {x : ℝ^2} (hx : x
     linarith
   fin_cases j
   · have hψ : holderWeight 0 x =
-        ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
+        ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
       simp [holderWeight, Fin.sum_univ_four, holderWeightCoeff, holderWeightExponent]
       norm_num
     have hd : decayWeight 0 x = |x 0| ^ (-(1 / 2) : ℝ) *
@@ -373,7 +372,7 @@ theorem holderWeight_le_mul_sqrt_mul_decayWeight (j : Fin 3) {x : ℝ^2} (hx : x
       norm_num
     simp only [Fin.zero_eta]
     rw [hψ, hd]
-    have e1 := mono (-2) (-1) (by norm_num)
+    have e1 := mono (-2) (-(1 / 2)) (by norm_num)
     have e2 := mono (-2) (-(1 / 6)) (by norm_num)
     have e4 := mono (-(12 / 5)) (-2) (by norm_num)
     have key : ‖x‖ ^ (-(12 / 5) : ℝ) ≤
@@ -383,7 +382,7 @@ theorem holderWeight_le_mul_sqrt_mul_decayWeight (j : Fin 3) {x : ℝ^2} (hx : x
       calc ‖x‖ ^ (-(12 / 5) : ℝ) = 1 * ‖x‖ ^ (-(12 / 5) : ℝ) := by ring
         _ ≤ _ := this
         _ = _ := by ring
-    nlinarith [hpos (-2), hpos (-1), hpos (-(1 / 6)), hpos (-(1 / 2)), hpos (1 / 2),
+    nlinarith [hpos (-2), hpos (-(1 / 6)), hpos (-(1 / 2)), hpos (1 / 2),
       mul_nonneg hA0 (hpos (-(1 / 2))), mul_nonneg hA0 (hpos (-(12 / 5))),
       mul_nonneg (hpos (1 / 2)) (mul_nonneg hA0 (hpos (-(1 / 2)))),
       mul_nonneg (hpos (1 / 2)) (hpos (-(1 / 6)))]
@@ -478,16 +477,15 @@ theorem SplitHistory.abs_remainder_mul_holderWeight_le_sqrt {t : ℝ}
 
 /-! ### The field `transport` -/
 
-/-- **The field `transport` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec`, the
-bundle and the hypothesis `ModeVorticityCertificates D b`, for `γ ≤ 1/32`, under the bootstrap
-premise on `[0, t]`, on the pairs of the active disc the transport of the Hölder weight by the
-velocity difference is at most `K σ`. With `ε = K₀ σ` the bound of `Δv` on `|x| < R₄`
-(`exists_velocityDifference_le`), `T = T_{Δv}(ψⱼ)` and `J = W₁ⱼ ψⱼ`:
+/-- **The field `transport` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec` and
+the bundle, for `γ ≤ 1/32`, under the bootstrap premise on `[0, t]`, on the pairs of the active disc
+the transport of the Hölder weight by the velocity difference is at most `K σ`. With `ε = K₀ σ` the
+bound of `Δv` on `|x| < R₄` (`exists_velocityDifference_le`), `T = T_{Δv}(ψⱼ)` and `J = W₁ⱼ ψⱼ`:
 `δ(T J) g = T(x) δJ g + (T(x) - T(z)) J(z) g`, `|T| ≤ (5/2) ε`, `μ_{h,j} |δJ| g ≤ E_*`,
 `|J(z)| ≤ C_J |z|^{1/2}`, `g(h) |h|^{1/2} ≤ Gⱼ`, and `|T(x) - T(z)| ≤ 132 ε |h|/|z|` if
 `|h| ≤ |z|/2`, `≤ 5 ε` otherwise. -/
-theorem exists_transportComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+theorem exists_transportComparison (hP : P.Spec) (C : Certificates P D B)
+    {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j,
@@ -500,7 +498,7 @@ theorem exists_transportComparison (hP : P.Spec) (C : Certificates P D B) {b : D
                 holderWeightTransport j (S.velocityDifference P ψ t) q.2 *
                   ((S.remainder t).component j q.2 * holderWeight j q.2)) *
               holderGap j (q.1 - q.2)| ≤ K * (δ + ν ^ (-γ)) := by
-  obtain ⟨K₀, ν₀, hK₀, hν₀, hΔ⟩ := exists_velocityDifference_le (χ := χ) hP C hV (ν₂ := ν₂) hγ
+  obtain ⟨K₀, ν₀, hK₀, hν₀, hΔ⟩ := exists_velocityDifference_le (χ := χ) hP C (ν₂ := ν₂) hγ
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hEψ := remainderHolderBound_nonneg
   set CJ : ℝ := 3 * energyThreshold + remainderHolderBound with hCJ

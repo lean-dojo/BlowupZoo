@@ -16,7 +16,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 
 ## Motivation
 
-What do the theorems assume about the approximate steady state `(ω̄, θ̄, ψ̄, φ̄^N, ᾱ₁)`?
+What do the theorems assume about the approximate steady state `(ω̄, θ̄, ψ̄, φ̄₁ + φ̄₂ + φ̄₃, ᾱ₁)`?
 (question `bb-assumed`)
 
 ## The idea
@@ -36,17 +36,21 @@ the boundary are not used, and the jets at the origin are limits from the interi
 * `FrozenProfile.Spec P` (definition), the first hypothesis of every theorem of the folder:
   `ω̄_x(0) ≠ 0`, the denominator of the normalization (2.9); the symmetry (Sym); `C^{4,1}`
   regularity of `ω̄`, `θ̄` and `φ̄^N` (Part II, Lemma 2.2 and Part I (4.48a)); the exact stream
-  function `ψ̄` in the uniqueness class of `IsHalfPlaneStream`, with four continuous derivatives;
-  the boundary values and the oddness of the numerical stream `φ̄^N`; the vanishing
-  `ε̄ = O(|x|²)` of the Poisson error (Part I (7.13)); the range `ᾱ₁ ∈ (-1, -1/3)` of the far-field
-  exponent; and the decay of `ω̄`, `θ̄`, `φ̄^N` with their derivatives up to order three (Part I
-  (Decay)).
+  function `ψ̄` in the uniqueness class of `IsHalfPlaneStream`; the boundary values and the
+  oddness of the numerical stream `φ̄^N`; the range `ᾱ₁ ∈ (-1, -1/3)` of the far-field exponent;
+  and the decay of `ω̄`, `θ̄`, `φ̄^N` with their derivatives up to order three (Part I (Decay)).
 
 ## Relations
 
 Every theorem of `BoussinesqBlowup/Boundary` and `EulerBlowup/Boundary` that speaks of the profile
 takes `hP : P.Spec`. The identity `ū_x(0) = c_ω(ω̄)` of Part I (5.67) is not a field: it follows
-from the fields (`FrozenProfile.Spec.strain_eq`, `Stream/DecayingStream.lean`). The statements of
+from the fields (`FrozenProfile.Spec.strain_eq`, `Stream/DecayingStream.lean`). Nor is the
+vanishing `ε̄ = O(|x|²)` of the Poisson error, Part I (7.13): the numerical stream `φ̄^N` is defined
+from the stored computed stream by the rank-one correction of (7.12), and the vanishing is proved
+from the fields (`FrozenProfile.Spec.poissonError_vanishes`, `Stability/PoissonErrorSplit.lean`).
+Nor are the four continuous derivatives of `ψ̄` up to the boundary: they follow from the
+regularity, the symmetry and the decay of `ω̄` (`FrozenProfile.Spec.streamFunction_regular`,
+`Stream/ProfileStream.lean`). The statements of
 the folder are in `Statement.lean`; the other hypotheses are in `Interfaces/Bundle.lean`.
 
 ## What stays open
@@ -104,10 +108,6 @@ structure FrozenProfile.Spec (P : FrozenProfile) : Prop where
   `-Δψ̄ = ω̄` on the upper half-plane, vanishes on the boundary, is odd in `x₁` and grows more
   slowly than `|x|²`. Then `∇^⊥ψ̄` is the exact velocity `ū` of Part I (2.3c) and (2.17). -/
   stream : IsHalfPlaneStream P.vorticity P.streamFunction
-  /-- The exact stream function `ψ̄` has four continuous derivatives on the closed upper half-plane,
-  so the jets of the residuals at the origin are limits of continuous derivatives. Part I,
-  Section 2.4 states the stronger `∇ū ∈ C^{4,α}`. -/
-  streamFunction_regular : ContDiffOn ℝ 4 P.streamFunction {x | 0 ≤ x 1}
   /-- The numerical stream function `φ̄^N` is `C^{4,1}` up to the boundary. Part I, Section 2.4,
   (4.48a) and (7.12). -/
   numericalStream_regular : IsProfileRegular P.numericalStream
@@ -117,9 +117,6 @@ structure FrozenProfile.Spec (P : FrozenProfile) : Prop where
   /-- The numerical stream function `φ̄^N` is odd in `x₁` on the closed upper half-plane. Part I,
   Section 2.4. -/
   numericalStream_odd : IsTangentiallyOdd P.numericalStream
-  /-- The Poisson error `ε̄ = ω̄ + Δφ̄^N` vanishes to second order at the origin. Part I (7.13), by
-  the correction `φ̄_cor` of (7.12), whose amplitude `c` the paper bounds by `|c| < 10⁻¹⁰`. -/
-  poissonError_vanishes : VanishesToOrder 2 P.poissonError
   /-- The far-field exponent `ᾱ₁` lies strictly between `-1` and `-1/3`. The paper prints
   `ᾱ₁ ∈ [-0.343, -0.342]`, Part I (Decay). -/
   farFieldExponent_mem : P.farFieldExponent ∈ Set.Ioo (-1) (-(1 / 3))

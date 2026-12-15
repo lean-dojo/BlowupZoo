@@ -20,14 +20,14 @@ inequalities? (question `bb-assumed`)
 ## The idea
 
 The table `ForcingBudget.finiteRankNonlinear` bounds `|N_{Ŵ₂,i} φᵢ|`, the finite-rank nonlinearity
-`N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + U_x(0) Ŵ_{2,M}` of Chen and Hou, Part I (5.109), in the decaying weights.
+`N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + U_x(0) Ŵ_{2,M}` of Chen and Hou, Part I (5.110), in the decaying weights.
 Part I (D.3), lines 5-7, bounds it by a formula in a few inputs: the strain `|U_x(0)|`, the
 strain-free velocity `(|Ũ|, |Ṽ|)` with its gradient `(|Ũ_x|, |Ṽ_x|, |Ũ_y|)`, and the values, the
 first derivatives and the modification `Ŵ_{2,M}` of the finite-rank part `Ŵ₂`.
 `finiteRankNonlinearBound` is the formula; `FiniteRankNonlinearBudget` holds the tables of the
 inputs that `ForcingBudget` does not have (the gradient of `Ũ` is
 `ForcingBudget.strainFreeGradient`); and `FiniteRankNonlinearCertificates` is the inequality: at
-the bootstrap threshold, with the strain bound `μ₆ E_* + |u_x(ε̄)(0)|` of Part I (5.112), the
+the bootstrap threshold, with the strain bound `μ₆ E_* + |u_x(ε̄)(0)|` of Part I (5.113), the
 table `finiteRankNonlinear` dominates the formula in the weights `φᵢ`. With it, the field
 `finiteRankNonlinear` of `ForcingBudget.Dominates` follows from the dominance of the inputs
 (`FrozenProfile.finiteRankNonlinear_le`), so the decaying, axis and growing-weight links use the
@@ -63,26 +63,24 @@ hypothesis `hNF` of `FrozenProfile.holder_budget` follows from the dominance of 
 `ForcingBudget` is defined in `Interfaces/ForcingBounds.lean`; `StabilityTables` and
 `holderGapRateModulus` in `Interfaces/Certificates.lean`.
 
-In `Interfaces/Bundle.lean`, `FiniteRankNonlinearCertificates` is the field
-`NumericalBounds.finiteRankNonlinear`, for the budgets `Budgets.forcing` and
-`Budgets.finiteRankNonlinear`. `NonlinearHolderCertificates` is not a field: the bundle has the
-domination on the box pairs, the separated pairs and the far pairs
-(`NumericalBounds.nonlinearHolder_box`, `NumericalBounds.nonlinearHolder_separated`,
-`NumericalBounds.nonlinearHolder_far`), and `Stability/FarFieldGlue.lean` proves it for the glued
-tables (`Certificates.nonlinearHolder`). `Interfaces/NonlinearTables.lean` states the tables of
+The separate product bound `FiniteRankNonlinearCertificates` suffices for the physical input
+`NumericalBounds.finiteRankNonlinear`, by `FiniteRankNonlinearCertificates.nominal_of_envelope`.
+`NonlinearHolderCertificates` is not a field: the bundle has the
+three regional allocations, and `Stability/FarFieldGlue.lean` proves it for the
+glued tables (`Certificates.nonlinearHolder`). `Interfaces/NonlinearTables.lean` gives the tables of
 the inputs as formulas. `Stability/NonlinearSupBounds.lean` and
 `Stability/NonlinearHolderForcing.lean` prove the bounds of the nonlinear terms from the
 dominance of the inputs and of the pieces.
 
 ## What stays open
 
-This module has definitions only. The two inequalities are hypotheses, the second one through
-its three parts in the bundle. The paper prints no table.
+The physical comparisons still need the finite-rank data and the signed pair margins.
+The separate product bound is sufficient, but not required.
 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.109), Appendix D.1, (D.3),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.110), Appendix D.1, (D.3),
   (D.14), (D.16).
 -/
 
@@ -123,14 +121,14 @@ def FiniteRankNonlinearBudget.bound (bw : FiniteRankNonlinearBudget) (bf : Forci
     (fun j ↦ bw.range j x) (fun j l ↦ bw.rangeDeriv j l x) (fun j ↦ bw.strainFlow j x) i
 
 /-- **The finite-rank nonlinearity link**, an inequality on the open quadrant: at the
-bootstrap threshold, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.112)), the table
+bootstrap threshold, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.113)), the table
 `finiteRankNonlinear` dominates the bound (D.3), lines 5-7, in the decaying weights. -/
 structure FiniteRankNonlinearCertificates (P : FrozenProfile) (bf : ForcingBudget)
     (bw : FiniteRankNonlinearBudget) : Prop where
   /-- At every point of the quadrant the table `finiteRankNonlinear` dominates `φᵢ` times the bound
   of `|N_{Ŵ₂,i}|` from the tables of its inputs: the transport of `Ŵ₂ᵢ` by the strain-free velocity,
   the term `|U_x(0)| |Ŵ_{2,i,M}|` and, for `η` and `ξ`, the stretching terms, with
-  `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|`. Part I (D.3), lines 5-7, and (5.112). The paper prints
+  `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|`. Part I (D.3), lines 5-7, and (5.113). The paper prints
   `μ₆ = 61`, Part I (C.5), and no table. -/
   finiteRankNonlinear : ∀ i, ∀ x ∈ quadrant,
     bw.bound bf (scalarScale 2 * energyThreshold + |P.poissonStrain|) i x * decayWeight i x ≤
@@ -148,10 +146,8 @@ structure NonlinearHolderBudget where
   stretch : Fin 3 → ℝ^2 → ℝ^2 → ℝ
   /-- Bounds of `μ_{h,j} gⱼ |δ(N_{Ŵ₂,j} ψⱼ)|`. -/
   finiteRank : Fin 3 → ℝ^2 → ℝ^2 → ℝ
-  /-- Bounds of `μ_{h,j} gⱼ |δ(F̄_loc,ⱼ ψⱼ)|`. -/
-  localResidual : Fin 3 → ℝ^2 → ℝ^2 → ℝ
-  /-- Bounds of `μ_{h,j} gⱼ |δ(R_loc,ⱼ ψⱼ)|`. -/
-  residualOperator : Fin 3 → ℝ^2 → ℝ^2 → ℝ
+  /-- A single bound for the weighted profile and evolving residual increments on this pair. -/
+  residualPair : Fin 3 → ℝ^2 → ℝ^2 → ℝ
   /-- Bounds of `|U(x) - U(z)|` (component `0`) and `|V(x) - V(z)|` (component `1`). -/
   velocityIncrement : ℝ^2 → ℝ^2 → ℝ^2
 
@@ -159,7 +155,7 @@ structure NonlinearHolderBudget where
 the pieces and the gap-rate change `E_* holderGapRateModulus(x - z, ε(x, z))`. -/
 def NonlinearHolderBudget.bound (bh : NonlinearHolderBudget) (j : Fin 3) (x z : ℝ^2) : ℝ :=
   bh.transport j x z + holderGapRateModulus j (x - z) (bh.velocityIncrement x z) * energyThreshold +
-    (bh.stretch j x z + bh.finiteRank j x z + bh.localResidual j x z + bh.residualOperator j x z)
+    (bh.stretch j x z + bh.finiteRank j x z + bh.residualPair j x z)
 
 /-- **The nonlinear Hölder link**, a certificate inequality: on ordered pairs of distinct points of
 the quadrant (`x₁ ≤ z₁`, the pairs of `FrozenProfile.holder_budget`), the table

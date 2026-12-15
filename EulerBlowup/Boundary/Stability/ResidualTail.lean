@@ -9,9 +9,10 @@ module
 public import EulerBlowup.Boundary.Stability.ResidualTailTerms
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
-# The truncation tail of the residual of 3D Euler in the norms `Xᵢ`
+# The truncation tail of the wall-coordinate residual in the norms `Xᵢ`
 
 ## Motivation
 
@@ -78,7 +79,7 @@ claimed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.64), (6.81), (6.82).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.64), (6.81), (6.82).
 -/
 
 @[expose] public noncomputable section

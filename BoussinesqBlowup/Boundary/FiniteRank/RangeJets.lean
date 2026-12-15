@@ -17,10 +17,10 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
 ## Motivation
 
-Are the ranges `f_{χ,k}` of the three nonlinear modes smooth, and what are their second-order
-jets at the origin? This module proves that they are smooth and that their jets are the unit
-vectors, which are the initial jets of the three nonlinear modes (step 2 of the outline, the
-finite-rank split; question `bb-steps`).
+Are the three nonlinear ranges `f_{χ,k}` smooth, and what are their second-order jets at the
+origin? This module proves that they are smooth and that their jets are the unit vectors, from
+which the two nonlinear modes start (step 2 of the outline, the finite-rank split; question
+`bb-steps`).
 
 ## The idea
 
@@ -373,8 +373,9 @@ private theorem jets_two : (∂[0] (∂[1] (nonlinearRange 2).omega)) 0 = 0 ∧
 
 /-- **The unit jets of the nonlinear ranges**: `∂ₓ∂ᵧ f_{χ,1}(0) = ∂ₓ∂ᵧ f_{χ,2}(0) =
 ∂ₓ² f_{χ,3}(0) = 1`, and the jets `∂ₓ∂ᵧ ω`, `∂ₓ∂ᵧ η`, `∂ₓ² ξ` of the other components vanish. So
-the nonlinear mode `k` starts from the unit vector `e_k` of the second-order jets
-(`jetKernel_zero_nonlinear` in `FiniteRank/KernelJets.lean`). Proof: each range is a product of
+the range of the jet direction `k` has the unit vector `e_k` as its second-order jets, and the two
+nonlinear modes start from `(1, 0, 0)` and `(0, 1, 1)` (`jetKernel_zero_nonlinear` in
+`FiniteRank/KernelJets.lean`). Proof: each range is a product of
 functions of one variable, or the Laplacian of one, so its jet is a product of derivatives of the
 factors at zero, and these are computed from `κ(0) = 1`. -/
 theorem nonlinearRange_jets (k : Fin 3) :

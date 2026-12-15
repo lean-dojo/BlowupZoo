@@ -8,10 +8,11 @@ module
 
 public import BoussinesqBlowup.Boundary.FiniteRank.Operator
 public import PDE.Analysis.Evolution.FiniteRankResponse.Separated
+public import Upstream.PDEAtlas.Analysis.Evolution.FiniteRankResponse.OrderZero
 import BoussinesqBlowup.Boundary.Analysis.EnergyControl
 
 /-!
-# The Duhamel bounds of Part I (5.84)-(5.89)
+# The Duhamel bounds of Part I (5.85)-(5.90)
 
 ## Motivation
 
@@ -25,15 +26,14 @@ The finite-rank part is a Duhamel sum `Ŵ₂(t) = ∑_m ∫₀ᵗ a_m(s) F̂_m(t
 coefficients `a_m` depend on the solution; the approximate space-time solutions `F̂_m` of the modes
 do not. Chen and Hou bound the finite-rank part and the residual operator by separating the
 scalar coefficients from the precomputed time integrals of the approximate solutions (Part I,
-Section 5.8 and Remark 5.7): with `|a_m(s)| ≤ c_m E_*` on `[0, t]` (5.88),
+Section 5.8 and Remark 5.7): with `|a_m(s)| ≤ c_m E_*` on `[0, t]` (5.89),
 
 `|Ŵ₂(t)| ≤ E_* ∑_m c_m ∫₀^∞ |F̂_m(s)| ds`, and
 `|𝓡(t)| ≤ E_* ∑_m c_m (|F̂_m(0) - F̄_m| + ∫₀^∞ |(∂_t - 𝓛)F̂_m(s)| ds + |F̂_m(T_m) - F̂_m(T_m⁻)|)`
 
-pointwise (5.89), uniformly in `t`. This module proves the first bound and the lemmas for the
-second: a weighted sup norm or a weighted Hölder seminorm of a sum is at most the sum of the
-norms, and of a time integral at most the time integral of the norms. The bound of the residual
-operator itself is in `FiniteRank/LocalResidualOperator.lean`, for its local part.
+pointwise (5.90), uniformly in `t`. This module proves the first bound and that a weighted sup
+norm or a weighted Hölder seminorm of a sum is at most the sum of the norms. The bound of the
+residual operator itself is in `FiniteRank/LocalResidualOperator.lean`, for its local part.
 
 The argument also works for spatial derivatives when the approximate solutions have a separated
 representation `F̂_m(t, x) = ∑_k c_{m,k}(t) f_{m,k}(x)`: then the derivatives commute with the
@@ -43,17 +43,21 @@ time integral at every point where the spatial states `f_{m,k}` are smooth of th
 
 * `ofReal_abs_integral_mul_le`: the scalar step, `|∫₀ᵗ a(s) G(t - s) ds| ≤ C ∫₀^∞ |G|` when
   `|a| ≤ C` on `[0, t]` (all functions `a`, `G`).
-* `FiniteRankData.ofReal_abs_duhamelSum_le`: the pointwise bound (5.89) at order zero of the
+* `FiniteRankData.ofReal_abs_duhamelSum_le`: the pointwise bound (5.90) at order zero of the
   Duhamel sum `∑_m ∫₀ᵗ b_m(s) F̂_m(t - s) ds` for any coefficient functions `b`, the finite-rank
   part `Ŵ₂` of 2D Boussinesq and of 3D Euler (all finite-rank data, all coefficients bounded on
   `[0, t]`).
+* `FiniteRankData.abs_duhamelSum_lt_of_budgets`: the check of (D.18) by the budgets of the
+  modes, `∑_m c_m ∫₀^∞ |F̂_{m,j}| < 100` at every point of the quadrant gives `|Ŵ₂(t, x)| < 100 E`
+  there for coefficients with `|a_m| ≤ c_m E` (all finite-rank data, all tables).
+* `FiniteRankData.abs_duhamelSum_lt_of_supNormOn_lt`: if the sup bound in (D.18) holds for every
+  allowed coefficient family, it gives the pointwise history bound (all finite-rank data).
 * `FiniteRankData.abs_duhamelSum_lt`: `|Ŵ₂(t, x)| < 100 E_*` on the quadrant, the bound (D.18)
-  used in (5.123) and (6.92) (all data with the hypothesis `SpaceTimeCertificates`).
-* `modeNorm_sum_le`, `modeNorm_integral_mul_le`: each of the three norms `‖· φ_j‖`, `‖· φ_{g,j}‖`
-  and `[· ψ_j]_{g_j}` of the energy is subadditive and passes under the time integral of a
-  Duhamel term (all functions; the Hölder case asks that the integrands are integrable).
+  used in (5.124) and (6.92) (all data with the hypothesis `SpaceTimeCertificates`).
+* `modeNorm_sum_le`: each of the three norms `‖· φ_j‖`, `‖· φ_{g,j}‖` and `[· ψ_j]_{g_j}` of the
+  energy is subadditive (all functions).
 * `FiniteRankData.SeparatedSolution.ofReal_norm_iteratedFDeriv_duhamelSum_le` and
-  `FiniteRankData.SeparatedSolution.norm_iteratedFDeriv_duhamelSum_le`: (5.89) for the
+  `FiniteRankData.SeparatedSolution.norm_iteratedFDeriv_duhamelSum_le`: (5.90) for the
   derivatives of the Duhamel sum at every point where the spatial states are smooth of that
   order, with general constants and against the derivative budgets (all separated
   representations).
@@ -66,19 +70,19 @@ time integral at every point where the spatial states `f_{m,k}` are smooth of th
 
 The Duhamel sum is `FiniteRankData.duhamelSum` (`Interfaces/FiniteRank.lean`). The scalar step is
 `PDE.Analysis.Evolution.enorm_responseIntegral_le` of PDEAtlas. Each statement with budgets
-(`FiniteRankData.abs_duhamelSum_lt`, `norm_iteratedFDeriv_duhamelSum_le`,
+(`FiniteRankData.abs_duhamelSum_lt_of_budgets`, `norm_iteratedFDeriv_duhamelSum_le`,
 `abs_partialDeriv_duhamelSum_le`) is a corollary of the statement with general constants `C_m`
-before it, by the fields `derivative_le`, `partialDerivative_le` and `finiteRankPart_lt` of
-`SpaceTimeBounds`.
+before it, by the fields `derivative_le` and `partialDerivative_le` of `SpaceTimeBounds`.
+`FiniteRankData.abs_duhamelSum_lt` uses `SpaceTimeBounds.orderZero_lt`, a test of the fixed modes.
+Part I (D.18) bounds the assembled bootstrap field; its method (5.90) is uniform in the
+history, as `FiniteRankData.abs_duhamelSum_lt_of_budgets` shows for a strict order-zero table.
 
 Later modules use these bounds as follows. `FiniteRank/CoefficientBounds.lean` inserts the
-coefficient bounds of the bootstrap. `FiniteRank/LocalResidualOperator.lean` bounds the local
-residual operator with the norm lemmas of this module. `Stability/SplitNonlinearBounds.lean` and
+coefficient bounds of the bootstrap. `Stability/SplitNonlinearBounds.lean` and
 `Stability/FiniteRankStability.lean` keep `Ŵ₂` and its derivatives within the tables of the
 budgets. `Stability/ModeIntegrals.lean` and `Stability/ScalarComponents.lean` use the scalar
 bound `ofReal_abs_integral_mul_le`. For 3D Euler,
-`EulerBlowup/Boundary/Stability/FiniteRankSpan.lean` and
-`EulerBlowup/Boundary/Stability/FiniteRankVorticity.lean` use
+`EulerBlowup/Boundary/Stability/FiniteRankSpan.lean` uses
 `FiniteRankData.ofReal_abs_duhamelSum_le` and the norm lemmas.
 
 ## What stays open
@@ -87,12 +91,14 @@ The coefficient bounds `|a_m(s)| ≤ C_m` are hypotheses of every statement here
 bootstrap assumption they are proved in `SplitHistory.IsSplit.coefficientBounds`. The time
 integrals of the approximate solutions are not computed: their tables and the inequality (D.18)
 are the hypothesis `SpaceTimeCertificates`, which the bundle provides (`Certificates.spaceTime`).
+The reduction of the printed `‖Ŵ₂ᵢ‖_{L^∞} < 100 E_*` to finitely many checks of the budgets on
+cells of a mesh is not formalized.
 The derivative bounds say nothing at a point where a spatial state is not smooth of the order.
 
 ## References
 
 Chen and Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with
-smooth data I: Analysis*, arXiv:2210.07191v4, (5.84)-(5.89), Remark 5.7, (6.92) and (D.18).
+smooth data I: Analysis*, arXiv:2210.07191, (5.85)-(5.90), Remark 5.7, (6.92) and (D.18).
 -/
 
 @[expose] public noncomputable section
@@ -119,7 +125,7 @@ theorem ofReal_abs_integral_mul_le {a G : ℝ → ℝ} {t C : ℝ} (ht : 0 ≤ t
   refine lintegral_congr fun τ ↦ ?_
   rw [← ofReal_norm, ContinuousLinearMap.norm_toSpanSingleton, Real.norm_eq_abs]
 
-/-- **Part I (5.89) for a Duhamel sum, order zero.** If `|a_m(s)| ≤ C_m` on `[0, t]`, then
+/-- **Part I (5.90) for a Duhamel sum, order zero.** If `|a_m(s)| ≤ C_m` on `[0, t]`, then
 `|∑_m ∫₀ᵗ a_m(s) F̂_m(t - s, x) ds| ≤ ∑_m C_m ∫₀^∞ |F̂_m(s, x)| ds` in each component. It matters
 because the right side does not depend on the solution: the coefficients are separated from the
 approximate solutions. Proof: the triangle inequality over the modes and
@@ -137,13 +143,91 @@ theorem FiniteRankData.ofReal_abs_duhamelSum_le {D : FiniteRankData} {a : D.Mode
   rw [duhamel_component]
   exact ofReal_abs_integral_mul_le (G := fun τ ↦ (D.solution m τ).component j x) ht (hC m)
 
+/-- **The check of (D.18) by the budgets of the modes.** If nonnegative tables `B_{m,j}` bound the
+time integrals `∫₀^∞ |F̂_{m,j}(t, x)| dt` on the quadrant and `∑_m c_m B_{m,j}(x) < 100` at every
+point of it, then for `E > 0` and `|a_m(s)| ≤ c_m E` on `[0, t]` (5.89) every component of the
+Duhamel sum `∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds` is below `100 E` on the quadrant. This is how Part I
+checks (D.18), with the piecewise bounds (5.90) of `Ŵ₂`; with the budgets of
+`SpaceTimeBounds.derivative_le` at order zero it gives the field
+`SpaceTimeBounds.orderZero_lt` by `FiniteRankData.orderZero_lt_iff`. Proof: the order-zero bound
+`FiniteRankData.ofReal_abs_duhamelSum_le` and the tables. -/
+theorem FiniteRankData.abs_duhamelSum_lt_of_budgets {D : FiniteRankData} {c : D.Mode → ℝ}
+    {B : D.Mode → Fin 3 → ℝ^2 → ℝ}
+    (hB : ∀ m j, ∀ x ∈ quadrant,
+      ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j x| ≤ ENNReal.ofReal (B m j x))
+    (hB₀ : ∀ m j x, 0 ≤ B m j x) (hsum : ∀ j, ∀ x ∈ quadrant, ∑ m, c m * B m j x < 100)
+    {a : D.Mode → ℝ → ℝ} {t E : ℝ} (ht : 0 ≤ t) (hE : 0 < E)
+    (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m * E) (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :
+    |(D.duhamelSum a t).component j x| < 100 * E := by
+  have hc : ∀ m, 0 ≤ c m := fun m ↦ nonneg_of_mul_nonneg_left
+    ((abs_nonneg _).trans (hC m 0 ⟨le_rfl, ht⟩)) hE
+  have h := FiniteRankData.ofReal_abs_duhamelSum_le ht hC j x
+  have hle : ∑ m, ENNReal.ofReal (c m * E) *
+      ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j x| ≤
+      ENNReal.ofReal (E * ∑ m, c m * B m j x) := by
+    rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg fun m _ ↦
+      mul_nonneg hE.le (mul_nonneg (hc m) (hB₀ m j x))]
+    refine Finset.sum_le_sum fun m _ ↦ ?_
+    rw [show E * (c m * B m j x) = c m * E * B m j x by ring,
+      ENNReal.ofReal_mul (mul_nonneg (hc m) hE.le)]
+    gcongr
+    exact hB m j x hx
+  have hlt : E * ∑ m, c m * B m j x < 100 * E := by
+    rw [mul_comm E]
+    exact mul_lt_mul_of_pos_right (hsum j x hx) hE
+  have := (h.trans hle).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hlt)
+  rwa [ENNReal.ofReal_lt_ofReal_iff (by positivity)] at this
+
+/-- **The sup-norm form of (D.18) gives the field.** Part I states (D.18) as
+`‖Ŵ₂ᵢ‖_{L^∞} < 100 E_*` for the coefficients of the bootstrap. If for every level `E > 0`,
+time `t ≥ 0` and coefficients with `|a_m(s)| ≤ c_m E` on `[0, t]` the sup norm of each component
+of the Duhamel sum on the upper half-plane is below `100 E`, then these coefficients give
+`|Ŵ₂(t, x)| < 100 E` at every point of the quadrant. A strict sup bound implies this pointwise
+bound; even with the same constant, strict pointwise bounds need not imply a strict sup bound. -/
+theorem FiniteRankData.abs_duhamelSum_lt_of_supNormOn_lt {D : FiniteRankData} {c : D.Mode → ℝ}
+    (h : ∀ (a : D.Mode → ℝ → ℝ) (t E : ℝ), 0 ≤ t → 0 < E →
+      (∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m * E) →
+      ∀ j, supNormOn upperHalfPlane ((D.duhamelSum a t).component j) < ENNReal.ofReal (100 * E))
+    (a : D.Mode → ℝ → ℝ) (t E : ℝ) (ht : 0 ≤ t) (hE : 0 < E)
+    (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m * E) (j : Fin 3) (x : ℝ^2) (hx : x ∈ quadrant) :
+    |(D.duhamelSum a t).component j x| < 100 * E := by
+  have hle : ‖(D.duhamelSum a t).component j x‖ₑ ≤
+      supNormOn upperHalfPlane ((D.duhamelSum a t).component j) :=
+    le_iSup₂ (f := fun y (_ : y ∈ upperHalfPlane) ↦ ‖(D.duhamelSum a t).component j y‖ₑ) x hx.2
+  have := hle.trans_lt (h a t E ht hE hC j)
+  rwa [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_lt_ofReal_iff (by positivity)] at this
+
+/-- At a fixed component, point and time, order zero is an exact test over all bounded histories:
+coefficients may follow discontinuous signs. For the actual bootstrap history it is sufficient. -/
+theorem FiniteRankData.orderZero_lt_iff {P : FrozenProfile} {D : FiniteRankData}
+    {b : SpaceTimeBudget D} (hs : SpaceTimeSpec P D b) {t K : ℝ} (ht : 0 ≤ t)
+    {c : D.Mode → ℝ} (hc : ∀ m, 0 ≤ c m) (j : Fin 3) (x : ℝ^2) :
+    (∀ a : D.Mode → ℝ → ℝ, (∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m) →
+      |(D.duhamelSum a t).component j x| < K) ↔
+    ∑ m, c m * (∫ s in 0..t, |(D.solution m s).component j x|) < K := by
+  simp only [FiniteRankData.duhamelSum, PerturbationState.sum_component, Finset.sum_apply,
+    duhamel_component]
+  exact forall_abs_sum_response_lt_iff ht hc fun m ↦
+    (hs.hasDerivWithJump m j x).intervalIntegrable ht
+
+/-- The jointly weighted strict margin of the infinite-time mode tables gives the fixed-mode
+order-zero certificate without testing a coefficient history. -/
+theorem FiniteRankData.orderZero_lt_of_budgets {P : FrozenProfile} {D : FiniteRankData}
+    {b : SpaceTimeBudget D} (hs : SpaceTimeSpec P D b) {c : D.Mode → ℝ} (hc : ∀ m, 0 ≤ c m)
+    {B : D.Mode → Fin 3 → ℝ^2 → ℝ} (hB : ∀ m j, ∀ x ∈ quadrant,
+      ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j x| ≤ ENNReal.ofReal (B m j x))
+    (hB₀ : ∀ m j x, 0 ≤ B m j x) (hsum : ∀ j, ∀ x ∈ quadrant, ∑ m, c m * B m j x < 100)
+    {t : ℝ} (ht : 0 ≤ t) (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :
+    ∑ m, c m * (∫ s in 0..t, |(D.solution m s).component j x|) < 100 := by
+  apply (D.orderZero_lt_iff hs ht hc j x).1
+  intro a ha
+  simpa using D.abs_duhamelSum_lt_of_budgets hB hB₀ hsum ht (by norm_num : (0 : ℝ) < 1)
+    (a := a) (by simpa using ha) j hx
+
 /-- **The bound (D.18) of the finite-rank part.** With the space-time certificates, `E > 0` and
-`|a_m(s)| ≤ c_m E` on `[0, t]` (5.88), every component of the Duhamel sum
+`|a_m(s)| ≤ c_m E` on `[0, t]` (5.89), every component of the Duhamel sum
 `∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds` is below `100 E` on the quadrant. It is used for the closeness to
-the profile (5.123), where `W = W₁ + Ŵ₂`. Proof: the order-zero bound
-`FiniteRankData.ofReal_abs_duhamelSum_le`, the tables of the time integrals
-(`SpaceTimeBounds.derivative_le` at order zero) and the inequality
-`SpaceTimeBounds.finiteRankPart_lt`. -/
+the profile (5.124), where `W = W₁ + Ŵ₂`. Scale the fixed-mode order-zero test by `E`. -/
 theorem FiniteRankData.abs_duhamelSum_lt {P : FrozenProfile} {D : FiniteRankData}
     {strainDamping : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D strainDamping b)
@@ -151,31 +235,11 @@ theorem FiniteRankData.abs_duhamelSum_lt {P : FrozenProfile} {D : FiniteRankData
     (hC : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ b.coefficient m * E)
     (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :
     |(D.duhamelSum a t).component j x| < 100 * E := by
-  have hc : ∀ m, 0 ≤ b.coefficient m := fun m ↦ nonneg_of_mul_nonneg_left
-    ((abs_nonneg _).trans (hC m 0 ⟨le_rfl, ht⟩)) hE
-  have h := FiniteRankData.ofReal_abs_duhamelSum_le ht hC j x
-  have hint : ∀ m, ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j x| ≤
-      ENNReal.ofReal (b.derivative m j 0 x) := by
-    intro m
-    refine le_of_eq_of_le ?_ (hb.derivative_le m j 0 x hx)
-    refine lintegral_congr fun τ ↦ ?_
-    rw [← ofReal_norm, Fin.val_zero, norm_iteratedFDeriv_zero, Real.norm_eq_abs]
-  have hsum : ∑ m, ENNReal.ofReal (b.coefficient m * E) *
-      ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j x| ≤
-      ENNReal.ofReal (E * ∑ m, b.coefficient m * b.derivative m j 0 x) := by
-    rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg fun m _ ↦
-      mul_nonneg hE.le (mul_nonneg (hc m) (hb.derivative_nonneg m j 0 x))]
-    refine Finset.sum_le_sum fun m _ ↦ ?_
-    rw [show E * (b.coefficient m * b.derivative m j 0 x) =
-      b.coefficient m * E * b.derivative m j 0 x by ring,
-      ENNReal.ofReal_mul (mul_nonneg (hc m) hE.le)]
-    gcongr
-    exact hint m
-  have hlt : E * ∑ m, b.coefficient m * b.derivative m j 0 x < 100 * E := by
-    rw [mul_comm E]
-    exact mul_lt_mul_of_pos_right (hb.finiteRankPart_lt j x hx) hE
-  have := (h.trans hsum).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hlt)
-  rwa [ENNReal.ofReal_lt_ofReal_iff (by positivity)] at this
+  have hc m := (abs_nonneg _).trans (hC m 0 ⟨le_rfl, ht⟩)
+  have h := mul_lt_mul_of_pos_right
+    (hb.orderZero_lt (fun m ↦ nonneg_of_mul_nonneg_left (hc m) hE) t ht j x hx) hE
+  apply (D.orderZero_lt_iff hb.toSpaceTimeSpec ht hc j x).2 _ a hC
+  simpa only [Finset.sum_mul, mul_right_comm (b.coefficient _) E] using h
 
 /-! ### The norms of the energy on sums and time integrals -/
 
@@ -245,6 +309,43 @@ theorem weightedHolder_zero (i : Fin 3) : weightedHolder i 0 = 0 := by
     simp
   rw [weightedHolder, this, HolderSpace.weightedSeminorm_const]
 
+private theorem weightedSeminorm_integral_mul_le {V : Type*} [Sub V] {a : ℝ → ℝ}
+    {F : ℝ → V → ℝ} {t C : ℝ} (ht : 0 ≤ t) (ha : ∀ s ∈ Icc 0 t, |a s| ≤ C)
+    (hint : ∀ x, IntervalIntegrable (fun s ↦ a s * F (t - s) x) volume 0 t)
+    (ρ g : V → ℝ) (S : Set V) :
+    HolderSpace.weightedSeminorm g S (fun x ↦ (∫ s in 0..t, a s * F (t - s) x) * ρ x) ≤
+      ENNReal.ofReal C * ∫⁻ τ in Ioi 0, HolderSpace.weightedSeminorm g S (fun y ↦ F τ y * ρ y) := by
+  refine HolderSpace.weightedSeminorm_le_iff.2 fun x hx z hz ↦ ?_
+  have hdiff : (∫ s in 0..t, a s * F (t - s) x) * ρ x -
+      (∫ s in 0..t, a s * F (t - s) z) * ρ z =
+      ∫ s in 0..t, a s * (F (t - s) x * ρ x - F (t - s) z * ρ z) := by
+    rw [← intervalIntegral.integral_mul_const, ← intervalIntegral.integral_mul_const,
+      ← intervalIntegral.integral_sub ((hint x).mul_const _) ((hint z).mul_const _)]
+    congr 1
+    funext s
+    ring
+  rw [edist_dist, Real.dist_eq, hdiff]
+  have hC0 : ENNReal.ofReal (g (x - z)) ≠ ⊤ := ENNReal.ofReal_ne_top
+  calc ENNReal.ofReal |∫ s in 0..t,
+          a s * (F (t - s) x * ρ x - F (t - s) z * ρ z)| *
+        ENNReal.ofReal (g (x - z))
+      ≤ ENNReal.ofReal C * (∫⁻ τ in Ioi 0, ENNReal.ofReal
+          |F τ x * ρ x - F τ z * ρ z|) *
+          ENNReal.ofReal (g (x - z)) := by
+        gcongr
+        exact ofReal_abs_integral_mul_le
+          (G := fun τ ↦ F τ x * ρ x - F τ z * ρ z) ht ha
+    _ = ENNReal.ofReal C * ∫⁻ τ in Ioi 0, ENNReal.ofReal
+          |F τ x * ρ x - F τ z * ρ z| *
+          ENNReal.ofReal (g (x - z)) := by
+        rw [mul_assoc, lintegral_mul_const' _ _ hC0]
+    _ ≤ ENNReal.ofReal C * ∫⁻ τ in Ioi 0,
+          HolderSpace.weightedSeminorm g S (fun y ↦ F τ y * ρ y) := by
+        gcongr with τ
+        have := HolderSpace.edist_mul_le_weightedSeminorm (g := g)
+          (f := fun y ↦ F τ y * ρ y) hx hz
+        rwa [edist_dist, Real.dist_eq] at this
+
 /-- The weighted Hölder seminorm of a Duhamel integral is at most `C` times the time integral
 of the seminorms, when the coefficient is bounded by `C` on `[0, t]` and the integrands are
 integrable. -/
@@ -252,36 +353,8 @@ theorem weightedHolder_integral_mul_le {a : ℝ → ℝ} {F : ℝ → ℝ^2 → 
     (ha : ∀ s ∈ Icc 0 t, |a s| ≤ C)
     (hint : ∀ x, IntervalIntegrable (fun s ↦ a s * F (t - s) x) volume 0 t) (i : Fin 3) :
     weightedHolder i (fun x ↦ ∫ s in 0..t, a s * F (t - s) x) ≤
-      ENNReal.ofReal C * ∫⁻ τ in Ioi 0, weightedHolder i (F τ) := by
-  refine HolderSpace.weightedSeminorm_le_iff.2 fun x hx z hz ↦ ?_
-  have hdiff : (∫ s in 0..t, a s * F (t - s) x) * holderWeight i x -
-      (∫ s in 0..t, a s * F (t - s) z) * holderWeight i z =
-      ∫ s in 0..t, a s * (F (t - s) x * holderWeight i x - F (t - s) z * holderWeight i z) := by
-    rw [← intervalIntegral.integral_mul_const, ← intervalIntegral.integral_mul_const,
-      ← intervalIntegral.integral_sub ((hint x).mul_const _) ((hint z).mul_const _)]
-    congr 1
-    funext s
-    ring
-  rw [edist_dist, Real.dist_eq, hdiff]
-  have hC0 : ENNReal.ofReal (holderGap i (x - z)) ≠ ⊤ := ENNReal.ofReal_ne_top
-  calc ENNReal.ofReal |∫ s in 0..t,
-          a s * (F (t - s) x * holderWeight i x - F (t - s) z * holderWeight i z)| *
-        ENNReal.ofReal (holderGap i (x - z))
-      ≤ ENNReal.ofReal C * (∫⁻ τ in Ioi 0, ENNReal.ofReal
-          |F τ x * holderWeight i x - F τ z * holderWeight i z|) *
-          ENNReal.ofReal (holderGap i (x - z)) := by
-        gcongr
-        exact ofReal_abs_integral_mul_le
-          (G := fun τ ↦ F τ x * holderWeight i x - F τ z * holderWeight i z) ht ha
-    _ = ENNReal.ofReal C * ∫⁻ τ in Ioi 0, ENNReal.ofReal
-          |F τ x * holderWeight i x - F τ z * holderWeight i z| *
-          ENNReal.ofReal (holderGap i (x - z)) := by
-        rw [mul_assoc, lintegral_mul_const' _ _ hC0]
-    _ ≤ ENNReal.ofReal C * ∫⁻ τ in Ioi 0, weightedHolder i (F τ) := by
-        gcongr with τ
-        have := HolderSpace.edist_mul_le_weightedSeminorm (g := holderGap i)
-          (f := fun y ↦ F τ y * holderWeight i y) hx hz
-        rwa [edist_dist, Real.dist_eq] at this
+      ENNReal.ofReal C * ∫⁻ τ in Ioi 0, weightedHolder i (F τ) :=
+  weightedSeminorm_integral_mul_le ht ha hint (holderWeight i) (holderGap i) quadrant
 
 /-- Each of the three norms of the residual operator is subadditive. Proof: by cases, from the same
 fact for the weighted sup norm and for the weighted Hölder seminorm. -/
@@ -327,7 +400,7 @@ theorem modeNorm_integral_mul_le {a : ℝ → ℝ} {F : ℝ → ℝ^2 → ℝ} {
 
 /-! ### Spatial derivatives -/
 
-/-- **Part I (5.89) for the derivatives of a Duhamel sum.** For a separated representation whose
+/-- **Part I (5.90) for the derivatives of a Duhamel sum.** For a separated representation whose
 spatial states are `Cⁿ` at the point `x`, if `|a_m(s)| ≤ C_m` and `a_m` is continuous on `[0, t]`,
 then `|∇ⁿŴ₂(t, x)| ≤ ∑_m C_m ∫₀^∞ |∇ⁿF̂_m(s, x)| ds` in each component of
 `Ŵ₂(t) = ∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds`. Spline states of order six are
@@ -367,7 +440,7 @@ theorem FiniteRankData.SeparatedSolution.ofReal_norm_iteratedFDeriv_duhamelSum_l
   congr 1
   exact lintegral_congr fun τ ↦ (ofReal_norm _).symm
 
-/-- **Part I (5.89) for the derivatives of a Duhamel sum with the space-time budgets.** For a
+/-- **Part I (5.90) for the derivatives of a Duhamel sum with the space-time budgets.** For a
 separated representation with spatial states `Cⁿ` at a point `x` of the quadrant (`n ≤ 2`),
 nonnegative coefficient budgets `c_m`, `E ≥ 0` and `|a_m(s)| ≤ c_m E` on `[0, t]`,
 `|∇ⁿŴ₂(t, x)| ≤ E ∑_m c_m b_m(n, x)` with the derivative budgets `b_m` of
@@ -401,7 +474,7 @@ theorem FiniteRankData.SeparatedSolution.norm_iteratedFDeriv_duhamelSum_le
     mul_nonneg hE (Finset.sum_nonneg fun m _ ↦ mul_nonneg (hcb m) (hb.derivative_nonneg m j n x))
   exact (ENNReal.ofReal_le_ofReal_iff hnn).1 (h.trans hsum)
 
-/-- **Part I (5.89) for the partial derivatives of a Duhamel sum.** For a separated representation
+/-- **Part I (5.90) for the partial derivatives of a Duhamel sum.** For a separated representation
 whose spatial states are `C¹` at the point `x`, if `|a_m(s)| ≤ C_m` and `a_m` is continuous on
 `[0, t]`, then `|∂ₗŴ₂(t, x)| ≤ ∑_m C_m ∫₀^∞ |∂ₗF̂_m(s, x)| ds` in each component and each
 coordinate direction `l`, for `Ŵ₂(t) = ∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds`. The bound of one
@@ -445,7 +518,7 @@ theorem FiniteRankData.SeparatedSolution.ofReal_abs_partialDeriv_duhamelSum_le
   refine lintegral_congr fun τ ↦ ?_
   rw [hv, ← Real.norm_eq_abs, ofReal_norm]
 
-/-- **Part I (5.89) for the partial derivatives of a Duhamel sum with the space-time budgets.** For
+/-- **Part I (5.90) for the partial derivatives of a Duhamel sum with the space-time budgets.** For
 a separated representation with spatial states `C¹` at a point `x` of the quadrant, nonnegative
 coefficient budgets `c_m`, `E ≥ 0` and `|a_m(s)| ≤ c_m E` on `[0, t]`,
 `|∂ₗŴ₂(t, x)| ≤ E ∑_m c_m b_m(l, x)` with the directional budgets `b_m` of

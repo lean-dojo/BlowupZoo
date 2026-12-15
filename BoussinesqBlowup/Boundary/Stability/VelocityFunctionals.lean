@@ -8,7 +8,7 @@ module
 
 public import BoussinesqBlowup.Boundary.Stability.SplitState
 public import BoussinesqBlowup.Boundary.Blowup.InitialData
-public import BoussinesqBlowup.Boundary.Blowup.EnergyBound
+public import BoussinesqBlowup.Boundary.Blowup.SmallVorticity
 public import BoussinesqBlowup.Boundary.FiniteRank.RangeJets
 public import BoussinesqBlowup.Boundary.Stability.PoissonError
 public import BoussinesqBlowup.Boundary.FiniteRank.NearField
@@ -57,8 +57,8 @@ and `aᵢ(ω(s)) - aᵢ(ω(t)) = c(s) aᵢ(x y χ_NF) + aᵢ(small jet)`.
 
 ## Relations
 
-The bound of the functionals by the energy is the field `functional_le` of
-`VelocityCertificates` (`Interfaces/Certificates.lean`). The small jets and the bound of their
+The bound of the functionals by the energy is the theorem `VelocityCertificates.functional_le`
+(`Analysis/EnergyControl.lean`). The small jets and the bound of their
 energy are from `Blowup/EnergyBound.lean`, the jet of `x y χ_NF` from `FiniteRank/RangeJets.lean`,
 and the regularity, the symmetry and the supports of the slices from `Stability/SplitState.lean`.
 
@@ -77,7 +77,7 @@ continuity is qualitative: no modulus is computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.19), (4.65).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.19), (4.65).
 -/
 
 @[expose] public noncomputable section
@@ -467,28 +467,13 @@ theorem VelocityCertificates.exists_abs_functional_le {A : VelocityApproximation
   have hsj : IsSmallJet (1 / 4) (32 * e + e') g :=
     isSmallJet_of_jets (by norm_num) he he' hg haxis hg0 hg1 h2 h3 hfar
   have hδ : 0 ≤ 32 * e + e' := by positivity
-  have hzero : ∀ b : ℝ, IsSmallJet b (32 * e + e') (0 : ℝ^2 → ℝ) := fun b ↦
-    ⟨differentiableOn_const 0, fun _ _ _ ↦ rfl, fun x _ ↦ by simpa using hδ⟩
-  have := Boussinesq.neBot_upperHalfPlane
-  have hss : IsSmallState (32 * e + e') ⟨g, 0, 0⟩ := by
-    refine ⟨fun j ↦ ?_, ?_, ?_⟩
-    · fin_cases j
-      · exact hsj
-      · exact hzero _
-      · exact hzero _
-    · change originLimit (∂[0] (∂[1] (0 : ℝ^2 → ℝ))) = 0
-      have h0 : (∂[0] (∂[1] (0 : ℝ^2 → ℝ))) = fun _ ↦ 0 := by
-        funext y
-        change (∂[0] (fun z ↦ (∂[1] (fun _ : ℝ^2 ↦ (0 : ℝ))) z)) y = 0
-        simp only [partialDeriv_const]
-      rw [h0]
-      exact originLimit_eq_of_tendsto tendsto_const_nhds
-    · change originLimit (∂[0] (∂[1] g)) = 0
-      have hc2 : Continuous (∂[0] (∂[1] g)) :=
-        ((hg.partialDeriv 1).partialDeriv 0 : ContDiff ℝ 1 _).continuous
-      have ht := (hc2.tendsto 0).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-      rw [show (∂[0] (∂[1] g)) 0 = 0 from hg01] at ht
-      exact originLimit_eq_of_tendsto ht
+  have hss := hsj.pureVorticity (by
+    change originLimit (∂[0] (∂[1] g)) = 0
+    have hc2 : Continuous (∂[0] (∂[1] g)) :=
+      ((hg.partialDeriv 1).partialDeriv 0 : ContDiff ℝ 1 _).continuous
+    have ht := (hc2.tendsto 0).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
+    rw [show (∂[0] (∂[1] g)) 0 = 0 from hg01] at ht
+    exact originLimit_eq_of_tendsto ht)
   have hE := energy₄_le_of_isSmallState hss
   have hE3 : energy₃ ⟨g, 0, 0⟩ ≤ ENNReal.ofReal (EC * (32 * e + e')) :=
     (le_max_left _ _).trans (hE.trans (ENNReal.ofReal_le_ofReal

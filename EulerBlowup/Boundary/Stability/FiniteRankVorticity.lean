@@ -12,48 +12,38 @@ public import BoussinesqBlowup.Boundary.Analysis.HolderGap
 public import BoussinesqBlowup.Boundary.FiniteRank.Regularity
 
 /-!
-# The finite-rank vorticity of a bootstrap history of 3D Euler
+# Finite-rank vorticity in the wall-coordinate bootstrap
 
 ## Motivation
 
-The 3D velocity estimates of the Euler proof need the vorticity in a weighted class. The
-vorticity `ω̂₂` of the finite-rank part `Ŵ₂` is a time integral of the vorticities of the modes
-against coefficients that depend on the solution. Which facts about the modes, and which bounds
-of the coefficients, put `ω̂₂` in the weighted class uniformly in time? (step 4 of the Euler
-outline; the facts about the modes are the hypothesis `ModeVorticityCertificates` of the Euler
-theorems; questions `bb-steps`, `bb-euler` and `bb-assumed`)
+The 3D velocity estimates of the Euler proof need the vorticity of the perturbation in a
+weighted class. The vorticity `ω̂₂` of the finite-rank part `Ŵ₂` is a time integral of the
+vorticities of the modes against coefficients that depend on the solution, and
+`ω₁ = ω - ω̂₂` is the rest. Which bounds of the coefficients and which properties of `ω̂₂` and
+`ω₁` does the weighted class need? (step 4 of the Euler outline; questions `bb-steps` and
+`bb-euler`)
 
 ## The idea
 
-The rate estimate behind Part I (6.111) and the far-field bounds of Proposition 6.15 use the
+The rate estimate behind Part I (6.112) and the far-field bounds of Proposition 6.15 use the
 vorticity `ω̂₂` of the finite-rank part `Ŵ₂ = ∑_m ∫₀ᵗ b_m(s) F̂_m(t - s) ds` of the Euler split in
 the weighted class `‖w₂ ω̂₂‖_{X₁} ≤ C_V`, `|ω̂₂(y)| ≤ C_V |y|`, `w₂ = |x|²/(1 + |x|²)`
-(`FiniteRankVorticityBound`), a consequence of (6.92). This module derives it from
-time-integrated budgets of the vorticity of the modes (a structure of hypotheses of the same
-kind as `SpaceTimeCertificates`) and from bounds of the modified coefficients (6.89)-(6.91) of
-the split under the bootstrap assumption.
-
-The mechanism is the Duhamel step: a norm of a time integral is at most the time integral of
-the norms, so `|b_m| ≤ A_m` on `[0, t]` gives `‖w₂ ω̂₂(t)‖_{X₁} ≤ ∑_m A_m b_m` with the budgets
-`b_m` of `∫₀^∞ ‖w₂ ω̂_m(τ)‖_{X₁} dτ`. The weight `w₂` is needed because the nonlinear modes have
-the quadratic jet `x y` at the origin, whose unweighted `X₁` norm is infinite. The coefficients
-are bounded under the bootstrap assumption: the strain mode by the weighted strain bound of
-`ω₁ = ω - ω̂₂`, the modes of the velocity approximation by Part I (4.65) and the `X₁` bound of
-the main source `Ω(ω₁)`, the nonlinear modes by (6.91).
+(`FiniteRankVorticityBound`), a consequence of (6.92); `FiniteRankVorticityBound.lean` proves it.
+This module gives its inputs: the modified coefficients (6.89)-(6.91) of the split are bounded
+under the bootstrap assumption, and `ω̂₂(t)` is continuous, odd in `x₀` and vanishes outside a
+fixed disc. The strain mode is bounded by the weighted strain bound of `ω₁ = ω - ω̂₂`, the modes
+of the velocity approximation by Part I (4.65) and the `X₁` bound of the main source `Ω(ω₁)`, the
+nonlinear modes by (6.91). The weight `w₂` is needed because the nonlinear modes have the
+quadratic jet `x y` at the origin, whose unweighted `X₁` norm is infinite.
 
 ## Main results
 
-* `ModeVorticityCertificates D b` (a structure of three hypotheses): the budgets `b_m ≥ 0` of
-  `∫₀^∞ ‖w₂ ω̂_m(τ)‖_{X₁} dτ` and of `∫₀^∞ |ω̂_m(τ, y)| dτ / |y|`. No instance is proved here.
-* `finiteRankVorticityBound_of_certificates`: the weighted bound of `ω̂₂`. There are
-  `C_V = ∑_m A_m b_m` and a threshold `ν₁' ≥ ν₁` with `FiniteRankVorticityBound P D χ ν₂ C_V ν₁'`
-  (all profiles with `P.Spec`, all data and budgets with the bundle and the vorticity budgets of
-  the modes, all supported histories).
-* `FiniteRankData.SeparatedSolution.duhamelSum_omega_le`: the Duhamel step,
-  `‖w₂ ω̂₂(t)‖_{X₁} ≤ ∑_m A_m b_m` and `|ω̂₂(t, y)| ≤ (∑_m A_m b_m) |y|` for coefficients with
-  `|a_m| ≤ A_m` on `[0, t]` (all separated representations and continuous coefficients);
-  `FiniteRankData.SeparatedSolution.continuous_duhamelSum_omega` and
-  `FiniteRankData.isTangentiallyOdd_duhamelSum_omega`: continuity and oddness of `ω̂₂(t)`.
+* `FiniteRankData.SeparatedSolution.continuous_duhamelSum_omega` and
+  `FiniteRankData.isTangentiallyOdd_duhamelSum_omega`: continuity and oddness of `ω̂₂(t)` (all
+  separated representations and continuous coefficients, all modes odd in `x₀`);
+  `Certificates.duhamelSum_component_eq_zero_of_lt_norm`: a Duhamel sum of the modes vanishes on
+  the closed upper half-plane outside the disc of radius `2 max(L, 0) + 1` (all data with the
+  bundle, all coefficients).
 * `SplitHistory.IsSupportedHistory.remainder_omega_mem_weighted`: `ω₁ = ω - ω̂₂` in the weighted
   class at a time with `E_{4,m} ≤ E_*`, with its even extension as a supported rescaled stream
   (all supported histories, with `P.Spec` and the bundle).
@@ -69,32 +59,29 @@ the main source `Ω(ω₁)`, the nonlinear modes by (6.91).
 
 ## Relations
 
-`FiniteRankVorticityBound` is defined in `Rate.lean`. The Duhamel bounds are those of
-`BoussinesqBlowup/Boundary/FiniteRank/Bounds.lean` (`FiniteRankData.ofReal_abs_duhamelSum_le`)
-with the separated representation of the bundle (`FiniteRankData.Spec.separated`). The strain
-and the main source are bounded by `exists_abs_rescaledStrain_le` and
+`FiniteRankVorticityBound` is defined in `Rate.lean` and proved in
+`FiniteRankVorticityBound.lean` (`finiteRankVorticityBound_of_certificates`) from the uniform
+`C⁴` bound of `Ŵ₂` (`FiniteRankSpan.lean`), the oddness and the support of this module. The
+separated representation of the bundle is `FiniteRankData.Spec.separated`. The strain and the
+main source are bounded by `exists_abs_rescaledStrain_le` and
 `exists_sourceNorm_mainSource_sub_le` of the folder `Velocity`.
 
-`ModeVorticityCertificates` is the field `modeVorticity` of `CylinderCertificates`
-(`NonlinearStability.lean`), one of the two hypotheses that the Euler theorems add to the
-Boussinesq ones. `finiteRankVorticityBound_of_certificates` and
-`SplitHistory.IsSupportedHistory.remainder_omega_mem_weighted` are used by most comparisons of
-this folder that involve the 3D velocity of the perturbation, among them `exists_rateEstimate`
-(`Rate.lean`, through `NonlinearStability.lean`), `exists_velocityGrowth`
-(`SublinearVelocity.lean`), the comparisons of `InnerComparisons.lean` and the modules
-`FiniteRank*` and `FarXi*`.
+`SplitHistory.IsSupportedHistory.remainder_omega_mem_weighted` is used by most comparisons of
+this folder that involve the 3D velocity of the perturbation, among them the far-field
+comparisons (`FarCouplingComparison.lean`, `FarXiVelocity.lean`) and the coupling estimates
+(`CouplingSource.lean`, `CouplingTailStream.lean`, `CouplingIdentity.lean`).
+`exists_abs_coefficient_le` bounds the coefficients in `FiniteRankSpan.lean` and
+`FiniteRankBounds.lean`.
 
 ## What stays open
 
-`ModeVorticityCertificates D b` is a hypothesis: the time integrals of the norms of the mode
-vorticities are not computed, and the paper prints no value for them. They are properties of the
-approximate space-time solutions of the modes, of the same kind as the budgets of
-`SpaceTimeCertificates`. The constants `A_m` and `C_V` are not computed.
+Nothing in this module. `P.Spec` and the bundle are hypotheses of the statements on histories;
+the constants `A_m` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.65), (5.25), (6.89)-(6.92).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.65), (5.25), (6.89)-(6.92).
 -/
 
 @[expose] public noncomputable section
@@ -261,119 +248,11 @@ theorem _root_.Boussinesq.BoundaryBlowup.VelocityCertificates.abs_functional_le_
   · exact h2.trans hb
   · exact h2.trans (mul_nonneg (le_max_right _ _) hM)
 
-/-! ### The vorticity budgets of the modes and the Duhamel step -/
-
-/-- **The vorticity budgets of the modes** used by 3D Euler, Part I (6.92): the time integrals
-over `(0, ∞)` of the weighted `X₁` norm `‖w₂ ω̂_m(τ)‖_{X₁}`, `w₂ = |x|²/(1 + |x|²)`, and of the
-pointwise values `|ω̂_m(τ, y)| / |y|` of the vorticity of each approximate space-time solution
-`F̂_m` are at most `b_m`. The weight `w₂` is needed: the nonlinear modes have the quadratic jet
-`x y` at the origin, whose unweighted `X₁` norm is infinite. These are finite numbers of the same
-kind as the budgets of `SpaceTimeCertificates`; Boussinesq does not use them. The structure is a
-hypothesis of the Euler theorems (the field `modeVorticity` of `CylinderCertificates`); the
-paper prints no value for the budgets, and no instance is proved here. -/
-structure ModeVorticityCertificates (D : FiniteRankData) (b : D.Mode → ℝ) : Prop where
-  /-- **The budgets are nonnegative**: `0 ≤ b_m` for every mode `m`. -/
-  nonneg : ∀ m, 0 ≤ b m
-  /-- **The time-integrated weighted norm of the vorticity of each mode is at most its budget**:
-  `∫₀^∞ ‖w₂ ω̂_m(τ)‖_{X₁} dτ ≤ b_m` for every mode `m`. Here `ω̂_m(τ)` is the vorticity of the
-  approximate space-time solution `F̂_m(τ)` of the mode, `w₂(x) = |x|²/(1 + |x|²)`, and
-  `‖f‖_{X₁}` (`sourceNorm`) is the largest of the weighted sup norms `‖f φ₁‖`, `‖f φ_{g,1}‖` and
-  the weighted Hölder seminorm `[f ψ₁]_{g₁}`. With coefficients bounded by `A_m` it gives
-  `‖w₂ ω̂₂(t)‖_{X₁} ≤ ∑_m A_m b_m` for the finite-rank part, the bound that Part I takes from
-  (6.92). The paper prints no value for this integral. -/
-  sourceNorm_le : ∀ m, ∫⁻ τ in Ioi 0,
-      sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (D.solution m τ).omega x) ≤
-    ENNReal.ofReal (b m)
-  /-- **The time-integrated values of the vorticity of each mode grow at most linearly**:
-  `∫₀^∞ |ω̂_m(τ, y)| dτ ≤ b_m |y|` for every mode `m` and every point `y` of the open upper
-  half-plane. With coefficients bounded by `A_m` it gives `|ω̂₂(t, y)| ≤ (∑_m A_m b_m) |y|` for
-  the finite-rank part, the pointwise part of the weighted class that Part I takes from (6.92).
-  The paper prints no value for this integral. -/
-  abs_le : ∀ m (y : ℝ^2), 0 < y 1 →
-    ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).omega y| ≤ ENNReal.ofReal (b m * ‖y‖)
+/-! ### The vorticity of a Duhamel sum of the modes -/
 
 /-- The `X₁` norm is the largest of the three mode norms of index `0`. -/
 theorem sourceNorm_eq_modeNorm (f : ℝ^2 → ℝ) :
     sourceNorm f = max (max (modeNorm 0 0 f) (modeNorm 1 0 f)) (modeNorm 2 0 f) := rfl
-
-/-- **The finite-rank vorticity in the weighted class**, Part I (6.92): for a separated
-representation of the modes, coefficient functions `a` continuous on `[0, t]` with
-`|a_m| ≤ A_m` there, and the vorticity budgets `b_m`, the vorticity of
-`Ŵ₂(t) = ∑_m ∫₀ᵗ a_m(s) F̂_m(t - s) ds` obeys `‖w₂ ω̂₂(t)‖_{X₁} ≤ ∑_m A_m b_m` and
-`|ω̂₂(t, y)| ≤ (∑_m A_m b_m) |y|` on the open upper half-plane. This is the Duhamel step of
-`finiteRankVorticityBound_of_certificates`. Proof: each of the three norms of `X₁` of a time
-integral is at most the time integral of the norms, and the pointwise bound is the Duhamel
-bound of order zero. -/
-theorem _root_.Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.duhamelSum_omega_le
-    {D : FiniteRankData}
-    (R : D.SeparatedSolution) {b : D.Mode → ℝ} (hb : ModeVorticityCertificates D b)
-    {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) {A : D.Mode → ℝ}
-    (hA : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ A m) (hc : ∀ m, ContinuousOn (a m) (Icc 0 t)) :
-    sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (D.duhamelSum a t).omega x) ≤
-        ENNReal.ofReal (∑ m, A m * b m) ∧
-      ∀ y : ℝ^2, 0 < y 1 → |(D.duhamelSum a t).omega y| ≤ (∑ m, A m * b m) * ‖y‖ := by
-  have hA0 : ∀ m, 0 ≤ A m := fun m ↦ (abs_nonneg _).trans (hA m 0 ⟨le_rfl, ht⟩)
-  have hsum0 : 0 ≤ ∑ m, A m * b m :=
-    Finset.sum_nonneg fun m _ ↦ mul_nonneg (hA0 m) (hb.nonneg m)
-  set w : ℝ^2 → ℝ := fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) with hw
-  set F : D.Mode → ℝ → ℝ^2 → ℝ := fun m τ x ↦ w x * (D.solution m τ).omega x with hF
-  have hduh : ∀ m x, (duhamel (a m) (D.solution m) t).omega x =
-      ∫ s in 0..t, a m s * (D.solution m (t - s)).omega x := fun m x ↦ rfl
-  have heq : (fun x ↦ w x * (D.duhamelSum a t).omega x) =
-      ∑ m, fun x ↦ ∫ s in 0..t, a m s * F m (t - s) x := by
-    funext x
-    rw [FiniteRankData.duhamelSum, PerturbationState.sum_omega, Finset.sum_apply,
-      Finset.mul_sum, Finset.sum_apply]
-    refine Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [hduh, ← intervalIntegral.integral_const_mul]
-    congr 1
-    funext s
-    simp only [hF]
-    ring
-  have hint : ∀ m x, IntervalIntegrable (fun s ↦ a m s * F m (t - s) x) volume 0 t := by
-    intro m x
-    have hk : ∀ k, IntervalIntegrable (fun s ↦ a m s * R.coeff m k (t - s) *
-        (w x * (R.field m k).omega x)) volume 0 t := fun k ↦
-      (FiniteRankData.intervalIntegrable_mul_kernel ht (R.aestronglyMeasurable_coeff m k t)
-        (R.bounded_coeff m k t) (hc m)).mul_const _
-    have hsumk := IntervalIntegrable.sum (Finset.univ : Finset (Fin (R.size m))) fun k _ ↦ hk k
-    refine hsumk.congr fun s _ ↦ ?_
-    simp only [Finset.sum_apply, hF]
-    rw [R.solution_eq m (t - s), PerturbationState.sum_omega, Finset.sum_apply, Finset.mul_sum,
-      Finset.mul_sum]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    simp only [PerturbationState.smul_omega, Pi.smul_apply, smul_eq_mul]
-    ring
-  have hmode : ∀ n : Fin 3, n.val ≤ 2 →
-      modeNorm n 0 (fun x ↦ w x * (D.duhamelSum a t).omega x) ≤
-        ENNReal.ofReal (∑ m, A m * b m) := by
-    intro n _
-    rw [heq]
-    refine (modeNorm_sum_le _ _ n 0).trans ?_
-    rw [ENNReal.ofReal_sum_of_nonneg fun m _ ↦ mul_nonneg (hA0 m) (hb.nonneg m)]
-    refine Finset.sum_le_sum fun m _ ↦ ?_
-    refine (modeNorm_integral_mul_le ht (hA m) (hint m) n 0).trans ?_
-    rw [ENNReal.ofReal_mul (hA0 m)]
-    refine mul_le_mul' le_rfl ((lintegral_mono fun τ ↦ ?_).trans (hb.sourceNorm_le m))
-    rw [sourceNorm_eq_modeNorm]
-    fin_cases n
-    · exact (le_max_left _ _).trans (le_max_left _ _)
-    · exact (le_max_right _ _).trans (le_max_left _ _)
-    · exact le_max_right _ _
-  refine ⟨?_, fun y hy ↦ ?_⟩
-  · rw [sourceNorm_eq_modeNorm]
-    exact max_le (max_le (hmode 0 (by norm_num)) (hmode 1 (by norm_num))) (hmode 2 (by norm_num))
-  · have h := FiniteRankData.ofReal_abs_duhamelSum_le ht hA 0 y
-    simp only [PerturbationState.component_zero] at h
-    have h2 : ∑ m, ENNReal.ofReal (A m) *
-        ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).omega y| ≤
-          ENNReal.ofReal ((∑ m, A m * b m) * ‖y‖) := by
-      rw [Finset.sum_mul, ENNReal.ofReal_sum_of_nonneg fun m _ ↦
-        mul_nonneg (mul_nonneg (hA0 m) (hb.nonneg m)) (norm_nonneg _)]
-      refine Finset.sum_le_sum fun m _ ↦ ?_
-      rw [mul_assoc, ENNReal.ofReal_mul (hA0 m)]
-      exact mul_le_mul' le_rfl (hb.abs_le m y hy)
-    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hsum0 (norm_nonneg _))).1 (h.trans h2)
 
 /-- For a separated representation and coefficient functions continuous on `[0, t]`, the
 vorticity of the Duhamel sum is continuous: it is a finite combination of the spatial fields. -/
@@ -411,6 +290,20 @@ theorem _root_.Boussinesq.BoundaryBlowup.FiniteRankData.isTangentiallyOdd_duhame
   rw [uIcc_of_le ht] at hs
   simp only [hodd m (t - s) (by linarith [hs.2]) x hx]
   ring
+
+/-- **A Duhamel sum of the modes vanishes beyond the box of the modes**: on the closed upper
+half-plane its components vanish outside the disc of radius `2 max(L, 0) + 1`, `L` the support
+budget of the modes, for any coefficients. -/
+theorem _root_.Boussinesq.BoundaryBlowup.Certificates.duhamelSum_component_eq_zero_of_lt_norm
+    {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
+    (C : Certificates P D B) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (j : Fin 3) {x : ℝ^2}
+    (hx : 0 ≤ x 1) (hxL : 2 * max B.spaceTime.support 0 + 1 < ‖x‖) :
+    (D.duhamelSum a t).component j x = 0 :=
+  FiniteRankData.duhamelSum_component_eq_zero
+    (fun m τ j z hτ hz hzL ↦ C.spaceTime.support.2 m τ j z hτ hz hzL) ht j hx
+    (lt_abs_or_lt_of_two_mul_lt_norm hx (by
+      have := le_max_left B.spaceTime.support 0
+      linarith))
 
 /-! ### The coefficients of the Euler split -/
 
@@ -536,7 +429,7 @@ theorem exists_abs_coefficient_le {P : FrozenProfile} {D : FiniteRankData} {B : 
     ∃ (A : D.Mode → ℝ) (ν₁' : ℝ), (∀ m, 0 ≤ A m) ∧ ν₁ ≤ ν₁' ∧
       ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ → ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ →
         ∀ s ∈ Icc 0 S.horizon, S.energy P χ ν s ≤ ENNReal.ofReal energyThreshold →
-          (∀ k, |S.nonlinearCoefficient P χ ν k s| ≤ nonlinearModeBound k) →
+          (∀ k, |S.nonlinearCoefficient P χ ν k s| ≤ B.scalar.nonlinearModeBound k) →
           ∀ m, |S.coefficient P D χ ν m s| ≤ A m := by
   obtain ⟨νF, CF, hνF, -, hCF, hF⟩ := exists_abs_rescaledStrain_le
   obtain ⟨νM, CM, hνM, -, hCM, hMS⟩ := exists_sourceNorm_mainSource_sub_le
@@ -556,13 +449,13 @@ theorem exists_abs_coefficient_le {P : FrozenProfile} {D : FiniteRankData} {B : 
   set νm := min νF νM with hνm
   have hνm0 : 0 < νm := lt_min hνF hνM
   set A : D.Mode → ℝ := fun m ↦ Sum.elim (fun o ↦ Option.elim o (CF * M)
-    fun i ↦ max (B.velocity.functional i) 0 * (CM * M₀)) (fun k ↦ nonlinearModeBound k) m
+    fun i ↦ max (B.velocity.functional i) 0 * (CM * M₀)) (fun k ↦ B.scalar.nonlinearModeBound k) m
     with hAdef
   have hA0 : ∀ m, 0 ≤ A m := by
     rintro ((_ | i) | k)
     · exact mul_nonneg hCF hM0
     · exact mul_nonneg (le_max_right _ _) (mul_nonneg hCM hM₀0)
-    · exact (nonlinearModeBound_pos k).le
+    · exact (C.scalar.nonlinearModeBound_pos k).le
   have hν₁pos : 0 < ν₁ := lt_of_lt_of_le one_pos hν₁
   refine ⟨A, max ν₁ (2 * (1 + L) / νm), hA0, le_max_left _ _,
     fun ν hν δ hδ S hS s hs hEs hmodes m ↦ ?_⟩
@@ -606,10 +499,11 @@ theorem exists_abs_coefficient_le {P : FrozenProfile} {D : FiniteRankData} {B : 
 nonlinear coefficients on `[0, t)`, `t > 0`, give the non-strict bounds on `[0, t]`, by the
 continuity of the coefficients (`SplitHistory.IsSplit.continuousOn_coefficient`). -/
 theorem SplitHistory.IsSupportedHistory.abs_nonlinearCoefficient_le {P : FrozenProfile}
-    {D : FiniteRankData} {χ : ℝ → ℝ} {ν ν₂ δ : ℝ} {S : SplitHistory}
+    {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ} {ν ν₂ δ : ℝ} {S : SplitHistory}
     (hS : S.IsSupportedHistory P D χ ν ν₂ δ) {t : ℝ} (ht : t ∈ Icc 0 S.horizon) (htpos : 0 < t)
-    (hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) :
-    ∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| ≤ nonlinearModeBound k := by
+    (hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k) :
+    ∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| ≤ B.scalar.nonlinearModeBound k := by
   intro s hs k
   rcases hs.2.lt_or_eq with hst | hst
   · exact (hmode s ⟨hs.1, hst⟩ k).le
@@ -621,49 +515,5 @@ theorem SplitHistory.IsSupportedHistory.abs_nonlinearCoefficient_le {P : FrozenP
     ((((hS.split.continuousOn_coefficient (.inr k)).mono (Icc_subset_Icc_right ht.2)) s
       ⟨hs.1, le_rfl⟩).mono Ico_subset_Icc_self).abs
   exact hck.closure_le hcl continuousWithinAt_const fun r hr ↦ (hmode r hr k).le
-
-/-! ### The weighted bound of the finite-rank vorticity -/
-
-/-- **The weighted bound of the vorticity of `Ŵ₂`**, Part I (6.92), from `P.Spec`, the
-certificate bundle and the vorticity budgets of the modes: there are `C_V = ∑_m A_m b_m` and
-`ν₁' ≥ ν₁` with `FiniteRankVorticityBound P D χ ν₂ C_V ν₁'`. Under the bootstrap assumption the
-coefficients of the Euler split obey `|b_m(s)| ≤ A_m` on `[0, t]` (`exists_abs_coefficient_le`;
-the nonlinear modes obey (6.91) on `[0, t)`, and at `t` by continuity), and the Duhamel sum of the
-modes with these coefficients is in the weighted class (`SeparatedSolution.duhamelSum_omega_le`).
-The rate estimate, the far-field bounds and the comparisons of the 3D velocity of the
-perturbation all start from this bound. -/
-theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData}
-    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
-    ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D χ ν₂ CV ν₁' := by
-  obtain ⟨R, -, -, -, -⟩ := C.separated.exists_separated
-  obtain ⟨A, ν₁', hA0, hν₁', hA⟩ := exists_abs_coefficient_le hP C (χ := χ) (ν₂ := ν₂) hν₁
-  refine ⟨∑ m, A m * b m, ν₁', hν₁', fun ν hν δ hδ S hS t ht hrun hmode ↦ ?_⟩
-  have hc : ∀ m, ContinuousOn (S.coefficient P D χ ν m) (Icc 0 t) :=
-    fun m ↦ (hS.split.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.2)
-  rcases ht.1.eq_or_lt with h0 | htpos
-  · -- at `t = 0` the finite-rank part vanishes
-    subst h0
-    have hz : S.finiteRankPart P D χ ν 0 = 0 := D.duhamelSum_zero _
-    have hCV : 0 ≤ ∑ m, A m * b m :=
-      Finset.sum_nonneg fun m _ ↦ mul_nonneg (hA0 m) (hV.nonneg m)
-    rw [hz]
-    refine ⟨?_, fun y _ ↦ ?_⟩
-    · have : (fun x : ℝ^2 ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (0 : PerturbationState).omega x) =
-          fun _ ↦ 0 := by
-        funext x; simp [PerturbationState.zero_omega]
-      have h0 : sourceNorm (fun _ : ℝ^2 ↦ (0 : ℝ)) = 0 := by
-        unfold sourceNorm weightedNorm supNormOn weightedHolder HolderSpace.weightedSeminorm
-        simp
-      rw [this, h0]
-      exact zero_le
-    · simpa [PerturbationState.zero_omega] using mul_nonneg hCV (norm_nonneg y)
-  -- the nonlinear modes at `t` by continuity
-  have hmodes := hS.abs_nonlinearCoefficient_le ht htpos hmode
-  have hb : ∀ m, ∀ s ∈ Icc 0 t, |S.coefficient P D χ ν m s| ≤ A m := fun m s hs ↦
-    hA ν hν δ hδ S hS s ⟨hs.1, hs.2.trans ht.2⟩
-      ((le_iSup₂ (f := fun s (_ : s ∈ Icc 0 t) ↦ S.energy P χ ν s) s hs).trans hrun.le)
-      (hmodes s hs) m
-  exact R.duhamelSum_omega_le hV ht.1 hb hc
 
 end Euler.BoundaryBlowup

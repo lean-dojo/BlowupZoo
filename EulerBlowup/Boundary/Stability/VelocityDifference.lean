@@ -8,6 +8,7 @@ module
 
 public import EulerBlowup.Boundary.Stability.TwoPointBounds
 public import PDE.Fluid.Incompressible.HalfPlane.StreamSize
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The velocity difference of the two-point equations
@@ -50,8 +51,8 @@ pairs.
 ## Main results
 
 All three fields are proved for `γ ≤ 1/32`, with `K ≥ 0` and `ν₁ ≥ 1` chosen before `ν`, `δ`,
-the history and the time, for all profiles with `P.Spec`, all data and budgets with the bundle
-`Certificates P D B` and all `b` with `ModeVorticityCertificates D b`.
+the history and the time, for all profiles with `P.Spec` and all data and budgets with the
+bundle `Certificates P D B`.
 
 * `exists_velocityDifferenceComparison`: the field `velocity`, `|Δvₗ(y)| ≤ K σ yₗ` at the
   points of the quadrant with `|y| ≤ 2 S(t)`.
@@ -93,13 +94,13 @@ velocities uses `exists_decay_of_mul` and `exists_decay_of_source`
 
 ## What stays open
 
-Nothing in this module beyond its hypotheses: `P.Spec`, the bundle and
-`ModeVorticityCertificates D b`. The constants `K` and `ν₁` are not computed.
+Nothing in this module beyond its hypotheses: `P.Spec` and the bundle. The constants `K` and
+`ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.8 and 6.4.9, (6.61).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.8 and 6.4.9, (6.61).
 -/
 
 @[expose] public noncomputable section
@@ -201,13 +202,12 @@ end SplitHistory
 
 /-! ### The velocity difference on the disc of the velocity estimates -/
 
-/-- **The velocity difference on `|x| < R₄`**, from `P.Spec`, the bundle and the hypothesis
-`ModeVorticityCertificates D b`, for `γ ≤ 1/32`: under the bootstrap premise on `[0, t]`, for every
-half-plane stream `ψ` of `ω`, at every point of the quadrant with `|x| < R₄`, `Δv` is `C¹`,
-`|Δvₗ(x)| ≤ K σ xₗ` and `|∂ⱼΔvₖ(x)| ≤ K σ`, from the profile and the perturbation velocity
-comparisons. -/
-theorem exists_velocityDifference_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+/-- **The velocity difference on `|x| < R₄`**, from `P.Spec` and the bundle, for `γ ≤ 1/32`:
+under the bootstrap premise on `[0, t]`, for every half-plane stream `ψ` of `ω`, at every point of
+the quadrant with `|x| < R₄`, `Δv` is `C¹`, `|Δvₗ(x)| ≤ K σ xₗ` and `|∂ⱼΔvₖ(x)| ≤ K σ`, from the
+profile and the perturbation velocity comparisons. -/
+theorem exists_velocityDifference_le (hP : P.Spec) (C : Certificates P D B)
+    {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
@@ -220,7 +220,7 @@ theorem exists_velocityDifference_le (hP : P.Spec) (C : Certificates P D B) {b :
   obtain ⟨K₁, ν₁, hK₁, hν₁, h₁⟩ := exists_profileVelocityComparison (D := D) (ν₂ := ν₂) hP
     (χ := χ) hγ
   obtain ⟨K₂, ν₂', hK₂, hν₂', h₂⟩ := exists_perturbationVelocityComparison (χ := χ) (ν₂ := ν₂)
-    hP C hV hγ
+    hP C hγ
   refine ⟨2 * (K₁ + K₂), max ν₁ ν₂', by positivity, hν₁.trans (le_max_left _ _),
     fun ν hν δ hδ S t ht ψ hψ x hx hxR ↦ ?_⟩
   have hν1 : ν₁ ≤ ν := (le_max_left _ _).trans hν
@@ -298,20 +298,19 @@ theorem SplitHistory.two_mul_support_le_activeRadius (S : SplitHistory) (B : Bud
 
 /-! ### The fields `velocity` and `gapRate` -/
 
-/-- **The field `velocity` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec`, the
-bundle and the hypothesis `ModeVorticityCertificates D b`, for `γ ≤ 1/32`, under the bootstrap
-premise on `[0, t]`, `|Δvₗ(y)| ≤ K σ yₗ` at the points of the quadrant with `|y| ≤ 2 S(t)`. It is
-`exists_velocityDifference_le` on the smaller disc: `2 S(t)` lies inside the active radius,
-which lies inside `|x| < R₄`. -/
+/-- **The field `velocity` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec` and
+the bundle, for `γ ≤ 1/32`, under the bootstrap premise on `[0, t]`, `|Δvₗ(y)| ≤ K σ yₗ` at the
+points of the quadrant with `|y| ≤ 2 S(t)`. It is `exists_velocityDifference_le` on the smaller
+disc: `2 S(t)` lies inside the active radius, which lies inside `|x| < R₄`. -/
 theorem exists_velocityDifferenceComparison (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+    {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
         ∀ y ∈ quadrant, ‖y‖ ≤ 2 * S.support t →
           |S.velocityDifference P ψ t y 0| ≤ K * (δ + ν ^ (-γ)) * y 0 ∧
             |S.velocityDifference P ψ t y 1| ≤ K * (δ + ν ^ (-γ)) * y 1 := by
-  obtain ⟨K, ν₁, hK, hν₁, h⟩ := exists_velocityDifference_le (χ := χ) hP C hV (ν₂ := ν₂) hγ
+  obtain ⟨K, ν₁, hK, hν₁, h⟩ := exists_velocityDifference_le (χ := χ) hP C (ν₂ := ν₂) hγ
   refine ⟨K, max ν₁ (4 * B.spaceTime.support + 1), hK, hν₁.trans (le_max_left _ _),
     fun ν hν δ hδ S t ht ψ hψ y hy hyS ↦ ?_⟩
   have hνL : 4 * B.spaceTime.support < ν := by
@@ -326,13 +325,13 @@ theorem holderGapLipschitz_add_le (j : Fin 3) :
     holderGapLipschitz j 0 + holderGapLipschitz j 1 ≤ 7 := by
   fin_cases j <;> norm_num [holderGapLipschitz]
 
-/-- **The field `gapRate` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec`, the
-bundle and the hypothesis `ModeVorticityCertificates D b`, for `γ ≤ 1/32`, under the bootstrap
-premise on `[0, t]`, on the pairs of the active disc the change of the gap rate by `Δv` is at most
-`K σ`: by the mean value theorem `|Δvₖ(x) - Δvₖ(z)| ≤ 2 K₀ σ |x - z|`, and the modulus is of order
-`|Δv(x) - Δv(z)| / |x - z|` (`holderGapRateModulus_le_of_lipschitz`). -/
-theorem exists_gapRateComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+/-- **The field `gapRate` of `TwoPointComparisons`**, Part I, Section 6.4.9: from `P.Spec` and
+the bundle, for `γ ≤ 1/32`, under the bootstrap premise on `[0, t]`, on the pairs of the active disc
+the change of the gap rate by `Δv` is at most `K σ`: by the mean value theorem
+`|Δvₖ(x) - Δvₖ(z)| ≤ 2 K₀ σ |x - z|`, and the modulus is of order `|Δv(x) - Δv(z)| / |x - z|`
+(`holderGapRateModulus_le_of_lipschitz`). -/
+theorem exists_gapRateComparison (hP : P.Spec) (C : Certificates P D B)
+    {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j,
@@ -342,7 +341,7 @@ theorem exists_gapRateComparison (hP : P.Spec) (C : Certificates P D B) {b : D.M
           holderGapRateModulus j (q.1 - q.2)
               (S.velocityDifference P ψ t q.1 - S.velocityDifference P ψ t q.2) ≤
             K * (δ + ν ^ (-γ)) := by
-  obtain ⟨K, ν₁, hK, hν₁, h⟩ := exists_velocityDifference_le (χ := χ) hP C hV (ν₂ := ν₂) hγ
+  obtain ⟨K, ν₁, hK, hν₁, h⟩ := exists_velocityDifference_le (χ := χ) hP C (ν₂ := ν₂) hγ
   refine ⟨14 * K, max ν₁ (4 * B.spaceTime.support + 1), by positivity,
     hν₁.trans (le_max_left _ _), fun ν hν δ hδ S t ht ψ hψ j q hq _ h1 h2 ↦ ?_⟩
   have hνL : 4 * B.spaceTime.support < ν := by
@@ -456,27 +455,26 @@ theorem exists_abs_profileVelocity_le (hP : P.Spec) (hχ : IsTruncationCutoff χ
     rw [planarStreamVelocity_apply_one (GreenFunction.quadrantPotential ωp')] at e1 e2
     nlinarith
 
-/-- **The decay of the planar velocity of the perturbation relative to the axes**: from `P.Spec`,
-the bundle and the hypothesis `ModeVorticityCertificates D b`, under the bootstrap premise on
-`[0, t]`, for every half-plane stream `ψ` of `ω`, `|(∇^⊥ψ)ₗ(y)| ≤ M yₗ ⟨y⟩^{-1/32}` on the open
-quadrant: `ω` is in the weighted class of (6.61a) (`perturbation_omega_mem_weighted`) and `ψ` is the
-quadrant potential of its even extension on the closed upper half-plane. -/
-theorem exists_abs_planarStreamVelocity_le (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {ν₂ : ℝ} :
+/-- **The decay of the planar velocity of the perturbation relative to the axes**: from `P.Spec`
+and the bundle, under the bootstrap premise on `[0, t]`, for every half-plane stream `ψ` of `ω`,
+`|(∇^⊥ψ)ₗ(y)| ≤ M yₗ ⟨y⟩^{-1/32}` on the open quadrant: `ω` is in the weighted class of (6.61a)
+(`perturbation_omega_mem_weighted`) and `ψ` is the quadrant potential of its even extension on the
+closed upper half-plane. -/
+theorem exists_abs_planarStreamVelocity_le (hP : P.Spec) (C : Certificates P D B) {ν₂ : ℝ} :
     ∃ M ν₁, 0 ≤ M ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
         IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ y ∈ quadrant,
           |planarStreamVelocity ψ y 0| ≤ M * y 0 * (1 + ‖y‖) ^ (-(1 / 32) : ℝ) ∧
             |planarStreamVelocity ψ y 1| ≤ M * y 1 * (1 + ‖y‖) ^ (-(1 / 32) : ℝ) := by
   obtain ⟨Cm, hCm, hdm⟩ := exists_decay_of_mul
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := 1) le_rfl
   have hM0 := perturbationClassBound_nonneg CV
   refine ⟨Cm * perturbationClassBound CV, ν₁, by positivity, hν₁,
     fun ν hν δ hδ S t ht ψ hψ y hy ↦ ?_⟩
   have hν0 : 0 < ν := by linarith
   have hS := ht.history.toIsSupportedHistory
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   obtain ⟨hwX, -⟩ := hS.perturbation_omega_mem_weighted hP ht.mem hEt hV₁ hV₂
   have hIS := hS.isSupportedRescaledStream_perturbation hP hν0 ht.mem
   set ω := (S.perturbation P χ ν t).omega with hωdef
@@ -549,17 +547,16 @@ theorem SplitHistory.IsComparisonPoint.holderVelocity_sub_apply (hP : P.Spec) {�
 
 
 /-- **The field `gapRateMixed` of `TwoPointComparisons`**, Part I, Sections 6.4.8 and 6.4.9: from
-`P.Spec`, the bundle and the hypothesis `ModeVorticityCertificates D b`, for `γ ≤ 1/32`, a cutoff
-`ζ` equal to `1` on the ball of radius `1/1024` and `0` beyond `r ≤ 1/512` and the far field
-`w = c̄_l x`, under the bootstrap premise on `[0, t]`, on the pairs with a point `x` within
-`2 S(t)` and the other `z` beyond the active disc the change of the gap rate by `U^E - U^B` is at
-most `K σ`. With `U^E - U^B = ζ Δv + (ζ - 1)(ū + ∇^⊥ψ)`: if `|z| ≤ 2 |x|` both points lie in
-`|y| ≤ 4 S(t)`, where `ζ = 1`, and the mean value bound of `Δv` applies; otherwise
-`|x - z| ≥ |z|/2`, `|Δvₗ(x)| ≤ K σ xₗ`, `ζ(C_l z) ≠ 0` only inside `|z| < R₄`, where
-`|Δvₗ(z)| ≤ K σ zₗ`, and `|ūₗ + (∇^⊥ψ)ₗ|(z) ≤ M zₗ ⟨z⟩^{-1/32} ≤ M zₗ ν^{-γ}` since `|z| ≥ 2ν`. -/
-theorem exists_gapRateMixedComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) (ζ : ℝ^2 → ℝ)
-    (w : ℝ^2 → ℝ^2) :
+`P.Spec` and the bundle, for `γ ≤ 1/32`, a cutoff `ζ` equal to `1` on the ball of radius `1/1024`
+and `0` beyond `r ≤ 1/512` and the far field `w = c̄_l x`, under the bootstrap premise on `[0, t]`,
+on the pairs with a point `x` within `2 S(t)` and the other `z` beyond the active disc the change of
+the gap rate by `U^E - U^B` is at most `K σ`. With `U^E - U^B = ζ Δv + (ζ - 1)(ū + ∇^⊥ψ)`: if
+`|z| ≤ 2 |x|` both points lie in `|y| ≤ 4 S(t)`, where `ζ = 1`, and the mean value bound of `Δv`
+applies; otherwise `|x - z| ≥ |z|/2`, `|Δvₗ(x)| ≤ K σ xₗ`, `ζ(C_l z) ≠ 0` only inside `|z| < R₄`,
+where `|Δvₗ(z)| ≤ K σ zₗ`, and `|ūₗ + (∇^⊥ψ)ₗ|(z) ≤ M zₗ ⟨z⟩^{-1/32} ≤ M zₗ ν^{-γ}` since
+`|z| ≥ 2ν`. -/
+theorem exists_gapRateMixedComparison (hP : P.Spec) (C : Certificates P D B)
+    {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ r, PDE.Analysis.IsBallCutoff ζ (1 / 1024) r → r ≤ 1 / 512 →
       (∀ y ∈ quadrant, w y = P.spatialRate • y) →
       ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
@@ -577,9 +574,9 @@ theorem exists_gapRateMixedComparison (hP : P.Spec) (C : Certificates P D B) {b 
   · refine ⟨0, 1, le_rfl, le_rfl, fun r _ _ _ ν _ δ _ S t ht ↦ ?_⟩
     obtain ⟨_, _, _, _, _, _, hA, _⟩ := ht.history.toIsSupportedHistory.admissible
     exact absurd hA.cutoff hχ
-  obtain ⟨K₀, ν₀, hK₀, hν₀, hΔ⟩ := exists_velocityDifference_le (χ := χ) hP C hV (ν₂ := ν₂) hγ
+  obtain ⟨K₀, ν₀, hK₀, hν₀, hΔ⟩ := exists_velocityDifference_le (χ := χ) hP C (ν₂ := ν₂) hγ
   obtain ⟨MP, hMP, hPt⟩ := exists_abs_profileVelocity_le hP hχ
-  obtain ⟨Mψ, νψ, hMψ, hνψ, hψt⟩ := exists_abs_planarStreamVelocity_le (χ := χ) hP C hV
+  obtain ⟨Mψ, νψ, hMψ, hνψ, hψt⟩ := exists_abs_planarStreamVelocity_le (χ := χ) hP C
     (ν₂ := ν₂)
   set M := MP + Mψ with hMdef
   have hM0 : 0 ≤ M := add_nonneg hMP hMψ

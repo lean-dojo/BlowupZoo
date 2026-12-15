@@ -79,7 +79,7 @@ component of `W₁`:
 The cross term is `couplingCross` (`CouplingTerms.lean`) and `δũ` is
 `correctedVelocityDifference` (`NearBounds.lean`). The hypotheses on the velocity are
 `IsProfileVelocityComparison`, with the axis bound
-`IsProfileVelocityComparison.abs_le_of_foot` (`ResidualFarTerms.lean`). At the comparison times
+`IsVelocityPairComparison.abs_le_of_foot` (`VelocityPairComparison.lean`). At the comparison times
 they hold by `exists_profileVelocityComparison` (`InnerComparisons.lean`) and
 `exists_profileVelocityHolderComparison` (`ProfileVelocityHolder.lean`), the theorems of the
 fields `profileVelocity` and `profileVelocityHolder`. The bounds of `W₁` come from the energy:
@@ -108,7 +108,7 @@ proved in this module: in the component theorems it is the hypothesis
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.8 and 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.8 and 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -447,7 +447,7 @@ private theorem abs_velocityFactor_one_mul_axis_le (hP : P.Spec)
   have hx0 : 0 < x 0 := hx.1
   have hr : 0 < ‖x‖ := zero_lt_one.trans_le h1
   rw [velocityFactor_one_eq hP h hx hxR]
-  have hf := h.abs_le_of_foot hP hx hxR
+  have hf := (h.toVelocityPairComparison hP).abs_le_of_foot hx hxR
   have hψ : holderWeight 0 x ≤ 2 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
     have hm := holderWeight_zero_mul_min_le (norm_pos_iff.1 hr)
     rw [min_rpow_eq_of_one_le h1] at hm

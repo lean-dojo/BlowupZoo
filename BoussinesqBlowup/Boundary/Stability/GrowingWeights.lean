@@ -34,12 +34,12 @@ the point `x` by a formula in the profile, the weights and tables.
 * The energy `E₃` controls both `|W₁ⱼ| φⱼ` and `μ_{g,j} |W₁ⱼ| φ_{g,j}`. The better of the two
   bounds gives `|W₁ⱼ φ_{g,i}| ≤ W_{j,g,i} E₃` with the transfer weight
   `W_{j,g,i} = φ_{g,i} min(φⱼ⁻¹, (μ_{g,j} φ_{g,j})⁻¹)` of (D.8), and `μ_{g,i} W_{i,g,i} ≤ 1`.
-* The linear part is the modified bad term `B_mod,i` of (5.102), bounded by `badTermBound` with
+* The linear part is the modified bad term `B_mod,i` of (5.103), bounded by `badTermBound` with
   these coupling bounds, a coefficient table of the velocity remainder of `ω₁`
   (`IsRemainderBound`) and the table of `u_A(ε̄₁)`. This is (D.7).
 * The nonlinear part is bounded by the transport of the weight `𝓣_wg(U, φ_{g,i}) E`, which is not
   multiplied by `μ_{g,i}` because `μ_{g,i} |W₁ᵢ φ_{g,i}| ≤ E`; by the stretching bound of
-  `N_{W₁,i}` with `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|` (5.112); by the tables of `|N_{Ŵ₂,i} φᵢ|` and
+  `N_{W₁,i}` with `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|` (5.113); by the tables of `|N_{Ŵ₂,i} φᵢ|` and
   `|R_loc,i φᵢ|` times the ratio `φ_{g,i}/φᵢ`; and by the residual table of `|F̄_loc,i φ_{g,i}|`.
   This is (D.9).
 
@@ -55,7 +55,7 @@ growing-weight components of `E₄`.
   points of the quadrant). Its general form `abs_mul_growWeight_le_of_le` takes the two bounds
   of `W₁ᵢ` at the point as hypotheses, and `abs_mul_decayWeight_le` is `|W₁ᵢ| φᵢ ≤ E`.
 * `FrozenProfile.abs_modifiedStrain_le_of_scalarEnergy`, `FrozenProfile.abs_modifiedStrain_le`:
-  `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|`, (5.112), from the scalar part of the energy (all profiles,
+  `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|`, (5.113), from the scalar part of the energy (all profiles,
   states and streams whose strains are `c_ω(ω)` and `u_x(ε̄)(0)`).
 * `growScale_mul_abs_weightedForcing_le_of_couplings`: the pointwise form of (D.7), (D.9), with the
   values of the state at one point as inputs (all profiles, velocity approximations, budgets,
@@ -108,11 +108,10 @@ No table is computed here. The final inequalities (`InequalityCertificates`), th
 (`GrowingWeightLinks`), the residual tables (`ResidualCertificates`) and the coefficient table of
 the velocity remainder (`VelocityApproximation.IsRemainderBound`) are hypotheses. For the bundle
 the first two are the theorems `Certificates.inequality` and `Certificates.growingWeight` of
-`Stability/FarFieldGlue.lean`, and the others are the fields `NumericalBounds.residual` and
-`VelocityEstimates.velocityRemainder`. In particular the bound (5.60)-(5.61) of the velocity
-remainder of `ω₁` is not derived here from the velocity estimates of Part II, Lemma 2.3: its
-coefficient table is a hypothesis. `Stability/RemainderTables.lean` derives the bound for the
-table that the lemma gives.
+`Stability/FarFieldGlue.lean`, the third follows from `Certificates.residual`, and the last
+is the theorem `Certificates.velocityRemainder` of `Stability/RemainderTables.lean`, which
+derives the bound (5.60)-(5.61) of the velocity remainder of `ω₁` from the velocity estimates of
+Part II, Lemma 2.3 by bounding the normalized observations defining the physical price.
 
 That the state is split (`IsSplitState`) and that the forcing budget dominates
 (`ForcingBudget.Dominates`) are hypotheses here; along a split history they are
@@ -126,8 +125,8 @@ not proved here (`SplitHistory.IsSplit.solvesAlongPaths`,
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.5, (5.57)-(5.64),
-  (5.112), Appendix D.1, (D.7)-(D.10), and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.5, (5.57)-(5.64),
+  (5.113), Appendix D.1, (D.7)-(D.10), and Lemma A.2.
 -/
 
 @[expose] public noncomputable section
@@ -242,7 +241,7 @@ theorem abs_mul_growWeight_le (hE : energy₃ W₁ ≤ ENNReal.ofReal E) (hE0 : 
 
 /-! ### The strain at the origin -/
 
-/-- **The strain of the combined velocity (5.112) from the scalar part of the energy**: if the
+/-- **The strain of the combined velocity (5.113) from the scalar part of the energy**: if the
 strain of the stream of the full perturbation is `c_ω(ω)` and that of the Poisson-error stream is
 `u_x(ε̄)(0)`, then `E_{4,0}(W₁, W) ≤ E` gives `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|`; the energies with
 other weights for the components of `W₁` share this scalar part. The 3D Euler estimate uses this
@@ -263,7 +262,7 @@ theorem FrozenProfile.abs_modifiedStrain_le_of_scalarEnergy (P : FrozenProfile)
   rw [modifiedStrain, hs, hε]
   exact (abs_add_le _ _).trans (add_le_add hω le_rfl)
 
-/-- **The strain of the combined velocity (5.112)** from `E₄ ≤ E`: if the strain of the stream of
+/-- **The strain of the combined velocity (5.113)** from `E₄ ≤ E`: if the strain of the stream of
 the full perturbation is `c_ω(ω)` and that of the Poisson-error stream is `u_x(ε̄)(0)`, then
 `|U_x(0)| ≤ μ₆ E + |u_x(ε̄)(0)|`. This is the bound `a` of `|U_x(0)|` in the nonlinear bound (D.9)
 and in the other estimates of the stretching by `U_x(0)`. Proof: the scalar part of `E₄` is at

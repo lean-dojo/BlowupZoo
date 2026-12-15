@@ -9,6 +9,7 @@ module
 public import EulerBlowup.Boundary.Stability.ProfileVelocityHolder
 public import EulerBlowup.Boundary.Stability.AxisBounds
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The coupling of `η` to `ξ₁` through the Boussinesq profile velocity beyond `|x| = ν/2`
@@ -49,7 +50,7 @@ is small by the comparisons of the profile velocities (`exists_profileVelocityCo
   and `ν₁ ≥ 1`, chosen before `ν`, `δ`, the history and the time, such that under the bootstrap
   premise on `[0, t]`, at the points of the quadrant with `ν/2 ≤ |x| ≤ 2 S(t)` and for
   `ρ = φ₂, φ_{g,2}`, `ρ |v̄_x| |ξ₁| ≤ K (δ + ν^{-γ})` (all profiles with `P.Spec`, all data and
-  budgets with the bundle and the vorticity budgets of the modes, all cutoffs and histories).
+  budgets with the bundle, all cutoffs and histories).
 
 ## Relations
 
@@ -64,14 +65,13 @@ coupling `ρ₂ |v̄_x + v_x| |ξ₁|` of the Euler forcing.
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants `K` and `ν₁` are not computed. If `χ` is not a truncation cutoff
-there is no bootstrap history and the statement holds with `K = 0`.
+`P.Spec` and the bundle are hypotheses. The constants `K` and `ν₁` are not computed. If `χ` is not a
+truncation cutoff there is no bootstrap history and the statement holds with `K = 0`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.62), (6.74), Section 6.4.8.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.62), (6.74), Section 6.4.8.
 -/
 
 @[expose] public noncomputable section
@@ -112,7 +112,7 @@ private theorem partialDeriv_velocity_one_eq {y : ℝ^2} (hy : y ∈ upperHalfPl
     (FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hy)] at h
 
 /-- **The field `farXiProfile` of `OnePointComparisons`**, Part I, Section 6.4.8: from `P.Spec`,
-the certificate bundle and the vorticity budgets of the modes, for `γ ≤ 1/32`, under the bootstrap
+the certificate bundle, for `γ ≤ 1/32`, under the bootstrap
 premise on `[0, t]`, at the points of the quadrant with `ν/2 ≤ |x| ≤ 2 S(t)` and for
 `ρ = φ₂, φ_{g,2}`, `ρ |v̄_x| |ξ₁| ≤ K (δ + ν^{-γ})` with the derivative `v̄_x = ψ̄_xx` of the
 Boussinesq profile velocity. The one-point estimates of `η₁` need it where the energy has only
@@ -120,8 +120,8 @@ the far weights of `ξ₁`. Proof: `|v̄_x| ≤ |v̄^E_x| + |Δ|` with the 3D ve
 truncated profile; the first term is the field `farXi`; for the second, `ρ` is at most
 `64 (ρ_far + |x₀|^{-1/2} ψ₁)`, the far weight is paid by the energy of `ξ₁`, and the axis weight
 by the vanishing of `Δ` on the axis with its weighted two-point bound. -/
-theorem exists_farXiProfileComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+theorem exists_farXiProfileComparison (hP : P.Spec) (C : Certificates P D B) {ν₂ γ : ℝ}
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ x ∈ quadrant, ν / 2 ≤ ‖x‖ →
         ‖x‖ ≤ 2 * S.support t → ∀ ρ ∈ ({decayWeight 1, growWeight 1} : Set (ℝ^2 → ℝ)),
@@ -131,7 +131,7 @@ theorem exists_farXiProfileComparison (hP : P.Spec) (C : Certificates P D B) {b 
   · refine ⟨0, 1, le_rfl, le_rfl, fun ν _ δ _ S t ht ↦ ?_⟩
     obtain ⟨_, _, _, _, _, _, hA, _⟩ := ht.history.toIsSupportedHistory.admissible
     exact absurd hA.cutoff hχ
-  obtain ⟨K₁, ν₁a, hK₁, hν₁a, hfar⟩ := exists_farXiComparison hP C hV (χ := χ) (ν₂ := ν₂) hγ
+  obtain ⟨K₁, ν₁a, hK₁, hν₁a, hfar⟩ := exists_farXiComparison hP C (χ := χ) (ν₂ := ν₂) hγ
   obtain ⟨K₂, ν₁b, hK₂, hν₁b, hpv⟩ :=
     exists_profileVelocityComparison (D := D) hP (χ := χ) (ν₂ := ν₂) hγ
   obtain ⟨K₃, ν₁c, hK₃, hν₁c, hph⟩ := exists_profileVelocityHolderComparison (D := D) (B := B)

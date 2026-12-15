@@ -79,7 +79,8 @@ classes `IsSmallJet`, `IsSmallState` with `energy₄_le_of_isSmallState` in
 `Stability/ProfileBounds.lean`, and `IsAdmissibleData`, `modifiedEnergy`, `truncatedProfile` in
 `Interfaces/Statements.lean`.
 
-`finiteTimeBlowup_of_certificates` (`FiniteTime.lean`) starts from these data. The Boussinesq
+`stableCylinderBlowup_of_certificates` (`FiniteTime.lean`) shows with these data that the class
+`IsCylinderBlowupData` of Theorem 2 is not empty. The Boussinesq
 counterpart is `Boussinesq.BoundaryBlowup.exists_smooth_data`.
 
 ## What stays open
@@ -809,7 +810,6 @@ theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)
       hf x (le_of_lt (by simpa [mem_closedBall_zero_iff] using hx))
   have hω₀c := hcpt ω₀ fun x hx ↦ (hsupp x hx).1
   have hθ₀c := hcpt θ₀ fun x hx ↦ (hsupp x hx).2.1
-  have ha₀c := hcpt a₀ fun x hx ↦ (hsupp x hx).2.2
   -- `θ₀ = χ_ν (m + θ₁)` on the closed upper half-plane
   have hθ₀eq : ∀ x : ℝ^2, 0 ≤ x 1 → θ₀ x = c x * (m + θ₁ x) := by
     intro x hx
@@ -904,8 +904,6 @@ theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)
       vorticity_odd := fun x _ ↦ hω₀odd x
       temperature_even := fun x _ ↦ hθ₀even x
       support := ⟨by linarith, fun x _ hx ↦ ⟨(hsupp x hx).1, (hsupp x hx).2.1⟩⟩
-      temperature_axis := haxis
-      swirl := ⟨a₀, isHolderClass_of_hasCompactSupport ha₀s ha₀c (k + 1) hα1,
-        fun x _ ↦ ha₀even x, fun x _ ↦ rfl⟩ }
+      temperature_axis := haxis }
 
 end Euler.BoundaryBlowup

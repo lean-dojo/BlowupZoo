@@ -108,7 +108,7 @@ Propositions 6.6 to 6.9 in the other modules of the folder.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.2, (6.16)-(6.21).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.2, (6.16)-(6.21).
 -/
 
 @[expose] public noncomputable section

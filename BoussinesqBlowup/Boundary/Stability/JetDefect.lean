@@ -15,34 +15,35 @@ import PDE.Fluid.Boussinesq.VorticityStream.OriginJetProducts
 import BoussinesqBlowup.Boundary.FiniteRank.JetEvolution
 import BoussinesqBlowup.Boundary.FiniteRank.ModeJets
 import BoussinesqBlowup.Boundary.FiniteRank.ProfileJets
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The near-origin defect of the modified system
 
 ## Motivation
 
-When the equation of the energy component `W₁` is written in the form (5.103), a near-origin
+When the equation of the energy component `W₁` is written in the form (5.104), a near-origin
 correction `κᵢ f_{χ,i}` is left over. Why is it zero? This module proves the Taylor identities at
 the origin that give `κ = 0` (step 4 of the outline, the bootstrap: the estimates of the forcing
-use the form (5.103) without the correction; question `bb-steps`).
+use the form (5.104) without the correction; question `bb-steps`).
 
 ## The idea
 
-`FrozenProfile.Spec.modifiedSystem_eq` writes the main equation of `W₁` in the form (5.103) up to
+`FrozenProfile.Spec.modifiedSystem_eq` writes the main equation of `W₁` in the form (5.104) up to
 the near-origin correction `κᵢ f_{χ,i}`, with the jet defect
 `κᵢ = (U_x(0) - c_ω(W)) D²ᵢWᵢ(0) - D²ᵢR_ε̄,ᵢ(0) + D²ᵢIIᵢ(0) - D²ᵢF̄ᵢ(0)` (`jetDefect`). Chen and
 Hou, Part I, Section 5.8, show that it vanishes. This module proves the identities behind that.
 
-The main equation and the form (5.103) both carry near-origin corrections: multiples of the
+The main equation and the form (5.104) both carry near-origin corrections: multiples of the
 profiles `f_{χ,i}` by second-order jets at the origin, `D² = (∂_xy, ∂_xy, ∂_xx)`. The main equation
-removes the jet `c_ω(W) D²W(0) + D²F̄(0)` of the nonlinearity and the residual; (5.103) removes
+removes the jet `c_ω(W) D²W(0) + D²F̄(0)` of the nonlinearity and the residual; (5.104) removes
 the jets `U_x(0) D²W(0)`, `D²II(0)` and `D²R_ε̄(0)` of the modified nonlinearity, of the local
 residual and of the Poisson-error term. The defect `κᵢ` is the difference of the two corrections.
 Every value at the origin is a limit from the open upper half-plane, and four Taylor identities at
 the origin make `κ` zero.
 
 * The strain of the stream function of the perturbation is `c_ω(W)`, so
-  `U_x(0) = c_ω(W) + u_x(ε̄)(0)` (`streamStrain_perturbationStream`; Part I (5.67), (5.93)).
+  `U_x(0) = c_ω(W) + u_x(ε̄)(0)` (`streamStrain_perturbationStream`; Part I (5.67), (5.94)).
 * The energy component `W₁` has no second-order jet at the origin, so `D²W(0) = D²Ŵ₂(0)`
   (`PerturbationState.originJet_add_eq_of_tendsto`).
 * **Jets of the bilinear operator.** For a stream function `ψ` that is `C⁴` up to the boundary,
@@ -51,7 +52,7 @@ the origin make `κ` zero.
   `G(0) = 0` and `∇G(0) = 0`, `D²ᵢ B_op,i(u(ψ), G)(0) = u_x(0) D²ᵢGᵢ(0)`
   (`originJet_velocityTerm`). No symmetry of `G` is needed. Applied to the Poisson-error stream
   it gives `D²R_ε̄(0) = u_x(ε̄)(0) D²Ŵ₂(0)` (`originJet_poissonErrorTerm`). For the combined stream
-  it is the jet identity that the paper uses after (5.99b).
+  it is the jet identity that the paper uses after (5.100b).
 * **The local residual.** If the ranges `F̄ᵢ = B_op(modeᵢ, W̄)` of the velocity modes vanish to
   third order at the origin and the mode fields are `C²` up to the boundary, then
   `D²II(0) = D²F̄(0)` (`originJet_localResidualRaw`): the difference
@@ -70,6 +71,11 @@ cancels it against the second term, and the fourth cancels the last two terms.
   with `P.Spec`, all such states `Ŵ₂`).
 * `FrozenProfile.Spec.originJet_localResidualRaw`: `D²II(0) = D²F̄(0)` (all profiles with
   `P.Spec`, all velocity approximations with `VelocityApproximation.IsRegular`).
+* `FrozenProfile.Spec.originJet_modeRange_eq_zero`: `D²F̄ᵢ(0) = 0` for the range of each mode
+  (the same scope).
+* `FrozenProfile.Spec.velocityTerm_isBigO`: `B_op(U, W̄) = O(|x|³)` at the origin from the open
+  upper half-plane (all profiles with `P.Spec`, all fields `U` that are `O(|x|³)` in the places
+  of `ũ, ṽ` and `O(|x|²)` in the places of `ũ_x, ũ_y, ṽ_x`).
 * `PerturbationState.originJet_add_eq_of_tendsto`: the jets of `W₁ + W₂` are those of `W₂` when
   the second derivatives of `W₁` tend to zero at the origin (all states `W₁` that are `C²` on the
   open upper half-plane and `W₂` that are `C²` up to the boundary).
@@ -115,13 +121,13 @@ uses `PerturbationState.originJet_add_eq_of_tendsto`, and
 ## What stays open
 
 The regularity of the velocity approximation at the origin is the hypothesis
-`VelocityApproximation.IsRegular`; in the bundle it is the field
-`FiniteRankData.Spec.approximation`. That `W₁` has no second-order jet at the origin and that
-`Ŵ₂` is `C³` up to the boundary and vanishes to second order are hypotheses here; along a split
-they are proved in `FiniteRank/JetEvolution.lean` and `Stability/SplitState.lean`. The jet identity
-is applied to the Poisson-error stream only: the modified nonlinearity
-`FrozenProfile.modifiedNonlinearTerm` is defined with the jet `U_x(0) D²W(0)`, so the identity for
-the combined stream is not needed.
+`VelocityApproximation.IsRegular` here; for the data of the bundle it is proved
+(`FiniteRankData.Spec.approximation`, `Stability/VelocityModes.lean`). That `W₁` has no
+second-order jet at the origin and that `Ŵ₂` is `C³` up to the boundary and vanishes to second
+order are hypotheses here; along a split they are proved in `FiniteRank/JetEvolution.lean` and
+`Stability/SplitState.lean`. The jet identity is applied to the Poisson-error stream only: the
+modified nonlinearity `FrozenProfile.modifiedNonlinearTerm` is defined with the jet
+`U_x(0) D²W(0)`, so the identity for the combined stream is not needed.
 -/
 
 @[expose] public noncomputable section
@@ -205,7 +211,7 @@ end Calculus
 
 /-! ### The jets of `B_op(u(ψ), G)` -/
 
-/-- **The jet identity for the bilinear operator** after Part I (5.99b): for a stream function `ψ`
+/-- **The jet identity for the bilinear operator** after Part I (5.100b): for a stream function `ψ`
 that is `C⁴` up to the boundary, odd in `x₁` and zero on the boundary, and a state `G` whose
 components are `C³` up to the boundary with zero values and first derivatives at the origin,
 `D²ᵢ B_op,i(u(ψ), G)(0) = u_x(0) D²ᵢGᵢ(0)` with `D² = (∂_xy, ∂_xy, ∂_xx)`. Proof: expand the
@@ -460,7 +466,7 @@ theorem isJetStream_poissonErrorStream : Boussinesq.IsJetStream P.poissonErrorSt
 
 /-- **`D²R_ε̄(0) = u_x(ε̄)(0) D²Ŵ₂(0)`**, the hypothesis `hεJ` of `jetDefect_eq_zero`, for a state
 `W₂` whose components are `C³` up to the boundary with zero values and first derivatives at the
-origin (Part I, Section 5.8, the term (a) before (5.99)). Proof: `originJet_velocityTerm` for
+origin (Part I, Section 5.8, the term (a) before (5.100)). Proof: `originJet_velocityTerm` for
 the stream function `ψ̄ - φ̄^N` of the Poisson error. -/
 theorem originJet_poissonErrorTerm {W₂ : PerturbationState}
     (hW : ∀ j, Boussinesq.IsSmoothToBoundary 3 (W₂.component j))
@@ -510,48 +516,16 @@ theorem isSmoothToBoundary_residual (j : Fin 3) :
     change _ = P.residual.xi x
     rw [hP.eqOn_residual_xi hx, Boussinesq.rescaledXiTendency_eq]
 
-/-- The remainder `B_op(u_A(ε̄₁), W̄)` of the residual vanishes to third order on the open
-half-plane when the ranges of the velocity modes do. -/
-private theorem velocityTerm_remainder_isBigO (A : VelocityApproximation)
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange A i).component j)) (j : Fin 3) :
-    (velocityTerm (A.remainder P.poissonErrorRemainder P.poissonErrorRemainderStream) 0
-      P.state).component j =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 3 := by
-  set ε₁ := P.poissonErrorRemainder
-  set ψ₁ := P.poissonErrorRemainderStream
-  obtain ⟨C, hC⟩ := hP.abs_poissonErrorRemainder_le
-  have hD : IsDecayingVorticity ε₁ :=
-    isDecayingVorticity_of_decay hP.contDiffOn_poissonErrorRemainder
-      hP.isTangentiallyOdd_poissonErrorRemainder (C := C) (β := -P.farFieldExponent)
-      (by linarith [hP.farFieldExponent_mem.2]) fun x hx ↦ by simpa using hC x hx
-  have hψ : IsHalfPlaneStream ε₁ ψ₁ := hP.isHalfPlaneStream_poissonErrorRemainder
-  have h3 := hP.vanishesToOrder_poissonErrorRemainder
-  have h2x := hP.vanishesToOrder_partialDerivWithin_poissonErrorRemainder
-  have h2 : VanishesToOrder 2 ε₁ :=
-    h3.trans ((isLittleO_norm_pow_norm_pow (by norm_num : 2 < 3)).isBigO.mono nhdsWithin_le_nhds)
-  obtain ⟨Vω, Vη, Vξ⟩ := hP.velocityTerms_isBigO
-    (hψ.vanishesToOrder_strainFreeVelocity_u_of_decay hD h3)
-    (hψ.vanishesToOrder_strainFreeVelocity_v_of_decay hD h3)
-    (hψ.vanishesToOrder_strainFreeVelocity_ux_of_decay hD h2x)
-    (hψ.vanishesToOrder_strainFreeVelocity_uy_of_decay hD h2x h2)
-    (hψ.vanishesToOrder_strainFreeVelocity_vx_of_decay hD h2x)
-  -- the split `B_op(u_A, W̄) = B_op(ũ, W̄) - ∑ aᵢ F̄ᵢ`
-  have hrem : A.remainder ε₁ ψ₁ = strainFreeVelocity ψ₁ - A.approx ε₁ := by
-    funext f y
-    rfl
-  have hsplit : velocityTerm (A.remainder ε₁ ψ₁) 0 P.state =
-      velocityTerm (strainFreeVelocity ψ₁) 0 P.state -
-        ∑ i, A.functional i ε₁ • P.modeRange A i := by
-    rw [P.sum_modeRange_eq, hrem]
-    have h := velocityTerm_sub_left P.state (strainFreeVelocity ψ₁) (A.approx ε₁) 0 0
-    rwa [sub_zero] at h
-  have hmodes : (∑ i, A.functional i ε₁ • P.modeRange A i).component j =O[𝓝[upperHalfPlane] 0]
-      fun x ↦ ‖x‖ ^ 3 := by
-    rw [PerturbationState.sum_component]
-    refine IsBigO.sum fun i _ ↦ ?_
-    rw [PerturbationState.smul_component]
-    exact ((hrange i j).mono (nhdsWithin_mono _ upperHalfPlane_subset_closed)).const_smul_left _
-  rw [hsplit, PerturbationState.sub_component]
-  refine IsBigO.sub ?_ hmodes
+/-- **The operator `B_op(U, W̄)` vanishes to third order** on the open half-plane at the origin
+when the fields `U` in the places of `ũ, ṽ` are `O(|x|³)` and those in the places of
+`ũ_x, ũ_y, ṽ_x` are `O(|x|²)` (`velocityTerms_isBigO`, with the derivatives within the closed
+half-plane equal to the plain ones on the open half-plane). -/
+theorem velocityTerm_isBigO {U : VelocityComponent → ℝ^2 → ℝ}
+    (hu : VanishesToOrder 3 (U .u)) (hv : VanishesToOrder 3 (U .v))
+    (hux : VanishesToOrder 2 (U .ux)) (huy : VanishesToOrder 2 (U .uy))
+    (hvx : VanishesToOrder 2 (U .vx)) (j : Fin 3) :
+    (velocityTerm U 0 P.state).component j =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 3 := by
+  obtain ⟨Vω, Vη, Vξ⟩ := hP.velocityTerms_isBigO hu hv hux huy hvx
   have pw : ∀ (f : ℝ^2 → ℝ) (i : Fin 2), EqOn (partialDerivWithin i f {y | 0 ≤ y 1})
       (∂[i] f) upperHalfPlane := fun f i x hx ↦ PDE.partialDerivWithin_of_mem_nhds i
         (FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hx)
@@ -577,15 +551,56 @@ private theorem velocityTerm_remainder_isBigO (A : VelocityApproximation)
       pw _ 1 hx, e1 0 hx, e1 1 hx, P.state_eta_eqOn hx, P.state_xi_eqOn hx]
     ring
 
+/-- The remainder `B_op(u_A(ε̄₁), W̄)` of the residual vanishes to third order on the open
+half-plane when the ranges of the velocity modes do. -/
+private theorem velocityTerm_remainder_isBigO (A : VelocityApproximation)
+    (hrange : ∀ i j, (P.modeRange A i).component j =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 3)
+    (j : Fin 3) :
+    (velocityTerm (A.remainder P.poissonErrorRemainder P.poissonErrorRemainderStream) 0
+      P.state).component j =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 3 := by
+  set ε₁ := P.poissonErrorRemainder
+  set ψ₁ := P.poissonErrorRemainderStream
+  have hD : IsDecayingVorticity ε₁ := hP.isDecayingVorticity_poissonErrorRemainder
+  have hψ : IsHalfPlaneStream ε₁ ψ₁ := hP.isHalfPlaneStream_poissonErrorRemainder
+  have h3 := hP.vanishesToOrder_poissonErrorRemainder
+  have h2x := hP.vanishesToOrder_partialDerivWithin_poissonErrorRemainder
+  have h2 : VanishesToOrder 2 ε₁ :=
+    h3.trans ((isLittleO_norm_pow_norm_pow (by norm_num : 2 < 3)).isBigO.mono nhdsWithin_le_nhds)
+  have hV := hP.velocityTerm_isBigO
+    (hψ.vanishesToOrder_strainFreeVelocity_u_of_decay hD h3)
+    (hψ.vanishesToOrder_strainFreeVelocity_v_of_decay hD h3)
+    (hψ.vanishesToOrder_strainFreeVelocity_ux_of_decay hD h2x)
+    (hψ.vanishesToOrder_strainFreeVelocity_uy_of_decay hD h2x h2)
+    (hψ.vanishesToOrder_strainFreeVelocity_vx_of_decay hD h2x) j
+  -- the split `B_op(u_A, W̄) = B_op(ũ, W̄) - ∑ aᵢ F̄ᵢ`
+  have hrem : A.remainder ε₁ ψ₁ = strainFreeVelocity ψ₁ - A.approx ε₁ := by
+    funext f y
+    rfl
+  have hsplit : velocityTerm (A.remainder ε₁ ψ₁) 0 P.state =
+      velocityTerm (strainFreeVelocity ψ₁) 0 P.state -
+        ∑ i, A.functional i ε₁ • P.modeRange A i := by
+    rw [P.sum_modeRange_eq, hrem]
+    have h := velocityTerm_sub_left P.state (strainFreeVelocity ψ₁) (A.approx ε₁) 0 0
+    rwa [sub_zero] at h
+  have hmodes : (∑ i, A.functional i ε₁ • P.modeRange A i).component j =O[𝓝[upperHalfPlane] 0]
+      fun x ↦ ‖x‖ ^ 3 := by
+    rw [PerturbationState.sum_component]
+    refine IsBigO.sum fun i _ ↦ ?_
+    rw [PerturbationState.smul_component]
+    exact (hrange i j).const_smul_left _
+  rw [hsplit, PerturbationState.sub_component]
+  exact hV.sub hmodes
+
 /-- **`D²II(0) = D²F̄(0)`**, the hypothesis `hII` of `jetDefect_eq_zero` (the remark after Part I
-(5.100)). The velocity approximation must provide exactly the two properties of
+(5.101)). The velocity approximation must provide exactly the two properties of
 `VelocityApproximation.IsRegular`: the ranges `F̄ᵢ = B_op(modeᵢ, W̄)` of its modes vanish to third
-order at the origin (the hypothesis `hrange` of `tendsto_iteratedFDeriv_finiteRankRemainder`;
-Part I (4.55a), (4.55b)), and its mode fields are `C²` up to the boundary, so that the interior
-second derivatives of `B_op(u_A(ε̄₁), W̄)` converge. The rest is the cubic vanishing of `ε̄₁`
-(Part II (C.19)) and the decaying-data Biot-Savart law for its stream. Proof: on the open
-half-plane `F̄ = II + B_op(u_A(ε̄₁), W̄)`; the second term is `C²` up to the boundary and
-`O(|x|³)` at the origin, so its jets of order two vanish. -/
+order at the origin (Part I (4.55a), (4.55b); from it `originJet_modeRange_eq_zero` gives the
+hypothesis `hrange` of `tendsto_iteratedFDeriv_finiteRankRemainder`), and its mode fields are
+`C²` up to the boundary, so that the interior second derivatives of `B_op(u_A(ε̄₁), W̄)`
+converge. The rest is the cubic vanishing of `ε̄₁` (Part II (C.19)) and the decaying-data
+Biot-Savart law for its stream. Proof: on the open half-plane `F̄ = II + B_op(u_A(ε̄₁), W̄)`;
+the second term is `C²` up to the boundary and `O(|x|³)` at the origin,
+so its jets of order two vanish. -/
 theorem originJet_localResidualRaw (A : VelocityApproximation) (hA : A.IsRegular P) :
     (P.localResidualRaw A).originJet = P.residual.originJet := by
   set ε₁ := P.poissonErrorRemainder
@@ -636,10 +651,32 @@ theorem originJet_localResidualRaw (A : VelocityApproximation) (hA : A.IsRegular
   · exact key 1 1 0
   · exact key 2 0 0
 
+/-- **The jets of the range of a velocity mode vanish**, `D²F̄ᵢ(0) = 0`, for a velocity
+approximation with `VelocityApproximation.IsRegular` (Part I (4.55b), mode by mode). So the
+approximate solution of a velocity mode starts with no jets at the origin
+(`SpaceTimeCertificates.originJet_solution_zero`). Proof: `F̄ᵢ = B_op(modeᵢ, W̄)` is `C²` up to
+the boundary and `O(|x|³)` at the origin, so its second derivatives tend to zero on the open
+half-plane. -/
+theorem originJet_modeRange_eq_zero {A : VelocityApproximation} (hA : A.IsRegular P)
+    (i : Fin A.rank) : (P.modeRange A i).originJet = 0 := by
+  have hs : ∀ j, Boussinesq.IsSmoothToBoundary 2 ((P.modeRange A i).component j) := by
+    rw [P.modeRange_eq_velocityTerm A i]
+    exact isSmoothToBoundary_velocityTerm (fun f ↦ Boussinesq.IsSmoothToBoundary.of_contDiffOn
+      (hA.mode_contDiffOn i f)) 0 hP.isSmoothToBoundary_state
+  have hq : {x : ℝ^2 | 0 < x 0 ∧ 0 < x 1} ⊆ upperHalfPlane := fun _ hx ↦ hx.2
+  have hz := fun j ↦ (hs j).tendsto_jets_of_isLittleO_quadrant
+    (((hA.range_vanishes i j).mono (nhdsWithin_mono _ hq)).trans_isLittleO
+      ((isLittleO_norm_pow_norm_pow (by norm_num : 2 < 3)).mono nhdsWithin_le_nhds))
+  funext k
+  fin_cases k
+  · exact originLimit_eq_of_tendsto ((hz 0).2.2 1 0)
+  · exact originLimit_eq_of_tendsto ((hz 1).2.2 1 0)
+  · exact originLimit_eq_of_tendsto ((hz 2).2.2 0 0)
+
 /-! ### The strain of the full perturbation and the jets of `W₁` -/
 
 /-- **The strain of the perturbation stream is `c_ω(ω - ω̄)`**, Part I (5.67) for the actual
-perturbation, which gives (5.93) `c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)`: for a solution whose vorticity
+perturbation, which gives (5.94) `c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)`: for a solution whose vorticity
 slice is `C³`, odd and of bounded support, with its half-plane stream function `C²`. This is the
 hypothesis `hs` of `jetDefect_eq_zero`. Proof: the perturbation stream is the stream of the
 solution minus that of the profile, the strain is linear on stream functions that are `C²` up
@@ -685,7 +722,7 @@ finite-rank part `W₂`: if `u_x(0) = c_ω(W)` for `ψ` (`streamStrain_perturbat
 `W` are those of `W₂`, `W₂` is `C³` up to the boundary and vanishes to second order, and the
 velocity approximation is regular at the origin (`VelocityApproximation.IsRegular`: mode ranges
 vanishing to third order, mode fields `C²` up to the boundary), then the jet defect of the modified
-system (5.103) vanishes. Proof: `jetDefect_eq_zero` with its four identities, the last two from
+system (5.104) vanishes. Proof: `jetDefect_eq_zero` with its four identities, the last two from
 `originJet_poissonErrorTerm` and `originJet_localResidualRaw`. -/
 theorem jetDefect_eq_zero_of_jets (A : VelocityApproximation) {W W₂ : PerturbationState}
     {ψ : ℝ^2 → ℝ} (hs : streamStrain ψ = strainAtOrigin W.omega)

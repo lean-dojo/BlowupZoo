@@ -10,14 +10,15 @@ public import EulerBlowup.Boundary.Blowup.Lift
 public import EulerBlowup.Boundary.LocalTheory.PhysicalStream
 public import EulerBlowup.Boundary.Normalization.Swirl
 import PDE.FDeriv.Calculus
+import EulerBlowup.Boundary.LocalTheory.WellPosednessUniqueness
 
 /-!
-# The axisymmetric solution of a solution near the wall
+# Lifting a wall solution to the inviscid, unforced 3D axisymmetric Euler equations with swirl
 
 ## Motivation
 
 The analysis produces a solution of the system near the wall, in the wall coordinates. Is it the
-restriction of a classical solution of the axisymmetric Euler equations in the whole cylinder,
+restriction of a classical solution in the whole periodic cylinder with a solid wall,
 from smooth data, as the statement of the blowup theorem requires? (step 6 of the Euler outline,
 question `bb-steps`)
 
@@ -27,9 +28,10 @@ A solution `P` of the physical system near the wall (`IsWallSolutionOn`) in the 
 `x = z`, `y = 1 - r` gives a classical solution of the axisymmetric Euler equations in the
 cylinder (`IsClassicalAxisymmetricSolutionOn`), through the cell lifts of `Lift.lean`:
 
-* the angular vorticity `ω^θ(r, z) = r cellLift ω(r, z)`, which is `r ω(z, 1 - r)` near the wall;
+* the angular vorticity `ω^θ(r, z) = r cellLift ω(r, z)`, which is `r ω(z, 1 - r)` on the cell
+  `|z| ≤ 1`;
 * the swirl `u^θ = cellLift a / r` with the angular momentum `a` carried by the particle field,
-  `θ = a²` (`exists_carriedSwirl`), so `r u^θ = a(z, 1 - r)` near the wall;
+  `θ = a²` (`exists_carriedSwirl`), so `r u^θ = a(z, 1 - r)` on the cell;
 * the angular stream function of the cylinder of `exists_physicalStream_of_hasWallSlicesOn`,
   whose source is the angular vorticity on the meridian `0 < r < 1`.
 
@@ -54,8 +56,17 @@ equations vanish.
 * `exists_axisymmetricFields`: for all solutions near the wall with slices of order `k ≥ 9` and
   smooth data `(ω_p, a_p²)` with the symmetries and vanishing outside the disk of radius `1/16`,
   there are axisymmetric fields solving the Euler equations and smooth data representatives
-  with the symmetry, the period and the support that `FiniteTimeBlowup` needs, and
-  `ω^θ(1 - y, x) = (1 - y) ω(x, y)` near the wall point.
+  with the symmetry and the period of `FiniteTimeBlowup`, vanishing at distance at least `1/8`
+  from the wall point, and on the closed cell `|x| ≤ 1`, `0 ≤ y ≤ 1`:
+  `ω^θ(1 - y, x) = (1 - y) ω(x, y)`,
+  `θ(x, y) = ((1 - y) u^θ(1 - y, x))²`, the stream of the cylinder is the stream near the wall,
+  `(1 - y) u^θ₀(1 - y, x) = a_p(x, y)` and `ω^θ₀(1 - y, x) = (1 - y) ω_p(x, y)`; the fields
+  are in the class of the uniqueness in the cylinder (`HasCylinderSupportsOn`,
+  `IsAxiallyOddOn`).
+* `liftFields_hasCylinderSupportsOn`, `liftFields_isAxiallyOddOn`: the lifted swirl and angular
+  vorticity vanish on
+  every compact interval of times outside one half-disc of radius below `1/16` about the wall
+  point, and their angular vorticity is odd in `z` on the closed strip.
 * `wallChart d`, `wallChartInverse d` (definitions), `rescaledVelocity_wallChart_eq`: the chart
   between the meridian and the wall coordinates, and the velocity in the chart.
 * `IsClassicalAxisymmetricSolutionOn.mono`: a classical solution on a set of times is one on a
@@ -72,7 +83,8 @@ function of the cylinder is `exists_physicalStream_of_hasWallSlicesOn`
 
 `Physical.lean` uses `exists_axisymmetricFields` and
 `IsClassicalAxisymmetricSolutionOn.mono` to turn the global solution near the wall into the
-blowup of the cylinder.
+blowup of the cylinder, and `liftFields_hasCylinderSupportsOn` and `liftFields_isAxiallyOddOn`
+put the lift in the class of `IsUniqueCylinderSolution` (`Descent.lean`).
 
 ## What stays open
 
@@ -676,8 +688,9 @@ theorem IsClassicalAxisymmetricSolutionOn.mono {F : AxisymmetricFields} {s t : S
   stream_boundary p τ hτ := h.stream_boundary p τ (hts hτ)
   periodic p τ hτ := h.periodic p τ (hts hτ)
 
-/-- **The lifted fields solve the axisymmetric Euler equations in the cylinder** on the life span
-of the solution near the wall, for an angular momentum `a` with `θ = a²` transported by the
+/-- **The lifted fields solve the inviscid, unforced 3D axisymmetric Euler equations with swirl
+in a periodic cylinder with a solid wall** on the life span of the solution near the wall,
+for an angular momentum `a` with `θ = a²` transported by the
 particle field and physical stream functions `φ(t)` of the slices. -/
 theorem isClassicalAxisymmetricSolutionOn_liftFields (hsol : IsWallSolutionOn P (lifeSpan Tp))
     (hk : 2 ≤ k) (hslices : HasWallSlicesOn k α P Tp) (hv : IsWallParticleField P v Tp)
@@ -752,14 +765,121 @@ theorem isClassicalAxisymmetricSolutionOn_liftFields (hsol : IsWallSolutionOn P 
 
 end Solution
 
+/-! ### The lift is in the class of the uniqueness in the cylinder -/
+
+/-- The supports near the wall point hold on fewer times. -/
+theorem HasCylinderSupportsOn.mono {F : AxisymmetricFields} {times times' : Set ℝ}
+    (h : HasCylinderSupportsOn F times) (hsub : times' ⊆ times) :
+    HasCylinderSupportsOn F times' := fun t₀ ht₀ ↦ by
+  obtain ⟨ρ, hρ0, hρ, hz⟩ := h t₀ (hsub ht₀)
+  exact ⟨ρ, hρ0, hρ, fun t ht ↦ hz t (hsub ht)⟩
+
+/-- The oddness in `z` holds on fewer times. -/
+theorem IsAxiallyOddOn.mono {F : AxisymmetricFields} {times times' : Set ℝ}
+    (h : IsAxiallyOddOn F times) (hsub : times' ⊆ times) : IsAxiallyOddOn F times' :=
+  fun t ht ↦ h t (hsub ht)
+
+/-- The cell profile of a field odd in `x` on the closed upper half-plane is odd in `z` at every
+`s ≤ 1`, where it evaluates the field at points `(±z, 1 - √s)` of the closed half-plane. -/
+theorem cellProfile_neg_of_isTangentiallyOdd {f : ℝ^2 → ℝ} (hf : IsTangentiallyOdd f) {s : ℝ}
+    (hs : s ≤ 1) (z : ℝ) : cellProfile 1 f (s, -z) = -cellProfile 1 f (s, z) := by
+  simp only [cellProfile, div_one]
+  have hv : (WithLp.toLp 2 ![-z, 1 - Real.sqrt s] : ℝ^2) =
+      coordinateReflection 0 (WithLp.toLp 2 ![z, 1 - Real.sqrt s]) := by
+    ext i
+    fin_cases i <;> simp [coordinateReflection_apply_same]
+  have hsq : Real.sqrt s ≤ 1 := by
+    have h := Real.sqrt_le_sqrt hs
+    rwa [Real.sqrt_one] at h
+  rw [hv, hf _ (by simp; linarith), axialCellCutoff, axialCellCutoff, neg_sq]
+  ring
+
+/-- **The cell lift of a field odd in `x` on the closed upper half-plane is odd in `z`** at the
+points with `r² ≤ 1`. Proof: at the fixed `s = r²` the cell profile is odd in `z`, so its
+periodization is. -/
+theorem cellLift_axialReflection_of_isTangentiallyOdd {f : ℝ^2 → ℝ} (hf : IsTangentiallyOdd f)
+    {p : ℝ^2} (hp : p 0 ^ 2 ≤ 1) : cellLift f (axialReflection p) = -cellLift f p := by
+  have h := periodizeZ_neg two_pos (G := fun q : ℝ × ℝ ↦ cellProfile 1 f (p 0 ^ 2, q.2))
+    (a := 3 / 4) (fun _ z hz ↦ cellProfile_eq_zero_of_lt f _ z hz) (by norm_num)
+    (fun _ z ↦ cellProfile_neg_of_isTangentiallyOdd hf hp z) (p 0 ^ 2) (p 1)
+  have e1 : axialReflection p 0 = p 0 := axialReflection_apply_zero p
+  have e2 : axialReflection p 1 = -p 1 := by
+    simp [axialReflection, coordinateReflection_apply_same]
+  simp only [cellLift, e1, e2]
+  exact h
+
+/-- **The lifted fields vanish away from the wall point**: on every `[0, t₀]` of the life span the
+swirl and the angular vorticity vanish on the cell `|z| ≤ 1` of the closed strip `0 ≤ r ≤ 1`
+outside one half-disc of radius `ρ < 1/16` about `(1, 0)`. Proof: there the lifts are the fields
+at the wall point `(z, 1 - r)`, at distance at least the radius of the slices. -/
+theorem liftFields_hasCylinderSupportsOn {Tp : ℝ≥0∞} {k : ℕ} {α : ℝ≥0}
+    (hslices : HasWallSlicesOn k α P Tp)
+    (ha_sq : ∀ t ∈ lifeSpan Tp, ∀ x : ℝ^2, 0 ≤ x 1 → P.temperature x t = a x t ^ 2) :
+    HasCylinderSupportsOn (liftFields P a φ) (lifeSpan Tp) := by
+  intro t₀ ht₀
+  obtain ⟨ρ, hρ, hs⟩ := hslices t₀ ht₀
+  have hm : (0 : ℝ) < max ρ (1 / 32) := lt_max_of_lt_right (by norm_num)
+  refine ⟨max ρ (1 / 32), hm, max_lt hρ (by norm_num), ?_⟩
+  intro t ht htt₀ p hp0 hp1 hz hfar
+  set x : ℝ^2 := WithLp.toLp 2 ![p 1, 1 - p 0] with hx
+  have hx1 : 0 ≤ x 1 := by simp [hx]; linarith
+  have hn : ρ ≤ ‖x‖ := by
+    have hsq : ‖x‖ ^ 2 = p 1 ^ 2 + (1 - p 0) ^ 2 := by
+      rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity), Fin.sum_univ_two]
+      simp [hx]
+    have : max ρ (1 / 32) ≤ ‖x‖ := by nlinarith [norm_nonneg x]
+    exact (le_max_left _ _).trans this
+  have hzero := (hs t ⟨ht.1, htt₀⟩).support x hx1 hn
+  have hω8 : ∀ y : ℝ^2, 0 ≤ y 1 → 1 / 8 ≤ ‖y‖ → P.vorticity y t = 0 := fun y hy hyr ↦
+    (hslices.eq_zero ht hy (by linarith)).1
+  have ha8 : ∀ y : ℝ^2, 0 ≤ y 1 → 1 / 8 ≤ ‖y‖ → a y t = 0 := fun y hy hyr ↦
+    eq_zero_of_temperature (ha_sq t ht y hy) (hslices.eq_zero ht hy (by linarith)).2
+  have ha : a x t = 0 := eq_zero_of_temperature (ha_sq t ht x hx1) hzero.2
+  constructor
+  · change cellLift (fun y ↦ a y t) p / p 0 = 0
+    rw [cellLift_eq ha8 hp0 hp1 hz]
+    change a x t / p 0 = 0
+    rw [ha, zero_div]
+  · change p 0 * cellLift (fun y ↦ P.vorticity y t) p = 0
+    rw [cellLift_eq hω8 hp0 hp1 hz]
+    change p 0 * P.vorticity x t = 0
+    rw [hzero.1, mul_zero]
+
+/-- **The angular vorticity of the lift is odd in `z`** on the closed strip `0 ≤ r ≤ 1`. Proof:
+the vorticity near the wall is odd in `x` on the closed upper half-plane, because its stream
+function is (`IsRescaledStream.isTangentiallyOdd`), and for `r² ≤ 1` the lift only reads it
+there. -/
+theorem liftFields_isAxiallyOddOn {Tp : ℝ≥0∞} {k : ℕ} {α : ℝ≥0}
+    (hsol : IsWallSolutionOn P (lifeSpan Tp)) (hslices : HasWallSlicesOn k α P Tp) :
+    IsAxiallyOddOn (liftFields P a φ) (lifeSpan Tp) := by
+  intro t ht p hp0 hp1
+  obtain ⟨ρ, hρ, hs⟩ := hslices t ht
+  have hslice := hs t ⟨ht.1, le_rfl⟩
+  have hodd : IsTangentiallyOdd (fun x ↦ P.vorticity x t) :=
+    (hsol.stream t ht).isTangentiallyOdd hslice.vorticity_holder.1.continuous (by linarith)
+      fun y hy hyρ ↦ (hslice.support y hy hyρ).1
+  have h := cellLift_axialReflection_of_isTangentiallyOdd hodd (p := p) (by nlinarith)
+  change (coordinateReflection 1 p) 0 * cellLift (fun x ↦ P.vorticity x t)
+      (coordinateReflection 1 p) = -(p 0 * cellLift (fun x ↦ P.vorticity x t) p)
+  rw [show coordinateReflection 1 p = axialReflection p from rfl, h, axialReflection_apply_zero]
+  ring
+
 open scoped ContDiff in
 /-- **The axisymmetric solution of a solution near the wall, with its data.** Let `P` solve the
 physical system near the wall with slices of class `C⁹` and a particle field `v`, from smooth data
 `(ω_p, a_p²)` on the closed upper half-plane, `ω_p` odd and `a_p` even in `x` and both vanishing
-outside the disk of radius `1/16`. Then there are axisymmetric fields solving the Euler equations
-in the cylinder on the life span of `P`, and smooth data `(u^θ₀, ω^θ₀)` with the symmetry, the
-period and the support of `FiniteTimeBlowup`, equal to the fields at time `0` on `0 ≤ r ≤ 1`.
-Near the wall point the angular vorticity is `ω^θ(1 - y, x) = (1 - y) ω(x, y)`. -/
+outside the disk of radius `1/16`. Then there are fields solving the inviscid, unforced 3D
+axisymmetric Euler equations with swirl in a periodic cylinder with a solid wall on the life span
+of `P`, and smooth data `(u^θ₀, ω^θ₀)` with the symmetry and the
+period of `FiniteTimeBlowup`, vanishing within one period at distance at least `1/8` from the wall
+point, equal to the fields at time `0` on `0 ≤ r ≤ 1`. On the closed cell `|x| ≤ 1`,
+`0 ≤ y ≤ 1` (that is `0 ≤ r ≤ 1`, `|z| ≤ 1`) the angular vorticity is
+`ω^θ(1 - y, x) = (1 - y) ω(x, y)`, the temperature is the square of the angular momentum,
+`θ(x, y) = ((1 - y) u^θ(1 - y, x))²`, the stream function of the cylinder at `(1 - y, x)` is the
+stream function `φ(x, y)` of `P`, and the data are the lifts of `(ω_p, a_p)`:
+`(1 - y) u^θ₀(1 - y, x) = a_p(x, y)` and `ω^θ₀(1 - y, x) = (1 - y) ω_p(x, y)`. The fields are in
+the class of the uniqueness in the cylinder: supports below `1/16` about the wall point on
+compact intervals of times and an angular vorticity odd in `z`. -/
 theorem exists_axisymmetricFields {v : ℝ → ℝ^2 → ℝ^2} {Tp : ℝ≥0∞} {k : ℕ} {α : ℝ≥0}
     (hk : 9 ≤ k) (hsol : IsWallSolutionOn P (lifeSpan Tp))
     (hslices : HasWallSlicesOn k α P Tp) (hv : IsWallParticleField P v Tp) (hTp : 0 < Tp)
@@ -770,15 +890,22 @@ theorem exists_axisymmetricFields {v : ℝ → ℝ^2 → ℝ^2} {Tp : ℝ≥0∞
     (hinit : ∀ x : ℝ^2, 0 ≤ x 1 → P.vorticity x 0 = ωp x ∧ P.temperature x 0 = ap x ^ 2) :
     ∃ (F : AxisymmetricFields) (u₀ ω₀ : ℝ^2 → ℝ),
       IsClassicalAxisymmetricSolutionOn F (lifeSpan Tp) ∧
+      HasCylinderSupportsOn F (lifeSpan Tp) ∧ IsAxiallyOddOn F (lifeSpan Tp) ∧
       ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧
       IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧
       IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧
       (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧
         ω₀ (p + EuclideanSpace.single 1 2) = ω₀ p) ∧
-      (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧
+      (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 64 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧
       (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀ p) ∧
-      ∀ t ∈ lifeSpan Tp, ∀ x : ℝ^2, 0 < x 1 → ‖x‖ < 1 / 8 →
-        F.vorticity (physicalPoint 1 x) t = (1 - x 1) * P.vorticity x t := by
+      (∀ t ∈ lifeSpan Tp, ∀ x ∈ closedRescaledCell 1,
+        F.vorticity (physicalPoint 1 x) t = (1 - x 1) * P.vorticity x t) ∧
+      (∀ t ∈ lifeSpan Tp, ∀ x ∈ closedRescaledCell 1,
+        P.temperature x t = F.angularMomentum t (physicalPoint 1 x) ^ 2) ∧
+      (∀ t ∈ lifeSpan Tp, ∀ x ∈ closedRescaledCell 1,
+        P.streamFunction x t = F.stream (physicalPoint 1 x) t) ∧
+      ∀ x ∈ closedRescaledCell 1,
+        (1 - x 1) * u₀ (physicalPoint 1 x) = ap x ∧ ω₀ (physicalPoint 1 x) = (1 - x 1) * ωp x := by
   -- the angular momentum `a` with `θ = a²`, carried by the particle field from `a_p`
   obtain ⟨a, ha0, ha_sq, ha, ha_slice, ha_deriv⟩ := exists_carriedSwirl hsol hslices hv hTp
     (hap.of_le (by norm_cast)) fun x hx ↦ (hinit x hx).2
@@ -805,39 +932,69 @@ theorem exists_axisymmetricFields {v : ℝ → ℝ^2 → ℝ^2} {Tp : ℝ≥0∞
     (hsupp x (by linarith)).2
   have hωp8 : ∀ x : ℝ^2, 0 ≤ x 1 → 1 / 8 ≤ ‖x‖ → ωp x = 0 := fun x _ hx ↦
     (hsupp x (by linarith)).1
+  -- the closed cell `|x| ≤ 1`, `0 ≤ y ≤ 1`, whose line `y = 1` is the axis `r = 0`
+  have hcell : ∀ x ∈ closedRescaledCell 1, |x 0| ≤ 1 ∧ 0 ≤ x 1 ∧ x 1 ≤ 1 := fun x hx ↦ by
+    simpa only [closedRescaledCell, Set.mem_ofPred_eq, div_one] using hx
+  have haxis : ∀ x : ℝ^2, x 1 = 1 → 1 / 16 ≤ ‖x‖ := fun x h1 ↦ by
+    have h := PiLp.norm_apply_le (p := 2) x 1
+    rw [Real.norm_eq_abs, h1, abs_one] at h
+    linarith
+  have hq0 : ∀ x : ℝ^2, (physicalPoint 1 x) 0 = 1 - x 1 := fun x ↦ by simp [physicalPoint]
+  have hq1 : ∀ x : ℝ^2, (physicalPoint 1 x) 1 = x 0 := fun x ↦ by simp [physicalPoint]
+  have hpt : ∀ x : ℝ^2,
+      WithLp.toLp 2 ![(physicalPoint 1 x) 1, 1 - (physicalPoint 1 x) 0] = x := fun x ↦ by
+    ext i
+    fin_cases i <;> simp [physicalPoint]
   -- the fields are the lifts, the data are the lifts of `a_p` and `ω_p` cut off near `r = 0`;
-  -- what is left: the data are the fields at time `0`, and the vorticity near the wall point
+  -- what is left: the data are the fields at time `0`, and the fields on the closed cell
   refine ⟨liftFields P a φ, wallSwirlData ap, wallVorticityData ωp,
     isClassicalAxisymmetricSolutionOn_liftFields hsol (by omega) hslices hv ha_sq ha ha_slice
       ha_deriv hφ,
+    liftFields_hasCylinderSupportsOn hslices ha_sq, liftFields_isAxiallyOddOn hsol hslices,
     contDiff_wallSwirlData hap, contDiff_wallVorticityData hωp, wallSwirlData_even hapeven,
     wallVorticityData_odd hωpodd, fun p ↦ ⟨wallSwirlData_add ap p, wallVorticityData_add ωp p⟩,
     fun p hz hfar ↦ ⟨wallSwirlData_eq_zero (fun x hx ↦ (hsupp x hx).2) hz hfar,
       wallVorticityData_eq_zero (fun x hx ↦ (hsupp x hx).1) hz hfar⟩,
-    fun p hp0 hp1 ↦ ⟨?_, ?_⟩, fun t ht x hx hn ↦ ?_⟩
+    fun p hp0 hp1 ↦ ⟨?_, ?_⟩, fun t ht x hx ↦ ?_, fun t ht x hx ↦ ?_,
+    fun t ht x hx ↦ (hφ t ht).2.2.2 hx, fun x hx ↦ ⟨?_, ?_⟩⟩
   · have h0 : (fun x ↦ a x 0) = ap := funext ha0
     change cellLift (fun x ↦ a x 0) p / p 0 = _
     rw [h0, wallSwirlData_eq hap8 hp0]
   · change p 0 * cellLift (fun x ↦ P.vorticity x 0) p = _
     rw [wallVorticityData_eq hωp8 hp0, cellLift_eq_mul p, cellLift_eq_mul p,
       (hinit _ (by simp [Real.sqrt_sq hp0]; linarith)).1]
-  · have hx1 : x 1 < 1 / 8 := by
-      have h := (PiLp.norm_apply_le (p := 2) x 1).trans_lt hn
-      rw [Real.norm_eq_abs] at h
-      exact (le_abs_self _).trans_lt h
-    have hx0 : |x 0| < 1 := by
-      have h := (PiLp.norm_apply_le (p := 2) x 0).trans_lt hn
-      rw [Real.norm_eq_abs] at h
-      linarith
+  · -- the angular vorticity is `r` times the vorticity near the wall
+    obtain ⟨hx0, hx1, hx2⟩ := hcell x hx
     have hω8 : ∀ y : ℝ^2, 0 ≤ y 1 → 1 / 8 ≤ ‖y‖ → P.vorticity y t = 0 := fun y hy hyr ↦
       (hslices.eq_zero ht hy (by linarith)).1
     change (physicalPoint 1 x) 0 * cellLift (fun y ↦ P.vorticity y t) (physicalPoint 1 x) = _
-    have hp0 : (physicalPoint 1 x) 0 = 1 - x 1 := by simp [physicalPoint]
-    have hp1 : (physicalPoint 1 x) 1 = x 0 := by simp [physicalPoint]
-    rw [cellLift_eq hω8 (by rw [hp0]; linarith) (by rw [hp0]; linarith) (by rw [hp1]; exact hx0),
-      hp0, hp1]
-    congr 2
-    ext i
-    fin_cases i <;> simp
+    rw [cellLift_eq hω8 (by rw [hq0]; linarith) (by rw [hq0]; linarith) (by rw [hq1]; exact hx0),
+      hpt, hq0]
+  · -- the temperature is the square of the angular momentum `cellLift a`
+    obtain ⟨hx0, hx1, hx2⟩ := hcell x hx
+    rcases eq_or_lt_of_le hx2 with h1 | h1
+    · -- on the axis both sides vanish
+      rw [(hslices.eq_zero ht hx1 (haxis x h1)).2]
+      simp [AxisymmetricFields.angularMomentum, hq0, h1]
+    have ha8 : ∀ y : ℝ^2, 0 ≤ y 1 → 1 / 8 ≤ ‖y‖ → a y t = 0 := fun y hy hyr ↦
+      eq_zero_of_temperature (ha_sq t ht y hy) (hslices.eq_zero ht hy (by linarith)).2
+    rw [liftFields_angularMomentum_eq t (by rw [hq0]; exact (sub_pos.2 h1).ne'),
+      cellLift_eq ha8 (by rw [hq0]; linarith) (by rw [hq0]; linarith) (by rw [hq1]; exact hx0),
+      hpt, ha_sq t ht x hx1]
+  · -- the angular momentum of the data is `a_p`
+    obtain ⟨hx0, hx1, hx2⟩ := hcell x hx
+    rcases eq_or_lt_of_le hx2 with h1 | h1
+    · -- on the axis both sides vanish
+      rw [h1, sub_self, zero_mul, (hsupp x (haxis x h1)).2]
+    have hne : 1 - x 1 ≠ 0 := (sub_pos.2 h1).ne'
+    rw [wallSwirlData_eq hap8 (by rw [hq0]; linarith),
+      cellLift_eq hap8 (by rw [hq0]; linarith) (by rw [hq0]; linarith) (by rw [hq1]; exact hx0),
+      hpt, hq0]
+    field_simp
+  · -- the angular vorticity of the data is `r ω_p`
+    obtain ⟨hx0, hx1, hx2⟩ := hcell x hx
+    rw [wallVorticityData_eq hωp8 (by rw [hq0]; linarith),
+      cellLift_eq hωp8 (by rw [hq0]; linarith) (by rw [hq0]; linarith) (by rw [hq1]; exact hx0),
+      hpt, hq0]
 
 end Euler.BoundaryBlowup

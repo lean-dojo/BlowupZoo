@@ -46,15 +46,17 @@ boundary point would depend on `ψ` below the boundary: adding `x₁ x₂` to `�
 keeps every condition of `IsHalfPlaneStream` but destroys the ambient differentiability of `ψ` at
 the boundary points with `x₁ ≠ 0`, where the ambient derivative is then zero by convention.
 `streamVelocity ψ` lists the five quantities of `∇^⊥ψ` itself, and `velocityTerm U c G` is the
-bilinear operator `B_op(U, G)` of Part I (5.96)-(5.97) through which a velocity field acts on a
+bilinear operator `B_op(U, G)` of Part I (5.97)-(5.98) through which a velocity field acts on a
 perturbation state.
 
 `VelocityApproximation` is the data of such an approximation: linear functionals `aᵢ` of the
 vorticity and, for every component, the fields multiplying them. The choice of the paper
-(Part I, Appendix C.2) is one instance. The stability argument uses the bounds on the remainder
-(Part II, Lemma 2.3) and on the single functionals (Part I (4.65)), which are hypotheses
-(`VelocityEstimates`), and the approximate space-time solutions of the modes, so the
-approximation is a parameter of the hypotheses.
+(Part I, Section 4.3 and Appendix C.2) is one instance, whose fields
+`Interfaces/VelocityModes.lean` defines, with the kernels of its functionals, from stored points,
+widths and radii. The stability argument
+uses the bounds on the remainder (Part II, Lemma 2.3) and the kernels `pᵢ` of the functionals
+with bounds of their weighted integrals (Part I (5.66)), which are hypotheses
+(`VelocityEstimates`), and the approximate space-time solutions of the modes.
 
 ## Main results
 
@@ -90,8 +92,10 @@ uses `IsHalfPlaneStream` or `VelocityComponent`.
 
 ## What stays open
 
-This module has definitions, the congruence lemmas and linearity. No velocity approximation is
-constructed: the approximation of the authors is not part of the library.
+This module has definitions, the congruence lemmas and linearity. The fields of the
+approximation of the authors and the kernels of its functionals are defined in
+`Interfaces/VelocityModes.lean`; the values of its parameters and its functionals are data of an
+instance, and none is built.
 -/
 
 @[expose] public noncomputable section
@@ -181,7 +185,7 @@ two components, with the derivatives of `f` within the closed upper half-plane. 
 def transportTerm (Uu Uv : ℝ^2 → ℝ) (f : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=
   Uu x * partialDerivWithin 0 f {y | 0 ≤ y 1} x + Uv x * partialDerivWithin 1 f {y | 0 ≤ y 1} x
 
-/-- The terms `B_op(U, G)` of Part I (5.96)-(5.97) that a velocity field `U = (u, v, u_x, u_y, v_x)`
+/-- The terms `B_op(U, G)` of Part I (5.97)-(5.98) that a velocity field `U = (u, v, u_x, u_y, v_x)`
 with strain `c` at the origin contributes to the equations of `G = (G₁, G₂, G₃)`:
 `(-U·∇G₁ + c G₁, -U·∇G₂ + 2c G₂ - u_x G₂ - v_x G₃, -U·∇G₃ + 2c G₃ - u_y G₂ + u_x G₃)`, the
 transport, the stretching of `(θ_x, θ_y)` by `∇U` with `v_y = -u_x`, and the amplitude rates
@@ -342,6 +346,9 @@ structure VelocityApproximation where
   rank : ℕ
   /-- The linear functionals `aᵢ` of the vorticity. -/
   functional : Fin rank → (ℝ^2 → ℝ) →ₗ[ℝ] ℝ
+  /-- The kernel `pᵢ` of each functional on the quadrant: for a vorticity odd in `x₁`,
+  `aᵢ(ω) = ∫_{ℝ²₊₊} ω pᵢ`, Part I (5.66). -/
+  kernel : Fin rank → ℝ^2 → ℝ
   /-- The field multiplying `aᵢ` in the approximation of each velocity quantity. -/
   mode : Fin rank → VelocityComponent → ℝ^2 → ℝ
 

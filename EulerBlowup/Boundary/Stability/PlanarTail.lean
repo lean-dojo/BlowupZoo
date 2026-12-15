@@ -9,6 +9,7 @@ module
 public import EulerBlowup.Boundary.Stability.TwoPointBounds
 public import EulerBlowup.Boundary.Stability.FiniteRankBounds
 public import EulerBlowup.Boundary.Stability.FiniteRankVorticity
+public import EulerBlowup.Boundary.Stability.PlanarTables
 public import BoussinesqBlowup.Boundary.FiniteRank.LocalResidualOperator
 public import BoussinesqBlowup.Boundary.Stability.SplitNonlinearBounds
 public import BoussinesqBlowup.Boundary.Stability.PoissonError
@@ -35,15 +36,14 @@ near the point and the ranges of the nonlinear modes vanish (their cutoff is sup
 pieces is bounded in the growing weight `φ_{g,j}` uniformly in the history:
 
 * `B_mod`, the action of the velocity remainders `u_A(ω₁) + u_A(ε̄₁)` on the profile, by the
-  far-field inequality of the nonlocal bad terms at `E = E_*` (a hypothesis of the bundle), with
+  nonlocal allowance extracted from the combined growing margin at `E = E_*`, with
   the remainder table of `ω₁` under `E₃(ω₁, 0, 0) ≤ E_{4,m} ≤ E_*` and the localized bound of
   `u_A(ε̄₁)`;
 * `F̄_loc`, a fixed function of the numerical profile (the residual of the approximate steady
-  state), by the residual bounds and the far-field inequality of the remainders (hypotheses of
-  the bundle);
-* `R_loc`, by its growing-weight norm for coefficients bounded uniformly under the bootstrap
-  premise (`FiniteRankData.SeparatedSolution.modeNorm_localResidualOperator_le`,
-  `exists_abs_coefficient_le`).
+  state), by the frozen residual comparison and the growing margin;
+* `R_loc`, by its table for `|b_m| ≤ (1 + K δ) c_m E_*`, converted to the growing weight at the
+  observation. All other residual charges there are nonnegative, so the same growing margin pays
+  for this converted table (`FarFieldCertificates.growPieces_le`).
 
 Since `ψⱼ ≤ 600 |x|^{-1/32} φ_{g,j}` beyond the unit circle and `|x| ≥ 2ν` there,
 `μ_{h,j} |R^B ψⱼ| ≤ K ν^{-1/32}`.
@@ -67,8 +67,9 @@ Since `ψⱼ ≤ 600 |x|^{-1/32} φ_{g,j}` beyond the unit circle and `|x| ≥ 2
 
 The vanishing of `W₁` beyond the active disc is
 `SplitHistory.IsSupportedHistory.remainder_eq_zero` (`RemainderTendency.lean`). The bound of the
-coefficients is `exists_abs_coefficient_le` (`FiniteRankVorticity.lean`), and the norm of the
-local residual operator is `FiniteRankData.SeparatedSolution.modeNorm_localResidualOperator_le`
+coefficients is `exists_abs_coefficient_le_mul`, and the table of the local residual operator at
+a point is `SplitHistory.IsBootstrapTime.abs_localResidualOperator_mul_decayWeight_le`, both of
+`PlanarTables.lean`; the latter is the envelope of Part I (5.90)
 (`BoussinesqBlowup/Boundary/FiniteRank/LocalResidualOperator.lean`). The far-field tables are
 fields of `Budgets` (`B.farField`), and the inequalities are taken from the bundle.
 
@@ -84,7 +85,7 @@ the bundle. The constant `600` is not sharp; `K` and `ν₁` are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.102), (D.7)-(D.9), Sections 6.4.8
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.103), (D.7)-(D.9), Sections 6.4.8
   and 6.4.9.
 -/
 
@@ -127,12 +128,12 @@ theorem holderWeight_le_mul_rpow_mul_growWeight (j : Fin 3) {x : ℝ^2} (hx : x 
       Matrix.head_cons, Matrix.tail_cons] at hρ ⊢
     push_cast
     have e1 := mono (-2) (-(1 / 6)) (by norm_num)
-    have e2 := mono (-1) (-(1 / 6)) (by norm_num)
+    have e2 := mono (-(1 / 2)) (-(1 / 6)) (by norm_num)
     have e3 := hmul (-(1 / 32)) (1 / 16)
     have e4 := mono (-(1 / 6)) (-(1 / 32) + 1 / 16) (by norm_num)
     have h0 : ‖x‖ ^ (0 : ℝ) = 1 := Real.rpow_zero _
     rw [h0]
-    nlinarith [hpos (-2), hpos (-1), hpos (-(1 / 6)), hpos (-(1 / 32)), hpos (1 / 16)]
+    nlinarith [hpos (-2), hpos (-(1 / 2)), hpos (-(1 / 6)), hpos (-(1 / 32)), hpos (1 / 16)]
   · simp only [holderWeight, growWeight, Fin.sum_univ_four, Fin.sum_univ_two, holderWeightCoeff,
       holderWeightExponent, growCoeff, growWeightExponent, Fin.mk_one, Fin.isValue,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
@@ -194,7 +195,7 @@ theorem holderWeight_le_mul_growWeight (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadr
     have hA0 : 0 ≤ |x 0| ^ (-(1 / 2) : ℝ) := Real.rpow_nonneg (abs_nonneg _) _
     fin_cases j
     · have hψ : holderWeight 0 x =
-          ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
+          ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) := by
         simp [holderWeight, Fin.sum_univ_four, holderWeightCoeff, holderWeightExponent]
         norm_num
       have hd : decayWeight 0 x = |x 0| ^ (-(1 / 2) : ℝ) *
@@ -204,12 +205,12 @@ theorem holderWeight_le_mul_growWeight (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadr
         norm_num
       simp only [Fin.zero_eta]
       rw [hψ, hd]
-      have e1 := mono (-2) (-1) (by norm_num)
+      have e1 := mono (-2) (-(1 / 2)) (by norm_num)
       have e2 := mono (-2) (-(1 / 6)) (by norm_num)
       have e3 := hmul (-(1 / 2)) (-(12 / 5))
       have e4 := mono (-(1 / 2) + -(12 / 5)) (-2) (by norm_num)
       have e5 := mul_le_mul_of_nonneg_right hax (hpos (-(12 / 5)))
-      nlinarith [hpos (-2), hpos (-1), hpos (-(1 / 6)), hpos (-(1 / 2)),
+      nlinarith [hpos (-2), hpos (-(1 / 6)), hpos (-(1 / 2)),
         mul_nonneg hA0 (hpos (-(1 / 2))), mul_nonneg hA0 (hpos (-(12 / 5)))]
     · have hψ : holderWeight 1 x = 46 / 100 * ‖x‖ ^ (-(5 / 2) : ℝ) + 49 / 200 * ‖x‖ ^ (-1 : ℝ) +
           3 / 10 * ‖x‖ ^ (-(1 / 2) : ℝ) + 14 / 125 * ‖x‖ ^ (1 / 6 : ℝ) := by
@@ -362,8 +363,8 @@ half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`, at the points of the qua
 disc, `μ_{h,j} |R^B_j ψⱼ| ≤ K (δ + ν^{-γ})`. The two-point estimates use it for the pairs with
 one point outside the support of the Euler solution. Proof: there
 `R^B = B_mod + F̄_loc - R_loc`, each piece is bounded in `φ_{g,j}` by numbers of the far-field
-budgets and by the growing-weight norm of `R_loc` with the coefficient bounds of the Euler
-split, and `ψⱼ ≤ 600 |x|^{-1/32} φ_{g,j}` with `|x| ≥ 2ν`. -/
+budgets (`R_loc` by its table at the point with the coefficient bounds `(1 + K δ) c_m E_*` of
+the Euler split, `δ ≤ 1`), and `ψⱼ ≤ 600 |x|^{-1/32} φ_{g,j}` with `|x| ≥ 2ν`. -/
 theorem exists_planarTailComparison (hP : P.Spec) (C : Certificates P D B) {ν₂ γ : ℝ}
     (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
@@ -373,22 +374,13 @@ theorem exists_planarTailComparison (hP : P.Spec) (C : Certificates P D B) {ν�
         ∀ y ∈ quadrant, S.activeRadius B t < ‖y‖ →
           (holderScale j : ℝ) * |S.planarTendency P D χ ν ψ₁ ψ j y t * holderWeight j y| ≤
             K * (δ + ν ^ (-γ)) := by
-  obtain ⟨A, νA, hA0, hνA, hA⟩ := exists_abs_coefficient_le hP C (χ := χ) (ν₂ := ν₂)
-    (le_refl (1 : ℝ))
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
-  set XR : Fin 3 → ℝ≥0∞ := fun j ↦ ∑ m, ENNReal.ofReal (A m) *
-    (ENNReal.ofReal (B.spaceTime.initial m 1 j) + ENNReal.ofReal (B.localEvolution.residual m 1 j) +
-      ENNReal.ofReal (B.spaceTime.jump m 1 j)) with hXRdef
-  have hXR : ∀ j, XR j ≠ ⊤ := fun j ↦ by
-    simp only [hXRdef]
-    exact ENNReal.sum_ne_top.2 fun m _ ↦ ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-      (ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨ENNReal.ofReal_ne_top, ENNReal.ofReal_ne_top⟩,
-        ENNReal.ofReal_ne_top⟩)
-  set M : ℝ := ∑ j, (|B.farField.growNonlocal j| + |B.farField.growRemainder j| + (XR j).toReal)
+  obtain ⟨K₁, νA, hK₁, hνA, hA⟩ := exists_abs_coefficient_le_mul hP C (χ := χ) (ν₂ := ν₂)
+  let cap (i : Fin 3) := P.exteriorAllowance i (growDegree i) B.rate (growScale i)
+  set M : ℝ := ∑ j, (|cap j| + (2 + K₁) * |cap j|)
     with hMdef
-  have hMj : ∀ j, |B.farField.growNonlocal j| + |B.farField.growRemainder j| + (XR j).toReal ≤ M :=
-    fun j ↦ Finset.single_le_sum (f := fun j ↦ |B.farField.growNonlocal j| +
-      |B.farField.growRemainder j| + (XR j).toReal)
+  have hMj : ∀ j, |cap j| + (2 + K₁) * |cap j| ≤ M :=
+    fun j ↦ Finset.single_le_sum (f := fun j ↦ |cap j| +
+      (2 + K₁) * |cap j|)
       (fun k _ ↦ by positivity) (Finset.mem_univ j)
   have hM0 : 0 ≤ M := Finset.sum_nonneg fun k _ ↦ by positivity
   set μ : ℝ := ∑ j, (holderScale j : ℝ) with hμdef
@@ -460,41 +452,60 @@ theorem exists_planarTailComparison (hP : P.Spec) (C : Certificates P D B) {ν�
     rw [he, mul_add]
     exact (abs_add_le _ _).trans (add_le_add
       (C.velocityRemainder ⟨(S.remainder t).omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω y hy f)
-      ((C.nonlinearTableInputs hP).poissonVelocity f y hy))
+      (C.nonlinearTableInputs.poissonVelocity f y hy))
   have hρ := growWeight_pos j hy
+  obtain ⟨hprice, hrest⟩ := C.farField.growPieces_le (C.profileVelocity_bounds hP)
+    C.forcing_nonneg j hfar ((mul_nonneg (abs_nonneg _) hρ.le).trans (C.residual.grow j y hy))
+  unfold ResidualBudget.exteriorGrowRest at hrest
   have hBmod : |(P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y| * growWeight j y ≤
-      B.farField.growNonlocal j :=
+      cap j :=
     (P.abs_modifiedBadTerm_mul_le D.approx (S.remainder t) ψ₁ hy hρ.le (X := 0)
       (fun k ↦ by rw [hW k, abs_zero, zero_mul]; rfl) hK j).trans
-      ((C.farField.nonlocal y hfar).2.2 j)
+      hprice
   -- the local residual
   have hFl : |(P.localResidual D.approx).component j y| * growWeight j y ≤
-      B.farField.growRemainder j := by
+      cap j := by
     have h1 := C.residual.grow j y hy
-    have h2 := (C.farField.remainder y hfar).2.2 j
-    have h3 := ((C.forcing_nonneg y hy).2.2.2.2.1 j)
+    have h3 := ((C.forcing_nonneg y hy).2.2.2.2 j)
     have h4 : 0 ≤ growWeight j y / decayWeight j y *
         (B.forcing.finiteRankNonlinear j y + B.forcing.residualOperator j y) :=
       mul_nonneg (div_nonneg hρ.le (decayWeight_pos j hy).le) (add_nonneg h3.1 h3.2)
     linarith
-  -- the local residual operator
-  have hC : ∀ m, ∀ s ∈ Icc 0 t, |S.coefficient P D χ ν m s| ≤ A m := by
-    intro m s hs'
-    refine hA ν hνA' δ hδA S hs s ⟨hs'.1, hs'.2.trans ht.mem.2⟩ (hEs s hs') (fun k ↦ ?_) m
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    exact (ht.nonlinear_lt s hs' k).le.trans (by simpa [nonlinearModeBound] using h)
-  have hmn := R.modeNorm_localResidualOperator_le hP (fun m k j ↦ (hfield m k j).contDiffOn)
-    C.spaceTime C.localEvolution ht.mem.1 hC
-    (fun m ↦ hs.split.continuousOn_coefficient_Icc ht.mem m) 1 j
+  -- the local residual operator: with `|b_m| ≤ q c_m E_*` on `[0, t]`, `q = 1 + K₁ δ ≤ 1 + K₁`,
+  -- its table at `y` and the far-field row of the remainders
   have hRl : |(P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
-      (S.finiteRankPart P D χ ν t)).component j y| * growWeight j y ≤ (XR j).toReal := by
-    have hpt := enorm_le_weightedNorm (f := (P.localResidualOperator
-      (residualOperator P D (S.coefficient P D χ ν) t)
-        (S.finiteRankPart P D χ ν t)).component j) (ρ := growWeight j) hy
-    have h := hpt.trans hmn
-    rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_iff_le_toReal (hXR j), abs_mul,
-      abs_of_pos hρ] at h
-    exact h
+      (S.finiteRankPart P D χ ν t)).component j y| * growWeight j y ≤
+      (1 + K₁) * |cap j| := by
+    have hq0 : 0 ≤ 1 + K₁ * δ := add_nonneg zero_le_one (mul_nonneg hK₁ hs.delta_pos.le)
+    have hqK : 1 + K₁ * δ ≤ 1 + K₁ := add_le_add le_rfl
+      (mul_le_of_le_one_right hK₁ (hδA.trans (inv_le_one_of_one_le₀ hνA)))
+    have hRd := ht.abs_localResidualOperator_mul_decayWeight_le hP C hq0
+      (hA ν hνA' δ hδA S t ht) j hy
+    set c := (P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
+      (S.finiteRankPart P D χ ν t)).component j y
+    have hd' : decayWeight j y ≠ 0 := (decayWeight_pos j hy).ne'
+    have hg : 0 ≤ growWeight j y / decayWeight j y :=
+      div_nonneg hρ.le (decayWeight_pos j hy).le
+    have h2 := (C.forcing_nonneg y hy).2.2.2.2 j
+    have h4 : 0 ≤ (B.residual P).grow j y :=
+      (mul_nonneg (abs_nonneg _) hρ.le).trans (C.residual.grow j y hy)
+    have h6 := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left h2.1 :
+      B.forcing.residualOperator j y ≤
+        B.forcing.finiteRankNonlinear j y + B.forcing.residualOperator j y) hg
+    have h5 : growWeight j y / decayWeight j y * B.forcing.residualOperator j y ≤
+        cap j := by
+      linarith only [hrest, h4, h6]
+    calc |c| * growWeight j y = growWeight j y / decayWeight j y * (|c| * decayWeight j y) := by
+          rw [show growWeight j y / decayWeight j y * (|c| * decayWeight j y) =
+            |c| * (growWeight j y / decayWeight j y * decayWeight j y) by ring,
+            div_mul_cancel₀ _ hd']
+      _ ≤ growWeight j y / decayWeight j y * ((1 + K₁ * δ) * B.forcing.residualOperator j y) :=
+          mul_le_mul_of_nonneg_left hRd hg
+      _ = (1 + K₁ * δ) * (growWeight j y / decayWeight j y * B.forcing.residualOperator j y) := by
+          ring
+      _ ≤ (1 + K₁ * δ) * |cap j| :=
+          mul_le_mul_of_nonneg_left (h5.trans (le_abs_self _)) hq0
+      _ ≤ _ := mul_le_mul_of_nonneg_right hqK (abs_nonneg _)
   -- the sum
   have hsum : |S.planarTendency P D χ ν ψ₁ ψ j y t| * growWeight j y ≤ M := by
     have e : S.planarTendency P D χ ν ψ₁ ψ j y t =
@@ -505,17 +516,19 @@ theorem exists_planarTailComparison (hP : P.Spec) (C : Certificates P D B) {ν�
       rw [SplitHistory.planarTendency, hst, hJ]
       ring
     rw [e]
-    have ht1 := abs_sub (
-      (P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y +
-        (P.localResidual D.approx).component j y)
-      ((P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
-        (S.finiteRankPart P D χ ν t)).component j y)
-    have ht2 := abs_add_le ((P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y)
-      ((P.localResidual D.approx).component j y)
-    have hMj' := hMj j
-    have hb1 := le_abs_self (B.farField.growNonlocal j)
-    have hb2 := le_abs_self (B.farField.growRemainder j)
-    nlinarith
+    set a := (P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y
+    set b := (P.localResidual D.approx).component j y
+    set c := (P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
+      (S.finiteRankPart P D χ ν t)).component j y
+    have hab : |a + b - c| ≤ |a| + |b| + |c| :=
+      (abs_sub (a + b) c).trans (add_le_add (abs_add_le a b) le_rfl)
+    calc |a + b - c| * growWeight j y ≤ (|a| + |b| + |c|) * growWeight j y :=
+          mul_le_mul_of_nonneg_right hab hρ.le
+      _ = |a| * growWeight j y + |b| * growWeight j y + |c| * growWeight j y := by ring
+      _ ≤ cap j + cap j +
+            (1 + K₁) * |cap j| := add_le_add (add_le_add hBmod hFl) hRl
+      _ ≤ M := by
+          linarith only [hMj j, le_abs_self (cap j)]
   -- the weights
   have hψw := holderWeight_le_mul_rpow_mul_growWeight j hy hy1
   have hr : ‖y‖ ^ (-(1 / 32) : ℝ) ≤ ν ^ (-γ) :=
@@ -533,13 +546,11 @@ theorem exists_planarTailComparison (hP : P.Spec) (C : Certificates P D B) {ν�
     _ = (holderScale j : ℝ) * 600 * ‖y‖ ^ (-(1 / 32) : ℝ) *
           (|S.planarTendency P D χ ν ψ₁ ψ j y t| * growWeight j y) := by ring
     _ ≤ μ * 600 * ν ^ (-γ) * M := by
-        have := mul_le_mul hsum (le_refl ((holderScale j : ℝ) * 600 * ‖y‖ ^ (-(1 / 32) : ℝ)))
-          (by positivity) hM0
         have h2 : (holderScale j : ℝ) * 600 * ‖y‖ ^ (-(1 / 32) : ℝ) ≤ μ * 600 * ν ^ (-γ) :=
           mul_le_mul (mul_le_mul_of_nonneg_right (hμj j) (by norm_num)) hr hr0 (by positivity)
-        nlinarith
-    _ ≤ μ * 600 * M * (δ + ν ^ (-γ)) := by
-        have := mul_le_mul_of_nonneg_left hσ (by positivity : 0 ≤ μ * 600 * M)
-        nlinarith
+        exact mul_le_mul h2 hsum (mul_nonneg (abs_nonneg _) hρ.le) (by positivity)
+    _ = μ * 600 * M * ν ^ (-γ) := by ring
+    _ ≤ μ * 600 * M * (δ + ν ^ (-γ)) :=
+        mul_le_mul_of_nonneg_left hσ (by positivity : 0 ≤ μ * 600 * M)
 
 end Euler.BoundaryBlowup

@@ -31,11 +31,10 @@ The weights are sums of powers, so far from the origin their logarithmic derivat
 by constants (the slopes) and the damping of a weight is controlled by its largest degree `d`:
 `FrozenProfile.limitDamping i d = c̄_l d + cᵢ c̄_ω^N`, `c = (1, 2, 2)`, the damping `d_{i,M}` of
 Supplement I (8.64). The ratios of the weights are bounded by constants beyond the radius
-`2^{45}`. The remaining quantities (the profile velocity, the nonlocal parts of the bad terms,
-the forcing tables, the residual and finite-rank remainders) are bounded on the far region by
-the numbers of a `FarFieldBudget`. The far-field values of the three terms of each stability
-condition are then formulas in these numbers, and the condition becomes three scalar
-inequalities per family instead of a check at every point.
+`2^{45}`. The profile velocity has angular bounds; residuals enter at the observation.
+At each exterior point the test adds local and nonlocal forcing, transport and stretching.
+Its upper damping is bounded below independently of the angle. The strict margin thus gives a
+uniform allowance for the whole cost, not a sum of separate suprema.
 
 ## Main results
 
@@ -47,17 +46,16 @@ inequalities per family instead of a check at every point.
 * `decayRatioBound`, `axisRatioBound`, `growRatioBound`: the constants that bound the ratios of
   the weights in the far field (definitions).
 * `FarFieldBudget`: bounds on the far region of the profile velocity (`|ū^N₁/x₁|`, `|v̄^N|/|x|`,
-  `|ū^N_x|`, `|v̄^N_x|`, `|ū^N_y|`), of the nonlocal part of the bad terms (the `badTermBound`
-  without coupling, which carries the velocity remainder), of the forcing tables `|U/x₁|`,
-  `|V/x₂|`, `|Ũ_x|`, `|V_x|`, `|U_y|`, and of the residual and finite-rank remainders
-  (definition).
-* `FarFieldBudget.decayDamping`, `FarFieldBudget.linearDecay`, `FarFieldBudget.nonlinearDecay`,
-  and the axis and growing versions: the far-field values of the three terms of the stability
-  conditions (definitions).
+  `|ū^N_x|`, `|v̄^N_x|`, `|ū^N_y|`) (definition).
+* `FarFieldBudget.decayDamping`, `FarFieldBudget.angularLinear`, `ResidualBudget.nonlinearDecay`:
+  prices at the observation. `FrozenProfile.exteriorAllowance` bounds the total unscaled cost.
 * `FrozenProfile.strainBound`: the bound `μ₆ E_* + |u_x(ε̄)(0)|` of `|U_x(0)|` (definition).
+* `FarFieldBudget.IsVelocityBound`: the five bounds of the profile velocity on `farRegion Y`
+  (definition; proved from the stored bounds of the numerical stream in
+  `Stability/FarFieldGlue.lean`).
 * `FarFieldCertificates`: the bounds hold on `farRegion Y`, `Y ≥ 2^{45}`, `c̄_l ≥ 0`, and the
   far-field stability conditions hold with margin `λ E_*` (definition; fields `radius`,
-  `spatialRate_nonneg`, `velocity`, `nonlocal`, `forcing`, `remainder`, `decay`, `axis`, `grow`).
+  `spatialRate_nonneg`, `decay`, `axis`, `grow`).
 
 ## Relations
 
@@ -82,7 +80,7 @@ paper works beyond the last knot of the mesh.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix D.1, (D.2)-(D.11), and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix D.1, (D.2)-(D.11), and
   Supplementary material I, (8.4) and Section 8.6.
 -/
 
@@ -148,9 +146,9 @@ field `|x| ≥ 2^{45}` (row `i`, column `j`; unused entries are zero): `φ₁/φ
 def decayRatioBound : Fin 3 → Fin 3 → ℝ :=
   ![![1, 12 / 10000, 0], ![0, 1, 100 / 171], ![0, 38 / 10, 1]]
 
-/-- The bound `1.1016` of `φ₄/φ₂` in the far field `|x| ≥ 2^{45}`. -/
+/-- The bound `1.1017` of `φ₄/φ₂` in the far field `|x| ≥ 2^{45}`. -/
 def axisRatioBound : ℝ :=
-  11016 / 10000
+  11017 / 10000
 
 /-- Bounds of the transfer weights `W_{j,g,i}` of (D.8) that enter the growing-weight bounds
 (D.7), (D.9) in the far field `|x| ≥ 2^{45}` (row `i` the weight, column `j` the component;
@@ -163,97 +161,135 @@ def growRatioBound : Fin 3 → Fin 3 → ℝ :=
 
 /-! ### The far-field budget -/
 
-/-- The numbers of the far-field certificate: bounds on `farRegion Y` of the profile velocity, of
-the nonlocal part of the bad terms in each weight, of the forcing tables, and of the residual and
-finite-rank remainders. -/
+/-- The numbers of the far-field certificate: bounds on `farRegion Y` of the profile velocity. -/
 structure FarFieldBudget where
+  /-- Number of interior cuts of the finite exterior angular partition. -/
+  angularCuts : ℕ
+  /-- Cell used for the angle of the observation, including angles at interior knots. -/
+  angularBin : ℝ → Fin (angularCuts + 1)
   /-- Bound of `|ū^N₁/x₁|`. -/
-  velocityRatio : ℝ
+  velocityRatio : Fin (angularCuts + 1) → ℝ
   /-- Bound of `|v̄^N|/|x|`. -/
-  velocityRadial : ℝ
-  /-- Bound of `|ū^N_x|`. -/
-  velocityStrain : ℝ
+  velocityRadial : Fin (angularCuts + 1) → ℝ
+  /-- Bound of `|ū^N_x|` in each exterior angular cell. -/
+  velocityStrain : Fin (angularCuts + 1) → ℝ
   /-- Bounds of `|v̄^N_x|` and `|ū^N_y|`. -/
-  velocityShear : Fin 2 → ℝ
-  /-- Bounds of the nonlocal part of `Lᵢ(φᵢ)`. -/
-  decayNonlocal : Fin 3 → ℝ
-  /-- Bound of the nonlocal part of `L₁(φ₄)`. -/
-  axisNonlocal : ℝ
-  /-- Bounds of the nonlocal part of `Lᵢ(φ_{g,i})`. -/
-  growNonlocal : Fin 3 → ℝ
-  /-- Bounds of the tables of `|U/x₁|`, `|V/x₂|`. -/
-  transportRatio : Fin 2 → ℝ
-  /-- Bounds of the tables of `|Ũ_x|`, `|V_x|`, `|U_y|`. -/
-  strainFreeGradient : Fin 3 → ℝ
-  /-- Bounds of `|N_{Ŵ₂,i} φᵢ| + |F̄_loc,i φᵢ| + |R_loc,i φᵢ|`. -/
-  decayRemainder : Fin 3 → ℝ
-  /-- Bound of `|F̄_loc,1 φ₄| + (φ₄/φ₁)(|N_{Ŵ₂,1} φ₁| + |R_loc,1 φ₁|)`. -/
-  axisRemainder : ℝ
-  /-- Bounds of `(φ_{g,i}/φᵢ)(|N_{Ŵ₂,i} φᵢ| + |R_loc,i φᵢ|) + |F̄_loc,i φ_{g,i}|`. -/
-  growRemainder : Fin 3 → ℝ
+  velocityShear : Fin 2 → Fin (angularCuts + 1) → ℝ
 
 namespace FarFieldBudget
 
 variable (P : FrozenProfile) (b : FarFieldBudget)
 
+/-- All local terms at an observation use this one angular cell. -/
+def binAt (x : ℝ^2) : Fin (b.angularCuts + 1) := b.angularBin (Real.arctan (x 1 / x 0))
+
+/-- The local linear coupling at the observation's own component heights and angular cell. -/
+def localCoupling (i : Fin 3) (x : ℝ^2) (X : Fin 3 → ℝ) : ℝ :=
+  ![X 1, b.velocityShear 0 (b.binAt x) * X 2, b.velocityShear 1 (b.binAt x) * X 1] i
+
+/-- The sum priced at one observation before taking an exterior angular maximum. -/
+def angularLinear (ρ : ℝ^2 → ℝ) (X : Fin 3 → ℝ) (K : VelocityComponent → ℝ)
+    (i : Fin 3) (x : ℝ^2) : ℝ :=
+  b.localCoupling i x X + P.badTermBound ρ 0 K i x
+
 /-- The far-field bound of the damping `d^num_{i,L}(φᵢ)`:
 `d_{i,M} + |ū^N₁/x₁| M₁ + (|v̄^N|/|x|) M₂ + [i ≠ 1] |ū^N_x|`, Supplement I (8.57)-(8.58). -/
-def decayDamping (i : Fin 3) : ℝ :=
-  P.limitDamping i (decayDegree i) + b.velocityRatio * decaySlope i 0 +
-    b.velocityRadial * decaySlope i 1 + (if i = 0 then 0 else b.velocityStrain)
+def decayDamping (i : Fin 3) (x : ℝ^2) : ℝ :=
+  P.limitDamping i (decayDegree i) + b.velocityRatio (b.binAt x) * decaySlope i 0 +
+    b.velocityRadial (b.binAt x) * decaySlope i 1 +
+      (if i = 0 then 0 else b.velocityStrain (b.binAt x))
 
 /-- The far-field bound of the damping `d^num_{1,L}(φ₄)`. -/
-def axisDamping : ℝ :=
-  P.limitDamping 0 axisDegree + b.velocityRatio * axisSlope 0 + b.velocityRadial * axisSlope 1
+def axisDamping (x : ℝ^2) : ℝ :=
+  P.limitDamping 0 axisDegree + b.velocityRatio (b.binAt x) * axisSlope 0 +
+      b.velocityRadial (b.binAt x) * axisSlope 1
 
 /-- The far-field bound of the damping `d^num_{i,L}(φ_{g,i})`. -/
-def growDamping (i : Fin 3) : ℝ :=
-  P.limitDamping i (growDegree i) + b.velocityRatio * decaySlope i 0 +
-    b.velocityRadial * decaySlope i 1 + (if i = 0 then 0 else b.velocityStrain)
+def growDamping (i : Fin 3) (x : ℝ^2) : ℝ :=
+  P.limitDamping i (growDegree i) + b.velocityRatio (b.binAt x) * decaySlope i 0 +
+    b.velocityRadial (b.binAt x) * decaySlope i 1 +
+      (if i = 0 then 0 else b.velocityStrain (b.binAt x))
 
-/-- The far-field bound of `Lᵢ(φᵢ)` at the energy level `E`, (D.2): the coupling
-`(φ₁/φ₂, |v̄^N_x| φ₂/φ₃, |ū^N_y| φ₃/φ₂)ᵢ E` and the nonlocal part. -/
-def linearDecay (E : ℝ) (i : Fin 3) : ℝ :=
-  ![decayRatioBound 0 1 * E, b.velocityShear 0 * (decayRatioBound 1 2 * E),
-    b.velocityShear 1 * (decayRatioBound 2 1 * E)] i + b.decayNonlocal i
+end FarFieldBudget
+
+namespace ResidualBudget
+
+variable (br : ResidualBudget)
+
+/-- The three decaying residual charges at one observation. -/
+def exteriorDecayRest (bf : ForcingBudget) (i : Fin 3) (x : ℝ^2) : ℝ :=
+  bf.finiteRankNonlinear i x + br.decay i x + bf.residualOperator i x
+
+/-- The frozen axis residual and the two converted decaying charges at the same point. -/
+def exteriorAxisRest (bf : ForcingBudget) (x : ℝ^2) : ℝ :=
+  br.axis x + axisWeight x / decayWeight 0 x *
+    (bf.finiteRankNonlinear 0 x + bf.residualOperator 0 x)
+
+/-- The growing residual plus the two charges converted at the observation, before scaling. -/
+def exteriorGrowRest (bf : ForcingBudget) (i : Fin 3) (x : ℝ^2) : ℝ :=
+  growWeight i x / decayWeight i x * (bf.finiteRankNonlinear i x + bf.residualOperator i x) +
+    br.grow i x
 
 /-- The far-field bound of `NFᵢ(φᵢ)` at the energy level `E` with `a ≥ |U_x(0)|`, (D.3). -/
-def nonlinearDecay (a E : ℝ) (i : Fin 3) : ℝ :=
-  (b.transportRatio 0 * decaySlope i 0 + b.transportRatio 1 * decaySlope i 1) * E +
-    stretchBound a b.strainFreeGradient (fun j ↦ decayRatioBound i j * E) i + b.decayRemainder i
-
-/-- The far-field bound of `L₁(φ₄)` at the energy level `E`, (D.5). -/
-def linearAxis (E : ℝ) : ℝ :=
-  axisRatioBound * E + b.axisNonlocal
+def nonlinearDecay (bf : ForcingBudget) (x : ℝ^2) (a E : ℝ) (i : Fin 3) : ℝ :=
+  (bf.transportRatio 0 x * decaySlope i 0 + bf.transportRatio 1 x * decaySlope i 1) * E +
+    stretchBound a (fun j ↦ bf.strainFreeGradient j x) (fun j ↦ decayRatioBound i j * E) i +
+      br.exteriorDecayRest bf i x
 
 /-- The far-field bound of the unscaled `NF₁(φ₄)` at the energy level `E`, (D.5). -/
-def nonlinearAxis (a E : ℝ) : ℝ :=
-  (b.transportRatio 0 * axisSlope 0 + b.transportRatio 1 * axisSlope 1) *
-      (holderCoupling / √2 * E) + a * (holderCoupling / √2 * E) + b.axisRemainder
-
-/-- The far-field bound of `Lᵢ(φ_{g,i})` at the energy level `E`, (D.7). -/
-def linearGrow (E : ℝ) (i : Fin 3) : ℝ :=
-  ![growRatioBound 0 1 * E, b.velocityShear 0 * (growRatioBound 1 2 * E),
-    b.velocityShear 1 * (growRatioBound 2 1 * E)] i + b.growNonlocal i
+def nonlinearAxis (bf : ForcingBudget) (x : ℝ^2) (a E : ℝ) : ℝ :=
+  (bf.transportRatio 0 x * axisSlope 0 + bf.transportRatio 1 x * axisSlope 1) *
+      (holderCoupling / √2 * E) + a * (holderCoupling / √2 * E) + br.exteriorAxisRest bf x
 
 /-- The far-field bound of the scaled `μ_{g,i} NFᵢ(φ_{g,i})` at the energy level `E`, (D.9). -/
-def nonlinearGrow (a E : ℝ) (i : Fin 3) : ℝ :=
-  (b.transportRatio 0 * decaySlope i 0 + b.transportRatio 1 * decaySlope i 1) * E +
-    growScale i * (stretchBound a b.strainFreeGradient (fun j ↦ growRatioBound i j * E) i +
-      b.growRemainder i)
+def nonlinearGrow (bf : ForcingBudget) (x : ℝ^2) (a E : ℝ) (i : Fin 3) : ℝ :=
+  (bf.transportRatio 0 x * decaySlope i 0 + bf.transportRatio 1 x * decaySlope i 1) * E +
+    growScale i * (stretchBound a (fun j ↦ bf.strainFreeGradient j x)
+      (fun j ↦ growRatioBound i j * E) i + br.exteriorGrowRest bf i x)
+
+end ResidualBudget
+
+namespace FarFieldBudget
+
+variable (P : FrozenProfile) (b : FarFieldBudget)
+
+/-- At every point of `farRegion Y` five numbers of `b` bound the profile velocity: `|ū^N₁/x₁|`,
+`|v̄^N|/|x|`, `|ū^N_x|`, `|v̄^N_x|` and `|ū^N_y|`. Supplementary material I, (8.52)-(8.58). This is
+not a hypothesis: `ProfileVelocityBounds.farField` (`Stability/FarFieldGlue.lean`) proves it from
+the stored bounds (8.52) of the numerical stream and the comparisons of
+`NumericalBounds.profileVelocity`. -/
+def IsVelocityBound (Y : ℝ) : Prop :=
+  ∀ x ∈ farRegion Y,
+    |P.numericalVelocity x 0 / x 0| ≤ b.velocityRatio (b.binAt x) ∧
+      |P.numericalVelocity x 1| / ‖x‖ ≤ b.velocityRadial (b.binAt x) ∧
+      |P.numericalVelocityDeriv 0 0 x| ≤ b.velocityStrain (b.binAt x) ∧
+      |P.numericalVelocityDeriv 0 1 x| ≤ b.velocityShear 0 (b.binAt x) ∧
+      |P.numericalVelocityDeriv 1 0 x| ≤ b.velocityShear 1 (b.binAt x)
 
 end FarFieldBudget
 
 /-- The bound `a = μ₆ E_* + |u_x(ε̄)(0)|` of `|U_x(0)|` under the bootstrap assumption, Part I
-(5.112). -/
+(5.113). -/
 def FrozenProfile.strainBound (P : FrozenProfile) : ℝ :=
   scalarScale 2 * energyThreshold + |P.poissonStrain|
 
-/-- **The far-field certificate of the pointwise stability conditions**, Supplement I,
-Section 8.6: on `farRegion Y`, `Y ≥ 2^{45}` (the box of the mesh has the edge
-`y_{N-1} > 10^{15}`), the profile velocity, the nonlocal parts of the bad terms, the forcing
-tables and the remainders are bounded by the numbers of `b`, `c̄_l ≥ 0`, and the far-field
-versions of (D.4), (D.6) and (D.10) hold with margin `λ E_*`. -/
+namespace FarFieldBudget
+
+/-- A uniform allowance for the unscaled linear price, extracted from a normalized exterior
+margin. It is used for finiteness, never as the price in a strict test. -/
+def linearAllowance (limit rate scale other : ℝ) : ℝ :=
+  (-(limit + rate) * energyThreshold - other) / scale
+
+end FarFieldBudget
+
+/-- The finite bound on the whole unscaled cost that the normalized exterior margin implies. -/
+def FrozenProfile.exteriorAllowance (P : FrozenProfile) (i : Fin 3) (degree rate scale : ℝ) : ℝ :=
+  FarFieldBudget.linearAllowance (P.limitDamping i degree) rate scale 0
+
+/-- The far-field certificate of Supplement I, Section 8.6. Beyond the box the three
+pointwise tests (D.4), (D.6) and (D.10) use the same observation for every residual charge.
+The box edge is at least `2^{45}` and the profile spatial rate is nonnegative. Angular bounds
+for the profile velocity follow from `ProfileVelocityBounds.farField`, not a separate input. -/
 structure FarFieldCertificates (P : FrozenProfile) (br : ResidualBudget) (bf : ForcingBudget)
     (b : FarFieldBudget) (rate Y : ℝ) : Prop where
   /-- The edge `Y` of the box is at least `2^{45}`. Beyond this radius the bounds of the ratios of
@@ -264,63 +300,29 @@ structure FarFieldCertificates (P : FrozenProfile) (br : ResidualBudget) (bf : F
   /-- The rate `c̄_l` of the profile is nonnegative. The paper prints `c̄_l ≈ 3.00649798`, Part I
   (2.14). -/
   spatialRate_nonneg : 0 ≤ P.spatialRate
-  /-- At every point beyond the box five numbers bound the profile velocity: `|ū^N₁/x₁|`,
-  `|v̄^N|/|x|`, `|ū^N_x|`, `|v̄^N_x|` and `|ū^N_y|`. Supplementary material I, (8.52) and (8.58).
-  The paper prints no values. -/
-  velocity : ∀ x ∈ farRegion Y,
-    |P.numericalVelocity x 0 / x 0| ≤ b.velocityRatio ∧
-      |P.numericalVelocity x 1| / ‖x‖ ≤ b.velocityRadial ∧
-      |P.numericalVelocityDeriv 0 0 x| ≤ b.velocityStrain ∧
-      |P.numericalVelocityDeriv 0 1 x| ≤ b.velocityShear 0 ∧
-      |P.numericalVelocityDeriv 1 0 x| ≤ b.velocityShear 1
-  /-- At every point beyond the box, numbers bound the nonlocal parts of the linear bounds (D.2),
-  (D.5) and (D.7) at the level `E_*`: the terms with the velocity remainder, in each decaying
-  weight, in the axis weight and in each growing weight. Supplementary material I, Section 8.6. The
-  paper prints no values. -/
-  nonlocal : ∀ x ∈ farRegion Y,
-    (∀ i, P.badTermBound (decayWeight i) 0 (bf.remainderBound energyThreshold x) i x ≤
-      b.decayNonlocal i) ∧
-    P.badTermBound axisWeight 0 (bf.remainderBound energyThreshold x) 0 x ≤ b.axisNonlocal ∧
-    ∀ i, P.badTermBound (growWeight i) 0 (bf.remainderBound energyThreshold x) i x ≤
-      b.growNonlocal i
-  /-- At every point beyond the box, numbers bound the tables of `|U/x₁|`, `|V/x₂|` and of
-  `|U_x - U_x(0)|`, `|V_x|`, `|U_y|` for the combined velocity `U = u(ω + ε̄)`. Part I (5.107) and
-  (5.115); Supplementary material I, Section 8.6. The paper prints no values. -/
-  forcing : ∀ x ∈ farRegion Y,
-    (∀ j, bf.transportRatio j x ≤ b.transportRatio j) ∧
-      ∀ j, bf.strainFreeGradient j x ≤ b.strainFreeGradient j
-  /-- At every point beyond the box, numbers bound the residual and finite-rank parts of the
-  nonlinear bounds (D.3), (D.5) and (D.9): the tables of `|N_{Ŵ₂,i} φᵢ|`, `|F̄_loc,i φᵢ|` and
-  `|R_loc,i φᵢ|`, with the ratios `φ₄/φ₁` and `φ_{g,i}/φᵢ` in the axis and growing versions.
-  Supplementary material I, Section 8.6. The ratios are unbounded there (like `|x|^{11/48}` for
-  `i = 1` and `|x|^{1/3}/3` near the axis), so the bounds are finite only for tables that decay. The
-  table of `R_loc` is bounded below pointwise (`NumericalBounds.residualOperator_ge`) by the time
-  integrals of the residuals of the modes and by their initial mismatches and jumps, which decay
-  with the profile beyond the supports of the modes; the finite-rank table can be chosen zero beyond
-  those supports and the cutoff of the nonlinear ranges. The paper prints no values. -/
-  remainder : ∀ x ∈ farRegion Y,
-    (∀ i, bf.finiteRankNonlinear i x + br.decay i x + bf.residualOperator i x ≤
-      b.decayRemainder i) ∧
-    br.axis x + axisWeight x / decayWeight 0 x *
-        (bf.finiteRankNonlinear 0 x + bf.residualOperator 0 x) ≤ b.axisRemainder ∧
-    ∀ i, growWeight i x / decayWeight i x *
-        (bf.finiteRankNonlinear i x + bf.residualOperator i x) + br.grow i x ≤ b.growRemainder i
   /-- The final inequality (D.4) with the far-field numbers, for each component:
   `λ E_* ≤ -d E_* - L - NF`, where `d` bounds the damping from the largest degree of `φᵢ` and the
   bounds of the profile velocity, and `L`, `NF` are the far-field bounds of the linear and nonlinear
   terms. Part I (D.4) and its limit (D.11); Supplementary material I, (8.57) and (8.58). The paper
   prints no value of the margin. -/
-  decay : ∀ i, rate * energyThreshold ≤ -b.decayDamping P i * energyThreshold -
-    b.linearDecay energyThreshold i - b.nonlinearDecay P.strainBound energyThreshold i
+  decay : ∀ i, ∀ x ∈ farRegion Y, rate * energyThreshold ≤
+    -b.decayDamping P i x * energyThreshold -
+      b.angularLinear P (decayWeight i) (decayCoupling i energyThreshold x)
+        (bf.remainderBound energyThreshold x) i x -
+      br.nonlinearDecay bf x P.strainBound energyThreshold i
   /-- The final inequality (D.6) with the far-field numbers, for the axis weight `φ₄`. Part I (D.6);
   Supplementary material I, Section 8.6. The paper prints no inequality of this form. -/
-  axis : rate * energyThreshold ≤ -b.axisDamping P * energyThreshold -
-    √2 / holderCoupling * (b.linearAxis energyThreshold +
-      b.nonlinearAxis P.strainBound energyThreshold)
+  axis : ∀ x ∈ farRegion Y, rate * energyThreshold ≤ -b.axisDamping P x * energyThreshold -
+    √2 / holderCoupling * (b.angularLinear P axisWeight (axisCoupling energyThreshold x)
+      (bf.remainderBound energyThreshold x) 0 x +
+      br.nonlinearAxis bf x P.strainBound energyThreshold)
   /-- The final inequality (D.10) with the far-field numbers, for each growing weight. Part I (D.10)
   and its limit (D.11), `-(c̄_l α_{g,n} + 2 c̄_ω^N) - 3 (μ₆ E_* + |u_x(ε̄)(0)|) ≥ λ`. The paper
   prints `α_{g,n} = 1/3 + 10⁻⁸`, Part I (C.4), and no value of the margin. -/
-  grow : ∀ i, rate * energyThreshold ≤ -b.growDamping P i * energyThreshold -
-    growScale i * b.linearGrow energyThreshold i - b.nonlinearGrow P.strainBound energyThreshold i
+  grow : ∀ i, ∀ x ∈ farRegion Y, rate * energyThreshold ≤
+    -b.growDamping P i x * energyThreshold - growScale i *
+      b.angularLinear P (growWeight i) (fun j ↦ growRatio j i x * energyThreshold)
+        (bf.remainderBound energyThreshold x) i x -
+      br.nonlinearGrow bf x P.strainBound energyThreshold i
 
 end Boussinesq.BoundaryBlowup

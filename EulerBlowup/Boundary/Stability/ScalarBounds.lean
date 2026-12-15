@@ -18,7 +18,7 @@ public import BoussinesqBlowup.Boundary.Stability.BudgetNonneg
 Six components of the energy are numbers: four strain functionals and two jets at the origin.
 Each solves an ordinary differential equation along the Euler solution. Is its forcing within
 the Boussinesq budget up to an error of size `δ + ν^{-γ}`? (step 4 of the Euler outline, the
-scalars of Part I (5.68), (5.74)-(5.80) and Appendix D.1 for the Euler split; questions
+scalars of Part I (5.68), (5.74)-(5.81) and Appendix D.1 for the Euler split; questions
 `bb-steps` and `bb-euler`)
 
 ## The idea
@@ -30,7 +30,7 @@ forcings `G_k + d_k s_k` with the Boussinesq dampings `d_k` by the Boussinesq bu
 
 * The jet scalars `θ_xyx(0)`, `ω_xy(0)` are bounded by `exists_isScalarBound_jets`, from the
   bundle alone.
-* The strain scalars have the forcings of the Boussinesq strain ODEs (5.68), (5.78) with the
+* The strain scalars have the forcings of the Boussinesq strain ODEs (5.68), (5.79) with the
   strain forcings of the Euler split, `G^E_ω = ∂ₜ⁺ω₁ - c̄_ω^N ω₁ - η₁` and
   `G^E_η = ∂ₜ⁺η₁ - 2 c̄_ω^N η₁` (`SplitHistory.strainForcing`), in place of the Boussinesq ones:
   `G₀ + d₀ s₀ = s₁ - (4/π) ⟨G^E_ω, χ_ode f_*⟩` and likewise for `s₁`, `s₃`, while `c_ω(ω)` adds the
@@ -55,8 +55,8 @@ forcings `G_k + d_k s_k` with the Boussinesq dampings `d_k` by the Boussinesq bu
   `innerEstimate_of_forcingBounds`. For `0 < γ ≤ 1/3` there are `K ≥ 0` and `ν₁ ≥ 1` such that
   every bootstrap history with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` has the scalar evolution with
   `G = scalarTendency` and the six scalar bounds with the error `K (δ + ν^{-γ})` (all profiles
-  with `P.Spec`, all data and budgets with the bundle, all budgets of the mode vorticities, all
-  constants with `StrainForcingBounds`).
+  with `P.Spec`, all data and budgets with the bundle, all constants with
+  `StrainForcingBounds`).
 * `StrainForcingBounds` (definition): the four strain forcing bounds, in the order of the
   scalars `c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(ω)`, `c_ω(η₁)`.
 * `SplitHistory.strainForcing` (definition): the strain forcings `G^E_ω`, `G^E_η`.
@@ -85,13 +85,13 @@ split are bounded by `exists_abs_coefficient_le_of_bootstrap` and
 ## What stays open
 
 `StrainForcingBounds` is a hypothesis of `exists_hasScalarEvolution_isScalarBound`;
-`StrainForcingEstimate.lean` proves it. `P.Spec`, the bundle and the vorticity budgets of the
-modes are hypotheses. The constants `K` and `ν₁` are not computed.
+`StrainForcingEstimate.lean` proves it. `P.Spec` and the bundle are hypotheses. The constants
+`K` and `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.74)-(5.80), (6.89),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.74)-(5.81), (6.89),
   Section 6.4.9 and Appendix D.1.
 -/
 
@@ -456,18 +456,17 @@ end SplitHistory.IsSupportedHistory
 
 /-! ### The scalar input of the inner estimate -/
 
-/-- **The scalar input of `innerEstimate_of_forcingBounds`**: from `P.Spec`, the bundle, the
-vorticity budgets of the modes and the strain forcing bounds `H` (constant `K₀`, threshold
-`ν₀ ≥ 1`), for `0 < γ ≤ 1/3` there are `K ≥ 0` and `ν₁ ≥ 1` such that every bootstrap history
-with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` has the scalar evolution `HasScalarEvolution` with
-`G = scalarTendency` and the six scalar bounds `IsScalarBound` with the error `K (δ + ν^{-γ})`.
-With it the six scalar components of the energy obey the Boussinesq inequalities up to a small
-error. Proof: the jet scalars, the damping defect, the strain response of the modes and the 3D
-strain of the strain mode are bounded here; the strain forcing integrals are the input `H`. -/
+/-- **The scalar input of `innerEstimate_of_forcingBounds`**: from `P.Spec`, the bundle and the
+strain forcing bounds `H` (constant `K₀`, threshold `ν₀ ≥ 1`), for `0 < γ ≤ 1/3` there are `K ≥ 0`
+and `ν₁ ≥ 1` such that every bootstrap history with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` has the scalar evolution
+`HasScalarEvolution` with `G = scalarTendency` and the six scalar bounds `IsScalarBound` with the
+error `K (δ + ν^{-γ})`. With it the six scalar components of the energy obey the Boussinesq
+inequalities up to a small error. Proof: the jet scalars, the damping defect, the strain response of
+the modes and the 3D strain of the strain mode are bounded here; the strain forcing integrals are
+the input `H`. -/
 theorem exists_hasScalarEvolution_isScalarBound {P : FrozenProfile} {D : FiniteRankData}
-    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (χ : ℝ → ℝ) (ν₂ : ℝ) {γ K₀ ν₀ : ℝ} (hγ : 0 < γ)
-    (hγ3 : γ ≤ 1 / 3) (hK₀ : 0 ≤ K₀) (hν₀ : 1 ≤ ν₀)
+    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) (χ : ℝ → ℝ) (ν₂ : ℝ)
+    {γ K₀ ν₀ : ℝ} (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (hK₀ : 0 ≤ K₀) (hν₀ : 1 ≤ ν₀)
     (H : StrainForcingBounds P D B χ ν₂ K₀ ν₀ γ) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory,
       S.IsBootstrapHistory P D χ ν ν₂ δ → ∃ G, S.HasScalarEvolution P χ ν G ∧
@@ -478,7 +477,7 @@ theorem exists_hasScalarEvolution_isScalarBound {P : FrozenProfile} {D : FiniteR
     obtain ⟨_, _, _, _, _, _, hA, -⟩ := hS.admissible
     exact absurd hA.cutoff hχ
   -- the thresholds
-  obtain ⟨KJ, νJ, hKJ, hνJ, hJets⟩ := exists_isScalarBound_jets hP C hV χ ν₂ hγ hγ3
+  obtain ⟨KJ, νJ, hKJ, hνJ, hJets⟩ := exists_isScalarBound_jets hP C χ ν₂ hγ hγ3
   obtain ⟨KP, νP, -, hνP, hstr⟩ := exists_abs_rescaledStrain_profileStream_sub_le (D := D) hP hχ
   obtain ⟨Kr, νr, hKr, hνr, hcmp⟩ := exists_remainder_comparison hP C (χ := χ) (ν₂ := ν₂)
     (le_refl (1 : ℝ))

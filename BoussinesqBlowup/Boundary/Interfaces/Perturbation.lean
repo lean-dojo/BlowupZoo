@@ -39,7 +39,7 @@ values below the boundary. The values at the origin are limits from the open upp
 (`originLimit`); the jets `xDerivAtOrigin f = ∂_x f(0)`, `mixedDerivAtOrigin f = ∂_x ∂_y f(0)` and
 `xxDerivAtOrigin f = ∂_x² f(0)` are built from it. These are the normalization traces and the
 second-order Taylor coefficients `ω_xy(0)`, `η_xy(0) = θ_xxy(0)` and `ξ_xx(0)` of Part I (2.9),
-(4.11), (4.12) and (5.79).
+(4.11), (4.12) and (5.80).
 
 ## Main results
 
@@ -54,7 +54,7 @@ second-order Taylor coefficients `ω_xy(0)`, `η_xy(0) = θ_xxy(0)` and `ξ_xx(0
   `mixedDerivAtOrigin_congr`, `xxDerivAtOrigin_congr`: they depend only on the values on the open
   upper half-plane (all pairs of functions that agree there).
 * `PerturbationState.originJet`: `D²G(0) = (∂_xy G₁(0), ∂_xy G₂(0), ∂_xx G₃(0))`, the jets that
-  the corrections near the origin of Part I (4.11), (5.99) remove (definition).
+  the corrections near the origin of Part I (4.11), (5.100) remove (definition).
 * `VanishesToOrder`: `f = O(|x|ⁿ)` at the origin on the closed upper half-plane (definition).
 
 ## Relations
@@ -225,7 +225,7 @@ theorem xxDerivAtOrigin_congr {f g : ℝ^2 → ℝ} (h : Set.EqOn f g upperHalfP
 
 namespace PerturbationState
 
-/-- The second-order jets `D²G(0) = (∂_xy G₁(0), ∂_xy G₂(0), ∂_xx G₃(0))` of Part I (4.11), (5.99)
+/-- The second-order jets `D²G(0) = (∂_xy G₁(0), ∂_xy G₂(0), ∂_xx G₃(0))` of Part I (4.11), (5.100)
 that the near-origin corrections remove, as limits from the open upper half-plane. -/
 def originJet (G : PerturbationState) : Fin 3 → ℝ :=
   ![mixedDerivAtOrigin G.omega, mixedDerivAtOrigin G.eta, xxDerivAtOrigin G.xi]

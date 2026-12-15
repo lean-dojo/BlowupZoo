@@ -74,13 +74,14 @@ the cylinder; the data are those of `wallPhysicalSwirl` (`Existence.lean`).
 
 ## What stays open
 
-The square root `a₀` of the data is a hypothesis: it is the field `IsAdmissibleData.swirl` of
-the admissible data. No smoothness of `a` beyond `C¹` is proved.
+The square root `a₀` of the data is a hypothesis of these theorems: the admissible data of
+Theorem 5 need none, and the data of the blowup theorem come with one
+(`exists_smooth_admissibleData`). No smoothness of `a` beyond `C¹` is proved.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Theorem 5 and (6.6).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Theorem 5 and (6.6).
 -/
 
 @[expose] public noncomputable section

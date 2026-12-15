@@ -75,7 +75,7 @@ constants are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -320,7 +320,7 @@ theorem SplitHistory.abs_remainder_mul_holderWeight_le_mul_holderWeight_zero {t 
         (by norm_num : (-1 : ℝ) ≤ -(1 / 6))
       rwa [Real.rpow_neg_one, ← one_div] at this
     have := Real.rpow_nonneg hx0.le (-2 : ℝ)
-    have := Real.rpow_nonneg hx0.le (-1 : ℝ)
+    have := Real.rpow_nonneg hx0.le (-(1 / 2) : ℝ)
     nlinarith [hpos (-(1 / 6))]
   -- the bound
   rw [abs_mul, abs_of_nonneg (holderWeight_pos k (Boussinesq.BoundaryBlowup.ne_zero_of_mem_quadrant

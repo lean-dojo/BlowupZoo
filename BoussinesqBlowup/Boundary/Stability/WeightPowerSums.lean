@@ -67,7 +67,7 @@ from the far-field certificate at one point beyond the box, without a limit.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix C.1, (C.3)-(C.4), and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix C.1, (C.3)-(C.4), and
   Appendix D.1, (D.8)-(D.11).
 -/
 

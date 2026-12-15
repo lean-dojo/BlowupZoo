@@ -18,13 +18,13 @@ import PDE.FDeriv.Calculus
 Which velocity transports and stretches the perturbation in the modified system, and how does it
 split into a part that the velocity estimates bound and an explicit part? This module
 identifies the combined velocity `U = u(ω + ε̄)` with the velocity of one stream function and
-proves the decomposition of Part I (5.92) (step 4 of the outline, the bootstrap: the tables of
+proves the decomposition of Part I (5.93) (step 4 of the outline, the bootstrap: the tables of
 the nonlinear terms rest on this decomposition; the identity of `U` with the velocity of one
 stream is also used in steps 3 and 5; question `bb-steps`).
 
 ## The idea
 
-Chen and Hou, Part I (5.92), combine the velocity of the perturbation with the nonlocal error of
+Chen and Hou, Part I (5.93), combine the velocity of the perturbation with the nonlocal error of
 the profile: `U = u(ω + ε̄)`, the velocity of the stream `ψ + (ψ̄ - φ̄^N)`
 (`FrozenProfile.modifiedVelocity`, `FrozenProfile.Spec.modifiedVelocity_eq`). Removing the affine
 strain `U_x(0) (x, -y)` with `U_x(0) = c_ω(ω) + u_x(ε̄)(0)` (`FrozenProfile.modifiedStrain`), the
@@ -38,7 +38,7 @@ approximation (`FrozenProfile.modifiedRemainder`) and the finite-mode part
 Here `û` is the approximation without its strain part (`VelocityApproximation.approx`),
 `u(ε̄₂) = -ε̄_xy(0) ∇^⊥((x y³/6) χ_ε̄)` has zero strain at the origin, and the modes have exact
 stream functions, so the term `ũ(-Δφ̂^N)` of the paper is `ũ(ω̂₂)` (no `ε̂`). The rates satisfy
-`c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)`, Part I (5.93): this is `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`
+`c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)`, Part I (5.94): this is `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`
 (`FrozenProfile.Spec.vorticityRate_eq_add`) with the definition of `U_x(0)`.
 
 The mechanism is linearity. The velocity quantities with the strain removed, and the strain at
@@ -50,13 +50,13 @@ vorticity.
 
 ## Main results
 
-* `FrozenProfile.finiteModeVelocity`: the finite-mode velocity `U_FM` of (5.92), for each of the
+* `FrozenProfile.finiteModeVelocity`: the finite-mode velocity `U_FM` of (5.93), for each of the
   five velocity quantities (construction).
 * `FrozenProfile.Spec.modifiedVelocity_eq`, `FrozenProfile.Spec.modifiedStrain_eq`: `U` and
   `U_x(0)` are the velocity and the strain of the combined stream (all profiles with `P.Spec`,
   all streams `ψ` that are `C²` on the closed upper half-plane; the velocity at all points of the
   closed upper half-plane).
-* `FrozenProfile.Spec.strainFreeVelocity_combined_eq`: `Ũ = U_A + U_FM`, Part I (5.92) (all
+* `FrozenProfile.Spec.strainFreeVelocity_combined_eq`: `Ũ = U_A + U_FM`, Part I (5.93) (all
   profiles with `P.Spec`, all velocity approximations, all `ω₁` and all streams `ψ₁`, `ψ₂` that
   are `C²` on the closed upper half-plane).
 
@@ -71,7 +71,7 @@ in `Interfaces/Velocity.lean`. The proofs use the linearity `streamStrain_sum_sm
 `FrozenProfile.Spec.isHalfPlaneStream_poissonErrorRemainder` (`Stability/PoissonError.lean`), and
 `streamStrain_poissonCorrector` (`Stability/PoissonErrorSplit.lean`).
 
-`Stability/NonlinearTables.lean` uses the three theorems for (5.92) along a state
+`Stability/NonlinearTables.lean` uses the three theorems for (5.93) along a state
 (`NonlinearTableState.strainFreePart_eq`) and `FrozenProfile.Spec.modifiedVelocity_eq` for the
 tables of the combined velocity. `Stability/SolutionTransport.lean` uses
 `FrozenProfile.Spec.modifiedVelocity_eq` to identify the transport field of the modified system
@@ -100,7 +100,7 @@ namespace FrozenProfile
 
 variable (P : FrozenProfile)
 
-/-- The finite-mode velocity `U_FM` of Part I (5.92) for the energy component `ω₁` and the stream
+/-- The finite-mode velocity `U_FM` of Part I (5.93) for the energy component `ω₁` and the stream
 function `ψ₂` of the finite-rank part: `û(ω₁ + ε̄₁) + u(ε̄₂) + ũ(ω̂₂)` with
 `u(ε̄₂) = -ε̄_xy(0) ∇^⊥((x y³/6) χ_ε̄)`, for each of the five velocity quantities. -/
 def finiteModeVelocity (A : VelocityApproximation) (ω₁ ψ₂ : ℝ^2 → ℝ) :
@@ -155,7 +155,7 @@ theorem modifiedVelocity_eq {ψ : ℝ^2 → ℝ} (hψ : ContDiffOn ℝ 2 ψ {x |
     partialDerivWithin_fun_add _ hu d0 d1,
     partialDerivWithin_partialDerivWithin_fun_add _ _ hHu hx hψ cε] <;> ring
 
-/-- **Part I (5.92)**: on the closed upper half-plane the strain-free part `Ũ = U - U_x(0) (x, -y)`
+/-- **Part I (5.93)**: on the closed upper half-plane the strain-free part `Ũ = U - U_x(0) (x, -y)`
 of the combined velocity, for the split `ψ = ψ₁ + ψ₂` of the stream along `W = W₁ + Ŵ₂`, is
 `U_A + U_FM`: the remainder `u_A(ω₁) + u_A(ε̄₁)` of the finite-rank approximation plus the
 finite-mode part `û(ω₁ + ε̄₁) + u(ε̄₂) + ũ(ω̂₂)`. With `strainFreeVelocity_u_eq` and its companions

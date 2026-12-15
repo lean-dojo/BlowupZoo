@@ -830,6 +830,41 @@ theorem eventually_contDiffAt_temperatureTendency (hP : P.Spec) (hχ : IsTruncat
   exact ((h1.add contDiffAt_const).sub h2).congr_of_eventuallyEq
     (eventuallyEq_of_mem (hU.mem_nhds hxU) (temperatureTendency_eqOn hχ hν hc cl cθ Φ))
 
+/-- Both orders of the mixed temperature jet have the same wall limit. -/
+theorem tendsto_rescaledTemperatureResidual_jet (j : Fin 2) (hP : P.Spec)
+    (hχ : IsTruncationCutoff χ)
+    (hν : 0 < ν) (hc : 0 < c) (hΨ : IsRescaledStream c (truncatedProfile P χ ν).1 Ψ) :
+    Tendsto (∂[0] (∂[if j = 0 then (1 : Fin 2) else 0]
+      (∂[j] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ))))
+      (𝓝[upperHalfPlane] 0)
+      (𝓝 ((2 * profileVorticityRate P c Ψ - 2 * P.spatialRate - rescaledStrain c Ψ) *
+          mixedDerivAtOrigin P.state.eta -
+        2 * xDerivAtOrigin P.vorticity * xxDerivAtOrigin P.temperature)) ∧
+      ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2), ContDiffAt ℝ 2
+        (∂[j] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ)) x := by
+  have hgx : Tendsto (∂[0] (truncatedProfile P χ ν).1) (𝓝[upperHalfPlane] 0)
+      (𝓝 (xDerivAtOrigin P.vorticity)) :=
+    tendsto_partialDeriv_congr_ball hν (fun x hx ↦
+      truncatedProfile_fst_eq hχ hν (mem_ball_zero_iff.1 hx.2).le) 0 hP.tendsto_xDeriv_vorticity
+  have hg : ContDiffOn ℝ 3 (truncatedProfile P χ ν).1 H̄ :=
+    (contDiffOn_truncatedProfile_fst hP hχ hν).of_le (by norm_num)
+  have hR : 0 < 2 * ν := by positivity
+  have hg0 : ∀ x : ℝ^2, 0 ≤ x 1 → 2 * ν < ‖x‖ → (truncatedProfile P χ ν).1 x = 0 :=
+    fun x _ hx ↦ (truncatedProfile_eq_zero hχ hν hx.le).1
+  obtain ⟨hψ, -, -⟩ := hΨ.cutoffStream_jets hc hg hR hg0 hgx
+  rw [profileTemperatureResidual_eq]
+  constructor
+  · fin_cases j
+    · convert tendsto_mixedDeriv_temperatureTendency hP hχ hν hc P.spatialRate
+        (P.spatialRate + 2 * profileVorticityRate P c Ψ) hΨ hg hR hg0 hgx using 2 <;>
+          first | rfl' | ring
+    · convert tendsto_xxDeriv_temperatureTendency hP hχ hν hc P.spatialRate
+        (P.spatialRate + 2 * profileVorticityRate P c Ψ) hΨ hg hR hg0 hgx using 2 <;>
+          first | rfl' | ring
+  · filter_upwards [eventually_contDiffAt_temperatureTendency hP hχ hν hc P.spatialRate
+      (P.spatialRate + 2 * profileVorticityRate P c Ψ) hψ.smooth] with x hx
+    exact hx.partialDeriv j (by norm_num)
+
 /-- **The `θ_x` jet of the 3D residual**: for the stream `Ψ` of the truncated profile at the
 scale `c > 0`, `∂ₓ∂ᵧF̄₂ → (2 c̄_ω,E - 2 c̄_l - u_x(0)) θ̄_xyx(0) - 2 ω̄_x(0) θ̄_xx(0)` with
 `u_x(0) = rescaledStrain c Ψ`, the Boussinesq formula
@@ -842,29 +877,8 @@ theorem tendsto_mixedDeriv_rescaledResidual_eta (hP : P.Spec) (hχ : IsTruncatio
           mixedDerivAtOrigin P.state.eta -
         2 * xDerivAtOrigin P.vorticity * xxDerivAtOrigin P.temperature)) ∧
       ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2), ContDiffAt ℝ 2
-        (rescaledResidual P (truncatedProfile P χ ν) c Ψ).eta x := by
-  have hgx : Tendsto (∂[0] (truncatedProfile P χ ν).1) (𝓝[upperHalfPlane] 0)
-      (𝓝 (xDerivAtOrigin P.vorticity)) :=
-    tendsto_partialDeriv_congr_ball hν (fun x hx ↦
-      truncatedProfile_fst_eq hχ hν (mem_ball_zero_iff.1 hx.2).le) 0 hP.tendsto_xDeriv_vorticity
-  have h := tendsto_mixedDeriv_temperatureTendency hP hχ hν hc P.spatialRate
-    (P.spatialRate + 2 * profileVorticityRate P c Ψ) hΨ
-    ((contDiffOn_truncatedProfile_fst hP hχ hν).of_le (by norm_num))
-    (by positivity : (0 : ℝ) < 2 * ν) (fun x _ hx ↦ (truncatedProfile_eq_zero hχ hν hx.le).1) hgx
-  obtain ⟨hψ, -, -⟩ := hΨ.cutoffStream_jets hc
-    ((contDiffOn_truncatedProfile_fst hP hχ hν).of_le (by norm_num))
-    (by positivity : (0 : ℝ) < 2 * ν) (fun x _ hx ↦ (truncatedProfile_eq_zero hχ hν hx.le).1) hgx
-  change Tendsto (∂[0] (∂[1] (∂[0] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ))))
-    _ _
-    ∧ ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2), ContDiffAt ℝ 2
-      (∂[0] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ)) x
-  rw [profileTemperatureResidual_eq]
-  refine ⟨?_, ?_⟩
-  · convert h using 2
-    ring
-  · filter_upwards [eventually_contDiffAt_temperatureTendency hP hχ hν hc P.spatialRate
-      (P.spatialRate + 2 * profileVorticityRate P c Ψ) hψ.smooth] with x hx
-    exact hx.partialDeriv 0 (by norm_num)
+        (rescaledResidual P (truncatedProfile P χ ν) c Ψ).eta x :=
+  tendsto_rescaledTemperatureResidual_jet 0 hP hχ hν hc hΨ
 
 /-- **The `θ_y` jet of the 3D residual**: `∂ₓ²F̄₃` has the limit of `∂ₓ∂ᵧF̄₂`. -/
 theorem tendsto_xxDeriv_rescaledResidual_xi (hP : P.Spec) (hχ : IsTruncationCutoff χ)
@@ -875,29 +889,8 @@ theorem tendsto_xxDeriv_rescaledResidual_xi (hP : P.Spec) (hχ : IsTruncationCut
           mixedDerivAtOrigin P.state.eta -
         2 * xDerivAtOrigin P.vorticity * xxDerivAtOrigin P.temperature)) ∧
       ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2), ContDiffAt ℝ 2
-        (rescaledResidual P (truncatedProfile P χ ν) c Ψ).xi x := by
-  have hgx : Tendsto (∂[0] (truncatedProfile P χ ν).1) (𝓝[upperHalfPlane] 0)
-      (𝓝 (xDerivAtOrigin P.vorticity)) :=
-    tendsto_partialDeriv_congr_ball hν (fun x hx ↦
-      truncatedProfile_fst_eq hχ hν (mem_ball_zero_iff.1 hx.2).le) 0 hP.tendsto_xDeriv_vorticity
-  have h := tendsto_xxDeriv_temperatureTendency hP hχ hν hc P.spatialRate
-    (P.spatialRate + 2 * profileVorticityRate P c Ψ) hΨ
-    ((contDiffOn_truncatedProfile_fst hP hχ hν).of_le (by norm_num))
-    (by positivity : (0 : ℝ) < 2 * ν) (fun x _ hx ↦ (truncatedProfile_eq_zero hχ hν hx.le).1) hgx
-  obtain ⟨hψ, -, -⟩ := hΨ.cutoffStream_jets hc
-    ((contDiffOn_truncatedProfile_fst hP hχ hν).of_le (by norm_num))
-    (by positivity : (0 : ℝ) < 2 * ν) (fun x _ hx ↦ (truncatedProfile_eq_zero hχ hν hx.le).1) hgx
-  change Tendsto (∂[0] (∂[0] (∂[1] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ))))
-    _ _
-    ∧ ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2), ContDiffAt ℝ 2
-      (∂[1] (profileTemperatureResidual P (truncatedProfile P χ ν) c Ψ)) x
-  rw [profileTemperatureResidual_eq]
-  refine ⟨?_, ?_⟩
-  · convert h using 2
-    ring
-  · filter_upwards [eventually_contDiffAt_temperatureTendency hP hχ hν hc P.spatialRate
-      (P.spatialRate + 2 * profileVorticityRate P c Ψ) hψ.smooth] with x hx
-    exact hx.partialDeriv 1 (by norm_num)
+        (rescaledResidual P (truncatedProfile P χ ν) c Ψ).xi x :=
+  tendsto_rescaledTemperatureResidual_jet 1 hP hχ hν hc hΨ
 
 end Residual
 
@@ -1086,6 +1079,119 @@ theorem velocityPart_eq (c σ : ℝ) (φ θ : ℝ^2 → ℝ) :
   funext x
   simp only [zero_smul, zero_add]
 
+/-- The two rows of the rescaled velocity gradient inside the cutoff ball. Only a vertical
+derivative differentiates the radial coefficient. -/
+theorem cutoffStream_velocityDerivatives (j : Fin 2) (hc : 0 < c)
+    (hψ : IsSmoothToBoundary 2 (cutoffStream c Ψ)) {x : ℝ^2} (hx : x ∈ upperHalfPlane)
+    (hxc : ‖x‖ < 1 / (8 * c)) :
+    let ψ := cutoffStream c Ψ
+    (Ψ x = ψ x) ∧ (∀ i : Fin 2, (∂[i] Ψ) x = (∂[i] ψ) x) ∧
+      (∂[j] (fun y ↦ rescaledVelocity c Ψ y 1)) x = (∂[j] (∂[(0 : Fin 2)] ψ)) x ∧
+      (∂[j] (fun y ↦ rescaledVelocity c Ψ y 0)) x = -(∂[j] (∂[(1 : Fin 2)] ψ)) x +
+        ((if j = 0 then 0 else deriv (fun t : ℝ ↦ c / (1 - c * t)) (x 1) * ψ x) +
+          c / (1 - c * x 1) * (∂[j] ψ) x) := by
+  dsimp only
+  have hr0 : 1 - c * x 1 ≠ 0 := (radius_pos_of_mem_ball hc hxc).ne'
+  set ψ := cutoffStream c Ψ
+  have h3 : Ψ =ᶠ[𝓝 x] ψ :=
+    (eventuallyEq_of_mem (isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hxc))
+      (cutoffStream_eqOn (φ := Ψ) hc)).symm
+  have d3 : ∀ i : Fin 2, (∂[i] Ψ) x = (∂[i] ψ) x :=
+    fun i ↦ partialDeriv_eq_of_fderiv_eq (h3.fderiv_eq (𝕜 := ℝ)) i
+  have v3 : Ψ x = ψ x := h3.self_of_nhds
+  have hψd : DifferentiableAt ℝ ψ x := hψ.differentiableAt [] (by norm_num) hx
+  have hψ1d : DifferentiableAt ℝ (∂[(1 : Fin 2)] ψ) x := hψ.differentiableAt [1] (by norm_num) hx
+  have hHd : DifferentiableAt ℝ (fun t : ℝ ↦ c / (1 - c * t)) (x 1) :=
+    (differentiableAt_const _).div (by fun_prop) hr0
+  have hV0 : (fun y ↦ rescaledVelocity c Ψ y 0) =ᶠ[𝓝 x]
+      fun y ↦ -(∂[(1 : Fin 2)] ψ) y + c / (1 - c * y 1) * ψ y := by
+    filter_upwards [h3, h3.iteratedPartialDeriv [1]] with y hy hy1
+    simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero]
+    change -(iteratedPartialDeriv [1] Ψ y) + c / (1 - c * y 1) * Ψ y = _
+    rw [hy1, hy]
+    rfl
+  have hV1 : (fun y ↦ rescaledVelocity c Ψ y 1) =ᶠ[𝓝 x] fun y ↦ (∂[(0 : Fin 2)] ψ) y := by
+    filter_upwards [h3.iteratedPartialDeriv [0]] with y hy0
+    simp only [rescaledVelocity, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    exact hy0
+  have hd1 : DifferentiableAt ℝ (fun y ↦ -(∂[(1 : Fin 2)] ψ) y) x := hψ1d.neg
+  have hd2 : DifferentiableAt ℝ (fun y : ℝ^2 ↦ c / (1 - c * y 1) * ψ y) x :=
+    (hHd.fun_comp' x (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).differentiableAt).fun_mul hψd
+  refine ⟨v3, d3, partialDeriv_eq_of_fderiv_eq (hV1.fderiv_eq (𝕜 := ℝ)) j, ?_⟩
+  rw [partialDeriv_eq_of_fderiv_eq (hV0.fderiv_eq (𝕜 := ℝ)) j, partialDeriv_add hd1 hd2,
+    partialDeriv_neg_fun]
+  fin_cases j
+  · simp [partialDeriv_zero_mul_of_vertical hHd hψd]
+  · simp [partialDeriv_one_mul_of_vertical hHd hψd]
+
+/-- Both temperature-gradient components of the linearization on a common neighborhood of
+the wall point. Only the horizontal product rule requires differentiability of `G.eta`. -/
+theorem rescaledLinearization_gradient_eqOn (hν : 0 < ν) (hc : 0 < c)
+    (Ψ φ : ℝ^2 → ℝ) (G : PerturbationState) (hψ : IsSmoothToBoundary 2 (cutoffStream c Ψ))
+    (hT : ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2),
+      DifferentiableAt ℝ (advectiveDerivative (rescaledVelocity c φ) (truncatedProfile P χ ν).2) x)
+    (hQ : ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2),
+      DifferentiableAt ℝ (truncatedProfile P χ ν).2 x) :
+    ∀ᶠ x in 𝓝[upperHalfPlane] (0 : ℝ^2),
+      (IsSmoothToBoundary 1 G.eta →
+        (rescaledLinearization P (truncatedProfile P χ ν) c Ψ φ G).eta x =
+        rescaledEtaTendency P.spatialRate (P.spatialRate + 2 * profileVorticityRate P c Ψ) G.eta
+            G.xi (cutoffStream c Ψ) x -
+          c / (1 - c * x 1) * (∂[0] (fun y ↦ cutoffStream c Ψ y * G.eta y)) x +
+        (∂[0] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
+          advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
+            (truncatedProfile P χ ν).2 y)) x) ∧
+      (rescaledLinearization P (truncatedProfile P χ ν) c Ψ φ G).xi x =
+        rescaledXiTendency P.spatialRate (P.spatialRate + 2 * profileVorticityRate P c Ψ) G.eta
+            G.xi (cutoffStream c Ψ) x -
+          c / (1 - c * x 1) * (cutoffStream c Ψ x * (∂[0] G.xi) x +
+            (∂[1] (cutoffStream c Ψ)) x * G.eta x) -
+          deriv (fun t : ℝ ↦ c / (1 - c * t)) (x 1) * (cutoffStream c Ψ x * G.eta x) +
+        (∂[1] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
+          advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
+            (truncatedProfile P χ ν).2 y)) x := by
+  filter_upwards [inter_mem_nhdsWithin upperHalfPlane (ball_mem_nhds (0 : ℝ^2)
+    (pos_min_radius hν hc)), hT, hQ] with x hx hTx hQx
+  have hxb := mem_ball_zero_iff.1 hx.2
+  have hxc : ‖x‖ < 1 / (8 * c) := hxb.trans_le (min_le_right _ _)
+  set ψ := cutoffStream c Ψ
+  have hvel (j : Fin 2) : -(∂[j] (advectiveDerivative (rescaledVelocity c φ)
+        (truncatedProfile P χ ν).2)) x +
+      2 * rescaledStrain c φ * (∂[j] (truncatedProfile P χ ν).2) x =
+      (∂[j] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
+        advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
+          (truncatedProfile P χ ν).2 y)) x := by
+    rw [velocityPart_eq, partialDeriv_sub (hQx.const_mul _) hTx, partialDeriv_const_mul_fun]
+    ring
+  constructor
+  · intro hGη
+    obtain ⟨v3, d3, dV1, dV0⟩ := cutoffStream_velocityDerivatives 0 hc hψ hx.1 hxc
+    have hψd : DifferentiableAt ℝ ψ x := hψ.differentiableAt [] (by norm_num) hx.1
+    simp only [Fin.isValue, ite_true, zero_add] at dV0
+    have hprod : (∂[(0 : Fin 2)] (fun y ↦ ψ y * G.eta y)) x =
+        (∂[(0 : Fin 2)] ψ) x * G.eta x + ψ x * (∂[(0 : Fin 2)] G.eta) x :=
+      partialDeriv_mul hψd (hGη.differentiableAt [] (by norm_num) hx.1)
+    rw [← hvel 0]
+    simp only [rescaledLinearization, rescaledEtaTendency_eq,
+      advectiveDerivative_eq_sum_mul_partialDeriv,
+      Fin.sum_univ_two, profileTransport, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    rw [dV0, dV1, hprod]
+    simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    rw [d3 0, d3 1, v3]
+    ring
+  · obtain ⟨v3, d3, dV1, dV0⟩ := cutoffStream_velocityDerivatives 1 hc hψ hx.1 hxc
+    simp only [Fin.isValue, show (1 : Fin 2) ≠ 0 by decide, ite_false] at dV0
+    rw [← hvel 1]
+    simp only [rescaledLinearization, rescaledXiTendency_eq,
+      advectiveDerivative_eq_sum_mul_partialDeriv,
+      Fin.sum_univ_two, profileTransport, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    rw [dV0, dV1]
+    simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    rw [d3 0, d3 1, v3]
+    ring
+
 /-- **The `η` component of the 3D linearization near the wall point**: the Boussinesq `η`
 tendency of `G` with the localized profile stream minus `(c/r) ∂ₓ(ψ η)`, plus the horizontal
 derivative of the temperature tendency with the rates `0`, `2 c_ω(φ)` of the stream `φ` of `G`. -/
@@ -1102,66 +1208,8 @@ theorem rescaledLinearization_eta_eqOn (hν : 0 < ν) (hc : 0 < c)
           c / (1 - c * x 1) * (∂[0] (fun y ↦ cutoffStream c Ψ y * G.eta y)) x +
         (∂[0] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
           advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
-            (truncatedProfile P χ ν).2 y)) x := by
-  filter_upwards [inter_mem_nhdsWithin upperHalfPlane (ball_mem_nhds (0 : ℝ^2)
-    (pos_min_radius hν hc)), hT, hQ] with x hx hTx hQx
-  have hxb := mem_ball_zero_iff.1 hx.2
-  have hxc : ‖x‖ < 1 / (8 * c) := hxb.trans_le (min_le_right _ _)
-  have hr0 : 1 - c * x 1 ≠ 0 := (radius_pos_of_mem_ball hc hxc).ne'
-  set ψ := cutoffStream c Ψ
-  have h3 : Ψ =ᶠ[𝓝 x] ψ :=
-    (eventuallyEq_of_mem (isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hxc))
-      (cutoffStream_eqOn (φ := Ψ) hc)).symm
-  have d3 : ∀ i : Fin 2, (∂[i] Ψ) x = (∂[i] ψ) x :=
-    fun i ↦ partialDeriv_eq_of_fderiv_eq (h3.fderiv_eq (𝕜 := ℝ)) i
-  have v3 : Ψ x = ψ x := h3.self_of_nhds
-  -- the derivatives of the profile velocity
-  have hψd : DifferentiableAt ℝ ψ x := hψ.differentiableAt [] (by norm_num) hx.1
-  have hψ1d : DifferentiableAt ℝ (∂[(1 : Fin 2)] ψ) x := hψ.differentiableAt [1] (by norm_num) hx.1
-  have hHd : DifferentiableAt ℝ (fun t : ℝ ↦ c / (1 - c * t)) (x 1) :=
-    (differentiableAt_const _).div (by fun_prop) hr0
-  have hV0 : (fun y ↦ rescaledVelocity c Ψ y 0) =ᶠ[𝓝 x]
-      fun y ↦ -(∂[(1 : Fin 2)] ψ) y + c / (1 - c * y 1) * ψ y := by
-    filter_upwards [h3, h3.iteratedPartialDeriv [1]] with y hy hy1
-    simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero]
-    change -(iteratedPartialDeriv [1] Ψ y) + c / (1 - c * y 1) * Ψ y = _
-    rw [hy1, hy]
-    rfl
-  have hV1 : (fun y ↦ rescaledVelocity c Ψ y 1) =ᶠ[𝓝 x] fun y ↦ (∂[(0 : Fin 2)] ψ) y := by
-    filter_upwards [h3.iteratedPartialDeriv [0]] with y hy0
-    simp only [rescaledVelocity, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    exact hy0
-  have dV0 : (∂[(0 : Fin 2)] (fun y ↦ rescaledVelocity c Ψ y 0)) x =
-      -(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] ψ)) x + c / (1 - c * x 1) * (∂[(0 : Fin 2)] ψ) x := by
-    have hd1 : DifferentiableAt ℝ (fun y ↦ -(∂[(1 : Fin 2)] ψ) y) x := hψ1d.neg
-    have hd2 : DifferentiableAt ℝ (fun y : ℝ^2 ↦ c / (1 - c * y 1) * ψ y) x :=
-      (hHd.fun_comp' x (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).differentiableAt).fun_mul hψd
-    rw [partialDeriv_eq_of_fderiv_eq (hV0.fderiv_eq (𝕜 := ℝ)) 0, partialDeriv_add hd1 hd2,
-      partialDeriv_neg_fun, partialDeriv_zero_mul_of_vertical hHd hψd]
-  have dV1 : (∂[(0 : Fin 2)] (fun y ↦ rescaledVelocity c Ψ y 1)) x =
-      (∂[(0 : Fin 2)] (∂[(0 : Fin 2)] ψ)) x :=
-    partialDeriv_eq_of_fderiv_eq (hV1.fderiv_eq (𝕜 := ℝ)) 0
-  -- the velocity part
-  have hvel : -(∂[(0 : Fin 2)] (advectiveDerivative (rescaledVelocity c φ)
-        (truncatedProfile P χ ν).2)) x +
-      2 * rescaledStrain c φ * (∂[(0 : Fin 2)] (truncatedProfile P χ ν).2) x =
-      (∂[0] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
-        advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
-          (truncatedProfile P χ ν).2 y)) x := by
-    rw [velocityPart_eq, partialDeriv_sub (hQx.const_mul _) hTx, partialDeriv_const_mul_fun]
-    ring
-  have hprod : (∂[(0 : Fin 2)] (fun y ↦ ψ y * G.eta y)) x =
-      (∂[(0 : Fin 2)] ψ) x * G.eta x + ψ x * (∂[(0 : Fin 2)] G.eta) x :=
-    partialDeriv_mul hψd (hGη.differentiableAt [] (by norm_num) hx.1)
-  rw [← hvel]
-  simp only [rescaledLinearization, rescaledEtaTendency_eq,
-    advectiveDerivative_eq_sum_mul_partialDeriv,
-    Fin.sum_univ_two, profileTransport, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-  rw [dV0, dV1, hprod]
-  simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
-  rw [d3 0, d3 1, v3]
-  ring
+            (truncatedProfile P χ ν).2 y)) x :=
+  (rescaledLinearization_gradient_eqOn hν hc Ψ φ G hψ hT hQ).mono fun _ h ↦ h.1 hGη
 
 /-- **The `η` jet of the 3D linearization on a state vanishing to first order**:
 `∂ₓ∂ᵧ(𝓛 G)₂ → (2 c̄_ω,E - 2 c̄_l - u_x(Ψ)(0)) η_xy(0) + u_x(φ)(0) θ̄_xyx(0)`. -/
@@ -1264,63 +1312,8 @@ theorem rescaledLinearization_xi_eqOn (hν : 0 < ν) (hc : 0 < c)
           deriv (fun t : ℝ ↦ c / (1 - c * t)) (x 1) * (cutoffStream c Ψ x * G.eta x) +
         (∂[1] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
           advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
-            (truncatedProfile P χ ν).2 y)) x := by
-  filter_upwards [inter_mem_nhdsWithin upperHalfPlane (ball_mem_nhds (0 : ℝ^2)
-    (pos_min_radius hν hc)), hT, hQ] with x hx hTx hQx
-  have hxb := mem_ball_zero_iff.1 hx.2
-  have hxc : ‖x‖ < 1 / (8 * c) := hxb.trans_le (min_le_right _ _)
-  have hr0 : 1 - c * x 1 ≠ 0 := (radius_pos_of_mem_ball hc hxc).ne'
-  set ψ := cutoffStream c Ψ
-  have h3 : Ψ =ᶠ[𝓝 x] ψ :=
-    (eventuallyEq_of_mem (isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hxc))
-      (cutoffStream_eqOn (φ := Ψ) hc)).symm
-  have d3 : ∀ i : Fin 2, (∂[i] Ψ) x = (∂[i] ψ) x :=
-    fun i ↦ partialDeriv_eq_of_fderiv_eq (h3.fderiv_eq (𝕜 := ℝ)) i
-  have v3 : Ψ x = ψ x := h3.self_of_nhds
-  have hψd : DifferentiableAt ℝ ψ x := hψ.differentiableAt [] (by norm_num) hx.1
-  have hψ1d : DifferentiableAt ℝ (∂[(1 : Fin 2)] ψ) x := hψ.differentiableAt [1] (by norm_num) hx.1
-  have hHd : DifferentiableAt ℝ (fun t : ℝ ↦ c / (1 - c * t)) (x 1) :=
-    (differentiableAt_const _).div (by fun_prop) hr0
-  have hV0 : (fun y ↦ rescaledVelocity c Ψ y 0) =ᶠ[𝓝 x]
-      fun y ↦ -(∂[(1 : Fin 2)] ψ) y + c / (1 - c * y 1) * ψ y := by
-    filter_upwards [h3, h3.iteratedPartialDeriv [1]] with y hy hy1
-    simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero]
-    change -(iteratedPartialDeriv [1] Ψ y) + c / (1 - c * y 1) * Ψ y = _
-    rw [hy1, hy]
-    rfl
-  have hV1 : (fun y ↦ rescaledVelocity c Ψ y 1) =ᶠ[𝓝 x] fun y ↦ (∂[(0 : Fin 2)] ψ) y := by
-    filter_upwards [h3.iteratedPartialDeriv [0]] with y hy0
-    simp only [rescaledVelocity, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    exact hy0
-  have dV0 : (∂[(1 : Fin 2)] (fun y ↦ rescaledVelocity c Ψ y 0)) x =
-      -(∂[(1 : Fin 2)] (∂[(1 : Fin 2)] ψ)) x +
-        (deriv (fun t : ℝ ↦ c / (1 - c * t)) (x 1) * ψ x +
-          c / (1 - c * x 1) * (∂[(1 : Fin 2)] ψ) x) := by
-    have hd1 : DifferentiableAt ℝ (fun y ↦ -(∂[(1 : Fin 2)] ψ) y) x := hψ1d.neg
-    have hd2 : DifferentiableAt ℝ (fun y : ℝ^2 ↦ c / (1 - c * y 1) * ψ y) x :=
-      (hHd.fun_comp' x (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).differentiableAt).fun_mul hψd
-    rw [partialDeriv_eq_of_fderiv_eq (hV0.fderiv_eq (𝕜 := ℝ)) 1, partialDeriv_add hd1 hd2,
-      partialDeriv_neg_fun, partialDeriv_one_mul_of_vertical hHd hψd]
-  have dV1 : (∂[(1 : Fin 2)] (fun y ↦ rescaledVelocity c Ψ y 1)) x =
-      (∂[(1 : Fin 2)] (∂[(0 : Fin 2)] ψ)) x :=
-    partialDeriv_eq_of_fderiv_eq (hV1.fderiv_eq (𝕜 := ℝ)) 1
-  have hvel : -(∂[(1 : Fin 2)] (advectiveDerivative (rescaledVelocity c φ)
-        (truncatedProfile P χ ν).2)) x +
-      2 * rescaledStrain c φ * (∂[(1 : Fin 2)] (truncatedProfile P χ ν).2) x =
-      (∂[1] (fun y ↦ 2 * rescaledStrain c φ * (truncatedProfile P χ ν).2 y -
-        advectiveDerivative (fun z ↦ (0 : ℝ) • z + rescaledVelocity c φ z)
-          (truncatedProfile P χ ν).2 y)) x := by
-    rw [velocityPart_eq, partialDeriv_sub (hQx.const_mul _) hTx, partialDeriv_const_mul_fun]
-    ring
-  rw [← hvel]
-  simp only [rescaledLinearization, rescaledXiTendency_eq,
-    advectiveDerivative_eq_sum_mul_partialDeriv,
-    Fin.sum_univ_two, profileTransport, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-  rw [dV0, dV1]
-  simp only [rescaledVelocity, radius, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
-  rw [d3 0, d3 1, v3]
-  ring
+            (truncatedProfile P χ ν).2 y)) x :=
+  (rescaledLinearization_gradient_eqOn hν hc Ψ φ G hψ hT hQ).mono fun _ h ↦ h.2
 
 /-- **The `ξ` jet of the 3D linearization on a state vanishing to first order**:
 `∂ₓ²(𝓛 G)₃ → (2 c̄_ω,E - 2 c̄_l - u_x(Ψ)(0)) ξ_xx(0) + u_x(φ)(0) θ̄_xyx(0)`. -/

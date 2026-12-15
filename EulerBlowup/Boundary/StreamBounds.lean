@@ -96,7 +96,7 @@ in the folder `Localized`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Lemmas 6.1 and 6.4 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemmas 6.1 and 6.4 and
   Appendix C.3.1.
 * J. Chen and T. Y. Hou, *Finite time blowup of 2D Boussinesq and 3D Euler equations with
   C^{1,α} velocity and boundary*, Comm. Math. Phys. 383 (2021), for Lemma 6.1.

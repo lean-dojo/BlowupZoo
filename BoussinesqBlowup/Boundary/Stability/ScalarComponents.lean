@@ -23,9 +23,9 @@ outline, the bootstrap; the two Taylor equations belong to step 3; question `bb-
 
 ## The idea
 
-The six scalar components `scalarFunctional W₁ W k / μ_k` of the energy `E₄` (Part I (5.80))
+The six scalar components `scalarFunctional W₁ W k / μ_k` of the energy `E₄` (Part I (5.81))
 satisfy damped ODEs `f' = -d_k f + B_k` (Part I, Section 5.6): the strain ODEs (5.68) for
-`c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(η₁)`, the ODE (5.78) of `c_ω(ω)` and the Taylor ODEs (5.79)
+`c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(η₁)`, the ODE (5.79) of `c_ω(ω)` and the Taylor ODEs (5.80)
 of `θ_xxy(0)` and `ω_xy(0)`. Lemma A.2 (`energy₄_lt_of_bootstrap_of_pos`) needs, under the
 bootstrap assumption, `|B_k| / μ_k ≤ b_k` and `b_k ≤ d_k E_* - λ E_*`: these are the three lines
 (D.17), the `c_ω(ω)` inequality and the two Taylor inequalities of Part I, Appendix D.1, which
@@ -35,7 +35,7 @@ Each forcing `B_k` is a sum of terms of three kinds: scalars of the energy times
 profile, which are bounded by `μ E_*`; strain pairings of the forcing of the modified system,
 which are bounded by the integrals of (D.17); and, for `c_ω(ω)`, the forcing by the finite-rank
 part, a sum of Duhamel integrals of the kernels `c_ω(ω̂_m)`, bounded with the coefficient bounds
-(5.88) by `N_{Ŵ₂,ode}`.
+(5.89) by `N_{Ŵ₂,ode}`.
 
 The components have corners at `0` and at the stopping times; with a right-continuous forcing,
 `PDE.Hyperbolic.Transport.SolvesAlongPaths.of_hasDerivAt_off_finite` turns the ODEs at regular
@@ -50,7 +50,7 @@ times into the right-derivative form of Lemma A.2.
 * `FrozenProfile.scalarBudget_le`: `b_k ≤ d_k E_* - λ E_*` (all profiles and budgets with the
   scalar inequalities `ScalarCertificates`).
 * `FrozenProfile.hasDerivAt_scalarFunctional_four`,
-  `FrozenProfile.hasDerivAt_scalarFunctional_five`: the two Taylor ODEs (5.79) with their forcing
+  `FrozenProfile.hasDerivAt_scalarFunctional_five`: the two Taylor ODEs (5.80) with their forcing
   terms, from the jet equations (all histories whose jets solve the jet equations at the time).
 * `FrozenProfile.abs_scalarForcing_zero_le` to `FrozenProfile.abs_scalarForcing_five_le`:
   `|B_k| / μ_k ≤ b_k` under `E_{4,0} ≤ E_*`, from bounds of the strain pairings (all states).
@@ -58,9 +58,9 @@ times into the right-derivative form of Lemma A.2.
   `FrozenProfile.Spec.abs_scalarForcing_one_le_of_certificates`,
   `FrozenProfile.Spec.abs_scalarForcing_three_le_of_certificates`,
   `FrozenProfile.Spec.abs_scalarForcing_two_le_of_certificates`: the same for the four strain
-  scalars with the strain pairings bounded by the hypotheses `StrainCertificates` (all profiles
+  scalars with the strain pairings bounded by the hypotheses `StrainBounds` (all profiles
   with `P.Spec`, all split states with `E₄ ≤ E_*` whose forcing is within the tables).
-* `FiniteRankData.abs_strainResponseForcing_le`: the finite-rank forcing of (5.78) is within
+* `FiniteRankData.abs_strainResponseForcing_le`: the finite-rank forcing of (5.79) is within
   `N_{Ŵ₂,ode}` (all coefficient functions within their bounds on `[0, t]`).
 * `SpaceTimeCertificates.strain_bounds`: the three strain budgets of the kernels `c_ω(ω̂_m)` (all
   data with the hypothesis `SpaceTimeCertificates`).
@@ -84,8 +84,8 @@ the bootstrap, `Stability/Characteristics.lean` uses the two Taylor ODEs, and
 ## What stays open
 
 The scalar inequalities, the strain budgets and the space-time bounds are hypotheses
-(`NumericalBounds.scalar`, `NumericalBounds.strainBounds`, `NumericalBounds.spaceTimeBounds`).
-The coefficient bounds (5.88), the regularity of the strain pairings and the domination of the
+(`NumericalBounds.scalar`, `NumericalBounds.strain`, `NumericalBounds.spaceTimeBounds`).
+The coefficient bounds (5.89), the regularity of the strain pairings and the domination of the
 forcing tables are hypotheses of the statements here; along a split they are proved in
 `Stability/FiniteRankStability.lean`. The four strain ODEs are in
 `Stability/StrainComponents.lean`.
@@ -107,8 +107,8 @@ namespace FrozenProfile
 variable (P : FrozenProfile)
 
 /-- The dampings `d_k` of the six scalar components of `E₄`, in the order of `scalarFunctional`:
-`-c̄_ω^N`, `-2 c̄_ω^N` (Part I (5.68)), `-λ̄` with the strain damping `λ̄` of (5.78), `-2 c̄_ω^N`,
-and the rates `3 c̄_l / 2 - c̄_ω`, `2 c̄_l - c̄_ω` of the Taylor ODEs (5.79), with the exact `c̄_ω`.
+`-c̄_ω^N`, `-2 c̄_ω^N` (Part I (5.68)), `-λ̄` with the strain damping `λ̄` of (5.79), `-2 c̄_ω^N`,
+and the rates `3 c̄_l / 2 - c̄_ω`, `2 c̄_l - c̄_ω` of the Taylor ODEs (5.80), with the exact `c̄_ω`.
 The ODE of the `k`-th functional is `f' = -d_k f + B_k`. -/
 def scalarDamping (strainDamping : ℝ) : Fin 6 → ℝ :=
   ![-P.numericalVorticityRate, -2 * P.numericalVorticityRate, -strainDamping,
@@ -157,8 +157,8 @@ namespace FiniteRankData
 
 variable {D : FiniteRankData}
 
-/-- **The finite-rank forcing of (5.78) is within `N_{Ŵ₂,ode}`**: if `|b_m(s)| ≤ c_m E + η_m` on
-`[0, t]` (Part I (5.88), with an additive error `η_m ≥ 0` for coefficients that are only close to
+/-- **The finite-rank forcing of (5.79) is within `N_{Ŵ₂,ode}`**: if `|b_m(s)| ≤ c_m E + η_m` on
+`[0, t]` (Part I (5.89), with an additive error `η_m ≥ 0` for coefficients that are only close to
 the bounds), `|k_m(0)| ≤ s^I_m`, `|J_m| ≤ s^J_m` and `∫₀^∞ |k'_m - λ̄ k_m| ≤ s^D_m`, then
 `|strainResponseForcing| ≤ E (∑_{m ≠ strain} c_m s^I_m + ∑_m c_m (s^J_m + s^D_m)) +
 (∑_{m ≠ strain} η_m s^I_m + ∑_m η_m (s^J_m + s^D_m))`. -/
@@ -229,7 +229,7 @@ namespace FrozenProfile
 
 variable (P : FrozenProfile)
 
-/-- **The Taylor ODE of `ω_xy(0)`**, (5.79): the jet equation of the full perturbation
+/-- **The Taylor ODE of `ω_xy(0)`**, (5.80): the jet equation of the full perturbation
 (`hasDerivAt_perturbationJets`) is `d/dt ω_xy(0) = -(2 c̄_l - c̄_ω) ω_xy(0) + B₅` with
 `B₅ = θ_xxy(0) + c_ω(ω) ω̄_xy(0) + a_{nl,1}(W)`. -/
 theorem hasDerivAt_scalarFunctional_five {W₁ W : ℝ → PerturbationState} {t lbar : ℝ}
@@ -246,7 +246,7 @@ theorem hasDerivAt_scalarFunctional_five {W₁ W : ℝ → PerturbationState} {t
   simp only [scalarFunctional, scalarDamping, jetRateOmega, Matrix.cons_val]
   ring
 
-/-- **The Taylor ODE of `θ_xxy(0) = η_xy(0)`**, (5.79):
+/-- **The Taylor ODE of `θ_xxy(0) = η_xy(0)`**, (5.80):
 `d/dt η_xy(0) = -(3 c̄_l/2 - c̄_ω) η_xy(0) + B₄` with `B₄ = c_ω(ω) θ̄_xxy(0) + a_{nl,2}(W)`, using
 `ū_x(0) = c̄_ω - c̄_l / 2` (2.9). -/
 theorem hasDerivAt_scalarFunctional_four {W₁ W : ℝ → PerturbationState} {t lbar : ℝ}
@@ -406,7 +406,7 @@ certificates, a split state and the forcing tables, `|B₀| / μ₅₁ ≤ b₀`
 theorem Spec.abs_scalarForcing_zero_le_of_certificates (hP : P.Spec) {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
     {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
+    (hSc : StrainBounds P D lbar bs br bt bf)
     (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
     {W₁ W W₂ R : PerturbationState}
     {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
@@ -424,7 +424,7 @@ theorem Spec.abs_scalarForcing_zero_le_of_certificates (hP : P.Spec) {D : Finite
 theorem Spec.abs_scalarForcing_one_le_of_certificates (hP : P.Spec) {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
     {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
+    (hSc : StrainBounds P D lbar bs br bt bf)
     (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
     {W₁ W W₂ R : PerturbationState}
     {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
@@ -442,7 +442,7 @@ theorem Spec.abs_scalarForcing_one_le_of_certificates (hP : P.Spec) {D : FiniteR
 theorem Spec.abs_scalarForcing_three_le_of_certificates (hP : P.Spec) {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
     {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
+    (hSc : StrainBounds P D lbar bs br bt bf)
     (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
     {W₁ W W₂ R : PerturbationState}
     {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
@@ -488,14 +488,14 @@ variable {P : FrozenProfile}
 /-- **The `c_ω(ω)` inequality as the budget of the component `c_ω(ω)`**, Part I, Appendix D.1,
 under `E₄ ≤ E_*`, the certificates, nonnegative coefficient budgets `c_m` (in the bundle,
 `Certificates.coefficient_nonneg`), the coefficient bounds `|b_m| ≤ c_m E_*` on `[0, t]`
-(Part I (5.88)) and the bridges of the strain kernels to the space-time certificates. Proof:
+(Part I (5.89)) and the bridges of the strain kernels to the space-time certificates. Proof:
 `abs_scalarForcing_two_le`; the strain pairing is bounded as for the other scalars, and the
 damping defect and the finite-rank forcing by `FiniteRankData.abs_strainResponseForcing_le` with
 `SpaceTimeCertificates.strain_bounds`. -/
 theorem Spec.abs_scalarForcing_two_le_of_certificates (hP : P.Spec) {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
     {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
+    (hSc : StrainBounds P D lbar bs br bt bf)
     (hST : SpaceTimeCertificates P D lbar bt) (hcoef : ∀ m, 0 ≤ bt.coefficient m)
     (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
     {W₁ W : ℝ → PerturbationState} {W₂ R : PerturbationState} {ψ₁ ψ : ℝ^2 → ℝ} {t : ℝ}

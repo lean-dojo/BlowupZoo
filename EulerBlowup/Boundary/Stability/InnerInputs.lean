@@ -49,9 +49,9 @@ alone? (step 4 of the Euler outline, the theorem `exists_bootstrapEstimates`; qu
 Chen and Hou, Part I, Sections 6.4.4-6.5, prove the inner energy estimate of 3D Euler by comparing
 every term of the equations of `W₁` with the Boussinesq terms at the Euler state. The comparisons
 are the fields of `InnerComparisons`, `OnePointComparisons` and `TwoPointComparisons`, and the
-strain forcings are `StrainForcingBounds`, all theorems of `P.Spec`, the certificate bundle and
-the vorticity budgets of the modes. This module assembles them with common constants and proves
-the analytic input `BootstrapEstimates` of the closing argument.
+strain forcings are `StrainForcingBounds`, all theorems of `P.Spec` and the certificate bundle.
+This module assembles them with common constants and proves the analytic input `BootstrapEstimates`
+of the closing argument.
 
 The Boussinesq profile is a numerical approximation, not a steady state: its residual is a forcing
 of the perturbation equation inside every Boussinesq budget, and the comparisons bound only the
@@ -67,8 +67,7 @@ bootstrap history) and in `ν₁`.
 * `exists_bootstrapEstimates`: `BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ` for `0 < γ ≤ γ₀`,
   `γ₀ = farPairExponent`, with the ball cutoff of radii `1/1024`, `1/512` and the far field
   `w = c̄_l x` of the Hölder components (all profiles with `P.Spec`, all data and budgets with
-  the bundle and the vorticity budgets of the modes, all `χ` and `ν₂`; `C₁` and `ν₁ ≥ 1` exist
-  and are not computed).
+  the bundle, all `χ` and `ν₂`; `C₁` and `ν₁ ≥ 1` exist and are not computed).
 * `exists_innerComparisons`, `exists_onePointComparisons`, `exists_twoPointComparisons`: the
   three comparison structures with common constants, for `γ ≤ 1/32` (`γ ≤ γ₀` for the two-point
   comparisons, whose field `far` is `exists_twoPointFar`), the cutoff `ζ` and the far field `w`
@@ -94,22 +93,20 @@ The fields are proved in the modules named in the docstrings of the three constr
 with `exists_strainForcingBounds` (`StrainForcingEstimate.lean`), and the assembly is
 `innerEstimate_of_forcingBounds` (`InnerBootstrap.lean`).
 
-`stability_of_certificates` (`Closing.lean`) and `finiteTimeBlowup_of_certificates`
+`exists_stabilityAt_of_certificates` (`Closing.lean`) and `exists_blowupRadius_of_certificates`
 (`Blowup/FiniteTime.lean`) use `exists_bootstrapEstimates` at `γ = γ₀`, and
 `exists_modifiedEnergy₄_lt_of_certificates` (`NonlinearStability.lean`) turns
-`BootstrapEstimates` into the improvement (6.114) of the energy.
+`BootstrapEstimates` into the improvement (6.115) of the energy.
 
 ## What stays open
 
-`P.Spec`, the bundle `Certificates P D B` and the vorticity budgets of the modes
-(`ModeVorticityCertificates`, the field `modeVorticity` of `CylinderCertificates`) are
-hypotheses. No estimate of Part I, Sections 6.4.4-6.4.9 is left as a hypothesis. The constants
-`C₁` and `ν₁` are not computed.
+`P.Spec` and the bundle `Certificates P D B` are hypotheses. No estimate of Part I, Sections
+6.4.4-6.4.9 is left as a hypothesis. The constants `C₁` and `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.4-6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.4-6.5.
 -/
 
 @[expose] public noncomputable section
@@ -204,26 +201,26 @@ theorem InnerComparisons.mono {K ν₁ K' ν₁' : ℝ} (h : InnerComparisons P 
     exact (h.perturbationVelocityHolder ν h1 δ h2 S t hT ψ hψ x hx z hz hxR hzR).mono hσ
 
 /-- **`InnerComparisons` with common constants**, for `γ ≤ 1/32`: the fields proved from
-`P.Spec`, the certificates and the vorticity budgets of the modes (`exists_lowerComparisons`,
+`P.Spec` and the certificates (`exists_lowerComparisons`,
 `exists_remainderComparisons`, `exists_strainComparison`, the velocity comparisons
 `exists_remainderVelocityComparison`, `exists_perturbationVelocityComparison`,
 `exists_profileVelocityComparison` and their Hölder forms, `exists_farXiComparison`,
 `exists_modeSourceComparison`), `residual` and `coupling` from `exists_residualComparison` and
 `exists_couplingComparison`, and `finiteRank` from `exists_finiteRankComparison`, with the sum of
 the constants and the sum of the thresholds. -/
-theorem exists_innerComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hγ : γ ≤ 1 / 32) :
+theorem exists_innerComparisons (hP : P.Spec) (C : Certificates P D B)
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ InnerComparisons P D B χ ν₂ K ν₁ γ := by
   obtain ⟨K₁, n₁, hK₁, hn₁, hlow, -⟩ :=
     exists_lowerComparisons (χ := χ) (B := B) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₂, n₂, hK₂, hn₂, hrc⟩ :=
     exists_remainderComparisons (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₃, n₃, hK₃, hn₃, hstr⟩ :=
-    exists_strainComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C hV
+    exists_strainComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₄, n₄, hK₄, hn₄, hrv⟩ :=
     exists_remainderVelocityComparison (B := B) (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₅, n₅, hK₅, hn₅, hpv⟩ :=
-    exists_perturbationVelocityComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_perturbationVelocityComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₆, n₆, hK₆, hn₆, hprv⟩ :=
     exists_profileVelocityComparison (D := D) (χ := χ) (ν₂ := ν₂) hP hγ
   obtain ⟨K₇, n₇, hK₇, hn₇, hrvh⟩ :=
@@ -231,17 +228,17 @@ theorem exists_innerComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mo
   obtain ⟨K₈, n₈, hK₈, hn₈, hprvh⟩ := exists_profileVelocityHolderComparison (D := D) (B := B)
     (χ := χ) (ν₂ := ν₂) hP (hγ.trans (by norm_num))
   obtain ⟨K₉, n₉, hK₉, hn₉, hfx⟩ :=
-    exists_farXiComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_farXiComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₁₀, n₁₀, hK₁₀, hn₁₀, hms⟩ :=
-    exists_modeSourceComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C hV
+    exists_modeSourceComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₁₁, n₁₁, hK₁₁, hn₁₁, hpvh⟩ :=
-    exists_perturbationVelocityHolderComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C hV
+    exists_perturbationVelocityHolderComparison (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₁₂, n₁₂, hK₁₂, hn₁₂, hres⟩ :=
     exists_residualComparison (D := D) (χ := χ) (ν₂ := ν₂) hP B hγ
   obtain ⟨K₁₃, n₁₃, hK₁₃, hn₁₃, hcpl⟩ :=
     exists_couplingComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₁₄, n₁₄, hK₁₄, hn₁₄, hfr⟩ :=
-    exists_finiteRankComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_finiteRankComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   set K := K₁ + K₂ + K₃ + K₄ + K₅ + K₆ + K₇ + K₈ + K₉ + K₁₀ + K₁₁ + K₁₂ + K₁₃ + K₁₄
     with hKdef
   set ν₁ := n₁ + n₂ + n₃ + n₄ + n₅ + n₆ + n₇ + n₈ + n₉ + n₁₀ + n₁₁ + n₁₂ + n₁₃ + n₁₄
@@ -357,14 +354,14 @@ theorem exists_innerComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mo
       exact (hpvh ν h1 δ h2 S t hT ψ hψ x hx z hz hxR hzR).mono hσ }
 
 /-- **The strain pairings of `∂ₜ⁺W₁ - T^B`**, Part I, Section 6.4.9, for `γ ≤ 1/32`: from
-`P.Spec`, the certificate bundle and the vorticity budgets of the modes, at every bootstrap time
-of `(0, T₀)` and for every pair of half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`, the integrands
-`f_* (∂ₜ⁺W₁ⱼ - T^B_j)`, `j = ω, η`, are integrable on the quadrant and their strain pairings with
-`χ_ode` and `1` are at most `K σ`: the comparison behind `StrainForcingBounds`
-(`exists_strainForcingBounds`). It is `InnerComparisons.exists_strainForcingComparison` for the
-comparisons of `exists_innerComparisons`. -/
-theorem exists_strainForcingComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hγ : γ ≤ 1 / 32) :
+`P.Spec` and the certificate bundle, at every bootstrap time of `(0, T₀)` and for every pair of
+half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`, the integrands `f_* (∂ₜ⁺W₁ⱼ - T^B_j)`, `j = ω, η`,
+are integrable on the quadrant and their strain pairings with `χ_ode` and `1` are at most `K σ`: the
+comparison behind `StrainForcingBounds` (`exists_strainForcingBounds`). It is
+`InnerComparisons.exists_strainForcingComparison` for the comparisons of
+`exists_innerComparisons`. -/
+theorem exists_strainForcingComparison (hP : P.Spec) (C : Certificates P D B)
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t → t ∈ Ioo 0 S.horizon →
       ∀ ψ₁ ψ : ℝ^2 → ℝ, IsHalfPlaneStream (S.remainder t).omega ψ₁ →
@@ -381,8 +378,8 @@ theorem exists_strainForcingComparison (hP : P.Spec) (C : Certificates P D B) {b
                 (S.finiteRankPart P D χ ν t) (residualOperator P D (S.coefficient P D χ ν) t)
                 ψ₁ ψ j.castSucc x)| ≤ K * (δ + ν ^ (-γ)) := by
   obtain ⟨K, ν₁, hK, hν₁, IC⟩ :=
-    exists_innerComparisons (χ := χ) (ν₂ := ν₂) hP C hV hγ
-  exact IC.exists_strainForcingComparison hP C hV hγ hK (one_pos.trans_le hν₁)
+    exists_innerComparisons (χ := χ) (ν₂ := ν₂) hP C hγ
+  exact IC.exists_strainForcingComparison hP C hγ hK (one_pos.trans_le hν₁)
 
 /-- **`InnerComparisons` and `OnePointComparisons` with common constants**, for `γ ≤ 1/32`:
 `InnerComparisons` from `exists_innerComparisons`; of `OnePointComparisons`, the
@@ -393,16 +390,16 @@ its axis form from it
 (`exists_finiteRankVelocityAxis`), the ranges of the modes from the certificates
 (`exists_abs_modeRange_mul_le`), `farXiProfile` from `exists_farXiProfileComparison`, and
 `planarTables` from the relaxed tables (`exists_planarTables`). -/
-theorem exists_onePointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hγ : γ ≤ 1 / 32) :
+theorem exists_onePointComparisons (hP : P.Spec) (C : Certificates P D B)
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ InnerComparisons P D B χ ν₂ K ν₁ γ ∧
       OnePointComparisons P D B χ ν₂ K ν₁ γ := by
-  obtain ⟨K₀, n₀, hK₀, hn₀, IC⟩ := exists_innerComparisons (χ := χ) (ν₂ := ν₂) hP C hV hγ
+  obtain ⟨K₀, n₀, hK₀, hn₀, IC⟩ := exists_innerComparisons (χ := χ) (ν₂ := ν₂) hP C hγ
   have p₀ : 0 < n₀ := one_pos.trans_le hn₀
   obtain ⟨K₁, n₁, r₁, hK₁, hn₁, hr₁, hrem⟩ :=
     exists_isVelocityStrainClose_remainder (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₂, n₂, r₂, hK₂, hn₂, hr₂, hmode⟩ :=
-    exists_isVelocityStrainClose_finiteRankPart (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C hV
+    exists_isVelocityStrainClose_finiteRankPart (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₃, n₃, hK₃, hn₃, hfv⟩ := IC.exists_finiteRankVelocity_of_parts hP C hK₀ p₀ hK₁ hK₂
     (add_pos hn₁ hn₂) (lt_min hr₁ hr₂)
     (fun ν hν δ hδ S t hT ψ hψ x hx hxr ↦ by
@@ -416,9 +413,9 @@ theorem exists_onePointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
     (fun ν hν δ hδ S t hT ψ hψ x hx hxS ↦ by
       simpa only [PerturbationState.component_zero] using
         (hfv ν hν δ hδ S t hT ψ hψ 0 x ⟨hx, fun h ↦ absurd h (by decide)⟩ hxS).1)
-  obtain ⟨K₅, hK₅, hmr⟩ := exists_abs_modeRange_mul_le C
+  obtain ⟨K₅, hK₅, hmr⟩ := exists_abs_modeRange_mul_le hP C
   obtain ⟨K₆, n₆, hK₆, hn₆, hfxp⟩ :=
-    exists_farXiProfileComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_farXiProfileComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   have p₆ : 0 < n₆ := one_pos.trans_le hn₆
   obtain ⟨K₇, n₇, hK₇, hn₇, hpt⟩ := exists_planarTables (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   have p₇ : 0 < n₇ := one_pos.trans_le hn₇
@@ -462,30 +459,19 @@ theorem exists_onePointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
       exact (hpt ν h1 δ h2 S t hT ψ hψ x hx).scaleState_mono hx (by linarith)
         (by linarith) }
 
-/-- **`TwoPointComparisons` with common constants**, for `γ ≤ γ₀ = farPairExponent` and any cutoff
-`ζ` and far field `w` (the field `gapRateMixed` carries the premises on them): `velocity`,
-`gapRate`, `gapRateMixed`, `transport` and `planarTail` from the certificates
-(`exists_velocityDifferenceComparison`, `exists_gapRateComparison`,
-`exists_gapRateMixedComparison`, `exists_transportComparison`, `exists_planarTailComparison`),
-`tendencyPoint` from `InnerComparisons` and `OnePointComparisons`
-(`InnerComparisons.exists_tendencyPointComparison`), `tendency` from `InnerComparisons`, the Hölder
-bound of the ranges of the modes (`exists_holder_modeRange_le`) and the Hölder form of the
-finite-rank velocity comparison (`exists_finiteRankVelocityHolder`), through
-`InnerComparisons.exists_tendencyComparison`, `planar` from the
-relaxed Hölder tables (`exists_twoPointPlanar`), and `far` from the velocity regularity of the far
-pairs (`exists_twoPointFar`, with `ν^{-γ₀} ≤ ν^{-γ}` for `ν ≥ 1`). The threshold also exceeds
-`4 L`, as `isTwoPointBound` needs. -/
-theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hγf : γ ≤ farPairExponent) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) :
-    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ 4 * B.spaceTime.support < ν₁ ∧
-      TwoPointComparisons P D B χ ν₂ ζ w K ν₁ γ := by
-  have hγ : γ ≤ 1 / 32 := hγf.trans (by norm_num [farPairExponent, growExponent])
+/-- Obtain the seven perturbative terms on a common cylinder, without using either
+unsigned planar forcing comparison. The constant and radius can exceed prescribed floors. -/
+theorem exists_twoPointDiscrepancies (hP : P.Spec) (C : Certificates P D B)
+    (hγ : γ ≤ 1 / 32) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) {Klo nlo : ℝ}
+    (hKlo : 0 ≤ Klo) (hnlo : 1 ≤ nlo) :
+    ∃ K n, Klo ≤ K ∧ nlo ≤ n ∧ 4 * B.spaceTime.support < n ∧
+      TwoPointDiscrepancies P D B χ ν₂ ζ w K n γ := by
   obtain ⟨K₀, n₀, hK₀, hn₀, IC, OC⟩ :=
-    exists_onePointComparisons (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_onePointComparisons (χ := χ) (ν₂ := ν₂) hP C hγ
   have p₀ : 0 < n₀ := one_pos.trans_le hn₀
-  obtain ⟨MF, -, hF⟩ := exists_holder_modeRange_le C
+  obtain ⟨MF, -, hF⟩ := exists_holder_modeRange_le hP C
   obtain ⟨KW, nW, hKW, hnW, hW⟩ :=
-    exists_finiteRankVelocityHolder (B := B) (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_finiteRankVelocityHolder (B := B) (χ := χ) (ν₂ := ν₂) hP C hγ
   have IC' := IC.mono p₀ (show K₀ ≤ K₀ + KW by linarith) (show n₀ ≤ n₀ + nW by linarith)
   obtain ⟨K₁, n₁, hK₁, hn₁, htend⟩ := IC'.exists_tendencyComparison hP C (by linarith)
     (by linarith) (fun i j x hx z hz _ ↦ hF i j x hx z hz)
@@ -496,17 +482,14 @@ theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
       exact (hW ν h1 δ h2 S t hT ψ hψ j q hq hq1 hq2).trans hσ)
   obtain ⟨K₂, n₂, hK₂, hn₂, htp⟩ := IC.exists_tendencyPointComparison OC hP C hK₀ hn₀
   obtain ⟨K₃, n₃, hK₃, hn₃, hvel⟩ :=
-    exists_velocityDifferenceComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
-  obtain ⟨K₄, n₄, hK₄, hn₄, hgr⟩ := exists_gapRateComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_velocityDifferenceComparison (χ := χ) (ν₂ := ν₂) hP C hγ
+  obtain ⟨K₄, n₄, hK₄, hn₄, hgr⟩ := exists_gapRateComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₅, n₅, hK₅, hn₅, hgrm⟩ :=
-    exists_gapRateMixedComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ ζ w
-  obtain ⟨K₆, n₆, hK₆, hn₆, htr⟩ := exists_transportComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_gapRateMixedComparison (χ := χ) (ν₂ := ν₂) hP C hγ ζ w
+  obtain ⟨K₆, n₆, hK₆, hn₆, htr⟩ := exists_transportComparison (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨K₇, n₇, hK₇, hn₇, htail⟩ := exists_planarTailComparison (χ := χ) (ν₂ := ν₂) hP C hγ
-  obtain ⟨K₈, n₈, hK₈, hn₈, hpl⟩ := exists_twoPointPlanar (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
-  have p₈ : 0 < n₈ := one_pos.trans_le hn₈
-  obtain ⟨K₉, n₉, hK₉, hn₉, hfar⟩ := exists_twoPointFar (χ := χ) (ν₂ := ν₂) hP C hV
-  set K := K₁ + K₂ + K₃ + K₄ + K₅ + K₆ + K₇ + K₈ + K₉ with hKdef
-  set ν₁ := n₁ + n₂ + n₃ + n₄ + n₅ + n₆ + n₇ + n₈ + n₉ + (4 * |B.spaceTime.support| + 1)
+  set K := K₁ + K₂ + K₃ + K₄ + K₅ + K₆ + K₇ + Klo with hKdef
+  set ν₁ := n₁ + n₂ + n₃ + n₄ + n₅ + n₆ + n₇ + nlo + (4 * |B.spaceTime.support| + 1)
     with hνdef
   have hL := le_abs_self B.spaceTime.support
   have p₁ : 0 < n₁ := one_pos.trans_le hn₁
@@ -524,8 +507,6 @@ theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
   have k₅ : K₅ ≤ K := by linarith
   have k₆ : K₆ ≤ K := by linarith
   have k₇ : K₇ ≤ K := by linarith
-  have k₈ : K₈ ≤ K := by linarith
-  have k₉ : K₉ ≤ K := by linarith
   have l₁ : n₁ ≤ ν₁ := by linarith
   have l₂ : n₂ ≤ ν₁ := by linarith
   have l₃ : n₃ ≤ ν₁ := by linarith
@@ -533,22 +514,8 @@ theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
   have l₅ : n₅ ≤ ν₁ := by linarith
   have l₆ : n₆ ≤ ν₁ := by linarith
   have l₇ : n₇ ≤ ν₁ := by linarith
-  have l₈ : n₈ ≤ ν₁ := by linarith
-  have l₉ : n₉ ≤ ν₁ := by linarith
-  have hν₁ : 1 ≤ ν₁ := by linarith
-  refine ⟨K, ν₁, by linarith, hν₁, by linarith, ?_⟩
+  refine ⟨K, ν₁, by linarith, by linarith, by linarith, ?_⟩
   exact {
-    planar ν hν δ hδ S t hT ψ₁ ψ hψ₁ hψ j q hq hqS hqν := by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₈ l₈ hν hδ
-      have hσ := mul_sigma_le (γ := γ) k₈ p₈ h1 hT.history.toIsSupportedHistory.delta_pos
-      exact (hpl ν h1 δ h2 S t hT ψ₁ ψ hψ₁ hψ j q hq hqν).trans (add_le_add le_rfl hσ)
-    far ν hν δ hδ S t hT ψ₁ ψ hψ₁ hψ j hj q hq hqS hqν := by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le hn₉ l₉ hν hδ
-      have hσ := mul_sigma_le (γ := γ) k₉ hn₉ h1 hT.history.toIsSupportedHistory.delta_pos
-      have hr : ν ^ (-farPairExponent) ≤ ν ^ (-γ) :=
-        Real.rpow_le_rpow_of_exponent_le (hν₁.trans hν) (neg_le_neg hγf)
-      exact (hfar ν h1 δ h2 S t hT ψ₁ ψ hψ₁ hψ j hj q hq hqS hqν).trans (add_le_add le_rfl
-        ((mul_le_mul_of_nonneg_left (add_le_add le_rfl hr) hK₉).trans hσ))
     gapRate ν hν δ hδ S t hT ψ hψ j q hq hqS hq1 hq2 := by
       obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₄ l₄ hν hδ
       have hσ := mul_sigma_le (γ := γ) k₄ p₄ h1 hT.history.toIsSupportedHistory.delta_pos
@@ -580,9 +547,96 @@ theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B) {b : D
       have hσ := mul_sigma_le (γ := γ) k₇ p₇ h1 hT.history.toIsSupportedHistory.delta_pos
       exact (htail ν h1 δ h2 S t hT ψ₁ ψ hψ₁ hψ j y hy hyR).trans hσ }
 
+/-- **`TwoPointComparisons` with common constants**, for `γ ≤ γ₀ = farPairExponent` and any cutoff
+`ζ` and far field `w` (the field `gapRateMixed` carries the premises on them): `velocity`,
+`gapRate`, `gapRateMixed`, `transport` and `planarTail` from the certificates
+(`exists_velocityDifferenceComparison`, `exists_gapRateComparison`,
+`exists_gapRateMixedComparison`, `exists_transportComparison`, `exists_planarTailComparison`),
+`tendencyPoint` from `InnerComparisons` and `OnePointComparisons`
+(`InnerComparisons.exists_tendencyPointComparison`), `tendency` from `InnerComparisons`, the Hölder
+bound of the ranges of the modes (`exists_holder_modeRange_le`) and the Hölder form of the
+finite-rank velocity comparison (`exists_finiteRankVelocityHolder`), through
+`InnerComparisons.exists_tendencyComparison`, `planar` from the
+relaxed Hölder tables (`exists_twoPointPlanar`), and `far` from the velocity regularity of the far
+pairs (`exists_twoPointFar`, with `ν^{-γ₀} ≤ ν^{-γ}` for `ν ≥ 1`). The threshold also exceeds
+`4 L`, as `isTwoPointBound` needs. -/
+theorem exists_twoPointComparisons (hP : P.Spec) (C : Certificates P D B)
+    (hγf : γ ≤ farPairExponent) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) :
+    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ 4 * B.spaceTime.support < ν₁ ∧
+      TwoPointComparisons P D B χ ν₂ ζ w K ν₁ γ := by
+  have hγ : γ ≤ 1 / 32 := hγf.trans (by norm_num [farPairExponent, growExponent])
+  obtain ⟨K₈, n₈, hK₈, hn₈, hpl⟩ := exists_twoPointPlanar (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
+  have p₈ : 0 < n₈ := one_pos.trans_le hn₈
+  obtain ⟨K₉, n₉, hK₉, hn₉, hfar⟩ := exists_twoPointFar (χ := χ) (ν₂ := ν₂) hP C
+  obtain ⟨K, ν₁, hK, hn, hL, hd⟩ := exists_twoPointDiscrepancies (χ := χ) (ν₂ := ν₂) hP C hγ ζ w
+    (add_nonneg hK₈ hK₉) (show 1 ≤ n₈ + n₉ by linarith)
+  have k₈ : K₈ ≤ K := by linarith
+  have k₉ : K₉ ≤ K := by linarith
+  have l₈ : n₈ ≤ ν₁ := by linarith
+  have l₉ : n₉ ≤ ν₁ := by linarith
+  have hν₁ : 1 ≤ ν₁ := by linarith
+  refine ⟨K, ν₁, by linarith, hν₁, hL, ?_⟩
+  exact {
+    toTwoPointDiscrepancies := hd
+    planar ν hν δ hδ S t hT ψ₁ ψ hψ₁ hψ j q hq hqS hqν := by
+      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₈ l₈ hν hδ
+      have hσ := mul_sigma_le (γ := γ) k₈ p₈ h1 hT.history.toIsSupportedHistory.delta_pos
+      exact (hpl ν h1 δ h2 S t hT ψ₁ ψ hψ₁ hψ j q hq hqν).trans (add_le_add le_rfl hσ)
+    far ν hν δ hδ S t hT ψ₁ ψ hψ₁ hψ j hj q hq hqS hqν := by
+      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le hn₉ l₉ hν hδ
+      have hσ := mul_sigma_le (γ := γ) k₉ hn₉ h1 hT.history.toIsSupportedHistory.delta_pos
+      have hr : ν ^ (-farPairExponent) ≤ ν ^ (-γ) :=
+        Real.rpow_le_rpow_of_exponent_le (hν₁.trans hν) (neg_le_neg hγf)
+      exact (hfar ν h1 δ h2 S t hT ψ₁ ψ hψ₁ hψ j hj q hq hqS hqν).trans (add_le_add le_rfl
+        ((mul_le_mul_of_nonneg_left (add_le_add le_rfl hr) hK₉).trans hσ)) }
+
+/-- One threshold and error constant for the thirteen non-Hölder estimates, obtained
+without using the planar or far two-point comparison. -/
+theorem exists_nonHolderComponentEstimates (hP : P.Spec) (C : Certificates P D B)
+    (hγ0 : 0 < γ) (hγ : γ ≤ 1 / 32) {Klo nlo : ℝ} (hKlo : 0 ≤ Klo) :
+    ∃ K n, Klo ≤ K ∧ nlo ≤ n ∧ 4 * B.spaceTime.support < n ∧
+      ∀ ν, n ≤ ν → ∀ δ, δ ≤ n⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
+      ∀ c : EnergyComponent, (∀ j, c ≠ .holder j) → ∃ a F, S.IsComponentEstimate P B χ ν c a F
+        (K * (δ + ν ^ (-γ))) := by
+  obtain ⟨K₁, n₁, hK₁, hn₁, IC, OC⟩ :=
+    exists_onePointComparisons (χ := χ) (ν₂ := ν₂) hP C hγ
+  have p₁ : 0 < n₁ := one_pos.trans_le hn₁
+  obtain ⟨hd, ha, hg⟩ := IC.activeBounds OC hP C hK₁ p₁
+  obtain ⟨Kc, nc, hKc, hnc, hcmp⟩ :=
+    exists_strainForcingComparison (χ := χ) (ν₂ := ν₂) hP C hγ
+  obtain ⟨Ks, ns, hKs, hns, hSF⟩ := exists_strainForcingBounds (χ := χ) (ν₂ := ν₂) hP C
+    (hγ.trans (by norm_num)) hKc hnc
+    (fun ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ ↦ (hcmp ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ).2)
+    (fun ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ ↦ (hcmp ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ).1)
+  obtain ⟨K₃, n₃, hK₃, hn₃, hsc⟩ := exists_hasScalarEvolution_isScalarBound hP C χ ν₂ hγ0
+    (hγ.trans (by norm_num)) hKs hns hSF
+  have p₃ : 0 < n₃ := one_pos.trans_le hn₃
+  let K := max Klo (max (onePointError P D B K₁) K₃)
+  let n := max nlo (max n₁ (max n₃ (4 * B.spaceTime.support + 1)))
+  have l₁ : n₁ ≤ n := (le_max_left ..).trans (le_max_right ..)
+  have l₃ : n₃ ≤ n := ((le_max_left ..).trans (le_max_right ..)).trans (le_max_right ..)
+  have hL : 4 * B.spaceTime.support < n := (lt_add_one _).trans_le
+    (((le_max_right ..).trans (le_max_right ..)).trans (le_max_right ..))
+  refine ⟨K, n, le_max_left .., le_max_left .., hL, ?_⟩
+  intro ν hν δ hδ S hS
+  obtain ⟨hl₁, hr₁⟩ := le_and_le_inv_of_le p₁ l₁ hν hδ
+  obtain ⟨hl₃, hr₃⟩ := le_and_le_inv_of_le p₃ l₃ hν hδ
+  have hν0 := p₁.trans_le hl₁
+  have hσ₁ := mul_sigma_le (γ := γ) (K := onePointError P D B K₁) (K' := K)
+    ((le_max_left ..).trans (le_max_right ..))
+    p₁ hl₁ hS.toIsSupportedHistory.delta_pos
+  have hσ₃ := mul_sigma_le (γ := γ) (K := K₃) (K' := K) ((le_max_right ..).trans (le_max_right ..))
+    p₃ hl₃ hS.toIsSupportedHistory.delta_pos
+  obtain ⟨G, hG, hGb⟩ := hsc ν hl₃ δ hr₃ S hS
+  exact hS.nonHolderEstimate_of_forcings hP C (hL.trans_le hν) hν0
+    (mul_nonneg (hKlo.trans (le_max_left ..)) (add_nonneg hS.toIsSupportedHistory.delta_pos.le
+      (Real.rpow_nonneg hν0.le _))) (fun i ↦ (hd ν hl₁ δ hr₁ S hS i).mono hσ₁)
+    ((ha ν hl₁ δ hr₁ S hS).mono hσ₁) (fun i ↦ (hg ν hl₁ δ hr₁ S hS i).mono hσ₁)
+    ⟨G, hG, fun k ↦ (hGb k).mono hσ₃⟩
+
 /-- **The bootstrap estimates of 3D Euler**, Part I, Sections 6.4.4-6.5, for
-`0 < γ ≤ farPairExponent`: from `P.Spec`, the certificate bundle and the vorticity budgets of the
-modes, there are `C₁` and `ν₁ ≥ 1` with `BootstrapEstimates`.
+`0 < γ ≤ farPairExponent`: from `P.Spec` and the certificate bundle there are `C₁` and `ν₁ ≥ 1`
+with `BootstrapEstimates`.
 The inner estimate is `innerEstimate_of_forcingBounds` with `γ₀ = γ`, the ball cutoff `ζ` of radii
 `1/1024`, `1/512` and the far field `w = c̄_l x` of the Hölder components: the seven active bounds
 from `InnerComparisons.activeBounds`, the three two-point bounds from
@@ -591,64 +645,32 @@ from `InnerComparisons.activeBounds`, the three two-point bounds from
 `exists_strainForcingBounds`, all with the largest of their error constants. This is the
 theorem of step 4: with it the energy estimates of Part I, Sections 6.4.4-6.4.9 are proved and
 are not hypotheses of the Euler theorems. -/
-theorem exists_bootstrapEstimates (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hγ0 : 0 < γ) (hγf : γ ≤ farPairExponent) :
+theorem exists_bootstrapEstimates (hP : P.Spec) (C : Certificates P D B)
+    (hγ0 : 0 < γ) (hγf : γ ≤ farPairExponent) :
     ∃ C₁ ν₁, 1 ≤ ν₁ ∧ BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ := by
   have hγ : γ ≤ 1 / 32 := hγf.trans (by norm_num [farPairExponent, growExponent])
   obtain ⟨ζ, hζ, -⟩ := exists_isBallCutoff (E := ℝ^2) (by norm_num : (0 : ℝ) < 1 / 1024)
     (by norm_num : (1 : ℝ) / 1024 < 1 / 512)
-  -- the seven one-point components: the comparisons and the active bounds of their forcings
-  obtain ⟨K₁, n₁, hK₁, hn₁, IC, OC⟩ :=
-    exists_onePointComparisons (χ := χ) (ν₂ := ν₂) hP C hV hγ
-  have p₁ : 0 < n₁ := one_pos.trans_le hn₁
-  obtain ⟨hd, ha, hg⟩ := IC.activeBounds OC hP C hK₁ p₁
-  -- the three Hölder components: the two-point comparisons with the far field `w = c̄_l x`
   obtain ⟨K₂, n₂, hK₂, hn₂, hL₂, TC⟩ :=
-    exists_twoPointComparisons (χ := χ) (ν₂ := ν₂) hP C hV hγf ζ fun x ↦ P.spatialRate • x
+    exists_twoPointComparisons (χ := χ) (ν₂ := ν₂) hP C hγf ζ fun x ↦ P.spatialRate • x
   have p₂ : 0 < n₂ := one_pos.trans_le hn₂
   have hh := TC.isTwoPointBound hP C hK₂ p₂ hL₂ hζ le_rfl (fun _ _ ↦ rfl) fun _ _ ↦ 0
-  -- the six scalars: the strain forcing bounds and the evolution of the scalars
-  obtain ⟨Kc, nc, hKc, hnc, hcmp⟩ :=
-    exists_strainForcingComparison (χ := χ) (ν₂ := ν₂) hP C hV hγ
-  obtain ⟨Ks, ns, hKs, hns, hSF⟩ := exists_strainForcingBounds (χ := χ) (ν₂ := ν₂) hP C
-    (hγ.trans (by norm_num)) hKc hnc
-    (fun ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ ↦ (hcmp ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ).2)
-    (fun ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ ↦ (hcmp ν hν δ hδ S t hT ht ψ₁ ψ hψ₁ hψ).1)
-  obtain ⟨K₃, n₃, hK₃, hn₃, hsc⟩ := exists_hasScalarEvolution_isScalarBound hP C hV χ ν₂ hγ0
-    (hγ.trans (by norm_num)) hKs hns hSF
-  have p₃ : 0 < n₃ := one_pos.trans_le hn₃
-  -- one constant and one threshold for the sixteen components
-  set K := max (max (onePointError P D B K₁) (twoPointConstant K₂)) K₃ with hKdef
-  set ν₁ := n₁ + n₂ + n₃ with hνdef
-  have e₁ : onePointError P D B K₁ ≤ K := (le_max_left _ _).trans (le_max_left _ _)
-  have e₂ : twoPointConstant K₂ ≤ K := (le_max_right _ _).trans (le_max_left _ _)
-  have e₃ : K₃ ≤ K := le_max_right _ _
-  have l₁ : n₁ ≤ ν₁ := by linarith
-  have l₂ : n₂ ≤ ν₁ := by linarith
-  have l₃ : n₃ ≤ ν₁ := by linarith
-  have hinner := innerEstimate_of_forcingBounds (γ₀ := γ) (ν₁ := ν₁) hP C le_rfl (hK₃.trans e₃)
-    (by linarith) (by linarith) hζ (lipschitzWith_smul P.spatialRate)
-    (fun x _ hx ↦ by simp [hx]) (fun x hx ↦ by simp [hx])
-    (fun ν hν δ hδ S hS i ↦ by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₁ l₁ hν hδ
-      exact (hd ν h1 δ h2 S hS i).mono
-        (mul_sigma_le e₁ p₁ h1 hS.toIsSupportedHistory.delta_pos))
-    (fun ν hν δ hδ S hS ↦ by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₁ l₁ hν hδ
-      exact (ha ν h1 δ h2 S hS).mono (mul_sigma_le e₁ p₁ h1 hS.toIsSupportedHistory.delta_pos))
-    (fun ν hν δ hδ S hS i ↦ by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₁ l₁ hν hδ
-      exact (hg ν h1 δ h2 S hS i).mono
-        (mul_sigma_le e₁ p₁ h1 hS.toIsSupportedHistory.delta_pos))
-    (fun ν hν δ hδ S hS j ↦ by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₂ l₂ hν hδ
-      exact (hh ν h1 δ h2 S hS j).mono
-        (mul_sigma_le e₂ p₂ h1 hS.toIsSupportedHistory.delta_pos))
-    (fun ν hν δ hδ S hS ↦ by
-      obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₃ l₃ hν hδ
-      obtain ⟨G, hG, hGb⟩ := hsc ν h1 δ h2 S hS
-      exact ⟨G, hG, fun k ↦ (hGb k).mono
-        (mul_sigma_le e₃ p₃ h1 hS.toIsSupportedHistory.delta_pos)⟩)
-  exact ⟨_, ν₁, by linarith, ⟨hinner⟩⟩
+  obtain ⟨K, n, hK, hn, hL, hother⟩ := exists_nonHolderComponentEstimates (χ := χ) (ν₂ := ν₂) hP C
+    hγ0 hγ (Klo := max 0 (twoPointConstant K₂)) (nlo := n₂) (le_max_left ..)
+  have hn' := hn₂.trans hn
+  have hK' := (le_max_left ..).trans hK
+  refine ⟨_, n, hn', ⟨innerEstimate_of_componentEstimates (γ₀ := γ) le_rfl hK' hn' ?_⟩⟩
+  intro ν hν δ hδ S hS c
+  by_cases hc : ∃ j, c = .holder j
+  · obtain ⟨j, rfl⟩ := hc
+    obtain ⟨h1, h2⟩ := le_and_le_inv_of_le p₂ hn hν hδ
+    have hp := p₂.trans_le h1
+    have hd := hS.toIsSupportedHistory.delta_pos
+    exact ⟨_, _, hS.isComponentEstimate_holder hP C (hL.trans_le hν) hp hζ (by norm_num)
+      (by norm_num) (lipschitzWith_smul P.spatialRate) (fun x _ hx ↦ by simp [hx])
+      (fun x hx ↦ by simp [hx]) (fun _ _ ↦ 0) j (mul_nonneg hK' (add_nonneg hd.le
+        (Real.rpow_nonneg hp.le _))) ((hh ν h1 δ h2 S hS j).mono
+          (mul_sigma_le ((le_max_right ..).trans hK) p₂ h1 hd))⟩
+  · exact hother ν hν δ hδ S hS c (fun j hj ↦ hc ⟨j, hj⟩)
 
 end Euler.BoundaryBlowup

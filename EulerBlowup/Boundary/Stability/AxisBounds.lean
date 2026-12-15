@@ -76,12 +76,12 @@ No other module uses `tendsto_axis_of_abs_mul_decayWeight_le`.
 
 The bounds in the norms `Xᵢ` are hypotheses of the three axis forms. They are the fields
 `residual`, `coupling` and `finiteRank` of `InnerComparisons`, which `exists_innerComparisons`
-(`InnerInputs.lean`) proves from `P.Spec`, the bundle and the vorticity budgets of the modes.
+(`InnerInputs.lean`) proves from `P.Spec` and the bundle.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.25), (6.76), Section 6.4.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.25), (6.76), Section 6.4.
 -/
 
 @[expose] public noncomputable section

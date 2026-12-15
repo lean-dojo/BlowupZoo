@@ -43,8 +43,7 @@ on the active disc, with `C_l (1 + S') < 2 (1 + L) δ`. Both are `O(δ)`.
   split history and time with the bootstrap premise, every half-plane stream `ψ` of `ω` and
   all pairs of the quadrant in the active disc, the 3D velocity of the perturbation and `∇^⊥ψ`
   are `K (δ + ν^{-γ})`-close in both two-point forms of `IsVelocityHolderClose` (all profiles
-  with `P.Spec`, all data and budgets with the bundle, all budgets `b` with
-  `ModeVorticityCertificates D b`, all `χ`, `ν₂`, `γ`).
+  with `P.Spec`, all data and budgets with the bundle, all `χ`, `ν₂`, `γ`).
 * `velocityGradient_sub_add`: the differences of the velocity gradients are additive in the
   streams (all `C²` streams, at points with `C_l x₁ < 1`).
 
@@ -53,7 +52,7 @@ on the active disc, with `C_l (1 + S') < 2 (1 + L) δ`. Both are `O(δ)`.
 The remainder part is `exists_remainderVelocityHolderComparison` (`InnerComparisons.lean`), the
 finite-rank part is `exists_rescaledVelocity_sub_planarStreamVelocity_holder_of_mul`
 (`Velocity/RescaledVelocityHolderComparison.lean`). The class of `ω̂₂` comes from
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`) and
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`) and
 `SplitHistory.exists_finiteRankPart_omega_le` (`FiniteRankSpan.lean`).
 
 `InnerInputs.lean` uses the result for the field `perturbationVelocityHolder`, and
@@ -62,13 +61,12 @@ finite-rank part is `exists_rescaledVelocity_sub_planarStreamVelocity_holder_of_
 
 ## What stays open
 
-`ModeVorticityCertificates D b` (the field `modeVorticity` of `CylinderCertificates`), `P.Spec`
-and the bundle are hypotheses. The constants `K` and `ν₁` are not computed.
+`P.Spec` and the bundle are hypotheses. The constants `K` and `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.42), (6.62), (6.92),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.42), (6.62), (6.92),
   Section 6.4.9.
 -/
 
@@ -138,17 +136,16 @@ theorem velocityGradient_sub_add {c : ℝ} {φ₁ φ₂ ψ ψ₁ ψ₂ : ℝ^2 �
     ring
 
 /-- **The field `perturbationVelocityHolder` of `InnerComparisons`**, Part I, Section 6.4.9: from
-`P.Spec`, the bundle and the vorticity budgets of the modes, under the bootstrap premise on
-`[0, t]`, for every half-plane stream `ψ` of the perturbation vorticity `ω` and all pairs `x`,
-`z` of the quadrant in the active disc `|x|, |z| ≤ 2 S(t) + 2 L + 1`, the 3D velocity of the
-perturbation and `∇^⊥ψ` are `K (δ + ν^{-γ})`-close in both two-point forms of
-`IsVelocityHolderClose`. The Hölder components of the energy need this form of the velocity
-comparison. Proof: with `ψ₁ = quadrantPotential ω₁`, the gradients split
-(`velocityGradient_sub_add`); the remainder part is `remainderVelocityHolder` and the
-finite-rank part is `exists_rescaledVelocity_sub_planarStreamVelocity_holder_of_mul` with the
+`P.Spec` and the bundle, under the bootstrap premise on `[0, t]`, for every half-plane stream `ψ` of
+the perturbation vorticity `ω` and all pairs `x`, `z` of the quadrant in the active disc
+`|x|, |z| ≤ 2 S(t) + 2 L + 1`, the 3D velocity of the perturbation and `∇^⊥ψ` are
+`K (δ + ν^{-γ})`-close in both two-point forms of `IsVelocityHolderClose`. The Hölder components of
+the energy need this form of the velocity comparison. Proof: with `ψ₁ = quadrantPotential ω₁`, the
+gradients split (`velocityGradient_sub_add`); the remainder part is `remainderVelocityHolder` and
+the finite-rank part is `exists_rescaledVelocity_sub_planarStreamVelocity_holder_of_mul` with the
 uniform bounds of `ω̂₂`; the bound is `O(δ)`. -/
 theorem exists_perturbationVelocityHolderComparison (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
@@ -164,7 +161,7 @@ theorem exists_perturbationVelocityHolderComparison (hP : P.Spec) (C : Certifica
   have hL0 : 0 ≤ L := le_max_right _ _
   set νm := min νh (1 / 512) with hνm
   have hνm0 : 0 < νm := lt_min hνh (by norm_num)
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max ν₁' (2 * (1 + L) / νm)) (hν₁'.trans (le_max_left _ _))
   have hν₁1 : 1 ≤ ν₁ := hν₁'.trans ((le_max_left _ _).trans hν₁)
   set MV := max CV 0 with hMV
@@ -183,7 +180,7 @@ theorem exists_perturbationVelocityHolderComparison (hP : P.Spec) (C : Certifica
   have hν' : ν₁' ≤ ν := ((le_max_left _ _).trans hν₁).trans hν
   have hδ' : δ ≤ ν₁'⁻¹ :=
     hδ.trans (inv_anti₀ (by linarith) ((le_max_left _ _).trans hν₁))
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   have hct : S.IsComparisonTime P D χ ν ν₂ δ t := ⟨ht.history, ht.mem, hEt⟩
   -- the two streams
   obtain ⟨-, -, hIS₁, hcS', hsn, -, -⟩ := hS.remainder_omega_mem_weighted hP C hν0 ht.mem hEt

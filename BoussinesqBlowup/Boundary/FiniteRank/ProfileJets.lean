@@ -11,6 +11,7 @@ public import BoussinesqBlowup.Boundary.Interfaces.ProfileSpec
 public import PDE.Fluid.Boussinesq.VorticityStream.OriginJetUniqueness
 import PDE.FDeriv.Calculus
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The jets of the frozen profile at the origin
@@ -72,6 +73,8 @@ appear above as the coefficients of `ω̄_xy(0)` and `θ̄_xyx(0)`, and the stra
   `FrozenProfile.Spec.tendsto_mixedDeriv_residual_eta`,
   `FrozenProfile.Spec.tendsto_xxDeriv_residual_xi`: `∂ₓ∂ᵧF̄₁`, `∂ₓ∂ᵧF̄₂` and `∂ₓ²F̄₃` tend at the
   origin to the residual jets displayed above (all profiles with `P.Spec`).
+* `FrozenProfile.Spec.xxDerivAtOrigin_residual_xi`: `∂ₓ²F̄₃(0) = ∂ₓ∂ᵧF̄₂(0)` (all profiles with
+  `P.Spec`).
 * `FrozenProfile.Spec.tendsto_mixedDeriv_strainRange_omega`,
   `FrozenProfile.Spec.tendsto_mixedDeriv_strainRange_eta`,
   `FrozenProfile.Spec.tendsto_xxDeriv_strainRange_xi`: `∂ₓ∂ᵧf̄_{c_ω,1}`, `∂ₓ∂ᵧf̄_{c_ω,2}` and
@@ -92,8 +95,10 @@ The jet lemmas are `Boussinesq.tendsto_mixedDeriv_vorticityTendency`,
 Later modules use the results as follows. `FiniteRank/JetEvolution.lean` inserts the residual
 jets into the jet equation of the perturbation (`hasDerivAt_perturbationJets`), which
 `Stability/Characteristics.lean` uses for the two Taylor components of the energy.
-`Stability/NonlinearModes.lean` reads `∂ₓ²F̄₃(0) = ∂ₓ∂ᵧF̄₂(0)` off the two limits
-(`FrozenProfile.Spec.xxDerivAtOrigin_residual_xi`). `FiniteRank/ModeJets.lean` uses the jets of
+`FiniteRank/JetEvolution.lean` uses `∂ₓ²F̄₃(0) = ∂ₓ∂ᵧF̄₂(0)`
+(`FrozenProfile.Spec.xxDerivAtOrigin_residual_xi`) for the two nonlinear modes
+(`FrozenProfile.Spec.nonlinearFunctional_perturbation_group`). `FiniteRank/ModeJets.lean` uses
+the jets of
 the strain range for the jets of the linearized operator
 (`FrozenProfile.Spec.jets_of_linearizedOperator`), and `FiniteRank/KernelJets.lean` for the
 initial jets of the strain mode (`jetKernel_zero_strain`). `FiniteRank/ProfileTaylor.lean` and
@@ -150,7 +155,8 @@ include hP
 /-- The exact stream function `ψ̄` of a profile with `P.Spec` is a stream function for the jet
 lemmas: `C⁴` on the closed upper half-plane, odd in `x₁` and zero on the boundary. With
 `oddVorticity` and `evenTemperature` this gives the hypotheses of the jet lemmas of PDEAtlas.
-Proof: the fields `streamFunction_regular` and `stream` of `FrozenProfile.Spec`. -/
+Proof: `FrozenProfile.Spec.streamFunction_regular` (`Stream/ProfileStream.lean`) and the field
+`stream` of `FrozenProfile.Spec`. -/
 theorem isJetStream : IsJetStream P.streamFunction where
   contDiffOn := hP.streamFunction_regular
   odd x hx := by
@@ -378,6 +384,17 @@ theorem tendsto_xxDeriv_residual_xi :
   refine h.congr' (eventuallyEq_nhdsWithin_of_eqOn ?_)
   exact (eqOn_partialDeriv isOpen_upperHalfPlane (eqOn_partialDeriv isOpen_upperHalfPlane
     hP.eqOn_residual_xi 0) 0).symm
+
+/-- `∂_xx F̄₃(0) = ∂_xy F̄₂(0)` for the frozen profile: both residual jets have the limit
+`(2 c̄_ω - 2 c̄_l - ū_x(0)) θ̄_xyx(0) - 2 ω̄_x(0) θ̄_xx(0)` (`tendsto_mixedDeriv_residual_eta`,
+`tendsto_xxDeriv_residual_xi`). -/
+theorem xxDerivAtOrigin_residual_xi :
+    xxDerivAtOrigin P.residual.xi = mixedDerivAtOrigin P.residual.eta := by
+  have hne : (𝓝[upperHalfPlane] (0 : ℝ^2)).NeBot := by
+    rw [← mem_closure_iff_nhdsWithin_neBot, Boussinesq.closure_upperHalfPlane]
+    simp
+  unfold xxDerivAtOrigin mixedDerivAtOrigin originLimit
+  rw [hP.tendsto_xxDeriv_residual_xi.limUnder_eq, hP.tendsto_mixedDeriv_residual_eta.limUnder_eq]
 
 /-- **The strain range jet, vorticity**: `∂ₓ∂ᵧf̄_{c_ω,1} → ω̄_xy(0)` at the origin from the upper
 half-plane, for a profile with `P.Spec`. It is the first component of the strain forcing vector:

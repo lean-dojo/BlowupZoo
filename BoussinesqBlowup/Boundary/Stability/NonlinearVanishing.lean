@@ -25,7 +25,7 @@ near-origin terms of the modified system, Part I, Section 5.8; question `bb-step
 
 ## The idea
 
-Part I, Section 5.8, after (5.99b): with `U = U_x(0)(x, -y) + O(|x|²)` and `ω, η, ξ = O(|x|²)`,
+Part I, Section 5.8, after (5.100b): with `U = U_x(0)(x, -y) + O(|x|²)` and `ω, η, ξ = O(|x|²)`,
 `D²ᵢ B_op,ᵢ(U, W)(0) = U_x(0) D²ᵢWᵢ(0)`, so that `Ñᵢ = Iᵢ - D²ᵢIᵢ(0) f_{χ,i}` with
 `I = B_op(U, W)`, and the modified nonlinearity vanishes to third order at the origin.
 
@@ -75,7 +75,7 @@ definitions and the calculus only.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.8, (5.99).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.8, (5.100).
 -/
 
 @[expose] public noncomputable section

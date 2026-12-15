@@ -12,11 +12,15 @@ public import BoussinesqBlowup.Boundary.Stability.SplitNonlinearBounds
 public import BoussinesqBlowup.Boundary.Stability.VelocityFunctionals
 public import BoussinesqBlowup.Boundary.Stability.ComponentCharacteristics
 public import BoussinesqBlowup.Boundary.WellPosedness.Uniqueness
+public import BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.Observed
 public import BoussinesqBlowup.Boundary.FiniteRank.JetEvolution
 public import BoussinesqBlowup.Boundary.Analysis.InitialData
 public import BoussinesqBlowup.Boundary.Stability.NonlinearModes
+public import BoussinesqBlowup.Boundary.Stability.ModeErrors
 public import BoussinesqBlowup.Boundary.Stability.PoissonErrorVelocity
 public import PDE.Fluid.Incompressible.StreamFunction.Gradient
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # Part I, Theorems 3 and 4 from the certificate bundle
@@ -49,10 +53,10 @@ life span is infinite. The steps are those of `Outline.lean`; each is followed b
 * **Step 4, the bootstrap.** Along the split `E₄` is continuous and starts below `E_*`
   (`SplitHistory.IsSplit.continuousOn_energy`, `SplitHistory.IsSplit.energy_zero_lt`). The
   bootstrap assumption at a time `t` is that the running maximum of `E₄` on `[0, t]` is below
-  `E_*`. Under it the coefficient bounds (5.88) and the domination of the forcing tables hold
+  `E_*`. Under it the coefficient bounds (5.89) and the domination of the forcing tables hold
   (`SplitHistory.IsSplit.coefficientBounds`, `SplitHistory.IsSplit.dominates`,
   `SplitHistory.IsSplit.holderNonlinear`), and Lemma A.2 gives `E₄ < E_*` on the horizon
-  (`SplitHistory.IsSplit.energy_lt`, Part I (5.121)-(5.122)).
+  (`SplitHistory.IsSplit.energy_lt`, Part I (5.122)-(5.123)).
 * **Step 5, global existence and closeness.** With the strain-free gradient tables and the decay
   of the profile, the energy bound keeps the continuation integral finite on a finite life span
   (`IsAdmissibleHistory.continuationIntegral_ne_top`). The stream function of the solution is
@@ -60,9 +64,9 @@ life span is infinite. The steps are those of `Outline.lean`; each is followed b
   velocity `U = u(ω + ε̄)`, which is within the strain-free gradient tables up to `U_x(0)`, and
   those of `φ̄^N` are bounded by its decay; and `∇θ = ∇θ̄ + (η, ξ)`. So the continuation criterion
   makes the solution global (`IsAdmissibleHistory.lifeSpan_eq_top`). The energy bounds give the
-  closeness to the profile (`IsAdmissibleHistory.staysNearProfile`, Part I (5.123)): on the
+  closeness to the profile (`IsAdmissibleHistory.staysNearProfile`, Part I (5.124)): on the
   quadrant `|W₁ᵢ| ≤ 100 E₄` because the growing weights satisfy `μ_{g,i} φ_{g,i} ≥ 1/67` (Part I,
-  the embedding after (5.122), uses `1/100`), and `|Ŵ₂ᵢ| < 100 E_*` by (D.18); the symmetry of
+  the embedding after (5.123), uses `1/100`), and `|Ŵ₂ᵢ| < 100 E_*` by (D.18); the symmetry of
   the perturbation carries the bound `200 E_*` to the upper half-plane; and
   `|c_ω(ω)| ≤ μ₆ E₄ < 100 E_*`.
 
@@ -75,9 +79,10 @@ budgets (`SplitHistory.IsSplit.nonlinearBounded`).
 ## Main results
 
 * `finiteRankStability_of_certificates`: **Part I, Theorem 4** from `FrozenProfile.Spec` and the
-  certificate bundle: a global solution with the split and `E₄(W₁(t), W(t)) < E_*` for all
-  `t ≥ 0` (all profiles, finite-rank data and budgets with `P.Spec` and `Certificates P D B`, all
-  admissible data with `E_in < E_*`; an existence statement).
+  certificate bundle: a global solution, the only one of its class, with the split and
+  `E₄(W₁(t), W(t)) < E_*` for all `t ≥ 0` (all profiles, finite-rank data and budgets with
+  `P.Spec` and `Certificates P D B`, all admissible data with `E_in < E_*`; an existence
+  statement).
 * `nonlinearStability_of_certificates`: **Part I, Theorem 3**, the same without the split (the
   same scope).
 * `exists_admissibleHistory`: step 1, an admissible history with the continuation criterion (all
@@ -89,12 +94,12 @@ budgets (`SplitHistory.IsSplit.nonlinearBounded`).
 * `SplitHistory.IsSplit.continuousOn_energy`: `E₄` is continuous on the horizon (all splits of
   admissible histories on a horizon inside the life span).
 * `SplitHistory.IsSplit.coefficientBounds`, `SplitHistory.IsSplit.dominates` and
-  `SplitHistory.IsSplit.holderNonlinear`: the coefficient bounds (5.88), the domination of the
+  `SplitHistory.IsSplit.holderNonlinear`: the coefficient bounds (5.89), the domination of the
   forcing tables and the nonlinear Hölder bound (D.14) under the bootstrap assumption (all
   splits of admissible histories, all times of the horizon with the assumption).
 * `SplitHistory.IsSplit.energy_lt`: step 4, `E₄(W₁(t), W(t)) < E_*` on `[0, T₀]` (all splits of
   admissible histories on a horizon inside the life span).
-* `IsAdmissibleHistory.staysNearProfile`: step 5, the closeness (5.123) at a time `t` where the
+* `IsAdmissibleHistory.staysNearProfile`: step 5, the closeness (5.124) at a time `t` where the
   split holds on `[0, t]`, from `IsAdmissibleHistory.supNormOn_perturbation_lt` and
   `IsAdmissibleHistory.abs_strainAtOrigin_lt` (all admissible histories, all such times of the
   life span).
@@ -124,16 +129,15 @@ Its hypotheses come from `SplitHistory.IsSplit.solvesAlongPaths`
 (`Stability/StrainRegularity.lean`) and `SplitHistory.IsSplit.nonlinearBounded`
 (`Stability/SplitNonlinearBounds.lean`). The coefficient bounds use
 `VelocityCertificates.abs_functional_le` (`FiniteRank/CoefficientBounds.lean`),
-`StrainCertificates.abs_strainAtOrigin_le` (`Stability/StrainForcing.lean`) and
-`FrozenProfile.Spec.abs_nonlinearFunctional_perturbation_lt` (`Stability/NonlinearModes.lean`).
+`StrainBounds.abs_strainAtOrigin_le` (`Stability/StrainForcing.lean`) and
+`abs_nonlinearFunctional_lt` (`Stability/NonlinearModes.lean`).
 The domination of the tables uses the bounds of `Ŵ₂`, of its derivatives and of the local
 residual operator (`FiniteRank/CoefficientBounds.lean`, `FiniteRank/Bounds.lean`),
 `FrozenProfile.Spec.supWeight_remainder_poissonErrorRemainder_le`
 (`Stability/PoissonErrorVelocity.lean`), `FrozenProfile.finiteRankNonlinear_le`
 (`Stability/NonlinearSupBounds.lean`), `FrozenProfile.holderNonlinearForcing_le`
-(`Stability/NonlinearHolderForcing.lean`), `Certificates.nonlinearHolder`
-(`Stability/FarFieldGlue.lean`) and `FrozenProfile.holderScale_mul_abs_localResidual_sub_le`
-(`Stability/HolderEstimate.lean`). The closeness reads the components of `E₄` with
+(`Stability/NonlinearHolderForcing.lean`) and `Certificates.nonlinearHolder`
+(`Stability/FarFieldGlue.lean`). The closeness reads the components of `E₄` with
 `EnergyComponent.scale_mul_abs_value_le` and `abs_scalarFunctional_le`
 (`Stability/NonlinearSupBounds.lean`). The continuation argument uses the decay of the profile
 (the fields `numericalStream_decay` and `temperature_decay` of `FrozenProfile.Spec`) and
@@ -157,9 +161,10 @@ module.
 The hypotheses `P.Spec` and `Certificates P D B`, that is `FiniteRankData.Spec` and
 `NumericalBounds`, are not proved here for any profile: Theorems 3 and 4 are conditional on them.
 This module reads the fields `separated`, `approximation` and `strainFreeGradient_bounded` of
-`FiniteRankData.Spec` and the fields `scalar`, `residual`, `coefficient_ge`, `forcing_nonneg`,
-`poissonError`, `poissonVelocity_ge`, `finiteRankNonlinear`, `range_ge`, `residualOperator_ge`,
-`holderLocalResidual_ge`, `holderResidualOperator_ge` and `farField` of `NumericalBounds`; the
+`FiniteRankData.Spec` and the fields `scalar`, `residual`, `coefficient_ge`,
+`poissonError`, `finiteRankNonlinear`, `range_ge`, `residualOperator_ge`,
+`holderResidualEdge` and `farField` of
+`NumericalBounds`, with the theorem `Certificates.forcing_nonneg`; the
 other fields enter through the theorems named under Relations. The bound `M` of the strain-free
 gradient tables is not computed: on the box it is the hypothesis
 `FiniteRankData.Spec.strainFreeGradient_bounded`, which the papers do not state. The theorems
@@ -168,8 +173,8 @@ give closeness to the profile, not convergence of the rescaled solution.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Theorems 3 and 4, Sections 4-5,
-  (5.121)-(5.124) and Lemma A.2.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Theorems 3 and 4, Sections 4-5,
+  (5.122)-(5.125) and Lemma A.2.
 -/
 
 @[expose] public noncomputable section
@@ -270,10 +275,10 @@ separated representation of the modes and the regularity of the admissible histo
 theorem IsSplit.continuousOn_energy (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T) :
     ContinuousOn S.energy (Icc 0 S.horizon) := by
-  obtain ⟨R, hfield, hcoef, hstrain, -⟩ := C.separated.exists_separated
+  obtain ⟨R, hfield, hcoef, hstrain, hstream⟩ := C.separated.exists_separated
   obtain ⟨ρ, hρ⟩ := h.exists_support hT₀
-  exact continuousOn_energy₄_of_normalizedSolution hP R hfield hcoef hstrain C.spaceTime
-    C.approximation.range_vanishes h.solution hT₀
+  exact continuousOn_energy₄_of_normalizedSolution hP R hfield hcoef hstrain hstream C.spaceTime
+    (hP.originJet_modeRange_eq_zero (C.approximation hP)) h.solution hT₀
     (fun t ht ↦ h.contDiff_vorticity (Icc_subset_lifeSpan hT₀ ht))
     (fun t ht ↦ h.contDiff_temperature (Icc_subset_lifeSpan hT₀ ht)) (h.jets_Icc hT₀)
     (fun t ht ↦ h.origin t (Icc_subset_lifeSpan hT₀ (Ioo_subset_Icc_self ht)) ht.1)
@@ -295,15 +300,14 @@ namespace SplitHistory
 
 variable {S : SplitHistory P D}
 
-/-- **The coefficient bounds (5.88) under the bootstrap assumption**: on `[0, t]`, while the
+/-- **The coefficient bounds (5.89) under the bootstrap assumption**: on `[0, t]`, while the
 running maximum of `E₄` is below `E_*`, the velocity functionals of `ω₁`, the strain `c_ω(ω₁)`
-(Part I (5.81)) and the nonlinear functionals of `W` (Part I (5.83)) are within their bounds at
+(Part I (5.82)) and the nonlinear functionals of `W` (Part I (5.84)) are within their bounds at
 the level `E_*`. These are the coefficients of the modes in `Ŵ₂`, so the bounds keep `Ŵ₂`, its
 derivatives and the local residual operator within their tables on `[0, t]`. Proof: from
 `E₄ ≤ E_*` at each time of `[0, t]`, by `VelocityCertificates.abs_functional_le`,
-`StrainCertificates.abs_strainAtOrigin_le` (the strain pairing is integrable by
-`SplitHistory.IsSplit.isStrainRegular`) and
-`FrozenProfile.Spec.abs_nonlinearFunctional_perturbation_lt`. -/
+`StrainBounds.abs_strainAtOrigin_le` (the strain pairing is integrable by
+`SplitHistory.IsSplit.isStrainRegular`) and `abs_nonlinearFunctional_lt`. -/
 theorem IsSplit.coefficientBounds (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
     (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
@@ -311,93 +315,85 @@ theorem IsSplit.coefficientBounds (hS : S.IsSplit) (hP : P.Spec) (C : Certificat
     ∀ s ∈ Icc 0 t, (∀ i, |D.approx.functional i (S.remainder s).omega| ≤
         B.velocity.functional i * energyThreshold) ∧
       |strainAtOrigin (S.remainder s).omega| ≤ (vorticityStrainScale : ℝ) * energyThreshold ∧
-      ∀ k, |P.nonlinearFunctional (S.perturbation s) k| ≤
+      ∀ k, |P.nonlinearFunctional (S.perturbation s) k.castSucc| ≤
         B.scalar.nonlinearMode k * energyThreshold := by
   intro s hs
   have hs' : s ∈ Icc 0 S.horizon := ⟨hs.1, hs.2.trans ht.2⟩
-  have hsL : s ∈ lifeSpan T := Icc_subset_lifeSpan hT₀ hs'
   have hE := energy_le_of_runningMax_lt hs hmax
   have hE0 := energyThreshold_pos.le
   have hsplit := hS.isSplitState hP C h hT₀ hs'
   have hreg := hS.isStrainRegular hP C h hT₀ hs' isStrainWeight_one 0
   refine ⟨fun i ↦ C.velocity.abs_functional_le hE0 hsplit.odd hE i (C.coefficient_ge.1 i).1,
     C.strain.abs_strainAtOrigin_le hE0 hE ?_, fun k ↦
-      (hP.abs_nonlinearFunctional_perturbation_lt C.scalar (h.contDiff_vorticity hsL)
-        (h.contDiff_temperature hsL) hE0 le_rfl hE k).le⟩
+      (abs_nonlinearFunctional_lt C.scalar hE0 le_rfl hE k).le⟩
   simpa using hreg.pairing
+
+/-- A physical receipt at radius one pays for the nonlinear forcing of the actual planar split,
+without using the old finite-rank product majorant. -/
+theorem IsSplit.finiteRankNonlinear_of_nominalPrice {P : FrozenProfile} {D : FiniteRankData}
+    {B : Budgets D} {S : SplitHistory P D} (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
+    {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ} {T : ℝ≥0∞} {cl cω cθ : ℝ → ℝ}
+    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T)
+    {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
+    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold)
+    {price : Fin 3 → ℝ^2 → ℝ} (nominal : P.HasNominalFiniteRankPrice D
+      (fun m ↦ B.spaceTime.coefficient m * energyThreshold) price) (i : Fin 3) {x : ℝ^2}
+    (hx : x ∈ quadrant) :
+    |(P.modifiedNonlinearTerm (S.finiteRankPart t) (S.stream t)).component i x| * decayWeight i x ≤
+      price i x := by
+  have split := hS.isSplitState hP C h hT₀ ht
+  exact nominal t ht.1 S.coefficient _ _ _ _ (fun m ↦ (hS.continuousOn_coefficient m).mono
+    (Icc_subset_Icc_right ht.2)) (hS.abs_coefficient_le hP C h hT₀ ht hmax)
+    (energy_le_of_runningMax_lt ⟨ht.1, le_rfl⟩ hmax) split.odd split.stream
+    (fun y ↦ by
+      change S.stream t y = S.stream t y - finiteRankStream P D S.remainder S.perturbation t y +
+        finiteRankStream P D S.remainder S.perturbation t y
+      abel)
+    split.strain i x hx
 
 /-- **The forcing tables dominate along the split** (`ForcingBudget.Dominates`) under the
 bootstrap assumption: at a time `t` of the horizon where the running maximum of `E₄` is below
 `E_*`, and at every point of the quadrant, the tables of the forcing budget bound the pieces of
 the forcing that are not linear in `W₁`. The bootstrap needs it at every such time
 (`FrozenProfile.IsBootstrapState.dominates`), for the weighted sup norms and the strain scalars.
-Proof, piece by piece: the Poisson-error velocity from its localized bound
-(`NumericalBounds.poissonVelocity_ge`), the finite-rank nonlinearity from
-`FiniteRankNonlinearCertificates` with `Ŵ₂` and its partial derivatives from the coefficient
-bounds (`NumericalBounds.range_ge`), the local residual operator from the pointwise
-coefficient-weighted budgets (`NumericalBounds.residualOperator_ge`), and the velocity tables
-from the nonlinear bounds (`SplitHistory.IsSplit.nonlinearBounded`). -/
+Proof, piece by piece: the Poisson-error velocity from its physical bound
+(`Certificates.poissonVelocity_ge`), the finite-rank nonlinearity from
+the nominal physical price on the same history, the local residual operator `R_loc = S - V` from the
+signed bracket at the same observation (`Certificates.residualOperator_ge`), and the
+velocity tables from the nonlinear bounds (`SplitHistory.IsSplit.nonlinearBounded`). -/
 theorem IsSplit.dominates (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
     (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
     (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) {x : ℝ^2}
     (hx : x ∈ quadrant) :
     B.forcing.Dominates P D.approx (S.finiteRankPart t) (S.residual t) (S.stream t) x := by
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
-  have hE := energy_le_of_runningMax_lt ⟨ht.1, le_rfl⟩ hmax
+  obtain ⟨R, hfield, -, -, -, -, -⟩ := C.separated.exists_numericalSeparated
   have hE0 := energyThreshold_pos.le
-  have hsplit := hS.isSplitState hP C h hT₀ ht
   have hN := hS.nonlinearBounded hP C h hT₀ ht hmax
   have hb := hS.coefficientBounds hP C h hT₀ ht hmax
   have hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m)
       (Icc 0 t) := fun m ↦ (hS.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.2)
-  have hnn := C.forcing_nonneg x hx
-  have hε : streamStrain P.poissonErrorStream = P.poissonStrain :=
-    hP.streamStrain_poissonErrorStream.trans hP.poissonStrain_eq.symm
-  have hrange := C.range_ge
-  -- (5.89) at order zero: `|Ŵ₂ⱼ(t, x)|` is at most `E_*` times the coefficient-weighted budgets
-  have hder (j : Fin 3) :=
-    FiniteRankData.norm_iteratedFDeriv_duhamelSum_le_of_bounds C R 0 ht.1 hE0 hc
-      (fun s hs ↦ (hb s hs).1) (fun s hs ↦ (hb s hs).2.1) (fun s hs ↦ (hb s hs).2.2) j hx
-      fun m k ↦ ((hfield m k j).of_le
-        (by exact_mod_cast (show ((0 : Fin 3) : ℕ) ≤ 3 by decide))).contDiffAt
-  refine ⟨fun f ↦ ?_, hN.transportRatio x hx, hN.strainFreeGradient x hx, fun i ↦ ?_, fun i ↦ ?_⟩
-  -- the Poisson-error velocity: its localized bound is below the table
-  · have h1 := hP.supWeight_remainder_poissonErrorRemainder_le C.velocity C.residual
-      C.poissonError f hx
-    exact (ENNReal.ofReal_le_ofReal_iff (hnn.2.1 f)).1 (h1.trans (C.poissonVelocity_ge f x hx))
-  -- the finite-rank nonlinearity `N_{Ŵ₂}`, from the tables of its inputs
-  · refine P.finiteRankNonlinear_le C.finiteRankNonlinear hx
-      (P.abs_modifiedStrain_le hsplit.strain hε hE hE0) (hN.strainFreeGradient x hx)
-      ⟨hN.strainFreeVelocity x hx, fun j ↦ ?_, fun j l ↦ ?_, hN.strainFlow x hx⟩ i
-    -- `|Ŵ₂ⱼ|` is within the table `range`
-    · have h0 := hder j
-      rw [show ((0 : Fin 3) : ℕ) = 0 from rfl, norm_iteratedFDeriv_zero,
-        Real.norm_eq_abs] at h0
-      exact h0.trans (by simpa using (hrange j x hx).1)
-    -- `|∂ₗŴ₂ⱼ|` is within the table `rangeDeriv`, by (5.89) for the partial derivatives
-    · have h1 := R.abs_partialDeriv_duhamelSum_le C.spaceTime C.coefficient_nonneg l ht.1
-        hE0 (a := fun m s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m)
-        (fun m s hs ↦ FiniteRankData.abs_coefficient_le C hE0 (hb s hs).1 (hb s hs).2.1
-          (hb s hs).2.2 m) hc j hx fun m k ↦ ((hfield m k j).of_le (by norm_num)).contDiffAt
-      rw [PDE.partialDerivWithin_of_mem_nhds l
-        (FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hx.2)]
-      exact h1.trans (by simpa using (hrange j x hx).2 l)
-  -- the local residual operator: its pointwise budget times `φᵢ` is below the table
-  · have h1 := FiniteRankData.abs_localResidualOperator_le_of_bounds C hP R
-      (fun m k j ↦ (hfield m k j).contDiffOn) ht.1 hE0 hc (fun s hs ↦ (hb s hs).1)
-      (fun s hs ↦ (hb s hs).2.1) (fun s hs ↦ (hb s hs).2.2) i hx
-    have h2 : ENNReal.ofReal (|(P.localResidualOperator (S.residual t)
-        (S.finiteRankPart t)).component i x| * decayWeight i x) ≤
-        ENNReal.ofReal (decayWeight i x) * B.residualOperatorEnvelope i x := by
-      rw [mul_comm, ENNReal.ofReal_mul (decayWeight_pos i hx).le]
-      exact mul_le_mul' le_rfl h1
-    exact (ENNReal.ofReal_le_ofReal_iff (hnn.2.2.2.2.1 i).2).1
-      (h2.trans (C.residualOperator_ge i x hx))
+  refine ⟨fun f ↦ ?_, hN.transportRatio x hx, hN.strainFreeRatio x hx, hN.strainFreeGradient x hx,
+    fun i ↦ ?_, fun i ↦ ?_⟩
+  · exact C.poissonVelocity_ge f x hx
+  · exact hS.finiteRankNonlinear_of_nominalPrice hP C h hT₀ ht hmax
+      (C.hasNominalFiniteRankPrice hP) i hx
+  · have hcoef (m : D.Mode) (s : ℝ) (hs : s ∈ Icc 0 t) :
+        |D.coefficient P (S.remainder s) (S.perturbation s) m| ≤
+          1 * (B.spaceTime.coefficient m * energyThreshold) := by
+      simpa only [one_mul] using FiniteRankData.abs_coefficient_le C hE0 (hb s hs).1
+        (hb s hs).2.1 (hb s hs).2.2 m
+    have hcoeff : S.coefficient = fun m s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m :=
+      rfl
+    simpa only [one_mul, SplitHistory.residual, SplitHistory.finiteRankPart,
+      Boussinesq.BoundaryBlowup.finiteRankPart, hcoeff] using
+      R.residualPoint_le_of_late_bracket hP C
+      (fun m k j ↦ (hfield m k j).contDiffOn) ht.1 zero_le_one hc hcoef i hx _
+      (C.residualOperator_ge i x hx)
 
 /-- **The forcing of the two-point equations without the bad term**: on the quadrant, for a split
 state, `RH_j - B_mod,j = N_{W₁,j} + N_{Ŵ₂,j} + F̄_loc,j - R_loc,j`, since `κ = 0` and `W₁` has no
-second-order jet at the origin (Part I (5.103), (5.106)-(5.109)). -/
+second-order jet at the origin (Part I (5.104), (5.107)-(5.110)). -/
 theorem holderForcing_sub_modifiedBadTerm {t : ℝ}
     (hsplit : IsSplitState P D.approx (S.remainder t) (S.perturbation t) (S.finiteRankPart t)
       (S.remainderStream t) (S.stream t)) {y : ℝ^2} (hy : y ∈ quadrant) (j : Fin 3) :
@@ -421,6 +417,38 @@ theorem holderForcing_sub_modifiedBadTerm {t : ℝ}
   change _ = _ + (P.modifiedNonlinearTerm (S.finiteRankPart t) (S.stream t)).component j y + _ - _
   ring
 
+/-- On an ordered pair, the four forcing rows and the velocity row dominate the actual split.
+The running energy controls the coefficients throughout their history. -/
+theorem IsSplit.holderDominates (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
+    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
+    (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
+    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) (j : Fin 3) {x z : ℝ^2}
+    (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
+    (B.nonlinearHolder P).Dominates (P.modifiedVelocity (S.stream t))
+      (P.modifiedStrain (S.stream t))
+      (S.remainder t) (S.finiteRankPart t) ((P.localResidual D.approx).component j)
+      ((P.localResidualOperator (S.residual t) (S.finiteRankPart t)).component j) j x z := by
+  obtain ⟨R, hfield, -, -, -, -, -⟩ := C.separated.exists_numericalSeparated
+  have hN := hS.nonlinearBounded hP C h hT₀ ht hmax
+  have hE0 := energyThreshold_pos.le
+  have hb := hS.coefficientBounds hP C h hT₀ ht hmax
+  have hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m)
+      (Icc 0 t) := fun m ↦ (hS.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.2)
+  refine ⟨hN.holderTransport j x hx z hz hxz hne, hN.holderStretch j x hx z hz hxz hne,
+    hN.holderFiniteRank j x hx z hz hxz hne, ?_, hN.velocityIncrement x hx z hz hxz hne⟩
+  have hcoef (m : D.Mode) (s : ℝ) (hs : s ∈ Icc 0 t) :
+      |D.coefficient P (S.remainder s) (S.perturbation s) m| ≤
+        1 * (B.spaceTime.coefficient m * energyThreshold) := by
+    simpa only [one_mul] using (FiniteRankData.abs_coefficient_le C hE0 (hb s hs).1
+      (hb s hs).2.1 (hb s hs).2.2 m)
+  have hcoeff : S.coefficient = fun m s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m :=
+    rfl
+  simpa only [one_mul, SplitHistory.residual, SplitHistory.finiteRankPart,
+    Boussinesq.BoundaryBlowup.finiteRankPart, hcoeff, Budgets.nonlinearHolder,
+    NonlinearTableBudget.holderPieces] using
+    R.residualPair_le_of_certificates hP C (fun m k j ↦ (hfield m k j).contDiffOn)
+      ht.1 le_rfl hc hcoef j hx hz hxz hne
+
 /-- **The nonlinear Hölder bound (D.14) along the split** under the bootstrap assumption, the
 hypothesis `hNF` of `FrozenProfile.holder_budget`: at every ordered pair of distinct points of
 the quadrant, `μ_{h,j}` times the nonlinear two-point forcing of the `j`-th component is at most
@@ -429,9 +457,8 @@ components of `E₄` (`FrozenProfile.IsBootstrapState.holder`). Proof:
 `FrozenProfile.holderNonlinearForcing_le` with `Certificates.nonlinearHolder` (the glued tables).
 The forcing without the bad term is `N_{W₁,j} + N_{Ŵ₂,j} + F̄_loc,j - R_loc,j`
 (`holderForcing_sub_modifiedBadTerm`), and each piece is within its table: the nonlinear pieces
-by `SplitHistory.IsSplit.nonlinearBounded`, the local residual by
-`NumericalBounds.holderLocalResidual_ge` and the local residual operator in the Hölder seminorms
-by `NumericalBounds.holderResidualOperator_ge`. -/
+by `SplitHistory.IsSplit.nonlinearBounded`, the two residuals together by
+`FiniteRankData.SeparatedSolution.residualPair_le_of_certificates`. -/
 theorem IsSplit.holderNonlinear (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
     (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
@@ -442,64 +469,46 @@ theorem IsSplit.holderNonlinear (hS : S.IsSplit) (hP : P.Spec) (C : Certificates
       (fun y ↦ S.holderForcing j y t -
         (P.modifiedBadTerm D.approx (S.remainder t) (S.remainderStream t)).component j y) x z| ≤
         B.stability.nonlinearHolder j x z := by
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
   have hsplit := hS.isSplitState hP C h hT₀ ht
-  have hN := hS.nonlinearBounded hP C h hT₀ ht hmax
   have hE := energy_le_of_runningMax_lt ⟨ht.1, le_rfl⟩ hmax
   have hE₂ : energy₂ (S.remainder t) ≤ ENNReal.ofReal energyThreshold :=
     ((le_max_left _ _).trans (le_max_left _ _)).trans hE
-  have hE0 := energyThreshold_pos.le
-  have hμ : (0 : ℝ) ≤ holderScale j := by fin_cases j <;> norm_num [holderScale]
-  have hb := hS.coefficientBounds hP C h hT₀ ht hmax
-  have hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (S.remainder s) (S.perturbation s) m)
-      (Icc 0 t) := fun m ↦ (hS.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.2)
   refine P.holderNonlinearForcing_le (F := (P.localResidual D.approx).component j)
     (G := (P.localResidualOperator (S.residual t) (S.finiteRankPart t)).component j)
     C.nonlinearHolder ((holderScale_mul_weightedHolder_le_energy₂ _ j).trans hE₂) hx hz hxz hne ?_
-    ⟨hN.holderTransport j x hx z hz hxz hne, hN.holderStretch j x hx z hz hxz hne,
-      hN.holderFiniteRank j x hx z hz hxz hne, ?_, ?_, hN.velocityIncrement x hx z hz hxz hne⟩
-  -- at `x` and at `z` the forcing without the bad term is the sum of its four pieces
-  · rintro y (rfl | rfl)
-    · exact S.holderForcing_sub_modifiedBadTerm hsplit hx j
-    · exact S.holderForcing_sub_modifiedBadTerm hsplit hz j
-  -- the local residual: its Hölder budget is below the table
-  · have h1 := P.holderScale_mul_abs_localResidual_sub_le C.residual j hx hz
-    rw [abs_mul, abs_of_nonneg (holderGap_nonneg j _)] at h1
-    calc _ = (holderScale j : ℝ) * (|(P.localResidual D.approx).component j x *
-          holderWeight j x - (P.localResidual D.approx).component j z * holderWeight j z| *
-          holderGap j (x - z)) := by ring
-      _ ≤ _ := h1
-      _ ≤ _ := C.holderLocalResidual_ge j x hx z hz hxz hne
-  -- the local residual operator: the two-point difference is at most its Hölder seminorm,
-  -- which is within the coefficient-weighted budget and so below the table
-  · set G := (P.localResidualOperator (S.residual t) (S.finiteRankPart t)).component j
-    have h1 := FiniteRankData.modeNorm_localResidualOperator_le_of_bounds C hP R
-      (fun m k j ↦ (hfield m k j).contDiffOn) ht.1 hE0 hc (fun s hs ↦ (hb s hs).1)
-      (fun s hs ↦ (hb s hs).2.1) (fun s hs ↦ (hb s hs).2.2) 2 j
-    have h2 := HolderSpace.edist_mul_le_weightedSeminorm (g := holderGap j)
-      (f := fun y ↦ G y * holderWeight j y) hx hz
-    rw [edist_dist, Real.dist_eq, ← ENNReal.ofReal_mul (abs_nonneg _)] at h2
-    have h3 : ENNReal.ofReal ((holderScale j : ℝ) * holderGap j (x - z) *
-        |G x * holderWeight j x - G z * holderWeight j z|) ≤
-        ENNReal.ofReal (B.nonlinearHolder.residualOperator j x z) := by
-      rw [mul_assoc, ENNReal.ofReal_mul hμ, mul_comm (holderGap j (x - z))]
-      exact (mul_le_mul' le_rfl (h2.trans h1)).trans
-        (C.holderResidualOperator_ge j x hx z hz hxz hne).1
-    exact (ENNReal.ofReal_le_ofReal_iff (C.holderResidualOperator_ge j x hx z hz hxz hne).2).1 h3
+    (hS.holderDominates hP C h hT₀ ht hmax j hx hz hxz hne)
+  rintro y (rfl | rfl)
+  · exact S.holderForcing_sub_modifiedBadTerm hsplit hx j
+  · exact S.holderForcing_sub_modifiedBadTerm hsplit hz j
 
-/-- **The bootstrap along a split** (Part I (5.121)-(5.122)): for a split of an admissible
+/-- The split supplies the one-point state and the coefficient bounds for the past
+interval under the bootstrap, independently of the two-point forcing. -/
+theorem IsSplit.onePointControl (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
+    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T)
+    {t : ℝ} (ht : t ∈ Icc 0 S.horizon)
+    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) :
+    P.IsOnePointState D B (S.remainder t) (S.perturbation t) (S.finiteRankPart t) (S.residual t)
+      (S.remainderStream t) (S.stream t) ∧ ∀ m, ∀ s ∈ Icc 0 t,
+        |D.coefficient P (S.remainder s) (S.perturbation s) m| ≤
+          B.spaceTime.coefficient m * energyThreshold := by
+  obtain ⟨hω₀, hη₀, hω, hη⟩ := hS.strainRegular hP C h hT₀ ht
+  refine ⟨⟨hS.isSplitState hP C h hT₀ ht, fun x hx ↦ hS.dominates hP C h hT₀ ht hmax hx,
+    hω₀, hη₀, hω, hη⟩, fun m s hs ↦ ?_⟩
+  have hb := hS.coefficientBounds hP C h hT₀ ht hmax s hs
+  exact FiniteRankData.abs_coefficient_le C energyThreshold_pos.le hb.1 hb.2.1 hb.2.2 m
+
+/-- **The bootstrap along a split** (Part I (5.122)-(5.123)): for a split of an admissible
 history on a horizon inside its life span, `E₄(W₁(t), W(t)) < E_*` on `[0, T₀]`. This is step 4
 of the outline; the closeness to the profile and the continuation argument rest on it. Proof:
 `FrozenProfile.Spec.energy₄_lt_of_isBootstrapState`, which is Lemma A.2 with the budgets of the
 bundle. Its hypotheses are the equations of the components of `E₄` along characteristics, the
 continuity of `E₄`, `E₄(0) < E_*` and, under the bootstrap assumption, the split state, the
 domination of the forcing tables, the nonlinear Hölder bound, the regularity of the strain
-pairings and the coefficient bounds (5.88). -/
+pairings and the coefficient bounds (5.89). -/
 theorem IsSplit.energy_lt (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)
     (hT₀ : S.horizon ∈ lifeSpan T) :
     ∀ t ∈ Icc 0 S.horizon, S.energy t < ENNReal.ofReal energyThreshold := by
-  have hE0 := energyThreshold_pos.le
   refine hP.energy₄_lt_of_isBootstrapState C (W₂ := S.finiteRankPart) (R := S.residual)
     (U := S.velocity) (RH := S.holderForcing) (k' := fun m ↦ deriv (D.kernel none m))
     (J := fun m ↦ strainAtOrigin (D.jump m).omega)
@@ -507,14 +516,10 @@ theorem IsSplit.energy_lt (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B
     (hS.continuousOn_energy hP C h hT₀) (hS.energy_zero_lt hT₀.1 h)
     (fun t ht ↦ (hS.isSplitState hP C h hT₀ ht).odd)
     (fun t ht ↦ (hS.isSplitState hP C h hT₀ ht).stream) (fun m ↦ Filter.EventuallyEq.rfl)
-    (fun m ↦ rfl) fun t ht hmax ↦ ⟨⟨hS.isSplitState hP C h hT₀ ht,
-      fun x hx ↦ hS.dominates hP C h hT₀ ht hmax hx,
-      fun j x hx z hz hxz hne ↦ hS.holderNonlinear hP C h hT₀ ht hmax j hx hz hxz hne,
-      (hS.strainRegular hP C h hT₀ ht).1, (hS.strainRegular hP C h hT₀ ht).2.1,
-      (hS.strainRegular hP C h hT₀ ht).2.2.1, (hS.strainRegular hP C h hT₀ ht).2.2.2⟩,
-      fun m s hs ↦ ?_⟩
-  have hb := hS.coefficientBounds hP C h hT₀ ht hmax s hs
-  exact FiniteRankData.abs_coefficient_le C hE0 hb.1 hb.2.1 hb.2.2 m
+    (fun m ↦ rfl) fun t ht hmax ↦ ?_
+  obtain ⟨hother, hcoeff⟩ := hS.onePointControl hP C h hT₀ ht hmax
+  exact ⟨⟨hother, fun j x hx z hz hord hne ↦
+    hS.holderNonlinear hP C h hT₀ ht hmax j hx hz hord hne⟩, hcoeff⟩
 
 end SplitHistory
 
@@ -533,13 +538,15 @@ variable (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)
 include h
 
 /-- **The global split** on a global admissible history: `W₁` with `IsFiniteRankSplit` and
-`W₁ = W - Ŵ₂` at every time `t ≥ 0`. It is the split in the statement of Theorem 4. Proof: the
-hypothesis `FiniteRankData.AdmitsSplitOn` holds on every `[0, t₀]`
-(`admitsSplitOn_perturbation_of_jets`), hence on `[0, ∞)`, and `exists_finiteRank_split` solves
-the Volterra equation of the coefficients for all times. -/
+`W₁ = W - Ŵ₂` at every time `t ≥ 0`, and every other split agrees with it on `[0, ∞)`. It is the
+split in the statement of Theorem 4. Proof: the hypothesis `FiniteRankData.AdmitsSplitOn` holds on
+every `[0, t₀]` (`admitsSplitOn_perturbation_of_jets`), hence on `[0, ∞)`;
+`exists_finiteRank_split` solves the Volterra equation of the coefficients for all times, and
+`IsFiniteRankSplit.unique` gives the uniqueness. -/
 theorem exists_globalSplit (hP : P.Spec) (C : Certificates P D B) (hT : T = ⊤) :
     ∃ W₁ : ℝ → PerturbationState,
       IsFiniteRankSplit P D (perturbation P sol) W₁ ∧
+        (∀ W₁', IsFiniteRankSplit P D (perturbation P sol) W₁' → EqOn W₁' W₁ (Ici 0)) ∧
         ∀ t, 0 ≤ t →
           W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t := by
   subst hT
@@ -562,7 +569,9 @@ theorem exists_globalSplit (hP : P.Spec) (C : Certificates P D B) (hT : T = ⊤)
         · exact (hW t₀ ht₀).continuousOn_nonlinearFunctional k
         · rw [Icc_eq_empty (not_le.2 ht₀)]; exact continuousOn_empty _,
       fun l t ht a ha ↦ (hW t ht).linearFunctional_sub_sum l t ⟨ht, le_rfl⟩ a ha⟩
-  exact exists_finiteRank_split (R.toSeparatedVorticity hstrain).hasVolterraKernel hWg
+  have hD := (R.toSeparatedVorticity hstrain).hasVolterraKernel
+  obtain ⟨W₁, hsplit, heq⟩ := exists_finiteRank_split hD hWg
+  exact ⟨W₁, hsplit, fun W₁' h' ↦ h'.unique hD hWg hsplit, heq⟩
 
 end IsAdmissibleHistory
 
@@ -573,8 +582,8 @@ end Global
 section Near
 
 /-- **The growing weights control the sup norm**: `μ_{g,i} φ_{g,i} ≥ 1/67` on the quadrant, so
-`|W₁ᵢ| ≤ 67 E₃(W₁)`; Part I, the embedding after (5.122), uses `1/100`. It turns the energy bound
-into the pointwise bound of `W₁` in the closeness (5.123), for 2D Boussinesq and for 3D Euler.
+`|W₁ᵢ| ≤ 67 E₃(W₁)`; Part I, the embedding after (5.123), uses `1/100`. It turns the energy bound
+into the pointwise bound of `W₁` in the closeness (5.124), for 2D Boussinesq and for 3D Euler.
 Proof: inside the unit ball `φ_{g,i} ≥ φᵢ ≥ p_{i,1} |x|^{-29/10} ≥ p_{i,1}` (`le_decayWeight`), and
 beyond `|x| = 1` the first growing term is at least its coefficient; the smallest product is
 `μ_{g,1} p_{1,1} = 0.01495`. -/
@@ -719,7 +728,7 @@ variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {k : ℕ} {α 
   {ω₀ θ₀ : ℝ^2 → ℝ} {T : ℝ≥0∞} {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ}
 
 /-- **The perturbation stays within `200 E_*` of the profile** at a time `t` of the life span where
-the split holds on `[0, t]` (Part I (5.123)): every component of `W(t)` is below `200 E_*` in the
+the split holds on `[0, t]` (Part I (5.124)): every component of `W(t)` is below `200 E_*` in the
 sup norm of the upper half-plane. These are the first three bounds of `StaysNearProfile`, and
 the continuation argument uses them for `∇θ`. Proof: `|W₁ᵢ| ≤ 100 E₄(t) < 100 E_*` (the growing
 weights) and `|Ŵ₂ᵢ| < 100 E_*` (D.18) on the quadrant, and by symmetry on the upper half-plane. -/
@@ -743,7 +752,7 @@ theorem IsAdmissibleHistory.supNormOn_perturbation_lt (hP : P.Spec) (C : Certifi
   have heE : e < energyThreshold := ENNReal.toReal_lt_of_lt_ofReal hEt
   have hEe : energy₄ (W₁ t) (perturbation P sol t) ≤ ENNReal.ofReal e :=
     (ENNReal.ofReal_toReal hfin).symm.le
-  -- (D.18): `|Ŵ₂ⱼ| < 100 E_*` on the quadrant, from the coefficient bounds (5.88) on `[0, t]`
+  -- (D.18): `|Ŵ₂ⱼ| < 100 E_*` on the quadrant, from the coefficient bounds (5.89) on `[0, t]`
   have hb := hS.coefficientBounds hP C h hT₀ ⟨ht.1, le_rfl⟩ hmax
   have hW₂ : ∀ j, ∀ y ∈ quadrant,
       |(finiteRankPart P D W₁ (perturbation P sol) t).component j y| < 100 * energyThreshold :=
@@ -804,7 +813,7 @@ theorem IsAdmissibleHistory.abs_strainAtOrigin_lt (hP : P.Spec) (C : Certificate
   nlinarith
 
 /-- **The solution stays near the profile** at a time `t` of the life span where the split holds
-on `[0, t]` (Part I (5.123)): `‖W‖ < 200 E_*` (`IsAdmissibleHistory.supNormOn_perturbation_lt`)
+on `[0, t]` (Part I (5.124)): `‖W‖ < 200 E_*` (`IsAdmissibleHistory.supNormOn_perturbation_lt`)
 and `|u_x(t, 0) - ū_x(0)| = |c̄_ω - c_ω(t)| = |c_ω(ω)| ≤ μ₆ E₄ < 100 E_*`. This is the closeness
 of Theorems 3 and 4 at one time (`StaysNearProfile`); the blowup theorem
 `finiteTimeBlowup_of_certificates` reads it at every time. Proof: the sup bound and the strain
@@ -843,15 +852,16 @@ bounds the three tables of `|U_x - U_x(0)|`, `|V_x|` and `|U_y|` at every point 
 With the nonlinear bounds it bounds the velocity gradient while `E₄ < E_*`, which the
 continuation criterion needs; two Euler estimates use it too. Proof: on the box
 `[0, B.boxEdge]²` by `FiniteRankData.Spec.strainFreeGradient_bounded`, and beyond it by the
-numbers of the far-field certificate (`NumericalBounds.farField`). -/
-theorem Certificates.exists_strainFreeGradient_le (C : Certificates P D B) :
+two decaying exterior temperature margins (`FarFieldCertificates.exists_exteriorGradient_le`). -/
+theorem Certificates.exists_strainFreeGradient_le (hP : P.Spec) (C : Certificates P D B) :
     ∃ M : ℝ, ∀ j, ∀ x ∈ quadrant, B.forcing.strainFreeGradient j x ≤ M := by
   obtain ⟨M, hM⟩ := C.strainFreeGradient_bounded
-  refine ⟨max M (∑ j, |B.farField.strainFreeGradient j|), fun j x hx ↦ ?_⟩
+  obtain ⟨N, hN⟩ := C.farField.exists_exteriorGradient_le (C.profileVelocity_bounds hP)
+    C.forcing_nonneg (fun i x hx ↦ (mul_nonneg (abs_nonneg _) (decayWeight_pos i hx).le).trans
+      (C.residual.decay i x hx))
+  refine ⟨max M N, fun j x hx ↦ ?_⟩
   by_cases hfar : x ∈ farRegion B.boxEdge
-  · refine ((C.farField.forcing x hfar).2 j).trans ((le_abs_self _).trans ?_)
-    exact (Finset.single_le_sum (f := fun i ↦ |B.farField.strainFreeGradient i|)
-      (fun i _ ↦ abs_nonneg _) (Finset.mem_univ j)).trans (le_max_right _ _)
+  · exact (hN x hfar j).trans (le_max_right _ _)
   · have hbox : x 0 ≤ B.boxEdge ∧ x 1 ≤ B.boxEdge := by
       simpa [farRegion, hx, not_or, not_lt] using hfar
     exact (hM j x hx hbox.1 hbox.2).trans (le_max_left _ _)
@@ -961,7 +971,7 @@ constant, and the life span is finite. -/
 theorem IsAdmissibleHistory.continuationIntegral_ne_top (hP : P.Spec) (C : Certificates P D B)
     (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)
     (hT : T ≠ ⊤) : continuationIntegral sol T ≠ ⊤ := by
-  obtain ⟨M, hM⟩ := C.exists_strainFreeGradient_le
+  obtain ⟨M, hM⟩ := C.exists_strainFreeGradient_le hP
   obtain ⟨Cφ, hCφ⟩ := hP.numericalStream_decay
   obtain ⟨Cθ, hCθ⟩ := hP.temperature_decay
   have hα := hP.farFieldExponent_mem
@@ -1059,12 +1069,14 @@ theorem IsAdmissibleHistory.lifeSpan_eq_top (hP : P.Spec) (C : Certificates P D 
 /-- **Part I, Theorem 4 from the certificate bundle**: for the profile `P` with
 `FrozenProfile.Spec` and the certificate bundle `C`, every admissible datum (`IsAdmissibleData`,
 with compactly supported vorticity and temperature) with `E_in < E_*` has a global solution of the
-normalized rescaled equations that stays admissible and near the profile, with the finite-rank split
-`W = W₁ + Ŵ₂` and `E₄(W₁(t), W(t)) < E_*` for all `t ≥ 0`. Local well-posedness is the theorem
-`wellPosedness`. The headline theorem `finiteRankStabilityFromBounds` is this theorem with the
-bundle taken apart, and Theorem 3 and the blowup theorem are proved from it. Proof: the history
-of `exists_admissibleHistory` is global (`IsAdmissibleHistory.lifeSpan_eq_top`); the global split
-(`IsAdmissibleHistory.exists_globalSplit`) is a split on every `[0, t]`, so the bootstrap
+normalized rescaled equations, the only one of its class, that stays admissible and near the
+profile, with the finite-rank split `W = W₁ + Ŵ₂`, unique on `[0, ∞)`, and `E₄(W₁(t), W(t)) < E_*`
+for all `t ≥ 0`. Local well-posedness is the theorem `wellPosedness`. The headline theorem
+`finiteRankStabilityFromBounds` is this theorem with the bundle taken apart, and Theorem 3 and the
+blowup theorem are proved from it. Proof: the history of `exists_admissibleHistory` is global
+(`IsAdmissibleHistory.lifeSpan_eq_top`) and the only one from its data
+(`isUniqueRescaledSolution`); the global split (`IsAdmissibleHistory.exists_globalSplit`,
+unique by `IsFiniteRankSplit.unique`) is a split on every `[0, t]`, so the bootstrap
 (`SplitHistory.IsSplit.energy_lt`) and the closeness (`IsAdmissibleHistory.staysNearProfile`)
 hold at every time. -/
 theorem finiteRankStability_of_certificates (hP : P.Spec) (C : Certificates P D B) :
@@ -1075,26 +1087,29 @@ theorem finiteRankStability_of_certificates (hP : P.Spec) (C : Certificates P D 
   subst hT
   have hlife : lifeSpan ⊤ = Ici 0 := HalfPlane.lifeSpan_top
   have hmem : ∀ t, 0 ≤ t → t ∈ lifeSpan ⊤ := fun t ht ↦ by rw [hlife]; exact ht
-  obtain ⟨W₁, hsplit, heq⟩ := h.exists_globalSplit hP C rfl
+  obtain ⟨W₁, hsplit, huniq, heq⟩ := h.exists_globalSplit hP C rfl
   have hS : ∀ t, 0 ≤ t → (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit := fun t _ ↦
     ⟨fun m ↦ (hsplit.continuousOn_coefficient m).mono Icc_subset_Ici_self,
       fun s hs ↦ heq s hs.1⟩
-  refine ⟨sol, cl, cω, cθ, hlife ▸ h.solution, h.initial, fun t ht ↦
+  have hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) := hlife ▸ h.solution
+  refine ⟨sol, cl, cω, cθ, hsol, h.initial,
+    isUniqueRescaledSolution (by omega) hsol h.initial fun t ht ↦ h.admissible t (hmem t ht),
+    fun t ht ↦
     ⟨h.admissible t (hmem t ht), h.spatialRate_eq hP (hmem t ht),
-      h.staysNearProfile hP C (hmem t ht) (hS t ht)⟩, W₁, hsplit, fun t ht ↦
+      h.staysNearProfile hP C (hmem t ht) (hS t ht)⟩, W₁, hsplit, huniq, fun t ht ↦
     (hS t ht).energy_lt hP C h (hmem t ht) t ⟨ht, le_rfl⟩⟩
 
 /-- **Part I, Theorem 3 from the certificate bundle**: the nonlinear stability of the profile.
 Every admissible datum with `E_in < E_*` has a global solution of the normalized rescaled
-equations that stays admissible and near the profile. The headline theorem `stabilityFromBounds`
-is this theorem with the bundle taken apart. Proof: `finiteRankStability_of_certificates`,
-without the split and the energy bound. -/
+equations, the only one of its class, that stays admissible and near the profile. The headline
+theorem `stabilityFromBounds` is this theorem with the bundle taken apart. Proof:
+`finiteRankStability_of_certificates`, without the split and the energy bound. -/
 theorem nonlinearStability_of_certificates (hP : P.Spec) (C : Certificates P D B) :
     NonlinearStability P := by
   intro k α ω₀ θ₀ hk hα₀ hα₁ hD hE
-  obtain ⟨sol, cl, cω, cθ, hsol, hinit, hnear, -⟩ :=
+  obtain ⟨sol, cl, cω, cθ, hsol, hinit, huniq, hnear, -⟩ :=
     finiteRankStability_of_certificates hP C k α ω₀ θ₀ hk hα₀ hα₁ hD hE
-  exact ⟨sol, cl, cω, cθ, hsol, hinit, hnear⟩
+  exact ⟨sol, cl, cω, cθ, hsol, hinit, huniq, hnear⟩
 
 end Theorems
 

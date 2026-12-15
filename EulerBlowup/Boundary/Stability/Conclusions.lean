@@ -18,8 +18,9 @@ import PDE.FDeriv.PartialDeriv.Regularity
 
 ## Motivation
 
-Theorem 5 asserts two things at every time: the vorticity rate is within `100 E_*` of the rate of
-the profile, and the solution is within `200 E_*` of the truncated profile in the sup norm. How
+The Lean statement of Theorem 5 asserts two things at every time: the vorticity rate is within
+`100 E_*` of the rate of the profile, and the solution is within `200 E_*` of the truncated
+profile in the sup norm (the version of 9 December 2026 prints `101 E_*` and `201 E_*`). How
 do they follow from the energy estimate `E_{4,m} < E_*`? (step 5 of the Euler outline; question
 `bb-steps`)
 
@@ -28,8 +29,12 @@ do they follow from the energy estimate `E_{4,m} < E_*`? (step 5 of the Euler ou
 At the horizon `t` of a bootstrap history on which `E_{4,m}` is continuous and the energy
 estimate holds (`E_{4,m} < E_*` and the mode bounds (6.91) on `[0, t]`):
 
-* the rate (6.111): `|c_ω - c̄_ω,2D| ≤ |c_ω - c̄_ω,2D - c_ω,2D(ω)| + |c_ω,2D(ω)|
-  ≤ C₂ (δ + ν^{-γ}) + 61 E_{4,m}(t)`, which is below `100 E_*` once `C₂ (δ + ν^{-γ}) < 39 E_*`;
+* the rate, as in (6.112) but with `61` for its `100`:
+  `|c_ω - c̄_ω,2D| ≤ |c_ω - c̄_ω,2D - c_ω,2D(ω)| + |c_ω,2D(ω)|
+  ≤ C₂ (δ + ν^{-γ}) + 61 E_{4,m}(t) < C₂ (δ + ν^{-γ}) + 61 E_*`; the closing keeps
+  `C₂ (δ + ν^{-γ})` and the centring error `|ū_x(0) - c_ω(ω̄)|` below `39 E_*`, so that both
+  rate bounds of the statement are within `100 E_*` (the version of 9 December 2026 prints
+  `101 E_*` for the rate about `c̄_ω,2D`);
 * the closeness to the truncated profile: `|W| ≤ |W₁| + |Ŵ₂| ≤ 67 E_{4,m}(t) + 133 E_*` on the
   quadrant, and by the symmetry of the perturbation on the open upper half-plane.
 
@@ -39,9 +44,10 @@ handled by continuity.
 
 ## Main results
 
-* `SplitHistory.IsBootstrapHistory.abs_vorticityRate_sub_lt`: `|c_ω - c̄_ω| < 100 E_*` at the
-  times of the horizon (all bootstrap histories; the rate estimate, the continuity of the energy
-  and the energy estimate are hypotheses).
+* `SplitHistory.IsBootstrapHistory.abs_vorticityRate_sub_lt`:
+  `|c_ω - c̄_ω,2D| < C₂ (δ + ν^{-γ}) + 61 E_*` at the times of the horizon (all bootstrap
+  histories; the rate estimate, the continuity of the energy and the energy estimate are
+  hypotheses).
 * `SplitHistory.IsBootstrapHistory.exists_abs_perturbation_le`: `|W| ≤ 67 e + 133 E_*` on the
   quadrant with `e = E_{4,m}(t) < E_*` (all bootstrap histories; the bound `FiniteRankBound` of
   `Ŵ₂`, the continuity of the energy and the energy estimate are hypotheses).
@@ -118,7 +124,7 @@ theorem abs_le_of_forall_mem_quadrant {g : ℝ^2 → ℝ} {ε M : ℝ} (hε : |�
 
 section Horizon
 
-variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData}
+variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
   {χ : ℝ → ℝ} {ν ν₂ δ C₂ νR νF γ : ℝ}
 
 /-- The perturbation is the energy component plus the finite-rank part on the horizon. -/
@@ -128,21 +134,21 @@ theorem SplitHistory.IsSplit.perturbation_component_eq (hS : S.IsSplit P D χ ν
       (S.remainder t).component j x + (S.finiteRankPart P D χ ν t).component j x := by
   rw [hS.eq_sub t ht, PerturbationState.sub_component, Pi.sub_apply, sub_add_cancel]
 
-/-- **The rate (6.111) at the horizon**: `|c_ω - c̄_ω| < 100 E_*` once
-`C₂ (δ + ν^{-γ}) < 39 E_*`, for the rate estimate with the constant `C₂` from the threshold
-`ν_R` and a history on whose horizon `E_{4,m}` is continuous. This is the rate conclusion of
-Theorem 5. Proof: the rate estimate bounds the difference of `c_ω - c̄_ω` and the strain
-functional of the perturbation by `C₂ (δ + ν^{-γ})`, and the strain functional is at most
-`61 E_{4,m} < 61 E_*` by the scalar part of the energy. -/
+/-- **The rate at the horizon**: `|c_ω - c̄_ω,2D| < C₂ (δ + ν^{-γ}) + 61 E_*`, for the
+rate estimate with the constant `C₂` from the threshold `ν_R` and a history on whose horizon
+`E_{4,m}` is continuous; (6.112) prints `100 E_{4,m}(t)` for the `61 E_{4,m}(t)` here. With
+`C₂ (δ + ν^{-γ}) < 39 E_*` this is the bound `100 E_*` of the Lean statement of Theorem 5, which
+the version of 9 December 2026 prints with `101 E_*`. Proof: the rate estimate bounds the difference
+of `c_ω - c̄_ω,2D` and the strain functional of the perturbation by `C₂ (δ + ν^{-γ})`, and the
+strain functional is at most `61 E_{4,m} < 61 E_*` by the scalar part of the energy. -/
 theorem SplitHistory.IsBootstrapHistory.abs_vorticityRate_sub_lt
-    (hR : RateEstimate P D χ ν₂ C₂ νR γ) (hνR : νR ≤ ν) (hδR : δ ≤ νR⁻¹)
+    (hR : RateEstimate P D B χ ν₂ C₂ νR γ) (hνR : νR ≤ ν) (hδR : δ ≤ νR⁻¹)
     (hS : S.IsBootstrapHistory P D χ ν ν₂ δ)
     (hEc : ContinuousOn (S.energy P χ ν) (Icc 0 S.horizon))
     (hboot : ∀ t ∈ Icc 0 S.horizon, S.energy P χ ν t < ENNReal.ofReal energyThreshold ∧
-      ∀ k, |S.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k)
-    (hC₂ : C₂ * (δ + ν ^ (-γ)) < 39 * (energyThreshold : ℝ)) {t : ℝ}
+      ∀ k, |S.nonlinearCoefficient P χ ν k t| < B.scalar.nonlinearModeBound k) {t : ℝ}
     (ht : t ∈ Icc 0 S.horizon) :
-    |S.cω t - P.vorticityRate| < 100 * (energyThreshold : ℝ) := by
+    |S.cω t - P.vorticityRate| < C₂ * (δ + ν ^ (-γ)) + 61 * (energyThreshold : ℝ) := by
   have hrun : runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold :=
     runningMax_lt ht.1 (hEc.mono (Icc_subset_Icc_right ht.2))
       fun s hs ↦ (hboot s ⟨hs.1, hs.2.trans ht.2⟩).1
@@ -168,11 +174,11 @@ horizon of a history on which `E_{4,m}` is continuous: `|W| ≤ 67 E_{4,m}(t) + 
 half-plane. Proof: `W = W₁ + Ŵ₂` on the horizon, `|W₁| ≤ 67 E_{4,m}` by the growing weights of
 the energy and `|Ŵ₂| < 133 E_*` by `FiniteRankBound`. -/
 theorem SplitHistory.IsBootstrapHistory.exists_abs_perturbation_le
-    (hF : FiniteRankBound P D χ ν₂ νF) (hν2 : 2 ≤ ν) (hFν : νF ≤ ν) (hFδ : δ ≤ νF⁻¹)
+    (hF : FiniteRankBound P D B χ ν₂ νF) (hν2 : 2 ≤ ν) (hFν : νF ≤ ν) (hFδ : δ ≤ νF⁻¹)
     (hS : S.IsBootstrapHistory P D χ ν ν₂ δ)
     (hEc : ContinuousOn (S.energy P χ ν) (Icc 0 S.horizon))
     (hboot : ∀ t ∈ Icc 0 S.horizon, S.energy P χ ν t < ENNReal.ofReal energyThreshold ∧
-      ∀ k, |S.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k) {t : ℝ}
+      ∀ k, |S.nonlinearCoefficient P χ ν k t| < B.scalar.nonlinearModeBound k) {t : ℝ}
     (ht : t ∈ Icc 0 S.horizon) :
     ∃ e : ℝ, 0 ≤ e ∧ e < energyThreshold ∧
       ∀ j, ∀ x ∈ quadrant, |(S.perturbation P χ ν t).component j x| ≤

@@ -19,8 +19,8 @@ public import BoussinesqBlowup.Boundary.FiniteRank.CoefficientBounds
 
 How large is the finite-rank part `Ŵ₂` of the Euler perturbation while the bootstrap assumption
 holds, and is its vorticity Lipschitz on bounded sets? The closing of the bootstrap needs a sup
-bound of `Ŵ₂` for the closeness `|W| < 200 E_*` of Theorem 5 and a Lipschitz bound of `ω̂₂` for
-the continuation of the solution. This module proves both (step 4 of the Euler outline; the
+bound of `Ŵ₂` for the closeness `|W| < 200 E_*` of the Lean Theorem 5 and a Lipschitz bound of `ω̂₂`
+for the continuation of the solution. This module proves both (step 4 of the Euler outline; the
 closing of step 5 uses them; questions `bb-steps` and `bb-euler`).
 
 ## The idea
@@ -32,20 +32,21 @@ velocity of `ω₁`, the functionals `aᵢ(Ω(ω₁))` of the velocity approxima
 those of the Boussinesq finite-rank data, so a bound of the coefficients gives a bound of `Ŵ₂`,
 as for Boussinesq. The closing of the bootstrap (Part I, Section 6.5) uses two bounds of it.
 
-The sup bound is the Euler form of (5.123) and (D.18). The coefficients of the Euler split exceed
-the Boussinesq group bounds of (5.88) by `O(δ)`, where `δ` bounds `C_l (1 + S)` along a supported
+The sup bound is the Euler form of (5.124) and (D.18). The coefficients of the Euler split exceed
+the Boussinesq group bounds of (5.89) by `O(δ)`, where `δ` bounds `C_l (1 + S)` along a supported
 history. The strain mode `u_x(φ₁)(0)` is within `K δ` of the two-dimensional strain `c_ω(ω₁)`,
-which obeys (5.81), `|c_ω(ω₁)| ≤ μ₅ E_{4,m}`, with the components of `E_{4,m}`. The modes of the
+which obeys (5.82), `|c_ω(ω₁)| ≤ μ₅ E_{4,m}`, with the components of `E_{4,m}`. The modes of the
 velocity approximation `aᵢ(Ω(ω₁))` are within `cᵢ K δ` of `aᵢ(ω₁)`, and
 `|aᵢ(ω₁)| ≤ cᵢ E₃(ω₁, 0, 0)` with `E₃(ω₁, 0, 0) ≤ E_{4,m}`. Both errors come from the difference
 between the main source `Ω(ω₁)` of the 3D stream and `ω₁` ((6.42), (6.43) and Section 6.4.6): it
 is of size `C_l S'` for the support radius `S'` of `ω₁`, and `C_l S' ≲ δ`. The nonlinear modes are
 within `C_M (δ + ν^{-γ})` of the Boussinesq functionals `a_nl,k(W)`, which are below `γ_k E_*` by
-(5.83). The hypothesis (D.18) is a strict inequality at each point of the quadrant, with no
-uniform margin, so the bound `100 E_*` of Boussinesq is not available for coefficients that are
-larger by `O(δ)`. At the level `(133/100) E_*` the corrections are absorbed for small `δ` and
-large `ν`, and (D.18) at that level gives `|Ŵ₂| < 133 E_*` on the quadrant. With
-`|W₁| ≤ 67 E_{4,m}` this keeps `|W| < 200 E_*` of Theorem 5.
+(5.84). The order-zero mode check `SpaceTimeBounds.orderZero_lt` is a strict inequality at each
+point of the quadrant, with no uniform margin, so the bound `100 E_*` of Boussinesq is not available
+for coefficients that are larger by `O(δ)`. At the level `(133/100) E_*` the corrections are
+absorbed for small `δ` and large `ν`, and `FiniteRankData.abs_duhamelSum_lt` gives `|Ŵ₂| < 133 E_*`
+on the quadrant. With `|W₁| ≤ 67 E_{4,m}` this keeps `|W| < 200 E_*` of the Lean Theorem 5 (printed
+`201 E_*`).
 
 For the Lipschitz bound take a separated representation `F̂_m(τ) = ∑_k φ_{mk}(τ) G_{mk}` of the
 modes. Then `ω̂₂(t) = ∑_{m,k} (∫₀ᵗ b_m(s) φ_{mk}(t - s) ds) ω_{mk}`. The time coefficients
@@ -58,14 +59,14 @@ of time.
 
 ## Main results
 
-* `FiniteRankBound P D χ ν₂ ν₁` (a definition): for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, bootstrap history
+* `FiniteRankBound P D B χ ν₂ ν₁` (a definition): for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, bootstrap history
   and time `t` of its horizon, under `E_{4,m} < E_*` on `[0, t]` and (6.91) on `[0, t)`, every
   component of `Ŵ₂(t)` is below `133 E_*` on the quadrant.
 * `exists_finiteRankBound`: `FiniteRankBound` holds from some threshold `ν₁' ≥ ν₁` on (all
-  profiles with `P.Spec`, all data and budgets with the bundle and the vorticity budgets of the
-  modes, all bootstrap histories, given the residual-jet estimate; the threshold exists and is
+  profiles with `P.Spec`, all data and budgets with the bundle, all bootstrap histories, given
+  the residual-jet estimate; the threshold exists and is
   chosen before `ν`, `δ`, the history and the time).
-* `FiniteRankLipschitz P D χ ν₂ ν₁` (a definition) and `exists_finiteRankLipschitz`: for every
+* `FiniteRankLipschitz P D B χ ν₂ ν₁` (a definition) and `exists_finiteRankLipschitz`: for every
   radius `R` and time `T'` there is `L` with `|ω̂₂(t, x) - ω̂₂(t, z)| ≤ L |x - z|` for
   `|x|, |z| ≤ R` and `t ≤ T'`, under the same bootstrap assumption (all profiles with `P.Spec`,
   all data and budgets with the bundle, all supported histories; `L` and the threshold exist and
@@ -75,15 +76,14 @@ of time.
   data and budgets with the bundle, all supported histories; `K` and the threshold exist and are
   chosen before `ν`, `δ`, the history and the time).
 * `exists_abs_coefficient_le_of_bootstrap`: at such a time `|u_x(φ₁)(0)| ≤ μ₅ E_* + K δ` and
-  `|aᵢ(Ω(ω₁))| ≤ cᵢ (E_* + K δ)`, the group bounds of (5.88) up to `O(δ)` (the same scope).
+  `|aᵢ(Ω(ω₁))| ≤ cᵢ (E_* + K δ)`, the group bounds of (5.89) up to `O(δ)` (the same scope).
 * `energy₃_vorticity_le_modifiedEnergy₄`: `E₃(ω₁, 0, 0) ≤ E_{4,m}(W₁, W)` (all states, all `ν`).
-* `abs_strainAtOrigin_le_of_modifiedEnergy₄`: (5.81) for `E_{4,m}`, `|c_ω(ω₁)| ≤ μ₅ E` (all data
+* `abs_strainAtOrigin_le_of_modifiedEnergy₄`: (5.82) for `E_{4,m}`, `|c_ω(ω₁)| ≤ μ₅ E` (all data
   and budgets with the bundle, all states with `E_{4,m}(W₁, W) ≤ E` and an integrable strain
   integrand).
-* `SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_le` and
-  `SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_lt`: (5.83) for the perturbation at a
-  time with `E_{4,m} ≤ E_*`, in the sharp form and with the coefficients `γ_k` (all supported
-  histories).
+* `SplitHistory.abs_nonlinearFunctional_le` and `SplitHistory.abs_nonlinearFunctional_lt`: (5.84)
+  for the two nonlinear modes of the perturbation at a time with `E_{4,m} ≤ E_*`, in the sharp
+  form and with the coefficients `γ_k` (all split histories).
 
 `FiniteRankBound.mono` and `FiniteRankLipschitz.mono` enlarge the threshold. The lemmas
 `abs_omega_le_div_strainWeight_of_modifiedEnergy₄`, `runningMax_mono` and
@@ -96,8 +96,8 @@ The split, the coefficients `SplitHistory.coefficient` and the histories are tho
 apply `exists_abs_rescaledStrain_sub_strainAtOrigin_le` (`Velocity/StrainComparison.lean`) and
 `exists_sourceNorm_mainSource_sub_le` (`Velocity/MainTermsNorm.lean`) to `ω₁` in the weighted
 class (`SplitHistory.IsSupportedHistory.remainder_omega_mem_weighted`, `FiniteRankVorticity.lean`).
-The bound (5.81) is `StrainCertificates.abs_strainAtOrigin_le_of_bounds`
-(`BoussinesqBlowup/Boundary/Stability/StrainForcing.lean`) and the sharp form of (5.83) is
+The bound (5.82) is `StrainBounds.abs_strainAtOrigin_le_of_bounds`
+(`BoussinesqBlowup/Boundary/Stability/StrainForcing.lean`) and the sharp form of (5.84) is
 `abs_nonlinearFunctional_le_of_scalar` (`BoussinesqBlowup/Boundary/Stability/NonlinearModes.lean`),
 both with the scalar components of `E_{4,m}` (`abs_scalarFunctional_le_of_modifiedEnergy₄`,
 `Bootstrap.lean`). `exists_finiteRankBound` uses `exists_modesEstimate` (`NonlinearModes.lean`)
@@ -120,9 +120,8 @@ and `exists_abs_coefficient_le_of_bootstrap`, which `exists_abs_coefficient_le_m
 `FarXiLinear.lean`, `OnePointBounds.lean`, `PlanarTables.lean`, `PlanarTail.lean` and
 `TwoPointBounds.lean`, and `abs_strainAtOrigin_le_of_modifiedEnergy₄` in `ScalarBounds.lean` and
 `StrainForcingEstimate.lean`. `exists_modifiedEnergy₄_lt_of_certificates`
-(`NonlinearStability.lean`) uses `SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_le` and
-`runningMax_mono`. No other module uses
-`SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_lt`.
+(`NonlinearStability.lean`) uses `runningMax_mono`. No other module uses
+`SplitHistory.abs_nonlinearFunctional_le` or `SplitHistory.abs_nonlinearFunctional_lt`.
 
 `SplitHistory.exists_finiteRankPart_iteratedFDeriv_le` (`FiniteRankSpan.lean`) bounds the
 derivatives of `Ŵ₂` through order four on the closed upper half-plane, uniformly in time, by a
@@ -131,18 +130,16 @@ different argument. The closing uses the Lipschitz bound of this module.
 ## What stays open
 
 `P.Spec` and the bundle `Certificates P D B` are hypotheses. `exists_finiteRankBound` also takes
-the vorticity budgets of the modes (`ModeVorticityCertificates`, the field `modeVorticity` of
-`CylinderCertificates`) and the residual-jet estimate `ResidualJetEstimate`; the latter is proved
-by `residualJetEstimate_of_identity` (`ResidualJets.lean`) with
-`residualJetIdentity_of_certificates` (`JetIdentity.lean`), and `exists_closing_of_certificates`
-supplies it. The constants `K`, `L` and the thresholds are not computed. The sup bound is
-`133 E_*` and not the `100 E_*` of (D.18), because the margin of (D.18) is not uniform. The
-Lipschitz constant depends on the time bound `T'`.
+the residual-jet estimate `ResidualJetEstimate`; it is proved by `residualJetEstimate_of_identity`
+(`ResidualJets.lean`) with `residualJetIdentity_of_certificates` (`JetIdentity.lean`), and
+`exists_closing_of_certificates` supplies it. The constants `K`, `L` and the thresholds are not
+computed. The sup bound is `133 E_*` and not the `100 E_*` of (D.18), because the margin of (D.18)
+is not uniform. The Lipschitz constant depends on the time bound `T'`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.89)-(6.92) and Section 6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.89)-(6.92) and Section 6.5.
 -/
 
 @[expose] public noncomputable section
@@ -163,7 +160,7 @@ variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-- **`E₃(ω₁, 0, 0) ≤ E_{4,m}(W₁, W)`** for all states `W₁`, `W` and all `ν`. It matters because
 the functionals of the velocity approximation are bounded by `cᵢ E₃(ω₁, 0, 0)`
-(`VelocityCertificates.functional_le`), so a bound of `E_{4,m}` bounds them. Proof: the
+(the theorem `VelocityCertificates.functional_le`), so a bound of `E_{4,m}` bounds them. Proof: the
 components of `E₃` of the vorticity part are the components of index `0` of `E_{4,m}` (the
 decaying and growing weights, the Hölder seminorm with `μ_{h,1} = τ₁⁻¹` and the axis term), and
 the others vanish. -/
@@ -239,10 +236,10 @@ theorem abs_omega_le_div_strainWeight_of_modifiedEnergy₄ {ν E : ℝ} {W₁ W 
   have hμ : (0 : ℝ) ≤ growScale 0 := by norm_num [growScale]
   exact max_le h1 (by nlinarith [abs_nonneg (W₁.omega y)])
 
-/-- **Part I (5.81) for `E_{4,m}`**: `|c_ω(ω₁)| ≤ μ₅ E` from `E_{4,m}(W₁, W) ≤ E`, the strain
+/-- **Part I (5.82) for `E_{4,m}`**: `|c_ω(ω₁)| ≤ μ₅ E` from `E_{4,m}(W₁, W) ≤ E`, the strain
 certificates of the bundle and the integrability of `f_* ω₁`. It bounds the Boussinesq strain of
 `ω₁`, with which the coefficient of the strain mode of the Euler split is compared. Proof:
-`StrainCertificates.abs_strainAtOrigin_le_of_bounds` with its two inputs from `E_{4,m}`, the
+`StrainBounds.abs_strainAtOrigin_le_of_bounds` with its two inputs from `E_{4,m}`, the
 scalar component `|c_ω(ω₁ χ_ode)| ≤ μ₅₁ E` and the pointwise bound `|ω₁| ≤ E / φ_{M,1}`. -/
 theorem abs_strainAtOrigin_le_of_modifiedEnergy₄ (C : Certificates P D B) {ν E : ℝ}
     {W₁ W : PerturbationState} (hE0 : 0 ≤ E) (hE : modifiedEnergy₄ ν W₁ W ≤ ENNReal.ofReal E)
@@ -383,9 +380,9 @@ theorem exists_remainder_comparison (hP : P.Spec) (C : Certificates P D B)
 bundle there are `K ≥ 0` and `ν₁' ≥ ν₁` such that for `ν ≥ ν₁'`, `δ ≤ ν₁'⁻¹`, every supported
 history and every time `s` of its horizon with `E_{4,m}(s) ≤ E_*`, the strain coefficient obeys
 `|u_x(φ₁)(0)| ≤ μ₅ E_* + K δ` and the coefficients of the velocity approximation
-`|aᵢ(Ω(ω₁))| ≤ cᵢ (E_* + K δ)`: the group bounds of Part I (5.88) up to `O(δ)`. The bound
+`|aᵢ(Ω(ω₁))| ≤ cᵢ (E_* + K δ)`: the group bounds of Part I (5.89) up to `O(δ)`. The bound
 `|Ŵ₂| < 133 E_*` and the scalar bounds of `ScalarBounds.lean` use it. Proof: the comparisons of
-`exists_remainder_comparison`, the bound (5.81) of `c_ω(ω₁)`
+`exists_remainder_comparison`, the bound (5.82) of `c_ω(ω₁)`
 (`abs_strainAtOrigin_le_of_modifiedEnergy₄`) and `|aᵢ(ω₁)| ≤ cᵢ E₃(ω₁, 0, 0) ≤ cᵢ E_*`. -/
 theorem exists_abs_coefficient_le_of_bootstrap (hP : P.Spec) (C : Certificates P D B)
     {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
@@ -432,7 +429,7 @@ theorem exists_abs_coefficient_le_of_bootstrap (hP : P.Spec) (C : Certificates P
         rw [h0, abs_zero, mul_zero]
         exact mul_nonneg (by positivity)
           (Set.indicator_nonneg (fun z _ ↦ inv_nonneg.2 (norm_nonneg z)) y)
-    -- (5.81) for `c_ω(ω₁)` and the comparison with the 3D strain
+    -- (5.82) for `c_ω(ω₁)` and the comparison with the 3D strain
     have h2 := abs_strainAtOrigin_le_of_modifiedEnergy₄ C hE0 hEs' hint
     have h5 := abs_sub_abs_le_abs_sub (rescaledStrain (S.scale s) (S.remainderStream s))
       (strainAtOrigin ω₁)
@@ -456,59 +453,50 @@ theorem exists_abs_coefficient_le_of_bootstrap (hP : P.Spec) (C : Certificates P
 
 /-! ### The bound of `Ŵ₂` -/
 
-/-- **(5.83) for the perturbation of a supported history under `E_{4,m} ≤ E_*`**, sharp form:
-the coefficients of the nonlinear modes of the Boussinesq form obey
-`|a_nl,k(W(s))| ≤ μ_k μ₆ E_*² + |∂²F̄_k(0)|` (`FrozenProfile.nonlinearModeProduct`).
-`exists_modifiedEnergy₄_lt_of_certificates` uses this form to put the Euler coefficients of the
-nonlinear modes below `γ_k E_*`. Proof: `abs_nonlinearFunctional_le_of_scalar`; the scalar
-components of `E_{4,m}` give `|c_ω(ω)| ≤ μ₆ E_*`, `|η_xy(0)| ≤ μ₇ E_*`, `|ω_xy(0)| ≤ μ₈ E_*`, and
-`ξ_xx(0) = η_xy(0)`. -/
-theorem SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_le (hP : P.Spec)
-    {χ : ℝ → ℝ} {ν ν₂ δ : ℝ} {S : SplitHistory}
-    (hS : S.IsSupportedHistory P D χ ν ν₂ δ) {s : ℝ} (hs : s ∈ Icc 0 S.horizon)
-    (hE : S.energy P χ ν s ≤ ENNReal.ofReal energyThreshold) (k : Fin 3) :
-    |P.nonlinearFunctional (S.perturbation P χ ν s) k| ≤ P.nonlinearModeProduct k := by
-  obtain ⟨_, k', _, _, _, T, hA, hT₀⟩ := hS.admissible
-  have hs' := Icc_subset_lifeSpan hT₀ hs
-  have hk := hA.order
-  have hθ : ContDiff ℝ 2 fun y ↦ S.sol.temperature y s :=
-    ((hA.slices s hs').2.1).of_le (by exact_mod_cast (show 2 ≤ k' + 1 by omega))
+/-- **(5.84) for the perturbation of a split history at a time with `E_{4,m} ≤ E_*`**, sharp
+form: the coefficients of the two nonlinear modes of the Boussinesq form obey
+`|a_nl,k(W(s))| ≤ μ_k μ₆ E_*² + |∂_xy F̄_k(0)|` (`FrozenProfile.nonlinearModeProduct`). Proof:
+`abs_nonlinearFunctional_le_of_scalar`; the scalar components of `E_{4,m}` give
+`|c_ω(ω)| ≤ μ₆ E_*`, `|η_xy(0)| ≤ μ₇ E_*` and `|ω_xy(0)| ≤ μ₈ E_*`. -/
+theorem SplitHistory.abs_nonlinearFunctional_le {χ : ℝ → ℝ} {ν : ℝ} (S : SplitHistory)
+    {s : ℝ} (hE : S.energy P χ ν s ≤ ENNReal.ofReal energyThreshold) (k : Fin 2) :
+    |P.nonlinearFunctional (S.perturbation P χ ν s) k.castSucc| ≤ P.nonlinearModeProduct k := by
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have h := abs_scalarFunctional_le_of_modifiedEnergy₄ hE0 hE
   exact abs_nonlinearFunctional_le_of_scalar hE0 le_rfl
     (by simpa [scalarFunctional] using h 2) (by simpa [scalarFunctional] using h 4)
-    (by simpa [scalarFunctional] using h 5) (S.xxDerivAtOrigin_perturbation_xi hP hA.cutoff hθ) k
+    (by simpa [scalarFunctional] using h 5) k
 
-/-- **(5.83) for the perturbation of a supported history under `E_{4,m} ≤ E_*`**: the
-coefficients of the nonlinear modes of the Boussinesq form obey `|a_nl,k(W(s))| < γ_k E_*` with
-the coefficients `γ_k` of the scalar certificates. It is the Boussinesq bound with which
+/-- **(5.84) for the perturbation of a split history at a time with `E_{4,m} ≤ E_*`**: the
+coefficients of the two nonlinear modes of the Boussinesq form obey `|a_nl,k(W(s))| < γ_k E_*`
+with the coefficients `γ_k` of the scalar certificates. It is the Boussinesq bound with which
 `exists_finiteRankBound` compares the Euler coefficients of the nonlinear modes. Proof:
-`IsSupportedHistory.abs_nonlinearFunctional_le` and `ScalarCertificates.nonlinearModeProduct_lt`. -/
-theorem SplitHistory.IsSupportedHistory.abs_nonlinearFunctional_lt (hP : P.Spec)
-    (C : Certificates P D B) {χ : ℝ → ℝ} {ν ν₂ δ : ℝ} {S : SplitHistory}
-    (hS : S.IsSupportedHistory P D χ ν ν₂ δ) {s : ℝ} (hs : s ∈ Icc 0 S.horizon)
-    (hE : S.energy P χ ν s ≤ ENNReal.ofReal energyThreshold) (k : Fin 3) :
-    |P.nonlinearFunctional (S.perturbation P χ ν s) k| <
+`SplitHistory.abs_nonlinearFunctional_le` and `ScalarCertificates.nonlinearModeProduct_lt`. -/
+theorem SplitHistory.abs_nonlinearFunctional_lt (C : Certificates P D B) {χ : ℝ → ℝ} {ν : ℝ}
+    (S : SplitHistory) {s : ℝ} (hE : S.energy P χ ν s ≤ ENNReal.ofReal energyThreshold)
+    (k : Fin 2) :
+    |P.nonlinearFunctional (S.perturbation P χ ν s) k.castSucc| <
       B.scalar.nonlinearMode k * energyThreshold :=
-  (hS.abs_nonlinearFunctional_le hP hs hE k).trans_lt (C.scalar.nonlinearModeProduct_lt k)
+  (S.abs_nonlinearFunctional_le hE k).trans_lt (C.scalar.nonlinearModeProduct_lt k)
 
-/-- **The pointwise bound of the finite-rank part**, the Euler form of Part I (5.123) and (D.18),
+/-- **The pointwise bound of the finite-rank part**, the Euler form of Part I (5.124) and (D.18),
 with the threshold `ν₁` fixed before `ν`: for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, bootstrap history and
 time `t` of its horizon under the bootstrap assumption `E_{4,m} < E_*` on `[0, t]` and (6.91) on
 `[0, t)`, every component of `Ŵ₂(t)` is below `133 E_*` on the quadrant. The closing takes it as
 a hypothesis for the closeness to the profile
 (`SplitHistory.IsBootstrapHistory.exists_abs_perturbation_le`), and `exists_finiteRankBound`
 proves it. -/
-def FiniteRankBound (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ ν₁ : ℝ) : Prop :=
+def FiniteRankBound (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ ν₁ : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
     ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       ∀ j, ∀ x ∈ quadrant,
         |(S.finiteRankPart P D χ ν t).component j x| < 133 * energyThreshold
 
 /-- The pointwise bound for a larger threshold. -/
-theorem FiniteRankBound.mono {χ : ℝ → ℝ} {ν₂ ν₁ ν₁' : ℝ} (h : FiniteRankBound P D χ ν₂ ν₁)
-    (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') : FiniteRankBound P D χ ν₂ ν₁' :=
+theorem FiniteRankBound.mono {χ : ℝ → ℝ} {ν₂ ν₁ ν₁' : ℝ} (h : FiniteRankBound P D B χ ν₂ ν₁)
+    (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') : FiniteRankBound P D B χ ν₂ ν₁' :=
   fun ν hν δ hδ ↦ h ν (hle.trans hν) δ (hδ.trans (inv_anti₀ hν₁ hle))
 
 /-- `runningMax f` is monotone. -/
@@ -516,27 +504,27 @@ theorem runningMax_mono {f : ℝ → ℝ≥0∞} {s t : ℝ} (hst : s ≤ t) :
     runningMax f s ≤ runningMax f t :=
   iSup₂_le fun r hr ↦ le_iSup₂ (f := fun r (_ : r ∈ Icc 0 t) ↦ f r) r ⟨hr.1, hr.2.trans hst⟩
 
-/-- **`|Ŵ₂| < 133 E_*`** (`FiniteRankBound`), from `P.Spec`, the certificate bundle, the
-vorticity budgets of the modes and the residual-jet estimate, for some threshold `ν₁' ≥ ν₁`. With
-`|W₁| ≤ 67 E_{4,m}` it gives the closeness `|W| < 200 E_*` of Theorem 5 in the closing. Proof: the
-coefficients of the split obey the group bounds of (5.88) at the level `(133/100) E_*`. The strain
+/-- **`|Ŵ₂| < 133 E_*`** (`FiniteRankBound`), from `P.Spec`, the certificate bundle and the
+residual-jet estimate, for some threshold `ν₁' ≥ ν₁`. With
+`|W₁| ≤ 67 E_{4,m}` it gives the closeness `|W| < 200 E_*` of the Lean Theorem 5 in the closing.
+Proof: the coefficients of the split obey the group bounds of (5.89) at the level `(133/100) E_*`.
+The strain
 and the velocity modes are within `K δ ≤ (33/100) E_*` of the Boussinesq group bounds
 (`exists_abs_coefficient_le_of_bootstrap`); the nonlinear modes are within `C_M (δ + ν^{-γ})` of
-`a_nl,k(W)` (`exists_modesEstimate`), which is below `γ_k E_*` by (5.83), and
+`a_nl,k(W)` (`exists_modesEstimate`), which is below `γ_k E_*` by (5.84), and
 `C_M (δ + ν^{-γ}) ≤ (33/100) γ_min E_*`. Then (D.18) at that level
 (`FiniteRankData.abs_duhamelSum_lt_of_bounds`) gives `|Ŵ₂| < 100 · (133/100) E_*`. -/
-theorem exists_finiteRankBound (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ C₃ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)
-    (hγ : 0 < γ) (hR : ResidualJetEstimate P D χ ν₂ C₃ ν₁ γ) :
-    ∃ ν₁', ν₁ ≤ ν₁' ∧ FiniteRankBound P D χ ν₂ ν₁' := by
+theorem exists_finiteRankBound (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
+    {ν₂ C₃ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)
+    (hγ : 0 < γ) (hR : ResidualJetEstimate P D B χ ν₂ C₃ ν₁ γ) :
+    ∃ ν₁', ν₁ ≤ ν₁' ∧ FiniteRankBound P D B χ ν₂ ν₁' := by
   obtain ⟨K, ν₁', hK0, hν₁', hK⟩ := exists_abs_coefficient_le_of_bootstrap hP C (χ := χ)
     (ν₂ := ν₂) hν₁
-  obtain ⟨CM, νM, hCM, hνM, hModes⟩ := exists_modesEstimate hP C hV hν₁ hR
+  obtain ⟨CM, νM, hCM, hνM, hModes⟩ := exists_modesEstimate hP C hν₁ hR
   set E : ℝ := (energyThreshold : ℝ) with hEdef
   have hE0 : 0 < E := by rw [hEdef]; norm_num [energyThreshold]
-  -- the smallest of the coefficients `γ_k` of the nonlinear modes; it is positive
-  set g := min (min (B.scalar.nonlinearMode 0) (B.scalar.nonlinearMode 1))
-    (B.scalar.nonlinearMode 2) with hg
+  -- the smaller of the coefficients `γ_k` of the two nonlinear modes; it is positive
+  set g := min (B.scalar.nonlinearMode 0) (B.scalar.nonlinearMode 1) with hg
   have hγk : ∀ k, 0 < B.scalar.nonlinearMode k := by
     intro k
     fin_cases k
@@ -550,17 +538,11 @@ theorem exists_finiteRankBound (hP : P.Spec) (C : Certificates P D B) {bV : D.Mo
         add_nonneg (by norm_num [scalarScale, energyThreshold]) (abs_nonneg _)
       have : 0 < B.scalar.nonlinearMode 1 * E := hl.trans_lt C.scalar.nonlinearMode_theta
       exact (mul_pos_iff_of_pos_right hE0).1 this
-    · have hl : (0 : ℝ) ≤ scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-          |xxDerivAtOrigin P.residual.xi| :=
-        add_nonneg (by norm_num [scalarScale, energyThreshold]) (abs_nonneg _)
-      have : 0 < B.scalar.nonlinearMode 2 * E := hl.trans_lt C.scalar.nonlinearMode_xi
-      exact (mul_pos_iff_of_pos_right hE0).1 this
-  have hg0 : 0 < g := lt_min (lt_min (hγk 0) (hγk 1)) (hγk 2)
+  have hg0 : 0 < g := lt_min (hγk 0) (hγk 1)
   have hgk : ∀ k, g ≤ B.scalar.nonlinearMode k := by
     intro k
     fin_cases k
-    · exact (min_le_left _ _).trans (min_le_left _ _)
-    · exact (min_le_left _ _).trans (min_le_right _ _)
+    · exact min_le_left _ _
     · exact min_le_right _ _
   -- the thresholds
   set q := 33 / 100 * E * min 1 g / (2 * (K + CM + 1)) with hq
@@ -631,9 +613,9 @@ theorem exists_finiteRankBound (hP : P.Spec) (C : Certificates P D B) {bV : D.Mo
     have hsH : s ∈ Icc 0 S.horizon := ⟨hs.1, hs.2.trans ht.2⟩
     have hm := hModes ν hνM' δ hδM S hS s hsH ((runningMax_mono hs.2).trans_lt hrun)
       (fun r hr k ↦ hmode r ⟨hr.1, hr.2.trans_le hs.2⟩ k) k
-    have hB := hS.toIsSupportedHistory.abs_nonlinearFunctional_lt hP C hsH (hEs s hs) k
+    have hB := S.abs_nonlinearFunctional_lt C (hEs s hs) k
     have htri := abs_sub_abs_le_abs_sub (S.nonlinearCoefficient P χ ν k s)
-      (P.nonlinearFunctional (S.perturbation P χ ν s) k)
+      (P.nonlinearFunctional (S.perturbation P χ ν s) k.castSucc)
     change |S.nonlinearCoefficient P χ ν k s| ≤ _
     have hgk' := mul_le_mul_of_nonneg_left (hgk k) (by positivity : (0 : ℝ) ≤ 33 / 100 * E)
     nlinarith
@@ -673,20 +655,20 @@ bootstrap assumption `E_{4,m} < E_*` on `[0, t]` and (6.91) on `[0, t)`,
 with the Hölder bound of `ω₁` from the energy it bounds `ω - ω̄₀` in `C^{1/2}` on bounded sets,
 uniformly on a finite life span, as the continuation alternative needs.
 `exists_finiteRankLipschitz` proves it. -/
-def FiniteRankLipschitz (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ ν₁ : ℝ) :
-    Prop :=
+def FiniteRankLipschitz (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ ν₁ : ℝ) : Prop :=
   ∀ R T' : ℝ, ∃ L, 0 ≤ L ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
     ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon, t ≤ T' →
       runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       ∀ x z : ℝ^2, ‖x‖ ≤ R → ‖z‖ ≤ R →
         |(S.finiteRankPart P D χ ν t).omega x - (S.finiteRankPart P D χ ν t).omega z| ≤
           L * ‖x - z‖
 
 /-- The Lipschitz bound for a larger threshold. -/
 theorem FiniteRankLipschitz.mono {χ : ℝ → ℝ} {ν₂ ν₁ ν₁' : ℝ}
-    (h : FiniteRankLipschitz P D χ ν₂ ν₁) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
-    FiniteRankLipschitz P D χ ν₂ ν₁' := fun R T' ↦ by
+    (h : FiniteRankLipschitz P D B χ ν₂ ν₁) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
+    FiniteRankLipschitz P D B χ ν₂ ν₁' := fun R T' ↦ by
   obtain ⟨L, hL0, hL⟩ := h R T'
   exact ⟨L, hL0, fun ν hν δ hδ ↦ hL ν (hle.trans hν) δ (hδ.trans (inv_anti₀ hν₁ hle))⟩
 
@@ -698,7 +680,7 @@ vorticities, which are Lipschitz on balls. Its coefficients are the time integra
 coefficients of the split, `|b_m| ≤ A_m` by `exists_abs_coefficient_le`, against the time
 coefficients of the representation, which are bounded on `[0, T']`. -/
 theorem exists_finiteRankLipschitz (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
-    {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) : ∃ ν₁', ν₁ ≤ ν₁' ∧ FiniteRankLipschitz P D χ ν₂ ν₁' := by
+    {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) : ∃ ν₁', ν₁ ≤ ν₁' ∧ FiniteRankLipschitz P D B χ ν₂ ν₁' := by
   obtain ⟨R₀, hfield, -, -, -⟩ := C.separated.exists_separated
   obtain ⟨A, ν₁', hA0, hν₁', hA⟩ := exists_abs_coefficient_le hP C (χ := χ) (ν₂ := ν₂) hν₁
   refine ⟨ν₁', hν₁', fun R T' ↦ ?_⟩

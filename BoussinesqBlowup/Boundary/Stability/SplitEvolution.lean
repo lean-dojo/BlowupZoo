@@ -19,7 +19,7 @@ import PDE.Analysis.Evolution.FiniteRankResponse.Discontinuous
 
 Is the part `W₁` of the perturbation regular enough in space and time to be followed along
 characteristics, and which equation does it solve there? This module proves the regularity of
-`W₁` along a split of an admissible history and the modified system (5.103) with right time
+`W₁` along a split of an admissible history and the modified system (5.104) with right time
 derivatives (step 3 of the outline, the energy; question `bb-steps`).
 
 ## The idea
@@ -29,7 +29,7 @@ on the open upper half-plane, the total state minus the profile minus the finite
 `Ŵ₂(t) = ∑_{m,k} C_{mk}(t) G_{mk}` of the separated representation, whose coefficients
 `C_{mk}(t) = ∫₀ᵗ a_m(r) φ_{mk}(t - r) dr` have right derivatives at every time, the stopping
 times included. This gives the regularity that the characteristic forms of the components of
-`E₄` use, and the modified system (5.103) with right time derivatives at every `t ∈ (0, T₀)`.
+`E₄` use, and the modified system (5.104) with right time derivatives at every `t ∈ (0, T₀)`.
 
 The equation is the difference of two equations: the perturbation system for `W` and the equation
 (4.21b) of `Ŵ₂`, both with right time derivatives. The algebra of
@@ -52,7 +52,7 @@ decays, so that `ω₁` is a decaying vorticity.
   the bundle).
 * `SplitHistory.IsSplit.streamStrain_remainderStream`: the strain of `ψ - Ψ̂₂` is `c_ω(ω₁)`, the
   hypothesis `hs₁` of the modified system (the same scope).
-* `SplitHistory.IsSplit.hasDerivWithinAt_remainder`: **the modified system (5.103) from the
+* `SplitHistory.IsSplit.hasDerivWithinAt_remainder`: **the modified system (5.104) from the
   right** at every `t ∈ (0, T₀)` and every point of the open upper half-plane (the same scope).
 
 ## Relations
@@ -81,7 +81,7 @@ upper half-plane only.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.19)-(4.21) and (5.103).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.19)-(4.21) and (5.104).
 -/
 
 @[expose] public noncomputable section
@@ -281,7 +281,7 @@ theorem streamStrain_remainderStream (hS : S.IsSplit) (hP : P.Spec) (C : Certifi
   exact hst.stream.streamStrain_eq_of_decay
     (isDecayingVorticity_of_decay hω hst.odd hβ hdecay)
 
-/-- **The modified system (5.103) from the right** along a split of an admissible history: at
+/-- **The modified system (5.104) from the right** along a split of an admissible history: at
 every `t ∈ (0, T₀)` and every point of the open upper half-plane, the component `W₁ⱼ` has the
 right time derivative `-(c̄_l x + ū^N)·∇W₁ⱼ + d^N_j W₁ⱼ + Gⱼ`, with the forcing `Gⱼ`
 (`FrozenProfile.modifiedForcing`) of the split, the stopping times included. Every equation of
@@ -317,7 +317,8 @@ theorem hasDerivWithinAt_remainder (hS : S.IsSplit) (hP : P.Spec) (C : Certifica
   have hid := hP.finiteRankRemainderDeriv_eq R h.solution ht.le hc htL (hS.eq_sub t htI)
     ((h.contDiff_temperature htL).of_le (by norm_num)).contDiffOn hW₂ hψ₂
     (hS.streamStrain_remainderStream hP C h hT₀ htI) hP.streamStrain_poissonErrorRemainderStream
-    hx j
+    (hP.nonlinearFunctional_perturbation_group (h.contDiff_vorticity htL)
+      (h.contDiff_temperature htL)) hx j
   exact h1.congr_deriv (hid.trans (by simp only [FrozenProfile.modifiedForcing, add_assoc]; rfl))
 
 end SplitHistory.IsSplit

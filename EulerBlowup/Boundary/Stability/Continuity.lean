@@ -31,7 +31,7 @@ For the normalized rescaling of a solution `P` of the physical system near the w
   and a bound of the velocity on the half-disk of radius `1/(4 C_l)` over a compact interval of
   times keeps `C_l (1 + S) < m` on `[σ₁, σ₀ + h]`, with `h` uniform for `σ₁` near `σ₀`;
 * the support control with the constants of the bootstrap: on `[0, t₀)`, Assumption 1' and the
-  sublinear growth (6.115) of the velocity give
+  sublinear growth (6.116) of the velocity give
   `C_l (1 + S) ≤ ((1 + S(0))^δ_u + A / c)^(1/δ_u) C₀`, which is at most `m/2` by the choice of
   `C₀`;
 * the flow on the circle `|x| = ν/2` is continuous in time, since there the rescaled velocity is
@@ -371,7 +371,7 @@ theorem exists_scale_mul_lt_of_le_half {k : ℕ} {α : ℝ≥0} (hslices : HasWa
     _ < m := by linarith
 
 /-- **The support control with the constants of the bootstrap** (Part I, Section 6.5): on
-`[0, t₀)`, Assumption 1' (so the a priori support radius `4⁻⁶ / C_l`) and the growth (6.115)
+`[0, t₀)`, Assumption 1' (so the a priori support radius `4⁻⁶ / C_l`) and the growth (6.116)
 give `C_l (1 + S) ≤ ((1 + S(0))^δ_u + A / c)^(1/δ_u) C₀`, which is at most `m/2` by the choice
 of `C₀`. So Assumption 1' with the margin `m` improves to the margin `m/2` while the velocity
 grows sublinearly. Proof: `scale_mul_one_add_supportSize_le_of_bootstrap` with a ball cutoff

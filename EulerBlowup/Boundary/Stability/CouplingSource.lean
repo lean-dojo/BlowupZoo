@@ -126,7 +126,7 @@ a comparison time has a truncation cutoff, and without one the statement is empt
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.42), (6.59)-(6.62),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.42), (6.59)-(6.62),
   Sections 6.4.4 and 6.4.9.
 -/
 
@@ -189,6 +189,30 @@ theorem sourceAdvection_omega_eq (Q : (ℝ^2 → ℝ) × (ℝ^2 → ℝ)) (ψ : 
         strainFreeVelocity ψ .v y * (∂[(1 : Fin 2)] Q.1) y :=
   (transportTerm_eventuallyEq _ _ _ hy).self_of_nhds
 
+/-- The coordinate derivative of temperature transport is the sum of four Leibniz terms. -/
+theorem partialDeriv_temperatureTransport (h : IsSource f M) (j : Fin 2)
+    (Q : (ℝ^2 → ℝ) × (ℝ^2 → ℝ)) {y : ℝ^2}
+    (hy : y ∈ upperHalfPlane) (hQ : ContDiffAt ℝ 2 Q.2 y) :
+    (∂[j] (transportTerm (strainFreeVelocity (GreenFunction.quadrantPotential f) .u)
+      (strainFreeVelocity (GreenFunction.quadrantPotential f) .v) Q.2)) y =
+      (∂[j] (strainFreeVelocity (GreenFunction.quadrantPotential f) .u)) y *
+          (∂[(0 : Fin 2)] Q.2) y +
+        strainFreeVelocity (GreenFunction.quadrantPotential f) .u y *
+          (∂[j] (∂[(0 : Fin 2)] Q.2)) y +
+        (∂[j] (strainFreeVelocity (GreenFunction.quadrantPotential f) .v)) y *
+          (∂[(1 : Fin 2)] Q.2) y +
+        strainFreeVelocity (GreenFunction.quadrantPotential f) .v y *
+          (∂[j] (∂[(1 : Fin 2)] Q.2)) y := by
+  obtain ⟨hU, hV⟩ := h.differentiableAt_strainFreeVelocity hy
+  have hd : ∀ k : Fin 2, DifferentiableAt ℝ (∂[k] Q.2) y := fun k ↦
+    (hQ.partialDeriv k (k := 1) (by norm_num)).differentiableAt (by norm_num)
+  rw [partialDeriv_congr_nhds j (transportTerm_eventuallyEq _ _ _ hy),
+    partialDeriv_add (f := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f) .u z *
+      (∂[(0 : Fin 2)] Q.2) z) (g := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f)
+      .v z * (∂[(1 : Fin 2)] Q.2) z) (hU.mul (hd 0)) (hV.mul (hd 1)), partialDeriv_mul hU (hd 0),
+    partialDeriv_mul hV (hd 1)]
+  ring
+
 /-- **The `η` component of the transport**: `∂ₓũ₀ ∂ₓθ̄₀ + ũ₀ ∂ₓ²θ̄₀ + ∂ₓũ₁ ∂ᵧθ̄₀ + ũ₁ ∂ₓ∂ᵧθ̄₀`
 on the open upper half-plane, for the stream of an `X₁` source and a pair `Q` whose second
 component is `C²` at the point. The near and the far bounds of the transport are bounds of these
@@ -204,17 +228,8 @@ theorem sourceAdvection_eta_eq (h : IsSource f M) (Q : (ℝ^2 → ℝ) × (ℝ^2
         (∂[(0 : Fin 2)] (strainFreeVelocity (GreenFunction.quadrantPotential f) .v)) y *
           (∂[(1 : Fin 2)] Q.2) y +
         strainFreeVelocity (GreenFunction.quadrantPotential f) .v y *
-          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] Q.2)) y := by
-  obtain ⟨hU, hV⟩ := h.differentiableAt_strainFreeVelocity hy
-  have hd : ∀ k : Fin 2, DifferentiableAt ℝ (∂[k] Q.2) y := fun k ↦
-    (hQ.partialDeriv k (k := 1) (by norm_num)).differentiableAt (by norm_num)
-  change (∂[(0 : Fin 2)] (transportTerm _ _ Q.2)) y = _
-  rw [partialDeriv_congr_nhds 0 (transportTerm_eventuallyEq _ _ _ hy),
-    partialDeriv_add (f := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f) .u z *
-      (∂[(0 : Fin 2)] Q.2) z) (g := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f)
-      .v z * (∂[(1 : Fin 2)] Q.2) z) (hU.mul (hd 0)) (hV.mul (hd 1)), partialDeriv_mul hU (hd 0),
-    partialDeriv_mul hV (hd 1)]
-  ring
+          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] Q.2)) y :=
+  h.partialDeriv_temperatureTransport 0 Q hy hQ
 
 /-- **The `ξ` component of the transport**: `∂ᵧũ₀ ∂ₓθ̄₀ + ũ₀ ∂ᵧ∂ₓθ̄₀ + ∂ᵧũ₁ ∂ᵧθ̄₀ + ũ₁ ∂ᵧ²θ̄₀`
 on the open upper half-plane, under the hypotheses of the `η` component. Proof: as for the `η`
@@ -229,17 +244,8 @@ theorem sourceAdvection_xi_eq (h : IsSource f M) (Q : (ℝ^2 → ℝ) × (ℝ^2 
         (∂[(1 : Fin 2)] (strainFreeVelocity (GreenFunction.quadrantPotential f) .v)) y *
           (∂[(1 : Fin 2)] Q.2) y +
         strainFreeVelocity (GreenFunction.quadrantPotential f) .v y *
-          (∂[(1 : Fin 2)] (∂[(1 : Fin 2)] Q.2)) y := by
-  obtain ⟨hU, hV⟩ := h.differentiableAt_strainFreeVelocity hy
-  have hd : ∀ k : Fin 2, DifferentiableAt ℝ (∂[k] Q.2) y := fun k ↦
-    (hQ.partialDeriv k (k := 1) (by norm_num)).differentiableAt (by norm_num)
-  change (∂[(1 : Fin 2)] (transportTerm _ _ Q.2)) y = _
-  rw [partialDeriv_congr_nhds 1 (transportTerm_eventuallyEq _ _ _ hy),
-    partialDeriv_add (f := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f) .u z *
-      (∂[(0 : Fin 2)] Q.2) z) (g := fun z ↦ strainFreeVelocity (GreenFunction.quadrantPotential f)
-      .v z * (∂[(1 : Fin 2)] Q.2) z) (hU.mul (hd 0)) (hV.mul (hd 1)), partialDeriv_mul hU (hd 0),
-    partialDeriv_mul hV (hd 1)]
-  ring
+          (∂[(1 : Fin 2)] (∂[(1 : Fin 2)] Q.2)) y :=
+  h.partialDeriv_temperatureTransport 1 Q hy hQ
 
 /-- **The horizontal strain-free velocity vanishes on the axis**: `ũ₀ = -ψ_y + m x₀`, and `ψ_y`
 is odd in `x₀`. The near part of the transport uses it: on the axis the terms with the factor

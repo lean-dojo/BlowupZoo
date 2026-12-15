@@ -6,6 +6,7 @@ Authors: BlowupZoo Team
 
 module
 
+public import BoussinesqBlowup.Boundary.Interfaces.OnePointObservation
 public import BoussinesqBlowup.Boundary.Stability.NonlinearVanishing
 public import BoussinesqBlowup.Boundary.Stability.GrowingWeights
 public import BoussinesqBlowup.Boundary.Interfaces.NonlinearBudget
@@ -36,7 +37,7 @@ weighted modified equation together from its pieces and bound the pieces with th
   weight is `|x₁|^{-1/2}` times a sum of powers of `|x|` plus a sum of powers of `|x|`, with
   nonnegative coefficients.
 * The finite-rank nonlinearity: `|N_{Ŵ₂}| ≤ T(Ũ, Ŵ₂ᵢ) + |c| |Ŵ_{2,i,M}| + (stretching)`, (D.3),
-  lines 5-7, with `T(b, f) = |b₁| |∂ₓf| + |b₂| |∂ᵧf|` ((D.1)), through the split (5.109). Each
+  lines 5-7, with `T(b, f) = |b₁| |∂ₓf| + |b₂| |∂ᵧf|` ((D.1)), through the split (5.110). Each
   factor is bounded by a table: the strain `c = U_x(0)` by a number, the strain-free velocity
   and its gradient, the values and first derivatives of `Ŵ₂`, and `Ŵ_{2,M}`.
 
@@ -62,7 +63,7 @@ weighted modified equation together from its pieces and bound the pieces with th
 ## Relations
 
 The components of the energy are `EnergyComponent` with `energy₄_eq_iSup`
-(`Analysis/EnergyBootstrap.lean`). The split (5.109) is
+(`Analysis/EnergyBootstrap.lean`). The split (5.110) is
 `jetCorrectedVelocityTerm_eq_add_strainFlowTerm` (`Stability/NonlinearDecomposition.lean`). The
 bound `finiteRankNonlinearBound`, the budget `FiniteRankNonlinearBudget` and the hypothesis
 `FiniteRankNonlinearCertificates` are defined in `Interfaces/NonlinearBudget.lean`. The bound of
@@ -88,7 +89,7 @@ gradient of `Ũ` is a hypothesis here; along a split it is proved in
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.106)-(5.113),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.107)-(5.114),
   Appendix D.1 (D.1), (D.3).
 -/
 
@@ -138,23 +139,7 @@ theorem abs_scalarFunctional_le {W₁ W : PerturbationState} {E : ℝ} (hE0 : 0 
 
 /-! ### The logarithmic derivatives of the mixed weights -/
 
-/-- The weights of the sup norms: the decaying weights `φᵢ`, the growing weights `φ_{g,i}` and
-the axis weight `φ₄`. -/
-inductive SupWeight
-  /-- The decaying weight `φᵢ`. -/
-  | decay (i : Fin 3)
-  /-- The growing weight `φ_{g,i}`. -/
-  | grow (i : Fin 3)
-  /-- The axis weight `φ₄`. -/
-  | axis
-
 namespace SupWeight
-
-/-- The weight as a function. -/
-def weight : SupWeight → ℝ^2 → ℝ
-  | decay i => decayWeight i
-  | grow i => growWeight i
-  | axis => axisWeight
 
 /-- The largest absolute exponent of the radial parts: `12/5` for `φ₁`, `φ_{g,1}`, `5/2` for the
 temperature weights and `2` for `φ₄`. -/
@@ -238,7 +223,7 @@ theorem abs_mul_partialDeriv_div_le (ρ : SupWeight) (j : Fin 2) {x : ℝ^2} (hx
 /-- **Part I (D.3), lines 5-7**: with `|c| ≤ a`, `(|Ũ_x|, |Ṽ_x|, |Ũ_y|) ≤ k`,
 `(|Ũ|, |Ṽ|) ≤ r`, `|Ŵ₂ⱼ| ≤ wⱼ`, `|∂ₗŴ₂ⱼ| ≤ dⱼₗ` and `|Ŵ_{2,j,M}| ≤ mⱼ` at `x`,
 `|(B_op(U, Ŵ₂) - c D²Ŵ₂(0) f_χ)ᵢ| ≤ finiteRankNonlinearBound a k r w d m i`. This is the
-pointwise bound of the finite-rank nonlinearity by tables. Proof: the split (5.109) and the
+pointwise bound of the finite-rank nonlinearity by tables. Proof: the split (5.110) and the
 triangle inequality in each component. -/
 theorem abs_jetCorrectedVelocityTerm_le {U : VelocityComponent → ℝ^2 → ℝ} {c a : ℝ}
     {k : Fin 3 → ℝ} {r : Fin 2 → ℝ} {w : Fin 3 → ℝ} {d : Fin 3 → Fin 2 → ℝ} {m : Fin 3 → ℝ}
@@ -260,7 +245,7 @@ theorem abs_jetCorrectedVelocityTerm_le {U : VelocityComponent → ℝ^2 → ℝ
   have mul : ∀ {p q P Q : ℝ}, |p| ≤ P → |q| ≤ Q → |p * q| ≤ P * Q := fun hp hq ↦ by
     rw [abs_mul]
     exact mul_le_mul hp hq (abs_nonneg _) ((abs_nonneg _).trans hp)
-  -- the split (5.109): `N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + c Ŵ_{2,M}`
+  -- the split (5.110): `N_{Ŵ₂} = B_op(Ũ, Ŵ₂) + c Ŵ_{2,M}`
   have hcomp : ∀ j, (jetCorrectedVelocityTerm U c W₂).component j x =
       (velocityTerm V 0 W₂).component j x + c * (strainFlowTerm W₂).component j x := fun j ↦ by
     rw [jetCorrectedVelocityTerm_eq_add_strainFlowTerm, PerturbationState.add_component,

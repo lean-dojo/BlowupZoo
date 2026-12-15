@@ -15,6 +15,7 @@ import PDE.FDeriv.Calculus
 import PDE.FDeriv.PartialDeriv.WithinVanishing
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
 import PDE.Fluid.Incompressible.HalfPlane.VelocityBoundary
+import BoussinesqBlowup.Boundary.Stability.VelocityModes
 
 /-!
 # The split state along a split history
@@ -30,7 +31,7 @@ these facts hold at every time of a split of an admissible history? This module 
 The pointwise estimates of the forcing of the modified system use the facts collected in
 `IsSplitState` about the split `W = W₁ + Ŵ₂` at one time: the parity and the half-plane stream of
 `ω₁`, the strain of the stream of `W`, the differentiability of `W₁` and `Ŵ₂`, the vanishing of
-the near-origin defect `κ` of (5.103) and of the second-order jet of `W₁` at the origin (Part I,
+the near-origin defect `κ` of (5.104) and of the second-order jet of `W₁` at the origin (Part I,
 Lemma 4.7 and Section 5.8). This module proves them along a split of an admissible history, from
 the separated representation of the modes in the bundle.
 
@@ -52,10 +53,6 @@ and, with `Stability/JetDefect.lean`, `κ = 0`. And the finite initial energy fo
 * `IsAdmissibleHistory.traces_eq_profile`, `IsAdmissibleHistory.spatialRate_eq`: the traces are
   those of the profile and `c_l(t) = c̄_l` on the life span (all admissible histories, with
   `P.Spec`).
-* `IsHalfPlaneStream.add`, `IsHalfPlaneStream.const_smul`, `IsHalfPlaneStream.sub`,
-  `IsHalfPlaneStream.sum`: half-plane stream functions are linear in the vorticity, and
-  `IsHalfPlaneStream.congr_vorticity`: they see the vorticity on the open upper half-plane only
-  (all stream pairs).
 * `FiniteRankData.SeparatedSolution.isHalfPlaneStream_duhamelSum`,
   `FiniteRankData.SeparatedSolution.isHalfPlaneStream_finiteRankPart`: the stream `Ψ̂₂` of the
   finite-rank part is the half-plane stream function of `ω̂₂` when the spatial states of the
@@ -68,6 +65,7 @@ and, with `Stability/JetDefect.lean`, `κ = 0`. And the finite initial energy fo
 
 `IsSplitState` is defined in `Stability/WeightedForcing.lean`, `IsHalfPlaneStream` in
 `Interfaces/Velocity.lean`, and admissible histories and splits in `Stability/SplitHistory.lean`.
+The linearity of half-plane stream functions is proved in `Stream/Linearity.lean`.
 The vanishing jet of `W₁` is `tendsto_iteratedFDeriv_finiteRankRemainder`
 (`FiniteRank/JetEvolution.lean`), and the vanishing of the defect is from
 `Stability/JetDefect.lean`. The initial energy is treated in `Analysis/InitialData.lean`.
@@ -85,13 +83,11 @@ split).
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Lemma 4.7, (4.19)-(4.21),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemma 4.7, (4.19)-(4.21),
   Section 5.8.
 -/
 
 @[expose] public noncomputable section
-
-open PDE (laplacian_add laplacian_const laplacian_const_smul)
 
 open IncompressibleFlow (uniqueDiffOn_closedUpper)
 namespace Boussinesq.BoundaryBlowup
@@ -239,77 +235,6 @@ end IsAdmissibleHistory
 
 end History
 
-/-! ### Half-plane stream functions are linear -/
-
-namespace IsHalfPlaneStream
-
-variable {ω ω' ψ ψ' : ℝ^2 → ℝ}
-
-/-- The zero stream function of the zero vorticity. -/
-theorem zero : IsHalfPlaneStream 0 0 where
-  contDiffOn := contDiffOn_const
-  poisson x _ := by
-    change -PDE.laplacian (fun _ : ℝ^2 ↦ (0 : ℝ)) x = 0
-    rw [laplacian_const, neg_zero]
-  boundary _ := rfl
-  odd x _ := by simp
-  growth := isLittleO_zero _ _
-
-/-- The sum of two stream pairs is a stream pair. -/
-theorem add (h : IsHalfPlaneStream ω ψ) (h' : IsHalfPlaneStream ω' ψ') :
-    IsHalfPlaneStream (ω + ω') (ψ + ψ') where
-  contDiffOn := h.contDiffOn.add h'.contDiffOn
-  poisson x hx := by
-    have hU := FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hx
-    change -PDE.laplacian (fun y ↦ ψ y + ψ' y) x = ω x + ω' x
-    rw [laplacian_add _ _ _ (h.contDiffOn.contDiffAt hU) (h'.contDiffOn.contDiffAt hU),
-      ← h.poisson x hx, ← h'.poisson x hx]
-    ring
-  boundary x₁ := by simp [h.boundary x₁, h'.boundary x₁]
-  odd x hx := by simp [h.odd x hx, h'.odd x hx]; ring
-  growth := h.growth.add h'.growth
-
-/-- A constant multiple of a stream pair is a stream pair. -/
-theorem const_smul (c : ℝ) (h : IsHalfPlaneStream ω ψ) :
-    IsHalfPlaneStream (c • ω) (c • ψ) where
-  contDiffOn := contDiffOn_const.smul h.contDiffOn
-  poisson x hx := by
-    change -PDE.laplacian (fun y ↦ c * ψ y) x = c * ω x
-    rw [laplacian_const_smul, ← h.poisson x hx]
-    ring
-  boundary x₁ := by simp [h.boundary x₁]
-  odd x hx := by simp [h.odd x hx]
-  growth := h.growth.const_smul_left c
-
-/-- The difference of two stream pairs is a stream pair. -/
-theorem sub (h : IsHalfPlaneStream ω ψ) (h' : IsHalfPlaneStream ω' ψ') :
-    IsHalfPlaneStream (ω - ω') (ψ - ψ') := by
-  have := h.add (h'.const_smul (-1))
-  simpa [sub_eq_add_neg] using this
-
-/-- The half-plane stream function depends only on the vorticity on the open upper half-plane. -/
-theorem congr_vorticity (hψ : IsHalfPlaneStream ω ψ) (h : ∀ x ∈ upperHalfPlane, ω' x = ω x) :
-    IsHalfPlaneStream ω' ψ where
-  contDiffOn := hψ.contDiffOn
-  poisson x hx := by rw [h x hx]; exact hψ.poisson x hx
-  boundary := hψ.boundary
-  odd := hψ.odd
-  growth := hψ.growth
-
-/-- A finite sum of stream pairs is a stream pair. -/
-theorem sum {ι : Type*} (s : Finset ι) {ω ψ : ι → ℝ^2 → ℝ}
-    (h : ∀ i ∈ s, IsHalfPlaneStream (ω i) (ψ i)) :
-    IsHalfPlaneStream (∑ i ∈ s, ω i) (∑ i ∈ s, ψ i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using zero
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact (h a (Finset.mem_insert_self a s)).add
-      (ih fun i hi ↦ h i (Finset.mem_insert_of_mem hi))
-
-end IsHalfPlaneStream
-
 /-! ### The stream of the finite-rank part -/
 
 namespace FiniteRankData.SeparatedSolution
@@ -409,8 +334,8 @@ theorem SplitHistory.IsSplit.isSplitState {S : SplitHistory P D} (hS : S.IsSplit
       (h.symmetric htL).vorticity_odd (fun x hx hxρ ↦ (hρ t ht x hx hxρ).1)
       (h.solution.stream t htL) (h.solution.regularity.streamFunction_spatial_contDiff htL)
   -- the jets of `W₁` of order at most two vanish at the origin (Part I, Lemma 4.7)
-  have hjet := tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hcoef hstrain C.spaceTime
-    C.approximation.range_vanishes h.solution hT₀
+  have hjet := tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hcoef hstrain hstream
+    C.spaceTime (hP.originJet_modeRange_eq_zero (C.approximation hP)) h.solution hT₀
     (fun s hs ↦ h.contDiff_vorticity (Icc_subset_lifeSpan hT₀ hs))
     (fun s hs ↦ h.contDiff_temperature (Icc_subset_lifeSpan hT₀ hs)) (h.jets_Icc hT₀)
     (fun s hs ↦ h.origin s (Icc_subset_lifeSpan hT₀ (Ioo_subset_Icc_self hs)) hs.1)
@@ -492,7 +417,8 @@ theorem SplitHistory.IsSplit.isSplitState {S : SplitHistory P D} (hS : S.IsSplit
   · rw [hadd]
     have hs : streamStrain (S.stream t) =
         strainAtOrigin (S.remainder t + S.finiteRankPart t).omega := by rw [← hadd]; exact hstrainψ
-    exact congrFun (hP.jetDefect_eq_zero_of_split D.approx hs hc₁ h₁ hW₂sm h₂ C.approximation) i
+    exact congrFun (hP.jetDefect_eq_zero_of_split D.approx hs hc₁ h₁ hW₂sm h₂
+      (C.approximation hP)) i
 
 end State
 

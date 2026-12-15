@@ -76,7 +76,7 @@ Nothing in this module beyond the hypothesis `P.Spec`. The constants are not com
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.64)-(6.66), (6.83).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.64)-(6.66), (6.83).
 -/
 
 @[expose] public noncomputable section
@@ -249,8 +249,8 @@ theorem exists_norm_iteratedFDeriv_truncatedProfile_le (hP : P.Spec) (hχ : IsTr
   set r := ‖x‖ with hr
   have hr1 : 0 < 1 + r := by positivity
   have hr11 : 1 ≤ 1 + r := by linarith [norm_nonneg x]
-  set m := temperatureLevel P ν with hm
-  obtain ⟨hm0, hmle⟩ := temperatureLevel_le hCt hθ0 hν0.le
+  set m := truncationLevel P ν with hm
+  obtain ⟨hm0, hmle⟩ := truncationLevel_le hCt hθ0 hν0.le
   set c := truncationCutoff χ ν with hc
   have hU := isOpen_upperHalfPlane.mem_nhds hx
   have hcc : ContDiff ℝ 4 c := contDiff_truncationCutoff hχ

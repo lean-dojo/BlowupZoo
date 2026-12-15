@@ -7,7 +7,7 @@ Authors: BlowupZoo Team
 module
 
 public import BoussinesqBlowup.Boundary.Stability.Bootstrap
-import BoussinesqBlowup.Boundary.Stability.NonlinearTables
+public import BoussinesqBlowup.Boundary.Stability.NonlinearTables
 
 /-!
 # The one-point, Hölder and scalar budgets are nonnegative
@@ -58,6 +58,9 @@ themselves dominate nonnegative quantities. So the formula is nonnegative, and w
   at every pair of distinct points of the quadrant (all bundles).
 * `Certificates.strainFiniteRank_nonneg` and `Certificates.scalarBudget_nonneg`: the finite-rank
   budget `N_{Ŵ₂,ode}` and the six scalar budgets are nonnegative (all bundles).
+* `Certificates.strainFreeRatio_nonneg`: the tables of `|Ũ/x₁|` and `|Ṽ/x₂|` are nonnegative on
+  the quadrant, from their lower bound `NonlinearTableCertificates.strainFreeRatio_ge` (all
+  bundles).
 
 ## Relations
 
@@ -77,7 +80,7 @@ nonlinear bound formulas, which the nonlinear tables dominate.
 
 `Stability/Margins.lean` uses the four statements on the linear tables: they are the parts of the
 budgets that a relaxation of the nonlinear tables does not multiply. `Stability/RelaxedTables.lean`
-uses the three envelope lemmas and auxiliary lemmas of this module
+uses the three envelope lemmas and auxiliary lemmas of this module and of `Interfaces/Bundle.lean`
 (`Certificates.finiteRankVelocity_nonneg`, `Certificates.range_nonneg`,
 `Certificates.strainFreeIncrement_nonneg`, `productBound_nonneg`, `remainderPathBound_nonneg`,
 `holderGapRateModulus_nonneg`). For 3D Euler,
@@ -91,16 +94,16 @@ uses the three envelope lemmas and auxiliary lemmas of this module
 ## What stays open
 
 No table is computed and no bound better than zero is proved. The statements rest on hypotheses
-of the bundle: the nonnegativity of the forcing tables (`NumericalBounds.forcing_nonneg`), the
-links of the tables, and the fields of `NumericalBounds` in which a table is nonnegative or
-dominates a nonnegative quantity: `residual`, `strainBounds`, `spaceTimeBounds`, `poissonError`,
-`coefficient_ge`, `nonlinearTables`, `range_ge`, `holderLocalResidual_ge` and
-`holderResidualOperator_ge`.
+of the bundle: the nonnegativity of the forcing tables (`Certificates.forcing_nonneg`, from the
+physical velocity price and the fields `forcingTables_nonneg` and `nonlinearTables`), the table
+links, and the fields of `NumericalBounds` in which a table is nonnegative or dominates a
+nonnegative quantity: `residual`, `strainBounds`, `spaceTimeBounds`, `poissonError`,
+`coefficient_ge`, `nonlinearTables`, `range_ge`, `holderResidualEdge`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix D.1, (D.2)-(D.9),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix D.1, (D.2)-(D.9),
   (D.12)-(D.16).
 -/
 
@@ -111,23 +114,6 @@ namespace Boussinesq.BoundaryBlowup
 open Set
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
-
-/-- The bound `stretchBound a k X` is nonnegative for nonnegative inputs. -/
-theorem stretchBound_nonneg {a : ℝ} {k X : Fin 3 → ℝ} (ha : 0 ≤ a) (hk : ∀ j, 0 ≤ k j)
-    (hX : ∀ j, 0 ≤ X j) (i : Fin 3) : 0 ≤ stretchBound a k X i := by
-  have := hk 0
-  have := hk 1
-  have := hk 2
-  have := hX 0
-  have := hX 1
-  have := hX 2
-  fin_cases i
-  · change 0 ≤ a * X 0
-    positivity
-  · change 0 ≤ (a + k 0) * X 1 + k 1 * X 2
-    positivity
-  · change 0 ≤ k 2 * X 1 + (3 * a + k 0) * X 2
-    positivity
 
 /-- The coefficient `𝓣_wg` of the transport of a weight is nonnegative for nonnegative ratios. -/
 theorem weightTransportBound_nonneg {r : Fin 2 → ℝ} (hr : ∀ j, 0 ≤ r j) (ρ : ℝ^2 → ℝ)
@@ -213,14 +199,14 @@ all nonnegative. -/
 theorem componentBudget_decay_nonneg (C : Certificates P D B) (i : Fin 3) {x : ℝ^2}
     (hx : x ∈ quadrant) (t : ℝ) : 0 ≤ P.componentBudget D B (.decay i) x t := by
   have hL := C.decayingWeight
-  obtain ⟨-, -, htr, hsg, hfr, -⟩ := C.forcing_nonneg x hx
+  obtain ⟨-, -, htr, hsg, hfr⟩ := C.forcing_nonneg x hx
   have hE : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hX : ∀ j, 0 ≤ decayCoupling i energyThreshold x j := fun j ↦
     mul_nonneg (div_nonneg (decayWeight_pos i hx).le (decayWeight_pos j hx).le) hE
   have hlin := C.linearDecay_nonneg i hx
-  have hres : 0 ≤ B.residual.decay i x :=
+  have hres : 0 ≤ (B.residual P).decay i x :=
     (mul_nonneg (abs_nonneg _) (decayWeight_pos i hx).le).trans (C.residual.decay i x hx)
-  have hnl : 0 ≤ decayNonlinearBound B.residual B.forcing
+  have hnl : 0 ≤ decayNonlinearBound (B.residual P) B.forcing
       (scalarScale 2 * energyThreshold + |P.poissonStrain|) energyThreshold i x := by
     unfold decayNonlinearBound
     have h1 := weightTransportBound_nonneg (r := fun j ↦ B.forcing.transportRatio j x) htr
@@ -241,7 +227,7 @@ is positive. -/
 theorem componentBudget_axis_nonneg (C : Certificates P D B) {x : ℝ^2} (hx : x ∈ quadrant)
     (t : ℝ) : 0 ≤ P.componentBudget D B .axis x t := by
   have hL := C.decayingWeight
-  obtain ⟨-, -, htr, hsg, hfr, -⟩ := C.forcing_nonneg x hx
+  obtain ⟨-, -, htr, hsg, hfr⟩ := C.forcing_nonneg x hx
   have hE : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hτ : (0 : ℝ) ≤ holderCoupling / √2 := by
     have : (0 : ℝ) ≤ holderCoupling := by norm_num [holderCoupling]
@@ -259,9 +245,10 @@ theorem componentBudget_axis_nonneg (C : Certificates P D B) {x : ℝ^2} (hx : x
     · change 0 ≤ axisWeight x / decayWeight 2 x * energyThreshold
       positivity
   have hlin := C.linearAxis_nonneg hx
-  have hres : 0 ≤ B.residual.axis x :=
-    (mul_nonneg (abs_nonneg _) (axisWeight_pos hx).le).trans (C.residual.axis x hx)
-  have hnl : 0 ≤ axisNonlinearBound B.residual B.forcing
+  have hres : 0 ≤ (B.residual P).axis x :=
+    (mul_nonneg (abs_nonneg _) (axisWeight_pos hx).le).trans
+      (C.residual.axis x hx)
+  have hnl : 0 ≤ axisNonlinearBound (B.residual P) B.forcing
       (scalarScale 2 * energyThreshold + |P.poissonStrain|) energyThreshold x := by
     unfold axisNonlinearBound
     have h1 := weightTransportBound_nonneg (r := fun j ↦ B.forcing.transportRatio j x) htr
@@ -287,7 +274,7 @@ growing-weight components. Proof: the linear table is nonnegative (`linearGrow_n
 theorem componentBudget_grow_nonneg (C : Certificates P D B) (i : Fin 3) {x : ℝ^2}
     (hx : x ∈ quadrant) (t : ℝ) : 0 ≤ P.componentBudget D B (.grow i) x t := by
   have hL := C.growingWeight
-  obtain ⟨-, -, htr, hsg, hfr, -⟩ := C.forcing_nonneg x hx
+  obtain ⟨-, -, htr, hsg, hfr⟩ := C.forcing_nonneg x hx
   have hE : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hμ : (0 : ℝ) < growScale i := EnergyComponent.scale_pos (.grow i)
   have hratio : ∀ j, 0 ≤ growRatio j i x := fun j ↦ by
@@ -298,9 +285,9 @@ theorem componentBudget_grow_nonneg (C : Certificates P D B) (i : Fin 3) {x : �
       (le_min (inv_nonneg.mpr h1) (inv_nonneg.mpr h2))
   have hX : ∀ j, 0 ≤ growRatio j i x * energyThreshold := fun j ↦ mul_nonneg (hratio j) hE
   have hlin := C.linearGrow_nonneg i hx
-  have hres : 0 ≤ B.residual.grow i x :=
+  have hres : 0 ≤ (B.residual P).grow i x :=
     (mul_nonneg (abs_nonneg _) (growWeight_pos i hx).le).trans (C.residual.grow i x hx)
-  have hnl : 0 ≤ growNonlinearBound B.residual B.forcing
+  have hnl : 0 ≤ growNonlinearBound (B.residual P) B.forcing
       (scalarScale 2 * energyThreshold + |P.poissonStrain|) energyThreshold i x := by
     unfold growNonlinearBound
     have h1 := weightTransportBound_nonneg (r := fun j ↦ B.forcing.transportRatio j x) htr
@@ -344,17 +331,16 @@ theorem scalarBudget_nonneg (C : Certificates P D B) (k : Fin 6) :
     0 ≤ P.scalarBudget B.scalar k := by
   have hS := C.strain
   have hE : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-  have hL := hS.strainLinear_nonneg
-  have hN := hS.strainNonlinear_nonneg
+  have htotal := hS.strainTotal_nonneg
   have hF := C.strainFiniteRank_nonneg
   have hμ : ∀ k, (0 : ℝ) < scalarScale k := fun k ↦ by fin_cases k <;> norm_num [scalarScale]
   fin_cases k <;> simp only [FrozenProfile.scalarBudget, Fin.zero_eta, Fin.mk_one,
     Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
     refine div_nonneg ?_ (hμ _).le
-  · exact add_nonneg (add_nonneg (hL 0) (hN 0)) (mul_nonneg (hμ 1).le hE)
-  · exact add_nonneg (hL 1) (hN 1)
-  · exact add_nonneg (add_nonneg (add_nonneg (hL 3) (hN 3)) (mul_nonneg (hμ 3).le hE)) hF
-  · exact add_nonneg (hL 2) (hN 2)
+  · exact add_nonneg (htotal 0) (mul_nonneg (hμ 1).le hE)
+  · exact htotal 1
+  · exact add_nonneg (add_nonneg (htotal 3) (mul_nonneg (hμ 3).le hE)) hF
+  · exact htotal 2
   · exact add_nonneg (add_nonneg (mul_nonneg (mul_nonneg (hμ 2).le (abs_nonneg _)) hE)
       (mul_nonneg (mul_nonneg (hμ 2).le (hμ 4).le) (sq_nonneg _))) (abs_nonneg _)
   · exact add_nonneg (add_nonneg (mul_nonneg (add_nonneg (hμ 4).le
@@ -387,10 +373,6 @@ theorem holderGapRateModulus_nonneg (i : Fin 3) (h e : ℝ^2) :
   · exact div_nonneg (mul_nonneg hq₃ hq₂) (by positivity)
   · exact div_nonneg hq₁ (by positivity)
   · exact div_nonneg hq₃ (by positivity)
-
-/-- The Hölder factor `B_j` is nonnegative. -/
-theorem holderFactor_nonneg (j : Fin 3) (x z : ℝ^2) : 0 ≤ holderFactor j x z :=
-  mul_nonneg (holderScale_nonneg j) (holderGap_nonneg j _)
 
 /-- The linear Hölder coefficient is nonnegative at pairs of the quadrant. With the link
 `HolderLinearCertificates.linear_le` it makes the linear two-point tables nonnegative
@@ -459,16 +441,15 @@ theorem FrozenProfile.linearHolderBound_nonneg (P : FrozenProfile) (A : Velocity
 /-- The bound of the increment of a weighted velocity remainder along the rectangular paths is
 nonnegative. -/
 theorem remainderPathBound_nonneg {A : VelocityApproximation} (v : VelocityBudget A)
-    (e : PoissonErrorBudget v) (f : VelocityComponent) (x z : ℝ^2) :
-    0 ≤ remainderPathBound v e f x z := by
+    (fixed : PoissonLegPrice) (f : VelocityComponent) (x z : ℝ^2) :
+    0 ≤ remainderPathBound v fixed f x z := by
   have hμ : (0 : ℝ) ≤ growScale 0 := by norm_num [growScale]
-  have hq : ∀ i a c, 0 ≤ remainderQuotientBound v e f i a c := by
+  have hq : ∀ i a c, 0 ≤ remainderQuotientBound v fixed f i a c := by
     intro i a c
-    unfold remainderQuotientBound poissonQuotientBound
+    unfold remainderQuotientBound
     exact add_nonneg (le_min (mul_nonneg (le_max_right _ _) energyThreshold_nonneg)
       (mul_nonneg (le_max_right _ _) (div_nonneg energyThreshold_nonneg hμ)))
-      (add_nonneg (Finset.sum_nonneg fun j _ ↦ mul_nonneg (le_max_right _ _) (le_max_right _ _))
-        (mul_nonneg (le_max_right _ _) (le_max_right _ _)))
+      (fixed f i a c).val_nonneg
   have hr : ∀ a : ℝ, 0 ≤ |a| ^ (1 / 2 : ℝ) := fun a ↦ Real.rpow_nonneg (abs_nonneg _) _
   unfold remainderPathBound
   exact le_min (add_nonneg (mul_nonneg (hq _ _ _) (hr _)) (mul_nonneg (hq _ _ _) (hr _)))
@@ -476,26 +457,22 @@ theorem remainderPathBound_nonneg {A : VelocityApproximation} (v : VelocityBudge
 
 namespace Certificates
 
-/-- The bound `|U_{FM,f}(y)|` of the finite-mode velocity is nonnegative. -/
-theorem finiteModeValue_nonneg (C : Certificates P D B) (f : VelocityComponent) {y : ℝ^2}
-    (hy : y ∈ quadrant) :
-    0 ≤ B.nonlinearTables.finiteModeValue B.velocity B.poissonError f y := by
-  unfold NonlinearTableBudget.finiteModeValue NonlinearTableBudget.functionalBound
-  exact add_nonneg (add_nonneg (Finset.sum_nonneg fun i _ ↦ mul_nonneg
-    (add_nonneg (mul_nonneg (C.coefficient_ge.1 i).1 energyThreshold_nonneg)
-      ((abs_nonneg _).trans (C.poissonError.functional i))) (abs_nonneg _))
-    (mul_nonneg ((abs_nonneg _).trans C.poissonError.mixed) (abs_nonneg _)))
-    (C.nonlinearTables.finiteVelocity_ge f y hy).2
-
-/-- The tables of the strain-free velocity are nonnegative. -/
-theorem finiteRankVelocity_nonneg (C : Certificates P D B) (l : Fin 2) {y : ℝ^2}
-    (hy : y ∈ quadrant) : 0 ≤ B.finiteRankNonlinear.velocity l y := by
-  refine le_trans ?_ (C.nonlinearTables.velocity_ge l y hy)
-  obtain ⟨hvv, hpv, -⟩ := C.forcing_nonneg y hy
-  unfold NonlinearTableBudget.velocityEnvelope
-  exact add_nonneg (div_nonneg (add_nonneg (mul_nonneg (hvv _) energyThreshold_nonneg) (hpv _))
-    (VelocityComponent.supWeight_pos _ (ne_zero_of_mem_quadrant hy)).le)
-    (C.finiteModeValue_nonneg _ hy)
+/-- The tables of the strain-free ratios `|Ũ/x₁|` and `|Ṽ/x₂|` are nonnegative on the quadrant:
+each dominates the nonnegative table of `|Ũ|` or `|Ṽ|` divided by a positive coordinate, or the
+prefix average of nonnegative gradient costs on the segment to the axis or to the boundary
+(`NonlinearTableCertificates.strainFreeRatio_ge`). -/
+theorem strainFreeRatio_nonneg (C : Certificates P D B) :
+    ∀ y ∈ quadrant, ∀ j, 0 ≤ B.forcing.strainFreeRatio j y := by
+  intro y hy axis
+  have pos : 0 < y axis := by
+    fin_cases axis
+    · exact hy.1
+    · exact hy.2
+  apply C.nonlinearTables.strainFreeRatio_ge y hy axis
+  · exact div_nonneg (C.finiteRankVelocity_nonneg axis hy) pos.le
+  · intro price paid
+    exact paid.nonneg pos (fun _ ht ↦
+      (C.forcingTables_nonneg _ (coordinateLine_mem_quadrant axis hy ht)).1 0)
 
 /-- The range tables of `Ŵ₂` and of its first derivatives are nonnegative. -/
 theorem range_nonneg (C : Certificates P D B) (j : Fin 3) {y : ℝ^2} (hy : y ∈ quadrant) :
@@ -509,14 +486,14 @@ theorem range_nonneg (C : Certificates P D B) (j : Fin 3) {y : ℝ^2} (hy : y �
 
 /-- The bound of `|U_{FM,f}(x) - U_{FM,f}(z)|` is nonnegative on ordered pairs. -/
 theorem finiteModeIncrement_nonneg (C : Certificates P D B) (f : VelocityComponent)
-    {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
+    {x z : ℝ^2} (_hx : x ∈ quadrant) (_hz : z ∈ quadrant) (_hxz : x 0 ≤ z 0) (_hne : x ≠ z) :
     0 ≤ B.nonlinearTables.finiteModeIncrement B.velocity B.poissonError f x z := by
   unfold NonlinearTableBudget.finiteModeIncrement NonlinearTableBudget.functionalBound
   exact add_nonneg (add_nonneg (Finset.sum_nonneg fun i _ ↦ mul_nonneg
     (add_nonneg (mul_nonneg (C.coefficient_ge.1 i).1 energyThreshold_nonneg)
       ((abs_nonneg _).trans (C.poissonError.functional i))) (abs_nonneg _))
     (mul_nonneg ((abs_nonneg _).trans C.poissonError.mixed) (abs_nonneg _)))
-    (C.nonlinearTables.finiteVelocityIncrement_ge f x hx z hz hxz hne).2
+    ENNReal.toReal_nonneg
 
 /-- The segment maxima of the gradient tables are nonnegative on ordered pairs. -/
 theorem gradientMax_nonneg (C : Certificates P D B) (k : Fin 3) {x z : ℝ^2}
@@ -540,13 +517,14 @@ theorem strainFreeIncrement_nonneg (C : Certificates P D B) (l : Fin 2) {x z : �
 /-- The bound of `|δ(ψ₁ Ũ_g)|` is nonnegative on ordered pairs. -/
 theorem weightedGradientIncrement_nonneg (C : Certificates P D B) (k : Fin 3) {x z : ℝ^2}
     (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
-    0 ≤ B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError B.forcing k x z := by
+    0 ≤ B.nonlinearTables.weightedGradientIncrement B.velocity B.poissonError
+      (P.poissonLegPrice D.approx) B.forcing k x z := by
   have hψx := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)).le
   have hψz := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)).le
   unfold NonlinearTableBudget.weightedGradientIncrement
   exact le_min (add_nonneg (mul_nonneg ((C.forcing_nonneg x hx).2.2.2.1 k) hψx)
       (mul_nonneg ((C.forcing_nonneg z hz).2.2.2.1 k) hψz))
-    (add_nonneg (remainderPathBound_nonneg B.velocity B.poissonError _ x z)
+    (add_nonneg (remainderPathBound_nonneg B.velocity (P.poissonLegPrice D.approx) _ x z)
       (productBound_nonneg (C.finiteModeIncrement_nonneg _ hx hz hxz hne)
         (C.finiteModeValue_nonneg _ hx) (C.finiteModeValue_nonneg _ hz) (abs_nonneg _) hψx hψz))
 
@@ -554,7 +532,8 @@ theorem weightedGradientIncrement_nonneg (C : Certificates P D B) (k : Fin 3) {x
 pairs. -/
 theorem gradientIncrement_nonneg (C : Certificates P D B) (k : Fin 3) {x z : ℝ^2}
     (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
-    0 ≤ B.nonlinearTables.gradientIncrement B.velocity B.poissonError B.forcing k x z := by
+    0 ≤ B.nonlinearTables.gradientIncrement B.velocity B.poissonError (P.poissonLegPrice D.approx)
+      B.forcing k x z := by
   have hψx := holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)
   have hψz := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hz)).le
   have hgx := (C.forcing_nonneg x hx).2.2.2.1 k
@@ -580,14 +559,16 @@ theorem transportEnvelope_nonneg (C : Certificates P D B) (j : Fin 3) {x z : ℝ
       (VelocityComponent.supWeight_pos f (ne_zero_of_mem_quadrant hy)).le)
       (add_nonneg (mul_nonneg ((C.forcing_nonneg y hy).1 f) energyThreshold_nonneg)
         ((C.forcing_nonneg y hy).2.1 f))
-  have hT : 0 ≤ B.nonlinearTables.transportRateIncrement B.velocity B.poissonError B.forcing
+  have hT : 0 ≤ B.nonlinearTables.transportRateIncrement B.velocity B.poissonError
+    (P.poissonLegPrice D.approx) B.forcing
       B.finiteRankNonlinear j x z := by
     unfold NonlinearTableBudget.transportRateIncrement
     exact le_min (Finset.sum_nonneg fun l _ ↦ productBound_nonneg
         (C.strainFreeIncrement_nonneg l hx hz hxz hne) (C.finiteRankVelocity_nonneg l hx)
         (C.finiteRankVelocity_nonneg l hz) (abs_nonneg _) (abs_nonneg _) (abs_nonneg _))
       (Finset.sum_nonneg fun l _ ↦ add_nonneg
-        (productBound_nonneg (remainderPathBound_nonneg B.velocity B.poissonError _ x z)
+        (productBound_nonneg (remainderPathBound_nonneg B.velocity
+          (P.poissonLegPrice D.approx) _ x z)
           (hrv _ hx) (hrv _ hz) (abs_nonneg _) (abs_nonneg _) (abs_nonneg _))
         (productBound_nonneg (C.finiteModeIncrement_nonneg _ hx hz hxz hne)
           (C.finiteModeValue_nonneg _ hx) (C.finiteModeValue_nonneg _ hz)
@@ -660,7 +641,7 @@ theorem finiteRankEnvelope_nonneg (C : Certificates P D B) (j : Fin 3) {x z : �
       · exact hg 0
   -- the bounds of the increments of the velocity factors between `x` and `z`
   have hvi : ∀ q : Fin 4, 0 ≤ B.nonlinearTables.velocityFactorIncrement B.velocity
-      B.poissonError B.forcing B.finiteRankNonlinear j x z q := by
+      B.poissonError (P.poissonLegPrice D.approx) B.forcing B.finiteRankNonlinear j x z q := by
     intro q
     have hw := fun k ↦ C.weightedGradientIncrement_nonneg k hx hz hxz hne
     unfold NonlinearTableBudget.velocityFactorIncrement
@@ -681,15 +662,8 @@ theorem finiteRankEnvelope_nonneg (C : Certificates P D B) (j : Fin 3) {x z : �
       · exact hw 0
   -- the four state factors at a point: weight ratios times the tables of `Ŵ₂` and `∂ₗŴ₂`
   have hsv : ∀ (q : Fin 4) {y : ℝ^2}, y ∈ quadrant →
-      0 ≤ NonlinearTableBudget.stateFactorValue B.finiteRankNonlinear j y q := by
-    intro q y hy
-    have hr := C.range_nonneg
-    unfold NonlinearTableBudget.stateFactorValue
-    fin_cases q
-    · exact mul_nonneg (div_nonneg (hψ j hy) (hu hy).le) ((hr j hy).2 0)
-    · exact mul_nonneg (div_nonneg (hψ j hy) (hu hy).le) ((hr j hy).2 1)
-    · exact mul_nonneg (div_nonneg (hψ j hy) (hψ 0 hy)) (hr 1 hy).1
-    · exact mul_nonneg (mul_nonneg (abs_nonneg _) (div_nonneg (hψ j hy) (hψ 0 hy))) (hr 2 hy).1
+      0 ≤ NonlinearTableBudget.stateFactorValue B.finiteRankNonlinear j y q := fun q _ hy ↦
+    NonlinearTableBudget.stateFactorValue_nonneg _ j hy (fun k ↦ C.range_nonneg k hy) q
   -- the segment maxima dominate the derivative budgets at `x`, which are nonnegative
   have hdm : ∀ k n, 0 ≤ B.nonlinearTables.derivativeMax k n x z := fun k n ↦
     (mul_nonneg energyThreshold_nonneg (Finset.sum_nonneg fun m _ ↦ mul_nonneg
@@ -718,7 +692,7 @@ theorem finiteRankEnvelope_nonneg (C : Certificates P D B) (j : Fin 3) {x z : �
   unfold NonlinearTableBudget.finiteRankEnvelope
   exact mul_nonneg (holderFactor_nonneg j x z) (add_nonneg (Finset.sum_nonneg fun q _ ↦
     productBound_nonneg (hvi q) (hvv q hx) (hvv q hz) (hsi q) (hsv q hx) (hsv q hz))
-    (mul_nonneg ha (C.nonlinearTables.strainFlowIncrement_ge j x hx z hz hxz hne).2))
+    (mul_nonneg ha ENNReal.toReal_nonneg))
 
 /-- The bound of the nonlinear Hölder forcing by the tables is nonnegative on ordered pairs. It
 gives the sign of the nonlinear two-point table in `holderBudget_nonneg`. Proof: the bound is a
@@ -727,19 +701,17 @@ gap-rate term, and of the tables of the local residual and of the residual opera
 dominate nonnegative budgets. -/
 theorem nonlinearHolderBound_nonneg (C : Certificates P D B) (j : Fin 3) {x z : ℝ^2}
     (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :
-    0 ≤ B.nonlinearHolder.bound j x z := by
+    0 ≤ (B.nonlinearHolder P).bound j x z := by
   have L := C.nonlinearTables
   unfold NonlinearHolderBudget.bound
   exact add_nonneg (add_nonneg ((C.transportEnvelope_nonneg j hx hz hxz hne).trans
       (L.holderTransport_ge j x hx z hz hxz hne))
       (mul_nonneg (holderGapRateModulus_nonneg j _ _) energyThreshold_nonneg))
-    (add_nonneg (add_nonneg (add_nonneg ((C.stretchEnvelope_nonneg j hx hz hxz hne).trans
+    (add_nonneg (add_nonneg ((C.stretchEnvelope_nonneg j hx hz hxz hne).trans
         (L.holderStretch_ge j x hx z hz hxz hne))
       ((C.finiteRankEnvelope_nonneg j hx hz hxz hne).trans
         (L.holderFiniteRank_ge j x hx z hz hxz hne)))
-      ((mul_nonneg (holderScale_nonneg j) (le_max_right _ _)).trans
-        (C.holderLocalResidual_ge j x hx z hz hxz hne)))
-      (C.holderResidualOperator_ge j x hx z hz hxz hne).2)
+      ((C.holderResidualEdge j x hx z hz hxz hne).nonneg C.coefficient_nonneg))
 
 /-- The linear two-point tables of (D.12), (D.13) and the linear line of (D.15) are nonnegative on
 the ordered pairs of distinct points of the quadrant: they dominate the linear Hölder

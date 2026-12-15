@@ -64,7 +64,7 @@ Nothing in this module. Proposition 6.9 with the Hölder hypothesis is not prove
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Proposition 6.9, (6.35)-(6.36),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Proposition 6.9, (6.35)-(6.36),
   (6.60).
 -/
 

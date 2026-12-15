@@ -106,7 +106,7 @@ class `IsSource f M` is the only hypothesis; `CouplingSource.lean` proves it for
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Lemmas 6.11 and 6.12, (6.59),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemmas 6.11 and 6.12, (6.59),
   (6.62a), Section 6.4.9.
 -/
 

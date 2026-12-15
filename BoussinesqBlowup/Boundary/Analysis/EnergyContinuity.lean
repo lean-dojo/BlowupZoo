@@ -28,7 +28,8 @@ time of the perturbation gives it? (step 4 of the outline, the bootstrap; questi
 ## The idea
 
 Chen and Hou apply their bootstrap lemma (Part I, Lemmas A.1 and A.2) to `E₄(W₁(t), W(t))`. The
-paper states that this energy is Lipschitz in time and gives no proof; the bootstrap only uses its
+version of 9 December 2026 asks in Lemmas A.1 and A.2 that the functions be continuous in time
+with values in `L^∞` and uses that the energy is continuous. The bootstrap only uses this
 continuity (`energy₄_lt_of_bootstrap_of_pos` takes it as the hypothesis `hE`). The energy combines
 weighted sup norms with weights singular at the origin and on the axis `x₁ = 0`, weighted Hölder
 seminorms with the weight `ψ₂ ~ |x|^{-5/2}`, growing weights at infinity and six scalar
@@ -118,7 +119,7 @@ proved: the bootstrap does not use it.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemma 4.7, Remark 4.8, (5.80),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Lemma 4.7, Remark 4.8, (5.81),
   Lemmas A.1 and A.2.
 -/
 

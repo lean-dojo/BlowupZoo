@@ -23,11 +23,11 @@ Six components of the energy `E_{4,m}` are numbers, not functions: four strain f
 two jets at the origin. The energy estimate needs an equation in time for each of them. Do the
 strain functionals have right time derivatives along the Euler solution, also at the stopping
 times of the modes, and which integrals are they? (step 4 of the Euler outline, the scalars of
-Part I (5.68), (5.74)-(5.80); question `bb-steps`)
+Part I (5.68), (5.74)-(5.81); question `bb-steps`)
 
 ## The idea
 
-The first four scalars of `E_{4,m}` (Part I (5.80)) are the strain functionals
+The first four scalars of `E_{4,m}` (Part I (5.81)) are the strain functionals
 `c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(ω)` and `c_ω(η₁)`, pairings `-(4/π) ⟨g, q f_*⟩` of the
 components of `W₁` (and of the vorticity of the full perturbation `W`) with the strain kernel
 and the weights `q = χ_ode, 1`. Along a supported history of the rescaled Euler system they
@@ -103,7 +103,7 @@ derivatives is proved here: the bounds are in `ScalarBounds.lean` and
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.74)-(5.80), (6.13),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.74)-(5.81), (6.13),
   (6.89) and Lemma A.2.
 -/
 
@@ -718,7 +718,7 @@ end IsSupportedHistory
 namespace IsBootstrapHistory
 
 /-- **The evolution of the six scalars of `E_{4,m}`** along a bootstrap history (Part I (5.68),
-(5.74)-(5.79)): continuity on `[0, T₀]`, from the regularity behind the continuity of `E_{4,m}`
+(5.74)-(5.80)): continuity on `[0, T₀]`, from the regularity behind the continuity of `E_{4,m}`
 given a bound of the 3D strain of the profile stream on the horizon, and the right derivatives
 `scalarTendency` at the times of `(0, T₀)`. The scalar estimates of `ScalarBounds.lean` start
 from this evolution. Proof: the continuity is read from the regularity of the energy; the

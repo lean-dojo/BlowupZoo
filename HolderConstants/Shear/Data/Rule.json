@@ -1,0 +1,6 @@
+{
+  "shearCellRatio": "1/16",
+  "shearFuel": 2,
+  "shearHeadRoot": "1/1024",
+  "shearTailRoot": 32768
+}

@@ -29,10 +29,11 @@ Chen and Hou, Part I, (6.33), measure the elliptic sources of the 3D Euler probl
 `‖Ω‖_{X₁} = max(‖Ω φ₁‖_∞, ‖Ω φ_{g,1}‖_∞, [Ω ψ₁]_{C^{1/2}_{g₁}})`
 
 on the quadrant, with the weights `φ₁ = |x₁|^{-1/2} (|x|^{-2.4} + 0.6 |x|^{-1/2}) + 0.3 |x|^{-1/6}`,
-`φ_{g,1} = φ₁ + |x|^{1/16}`, `ψ₁ = |x|⁻² + 0.5 |x|⁻¹ + 0.2 |x|^{-1/6}` and the gap weight `g₁`
-(`decayWeight 0`, `growWeight 0`, `holderWeight 0`, `holderGap 0`). Proposition 6.9, (6.34),
-bounds the corrected source `Z` in this norm from pointwise estimates of `Z` and its gradient.
-`weightedNorms_le_of_pointwise` is that step for an abstract `Z`: with `P = K D`,
+`φ_{g,1} = φ₁ + |x|^{1/16}`, `ψ₁ = |x|⁻² + 0.5 |x|^{-1/2} + 0.2 |x|^{-1/6}` and the gap weight
+`g₁` (`decayWeight 0`, `growWeight 0`, `holderWeight 0`, `holderGap 0`; Part I (C.1a)).
+Proposition 6.9, (6.34), bounds the corrected source `Z` in this norm from pointwise estimates of
+`Z` and its gradient. `weightedNorms_le_of_pointwise` is that step for an abstract `Z`: with
+`P = K D`,
 
 * near the origin, `|Z(x)| ≤ P x₁ |x|²` and `|∇Z(x)| ≤ P |x|²` for `|x| ≤ 1`;
 * away from it, `|Z(x)| |x|^{1/16} ≤ P` for `|x| ≥ 1`;
@@ -59,7 +60,7 @@ of the paper, `x 0` in the Lean statements.
   of `g₁` are positive.
 * `decayWeight_zero_eq`: the closed form of `φ₁`. `holderWeight_zero_fderiv`: `ψ₁` is
   differentiable away from the origin with
-  `‖∇ψ₁(x)‖ ≤ 2 |x|⁻³ + 0.5 |x|⁻² + (1/30) |x|^{-7/6}`.
+  `‖∇ψ₁(x)‖ ≤ 2 |x|⁻³ + 0.25 |x|^{-3/2} + (1/30) |x|^{-7/6}`.
 * `decayWeight_zero_nonneg`, `growWeight_zero_nonneg`, `holderWeight_zero_nonneg`: the three
   weights are nonnegative.
 * `weightedNorm_le_ofReal`: a pointwise bound `|f| ρ ≤ B` on the quadrant bounds the weighted
@@ -87,7 +88,7 @@ are `exists_correctedSource_pointwise` in `Localized/CorrectionBounds.lean`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.33)-(6.34) and (C.1)-(C.4).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.33)-(6.34) and (C.1)-(C.4).
 -/
 
 @[expose] public section
@@ -239,38 +240,39 @@ private theorem norm_fderiv_norm_rpow_le (p : ℝ) {x : ℝ^2} (hx : x ≠ 0) :
     _ = |p| * ‖x‖ ^ (p - 1) := by rw [this]
 
 /-- `ψ₁` is differentiable away from the origin, with
-`‖∇ψ₁(x)‖ ≤ 2 |x|⁻³ + 0.5 |x|⁻² + (1/30) |x|^{-7/6}`. -/
+`‖∇ψ₁(x)‖ ≤ 2 |x|⁻³ + 0.25 |x|^{-3/2} + (1/30) |x|^{-7/6}`. -/
 theorem holderWeight_zero_fderiv {x : ℝ^2} (hx : x ≠ 0) :
     DifferentiableAt ℝ (holderWeight 0) x ∧
-      ‖fderiv ℝ (holderWeight 0) x‖ ≤ 2 * ‖x‖ ^ (-3 : ℝ) + 1 / 2 * ‖x‖ ^ (-2 : ℝ) +
+      ‖fderiv ℝ (holderWeight 0) x‖ ≤ 2 * ‖x‖ ^ (-3 : ℝ) + 1 / 4 * ‖x‖ ^ (-(3 / 2) : ℝ) +
         1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ) := by
-  have hfun : holderWeight 0 = fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-1 : ℝ) +
+  have hfun : holderWeight 0 = fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-(1 / 2) : ℝ) +
       1 / 5 * ‖y‖ ^ (-(1 / 6) : ℝ) := funext holderWeight_zero_eq
   have d1 := (hasFDerivAt_norm_rpow (-2) hx).differentiableAt.hasFDerivAt
-  have d2 := (hasFDerivAt_norm_rpow (-1) hx).differentiableAt.hasFDerivAt
+  have d2 := (hasFDerivAt_norm_rpow (-(1 / 2)) hx).differentiableAt.hasFDerivAt
   have d3 := (hasFDerivAt_norm_rpow (-(1 / 6)) hx).differentiableAt.hasFDerivAt
-  have hsum : HasFDerivAt (fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-1 : ℝ) +
+  have hsum : HasFDerivAt (fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-(1 / 2) : ℝ) +
       1 / 5 * ‖y‖ ^ (-(1 / 6) : ℝ))
       (fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ)) x +
-        (1 / 2 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-1 : ℝ)) x +
+        (1 / 2 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-(1 / 2) : ℝ)) x +
         (1 / 5 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-(1 / 6) : ℝ)) x) x :=
     (d1.add (d2.const_mul (1 / 2))).add (d3.const_mul (1 / 5))
   rw [hfun]
   refine ⟨hsum.differentiableAt, ?_⟩
   rw [hsum.fderiv]
   have n1 := norm_fderiv_norm_rpow_le (-2) hx
-  have n2 := norm_fderiv_norm_rpow_le (-1) hx
+  have n2 := norm_fderiv_norm_rpow_le (-(1 / 2)) hx
   have n3 := norm_fderiv_norm_rpow_le (-(1 / 6)) hx
   calc _ ≤ ‖fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-2 : ℝ)) x‖ +
-        ‖(1 / 2 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-1 : ℝ)) x‖ +
+        ‖(1 / 2 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-(1 / 2) : ℝ)) x‖ +
         ‖(1 / 5 : ℝ) • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ (-(1 / 6) : ℝ)) x‖ :=
         (norm_add_le _ _).trans (add_le_add_left (norm_add_le _ _) _) |>.trans_eq (by ring)
-    _ ≤ |(-2 : ℝ)| * ‖x‖ ^ ((-2 : ℝ) - 1) + 1 / 2 * (|(-1 : ℝ)| * ‖x‖ ^ ((-1 : ℝ) - 1)) +
+    _ ≤ |(-2 : ℝ)| * ‖x‖ ^ ((-2 : ℝ) - 1) +
+        1 / 2 * (|(-(1 / 2) : ℝ)| * ‖x‖ ^ ((-(1 / 2) : ℝ) - 1)) +
         1 / 5 * (|(-(1 / 6) : ℝ)| * ‖x‖ ^ ((-(1 / 6) : ℝ) - 1)) := by
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
         abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2), abs_of_pos (by norm_num : (0 : ℝ) < 1 / 5)]
       gcongr
-    _ = 2 * ‖x‖ ^ (-3 : ℝ) + 1 / 2 * ‖x‖ ^ (-2 : ℝ) + 1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ) := by
+    _ = 2 * ‖x‖ ^ (-3 : ℝ) + 1 / 4 * ‖x‖ ^ (-(3 / 2) : ℝ) + 1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ) := by
       norm_num
       ring
 
@@ -374,52 +376,57 @@ private theorem near_grow (hs : 0 < s) (hsr : s ≤ r) (hr1 : r ≤ 1) (hP : 0 �
     _ ≤ P * 1 := mul_le_mul_of_nonneg_left h2 hP
     _ = P := mul_one P
 
-/-- `ψ₁ ≤ 1.7` for `r ≥ 1`. -/
+/-- `ψ₁ ≤ 2` for `r ≥ 1`. -/
 private theorem psi_le_of_one_le (hr1 : 1 ≤ r) :
-    r ^ (-2 : ℝ) + 1 / 2 * r ^ (-1 : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ) ≤ 2 := by
+    r ^ (-2 : ℝ) + 1 / 2 * r ^ (-(1 / 2) : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ) ≤ 2 := by
   have a1 := rpow_le_one_of_one_le_of_nonpos hr1 (show (-2 : ℝ) ≤ 0 by norm_num)
-  have a2 := rpow_le_one_of_one_le_of_nonpos hr1 (show (-1 : ℝ) ≤ 0 by norm_num)
+  have a2 := rpow_le_one_of_one_le_of_nonpos hr1 (show -(1 / 2 : ℝ) ≤ 0 by norm_num)
   have a3 := rpow_le_one_of_one_le_of_nonpos hr1 (show -(1 / 6 : ℝ) ≤ 0 by norm_num)
   linarith
 
 /-- `r² ψ₁ ≤ 2` for `0 < r ≤ 1`. -/
 private theorem sq_mul_psi_le (hr : 0 < r) (hr1 : r ≤ 1) :
-    r ^ 2 * (r ^ (-2 : ℝ) + 1 / 2 * r ^ (-1 : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ)) ≤ 2 := by
+    r ^ 2 * (r ^ (-2 : ℝ) + 1 / 2 * r ^ (-(1 / 2) : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ)) ≤ 2 := by
   rw [sq_eq_rpow]
   have e1 : r ^ (2 : ℝ) * r ^ (-2 : ℝ) = 1 := by rw [← Real.rpow_add hr]; norm_num
-  have e2 : r ^ (2 : ℝ) * r ^ (-1 : ℝ) = r := by rw [← Real.rpow_add hr]; norm_num
+  have e2 : r ^ (2 : ℝ) * r ^ (-(1 / 2) : ℝ) = r ^ (3 / 2 : ℝ) := by
+    rw [← Real.rpow_add hr]; norm_num
   have e3 : r ^ (2 : ℝ) * r ^ (-(1 / 6) : ℝ) = r ^ (11 / 6 : ℝ) := by
     rw [← Real.rpow_add hr]; norm_num
+  have a2 : r ^ (3 / 2 : ℝ) ≤ 1 := rpow_le_one_of_le_one hr hr1 (by norm_num)
   have a3 : r ^ (11 / 6 : ℝ) ≤ 1 := rpow_le_one_of_le_one hr hr1 (by norm_num)
-  calc r ^ (2 : ℝ) * (r ^ (-2 : ℝ) + 1 / 2 * r ^ (-1 : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ)) =
-      r ^ (2 : ℝ) * r ^ (-2 : ℝ) + 1 / 2 * (r ^ (2 : ℝ) * r ^ (-1 : ℝ)) +
+  calc r ^ (2 : ℝ) * (r ^ (-2 : ℝ) + 1 / 2 * r ^ (-(1 / 2) : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ)) =
+      r ^ (2 : ℝ) * r ^ (-2 : ℝ) + 1 / 2 * (r ^ (2 : ℝ) * r ^ (-(1 / 2) : ℝ)) +
         1 / 5 * (r ^ (2 : ℝ) * r ^ (-(1 / 6) : ℝ)) := by ring
-    _ = 1 + 1 / 2 * r + 1 / 5 * r ^ (11 / 6 : ℝ) := by rw [e1, e2, e3]
+    _ = 1 + 1 / 2 * r ^ (3 / 2 : ℝ) + 1 / 5 * r ^ (11 / 6 : ℝ) := by rw [e1, e2, e3]
     _ ≤ 2 := by linarith
 
 /-- `|∇ψ₁| ≤ 3` for `r ≥ 1`. -/
 private theorem dpsi_le_of_one_le (hr1 : 1 ≤ r) :
-    2 * r ^ (-3 : ℝ) + 1 / 2 * r ^ (-2 : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ) ≤ 3 := by
+    2 * r ^ (-3 : ℝ) + 1 / 4 * r ^ (-(3 / 2) : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ) ≤ 3 := by
   have a1 := rpow_le_one_of_one_le_of_nonpos hr1 (show (-3 : ℝ) ≤ 0 by norm_num)
-  have a2 := rpow_le_one_of_one_le_of_nonpos hr1 (show (-2 : ℝ) ≤ 0 by norm_num)
+  have a2 := rpow_le_one_of_one_le_of_nonpos hr1 (show -(3 / 2 : ℝ) ≤ 0 by norm_num)
   have a3 := rpow_le_one_of_one_le_of_nonpos hr1 (show -(7 / 6 : ℝ) ≤ 0 by norm_num)
   linarith
 
 /-- `s r² |∇ψ₁| ≤ 3` for `0 < s ≤ r ≤ 1`. -/
 private theorem mul_sq_mul_dpsi_le (hs : 0 < s) (hsr : s ≤ r) (hr1 : r ≤ 1) :
-    s * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 2 * r ^ (-2 : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ)) ≤ 3 := by
+    s * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 4 * r ^ (-(3 / 2) : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ)) ≤
+      3 := by
   have hr : 0 < r := hs.trans_le hsr
-  have hd : 0 ≤ 2 * r ^ (-3 : ℝ) + 1 / 2 * r ^ (-2 : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ) := by
+  have hd : 0 ≤ 2 * r ^ (-3 : ℝ) + 1 / 4 * r ^ (-(3 / 2) : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ) := by
     positivity
-  calc s * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 2 * r ^ (-2 : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ)) ≤
-        r * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 2 * r ^ (-2 : ℝ) + 1 / 30 * r ^ (-(7 / 6) : ℝ)) := by
+  calc s * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 4 * r ^ (-(3 / 2) : ℝ) +
+        1 / 30 * r ^ (-(7 / 6) : ℝ)) ≤
+        r * r ^ 2 * (2 * r ^ (-3 : ℝ) + 1 / 4 * r ^ (-(3 / 2) : ℝ) +
+          1 / 30 * r ^ (-(7 / 6) : ℝ)) := by
         gcongr
-    _ = 2 * r ^ ((1 : ℝ) + 2 + -3) + 1 / 2 * r ^ ((1 : ℝ) + 2 + -2) +
+    _ = 2 * r ^ ((1 : ℝ) + 2 + -3) + 1 / 4 * r ^ ((1 : ℝ) + 2 + -(3 / 2)) +
         1 / 30 * r ^ ((1 : ℝ) + 2 + -(7 / 6)) := by
         rw [sq_eq_rpow, Real.rpow_add hr, Real.rpow_add hr, Real.rpow_add hr, Real.rpow_add hr,
           Real.rpow_add hr, Real.rpow_add hr, Real.rpow_one]
         ring
-    _ ≤ 2 * 1 + 1 / 2 * 1 + 1 / 30 * 1 := by
+    _ ≤ 2 * 1 + 1 / 4 * 1 + 1 / 30 * 1 := by
         gcongr
         · exact rpow_le_one_of_le_one hr hr1 (by norm_num)
         · exact rpow_le_one_of_le_one hr hr1 (by norm_num)
@@ -531,20 +538,20 @@ theorem weightedNorms_le_of_pointwise {Z : ℝ^2 → ℝ} {D E K : ℝ} (hK : 0 
     rw [abs_mul, abs_of_nonneg (holderWeight_zero_nonneg x), holderWeight_zero_eq]
     rcases le_total ‖x‖ 1 with hr1 | hr1
     · have hψ := sq_mul_psi_le hr hr1
-      have hψ0 : 0 ≤ ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) :=
+      have hψ0 : 0 ≤ ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) :=
         by positivity
       have hs1 : x 0 ≤ 1 := hsr.trans hr1
-      calc |Z x| * (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) ≤
+      calc |Z x| * (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) ≤
             P * x 0 * ‖x‖ ^ 2 *
-              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) :=
+              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) :=
             mul_le_mul_of_nonneg_right (h1 x hx hr1) hψ0
         _ = P * x 0 * (‖x‖ ^ 2 *
-              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ))) := by
+              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ))) := by
             ring
         _ ≤ P * 1 * 2 := by gcongr
         _ = 2 * P := by ring
     · have hψ := psi_le_of_one_le hr1
-      calc |Z x| * (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) ≤
+      calc |Z x| * (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) ≤
             P * 2 := mul_le_mul (hzP x hx) hψ (by positivity) hP
         _ = 2 * P := by ring
   have hHb : ∀ x ∈ quadrant, ‖fderiv ℝ (fun y ↦ Z y * holderWeight 0 y) x‖ ≤ 5 * P := by
@@ -566,21 +573,22 @@ theorem weightedNorms_le_of_pointwise {Z : ℝ^2 → ℝ} {D E K : ℝ} (hK : 0 
     rcases le_total ‖x‖ 1 with hr1 | hr1
     · have hA : |Z x| * ‖fderiv ℝ (holderWeight 0) x‖ ≤ 3 * P := by
         calc |Z x| * ‖fderiv ℝ (holderWeight 0) x‖ ≤ P * x 0 * ‖x‖ ^ 2 *
-              (2 * ‖x‖ ^ (-3 : ℝ) + 1 / 2 * ‖x‖ ^ (-2 : ℝ) + 1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ)) :=
+              (2 * ‖x‖ ^ (-3 : ℝ) + 1 / 4 * ‖x‖ ^ (-(3 / 2) : ℝ) + 1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ)) :=
               mul_le_mul (h1 x hx hr1) hψb (norm_nonneg _) (by positivity)
           _ = P * (x 0 * ‖x‖ ^ 2 *
-              (2 * ‖x‖ ^ (-3 : ℝ) + 1 / 2 * ‖x‖ ^ (-2 : ℝ) + 1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ))) := by
+              (2 * ‖x‖ ^ (-3 : ℝ) + 1 / 4 * ‖x‖ ^ (-(3 / 2) : ℝ) +
+                1 / 30 * ‖x‖ ^ (-(7 / 6) : ℝ))) := by
               ring
           _ ≤ P * 3 := mul_le_mul_of_nonneg_left (mul_sq_mul_dpsi_le hs hsr hr1) hP
           _ = 3 * P := by ring
-      have hB : (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
+      have hB : (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
           ‖fderiv ℝ Z x‖ ≤ 2 * P := by
-        calc (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
+        calc (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
               ‖fderiv ℝ Z x‖ ≤
-            (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
+            (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
               (P * ‖x‖ ^ 2) := mul_le_mul_of_nonneg_left (h2 x hx hr1) hψ0
           _ = P * (‖x‖ ^ 2 *
-              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ))) := by
+              (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ))) := by
               ring
           _ ≤ P * 2 := mul_le_mul_of_nonneg_left (sq_mul_psi_le hr hr1) hP
           _ = 2 * P := by ring
@@ -589,7 +597,7 @@ theorem weightedNorms_le_of_pointwise {Z : ℝ^2 → ℝ} {D E K : ℝ} (hK : 0 
         calc |Z x| * ‖fderiv ℝ (holderWeight 0) x‖ ≤ P * 3 :=
               mul_le_mul (hzP x hx) (hψb.trans (dpsi_le_of_one_le hr1)) (norm_nonneg _) hP
           _ = 3 * P := by ring
-      have hB : (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
+      have hB : (‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ)) *
           ‖fderiv ℝ Z x‖ ≤ 2 * P := by
         exact mul_le_mul (psi_le_of_one_le hr1) ((h5 x hx).trans hKE) (norm_nonneg _)
           (by norm_num)

@@ -37,8 +37,10 @@ The proof follows Part I, Section 6.4.4, term by term:
 * near the axis, where the weights carry `|x₀|^{-1/2}`, the vanishing of the components on the
   axis: for `η` and `ξ` (the latter below `ν/2`, where `φ_{3,m}` is unmodified) through their
   Hölder bound at `(x, (0, x₁))`, for `ω` through the mean value theorem in `x₀` for `u_R·∇ω̄₀`.
-  Beyond `ν/2` the modified weights of `ξ` carry no axis factor. The shortcut of Part I with the
-  unmodified weights fails there, since `θ̄₀(0, y) = m_ν χ(y/ν)²` varies on the cutoff annulus.
+  Beyond `ν/2` the modified weights of `ξ` carry no axis factor, and the unmodified weights `φ₃`,
+  `φ_{g,3}` do not bound `ξ` there, since `θ̄₀(0, y) = m_ν χ(y/ν)²` varies on the cutoff annulus;
+  the version of 9 December 2026 states the weighted sup bounds of the third component of (6.83)
+  only on `|x| < ν/2` and does not use them beyond, and the bound here holds on the whole quadrant.
 
 The field `lower` of `InnerComparisons` and the axis bound of its vorticity component follow at
 every comparison time.
@@ -80,7 +82,7 @@ are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.77), (6.83), Section 6.4.4.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.77), (6.83), Section 6.4.4.
 -/
 
 @[expose] public section

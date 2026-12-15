@@ -46,8 +46,8 @@ axis, so the near part `ζ Nᵢ`, `ζ = radialCutoff (1/2)`, is bounded in every
   with `P.Spec`, all truncation cutoffs, all such streams).
 * `SplitHistory.exists_isComponentBounded_finiteRankNonlocalNear`: the near part on `Ŵ₂` at the
   times of the bootstrap premise is `K δ`-bounded in every `Xᵢ` (all profiles with `P.Spec`, all
-  data and budgets with the bundle and the vorticity budgets of the modes; `K` and the threshold
-  are chosen before `ν`, `δ`, the history and the time).
+  data and budgets with the bundle; `K` and the threshold are chosen before `ν`, `δ`, the
+  history and the time).
 * `correctedNonlocalDifference_component`: the jet correction of the corrected nonlocal part in
   one component (an identity).
 
@@ -74,7 +74,7 @@ The near bounds of the centred velocity difference are the hypothesis `IsVelocit
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -503,15 +503,13 @@ end NearPart
 
 
 /-- **The near part of the corrected nonlocal part on `Ŵ₂`** at the times of the bootstrap premise
-(Part I, Section 6.4.9): from `P.Spec`, the certificate bundle and the vorticity budgets of the
-modes, uniformly, the near part `ζ Nᵢ`, `ζ = radialCutoff (1/2)`, of every component of the
-corrected nonlocal part with the streams `φ₂ = φ - φ₁` and `ψ₂` is `K δ`-bounded in `Xᵢ`. It is
-one of the three parts of the corrected nonlocal part in `FiniteRankEstimate.lean`. Proof: the
-velocity expansion of the finite-rank part with the constant `K_e δ`, and
-`exists_isComponentBounded_correctedNonlocalNear`. -/
+(Part I, Section 6.4.9): from `P.Spec` and the certificate bundle, uniformly, the near part `ζ Nᵢ`,
+`ζ = radialCutoff (1/2)`, of every component of the corrected nonlocal part with the streams
+`φ₂ = φ - φ₁` and `ψ₂` is `K δ`-bounded in `Xᵢ`. It is one of the three parts of the corrected
+nonlocal part in `FiniteRankEstimate.lean`. Proof: the velocity expansion of the finite-rank part
+with the constant `K_e δ`, and `exists_isComponentBounded_correctedNonlocalNear`. -/
 theorem SplitHistory.exists_isComponentBounded_finiteRankNonlocalNear {D : FiniteRankData}
-    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ : ℝ} :
+    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {ν₂ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ i,
         IsComponentBounded ν i (fun x ↦ SobolevSpace.Approximation.radialCutoff (1 / 2) x *
@@ -525,7 +523,7 @@ theorem SplitHistory.exists_isComponentBounded_finiteRankNonlocalNear {D : Finit
     exact absurd hA.cutoff hχ
   obtain ⟨Cn, hCn, hnear⟩ := exists_isComponentBounded_correctedNonlocalNear hP hχ
   obtain ⟨Ke, νe, hKe, hνe, hexp⟩ :=
-    SplitHistory.exists_isVelocityExpansion_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C hV
+    SplitHistory.exists_isVelocityExpansion_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C
   refine ⟨Cn * Ke, max νe 1024, by positivity, le_max_of_le_left hνe,
     fun ν hν δ hδ S t ht i ↦ ?_⟩
   have hνe' : νe ≤ ν := (le_max_left _ _).trans hν

@@ -55,8 +55,9 @@ bounds the strain pairings with it. `Stability/StrainForcing.lean` and modules o
 ## What stays open
 
 The integral of the majorant is not computed. The bound of `c_ω` by the energy with an explicit
-constant, Part I (5.81), is not in this module. The other functionals of (4.65) belong to the
-velocity approximation, whose bound is the hypothesis `VelocityCertificates.functional_le`.
+constant, Part I (5.82), is not in this module. The other functionals of (4.65) belong to the
+velocity approximation, whose bound is the theorem `VelocityCertificates.functional_le`
+(`Analysis/EnergyControl.lean`).
 -/
 
 @[expose] public section

@@ -8,6 +8,7 @@ module
 
 public import BoussinesqBlowup.Boundary.Stability.ModifiedSystem
 public import BoussinesqBlowup.Boundary.Stream.DecayingStream
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 import PDE.FDeriv.Calculus
 import PDE.FDeriv.Laplacian.Bound
 import PDE.FDeriv.Laplacian.Congruence
@@ -32,7 +33,7 @@ the outline, the energy; question `bb-steps`).
 ## The idea
 
 For a profile with `FrozenProfile.Spec`, the part `ε̄₁ = ε̄ - ε̄_xy(0) Δ((x y³/6) χ_ε̄)` of the
-Poisson error `ε̄ = ω̄ + Δφ̄^N` (Part I (5.91), Part II (C.19)) is a decaying vorticity in the
+Poisson error `ε̄ = ω̄ + Δφ̄^N` (Part I (5.92), Part II (C.19)) is a decaying vorticity in the
 sense of `IsDecayingVorticity`, and `ψ̄ - φ̄^N + ε̄_xy(0) (x y³/6) χ_ε̄` is its half-plane stream
 function. Hence the strain of that stream is the functional `c_ω(ε̄₁)` of Part I (5.67), the
 hypothesis `hε` of `FrozenProfile.Spec.modifiedSystem_eq`.
@@ -54,6 +55,8 @@ integral `c_ω`.
   and odd in `x₁` (all profiles with `P.Spec`).
 * `FrozenProfile.Spec.abs_poissonErrorRemainder_le`: `|ε̄₁| ≤ C (1 + |x|)^{ᾱ₁}` (all profiles with
   `P.Spec`; the constant is not computed).
+* `FrozenProfile.Spec.isDecayingVorticity_poissonErrorRemainder`: the regularity, parity and
+  decay hypotheses of the half-plane potential hold for this same error (construction).
 * `FrozenProfile.Spec.isHalfPlaneStream_poissonErrorRemainder`: the stream function is in the
   uniqueness class `IsHalfPlaneStream` (all profiles with `P.Spec`).
 * `FrozenProfile.Spec.streamStrain_poissonErrorRemainderStream`:
@@ -347,18 +350,23 @@ theorem isHalfPlaneStream_poissonErrorRemainder :
       rw [hy, mul_zero]
     exact (hP.stream.growth.sub hP.numericalStream_isLittleO).add hQ
 
+/-- The corrected frozen Poisson error is a decaying vorticity, since its profile exponent
+is negative. This gives access to the Green representation even without finite energy. -/
+theorem isDecayingVorticity_poissonErrorRemainder :
+    IsDecayingVorticity P.poissonErrorRemainder := by
+  obtain ⟨C, hC⟩ := hP.abs_poissonErrorRemainder_le
+  exact isDecayingVorticity_of_decay hP.contDiffOn_poissonErrorRemainder
+    hP.isTangentiallyOdd_poissonErrorRemainder (C := C) (β := -P.farFieldExponent)
+    (by linarith [hP.farFieldExponent_mem.2]) fun x hx ↦ by simpa using hC x hx
+
 /-- **The strain of the Poisson-error stream** is the functional `c_ω(ε̄₁)` of Part I (5.67): the
 hypothesis `hε` of `modifiedSystem_eq`. Proof: `ε̄₁` is a decaying vorticity
 (`abs_poissonErrorRemainder_le`, with its regularity and oddness), and for such a vorticity the
 strain of the half-plane stream is `c_ω` (`IsHalfPlaneStream.streamStrain_eq_of_decay`). -/
 theorem streamStrain_poissonErrorRemainderStream :
-    streamStrain P.poissonErrorRemainderStream = strainAtOrigin P.poissonErrorRemainder := by
-  obtain ⟨C, hC⟩ := hP.abs_poissonErrorRemainder_le
-  have hD : IsDecayingVorticity P.poissonErrorRemainder :=
-    isDecayingVorticity_of_decay hP.contDiffOn_poissonErrorRemainder
-      hP.isTangentiallyOdd_poissonErrorRemainder (C := C) (β := -P.farFieldExponent)
-      (by linarith [hP.farFieldExponent_mem.2]) fun x hx ↦ by simpa using hC x hx
-  exact hP.isHalfPlaneStream_poissonErrorRemainder.streamStrain_eq_of_decay hD
+    streamStrain P.poissonErrorRemainderStream = strainAtOrigin P.poissonErrorRemainder :=
+  hP.isHalfPlaneStream_poissonErrorRemainder.streamStrain_eq_of_decay
+    hP.isDecayingVorticity_poissonErrorRemainder
 
 end FrozenProfile.Spec
 

@@ -35,7 +35,7 @@ The Boussinesq two-point forcing at the Euler state, `planarForcing`, has the sa
 planar velocity `U^B = u_2D(ω + ε̄)` of a half-plane stream `ψ` of `ω` in place of
 `U^E = v_ζ - b_N`, and the Boussinesq right side
 `R^B = B_mod + N_{W₁} + N_{Ŵ₂} + F̄_loc - R_loc` (`planarTendency`, the right side of the
-modified system (5.103) at the Euler state, without derivatives of `W₁`) in place of
+modified system (5.104) at the Euler state, without derivatives of `W₁`) in place of
 `R^E = T^E - d^N W₁`. Since the linear forcing depends only on `W₁` and `ψ₁`,
 `holderScale_mul_abs_holderForcing_le_add` gives
 
@@ -64,6 +64,9 @@ The pairs are of two kinds.
 
 ## Main results
 
+* `TwoPointDiscrepancies.discrepancies` (family): transport, tendency and gap estimates for
+  a pair meeting the doubled support, without either aggregate planar two-point estimate.
+
 * `TwoPointComparisons.isTwoPointBound`: the two-point bounds on all pairs. From `P.Spec`, the
   bundle `Certificates P D B` and `TwoPointComparisons` with the constant `K`: for every
   `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, bootstrap history, Hölder component and bad-term stream, the Euler
@@ -72,10 +75,9 @@ The pairs are of two kinds.
   of radius `1/1024` and `0` beyond `1/512`; the far field `w = c̄_l x`).
 * `TwoPointComparisons` (definition): the nine inputs, with constants chosen before `ν`, `δ`,
   the history and the time. Every field is proved elsewhere: `velocity`, `gapRate`,
-  `gapRateMixed` (`VelocityDifference.lean`) and `transport` (`WeightTransport.lean`) from
-  `P.Spec`, the bundle and `ModeVorticityCertificates`; `planarTail` (`PlanarTail.lean`) and
-  `planar` (`PlanarTables.lean`) from `P.Spec` and the bundle; `far` (`FarXiForcing.lean`) from
-  the same and `ModeVorticityCertificates`; `tendency` (`ComparisonForcingHolder.lean`) from
+  `gapRateMixed` (`VelocityDifference.lean`), `transport` (`WeightTransport.lean`), `planarTail`
+  (`PlanarTail.lean`), `planar` (`PlanarTables.lean`) and `far` (`FarXiForcing.lean`) from
+  `P.Spec` and the bundle; `tendency` (`ComparisonForcingHolder.lean`) from
   `InnerComparisons`; `tendencyPoint` (`TwoPointTendency.lean`) from `InnerComparisons` and
   `OnePointComparisons`.
 * `twoPointConstant` (definition): the constant `(3 + 4 E_* + 2 Σ_k G_k) K` of the bound.
@@ -126,7 +128,7 @@ and `ν₁` are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.103), (D.12)-(D.16),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.104), (D.12)-(D.16),
   Sections 6.4.8 and 6.4.9.
 -/
 
@@ -205,7 +207,7 @@ variable (S : SplitHistory) (P : FrozenProfile) (D : FiniteRankData) (B : Budget
   (χ : ℝ → ℝ) (ν : ℝ)
 
 /-- **The Boussinesq right side at the Euler state**, `R^B = B_mod + N_{W₁} + N_{Ŵ₂} + F̄_loc -
-R_loc`: the forcing of the modified system (5.103) with the planar velocity `U^B = u_2D(ω + ε̄)`
+R_loc`: the forcing of the modified system (5.104) with the planar velocity `U^B = u_2D(ω + ε̄)`
 of a half-plane stream `ψ` of `ω` and the bad term of a half-plane stream `ψ₁` of `ω₁`, for the
 Euler `W₁`, `Ŵ₂` and the residual operator of the Euler coefficients. It has no derivative of
 `W₁`: the transport of `W₁` is in the two-point equation. -/
@@ -367,7 +369,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.modifiedBadTerm_component
 /-- **The Euler right side against the Boussinesq right side** at a comparison point, Part I,
 Sections 6.4.4-6.4.9: for every half-plane stream `ψ₁` of `ω₁`,
 `R^E_j - R^B_j = Comp_j`, the component of the comparison forcing of the one-point estimates. The
-modified system (5.103) writes the Boussinesq right side of `T^E` as the Boussinesq transport
+modified system (5.104) writes the Boussinesq right side of `T^E` as the Boussinesq transport
 and damping of `W₁` plus `B_mod + Ñ(W) + F̄_loc - R_loc` (the near-origin defect vanishes), and
 `Ñ(W₁ + Ŵ₂) = -U·∇W₁ + N_{W₁} + N_{Ŵ₂}` since the jets of `W` are those of `Ŵ₂`; the transport
 `U·∇W₁` of `T^E` cancels, and the bad term depends on the stream of `ω₁` only on the closed upper
@@ -380,7 +382,7 @@ theorem IsComparisonPoint.holderTendency_sub_planarTendency (hP : P.Spec) {ψ : 
   have hx0 : 0 ≤ x 1 := le_of_lt h.mem
   -- the Euler right side: Boussinesq right side, transport of `W₁` and comparison forcing
   have hT := h.remainderTendency_component hP j
-  -- the modified system (5.103) at the Euler state
+  -- the modified system (5.104) at the Euler state
   have hms := hP.modifiedSystem_eq D.approx (S.remainder t) (S.finiteRankPart P D χ ν t)
     (residualOperator P D (S.coefficient P D χ ν) t) (fun y ↦ ψ y - S.modeStream t y) ψ
     h.remainderStrain hP.streamStrain_poissonErrorRemainderStream h.mem h.differentiable₁
@@ -544,62 +546,11 @@ theorem IsSupportedHistory.holderScale_mul_holderGap_mul_abs_tendency_le_of_exte
 
 end SplitHistory
 
-/-- **The inputs of the two-point bounds**, with the constant `K` and the thresholds `ν₁`, `γ`
-chosen before `ν`: for every `ν ≥ ν₁`, every `δ ≤ ν₁⁻¹`, every bootstrap history `S` and every
-time `t` of the premise of `BootstrapEstimates.inner` (`SplitHistory.IsBootstrapTime`), with
-`σ = δ + ν^{-γ}` and any half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω` (they exist,
-`SplitHistory.IsSupportedHistory.exists_isHalfPlaneStream`), on the pairs with a point within
-`2 S(t)`:
-
-* `planar`: on the pairs controlled by the modified energy (the vorticity component at every pair,
-  every component inside `|x| < ν/2`) the Boussinesq forcing at the Euler state is within the
-  Boussinesq budget up to `K σ`. The Euler coefficients obey the bounds of the modes only up to
-  `O(δ)`, so the nonlinear tables dominate the pieces of the Boussinesq nonlinear forcing at the
-  Euler state (`NonlinearHolderBudget.Dominates`) only after a relaxation by a factor `1 + O(δ)`
-  (`SplitHistory.IsBootstrapTime.holderScale_mul_abs_planarForcing_le_relax`), and the
-  relaxation is paid by the error `K σ`;
-* `far`: for `η₁` and `ξ₁` on the pairs reaching `|x| ≥ ν/2`, the Boussinesq forcing at the Euler
-  state is within the Boussinesq budget up to `K σ`, Part I, Section 6.4.8;
-* on the pairs inside the active disc `|x|, |z| ≤ 2 S(t) + 2 L + 1` (`SplitHistory.activeRadius`),
-  where `U^E - U^B` is the velocity difference `Δv` of the one-point comparisons
-  (`SplitHistory.IsSupportedHistory.holderVelocity_sub_eq_velocityDifference`) and `R^E - R^B` is
-  the comparison forcing (`SplitHistory.IsComparisonPoint.holderTendency_sub_planarTendency`):
-  `gapRate`, `transport` and `tendency`, the change of the gap rate by `Δv`, the transport of the
-  weight by `Δv` and the Hölder difference of `Comp_j ψⱼ`, at most `K σ`, Part I, Section 6.4.9;
-* for the other pairs, whose second point lies beyond the active disc: `gapRateMixed`, the change
-  of the gap rate by `U^E - U^B`, for a cutoff `ζ` vanishing beyond `1/512` and the far field
-  `w = c̄_l x` of the cut-off characteristics (for a dilation `λ x` with `λ ≠ c̄_l` the modulus
-  tends to `|λ - c̄_l|/2` on distant pairs, so some restriction on `w` is needed); `velocity`, the
-  one-point comparison `|Δvₗ(y)| ≤ K σ yₗ` at `|y| ≤ 2 S(t)`; `tendencyPoint`, the one-point bound
-  `μ_{h,j} |Comp_j ψⱼ| ≤ K σ` at `|y| ≤ 2 S(t)`; and `planarTail`, the Boussinesq right side
-  beyond the active disc, `μ_{h,j} |R^B ψⱼ| ≤ K σ` (there `R^E = 0`). The transport and the
-  tendency differences of these pairs are then bounded
-  (`SplitHistory.IsSupportedHistory.holderScale_mul_abs_transport_le_of_exterior`,
-  `SplitHistory.IsSupportedHistory.holderScale_mul_holderGap_mul_abs_tendency_le_of_exterior`). -/
-structure TwoPointComparisons (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+/-- Cylinder comparison inputs shared by the signed and absolute two-point estimates.
+The mixed-pair tendency needs the exterior one-point tail, but neither absolute planar
+two-point forcing row is a field. -/
+structure TwoPointDiscrepancies (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
     (χ : ℝ → ℝ) (ν₂ : ℝ) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) (K ν₁ γ : ℝ) : Prop where
-  /-- The Boussinesq estimate (D.16) at the Euler state up to `K σ` on the pairs controlled by the
-  modified energy: the vorticity component at every pair, every component inside `|x| < ν/2`. -/
-  planar : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
-    S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,
-      IsHalfPlaneStream (S.remainder t).omega ψ₁ →
-      IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j,
-      ∀ q ∈ (EnergyComponent.holder j).domain,
-        (‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) →
-        (j = 0 ∨ ‖q.1‖ < ν / 2 ∧ ‖q.2‖ < ν / 2) →
-        (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤
-          B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-γ))
-  /-- The Boussinesq estimate at the Euler state for `η₁`, `ξ₁` on the pairs reaching
-  `|x| ≥ ν/2`. -/
-  far : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
-    S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,
-      IsHalfPlaneStream (S.remainder t).omega ψ₁ →
-      IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j, j ≠ 0 →
-      ∀ q ∈ (EnergyComponent.holder j).domain,
-        (‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) →
-        ν / 2 ≤ max ‖q.1‖ ‖q.2‖ →
-        (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤
-          B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-γ))
   /-- The change of the gap rate by the velocity difference on the pairs of the active disc. -/
   gapRate : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
     S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ,
@@ -673,9 +624,211 @@ structure TwoPointComparisons (P : FrozenProfile) (D : FiniteRankData) (B : Budg
         (holderScale j : ℝ) * |S.planarTendency P D χ ν ψ₁ ψ j y t * holderWeight j y| ≤
           K * (δ + ν ^ (-γ))
 
+/-- **The inputs of the two-point bounds**, with the constant `K` and the thresholds `ν₁`, `γ`
+chosen before `ν`: for every `ν ≥ ν₁`, every `δ ≤ ν₁⁻¹`, every bootstrap history `S` and every
+time `t` of the premise of `BootstrapEstimates.inner` (`SplitHistory.IsBootstrapTime`), with
+`σ = δ + ν^{-γ}` and any half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω` (they exist,
+`SplitHistory.IsSupportedHistory.exists_isHalfPlaneStream`), on the pairs with a point within
+`2 S(t)`:
+
+* `planar`: on the pairs controlled by the modified energy (the vorticity component at every pair,
+  every component inside `|x| < ν/2`) the Boussinesq forcing at the Euler state is within the
+  Boussinesq budget up to `K σ`. The Euler coefficients obey the bounds of the modes only up to
+  `O(δ)`, so the nonlinear tables dominate the pieces of the Boussinesq nonlinear forcing at the
+  Euler state (`NonlinearHolderBudget.Dominates`) only after a relaxation by a factor `1 + O(δ)`
+  (`SplitHistory.IsBootstrapTime.holderScale_mul_abs_planarForcing_le_relax`), and the
+  relaxation is paid by the error `K σ`;
+* `far`: for `η₁` and `ξ₁` on the pairs reaching `|x| ≥ ν/2`, the Boussinesq forcing at the Euler
+  state is within the Boussinesq budget up to `K σ`, Part I, Section 6.4.8;
+* on the pairs inside the active disc `|x|, |z| ≤ 2 S(t) + 2 L + 1` (`SplitHistory.activeRadius`),
+  where `U^E - U^B` is the velocity difference `Δv` of the one-point comparisons
+  (`SplitHistory.IsSupportedHistory.holderVelocity_sub_eq_velocityDifference`) and `R^E - R^B` is
+  the comparison forcing (`SplitHistory.IsComparisonPoint.holderTendency_sub_planarTendency`):
+  `gapRate`, `transport` and `tendency`, the change of the gap rate by `Δv`, the transport of the
+  weight by `Δv` and the Hölder difference of `Comp_j ψⱼ`, at most `K σ`, Part I, Section 6.4.9;
+* for the other pairs, whose second point lies beyond the active disc: `gapRateMixed`, the change
+  of the gap rate by `U^E - U^B`, for a cutoff `ζ` vanishing beyond `1/512` and the far field
+  `w = c̄_l x` of the cut-off characteristics (for a dilation `λ x` with `λ ≠ c̄_l` the modulus
+  tends to `|λ - c̄_l|/2` on distant pairs, so some restriction on `w` is needed); `velocity`, the
+  one-point comparison `|Δvₗ(y)| ≤ K σ yₗ` at `|y| ≤ 2 S(t)`; `tendencyPoint`, the one-point bound
+  `μ_{h,j} |Comp_j ψⱼ| ≤ K σ` at `|y| ≤ 2 S(t)`; and `planarTail`, the Boussinesq right side
+  beyond the active disc, `μ_{h,j} |R^B ψⱼ| ≤ K σ` (there `R^E = 0`). The transport and the
+  tendency differences of these pairs are then bounded
+  (`SplitHistory.IsSupportedHistory.holderScale_mul_abs_transport_le_of_exterior`,
+  `SplitHistory.IsSupportedHistory.holderScale_mul_holderGap_mul_abs_tendency_le_of_exterior`). -/
+structure TwoPointComparisons (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ : ℝ) (ζ : ℝ^2 → ℝ) (w : ℝ^2 → ℝ^2) (K ν₁ γ : ℝ) : Prop where
+  /-- The cylinder discrepancy estimates on the same split history. -/
+  toTwoPointDiscrepancies : TwoPointDiscrepancies P D B χ ν₂ ζ w K ν₁ γ
+  /-- The Boussinesq estimate (D.16) at the Euler state up to `K σ` on the pairs controlled by the
+  modified energy: the vorticity component at every pair, every component inside `|x| < ν/2`. -/
+  planar : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
+    S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,
+      IsHalfPlaneStream (S.remainder t).omega ψ₁ →
+      IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j,
+      ∀ q ∈ (EnergyComponent.holder j).domain,
+        (‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) →
+        (j = 0 ∨ ‖q.1‖ < ν / 2 ∧ ‖q.2‖ < ν / 2) →
+        (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤
+          B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-γ))
+  /-- The Boussinesq estimate at the Euler state for `η₁`, `ξ₁` on the pairs reaching
+  `|x| ≥ ν/2`. -/
+  far : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
+    S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,
+      IsHalfPlaneStream (S.remainder t).omega ψ₁ →
+      IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ → ∀ j, j ≠ 0 →
+      ∀ q ∈ (EnergyComponent.holder j).domain,
+        (‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) →
+        ν / 2 ≤ max ‖q.1‖ ‖q.2‖ →
+        (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤
+          B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-γ))
+
 /-- The constant of the two-point bounds from the constant `K` of the inputs. -/
 def twoPointConstant (K : ℝ) : ℝ :=
   (3 + 4 * energyThreshold + 2 * ∑ k, holderGapBound k) * K
+
+/-- The transport, tendency and gap-rate discrepancies on a cylinder pair meeting the doubled
+support. Compare both endpoints on the active disc; on a mixed pair use the one-point estimates
+and the exterior gap bound. This uses the exterior tendency tail, but neither aggregate row
+(`planar` or `far`). -/
+theorem TwoPointDiscrepancies.discrepancies {P : FrozenProfile} {D : FiniteRankData}
+    {B : Budgets D} {χ : ℝ → ℝ} {ν₂ : ℝ} {ζ : ℝ^2 → ℝ} {w : ℝ^2 → ℝ^2} {K ν₁ γ : ℝ}
+    (hP : P.Spec) (C : Certificates P D B) (hT : TwoPointDiscrepancies P D B χ ν₂ ζ w K ν₁ γ)
+    (hK : 0 ≤ K) (hν₁ : 0 < ν₁) (hν₁L : 4 * B.spaceTime.support < ν₁) {r : ℝ}
+    (hζ : PDE.Analysis.IsBallCutoff ζ (1 / 1024) r) (hr : r ≤ 1 / 512)
+    (hw : ∀ y ∈ quadrant, w y = P.spatialRate • y)
+    {ν δ t : ℝ} (hν : ν₁ ≤ ν) (hδ : δ ≤ ν₁⁻¹) {S : SplitHistory}
+    (hbt : S.IsBootstrapTime P D χ ν B ν₂ δ t) {ψ₁ ψ : ℝ^2 → ℝ}
+    (hψ₁ : IsHalfPlaneStream (S.remainder t).omega ψ₁)
+    (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ) {j : Fin 3} {q : ℝ^2 × ℝ^2}
+    (hq : q ∈ (EnergyComponent.holder j).domain)
+    (hS : ‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t) :
+    let σ := δ + ν ^ (-γ)
+    ((holderScale j : ℝ) *
+          |(holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 *
+                ((S.remainder t).component j q.1 * holderWeight j q.1) -
+              holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ)
+                  q.2 * ((S.remainder t).component j q.2 * holderWeight j q.2)) *
+            holderGap j (q.1 - q.2)| ≤ K * σ + 5 / 2 * (K * σ) * energyThreshold ∧
+        (holderScale j : ℝ) * holderGap j (q.1 - q.2) *
+          |(S.holderTendency P D χ ν j q.1 t - S.planarTendency P D χ ν ψ₁ ψ j q.1 t) *
+              holderWeight j q.1 -
+            (S.holderTendency P D χ ν j q.2 t - S.planarTendency P D χ ν ψ₁ ψ j q.2 t) *
+              holderWeight j q.2| ≤ K * σ + holderGapBound j * (K * σ + K * σ)) ∧
+      holderGapRateModulus j (q.1 - q.2)
+        ((S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 -
+          (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.2) ≤ K * σ := by
+  let hs := hbt.history.toIsSupportedHistory
+  have ht := hbt.mem
+  have hp : S.IsInnerPremise P B χ ν t := ⟨hbt.energy_lt, hbt.nonlinear_lt⟩
+  have hν0 : 0 < ν := hν₁.trans_le hν
+  have hνL : 4 * B.spaceTime.support < ν := hν₁L.trans_le hν
+  set σ := δ + ν ^ (-γ) with hσdef
+  have hσ : 0 ≤ σ := add_nonneg hs.delta_pos.le (Real.rpow_nonneg hν0.le _)
+  have hKσ : 0 ≤ K * σ := mul_nonneg hK hσ
+  have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
+  have hG : ∀ k, 0 ≤ holderGapBound k := fun k ↦ holderGap_nonneg k _
+  have hKj : holderWeightExponentBound j ≤ 5 / 2 := by
+    fin_cases j <;> norm_num [holderWeightExponentBound]
+  have hEf : S.energy P χ ν t ≠ ⊤ := ((hp.energy_le ht).trans_lt ENNReal.ofReal_lt_top).ne
+  have hS1 : 1 ≤ S.support t := one_le_supportSize _ _ _ _
+  have hRact : 2 * S.support t + 1 ≤ S.activeRadius B t := by
+    have := le_max_right B.spaceTime.support 0
+    simp only [SplitHistory.activeRadius]
+    linarith
+  -- the velocity and the right side on the active disc
+  have hcore : ∀ y ∈ quadrant, ‖y‖ ≤ S.activeRadius B t →
+      (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) y =
+        S.velocityDifference P ψ t y := fun y hy hyR ↦
+    hs.holderVelocity_sub_eq_velocityDifference hP C hν0 hνL ht hEf hψ hζ w hy hyR
+  have hcomp : ∀ y ∈ quadrant, ‖y‖ ≤ S.activeRadius B t →
+      S.holderTendency P D χ ν j y t - S.planarTendency P D χ ν ψ₁ ψ j y t =
+        (S.comparisonForcing P D χ ν ψ t).component j y := fun y hy hyR ↦
+    (hs.isComparisonPoint_of_le_activeRadius hP C hν0 hνL ht hEf hψ hy
+      hyR).holderTendency_sub_planarTendency hP hψ₁ j
+  -- the mixed pairs
+  have hmixed : ∀ {a c : ℝ^2}, a ∈ quadrant → c ∈ quadrant → ‖a‖ ≤ 2 * S.support t →
+      S.activeRadius B t < ‖c‖ →
+      (holderScale j : ℝ) *
+          |(holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a *
+                ((S.remainder t).component j a * holderWeight j a) -
+              holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ)
+                  c * ((S.remainder t).component j c * holderWeight j c)) *
+            holderGap j (a - c)| ≤ 5 / 2 * (K * σ) * energyThreshold ∧
+        (holderScale j : ℝ) * holderGap j (a - c) *
+          |(S.holderTendency P D χ ν j a t - S.planarTendency P D χ ν ψ₁ ψ j a t) *
+              holderWeight j a -
+            (S.holderTendency P D χ ν j c t - S.planarTendency P D χ ν ψ₁ ψ j c t) *
+              holderWeight j c| ≤ holderGapBound j * (K * σ + K * σ) := by
+    intro a c ha hc' haS hcR
+    have hcS : 2 * S.support t < ‖c‖ := by linarith
+    have hac : 1 ≤ ‖a - c‖ := by
+      have h1 := norm_sub_norm_le c a
+      rw [norm_sub_rev] at h1
+      linarith
+    have haR : ‖a‖ ≤ S.activeRadius B t := haS.trans (by linarith)
+    have hvel := hT.velocity ν hν δ hδ S t hbt ψ hψ a ha haS
+    have he := hcore a ha haR
+    refine ⟨?_, ?_⟩
+    · have h0 : |(S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a 0| ≤
+          K * σ * a 0 := by rw [he]; exact hvel.1
+      have h1 : |(S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a 1| ≤
+          K * σ * a 1 := by rw [he]; exact hvel.2
+      refine (hs.holderScale_mul_abs_transport_le_of_exterior C.spaceTime hνL hν0 ht hp j ha
+        hc' hcS h0 h1).trans ?_
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKj hKσ) hE0
+    · have hpt := hT.tendencyPoint ν hν δ hδ S t hbt ψ hψ j a ha haS
+      rw [← hcomp a ha haR] at hpt
+      exact hs.holderScale_mul_holderGap_mul_abs_tendency_le_of_exterior C.spaceTime hνL hν0
+        ht ψ₁ ψ j hc' hcS hac hpt
+        (hT.planarTail ν hν δ hδ S t hbt ψ₁ ψ hψ₁ hψ j c hc' hcR)
+  -- the transport and the tendency bounds on the pair
+  have hN : (holderScale j : ℝ) *
+        |(holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 *
+              ((S.remainder t).component j q.1 * holderWeight j q.1) -
+            holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ)
+                q.2 * ((S.remainder t).component j q.2 * holderWeight j q.2)) *
+          holderGap j (q.1 - q.2)| ≤ K * σ + 5 / 2 * (K * σ) * energyThreshold ∧
+      (holderScale j : ℝ) * holderGap j (q.1 - q.2) *
+        |(S.holderTendency P D χ ν j q.1 t - S.planarTendency P D χ ν ψ₁ ψ j q.1 t) *
+            holderWeight j q.1 -
+          (S.holderTendency P D χ ν j q.2 t - S.planarTendency P D χ ν ψ₁ ψ j q.2 t) *
+            holderWeight j q.2| ≤ K * σ + holderGapBound j * (K * σ + K * σ) := by
+    have h5 : 0 ≤ 5 / 2 * (K * σ) * energyThreshold :=
+      mul_nonneg (mul_nonneg (by norm_num) hKσ) hE0
+    have h6 : 0 ≤ holderGapBound j * (K * σ + K * σ) := mul_nonneg (hG j) (add_nonneg hKσ hKσ)
+    by_cases hact : ‖q.1‖ ≤ S.activeRadius B t ∧ ‖q.2‖ ≤ S.activeRadius B t
+    · rw [holderWeightTransport_congr j (hcore q.1 hq.1 hact.1),
+        holderWeightTransport_congr j (hcore q.2 hq.2.1 hact.2), hcomp q.1 hq.1 hact.1,
+        hcomp q.2 hq.2.1 hact.2]
+      exact ⟨(hT.transport ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2).trans
+          (le_add_of_nonneg_right h5),
+        (hT.tendency ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2).trans
+          (le_add_of_nonneg_right h6)⟩
+    · by_cases h1 : ‖q.1‖ ≤ 2 * S.support t
+      · have h2 : S.activeRadius B t < ‖q.2‖ := by
+          by_contra h2
+          exact hact ⟨by linarith, not_lt.1 h2⟩
+        obtain ⟨m1, m2⟩ := hmixed hq.1 hq.2.1 h1 h2
+        exact ⟨m1.trans (le_add_of_nonneg_left hKσ), m2.trans (le_add_of_nonneg_left hKσ)⟩
+      · have h1' : ‖q.2‖ ≤ 2 * S.support t := hS.resolve_left h1
+        have h2 : S.activeRadius B t < ‖q.1‖ := by
+          by_contra h2
+          exact hact ⟨not_lt.1 h2, by linarith⟩
+        obtain ⟨m1, m2⟩ := hmixed hq.2.1 hq.1 h1' h2
+        rw [holderGap_sub_comm] at m1 m2
+        rw [← abs_neg, ← neg_mul, neg_sub] at m1
+        rw [abs_sub_comm] at m2
+        exact ⟨m1.trans (le_add_of_nonneg_left hKσ), m2.trans (le_add_of_nonneg_left hKσ)⟩
+  have hgap' : holderGapRateModulus j (q.1 - q.2)
+      ((S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 -
+        (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.2) ≤ K * σ := by
+    by_cases hact : ‖q.1‖ ≤ S.activeRadius B t ∧ ‖q.2‖ ≤ S.activeRadius B t
+    · rw [hcore q.1 hq.1 hact.1, hcore q.2 hq.2.1 hact.2]
+      exact hT.gapRate ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2
+    · rw [not_and_or, not_le, not_le] at hact
+      exact hT.gapRateMixed r hζ hr hw ν hν δ hδ S t hbt ψ hψ j q hq hS hact
+  exact ⟨hN, hgap'⟩
 
 /-- **The two-point bounds of the inner estimate** on all pairs, from the bundle and the
 inputs `TwoPointComparisons`: for every bootstrap history and every Hölder component, the Euler
@@ -706,112 +859,14 @@ theorem TwoPointComparisons.isTwoPointBound {P : FrozenProfile} {D : FiniteRankD
   have hG : ∀ k, 0 ≤ holderGapBound k := fun k ↦ holderGap_nonneg k _
   have hGj : holderGapBound j ≤ ∑ k, holderGapBound k :=
     Finset.single_le_sum (fun k _ ↦ hG k) (Finset.mem_univ j)
-  have hKj : holderWeightExponentBound j ≤ 5 / 2 := by
-    fin_cases j <;> norm_num [holderWeightExponentBound]
   have hbt : S.IsBootstrapTime P D χ ν B ν₂ δ t := ⟨h, ht, hp.1, hp.2⟩
   by_cases hS : ‖q.1‖ ≤ 2 * S.support t ∨ ‖q.2‖ ≤ 2 * S.support t
-  · have hEf : S.energy P χ ν t ≠ ⊤ := ((hp.energy_le ht).trans_lt ENNReal.ofReal_lt_top).ne
-    obtain ⟨-, ⟨ψ₁, hψ₁⟩, ⟨ψ, hψ⟩⟩ :=
+  · obtain ⟨-, ⟨ψ₁, hψ₁⟩, ⟨ψ, hψ⟩⟩ :=
       hs.exists_isHalfPlaneStream hP C hν0 ht (hp.energy_le ht)
-    have hS1 : 1 ≤ S.support t := one_le_supportSize _ _ _ _
-    have hRact : 2 * S.support t + 1 ≤ S.activeRadius B t := by
-      have := le_max_right B.spaceTime.support 0
-      simp only [SplitHistory.activeRadius]
-      linarith
-    -- the velocity and the right side on the active disc
-    have hcore : ∀ y ∈ quadrant, ‖y‖ ≤ S.activeRadius B t →
-        (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) y =
-          S.velocityDifference P ψ t y := fun y hy hyR ↦
-      hs.holderVelocity_sub_eq_velocityDifference hP C hν0 hνL ht hEf hψ hζ w hy hyR
-    have hcomp : ∀ y ∈ quadrant, ‖y‖ ≤ S.activeRadius B t →
-        S.holderTendency P D χ ν j y t - S.planarTendency P D χ ν ψ₁ ψ j y t =
-          (S.comparisonForcing P D χ ν ψ t).component j y := fun y hy hyR ↦
-      (hs.isComparisonPoint_of_le_activeRadius hP C hν0 hνL ht hEf hψ hy
-        hyR).holderTendency_sub_planarTendency hP hψ₁ j
-    -- the mixed pairs
-    have hmixed : ∀ {a c : ℝ^2}, a ∈ quadrant → c ∈ quadrant → ‖a‖ ≤ 2 * S.support t →
-        S.activeRadius B t < ‖c‖ →
-        (holderScale j : ℝ) *
-            |(holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a *
-                  ((S.remainder t).component j a * holderWeight j a) -
-                holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ)
-                    c * ((S.remainder t).component j c * holderWeight j c)) *
-              holderGap j (a - c)| ≤ 5 / 2 * (K * σ) * energyThreshold ∧
-          (holderScale j : ℝ) * holderGap j (a - c) *
-            |(S.holderTendency P D χ ν j a t - S.planarTendency P D χ ν ψ₁ ψ j a t) *
-                holderWeight j a -
-              (S.holderTendency P D χ ν j c t - S.planarTendency P D χ ν ψ₁ ψ j c t) *
-                holderWeight j c| ≤ holderGapBound j * (K * σ + K * σ) := by
-      intro a c ha hc' haS hcR
-      have hcS : 2 * S.support t < ‖c‖ := by linarith
-      have hac : 1 ≤ ‖a - c‖ := by
-        have h1 := norm_sub_norm_le c a
-        rw [norm_sub_rev] at h1
-        linarith
-      have haR : ‖a‖ ≤ S.activeRadius B t := haS.trans (by linarith)
-      have hvel := hT.velocity ν hν δ hδ S t hbt ψ hψ a ha haS
-      have he := hcore a ha haR
-      refine ⟨?_, ?_⟩
-      · have h0 : |(S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a 0| ≤
-            K * σ * a 0 := by rw [he]; exact hvel.1
-        have h1 : |(S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) a 1| ≤
-            K * σ * a 1 := by rw [he]; exact hvel.2
-        refine (hs.holderScale_mul_abs_transport_le_of_exterior C.spaceTime hνL hν0 ht hp j ha
-          hc' hcS h0 h1).trans ?_
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKj hKσ) hE0
-      · have hpt := hT.tendencyPoint ν hν δ hδ S t hbt ψ hψ j a ha haS
-        rw [← hcomp a ha haR] at hpt
-        exact hs.holderScale_mul_holderGap_mul_abs_tendency_le_of_exterior C.spaceTime hνL hν0
-          ht ψ₁ ψ j hc' hcS hac hpt
-          (hT.planarTail ν hν δ hδ S t hbt ψ₁ ψ hψ₁ hψ j c hc' hcR)
-    -- the transport and the tendency bounds on the pair
-    have hN : (holderScale j : ℝ) *
-          |(holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 *
-                ((S.remainder t).component j q.1 * holderWeight j q.1) -
-              holderWeightTransport j (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ)
-                  q.2 * ((S.remainder t).component j q.2 * holderWeight j q.2)) *
-            holderGap j (q.1 - q.2)| ≤ K * σ + 5 / 2 * (K * σ) * energyThreshold ∧
-        (holderScale j : ℝ) * holderGap j (q.1 - q.2) *
-          |(S.holderTendency P D χ ν j q.1 t - S.planarTendency P D χ ν ψ₁ ψ j q.1 t) *
-              holderWeight j q.1 -
-            (S.holderTendency P D χ ν j q.2 t - S.planarTendency P D χ ν ψ₁ ψ j q.2 t) *
-              holderWeight j q.2| ≤ K * σ + holderGapBound j * (K * σ + K * σ) := by
-      have h5 : 0 ≤ 5 / 2 * (K * σ) * energyThreshold :=
-        mul_nonneg (mul_nonneg (by norm_num) hKσ) hE0
-      have h6 : 0 ≤ holderGapBound j * (K * σ + K * σ) := mul_nonneg (hG j) (add_nonneg hKσ hKσ)
-      by_cases hact : ‖q.1‖ ≤ S.activeRadius B t ∧ ‖q.2‖ ≤ S.activeRadius B t
-      · rw [holderWeightTransport_congr j (hcore q.1 hq.1 hact.1),
-          holderWeightTransport_congr j (hcore q.2 hq.2.1 hact.2), hcomp q.1 hq.1 hact.1,
-          hcomp q.2 hq.2.1 hact.2]
-        exact ⟨(hT.transport ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2).trans
-            (le_add_of_nonneg_right h5),
-          (hT.tendency ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2).trans
-            (le_add_of_nonneg_right h6)⟩
-      · by_cases h1 : ‖q.1‖ ≤ 2 * S.support t
-        · have h2 : S.activeRadius B t < ‖q.2‖ := by
-            by_contra h2
-            exact hact ⟨by linarith, not_lt.1 h2⟩
-          obtain ⟨m1, m2⟩ := hmixed hq.1 hq.2.1 h1 h2
-          exact ⟨m1.trans (le_add_of_nonneg_left hKσ), m2.trans (le_add_of_nonneg_left hKσ)⟩
-        · have h1' : ‖q.2‖ ≤ 2 * S.support t := hS.resolve_left h1
-          have h2 : S.activeRadius B t < ‖q.1‖ := by
-            by_contra h2
-            exact hact ⟨not_lt.1 h2, by linarith⟩
-          obtain ⟨m1, m2⟩ := hmixed hq.2.1 hq.1 h1' h2
-          rw [holderGap_sub_comm] at m1 m2
-          rw [← abs_neg, ← neg_mul, neg_sub] at m1
-          rw [abs_sub_comm] at m2
-          exact ⟨m1.trans (le_add_of_nonneg_left hKσ), m2.trans (le_add_of_nonneg_left hKσ)⟩
+    obtain ⟨hN, hgap'⟩ :=
+      hT.toTwoPointDiscrepancies.discrepancies hP C hK hν₁ hν₁L hζ hr hw hν hδ hbt hψ₁ hψ hq hS
     have hcmp := S.holderScale_mul_abs_twoPointForcing_le (ζ := ζ) (w := w) (ψ₀ := ψ₀) ht hp hq
       hN.1 hN.2
-    have hgap' : holderGapRateModulus j (q.1 - q.2)
-        ((S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.1 -
-          (S.holderVelocity P ζ w t - P.modifiedVelocityField ψ) q.2) ≤ K * σ := by
-      by_cases hact : ‖q.1‖ ≤ S.activeRadius B t ∧ ‖q.2‖ ≤ S.activeRadius B t
-      · rw [hcore q.1 hq.1 hact.1, hcore q.2 hq.2.1 hact.2]
-        exact hT.gapRate ν hν δ hδ S t hbt ψ hψ j q hq hS hact.1 hact.2
-      · rw [not_and_or, not_le, not_le] at hact
-        exact hT.gapRateMixed r hζ hr hw ν hν δ hδ S t hbt ψ hψ j q hq hS hact
     have hgap := mul_le_mul_of_nonneg_right hgap' hE0
     have hplanar : (holderScale j : ℝ) * |S.planarForcing P D B χ ν ψ₁ ψ j q t| ≤
         B.stability.holderBudget j q.1 q.2 + K * σ := by
@@ -841,5 +896,40 @@ theorem TwoPointComparisons.isTwoPointBound {P : FrozenProfile} {D : FiniteRankD
       have : 0 ≤ ∑ k, holderGapBound k := Finset.sum_nonneg fun k _ ↦ hG k
       exact mul_nonneg (mul_nonneg (by linarith) hK) hσ
     linarith
+
+section
+
+variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ} {ν₂ : ℝ}
+  {ζ : ℝ^2 → ℝ} {w : ℝ^2 → ℝ^2} {K ν₁ γ : ℝ} (self : TwoPointComparisons P D B χ ν₂ ζ w K ν₁ γ)
+
+@[inherit_doc TwoPointDiscrepancies.gapRate]
+abbrev TwoPointComparisons.gapRate :=
+  self.toTwoPointDiscrepancies.gapRate
+
+@[inherit_doc TwoPointDiscrepancies.gapRateMixed]
+abbrev TwoPointComparisons.gapRateMixed :=
+  self.toTwoPointDiscrepancies.gapRateMixed
+
+@[inherit_doc TwoPointDiscrepancies.transport]
+abbrev TwoPointComparisons.transport :=
+  self.toTwoPointDiscrepancies.transport
+
+@[inherit_doc TwoPointDiscrepancies.tendency]
+abbrev TwoPointComparisons.tendency :=
+  self.toTwoPointDiscrepancies.tendency
+
+@[inherit_doc TwoPointDiscrepancies.velocity]
+abbrev TwoPointComparisons.velocity :=
+  self.toTwoPointDiscrepancies.velocity
+
+@[inherit_doc TwoPointDiscrepancies.tendencyPoint]
+abbrev TwoPointComparisons.tendencyPoint :=
+  self.toTwoPointDiscrepancies.tendencyPoint
+
+@[inherit_doc TwoPointDiscrepancies.planarTail]
+abbrev TwoPointComparisons.planarTail :=
+  self.toTwoPointDiscrepancies.planarTail
+
+end
 
 end Euler.BoundaryBlowup

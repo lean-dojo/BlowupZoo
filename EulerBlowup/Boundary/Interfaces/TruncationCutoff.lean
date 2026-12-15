@@ -10,14 +10,14 @@ public import EulerBlowup.Boundary.Interfaces.Statements
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 /-!
-# A truncation cutoff for the Euler profile
+# A cutoff for the frozen planar profile in wall coordinates
 
 ## Motivation
 
-Does the cutoff `χ̃` of Part I (6.65), with which the Boussinesq profile is truncated for the
-Euler equations, exist with every property that the proof uses? (question `bb-assumed`) The
-stability and blowup theorems of this folder hold for an arbitrary function with
-`IsTruncationCutoff`; without an instance they would be statements about nothing.
+In Part I (6.64)–(6.66), `χ̃(‖x‖ / ν)²` multiplies the frozen vorticity and the shifted
+temperature in rescaled wall coordinates. For `ν > 0` it equals one on `‖x‖ ≤ ν` and vanishes
+on `‖x‖ ≥ 2ν`. The stability theorem allows any `χ̃` satisfying `IsTruncationCutoff`.
+Here we construct one.
 
 ## The idea
 
@@ -29,14 +29,15 @@ for `z ≥ 2`.
 ## Main results
 
 * `stepCutoff`: the function `z ↦ s(2 - z) s(2 + z)` (one construction).
-* `isTruncationCutoff_stepCutoff`: it is a truncation cutoff (one example, which is all
-  the theorems need).
+* `isTruncationCutoff_stepCutoff`: it is a truncation cutoff (one example, which shows that
+  the theorems are not about an empty class of cutoffs).
 
 ## Relations
 
-`Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates` and `stability_of_certificates` take a
-truncation cutoff as a hypothesis. `EulerBlowup/Boundary/Outline.lean` applies them to this one,
-so that the theorems stated there have no hypothesis on a cutoff.
+`Euler.BoundaryBlowup.Stability` and `StableCylinderBlowup` (`Interfaces/Statements.lean`), the
+conclusions of the theorems of `EulerBlowup/Boundary/Outline.lean`, quantify over all truncation
+cutoffs, and this one shows that such cutoffs exist. The one-datum form
+`Euler.BoundaryBlowup.finiteTimeBlowup_of_certificates` takes a cutoff as a hypothesis.
 
 ## What stays open
 

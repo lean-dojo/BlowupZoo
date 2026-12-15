@@ -9,6 +9,7 @@ module
 public import EulerBlowup.Boundary.Localized.SourceNorm
 public import PDE.Fluid.Incompressible.HalfPlane.DecayingHessian
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
+import PDE.Spaces.Holder.ScaleInvariant
 
 /-!
 # Pointwise and Hölder bounds of an `X₁` source (Part I, (6.33))
@@ -75,7 +76,7 @@ is `exists_isSource_mainSource` in `MainTermsNorm.lean`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.33), (6.59), (6.61a), (C.1)-(C.4).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.33), (6.59), (6.61a), (C.1)-(C.4).
 -/
 
 @[expose] public section
@@ -356,23 +357,24 @@ theorem holderWeight_zero_mul_min_le {x : ℝ^2} (hx : x ≠ 0) :
   rcases le_total ‖x‖ 1 with hr1 | hr1
   · refine (mul_le_mul_of_nonneg_left (min_le_left _ _) hψ).trans ?_
     have e1 : ‖x‖ ^ (-2 : ℝ) * ‖x‖ ^ (2 : ℝ) = 1 := by rw [← Real.rpow_add hr]; norm_num
-    have e2 : ‖x‖ ^ (-1 : ℝ) * ‖x‖ ^ (2 : ℝ) = ‖x‖ := by
+    have e2 : ‖x‖ ^ (-(1 / 2) : ℝ) * ‖x‖ ^ (2 : ℝ) = ‖x‖ ^ (3 / 2 : ℝ) := by
       rw [← Real.rpow_add hr]; norm_num
     have e3 : ‖x‖ ^ (-(1 / 6) : ℝ) * ‖x‖ ^ (2 : ℝ) = ‖x‖ ^ (11 / 6 : ℝ) := by
       rw [← Real.rpow_add hr]; norm_num
+    have b2 : ‖x‖ ^ (3 / 2 : ℝ) ≤ 1 := Real.rpow_le_one hr.le hr1 (by norm_num)
     have b3 : ‖x‖ ^ (11 / 6 : ℝ) ≤ 1 := Real.rpow_le_one hr.le hr1 (by norm_num)
-    calc _ = ‖x‖ ^ (-2 : ℝ) * ‖x‖ ^ (2 : ℝ) + 1 / 2 * (‖x‖ ^ (-1 : ℝ) * ‖x‖ ^ (2 : ℝ)) +
+    calc _ = ‖x‖ ^ (-2 : ℝ) * ‖x‖ ^ (2 : ℝ) + 1 / 2 * (‖x‖ ^ (-(1 / 2) : ℝ) * ‖x‖ ^ (2 : ℝ)) +
           1 / 5 * (‖x‖ ^ (-(1 / 6) : ℝ) * ‖x‖ ^ (2 : ℝ)) := by ring
       _ ≤ 2 := by rw [e1, e2, e3]; nlinarith
   · refine (mul_le_mul_of_nonneg_left (min_le_right _ _) hψ).trans ?_
     have e1 : ‖x‖ ^ (-2 : ℝ) * ‖x‖ ^ (1 / 6 : ℝ) = ‖x‖ ^ (-(11 / 6) : ℝ) := by
       rw [← Real.rpow_add hr]; norm_num
-    have e2 : ‖x‖ ^ (-1 : ℝ) * ‖x‖ ^ (1 / 6 : ℝ) = ‖x‖ ^ (-(5 / 6) : ℝ) := by
+    have e2 : ‖x‖ ^ (-(1 / 2) : ℝ) * ‖x‖ ^ (1 / 6 : ℝ) = ‖x‖ ^ (-(1 / 3) : ℝ) := by
       rw [← Real.rpow_add hr]; norm_num
     have e3 : ‖x‖ ^ (-(1 / 6) : ℝ) * ‖x‖ ^ (1 / 6 : ℝ) = 1 := by
       rw [← Real.rpow_add hr]; norm_num
     have b1 : ‖x‖ ^ (-(11 / 6) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
-    have b2 : ‖x‖ ^ (-(5 / 6) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
+    have b2 : ‖x‖ ^ (-(1 / 3) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
     nlinarith
 
 /-- `ψ₁(x) min(|x|², |x|^{1/6}) ≥ 1/5`. -/
@@ -381,7 +383,7 @@ theorem le_holderWeight_zero_mul_min {x : ℝ^2} (hx : x ≠ 0) :
   have hr : 0 < ‖x‖ := norm_pos_iff.mpr hx
   rw [holderWeight_zero_eq]
   have p1 : 0 ≤ ‖x‖ ^ (-2 : ℝ) := by positivity
-  have p2 : 0 ≤ ‖x‖ ^ (-1 : ℝ) := by positivity
+  have p2 : 0 ≤ ‖x‖ ^ (-(1 / 2) : ℝ) := by positivity
   have p3 : 0 ≤ ‖x‖ ^ (-(1 / 6) : ℝ) := by positivity
   rcases le_total ‖x‖ 1 with hr1 | hr1
   · rw [min_rpow_eq_of_le_one hr hr1]
@@ -403,16 +405,15 @@ theorem rpow_div_four_le {r p : ℝ} (hr : 0 < r) (hp : -3 ≤ p) :
   calc (4 : ℝ) ^ (-p) ≤ 4 ^ (3 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
     _ = 64 := by norm_num
 
-/-- `r^{-2} ≤ r^{-3} + r^{-7/6}`. -/
+/-- `r^{-3/2} ≤ r^{-3} + r^{-7/6}`. -/
+theorem rpow_neg_three_halves_le {r : ℝ} (hr : 0 < r) :
+    r ^ (-(3 / 2) : ℝ) ≤ r ^ (-3 : ℝ) + r ^ (-(7 / 6) : ℝ) :=
+  HolderSpace.rpow_le_rpow_neg_add_rpow hr (by norm_num) (by norm_num)
+
+/-- The same two powers also bound `r^{-2}`. -/
 theorem rpow_neg_two_le {r : ℝ} (hr : 0 < r) :
-    r ^ (-2 : ℝ) ≤ r ^ (-3 : ℝ) + r ^ (-(7 / 6) : ℝ) := by
-  have p1 : 0 ≤ r ^ (-3 : ℝ) := by positivity
-  have p2 : 0 ≤ r ^ (-(7 / 6) : ℝ) := by positivity
-  rcases le_total r 1 with hr1 | hr1
-  · have := Real.rpow_le_rpow_of_exponent_ge hr hr1 (by norm_num : (-3 : ℝ) ≤ -2)
-    linarith
-  · have := Real.rpow_le_rpow_of_exponent_le hr1 (by norm_num : (-2 : ℝ) ≤ -(7 / 6))
-    linarith
+    r ^ (-2 : ℝ) ≤ r ^ (-3 : ℝ) + r ^ (-(7 / 6) : ℝ) :=
+  HolderSpace.rpow_le_rpow_neg_add_rpow hr (by norm_num) (by norm_num)
 
 /-- **The increment of `ψ₁`**: for `4|x - z| ≤ 3|x|`,
 `|ψ₁(x) - ψ₁(z)| ≤ 200 |x - z| (|x|^{-3} + |x|^{-7/6})`. -/
@@ -438,13 +439,13 @@ theorem abs_holderWeight_zero_sub_le {x z : ℝ^2} (hx : x ≠ 0) (hxz : 4 * ‖
     have m1 : ‖w‖ ^ (-3 : ℝ) ≤ 64 * ‖x‖ ^ (-3 : ℝ) :=
       (Real.rpow_le_rpow_of_nonpos (by positivity) hw4 (by norm_num)).trans
         (rpow_div_four_le hr (by norm_num))
-    have m2 : ‖w‖ ^ (-2 : ℝ) ≤ 64 * ‖x‖ ^ (-2 : ℝ) :=
+    have m2 : ‖w‖ ^ (-(3 / 2) : ℝ) ≤ 64 * ‖x‖ ^ (-(3 / 2) : ℝ) :=
       (Real.rpow_le_rpow_of_nonpos (by positivity) hw4 (by norm_num)).trans
         (rpow_div_four_le hr (by norm_num))
     have m3 : ‖w‖ ^ (-(7 / 6) : ℝ) ≤ 64 * ‖x‖ ^ (-(7 / 6) : ℝ) :=
       (Real.rpow_le_rpow_of_nonpos (by positivity) hw4 (by norm_num)).trans
         (rpow_div_four_le hr (by norm_num))
-    have m4 := rpow_neg_two_le hr
+    have m4 := rpow_neg_three_halves_le hr
     have p1 : 0 ≤ ‖x‖ ^ (-3 : ℝ) := by positivity
     have p2 : 0 ≤ ‖x‖ ^ (-(7 / 6) : ℝ) := by positivity
     nlinarith

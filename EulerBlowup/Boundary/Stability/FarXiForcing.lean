@@ -64,7 +64,7 @@ The two-point forcing is the sum of a linear and a nonlinear forcing.
   are `K ≥ 0` and `ν₁ > 0` such that
   `μ_{h,j} |planar forcing| ≤ holderBudget + K (δ + ν^{-γ₀})` for the components `η₁` and `ξ₁`
   on the pairs with `max(|x|, |z|) ≥ ν/2` (all profiles with `P.Spec`, all data and budgets
-  with the bundle and the vorticity budgets of the modes, all `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, all
+  with the bundle, all `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, all
   bootstrap histories and bootstrap times, all half-plane streams of `ω₁` and of `ω`). The
   constants exist and are chosen before `ν`, `δ`, the history and the time.
 * `SplitHistory.IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far`: at every
@@ -117,17 +117,15 @@ of `TwoPointComparisons`, for every `γ ≤ γ₀`, since `ν^{-γ₀} ≤ ν^{-
 
 ## What stays open
 
-`P.Spec`, the bundle `Certificates P D B` and the vorticity budgets of the modes
-(`ModeVorticityCertificates D b`, the field `modeVorticity` of `CylinderCertificates`) are
-hypotheses. The constants `K` and `ν₁` are not computed: they contain the constants of the
-decay of the profile, of the velocity regularity and of the coefficients of the split. The
-error decays only like `ν^{-γ₀}` with `γ₀ = 10⁻⁸`; the size of `ν` that makes it small is not
-computed.
+`P.Spec` and the bundle `Certificates P D B` are hypotheses. The constants `K` and `ν₁` are not
+computed: they contain the constants of the decay of the profile, of the velocity regularity and of
+the coefficients of the split. The error decays only like `ν^{-γ₀}` with `γ₀ = 10⁻⁸`; the size of
+`ν` that makes it small is not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.8, (D.14), (D.16).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.8, (D.14), (D.16).
 -/
 
 @[expose] public noncomputable section
@@ -143,18 +141,6 @@ open Euler.BoundaryBlowup
 
 /-! ### The combined velocity as a transport field -/
 
-/-- On the open quadrant the weight transport by the combined velocity is the strain rate times
-`U_x(0)` plus the strain-free rate: `T_{d,N}(ψⱼ) = U_x(0) (x ∂ₓψⱼ - y ∂ᵧψⱼ)/ψⱼ + Ũ·∇ψⱼ/ψⱼ`. -/
-theorem FrozenProfile.holderWeightTransport_modifiedVelocity_eq (P : FrozenProfile) (ψ : ℝ^2 → ℝ)
-    (j : Fin 3) {y : ℝ^2} (hy : y ∈ quadrant) :
-    holderWeightTransport j (velocityField (P.modifiedVelocity ψ)) y =
-      P.modifiedStrain ψ * strainWeightRate j y +
-        weightRate (strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ))
-          (holderWeight j) y := by
-  rw [holderWeightTransport_eq_weightRate j _ hy.2,
-    weightRate_eq_add (V := strainFreePart (P.modifiedVelocity ψ) (P.modifiedStrain ψ)) (F := 0)
-      (c := P.modifiedStrain ψ) (by simp [strainFreePart]) (by simp [strainFreePart])]
-  simp [weightRate, transportTerm, strainWeightRate, mul_div_assoc]
 
 /-- **The coordinate derivatives of the combined velocity** at a point of the open upper
 half-plane: `∂ₓU = U_x`, `∂ᵧU = U_y`, `∂ₓV = V_x`, `∂ᵧV = -U_x`, for `U = ∇^⊥(ψ + ψ̄ - φ̄^N)`. -/
@@ -571,50 +557,37 @@ namespace SplitHistory
 variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
   {χ : ℝ → ℝ} {ν ν₂ δ t : ℝ}
 
-/-- `r s ≤ 2 max(M, 0)` for `0 ≤ r ≤ 2` and `s ≤ M`. -/
-private theorem mul_le_two_mul_max {r s M : ℝ} (hr0 : 0 ≤ r) (hr2 : r ≤ 2) (hs : s ≤ M) :
-    r * s ≤ 2 * max M 0 := by
-  have h2 : s ≤ max M 0 := hs.trans (le_max_left _ _)
-  rcases le_total 0 s with h | h
-  · nlinarith
-  · nlinarith [le_max_right M 0]
-
-/-- **The nonlinear Hölder forcing at the Euler state with the far bound of `ξ₁`**, Part I,
-Section 6.4.8: at a bootstrap time with the coefficients within `r ≤ 2` times their bounds, for a
-half-plane stream `ψ` of `ω` with the velocity regularity `hUH` and the bound `M` of the
-strain-free gradient tables, at every ordered pair of distinct points of the quadrant, the
-nonlinear forcing of the `j`-th component is within the nonlinear Hölder table relaxed by `r²` up
-to `farForcingConstant (ν/2)^{-γ₀}`. The pieces that read `ξ₁` at an endpoint, the stretching and
-the transport, are bounded with `|ξ₁ ψ₃| ≤ R₂ + farXiError`
-(`holderTransport_le_of_bounds_add`, `stretchHolderBound_add`), and their errors by
-`holderFactor_mul_abs_sub_mul_farXiError_le` and `holderFactor_mul_transport_error_le`; the
-finite-rank and residual pieces and the velocity increments are those of the Boussinesq tables.
-It is the nonlinear half of `exists_twoPointFar`. -/
-theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : P.Spec)
+/-- On an ordered pair the far thermal value changes only the relaxed transport and stretch
+prices. Their total excess has the same decay as the nonlinear far-pair error. -/
+theorem IsBootstrapTime.exists_farPairDominates (hP : P.Spec)
     (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) (hν : 8 ≤ ν) {r : ℝ}
     (hr : 1 ≤ r) (hr2 : r ≤ 2)
     (hb : ∀ m, ∀ s ∈ Icc 0 t,
       |S.coefficient P D χ ν m s| ≤ r * (B.spaceTime.coefficient m * energyThreshold))
-    {ψ₁ ψ : ℝ^2 → ℝ} (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ) {M C₀ : ℝ}
+    {ψ : ℝ^2 → ℝ} (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ) {M C₀ : ℝ}
     (hM : ∀ k, ∀ y ∈ quadrant, B.forcing.strainFreeGradient k y ≤ M) (hC₀ : 0 ≤ C₀)
     (hUH : ∀ (k : Fin 3) (x z : ℝ^2), x ∈ quadrant → z ∈ quadrant → 1 ≤ ‖x‖ → 1 ≤ ‖z‖ →
       holderWeight 0 z * |P.modifiedVelocity ψ (gradientComponent k) x -
         P.modifiedVelocity ψ (gradientComponent k) z| ≤ C₀ * ‖x - z‖ ^ (1 / 2 : ℝ))
     (j : Fin 3) {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0)
     (hne : x ≠ z) :
-    (holderScale j : ℝ) * |P.holderNonlinearForcing j (P.modifiedVelocityField ψ)
-        (fun y ↦ (S.remainder t).component j y * holderWeight j y)
-        (fun y ↦ S.planarTendency P D χ ν ψ₁ ψ j y t -
-          (P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y) x z| ≤
-      (B.stability.scaleNonlinear (r ^ 2)).nonlinearHolder j x z +
-        farForcingConstant P M C₀ * (ν / 2) ^ (-farPairExponent) := by
+    let bh := (B.nonlinearHolder P).relax r
+    ∃ eT eS : ℝ, eT + eS ≤ farForcingConstant P M C₀ * (ν / 2) ^ (-farPairExponent) ∧
+      ({ bh with transport := fun k a b ↦ bh.transport k a b + eT,
+                 stretch := fun k a b ↦ bh.stretch k a b + eS } : NonlinearHolderBudget).Dominates
+        (P.modifiedVelocity ψ) (P.modifiedStrain ψ) (S.remainder t) (S.finiteRankPart P D χ ν t)
+        ((P.localResidual D.approx).component j) ((P.localResidualOperator
+          (residualOperator P D (S.coefficient P D χ ν) t)
+          (S.finiteRankPart P D χ ν t)).component j)
+        j x z := by
+  dsimp only
   have hν0 : 0 < ν := by linarith
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hE : modifiedEnergy₄ ν (S.remainder t) (S.perturbation P χ ν t) ≤
       ENNReal.ofReal energyThreshold := ht.energy_le ⟨ht.mem.1, le_rfl⟩
   have hstrain := ht.streamStrain_eq hP C hν0 hψ
   have St := ht.nonlinearTableState hP C hν0 hr hb hψ hstrain
-  have I := (C.nonlinearTableInputs hP).relax r
+  have I := C.nonlinearTableInputs.relax r
   have L := C.nonlinearTables_relax hr
   set W₁ := S.remainder t with hW₁def
   set U := P.modifiedVelocity ψ with hUdef
@@ -627,7 +600,11 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
     intro k y hy
     refine (St.abs_strainFreeGradient_le hP I L k hy).trans ?_
     change r * B.forcing.strainFreeGradient k y ≤ Λ
-    exact mul_le_two_mul_max (by linarith) hr2 (hM k y hy)
+    have h1 := hM k y hy
+    have h2 : B.forcing.strainFreeGradient k y ≤ max M 0 := h1.trans (le_max_left _ _)
+    rcases le_total 0 (B.forcing.strainFreeGradient k y) with h | h
+    · nlinarith
+    · nlinarith [le_max_right M 0]
   have hΛ0 : 0 ≤ Λ := by positivity
   have hUf := St.modifiedVelocityField_bounds hP hc hΛ
   -- the pair bounds of `W₁` from `E_{4,m}`
@@ -669,9 +646,6 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
     · simpa [PerturbationState.withoutXi, PerturbationState.component] using hval0 2 hz
   set θ := (ν / 2) ^ (-farPairExponent) with hθdef
   have hθ0 : 0 ≤ θ := Real.rpow_nonneg (by linarith) _
-  have hEh : ENNReal.ofReal (holderScale j) * weightedHolder j (W₁.component j) ≤
-      ENNReal.ofReal energyThreshold :=
-    (holderScale_mul_weightedHolder_le_modifiedEnergy₄ ν _ _ j).trans hE
   have hμ1 : (holderScale j : ℝ) ≤ 1 := by fin_cases j <;> norm_num [holderScale]
   have hμ0 : (0 : ℝ) ≤ holderScale j := by fin_cases j <;> norm_num [holderScale]
   have hGj : holderGapBound j ≤ ∑ k, holderGapBound k :=
@@ -685,7 +659,7 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
   have hTr : (holderScale j : ℝ) *
       |(holderWeightTransport j (velocityField U) x * (W₁.component j x * holderWeight j x) -
           holderWeightTransport j (velocityField U) z * (W₁.component j z * holderWeight j z)) *
-        holderGap j (x - z)| ≤ (B.nonlinearHolder.relax r).transport j x z + eT := by
+        holderGap j (x - z)| ≤ ((B.nonlinearHolder P).relax r).transport j x z + eT := by
     by_cases hj2 : j = 2
     · subst hj2
       have h := St.holderTransport_le_of_bounds_add hP I L 2 hx hz hxz hne (G := W₁) (hH₁ 2)
@@ -705,7 +679,7 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
   have hSt : (holderScale j : ℝ) * holderGap j (x - z) *
       |(stretchTerm U c W₁).component j x * holderWeight j x -
         (stretchTerm U c W₁).component j z * holderWeight j z| ≤
-      (B.nonlinearHolder.relax r).stretch j x z + eS := by
+      ((B.nonlinearHolder P).relax r).stretch j x z + eS := by
     set d : Fin 3 → ℝ := fun k ↦ if k = 2 then farXiError ν W₁ z else 0 with hddef
     have hR : ∀ k, |W₁.component k z * holderWeight k z| ≤ holderValue k z + d k := fun k ↦ by
       by_cases hk : k = 2
@@ -738,25 +712,6 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
         exact h
     change holderFactor j x z * _ ≤ _
     linarith
-  -- the assembly
-  have hR' : ∀ y ∈ ({x, z} : Set (ℝ^2)), S.planarTendency P D χ ν ψ₁ ψ j y t -
-      (P.modifiedBadTerm D.approx W₁ ψ₁).component j y =
-      (stretchTerm U c W₁).component j y +
-        (jetCorrectedVelocityTerm U c (S.finiteRankPart P D χ ν t)).component j y +
-        (P.localResidual D.approx).component j y -
-        (P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
-          (S.finiteRankPart P D χ ν t)).component j y := fun y _ ↦ by
-    simp only [planarTendency]; ring
-  rw [P.modifiedVelocityField_eq_velocityField]
-  have hmain := holderScale_mul_abs_holderNonlinearForcing_le_of_pieces P U c hE0 j hEh hx hz hR'
-    hTr hSt hD.finiteRank hD.localResidual hD.residualOperator
-  have hm : holderGapRateModulus j (x - z) (velocityField U x - velocityField U z) ≤
-      holderGapRateModulus j (x - z) ((B.nonlinearHolder.relax r).velocityIncrement x z) :=
-    holderGapRateModulus_le_of_abs_le j (x - z)
-      (by simpa [velocityField] using hD.velocityIncrement.1)
-      (by simpa [velocityField] using hD.velocityIncrement.2)
-  have hcert := (C.nonlinearHolder_relax hr).nonlinearHolder j x hx z hz hxz hne
-  unfold NonlinearHolderBudget.bound at hcert
   have hfc : eT + eS ≤ farForcingConstant P M C₀ * θ := by
     have hμG : (holderScale j : ℝ) * holderGapBound j ≤ ∑ k, holderGapBound k :=
       (mul_le_of_le_one_left hG0 hμ1).trans hGj
@@ -790,8 +745,68 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
         farXiConstant * energyThreshold * (5 * C₀ + 2 * Λ) * θ := by
       simp only [farForcingConstant, ← hadef, ← hΛdef]; ring
     linarith
+  exact ⟨eT, eS, hfc, hTr, hSt, hD.finiteRank, hD.residualPair, hD.velocityIncrement⟩
+
+/-- **The nonlinear Hölder forcing at the Euler state with the far bound of `ξ₁`**, Part I,
+Section 6.4.8: at a bootstrap time with the coefficients within `r ≤ 2` times their bounds, for a
+half-plane stream `ψ` of `ω` with the velocity regularity `hUH` and the bound `M` of the
+strain-free gradient tables, at every ordered pair of distinct points of the quadrant, the
+nonlinear forcing of the `j`-th component is within the nonlinear Hölder table relaxed by `r²` up
+to `farForcingConstant (ν/2)^{-γ₀}`. The pieces that read `ξ₁` at an endpoint, the stretching and
+the transport, are bounded with `|ξ₁ ψ₃| ≤ R₂ + farXiError`
+(`holderTransport_le_of_bounds_add`, `stretchHolderBound_add`), and their errors by
+`holderFactor_mul_abs_sub_mul_farXiError_le` and `holderFactor_mul_transport_error_le`; the
+finite-rank and residual pieces and the velocity increments are those of the Boussinesq tables.
+It is the nonlinear half of `exists_twoPointFar`. -/
+theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : P.Spec)
+    (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) (hν : 8 ≤ ν) {r : ℝ}
+    (hr : 1 ≤ r) (hr2 : r ≤ 2)
+    (hb : ∀ m, ∀ s ∈ Icc 0 t,
+      |S.coefficient P D χ ν m s| ≤ r * (B.spaceTime.coefficient m * energyThreshold))
+    {ψ₁ ψ : ℝ^2 → ℝ} (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ) {M C₀ : ℝ}
+    (hM : ∀ k, ∀ y ∈ quadrant, B.forcing.strainFreeGradient k y ≤ M) (hC₀ : 0 ≤ C₀)
+    (hUH : ∀ (k : Fin 3) (x z : ℝ^2), x ∈ quadrant → z ∈ quadrant → 1 ≤ ‖x‖ → 1 ≤ ‖z‖ →
+      holderWeight 0 z * |P.modifiedVelocity ψ (gradientComponent k) x -
+        P.modifiedVelocity ψ (gradientComponent k) z| ≤ C₀ * ‖x - z‖ ^ (1 / 2 : ℝ))
+    (j : Fin 3) {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0)
+    (hne : x ≠ z) :
+    (holderScale j : ℝ) * |P.holderNonlinearForcing j (P.modifiedVelocityField ψ)
+        (fun y ↦ (S.remainder t).component j y * holderWeight j y)
+        (fun y ↦ S.planarTendency P D χ ν ψ₁ ψ j y t -
+          (P.modifiedBadTerm D.approx (S.remainder t) ψ₁).component j y) x z| ≤
+      (B.stability.scaleNonlinear (r ^ 2)).nonlinearHolder j x z +
+        farForcingConstant P M C₀ * (ν / 2) ^ (-farPairExponent) := by
+  have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
+  have hE : modifiedEnergy₄ ν (S.remainder t) (S.perturbation P χ ν t) ≤
+      ENNReal.ofReal energyThreshold := ht.energy_le ⟨ht.mem.1, le_rfl⟩
+  set W₁ := S.remainder t with hW₁def
+  set U := P.modifiedVelocity ψ with hUdef
+  set c := P.modifiedStrain ψ with hcdef
+  have hEh : ENNReal.ofReal (holderScale j) * weightedHolder j (W₁.component j) ≤
+      ENNReal.ofReal energyThreshold :=
+    (holderScale_mul_weightedHolder_le_modifiedEnergy₄ ν _ _ j).trans hE
+  obtain ⟨eT, eS, hfc, hd⟩ := ht.exists_farPairDominates hP C hν hr hr2 hb hψ hM hC₀ hUH
+    j hx hz hxz hne
+  have hR' : ∀ y ∈ ({x, z} : Set (ℝ^2)), S.planarTendency P D χ ν ψ₁ ψ j y t -
+      (P.modifiedBadTerm D.approx W₁ ψ₁).component j y =
+      (stretchTerm U c W₁).component j y +
+        (jetCorrectedVelocityTerm U c (S.finiteRankPart P D χ ν t)).component j y +
+        (P.localResidual D.approx).component j y -
+        (P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
+          (S.finiteRankPart P D χ ν t)).component j y := fun y _ ↦ by
+    simp only [planarTendency]; ring
+  rw [P.modifiedVelocityField_eq_velocityField]
+  have hmain := holderScale_mul_abs_holderNonlinearForcing_le_of_pieces P U c hE0 j hEh hx hz hR'
+    hd.transport hd.stretch hd.finiteRank le_rfl le_rfl
+  have hm : holderGapRateModulus j (x - z) (velocityField U x - velocityField U z) ≤
+      holderGapRateModulus j (x - z) (((B.nonlinearHolder P).relax r).velocityIncrement x z) :=
+    holderGapRateModulus_le_of_abs_le j (x - z)
+      (by simpa [velocityField] using hd.velocityIncrement.1)
+      (by simpa [velocityField] using hd.velocityIncrement.2)
+  have hcert := (C.nonlinearHolder_relax hr).nonlinearHolder j x hx z hz hxz hne
+  unfold NonlinearHolderBudget.bound at hcert
   have hκ := mul_le_mul_of_nonneg_right hm hE0
-  linarith
+  linarith only [hmain, hcert, hκ, hfc, hd.residualPair]
 
 end SplitHistory
 
@@ -816,8 +831,8 @@ private theorem half_rpow_neg_le {ν γ : ℝ} (hν : 0 < ν) (hγ1 : γ ≤ 1) 
   calc (2 : ℝ) ^ γ ≤ 2 ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) hγ1
     _ = 2 := Real.rpow_one 2
 
-/-- **The field `far` of `TwoPointComparisons`**, Part I, Section 6.4.8: from `P.Spec`, the
-certificate bundle and the vorticity budgets of the modes there are `K ≥ 0` and `ν₁ > 0` such that
+/-- **The field `far` of `TwoPointComparisons`**, Part I, Section 6.4.8: from `P.Spec` and the
+certificate bundle there are `K ≥ 0` and `ν₁ > 0` such that
 for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, every bootstrap history and bootstrap time, all half-plane streams `ψ₁`
 of `ω₁` and `ψ` of `ω`, and every pair of the `η₁`- or `ξ₁`-Hölder component reaching
 `max(|x|, |z|) ≥ ν/2`, the Boussinesq two-point forcing at the Euler state is within the
@@ -832,8 +847,7 @@ of the budgets; the other order is the swapped pair. The point within `2 S(t)` i
 `exists_twoPointComparisons` uses the result for the Hölder components of `η₁` and `ξ₁` on the
 pairs that the modified energy does not control with the Boussinesq weights. -/
 theorem exists_twoPointFar {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
-    (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b)
-    {χ : ℝ → ℝ} {ν₂ : ℝ} :
+    (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ} {ν₂ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ ψ₁ ψ,
         IsHalfPlaneStream (S.remainder t).omega ψ₁ →
@@ -845,9 +859,9 @@ theorem exists_twoPointFar {P : FrozenProfile} {D : FiniteRankData} {B : Budgets
             B.stability.holderBudget j q.1 q.2 + K * (δ + ν ^ (-farPairExponent)) := by
   obtain ⟨K₁, ν₁a, hK₁, hν₁a, hK⟩ := exists_abs_coefficient_le_mul hP C (χ := χ) (ν₂ := ν₂)
   obtain ⟨KL, hKL, hlin⟩ := exists_holderScale_mul_abs_linearHolderForcing_le_far hP
-  obtain ⟨C₀, ν₁b, hC₀, hν₁b, hUH⟩ := exists_holderWeight_mul_abs_modifiedVelocity_sub_le hP C hV
+  obtain ⟨C₀, ν₁b, hC₀, hν₁b, hUH⟩ := exists_holderWeight_mul_abs_modifiedVelocity_sub_le hP C
     (χ := χ) (ν₂ := ν₂)
-  obtain ⟨M, hM⟩ := C.exists_strainFreeGradient_le
+  obtain ⟨M, hM⟩ := C.exists_strainFreeGradient_le hP
   have hBM := FrozenProfile.budgetBound_nonneg (P := P) (D := D) (B := B)
   set KN := farForcingConstant P M C₀ with hKNdef
   have hKN : 0 ≤ KN := farForcingConstant_nonneg P hC₀
@@ -933,7 +947,7 @@ theorem exists_twoPointFar {P : FrozenProfile} {D : FiniteRankData} {B : Budgets
           (fun y ↦ S.planarTendency P D χ ν ψ₁ ψ j y t) q.2 q.1 by rw [hswap, neg_neg], abs_neg]
       exact key hz hx hxz.symm hord' (by rwa [max_comm])
   have hr2' : 1 ≤ r ^ 2 := one_le_pow₀ hr
-  have hrel := C.componentBudget_scaleNonlinear_le_add (.holder j) ⟨hx, hz, hxz⟩ t hr2'
+  have hrel := C.componentBudget_scaleNonlinear_le_add hP (.holder j) ⟨hx, hz, hxz⟩ t hr2'
   change (B.stability.scaleNonlinear (r ^ 2)).holderBudget j q.1 q.2 ≤
     B.stability.holderBudget j q.1 q.2 + (r ^ 2 - 1) * P.budgetBound D B at hrel
   -- the constants

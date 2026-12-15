@@ -16,12 +16,12 @@ public import PDE.Analysis.Calculus.Radial.PowerSumFar
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 
 /-!
-# The truncated profile of 3D Euler
+# Truncating the planar profile near the cylinder wall
 
 ## Motivation
 
-The Boussinesq profile does not have compact support, and a solution in the cylinder must be
-supported near the wall. The profile is therefore cut off at the radius `ν`. Which bounds does
+The planar profile does not have compact support. To localize the reference profile near the
+cylinder wall, Chen and Hou cut it off at the rescaled radius `ν`. Which bounds does
 the truncated vorticity satisfy uniformly in `ν`, and how far is it from the profile? (step 3
 of the Euler outline, Part I (6.64)-(6.67); question `bb-euler`)
 
@@ -29,7 +29,7 @@ of the Euler outline, Part I (6.64)-(6.67); question `bb-euler`)
 
 Chen and Hou truncate the Boussinesq profile at the scale `ν`, `ω̄₀ = χ_ν ω̄` with
 `χ_ν(x) = χ̃(|x|/ν)²` (Part I (6.64)), and use two facts about the truncation in the rate estimate
-behind (6.111) and in the far-field estimate (6.97): the strain of the truncated vorticity is
+behind (6.112) and in the far-field estimate (6.97): the strain of the truncated vorticity is
 close to that of the profile, and the truncated vorticity lies, uniformly in `ν`, in the weighted
 class of the 3D velocity estimates (Part I, Lemmas 6.11-6.12 with the weight
 `w₂(x) = |x|²/(1 + |x|²)`).
@@ -87,7 +87,7 @@ exponents `1/3` and `1/4` are what `ᾱ₁ < -1/3` gives; no sharper rate is cla
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.64)-(6.67), (6.97), (6.110).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.64)-(6.67), (6.97), (6.111).
 -/
 
 @[expose] public noncomputable section
@@ -483,7 +483,7 @@ theorem exists_holder_truncatedProfile_fst (hP : P.Spec) (hχ : IsTruncationCuto
 
 /-! ### The truncation error of the strain -/
 
-/-- **The truncation error of the strain functional**, used for (6.110)-(6.111): for `ν ≥ 1`,
+/-- **The truncation error of the strain functional**, used for (6.111)-(6.112): for `ν ≥ 1`,
 `|c_ω(ω̄₀) - c_ω(ω̄)| ≤ C ν^{-1/3}`. The rate of the Euler solution is compared with the rate of
 the Boussinesq profile, and this is the part of the difference that the truncation causes.
 Proof: the difference `(χ_ν - 1) ω̄` vanishes on `|y| < ν` and is at most `C |y|^{ᾱ₁}` beyond,

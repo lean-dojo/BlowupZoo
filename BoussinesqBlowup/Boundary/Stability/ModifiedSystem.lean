@@ -14,6 +14,7 @@ import PDE.FDeriv.Calculus
 import PDE.FDeriv.PartialDeriv.OpenSet
 import PDE.Analysis.Calculus.HalfSpaceGluing
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The main linear equation and the modified system
@@ -22,7 +23,7 @@ import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
 
 In which form does the equation of the energy component `W₁` enter the energy estimates? This
 module proves the algebra that turns the right side of Part I (4.21a) into the modified system
-(5.103): transport by the numerical velocity, damping, bad terms, nonlinearity, local residual
+(5.104): transport by the numerical velocity, damping, bad terms, nonlinearity, local residual
 and local residual operator (step 3 of the outline, the energy; question `bb-steps`).
 
 ## The idea
@@ -42,22 +43,24 @@ velocity approximation, the linear part is
 profile of the strain and of the approximation `û` of the velocity, so only the remainder `u_A`
 acts on the profile.
 
-**The modified system (5.90)-(5.103).** With the Poisson error `ε̄ = ω̄ + Δφ̄^N`, its stream
-`ψ̄ - φ̄^N` (so that `ū = ū^N + u(ε̄)` and `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, (5.93)), the split
-`ε̄ = ε̄₁ + ε̄₂` of (5.91) and the combined velocity `U = u(ω + ε̄)` (5.92), Part I (5.103) is
+**The modified system (5.91)-(5.104).** With the Poisson error `ε̄ = ω̄ + Δφ̄^N`, its stream
+`ψ̄ - φ̄^N` (so that `ū = ū^N + u(ε̄)` and `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, (5.94)), the split
+`ε̄ = ε̄₁ + ε̄₂` of (5.92) and the combined velocity `U = u(ω + ε̄)` (5.93), Part I (5.104) is
 `∂_t W₁ᵢ + (c̄_l x + ū^N)·∇W₁ᵢ = d^N_{i} W₁ᵢ + B_{mod,i} + Ñᵢ + F̄_{loc,i} - R_{loc,i}` with
-`d^N = (c̄_ω^N, 2 c̄_ω^N - ū^N_x, 2 c̄_ω^N + ū^N_x)`, the modified bad terms (5.102) with
+`d^N = (c̄_ω^N, 2 c̄_ω^N - ū^N_x, 2 c̄_ω^N + ū^N_x)`, the modified bad terms (5.103) with
 `U_A = u_A(ω₁) + u_A(ε̄₁)`, the modified nonlinearity `Ñᵢ = B_op(U, W)ᵢ - U_x(0) D²ᵢWᵢ(0) f_{χ,i}`
-(5.99b), the local residual `F̄_loc` of (5.100) and the local residual operator
-`R_loc = 𝓡 + R_ε̄ - D²R_ε̄(0) f_χ`, `R_ε̄ = B_op(u(ε̄), Ŵ₂)` (5.85), (5.87), (5.101).
+(5.100b), the local residual `F̄_loc` of (5.101) and the local residual operator
+`R_loc = 𝓡 + R_ε̄ - D²R_ε̄(0) f_χ`, `R_ε̄ = B_op(u(ε̄), Ŵ₂)` (5.86), (5.88), (5.102).
 `modifiedSystem_eq` proves this identity up to the near-origin correction `κᵢ f_{χ,i}`, with
 `κᵢ = (c_ω(ψ) + c_ω(ε̄) - c_ω(W)) D²ᵢWᵢ(0) - D²ᵢR_ε̄,ᵢ(0) + D²ᵢIIᵢ(0) - D²ᵢF̄ᵢ(0)`, which vanishes
 by the Taylor arguments of Part I, Section 5.8 (`jetDefect`).
 
 The approximate space-time solutions of the modes come with exact half-plane stream functions
-(`SpaceTimeSpec.stream`), so the Poisson error `ε̂` of their numerical streams in Part I (5.84) is
-zero here and the terms `R_ε̂` of (5.85), (5.101) and `ε̂₁` of (5.92), (5.102) drop out; the
-residual operator `𝓡` is the one with the exact streams.
+(`FiniteRankData.SeparatedSolution.isHalfPlaneStream_solution`), and the identity is written with
+them: the terms `R_ε̂` of (5.86), (5.102) and `ε̂₁` of (5.93), (5.103) do not appear, and the
+residual operator `𝓡` is the one with the exact streams. The Poisson errors `ε̂` of the
+numerical streams of Part I (5.85) enter the bounds of `𝓡` through
+`FrozenProfile.numericalResidual` (`Interfaces/LocalEvolution.lean`, `Stability/ModeErrors.lean`).
 
 All derivatives of profile fields and states are taken within the closed upper half-plane; the
 identities are proved on the open upper half-plane, where the equations hold.
@@ -65,11 +68,11 @@ identities are proved on the open upper half-plane, where the equations hold.
 ## Main results
 
 * `FrozenProfile.coupling`, `FrozenProfile.badTerm`, `FrozenProfile.numericalRate`: the coupling
-  terms and the bad terms of (5.1), (5.5) and the rates `d^N` of (5.103) (definitions).
+  terms and the bad terms of (5.1), (5.5) and the rates `d^N` of (5.104) (definitions).
 * `FrozenProfile.linearizedOperator_sub_eq`: the main linear equation (5.1),
   `(𝓛 - 𝓚₁ - 𝓚₂) W = -b·∇W + d(1) W + B(W)` (all profiles, velocity approximations and states
   whose stream function has the strain `c_ω(ω)`).
-* `weighted_transport_add_eq`: the weighted equation (5.104)-(5.106) for a weight `ρ ≠ 0` and any
+* `weighted_transport_add_eq`: the weighted equation (5.105)-(5.107) for a weight `ρ ≠ 0` and any
   velocity field `U` moved into the transport (all functions differentiable at the point).
 * `FrozenProfile.numericalCoupling`, `FrozenProfile.modifiedRemainder`,
   `FrozenProfile.modifiedBadTerm`, `FrozenProfile.modifiedVelocity`,
@@ -78,15 +81,15 @@ identities are proved on the open upper half-plane, where the equations hold.
   defect `κ` of the modified system (definitions).
 * `FrozenProfile.Spec.velocity_eq_add`, `FrozenProfile.Spec.velocityDeriv_eq_add`,
   `FrozenProfile.Spec.vorticityRate_eq_add`: `ū = ū^N + u(ε̄)`, the same for the gradient, and
-  `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, Part I (5.90) and (5.93) (all profiles with `P.Spec`).
+  `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, Part I (5.91) and (5.94) (all profiles with `P.Spec`).
 * `FrozenProfile.Spec.residual_eq_localResidualRaw_add`: `F̄ = II + B_op(u_A(ε̄₁), W̄)` on the open
-  upper half-plane, Part I (5.100) (all profiles with `P.Spec` for which the strain of the stream
+  upper half-plane, Part I (5.101) (all profiles with `P.Spec` for which the strain of the stream
   of `ε̄₁` is `c_ω(ε̄₁)`).
 * `FrozenProfile.jetDefect_eq_zero`: the near-origin defect vanishes under the four identities
   of Part I, Section 5.8 (all states with these identities).
-* `FrozenProfile.Spec.modifiedSystem_eq`: the modified system (5.103) with `ε̂ = 0`, as an
-  identity for the right side of (4.21a) (all profiles with `P.Spec`, all states `W₁`, `W₂`
-  differentiable at the point, all residuals `R`).
+* `FrozenProfile.Spec.modifiedSystem_eq`: the modified system (5.104) with the exact streams of
+  the modes, where no term of `ε̂` appears, as an identity for the right side of (4.21a) (all
+  profiles with `P.Spec`, all states `W₁`, `W₂` differentiable at the point, all residuals `R`).
 * `FrozenProfile.Spec.finiteRankRemainderDeriv_eq`: the same for the split of a normalized
   rescaled solution at one time, with the right side of (4.21b) subtracted from the right side
   of the perturbation system (all such solutions and splits with a separated representation).
@@ -128,7 +131,7 @@ this module.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.1)-(5.6), (5.84)-(5.105).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.1)-(5.6), (5.85)-(5.106).
 -/
 
 @[expose] public noncomputable section
@@ -231,8 +234,8 @@ def coupling (W : PerturbationState) : PerturbationState where
   eta x := -P.velocityDeriv 0 1 x * W.xi x
   xi x := -P.velocityDeriv 1 0 x * W.eta x
 
-/-- The rates `(c̄_ω^N, 2 c̄_ω^N - ū^N_x, 2 c̄_ω^N + ū^N_x)ᵢ` of the modified system (5.103): the
-damping `dampingCoefficient i ρ` of (5.105) is `ρ⁻¹ (c̄_l x + ū^N)·∇ρ` plus these. -/
+/-- The rates `(c̄_ω^N, 2 c̄_ω^N - ū^N_x, 2 c̄_ω^N + ū^N_x)ᵢ` of the modified system (5.104): the
+damping `dampingCoefficient i ρ` of (5.106) is `ρ⁻¹ (c̄_l x + ū^N)·∇ρ` plus these. -/
 def numericalRate (i : Fin 3) (x : ℝ^2) : ℝ :=
   ![P.numericalVorticityRate, 2 * P.numericalVorticityRate - P.numericalVelocityDeriv 0 0 x,
     2 * P.numericalVorticityRate + P.numericalVelocityDeriv 0 0 x] i
@@ -294,12 +297,12 @@ theorem linearizedOperator_sub_eq (A : VelocityApproximation) (W : PerturbationS
 
 end FrozenProfile
 
-/-- **The weighted modified equation (5.104)-(5.106)**: if `∂_t f = -b·∇f + d f + B` at a point
+/-- **The weighted modified equation (5.105)-(5.107)**: if `∂_t f = -b·∇f + d f + B` at a point
 where `f` and the time-independent weight `ρ ≠ 0` are differentiable, then for any velocity field
 `U`, `ρ ∂_t f = -(b + U)·∇(f ρ) + (ρ⁻¹ b·∇ρ + d)(f ρ) + (B + U·∇f) ρ + (ρ⁻¹ U·∇ρ)(f ρ)`. With
 `b = c̄_l x + ū^N`, `d = d^N_i`, `B = B_mod,ᵢ + Ñᵢ + F̄_loc,ᵢ - R_loc,ᵢ` and `U = u(ω + ε̄)` the
 last two terms contain `Ñᵢ(ρ) = (Ñᵢ + U·∇W₁ᵢ) ρ + T_{d,N}(ρ) W₁ᵢ ρ`, `T_{d,N}(ρ) = ρ⁻¹ U·∇ρ`, of
-Part I (5.106), and the nonlinearity does not contain `∇W₁`. The weighted equations of the
+Part I (5.107), and the nonlinearity does not contain `∇W₁`. The weighted equations of the
 components of the energy use it. Proof: the product rule for `f ρ` along `b` and along `U`. -/
 theorem weighted_transport_add_eq (b U : ℝ^2 → ℝ^2) {f ρ : ℝ^2 → ℝ} {x : ℝ^2} (d B : ℝ)
     (hf : DifferentiableAt ℝ f x) (hρ : DifferentiableAt ℝ ρ x) (hρ0 : ρ x ≠ 0) :
@@ -343,39 +346,40 @@ namespace FrozenProfile
 
 variable (P : FrozenProfile)
 
-/-- The coupling terms `(η, -v̄^N_x ξ, -ū^N_y η)` of the modified system (5.102), with the numerical
+/-- The coupling terms `(η, -v̄^N_x ξ, -ū^N_y η)` of the modified system (5.103), with the numerical
 velocity. -/
 def numericalCoupling (W : PerturbationState) : PerturbationState where
   omega x := W.eta x
   eta x := -P.numericalVelocityDeriv 0 1 x * W.xi x
   xi x := -P.numericalVelocityDeriv 1 0 x * W.eta x
 
-/-- The combined velocity remainder `U_A = u_A(ω₁) + u_A(ε̄₁)` of Part I (5.92a), for the energy
-component `ω₁` with stream function `ψ₁`; `ε̂₁ = 0` since the modes have exact streams. -/
+/-- The combined velocity remainder `U_A = u_A(ω₁) + u_A(ε̄₁)` of Part I (5.93a), for the energy
+component `ω₁` with stream function `ψ₁`; the evolving mode error stays in the exact mode stream.
+It is not assumed zero. -/
 def modifiedRemainder (A : VelocityApproximation) (ω₁ ψ₁ : ℝ^2 → ℝ) :
     VelocityComponent → ℝ^2 → ℝ :=
   A.remainder ω₁ ψ₁ + A.remainder P.poissonErrorRemainder P.poissonErrorRemainderStream
 
-/-- The modified bad terms `B_mod` of Part I (5.102): `B_mod,1 = η₁ - U_A·∇ω̄`,
+/-- The modified bad terms `B_mod` of Part I (5.103): `B_mod,1 = η₁ - U_A·∇ω̄`,
 `B_mod,2 = -v̄^N_x ξ₁ - U_A·∇θ̄_x - U_{x,A}·∇θ̄`,
 `B_mod,3 = -ū^N_y η₁ - U_A·∇θ̄_y - U_{y,A}·∇θ̄`. -/
 def modifiedBadTerm (A : VelocityApproximation) (W₁ : PerturbationState) (ψ₁ : ℝ^2 → ℝ) :
     PerturbationState :=
   P.numericalCoupling W₁ + velocityTerm (P.modifiedRemainder A W₁.omega ψ₁) 0 P.state
 
-/-- The combined velocity `U = u(ω + ε̄)` of Part I (5.92) for a perturbation with stream function
+/-- The combined velocity `U = u(ω + ε̄)` of Part I (5.93) for a perturbation with stream function
 `ψ`: the velocity quantities of `ψ` plus those of the Poisson error stream. -/
 def modifiedVelocity (ψ : ℝ^2 → ℝ) : VelocityComponent → ℝ^2 → ℝ :=
   streamVelocity ψ + streamVelocity P.poissonErrorStream
 
 /-- The strain `U_x(0) = c_ω(ω) + c_ω(ε̄)` of the combined velocity, so that
-`c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)` (5.93). -/
+`c̄_ω + c_ω(ω) = c̄_ω^N + U_x(0)` (5.94). -/
 def modifiedStrain (ψ : ℝ^2 → ℝ) : ℝ :=
   streamStrain ψ + streamStrain P.poissonErrorStream
 
 /-- The modified nonlinearity `B_op(U, W)ᵢ - U_x(0) D²ᵢWᵢ(0) f_{χ,i}` of a state `W`, with the
 combined velocity `U` of the stream `ψ` of the full perturbation. For the full perturbation `W` it
-is `Ñ` of Part I (5.99b); for its finite-rank part `Ŵ₂` it is `N_{Ŵ₂}` of Part I (5.109). -/
+is `Ñ` of Part I (5.100b); for its finite-rank part `Ŵ₂` it is `N_{Ŵ₂}` of Part I (5.110). -/
 def modifiedNonlinearTerm (W : PerturbationState) (ψ : ℝ^2 → ℝ) : PerturbationState :=
   velocityTerm (P.modifiedVelocity ψ) (P.modifiedStrain ψ) W -
     ∑ k, (P.modifiedStrain ψ * W.originJet k) • nonlinearRange k
@@ -471,7 +475,7 @@ theorem poissonErrorStream_contDiffOn :
     ContDiffOn ℝ 4 P.poissonErrorStream {y | 0 ≤ y 1} :=
   hP.streamFunction_regular.sub hP.numericalStream_regular.contDiffOn
 
-/-- `ū = ū^N + u(ε̄)` on the closed upper half-plane, Part I (5.93). -/
+/-- `ū = ū^N + u(ε̄)` on the closed upper half-plane, Part I (5.94). -/
 theorem velocity_eq_add {x : ℝ^2} (hx : 0 ≤ x 1) :
     P.velocity x 0 = P.numericalVelocity x 0 + streamVelocity P.poissonErrorStream .u x ∧
       P.velocity x 1 = P.numericalVelocity x 1 + streamVelocity P.poissonErrorStream .v x := by
@@ -512,7 +516,7 @@ theorem velocityDeriv_eq_add {x : ℝ^2} (hx : 0 ≤ x 1) :
     partialDerivWithin_fun_neg _ hu, partialDerivWithin_partialDerivWithin_fun_sub _ _ hHu hx cψ cφ]
   refine ⟨?_, ?_, ?_⟩ <;> ring
 
-/-- `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, Part I (5.90) and (5.93). -/
+/-- `c̄_ω = c̄_ω^N + u_x(ε̄)(0)`, Part I (5.91) and (5.94). -/
 theorem vorticityRate_eq_add :
     P.vorticityRate = P.numericalVorticityRate + streamStrain P.poissonErrorStream := by
   have hU := isOpen_upperHalfPlane
@@ -598,7 +602,7 @@ theorem localOperator_eq {x : ℝ^2} (hx : 0 ≤ x 1) (W : PerturbationState) (j
   fin_cases j
   exacts [hω, hη, hξ]
 
-/-- **The essentially local velocity** of Part I (5.100): if the strain of the stream of `ε̄₁` is
+/-- **The essentially local velocity** of Part I (5.101): if the strain of the stream of `ε̄₁` is
 the functional `c_ω(ε̄₁)`, then on the closed upper half-plane `FrozenProfile.localVelocity` is
 `ū - u_A(ε̄₁)` for each of the five velocity quantities. -/
 theorem localVelocity_eq (A : VelocityApproximation)
@@ -642,7 +646,7 @@ theorem localVelocity_eq (A : VelocityApproximation)
     streamVelocity, v0, v1, d0, d1, d2, h1, h2, hε]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
 
-/-- **The residual and its essentially local part**, Part I (5.100): on the open upper half-plane
+/-- **The residual and its essentially local part**, Part I (5.101): on the open upper half-plane
 `F̄ = II + B_op(u_A(ε̄₁), W̄)` without strain, componentwise, for the local residual `II`
 (`FrozenProfile.localResidualRaw`) with the essentially local velocity `ū - u_A(ε̄₁)`. The
 modified system uses it to replace `F̄` by its local part. Proof: `localVelocity_eq` and the
@@ -703,7 +707,8 @@ theorem residual_eq_localResidualRaw_add (A : VelocityApproximation)
   fin_cases j
   exacts [hω, hη, hξ]
 
-/-- **The modified system**, Part I (5.103) with `ε̂ = 0`. On the open upper half-plane, for the
+/-- **The modified system**, Part I (5.104) in the formulation with the exact stream functions of
+the modes, where no term of `ε̂` appears. On the open upper half-plane, for the
 energy component `W₁` with stream function `ψ₁` whose strain is `c_ω(ω₁)`, the finite-rank part
 `W₂`, the full perturbation `W = W₁ + W₂` with stream function `ψ`, and any residual `R`, the right
 side of (4.21a), `(𝓛 - 𝓚₁ - 𝓚₂) W₁ + 𝓝(W) + F̄ - NF(W) - R`, equals
@@ -755,7 +760,7 @@ theorem modifiedSystem_eq (A : VelocityApproximation) (W₁ W₂ R : Perturbatio
   simp only [FrozenProfile.modifiedStrain]
   ring
 
-/-- **The right side of (4.21a) in the form (5.103)** at one time `t ≥ 0`, an identity between the
+/-- **The right side of (4.21a) in the form (5.104)** at one time `t ≥ 0`, an identity between the
 two expressions with the frozen profile rates (no time derivative is taken; the time derivative of
 `W₁` is `SplitHistory.IsSplit.hasDerivWithinAt_remainder`). For a normalized rescaled solution whose
 temperature slice is `C²` on the closed upper half-plane, a split `W(t) = W₁(t) + Ŵ₂(t)` with
@@ -780,6 +785,8 @@ theorem finiteRankRemainderDeriv_eq {D : FiniteRankData} (R : D.SeparatedSolutio
     (hs₁ : streamStrain (fun y ↦ perturbationStream P sol t y -
         finiteRankStream P D W₁ (perturbation P sol) t y) = strainAtOrigin (W₁ t).omega)
     (hε : streamStrain P.poissonErrorRemainderStream = strainAtOrigin P.poissonErrorRemainder)
+    (hgroup : ∀ i, P.nonlinearFunctional (perturbation P sol t) (nonlinearGroup i).castSucc =
+      P.nonlinearFunctional (perturbation P sol t) i)
     {x : ℝ^2} (hx : x ∈ upperHalfPlane) (j : Fin 3) :
     (P.residual + P.linearizedOperator (perturbation P sol t) (perturbationStream P sol t) +
         nonlinearTerm (perturbation P sol t) (perturbationStream P sol t)).component j x -
@@ -825,7 +832,8 @@ theorem finiteRankRemainderDeriv_eq {D : FiniteRankData} (R : D.SeparatedSolutio
   have hW₁d : ∀ i, DifferentiableAt ℝ ((W₁ t).component i) x := fun i ↦ by
     rw [hWt, PerturbationState.sub_component]
     exact ((hWd i).differentiableAt hH).sub (hW₂ i x)
-  rw [R.linearPart_eq P ht hc, rangeForcing_coefficient]
+  rw [R.linearPart_eq P ht hc, rangeForcing_coefficient,
+    sum_smul_nonlinearModeRange (P.nonlinearFunctional (W t)) (by simpa using (hgroup 2).symm)]
   have hlin : P.linearizedOperator (W t) ψ =
       P.linearizedOperator (W₁ t) (fun y ↦ ψ y - ψ₂ y) + P.linearizedOperator W₂ ψ₂ := by
     rw [hWt, P.linearizedOperator_sub _ _ _ _ hWd (fun i ↦ (hW₂ i).differentiableOn) hψd hψ₂,

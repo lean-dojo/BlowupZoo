@@ -113,7 +113,7 @@ and of its gradient are proved in the modules that use them.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.74)-(6.76), Section 6.4.5 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.74)-(6.76), Section 6.4.5 and
   Appendix C.1.
 -/
 

@@ -27,7 +27,7 @@ premise, `a ≥ a_B - J` and `c.scale |F| ≤ H_B + J` with the Boussinesq dampi
 `H_B` and `J = C₁ (δ + ν^{-γ})(1 + E_* + E_*²)`. Chen and Hou, Part I, Sections 6.4.4-6.4.9,
 estimate the Euler-minus-Boussinesq differences of each component by
 `C (C_l S + ν^{-1/32} + ν^{-γ₀})` with `γ₀ = α_{g,n} - 1/3 = 10⁻⁸` (the comparable far pairs of the
-Hölder seminorms of `ξ₁`, Part I after (6.106)), and `C_l S < δ` by Assumption 1'.
+Hölder seminorms of `ξ₁`, Part I after (6.107)), and `C_l S < δ` by Assumption 1'.
 
 This module states the field as a proposition, `InnerEstimate`, splits it into one estimate per
 history and component (`SplitHistory.IsComponentEstimate`, with an explicit error `e`), and
@@ -56,8 +56,9 @@ domains in `ModifiedEnergy.lean`. `OnePointComponents.lean`, `HolderComponents.l
 (`InnerBootstrap.lean`) applies `innerEstimate_of_componentEstimates` to them, and
 `exists_bootstrapEstimates` (`InnerInputs.lean`) concludes. `SplitHistory.IsInnerPremise` is the
 premise of every forcing bound of this folder (`OnePointBounds.lean`, `TwoPointBounds.lean`,
-`ScalarBounds.lean`), and `farPairExponent` is the exponent at which `stability_of_certificates`
-(`Closing.lean`) and the blowup theorem (`Blowup/FiniteTime.lean`) apply the bootstrap.
+`ScalarBounds.lean`), and `farPairExponent` is the exponent at which
+`exists_stabilityAt_of_certificates` (`Closing.lean`) and the blowup theorem
+(`Blowup/FiniteTime.lean`) apply the bootstrap.
 
 ## What stays open
 
@@ -67,7 +68,7 @@ proves none of them.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.4-6.4.9 and 6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.4-6.4.9 and 6.5.
 -/
 
 @[expose] public noncomputable section
@@ -101,7 +102,7 @@ def InnerEstimate (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (χ :
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
 
 /-- The exponent `γ₀ = α_{g,n} - 1/3 = 10⁻⁸` of the comparable far pairs of the Hölder estimates of
-`ξ₁`, Part I, Section 6.4.8 (the estimate after (6.106)); the inner estimate holds for
+`ξ₁`, Part I, Section 6.4.8 (the estimate after (6.107)); the inner estimate holds for
 `0 < γ ≤ γ₀`. -/
 def farPairExponent : ℝ :=
   (growExponent : ℝ) - 1 / 3

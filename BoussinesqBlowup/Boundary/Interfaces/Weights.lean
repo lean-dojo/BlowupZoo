@@ -30,9 +30,10 @@ axes, and every norm built from them is taken over the open quadrant (`Interface
 
 * Hölder estimates: `holderWeight i` (`ψ_i`, (C.1a)) and `holderGap i` (`g_i`, (C.1b)).
 * Decaying and growing weighted sup norms: `decayWeight i` (`φ_i`, (C.3)), `growWeight i`
-  (`φ_{g,i}`, (C.4)) and `axisWeight` (`φ₄ = ψ₁ |x₁|^(-1/2)`, (5.25)).
+  (`φ_{g,i}`, (C.4)), `axisWeight` (`φ₄ = ψ₁ |x₁|^(-1/2)`, (5.25)) and `functionalWeight`
+  (`φ_{M,1} = max(φ₁, τ₂ μ₄ φ_{g,1})`, (5.65)).
 * Nonlocal terms and the Poisson error: `ellipticWeight` (`φ_elli`), `velocityHolderWeight`
-  (`ψ_u`, with the exponent `-5/2` of Part I (C.2); Part II (A.1) prints `+5/2`) and
+  (`ψ_u`, with the exponent `-5/2` of Part I (C.2) and of Part II (A.1)) and
   `velocityWeight` (`ρ₁₀ = ρ₀₁`), from (C.2). The weights `ρ_{ij}` with `i + j = 2` equal
   `ψ₁ = holderWeight 0`.
 * `nearCutoff ν₁ ν₂`: the cutoff `κ(·; ν₁, ν₂)` of (C.6), and `odeCutoff`: the cutoff `χ_ode`
@@ -41,19 +42,18 @@ axes, and every norm built from them is taken over the open quadrant (`Interface
 The cutoff `χ_e` of Part I (C.6) is `Real.smoothTransition` of Mathlib: both equal
 `(1 + exp(1/x + 1/(x - 1)))⁻¹` on `(0, 1)`, `0` for `x ≤ 0` and `1` for `x ≥ 1`.
 
-Part I prints `χ_ode = 1 - χ_e((x - ν₃₁)/ν₃₁) χ_e((y - ν₃₂)/ν₃₂)` in (5.71) and (C.9d). That
-function equals `1` near the origin, while the text requires `χ_ode` to be supported away from the
-origin and `(1 - χ_ode) f_*` to be supported near it. `odeCutoff` is the function consistent with
-the text, `1 - (1 - χ_e((x - ν₃₁)/ν₃₁)) (1 - χ_e((y - ν₃₂)/ν₃₂))`, which on the quadrant vanishes
-on `[0, 80] × [0, 1200]` and equals `1` outside `[0, 160] × [0, 2400]`. The papers do not settle
-which orientation the computations of the authors use; the hypotheses on the strain functionals
-are stated with `odeCutoff`.
+`odeCutoff` is `χ_ode = 1 - (1 - χ_e((x - ν₃₁)/ν₃₁)) (1 - χ_e((y - ν₃₂)/ν₃₂))` as the version
+of 9 December 2026 of Part I displays it in (5.71) and (C.9d), which on the quadrant vanishes on
+`[0, 80] × [0, 1200]` and equals `1` outside `[0, 160] × [0, 2400]`: the text requires `χ_ode` to
+be supported away from the origin and `(1 - χ_ode) f_*` to be supported near it.
 
 ## Main results
 
 * `holderWeight`, `holderGap`: the Hölder weights `ψ_i` and the gap weights `g_i` (definitions).
 * `decayWeight`, `growWeight`, `axisWeight`: the weights `φ_i`, `φ_{g,i}` and `φ₄` of the sup
   norms (definitions).
+* `functionalWeight`: the weight `φ_{M,1}` of the bounds of the velocity functionals
+  (definition).
 * `ellipticWeight`, `velocityHolderWeight`, `velocityWeight`: the weights `φ_elli`, `ψ_u` and
   `ρ₁₀` of the Poisson error and of the velocity remainder (definitions).
 * `nearCutoff`, `odeCutoff`: the cutoffs `κ(·; ν₁, ν₂)` and `χ_ode` (definitions).
@@ -72,8 +72,7 @@ their behaviour far from the origin. Almost every module of the library uses the
 
 ## What stays open
 
-This module has definitions and four sign lemmas. The orientation of `χ_ode` is a choice of the
-formalization, explained above.
+This module has definitions and four sign lemmas.
 -/
 
 @[expose] public noncomputable section
@@ -82,15 +81,16 @@ namespace Boussinesq.BoundaryBlowup
 
 set_option linter.missingDocs true
 
-/-- The Hölder weight `ψ_i` of Part I (C.1a): `ψ₁ = |x|⁻² + 0.5 |x|⁻¹ + 0.2 |x|^(-1/6)` and
-`ψ₂ = ψ₃ = 0.46 |x|^(-5/2) + 0.245 |x|⁻¹ + 0.3 |x|^(-1/2) + 0.112 |x|^(1/6)`. -/
+/-- The Hölder weight `ψ_i` of Part I (C.1a) and (5.9): `ψ₁ = |x|⁻² + 0.5 |x|^(-1/2) +
+0.2 |x|^(-1/6)` and `ψ₂ = ψ₃ = 0.46 |x|^(-5/2) + 0.245 |x|⁻¹ + 0.3 |x|^(-1/2) + 0.112 |x|^(1/6)`. -/
 def holderWeight (i : Fin 3) (x : ℝ^2) : ℝ :=
   ∑ k : Fin 4, (holderWeightCoeff i k : ℝ) * ‖x‖ ^ (holderWeightExponent i k : ℝ)
 
 /-- The Hölder gap weight `g_i(h) = g_{i0}(h) / g_{i0}(1, 0)` of Part I (C.1b), with
 `g_{i0}(h) = (√(|h₁| + q_{i1} |h₂|) + q_{i3} √(|h₂| + q_{i2} |h₁|))⁻¹`: the anisotropic weight
 with the parameters `holderGapCoeff i`. It is `-1/2`-homogeneous, `g_i(h₁, 0) = |h₁|^(-1/2)`, and
-`g₃ = g₂`. The value at `h = 0` is the junk value `0`; the seminorms use it only at `h ≠ 0`. -/
+`g₃ = g₂`. The value at `h = 0` is the junk value `0`; the seminorms take it on the diagonal
+too, where the difference quotient is `0` and adds nothing. -/
 def holderGap (i : Fin 3) : ℝ^2 → ℝ :=
   anisotropicWeight fun j ↦ (holderGapCoeff i j : ℝ)
 
@@ -112,6 +112,11 @@ def growWeight (i : Fin 3) (x : ℝ^2) : ℝ :=
   decayWeight i x +
     ∑ k : Fin 2, (growCoeff i k : ℝ) * ‖x‖ ^ (growWeightExponent i k : ℝ)
 
+/-- The weight `φ_{M,1} = max(φ₁, τ₂ μ₄ φ_{g,1})` of the pointwise control of the vorticity by the
+energy `E₃`, Part I (5.65): `|ω₁| ≤ φ_{M,1}⁻¹ E₃` on the quadrant. -/
+def functionalWeight (x : ℝ^2) : ℝ :=
+  max (decayWeight 0 x) (growScale 0 * growWeight 0 x)
+
 /-- The weight `φ₄ = ψ₁ |x₁|^(-1/2)` of the axis term `τ₁⁻¹ √2 ‖ω₁ φ₄‖` of `E₁`, Part I
 (5.25). -/
 def axisWeight (x : ℝ^2) : ℝ :=
@@ -124,7 +129,7 @@ def ellipticWeight (x : ℝ^2) : ℝ :=
     3 / 10 * ‖x‖ ^ (-(1 / 6) : ℝ)
 
 /-- The weight `ψ_u = |x|^(-5/2) + 0.2 |x|^(-7/6)` of the Hölder estimate of the velocity
-remainder, Part I (C.2). Part II (A.1) prints the exponent `+5/2`. -/
+remainder, Part I (C.2) and Part II (A.1). -/
 def velocityHolderWeight (x : ℝ^2) : ℝ :=
   ‖x‖ ^ (-(5 / 2) : ℝ) + 2 / 10 * ‖x‖ ^ (-(7 / 6) : ℝ)
 
@@ -134,15 +139,14 @@ def velocityWeight (x : ℝ^2) : ℝ :=
   ‖x‖ ^ (-3 : ℝ) + ‖x‖ ^ (-(7 / 6) : ℝ)
 
 /-- The one-dimensional cutoff `κ(t; ν₁, ν₂) = κ₁(t/ν₁) (1 - χ_e(t/ν₂))`, `κ₁(t) = 1/(1 + t⁴)`,
-of Part I (C.6), evaluated at `|t|` so that it is even; Part I states it for `t ≥ 0`. It equals
-`1 + O(t⁴)` at `0` and vanishes for `|t| ≥ ν₂`. -/
+of Part I (C.6), evaluated at `|t|`, the even extension from `t ≥ 0`: read literally for `t < 0`,
+(C.6) gives `κ₁(t/ν₁)`, not zero for `t ≤ -ν₂`. It is `1 + O(t⁴)` at `0`, zero for `|t| ≥ ν₂`. -/
 def nearCutoff (ν₁ ν₂ t : ℝ) : ℝ :=
   (1 + (|t| / ν₁) ^ 4)⁻¹ * (1 - Real.smoothTransition (|t| / ν₂))
 
-/-- The cutoff `χ_ode` of Part I (5.71) and (C.9d) in the orientation the text requires:
+/-- The cutoff `χ_ode` of Part I (5.71) and (C.9d):
 `1 - (1 - χ_e((x₁ - 80)/80)) (1 - χ_e((x₂ - 1200)/1200))`; on the quadrant it is zero on
-`[0, 80] × [0, 1200]` and one outside `[0, 160] × [0, 2400]`. The printed formula has the other
-orientation. -/
+`[0, 80] × [0, 1200]` and one outside `[0, 160] × [0, 2400]`. -/
 def odeCutoff (x : ℝ^2) : ℝ :=
   1 - (1 - Real.smoothTransition ((x 0 - odeCutoffScale 0) / odeCutoffScale 0)) *
     (1 - Real.smoothTransition ((x 1 - odeCutoffScale 1) / odeCutoffScale 1))

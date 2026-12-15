@@ -41,7 +41,7 @@ with `ū^N` is bounded by the slopes: `|x₁ ∂₁w/w| ≤ M₀` when `|a_k| + 
 `d^num_{i,L}(w)(x) ≤ d_{i,M} + |ū^N₁/x₁| M₀ + (|v̄^N|/|x|) M₁ + [i ≠ 1] |ū^N_x|`
 
 with `d_{i,M} = FrozenProfile.limitDamping i d` (Supplement I (8.57)-(8.58)). The same slopes
-bound the transport of a weight by a velocity, Part I (5.114): `𝓣_wg(U, w) ≤ r₁ M₀ + r₂ M₁`.
+bound the transport of a weight by a velocity, Part I (5.115): `𝓣_wg(U, w) ≤ r₁ M₀ + r₂ M₁`.
 The degrees and slopes of the weights of `E₄` are read off their exponents by a finite check.
 
 ## Main results
@@ -90,7 +90,7 @@ ray is not proved here.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix C.1 and Supplementary
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix C.1 and Supplementary
   material I, Sections 8.3.1 and 8.6, (8.28)-(8.31), (8.56), (8.57)-(8.58).
 -/
 
@@ -197,7 +197,7 @@ theorem dampingCoefficient_le_of_axialPowerSum (hl : 0 ≤ P.spatialRate) {ι : 
   unfold dampingCoefficient limitDamping
   linarith
 
-/-- **The transport of a weight by a velocity**, Part I (5.114): for `r ≥ 0`,
+/-- **The transport of a weight by a velocity**, Part I (5.115): for `r ≥ 0`,
 `𝓣_wg(U, w) = r₁ |x₁ ∂₁w/w| + r₂ |x₂ ∂₂w/w| ≤ r₁ M₀ + r₂ M₁` with the slope bounds of the
 terms of `w`. The far-field forms of the nonlinear bounds use it for the transport of the
 weights by the perturbation velocity. Proof: `|x_j ∂_j w| ≤ M w` for a sum of power terms whose

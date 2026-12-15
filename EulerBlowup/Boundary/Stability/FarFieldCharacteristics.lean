@@ -89,10 +89,9 @@ abstract bootstrap `modifiedEnergy₄_lt_of_certificates` (`Bootstrap.lean`). No
 ## What stays open
 
 The hypotheses of `outerEstimate_of_characteristics` are not hypotheses of the Euler theorems:
-`exists_modifiedEnergy₄_lt_of_certificates` supplies them from `P.Spec`, the bundle and the
-vorticity budgets of the modes (`ModeVorticityCertificates`, a field of `CylinderCertificates`).
+`exists_modifiedEnergy₄_lt_of_certificates` supplies them from `P.Spec` and the bundle.
 The support of the modes comes from the bundle (`Certificates.spaceTime`), the weighted bound of
-`ω̂₂` from `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`), the rate
+`ω̂₂` from `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`), the rate
 estimate from `exists_rateEstimate` (`Rate.lean`), `c̄_l ≥ 0` from the field `spatialRate_nonneg`
 of the far-field bounds of the bundle, and `λ > 0` from the theorem `farDampingMargin_pos`
 (`NonlinearStability.lean`). The constant `C_G` and the thresholds are not computed. The
@@ -102,7 +101,7 @@ derivative of `∂ᵧθ` is proved at the times of `(0, T₀)`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Proposition 6.15 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Proposition 6.15 and
   (6.93)-(6.101).
 -/
 
@@ -149,7 +148,7 @@ def OuterCharacteristics (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → 
       (S.outerDampingField P j) (S.outerForcingField P χ ν j)
       (fun x t ↦ (S.remainder t).xi x * farWeight j x) ε S.horizon
 
-variable {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
+variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
 
 /-! ### The outer equation along the characteristics of the particle field -/
 
@@ -513,16 +512,16 @@ of the energy. Proof: the forcing bound and the velocity decay on the support gi
 ingredients `FarFieldEstimates`, and `outerEstimate_of_farField` applies. -/
 theorem outerEstimate_of_characteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b) {ν₂ CV C₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ : 0 < γ)
-    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁)
-    (hR : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)
+    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁)
+    (hR : RateEstimate P D B χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)
     (hcl : 0 ≤ P.spatialRate) :
-    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D χ ν₂ CG (farDampingMargin P / 2) ν₁' := by
+    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D B χ ν₂ CG (farDampingMargin P / 2) ν₁' := by
   obtain ⟨CG, νG, hCG, hνG, hG⟩ := exists_abs_outerForcing_le hP hb hν₁ hV
   obtain ⟨Cu, νU, hCu, hνU, hU⟩ := exists_abs_velocity_le_of_outerDomain hP hν₁ hV
   set ν₁'' := max νG νU with hν₁''
   have hν₁₁'' : ν₁ ≤ ν₁'' := hνG.trans (le_max_left _ _)
   have hν₁pos : 0 < ν₁ := lt_of_lt_of_le one_pos hν₁
-  have hF : FarFieldEstimates P D χ ν₂ CG Cu ν₁'' := by
+  have hF : FarFieldEstimates P D B χ ν₂ CG Cu ν₁'' := by
     refine ⟨fun ν hν δ hδ S hS ↦ ⟨S.outerDampingField P, S.outerForcingField P χ ν,
       fun ε hε hεT j ↦ hC ν (hν₁₁''.trans hν) δ (hδ.trans (inv_anti₀ hν₁pos hν₁₁'')) S hS ε hε
         hεT j, fun t ht hrun hmode j x hx ↦ ?_⟩⟩

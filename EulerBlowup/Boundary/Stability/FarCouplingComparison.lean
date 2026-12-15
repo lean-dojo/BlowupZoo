@@ -44,9 +44,8 @@ the field `farXi` of `InnerComparisons`,
   the leading term of `ω̄₀` is linear), with their Hölder constants on the closed half-plane
   uniform in time and in `ν`; and `|ξ₁| + |∂ᵧθ̄₀| ≲ |x|^{-1/7}` (`farWeight_ge`).
 
-Part I, Section 6.4.8 prints `ρ_{3,m} ≳ |x|^{1/4}`, which is false for
-`ρ_{3,m} = p₆₅ |x|^{1/7}`. The argument closes with the exponent `1/7`, since all the terms are
-`O(⟨x⟩^{-1/32} + |x|^{-1/7})`.
+Part I, Section 6.4.8 uses `ρ_{3,m} ≳ |x|^{1/7}`, as the version of 9 December 2026 prints it. The
+argument closes with the exponent `1/7`, since all the terms are `O(⟨x⟩^{-1/32} + |x|^{-1/7})`.
 
 ## Main results
 
@@ -54,8 +53,7 @@ Part I, Section 6.4.8 prints `ρ_{3,m} ≳ |x|^{1/4}`, which is false for
   chosen before `ν`, `δ`, the history and the time, such that under the bootstrap premise on
   `[0, t]` the product `ρ (|v_x| + |v̄_x|) (|ξ₁| + |∂ᵧθ̄₀|)` is at most `K (δ + ν^{-γ})` at every
   point of the quadrant with `|x| ≥ ν/2`, for `ρ = φ₂` and `ρ = φ_{g,2}` (all profiles with
-  `P.Spec`, all data and budgets with the bundle and the vorticity budgets of the modes, all
-  cutoffs and histories).
+  `P.Spec`, all data and budgets with the bundle, all cutoffs and histories).
 * `exists_velocity_far_le`: there are `A`, `H` and `ν₁ ≥ 4` such that, inside the active radius
   and beyond `|x| = ν/2`, `|v_x| + |v̄_x| ≤ A ⟨x⟩^{-1/32}` and
   `|x₀|^{-1/2} ψ₁ (|v_x| + |v̄_x|) ≤ H` (the same scope, for a truncation cutoff `χ`).
@@ -76,7 +74,7 @@ estimates (6.61b), (6.62b) and (6.62c) are those of the folder `Velocity`
 `SplitHistory.exists_finiteRankPart_omega_le` (`FiniteRankSpan.lean`) and
 `exists_holder_truncatedProfile_fst` (`ProfileBounds.lean`); the weighted class of the vorticity
 comes from
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`), and the bounds of the
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`), and the bounds of the
 truncated temperature from `exists_norm_iteratedFDeriv_truncatedTemperature_le`
 (`FarFieldBounds.lean`).
 
@@ -87,14 +85,14 @@ with `partialDeriv_rescaledVelocity_one_eq_zero` for the field `farXiProfile` of
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants `K`, `A`, `H` and the thresholds are not computed. If `χ` is not a
-truncation cutoff there is no bootstrap history and `exists_farXiComparison` holds with `K = 0`.
+`P.Spec` and the bundle are hypotheses. The constants `K`, `A`, `H` and the thresholds are not
+computed. If `χ` is not a truncation cutoff there is no bootstrap history and
+`exists_farXiComparison` holds with `K = 0`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.61), (6.62), (6.74),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.61), (6.62), (6.74),
   Section 6.4.8.
 -/
 
@@ -151,30 +149,8 @@ half-plane (Definition 6.2 and the support control of the rescaled system), as t
 (`IsSupportedHistory.perturbation_omega_eq_zero`). -/
 theorem IsSupportedHistory.temperature_eq_zero (h : S.IsSupportedHistory P D χ ν ν₂ δ)
     {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {x : ℝ^2} (hx : 0 ≤ x 1) (hxS : 2 * S.support t ≤ ‖x‖) :
-    S.sol.temperature x t = 0 := by
-  obtain ⟨_, _, _, _, _, T, hA, hT⟩ := h.admissible
-  have ht' := Icc_subset_lifeSpan hT ht
-  have hsol := hA.solution
-  have hc := hsol.scale_pos t ht'
-  have hS1 : 1 ≤ S.support t := one_le_supportSize _ _ _ _
-  have hlt : S.support t < ‖x‖ := by linarith
-  by_cases hcell : x ∈ cell 2 (S.scale t)
-  · refine (eq_zero_of_supportSize_lt ⟨1 / (2 * S.scale t), by positivity, fun y hy hρ ↦ ?_⟩
-      hcell hlt).1
-    have := hsol.support t ht' y hy.2.1 hρ
-    exact ⟨this.2, this.1⟩
-  · have hfar : 1 / S.scale t < ‖x‖ := by
-      simp only [cell, mem_ofPred_eq, not_and_or, not_le] at hcell
-      rcases hcell with h0 | h1 | h1
-      · rw [show (2 : ℝ) / (2 * S.scale t) = 1 / S.scale t by field_simp] at h0
-        exact h0.trans_le (abs_apply_le_norm x 0)
-      · exact absurd hx (not_le.2 h1)
-      · exact h1.trans_le ((le_abs_self _).trans (abs_apply_le_norm x 1))
-    have h2 : 1 / (2 * S.scale t) ≤ ‖x‖ := by
-      refine le_trans ?_ hfar.le
-      rw [div_le_div_iff₀ (by positivity) hc]
-      linarith
-    exact (hsol.support t ht' x hx h2).2
+    S.sol.temperature x t = 0 :=
+  (h.solution_eq_zero_of_two_mul_support_le ht hx hxS).1
 
 /-- **`ξ₁` and `∂ᵧθ̄₀` vanish beyond the active radius**: at a point of the quadrant with
 `|x| ≥ 2 S(t) + 2 L + 1` on the horizon of a bootstrap history, the solution temperature and the
@@ -224,7 +200,7 @@ private theorem partialDeriv_rescaledVelocity_one_eq (c : ℝ) (φ : ℝ^2 → �
 
 /-- `|g(x)| ≤ A |x₀|^{1/2}` from the Hölder bound `|g(x) - g(z)| ≤ A |x - z|^{1/2}` at the foot
 `z = (0, x₁)` where `g(z) = 0`. -/
-private theorem abs_le_of_foot {g : ℝ^2 → ℝ} {x : ℝ^2} {A : ℝ}
+private theorem abs_le_of_holder_at_axisFoot {g : ℝ^2 → ℝ} {x : ℝ^2} {A : ℝ}
     (hz : g (EuclideanSpace.single 1 (x 1)) = 0)
     (h : |g x - g (EuclideanSpace.single 1 (x 1))| ≤
       A * ‖x - EuclideanSpace.single 1 (x 1)‖ ^ (1 / 2 : ℝ)) :
@@ -310,7 +286,7 @@ private theorem remainder_axis_le {V : ℝ^2 → ℝ} {x : ℝ^2} {Cb CX M₀ : 
           linarith [show (Cb + 2 * CX) * M₀ = Cb * M₀ + 2 * CX * M₀ by ring]
 
 /-- **The velocity gradients `v_x`, `v̄_x` beyond `|x| = ν/2`**, Part I, Section 6.4.8: from
-`P.Spec`, the certificate bundle and the vorticity budgets of the modes there are `A`, `H` and
+`P.Spec` and the certificate bundle there are `A`, `H` and
 `ν₁ ≥ 4` such that under the bootstrap premise, at the points of the quadrant with `|x| ≥ ν/2`
 inside the active radius `2 S(t) + 2 L + 1` (`SplitHistory.activeRadius`), the 3D velocities `v` of
 the perturbation and `v̄` of the truncated profile satisfy `|v_x| + |v̄_x| ≤ A ⟨x⟩^{-1/32}` (6.61b)
@@ -318,8 +294,8 @@ and `|x₀|^{-1/2} ψ₁ (|v_x| + |v̄_x|) ≤ H`. For the second: `v_x` and `v�
 perturbation stream is split as `φ₁ + (φ - φ₁)`, with the `X₁` source `ω₁` handled by (6.62b) at the
 foot `(0, x₁)` when `x₀ < 1` (then `x₁ ≥ 1`) and by the sup bound when `x₀ ≥ 1`, and the weighted
 sources `ω̂₂` and `ω̄₀` by the weighted-class (6.62c) with their uniform Hölder constants. -/
-theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) (hχ : IsTruncationCutoff χ) {ν₂ : ℝ} :
+theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B)
+    (hχ : IsTruncationCutoff χ) {ν₂ : ℝ} :
     ∃ A H ν₁, 0 ≤ A ∧ 0 ≤ H ∧ 4 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ x ∈ quadrant, ν / 2 ≤ ‖x‖ → ‖x‖ < S.activeRadius B t →
@@ -342,7 +318,7 @@ theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
   have hL0 : 0 ≤ L := le_max_right _ _
   set νm := min (min νs νX) (min (min νb νr) (1 / 256)) with hνm
   have hνm0 : 0 < νm := lt_min (lt_min hνs hνX) (lt_min (lt_min hνb hνr) (by norm_num))
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 4 (2 * (1 + L) / νm)) (le_trans (by norm_num) (le_max_left _ _))
   have hν₁4 : 4 ≤ ν₁ := (le_max_left _ _).trans hν₁
   set E : ℝ := (energyThreshold : ℝ) with hEdef
@@ -374,7 +350,7 @@ theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
   have h2δ : 2 * δ ≤ νm := by
     have : 0 ≤ 2 * L * δ := by positivity
     linarith
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   -- the streams and their sources
   obtain ⟨-, -, hIS₁, hcS', hsn, -, -⟩ := hS.remainder_omega_mem_weighted hP C hν0 ht.mem hEt
   obtain ⟨hIS₂, h₂⟩ := hS.isSupportedRescaledStream_finiteRankPart hP C hν0 ht.mem hEt
@@ -475,14 +451,14 @@ theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
   -- the profile part of the axis bound
   have hP2 : |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.profileStream t) y 1) x| ≤
       Cr * (LP + MP) * |x 0| ^ (1 / 2 : ℝ) := by
-    refine abs_le_of_foot (haxis hIP) ?_
+    refine abs_le_of_holder_at_axisFoot (haxis hIP) ?_
     exact ((hholW hIP (hc2ν.trans_le hνmr) hPX' hPL' hPH 0 1).2 x z hx1 hxR4
       (by rw [hz1]; exact hx1) hzR)
   -- the finite-rank part
   have hF2 : |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c
         (fun y ↦ S.stream t y - S.remainderStream t y) y 1) x| ≤
       Cr * (L₂ * MV + MV) * |x 0| ^ (1 / 2 : ℝ) := by
-    refine abs_le_of_foot (haxis hIS₂) ?_
+    refine abs_le_of_holder_at_axisFoot (haxis hIS₂) ?_
     exact ((hholW hIS₂ (hcS'm.trans_le hνmr) hfX hfL hfH 0 1).2 x z hx1 hxR4
       (by rw [hz1]; exact hx1) hzR)
   -- the remainder part
@@ -547,7 +523,7 @@ private theorem norm_rpow_neg_seventh_le {ν : ℝ} (hν : 1 ≤ ν) {x : ℝ^2}
     _ = 2 * ν ^ (-(1 / 32) : ℝ) := by ring
 
 /-- **The field `farXi` of `InnerComparisons`**, Part I, Section 6.4.8 (with the exponent `1/7`
-of `ρ_{3,m}`): from `P.Spec`, the certificate bundle and the vorticity budgets of the modes, for
+of `ρ_{3,m}`): from `P.Spec` and the certificate bundle, for
 `γ ≤ 1/32`, under the bootstrap premise on `[0, t]`, at every point of the quadrant with
 `|x| ≥ ν/2` and for `ρ = φ₂, φ_{g,2}`,
 `ρ (|v_x| + |v̄_x|) (|ξ₁| + |∂ᵧθ̄₀|) ≤ K (δ + ν^{-γ})`. Beyond the active radius the last factor
@@ -556,8 +532,8 @@ vanishes (`IsBootstrapHistory.remainder_xi_eq_zero`); inside it
 `|x₀|^{-1/2} ψ₁ (|v_x| + |v̄_x|) (|ξ₁| + |∂ᵧθ̄₀|) ≲ |x|^{-1/7}` (`exists_velocity_far_le`,
 `abs_remainder_xi_mul_farWeight_le`, `farWeight_ge`), both `O(ν^{-1/32})`. This bounds the terms
 of the `η`-equation that contain `ξ₁` where the energy has only the far weights of `ξ₁`. -/
-theorem exists_farXiComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
+theorem exists_farXiComparison (hP : P.Spec) (C : Certificates P D B) {ν₂ γ : ℝ}
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ x ∈ quadrant, ν / 2 ≤ ‖x‖ →
         ∀ ρ ∈ ({decayWeight 1, growWeight 1} : Set (ℝ^2 → ℝ)),
@@ -570,7 +546,7 @@ theorem exists_farXiComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
   · refine ⟨0, 1, le_rfl, le_rfl, fun ν _ δ _ S t ht ↦ ?_⟩
     obtain ⟨_, _, _, _, _, _, hA, _⟩ := ht.history.toIsSupportedHistory.admissible
     exact absurd hA.cutoff hχ
-  obtain ⟨A, H, ν₁, hA0, hH0, hν₁4, hvel⟩ := exists_velocity_far_le hP C hV hχ (ν₂ := ν₂)
+  obtain ⟨A, H, ν₁, hA0, hH0, hν₁4, hvel⟩ := exists_velocity_far_le hP C hχ (ν₂ := ν₂)
   obtain ⟨Kθ, hKθ, hTb⟩ := exists_norm_iteratedFDeriv_truncatedTemperature_le hP hχ
   set E : ℝ := (energyThreshold : ℝ) with hEdef
   have hE0 : 0 ≤ E := by rw [hEdef]; norm_num [energyThreshold]

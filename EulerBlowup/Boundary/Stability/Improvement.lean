@@ -20,7 +20,7 @@ the Euler outline, the improvement of the assumption on the outflow; questions `
 
 ## The idea
 
-Two elementary consequences of the sublinear growth (6.115) of the velocity, Part I, Section 6.5:
+Two elementary consequences of the sublinear growth (6.116) of the velocity, Part I, Section 6.5:
 
 * on the circle `|x| = ν/2` the flow points outward with a margin,
   `(c̄_l x + u) · x ≥ c̄_l |x|² - |u| |x| ≥ c̄_l ν² / 8` once `A ν^(1 - δ_u) ≤ c̄_l ν / 4`, which

@@ -81,8 +81,8 @@ Nothing in this module. The threshold `ν` and the constant `C` are not computed
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.40)-(6.43), Section 6.4.7 and
-  (6.106).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.40)-(6.43), Section 6.4.7 and
+  (6.107).
 -/
 
 @[expose] public noncomputable section

@@ -32,7 +32,7 @@ Part I, Section 6.4.9; question `bb-euler`)
 
 The strain scalars of `E_{4,m}` are forced by the pairings `(4/π) ⟨∂ₜ⁺W₁ⱼ - T^B_j, q f_*⟩`,
 `j = ω, η`, `q ∈ {χ_ode, 1}`, of the right derivative of `W₁` minus the right side `T^B` of the
-modified Boussinesq system (5.103) at the Euler state (Chen and Hou, Part I, Section 6.4.9).
+modified Boussinesq system (5.104) at the Euler state (Chen and Hou, Part I, Section 6.4.9).
 This module proves that these integrands converge and that the pairings are `O(δ + ν^{-γ})`
 from the comparisons of the inner estimate. The Boussinesq profile is a numerical
 approximation: its residual is part of `T^B` and of the comparison forcing, and only Euler
@@ -56,11 +56,10 @@ divergence of the 3D velocity is kept.
 ## Main results
 
 * `InnerComparisons.exists_strainForcingComparison`: from `InnerComparisons`, the profile
-  (`P.Spec`), the bundle `Certificates P D B` and the hypothesis `ModeVorticityCertificates D b`
-  on the vorticity of the modes, for `γ ≤ 1/32`: at every bootstrap time of `(0, T₀)` the
-  integrands `f_* (∂ₜ⁺W₁ⱼ - T^B_j)` are integrable on the quadrant and the pairings are at most
-  `K' (δ + ν^{-γ})`, with constants chosen before `ν`, `δ`, the history and the time (all
-  profiles, data and budgets with these hypotheses).
+  (`P.Spec`) and the bundle `Certificates P D B`, for `γ ≤ 1/32`: at every bootstrap time of
+  `(0, T₀)` the integrands `f_* (∂ₜ⁺W₁ⱼ - T^B_j)` are integrable on the quadrant and the pairings
+  are at most `K' (δ + ν^{-γ})`, with constants chosen before `ν`, `δ`, the history and the time
+  (all profiles, data and budgets with these hypotheses).
 * `SplitHistory.exists_abs_strainPairing_remainderDeriv_sub_le`: the estimate at one time from
   the comparison bounds at that time, with a constant `C₁` that depends only on the profile and
   the bundle: the pairings are at most `C₁ (a + ε E_*)` (all supported histories).
@@ -90,13 +89,13 @@ one.
 
 ## What stays open
 
-Nothing in this module beyond its hypotheses: `P.Spec`, the bundle and
-`ModeVorticityCertificates D b`. The constants `C₁`, `K'` and the threshold are not computed.
+Nothing in this module beyond its hypotheses: `P.Spec` and the bundle. The constants `C₁`, `K'`
+and the threshold are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.103), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.104), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -427,7 +426,7 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
             P.modifiedTendency D.approx (S.remainder t) (S.perturbation P χ ν t)
               (S.finiteRankPart P D χ ν t) (residualOperator P D (S.coefficient P D χ ν) t) ψ₁ ψ
               j.castSucc x)| ≤ C₁ * (a + ε * energyThreshold) := by
-  obtain ⟨M, hM0, hMR⟩ := exists_isComponentBounded_modeRange C
+  obtain ⟨M, hM0, hMR⟩ := exists_isComponentBounded_modeRange hP C
   obtain ⟨Cq, hCq0, hCq⟩ := exists_abs_strainPairing_fderiv_le isStrainWeight_odeCutoff
   obtain ⟨C1, hC10, hC1⟩ := exists_abs_strainPairing_fderiv_le isStrainWeight_one
   have hI := strainEnvelopeIntegral_nonneg
@@ -583,12 +582,11 @@ theorem le_and_le_inv_of_le {n ν₁ ν δ : ℝ} (hn : 0 < n) (h : n ≤ ν₁)
   ⟨h.trans hν, hδ.trans (inv_anti₀ hn h)⟩
 
 /-- **The strain forcing comparison from the comparisons of the inner estimate**, Part I,
-Section 6.4.9: from `InnerComparisons` with `K ≥ 0`, `ν₁ > 0`, the profile, the bundle and the
-hypothesis `ModeVorticityCertificates D b`, for `γ ≤ 1/32`, there are `K'`, `ν₁'` with, at every
-bootstrap time of `(0, T₀)` and for every pair of half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`,
-the integrability of `f_* (∂ₜ⁺W₁ⱼ - T^B_j)` on the quadrant and
-`(4/π) |⟨∂ₜ⁺W₁ⱼ - T^B_j, q f_*⟩| ≤ K' (δ + ν^{-γ})` for `q ∈ {χ_ode, 1}`, `j ∈ {ω, η}`: the
-conclusion of `exists_strainForcingComparison`. The pieces of the comparison forcing are the
+Section 6.4.9: from `InnerComparisons` with `K ≥ 0`, `ν₁ > 0`, the profile and the bundle, for
+`γ ≤ 1/32`, there are `K'`, `ν₁'` with, at every bootstrap time of `(0, T₀)` and for every pair of
+half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`, the integrability of `f_* (∂ₜ⁺W₁ⱼ - T^B_j)` on the
+quadrant and `(4/π) |⟨∂ₜ⁺W₁ⱼ - T^B_j, q f_*⟩| ≤ K' (δ + ν^{-γ})` for `q ∈ {χ_ode, 1}`, `j ∈ {ω, η}`:
+the conclusion of `exists_strainForcingComparison`. The pieces of the comparison forcing are the
 fields `residual`, `finiteRank`, `coupling`, `linearModes`, `profileVelocity`,
 `perturbationVelocity` and `strain`, the velocity-term difference on `Ŵ₂` comes from its two
 near-origin halves (`exists_finiteRankVelocity_of_parts`) and its Hölder form
@@ -599,8 +597,7 @@ then forced by the Boussinesq pairings up to `K' (δ + ν^{-γ})`. Proof: the es
 `ε = (K + K_v) σ`, `σ = δ + ν^{-γ}`. -/
 theorem InnerComparisons.exists_strainForcingComparison {χ : ℝ → ℝ} {ν₂ K ν₁ γ : ℝ}
     (IC : InnerComparisons P D B χ ν₂ K ν₁ γ) (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) (hγ : γ ≤ 1 / 32) (hK : 0 ≤ K)
-    (hν₁ : 0 < ν₁) :
+    (hγ : γ ≤ 1 / 32) (hK : 0 ≤ K) (hν₁ : 0 < ν₁) :
     ∃ K' ν₁', 0 ≤ K' ∧ 0 < ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t → t ∈ Ioo 0 S.horizon →
       ∀ ψ₁ ψ : ℝ^2 → ℝ, IsHalfPlaneStream (S.remainder t).omega ψ₁ →
@@ -621,7 +618,7 @@ theorem InnerComparisons.exists_strainForcingComparison {χ : ℝ → ℝ} {ν�
   obtain ⟨K₁, n₁, r₁, hK₁, hn₁, hr₁, hrem⟩ :=
     exists_isVelocityStrainClose_remainder (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₂, n₂, r₂, hK₂, hn₂, hr₂, hmode⟩ :=
-    exists_isVelocityStrainClose_finiteRankPart (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C hV
+    exists_isVelocityStrainClose_finiteRankPart (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ) hP C
   obtain ⟨K₃, n₃, hK₃, hn₃, hfv⟩ := IC.exists_finiteRankVelocity_of_parts hP C hK hν₁ hK₁ hK₂
     (add_pos hn₁ hn₂) (lt_min hr₁ hr₂)
     (fun ν hν δ hδ S t hT ψ hψ x hx hxr ↦ by
@@ -632,9 +629,9 @@ theorem InnerComparisons.exists_strainForcingComparison {χ : ℝ → ℝ} {ν�
       exact hmode ν h1 δ h2 S t hT x hx (hxr.trans_le (min_le_right _ _)))
   have p₃ : 0 < n₃ := one_pos.trans_le hn₃
   obtain ⟨KW, nW, hKW, hnW, hW⟩ :=
-    exists_finiteRankVelocityHolder (B := B) (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_finiteRankVelocityHolder (B := B) (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨Kv, nv, hKv, hnv, hvd⟩ :=
-    exists_velocityDifference_le (B := B) (χ := χ) (ν₂ := ν₂) hP C hV hγ
+    exists_velocityDifference_le (B := B) (χ := χ) (ν₂ := ν₂) hP C hγ
   have pv : 0 < nv := one_pos.trans_le hnv
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hL := le_abs_self B.spaceTime.support

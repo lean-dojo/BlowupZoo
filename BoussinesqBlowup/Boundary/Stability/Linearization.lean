@@ -12,6 +12,7 @@ public import PDE.Fluid.Boussinesq.VorticityStream.OriginJetEvolution
 import PDE.FDeriv.Calculus
 import PDE.FDeriv.SpaceTime
 import PDE.FDeriv.PartialDeriv.OpenSet
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 import PDE.FDeriv.PartialDeriv.WithinVanishing
 import PDE.Analysis.Calculus.HalfSpaceGluing
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
@@ -45,8 +46,8 @@ the terms `-u·∇ω̄ + c_ω ω̄` become `-ũ·∇ω̄ + c_ω f̄_{c_ω,1}` (4
 `𝓛W + 𝓝 + F̄` with the linearized operator of (4.10).
 
 The terms that a velocity field `U` with strain `c` at the origin contributes to the equations of
-`G = (ω, η, ξ)` are the bilinear operator `B_op(U, G)` of Part I (5.96)-(5.97)
-(`velocityTerm`); `𝓝(W) = B_op(u, W)` (5.98) with `u = ∇^⊥ψ`.
+`G = (ω, η, ξ)` are the bilinear operator `B_op(U, G)` of Part I (5.97)-(5.98)
+(`velocityTerm`); `𝓝(W) = B_op(u, W)` (5.99) with `u = ∇^⊥ψ`.
 
 The derivation has three parts. All derivatives in the definitions are taken within the closed
 upper half-plane; at a point of the open upper half-plane they are ordinary derivatives, and the
@@ -78,7 +79,7 @@ are what the paper uses, agree with the printed values of `c̄_ω` and `ū_x(0)`
 
 ## Main results
 
-* `nonlinearTerm W ψ`: the nonlinear terms `𝓝(W) = B_op(u, W)` of (2.20) and (5.98) for
+* `nonlinearTerm W ψ`: the nonlinear terms `𝓝(W) = B_op(u, W)` of (2.20) and (5.99) for
   `u = ∇^⊥ψ` (construction).
 * `FrozenProfile.localOperator W`: the local part of (2.17), (2.21):
   `(-b·∇ω + c̄_ω ω + η, -b·∇η + (2 c̄_ω - ū_x) η - v̄_x ξ, -b·∇ξ + (2 c̄_ω + ū_x) ξ - ū_y η)` with
@@ -111,7 +112,7 @@ are what the paper uses, agree with the printed values of `c̄_ω` and `ū_x(0)`
 ## Relations
 
 The velocity quantities `streamVelocity ψ` of `∇^⊥ψ`, the quantities `strainFreeVelocity ψ` of
-(4.8) and the bilinear operator `velocityTerm U c G` (`B_op(U, G)` of (5.96) with `M = ∇U`,
+(4.8) and the bilinear operator `velocityTerm U c G` (`B_op(U, G)` of (5.97) with `M = ∇U`,
 `v_y = -u_x` and `M₁₁(0) = c`) are definitions of `Interfaces/Velocity.lean`. The operator
 `FrozenProfile.linearizedOperator` and the range `FrozenProfile.strainRange` are defined in
 `Interfaces/FiniteRank.lean`, the residual `FrozenProfile.residual` and the rates in
@@ -163,8 +164,8 @@ coefficients `2 c̄_ω ∓ ū_x` for a profile are not computed here.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (2.16)-(2.22), (4.8)-(4.10),
-  (5.96)-(5.98).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (2.16)-(2.22), (4.8)-(4.10),
+  (5.97)-(5.99).
 -/
 
 @[expose] public noncomputable section
@@ -181,7 +182,7 @@ set_option linter.missingDocs true
 
 /-! ### The nonlinear terms -/
 
-/-- The nonlinear terms `𝓝(W) = B_op(u, W)` of Part I (2.20) and (5.98), for a state `W` whose
+/-- The nonlinear terms `𝓝(W) = B_op(u, W)` of Part I (2.20) and (5.99), for a state `W` whose
 vorticity component has the stream function `ψ`: `𝓝₁ = -u·∇ω + u_x(0) ω`,
 `𝓝₂ = -u·∇η - u_x η - v_x ξ + 2 u_x(0) η` and `𝓝₃ = -u·∇ξ - u_y η - v_y ξ + 2 u_x(0) ξ`. -/
 def nonlinearTerm (W : PerturbationState) (ψ : ℝ^2 → ℝ) : PerturbationState :=

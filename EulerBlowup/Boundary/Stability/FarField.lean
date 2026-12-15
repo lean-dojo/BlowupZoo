@@ -34,7 +34,7 @@ most the maximum of its value at the start of the path and `K/κ`. This is (6.93
 
 For a power weight `x·∇ρ = ℓ ρ` (6.96), so
 `-D(ρ) = -2 c_ω,tot - ℓ c̄_l - ℓ (x·u_tot)/|x|²`; the decay `|u/x₁|, |v/x₂| ≲ ⟨x⟩^{-1/32}` of
-(6.97) and the rate estimate (6.111) give the damping `-D(ρ) ≥ κ > 0` of (6.99) for large `ν`
+(6.97) and the rate estimate (6.112) give the damping `-D(ρ) ≥ κ > 0` of (6.99) for large `ν`
 and small `C_l S`, and the forcing bound `|ρ G| ≲ ν^{-1/32}` of (6.101) then gives (6.93). In
 detail: (6.97) bounds the last term of the damping by `ℓ C_u ν^{-1/32}` (6.98), and the rate
 estimate with the energy bound `μ₆ E_*` of the strain of the perturbation gives
@@ -66,10 +66,10 @@ transport field together with the velocity decay, or for a damping that is alrea
   about all `ν ≥ ν₁`, all `δ ≤ ν₁⁻¹` and all bootstrap histories); `OuterEstimate.mono` for a
   larger `ν₁`.
 * `farDampingMargin`: the margin `λ` (definition).
-* `FarFieldEstimates`, `outerEstimate_of_farField`: (6.99) from (6.97) and (6.111). If the outer
+* `FarFieldEstimates`, `outerEstimate_of_farField`: (6.99) from (6.97) and (6.112). If the outer
   components solve their equations with, at each point, either the damping `outerDamping` of the
   actual transport field where the velocity decays as in (6.97), or a damping at least `λ/2`
-  where the component vanishes, the rate estimate behind (6.111) holds, and the profile has the
+  where the component vanishes, the rate estimate behind (6.112) holds, and the profile has the
   margin `λ = -2 c̄_ω,2D - α_{g,n} c̄_l - 2 μ₆ E_* > 0` (`farDampingMargin`), then the far-field
   estimate `OuterEstimate` of the bootstrap holds with the damping `κ = λ/2` for all large `ν`
   (and `δ ≤ ν₁'⁻¹`). The scope: all profiles, data, cutoffs and constants `C_G`, `C_u`, `C₂` with
@@ -113,7 +113,7 @@ from the limits `ν^{-γ} → 0` and `ν^{-1/32} → 0`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Proposition 6.15 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Proposition 6.15 and
   (6.93)-(6.101).
 -/
 
@@ -245,7 +245,7 @@ theorem le_outerDamping (cl cω L : ℝ) (u : ℝ^2 → ℝ^2) (j : Fin 2) {x : 
   rw [mul_div_assoc]
   linarith
 
-/-! ### The damping (6.99) from the velocity decay (6.97) and the rate (6.111) -/
+/-! ### The damping (6.99) from the velocity decay (6.97) and the rate (6.112) -/
 
 /-- **The far-field estimate** of Part I (6.94)-(6.101) with damping `κ`: for every `ν ≥ ν₁`,
 `δ ≤ ν₁⁻¹` and bootstrap history, the outer components `ξ₁ ρ` solve their equations along inflow
@@ -255,21 +255,21 @@ measured with the couplings `μ_j = outerScale j` of the two outer components in
 the equations hold on `[ε, T₀]` for every `ε ∈ (0, T₀]`. This is the form in which the abstract
 bootstrap `modifiedEnergy₄_lt_of_certificates` (`Bootstrap.lean`) takes the outer components;
 `outerEstimate_of_characteristics` (`FarFieldCharacteristics.lean`) proves it with `κ = λ/2`. -/
-def OuterEstimate (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ CG κ ν₁ : ℝ) :
-    Prop :=
+def OuterEstimate (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ CG κ ν₁ : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
     ∃ b G : Fin 2 → ℝ^2 → ℝ → ℝ,
       (∀ ε, 0 < ε → ε ≤ S.horizon → ∀ j, SolvesAlongInflowPaths (outerDomain ν) (inflowSet ν)
         (b j) (G j) (fun x t ↦ (S.remainder t).xi x * farWeight j x) ε S.horizon) ∧
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ j, ∀ x ∈ outerDomain ν,
           κ ≤ b j x t ∧ outerScale j * |G j x t| ≤ CG * ν ^ (-(1 / 32 : ℝ))
 
 /-- The far-field estimate for a larger `ν₁`. -/
-theorem OuterEstimate.mono {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
-    {ν₂ CG κ ν₁ ν₁' : ℝ} (h : OuterEstimate P D χ ν₂ CG κ ν₁) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
-    OuterEstimate P D χ ν₂ CG κ ν₁' :=
+theorem OuterEstimate.mono {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
+    {ν₂ CG κ ν₁ ν₁' : ℝ} (h : OuterEstimate P D B χ ν₂ CG κ ν₁) (hν₁ : 0 < ν₁) (hle : ν₁ ≤ ν₁') :
+    OuterEstimate P D B χ ν₂ CG κ ν₁' :=
   fun ν hν δ hδ ↦ h ν (hle.trans hν) δ (hδ.trans (inv_anti₀ hν₁ hle))
 
 /-- The margin `λ = -2 c̄_ω,2D - α_{g,n} c̄_l - 2 μ₆ E_*` of the far damping, Part I (6.99): the
@@ -298,7 +298,7 @@ velocity bound on the whole outer domain would be false: the rescaled velocity i
 The ingredients are hypotheses in this module. The proof of `outerEstimate_of_characteristics`
 (`FarFieldCharacteristics.lean`) establishes them, with the dampings
 `SplitHistory.outerDampingField` and the forcings `SplitHistory.outerForcingField`. -/
-structure FarFieldEstimates (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ)
+structure FarFieldEstimates (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (χ : ℝ → ℝ)
     (ν₂ CG Cu ν₁ : ℝ) : Prop where
   /-- The outer equations along inflow paths, the forcing bound and the damping alternative. -/
   paths : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
@@ -306,7 +306,7 @@ structure FarFieldEstimates (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ �
       (∀ ε, 0 < ε → ε ≤ S.horizon → ∀ j, SolvesAlongInflowPaths (outerDomain ν) (inflowSet ν)
         (b j) (G j) (fun x t ↦ (S.remainder t).xi x * farWeight j x) ε S.horizon) ∧
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ j, ∀ x ∈ outerDomain ν, outerScale j * |G j x t| ≤ CG * ν ^ (-(1 / 32 : ℝ)) ∧
           (farDampingMargin P / 2 ≤ b j x t ∨
             b j x t = outerDamping (S.cl t) (S.cω t) (S.velocity t) j x ∧
@@ -315,7 +315,7 @@ structure FarFieldEstimates (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ �
 
 /-- **Part I (6.99)**: the far-field estimate of the bootstrap with the damping `κ = λ/2`. From
 the outer equations with the damping of the transport field, the velocity decay (6.97), the rate
-estimate behind (6.111), `c̄_l ≥ 0` and the margin `λ > 0`, there is `ν₁' ≥ ν₁` such that for
+estimate behind (6.112), `c̄_l ≥ 0` and the margin `λ > 0`, there is `ν₁' ≥ ν₁` such that for
 `ν ≥ ν₁'` and `δ ≤ ν₁'⁻¹` the dampings of the outer components are at least `λ/2`: by (6.98),
 `-D(ρ) ≥ -2 c_ω - ℓ c̄_l - ℓ C_u ν^{-1/32}`, and `c_ω ≤ c̄_ω,2D + μ₆ E_* + C₂ (δ + ν^{-γ})`.
 The paths and the forcing bound `C_G ν^{-1/32}` are those of the hypothesis. This is the step
@@ -324,11 +324,12 @@ that makes the damping of the outer components positive; `outerEstimate_of_chara
 bounds give `-D(ρ) ≥ λ - 2 |C₂| (δ + ν^{-γ}) - α_{g,n} |C_u| ν^{-1/32}`, and each of the three
 losses `2 |C₂| ν^{-γ}`, `2 |C₂| δ`, `α_{g,n} |C_u| ν^{-1/32}` is at most `λ/6` for `ν ≥ ν₁'` and
 `δ ≤ ν₁'⁻¹`. The threshold `ν₁'` comes from two limits `ν → ∞` and is not computed. -/
-theorem outerEstimate_of_farField {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
-    {ν₂ CG Cu C₂ ν₁ γ : ℝ} (hF : FarFieldEstimates P D χ ν₂ CG Cu ν₁)
-    (hR : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)
+theorem outerEstimate_of_farField {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
+    {χ : ℝ → ℝ}
+    {ν₂ CG Cu C₂ ν₁ γ : ℝ} (hF : FarFieldEstimates P D B χ ν₂ CG Cu ν₁)
+    (hR : RateEstimate P D B χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)
     (hcl : 0 ≤ P.spatialRate) (hγ : 0 < γ) (hν₁ : 1 ≤ ν₁) :
-    ∃ ν₁', ν₁ ≤ ν₁' ∧ OuterEstimate P D χ ν₂ CG (farDampingMargin P / 2) ν₁' := by
+    ∃ ν₁', ν₁ ≤ ν₁' ∧ OuterEstimate P D B χ ν₂ CG (farDampingMargin P / 2) ν₁' := by
   set lam := farDampingMargin P with hlam
   have hlampos : 0 < lam := hmargin
   have hα : (0 : ℝ) ≤ growExponent := by norm_num [growExponent]

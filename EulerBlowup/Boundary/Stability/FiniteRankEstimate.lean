@@ -43,7 +43,7 @@ nonlocal part splits as `ζ N + (1 - ζ) T + Tail`, `ζ = radialCutoff (1/2)`:
   there are `K ≥ 0` and `ν₁ > 0`, chosen before `ν`, `δ`, the history and the time, such that at
   every time of the bootstrap premise the jet-corrected operator difference on `Ŵ₂` is
   `K (δ + ν^{-γ})`-bounded in every `Xᵢ` (all profiles with `P.Spec`, all data and budgets with
-  the bundle and the vorticity budgets of the modes, all cutoffs and histories).
+  the bundle, all cutoffs and histories).
 * `SplitHistory.exists_isComponentBounded_correctedNonlocalDifference`: the field `nonlocalPart`
   of `FiniteRankDifferenceBounds`, the bound of the corrected nonlocal part (the same scope).
 * `couplingTail_component_eq_zero`: the coupling tails vanish at the points of the open upper
@@ -66,14 +66,13 @@ its components is `correctedNonlocalDifference_omega_eq_add` and its two compani
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants `K` and `ν₁` are not computed. If `χ` is not a truncation cutoff
-there is no bootstrap history and the bounds hold with `K = 0`.
+`P.Spec` and the bundle are hypotheses. The constants `K` and `ν₁` are not computed. If `χ` is not a
+truncation cutoff there is no bootstrap history and the bounds hold with `K = 0`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -154,16 +153,15 @@ private theorem correctedNonlocalDifference_component_eq_add (hP : P.Spec)
   · exact correctedNonlocalDifference_xi_eq_add hP hχ hν hψ hx hu
 
 /-- **The corrected nonlocal part on `Ŵ₂`** (Part I, Section 6.4.9; the field `nonlocalPart` of
-`FiniteRankDifferenceBounds`): from `P.Spec`, the certificate bundle and the vorticity budgets of
-the modes, for `γ ≤ 1/32`, uniformly at the times of the bootstrap premise, every component of
-the corrected nonlocal part with the streams `φ₂ = φ - φ₁` and `ψ₂` is `K (δ + ν^{-γ})`-bounded in
-`Xᵢ`: the near part `K δ`, the far part of the transport `K δ`, the planar tails `K ν^{-1/32}`.
-With the bound of the corrected local part this gives `FiniteRankDifferenceBounds`. Proof: on
-the quadrant the corrected nonlocal part is `ζ N + (1 - ζ) T + Tail` with `ζ = radialCutoff
-(1/2)`, because the tails vanish for `|x| < ν`; each part has its own bound. -/
+`FiniteRankDifferenceBounds`): from `P.Spec` and the certificate bundle, for `γ ≤ 1/32`, uniformly
+at the times of the bootstrap premise, every component of the corrected nonlocal part with the
+streams `φ₂ = φ - φ₁` and `ψ₂` is `K (δ + ν^{-γ})`-bounded in `Xᵢ`: the near part `K δ`, the far
+part of the transport `K δ`, the planar tails `K ν^{-1/32}`. With the bound of the corrected local
+part this gives `FiniteRankDifferenceBounds`. Proof: on the quadrant the corrected nonlocal part is
+`ζ N + (1 - ζ) T + Tail` with `ζ = radialCutoff (1/2)`, because the tails vanish for `|x| < ν`; each
+part has its own bound. -/
 theorem SplitHistory.exists_isComponentBounded_correctedNonlocalDifference (hP : P.Spec)
-    (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {γ : ℝ}
-    (hγ : γ ≤ 1 / 32) :
+    (C : Certificates P D B) {γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ i,
         IsComponentBounded ν i
@@ -177,12 +175,12 @@ theorem SplitHistory.exists_isComponentBounded_correctedNonlocalDifference (hP :
     exact absurd hA.cutoff hχ
   -- the constants of the three parts: the near part, the far transport and the tails
   obtain ⟨Kn, νn, hKn, hνn, hnear⟩ :=
-    SplitHistory.exists_isComponentBounded_finiteRankNonlocalNear (χ := χ) (ν₂ := ν₂) hP C hV
+    SplitHistory.exists_isComponentBounded_finiteRankNonlocalNear (χ := χ) (ν₂ := ν₂) hP C
   obtain ⟨Kf, hKf, hfar⟩ := exists_isComponentBounded_profileTransportFar (P := P) hP hχ
   obtain ⟨Kp, νp, hKp, hνp, hpair⟩ :=
-    SplitHistory.exists_isVelocityPairComparison_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C hV
+    SplitHistory.exists_isVelocityPairComparison_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C
   obtain ⟨Ke, νe, hKe, hνe, hexp⟩ :=
-    SplitHistory.exists_isVelocityExpansion_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C hV
+    SplitHistory.exists_isVelocityExpansion_finiteRankPart (χ := χ) (ν₂ := ν₂) hP C
   obtain ⟨Kt, hKt, htail⟩ := exists_isComponentBounded_couplingTail_of_bounds hP hχ
   obtain ⟨A, νa, hA, hνa, hts⟩ :=
     SplitHistory.exists_tailStreamBounds_modeStream (χ := χ) (ν₂ := ν₂) hP C
@@ -285,15 +283,15 @@ section FiniteRank
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ} {ν₂ : ℝ}
 
 /-- **The finite-rank comparison** (the field `finiteRank` of the inner comparisons, Part I,
-Section 6.4.9): from `P.Spec`, the certificate bundle and the vorticity budgets of the modes, for
-`γ ≤ 1/32` there are `K` and `ν₁` such that at every time of the bootstrap premise with `ν ≥ ν₁`
-and `δ ≤ ν₁⁻¹` the jet-corrected difference of the Euler and the Boussinesq linearizations on the
-finite-rank part `Ŵ₂` is `K (δ + ν^{-γ})`-bounded in every `Xᵢ`. With it the operators on `Ŵ₂` in
-the Euler equation of `W₁` are the Boussinesq ones up to an error that the margins of the
-bootstrap absorb. Proof: the bounds of the corrected local and nonlocal parts give
-`FiniteRankDifferenceBounds`, and `FiniteRankDifferenceBounds.finiteRank` applies. -/
-theorem exists_finiteRankComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {γ : ℝ} (hγ : γ ≤ 1 / 32) :
+Section 6.4.9): from `P.Spec` and the certificate bundle, for `γ ≤ 1/32` there are `K` and `ν₁` such
+that at every time of the bootstrap premise with `ν ≥ ν₁` and `δ ≤ ν₁⁻¹` the jet-corrected
+difference of the Euler and the Boussinesq linearizations on the finite-rank part `Ŵ₂` is
+`K (δ + ν^{-γ})`-bounded in every `Xᵢ`. With it the operators on `Ŵ₂` in the Euler equation of `W₁`
+are the Boussinesq ones up to an error that the margins of the bootstrap absorb. Proof: the bounds
+of the corrected local and nonlocal parts give `FiniteRankDifferenceBounds`, and
+`FiniteRankDifferenceBounds.finiteRank` applies. -/
+theorem exists_finiteRankComparison (hP : P.Spec) (C : Certificates P D B) {γ : ℝ}
+    (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 0 < ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t → ∀ i,
         IsComponentBounded ν i
@@ -306,7 +304,7 @@ theorem exists_finiteRankComparison (hP : P.Spec) (C : Certificates P D B) {b : 
     SplitHistory.exists_isComponentBounded_correctedLocalDifference (χ := χ) (ν₂ := ν₂) hP C hγ
   obtain ⟨KN, νN, hKN, hνN, hnl⟩ :=
     SplitHistory.exists_isComponentBounded_correctedNonlocalDifference (χ := χ) (ν₂ := ν₂) hP C
-      hV hγ
+      hγ
   have hσ : ∀ {ν δ : ℝ} {S : SplitHistory} {t : ℝ}, 1 ≤ ν →
       S.IsBootstrapTime P D χ ν B ν₂ δ t → 0 ≤ δ + ν ^ (-γ) := fun hν ht ↦
     add_nonneg ht.history.toIsSupportedHistory.delta_pos.le

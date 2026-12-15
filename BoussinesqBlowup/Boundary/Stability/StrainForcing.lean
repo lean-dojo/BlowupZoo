@@ -12,6 +12,7 @@ public import BoussinesqBlowup.Boundary.Stability.GrowingWeights
 public import BoussinesqBlowup.Boundary.Stability.NonlinearSupBounds
 public import BoussinesqBlowup.Boundary.Stability.PoissonErrorSplit
 import PDE.FDeriv.Calculus
+import Upstream.PDEAtlas.Analysis.Integration.EnvelopeBudget
 
 /-!
 # The forcing of the strain ODEs
@@ -27,7 +28,7 @@ is below `E_*`? This module proves the bound (step 4 of the outline, the bootstr
 
 Part I, Appendix D.1 bounds the forcing `G₁`, `G₂` of the strain ODEs (5.68) by
 `(4/π) |⟨Gⱼ, q f_*⟩| ≤ Γ_k + N_k` under the bootstrap assumption `E₄ < E_*`. This module proves
-the bound from the inequalities `StrainCertificates`, the residual certificates and the tables
+the bound from the inequalities `StrainBounds`, the residual certificates and the tables
 of a `ForcingBudget` with its analysis input `ForcingBudget.Dominates`, in three steps.
 
 * **The pointwise split** of the forcing on the quadrant
@@ -40,11 +41,13 @@ of a `ForcingBudget` with its analysis input `ForcingBudget.Dominates`, in three
   nonlinearity `Ñ(W) = -U·∇W₁ + N_{W₁} + N_{Ŵ₂}` (`FrozenProfile.modifiedNonlinearTerm_component`).
 * **The transport terms** are moved onto the kernel by `strainPairing_transport_eq` (5.69); the
   kernel of `b_N + U` is `transportedKernel c̄_l ū^N q + U·∇(q f_*)`. So no derivative of `W₁`
-  is left under the integral.
+  is left under the integral. For `q = 1` the transport `U·∇f_*` is bounded through the
+  decomposition of Appendix D.1.3, `-(Ũ/x₁ + Ṽ/x₂) f_* + (1/2)(U/x₁ - V/x₂)(x₁ f_{*,x} -
+  x₂ f_{*,y})`, from the Euler identity `x·∇f_* = -2 f_*`.
 * **The pointwise bounds**: `|W₁ᵢ| ≤ E_* / φ_{M,i}` (`abs_mul_strainWeight_le`), the velocity
   remainder (`FrozenProfile.abs_modifiedRemainder_le`), the forcing tables and the residual
   certificates; the strain term `c ⟨W₁ⱼ, q f_*⟩` is bounded through
-  `|c| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (5.112) and `|c_ω(W₁ⱼ q)| ≤ γ_k E_*`.
+  `|c| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (5.113) and `|c_ω(W₁ⱼ q)| ≤ γ_k E_*`.
 
 The analysis inputs at the given time are `ForcingBudget.Dominates` at every point of the quadrant
 (the tables bound the velocity of the perturbation, `N_{Ŵ₂}` and `R_loc`) and
@@ -62,35 +65,41 @@ The analysis inputs at the given time are `ForcingBudget.Dominates` at every poi
   splits of `G₁` and `G₂` (all split states).
 * `FrozenProfile.IsStrainRegular`: the regularity and integrability on the quadrant that the
   bound uses at one time (definition).
+* `abs_advectiveDerivative_le_of_euler`: the bound of `U·∇h` through the decomposition of
+  Appendix D.1.3 where `x·∇h = -2 h` (all fields).
+* `FrozenProfile.abs_advectiveDerivative_strainKernel_le`: the transport of `q f_*` is within
+  `ForcingBudget.strainTransportBound` (all points where the tables dominate).
+* `FrozenProfile.Spec.abs_strainForcing_le_of_joint_envelope`: a single integrated envelope
+  of the signed physical forcing suffices for either component (all regular states).
 * `abs_strainPairing_le_of_split`: from the pointwise split and the integration by parts to the
   bound of the pairing (all functions with the stated integrability).
 * `FrozenProfile.Spec.abs_strainPairing_strainForcing_zero_le`,
   `FrozenProfile.Spec.abs_strainPairing_strainForcing_one_le`: the strain budgets of `ω₁` and of
   `η₁`, `(4/π) |⟨Gⱼ, q f_*⟩| ≤ Γ_k + N_k` (all profiles with `P.Spec`, all split states with
   `E₃(W₁) ≤ E_*` that are strain regular and whose forcing is within the tables).
-* `StrainCertificates.abs_strainAtOrigin_le`, `StrainCertificates.abs_strainAtOrigin_le_of_bounds`:
-  the bound `|c_ω(ω₁)| ≤ μ₅ E` of Part I (5.81) (all states with an integrable strain integrand).
+* `StrainBounds.abs_strainAtOrigin_le`, `StrainBounds.abs_strainAtOrigin_le_of_bounds`:
+  the bound `|c_ω(ω₁)| ≤ μ₅ E` of Part I (5.82) (all states with an integrable strain integrand).
 
 ## Relations
 
 The strain forcing `FrozenProfile.strainForcing`, the pairing identities and the integration by
 parts are from `Stability/StrainOde.lean`, `Stability/StrainPairing.lean` and
 `Stability/StrainPairingTransport.lean`; the decomposition of the nonlinearity and
-`ForcingBudget.Dominates` are from `Stability/WeightedForcing.lean`. The strain bound (5.112)
+`ForcingBudget.Dominates` are from `Stability/WeightedForcing.lean`. The strain bound (5.113)
 uses `FrozenProfile.Spec.poissonStrain_eq` (`Stability/PoissonErrorSplit.lean`). The inequalities
 of the integrals are the fields of `StrainBounds` (`Interfaces/StrainBudget.lean`).
 
 `Stability/ScalarComponents.lean` uses the two strain budgets for the budgets of the scalar
 components, and `Stability/FiniteRankStability.lean` and `Stability/SplitNonlinearBounds.lean`
-use `StrainCertificates.abs_strainAtOrigin_le` for the coefficient bounds (5.88).
+use `StrainBounds.abs_strainAtOrigin_le` for the coefficient bounds (5.89).
 `Stability/StrainIntegrability.lean` and `Stability/StrainRegularity.lean` prove
 `FrozenProfile.IsStrainRegular` along a split. For 3D Euler,
 `EulerBlowup/Boundary/Stability/StrainForcingEstimate.lean` uses the same pieces.
 
 ## What stays open
 
-The integrals of the budgets are not computed: `StrainCertificates` is a hypothesis
-(`NumericalBounds.strainBounds` with `FiniteRankData.Spec.strainSpec`). The regularity
+The integrals of the budgets are not computed: `StrainBounds` is a hypothesis
+(`NumericalBounds.strain`). The regularity
 `FrozenProfile.IsStrainRegular` and the domination of the forcing tables are hypotheses of the
 bounds here; they are proved along a split in `Stability/StrainRegularity.lean` and
 `Stability/FiniteRankStability.lean`.
@@ -388,6 +397,36 @@ theorem abs_advectiveDerivative_le_of_ratio {U : ℝ^2 → ℝ^2} {h : ℝ^2 →
     calc |U y 1| * |∂[1] h y| ≤ y 1 * r₁ y * |∂[1] h y| := by gcongr
       _ = r₁ y * (y 1 * |∂[1] h y|) := by ring
 
+/-- **The decomposition of the transport of Part I, Appendix D.1.3**: for `h` with
+`y·∇h = -2 h` at `y` (the Euler identity of `f_*`),
+`U·∇h = -(U/x₁ + V/x₂) h + (1/2)(U/x₁ - V/x₂)(x₁ ∂₁h - x₂ ∂₂h)`, and
+`U/x₁ + V/x₂ = (U - a x₁)/x₁ + (V + a x₂)/x₂` for every `a`, so
+`|U·∇h| ≤ (s₀ + s₁) |h| + (r₀ + r₁) |x₁ ∂₁h - x₂ ∂₂h| / 2` on the quadrant. -/
+theorem abs_advectiveDerivative_le_of_euler {U : ℝ^2 → ℝ^2} {h : ℝ^2 → ℝ} {y : ℝ^2}
+    {a s₀ s₁ r₀ r₁ : ℝ} (hy : y ∈ quadrant) (hE : advectiveDerivative id h y = -2 * h y)
+    (hs₀ : |(U y 0 - a * y 0) / y 0| ≤ s₀) (hs₁ : |(U y 1 + a * y 1) / y 1| ≤ s₁)
+    (hr₀ : |U y 0 / y 0| ≤ r₀) (hr₁ : |U y 1 / y 1| ≤ r₁) :
+    |advectiveDerivative U h y| ≤
+      (s₀ + s₁) * |h y| + (r₀ + r₁) * (|y 0 * ∂[0] h y - y 1 * ∂[1] h y| / 2) := by
+  rw [advectiveDerivative_eq_sum_mul_partialDeriv, Fin.sum_univ_two] at hE ⊢
+  simp only [id] at hE
+  obtain ⟨p, hp⟩ : ∃ p, U y 0 = p * y 0 := ⟨U y 0 / y 0, by field_simp [hy.1.ne']⟩
+  obtain ⟨q, hq⟩ : ∃ q, U y 1 = q * y 1 := ⟨U y 1 / y 1, by field_simp [hy.2.ne']⟩
+  rw [hp, mul_div_cancel_right₀ _ hy.1.ne'] at hr₀
+  rw [hq, mul_div_cancel_right₀ _ hy.2.ne'] at hr₁
+  rw [hp, ← sub_mul, mul_div_cancel_right₀ _ hy.1.ne'] at hs₀
+  rw [hq, ← add_mul, mul_div_cancel_right₀ _ hy.2.ne'] at hs₁
+  have e : p * y 0 * ∂[0] h y + q * y 1 * ∂[1] h y =
+      -((p - a) + (q + a)) * h y + (p - q) * ((y 0 * ∂[0] h y - y 1 * ∂[1] h y) / 2) := by
+    linear_combination ((p + q) / 2) * hE
+  rw [hp, hq, e]
+  refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+  · rw [abs_mul, abs_neg]
+    exact mul_le_mul_of_nonneg_right ((abs_add_le _ _).trans (add_le_add hs₀ hs₁)) (abs_nonneg _)
+  · rw [abs_mul, abs_div, abs_two]
+    exact mul_le_mul_of_nonneg_right ((abs_sub _ _).trans (add_le_add hr₀ hr₁))
+      (div_nonneg (abs_nonneg _) zero_le_two)
+
 /-- `ofReal |∫_s F| ≤ ∫⁻_s ofReal B` for integrable `F` with `|F| ≤ B` on `s`. -/
 theorem ofReal_abs_setIntegral_le {F B : ℝ^2 → ℝ} {s : Set (ℝ^2)} (hs : MeasurableSet s)
     (hF : IntegrableOn F s) (hB : ∀ y ∈ s, |F y| ≤ B y) :
@@ -445,6 +484,45 @@ theorem abs_transportTerm_modifiedRemainder_le {A : VelocityApproximation}
   · exact mul_le_mul_of_nonneg_left (abs_modifiedRemainder_le hc hω₁ hψ₁ hE hy hB .v)
       (abs_nonneg _)
 
+/-- **The transport of the kernel `q f_*`** by the velocity `U = u(ω + ε̄)` of the perturbation is
+within `ForcingBudget.strainTransportBound`: term by term with the ratios `U/x₁`, `V/x₂` for
+`q = χ_ode`, and for `q = 1` through the decomposition of Part I, Appendix D.1.3
+(`abs_advectiveDerivative_le_of_euler` with the Euler identity `x·∇f_* = -2 f_*` and
+`a = U_x(0)`). -/
+theorem abs_advectiveDerivative_strainKernel_le {A : VelocityApproximation} {bf : ForcingBudget}
+    {W₂ R : PerturbationState} {ψ : ℝ^2 → ℝ} (k : Fin 4) {y : ℝ^2} (hy : y ∈ quadrant)
+    (hB : bf.Dominates P A W₂ R ψ y) :
+    |advectiveDerivative (P.modifiedVelocityField ψ)
+      (fun z ↦ strainCutoff k z * strainKernel z) y| ≤ bf.strainTransportBound k y := by
+  have h₀ : |P.modifiedVelocityField ψ y 0 / y 0| ≤ bf.transportRatio 0 y := by
+    simpa [modifiedVelocityField] using hB.transportRatio.1
+  have h₁ : |P.modifiedVelocityField ψ y 1 / y 1| ≤ bf.transportRatio 1 y := by
+    simpa [modifiedVelocityField] using hB.transportRatio.2
+  unfold ForcingBudget.strainTransportBound
+  split_ifs with hk
+  · exact abs_advectiveDerivative_le_of_ratio (r₀ := bf.transportRatio 0)
+      (r₁ := bf.transportRatio 1) hy (abs_le_mul_of_abs_div_le hy.1 h₀)
+      (abs_le_mul_of_abs_div_le hy.2 h₁)
+  · have hq : strainCutoff k = 1 := by fin_cases k <;> simp_all [strainCutoff]
+    have hf : (fun z ↦ strainCutoff k z * strainKernel z) = strainKernel := by
+      funext z; simp [hq]
+    rw [hf]
+    let r := P.modifiedVelocityField ψ y 0 / y 0
+    let s := P.modifiedVelocityField ψ y 1 / y 1
+    let c := P.modifiedStrain ψ
+    have hp : |r-c| ≤ bf.strainFreeRatio 0 y := by
+      simpa [r, c, modifiedVelocityField, sub_div, hy.1.ne'] using hB.strainFreeRatio.1
+    have hq' : |s+c| ≤ bf.strainFreeRatio 1 y := by
+      simpa [s, c, modifiedVelocityField, add_div, hy.2.ne'] using hB.strainFreeRatio.2
+    have hs := (PDE.Analysis.exists_ratio_offset_iff ((abs_nonneg _).trans hp)
+      ((abs_nonneg _).trans hq')).1 ⟨c,hp,hq'⟩
+    apply (PDE.Analysis.isGreatest_boxStrip ((abs_nonneg _).trans h₀) ((abs_nonneg _).trans h₁)
+      ((abs_nonneg _).trans hs) _ _).2
+    refine ⟨r,s,h₀,h₁,hs,?_⟩
+    rw [advectiveDerivative_eq_sum_mul_partialDeriv, Fin.sum_univ_two]
+    congr 1
+    dsimp [r,s]; field_simp [hy.1.ne', hy.2.ne']
+
 /-- A component bounded by a table in the decaying weight: `|F| ≤ b / φⱼ` on the quadrant. -/
 private theorem abs_le_div_decayWeight {F b : ℝ} {i : Fin 3} {y : ℝ^2} (hy : y ∈ quadrant)
     (h : |F| * decayWeight i y ≤ b) : |F| ≤ b / decayWeight i y := by
@@ -452,6 +530,66 @@ private theorem abs_le_div_decayWeight {F b : ℝ} {i : Fin 3} {y : ℝ^2} (hy :
   exact h
 
 end FrozenProfile
+
+/-- One envelope for the signed transported kernel and remaining forcing suffices for
+the strain pairing. Add the point multiplier only after integrating on the quadrant. -/
+theorem abs_strainPairing_le_of_joint_envelope {q g G Rest K envelope : ℝ^2 → ℝ} {b : ℝ^2 → ℝ^2}
+    {c price γS : ℝ}
+    (hG : IntegrableOn (fun y ↦ q y * strainKernel y * G y) quadrant)
+    (hb : IntegrableOn (fun y ↦ q y * strainKernel y * advectiveDerivative b g y) quadrant)
+    (hg : IntegrableOn (fun y ↦ q y * strainKernel y * g y) quadrant)
+    (hK : IntegrableOn (fun y ↦ K y * g y) quadrant)
+    (hpt : ∀ y ∈ quadrant, q y * strainKernel y * G y =
+      q y * strainKernel y * (-advectiveDerivative b g y) + c * (q y * strainKernel y * g y) +
+        q y * strainKernel y * Rest y)
+    (hibp : strainPairing q (fun y ↦ -advectiveDerivative b g y) = ∫ y in quadrant, K y * g y)
+    (hbound : ∀ y ∈ quadrant, 4 / Real.pi * |K y * g y + q y * strainKernel y * Rest y| ≤
+      envelope y)
+    (hcost : (∫⁻ y in quadrant, ENNReal.ofReal (envelope y)) + ENNReal.ofReal γS ≤
+      ENNReal.ofReal price)
+    (hγ : 4 / Real.pi * (|c| * |strainPairing q g|) ≤ γS) (hprice : 0 ≤ price) :
+    4 / Real.pi * |strainPairing q G| ≤ price := by
+  have hm := isOpen_quadrant.measurableSet
+  have hpi : 0 < 4 / Real.pi := by positivity
+  have hRest : IntegrableOn (fun y ↦ q y * strainKernel y * Rest y) quadrant := by
+    refine ((hG.add hb).sub (hg.const_mul c)).congr_fun (fun y hy ↦ ?_) hm
+    simp only [Pi.add_apply, Pi.sub_apply]
+    rw [hpt y hy]
+    ring
+  have hbn : IntegrableOn (fun y ↦ q y * strainKernel y * -advectiveDerivative b g y)
+      quadrant := hb.neg.congr_fun (fun y _ ↦ by simp only [Pi.neg_apply, mul_neg]) hm
+  have hsplit : strainPairing q G = (∫ y in quadrant, K y * g y +
+      q y * strainKernel y * Rest y) + c * strainPairing q g := by
+    rw [integral_add hK hRest, ← hibp]
+    unfold strainPairing
+    rw [setIntegral_congr_fun hm hpt, integral_add, integral_add, integral_const_mul]
+    · ring
+    · exact hbn
+    · exact hg.const_mul c
+    · exact hbn.add (hg.const_mul c)
+    · exact hRest
+  have hF := ofReal_abs_setIntegral_le hm ((hK.add hRest).const_mul (4 / Real.pi))
+    (B := envelope) fun y hy ↦ by
+      rw [abs_mul, abs_of_pos hpi]; exact hbound y hy
+  rw [integral_const_mul, abs_mul, abs_of_pos hpi] at hF
+  have hγ0 : 0 ≤ γS :=
+    (by positivity : (0 : ℝ) ≤ 4 / Real.pi * (|c| * |strainPairing q g|)).trans hγ
+  have htot : ENNReal.ofReal (4 / Real.pi * |strainPairing q G|) ≤ ENNReal.ofReal price := by
+    calc ENNReal.ofReal (4 / Real.pi * |strainPairing q G|)
+        ≤ ENNReal.ofReal (4 / Real.pi * |∫ y in quadrant, K y * g y +
+            q y * strainKernel y * Rest y|) + ENNReal.ofReal γS := by
+          rw [← ENNReal.ofReal_add (by positivity) hγ0]
+          refine ENNReal.ofReal_le_ofReal ?_
+          rw [hsplit]
+          calc 4 / Real.pi * |(∫ y in quadrant, K y * g y + q y * strainKernel y * Rest y) +
+                c * strainPairing q g|
+              ≤ 4 / Real.pi * (|∫ y in quadrant, K y * g y + q y * strainKernel y * Rest y| +
+                  |c| * |strainPairing q g|) := by
+                gcongr
+                exact (abs_add_le _ _).trans (by rw [abs_mul])
+            _ ≤ _ := by rw [mul_add]; gcongr
+      _ ≤ _ := (add_le_add_left hF _).trans hcost
+  exact (ENNReal.ofReal_le_ofReal_iff hprice).1 htot
 
 /-- **From the pointwise split to the bound of the pairing.** Let `q f_* G = q f_* (-b·∇g) +
 c q f_* g + q f_* Rest` on the quadrant, let the transport be moved onto the kernel,
@@ -477,57 +615,9 @@ theorem abs_strainPairing_le_of_split {q g G Rest K L N' : ℝ^2 → ℝ} {b : �
     (hN : ENNReal.ofReal γS + ∫⁻ y in quadrant, ENNReal.ofReal (N' y) ≤ ENNReal.ofReal N)
     (hγ : 4 / Real.pi * (|c| * |strainPairing q g|) ≤ γS) (hΓ : 0 ≤ Γ) (hN0 : 0 ≤ N) :
     4 / Real.pi * |strainPairing q G| ≤ Γ + N := by
-  have hm := isOpen_quadrant.measurableSet
-  have hpi : 0 < 4 / Real.pi := by positivity
-  have hRest : IntegrableOn (fun y ↦ q y * strainKernel y * Rest y) quadrant := by
-    refine ((hG.add hb).sub (hg.const_mul c)).congr_fun (fun y hy ↦ ?_) hm
-    simp only [Pi.add_apply, Pi.sub_apply]
-    rw [hpt y hy]
-    ring
-  have hbn : IntegrableOn (fun y ↦ q y * strainKernel y * -advectiveDerivative b g y)
-      quadrant := hb.neg.congr_fun (fun y _ ↦ by simp only [Pi.neg_apply, mul_neg]) hm
-  have hsplit : strainPairing q G = (∫ y in quadrant, K y * g y +
-      q y * strainKernel y * Rest y) + c * strainPairing q g := by
-    rw [integral_add hK hRest, ← hibp]
-    unfold strainPairing
-    rw [setIntegral_congr_fun hm hpt, integral_add, integral_add, integral_const_mul]
-    · ring
-    · exact hbn
-    · exact hg.const_mul c
-    · exact hbn.add (hg.const_mul c)
-    · exact hRest
-  have hF := ofReal_abs_setIntegral_le hm ((hK.add hRest).const_mul (4 / Real.pi))
-    (B := fun y ↦ L y + N' y) fun y hy ↦ by
-      rw [abs_mul, abs_of_pos hpi]; exact hbound y hy
-  rw [integral_const_mul, abs_mul, abs_of_pos hpi] at hF
-  have hLN : ∫⁻ y in quadrant, ENNReal.ofReal (L y + N' y) ≤
-      (∫⁻ y in quadrant, ENNReal.ofReal (L y)) + ∫⁻ y in quadrant, ENNReal.ofReal (N' y) := by
-    rw [← lintegral_add_left' hLm]
-    exact lintegral_mono fun y ↦ ENNReal.ofReal_add_le
-  have hγ0 : 0 ≤ γS :=
-    (by positivity : (0 : ℝ) ≤ 4 / Real.pi * (|c| * |strainPairing q g|)).trans hγ
-  have htot : ENNReal.ofReal (4 / Real.pi * |strainPairing q G|) ≤ ENNReal.ofReal (Γ + N) := by
-    rw [ENNReal.ofReal_add hΓ hN0]
-    calc ENNReal.ofReal (4 / Real.pi * |strainPairing q G|)
-        ≤ ENNReal.ofReal (4 / Real.pi * |∫ y in quadrant, K y * g y +
-            q y * strainKernel y * Rest y|) + ENNReal.ofReal γS := by
-          rw [← ENNReal.ofReal_add (by positivity) hγ0]
-          refine ENNReal.ofReal_le_ofReal ?_
-          rw [hsplit]
-          calc 4 / Real.pi * |(∫ y in quadrant, K y * g y + q y * strainKernel y * Rest y) +
-                c * strainPairing q g|
-              ≤ 4 / Real.pi * (|∫ y in quadrant, K y * g y + q y * strainKernel y * Rest y| +
-                  |c| * |strainPairing q g|) := by
-                gcongr
-                exact (abs_add_le _ _).trans (by rw [abs_mul])
-            _ ≤ _ := by rw [mul_add]; gcongr
-      _ ≤ ((∫⁻ y in quadrant, ENNReal.ofReal (L y)) +
-            ∫⁻ y in quadrant, ENNReal.ofReal (N' y)) + ENNReal.ofReal γS := by
-          gcongr; exact hF.trans hLN
-      _ ≤ ENNReal.ofReal Γ + ENNReal.ofReal N := by
-          rw [add_assoc, add_comm (∫⁻ y in quadrant, ENNReal.ofReal (N' y))]
-          gcongr
-  exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hΓ hN0)).1 htot
+  apply abs_strainPairing_le_of_joint_envelope hG hb hg hK hpt hibp hbound _ hγ (add_nonneg hΓ hN0)
+  rw [ENNReal.ofReal_add hΓ hN0]
+  exact Analysis.lintegral_ofReal_add_add_le hLm hL hN
 
 namespace FrozenProfile
 
@@ -560,10 +650,8 @@ theorem abs_forcingIntegrand_zero_le {A : VelocityApproximation} {r : ResidualBu
         advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y :=
     transportedKernel_add _ _ _ _ _
   have hg : |W₁.omega y| ≤ E / strainWeight 0 y := abs_le_div_strainWeight hE0 hE 0 hy
-  have hadv := abs_advectiveDerivative_le_of_ratio (U := P.modifiedVelocityField ψ)
-    (h := fun z ↦ q z * strainKernel z) hy
-    (by simpa [modifiedVelocityField] using abs_le_mul_of_abs_div_le hy.1 hB.transportRatio.1)
-    (by simpa [modifiedVelocityField] using abs_le_mul_of_abs_div_le hy.2 hB.transportRatio.2)
+  have hadv : |advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y| ≤
+      bf.strainTransportBound k y := abs_advectiveDerivative_strainKernel_le k hy hB
   have hUA := abs_transportTerm_modifiedRemainder_le hc hω₁ hψ₁ hE hy hB P.vorticity
   have hNW : |(P.modifiedNonlinearTerm W₂ ψ).omega y| ≤
       bf.finiteRankNonlinear 0 y / decayWeight 0 y :=
@@ -578,8 +666,6 @@ theorem abs_forcingIntegrand_zero_le {A : VelocityApproximation} {r : ResidualBu
   set KN := transportedKernel P.spatialRate P.numericalVelocity q y
   set Ad := advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y
   set w := q y * strainKernel y
-  set r₀ := bf.transportRatio 0 y * |y 0 * ∂[0] (fun z ↦ q z * strainKernel z) y| with hr₀
-  set r₁ := bf.transportRatio 1 y * |y 1 * ∂[1] (fun z ↦ q z * strainKernel z) y| with hr₁
   set tA := transportTerm (P.modifiedRemainder A W₁.omega ψ₁ .u)
     (P.modifiedRemainder A W₁.omega ψ₁ .v) P.vorticity y
   have hpi : 0 < 4 / Real.pi := by positivity
@@ -588,13 +674,10 @@ theorem abs_forcingIntegrand_zero_le {A : VelocityApproximation} {r : ResidualBu
   have e1 : |KN| * |W₁.omega y| ≤ E * |KN| / strainWeight 0 y :=
     calc |KN| * |W₁.omega y| ≤ |KN| * (E / strainWeight 0 y) := by gcongr
       _ = E * |KN| / strainWeight 0 y := by ring
-  have e2 : |Ad| * |W₁.omega y| ≤ E * (r₀
-      + r₁) / strainWeight 0 y := by
-    have hr : 0 ≤ r₀ +
-        r₁ := (abs_nonneg _).trans hadv
-    calc |Ad| * |W₁.omega y| ≤ (r₀ +
-          r₁) *
-          (E / strainWeight 0 y) := mul_le_mul hadv hg (abs_nonneg _) hr
+  have e2 : |Ad| * |W₁.omega y| ≤ E * bf.strainTransportBound k y / strainWeight 0 y := by
+    have hr : 0 ≤ bf.strainTransportBound k y := (abs_nonneg _).trans hadv
+    calc |Ad| * |W₁.omega y| ≤ bf.strainTransportBound k y * (E / strainWeight 0 y) :=
+          mul_le_mul hadv hg (abs_nonneg _) hr
       _ = _ := by ring
   have e3 : |w| * |-tA + (P.modifiedNonlinearTerm W₂ ψ).omega y +
         (P.localResidual A).omega y - (P.localResidualOperator R W₂).omega y| ≤
@@ -630,8 +713,7 @@ theorem abs_forcingIntegrand_zero_le {A : VelocityApproximation} {r : ResidualBu
         change _ ≤ E * |KN| / strainWeight 0 y + |w| * (|partialDerivWithin 0 P.vorticity
           {z | 0 ≤ z 1} y| * bf.velocityBound .u y +
           |partialDerivWithin 1 P.vorticity {z | 0 ≤ z 1} y| * bf.velocityBound .v y) +
-          (E * (r₀ +
-            r₁) / strainWeight 0 y +
+          (E * bf.strainTransportBound k y / strainWeight 0 y +
           |w| * ((r.decay 0 y + bf.finiteRankNonlinear 0 y + bf.residualOperator 0 y) /
             decayWeight 0 y) + 0)
         linarith
@@ -654,43 +736,7 @@ theorem strain_mul_pairing_le {c S γ E : ℝ} {q g : ℝ^2 → ℝ} (hc : |c| �
     _ ≤ S * (γ * E) := by rw [h]; exact mul_le_mul hc hg (abs_nonneg _) ((abs_nonneg _).trans hc)
     _ = γ * S * E := by ring
 
-/-- **The strain budgets of `ω₁`**, Part I, Appendix D.1: for the weights `q = χ_ode` (budget 0)
-and `q = 1` (budget 3), under `E₃(W₁) ≤ E_*`, `|c_ω(ω₁ q)| ≤ γ E_*`, the certificates and the
-tables, `(4/π) |⟨G₁, q f_*⟩| ≤ Γ_k + N_k`. This is the bound of the forcing of two of the strain
-scalars. Proof: the split `strainForcing_zero_eq`, the integration by parts of the transport,
-the pointwise bound `abs_forcingIntegrand_zero_le` and `abs_strainPairing_le_of_split`. -/
-theorem Spec.abs_strainPairing_strainForcing_zero_le (hP : P.Spec) {D : FiniteRankData}
-    {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
-    {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
-    (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
-    {W₁ W W₂ R : PerturbationState}
-    {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
-    (hB : ∀ y ∈ quadrant, bf.Dominates P D.approx W₂ R ψ y)
-    (hE : energy₄ W₁ W ≤ ENNReal.ofReal energyThreshold) {k : Fin 4}
-    (hk : strainComponent k = 0)
-    (hγ : |strainAtOrigin (fun y ↦ W₁.omega y * strainCutoff k y)| ≤
-      strainEnergyScale k * energyThreshold)
-    (hI : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ (strainCutoff k) 0) :
-    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 0)| ≤
-      bs.strainLinear k + bs.strainNonlinear k := by
-  have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-  have hE₃ : energy₃ W₁ ≤ ENNReal.ofReal energyThreshold := (le_max_left _ _).trans hE
-  have hstrain := P.abs_modifiedStrain_le hS.strain
-    (hP.streamStrain_poissonErrorStream.trans hP.poissonStrain_eq.symm) hE hE0
-  have hibp := strainPairing_transport_eq (c := P.spatialRate) (V := P.totalVelocityField ψ)
-    (q := strainCutoff k) (g := W₁.omega) hI.contDiffOn (contDiff_strainCutoff k).contDiffOn
-    (P.contDiffOn_totalVelocityField hP hI.stream)
-    (fun y hy ↦ P.divergence_totalVelocityField hP hI.stream hy) hI.transport hI.kernel
-    hI.majorant
-  refine abs_strainPairing_le_of_split hI.forcing hI.transport hI.pairing hI.kernel
-    (fun y hy ↦ ?_) hibp
-    (fun y hy ↦ abs_forcingIntegrand_zero_le hR hc hE₃ hS.odd hS.stream hk hy (hB y hy))
-    (hSc.linear_aemeasurable k) (hSc.linear_le k) (hSc.nonlinear_le k)
-    (strain_mul_pairing_le hstrain hγ) (hSc.strainLinear_nonneg k) (hSc.strainNonlinear_nonneg k)
-  rw [P.strainForcing_zero_eq D.approx hS hy]
-  simp only [Fin.castSucc_zero, PerturbationState.component_zero]
-  ring
+
 
 end FrozenProfile
 
@@ -734,10 +780,8 @@ theorem abs_forcingIntegrand_one_le {A : VelocityApproximation} {r : ResidualBud
       transportedKernel P.spatialRate P.numericalVelocity q y +
         advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y :=
     transportedKernel_add _ _ _ _ _
-  have hadv := abs_advectiveDerivative_le_of_ratio (U := P.modifiedVelocityField ψ)
-    (h := fun z ↦ q z * strainKernel z) hy
-    (by simpa [modifiedVelocityField] using abs_le_mul_of_abs_div_le hy.1 hB.transportRatio.1)
-    (by simpa [modifiedVelocityField] using abs_le_mul_of_abs_div_le hy.2 hB.transportRatio.2)
+  have hadv : |advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y| ≤
+      bf.strainTransportBound k y := abs_advectiveDerivative_strainKernel_le k hy hB
   have hω₀ : IsTangentiallyOdd W₀.omega := hW₀ ▸ hω₁
   have hψ₀ : IsHalfPlaneStream W₀.omega ψ₁ := hW₀ ▸ hψ₁
   have hUA := abs_transportTerm_modifiedRemainder_le hc hω₀ hψ₀ hE hy hB P.state.eta
@@ -758,8 +802,6 @@ theorem abs_forcingIntegrand_one_le {A : VelocityApproximation} {r : ResidualBud
   set KN := transportedKernel P.spatialRate P.numericalVelocity q y
   set Ad := advectiveDerivative (P.modifiedVelocityField ψ) (fun z ↦ q z * strainKernel z) y
   set w := q y * strainKernel y
-  set r₀ := bf.transportRatio 0 y * |y 0 * ∂[0] (fun z ↦ q z * strainKernel z) y| with hr₀
-  set r₁ := bf.transportRatio 1 y * |y 1 * ∂[1] (fun z ↦ q z * strainKernel z) y| with hr₁
   set tA := transportTerm (P.modifiedRemainder A W₁.omega ψ₁ .u)
     (P.modifiedRemainder A W₁.omega ψ₁ .v) P.state.eta y
   set ux := P.numericalVelocityDeriv 0 0 y
@@ -774,18 +816,15 @@ theorem abs_forcingIntegrand_one_le {A : VelocityApproximation} {r : ResidualBud
   have hpi : 0 < 4 / Real.pi := by positivity
   rw [← mul_add]
   refine mul_le_mul_of_nonneg_left ?_ hpi.le
-  have hr : 0 ≤ r₀ +
-      r₁ := (abs_nonneg _).trans hadv
+  have hr : 0 ≤ bf.strainTransportBound k y := (abs_nonneg _).trans hadv
   have e1 : |(KN - ux * w) * W₁.eta y| ≤ E * |KN - ux * w| / strainWeight 1 y := by
     rw [abs_mul]
     calc |KN - ux * w| * |W₁.eta y| ≤ |KN - ux * w| * (E / strainWeight 1 y) := by gcongr
       _ = _ := by ring
-  have e2 : |Ad * W₁.eta y| ≤ E * (r₀ +
-      r₁) / strainWeight 1 y := by
+  have e2 : |Ad * W₁.eta y| ≤ E * bf.strainTransportBound k y / strainWeight 1 y := by
     rw [abs_mul]
-    calc |Ad| * |W₁.eta y| ≤ (r₀ +
-          r₁) *
-          (E / strainWeight 1 y) := mul_le_mul hadv hη (abs_nonneg _) hr
+    calc |Ad| * |W₁.eta y| ≤ bf.strainTransportBound k y * (E / strainWeight 1 y) :=
+          mul_le_mul hadv hη (abs_nonneg _) hr
       _ = _ := by ring
   have e3 : |w * (-vx * W₁.xi y)| ≤ E * (|w| * |vx|) / strainWeight 2 y := by
     calc |w * (-vx * W₁.xi y)| = |w| * (|vx| * |W₁.xi y|) := by
@@ -855,7 +894,7 @@ theorem abs_forcingIntegrand_one_le {A : VelocityApproximation} {r : ResidualBud
 
 end FrozenProfile
 
-/-! ### The strain of `ω₁`, Part I (5.81) -/
+/-! ### The strain of `ω₁`, Part I (5.82) -/
 
 /-- The cutoff `χ_ode` takes values in `[0, 1]`. -/
 theorem odeCutoff_mem_Icc (y : ℝ^2) : odeCutoff y ∈ Icc (0 : ℝ) 1 := by
@@ -868,14 +907,14 @@ theorem odeCutoff_mem_Icc (y : ℝ^2) : odeCutoff y ∈ Icc (0 : ℝ) 1 := by
   have hb1 : b ≤ 1 := Real.smoothTransition.le_one _
   constructor <;> nlinarith [mul_nonneg (sub_nonneg.2 ha1) (sub_nonneg.2 hb1)]
 
-/-- **The bound `|c_ω(ω₁)| ≤ μ₅ E` of Part I (5.81) from its two inputs**: if
+/-- **The bound `|c_ω(ω₁)| ≤ μ₅ E` of Part I (5.82) from its two inputs**: if
 `|c_ω(ω₁ χ_ode)| ≤ μ₅₁ E` and `|ω₁| ≤ E / φ_{M,1}` on the quadrant, then `|c_ω(ω₁)| ≤ μ₅ E`, since
 the certificate bounds the integral of `E/φ_{M,1}` against the strain kernel on the support of
 `1 - χ_ode` by `μ₅ - μ₅₁`. The strain integrand `f_* ω₁` must be integrable. Both inputs are
 components of `E₄`, and of the modified energy `E_{4,m}` of 3D Euler. -/
-theorem StrainCertificates.abs_strainAtOrigin_le_of_bounds {P : FrozenProfile}
+theorem StrainBounds.abs_strainAtOrigin_le_of_bounds {P : FrozenProfile}
     {D : FiniteRankData} {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget}
-    {bt : SpaceTimeBudget D} {bf : ForcingBudget} (hS : StrainCertificates P D lbar bs br bt bf)
+    {bt : SpaceTimeBudget D} {bf : ForcingBudget} (hS : StrainBounds P D lbar bs br bt bf)
     {ω : ℝ^2 → ℝ} {E : ℝ} (hE0 : 0 ≤ E)
     (h1 : |strainAtOrigin (fun y ↦ ω y * odeCutoff y)| ≤ scalarScale 0 * E)
     (hpt : ∀ y ∈ quadrant, |ω y| ≤ E / strainWeight 0 y)
@@ -936,12 +975,12 @@ theorem StrainCertificates.abs_strainAtOrigin_le_of_bounds {P : FrozenProfile}
     _ ≤ scalarScale 0 * E + E * (vorticityStrainScale - scalarScale 0) := add_le_add h1 h3
     _ = vorticityStrainScale * E := by ring
 
-/-- **The bound `|c_ω(ω₁)| ≤ μ₅ E₄` of Part I (5.81)**, from `|c_ω(ω₁ χ_ode)| ≤ μ₅₁ E₄` and the
+/-- **The bound `|c_ω(ω₁)| ≤ μ₅ E₄` of Part I (5.82)**, from `|c_ω(ω₁ χ_ode)| ≤ μ₅₁ E₄` and the
 pointwise estimate `|ω₁| ≤ E₃ / φ_{M,1}` on the support of `1 - χ_ode`, whose integral the
 certificate bounds by `μ₅ - μ₅₁`. The strain integrand `f_* ω₁` must be integrable. -/
-theorem StrainCertificates.abs_strainAtOrigin_le {P : FrozenProfile} {D : FiniteRankData}
+theorem StrainBounds.abs_strainAtOrigin_le {P : FrozenProfile} {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
-    {bf : ForcingBudget} (hS : StrainCertificates P D lbar bs br bt bf)
+    {bf : ForcingBudget} (hS : StrainBounds P D lbar bs br bt bf)
     {W₁ W : PerturbationState} {E : ℝ} (hE0 : 0 ≤ E) (hE : energy₄ W₁ W ≤ ENNReal.ofReal E)
     (hint : IntegrableOn (fun y ↦ strainKernel y * W₁.omega y) quadrant) :
     |strainAtOrigin W₁.omega| ≤ vorticityStrainScale * E :=
@@ -954,43 +993,127 @@ namespace FrozenProfile
 
 variable {P : FrozenProfile}
 
-/-- **The strain budgets of `η₁`**, Part I, Appendix D.1: for the weights `q = χ_ode` (budget 1)
-and `q = 1` (budget 2), under `E₃(W₁) ≤ E_*`, `|c_ω(η₁ q)| ≤ γ E_*`, the certificates and the
-tables, `(4/π) |⟨G₂, q f_*⟩| ≤ Γ_k + N_k`. Proof: as for `ω₁`, with `strainForcing_one_eq` and
-`abs_forcingIntegrand_one_le`. -/
-theorem Spec.abs_strainPairing_strainForcing_one_le (hP : P.Spec) {D : FiniteRankData}
+/-- A single envelope of the physical transported kernel and signed remaining forcing
+bounds either scalar pairing, including the uncut rows. Regularity supplies integration
+by parts; the point multiplier is paid once, outside the integral. -/
+theorem Spec.abs_strainForcing_le_of_joint_envelope (hP : P.Spec) {A : VelocityApproximation}
+    {W₁ W W₂ R : PerturbationState} {ψ₁ ψ rest envelope : ℝ^2 → ℝ} {k : Fin 4} {j : Fin 2}
+    {price point : ℝ} (hI : P.IsStrainRegular A W₁ W W₂ R ψ₁ ψ (strainCutoff k) j)
+    (hsplit : let q := strainCutoff k; let g := W₁.component j.castSucc
+      ∀ y ∈ quadrant, q y * strainKernel y * P.strainForcing A W₁ W W₂ R ψ₁ ψ j y =
+        q y * strainKernel y * (-advectiveDerivative (fun z ↦ P.spatialRate • z +
+          P.totalVelocityField ψ z) g y) + P.modifiedStrain ψ * (q y * strainKernel y * g y) +
+          q y * strainKernel y * rest y)
+    (hbound : let q := strainCutoff k; let g := W₁.component j.castSucc
+      ∀ y ∈ quadrant, 4 / Real.pi * |transportedKernel P.spatialRate (P.totalVelocityField ψ) q y *
+        g y + q y * strainKernel y * rest y| ≤ envelope y)
+    (hcost : (∫⁻ y in quadrant, ENNReal.ofReal (envelope y)) + ENNReal.ofReal point ≤
+      ENNReal.ofReal price)
+    (hpoint : 4 / Real.pi * (|P.modifiedStrain ψ| *
+      |strainPairing (strainCutoff k) (W₁.component j.castSucc)|) ≤ point) (hp : 0 ≤ price) :
+    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing A W₁ W W₂ R ψ₁ ψ j)| ≤
+      price := by
+  have hibp := strainPairing_transport_eq (c := P.spatialRate) (V := P.totalVelocityField ψ)
+    (q := strainCutoff k) (g := W₁.component j.castSucc) hI.contDiffOn
+    (contDiff_strainCutoff k).contDiffOn
+    (P.contDiffOn_totalVelocityField hP hI.stream)
+    (fun y hy ↦ P.divergence_totalVelocityField hP hI.stream hy) hI.transport hI.kernel
+    hI.majorant
+  exact abs_strainPairing_le_of_joint_envelope hI.forcing hI.transport hI.pairing hI.kernel
+    hsplit hibp hbound hcost hpoint hp
+
+/-- Both strain components obey the same integrated budget: integrate the transport term by
+parts, control the common strain multiplier, and apply the component's pointwise forcing bound. -/
+theorem Spec.abs_strainPairing_strainForcing_le (hP : P.Spec) {D : FiniteRankData}
     {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
     {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
-    (hSc : StrainCertificates P D lbar bs br bt bf)
+    (hSc : StrainBounds P D lbar bs br bt bf)
     (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
     {W₁ W W₂ R : PerturbationState}
     {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
     (hB : ∀ y ∈ quadrant, bf.Dominates P D.approx W₂ R ψ y)
     (hE : energy₄ W₁ W ≤ ENNReal.ofReal energyThreshold) {k : Fin 4}
-    (hk : strainComponent k = 1)
-    (hγ : |strainAtOrigin (fun y ↦ W₁.eta y * strainCutoff k y)| ≤
+    {j : Fin 2} (hk : strainComponent k = j)
+    (hγ : |strainAtOrigin (fun y ↦ W₁.component j.castSucc y * strainCutoff k y)| ≤
       strainEnergyScale k * energyThreshold)
-    (hI : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ (strainCutoff k) 1) :
-    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 1)| ≤
+    (hI : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ (strainCutoff k) j) :
+    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ j)| ≤
       bs.strainLinear k + bs.strainNonlinear k := by
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hE₃ : energy₃ W₁ ≤ ENNReal.ofReal energyThreshold := (le_max_left _ _).trans hE
   have hstrain := P.abs_modifiedStrain_le hS.strain
     (hP.streamStrain_poissonErrorStream.trans hP.poissonStrain_eq.symm) hE hE0
-  have hibp := strainPairing_transport_eq (c := P.spatialRate) (V := P.totalVelocityField ψ)
-    (q := strainCutoff k) (g := W₁.eta) hI.contDiffOn (contDiff_strainCutoff k).contDiffOn
-    (P.contDiffOn_totalVelocityField hP hI.stream)
-    (fun y hy ↦ P.divergence_totalVelocityField hP hI.stream hy) hI.transport hI.kernel
-    hI.majorant
-  refine abs_strainPairing_le_of_split hI.forcing hI.transport hI.pairing hI.kernel
-    (fun y hy ↦ ?_) hibp
-    (fun y hy ↦ abs_forcingIntegrand_one_le hR hc rfl hE₃ hS.odd hS.stream hk hy
-      (abs_le_div_strainWeight hE0 hE₃ 1 hy) (abs_le_div_strainWeight hE0 hE₃ 2 hy) (hB y hy))
-    (hSc.linear_aemeasurable k) (hSc.linear_le k) (hSc.nonlinear_le k)
-    (strain_mul_pairing_le hstrain hγ) (hSc.strainLinear_nonneg k) (hSc.strainNonlinear_nonneg k)
-  rw [P.strainForcing_one_eq D.approx hS hy]
-  simp only [Fin.castSucc_one, PerturbationState.component_one]
-  ring
+  let q := strainCutoff k
+  let g := W₁.component j.castSucc
+  have integrate {rest : ℝ^2 → ℝ}
+      (split : ∀ y ∈ quadrant, q y * strainKernel y * P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ j y =
+        q y * strainKernel y * (-advectiveDerivative (fun z ↦ P.spatialRate • z +
+          P.totalVelocityField ψ z) g y) + P.modifiedStrain ψ * (q y * strainKernel y * g y) +
+          q y * strainKernel y * rest y)
+      (bound : ∀ y ∈ quadrant, 4 / Real.pi * |transportedKernel P.spatialRate
+          (P.totalVelocityField ψ) q y * g y + q y * strainKernel y * rest y| ≤
+        P.strainLinearIntegrand bf k y + strainNonlinearIntegrand br bf k y) :
+      4 / Real.pi * |strainPairing q (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ j)| ≤
+        bs.strainLinear k + bs.strainNonlinear k :=
+    hP.abs_strainForcing_le_of_joint_envelope hI split
+      (fun y hy ↦ (bound y hy).trans (add_le_add (le_max_left _ 0) le_rfl)) (hSc.joint_le k)
+      (strain_mul_pairing_le hstrain hγ) (hSc.strainTotal_nonneg k)
+  fin_cases j
+  · refine integrate (fun y hy ↦ ?_) (fun y hy ↦
+      abs_forcingIntegrand_zero_le hR hc hE₃ hS.odd hS.stream hk hy (hB y hy))
+    change q y * strainKernel y * P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 0 y = _
+    rw [P.strainForcing_zero_eq D.approx hS hy]
+    dsimp [g, q]
+    ring
+  · refine integrate (fun y hy ↦ ?_) (fun y hy ↦ abs_forcingIntegrand_one_le hR hc rfl hE₃
+      hS.odd hS.stream hk hy (abs_le_div_strainWeight hE0 hE₃ 1 hy)
+      (abs_le_div_strainWeight hE0 hE₃ 2 hy) (hB y hy))
+    change q y * strainKernel y * P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 1 y = _
+    rw [P.strainForcing_one_eq D.approx hS hy]
+    dsimp [g, q]
+    ring
+
+section Components
+
+variable (hP : P.Spec) {D : FiniteRankData}
+    {lbar : ℝ} {bs : ScalarBudget} {br : ResidualBudget} {bt : SpaceTimeBudget D}
+    {bf : ForcingBudget} (hR : ResidualCertificates P D.approx br)
+    (hSc : StrainBounds P D lbar bs br bt bf)
+    (hc : D.approx.IsRemainderBound bf.vorticityVelocity)
+    {W₁ W W₂ R : PerturbationState}
+    {ψ₁ ψ : ℝ^2 → ℝ} (hS : IsSplitState P D.approx W₁ W W₂ ψ₁ ψ)
+    (hB : ∀ y ∈ quadrant, bf.Dominates P D.approx W₂ R ψ y)
+    (hE : energy₄ W₁ W ≤ ENNReal.ofReal energyThreshold) {k : Fin 4}
+include hP hR hSc hc hS hB hE
+
+/-- **The strain budgets of `ω₁`**, Part I, Appendix D.1: for the weights `q = χ_ode` (budget 0)
+and `q = 1` (budget 3), under `E₃(W₁) ≤ E_*`, `|c_ω(ω₁ q)| ≤ γ E_*`, the certificates and the
+tables, `(4/π) |⟨G₁, q f_*⟩| ≤ Γ_k + N_k`. This is the bound of the forcing of two of the strain
+scalars. Proof: the split `strainForcing_zero_eq`, the integration by parts of the transport,
+the pointwise bound `abs_forcingIntegrand_zero_le` and `abs_strainPairing_le_of_split`. -/
+theorem Spec.abs_strainPairing_strainForcing_zero_le
+    (hk : strainComponent k = 0)
+    (hγ : |strainAtOrigin (fun y ↦ W₁.omega y * strainCutoff k y)| ≤
+      strainEnergyScale k * energyThreshold)
+    (hI : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ (strainCutoff k) 0) :
+    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 0)| ≤
+      bs.strainLinear k + bs.strainNonlinear k :=
+  hP.abs_strainPairing_strainForcing_le hR hSc hc hS hB hE hk hγ hI
+
+/-- **The strain budgets of `η₁`**, Part I, Appendix D.1: for the weights `q = χ_ode` (budget 1)
+and `q = 1` (budget 2), under `E₃(W₁) ≤ E_*`, `|c_ω(η₁ q)| ≤ γ E_*`, the certificates and the
+tables, `(4/π) |⟨G₂, q f_*⟩| ≤ Γ_k + N_k`. Proof: as for `ω₁`, with `strainForcing_one_eq` and
+`abs_forcingIntegrand_one_le`. -/
+theorem Spec.abs_strainPairing_strainForcing_one_le
+    (hk : strainComponent k = 1)
+    (hγ : |strainAtOrigin (fun y ↦ W₁.eta y * strainCutoff k y)| ≤
+      strainEnergyScale k * energyThreshold)
+    (hI : P.IsStrainRegular D.approx W₁ W W₂ R ψ₁ ψ (strainCutoff k) 1) :
+    4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx W₁ W W₂ R ψ₁ ψ 1)| ≤
+      bs.strainLinear k + bs.strainNonlinear k :=
+  hP.abs_strainPairing_strainForcing_le hR hSc hc hS hB hE hk hγ hI
+
+end Components
 
 end FrozenProfile
 

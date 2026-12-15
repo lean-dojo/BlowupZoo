@@ -38,13 +38,14 @@ circle `|x| = ν/2` (Assumption 2). Estimates are stated for the weakest class t
   with the rescaled stream `φ₁` of `ω₁`, the half-plane stream `ψ₂` of `Ŵ₂ = W - W₁`, and a
   horizon `T₀`. With the truncated profile `(ω̄₀, θ̄₀)` of `truncatedProfile P χ ν`, the
   definitions `SplitHistory.perturbation`, `SplitHistory.stream`, `SplitHistory.velocity`,
-  `SplitHistory.nonlinearCoefficient`, `SplitHistory.coefficient`,
+  `SplitHistory.jetCoefficient`, `SplitHistory.nonlinearCoefficient`, `SplitHistory.coefficient`,
   `SplitHistory.finiteRankPart`, `SplitHistory.energy` and `SplitHistory.support` are: the
   perturbation `W(t) = (ω - ω̄₀, θₓ - θ̄₀ₓ, θᵧ - θ̄₀ᵧ)`, its rescaled stream
-  `φ(t) = φ_sol(t) - Ψ̄(t)`, the rescaled velocity `u_tot(t)` of the solution (6.13), the
-  coefficients `a^E_nl,k(t)` of the nonlinear modes ((6.89), (6.91)), the coefficients of the
-  modes ((6.89)-(6.90)), the finite-rank part `Ŵ₂`, the energy `E_{4,m}(W₁(t), W(t))` of (6.75)
-  and the support size `S(t)` of Definition 6.2.
+  `φ(t) = φ_sol(t) - Ψ̄(t)`, the rescaled velocity `u_tot(t)` of the solution (6.13), the jets
+  `a^E_nl,j(t)` in the three directions and the coefficients `a^E_nl,k(t)` of the two nonlinear
+  modes ((6.89), (6.91)), the coefficients of the modes ((6.89)-(6.90)), the finite-rank part
+  `Ŵ₂`, the energy `E_{4,m}(W₁(t), W(t))` of (6.75) and the support size `S(t)` of Definition
+  6.2.
 * `SplitHistory.IsSplit` (definition): `W₁ = W - Ŵ₂` on `[0, T₀]` with the modified
   coefficients, continuous there, and the streams `φ₁`, `ψ₂` are the rescaled stream of `ω₁`
   and the half-plane stream of `W - W₁`.
@@ -52,7 +53,7 @@ circle `|x| = ν/2` (Assumption 2). Estimates are stated for the weakest class t
   normalized rescaled system on its life span from admissible data of order `k ≥ 5` with
   `E_in,m < E_*`, with the profile streams, the Hölder classes and the symmetry of the slices,
   continuous spatial jets, and a particle field (`IsRescaledParticleField`).
-* `SplitHistory.IsSupportSmall` (definition; Assumptions 1 and 1', (6.63), (6.113)):
+* `SplitHistory.IsSupportSmall` (definition; Assumptions 1 and 1', (6.63), (6.114)):
   `C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶)`; `S(t)` already contains `S(0)` (Definition 6.2), so the
   maximum `max(S(t), S(0))` of (6.63) is `S(t)`.
 * `SplitHistory.IsOutgoing` (definition; Assumption 2, (6.71)): `(c_l x + u_tot)·x > 0` on
@@ -93,8 +94,8 @@ The existence of the split and of admissible histories is proved in the modules 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Definition 6.2, (6.63), (6.64),
-  (6.69), (6.71), (6.89)-(6.92), (6.113).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Definition 6.2, (6.63), (6.64),
+  (6.69), (6.71), (6.89)-(6.92), (6.114).
 -/
 
 @[expose] public noncomputable section
@@ -150,12 +151,18 @@ def stream (t : ℝ) (x : ℝ^2) : ℝ :=
 def velocity (t : ℝ) : ℝ^2 → ℝ^2 :=
   rescaledVelocity (S.scale t) (fun q ↦ S.sol.streamFunction q t)
 
-/-- The coefficients `a^E_nl,k(t)` of the nonlinear modes, (6.89) and (6.91). -/
-def nonlinearCoefficient (k : Fin 3) (t : ℝ) : ℝ :=
+/-- The jets `a^E_nl,j(t)` of (6.89) and (6.91) in the three directions
+`D² = (∂_xy, ∂_xy, ∂_xx)` of the components; the third agrees with the second. -/
+def jetCoefficient (j : Fin 3) (t : ℝ) : ℝ :=
   Euler.BoundaryBlowup.nonlinearCoefficient P (truncatedProfile P χ ν) (S.scale t)
     (S.profileStream t) (S.stream t) (S.perturbation P χ ν t)
     (S.perturbation P χ ν t - S.remainder t) (fun x ↦ S.stream t x - S.remainderStream t x)
-    (S.modeStream t) k
+    (S.modeStream t) j
+
+/-- The coefficients `a^E_nl,k(t)` of the two nonlinear modes, (6.89) and (6.91): the jets of the
+first two directions. -/
+def nonlinearCoefficient (k : Fin 2) (t : ℝ) : ℝ :=
+  S.jetCoefficient P χ ν k.castSucc t
 
 /-- The coefficients of the modes at time `t`, (6.89)-(6.90). -/
 def coefficient (m : D.Mode) (t : ℝ) : ℝ :=
@@ -239,7 +246,7 @@ structure IsAdmissible (S₀ : ℝ) (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^
   /-- The transport field has a particle field. -/
   particleField : ∃ v, IsRescaledParticleField S.sol S.scale S.cl T v
 
-/-- **Assumptions 1 and 1'**, Part I (6.63) and (6.113): `C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶)`. -/
+/-- **Assumptions 1 and 1'**, Part I (6.63) and (6.114): `C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶)`. -/
 def IsSupportSmall (ν₂ δ t : ℝ) : Prop :=
   S.scale t * (1 + S.support t) < min δ (min ν₂ (1 / 4 ^ 6))
 
@@ -252,7 +259,7 @@ def IsOutgoing (t : ℝ) : Prop :=
       (S.cl t * x 1 + rescaledVelocity (S.scale t) (fun q ↦ S.sol.streamFunction q t) x 1) * x 1
 
 /-- **A supported history**: an admissible split history whose horizon lies in the life span,
-with `S(0) ≥ ν` and Assumption 1' ((6.113): `C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶)`) on `[0, T₀]`.
+with `S(0) ≥ ν` and Assumption 1' ((6.114): `C_l(t)(1 + S(t)) < min(δ, ν₂, 4⁻⁶)`) on `[0, T₀]`.
 The bound `S₀ ≥ ν` of the data is only an upper bound of the support, so the lower bound
 `S(0) ≥ ν` of the actual support size is a separate hypothesis. -/
 structure IsSupportedHistory (ν₂ δ : ℝ) : Prop where
@@ -261,7 +268,7 @@ structure IsSupportedHistory (ν₂ δ : ℝ) : Prop where
     S.IsAdmissible P χ ν S₀ k α ω₀ θ₀ T ∧ S.horizon ∈ lifeSpan T
   /-- The split on the horizon. -/
   split : S.IsSplit P D χ ν
-  /-- The support size at time zero is at least `ν`, Part I (6.67) and (6.113). -/
+  /-- The support size at time zero is at least `ν`, Part I (6.67) and (6.114). -/
   support_ge : ν ≤ S.support 0
   /-- Assumption 1' on the horizon. -/
   support : ∀ t ∈ Icc 0 S.horizon, S.IsSupportSmall ν₂ δ t

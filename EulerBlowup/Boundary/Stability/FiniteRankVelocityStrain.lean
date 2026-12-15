@@ -58,13 +58,13 @@ origin. For the remainder the strain part is constant, the vertical quadratic te
   `InnerComparisons.exists_finiteRankVelocity_of_parts`. There are `K ≥ 0`, `ν₁ > 0` and
   `r₀ > 0` such that for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and every time of the bootstrap premise the
   closeness holds with `K (δ + ν^{-γ})` on the quadrant inside `r₀` (all profiles with `P.Spec`,
-  all data and budgets with the bundle and the vorticity budgets of the modes, all bootstrap
-  histories; the constants exist and are chosen before `ν`, `δ`, the history and the time).
+  all data and budgets with the bundle, all bootstrap histories; the constants exist and are chosen
+  before `ν`, `δ`, the history and the time).
 * `exists_isVelocityStrainClose_remainder`: the remainder, whose planar stream is that of an `X₁`
   source (`exists_taylor_of_isSource`) and whose main source is `O(δ + ν^{-γ})`-close to it in
   `X₁` (`exists_remainderComparisons`); the hypothesis `hrem` of
-  `InnerComparisons.exists_finiteRankVelocity_of_parts` (the same scope, without the vorticity
-  budgets of the modes, for every half-plane stream `ψ` of the perturbation vorticity).
+  `InnerComparisons.exists_finiteRankVelocity_of_parts` (the same scope, for every half-plane
+  stream `ψ` of the perturbation vorticity).
 * `exists_remainderVelocity_increment`: the increments of the velocity gradients of the remainder,
   at most `K σ |x|^{1/2} |x - z|^{1/2}` for `32 |x - z| ≤ |x| < 1/4`, from
   `exists_rescaledVelocity_sub_planarStreamVelocity_increment` (the same scope as for the
@@ -101,17 +101,16 @@ increments of the finite-rank part. `SplitHistory.IsBootstrapTime.scale_lt` is u
 
 ## What stays open
 
-`P.Spec` and the bundle `Certificates P D B` are hypotheses, and so is
-`ModeVorticityCertificates D b` (the vorticity budgets of the modes) for the finite-rank part.
-The constants `K` and `ν₁` are not computed; the statements give a radius `r₀ > 0`, which is
-`1/2` in the proofs. The bounds hold near the origin only; away from the origin the comparisons
-of `InnerComparisons` are used. The increments of the velocity gradients of the finite-rank part
-are not proved here: they are a part of `exists_finiteRankVelocity_expansion`.
+`P.Spec` and the bundle `Certificates P D B` are hypotheses. The constants `K` and `ν₁` are not
+computed; the statements give a radius `r₀ > 0`, which is `1/2` in the proofs. The bounds hold near
+the origin only; away from the origin the comparisons of `InnerComparisons` are used. The increments
+of the velocity gradients of the finite-rank part are not proved here: they are a part of
+`exists_finiteRankVelocity_expansion`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.42), (6.92), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.42), (6.92), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -223,9 +222,8 @@ theorem SplitHistory.IsBootstrapTime.scale_lt (hP : P.Spec) {χ : ℝ → ℝ} {
   exact ⟨hc, by linarith⟩
 
 /-- **The velocities of the finite-rank part are close to the strain near the origin**: from
-`P.Spec`, the certificate bundle and the vorticity budgets of the modes there are `K ≥ 0`,
-`ν₁ > 0` and `r₀ > 0` (`r₀ = 1/2` in the proof) such that at every bootstrap time, on the quadrant
-inside `|x| < r₀`, the 3D velocity of
+`P.Spec` and the certificate bundle there are `K ≥ 0`, `ν₁ > 0` and `r₀ > 0` (`r₀ = 1/2` in the
+proof) such that at every bootstrap time, on the quadrant inside `|x| < r₀`, the 3D velocity of
 `φ₂ = φ - φ₁` and the planar velocity of `ψ₂` are `K (δ + ν^{-γ})`-close to the strain
 `s = u_x(φ₂)(0) - c_ω(ψ₂)`: the hypothesis `hmode` of
 `InnerComparisons.exists_finiteRankVelocity_of_parts` (used in
@@ -233,7 +231,7 @@ inside `|x| < r₀`, the 3D velocity of
 `K_v δ` (`exists_finiteRankVelocity_expansion`), then `isVelocityStrainClose_of_expansion` and
 `δ ≤ δ + ν^{-γ}`. -/
 theorem exists_isVelocityStrainClose_finiteRankPart (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁ r₀, 0 ≤ K ∧ 0 < ν₁ ∧ 0 < r₀ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
       ∀ x ∈ quadrant, ‖x‖ < r₀ →
@@ -243,7 +241,7 @@ theorem exists_isVelocityStrainClose_finiteRankPart (hP : P.Spec) (C : Certifica
           (rescaledStrain (S.scale t) (fun y ↦ S.stream t y - S.remainderStream t y) -
             streamStrain (S.modeStream t)) (K * (δ + ν ^ (-γ))) x := by
   obtain ⟨Kv, ν₁, hKv, hν₁, hexp⟩ :=
-    exists_finiteRankVelocity_expansion hP C hV (χ := χ) (ν₂ := ν₂)
+    exists_finiteRankVelocity_expansion hP C (χ := χ) (ν₂ := ν₂)
   refine ⟨2 * Kv, ν₁, 1 / 2, by positivity, by linarith, by norm_num,
     fun ν hν δ hδ S t ht x hx hxr ↦ ?_⟩
   have hν0 : 0 < ν := by linarith

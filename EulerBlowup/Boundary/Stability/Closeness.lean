@@ -22,11 +22,12 @@ controls the weighted energy `E_{4,m}`. How large can the component `W₁` be at
 ## The idea
 
 The growing weights of `E_{4,m}` control the sup norm of the energy component `W₁`, as in the
-embedding after Part I (5.122): `μ_{g,i} φ_{g,i} ≥ 1/67` on the quadrant for `ω₁` and `η₁`
+embedding after Part I (5.123): `μ_{g,i} φ_{g,i} ≥ 1/67` on the quadrant for `ω₁` and `η₁`
 (Part I uses `1/100`), and for `ξ₁` the same holds on `|x| < ν/2`, while beyond `|x| = ν/2` the
 far weight `φ_{3,m} = p₆₅ |x|^(1/7) ≥ p₆₅ > 1/67` of (6.74) bounds it. So
 `|W₁ᵢ| ≤ 67 E_{4,m}(W₁, W)` on the quadrant for `ν ≥ 2`. The margin below `100` absorbs the Euler
-corrections of the finite-rank part in the bound `200 E_*` of Theorem 5.
+corrections of the finite-rank part in the bound `200 E_*` of the Lean Theorem 5 (printed
+`201 E_*`).
 
 ## Main results
 
@@ -70,8 +71,8 @@ theorem inv_sixtySeven_le_farWeight_zero {x : ℝ^2} (hx : 1 ≤ ‖x‖) :
 
 /-- **The modified energy controls the sup norm of `W₁`**: for `ν ≥ 2` and
 `E_{4,m}(W₁, W) ≤ E` with `E ≥ 0`, `|W₁ᵢ| ≤ 67 E` on the quadrant. This is the term
-`67 E_{4,m}` of the bound `200 E_*` of Theorem 5. Proof: for `ω₁`, `η₁`, and for `ξ₁` inside
-the circle `|x| = ν/2`, the growing-weight component of the inner energy with
+`67 E_{4,m}` of the bound `200 E_*` of the Lean Theorem 5. Proof: for `ω₁`, `η₁`, and for `ξ₁`
+inside the circle `|x| = ν/2`, the growing-weight component of the inner energy with
 `μ_{g,i} φ_{g,i} ≥ 1/67`; for `ξ₁` beyond the circle, the first outer component with
 `p₆₅ |x|^(1/7) ≥ 1/67`. -/
 theorem abs_component_le_of_modifiedEnergy₄ {ν E : ℝ} (hν : 2 ≤ ν) (hE : 0 ≤ E)

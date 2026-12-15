@@ -79,7 +79,7 @@ Nothing in this module. The bound `|ω(y)| ≤ M |y|` is a hypothesis of the est
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.33)-(6.36), (6.40)-(6.42).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.33)-(6.36), (6.40)-(6.42).
 -/
 
 @[expose] public noncomputable section
@@ -208,6 +208,14 @@ theorem holderWeight_zero_le_decayWeight_zero {x : ℝ^2} (hx : x ∈ quadrant) 
       linarith
     · have := Real.rpow_le_rpow_of_exponent_le h (by norm_num : (-2 : ℝ) ≤ -1)
       have : 0 ≤ ‖x‖ ^ (-(29 / 10) : ℝ) := by positivity
+      linarith
+  have h3 : ‖x‖ ^ (-(1 / 2) : ℝ) ≤ ‖x‖ ^ (-2 : ℝ) + ‖x‖ ^ (-(1 / 6) : ℝ) := by
+    rcases le_total ‖x‖ 1 with h | h
+    · have := Real.rpow_le_rpow_of_exponent_ge hr h (by norm_num : (-2 : ℝ) ≤ -(1 / 2))
+      have : 0 ≤ ‖x‖ ^ (-(1 / 6) : ℝ) := by positivity
+      linarith
+    · have := Real.rpow_le_rpow_of_exponent_le h (by norm_num : (-(1 / 2) : ℝ) ≤ -(1 / 6))
+      have : 0 ≤ ‖x‖ ^ (-2 : ℝ) := by positivity
       linarith
   rw [holderWeight_zero_eq, decayWeight_zero_eq]
   have hA : 0 ≤ ‖x‖ ^ (-(12 / 5) : ℝ) := by positivity

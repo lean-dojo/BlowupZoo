@@ -35,9 +35,8 @@ close gradients, with the bounded components of `Ŵ₂` and of the nonlinear ran
 * `exists_velocityTermDifference_far`: there are `V, B₁ ≥ 0` and `ν₁ ≥ 1` such that at every
   bootstrap time, for every half-plane stream `ψ` of `ω`, `|Tⱼ| ≤ V σ` on the quadrant inside
   `finiteRankRadius B + 2`, and `|Tⱼ(x) - Tⱼ(z)| ≤ B₁ σ |x - z|^{1/2}` for the pairs there at
-  distance below `1/2` (all profiles with `P.Spec`, all data and budgets with the bundle and the
-  vorticity budgets of the modes, `γ ≤ 1/32`; the constants are chosen before `ν`, `δ`, the
-  history and the time).
+  distance below `1/2` (all profiles with `P.Spec`, all data and budgets with the bundle,
+  `γ ≤ 1/32`; the constants are chosen before `ν`, `δ`, the history and the time).
 * `exists_velocityTermDifference_holder_far`: for `0 < ρ ≤ 1/2` the weighted forms
   `|Tⱼ ψⱼ| ≤ K σ` and `|Tⱼ ψⱼ (x) - Tⱼ ψⱼ (z)| ≤ K σ |x - z|^{1/2}` (for `|x - z| ≤ ρ/2`) between
   the radius `ρ` and the active radius (the same scope).
@@ -58,13 +57,13 @@ of `exists_velocityTermDifference_far`; no other module uses the latter.
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis, with `P.Spec`
-and the bundle. The constants are not computed; `K` depends on the radius `ρ`.
+`P.Spec` and the bundle are hypotheses. The constants are not computed; `K` depends on the
+radius `ρ`.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -80,8 +79,8 @@ variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-! ### The velocity-term difference away from the origin -/
 
-/-- **The velocity-term difference away from the origin, unweighted**: from `P.Spec`, the
-certificates and the vorticity budgets of the modes, for `γ ≤ 1/32`, there are `V, B ≥ 0` and
+/-- **The velocity-term difference away from the origin, unweighted**: from `P.Spec` and the
+certificates, for `γ ≤ 1/32`, there are `V, B ≥ 0` and
 `ν₁ ≥ 1` such that at every bootstrap time, for every half-plane stream `ψ` of `ω`, on the quadrant
 inside `R = finiteRankRadius B + 2`, `|Tⱼ| ≤ V σ`, and `|Tⱼ(x) - Tⱼ(z)| ≤ B σ |x - z|^{1/2}` for
 pairs of the active disc inside `R` at distance below `1/2`. The velocities are close
@@ -90,7 +89,7 @@ pairs of the active disc inside `R` at distance below `1/2`. The velocities are 
 is `exists_strainComparison`, and `Ŵ₂` and the nonlinear ranges are bounded with their
 derivatives (`abs_velocityTermDifference_le_of_far`). -/
 theorem exists_velocityTermDifference_far (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ}
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ}
     (hγ : γ ≤ 1 / 32) :
     ∃ V B₁ ν₁, 0 ≤ V ∧ 0 ≤ B₁ ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
@@ -107,11 +106,11 @@ theorem exists_velocityTermDifference_far (hP : P.Spec) (C : Certificates P D B)
               (S.finiteRankPart P D χ ν t)).component j z| ≤
           B₁ * (δ + ν ^ (-γ)) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
   obtain ⟨Kv, νv, hKv, hνv, hvel⟩ :=
-    exists_perturbationVelocityComparison hP C hV (B := B) (χ := χ) (ν₂ := ν₂) hγ
+    exists_perturbationVelocityComparison hP C (B := B) (χ := χ) (ν₂ := ν₂) hγ
   obtain ⟨Kh, νh, hKh, hνh, hhol⟩ :=
-    exists_perturbationVelocityHolderComparison hP C hV (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_perturbationVelocityHolderComparison hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   obtain ⟨Ks, νs, hKs, hνs, hstr⟩ :=
-    exists_strainComparison hP C hV (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
+    exists_strainComparison hP C (B := B) (χ := χ) (ν₂ := ν₂) (γ := γ)
   set R := finiteRankRadius B + 2 with hRdef
   have hR1 : 1 ≤ R := by
     have : (20 : ℝ) ≤ finiteRankRadius B := le_max_right _ _
@@ -268,7 +267,7 @@ inside it `exists_velocityTermDifference_far` with the weights on the annulus
 (`holderWeight_le_of_mem_annulus`, `abs_mul_holderWeight_sub_le_of_far`). It is the half of the
 Hölder form of the finite-rank velocity comparison away from the origin. -/
 theorem exists_velocityTermDifference_holder_far (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ}
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ}
     (hγ : γ ≤ 1 / 32) {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1 / 2) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ →
       ∀ (S : SplitHistory) (t : ℝ), S.IsBootstrapTime P D χ ν B ν₂ δ t →
@@ -285,7 +284,7 @@ theorem exists_velocityTermDifference_holder_far (hP : P.Spec) (C : Certificates
               (S.finiteRankPart P D χ ν t)).component j z * holderWeight j z| ≤
           K * (δ + ν ^ (-γ)) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
   obtain ⟨V, B₁, ν₁, hV0, hB₁, hν₁, hT⟩ :=
-    exists_velocityTermDifference_far hP C hV (B := B) (χ := χ) (ν₂ := ν₂) hγ
+    exists_velocityTermDifference_far hP C (B := B) (χ := χ) (ν₂ := ν₂) hγ
   set R₀ := finiteRankRadius B with hR₀def
   set R := R₀ + 2 with hRdef
   have hR1 : 1 ≤ R := by

@@ -6,6 +6,9 @@ Authors: BlowupZoo Team
 
 module
 
+public import Upstream.PDEAtlas.Analysis.Approximation.ClosedRayPrice
+
+public import BoussinesqBlowup.Boundary.Analysis.HolderGapRate
 public import BoussinesqBlowup.Boundary.Interfaces.NonlinearBudget
 public import BoussinesqBlowup.Boundary.Interfaces.HolderBounds
 public import BoussinesqBlowup.Boundary.Interfaces.PoissonErrorCertificates
@@ -23,15 +26,15 @@ approximate solutions are assumed to be bounded for that? (question `bb-assumed`
 ## The idea
 
 The forcing budget, the finite-rank budget and the nonlinear Hölder budget hold tables of the
-pieces of the nonlinear terms of the modified system of Chen and Hou, Part I (5.103): the velocity
+pieces of the nonlinear terms of the modified system of Chen and Hou, Part I (5.104): the velocity
 quantities `U/x₁`, `V/x₂`, `Ũ`, `Ṽ`, `Ũ_x`, `V_x`, `U_y` of the combined velocity
-`U = u(ω + ε̄)` (5.92), the strain flow `Ŵ_{2,M}` (5.109b), and the transport, stretching and
+`U = u(ω + ε̄)` (5.93), the strain flow `Ŵ_{2,M}` (5.110b), and the transport, stretching and
 finite-rank pieces of the two-point forcing (D.14) with the increments `|U(x) - U(z)|`. This
 module fixes each table by a formula of Supplementary material I, Sections 8.1-8.5 and 8.9, in
 quantities that are bounded by other hypotheses, and states the comparisons that make the tables
 bound the pieces themselves.
 
-The formulas follow the decomposition (5.92) `Ũ = U_A + U_FM`: the remainder `U_A` of the
+The formulas follow the decomposition (5.93) `Ũ = U_A + U_FM`: the remainder `U_A` of the
 finite-rank velocity approximation is bounded by the velocity tables (the tables
 `vorticityVelocity`, `poissonVelocity` and the Hölder tables of Part II, Lemma 2.3, with the
 better of the decaying and the growing weight as in (5.60)-(5.61)), and the finite-mode part
@@ -39,7 +42,7 @@ better of the decaying and the growing weight as in (5.60)-(5.61)), and the fini
 fields of the modes and the corrector in closed form, and time integrals of the velocities of
 the approximate space-time solutions (`NonlinearTableBudget`). The constant `E = E_*` is the
 bootstrap threshold and `a = FrozenProfile.strainBound = μ₆ E_* + |u_x(ε̄)(0)|` bounds the strain
-`U_x(0)` (5.112).
+`U_x(0)` (5.113).
 
 * One-point formulas: `NonlinearTableBudget.velocityEnvelope` for `|Ũ_f(x)|`.
 * Two-point formulas on `x ≠ z`, `h = x - z`, `B_j = μ_{h,j} g_j(h)`,
@@ -57,7 +60,7 @@ bootstrap threshold and `a = FrozenProfile.strainBound = μ₆ E_* + |u_x(ε̄)(
 * `gradientComponent`, `planarComponent`, `originJetScalar`, `strainFlowScalar`, `holderFactor`,
   `holderValue`, `strainWeightRate`, `weightRateCoefficient`, `remainderRateCoefficient`: the
   notation of the formulas (definitions).
-* `productBound`, `poissonQuotientBound`, `remainderQuotientBound`, `remainderPathBound`,
+* `productBound`, `FrozenProfile.poissonLegPrice`, `remainderQuotientBound`, `remainderPathBound`,
   `ForcingBudget.remainderValue`: the product estimate and the bounds of the weighted remainder
   (definitions).
 * `NonlinearTableBudget`: the tables `finiteVelocity`, `finiteVelocityIncrement`,
@@ -67,13 +70,12 @@ bootstrap threshold and `a = FrozenProfile.strainBound = μ₆ E_* + |u_x(ε̄)(
   `velocityIncrementEnvelope`, `stretchEnvelope`, `transportRateIncrement`, `transportEnvelope`,
   `velocityFactorValue`, `velocityFactorIncrement`, `stateFactorValue`, `stateFactorIncrement`,
   `finiteRankEnvelope` (definitions).
-* `NonlinearTableCertificates`: the hypotheses (definition). Four fields bound time integrals of
-  the approximate space-time solutions of the modes (`finiteVelocity_ge`,
-  `finiteVelocityIncrement_ge`, `strainFlow_ge`, `strainFlowIncrement_ge`); two are maxima of
-  tables on segments (`gradientMax_ge`, `derivativeMax_ge`); the others compare the tables of the
-  three budgets with the formulas (`strainFreeGradient_ge`, `velocity_ge`, `transportRatio_ge`,
-  `velocityIncrement_ge`, `holderStretch_ge`, `holderTransport_ge`, `holderFiniteRank_ge`). The
-  two-point fields are on ordered pairs of distinct points of the open quadrant.
+* `NonlinearPointInputs` (all): the strain-flow integral, the two segment maxima and the full
+  velocity quotient. `NonlinearEnvelopeInputs` adds two bounds for arbitrary scaled budgets;
+  on the plane they hold by construction from the physical one-point envelope.
+* `NonlinearEnvelopeInputs.holderPieces` (all): the nominal tuple satisfies the individual
+  nonlinear pair estimates. `NonlinearTableCertificates.holderPieces_bound_le` (all) shows that
+  every valid old tuple pays the nominal total.
 
 ## Relations
 
@@ -82,8 +84,8 @@ in `Interfaces/ForcingBounds.lean` and `Interfaces/NonlinearBudget.lean`; the ve
 `VelocityBudget` and the budgets `SpaceTimeBudget` of the modes in `Interfaces/Certificates.lean`;
 the localized norms `PoissonErrorBudget` in `Interfaces/PoissonErrorCertificates.lean`.
 
-In `Interfaces/Bundle.lean` the structure is the field `NumericalBounds.nonlinearTables`, for the
-budget `Budgets.nonlinearTables`. `Stability/NonlinearTables.lean` proves that the formulas bound
+In `Interfaces/Bundle.lean`, `NumericalBounds.nonlinearPointInputs` supplies the independent
+checks on `Budgets.nonlinearTables`. `Stability/NonlinearTables.lean` proves that the formulas bound
 the pieces of the nonlinear terms, `Stability/RelaxedTables.lean` the same for relaxed tables,
 and `Stability/SplitNonlinearBounds.lean` concludes that the nonlinear bounds of the bootstrap
 hold along a split (`SplitHistory.IsSplit.nonlinearBounded`). For 3D Euler,
@@ -91,13 +93,13 @@ hold along a split (`SplitHistory.IsSplit.nonlinearBounded`). For 3D Euler,
 
 ## What stays open
 
-`NonlinearTableCertificates` is a hypothesis: no field is proved here for a profile and for
-finite-rank data. The paper prints no tables.
+The independent checks and the regional comparisons for the total are still inputs. The
+construction of the nominal tuple does not verify a numerical margin.
 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.92)-(5.114), Appendix D.1,
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.93)-(5.115), Appendix D.1,
   (D.3), (D.14), and its Supplementary material I, Sections 8.1-8.5, 8.9.
 -/
 
@@ -124,7 +126,7 @@ the first two components and `∂_xx f(0)` for the third, as limits from the upp
 def originJetScalar (j : Fin 3) (f : ℝ^2 → ℝ) : ℝ :=
   ![mixedDerivAtOrigin f, mixedDerivAtOrigin f, xxDerivAtOrigin f] j
 
-/-- The `j`-th component of the strain flow `Ŵ_{2,M}` of Part I (5.109b) as a function of the
+/-- The `j`-th component of the strain flow `Ŵ_{2,M}` of Part I (5.110b) as a function of the
 `j`-th component `f` of the state: `c_j f - x ∂ₓf + y ∂ᵧf - D²_j f(0) f_{χ,j}` with
 `c = (1, 1, 3)`, the derivatives within the closed upper half-plane. -/
 def strainFlowScalar (j : Fin 3) (f : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=
@@ -157,7 +159,7 @@ def holderValue (j : Fin 3) (y : ℝ^2) : ℝ :=
   holderWeight j y / max (decayWeight j y) (growScale j * growWeight j y) * energyThreshold
 
 /-- The coefficient `T_{c_ω}/U_x(0) = (x ∂ₓψ_j - y ∂ᵧψ_j)/ψ_j` of the transport of the weight by
-the linear strain, Part I (5.117). -/
+the linear strain, Part I (5.118). -/
 def strainWeightRate (j : Fin 3) (y : ℝ^2) : ℝ :=
   (y 0 * partialDerivWithin 0 (holderWeight j) {y | 0 ≤ y 1} y -
     y 1 * partialDerivWithin 1 (holderWeight j) {y | 0 ≤ y 1} y) / holderWeight j y
@@ -171,34 +173,43 @@ Supplementary material I (8.46). -/
 def remainderRateCoefficient (j : Fin 3) (l : Fin 2) (y : ℝ^2) : ℝ :=
   weightRateCoefficient j l y / velocityHolderWeight y
 
-/-- The bound of the Hölder quotient of the Poisson part `ψ_f f_A(ε̄₁)` between two points that
-differ only in the coordinate `i`, from the localized Hölder certificates of the velocity remainder
-and the localized norms of `ε̄₁` (Part II, Section 4.7):
-`Σ_j C_{f,i,j}(a, c) ‖ε̄₁ φ_elli‖_{L^∞(D_j(a, c))} + C_{f,i,S}(a, c) N_S(a, c)`. -/
-def poissonQuotientBound {A : VelocityApproximation} (v : VelocityBudget A)
-    (e : PoissonErrorBudget v) (f : VelocityComponent) (i : Fin 2) (a c : ℝ^2) : ℝ :=
-  ∑ j, max (v.localHolder f i j a c) 0 * max (e.holderRegion j a c) 0 +
-    max (v.localHolderSingular f i a c) 0 * max (e.holderSingular a c) 0
+/-- A nonnegative price for the fixed velocity quotient on a coordinate leg. -/
+abbrev PoissonLegPrice := VelocityComponent → Fin 2 → ℝ^2 → ℝ^2 → NNReal
+
+/-- The actual weighted velocity quotient of the frozen Poisson error, zero on a degenerate leg. -/
+def FrozenProfile.poissonLegPrice (P : FrozenProfile) (A : VelocityApproximation) :
+    PoissonLegPrice := fun f _ a c ↦
+  ⟨HolderSpace.holderQuotient (1 / 2) (P.poissonVelocityRemainder A f) a c,
+    HolderSpace.holderQuotient_nonneg⟩
+
+/-- The localized Part II alternative, when the pair source tables are supplied. -/
+def PoissonLocalPairCertificate.legPrice {P : FrozenProfile} {A : VelocityApproximation}
+    {v : VelocityBudget A} (prices : PoissonLocalPairCertificate P v) : PoissonLegPrice :=
+  fun f i a c ↦
+    ⟨∑ j, max (v.localHolder f i j a c) 0 * max (prices.holderRegion j a c) 0 +
+      max (v.localHolderSingular f i a c) 0 * max (prices.holderSingular a c) 0,
+      add_nonneg (Finset.sum_nonneg fun _ _ ↦ mul_nonneg (le_max_right _ _) (le_max_right _ _))
+        (mul_nonneg (le_max_right _ _) (le_max_right _ _))⟩
 
 /-- The bound of the Hölder quotient of the weighted remainder `ψ_f U_{f,A}` between two points
 that differ only in the coordinate `i`: the better of the velocity certificates with the decaying
 weight `φ₁` (control at most `E_*`) and with the growing weight `φ_{g,1}` (control at most
-`E_*/μ_{g,1}`), plus the localized bound of the Poisson part. -/
+`E_*/μ_{g,1}`), plus the chosen price of the fixed Poisson increment. -/
 def remainderQuotientBound {A : VelocityApproximation} (v : VelocityBudget A)
-    (e : PoissonErrorBudget v) (f : VelocityComponent) (i : Fin 2) (a c : ℝ^2) : ℝ :=
+    (fixed : PoissonLegPrice) (f : VelocityComponent) (i : Fin 2) (a c : ℝ^2) : ℝ :=
   min (max (v.holder f 0 i a c) 0 * energyThreshold)
       (max (v.holder f 1 i a c) 0 * (energyThreshold / growScale 0)) +
-    poissonQuotientBound v e f i a c
+    (fixed f i a c : ℝ)
 
 /-- The bound of `|ψ_f U_{f,A}(x) - ψ_f U_{f,A}(z)|`: the better of the two rectangular paths
 through `(z₁, x₂)` and `(x₁, z₂)`, each leg the quotient bound times the square root of its
 length, Part I (5.40)-(5.42). -/
 def remainderPathBound {A : VelocityApproximation} (v : VelocityBudget A)
-    (e : PoissonErrorBudget v) (f : VelocityComponent) (x z : ℝ^2) : ℝ :=
-  min (remainderQuotientBound v e f 0 x !₂[z 0, x 1] * |x 0 - z 0| ^ (1 / 2 : ℝ) +
-      remainderQuotientBound v e f 1 !₂[z 0, x 1] z * |x 1 - z 1| ^ (1 / 2 : ℝ))
-    (remainderQuotientBound v e f 1 x !₂[x 0, z 1] * |x 1 - z 1| ^ (1 / 2 : ℝ) +
-      remainderQuotientBound v e f 0 !₂[x 0, z 1] z * |x 0 - z 0| ^ (1 / 2 : ℝ))
+    (fixed : PoissonLegPrice) (f : VelocityComponent) (x z : ℝ^2) : ℝ :=
+  min (remainderQuotientBound v fixed f 0 x !₂[z 0, x 1] * |x 0 - z 0| ^ (1 / 2 : ℝ) +
+      remainderQuotientBound v fixed f 1 !₂[z 0, x 1] z * |x 1 - z 1| ^ (1 / 2 : ℝ))
+    (remainderQuotientBound v fixed f 1 x !₂[x 0, z 1] * |x 1 - z 1| ^ (1 / 2 : ℝ) +
+      remainderQuotientBound v fixed f 0 !₂[x 0, z 1] z * |x 0 - z 0| ^ (1 / 2 : ℝ))
 
 /-- The bound `(ψ_f/ρ_f)(y) (C_f(y) E_* + C_ε̄,f(y))` of the weighted remainder `|ψ_f U_{f,A}(y)|`
 from the forcing tables of the velocity remainder of `ω₁` and of the Poisson error. -/
@@ -206,22 +217,79 @@ def ForcingBudget.remainderValue (bf : ForcingBudget) (f : VelocityComponent) (y
   f.seminormWeight y / f.supWeight y *
     (bf.vorticityVelocity f y * energyThreshold + bf.poissonVelocity f y)
 
-/-- The tables of the finite-mode velocity and of the segment maxima, functions of fixed data:
-the coefficient-weighted time integrals of the velocity quantities of the approximate space-time
-solutions of the modes at a point and their differences at two points, the differences of the
-weighted strain flow of the modes, and maxima of tables along segments. -/
+/-- The cost of the signed, weighted strain increment, integrated before summing modes. -/
+def FiniteRankData.strainPairCost (D : FiniteRankData) (cap : D.Mode → ENNReal)
+    (j : Fin 3) (x z : ℝ^2) : ENNReal :=
+  ∑ mode, cap mode * ∫⁻ time in Ioi 0, ENNReal.ofReal
+    |strainFlowScalar j ((D.solution mode time).component j) x * holderWeight j x -
+      strainFlowScalar j ((D.solution mode time).component j) z * holderWeight j z|
+
+/-- The exact coefficient-weighted time cost of a spatial observation of the mode streams. -/
+def FiniteRankData.streamObservationCost (D : FiniteRankData) (cap : D.Mode → ENNReal)
+    (Q : (ℝ^2 → ℝ) → ℝ) : ENNReal :=
+  ∑ mode, cap mode * ∫⁻ time in Ioi 0, ENNReal.ofReal |Q (D.solutionStream mode time)|
+
+/-- The two free tables of segment maxima. -/
+structure NonlinearTableInput where
+  /-- Bounds of the gradient tables `ForcingBudget.strainFreeGradient` on the segment `[x, z]`. -/
+  gradientMax : Fin 3 → ℝ^2 → ℝ^2 → ℝ
+  /-- Bounds of the derivative budgets of `Ŵ₂ⱼ` of order `1` (index `0`) and `2` (index `1`) on
+  the segment `[x, z]`. -/
+  derivativeMax : Fin 3 → Fin 2 → ℝ^2 → ℝ^2 → ℝ
+
+/-- Auxiliary prices for the nonlinear argument. A stored bundle completes the two segment tables
+with physical stream and strain costs; an upper table is an optional sufficient price. -/
 structure NonlinearTableBudget where
+  /-- The two segment maxima of the tabulated first and second derivatives. -/
+  toNonlinearTableInput : NonlinearTableInput
   /-- Bounds of `∑_m c_m E_* ∫₀^∞ |ũ_f(Ψ̂_m(τ))(x)| dτ`. -/
   finiteVelocity : VelocityComponent → ℝ^2 → ℝ
   /-- Bounds of `∑_m c_m E_* ∫₀^∞ |ũ_f(Ψ̂_m(τ))(x) - ũ_f(Ψ̂_m(τ))(z)| dτ`. -/
   finiteVelocityIncrement : VelocityComponent → ℝ^2 → ℝ^2 → ℝ
   /-- Bounds of `∑_m c_m E_* ∫₀^∞ |δ(Ŵ_{M}(F̂_m(τ))_j ψ_j)(x, z)| dτ`. -/
   strainFlowIncrement : Fin 3 → ℝ^2 → ℝ^2 → ℝ
-  /-- Bounds of the gradient tables `ForcingBudget.strainFreeGradient` on the segment `[x, z]`. -/
-  gradientMax : Fin 3 → ℝ^2 → ℝ^2 → ℝ
-  /-- Bounds of the derivative budgets of `Ŵ₂ⱼ` of order `1` (index `0`) and `2` (index `1`) on
-  the segment `[x, z]`. -/
-  derivativeMax : Fin 3 → Fin 2 → ℝ^2 → ℝ^2 → ℝ
+
+@[inherit_doc NonlinearTableInput.gradientMax]
+abbrev NonlinearTableBudget.gradientMax (self : NonlinearTableBudget) :=
+  self.toNonlinearTableInput.gradientMax
+
+@[inherit_doc NonlinearTableInput.derivativeMax]
+abbrev NonlinearTableBudget.derivativeMax (self : NonlinearTableBudget) :=
+  self.toNonlinearTableInput.derivativeMax
+
+/-- Optional upper tables for the exact one- and two-point stream observations. -/
+structure NonlinearTableBudget.BoundsModePrices (bn : NonlinearTableBudget) (D : FiniteRankData)
+    (st : SpaceTimeBudget D) : Prop where
+  /-- At every point of the quadrant and for each velocity quantity `f`, the table `finiteVelocity`
+  is nonnegative and dominates the velocity of the finite-rank part:
+  `∑_m c_m E_* ∫₀^∞ |ũ_f(Ψ̂_m(τ))(x)| dτ`, the coefficient-weighted time integrals of the
+  strain-free velocity of the stream functions of the modes. This bounds the term `ũ(-Δφ̂^N)` of
+  `U_FM` in Part I (5.93a), with (5.85), (5.87) and (5.89). The paper prints no table. -/
+  finiteVelocity_ge : ∀ f, ∀ x ∈ quadrant,
+    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
+        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x| ≤
+      ENNReal.ofReal (bn.finiteVelocity f x) ∧ 0 ≤ bn.finiteVelocity f x
+  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table
+  `finiteVelocityIncrement` is nonnegative and dominates the same sum of time integrals for the
+  differences `ũ_f(Ψ̂_m(τ))(x) - ũ_f(Ψ̂_m(τ))(z)`. It bounds the increments of the term `ũ(-Δφ̂^N)`
+  of Part I (5.93a) in the two-point estimates (D.14). The paper prints no table. -/
+  finiteVelocityIncrement_ge : ∀ f, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
+    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
+        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x -
+          strainFreeVelocity (D.solutionStream m τ) f z| ≤
+      ENNReal.ofReal (bn.finiteVelocityIncrement f x z) ∧ 0 ≤ bn.finiteVelocityIncrement f x z
+
+/-- A sufficient alternative to the physical pair price on ordered quadrant pairs. -/
+def NonlinearTableBudget.BoundsStrainPair (bn : NonlinearTableBudget) (D : FiniteRankData)
+    (st : SpaceTimeBudget D) : Prop :=
+  ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
+    D.strainPairCost (fun m ↦ ENNReal.ofReal (st.coefficient m * energyThreshold)) j x z ≤
+      ENNReal.ofReal (bn.strainFlowIncrement j x z) ∧ 0 ≤ bn.strainFlowIncrement j x z
+
+/-- A positive coordinate ray at a point of the quadrant stays in the quadrant. -/
+theorem coordinateLine_mem_quadrant (axis : Fin 2) {x : ℝ^2} (hx : x ∈ quadrant)
+    {t : ℝ} (ht : 0 < t) : PDE.coordinateLine axis x t ∈ quadrant := by
+  fin_cases axis <;> constructor <;> simp [PDE.coordinateLine, ht, hx.1, hx.2]
 
 namespace NonlinearTableBudget
 
@@ -246,18 +314,60 @@ def finiteModeIncrement (f : VelocityComponent) (x z : ℝ^2) : ℝ :=
     e.mixed * |streamVelocity poissonCorrector f x - streamVelocity poissonCorrector f z| +
     bn.finiteVelocityIncrement f x z
 
-/-- **The velocity envelope** of `|Ũ_f(x)|`, Part I (5.92), (5.95):
+/-- **The velocity envelope** of `|Ũ_f(x)|`, Part I (5.93), (5.96):
 `(C_f(x) E_* + C_ε̄,f(x))/ρ_f(x) + |U_{FM,f}|`-bound. -/
 def velocityEnvelope (bf : ForcingBudget) (f : VelocityComponent) (x : ℝ^2) : ℝ :=
   (bf.vorticityVelocity f x * energyThreshold + bf.poissonVelocity f x) / f.supWeight x +
     bn.finiteModeValue v e f x
 
+/-- Read the larger of the candidate and the physical price only on the observation domain. -/
+def pointFloor {ι : Type*} (raw price : ι → ℝ^2 → ℝ) (i : ι) (x : ℝ^2) : ℝ := by
+  classical exact if x ∈ quadrant then max (raw i x) (price i x) else raw i x
+
+/-- A valid input already pays for the observation and is unchanged everywhere. -/
+theorem pointFloor_eq {ι : Type*} {raw price : ι → ℝ^2 → ℝ}
+    (valid : ∀ i, ∀ x ∈ quadrant, price i x ≤ raw i x) : pointFloor raw price = raw := by
+  funext i x
+  by_cases hx : x ∈ quadrant
+  · simp [pointFloor, hx, max_eq_left (valid i x hx)]
+  · simp [pointFloor, hx]
+
+/-- Every observation includes its physical contribution. -/
+theorem le_pointFloor {ι : Type*} (raw price : ι → ℝ^2 → ℝ) (i : ι) {x : ℝ^2}
+    (hx : x ∈ quadrant) : price i x ≤ pointFloor raw price i x := by
+  simpa only [pointFloor, ite_eq_left hx] using le_max_right (raw i x) (price i x)
+
+/-- Pay for the gradient in the one-point forcing before taking any segment maximum. -/
+def withGradientFloor (bf : ForcingBudget) : ForcingBudget :=
+  { bf with
+    strainFreeGradient := pointFloor bf.strainFreeGradient
+      (fun k ↦ bn.velocityEnvelope v e bf (gradientComponent k)) }
+
+/-- Pay for the planar velocity before it enters either a product or a quotient. -/
+def withVelocityFloor (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) :
+    FiniteRankNonlinearBudget :=
+  { bw with
+    velocity := pointFloor bw.velocity (fun l ↦ bn.velocityEnvelope v e bf (planarComponent l)) }
+
+/-- A gradient table already covering the physical price is unchanged as a whole record. -/
+theorem withGradientFloor_eq (bf : ForcingBudget)
+    (paid : ∀ k, ∀ x ∈ quadrant, bn.velocityEnvelope v e bf (gradientComponent k) x ≤
+      bf.strainFreeGradient k x) : bn.withGradientFloor v e bf = bf := by
+  simp only [withGradientFloor, pointFloor_eq paid]
+
+/-- A valid planar table, including all its untested entries, survives completion. -/
+theorem withVelocityFloor_eq (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
+    (paid : ∀ l, ∀ x ∈ quadrant, bn.velocityEnvelope v e bf (planarComponent l) x ≤
+      bw.velocity l x) : bn.withVelocityFloor v e bf bw = bw := by
+  simp only [withVelocityFloor, pointFloor_eq paid]
+
 /-- The bound of `|δ(ψ₁ Ũ_g)|` for the gradient quantity `g = gradientComponent k`: the better of
 the endpoint values and the Hölder bound of `ψ₁ U_{A,g}` plus the product estimate of
 `ψ₁ U_{FM,g}`. -/
-def weightedGradientIncrement (bf : ForcingBudget) (k : Fin 3) (x z : ℝ^2) : ℝ :=
+def weightedGradientIncrement (fixed : PoissonLegPrice) (bf : ForcingBudget) (k : Fin 3)
+    (x z : ℝ^2) : ℝ :=
   min (bf.strainFreeGradient k x * holderWeight 0 x + bf.strainFreeGradient k z * holderWeight 0 z)
-    (remainderPathBound v e (gradientComponent k) x z +
+    (remainderPathBound v fixed (gradientComponent k) x z +
       productBound (bn.finiteModeIncrement v e (gradientComponent k) x z)
         (bn.finiteModeValue v e (gradientComponent k) x)
         (bn.finiteModeValue v e (gradientComponent k) z)
@@ -265,9 +375,9 @@ def weightedGradientIncrement (bf : ForcingBudget) (k : Fin 3) (x z : ℝ^2) : �
 
 /-- The bound of `|Ũ_g(x) - Ũ_g(z)|` for `g = gradientComponent k`: the endpoint values, or
 `δ(ψ₁ Ũ_g)/ψ₁(x) + |ψ₁ Ũ_g(z)| |ψ₁(x)⁻¹ - ψ₁(z)⁻¹|`. -/
-def gradientIncrement (bf : ForcingBudget) (k : Fin 3) (x z : ℝ^2) : ℝ :=
+def gradientIncrement (fixed : PoissonLegPrice) (bf : ForcingBudget) (k : Fin 3) (x z : ℝ^2) : ℝ :=
   min (bf.strainFreeGradient k x + bf.strainFreeGradient k z)
-    (bn.weightedGradientIncrement v e bf k x z / holderWeight 0 x +
+    (bn.weightedGradientIncrement v e fixed bf k x z / holderWeight 0 x +
       bf.strainFreeGradient k z * holderWeight 0 z *
         |(holderWeight 0 x)⁻¹ - (holderWeight 0 z)⁻¹|)
 
@@ -287,27 +397,29 @@ def velocityIncrementEnvelope (P : FrozenProfile) (bw : FiniteRankNonlinearBudge
 
 /-- **The stretching envelope** of `μ_{h,j} g_j |δ(N_{W₁,j} ψⱼ)|`, Part I (D.14c), with
 `|c - Ũ_x| ≤ a + |Ũ_x|`, `|3c + Ũ_x| ≤ 3a + |Ũ_x|` and the gradient tables and increments. -/
-def stretchEnvelope (P : FrozenProfile) (bf : ForcingBudget) (j : Fin 3) (x z : ℝ^2) : ℝ :=
+def stretchEnvelope (P : FrozenProfile) (bf : ForcingBudget) (j : Fin 3) (x z : ℝ^2)
+    (fixed : PoissonLegPrice := P.poissonLegPrice A) : ℝ :=
   ![P.strainBound * energyThreshold,
     (P.strainBound + bf.strainFreeGradient 0 x) * energyThreshold +
-        holderFactor 1 x z * bn.gradientIncrement v e bf 0 x z * holderValue 1 z +
+        holderFactor 1 x z * bn.gradientIncrement v e fixed bf 0 x z * holderValue 1 z +
       (holderFactor 1 x z / holderFactor 2 x z * bf.strainFreeGradient 1 x * energyThreshold +
-        holderFactor 1 x z * bn.gradientIncrement v e bf 1 x z * holderValue 2 z),
+        holderFactor 1 x z * bn.gradientIncrement v e fixed bf 1 x z * holderValue 2 z),
     (3 * P.strainBound + bf.strainFreeGradient 0 x) * energyThreshold +
-        holderFactor 2 x z * bn.gradientIncrement v e bf 0 x z * holderValue 2 z +
+        holderFactor 2 x z * bn.gradientIncrement v e fixed bf 0 x z * holderValue 2 z +
       (holderFactor 2 x z / holderFactor 1 x z * bf.strainFreeGradient 2 x * energyThreshold +
-        holderFactor 2 x z * bn.gradientIncrement v e bf 2 x z * holderValue 1 z)] j
+        holderFactor 2 x z * bn.gradientIncrement v e fixed bf 2 x z * holderValue 1 z)] j
 
 /-- The bound of `|δT_A|` for the strain-free transport rate `T_A = Ũ·∇ψⱼ/ψⱼ = T_{uA} + T_{uR}`:
 the better of the product estimate of `Ũ_l ∂_lψⱼ/ψⱼ` with the strain-free increments and of the
 factorized form `(ψ_u U_{A,l}) ∂_lψⱼ/(ψⱼ ψ_u) + U_{FM,l} ∂_lψⱼ/ψⱼ` of Supplementary material I
 (8.46). -/
-def transportRateIncrement (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (j : Fin 3)
+def transportRateIncrement (fixed : PoissonLegPrice) (bf : ForcingBudget)
+    (bw : FiniteRankNonlinearBudget) (j : Fin 3)
     (x z : ℝ^2) : ℝ :=
   min (∑ l, productBound (bn.strainFreeIncrement bw l x z) (bw.velocity l x) (bw.velocity l z)
       |weightRateCoefficient j l x - weightRateCoefficient j l z|
       |weightRateCoefficient j l x| |weightRateCoefficient j l z|)
-    (∑ l, (productBound (remainderPathBound v e (planarComponent l) x z)
+    (∑ l, (productBound (remainderPathBound v fixed (planarComponent l) x z)
         (bf.remainderValue (planarComponent l) x) (bf.remainderValue (planarComponent l) z)
         |remainderRateCoefficient j l x - remainderRateCoefficient j l z|
         |remainderRateCoefficient j l x| |remainderRateCoefficient j l z| +
@@ -322,10 +434,11 @@ def transportRateIncrement (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
 `(|T_A(x)| + a max_p |K_j(p)|) E_* + B_j δT_A R_j(z) + B_j a |δK_j| min_p R_j(p)`
 (Supplementary material I (8.49) with the smaller endpoint value). -/
 def transportEnvelope (P : FrozenProfile) (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
-    (j : Fin 3) (x z : ℝ^2) : ℝ :=
+    (j : Fin 3) (x z : ℝ^2)
+    (fixed : PoissonLegPrice := P.poissonLegPrice A) : ℝ :=
   (∑ l, bw.velocity l x * |weightRateCoefficient j l x| +
       P.strainBound * max |strainWeightRate j x| |strainWeightRate j z|) * energyThreshold +
-    holderFactor j x z * bn.transportRateIncrement v e bf bw j x z * holderValue j z +
+    holderFactor j x z * bn.transportRateIncrement v e fixed bf bw j x z * holderValue j z +
     holderFactor j x z * (P.strainBound * |strainWeightRate j x - strainWeightRate j z|) *
       min (holderValue j x) (holderValue j z)
 
@@ -338,7 +451,8 @@ def velocityFactorValue (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (j
     ![0, bf.strainFreeGradient 1 y, bf.strainFreeGradient 0 y] j * holderWeight 0 y]
 
 /-- The bounds of the increments of the velocity factors. -/
-def velocityFactorIncrement (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (j : Fin 3)
+def velocityFactorIncrement (fixed : PoissonLegPrice) (bf : ForcingBudget)
+    (bw : FiniteRankNonlinearBudget) (j : Fin 3)
     (x z : ℝ^2) : Fin 4 → ℝ :=
   ![productBound (bn.strainFreeIncrement bw 0 x z) (bw.velocity 0 x) (bw.velocity 0 z)
       |velocityHolderWeight x - velocityHolderWeight z| (velocityHolderWeight x)
@@ -346,10 +460,10 @@ def velocityFactorIncrement (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget
     productBound (bn.strainFreeIncrement bw 1 x z) (bw.velocity 1 x) (bw.velocity 1 z)
       |velocityHolderWeight x - velocityHolderWeight z| (velocityHolderWeight x)
       (velocityHolderWeight z),
-    ![0, bn.weightedGradientIncrement v e bf 0 x z,
-      bn.weightedGradientIncrement v e bf 2 x z] j,
-    ![0, bn.weightedGradientIncrement v e bf 1 x z,
-      bn.weightedGradientIncrement v e bf 0 x z] j]
+    ![0, bn.weightedGradientIncrement v e fixed bf 0 x z,
+      bn.weightedGradientIncrement v e fixed bf 2 x z] j,
+    ![0, bn.weightedGradientIncrement v e fixed bf 1 x z,
+      bn.weightedGradientIncrement v e fixed bf 0 x z] j]
 
 /-- The bounds of the state factors of `B_op(Ũ, Ŵ₂)ⱼ ψⱼ` at a point: `(ψⱼ/ψ_u) |∂ₓŴ₂ⱼ|`,
 `(ψⱼ/ψ_u) |∂ᵧŴ₂ⱼ|`, `(ψⱼ/ψ₁) |η̂₂|`, `|(0, -1, 1)ⱼ| (ψⱼ/ψ₁) |ξ̂₂|`, from the finite-rank tables. -/
@@ -383,65 +497,87 @@ def stateFactorIncrement (bw : FiniteRankNonlinearBudget) (j : Fin 3) (x z : ℝ
 /-- **The finite-rank envelope** of `μ_{h,j} gⱼ |δ(N_{Ŵ₂,j} ψⱼ)|`, Part I (D.14d)-(D.14e):
 `B_j (Σ_q productBound(velocity factor q, state factor q) + a δ(Ŵ_{2,M,j} ψⱼ))`. -/
 def finiteRankEnvelope (P : FrozenProfile) (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
-    (j : Fin 3) (x z : ℝ^2) : ℝ :=
+    (j : Fin 3) (x z : ℝ^2)
+    (fixed : PoissonLegPrice := P.poissonLegPrice A) : ℝ :=
   holderFactor j x z *
-    (∑ q, productBound (bn.velocityFactorIncrement v e bf bw j x z q)
+    (∑ q, productBound (bn.velocityFactorIncrement v e fixed bf bw j x z q)
         (velocityFactorValue bf bw j x q) (velocityFactorValue bf bw j z q)
         (bn.stateFactorIncrement bw j x z q) (stateFactorValue bw j x q)
         (stateFactorValue bw j z q) +
       P.strainBound * bn.strainFlowIncrement j x z)
 
+/-- Use the three analytic nonlinear costs and the componentwise velocity increment at the
+same ordered pair. Only the budget for the residual edge is independently supplied. -/
+def holderPieces (P : FrozenProfile) (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
+    (residual : Fin 3 → ℝ^2 → ℝ^2 → ℝ) : NonlinearHolderBudget where
+  transport j x z := bn.transportEnvelope v e P bf bw j x z
+  stretch j x z := bn.stretchEnvelope v e P bf j x z
+  finiteRank j x z := bn.finiteRankEnvelope v e P bf bw j x z
+  residualPair := residual
+  velocityIncrement x z := WithLp.toLp 2 fun axis ↦
+    max 0 (bn.velocityIncrementEnvelope P bw axis x z)
+
 end NonlinearTableBudget
 
-/-- **The certificates of the nonlinear tables.** The first four fields are bounds of time
-integrals of the approximate space-time solutions of the modes (coefficient-weighted with the
-budgets `c_m` of (5.88) at `E_*`; the targets are nonnegative): the velocity quantities of their
-streams at a point and at two points, the strain flow `Ŵ_{2,M}` at a point (the table
-`FiniteRankNonlinearBudget.strainFlow`) and its weighted difference at two points. The next two are
-segment maxima of tables. The remaining fields compare the stored tables of the forcing budget,
-the finite-rank budget and the nonlinear Hölder budget with the formulas of
-`NonlinearTableBudget`. Two-point fields are on ordered pairs of distinct points of the open
-quadrant. -/
-structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)
-    (v : VelocityBudget D.approx) (e : PoissonErrorBudget v) (st : SpaceTimeBudget D)
-    (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (bh : NonlinearHolderBudget)
+open PDE.Analysis.Approximation in
+open Classical in
+/-- Complete the quotient on the open quadrant using its fixed height and all stopped
+derivative prices on this coordinate ray. Outside the quadrant the candidate is untouched. -/
+def ForcingBudget.withRayPrice (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) :
+    ForcingBudget where
+  __ := bf
+  strainFreeRatio axis x :=
+    if x ∈ quadrant then
+      closedPrice (bf.strainFreeRatio axis x) (insert (bw.velocity axis x / x axis)
+        {p | RayAverageBound (fun t ↦ bf.strainFreeGradient 0 (PDE.coordinateLine axis x t))
+          (x axis) p})
+    else bf.strainFreeRatio axis x
+
+open PDE.Analysis.Approximation in
+/-- No minimizing mesh is needed to use the completed quotient. -/
+theorem ForcingBudget.closedRay_withRayPrice (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
+    (axis : Fin 2) {x : ℝ^2} (hx : x ∈ quadrant) : ClosedRayBound
+      (fun t ↦ bf.strainFreeGradient 0 (PDE.coordinateLine axis x t)) (x axis)
+      (bw.velocity axis x / x axis) ((bf.withRayPrice bw).strainFreeRatio axis x) := by
+  simpa only [withRayPrice, ite_eq_left hx] using closedRayBound_closedPrice
+    (fun t ↦ bf.strainFreeGradient 0 (PDE.coordinateLine axis x t)) (x axis)
+    (bw.velocity axis x / x axis) (bf.strainFreeRatio axis x)
+
+open PDE.Analysis.Approximation in
+/-- A raw entry which passes either old test is unchanged, including outside the test domain. -/
+theorem ForcingBudget.withRayPrice_eq (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
+    (paid : ∀ x ∈ quadrant, ∀ axis : Fin 2,
+      bw.velocity axis x / x axis ≤ bf.strainFreeRatio axis x ∨
+      RayAverageBound (fun t ↦ bf.strainFreeGradient 0 (PDE.coordinateLine axis x t))
+        (x axis) (bf.strainFreeRatio axis x)) : bf.withRayPrice bw = bf := by
+  classical
+  have eq : (bf.withRayPrice bw).strainFreeRatio = bf.strainFreeRatio := by
+    funext axis x
+    by_cases hx : x ∈ quadrant
+    · simp only [withRayPrice, ite_eq_left hx]
+      apply closedPrice_eq
+      intro value lower
+      apply ClosedRayBound.of_test (paid x hx axis) value
+      · exact lower (Set.mem_insert _ _)
+      · exact fun p hp ↦ lower (Set.mem_insert_of_mem _ hp)
+    · simp only [withRayPrice, ite_eq_right hx]
+  change { bf with strainFreeRatio := (bf.withRayPrice bw).strainFreeRatio } = bf
+  rw [eq]
+
+/-- The time integral of the one-point strain flow and the two segment maxima.
+The velocity and quotient allowances entering the regional tests are derived separately. -/
+structure NonlinearPointInputs (D : FiniteRankData)
+    (st : SpaceTimeBudget D)
+    (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
     (bn : NonlinearTableBudget) : Prop where
-  /-- At every point of the quadrant and for each velocity quantity `f`, the table `finiteVelocity`
-  is nonnegative and dominates the velocity of the finite-rank part:
-  `∑_m c_m E_* ∫₀^∞ |ũ_f(Ψ̂_m(τ))(x)| dτ`, the coefficient-weighted time integrals of the
-  strain-free velocity of the stream functions of the modes. This bounds the term `ũ(-Δφ̂^N)` of
-  `U_FM` in Part I (5.92a), with (5.84), (5.86) and (5.88). The paper prints no table. -/
-  finiteVelocity_ge : ∀ f, ∀ x ∈ quadrant,
-    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
-        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x| ≤
-      ENNReal.ofReal (bn.finiteVelocity f x) ∧ 0 ≤ bn.finiteVelocity f x
-  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table
-  `finiteVelocityIncrement` is nonnegative and dominates the same sum of time integrals for the
-  differences `ũ_f(Ψ̂_m(τ))(x) - ũ_f(Ψ̂_m(τ))(z)`. It bounds the increments of the term `ũ(-Δφ̂^N)`
-  of Part I (5.92a) in the two-point estimates (D.14). The paper prints no table. -/
-  finiteVelocityIncrement_ge : ∀ f, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
-    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
-        ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFreeVelocity (D.solutionStream m τ) f x -
-          strainFreeVelocity (D.solutionStream m τ) f z| ≤
-      ENNReal.ofReal (bn.finiteVelocityIncrement f x z) ∧ 0 ≤ bn.finiteVelocityIncrement f x z
   /-- At every point of the quadrant the table `strainFlow` is nonnegative and dominates
   `∑_m c_m E_* ∫₀^∞ |Ŵ_M(F̂_m(τ))ⱼ(x)| dτ`, the coefficient-weighted time integrals of the strain
   flow `cⱼ F - x ∂ₓF + y ∂ᵧF - D²ⱼF(0) f_{χ,j}`, `c = (1, 1, 3)`, of the modes. This bounds
-  `|Ŵ_{2,j,M}|` of Part I (5.109b), with (5.88) and (5.89). The paper prints no table. -/
+  `|Ŵ_{2,j,M}|` of Part I (5.110b), with (5.89) and (5.90). The paper prints no table. -/
   strainFlow_ge : ∀ j, ∀ x ∈ quadrant,
     ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
         ∫⁻ τ in Ioi 0, ENNReal.ofReal |strainFlowScalar j ((D.solution m τ).component j) x| ≤
       ENNReal.ofReal (bw.strainFlow j x) ∧ 0 ≤ bw.strainFlow j x
-  /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table
-  `strainFlowIncrement` is nonnegative and dominates the same sum of time integrals for the
-  differences of the strain flow of the modes times the Hölder weight `ψⱼ`. This bounds
-  `δ(ψⱼ Ŵ_{2,j,M})` in the second line of Part I (D.14d). The paper prints no table. -/
-  strainFlowIncrement_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
-    ∑ m, ENNReal.ofReal (st.coefficient m * energyThreshold) *
-        ∫⁻ τ in Ioi 0, ENNReal.ofReal
-          |strainFlowScalar j ((D.solution m τ).component j) x * holderWeight j x -
-            strainFlowScalar j ((D.solution m τ).component j) z * holderWeight j z| ≤
-      ENNReal.ofReal (bn.strainFlowIncrement j x z) ∧ 0 ≤ bn.strainFlowIncrement j x z
   /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table `gradientMax`
   bounds the three gradient tables of the combined velocity at every point of the segment from `x`
   to `z`. No equation of the paper: the increments of `Ũ` and `Ṽ` are bounded by the mean value
@@ -451,35 +587,48 @@ structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)
   /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the table `derivativeMax`
   bounds, at every point of the segment from `x` to `z`, `E_* ∑_m c_m` times the time-integrated
   derivative budgets of the modes of orders one and two: the bounds of `∇Ŵ₂` and `∇²Ŵ₂` of the
-  second line of Part I (5.89). The paper prints no table. -/
+  second line of Part I (5.90). The paper prints no table. -/
   derivativeMax_ge : ∀ j n, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     ∀ y ∈ segment ℝ x z,
       energyThreshold * ∑ m, st.coefficient m * st.derivative m j (![1, 2] n) y ≤
         bn.derivativeMax j n x z
+
+/-- For arbitrary, possibly scaled tables, also check the two local velocity envelopes. -/
+structure NonlinearEnvelopeInputs (P : FrozenProfile) (D : FiniteRankData)
+    (v : VelocityBudget D.approx) (e : PoissonErrorBudget v) (st : SpaceTimeBudget D)
+    (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget)
+    (bn : NonlinearTableBudget) : Prop
+    extends NonlinearPointInputs D st bf bw bn where
+  /-- On each axis, the physical full quotient fits every direct and stopped derivative price. -/
+  transportRatio_ge : ∀ x ∈ quadrant, ∀ axis : Fin 2, PDE.Analysis.Approximation.ClosedRayBound
+    (fun t ↦ P.strainBound + bf.strainFreeGradient 0 (PDE.coordinateLine axis x t)) (x axis)
+    (P.strainBound + bw.velocity axis x / x axis) (bf.transportRatio axis x)
+  /-- A fixed direct height and all stopped derivative prices dominate the physical quotient.
+  The nominal budget supplies this comparison by construction. -/
+  strainFreeRatio_ge : ∀ x ∈ quadrant, ∀ axis : Fin 2, PDE.Analysis.Approximation.ClosedRayBound
+    (fun t ↦ bf.strainFreeGradient 0 (PDE.coordinateLine axis x t)) (x axis)
+    (bw.velocity axis x / x axis) (bf.strainFreeRatio axis x)
   /-- At every point of the quadrant the tables of `|U_x - U_x(0)|`, `|V_x|` and `|U_y|` dominate
   the velocity envelope: the bound `(c_f E_* + C_ε̄,f)/ρ_f` of the remainder `U_A` and the bound of
   the finite-mode part `U_FM`, from the modes of the approximation with the bounds of their
-  functionals, the velocity of `ε̄₂` and the velocity of the finite-rank part. Part I (5.92) and
-  (5.95). The paper prints no table. -/
+  functionals, the velocity of `ε̄₂` and the velocity of the finite-rank part. Part I (5.93) and
+  (5.96). The paper prints no table. -/
   strainFreeGradient_ge : ∀ k, ∀ x ∈ quadrant,
     bn.velocityEnvelope v e bf (gradientComponent k) x ≤ bf.strainFreeGradient k x
   /-- At every point of the quadrant the tables of the strain-free velocity `|Ũ|` and `|Ṽ|` dominate
-  the same velocity envelope for `u` and `v`. Part I (5.92) and (5.95). The paper prints no
+  the same velocity envelope for `u` and `v`. Part I (5.93) and (5.96). The paper prints no
   table. -/
   velocity_ge : ∀ l, ∀ x ∈ quadrant,
     bn.velocityEnvelope v e bf (planarComponent l) x ≤ bw.velocity l x
-  /-- At every point of the quadrant the tables of `|U/x₁|` and `|V/x₂|` dominate the strain bound
-  `a = μ₆ E_* + |u_x(ε̄)(0)|` plus either the table of `|Ũ|` divided by `x₁` (of `|Ṽ|` divided by
-  `x₂`), or the table of `|Ũ_x|` at every point of the horizontal segment to the axis (of the
-  vertical segment to the boundary). These are the quantities `U/x`, `V/y` of Part I (5.114) and
-  (5.115). The paper prints `μ₆ = 61`, Part I (C.5), and no table. -/
-  transportRatio_ge : ∀ x ∈ quadrant,
-    (P.strainBound + bw.velocity 0 x / x 0 ≤ bf.transportRatio 0 x ∨
-        ∀ s ∈ Ioo (0 : ℝ) 1, P.strainBound + bf.strainFreeGradient 0 !₂[s * x 0, x 1] ≤
-          bf.transportRatio 0 x) ∧
-      (P.strainBound + bw.velocity 1 x / x 1 ≤ bf.transportRatio 1 x ∨
-        ∀ s ∈ Ioo (0 : ℝ) 1, P.strainBound + bf.strainFreeGradient 0 !₂[x 0, s * x 1] ≤
-          bf.transportRatio 1 x)
+
+/-- Point and envelope comparisons, followed by four checks for an arbitrary pair budget.
+The cylinder uses this general form for its scaled nominal budget. -/
+structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)
+    (v : VelocityBudget D.approx) (e : PoissonErrorBudget v) (st : SpaceTimeBudget D)
+    (bf : ForcingBudget) (bw : FiniteRankNonlinearBudget) (bh : NonlinearHolderBudget)
+    (bn : NonlinearTableBudget) : Prop where
+  /-- The pointwise and velocity envelope comparisons used by the two-point bounds. -/
+  toNonlinearEnvelopeInputs : NonlinearEnvelopeInputs P D v e st bf bw bn
   /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the tables of
   `|U(x) - U(z)|` and `|V(x) - V(z)|` dominate the bound of the strain-free increment plus
   `a |x_l - z_l|`. The increments enter the damping `d_{gᵢ,U}` of Part I (D.16); Supplementary
@@ -496,7 +645,7 @@ structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)
   /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the transport table
   dominates the bound of `μ_{h,j} |δ(T_{d,N}(ψⱼ) W₁ⱼ ψⱼ) gⱼ|`, with `T_{d,N}(ψⱼ)` split into the
   part of the linear strain `U_x(0)` and the part of the strain-free velocity. Part I (D.14b) and
-  (5.117); Supplementary material I, (8.48) and (8.49). The paper prints no table. -/
+  (5.118); Supplementary material I, (8.48) and (8.49). The paper prints no table. -/
   holderTransport_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     bn.transportEnvelope v e P bf bw j x z ≤ bh.transport j x z
   /-- For every ordered pair `x₁ ≤ z₁` of distinct points of the quadrant, the finite-rank table
@@ -505,5 +654,79 @@ structure NonlinearTableCertificates (P : FrozenProfile) (D : FiniteRankData)
   Part I (D.14d) and (D.14e); Supplementary material I, Section 8.5.3. The paper prints no table. -/
   holderFiniteRank_ge : ∀ j, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →
     bn.finiteRankEnvelope v e P bf bw j x z ≤ bh.finiteRank j x z
+
+variable {P : FrozenProfile} {D : FiniteRankData} {v : VelocityBudget D.approx}
+  {e : PoissonErrorBudget v} {st : SpaceTimeBudget D} {bf : ForcingBudget}
+  {bw : FiniteRankNonlinearBudget} {bn : NonlinearTableBudget} {raw : NonlinearHolderBudget}
+
+/-- The nominal pair prices satisfy all four individual comparisons needed by the trajectory
+estimates. The independent checks are unchanged. -/
+theorem NonlinearEnvelopeInputs.holderPieces (checked : NonlinearEnvelopeInputs P D v e st bf bw bn)
+    (residual : Fin 3 → ℝ^2 → ℝ^2 → ℝ) :
+    NonlinearTableCertificates P D v e st bf bw (bn.holderPieces v e P bf bw residual) bn where
+  toNonlinearEnvelopeInputs := checked
+  velocityIncrement_ge _ _ _ _ _ _ _ := le_max_right _ _
+  holderStretch_ge _ _ _ _ _ _ _ := le_rfl
+  holderTransport_ge _ _ _ _ _ _ _ := le_rfl
+  holderFiniteRank_ge _ _ _ _ _ _ _ := le_rfl
+
+/-- Every old allocation covers the nominal total at the same pair, for each component.
+The gap modulus is monotone in the magnitudes of the velocity increments. -/
+theorem NonlinearTableCertificates.holderPieces_bound_le
+    (old : NonlinearTableCertificates P D v e st bf bw raw bn) (j : Fin 3) {x z : ℝ^2}
+    (hx : x ∈ quadrant) (hz : z ∈ quadrant) (order : x 0 ≤ z 0) (distinct : x ≠ z) :
+    (bn.holderPieces v e P bf bw raw.residualPair).bound j x z ≤ raw.bound j x z := by
+  let pieces := bn.holderPieces v e P bf bw raw.residualPair
+  let magnitudes : ℝ^2 := WithLp.toLp 2 fun axis ↦ |raw.velocityIncrement x z axis|
+  have coordinate (axis : Fin 2) : |pieces.velocityIncrement x z axis| ≤ magnitudes axis := by
+    change |max 0 (bn.velocityIncrementEnvelope P bw axis x z)| ≤ |raw.velocityIncrement x z axis|
+    rw [abs_of_nonneg (le_max_left _ _)]
+    exact max_le (abs_nonneg _) ((old.velocityIncrement_ge x hx z hz order distinct axis).trans
+      (le_abs_self _))
+  have gap := holderGapRateModulus_le_of_abs_le j (x - z) (coordinate 0) (coordinate 1)
+  have paid : holderGapRateModulus j (x - z) (pieces.velocityIncrement x z) ≤
+      holderGapRateModulus j (x - z) (raw.velocityIncrement x z) := by
+    simpa [holderGapRateModulus, magnitudes] using gap
+  exact add_le_add (add_le_add (old.holderTransport_ge j x hx z hz order distinct)
+    (mul_le_mul_of_nonneg_right paid energyThreshold_nonneg)) (add_le_add_left
+      (add_le_add (old.holderStretch_ge j x hx z hz order distinct)
+        (old.holderFiniteRank_ge j x hx z hz order distinct)) _)
+
+section
+
+variable {P : FrozenProfile} {D : FiniteRankData} {v : VelocityBudget D.approx}
+  {e : PoissonErrorBudget v} {st : SpaceTimeBudget D} {bf : ForcingBudget}
+  {bw : FiniteRankNonlinearBudget} {bh : NonlinearHolderBudget} {bn : NonlinearTableBudget}
+  (self : NonlinearTableCertificates P D v e st bf bw bh bn)
+
+@[inherit_doc NonlinearEnvelopeInputs.strainFreeGradient_ge]
+abbrev NonlinearTableCertificates.strainFreeGradient_ge :=
+  self.toNonlinearEnvelopeInputs.strainFreeGradient_ge
+
+@[inherit_doc NonlinearEnvelopeInputs.strainFreeRatio_ge]
+abbrev NonlinearTableCertificates.strainFreeRatio_ge :=
+  self.toNonlinearEnvelopeInputs.strainFreeRatio_ge
+
+@[inherit_doc NonlinearEnvelopeInputs.transportRatio_ge]
+abbrev NonlinearTableCertificates.transportRatio_ge :=
+  self.toNonlinearEnvelopeInputs.transportRatio_ge
+
+@[inherit_doc NonlinearEnvelopeInputs.velocity_ge]
+abbrev NonlinearTableCertificates.velocity_ge :=
+  self.toNonlinearEnvelopeInputs.velocity_ge
+
+@[inherit_doc NonlinearPointInputs.strainFlow_ge]
+abbrev NonlinearTableCertificates.strainFlow_ge :=
+  self.toNonlinearEnvelopeInputs.toNonlinearPointInputs.strainFlow_ge
+
+@[inherit_doc NonlinearPointInputs.gradientMax_ge]
+abbrev NonlinearTableCertificates.gradientMax_ge :=
+  self.toNonlinearEnvelopeInputs.toNonlinearPointInputs.gradientMax_ge
+
+@[inherit_doc NonlinearPointInputs.derivativeMax_ge]
+abbrev NonlinearTableCertificates.derivativeMax_ge :=
+  self.toNonlinearEnvelopeInputs.toNonlinearPointInputs.derivativeMax_ge
+
+end
 
 end Boussinesq.BoundaryBlowup

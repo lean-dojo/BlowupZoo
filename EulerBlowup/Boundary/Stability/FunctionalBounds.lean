@@ -26,7 +26,7 @@ outline, the existence of the split; questions `bb-steps` and `bb-euler`).
 
 ## The idea
 
-The estimates (6.42) and (6.106) of Part I bound the main source `Ω` of (6.40) in the norm `X₁`
+The estimates (6.42) and (6.107) of Part I bound the main source `Ω` of (6.40) in the norm `X₁`
 and the strain `u_x(0)` of the rescaled stream of a source `ω` by `‖ω‖_{X₁}`, `‖w₂ ω‖_{X₁}`
 (`w₂ = |x|²/(1 + |x|²)`) and `sup |ω(y)|/|y|`, with constants that do not depend on the scale or
 the support size once `C_l(1 + S) < ν`. This module turns them into bounds by finitely many
@@ -39,7 +39,7 @@ bounded by the size of the jet:
   with (6.42) and the bound (4.65) of the velocity functionals, the velocity functionals of its
   main source are `≲ η`;
 * for an odd `C¹` source vanishing at the origin, `w₂ ω` is a small jet of size `≲ sup ‖Dω‖`;
-  with (6.106), the strain of its rescaled stream is `≲ sup ‖Dω‖`. No jet of `ω` needs to
+  with (6.107), the strain of its rescaled stream is `≲ sup ‖Dω‖`. No jet of `ω` needs to
   vanish.
 
 ## Main results
@@ -56,7 +56,8 @@ bounded by the size of the jet:
   `max(cᵢ, 0) K (32 + 2 ρ^{1/4} (1 + ρ)) η` (all supported rescaled streams with
   `C_l(1 + S) < ν`, all approximations with the velocity certificates).
 * `isSmallJet_weight_mul`: `|ω(y)| ≤ η |y|` and `w₂ ω` is a small jet with bound
-  `4 (1 + ρ^{13/4}) η` (all odd `C¹` sources with `‖Dω‖ ≤ η` on the disc of radius `ρ`).
+  `4 (1 + ρ^{13/4}) η` (all odd `C¹` sources with `‖Dω‖ ≤ η` on the closed half-disc of radius
+  `ρ`).
 * `exists_abs_rescaledStrain_le_of_fderiv`: `|u_x(Ψ)(0)| ≤ K (1 + ρ^{13/4}) η` for the rescaled
   stream of such a source (all supported rescaled streams with `C_l(1 + S) < ν`).
 
@@ -81,7 +82,7 @@ certificates are a hypothesis of the two statements about the velocity functiona
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.65), (6.33), (6.42), (6.106).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.65), (6.33), (6.42), (6.107).
 -/
 
 @[expose] public noncomputable section
@@ -316,23 +317,28 @@ private theorem weight_le (x : ℝ^2) : ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) ≤ ‖x
 
 /-- **`w₂ ω` is a small jet for an odd `C¹` source**: if `ω` is `C¹`, odd in `x₀` on the closed
 upper half-plane, vanishes there outside the disc of radius `ρ ≥ 1` and has `‖Dω‖ ≤ η` on the
-closed disc of radius `ρ`, then `|ω(y)| ≤ η |y|` on the closed upper half-plane and `w₂ ω` is a
-small jet with bound `4 (1 + ρ^{13/4}) η`. -/
+closed half-disc of radius `ρ`, then `|ω(y)| ≤ η |y|` on the closed upper half-plane and `w₂ ω`
+is a small jet with bound `4 (1 + ρ^{13/4}) η`. -/
 theorem isSmallJet_weight_mul {d : ℝ^2 → ℝ} {ρ η : ℝ} (hρ : 1 ≤ ρ) (hη : 0 ≤ η)
     (hd : ContDiff ℝ 1 d) (hodd : IsTangentiallyOdd d)
     (hsupp : ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ → d x = 0)
-    (hbd : ∀ y ∈ closedBall (0 : ℝ^2) ρ, ‖fderiv ℝ d y‖ ≤ η) :
+    (hbd : ∀ y ∈ closedBall (0 : ℝ^2) ρ, 0 ≤ y 1 → ‖fderiv ℝ d y‖ ≤ η) :
     (∀ y : ℝ^2, 0 ≤ y 1 → |d y| ≤ η * ‖y‖) ∧
       IsSmallJet (1 / 4) (4 * (1 + ρ ^ (13 / 4 : ℝ)) * η)
         (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * d x) := by
   have hdd : ∀ y, DifferentiableAt ℝ d y := fun y ↦ (hd.differentiable (by norm_num)) y
   have h00 : d 0 = 0 := hodd.apply_eq_zero (x := 0) (by simp) (by simp)
+  have hconv : Convex ℝ (closedBall (0 : ℝ^2) ρ ∩ {y | 0 ≤ y 1}) :=
+    (convex_closedBall _ _).inter
+      (convex_halfSpace_ge (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).isLinear 0)
   have hlin : ∀ y : ℝ^2, 0 ≤ y 1 → |d y| ≤ η * ‖y‖ := by
     intro y hy
     rcases le_or_gt ‖y‖ ρ with hyρ | hyρ
-    · have h := (convex_closedBall (0 : ℝ^2) ρ).norm_image_sub_le_of_norm_fderiv_le
-        (fun z _ ↦ hdd z) hbd (mem_closedBall_self (by linarith))
-        (by rw [mem_closedBall, dist_zero_right]; exact hyρ)
+    · have h := hconv.norm_image_sub_le_of_norm_fderiv_le
+        (fun z _ ↦ hdd z)
+        (fun z (hz : z ∈ closedBall (0 : ℝ^2) ρ ∩ {y : ℝ^2 | 0 ≤ y 1}) ↦ hbd z hz.1 hz.2)
+        ⟨mem_closedBall_self (by linarith), by simp⟩
+        ⟨by rw [mem_closedBall, dist_zero_right]; exact hyρ, hy⟩
       rwa [h00, sub_zero, sub_zero, Real.norm_eq_abs] at h
     · rw [hsupp y hy hyρ, abs_zero]
       positivity
@@ -349,7 +355,7 @@ theorem isSmallJet_weight_mul {d : ℝ^2 → ℝ} {ρ η : ℝ} (hρ : 1 ≤ ρ)
         rw [mem_closedBall, dist_zero_right]
         exact hxρ
       have hdx := hlin x hx1.le
-      have hDd := hbd x hxB
+      have hDd := hbd x hxB hx1.le
       have hfd : fderiv ℝ (fun y ↦ ‖y‖ ^ 2 / (1 + ‖y‖ ^ 2) * d y) x =
           (‖x‖ ^ 2 / (1 + ‖x‖ ^ 2)) • fderiv ℝ d x +
             d x • fderiv ℝ (fun y : ℝ^2 ↦ ‖y‖ ^ 2 / (1 + ‖y‖ ^ 2)) x :=
@@ -405,8 +411,8 @@ theorem isSmallJet_weight_mul {d : ℝ^2 → ℝ} {ρ η : ℝ} (hρ : 1 ≤ ρ)
 that, for every rescaled stream `Ψ` of `d` with support size `S` and `C_l(1 + S) < ν`, if `d` is
 `C¹`, vanishes on the closed upper half-plane outside the disc of radius `ρ ≥ 1` and has
 `‖Dd‖ ≤ η` on the closed disc of radius `ρ`, then `|u_x(Ψ)(0)| ≤ K (1 + ρ^{13/4}) η`, by
-(6.106). It is used with the bound of the velocity functionals in `ScaleContinuity.lean`. Proof:
-`w₂ d` is a small jet of size `≲ η` and `|d(y)| ≤ η |y|`, the two inputs of (6.106). -/
+(6.107). It is used with the bound of the velocity functionals in `ScaleContinuity.lean`. Proof:
+`w₂ d` is a small jet of size `≲ η` and `|d(y)| ≤ η |y|`, the two inputs of (6.107). -/
 theorem exists_abs_rescaledStrain_le_of_fderiv :
     ∃ ν K : ℝ, 0 < ν ∧ 0 ≤ K ∧ ∀ ⦃c S ρ η : ℝ⦄ ⦃d Ψ : ℝ^2 → ℝ⦄,
       IsSupportedRescaledStream c S d Ψ → c * (1 + S) < ν → 1 ≤ ρ → 0 ≤ η →
@@ -417,7 +423,7 @@ theorem exists_abs_rescaledStrain_le_of_fderiv :
   have hK := sourceJetConstant_nonneg
   refine ⟨ν, C * (4 * sourceJetConstant + 1), hν, by positivity,
     fun c S ρ η d Ψ hS hcS hρ hη hd hsupp hbd ↦ ?_⟩
-  obtain ⟨hlin, hsj⟩ := isSmallJet_weight_mul hρ hη hd hS.odd hsupp hbd
+  obtain ⟨hlin, hsj⟩ := isSmallJet_weight_mul hρ hη hd hS.odd hsupp fun y hy _ ↦ hbd y hy
   have hρ0 : 0 ≤ ρ ^ (13 / 4 : ℝ) := by positivity
   set M := sourceJetConstant * (4 * (1 + ρ ^ (13 / 4 : ℝ)) * η) + η with hM
   have hsn : sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * d x) ≤ ENNReal.ofReal M :=

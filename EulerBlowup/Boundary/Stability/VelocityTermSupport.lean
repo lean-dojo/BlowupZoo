@@ -48,7 +48,7 @@ difference vanishes.
 `velocityTermDifference` is defined in `ForcingComparison.lean`, the ranges `nonlinearRange`
 and the cutoff `nonlinearCutoff` in `BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean`.
 The Duhamel sums vanish beyond the support of the modes by
-`Certificates.duhamelSum_component_eq_zero_of_lt_norm` (`JetIdentity.lean`).
+`Certificates.duhamelSum_component_eq_zero_of_lt_norm` (`FiniteRankVorticity.lean`).
 
 `FiniteRankVelocityComparison.lean`, `FiniteRankVelocityFar.lean`,
 `StrainForcingComparison.lean` and `TwoPointTendency.lean` use the vanishing, and
@@ -61,7 +61,7 @@ Nothing in this module.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.18), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.18), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section

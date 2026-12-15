@@ -17,12 +17,12 @@ public import EulerBlowup.Boundary.Velocity.RescaledVelocityHolderComparison
 public import EulerBlowup.Boundary.Stability.StrainScalars
 
 /-!
-# The comparisons of the inner estimates of 3D Euler with the Boussinesq estimates
+# Comparing the inner wall estimates with the planar estimates
 
 ## Motivation
 
-The equations of `W₁` for 3D Euler are the Boussinesq equations with every term changed a
-little. Which differences must be small, in which norms, and under which assumptions on the
+The equation for `W₁` in wall coordinates has error terms relative to the planar evolution.
+Which differences must be small, in which norms, and under which assumptions on the
 solution, for the Boussinesq energy estimate to carry over? This module states them as one
 structure and proves those that follow directly from the velocity estimates (step 4 of the Euler
 outline, Part I, Sections 6.4.4-6.4.9; questions `bb-steps` and `bb-euler`).
@@ -114,17 +114,16 @@ Under the bootstrap premise (`Ŵ₂`):
   velocity of every half-plane stream of `ω`, in the two forms on the same domains.
 * `farXi` (Section 6.4.8): beyond `|x| = ν/2`, the coupling of `η` to `ξ` through the velocity
   of `W` and of the profile: `ρ₂ (|v_x| + |v̄_x|) (|ξ₁| + |∂ᵧθ̄₀|) ≤ K σ` for `ρ₂ = φ₂, φ_{g,2}`.
-  Part I, Section 6.4.8 uses `ρ_{3,m} ≳ |x|^{1/4}`, which is false for `ρ_{3,m} = p₆₅ |x|^{1/7}`;
-  the argument closes with the exponent `1/7` (`decayWeight_one_le_farWeight`, `farWeight_ge`),
-  since `1/7 > 1/32`.
+  Part I, Section 6.4.8 uses `ρ_{3,m} ≳ |x|^{1/7}` in the version of 9 December 2026; the argument
+  closes with the exponent `1/7` (`decayWeight_one_le_farWeight`, `farWeight_ge`), since
+  `1/7 > 1/32`.
 
 The fields proved in this module, each with `K` and `ν₁` chosen before `ν`, `δ`, `S` and `t`
 (all profiles with `P.Spec`, all data and budgets with the bundle):
 * `exists_remainderComparisons`: `source`, `linearModes` and `remainderStrain`.
-* `exists_strainComparison`: `strain`, with the vorticity budgets of the modes.
+* `exists_strainComparison`: `strain`.
 * `exists_remainderVelocityComparison`: `remainderVelocity`, for `γ ≤ 1/32`.
-* `exists_perturbationVelocityComparison`: `perturbationVelocity`, for `γ ≤ 1/32`, with the
-  vorticity budgets of the modes.
+* `exists_perturbationVelocityComparison`: `perturbationVelocity`, for `γ ≤ 1/32`.
 * `exists_profileVelocityComparison`: `profileVelocity`, for `γ ≤ 1/32`.
 * `exists_remainderVelocityHolderComparison`: `remainderVelocityHolder`.
 
@@ -132,10 +131,10 @@ The fields proved in this module, each with `K` and `ν₁` chosen before `ν`, 
 
 The module uses the histories of `SplitHistory.lean`, the velocity estimates of the folder
 `Velocity`, the bounds of the finite-rank part of `FiniteRankBounds.lean` and the weighted class
-of the vorticity of `FiniteRankVorticity.lean`. The other fields are proved in their own
-modules: `lower` in `LowerComparison.lean` (`exists_lowerComparisons`), `residual` in
-`ResidualEstimate.lean` (`exists_residualComparison`), `coupling` in `CouplingEstimate.lean`
-(`exists_couplingComparison`), `finiteRank` in `FiniteRankEstimate.lean`
+of the vorticity of `FiniteRankVorticity.lean` and `FiniteRankVorticityBound.lean`. The other fields
+are proved in their own modules: `lower` in `LowerComparison.lean` (`exists_lowerComparisons`),
+`residual` in `ResidualEstimate.lean` (`exists_residualComparison`), `coupling` in
+`CouplingEstimate.lean` (`exists_couplingComparison`), `finiteRank` in `FiniteRankEstimate.lean`
 (`exists_finiteRankComparison`), `farXi` in `FarCouplingComparison.lean`
 (`exists_farXiComparison`), `modeSource` in `ModeSourceComparison.lean`
 (`exists_modeSourceComparison`), `profileVelocityHolder` in `ProfileVelocityHolder.lean` and
@@ -147,13 +146,13 @@ forcing bounds of the components (`OnePointBounds.lean`, `TwoPointBounds.lean`,
 ## What stays open
 
 This module proves six of the sixteen fields; the structure is otherwise a list of statements.
-With the other modules every field is proved (`exists_innerComparisons`), from `P.Spec`, the
-bundle and the vorticity budgets of the modes. The constants are not computed.
+With the other modules every field is proved (`exists_innerComparisons`), from `P.Spec` and the
+bundle. The constants are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.3-6.4.9, (6.40)-(6.49),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.3-6.4.9, (6.40)-(6.49),
   (6.62), (6.73)-(6.92).
 -/
 
@@ -333,7 +332,7 @@ structure IsComparisonTime (ν₂ δ t : ℝ) : Prop where
 /-- **The times of the comparisons that involve the modes**: the premise of
 `BootstrapEstimates.inner` at `t`: a bootstrap history, `t ∈ [0, T₀]`, the running maximum of
 `E_{4,m}` below `E_*` at `t`, and the nonlinear-mode bounds `|a^E_nl,k| < γ_k E_*` on `[0, t]`
-with the coefficients `γ_k` of (5.83), which are numbers of the budgets. -/
+with the coefficients `γ_k` of (5.84), which are numbers of the budgets. -/
 structure IsBootstrapTime (B : Budgets D) (ν₂ δ t : ℝ) : Prop where
   /-- The history is a bootstrap history. -/
   history : S.IsBootstrapHistory P D χ ν ν₂ δ
@@ -514,7 +513,7 @@ theorem decayWeight_one_le_farWeight {x : ℝ^2} (h1 : 1 ≤ ‖x‖) :
   have e4 := mono (1 / 7) growExponent hα
   have e5 := mono (1 / 4) growExponent hα4
   have hψ' : 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) ≤ holderWeight 0 x := by
-    rw [hψ]; have := hpos (-2); have := hpos (-1); linarith
+    rw [hψ]; have := hpos (-2); have := hpos (-(1 / 2)); linarith
   have hin : |x 0| ^ (-(1 / 2) : ℝ) *
       (42 / 100 * (917 / 1000) * ‖x‖ ^ (-(5 / 2) : ℝ) +
         144 / 1000 * (917 / 1000) * ‖x‖ ^ (-(3 / 2) : ℝ) +
@@ -546,8 +545,8 @@ theorem decayWeight_one_le_farWeight {x : ℝ^2} (h1 : 1 ≤ ‖x‖) :
   rw [hg, hd]; linarith
 
 /-- **The far weights of `ξ` grow at least like `|x|^{1/7}`** beyond the unit disc: `p₉₂ |x|^{1/7}`
-is below `p₆₅ |x|^{1/7}` and below `p₉₂ |x|^{α_{g,n}}`. This is the bound that replaces
-`ρ_{3,m} ≳ |x|^{1/4}` of Part I, Section 6.4.8, which fails for `ρ_{3,m} = p₆₅ |x|^{1/7}`. -/
+is below `p₆₅ |x|^{1/7}` and below `p₉₂ |x|^{α_{g,n}}`. This is the bound
+`ρ_{3,m} ≳ |x|^{1/7}` of Part I, Section 6.4.8, as the version of 9 December 2026 prints it. -/
 theorem farWeight_ge {x : ℝ^2} (h1 : 1 ≤ ‖x‖) (j : Fin 2) :
     (growCoeff 2 1 : ℝ) * ‖x‖ ^ (1 / 7 : ℝ) ≤ farWeight j x := by
   have hr : 0 ≤ ‖x‖ ^ (1 / 7 : ℝ) := Real.rpow_nonneg (norm_nonneg _) _
@@ -608,38 +607,35 @@ theorem exists_remainderComparisons (hP : P.Spec) (C : Certificates P D B) {χ :
 `ν₁` on (`FiniteRankVorticityBound`), under the bootstrap premise on `[0, t]` with the
 nonlinear-mode bounds of the budgets, `E_{4,m}(t) ≤ E_*`, `‖w₂ ω̂₂(t)‖_{X₁} ≤ C_V` and
 `|ω̂₂(t, y)| ≤ C_V |y|`:
-the premise (6.91) on `[0, t)` follows from `|a^E_nl,k| < γ_k E_*`, `γ_k ≤ (5, 10, 10)_k μ₆`. -/
-theorem SplitHistory.IsBootstrapTime.finiteRankPart_omega_le (C : Certificates P D B)
-    {χ : ℝ → ℝ} {ν₂ CV ν₁ ν δ t : ℝ} {S : SplitHistory}
-    (hFV : FiniteRankVorticityBound P D χ ν₂ CV ν₁) (hν : ν₁ ≤ ν) (hδ : δ ≤ ν₁⁻¹)
+the premise (6.91) on `[0, t)` is the bound `|a^E_nl,k| < γ_k E_*` of the bootstrap time. -/
+theorem SplitHistory.IsBootstrapTime.finiteRankPart_omega_le {χ : ℝ → ℝ} {ν₂ CV ν₁ ν δ t : ℝ}
+    {S : SplitHistory}
+    (hFV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁) (hν : ν₁ ≤ ν) (hδ : δ ≤ ν₁⁻¹)
     (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) :
     S.energy P χ ν t ≤ ENNReal.ofReal energyThreshold ∧
       sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * (S.finiteRankPart P D χ ν t).omega x) ≤
         ENNReal.ofReal CV ∧
       ∀ y : ℝ^2, 0 < y 1 → |(S.finiteRankPart P D χ ν t).omega y| ≤ CV * ‖y‖ := by
-  have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
-    intro s hs k
-    refine (ht.nonlinear_lt s (Ico_subset_Icc_self hs) k).trans_le ?_
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    simpa [nonlinearModeBound] using h
+  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k :=
+    fun s hs k ↦ ht.nonlinear_lt s (Ico_subset_Icc_self hs) k
   exact ⟨(le_iSup₂ (f := fun s (_ : s ∈ Icc 0 t) ↦ S.energy P χ ν s) t
       ⟨ht.mem.1, le_rfl⟩).trans ht.energy_lt.le,
     hFV ν hν δ hδ S ht.history.toIsSupportedHistory t ht.mem ht.energy_lt hmode⟩
 
-/-- **The field `strain` of `InnerComparisons`**, Part I (6.43), (6.69) and (6.92): from `P.Spec`,
-the certificate bundle and the vorticity budgets of the modes, under the bootstrap premise on
+/-- **The field `strain` of `InnerComparisons`**, Part I (6.43), (6.69) and (6.92): from `P.Spec`
+and the certificate bundle, under the bootstrap premise on
 `[0, t]` the rate `u_x(φ)(0)` of the 3D velocity of the perturbation is within `K (δ + ν^{-γ})`
 of its strain functional `c_ω(ω)`. The modes enter through the weighted class of `ω̂₂`
 (`finiteRankVorticityBound_of_certificates`, `IsBootstrapTime.finiteRankPart_omega_le`). -/
-theorem exists_strainComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
+theorem exists_strainComparison (hP : P.Spec) (C : Certificates P D B)
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         |rescaledStrain (S.scale t) (S.stream t) - strainAtOrigin (S.perturbation P χ ν t).omega| ≤
           K * (δ + ν ^ (-γ)) := by
   obtain ⟨νF, CF, hνF, hCF, hstr⟩ := exists_abs_rescaledStrain_perturbation_le (D := D) hP
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 1 (4 / νF)) (le_max_left _ _)
   have hν₁1 : 1 ≤ ν₁ := (le_max_left _ _).trans hν₁
   set K := 2 * CF * perturbationClassBound CV with hKdef
@@ -651,7 +647,7 @@ theorem exists_strainComparison (hP : P.Spec) (C : Certificates P D B) {b : D.Mo
     calc δ ≤ ν₁⁻¹ := hδ
       _ ≤ (4 / νF)⁻¹ := inv_anti₀ (by positivity) ((le_max_right _ _).trans hν₁)
       _ = νF / 4 := h4
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   refine (hstr ht.history.toIsSupportedHistory hν1 hδF ht.mem hEt hV₁ hV₂).trans ?_
   exact mul_le_mul_add_rpow hK0 (zero_le_one.trans hν1)
 
@@ -750,16 +746,15 @@ theorem exists_remainderVelocityComparison (hP : P.Spec) (C : Certificates P D B
     _ = _ := by ring
 
 /-- **The field `perturbationVelocity` of `InnerComparisons`**, Part I, Section 6.4.9: from
-`P.Spec`, the certificate bundle and the vorticity budgets of the modes, for `γ ≤ 1/32`, under the
-bootstrap premise on `[0, t]` the 3D velocity of the perturbation is `K (δ + ν^{-γ})`-close to the
-planar velocity of every half-plane stream of `ω` at every point of the quadrant inside
-`|x| < R₄`. The perturbation is in the weighted class `‖w₂ ω‖_{X₁} ≲ 1`, `|ω(y)| ≲ |y|`
-(`perturbation_omega_mem_weighted`, `IsBootstrapTime.finiteRankPart_omega_le`), supported in
-`|x| ≤ 2 S(t)`, and `exists_rescaledVelocity_sub_planarStreamVelocity_le_of_mul` gives
+`P.Spec` and the certificate bundle, for `γ ≤ 1/32`, under the bootstrap premise on `[0, t]` the 3D
+velocity of the perturbation is `K (δ + ν^{-γ})`-close to the planar velocity of every half-plane
+stream of `ω` at every point of the quadrant inside `|x| < R₄`. The perturbation is in the weighted
+class `‖w₂ ω‖_{X₁} ≲ 1`, `|ω(y)| ≲ |y|` (`perturbation_omega_mem_weighted`,
+`IsBootstrapTime.finiteRankPart_omega_le`), supported in `|x| ≤ 2 S(t)`, and
+`exists_rescaledVelocity_sub_planarStreamVelocity_le_of_mul` gives
 `O(C_l S(t) + C_l |x| ⟨x⟩^{-1/32})`, bounded as for `remainderVelocity`. -/
 theorem exists_perturbationVelocityComparison (hP : P.Spec) (C : Certificates P D B)
-    {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ γ : ℝ}
-    (hγ : γ ≤ 1 / 32) :
+    {χ : ℝ → ℝ} {ν₂ γ : ℝ} (hγ : γ ≤ 1 / 32) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),
       S.IsBootstrapTime P D χ ν B ν₂ δ t →
         ∀ ψ, IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ →
@@ -767,7 +762,7 @@ theorem exists_perturbationVelocityComparison (hP : P.Spec) (C : Certificates P 
           IsVelocityClose (rescaledVelocity (S.scale t) (S.stream t)) (planarStreamVelocity ψ)
             (K * (δ + ν ^ (-γ))) x := by
   obtain ⟨νv, Cv, hνv, hCv, hcmp⟩ := exists_rescaledVelocity_sub_planarStreamVelocity_le_of_mul
-  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁, hν₁, hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := max 1 (2 / νv)) (le_max_left _ _)
   have hν₁1 : 1 ≤ ν₁ := (le_max_left _ _).trans hν₁
   set M := perturbationClassBound CV with hMdef
@@ -780,7 +775,7 @@ theorem exists_perturbationVelocityComparison (hP : P.Spec) (C : Certificates P 
     have h := hδ.trans (inv_anti₀ (by positivity) ((le_max_right _ _).trans hν₁))
     rw [inv_div, le_div_iff₀ (by positivity)] at h
     linarith
-  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le C hFV hν hδ
+  obtain ⟨hEt, hV₁, hV₂⟩ := ht.finiteRankPart_omega_le hFV hν hδ
   obtain ⟨hwX, hwL⟩ := hS.perturbation_omega_mem_weighted hP ht.mem hEt hV₁ hV₂
   have hIS := hS.isSupportedRescaledStream_perturbation hP hν0 ht.mem
   set c := S.scale t with hcdef

@@ -116,7 +116,7 @@ bound `𝓡`.
 ## References
 
 Chen and Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with
-smooth data I: Analysis*, arXiv:2210.07191v4, (4.16)-(4.21) and the footnote on the stopping
+smooth data I: Analysis*, arXiv:2210.07191, (4.16)-(4.21) and the footnote on the stopping
 jump; *II: Rigorous Numerics*, arXiv:2305.05660v3, (3.35)-(3.36).
 -/
 
@@ -207,16 +207,17 @@ def residualOperator (P : FrozenProfile) (D : FiniteRankData) (a : D.Mode → �
   ∑ m, D.residualTerm P a m t
 
 /-- For the coefficients of the split, the finite-rank forcing is
-`c_ω(ω₁) f̄_{c_ω} + ∑ᵢ aᵢ(ω₁) F̄ᵢ + ∑_k a_{nl,k}(W) F̄_{χ,k}`, that is
-`𝓚₁(W₁) + 𝓚₂(W₁) + NF(W)`. `FrozenProfile.Spec.finiteRankRemainderDeriv_eq` uses it to recognise
-the finite-rank terms in the equation of `W₁`. Proof: the sum over the modes, written out for the
-strain mode, the modes of the velocity approximation and the nonlinear modes. -/
+`c_ω(ω₁) f̄_{c_ω} + ∑ᵢ aᵢ(ω₁) F̄ᵢ + ∑_k a_{nl,k}(W) F̄_k` with the ranges `F̄_k` of the nonlinear
+modes, that is `𝓚₁(W₁) + 𝓚₂(W₁) + NF(W)` when the coefficients agree on the directions of each
+mode (`sum_smul_nonlinearModeRange`). `FrozenProfile.Spec.finiteRankRemainderDeriv_eq` uses it
+to recognise the finite-rank terms in the equation of `W₁`. Proof: the sum over the modes, written
+out for the strain mode, the modes of the velocity approximation and the nonlinear modes. -/
 theorem rangeForcing_coefficient (P : FrozenProfile) (D : FiniteRankData)
     (W₁ W : ℝ → PerturbationState) (t : ℝ) :
     D.rangeForcing P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t =
       strainAtOrigin (W₁ t).omega • P.strainRange +
         (∑ i, D.approx.functional i (W₁ t).omega • P.modeRange D.approx i) +
-        ∑ k, P.nonlinearFunctional (W t) k • nonlinearRange k := by
+        ∑ k : Fin 2, P.nonlinearFunctional (W t) k.castSucc • nonlinearModeRange k := by
   simp only [FiniteRankData.rangeForcing, Fintype.sum_sum_type, Fintype.sum_option]
   rfl
 

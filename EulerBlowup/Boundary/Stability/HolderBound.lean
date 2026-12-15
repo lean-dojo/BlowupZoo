@@ -12,6 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import BoussinesqBlowup.Boundary.Analysis.HolderGap
 import Mathlib.Analysis.Calculus.MeanValue
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
+import PDE.Analysis.Scalar.Powers.Basic
 
 /-!
 # The Hölder bound of the vorticity from the modified energy
@@ -30,7 +31,7 @@ Hölder seminorm `τ₁⁻¹ [ω₁ ψ₁]_{C^{1/2}_{g₁}}` and the axis term `
 `φ₄ = ψ₁ |x₁|^(-1/2)`, with `τ₁ = 5`. Since `g₁(h) ≥ |h|^(-1/2) / 2`, the first makes `F = ω₁ ψ₁`
 a `1/2`-Hölder function on the quadrant with constant `10 E`, and the second bounds
 `|F(x)| ≤ 4 E √x₁`. The inverse weight is the radial function `1/ψ₁(x) = q(|x|)`,
-`q(r) = r² / (1 + r/2 + r^(11/6)/5)`, which is bounded by `r²` and Lipschitz on `[0, R]`. So
+`q(r) = r² / (1 + r^(3/2)/2 + r^(11/6)/5)`, which is bounded by `r²` and Lipschitz on `[0, R]`. So
 `ω₁ = F q(|x|)` is `1/2`-Hölder on the part of the quadrant in the disk of radius `R`, with a
 constant `C(R) E`. This is the Hölder bound behind the Kato estimate of the velocity gradient in
 the continuation argument.
@@ -74,14 +75,15 @@ set_option linter.missingDocs true
 
 /-! ### The inverse of the Hölder weight -/
 
-/-- The radial inverse `q(r) = r² / (1 + r/2 + r^(11/6)/5)` of the Hölder weight
-`ψ₁ = |x|⁻² + |x|⁻¹/2 + |x|^(-1/6)/5`. -/
+/-- The radial inverse `q(r) = r² / (1 + r^(3/2)/2 + r^(11/6)/5)` of the Hölder weight
+`ψ₁ = |x|⁻² + |x|^(-1/2)/2 + |x|^(-1/6)/5`. -/
 def inverseHolderWeight (r : ℝ) : ℝ :=
-  r ^ 2 / (1 + r / 2 + r ^ (11 / 6 : ℝ) / 5)
+  r ^ 2 / (1 + r ^ (3 / 2 : ℝ) / 2 + r ^ (11 / 6 : ℝ) / 5)
 
 /-- The denominator of `q` is at least `1` for `r ≥ 0`. -/
 theorem one_le_inverseHolderWeight_den {r : ℝ} (hr : 0 ≤ r) :
-    1 ≤ 1 + r / 2 + r ^ (11 / 6 : ℝ) / 5 := by
+    1 ≤ 1 + r ^ (3 / 2 : ℝ) / 2 + r ^ (11 / 6 : ℝ) / 5 := by
+  have := Real.rpow_nonneg hr (3 / 2 : ℝ)
   have := Real.rpow_nonneg hr (11 / 6 : ℝ)
   linarith
 
@@ -102,65 +104,62 @@ theorem holderWeight_zero_mul_inverseHolderWeight {x : ℝ^2} (hx : x ≠ 0) :
   have h1 : r ^ (-2 : ℝ) * r ^ 2 = 1 := by
     rw [← Real.rpow_natCast, ← Real.rpow_add hr]
     norm_num
-  have h2 : r ^ (-1 : ℝ) * r ^ 2 = r := by
+  have h2 : r ^ (-(1 / 2) : ℝ) * r ^ 2 = r ^ (3 / 2 : ℝ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_add hr]
     norm_num
   have h3 : r ^ (-(1 / 6) : ℝ) * r ^ 2 = r ^ (11 / 6 : ℝ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_add hr]
     norm_num
   have hw : holderWeight 0 x =
-      r ^ (-2 : ℝ) + 1 / 2 * r ^ (-1 : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ) := by
+      r ^ (-2 : ℝ) + 1 / 2 * r ^ (-(1 / 2) : ℝ) + 1 / 5 * r ^ (-(1 / 6) : ℝ) := by
     simp only [holderWeight, Fin.sum_univ_four]
     norm_num [holderWeightCoeff, holderWeightExponent, hrdef]
   rw [hw, inverseHolderWeight, mul_div_assoc', div_eq_one_iff_eq (by linarith)]
   linear_combination h1 + 1 / 2 * h2 + 1 / 5 * h3
 
-/-- The Lipschitz constant `L(R) = 2R + R² (1/2 + 11 (1 + R) / 30)` of `q` on `[0, R]`. -/
+/-- The Lipschitz constant `L(R) = 2R + 67 R² (1 + R) / 60` of `q` on `[0, R]`. -/
 def inverseHolderWeightLipschitz (R : ℝ) : ℝ :=
-  2 * R + R ^ 2 * (1 / 2 + 11 / 30 * (1 + R))
-
-/-- `r^(5/6) ≤ 1 + r` for `r ≥ 0`. -/
-private theorem rpow_five_sixths_le {r : ℝ} (hr : 0 ≤ r) : r ^ (5 / 6 : ℝ) ≤ 1 + r := by
-  rcases le_total r 1 with h1 | h1
-  · have := Real.rpow_le_one hr h1 (by norm_num : (0 : ℝ) ≤ 5 / 6)
-    linarith
-  · have := Real.rpow_le_rpow_of_exponent_le h1 (by norm_num : (5 / 6 : ℝ) ≤ 1)
-    rw [Real.rpow_one] at this
-    linarith
+  2 * R + R ^ 2 * (67 / 60 * (1 + R))
 
 /-- The derivative of `q` at `r ≥ 0`. -/
 private theorem hasDerivAt_inverseHolderWeight {r : ℝ} (hr : 0 ≤ r) :
     HasDerivAt inverseHolderWeight
-      ((2 * r * (1 + r / 2 + r ^ (11 / 6 : ℝ) / 5) -
-          r ^ 2 * (1 / 2 + 11 / 6 * r ^ (11 / 6 - 1 : ℝ) / 5)) /
-        (1 + r / 2 + r ^ (11 / 6 : ℝ) / 5) ^ 2) r := by
+      ((2 * r * (1 + r ^ (3 / 2 : ℝ) / 2 + r ^ (11 / 6 : ℝ) / 5) -
+          r ^ 2 * (3 / 2 * r ^ (3 / 2 - 1 : ℝ) / 2 + 11 / 6 * r ^ (11 / 6 - 1 : ℝ) / 5)) /
+        (1 + r ^ (3 / 2 : ℝ) / 2 + r ^ (11 / 6 : ℝ) / 5) ^ 2) r := by
   have hD := one_le_inverseHolderWeight_den hr
   have hnum : HasDerivAt (fun r : ℝ ↦ r ^ 2) (2 * r) r := by
     simpa using hasDerivAt_pow 2 r
-  have hpow : HasDerivAt (fun r : ℝ ↦ r ^ (11 / 6 : ℝ)) (11 / 6 * r ^ (11 / 6 - 1 : ℝ)) r :=
+  have hpow₁ : HasDerivAt (fun r : ℝ ↦ r ^ (3 / 2 : ℝ)) (3 / 2 * r ^ (3 / 2 - 1 : ℝ)) r :=
     Real.hasDerivAt_rpow_const (Or.inr (by norm_num))
-  have hden : HasDerivAt (fun r : ℝ ↦ 1 + r / 2 + r ^ (11 / 6 : ℝ) / 5)
-      (1 / 2 + 11 / 6 * r ^ (11 / 6 - 1 : ℝ) / 5) r := by
-    exact (((hasDerivAt_id' r).div_const 2).const_add 1).add (hpow.div_const 5)
+  have hpow₂ : HasDerivAt (fun r : ℝ ↦ r ^ (11 / 6 : ℝ)) (11 / 6 * r ^ (11 / 6 - 1 : ℝ)) r :=
+    Real.hasDerivAt_rpow_const (Or.inr (by norm_num))
+  have hden : HasDerivAt (fun r : ℝ ↦ 1 + r ^ (3 / 2 : ℝ) / 2 + r ^ (11 / 6 : ℝ) / 5)
+      (3 / 2 * r ^ (3 / 2 - 1 : ℝ) / 2 + 11 / 6 * r ^ (11 / 6 - 1 : ℝ) / 5) r := by
+    exact ((hpow₁.div_const 2).const_add 1).add (hpow₂.div_const 5)
   exact hnum.div hden (by linarith)
 
 /-- **`q` is Lipschitz on `[0, R]`** with constant `L(R)`. -/
 theorem abs_inverseHolderWeight_sub_le {R r s : ℝ} (hr : r ∈ Icc 0 R) (hs : s ∈ Icc 0 R) :
     |inverseHolderWeight r - inverseHolderWeight s| ≤ inverseHolderWeightLipschitz R * |r - s| := by
-  have hbound : ∀ u ∈ Icc 0 R, ‖(2 * u * (1 + u / 2 + u ^ (11 / 6 : ℝ) / 5) -
-      u ^ 2 * (1 / 2 + 11 / 6 * u ^ (11 / 6 - 1 : ℝ) / 5)) /
-        (1 + u / 2 + u ^ (11 / 6 : ℝ) / 5) ^ 2‖ ≤ inverseHolderWeightLipschitz R := by
+  have hbound : ∀ u ∈ Icc 0 R, ‖(2 * u * (1 + u ^ (3 / 2 : ℝ) / 2 + u ^ (11 / 6 : ℝ) / 5) -
+      u ^ 2 * (3 / 2 * u ^ (3 / 2 - 1 : ℝ) / 2 + 11 / 6 * u ^ (11 / 6 - 1 : ℝ) / 5)) /
+        (1 + u ^ (3 / 2 : ℝ) / 2 + u ^ (11 / 6 : ℝ) / 5) ^ 2‖ ≤
+        inverseHolderWeightLipschitz R := by
     intro u hu
-    set D := 1 + u / 2 + u ^ (11 / 6 : ℝ) / 5 with hDdef
+    set D := 1 + u ^ (3 / 2 : ℝ) / 2 + u ^ (11 / 6 : ℝ) / 5 with hDdef
     have hD := one_le_inverseHolderWeight_den hu.1
-    have hp : u ^ (11 / 6 - 1 : ℝ) ≤ 1 + u := by
-      rw [show (11 / 6 - 1 : ℝ) = 5 / 6 by norm_num]
-      exact rpow_five_sixths_le hu.1
-    have hp0 : 0 ≤ u ^ (11 / 6 - 1 : ℝ) := Real.rpow_nonneg hu.1 _
-    set D' := 1 / 2 + 11 / 6 * u ^ (11 / 6 - 1 : ℝ) / 5 with hD'def
+    have hp₁ : u ^ (3 / 2 - 1 : ℝ) ≤ 1 + u :=
+      PDE.Analysis.rpow_le_one_add hu.1 (by norm_num) (by norm_num)
+    have hp₂ : u ^ (11 / 6 - 1 : ℝ) ≤ 1 + u :=
+      PDE.Analysis.rpow_le_one_add hu.1 (by norm_num) (by norm_num)
+    have hp₁0 : 0 ≤ u ^ (3 / 2 - 1 : ℝ) := Real.rpow_nonneg hu.1 _
+    have hp₂0 : 0 ≤ u ^ (11 / 6 - 1 : ℝ) := Real.rpow_nonneg hu.1 _
+    set D' := 3 / 2 * u ^ (3 / 2 - 1 : ℝ) / 2 + 11 / 6 * u ^ (11 / 6 - 1 : ℝ) / 5 with hD'def
     have hD'0 : 0 ≤ D' := by positivity
-    have hD'le : D' ≤ 1 / 2 + 11 / 30 * (1 + R) := by
-      have : u ^ (11 / 6 - 1 : ℝ) ≤ 1 + R := hp.trans (by linarith [hu.2])
+    have hD'le : D' ≤ 67 / 60 * (1 + R) := by
+      have h₁ : u ^ (3 / 2 - 1 : ℝ) ≤ 1 + R := hp₁.trans (by linarith [hu.2])
+      have h₂ : u ^ (11 / 6 - 1 : ℝ) ≤ 1 + R := hp₂.trans (by linarith [hu.2])
       rw [hD'def]
       linarith
     have hD2 : 1 ≤ D ^ 2 := by nlinarith
@@ -176,17 +175,17 @@ theorem abs_inverseHolderWeight_sub_le {R r s : ℝ} (hr : r ∈ Icc 0 R) (hs : 
       have : 0 ≤ R := hu0.trans huR
       positivity
     calc |2 * u * D - u ^ 2 * D'| ≤ 2 * u * D + u ^ 2 * D' := habs
-      _ ≤ (2 * R + R ^ 2 * (1 / 2 + 11 / 30 * (1 + R))) * D ^ 2 := by
+      _ ≤ (2 * R + R ^ 2 * (67 / 60 * (1 + R))) * D ^ 2 := by
         have hR0 : 0 ≤ R := hu0.trans huR
         have h1 : 2 * u * D ≤ 2 * R * D ^ 2 := by
           have e1 : u * D ≤ R * D := mul_le_mul_of_nonneg_right huR (by linarith)
           have e2 : R * D ≤ R * D ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) hR0
           linarith
-        have h2 : u ^ 2 * D' ≤ R ^ 2 * (1 / 2 + 11 / 30 * (1 + R)) * D ^ 2 := by
+        have h2 : u ^ 2 * D' ≤ R ^ 2 * (67 / 60 * (1 + R)) * D ^ 2 := by
           have hu2 : u ^ 2 ≤ R ^ 2 := by nlinarith
-          have : u ^ 2 * D' ≤ R ^ 2 * (1 / 2 + 11 / 30 * (1 + R)) :=
+          have : u ^ 2 * D' ≤ R ^ 2 * (67 / 60 * (1 + R)) :=
             mul_le_mul hu2 hD'le hD'0 (sq_nonneg R)
-          have hq : 0 ≤ R ^ 2 * (1 / 2 + 11 / 30 * (1 + R)) := by
+          have hq : 0 ≤ R ^ 2 * (67 / 60 * (1 + R)) := by
             have : 0 ≤ R := hu0.trans huR
             positivity
           nlinarith

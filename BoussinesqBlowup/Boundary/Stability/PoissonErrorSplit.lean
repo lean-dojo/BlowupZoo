@@ -7,12 +7,15 @@ Authors: BlowupZoo Team
 module
 
 public import BoussinesqBlowup.Boundary.Stability.PoissonError
+public import BoussinesqBlowup.Boundary.FiniteRank.Corrections
 import PDE.Analysis.Calculus.Taylor.StarVanishing
 import PDE.FDeriv.Calculus
 import PDE.FDeriv.Laplacian.LocalizedQuartic
+import PDE.FDeriv.Laplacian.Product
 import PDE.FDeriv.PartialDeriv.Energy
 import PDE.FDeriv.PartialDeriv.HalfSpaceLimit
 import PDE.FDeriv.PartialDeriv.OpenSet
+import PDE.FDeriv.PartialDeriv.Smooth
 import PDE.FDeriv.PartialDeriv.WordLipschitz
 import PDE.FDeriv.PartialDeriv.WithinVanishing
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJetUniqueness
@@ -37,27 +40,34 @@ the bound of the strain `U_x(0)`; question `bb-steps`).
 ## The idea
 
 The Poisson error `ε̄ = ω̄ + Δφ̄^N` of the numerical stream vanishes only to second order at the
-origin. Chen and Hou, Part II (C.19) and Part I (5.91), split it as `ε̄ = ε̄₁ + ε̄₂` with
-`ε̄₂ = ε̄_xy(0) Δ((x y³/6) χ_ε̄)` (`FrozenProfile.poissonErrorMixed`), so that `ε̄₁`
-(`FrozenProfile.poissonErrorRemainder`) vanishes to third order. This module proves that claim
-from `FrozenProfile.Spec` alone and identifies the strains of the two parts.
+origin, Part I (7.13), which this module proves. Chen and Hou, Part II (C.19) and Part I (5.92),
+split it as `ε̄ = ε̄₁ + ε̄₂` with `ε̄₂ = ε̄_xy(0) Δ((x y³/6) χ_ε̄)`
+(`FrozenProfile.poissonErrorMixed`), so that `ε̄₁` (`FrozenProfile.poissonErrorRemainder`)
+vanishes to third order. This module proves that claim from `FrozenProfile.Spec` alone and
+identifies the strains of the two parts.
 
 **Cubic vanishing.** `ω̄` and `φ̄^N` are `C^{4,1}`, so the second derivatives of `ε̄` are
 Lipschitz near the origin on the open upper half-plane (the Lipschitz fourth derivative of `φ̄^N`
-makes its coordinate words of length four Lipschitz). By the symmetry (Sym) and `ε̄ = O(|x|²)`
-the jets of `ε̄` of order at most two at the origin are those of `ε̄_xy(0) x y`, and
-`Δ((x y³/6) χ_ε̄) = x y + O(|x|³)` for the smooth cutoff `χ_ε̄` with `χ_ε̄(0) = 1`. Hence
-`ε̄₁ = O(|x|³)` and `∂ₓε̄₁ = O(|x|²)` up to the boundary.
+makes its coordinate words of length four Lipschitz). The symmetry (Sym) kills every jet of `ε̄`
+of order at most two at the origin except `ε̄_x(0)` and the mixed one `ε̄_xy(0)`. The linear jet
+`ε̄_x(0)` vanishes by the rank-one correction of Part I (7.12): on the open half-plane
+`ω̄ + Δ(φ̄₁ + φ̄₂ + φ̄₃) = ε̄ + c Δ((x y²/2) χ_ε̂)` and `∂ₓΔ((x y²/2) χ_ε̂)(0) = 1`, so the
+amplitude `c = ∂ₓ(ω̄ + Δ(φ̄₁ + φ̄₂ + φ̄₃))(0)` is `ε̄_x(0) + c`. So the jets of `ε̄` of order at
+most two at the origin are those of `ε̄_xy(0) x y`, which gives `ε̄ = O(|x|²)`, the vanishing
+(7.13), and with `Δ((x y³/6) χ_ε̄) = x y + O(|x|³)` for the smooth cutoff `χ_ε̄` with
+`χ_ε̄(0) = 1`, `ε̄₁ = O(|x|³)` and `∂ₓε̄₁ = O(|x|²)` up to the boundary.
 
 **Strains.** The stream `-ε̄_xy(0) (x y³/6) χ_ε̄` of `ε̄₂` has zero strain at the origin, so
-`u_x(ε̄)(0) = u_x(ε̄₁)(0) = c_ω(ε̄₁)` (Part I (5.91), Part II (C.21)), `c_ω(ε̄₂) = 0`, and the
+`u_x(ε̄)(0) = u_x(ε̄₁)(0) = c_ω(ε̄₁)` (Part I (5.92), Part II (C.21)), `c_ω(ε̄₂) = 0`, and the
 strain `c_ω(ε̄) = FrozenProfile.poissonStrain` of the Poisson error used in (D.11) is the difference
-`c̄_ω - c̄_ω^N` of the exact and numerical rates (Part I (5.90), (5.93) and Part II (C.20)).
+`c̄_ω - c̄_ω^N` of the exact and numerical rates (Part I (5.91), (5.94) and Part II (C.20)).
 
 ## Main results
 
 * `streamStrain_poissonCorrector`, `strainAtOrigin_laplacian_poissonCorrector`: the corrector
   `(x y³/6) χ_ε̄` has zero strain at the origin and `c_ω(ε̄₂) = 0` (one explicit function).
+* `FrozenProfile.Spec.poissonError_vanishes`: `ε̄ = O(|x|²)`, Part I (7.13) (all profiles with
+  `P.Spec`).
 * `FrozenProfile.Spec.vanishesToOrder_poissonErrorRemainder`: `ε̄₁ = O(|x|³)` (all profiles with
   `P.Spec`).
 * `FrozenProfile.Spec.vanishesToOrder_partialDerivWithin_poissonErrorRemainder`:
@@ -74,6 +84,11 @@ The regularity, symmetry and decay of `ε̄₁` and its stream function are from
 `Stability/PoissonError.lean`; `c̄_ω = c̄_ω^N + u_x(ε̄)(0)` for the stream is
 `FrozenProfile.Spec.vorticityRate_eq_add` (`Stability/ModifiedSystem.lean`). The strain of a
 decaying vorticity is `IsHalfPlaneStream.streamStrain_eq_of_decay` (`Stream/DecayingStream.lean`).
+The cutoff `modeErrorCutoff`, the cubic `streamCorrector`, the amplitude
+`FrozenProfile.streamCorrection` and the numerical stream `FrozenProfile.numericalStream` of (7.12)
+are defined in `Interfaces/Profile.lean`; their smoothness and
+`partialDeriv_laplacian_streamCorrector_zero`, `∂ₓΔ((x y²/2) χ_ε̂)(0) = 1`, are proved in
+`FiniteRank/Corrections.lean`, which also corrects the approximate solutions of the modes by them.
 
 `FrozenProfile.Spec.streamStrain_poissonErrorStream` and `FrozenProfile.Spec.poissonStrain_eq`
 are used wherever the strain `U_x(0) = c_ω(ω) + u_x(ε̄)(0)` is bounded: `Stability/Bootstrap.lean`,
@@ -191,34 +206,11 @@ theorem partialDeriv_laplacian_poissonCorrector_sub_isBigO :
 
 /-- The corrector vanishes to fourth order: `|(x y³/6) χ_ε̄| = O(|x|⁴)`. -/
 private theorem poissonCorrector_isBigO :
-    poissonCorrector =O[𝓝 0] fun x ↦ ‖x‖ ^ 4 := by
-  have hχ : poissonCutoff =O[𝓝 0] fun _ ↦ (1 : ℝ) :=
-    (contDiff_poissonCutoff.continuous.tendsto 0).isBigO_one ℝ
-  have hc : (fun x : ℝ^2 ↦ x 0 * x 1 ^ 3 / 6) =O[𝓝 0] fun x ↦ ‖x‖ ^ 4 := by
-    refine IsBigO.of_bound (1 / 6) (Eventually.of_forall fun x ↦ ?_)
-    have a0 : |x 0| ≤ ‖x‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le x 0
-    have a1 : |x 1| ≤ ‖x‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le x 1
-    rw [Real.norm_eq_abs, norm_pow, norm_norm]
-    have e : |x 0 * x 1 ^ 3 / 6| = |x 0| * |x 1| ^ 3 / 6 := by
-      rw [abs_div, abs_mul, abs_pow, abs_of_pos (by norm_num : (0 : ℝ) < 6)]
-    rw [e]
-    calc |x 0| * |x 1| ^ 3 / 6 ≤ ‖x‖ * ‖x‖ ^ 3 / 6 := by gcongr
-      _ = 1 / 6 * ‖x‖ ^ 4 := by ring
-  change (fun x : ℝ^2 ↦ x 0 * x 1 ^ 3 / 6 * poissonCutoff x) =O[𝓝 0] _
-  simpa using hc.mul hχ
-
-/-- A function `C²` on the plane that vanishes to fourth order has zero strain at the origin. -/
-private theorem streamStrain_eq_zero_of_isBigO {f : ℝ^2 → ℝ} (hf : ContDiff ℝ 2 f)
-    (h : f =O[𝓝 0] fun x ↦ ‖x‖ ^ 4) : streamStrain f = 0 := by
-  have hs : Boussinesq.IsSmoothToBoundary 2 f := Boussinesq.IsSmoothToBoundary.of_contDiff hf
-  have ho : f =o[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 2 :=
-    (h.trans_isLittleO (isLittleO_norm_pow_norm_pow (by norm_num : 2 < 4))).mono
-      nhdsWithin_le_nhds
-  obtain ⟨-, -, h2⟩ := hs.tendsto_jets_of_isLittleO ho
-  rw [streamStrain, mixedDerivAtOrigin, originLimit_eq_of_tendsto (h2 1 0), neg_zero]
+    poissonCorrector =O[𝓝 0] fun x ↦ ‖x‖ ^ 4 :=
+  isBigO_localizedQuartic contDiff_poissonCutoff.continuous
 
 /-- The corrector has no mixed jet at the origin: `∂ₓ∂ᵧ((x y³/6) χ_ε̄)(0) = 0`, so the velocity of
-`ε̄₂` has zero strain there (Part I (5.91)). -/
+`ε̄₂` has zero strain there (Part I (5.92)). -/
 theorem streamStrain_poissonCorrector : streamStrain poissonCorrector = 0 :=
   streamStrain_eq_zero_of_isBigO (contDiff_poissonCorrector.of_le (by simp))
     poissonCorrector_isBigO
@@ -367,6 +359,55 @@ private theorem contDiff_quadratic (ℓ E : ℝ) :
     (contDiff_const.mul ((EuclideanSpace.proj (0 : Fin 2) : ℝ^2 →L[ℝ] ℝ).contDiff.mul
       (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).contDiff))
 
+/-- **Part I (7.12)**: the amplitude `c` of the rank-one correction makes `ε̄_x(0) = 0`. If `∂ₓε̄`
+has the limit `ℓ` at the origin from the open upper half-plane, then `ℓ = 0`. Proof: on the open
+half-plane `ω̄ + Δ(φ̄₁ + φ̄₂ + φ̄₃) = ε̄ + c Δ((x y²/2) χ_ε̂)`, so the derivative `∂ₓ` of the left
+side has the limit `ℓ + c ∂ₓΔ((x y²/2) χ_ε̂)(0) = ℓ + c`, and this limit is `c` by the definition
+of `c`. -/
+private theorem eq_zero_of_tendsto_partialDeriv_poissonError {ℓ : ℝ}
+    (h : Tendsto (∂[0] P.poissonError) (𝓝[upperHalfPlane] 0) (𝓝 ℓ)) : ℓ = 0 := by
+  have hU := isOpen_upperHalfPlane
+  have sK : ContDiff ℝ ∞ (laplacian streamCorrector) :=
+    contDiff_laplacian_coord contDiff_streamCorrector
+  have hcs : P.computedStream =
+      fun x ↦ P.numericalStream x + P.streamCorrection * streamCorrector x := by
+    funext x
+    simp only [FrozenProfile.numericalStream]
+    ring
+  -- on the open half-plane, `ω̄ + Δ(φ̄₁ + φ̄₂ + φ̄₃) = ε̄ + c Δ((x y²/2) χ_ε̂)`
+  have hg : EqOn (fun x ↦ P.vorticity x + laplacianWithin P.computedStream {y | 0 ≤ y 1} x)
+      (fun x ↦ P.poissonError x + P.streamCorrection * laplacian streamCorrector x)
+      upperHalfPlane := by
+    intro x hx
+    have hφ : ContDiffAt ℝ 2 P.numericalStream x :=
+      (hP.numericalStream_regular.contDiffOn.contDiffAt
+        (FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hx)).of_le (by norm_num)
+    have hK : ContDiffAt ℝ 2 (fun y ↦ P.streamCorrection * streamCorrector y) x :=
+      (contDiff_const.mul (contDiff_streamCorrector.of_le (by simp))).contDiffAt
+    simp only [P.poissonError_eqOn hx,
+      PDE.eqOn_laplacianWithin hU upperHalfPlane_subset_closed hx]
+    rw [hcs, laplacian_add _ _ x hφ hK, laplacian_const_smul]
+    ring
+  have dε : DifferentiableOn ℝ P.poissonError upperHalfPlane :=
+    (hP.contDiffOn_poissonError.mono upperHalfPlane_subset_closed).differentiableOn
+      (by norm_num)
+  have dK : DifferentiableOn ℝ (fun x ↦ P.streamCorrection * laplacian streamCorrector x)
+      upperHalfPlane :=
+    ((contDiff_const.mul sK).differentiable (by simp)).differentiableOn
+  have hK0 : Tendsto (∂[0] (laplacian streamCorrector)) (𝓝[upperHalfPlane] 0) (𝓝 1) := by
+    rw [← partialDeriv_laplacian_streamCorrector_zero]
+    exact ((sK.partialDeriv (k := ∞) 0).continuous.tendsto 0).mono_left nhdsWithin_le_nhds
+  -- `∂ₓ(ω̄ + Δ(φ̄₁ + φ̄₂ + φ̄₃))` tends to `ℓ + c`, and its limit is `c` by definition
+  have hd : Tendsto (∂[0] fun x ↦ P.vorticity x + laplacianWithin P.computedStream {y | 0 ≤ y 1} x)
+      (𝓝[upperHalfPlane] 0) (𝓝 (ℓ + P.streamCorrection)) := by
+    refine Tendsto.congr' (eventuallyEq_nhdsWithin_of_eqOn ?_).symm
+      (by simpa only [mul_one] using h.add (hK0.const_mul P.streamCorrection))
+    intro x hx
+    rw [eqOn_partialDeriv hU hg 0 hx, eqOn_partialDeriv_add hU dε dK 0 hx,
+      partialDeriv_const_mul_fun]
+  have hc : P.streamCorrection = ℓ + P.streamCorrection := originLimit_eq_of_tendsto hd
+  linarith
+
 /-- **The second-order Taylor expansion of `ε̄`** at the origin: near the origin on the open upper
 half-plane, `|ε̄ - ε̄_xy(0) x y| ≤ C |x|³` and `|∂ₓε̄ - ε̄_xy(0) y| ≤ C |x|²`. -/
 private theorem exists_poissonError_taylor : ∃ C : ℝ, ∀ y ∈ nearHalfDisc,
@@ -486,70 +527,8 @@ private theorem exists_poissonError_taylor : ∃ C : ℝ, ∀ y ∈ nearHalfDisc
   have B5 : ∀ y ∈ nearHalfDisc, ‖e y‖ ≤ (4 * L) * ‖y - 0‖ ^ (2 + 1) := fun y hy ↦
     norm_le_mul_pow_succ_of_norm_fderiv_le isOpen_nearHalfDisc hstar de
       (by rw [nhdsWithin_nearHalfDisc]; exact hlim0) (by positivity) B4 hy
-  -- the linear coefficient `ℓ = ε̄_x(0)` vanishes because `ε̄ = O(|x|²)`
-  have hVH : nearHalfDisc ⊆ {x : ℝ^2 | 0 ≤ x 1} := fun x hx ↦ upperHalfPlane_subset_closed hx.1
-  have hℓ : ℓ = 0 := by
-    have h1 : P.poissonError =O[𝓝[nearHalfDisc] 0] fun y ↦ ‖y‖ ^ 2 :=
-      hP.poissonError_vanishes.mono (nhdsWithin_mono _ hVH)
-    have h2 : (fun y : ℝ^2 ↦ E * (y 0 * y 1)) =O[𝓝[nearHalfDisc] 0] fun y ↦ ‖y‖ ^ 2 := by
-      refine IsBigO.of_bound |E| (Eventually.of_forall fun y ↦ ?_)
-      have a0 : |y 0| ≤ ‖y‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le y 0
-      have a1 : |y 1| ≤ ‖y‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le y 1
-      rw [norm_mul, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, norm_pow,
-        norm_norm]
-      calc |E| * (|y 0| * |y 1|) ≤ |E| * (‖y‖ * ‖y‖) := by gcongr
-        _ = |E| * ‖y‖ ^ 2 := by ring
-    have h3 : e =O[𝓝[nearHalfDisc] 0] fun y ↦ ‖y‖ ^ 2 := by
-      refine IsBigO.of_bound (4 * L) ?_
-      filter_upwards [self_mem_nhdsWithin] with y hy
-      have hb := B5 y hy
-      rw [sub_zero] at hb
-      have hy1 : ‖y‖ < 1 := by simpa using hy.2
-      rw [Real.norm_eq_abs (‖y‖ ^ 2), abs_of_nonneg (by positivity)]
-      refine hb.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-      rw [show (2 + 1 : ℕ) = 3 from rfl]
-      nlinarith [norm_nonneg y, sq_nonneg ‖y‖]
-    have h4 : (fun y : ℝ^2 ↦ ℓ * y 0) =O[𝓝[nearHalfDisc] 0] fun y ↦ ‖y‖ ^ 2 := by
-      refine ((h1.sub h2).sub h3).congr' (Eventually.of_forall fun y ↦ ?_) EventuallyEq.rfl
-      simp only [he, hp]
-      ring
-    set v : ℝ^2 := EuclideanSpace.single 0 1 + EuclideanSpace.single 1 1 with hv
-    have hv0 : v 0 = 1 := by simp [hv]
-    have hv1 : v 1 = 1 := by simp [hv]
-    have hvn : ‖v‖ ≤ 2 := by
-      refine (norm_add_le _ _).trans ?_
-      simp only [PiLp.norm_single, norm_one]
-      norm_num
-    have hray : Tendsto (fun s : ℝ ↦ s • v) (𝓝[>] 0) (𝓝[nearHalfDisc] 0) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have : Tendsto (fun s : ℝ ↦ s • v) (𝓝 0) (𝓝 ((0 : ℝ) • v)) :=
-          (continuous_id.smul continuous_const).tendsto 0
-        simpa using this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 / 2 by norm_num)] with s hs
-        refine ⟨?_, ?_⟩
-        · change 0 < (s • v) 1
-          simpa [hv1] using hs.1
-        · rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos hs.1]
-          nlinarith [hs.1, hs.2, norm_nonneg v]
-    have h5 := h4.comp_tendsto hray
-    have h6 : (fun s : ℝ ↦ ‖s • v‖ ^ 2) =O[𝓝[>] 0] fun s ↦ s ^ 2 := by
-      refine IsBigO.of_bound 4 (Eventually.of_forall fun s ↦ ?_)
-      rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), Real.norm_eq_abs,
-        abs_of_nonneg (sq_nonneg s), norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-      have : ‖v‖ ^ 2 ≤ 4 := by nlinarith [norm_nonneg v]
-      nlinarith [sq_nonneg s]
-    have h7 : (fun s : ℝ ↦ s ^ 2) =o[𝓝[>] 0] fun s ↦ s :=
-      (isLittleO_pow_id (by norm_num : 1 < 2)).mono nhdsWithin_le_nhds
-    have h8 : (fun s : ℝ ↦ ℓ * s) =o[𝓝[>] 0] fun s ↦ s := by
-      have := (h5.trans h6).trans_isLittleO h7
-      refine this.congr' (Eventually.of_forall fun s ↦ ?_) EventuallyEq.rfl
-      simp [hv0]
-    have h9 := h8.tendsto_div_nhds_zero
-    have h10 : Tendsto (fun s : ℝ ↦ ℓ * s / s) (𝓝[>] 0) (𝓝 ℓ) := by
-      refine tendsto_const_nhds.congr' ?_
-      filter_upwards [self_mem_nhdsWithin] with s (hs : 0 < s)
-      field_simp
-    exact tendsto_nhds_unique h10 h9
+  -- the linear coefficient `ℓ = ε̄_x(0)` vanishes by the choice of the amplitude of (7.12)
+  have hℓ : ℓ = 0 := hP.eq_zero_of_tendsto_partialDeriv_poissonError tℓ
   refine ⟨4 * L, fun y hy ↦ ⟨?_, ?_⟩⟩
   · have hb := B5 y hy
     rw [sub_zero, show (2 + 1 : ℕ) = 3 from rfl, Real.norm_eq_abs] at hb
@@ -564,6 +543,38 @@ private theorem exists_poissonError_taylor : ∃ C : ℝ, ∀ y ∈ nearHalfDisc
           ring_nf
       _ ≤ 2 * L * ‖y‖ ^ 2 := hb
       _ ≤ 4 * L * ‖y‖ ^ 2 := by nlinarith [sq_nonneg ‖y‖]
+
+/-! ### Part I (7.13): the quadratic vanishing of `ε̄` -/
+
+/-- **Part I (7.13)**: the Poisson error `ε̄ = ω̄ + Δφ̄^N` of the numerical stream of (7.12)
+vanishes to second order at the origin on the closed upper half-plane, `ε̄ = O(|x|²)`. Proof: the
+Taylor expansion `ε̄ = ε̄_xy(0) x y + O(|x|³)` on the open half-plane
+(`exists_poissonError_taylor`), with no linear term since the amplitude `c` of the rank-one
+correction makes `ε̄_x(0) = 0`; the bound extends to the boundary by continuity. -/
+theorem poissonError_vanishes : VanishesToOrder 2 P.poissonError := by
+  obtain ⟨C, hC⟩ := hP.exists_poissonError_taylor
+  set E := mixedDerivAtOrigin P.poissonError
+  have hV : nearHalfDisc ∈ 𝓝[upperHalfPlane] (0 : ℝ^2) := by
+    rw [← nhdsWithin_nearHalfDisc]
+    exact self_mem_nhdsWithin
+  have h1 : P.poissonError =O[𝓝[upperHalfPlane] 0] fun y ↦ ‖y‖ ^ 2 := by
+    refine IsBigO.of_bound (|E| + |C|) ?_
+    filter_upwards [hV] with y hy
+    have hy1 : ‖y‖ < 1 := by simpa using hy.2
+    have a0 : |y 0| ≤ ‖y‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le y 0
+    have a1 : |y 1| ≤ ‖y‖ := by simpa [Real.norm_eq_abs] using PiLp.norm_apply_le y 1
+    have hm : |E * (y 0 * y 1)| ≤ |E| * ‖y‖ ^ 2 := by
+      rw [abs_mul, abs_mul]
+      calc |E| * (|y 0| * |y 1|) ≤ |E| * (‖y‖ * ‖y‖) := by gcongr
+        _ = |E| * ‖y‖ ^ 2 := by ring
+    have h32 : ‖y‖ ^ 3 ≤ ‖y‖ ^ 2 := pow_le_pow_of_le_one (norm_nonneg y) hy1.le (by norm_num)
+    have hc : C * ‖y‖ ^ 3 ≤ |C| * ‖y‖ ^ 2 :=
+      (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity)).trans
+        (mul_le_mul_of_nonneg_left h32 (abs_nonneg C))
+    have hs := abs_sub_abs_le_abs_sub (P.poissonError y) (E * (y 0 * y 1))
+    rw [Real.norm_eq_abs, norm_pow, norm_norm, add_mul]
+    linarith [(hC y hy).1]
+  exact isBigO_closedUpper_of_isBigO_upper hP.contDiffOn_poissonError.continuousOn h1
 
 /-! ### Part II (C.19): the cubic vanishing of `ε̄₁` -/
 
@@ -631,7 +642,7 @@ theorem vanishesToOrder_partialDerivWithin_poissonErrorRemainder :
 
 /-! ### The strains of the parts of the Poisson error -/
 
-/-- **`u_x(ε̄)(0) = u_x(ε̄₁)(0) = c_ω(ε̄₁)`**, Part I (5.91) and Part II (C.21): the stream
+/-- **`u_x(ε̄)(0) = u_x(ε̄₁)(0) = c_ω(ε̄₁)`**, Part I (5.92) and Part II (C.21): the stream
 `ψ̄ - φ̄^N` of the Poisson error has the strain of the stream of `ε̄₁`, since `u_x(ε̄₂)(0) = 0`.
 It turns the strain of the combined velocity into a functional that the tables bound. Proof: the
 streams differ by a multiple of the corrector, which has zero strain, and
@@ -660,13 +671,8 @@ theorem streamStrain_poissonErrorStream :
 `u_x(ε̄)(0)`) is that of `ε̄₁`, since `c_ω(ε̄₂) = 0`. Proof: `c_ω` is additive on the two parts,
 whose strain integrands are integrable, and `strainAtOrigin_laplacian_poissonCorrector`. -/
 theorem poissonStrain_eq : P.poissonStrain = strainAtOrigin P.poissonErrorRemainder := by
-  obtain ⟨C, hC⟩ := hP.abs_poissonErrorRemainder_le
-  have hD : IsDecayingVorticity P.poissonErrorRemainder :=
-    isDecayingVorticity_of_decay hP.contDiffOn_poissonErrorRemainder
-      hP.isTangentiallyOdd_poissonErrorRemainder (C := C) (β := -P.farFieldExponent)
-      (by linarith [hP.farFieldExponent_mem.2]) fun x hx ↦ by simpa using hC x hx
   set E := mixedDerivAtOrigin P.poissonError
-  have h1 := integrableOn_strainKernel_mul_of_decay hD
+  have h1 := integrableOn_strainKernel_mul_of_decay hP.isDecayingVorticity_poissonErrorRemainder
   have h2 : IntegrableOn (fun y ↦ strainKernel y * (fun x ↦ -(E * laplacian poissonCorrector x)) y)
       quadrant := by
     have := (integrableOn_strainKernel_mul_of_decay
@@ -700,7 +706,7 @@ theorem poissonStrain_eq : P.poissonStrain = strainAtOrigin P.poissonErrorRemain
     ring
   rw [FrozenProfile.poissonStrain, he, strainAtOrigin_sub h1 h2, h0, sub_zero]
 
-/-- **`c̄_ω = c̄_ω^N + u_x(ε̄)(0)`**, Part I (5.90), (5.93) and Part II (C.20): the exact rate of
+/-- **`c̄_ω = c̄_ω^N + u_x(ε̄)(0)`**, Part I (5.91), (5.94) and Part II (C.20): the exact rate of
 the profile differs from the numerical one by the strain of the Poisson error. -/
 theorem vorticityRate_eq_add_poissonStrain :
     P.vorticityRate = P.numericalVorticityRate + P.poissonStrain := by

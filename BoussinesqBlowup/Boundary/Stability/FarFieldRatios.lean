@@ -55,7 +55,7 @@ The weights are those of Part I, Appendix C.1, and each bound holds at all point
 * `growWeight_one_le`, `growWeight_two_le`: `φ_{g,2} ≤ φ_{g,3}/1.71` and `φ_{g,3} ≤ 3.8 φ_{g,2}`
   (all points of the quadrant).
 * `decayWeight_zero_le_far`, `axisWeight_le_far`, `growWeight_zero_le_far`:
-  `φ₁ ≤ 1.2 · 10⁻³ φ₂`, `φ₄ ≤ 1.1016 φ₂` and `φ_{g,1} ≤ 0.1223 φ_{g,2}` (all points of the
+  `φ₁ ≤ 1.2 · 10⁻³ φ₂`, `φ₄ ≤ 1.1017 φ₂` and `φ_{g,1} ≤ 0.1223 φ_{g,2}` (all points of the
   quadrant with `|x| ≥ 2^{45}`).
 * `growRatio_le_div`: `W_{j,g,i} ≤ φ_{g,i}/(μ_{g,j} φ_{g,j})` (all points of the quadrant).
 * `growScale_mul_growRatio_two_one_le`, `growScale_mul_growRatio_one_two_le`:
@@ -96,7 +96,7 @@ is proved; there the bounds of the forcing enter through tables, which are hypot
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix C.1, (C.3)-(C.4),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix C.1, (C.3)-(C.4),
   Appendix D.1, (D.8), and Supplementary material I, Sections 8.3.1 and 8.6.
 -/
 
@@ -161,14 +161,15 @@ theorem decayWeight_zero_le_far {x : ℝ^2} (hx : x ∈ quadrant) (hxR : 2 ^ 45 
     norm_num at h₁ h₂ h₃
     linarith
 
-/-- **`φ₄/φ₂` in the far field**: for `|x| ≥ 2^45` in the quadrant, `φ₄ ≤ 1.1016 φ₂`; the terms
+/-- **`φ₄/φ₂` in the far field**: for `|x| ≥ 2^45` in the quadrant, `φ₄ ≤ 1.1017 φ₂`; the terms
 of `φ₄` are matched with `p₅₃ |x₁|^{-1/2} |x|^{-1/6}`, whose coefficient ratio
-`0.2/(0.198 · 0.917) = 1.10153` is approached near the axis. It bounds the coupling factor
-`φ₄/φ₂` of (D.5) in the far field. Proof: as for `decayWeight_zero_le_far`: the last term of `φ₄`
-has the exponents of its matched term, and the other terms are smaller by negative powers of
-`|x|`, bounded at `|x| = 2^45`. -/
+`0.2/(0.198 · 0.917) = 1.10153` is approached near the axis; the term `0.5 |x|^{-1/2}` of `ψ₁`
+adds `(0.5/p₅₃) |x|^{-1/3} ≤ 8.5 · 10⁻⁵` at `|x| ≥ 2^45`. It bounds the coupling factor `φ₄/φ₂`
+of (D.5) in the far field. Proof: as for `decayWeight_zero_le_far`: the last term of `φ₄` has
+the exponents of its matched term, and the other terms are smaller by negative powers of `|x|`,
+bounded at `|x| = 2^45`. -/
 theorem axisWeight_le_far {x : ℝ^2} (hx : x ∈ quadrant) (hxR : 2 ^ 45 ≤ ‖x‖) :
-    axisWeight x ≤ 11016 / 10000 * decayWeight 1 x := by
+    axisWeight x ≤ 11017 / 10000 * decayWeight 1 x := by
   have hR0 : 0 < ‖x‖ := lt_of_lt_of_le (by positivity) hxR
   have hw := decayWeight_pos 1 hx
   simp only [axisWeight_eq_axialPowerSum, decayWeight_eq_axialPowerSum] at hw ⊢
@@ -185,7 +186,7 @@ theorem axisWeight_le_far {x : ℝ^2} (hx : x ∈ quadrant) (hxR : 2 ^ 45 ≤ �
       decayExponent]
     have h₁ : ‖x‖ ^ (-(11 / 6) : ℝ) ≤ ((2 : ℝ) ^ 82)⁻¹ :=
       rpow_le_inv_two_pow hxR (by norm_num) (by norm_num)
-    have h₂ : ‖x‖ ^ (-(5 / 6) : ℝ) ≤ ((2 : ℝ) ^ 37)⁻¹ :=
+    have h₂ : ‖x‖ ^ (-(1 / 3) : ℝ) ≤ ((2 : ℝ) ^ 15)⁻¹ :=
       rpow_le_inv_two_pow hxR (by norm_num) (by norm_num)
     norm_num at h₁ h₂
     linarith

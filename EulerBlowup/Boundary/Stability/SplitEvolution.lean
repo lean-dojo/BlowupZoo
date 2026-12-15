@@ -12,7 +12,7 @@ public import BoussinesqBlowup.Boundary.Stability.RemainderTendency
 public import BoussinesqBlowup.Boundary.FiniteRank.Evolution
 
 /-!
-# The energy component of a 3D Euler split in space and time
+# Space and time regularity of the energy component in wall coordinates
 
 ## Motivation
 
@@ -75,7 +75,7 @@ hypotheses, taken from the bundle by the modules that use the results.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.19)-(4.21), (6.13), (6.73),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.19)-(4.21), (6.13), (6.73),
   (6.89)-(6.90).
 -/
 

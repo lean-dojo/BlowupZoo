@@ -33,34 +33,30 @@ the profile, the weights and the tables of a `ForcingBudget`.
   controls `|ω₁| φ₄ ≤ (τ₁/√2) E₁`, and `|W₁ⱼ| φ₄ ≤ (φ₄/φⱼ) E₁`, (5.31) and (D.5).
 * The linear bounds, (D.2) and the linear part of (D.5) at the energy level `E`, are
   `badTermBound` with these couplings and the velocity bounds `|ρ_f U_{A,f}| ≤ c_f E + C_ε̄,f` of
-  (5.95), `U_A = u_A(ω₁) + u_A(ε̄₁)`. The coefficient table `c_f`
+  (5.96), `U_A = u_A(ω₁) + u_A(ε̄₁)`. The coefficient table `c_f`
   (`ForcingBudget.vorticityVelocity`) bounds the remainder under `E₃ ≤ E`
   (`VelocityApproximation.IsRemainderBound`), which allows the growing-weight tables of the
   velocity as well; (D.2) as printed uses `E₁` only. Under the bootstrap assumption both energies
-  are below `E_*`. For the decaying weights the bound is the smaller of this bound term by term
-  and the combined bound, in which the nonlocal part `|B_op(u_A(ω₁), W̄)ᵢ| φᵢ` is bounded as one
-  functional of `ω₁` by `Uᵢ E` (`ForcingBudget.vorticityNonlocal`, `FrozenProfile.IsNonlocalBound`)
-  and only the Poisson-error part `u_A(ε̄₁)` keeps its bound term by term. A check of (D.2) can
-  then use either route at each point.
+  are below `E_*`. As in (D.2), each term of `𝓣(U_A, ·)` is bounded by its velocity bound.
 * The nonlinear bounds are (D.3) and the nonlinear part of (D.5).
 
 The condition (D.6) multiplies `linearAxis + nonlinearAxis` by `√2/τ₁`, so the axis tables are the
 unscaled `L₁(φ₄)` and `NF₁(φ₄)`. Part I (D.5) prints the scaled nonlinear bound
 `(√2/τ₁) NF₁(φ₄) ≤ (T_wg(U, φ₄) + |U_x(0)|) E₄ + (√2/τ₁)(φ₄/φ₁)(|N_{Ŵ₂,1} φ₁| + |F̄_loc,1 φ₁| +
 |R_loc,1 φ₁|)`; `axisNonlinearBound` is that bound divided by `√2/τ₁`, with the residual term
-taken from the axis table `|F̄_loc,1 φ₄|` of `ResidualCertificates.axis` in place of
+taken from the axis table `|F̄_loc,1 φ₄|` of `FrozenResidualChecks.axis` in place of
 `(φ₄/φ₁) |F̄_loc,1 φ₁|`.
 
 ## Main results
 
 * `decayCoupling`, `axisCoupling`: the coupling bounds of `|W₁ⱼ| φᵢ` and `|W₁ⱼ| φ₄` (definitions).
-* `ForcingBudget.remainderBound`: the velocity bounds `c_f E + C_ε̄,f` of (5.95) (definition).
+* `ForcingBudget.remainderBound`: the velocity bounds `c_f E + C_ε̄,f` of (5.96) (definition).
 * `FrozenProfile.decayLinearBound`, `FrozenProfile.axisLinearBound`: the linear bounds `Lᵢ(φᵢ)`
   of (D.2) and `L₁(φ₄)` of (D.5) at the energy level `E` (definitions).
 * `decayNonlinearBound`, `axisNonlinearBound`: the nonlinear bounds `NFᵢ(φᵢ)` of (D.3) and the
   unscaled `NF₁(φ₄)` of (D.5) (definitions).
 * `DecayingWeightLinks`: the four tables dominate these bounds at `E = E_*`, with
-  `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.112)), at every point of the quadrant (definition;
+  `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.113)), at every point of the quadrant (definition;
   fields `linear`, `nonlinear`, `axisLinear`, `axisNonlinear`).
 
 ## Relations
@@ -85,8 +81,8 @@ proved in `Stability/FarFieldGlue.lean` from the field `NumericalBounds.box`.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.3, (5.18)-(5.31),
-  (5.104)-(5.114), and Appendix D.1, (D.1)-(D.6).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.3, (5.18)-(5.31),
+  (5.105)-(5.115), and Appendix D.1, (D.1)-(D.6).
 -/
 
 @[expose] public noncomputable section
@@ -106,22 +102,18 @@ def axisCoupling (E : ℝ) (x : ℝ^2) : Fin 3 → ℝ :=
   ![holderCoupling / √2 * E, axisWeight x / decayWeight 1 x * E,
     axisWeight x / decayWeight 2 x * E]
 
-/-- The velocity bounds `|ρ_f U_{A,f}| ≤ c_f E + C_ε̄,f` of Part I (5.95) for the combined
+/-- The velocity bounds `|ρ_f U_{A,f}| ≤ c_f E + C_ε̄,f` of Part I (5.96) for the combined
 remainder `U_A = u_A(ω₁) + u_A(ε̄₁)`, from the tables of a forcing budget. -/
 def ForcingBudget.remainderBound (bf : ForcingBudget) (E : ℝ) (x : ℝ^2)
     (f : VelocityComponent) : ℝ :=
   bf.vorticityVelocity f x * E + bf.poissonVelocity f x
 
-/-- The linear bound `Lᵢ(φᵢ)` of Part I (D.2) at the energy level `E`, the smaller of two bounds of
-the bad term with the weight `φᵢ` and the coupling bounds `|W₁ⱼ φᵢ| ≤ (φᵢ/φⱼ) E`: `badTermBound`
-with the velocity bounds of (5.95), the remainder coefficient table taken under `E₃ ≤ E` (the
-estimate of (D.2) term by term); and `badTermBound` with the velocity bounds of `u_A(ε̄₁)` alone
-plus `Uᵢ E` for the nonlocal part `|B_op(u_A(ω₁), W̄)ᵢ| φᵢ` (the combined estimate). -/
+/-- The linear bound `Lᵢ(φᵢ)` of Part I (D.2) at the energy level `E`: the bound `badTermBound` of
+the bad term with the weight `φᵢ`, the coupling bounds `|W₁ⱼ φᵢ| ≤ (φᵢ/φⱼ) E` and the velocity
+bounds of (5.96), with the remainder coefficient table taken under `E₃ ≤ E`. -/
 def FrozenProfile.decayLinearBound (P : FrozenProfile) (bf : ForcingBudget) (E : ℝ)
     (i : Fin 3) (x : ℝ^2) : ℝ :=
-  min (P.badTermBound (decayWeight i) (decayCoupling i E x) (bf.remainderBound E x) i x)
-    (P.badTermBound (decayWeight i) (decayCoupling i E x) (fun f ↦ bf.poissonVelocity f x) i x +
-      bf.vorticityNonlocal i x * E)
+  P.badTermBound (decayWeight i) (decayCoupling i E x) (bf.remainderBound E x) i x
 
 /-- The linear bound `L₁(φ₄)` of Part I (D.5) at the energy level `E`:
 `(φ₄/φ₂) E + (φ₄/ρ₁₀)(K_u |ω̄_x| + K_v |ω̄_y|)`, the bound of `B_mod,1 = η₁ - U_A·∇ω̄` in the axis
@@ -152,16 +144,16 @@ def axisNonlinearBound (br : ResidualBudget) (bf : ForcingBudget) (a E : ℝ) (x
 
 /-- **The decaying-weight links**: the tables `linearDecay`, `nonlinearDecay`, `linearAxis` and
 `nonlinearAxis` of the stability conditions (D.4) and (D.6) dominate the bounds (D.2), (D.3) and
-(D.5) at `E = E_*`, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.112)). -/
+(D.5) at `E = E_*`, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|` (Part I (5.113)). -/
 structure DecayingWeightLinks (P : FrozenProfile) (br : ResidualBudget) (bf : ForcingBudget)
     (bs : StabilityTables) : Prop where
   /-- At every point of the quadrant the table `linearDecay` dominates the bound of the weighted bad
-  term `|B_mod,i φᵢ|` at the energy level `E_*`. Part I (D.2), with (5.95) for the velocity
+  term `|B_mod,i φᵢ|` at the energy level `E_*`. Part I (D.2), with (5.96) for the velocity
   remainder. The paper prints no table. -/
   linear : ∀ i, ∀ x ∈ quadrant, P.decayLinearBound bf energyThreshold i x ≤ bs.linearDecay i x
   /-- At every point of the quadrant the table `nonlinearDecay` dominates the bound of the nonlinear
   and error terms in the weight `φᵢ` at the level `E_*`, with `|U_x(0)| ≤ μ₆ E_* + |u_x(ε̄)(0)|`.
-  Part I (D.3) and (5.112). The paper prints `μ₆ = 61`, Part I (C.5), and no table. -/
+  Part I (D.3) and (5.113). The paper prints `μ₆ = 61`, Part I (C.5), and no table. -/
   nonlinear : ∀ i, ∀ x ∈ quadrant,
     decayNonlinearBound br bf (scalarScale 2 * energyThreshold + |P.poissonStrain|)
       energyThreshold i x ≤ bs.nonlinearDecay i x
@@ -171,7 +163,7 @@ structure DecayingWeightLinks (P : FrozenProfile) (br : ResidualBudget) (bf : Fo
   axisLinear : ∀ x ∈ quadrant, P.axisLinearBound bf energyThreshold x ≤ bs.linearAxis x
   /-- At every point of the quadrant the table `nonlinearAxis` dominates the bound of the nonlinear
   and error terms of the vorticity equation in the axis weight `φ₄` at the level `E_*`, divided by
-  the factor `√2/τ₁` of (D.6). Part I (D.5), second line, and (5.112). The paper prints no table. -/
+  the factor `√2/τ₁` of (D.6). Part I (D.5), second line, and (5.113). The paper prints no table. -/
   axisNonlinear : ∀ x ∈ quadrant,
     axisNonlinearBound br bf (scalarScale 2 * energyThreshold + |P.poissonStrain|)
       energyThreshold x ≤ bs.nonlinearAxis x

@@ -49,19 +49,171 @@ proves, on the ladder and beside it:
   integral is not proved here ([`Elliptic/`](Elliptic/README.md)).
 - **Euler.** Blowup without a force on $\mathbb{R}^3$, from OpenAI's proof ([`Euler/`](Euler/README.md)), and on the
   torus, by Alpöge, Buckmaster and Coiculescu ([`Euler/Torus/`](Euler/Torus/README.md)). Blowup with a smooth force,
-  by Alpöge and Buckmaster ([`EulerBlowup/`](EulerBlowup/README.md)). Blowup without a force in a cylinder with a solid
-  wall, from smooth data, after Chen and Hou, conditional on stated numerical bounds
+  by Alpöge and Buckmaster ([`EulerBlowup/`](EulerBlowup/README.md)). For the inviscid, unforced 3D axisymmetric Euler
+  equations with swirl in a periodic cylinder with a solid wall, Chen and Hou's theorems are implications: from the
+  stated bounds they give stability and blowup for smooth data with axial reflection symmetry
   ([`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md)).
 - **Boussinesq.** Blowup with a smooth force, by Alpöge and Buckmaster, from an explicit datum
   ([`AffineCore/`](AffineCore/README.md)) and for every buoyancy constant $\kappa > 0$
-  ([`BoussinesqBlowup/`](BoussinesqBlowup/README.md)). Blowup without a force in the half-plane, from smooth data,
-  after Chen and Hou, conditional on stated numerical bounds ([`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md)).
+  ([`BoussinesqBlowup/`](BoussinesqBlowup/README.md)). For the inviscid, unforced 2D Boussinesq equations in the upper
+  half-plane, Chen and Hou's theorems give stability and blowup under stated bounds; the vorticity is odd and the
+  temperature even in the horizontal coordinate ([`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md)).
 - **Classical examples and one-dimensional models.** The ODE $u' = u^p$ ([`PowerODE/`](PowerODE/README.md)), the inviscid
   Burgers equation ([`Burgers/`](Burgers/README.md)), the heat equation with source $u^2$ on an interval ([`Heat/`](Heat/README.md))
   and wave equations with a power source ([`Wave/`](Wave/README.md)), and four one-dimensional models of the Euler
   equations: the vortex stretching model ([`Stretching/`](Stretching/README.md)), the generalized Constantin–Lax–Majda
   model with $a = 1/2$ ([`GeneralizedCLM/`](GeneralizedCLM/README.md)), the De Gregorio model
   ([`DeGregorio/`](DeGregorio/README.md)) and the Hou–Luo model on the circle ([`HouLuo/`](HouLuo/README.md)).
+
+## Chen–Hou Part I
+
+The five theorems are implications. Theorems 1, 3 and 4 concern the inviscid, unforced 2D Boussinesq equations in
+the upper half-plane, with vorticity odd and temperature even across the vertical axis. Theorems 2 and 5 concern the
+inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder with a solid wall; initially the
+swirl is even and the angular vorticity odd in the axial coordinate.
+
+Lean proves what follows **if** the profile, velocity estimates and numerical bounds satisfy the stated conditions.
+Their inputs include Part II's lemmas, the authors' code checks and stored tables, and technical conditions. Eleven
+comparisons remain open: testing the sign of a margin on a cell, bin or pair is not a proof that the margin bounds
+the physical expression throughout it (see [the authors' code, issue 7](https://github.com/jiajiechen94/Matlab_codes_Euler_singularity/issues/7)).
+Neither these comparisons nor the existence of a profile satisfying every hypothesis are conclusions of the five theorems.
+
+The [planar statements](BoussinesqBlowup/Boundary/Statement.lean) quantify the computed profile, the finite-rank
+data and the budgets. The [cylinder statements](EulerBlowup/Boundary/Statement.lean) also assume that the profile's
+dilation rate is positive.
+
+### Corrections to the boundary theorems
+
+The constants and weights of an earlier transcription are corrected against Chen–Hou Part I, Appendix C. There are
+two coupled nonlinear modes, not three. The middle term in the order-zero Hölder weight is $\tfrac12 r^{-1/2}$,
+not $\tfrac12 r^{-1}$, and the first scalar scale is $308/5$, not $61$. The profile stores the computed stream
+before the correction in (7.12), and the bounds use budgets for the stopped profile. In the cylinder the
+additional assumption is positivity of the spatial dilation rate, rather than a vector of mode allowances.
+
+Of the 6,986 earlier boundary declaration occurrences, 3,573 have the same types and tracked dependencies;
+2,264 retain their direct signatures but depend on a changed declaration. Another 754 differ in type text or
+universe parameters, 234 have no namesake in Part I, and 136 have the same type text but different direct
+fingerprints. For 17 the name alone does not identify a unique declaration, and for eight no pair of fingerprints
+is available. These counts include generated declarations; they do not count mathematical theorems lost.
+
+Of the 234 without a namesake in the corrected source, 16 survive as consequences, including the two finite-time
+reconstructions and the weighted integral bounds. Another 26 retain their public types. Three retain their names
+but change statement: the residual sum runs over two modes, and the strain-flow and derivative bounds use the
+corrected tables. The other 150 earlier statements are removed, as are 39 generated members, equations and
+subproofs in their earlier form. In particular, the blowup argument now derives an interior vorticity floor; it
+does not assume an observation above $200 E_*$.
+
+<details>
+<summary>Earlier boundary statements, by name</summary>
+
+Names below are relative to `Boussinesq.BoundaryBlowup` or `Euler.BoundaryBlowup`.
+
+Seven Boussinesq fields are now theorems. To use them directly, import the indicated module
+under `BoussinesqBlowup.Boundary`:
+
+- `Stability.VelocityModes`: `FiniteRankData.Spec.approximation` also needs the profile hypothesis `P.Spec`.
+- `FiniteRank.Corrections`: `SpaceTimeSpec.odd`, `SpaceTimeSpec.even` and `SpaceTimeSpec.vanishes` follow from the two corrections to the computed modes.
+- `Analysis.EnergyControl`: `VelocityCertificates.functional_le` follows from the integral representation and kernel bound.
+- `Stability.PoissonErrorSplit` and `Stream.ProfileStream`: `FrozenProfile.Spec.poissonError_vanishes` and `FrozenProfile.Spec.streamFunction_regular`, respectively, follow from the profile estimates.
+
+Two Euler theorems keep their names but not their old hypotheses. Under `EulerBlowup.Boundary`,
+`Blowup.FiniteTime` supplies `stability_of_certificates`: the cylinder condition no longer takes a
+mode allowance, and the conclusion quantifies the cutoff. `Stability.FiniteRankVorticityBound` supplies
+`finiteRankVorticityBound_of_certificates`: the estimate now uses the space-time budget rather than
+a separate mode-vorticity certificate.
+
+**Corollaries (16).**
+
+- Boussinesq · `FiniteRankData.SeparatedSolution`: `intervalIntegrable_localEvolutionResidual`.
+- Boussinesq · `FrozenProfile`: `IsNonlocalBound`, `abs_modifiedBadTerm_mul_le_add`.
+- Boussinesq · `FrozenProfile.IsNonlocalBound`: `mono`.
+- Boussinesq · `FrozenProfile.Spec`: `isSmoothToBoundary_strainRange`.
+- Boussinesq · `VelocityApproximation.IsRemainderBound`: `isNonlocalBound`.
+- Boussinesq: `finiteTimeBlowup_of_rescaled`, `modeNorm_integral_mul_le`, `weightedHolder_integral_mul_le`,
+  `weightedNorm_integral_mul_le`.
+- Euler · `IsProfileVelocityComparison`: `abs_le_of_foot`.
+- Euler: `finiteTimeBlowup_of_isGlobalWallSolution`, `halfPlaneFields`, `rpow_neg_two_le`, `temperatureLevel`,
+  `temperatureLevel_le`.
+
+**Kept (26).**
+
+- Boussinesq · `FrozenProfile.IsBootstrapState`: `dominates`, `split`, `strainCutoffEta`, `strainCutoffOmega`,
+  `strainEta`, `strainOmega`.
+- Boussinesq · `NonlinearTableBudget`: `derivativeMax`, `gradientMax`.
+- Boussinesq · `NonlinearTableCertificates`: `gradientMax_ge`, `strainFreeGradient_ge`, `velocity_ge`.
+- Boussinesq · `ResidualCertificates`: `axis`, `poissonNorm`.
+- Boussinesq · `SeparatedPairBudget`: `separation`.
+- Boussinesq · `SeparatedPairCertificates`: `cover`, `farFactor_pos`, `inner_nonneg`, `separation_pos`.
+- Boussinesq · `VelocityEstimates`: `velocityRemainder`.
+- Euler · `TwoPointComparisons`: `gapRate`, `gapRateMixed`, `planarTail`, `tendency`, `tendencyPoint`, `transport`,
+  `velocity`.
+
+**Replaced under the same name (3).**
+
+- Boussinesq · `FiniteRankData.SeparatedSolution`: `enorm_iteratedFDeriv_localResidualOperator_le`.
+- Boussinesq · `NonlinearTableCertificates`: `derivativeMax_ge`, `strainFlow_ge`.
+
+**Deleted in their earlier form (150).**
+
+- Boussinesq · `BoxCertificates`: `bounded`, `dampAxis_le`, `dampDecay_le`, `dampGrow_le`, `dampHolder_le`,
+  `linearAxis`, `linearDecay`, `linearGrow`, `linearHolder`, `nonlinearAxis`, `nonlinearDecay`, `nonlinearGrow`.
+- Boussinesq · `Budgets`: `residualOperatorBound`.
+- Boussinesq · `Certificates`: `finiteRankNonlinear_relax`, `localEvolution`, `strain`,
+  `strainNonlinear_le_mul_budgetBound`.
+- Boussinesq · `FarFieldBudget`: `axisNonlocal`, `axisRemainder`, `decayNonlocal`, `decayRemainder`, `growNonlocal`,
+  `growRemainder`, `linearAxis`, `linearDecay`, `linearGrow`, `nonlinearAxis`, `nonlinearDecay`, `nonlinearGrow`,
+  `strainFreeGradient`, `transportRatio`.
+- Boussinesq · `FarFieldCertificates`: `axisLinearBound_le`, `decayLinearBound_le`, `forcing`, `growLinearBound_le`,
+  `nonlocal`, `remainder`, `velocity`.
+- Boussinesq · `FarPairCertificates`: `linear`, `spatialRate_nonneg`, `velocity`, `velocityGradient`.
+- Boussinesq · `FiniteRankData.SeparatedSolution`: `duhamelSum_omega_le`,
+  `enorm_iteratedFDeriv_localResidualOperator_le_of_certificates`, `modeNorm_localResidualOperator_le`.
+- Boussinesq · `FiniteRankData.Spec`: `strainSpec`.
+- Boussinesq · `FiniteRankData`: `abs_localResidualOperator_le_of_bounds`,
+  `modeNorm_localResidualOperator_le_of_bounds`.
+- Boussinesq · `ForcingBudget`: `vorticityNonlocal`.
+- Boussinesq · `FrozenProfile.Spec`: `abs_nonlinearFunctional_perturbation_lt`.
+- Boussinesq · `FrozenProfile`: `holderScale_mul_abs_localResidual_sub_le`.
+- Boussinesq · `LocalEvolutionBounds`: `residual_le`.
+- Boussinesq · `LocalEvolutionBudget`: `residual`.
+- Boussinesq · `NonlinearHolderBudget.Dominates`: `localResidual`, `residualOperator`.
+- Boussinesq · `NonlinearHolderBudget`: `localResidual`, `relax_localResidual`, `relax_residualOperator`,
+  `residualOperator`.
+- Boussinesq · `NonlinearTableCertificates`: `finiteVelocityIncrement_ge`, `finiteVelocity_ge`,
+  `strainFlowIncrement_ge`, `transportRatio_ge`.
+- Boussinesq · `NonlinearTableInputs`: `poissonHolder`.
+- Boussinesq · `NumericalBounds`: `forcing_nonneg`, `holderLocalResidual_ge`, `holderResidualOperator_ge`,
+  `localEvolutionBounds`, `nonlinearHolder_box`, `nonlinearHolder_far`, `nonlinearHolder_separated`, `nonlinearTables`,
+  `poissonVelocity_ge`, `profilePoint`, `residual`, `residualOperator_ge`, `strainBounds`.
+- Boussinesq · `PoissonErrorBudget`: `holderRegion`, `holderSingular`, `region`, `singular`.
+- Boussinesq · `PoissonErrorCertificates`: `holderRegion`, `holderSingular`, `region`, `singular`.
+- Boussinesq · `ResidualBudget`: `holder`.
+- Boussinesq · `ResidualCertificates`: `holder`.
+- Boussinesq · `ScalarBudget`: `strainCoupling`.
+- Boussinesq · `ScalarData`: `residualXi`.
+- Boussinesq · `ScalarInequalities`: `coupling`, `nonlinearMode_le`, `nonlinearMode_xi`.
+- Boussinesq · `SeparatedPairBudget`: `BoxCondition`, `FarCondition`, `baseTotal`, `boxDampingGap`, `boxPoint`,
+  `boxRatio`, `crossRatio`, `farBase`, `farDamping`, `farDampingGap`, `farPoint`, `farRatio`, `gapDamping`,
+  `gapModulus`, `nonlinearPoint`, `offDiagonal`, `otherTerm`, `pointTotal`, `velocityLipschitz`.
+- Boussinesq · `SeparatedPairCertificates`: `box`, `boxCondition`, `far`, `farCondition`, `holder_le`, `nonneg`,
+  `offDiagonal_le`, `partner_le`, `velocityLipschitz`.
+- Boussinesq · `SpaceTimeBounds`: `finiteRankPart_lt`.
+- Boussinesq · `SpaceTimeBudget`: `jump`.
+- Boussinesq · `SpaceTimeSpec`: `initial_vanishes`, `residual_vanishes`, `stream`.
+- Boussinesq · `StrainBounds`: `linear_le`, `nonlinear_le`, `strainNonlinear_nonneg`.
+- Boussinesq: `StrainCertificates`, `StrainSpec`, `nonlinearModeBound`, `poissonQuotientBound`.
+- Boussinesq · `StrainCertificates`: `abs_strainAtOrigin_le`, `abs_strainAtOrigin_le_of_bounds`, `nonlinear_relax_le`.
+- Boussinesq · `StrainSpec`: `linear_aemeasurable`.
+- Boussinesq · `VelocityEstimates`: `nonlocalBound`, `of_velocity`.
+- Euler · `CylinderCertificates`: `modeVorticity`.
+- Euler · `IsAdmissibleData`: `swirl`.
+- Euler: `ModeVorticityCertificates`, `nonlinearModeBound_le`, `nonlinearModeBound_pos`.
+- Euler · `ModeVorticityCertificates`: `abs_le`, `nonneg`, `sourceNorm_le`.
+- Euler · `SplitHistory.IsComparisonPoint`: `nonlinearCoefficient_sub`.
+- Euler · `SplitHistory.IsSupportedHistory`: `abs_nonlinearFunctional_le`, `abs_nonlinearFunctional_lt`.
+- Euler · `SplitHistory`: `nonlinearCoefficient_sub_nonlinearFunctional`.
+
+</details>
 
 ## Explore BlowupZoo
 
@@ -178,8 +330,8 @@ lake comparator --config ComparatorChallenges/NavierStokes.json
 | 6 | forced Euler | [`EulerBlowup/`](EulerBlowup/README.md) | [`euler_smooth_force_blowup`](EulerBlowup/Solution.lean) |
 | 6 | unforced Euler | [`Euler/`](Euler/README.md) | [`Euler.exists_compact_smooth_euler_singularity`](Euler/Comparator/Solution.lean) |
 | 6 | unforced Euler on the torus | [`Euler/Torus/`](Euler/Torus/README.md) | [`TorusEuler.finiteTimeSingularity`](Euler/Torus/FiniteTimeSingularity.lean) |
-| 6.5 | Boussinesq in the half-plane (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md) | [`Boussinesq.BoundaryBlowup.blowupFromBounds`, `Boussinesq.BoundaryBlowup.stabilityFromBounds`, `Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds`](BoussinesqBlowup/Boundary/Outline.lean) |
-| 6.5 | 3D axisymmetric Euler in a periodic cylinder with a solid wall (conditional on stated numerical bounds, [what is assumed](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/boundary-blowup.html)) | [`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md) | [`Euler.BoundaryBlowup.blowupFromBounds`, `Euler.BoundaryBlowup.stabilityFromBounds`](EulerBlowup/Boundary/Outline.lean) |
+| 6.5 | Inviscid, unforced 2D Boussinesq equations in the upper half-plane with horizontal reflection symmetry ([conditional](BoussinesqBlowup/Boundary/README.md)) | [`BoussinesqBlowup/Boundary/`](BoussinesqBlowup/Boundary/README.md) | [`Boussinesq.BoundaryBlowup.blowupFromBounds`, `stabilityFromBounds`, `finiteRankStabilityFromBounds`](BoussinesqBlowup/Boundary/Outline.lean) |
+| 6.5 | Inviscid, unforced 3D axisymmetric Euler equations with swirl in a periodic cylinder with a solid wall and axial reflection symmetry ([conditional](EulerBlowup/Boundary/README.md)) | [`EulerBlowup/Boundary/`](EulerBlowup/Boundary/README.md) | [`Euler.BoundaryBlowup.blowupFromBounds`, `stabilityFromBounds`](EulerBlowup/Boundary/Outline.lean) |
 | 7 | forced Navier–Stokes | [`NavierStokes/`](NavierStokes/README.md) | [`NavierStokes.Comparator.navier_stokes_breakdown_R3`, `NavierStokes.Comparator.navier_stokes_breakdown_periodic`](NavierStokes/Comparator/Solution.lean) |
 | 8 | Navier–Stokes nonuniqueness | [`NavierStokes/Nonuniqueness/`](NavierStokes/Nonuniqueness/README.md) | [`NavierStokes.nonuniqueness`](NavierStokes/Nonuniqueness.lean) |
 | 9 | unforced Navier–Stokes (proved in Lean from a certificate that is not released yet, [the fifteen conditions](https://lean-dojo.github.io/BlowupZoo/ladder/assumptions/unforced-navier-stokes.html)) | [`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md) | [`NavierStokes.Unforced.breakdown_of_extendedCertificate`, `NavierStokes.Unforced.breakdown_of_cellSystem`, `NavierStokes.Unforced.clay_of_cellSystem`](NavierStokes/Unforced/Outline.lean) |

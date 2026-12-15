@@ -45,6 +45,10 @@ square integrable on the upper half-plane.
   symmetry (Sym), admissible for every order and every `α ≤ 1`, with `∂ₓω₀(0) = ∂ₓω̄(0)`, with a
   Green stream function of square integrable velocity, and with initial energy below `ε`
   (construction, for all profiles with `FrozenProfile.Spec`).
+* `IsBlowupData.isAdmissibleData`: the data of Theorem 1 are admissible for every order and every
+  `α ≤ 1` (all data of Theorem 1).
+* `exists_isBlowupData`: the data of Theorem 1 exist (construction, for all profiles with
+  `FrozenProfile.Spec`).
 
 ## Relations
 
@@ -57,7 +61,8 @@ across the boundary is `exists_contDiff_extension_halfSpace` of PDEAtlas. The st
 its energy are `isHalfPlaneStream_halfSpaceGreenPotential` (`Stream/HalfPlaneStream.lean`) and
 `IsHalfPlaneStream.memLp_planarStreamVelocity` (`Stream/FiniteEnergy.lean`).
 
-`Blowup/FiniteTime.lean` uses `exists_smooth_data` with `ε = E_*`. For 3D Euler,
+`Blowup/FiniteTime.lean` uses `exists_isBlowupData` and `IsBlowupData.isAdmissibleData`. For 3D
+Euler,
 `EulerBlowup/Boundary/Blowup/InitialData.lean` uses the extensions and the auxiliary lemmas.
 
 ## What stays open
@@ -283,5 +288,20 @@ theorem exists_smooth_data {P : FrozenProfile} (hP : P.Spec) {ε : ℝ} (hε : 0
   have he : F =ᶠ[𝓝 x] P.vorticity := Filter.eventuallyEq_of_mem
     (isOpen_upperHalfPlane.mem_nhds hx) fun y hy ↦ hFeq (le_of_lt (show (0 : ℝ) < y 1 from hy))
   exact (he.partialDeriv 0).eq_of_nhds.symm
+
+/-- The data of Theorem 1 are admissible data of Theorem 4 for every order `k` and every
+`α ≤ 1`. -/
+theorem IsBlowupData.isAdmissibleData {P : FrozenProfile} {ω₀ θ₀ : ℝ^2 → ℝ}
+    (h : IsBlowupData P ω₀ θ₀) (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1) : IsAdmissibleData k α ω₀ θ₀ :=
+  ⟨isHolderClass_of_hasCompactSupport h.vorticity_smooth h.vorticity_compact k hα,
+    isHolderClass_of_hasCompactSupport h.temperature_smooth h.temperature_compact (k + 1) hα,
+    h.symmetric, h.vorticity_compact, h.temperature_compact⟩
+
+/-- The family of data of Theorem 1 is nonempty: `exists_smooth_data` with the budget `E_*`. -/
+theorem exists_isBlowupData {P : FrozenProfile} (hP : P.Spec) :
+    ∃ ω₀ θ₀ : ℝ^2 → ℝ, IsBlowupData P ω₀ θ₀ := by
+  obtain ⟨ω₀, θ₀, hω₀, hθ₀, hω₀c, hθ₀c, hsym, -, -, -, -, hE⟩ :=
+    exists_smooth_data hP (show (0 : ℝ) < energyThreshold by norm_num [energyThreshold])
+  exact ⟨ω₀, θ₀, hω₀, hθ₀, hω₀c, hθ₀c, hsym, hE⟩
 
 end Boussinesq.BoundaryBlowup

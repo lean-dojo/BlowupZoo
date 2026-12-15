@@ -26,7 +26,7 @@ The two-point equation of the Hölder components (`FrozenProfile.holder_budget`)
 `holderNonlinearForcing j U J R'` with `J = W₁ⱼ ψⱼ`: the transport of the weight
 `δ(T_{d,N}(ψⱼ) J) gⱼ`, the change `holderGapCorrection` of the gap rate by the nonlinear
 velocity `U`, and `δ(R' ψⱼ) gⱼ` with `R' = R - B_mod,ⱼ = Ñⱼ + U·∇W₁ⱼ + F̄_loc,ⱼ - R_loc,ⱼ`
-(Part I (5.103), (5.104) with the jet defect zero). Since `Ñ + U·∇W₁ = N_{W₁} + N_{Ŵ₂}` (5.110),
+(Part I (5.104), (5.105) with the jet defect zero). Since `Ñ + U·∇W₁ = N_{W₁} + N_{Ŵ₂}` (5.111),
 the forcing is bounded by the pieces of Part I (D.14): `𝒩𝒯ⱼ`, the gap-rate modulus
 `E holderGapRateModulus(x - z, U(x) - U(z))`, `N_{W₁,j,hol}`, the bound of
 `δ(N_{Ŵ₂,j} ψⱼ) gⱼ` and the bounds of the residual terms. The paper keeps the change of the gap
@@ -86,7 +86,7 @@ a split it is proved in `Stability/FiniteRankStability.lean` and
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.103)-(5.110), (D.14), (D.16).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.104)-(5.111), (D.14), (D.16).
 -/
 
 @[expose] public noncomputable section
@@ -264,12 +264,11 @@ structure NonlinearHolderBudget.Dominates (bh : NonlinearHolderBudget)
   finiteRank : (holderScale j : ℝ) * holderGap j (x - z) *
       |(jetCorrectedVelocityTerm U c W₂).component j x * holderWeight j x -
         (jetCorrectedVelocityTerm U c W₂).component j z * holderWeight j z| ≤ bh.finiteRank j x z
-  /-- `μ_{h,j} gⱼ |δ(F ψⱼ)|` within budget. -/
-  localResidual : (holderScale j : ℝ) * holderGap j (x - z) *
-      |F x * holderWeight j x - F z * holderWeight j z| ≤ bh.localResidual j x z
-  /-- `μ_{h,j} gⱼ |δ(G ψⱼ)|` within budget. -/
-  residualOperator : (holderScale j : ℝ) * holderGap j (x - z) *
-      |G x * holderWeight j x - G z * holderWeight j z| ≤ bh.residualOperator j x z
+  /-- Both residual increments must fit one rectangle budget. -/
+  residualPair : (holderScale j : ℝ) * holderGap j (x - z) *
+      |F x * holderWeight j x - F z * holderWeight j z| +
+      (holderScale j : ℝ) * holderGap j (x - z) *
+        |G x * holderWeight j x - G z * holderWeight j z| ≤ bh.residualPair j x z
   /-- `|U(x) - U(z)|` and `|V(x) - V(z)|` within budget. -/
   velocityIncrement : |U .u x - U .u z| ≤ bh.velocityIncrement x z 0 ∧
     |U .v x - U .v z| ≤ bh.velocityIncrement x z 1
@@ -295,7 +294,7 @@ theorem FrozenProfile.holderNonlinearForcing_le (P : FrozenProfile) {bh : Nonlin
         (fun y ↦ W₁.component j y * holderWeight j y) R x z| ≤ b.nonlinearHolder j x z := by
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have h := holderScale_mul_abs_holderNonlinearForcing_le_of_pieces P U c hE0 j hE hx hz hR
-    hd.transport hd.stretch hd.finiteRank hd.localResidual hd.residualOperator
+    hd.transport hd.stretch hd.finiteRank le_rfl le_rfl
   have hm : holderGapRateModulus j (x - z) (velocityField U x - velocityField U z) ≤
       holderGapRateModulus j (x - z) (bh.velocityIncrement x z) :=
     holderGapRateModulus_le_of_abs_le j (x - z)
@@ -303,6 +302,6 @@ theorem FrozenProfile.holderNonlinearForcing_le (P : FrozenProfile) {bh : Nonlin
       (by simpa [velocityField] using hd.velocityIncrement.2)
   have hb := hc.nonlinearHolder j x hx z hz hxz hne
   unfold NonlinearHolderBudget.bound at hb
-  linarith [mul_le_mul_of_nonneg_right hm hE0]
+  linarith only [h, hb, hd.residualPair, mul_le_mul_of_nonneg_right hm hE0]
 
 end Boussinesq.BoundaryBlowup

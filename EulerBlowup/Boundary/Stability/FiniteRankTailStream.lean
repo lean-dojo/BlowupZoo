@@ -68,7 +68,7 @@ are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.59)-(6.62), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.59)-(6.62), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -103,7 +103,7 @@ private theorem abs_rpow_neg_sub_le {a r s : ℝ} (ha : 0 < a) (hr : 1 ≤ r) (h
 `|ψ₁(x) - ψ₁(z)| ≤ 3 |x - z|`. -/
 theorem holderWeight_zero_of_one_le {x z : ℝ^2} (hx : 1 ≤ ‖x‖) (hz : 1 ≤ ‖z‖) :
     holderWeight 0 x ≤ 2 ∧ |holderWeight 0 x - holderWeight 0 z| ≤ 3 * ‖x - z‖ := by
-  have e : ∀ y : ℝ^2, holderWeight 0 y = ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-1 : ℝ) +
+  have e : ∀ y : ℝ^2, holderWeight 0 y = ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-(1 / 2) : ℝ) +
       1 / 5 * ‖y‖ ^ (-(1 / 6) : ℝ) := fun y ↦ by
     simp only [holderWeight, Fin.sum_univ_four, holderWeightCoeff, holderWeightExponent]
     norm_num
@@ -113,25 +113,25 @@ theorem holderWeight_zero_of_one_le {x z : ℝ^2} (hx : 1 ≤ ‖x‖) (hz : 1 �
   refine ⟨?_, ?_⟩
   · rw [e]
     have h1 := hle x hx 2 (by norm_num)
-    have h2 := hle x hx 1 (by norm_num)
+    have h2 := hle x hx (1 / 2) (by norm_num)
     have h3 := hle x hx (1 / 6) (by norm_num)
     norm_num at h1 h2 h3 ⊢
     linarith
   · rw [e, e]
     have d1 := abs_rpow_neg_sub_le (a := 2) (by norm_num) hx hz
-    have d2 := abs_rpow_neg_sub_le (a := 1) (by norm_num) hx hz
+    have d2 := abs_rpow_neg_sub_le (a := 1 / 2) (by norm_num) hx hz
     have d3 := abs_rpow_neg_sub_le (a := 1 / 6) (by norm_num) hx hz
     have hn : |‖x‖ - ‖z‖| ≤ ‖x - z‖ := abs_norm_sub_norm_le x z
-    have e' : ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-1 : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) -
-        (‖z‖ ^ (-2 : ℝ) + 1 / 2 * ‖z‖ ^ (-1 : ℝ) + 1 / 5 * ‖z‖ ^ (-(1 / 6) : ℝ)) =
-        (‖x‖ ^ (-2 : ℝ) - ‖z‖ ^ (-2 : ℝ)) + 1 / 2 * (‖x‖ ^ (-1 : ℝ) - ‖z‖ ^ (-1 : ℝ)) +
+    have e' : ‖x‖ ^ (-2 : ℝ) + 1 / 2 * ‖x‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖x‖ ^ (-(1 / 6) : ℝ) -
+        (‖z‖ ^ (-2 : ℝ) + 1 / 2 * ‖z‖ ^ (-(1 / 2) : ℝ) + 1 / 5 * ‖z‖ ^ (-(1 / 6) : ℝ)) =
+        (‖x‖ ^ (-2 : ℝ) - ‖z‖ ^ (-2 : ℝ)) + 1 / 2 * (‖x‖ ^ (-(1 / 2) : ℝ) - ‖z‖ ^ (-(1 / 2) : ℝ)) +
           1 / 5 * (‖x‖ ^ (-(1 / 6) : ℝ) - ‖z‖ ^ (-(1 / 6) : ℝ)) := by ring
     rw [e']
     have t1 := abs_add_le ((‖x‖ ^ (-2 : ℝ) - ‖z‖ ^ (-2 : ℝ)) +
-      1 / 2 * (‖x‖ ^ (-1 : ℝ) - ‖z‖ ^ (-1 : ℝ)))
+      1 / 2 * (‖x‖ ^ (-(1 / 2) : ℝ) - ‖z‖ ^ (-(1 / 2) : ℝ)))
       (1 / 5 * (‖x‖ ^ (-(1 / 6) : ℝ) - ‖z‖ ^ (-(1 / 6) : ℝ)))
     have t2 := abs_add_le (‖x‖ ^ (-2 : ℝ) - ‖z‖ ^ (-2 : ℝ))
-      (1 / 2 * (‖x‖ ^ (-1 : ℝ) - ‖z‖ ^ (-1 : ℝ)))
+      (1 / 2 * (‖x‖ ^ (-(1 / 2) : ℝ) - ‖z‖ ^ (-(1 / 2) : ℝ)))
     rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 5)] at t1
     rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at t2
     have := norm_nonneg (x - z)
@@ -350,12 +350,9 @@ theorem SplitHistory.exists_tailStreamBounds_modeStream (hP : P.Spec) (C : Certi
   refine ⟨10 * (CS * (2 * K₄)), ν₄, by positivity, (le_refl 1).trans hν₄,
     fun ν hν δ hδ S t ht ↦ ?_⟩
   have hS := ht.history.toIsSupportedHistory
-  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
-    intro s hs k
-    refine (ht.nonlinear_lt s (Ico_subset_Icc_self hs) k).trans_le ?_
-    have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    simpa [nonlinearModeBound] using h
+  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k :=
+    fun s hs k ↦ ht.nonlinear_lt s (Ico_subset_Icc_self hs) k
   obtain ⟨hC4, hbd4, -⟩ := hreg ν hν δ hδ S hS t ht.mem ht.energy_lt hmode 0
   obtain ⟨-, hψ, hψj⟩ := hS.finiteRankStreams C ht.mem
   set ω₂ := (S.finiteRankPart P D χ ν t).omega with hω₂

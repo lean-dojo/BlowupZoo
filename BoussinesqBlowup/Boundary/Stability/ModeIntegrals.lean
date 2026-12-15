@@ -12,6 +12,7 @@ public import BoussinesqBlowup.Boundary.Stability.NonlinearJets
 public import BoussinesqBlowup.Boundary.Stability.NonlinearDecomposition
 public import BoussinesqBlowup.Boundary.Interfaces.NonlinearTables
 public import BoussinesqBlowup.Boundary.FiniteRank.KernelJets
+import Upstream.PDEAtlas.Analysis.MeasureTheory.Integral.WeightedPair
 import PDE.Analysis.Calculus.HalfSpaceGluing
 
 /-!
@@ -33,10 +34,10 @@ combinations `Ŵ₂(t) = ∑_{m,k} C_{mk}(t) G_{mk}` and `Ψ̂₂(t) = ∑_{m,k}
 `C_{mk}(t) = ∫₀ᵗ a_m(r) φ_{mk}(t - r) dr`. Any quantity `Q` that commutes with finite combinations
 of functions `C²` on the closed upper half-plane (`IsLinearOnC2`), such as a velocity quantity of a
 stream at a point, its difference at two points, or a component of the strain flow `Ŵ_{2,M}`,
-therefore satisfies the bound (5.89) of Chen and Hou, Part I:
+therefore satisfies the bound (5.90) of Chen and Hou, Part I:
 `|Q(Ŵ₂(t))| ≤ ∑_m C_m ∫₀^∞ |Q(F̂_m(τ))| dτ` when `|a_m| ≤ C_m` on `[0, t]`.
 
-The mechanism is the one of (5.89). The quantity `Q` passes through the finite sums, so
+The mechanism is the one of (5.90). The quantity `Q` passes through the finite sums, so
 `Q(Ŵ₂(t)) = ∑_m ∫₀ᵗ a_m(r) Q(F̂_m(t - r)) dr`, and each of these scalar Duhamel integrals is at
 most the bound `C_m` of the coefficient times the integral of `|Q(F̂_m)|` over all times. The
 right side does not depend on the solution, so it can be compared with a table of the modes.
@@ -46,15 +47,18 @@ these are additive on such functions.
 
 ## Main results
 
+* `FiniteRankData.HasSeparatedModes.strainPairCost_ne_top`: the two one-point bounds make the
+  physical pair cost finite, even for zero coefficient caps (all separated modes).
+
 * `IsLinearOnC2 Q`: the quantity `Q` commutes with finite combinations of functions `C²` on the
   closed upper half-plane (construction). `IsLinearOnC2.sub`, `IsLinearOnC2.mul_const`:
   differences and constant multiples of such quantities are of this kind (all such quantities).
 * `isLinearOnC2_strainFreeVelocity`, `isLinearOnC2_strainFlowScalar`: the velocity quantities of a
-  stream and the strain flow of Part I (5.109b) at a point are of this kind (all velocity
+  stream and the strain flow of Part I (5.110b) at a point are of this kind (all velocity
   quantities, components and points).
 * `strainFlowTerm_component_eq`: the components of the strain flow of a state are the strain-flow
   scalars of its components (all states and points).
-* `FiniteRankData.SeparatedSolution.ofReal_abs_combination_le`: the bound (5.89) for a linear
+* `FiniteRankData.SeparatedSolution.ofReal_abs_combination_le`: the bound (5.90) for a linear
   quantity of a combination of the spatial fields (all separated representations, all quantities
   linear on `C²` functions, all fields `C²` on the closed upper half-plane, all coefficient
   functions continuous and bounded on `[0, t]`).
@@ -86,17 +90,18 @@ and to its weighted difference at two points, and compares the right sides with 
 
 ## What stays open
 
-The time integrals `∫₀^∞ |Q(F̂_m(τ))| dτ` are not computed. For the four quantities named above
-their bounds by tables are the fields `finiteVelocity_ge`, `finiteVelocityIncrement_ge`,
-`strainFlow_ge` and `strainFlowIncrement_ge` of `NonlinearTableCertificates`, a hypothesis that
-the bundle provides as `NumericalBounds.nonlinearTables`. The bounds `|a_m| ≤ C_m` of the
+The time integrals `∫₀^∞ |Q(F̂_m(τ))| dτ` are not computed.
+Only the one-point strain bound `strainFlow_ge` remains an independent time-integral table.
+The velocity observations and the strain increment use their physical costs. Finiteness
+does not verify the combined numerical margin.
+The bounds `|a_m| ≤ C_m` of the
 coefficients are hypotheses here, and so is the regularity of the spatial fields; for the modes
 it comes from `FiniteRankData.Spec.separated`.
 
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.19), (5.89), (5.109) and its
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.19), (5.90), (5.110) and its
   Supplementary material I, Sections 8.1.2 and 8.5.
 -/
 
@@ -142,7 +147,7 @@ private theorem fun_sum_eq_sum_smul {ι : Type} (s : Finset ι) (c : ι → ℝ)
   simp [Finset.sum_apply]
 
 /-- **The velocity quantities of a stream at a point are linear** on streams `C²` on the closed
-upper half-plane. So the bound (5.89) applies to the velocity of the stream `Ψ̂₂` of the
+upper half-plane. So the bound (5.90) applies to the velocity of the stream `Ψ̂₂` of the
 finite-rank part at a point and, with `IsLinearOnC2.sub`, to its difference at two points.
 Proof: `strainFreeVelocity_sum_smul`. -/
 theorem isLinearOnC2_strainFreeVelocity (g : VelocityComponent) (x : ℝ^2) :
@@ -196,7 +201,7 @@ private theorem contDiffOn_fun_sum {ι : Type} (s : Finset ι) (c : ι → ℝ) 
   ContDiffOn.sum fun i hi ↦ contDiffOn_const.mul (hf i hi)
 
 /-- **The strain flow at a point is linear** on functions `C²` on the closed upper
-half-plane. So the bound (5.89) applies to the strain flow `Ŵ_{2,M}` of the finite-rank part.
+half-plane. So the bound (5.90) applies to the strain flow `Ŵ_{2,M}` of the finite-rank part.
 Proof: the first derivatives within the closed upper half-plane are additive on `C¹` functions,
 and for a `C²` function the jet at the origin is a second derivative within the closed upper
 half-plane, which is additive too. -/
@@ -228,12 +233,58 @@ theorem isLinearOnC2_strainFlowScalar (j : Fin 3) (x : ℝ^2) :
     ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
+/-- Nonnegative relaxation scales the price of precisely the same signed increments. -/
+theorem FiniteRankData.strainPairCost_mul (D : FiniteRankData) (cap : D.Mode → ENNReal)
+    (factor : ENNReal) (j : Fin 3) (x z : ℝ^2) :
+    D.strainPairCost (fun mode ↦ factor * cap mode) j x z =
+      factor * D.strainPairCost cap j x z := by
+  simp only [strainPairCost, Finset.mul_sum, mul_assoc]
+
+/-- A linear observation of a separated mode is measurable in time on the full open ray;
+neither global integrability nor continuity across the stopping time is required. -/
+theorem FiniteRankData.HasSeparatedModes.aemeasurable_observation {D : FiniteRankData}
+    (sep : D.HasSeparatedModes) {Q : (ℝ^2 → ℝ) → ℝ} (linear : IsLinearOnC2 Q)
+    (mode : D.Mode) (j : Fin 3) :
+    AEMeasurable (fun time ↦ Q ((D.solution mode time).component j))
+      (volume.restrict (Ioi 0)) := by
+  obtain ⟨repr, regular, -, -, -⟩ := sep.exists_separated
+  have eval (time : ℝ) : Q ((D.solution mode time).component j) =
+      ∑ k, repr.coeff mode k time * Q ((repr.field mode k).component j) := by
+    rw [repr.solution_component_eq]
+    exact linear _ Finset.univ _ _ fun k _ ↦
+      ((regular mode k j).of_le (by norm_num)).contDiffOn
+  simp_rw [eval]
+  refine Finset.univ.aemeasurable_fun_sum fun k _ ↦ AEMeasurable.mul_const ?_ _
+  exact aemeasurable_Ioi_of_forall_Ioc fun bound _ ↦
+    (repr.aestronglyMeasurable_coeff mode k bound).aemeasurable.mono_measure
+      (Measure.restrict_mono Ioc_subset_Icc_self le_rfl)
+
+/-- Finite one-point costs imply a finite two-point price without sacrificing the cancellation
+in the price itself. A zero cap does not require the corresponding integral to be finite. -/
+theorem FiniteRankData.HasSeparatedModes.strainPairCost_ne_top {D : FiniteRankData}
+    (sep : D.HasSeparatedModes) (cap : D.Mode → ENNReal) (j : Fin 3) (x z : ℝ^2)
+    (height : ℝ^2 → ℝ) (bound : ∀ y ∈ ({x, z} : Set (ℝ^2)),
+      ∑ mode, cap mode * ∫⁻ time in Ioi 0, ENNReal.ofReal
+        |strainFlowScalar j ((D.solution mode time).component j) y| ≤ ENNReal.ofReal (height y)) :
+    D.strainPairCost cap j x z ≠ ⊤ := by
+  have estimate := MeasureTheory.sum_lintegral_abs_weighted_sub_le
+    (μ := volume.restrict (Ioi 0)) Finset.univ cap
+    (fun mode time ↦ strainFlowScalar j ((D.solution mode time).component j) x)
+    (fun mode time ↦ strainFlowScalar j ((D.solution mode time).component j) z)
+    (holderWeight j x) (holderWeight j z)
+    (fun mode _ ↦ sep.aemeasurable_observation (isLinearOnC2_strainFlowScalar j x) mode j)
+  apply ne_top_of_le_ne_top _ estimate
+  exact ENNReal.add_ne_top.mpr ⟨ENNReal.mul_ne_top
+    (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (bound x (by simp))) ENNReal.ofReal_ne_top,
+    ENNReal.mul_ne_top (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (bound z (by simp)))
+      ENNReal.ofReal_ne_top⟩
+
 namespace FiniteRankData.SeparatedSolution
 
 variable {P : FrozenProfile} {D : FiniteRankData} (R : D.SeparatedSolution)
   {W₁ W : ℝ → PerturbationState}
 
-/-- **Part I (5.89) for a linear quantity of a combination of the spatial fields.** If `Q` is
+/-- **Part I (5.90) for a linear quantity of a combination of the spatial fields.** If `Q` is
 linear on `C²` functions, the fields `f_{mk}` are `C²` on the closed upper half-plane, and the
 coefficient functions `a_m` are continuous on `[0, t]` with `|a_m| ≤ C_m` there, then
 `|Q(∑_{m,k} C_{mk}(t) f_{mk})| ≤ ∑_m C_m ∫₀^∞ |Q(∑_k φ_{mk}(τ) f_{mk})| dτ`. The right side
@@ -275,6 +326,20 @@ theorem ofReal_abs_combination_le {Q : (ℝ^2 → ℝ) → ℝ} (hQ : IsLinearOn
   exact Finset.sum_le_sum fun m _ ↦ ofReal_abs_integral_mul_le (a := a m)
     (G := fun τ ↦ Q fun x ↦ ∑ k, R.coeff m k τ * f m k x) ht (hC m)
 
+/-- Expand a Duhamel stream with an arbitrary family of spatial factors, allowing exact and
+numerical streams to use the same scalar integrals. -/
+theorem sum_streamDuhamel_of_repr {a : D.Mode → ℝ → ℝ} {t : ℝ}
+    (spatial : ∀ m, Fin (R.size m) → ℝ^2 → ℝ)
+    (timeStream : D.Mode → ℝ → ℝ^2 → ℝ)
+    (repr : ∀ m τ, timeStream m τ = ∑ k, R.coeff m k τ • spatial m k)
+    (ht : 0 ≤ t) (hc : ∀ m, ContinuousOn (a m) (Icc 0 t)) :
+    ∑ m, streamDuhamel (a m) (timeStream m) t =
+      ∑ m, ∑ k, R.remainderCoeff a m k t • spatial m k := by
+  refine Finset.sum_congr rfl fun m _ ↦ ?_
+  rw [show timeStream m = _ from funext (repr m)]
+  exact streamDuhamel_sum_smul _ _ _ _ fun k _ ↦ intervalIntegrable_mul_kernel ht
+    (R.aestronglyMeasurable_coeff m k t) (R.bounded_coeff m k t) (hc m)
+
 /-- **The Duhamel stream as a combination of the spatial streams**: for coefficient functions
 continuous on `[0, t]`, `∑_m ∫₀ᵗ a_m(s) Ψ̂_m(t - s) ds = ∑_{m,k} C_{mk}(t) Ψ_{mk}`. This is the
 form of the stream `Ψ̂₂` to which `ofReal_abs_combination_le` applies. Proof: the time integral
@@ -284,14 +349,7 @@ theorem sum_streamDuhamel_eq {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ 
     (hc : ∀ m, ContinuousOn (a m) (Icc 0 t)) :
     ∑ m, streamDuhamel (a m) (D.solutionStream m) t =
       fun x ↦ ∑ m, ∑ k, R.remainderCoeff a m k t * R.stream m k x := by
-  have h : ∑ m, streamDuhamel (a m) (D.solutionStream m) t = ∑ m, ∑ k,
-      R.remainderCoeff a m k t • R.stream m k := by
-    refine Finset.sum_congr rfl fun m _ ↦ ?_
-    rw [show D.solutionStream m = fun τ ↦ ∑ k, R.coeff m k τ • R.stream m k from
-      funext (R.solutionStream_eq m)]
-    exact streamDuhamel_sum_smul _ _ _ _ fun k _ ↦ intervalIntegrable_mul_kernel ht
-      (R.aestronglyMeasurable_coeff m k t) (R.bounded_coeff m k t) (hc m)
-  rw [h]
+  rw [R.sum_streamDuhamel_of_repr _ _ R.solutionStream_eq ht hc]
   funext x
   simp [Finset.sum_apply, remainderCoeff]
 

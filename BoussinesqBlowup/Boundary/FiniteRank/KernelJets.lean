@@ -10,8 +10,12 @@ public import BoussinesqBlowup.Boundary.FiniteRank.ModeJets
 public import BoussinesqBlowup.Boundary.FiniteRank.RangeJets
 public import BoussinesqBlowup.Boundary.FiniteRank.Evolution
 public import BoussinesqBlowup.Boundary.FiniteRank.Operator
+public import BoussinesqBlowup.Boundary.Stream.Linearity
+public import BoussinesqBlowup.Boundary.FiniteRank.Corrections
+import Upstream.PDEAtlas.Analysis.Scalar.Powers.StrictOrder
 import PDE.FDeriv.Calculus
 import BoussinesqBlowup.Boundary.Analysis.EnergyContinuity
+import BoussinesqBlowup.Boundary.FiniteRank.Amplitudes
 import BoussinesqBlowup.Boundary.FiniteRank.Regularity
 import BoussinesqBlowup.Boundary.Stream.DecayingStream
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
@@ -37,19 +41,22 @@ Part II, Section 3.5) uses three facts about these kernels:
 
 * if the coefficients are integrals of their derivatives with a jump at the stopping time and are
   differentiable at positive times off a countable set (`HasCoefficientDerivatives`), the stopping
-  jump of `F̂_m` is the combination of the jumps of the coefficients, a `C³` function whose finite
-  weighted norm (`SpaceTimeBounds.jump_le`) makes it `o(|x|²)` on the quadrant, so the kernels
-  have no jump (`FiniteRankData.SeparatedSolution.jumpJet_eq_zero`);
-* off the stopping time, the knots and the countable set, `∂_t F̂_m - 𝓛 F̂_m = O(|x|³)`, so the
-  derivatives of the kernels satisfy the jet equation of `𝓛`
-  (`FrozenProfile.Spec.jets_of_linearizedOperator`):
+  jump of `F̂_m` is the combination of the jumps of the coefficients, a `C³` function whose local
+  superquadratic order (`SpaceTimeBounds.jump_le`) makes it `o(|x|²)` on the quadrant. Thus the
+  kernels have no jump (`FiniteRankData.SeparatedSolution.jumpJet_eq_zero`);
+* off the stopping time, the knots and the countable set, the kernels are the jets of `F̂_m`,
+  before the stopping time `D²Ŵ^{(1)} + a_m` and after it `a_m`, and the amplitudes solve the
+  equations (3.21) of Part II with the forcing (3.22), so the derivatives of the kernels satisfy
+  the jet equation of `𝓛`:
   `κ'_ω = λ₁ κ_ω + κ_η + c_ω(ω̂_m) ω̄_xy(0)`, `κ'_η = λ₂ κ_η + c_ω(ω̂_m) θ̄_xyx(0)` and
   `κ'_ξ = λ₂ κ_ξ + c_ω(ω̂_m) θ̄_xyx(0)`
   (`FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq`);
-* the initial values are the jets of the ranges, `F̂_m(0) - F̄_m = O(|x|³)`: the strain mode starts
-  from `(ω̄_xy(0), θ̄_xyx(0), θ̄_xyx(0))`, the velocity modes from zero when their ranges vanish to
-  third order, and the nonlinear modes from the unit vectors (`jetKernel_zero_strain`,
-  `jetKernel_zero_velocity`, `jetKernel_zero_nonlinear`).
+* the initial values are the jets of the ranges, since `F̂_m(0)` has the jets of `F̄_m` by the
+  amplitudes of its second correction at time zero: the strain mode starts
+  from `(ω̄_xy(0), θ̄_xyx(0), θ̄_xyx(0))`, the velocity modes from zero when the jets of their
+  ranges vanish, and the two nonlinear modes from `(1, 0, 0)` and `(0, 1, 1)`, the sums of the unit
+  vectors of their jet directions (`jetKernel_zero_strain`, `jetKernel_zero_velocity`,
+  `jetKernel_zero_nonlinear`).
 
 Each fact rests on the same mechanism: a function that is smooth at the origin and small there
 has vanishing jets. A finite weighted sup norm with a decaying weight gives `O(|x|^(29/10))` on
@@ -74,11 +81,11 @@ and a bound `O(|x|³)` for a difference identifies the second-order jets of its 
 * `FiniteRankData.SeparatedSolution.jumpJet_eq_zero`: the jet kernels have no stopping jump (the
   same scope, `C³` spatial states).
 * `FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq`: the jet equation of the modes at
-  positive times off a countable set (all profiles with `P.Spec`, the same scope).
+  positive times off a countable set (all profiles, the same scope).
 * `FiniteRankData.SeparatedSolution.jetKernel_zero_strain`,
   `FiniteRankData.SeparatedSolution.jetKernel_zero_velocity` and
   `FiniteRankData.SeparatedSolution.jetKernel_zero_nonlinear`: the initial values of the jet
-  kernels of the strain mode, of a velocity mode whose range vanishes to third order, and of the
+  kernels of the strain mode, of a velocity mode whose range has vanishing jets, and of the
   nonlinear modes (all separated representations with `C³` spatial states and the hypothesis
   `SpaceTimeCertificates`).
 * `le_decayWeight` and `isLittleO_sq_of_weightedNorm_lt_top`: `φ_j ≥ p_{j1} |x|^(-29/10)` on the
@@ -89,10 +96,8 @@ and a bound `O(|x|³)` for a difference identifies the second-order jets of its 
   families of functions that are `Cᵏ`, `k` the length of the word).
 * `exists_abs_le_of_ball` and `exists_abs_le_of_box`: a continuous function that vanishes on the
   closed upper half-plane outside a ball or a box decays like `(1 + |x|)⁻¹` (all such functions).
-* `FiniteRankData.SeparatedSolution.solution_component_eq` and
-  `FrozenProfile.Spec.isSmoothToBoundary_strainRange`: the components of `F̂_m(τ)` as
-  combinations of those of the spatial states, and the regularity `C²` up to the boundary of the
-  strain range (all separated representations; all profiles with `P.Spec`).
+* `FiniteRankData.SeparatedSolution.solution_component_eq`: the components of `F̂_m(τ)` as
+  combinations of those of the spatial states (all separated representations).
 
 ## Relations
 
@@ -100,14 +105,17 @@ The separated representation and the time regularity of its coefficients are
 `FiniteRankData.SeparatedSolution` and
 `FiniteRankData.SeparatedSolution.HasCoefficientDerivatives` (`Interfaces/SeparatedModes.lean`).
 The properties of the modes are fields of `SpaceTimeSpec` and `SpaceTimeBounds`
-(`Interfaces/Certificates.lean`). The jets of the linearized operator are
-`FrozenProfile.Spec.jets_of_linearizedOperator` (`FiniteRank/ModeJets.lean`), the jets of the
-strain range are those of `FiniteRank/ProfileJets.lean`, and the jets of the nonlinear ranges are
-`nonlinearRange_jets` (`FiniteRank/RangeJets.lean`). The strain of the stream function of a mode
-is `IsHalfPlaneStream.streamStrain_eq_of_decay` (`Stream/DecayingStream.lean`). From PDEAtlas the
-module uses `PDE.Analysis.Evolution.hasDerivWithJump_sum_smul`,
-`Boussinesq.IsSmoothToBoundary.tendsto_jets_of_isLittleO_quadrant` and
-`Boussinesq.IsSmoothToBoundary.partialDeriv_partialDeriv_eq_of_isBigO`.
+(`Interfaces/Certificates.lean`). The matrix `M` and the strain jets of the equations (3.21) are
+`FrozenProfile.jetMatrix` and `FrozenProfile.strainJet` (`Interfaces/Profile.lean`), the forcing
+(3.22) is `FiniteRankData.amplitudeForcing` (`Interfaces/FiniteRank.lean`), and the jets and the
+strain of `F̂_m` before and after the stopping time are those of `FiniteRank/Corrections.lean`.
+The jets of the strain range are those of `FiniteRank/ProfileJets.lean`, and the jets of the
+nonlinear ranges are `nonlinearRange_jets` (`FiniteRank/RangeJets.lean`). The strain of the
+stream function of a mode is `IsHalfPlaneStream.streamStrain_eq_of_decay`
+(`Stream/DecayingStream.lean`). From PDEAtlas the module uses
+`PDE.Analysis.Evolution.hasDerivWithJump_sum_smul` and
+`Boussinesq.IsSmoothToBoundary.tendsto_jets_of_isLittleO_quadrant`. The jets of the modes at time
+zero are `SpaceTimeCertificates.originJet_solution_zero` (`FiniteRank/Corrections.lean`).
 
 Later modules use the results as follows. `FiniteRank/JetEvolution.lean` uses the three facts for
 the jet equation of the Duhamel sum
@@ -120,21 +128,22 @@ the jet equation of the Duhamel sum
 Euler, `RemainderJets.lean`, `ResidualJets.lean` and `TruncatedProfile.lean` in
 `EulerBlowup/Boundary/Stability/` use `isLittleO_sq_of_weightedNorm_lt_top`, `RemainderJets.lean`
 and `EnergyRegularity.lean` use `jetWord`, and `FarXiLinear.lean` uses `le_decayWeight`. Only this
-module uses `exists_abs_le_of_box`,
-`FrozenProfile.Spec.isSmoothToBoundary_strainRange` and
+module uses `exists_abs_le_of_box` and
 `FiniteRankData.SeparatedSolution.iteratedPartialDeriv_solution`.
 
 ## What stays open
 
 The separated representation and the time regularity of its coefficients are hypotheses; the
-bundle provides them (`FiniteRankData.Spec.separated`). So are the properties of the approximate
-solutions: the fields `vanishes`, `odd`, `even`, `initial_vanishes`, `residual_vanishes`,
-`regular`, `support`, `stream` and `hasDerivWithJump` of `SpaceTimeSpec`, and `stoppingTime_pos`
-and `jump_le` of `SpaceTimeBounds`, of which only the finiteness of the weighted norm of the jump
-is used. The third-order vanishing of the range of a velocity mode is a hypothesis of
-`jetKernel_zero_velocity` (`VelocityApproximation.IsRegular.range_vanishes`). The jet equation
-is proved at positive times off a countable set; nothing is proved at the other times. The
-values of the jets of the profile are not computed.
+bundle provides them (`FiniteRankData.Spec.separated`), with the half-plane streams of the spatial
+states, from which those of the modes follow (`isHalfPlaneStream_solution`). So are the properties
+of the approximate solutions: the fields `computedRaw_parity`, `forcing_regular`,
+`amplitude_eq`, `regular`, `support` and `hasDerivWithJump` of `SpaceTimeSpec`, and
+`stoppingTime_pos` and `jump_le` of `SpaceTimeBounds`: the latter bounds the jump only near the
+origin. The vanishing of the jets of the range of a velocity mode is
+a hypothesis of `jetKernel_zero_velocity`; for the approximation of the bundle it follows from
+`VelocityApproximation.IsRegular.range_vanishes` (`FrozenProfile.Spec.originJet_modeRange_eq_zero`).
+The jet equation is proved at positive times off a countable set; nothing is proved at the other
+times. The values of the jets of the profile are not computed.
 -/
 
 @[expose] public noncomputable section
@@ -247,60 +256,66 @@ theorem le_decayWeight (j : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) (hx1 : ‖x
           (Real.rpow_nonneg (abs_nonneg _) _)
     _ ≤ _ := le_add_of_nonneg_right hsum₂
 
-/-- **A finite decaying weighted norm forces `o(|x|²)`**: if `‖f φ_j‖ < ∞`, then
-`|f(x)| ≤ C |x|^(29/10)` on the quadrant near the origin. So the jets up to order two of such a
-function vanish at the origin when it is `C²` up to the boundary; this is used for the stopping
-jump of the modes (`jumpJet_eq_zero`) and for the initial perturbation
-(`tendsto_jets_perturbation_zero`). Proof: `le_decayWeight` gives the bound with
-`C = ‖f φ_j‖ / p_{j1}`, and `|x|^(29/10) = |x|^(9/10) |x|²` with `|x|^(9/10) → 0`. -/
-theorem isLittleO_sq_of_weightedNorm_lt_top (j : Fin 3) {f : ℝ^2 → ℝ}
+/-- A finite decaying norm gives order `29/10` on the quadrant at the origin. This supplies
+the local stopping-jump field from the previous weighted hypothesis: the leading term of
+the weight bounds the reciprocal of that power. -/
+theorem isBigO_rpow_of_weightedNorm_lt_top (j : Fin 3) {f : ℝ^2 → ℝ}
     (hf : weightedNorm f (decayWeight j) < ⊤) :
-    f =o[𝓝[quadrant] 0] fun x ↦ ‖x‖ ^ 2 := by
+    f =O[𝓝[quadrant] 0] fun x ↦ ‖x‖ ^ (29 / 10 : ℝ) := by
   set N := (weightedNorm f (decayWeight j)).toReal
   set c : ℝ := (decayCoeff j 0 : ℝ)
   have hc : 0 < c := by fin_cases j <;> norm_num [c, decayCoeff]
   -- `|f(x)| ≤ (N / c) |x|^(29/10)` in the unit ball: `|f| φ_j ≤ N` and `φ_j ≥ c |x|^(-29/10)`
-  have hbig : f =O[𝓝[quadrant] 0] fun x ↦ ‖x‖ ^ (29 / 10 : ℝ) := by
-    refine IsBigO.of_bound (N / c) ?_
-    have hball : Metric.ball (0 : ℝ^2) 1 ∈ 𝓝[quadrant] (0 : ℝ^2) :=
-      mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds _ one_pos)
-    filter_upwards [hball, self_mem_nhdsWithin] with x hxb hx
-    have hx1 : ‖x‖ ≤ 1 := by simpa using (Metric.mem_ball.1 hxb).le
-    have ht : 0 < ‖x‖ := norm_pos_iff.2 (ne_zero_of_mem_quadrant hx)
-    have hρ := le_decayWeight j hx hx1
-    have hpos : 0 < c * ‖x‖ ^ (-(29 / 10 : ℝ)) := mul_pos hc (Real.rpow_pos_of_pos ht _)
-    have hle : |f x * decayWeight j x| ≤ N := by
-      have h : ‖f x * decayWeight j x‖ₑ ≤ weightedNorm f (decayWeight j) :=
-        le_iSup₂ (f := fun x (_ : x ∈ quadrant) ↦ ‖f x * decayWeight j x‖ₑ) x hx
-      rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_iff_le_toReal hf.ne] at h
-      exact h
-    have hρ0 : 0 < decayWeight j x := hpos.trans_le hρ
-    rw [abs_mul, abs_of_pos hρ0] at hle
-    have h1 : |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) ≤ N :=
-      (mul_le_mul_of_nonneg_left hρ (abs_nonneg _)).trans hle
-    have hinv : ‖x‖ ^ (-(29 / 10 : ℝ)) * ‖x‖ ^ (29 / 10 : ℝ) = 1 := by
-      rw [← Real.rpow_add ht]; norm_num
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (Real.rpow_pos_of_pos ht _)]
-    calc |f x| = |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) * ‖x‖ ^ (29 / 10 : ℝ) / c := by
-          rw [show |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) * ‖x‖ ^ (29 / 10 : ℝ) / c =
-            |f x| * (‖x‖ ^ (-(29 / 10 : ℝ)) * ‖x‖ ^ (29 / 10 : ℝ)) * (c / c) by ring, hinv,
-            div_self hc.ne', mul_one, mul_one]
-      _ ≤ N * ‖x‖ ^ (29 / 10 : ℝ) / c := by gcongr
-      _ = N / c * ‖x‖ ^ (29 / 10 : ℝ) := by ring
-  -- `|x|^(29/10) = |x|^(9/10) |x|²`, and `|x|^(9/10)` tends to zero at the origin
-  refine hbig.trans_isLittleO ?_
-  have hsplit : (fun x : ℝ^2 ↦ ‖x‖ ^ (29 / 10 : ℝ)) =
-      fun x ↦ ‖x‖ ^ (9 / 10 : ℝ) * ‖x‖ ^ 2 := by
-    funext x
-    rw [← Real.rpow_natCast, ← Real.rpow_add' (norm_nonneg x) (by norm_num)]
-    norm_num
-  rw [hsplit]
-  have h0 : Tendsto (fun x : ℝ^2 ↦ ‖x‖ ^ (9 / 10 : ℝ)) (𝓝[quadrant] 0) (𝓝 0) := by
-    have : Tendsto (fun x : ℝ^2 ↦ ‖x‖ ^ (9 / 10 : ℝ)) (𝓝 0) (𝓝 (‖(0 : ℝ^2)‖ ^ (9 / 10 : ℝ))) :=
-      ((continuous_norm.rpow_const fun _ ↦ Or.inr (by norm_num)).tendsto 0)
-    rw [norm_zero, Real.zero_rpow (by norm_num)] at this
-    exact this.mono_left nhdsWithin_le_nhds
-  simpa using ((isLittleO_one_iff ℝ).2 h0).mul_isBigO (isBigO_refl (fun x : ℝ^2 ↦ ‖x‖ ^ 2) _)
+  refine IsBigO.of_bound (N / c) ?_
+  have hball : Metric.ball (0 : ℝ^2) 1 ∈ 𝓝[quadrant] (0 : ℝ^2) :=
+    mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds _ one_pos)
+  filter_upwards [hball, self_mem_nhdsWithin] with x hxb hx
+  have hx1 : ‖x‖ ≤ 1 := by simpa using (Metric.mem_ball.1 hxb).le
+  have ht : 0 < ‖x‖ := norm_pos_iff.2 (ne_zero_of_mem_quadrant hx)
+  have hρ := le_decayWeight j hx hx1
+  have hpos : 0 < c * ‖x‖ ^ (-(29 / 10 : ℝ)) := mul_pos hc (Real.rpow_pos_of_pos ht _)
+  have hle : |f x * decayWeight j x| ≤ N := by
+    have h : ‖f x * decayWeight j x‖ₑ ≤ weightedNorm f (decayWeight j) :=
+      le_iSup₂ (f := fun x (_ : x ∈ quadrant) ↦ ‖f x * decayWeight j x‖ₑ) x hx
+    rw [Real.eNorm_eq_ofReal_abs, ENNReal.ofReal_le_iff_le_toReal hf.ne] at h
+    exact h
+  have hρ0 : 0 < decayWeight j x := hpos.trans_le hρ
+  rw [abs_mul, abs_of_pos hρ0] at hle
+  have h1 : |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) ≤ N :=
+    (mul_le_mul_of_nonneg_left hρ (abs_nonneg _)).trans hle
+  have hinv : ‖x‖ ^ (-(29 / 10 : ℝ)) * ‖x‖ ^ (29 / 10 : ℝ) = 1 := by
+    rw [← Real.rpow_add ht]; norm_num
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (Real.rpow_pos_of_pos ht _)]
+  calc |f x| = |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) * ‖x‖ ^ (29 / 10 : ℝ) / c := by
+        rw [show |f x| * (c * ‖x‖ ^ (-(29 / 10 : ℝ))) * ‖x‖ ^ (29 / 10 : ℝ) / c =
+          |f x| * (‖x‖ ^ (-(29 / 10 : ℝ)) * ‖x‖ ^ (29 / 10 : ℝ)) * (c / c) by ring, hinv,
+          div_self hc.ne', mul_one, mul_one]
+    _ ≤ N * ‖x‖ ^ (29 / 10 : ℝ) / c := by gcongr
+    _ = N / c * ‖x‖ ^ (29 / 10 : ℝ) := by ring
+
+/-- A local superquadratic bound suffices for the quadratic Taylor test. The radius stays
+positive in the quadrant and the ratio of the two powers tends to zero. -/
+theorem isLittleO_sq_of_superquadratic_order {field : ℝ^2 → ℝ}
+    (hboundOrder : ∃ order : ℝ, 2 < order ∧ field =O[𝓝[quadrant] 0] fun point ↦ ‖point‖ ^ order) :
+    field =o[𝓝[quadrant] 0] fun point ↦ ‖point‖ ^ 2 := by
+  obtain ⟨order, horder, hbound⟩ := hboundOrder
+  have hnorm : Tendsto (fun point : ℝ^2 ↦ ‖point‖) (𝓝[quadrant] 0) (𝓝[>] 0) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨?_, ?_⟩
+    · simpa using
+        (continuous_norm.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := quadrant))
+    · filter_upwards [self_mem_nhdsWithin] with point hp
+      exact norm_pos_iff.mpr (ne_zero_of_mem_quadrant hp)
+  simpa [Function.comp_def] using hbound.trans_isLittleO
+    ((PDE.Analysis.isLittleO_rpow_rpow_nhdsGT_zero horder).comp_tendsto hnorm)
+
+/-- A finite decaying weighted norm kills the quadratic jet at the origin, since the leading
+radial order of every component exceeds two. -/
+theorem isLittleO_sq_of_weightedNorm_lt_top (j : Fin 3) {f : ℝ^2 → ℝ}
+    (hf : weightedNorm f (decayWeight j) < ⊤) :
+    f =o[𝓝[quadrant] 0] fun x ↦ ‖x‖ ^ 2 :=
+  isLittleO_sq_of_superquadratic_order
+    ⟨29 / 10, by norm_num, isBigO_rpow_of_weightedNorm_lt_top j hf⟩
 
 /-- A continuous function vanishing on the closed upper half-plane outside the ball of radius
 `ρ` decays like `(1 + |x|)⁻¹` on the open upper half-plane. This is the decay that the strain
@@ -336,38 +351,18 @@ theorem exists_abs_le_of_box {f : ℝ^2 → ℝ} (hf : Continuous f) {L : ℝ}
   exists_abs_le_of_ball hf (ρ := 2 * L) fun x hx hxL ↦ hsupp x hx
     (lt_abs_or_lt_of_two_mul_lt_norm hx hxL)
 
-namespace FrozenProfile.Spec
-
-variable {P : FrozenProfile} (hP : P.Spec)
-include hP
-
-/-- The components of the strain range `f̄_{c_ω}` are `C²` up to the boundary. The initial jets
-of the strain mode are read from it. Proof: `f̄_{c_ω}` is a combination of the profile fields and
-of their first derivatives with the coordinates as coefficients, and the profile is `C⁴` up to
-the boundary. -/
-theorem isSmoothToBoundary_strainRange (j : Fin 3) :
-    IsSmoothToBoundary 2 (P.strainRange.component j) := by
-  have sc := fun i : Fin 2 ↦ (IsSmoothToBoundary.coord (k := 2) i)
-  have sω := (hP.oddVorticity.smooth.mono (m := 2) (by norm_num))
-  have sω' := fun i : Fin 2 ↦ ((hP.oddVorticity.smooth.partialDeriv (k := 3) i).mono
-    (m := 2) (by norm_num))
-  have sθ' := fun i : Fin 2 ↦ ((hP.evenTemperature.smooth.partialDeriv (k := 3) i).mono
-    (m := 2) (by norm_num))
-  have sθ'' := fun i j : Fin 2 ↦ (((hP.evenTemperature.smooth.partialDeriv (k := 3) j).partialDeriv
-    (k := 2) i))
-  fin_cases j
-  · exact ((sω.sub ((sc 0).mul (sω' 0))).add ((sc 1).mul (sω' 1))).congr
-      (P.strainRange_eqOn.1).symm
-  · exact (((sθ' 0).sub ((sc 0).mul (sθ'' 0 0))).add ((sc 1).mul (sθ'' 1 0))).congr
-      (P.strainRange_eqOn.2.1).symm
-  · exact ((((sθ' 1).const_mul 3).sub ((sc 0).mul (sθ'' 0 1))).add ((sc 1).mul (sθ'' 1 1))).congr
-      (P.strainRange_eqOn.2.2).symm
-
-end FrozenProfile.Spec
-
 namespace FiniteRankData.SeparatedSolution
 
 variable {D : FiniteRankData} (R : D.SeparatedSolution)
+
+/-- **The streams of the modes**: if the spatial states of a separated representation are stream
+pairs, `Ψ̂_m(τ)` is the half-plane stream function of `ω̂_m(τ)` at every time. Proof: the
+separated representation and the linearity of half-plane stream functions. -/
+theorem isHalfPlaneStream_solution
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)) (m : D.Mode) (τ : ℝ) :
+    IsHalfPlaneStream (D.solution m τ).omega (D.solutionStream m τ) := by
+  rw [R.solution_eq, R.solutionStream_eq, PerturbationState.sum_omega]
+  exact IsHalfPlaneStream.sum _ fun k _ ↦ (hs m k).const_smul (R.coeff m k τ)
 
 /-- The components of `F̂_m(τ)` are the combinations of those of the spatial states. Proof: the
 separated representation, read componentwise. -/
@@ -477,7 +472,7 @@ theorem jump_component_eq {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
 /-- **The kernels have no stopping jump**: `∑_k ∂^{w_j}(G_{mk})_j(0) J_{mk} = 0` for the jumps
 `J_{mk}` of the coefficients at `T_m`. So the derivative of a jet Duhamel integral has no jump
 term (`hasDerivAt_jetDuhamel`). Proof: the jump of `F̂_m` at `T_m` is a `C³` combination of the
-spatial states (`jump_component_eq`) with a finite decaying weighted norm
+spatial states (`jump_component_eq`) of superquadratic order at the origin
 (`SpaceTimeBounds.jump_le`), hence `o(|x|²)` on the quadrant, and its second-order jets
 vanish. -/
 theorem jumpJet_eq_zero {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
@@ -492,10 +487,7 @@ theorem jumpJet_eq_zero {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
   have hgc : ContDiff ℝ 3 g := by
     rw [hg]
     exact ContDiff.sum fun k _ ↦ contDiff_const.mul (hfield m k j)
-  have hw : weightedNorm g (decayWeight j) < ⊤ := by
-    have h := hb.jump_le m 0 j
-    exact lt_of_le_of_lt h ENNReal.ofReal_lt_top
-  have ho := isLittleO_sq_of_weightedNorm_lt_top j hw
+  have ho := isLittleO_sq_of_superquadratic_order (hb.jump_le m j)
   obtain ⟨-, -, h2⟩ := Boussinesq.IsSmoothToBoundary.tendsto_jets_of_isLittleO_quadrant
     (IsSmoothToBoundary.of_contDiff (k := 2) (hgc.of_le (by norm_num))) ho
   have := Boussinesq.neBot_upperHalfPlane
@@ -512,18 +504,35 @@ theorem jumpJet_eq_zero {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
   rw [← hval]
   exact Finset.sum_congr rfl fun k _ ↦ mul_comm _ _
 
+/-- The derivative `jetWord j` at the origin of the component `j` of a state with `C²` components
+is its jet `D²G(0)`. Proof: `originLimit_partialDeriv_partialDeriv`. -/
+private theorem iteratedPartialDeriv_jetWord_component {G : PerturbationState}
+    (hG : ∀ j, ContDiff ℝ 2 (G.component j)) (j : Fin 3) :
+    iteratedPartialDeriv (jetWord j) (G.component j) 0 = G.originJet j := by
+  fin_cases j
+  · exact (originLimit_partialDeriv_partialDeriv (hG 0) 0 1).symm
+  · exact (originLimit_partialDeriv_partialDeriv (hG 1) 0 1).symm
+  · exact (originLimit_partialDeriv_partialDeriv (hG 2) 0 0).symm
+
 /-- **The jet equation of the modes**: off a countable set of times, the derivatives of the jet
 kernels are given by the jets of the linearized operator, `κ'_ω = λ₁ κ_ω + κ_η + c_ω ω̄_xy(0)`,
 `κ'_η = λ₂ κ_η + c_ω θ̄_xyx(0)` and `κ'_ξ = λ₂ κ_ξ + c_ω θ̄_xyx(0)`, with
 `c_ω = c_ω(ω̂_m(τ))` the strain kernel. The evolution of the jets of `Ŵ₂` at the origin rests on
-this system. Proof: off the exceptional times the coefficients are differentiable, so
-`∂_τ F̂_m` is the combination of the spatial states with the derivatives of the coefficients; the
-residual `∂_τ F̂_m - 𝓛 F̂_m` vanishes to third order at the origin (field `residual_vanishes`),
-so the jets of `∂_τ F̂_m` at the origin are those of `𝓛 F̂_m`. -/
-theorem exists_jetKernelDeriv_eq {P : FrozenProfile} (hP : P.Spec) {sd : ℝ}
+this system. Proof: off the exceptional times the coefficients are differentiable, so the jet
+kernels, which are the jets `J` of `F̂_m` at the origin, are differentiable. Before the stopping
+time `J = D²Ŵ^{(1)} + a_m` (`SpaceTimeSpec.originJet_solution_of_lt`), so the jets of the
+numerical part are differentiable with derivative `J' - ȧ_m`, and the equation (3.21) of the
+amplitudes with the forcing (3.22) (`SpaceTimeSpec.amplitude_deriv`, from Duhamel's formula)
+gives `J' = M J + c_ω v`, with the
+strain of the numerical part, which is that of `F̂_m` (`streamStrain_solutionStream_of_lt`).
+After it `J = a_m` (`originJet_solution_of_le`), the forcing is zero and the stream of `F̂_m` has
+no strain. The stream of `F̂_m(τ)` is its half-plane stream function by
+`isHalfPlaneStream_solution`, whose strain is the strain kernel. -/
+theorem exists_jetKernelDeriv_eq {P : FrozenProfile} {sd : ℝ}
     {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
     (hR : R.HasCoefficientDerivatives)
-    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) :
+    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)) :
     ∃ S : Set ℝ, S.Countable ∧ ∀ m τ, 0 < τ → τ ∉ S →
       R.jetKernelDeriv m 0 τ = P.jetRateOmega * R.jetKernel m 0 τ + R.jetKernel m 1 τ +
           D.kernel none m τ * mixedDerivAtOrigin P.vorticity ∧
@@ -532,141 +541,135 @@ theorem exists_jetKernelDeriv_eq {P : FrozenProfile} (hP : P.Spec) {sd : ℝ}
         R.jetKernelDeriv m 2 τ = P.jetRateTheta * R.jetKernel m 2 τ +
           D.kernel none m τ * mixedDerivAtOrigin P.state.eta := by
   obtain ⟨S₀, hS₀, hdiff⟩ := hR.differentiableAt
-  obtain ⟨K, hK⟩ := hb.residual_vanishes
-  refine ⟨S₀ ∪ ((K : Set ℝ) ∪ Set.range D.stoppingTime),
-    hS₀.union (K.countable_toSet.union (countable_range _)), fun m τ hτ hτS ↦ ?_⟩
-  simp only [mem_union, not_or, Set.mem_range, Finset.mem_coe] at hτS
-  obtain ⟨hτ0, hτK, hτT⟩ := hτS
+  obtain ⟨S₁, hS₁, ha⟩ := hb.amplitude_deriv
+  refine ⟨S₀ ∪ (S₁ ∪ Set.range D.stoppingTime),
+    hS₀.union (hS₁.union (countable_range _)), fun m τ hτ hτS ↦ ?_⟩
+  simp only [mem_union, not_or, Set.mem_range] at hτS
+  obtain ⟨hτ0, hτ1, hτT⟩ := hτS
   have hτT' : τ ≠ D.stoppingTime m := fun h ↦ hτT ⟨m, h.symm⟩
-  set G := D.solution m τ with hG_def
-  set g : PerturbationState := ∑ k, deriv (R.coeff m k) τ • R.field m k
-  have hgc : ∀ j, g.component j =
-      fun x ↦ ∑ k, deriv (R.coeff m k) τ * (R.field m k).component j x := by
-    intro j
-    funext x
-    simp only [g, PerturbationState.sum_component, Finset.sum_apply,
-      PerturbationState.smul_component, Pi.smul_apply, smul_eq_mul]
-  have hG : ∀ j, ContDiff ℝ 3 (G.component j) := fun j ↦
-    (hb.regular m τ j hτ.le).1.of_le (by norm_num)
-  obtain ⟨hoddω, hoddη⟩ := hb.odd m τ hτ.le
-  obtain ⟨hevenξ, haxis⟩ := hb.even m τ hτ.le
-  obtain ⟨C, hC⟩ := exists_abs_le_of_box (hG 0).continuous
-    (fun x hx hL ↦ hb.support.2 m τ 0 x hτ.le hx hL)
-  have hg : ∀ j, ContDiff ℝ 2 (g.component j) := fun j ↦ by
-    rw [hgc]
-    exact ContDiff.sum fun k _ ↦ contDiff_const.mul ((hfield m k j).of_le (by norm_num))
-  have hres : ∀ j, VanishesToOrder 3 (fun x ↦ g.component j x -
-      (P.linearizedOperator G (D.solutionStream m τ)).component j x) := by
-    intro j
-    refine (hK m τ j hτ hτT' hτK).congr_left fun x ↦ ?_
-    rw [FrozenProfile.evolutionResidual_component]
-    have hd : HasDerivAt (fun s ↦ (D.solution m s).component j x)
-        (∑ k, deriv (R.coeff m k) τ * (R.field m k).component j x) τ := by
-      have : (fun s ↦ (D.solution m s).component j x) =
-          fun s ↦ ∑ k, R.coeff m k s * (R.field m k).component j x := by
-        funext s
-        rw [R.solution_component_eq]
-      rw [this]
-      exact HasDerivAt.fun_sum fun k _ ↦ ((hdiff m k τ hτ hτ0).hasDerivAt).mul_const _
-    rw [hd.deriv, hgc]
-  have hjets := hP.jets_of_linearizedOperator hG hoddω hoddη hevenξ haxis
-    (fun j ↦ hb.vanishes m τ j hτ.le) one_pos hC (hb.stream m τ hτ.le) hg hres
+  have ha' := ha m τ hτ hτT' hτ1
+  set K : ℝ → Fin 3 → ℝ := fun s j ↦ R.jetKernel m j s with hK_def
+  set K' : Fin 3 → ℝ := fun j ↦ R.jetKernelDeriv m j τ with hK'_def
+  have hJ : ∀ s, 0 ≤ s → (D.solution m s).originJet = K s := fun s hs ↦ by
+    funext j
+    rw [← iteratedPartialDeriv_jetWord_component
+      (fun j ↦ (hb.regular m s j hs).1.of_le (by norm_num)) j,
+      iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num)) m s j]
+  have hKd : HasDerivAt K K' τ := by
+    refine hasDerivAt_pi.2 fun j ↦ ?_
+    change HasDerivAt (fun s ↦ ∑ k, R.fieldJet m k j * R.coeff m k s)
+      (∑ k, R.fieldJet m k j * deriv (R.coeff m k) τ) τ
+    exact HasDerivAt.fun_sum fun k _ ↦ ((hdiff m k τ hτ hτ0).hasDerivAt).const_mul _
+  have hψ := R.isHalfPlaneStream_solution hs m τ
   have hstrain : streamStrain (D.solutionStream m τ) = D.kernel none m τ := by
-    have hD := isDecayingVorticity_of_decay ((hG 0).contDiffOn.of_le (by norm_num)) hoddω
-      one_pos fun x hx ↦ hC x hx
-    exact (hb.stream m τ hτ.le).streamStrain_eq_of_decay hD
-  have jg : ∀ j, iteratedPartialDeriv (jetWord j) (g.component j) 0 = R.jetKernelDeriv m j τ := by
-    intro j
-    rw [hgc, iteratedPartialDeriv_sum_mul _ _ _ fun k _ ↦
-      (hfield m k j).of_le (by rw [jetWord_length]; norm_num)]
-    exact Finset.sum_congr rfl fun k _ ↦ mul_comm _ _
-  have jG : ∀ j, iteratedPartialDeriv (jetWord j) (G.component j) 0 = R.jetKernel m j τ :=
-    iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num)) m τ
-  obtain ⟨e0, e1, e2⟩ := hjets
-  rw [hstrain] at e0 e1 e2
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← jg 0, ← jG 0, ← jG 1]
-    exact e0
-  · rw [← jg 1, ← jG 1]
-    exact e1
-  · rw [← jg 2, ← jG 2]
-    exact e2
-
-private theorem jet_eq_of_vanishes {g L : ℝ^2 → ℝ} (hg : ContDiff ℝ 2 g)
-    (hL : IsSmoothToBoundary 2 L) (ho : VanishesToOrder 3 (fun x ↦ g x - L x)) (j : Fin 3)
-    {ℓ : ℝ} (hℓ : Tendsto (iteratedPartialDeriv (jetWord j) L) (𝓝[upperHalfPlane] 0) (𝓝 ℓ)) :
-    iteratedPartialDeriv (jetWord j) g 0 = ℓ := by
-  have ho' : (fun x ↦ g x - L x) =O[𝓝[upperHalfPlane] 0] fun x ↦ ‖x‖ ^ 3 :=
-    ho.mono (nhdsWithin_mono _ fun x (hx : 0 < x 1) ↦ (le_of_lt hx : 0 ≤ x 1))
-  fin_cases j
-  · exact Boussinesq.IsSmoothToBoundary.partialDeriv_partialDeriv_eq_of_isBigO hg hL ho' 1 0 hℓ
-  · exact Boussinesq.IsSmoothToBoundary.partialDeriv_partialDeriv_eq_of_isBigO hg hL ho' 1 0 hℓ
-  · exact Boussinesq.IsSmoothToBoundary.partialDeriv_partialDeriv_eq_of_isBigO hg hL ho' 0 0 hℓ
+    have hG : ContDiff ℝ 3 ((D.solution m τ).component 0) :=
+      (hb.regular m τ 0 hτ.le).1.of_le (by norm_num)
+    obtain ⟨C, hC⟩ := exists_abs_le_of_box hG.continuous
+      (fun x hx hL ↦ hb.support.2 m τ 0 x hτ.le hx hL)
+    have hD := isDecayingVorticity_of_decay (hG.contDiffOn.of_le (by norm_num))
+      (hb.odd m τ hτ.le).1 one_pos fun x hx ↦ hC x hx
+    exact hψ.streamStrain_eq_of_decay hD
+  have hM : ∀ x y : Fin 3 → ℝ, P.jetMatrix (x + y) = P.jetMatrix x + P.jetMatrix y := by
+    intro x y
+    funext j
+    fin_cases j <;> simp [FrozenProfile.jetMatrix] <;> ring
+  suffices key : K' = P.jetMatrix (K τ) + streamStrain (D.solutionStream m τ) • P.strainJet by
+    rw [hstrain] at key
+    refine ⟨?_, ?_, ?_⟩
+    · simpa [hK_def, hK'_def, FrozenProfile.jetMatrix, FrozenProfile.strainJet] using
+        congrFun key 0
+    · simpa [hK_def, hK'_def, FrozenProfile.jetMatrix, FrozenProfile.strainJet] using
+        congrFun key 1
+    · simpa [hK_def, hK'_def, FrozenProfile.jetMatrix, FrozenProfile.strainJet] using
+        congrFun key 2
+  rcases lt_or_gt_of_ne hτT' with hlt | hgt
+  · have hev : ∀ᶠ s in 𝓝 τ, 0 < s ∧ s < D.stoppingTime m :=
+      (lt_mem_nhds hτ).and (gt_mem_nhds hlt)
+    have hraw : (fun s ↦ (D.raw m s).originJet) =ᶠ[𝓝 τ] fun s ↦ K s - D.amplitude m s := by
+      filter_upwards [hev] with s hs
+      rw [← hJ s hs.1.le, hb.originJet_solution_of_lt hs.1.le hs.2]
+      abel
+    have hd := (hKd.sub ha').congr_of_eventuallyEq hraw
+    have hF : D.amplitudeForcing P m τ = deriv (fun s ↦ (D.raw m s).originJet) τ -
+        P.jetMatrix (D.raw m τ).originJet - streamStrain (D.rawStream m τ) • P.strainJet := by
+      simp only [FiniteRankData.amplitudeForcing, hlt, ↓reduceIte]
+    rw [hd.deriv] at hF
+    have hKτ : K τ = (D.raw m τ).originJet + D.amplitude m τ := by
+      rw [← hJ τ hτ.le, hb.originJet_solution_of_lt hτ.le hlt]
+    rw [hKτ, hM, D.streamStrain_solutionStream_of_lt hlt hψ.contDiffOn]
+    linear_combination -hF
+  · have hev : ∀ᶠ s in 𝓝 τ, D.stoppingTime m < s := lt_mem_nhds hgt
+    have hKa : K =ᶠ[𝓝 τ] D.amplitude m := by
+      filter_upwards [hev] with s hs
+      rw [← hJ s ((hb.stoppingTime_pos m).le.trans hs.le), D.originJet_solution_of_le hs.le]
+    have hF : D.amplitudeForcing P m τ = 0 := by
+      simp only [FiniteRankData.amplitudeForcing, not_lt.2 hgt.le, ↓reduceIte]
+    rw [hKd.unique (ha'.congr_of_eventuallyEq hKa), hF, sub_zero, ← hKa.eq_of_nhds,
+      D.streamStrain_solutionStream_of_le hgt.le, zero_smul, add_zero]
 
 /-- **The initial jets of the strain mode** are those of `f̄_{c_ω}`:
 `(ω̄_xy(0), θ̄_xyx(0), θ̄_xyx(0))`. They are initial values of the system of the jet kernels.
-Proof: the initial mismatch `F̂_m(0) - f̄_{c_ω}` vanishes to third order at the origin (field
-`initial_vanishes`), so the two functions have the same jets of order two there. -/
+Proof: `F̂_m(0)` has the jets of the range of its mode
+(`SpaceTimeCertificates.originJet_solution_zero`, from `SpaceTimeCertificates.amplitude_zero`),
+and those
+of `f̄_{c_ω}` are limits from the open half-plane. -/
 theorem jetKernel_zero_strain {P : FrozenProfile} (hP : P.Spec) {sd : ℝ}
     {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) (j : Fin 3) :
     R.jetKernel (.inl none) j 0 =
       ![mixedDerivAtOrigin P.vorticity, mixedDerivAtOrigin P.state.eta,
         mixedDerivAtOrigin P.state.eta] j := by
-  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num))]
-  have ho : VanishesToOrder 3 (fun x ↦ (D.solution (.inl none) 0).component j x -
-      P.strainRange.component j x) := by
-    have := hb.initial_vanishes (.inl none) j
-    rwa [PerturbationState.sub_component] at this
-  refine jet_eq_of_vanishes (((hb.regular _ 0 j le_rfl).1).of_le (by norm_num))
-    (hP.isSmoothToBoundary_strainRange j) ho j ?_
+  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num)),
+    iteratedPartialDeriv_jetWord_component
+      (fun j ↦ ((hb.regular _ 0 j le_rfl).1).of_le (by norm_num)),
+    hb.originJet_solution_zero]
   fin_cases j
-  · exact hP.tendsto_mixedDeriv_strainRange_omega
-  · exact hP.tendsto_mixedDeriv_strainRange_eta
-  · exact hP.tendsto_xxDeriv_strainRange_xi
+  · exact originLimit_eq_of_tendsto hP.tendsto_mixedDeriv_strainRange_omega
+  · exact originLimit_eq_of_tendsto hP.tendsto_mixedDeriv_strainRange_eta
+  · exact originLimit_eq_of_tendsto hP.tendsto_xxDeriv_strainRange_xi
 
-/-- **The initial jets of a velocity mode vanish** when its range `F̄ᵢ` vanishes to third order.
-Proof: the initial mismatch and the range vanish to third order, so `F̂_m(0)` does. -/
+/-- **The initial jets of a velocity mode vanish** when the jets of its range `F̄ᵢ` vanish.
+Proof: `F̂_m(0)` has the jets of the range (`SpaceTimeCertificates.originJet_solution_zero`). -/
 theorem jetKernel_zero_velocity {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b)
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) (i : Fin D.approx.rank)
-    (hrange : ∀ j, VanishesToOrder 3 ((P.modeRange D.approx i).component j)) (j : Fin 3) :
+    (hrange : (P.modeRange D.approx i).originJet = 0) (j : Fin 3) :
     R.jetKernel (.inl (some i)) j 0 = 0 := by
-  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num))]
-  have ho : VanishesToOrder 3 (fun x ↦ (D.solution (.inl (some i)) 0).component j x -
-      (fun _ ↦ (0 : ℝ)) x) := by
-    have h := (hb.initial_vanishes (.inl (some i)) j).add (hrange j)
-    refine h.congr_left fun x ↦ ?_
-    simp [PerturbationState.sub_component, FiniteRankData.range]
-  refine jet_eq_of_vanishes (((hb.regular _ 0 j le_rfl).1).of_le (by norm_num))
-    (IsSmoothToBoundary.const 0) ho j ?_
-  have h0 : iteratedPartialDeriv (jetWord j) (fun _ : ℝ^2 ↦ (0 : ℝ)) = fun _ ↦ 0 := by
-    fin_cases j <;> simp [jetWord, iteratedPartialDeriv, partialDeriv_const]
-  rw [h0]
-  exact tendsto_const_nhds
+  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num)),
+    iteratedPartialDeriv_jetWord_component
+      (fun j ↦ ((hb.regular _ 0 j le_rfl).1).of_le (by norm_num)),
+    hb.originJet_solution_zero]
+  exact congrFun hrange j
 
-/-- **The initial jets of the nonlinear modes** are the unit vectors (`nonlinearRange_jets`).
-Proof: the initial mismatch vanishes to third order, so the jets of `F̂_m(0)` are those of the
-range `F̄_{χ,k}`. -/
+/-- **The initial jets of the nonlinear modes**: the jet `j` of the mode `k` at time zero is `1`
+if the direction `j` is in the mode and `0` otherwise, so the first mode starts from `(1, 0, 0)`
+and the second from `(0, 1, 1)` (`nonlinearRange_jets`). Proof: `F̂_m(0)` has the jets of the
+range of the mode (`SpaceTimeCertificates.originJet_solution_zero`). -/
 theorem jetKernel_zero_nonlinear {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b)
-    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) (k j : Fin 3) :
-    R.jetKernel (.inr k) j 0 = if k = j then 1 else 0 := by
-  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num))]
-  have hL : ContDiff ℝ 2 ((nonlinearRange k).component j) :=
-    (contDiff_nonlinearRange k j).of_le (by norm_cast)
-  have ho : VanishesToOrder 3 (fun x ↦ (D.solution (.inr k) 0).component j x -
-      (nonlinearRange k).component j x) := by
-    have := hb.initial_vanishes (.inr k) j
-    rwa [PerturbationState.sub_component] at this
-  rw [jet_eq_of_vanishes (((hb.regular _ 0 j le_rfl).1).of_le (by norm_num))
-    (IsSmoothToBoundary.of_contDiff hL) ho j
-    (Boussinesq.tendsto_iteratedPartialDeriv_of_contDiff hL (jetWord j) (by simp [jetWord_length]))]
-  obtain ⟨h0, h1, h2⟩ := nonlinearRange_jets k
-  fin_cases j
-  · exact h0
-  · exact h1
-  · exact h2
+    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) (k : Fin 2) (j : Fin 3) :
+    R.jetKernel (.inr k) j 0 = if nonlinearGroup j = k then 1 else 0 := by
+  have hL : ∀ j, ContDiff ℝ 2 ((nonlinearModeRange k).component j) := by
+    intro j
+    rw [nonlinearModeRange_component]
+    split_ifs
+    · exact (contDiff_nonlinearRange j j).of_le (by norm_cast)
+    · exact contDiff_const
+  rw [← iteratedPartialDeriv_solution (fun m k j ↦ (hfield m k j).of_le (by norm_num)),
+    iteratedPartialDeriv_jetWord_component
+      (fun j ↦ ((hb.regular _ 0 j le_rfl).1).of_le (by norm_num)),
+    hb.originJet_solution_zero]
+  change (nonlinearModeRange k).originJet j = _
+  rw [← iteratedPartialDeriv_jetWord_component hL, nonlinearModeRange_component]
+  split_ifs
+  · obtain ⟨h0, h1, h2⟩ := nonlinearRange_jets j
+    fin_cases j
+    · exact h0.trans (by simp)
+    · exact h1.trans (by simp)
+    · exact h2.trans (by simp)
+  · have h0 : iteratedPartialDeriv (jetWord j) (fun _ : ℝ^2 ↦ (0 : ℝ)) = fun _ ↦ 0 := by
+      fin_cases j <;> simp [jetWord, iteratedPartialDeriv, partialDeriv_const]
+    exact congrFun h0 0
 
 end FiniteRankData.SeparatedSolution
 

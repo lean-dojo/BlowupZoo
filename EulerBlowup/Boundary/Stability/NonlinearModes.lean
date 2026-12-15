@@ -6,16 +6,16 @@ Authors: BlowupZoo Team
 
 module
 
-public import EulerBlowup.Boundary.Stability.FiniteRankVorticity
+public import EulerBlowup.Boundary.Stability.FiniteRankVorticityBound
 public import EulerBlowup.Boundary.Stability.HistoryRegularity
 
 /-!
-# The nonlinear modes of 3D Euler against those of 2D Boussinesq
+# Comparing the two nonlinear wall modes with the planar functionals
 
 ## Motivation
 
-The Boussinesq bootstrap keeps the coefficients of the three nonlinear modes below `γ_k E_*`
-(Part I (5.83)). The Euler split has its own coefficients `a^E_nl,k`. How far are they from the
+The Boussinesq bootstrap keeps the coefficients of the two nonlinear modes below `γ_k E_*`
+(Part I (5.84)). The Euler split has its own coefficients `a^E_nl,k`. How far are they from the
 Boussinesq functionals of the same perturbation, so that the Boussinesq bound passes to them
 (Part I (6.91))? (step 4 of the Euler outline; questions `bb-steps` and `bb-euler`)
 
@@ -27,19 +27,18 @@ the Euler split (Part I (6.89), (6.91)) and the Boussinesq functionals
 
 `(u_x(φ)(0) - c_ω,2D(ω)) D²ₖW(0) + (D²ₖ(F̄ + (𝓛 - 𝓛_2D) Ŵ₂)(0) - D²ₖF̄_2D(0))`,
 
-an identity of numbers (`SplitHistory.nonlinearCoefficient_sub_nonlinearFunctional`). The first
+an identity of numbers (`SplitHistory.jetCoefficient_sub_nonlinearFunctional`). The first
 term is bounded here: the 3D strain of the perturbation is within `C δ` of its 2D strain
-(`exists_abs_rescaledStrain_perturbation_le`, with the weighted bound of `ω̂₂` from the budgets
-of the modes) and the jets `D²ₖW(0)` are scalar components of `E_{4,m}`. The second term, the jet
-difference of the residuals and of the operators on `Ŵ₂` (Part I, Section 6.4.5 after (6.87),
-and Section 6.4.9), is bounded by `ResidualJetEstimate`: from the jet identity
-`ResidualJetIdentity` and the bundle there are `C₃` and an enlarged threshold `ν_J ≥ ν₁` for
-which it holds (`residualJetEstimate_of_identity`).
+(`exists_abs_rescaledStrain_perturbation_le`, with the weighted bound of `ω̂₂`) and the jets
+`D²ₖW(0)` are scalar components of `E_{4,m}`. The second term, the jet difference of the residuals
+and of the operators on `Ŵ₂` (Part I, Section 6.4.5 after (6.87), and Section 6.4.9), is bounded by
+`ResidualJetEstimate`: from the jet identity `ResidualJetIdentity` and the bundle there are `C₃` and
+an enlarged threshold `ν_J ≥ ν₁` for which it holds (`residualJetEstimate_of_identity`).
 
 ## Main results
 
 * `SplitHistory.residualJet` (definition): `D²ₖ(F̄ + (𝓛 - 𝓛_2D) Ŵ₂)(0)` for the Euler split.
-* `SplitHistory.nonlinearCoefficient_sub_nonlinearFunctional`: the identity (all split
+* `SplitHistory.jetCoefficient_sub_nonlinearFunctional`: the identity (all split
   histories, profiles, cutoffs, `ν` and times).
 * `SplitHistory.IsBootstrapHistory.abs_originJet_perturbation_le`: `|D²ₖW(0)| ≤ 10 E` at a time
   of the horizon with `E_{4,m}(t) ≤ E` (all bootstrap histories, profiles with `P.Spec`).
@@ -49,14 +48,13 @@ which it holds (`residualJetEstimate_of_identity`).
 * `exists_modesEstimate`: the comparison of the nonlinear modes behind (6.91) for 3D Euler.
   There are `C_M ≥ 0` and `ν₁' ≥ ν₁` with `|a^E_nl,k - a_nl,k(W)| ≤ C_M (δ + ν^{-γ})` under the
   bootstrap assumption with (6.91) on `[0, t)` (all profiles with `P.Spec`, all data and
-  budgets with the bundle, all budgets `bV` with `ModeVorticityCertificates D bV`, all
-  constants with `ResidualJetEstimate`).
+  budgets with the bundle, all constants with `ResidualJetEstimate`).
 
 ## Relations
 
 The strain comparison `exists_abs_rescaledStrain_perturbation_le` and the class bound
 `perturbationClassBound` are in `Rate.lean`; the weighted bound of `ω̂₂` is
-`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`). The coefficients
+`finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`). The coefficients
 `nonlinearCoefficient` and the operators `rescaledLinearization`, `rescaledResidual` are defined
 in `Linearization.lean`, and the functionals `FrozenProfile.nonlinearFunctional` in
 `BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean`.
@@ -69,14 +67,13 @@ Euler coefficients below `γ_k E_*`. `ForcingComparison.lean` uses the identity.
 ## What stays open
 
 `ResidualJetEstimate` is a hypothesis of `exists_modesEstimate`; it is proved in
-`ResidualJets.lean`, not here. `ModeVorticityCertificates D bV` (the field `modeVorticity` of
-`CylinderCertificates`), `P.Spec` and the bundle are hypotheses. The constants `C_M` and `ν₁'`
-are not computed.
+`ResidualJets.lean`, not here. `P.Spec` and the bundle are hypotheses. The constants `C_M` and
+`ν₁'` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 6.4.5, (6.89)-(6.91),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 6.4.5, (6.89)-(6.91),
   Section 6.4.9.
 -/
 
@@ -106,9 +103,9 @@ def residualJet (k : Fin 3) (t : ℝ) : ℝ :=
 
 /-- **The nonlinear modes of 3D Euler and of 2D Boussinesq**: `a^E_nl,k - a_nl,k(W)` is the 3D
 correction of the strain times the jet `D²ₖW(0)` plus the jet difference of the residuals and
-of the operators on `Ŵ₂`. -/
-theorem nonlinearCoefficient_sub_nonlinearFunctional (k : Fin 3) (t : ℝ) :
-    S.nonlinearCoefficient P χ ν k t - P.nonlinearFunctional (S.perturbation P χ ν t) k =
+of the operators on `Ŵ₂`, in each of the three directions. -/
+theorem jetCoefficient_sub_nonlinearFunctional (k : Fin 3) (t : ℝ) :
+    S.jetCoefficient P χ ν k t - P.nonlinearFunctional (S.perturbation P χ ν t) k =
       (rescaledStrain (S.scale t) (S.stream t) - strainAtOrigin (S.perturbation P χ ν t).omega) *
           (S.perturbation P χ ν t).originJet k +
         (S.residualJet P χ ν k t - P.residual.originJet k) := by
@@ -117,7 +114,7 @@ theorem nonlinearCoefficient_sub_nonlinearFunctional (k : Fin 3) (t : ℝ) :
         P.residual.originJet k := by
     fin_cases k <;> rfl
   rw [hB]
-  simp only [SplitHistory.nonlinearCoefficient, Euler.BoundaryBlowup.nonlinearCoefficient,
+  simp only [SplitHistory.jetCoefficient, Euler.BoundaryBlowup.nonlinearCoefficient,
     residualJet]
   ring
 
@@ -163,36 +160,35 @@ bound the removed coefficient `D²J(0)`, so the jets need a direct computation).
 (`residualJetIdentity_of_certificates`) computes them from the third derivatives of the rescaled
 streams at the wall, and the estimate follows from it, with some `C₃` and an enlarged threshold,
 by `residualJetEstimate_of_identity`. -/
-def ResidualJetEstimate (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ C₃ ν₁ γ : ℝ) :
-    Prop :=
+def ResidualJetEstimate (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ C₃ ν₁ γ : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
     ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+      (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
       ∀ k, |S.residualJet P χ ν k t - P.residual.originJet k| ≤ C₃ * (δ + ν ^ (-γ))
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
 /-- **The nonlinear modes of 3D Euler against those of 2D Boussinesq**, the comparison behind
-(6.91): from `P.Spec`, the bundle, the vorticity budgets of the modes and the residual-jet
-estimate, there are `C_M ≥ 0` and `ν₁' ≥ ν₁` such that for `ν ≥ ν₁'`, `δ ≤ ν₁'⁻¹`, every
-bootstrap history and every time of the horizon under the bootstrap assumption with (6.91) on
-`[0, t)`, `|a^E_nl,k(t) - a_nl,k(W(t))| ≤ C_M (δ + ν^{-γ})`. With it the bound of the Boussinesq
-functionals passes to the coefficients of the Euler split. Proof: the identity
-`nonlinearCoefficient_sub_nonlinearFunctional`; the strain term is at most `2 C_F M δ · 10 E_*`
-(the weighted bound of `ω̂₂` holds under (6.91) on `[0, t)`), the jet difference at most
-`C₃ (δ + ν^{-γ})`. -/
-theorem exists_modesEstimate (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ C₃ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)
-    (hR : ResidualJetEstimate P D χ ν₂ C₃ ν₁ γ) :
+(6.91): from `P.Spec`, the bundle and the residual-jet estimate, there are `C_M ≥ 0` and `ν₁' ≥ ν₁`
+such that for `ν ≥ ν₁'`, `δ ≤ ν₁'⁻¹`, every bootstrap history and every time of the horizon under
+the bootstrap assumption with (6.91) on `[0, t)`, `|a^E_nl,k(t) - a_nl,k(W(t))| ≤ C_M (δ + ν^{-γ})`.
+With it the bound of the Boussinesq functionals passes to the coefficients of the Euler split.
+Proof: the identity `jetCoefficient_sub_nonlinearFunctional`; the strain term is at most
+`2 C_F M δ · 10 E_*` (the weighted bound of `ω̂₂` holds under (6.91) on `[0, t)`), the jet
+difference at most `C₃ (δ + ν^{-γ})`. -/
+theorem exists_modesEstimate (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
+    {ν₂ C₃ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁)
+    (hR : ResidualJetEstimate P D B χ ν₂ C₃ ν₁ γ) :
     ∃ CM ν₁', 0 ≤ CM ∧ ν₁ ≤ ν₁' ∧ ∀ ν, ν₁' ≤ ν → ∀ δ, δ ≤ ν₁'⁻¹ →
       ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
       ∀ t ∈ Icc 0 S.horizon, runningMax (S.energy P χ ν) t < ENNReal.ofReal energyThreshold →
-        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+        (∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < B.scalar.nonlinearModeBound k) →
         ∀ k, |S.nonlinearCoefficient P χ ν k t -
-            P.nonlinearFunctional (S.perturbation P χ ν t) k| ≤ CM * (δ + ν ^ (-γ)) := by
+            P.nonlinearFunctional (S.perturbation P χ ν t) k.castSucc| ≤ CM * (δ + ν ^ (-γ)) := by
   -- the weighted bound of the vorticity of `Ŵ₂`, Part I (6.92), with the constant `C_V`
   obtain ⟨CV, νV, hνV, hFV⟩ := finiteRankVorticityBound_of_certificates (χ := χ) (ν₂ := ν₂)
-    hP C hV hν₁
+    hP C hν₁
   -- the 3D strain of a perturbation in the weighted class is close to its 2D strain
   obtain ⟨νF, CF, hνF, hCF, hPS⟩ := exists_abs_rescaledStrain_perturbation_le (D := D) hP
   set E : ℝ := (energyThreshold : ℝ) with hEdef
@@ -221,21 +217,24 @@ theorem exists_modesEstimate (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode
   -- jet difference of the residuals and of the operators is at most `C₃ (δ + ν^{-γ})`
   obtain ⟨hV₁, hV₂⟩ := hFV ν hνV' δ hδV S hS.toIsSupportedHistory t ht hrun hmode
   have hstr := hPS hS.toIsSupportedHistory hν1 hδF ht hEt hV₁ hV₂
-  have hjet := hS.abs_originJet_perturbation_le hP ht hE0 hEt k
-  have hres := hR ν (hνV.trans hνV') δ hδν₁ S hS t ht hrun hmode k
+  have hjet := hS.abs_originJet_perturbation_le hP ht hE0 hEt k.castSucc
+  have hres := hR ν (hνV.trans hνV') δ hδν₁ S hS t ht hrun hmode k.castSucc
   have hνγ : 0 ≤ ν ^ (-γ) := Real.rpow_nonneg hν0.le _
   -- the difference of the modes is the strain term plus the jet difference
-  rw [S.nonlinearCoefficient_sub_nonlinearFunctional P χ ν k t]
+  rw [show S.nonlinearCoefficient P χ ν k t = S.jetCoefficient P χ ν k.castSucc t from rfl,
+    S.jetCoefficient_sub_nonlinearFunctional P χ ν k.castSucc t]
   have hprod : |(rescaledStrain (S.scale t) (S.stream t) -
-        strainAtOrigin (S.perturbation P χ ν t).omega) * (S.perturbation P χ ν t).originJet k| ≤
+        strainAtOrigin (S.perturbation P χ ν t).omega) *
+          (S.perturbation P χ ν t).originJet k.castSucc| ≤
       2 * CF * M * δ * (10 * E) := by
     rw [abs_mul]
     exact mul_le_mul hstr hjet (abs_nonneg _) (by positivity)
   have hC₃ : C₃ * (δ + ν ^ (-γ)) ≤ |C₃| * (δ + ν ^ (-γ)) :=
     mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)
   calc |(rescaledStrain (S.scale t) (S.stream t) -
-          strainAtOrigin (S.perturbation P χ ν t).omega) * (S.perturbation P χ ν t).originJet k +
-        (S.residualJet P χ ν k t - P.residual.originJet k)|
+          strainAtOrigin (S.perturbation P χ ν t).omega) *
+            (S.perturbation P χ ν t).originJet k.castSucc +
+        (S.residualJet P χ ν k.castSucc t - P.residual.originJet k.castSucc)|
       ≤ 2 * CF * M * δ * (10 * E) + |C₃| * (δ + ν ^ (-γ)) :=
         (abs_add_le _ _).trans (add_le_add hprod (hres.trans hC₃))
     _ ≤ CM * (δ + ν ^ (-γ)) := by

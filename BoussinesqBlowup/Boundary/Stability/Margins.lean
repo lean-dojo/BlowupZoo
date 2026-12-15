@@ -25,7 +25,7 @@ one; question `bb-steps`).
 
 Chen and Hou extend the stability of 2D Boussinesq to 3D Euler (Part I, Section 6.5) by the
 remark that "the energy estimates for 2D Boussinesq satisfy the nonlinear stability conditions
-(A.11) with `ε₀ > 0`, and the second inequalities in (5.83) are strict with a gap `ε₁ > 0`": any
+(A.11) with `ε₀ > 0`, and the second inequalities in (5.84) are strict with a gap `ε₁ > 0`": any
 perturbation of the estimates by less than these margins keeps the bootstrap closed.
 
 The margin `ε₀`. Lemma A.2 asks, for every component of `E₄` with damping `d` and budget `H` of
@@ -42,15 +42,16 @@ meets when the coefficients of the modes exceed their budgets by a relative amou
 within the relaxed budgets is within the budgets of the bundle up to the error `(s - 1) M`, which
 is below the margin `ε₀` for `s` close to one.
 
-The gap `ε₁`. The coefficients `a_nl,k(W)` of the nonlinear modes have the text bounds
-`(5, 10, 10)ₖ μ₆ E_*` of (5.82), which the Euler bootstrap (6.91) uses. Under the bootstrap
-assumption they are at most the sharp products `μ₈ μ₆ E_*² + |∂_xy F̄₁(0)|` and
-`μ₇ μ₆ E_*² + |∂_xy F̄₂(0)|`. The gap `ε₁` is the smaller of the two differences
-`5 μ₆ E_* - (μ₈ μ₆ E_*² + |∂_xy F̄₁(0)|)` and `10 μ₆ E_* - (μ₇ μ₆ E_*² + |∂_xy F̄₂(0)|)`; the third
-nonlinear mode has the bound and the gap of the second one, since `ξ_xx(0) = η_xy(0)`. The gap is
-positive because the coefficients `γ_k` of the scalar inequalities bound the sharp products and
-are within the text bounds. A quantity within less than `ε₁` of `a_nl,k(W)` then stays within the
-text bound, which is the form in which Part I (6.91) is improved.
+The gap `ε₁`. The coefficients `a_nl,k(W)` of the nonlinear modes have the bounds `γ_k E_*`,
+which the Euler bootstrap (6.91) uses; `γ_k` are the coefficients of the budget, the second for
+the combined mode of Appendix C.2.1. Under the bootstrap assumption the coefficients are at most
+the sharp products `μ_k μ₆ E_*² + |∂²F̄_k(0)|`. The gap `ε₁` is the smaller of the two
+differences `γ_k E_* - (μ_k μ₆ E_*² + |∂²F̄_k(0)|)`. It is positive because the coefficients `γ_k`
+of the scalar inequalities bound the sharp products. For `γ = (400 E_*, 800 E_*)` it is the gap of
+the second inequalities of (5.84) that Part I names; (6.91) prints the larger `5 μ₆` and `10 μ₆`
+of (5.83). A quantity within less than `ε₁` of `a_nl,k(W)` then stays within the bound `γ_k E_*`,
+which is the form in which Part I (6.91) is improved. The proof uses no prescribed values of the
+`γ_k`; the gap depends on them.
 
 ## Main results
 
@@ -60,26 +61,27 @@ text bound, which is the form in which Part I (6.91) is improved.
   data and budgets with the bundle `Certificates P D B`).
 * `Certificates.componentBudget_le`: (A.11) for the tables of the bundle, without any state: the
   budget of every component of `E₄` is at most the common bound and at most
-  `damping · E_* - ε₀` (all bundles, all components and all points of their domains).
+  `damping · E_* - ε₀` (all profiles with `P.Spec` and their bundles, all components and all
+  points of their domains).
 * `Budgets.scaleNonlinear B s`: the budgets with the nonlinear tables of (D.3), (D.5), (D.9),
   (D.14)-(D.15) and the nonlinear strain budgets `N_k`, `N_{Ŵ₂,ode}` multiplied by `s`, auxiliary
   budgets for a forcing that has been bounded by the tables relaxed by `s` (construction, from
   `StabilityTables.scaleNonlinear` and `ScalarBudget.scaleNonlinear`).
 * `Certificates.componentBudget_scaleNonlinear_le_add`: for `s ≥ 1` the relaxed budget of every
   component exceeds the budget by at most `(s - 1) M`, `M = budgetBound`, because the unscaled
-  part of each budget is nonnegative and the budgets are at most `M` (all bundles, components,
-  points of the domains and `s ≥ 1`).
+  part of each budget is nonnegative and the budgets are at most `M` (all profiles with `P.Spec`
+  and their bundles, components, points of the domains and `s ≥ 1`).
 * `Certificates.le_componentBudget_add_of_le_scaleNonlinear`: a forcing bound by the relaxed
   budget gives one by the budget of the bundle, with the error `(s - 1) M` (the same scope).
-* `Certificates.strainNonlinear_le_mul_budgetBound`: the nonlinear strain budgets are at most
+* `FrozenProfile.strainTotal_le_mul_budgetBound`: the nonlinear strain budgets are at most
   their scale times `M`, the form for the strain forcings (all bundles).
-* `nonlinearModeBound k = (5, 10, 10)ₖ μ₆ E_*`, the text bounds of (5.82), and
-  `FrozenProfile.nonlinearModeGap P = ε₁`, the smaller of the two gaps with the sharp products
-  (constructions). `ScalarCertificates.nonlinearModeGap_pos`: the gap is positive (all profiles,
+* `ScalarBudget.nonlinearModeBound b k = γ_k E_*`, the bounds of the nonlinear modes, and
+  `FrozenProfile.nonlinearModeGap P b = ε₁`, the smaller of the two gaps with the sharp
+  products (constructions). `ScalarCertificates.nonlinearModeBound_pos` and
+  `ScalarCertificates.nonlinearModeGap_pos`: the bounds and the gap are positive (all profiles,
   rates and budgets with the scalar inequalities).
 * `FrozenProfile.abs_nonlinearFunctional_le_sub_gap`: under the scalar bounds of `E₄ ≤ E_*`,
-  `|a_nl,k(W)| ≤ (5, 10, 10)ₖ μ₆ E_* - ε₁` (all profiles and all states with these bounds,
-  `ξ_xx(0) = η_xy(0)` and `∂_xx F̄₃(0) = ∂_xy F̄₂(0)`).
+  `|a_nl,k(W)| ≤ γ_k E_* - ε₁` (all profiles, all budgets and all states with these bounds).
 
 ## Relations
 
@@ -93,10 +95,11 @@ theorem proves the two inequalities of (A.11) inside its proof and does not use 
 (`Stability/HolderEstimate.lean`) and the scalar form `FrozenProfile.scalarBudget_le`
 (`Stability/ScalarComponents.lean`). The unscaled parts of the budgets are nonnegative by
 `Certificates.linearDecay_nonneg` and its companions (`Stability/BudgetNonneg.lean`) and by the
-field `StrainBounds.strainLinear_nonneg`. The gap uses the fields `nonlinearMode_omega`,
-`nonlinearMode_theta` and `nonlinearMode_le` of `ScalarInequalities`
-(`Interfaces/Certificates.lean`). The bound by the sharp products themselves is
-`abs_nonlinearFunctional_le_of_scalar` in `Stability/NonlinearModes.lean`.
+field `StrainBounds.strainLinear_nonneg`. The gap uses the fields `nonlinearMode_omega` and
+`nonlinearMode_theta` of `ScalarInequalities`
+(`Interfaces/Certificates.lean`) through `ScalarCertificates.nonlinearModeProduct_lt`. The bound
+by the sharp products themselves is `abs_nonlinearFunctional_le_of_scalar` in
+`Stability/NonlinearModes.lean`.
 
 `Certificates.le_componentBudget_add_of_le_scaleNonlinear` is a corollary of
 `Certificates.componentBudget_scaleNonlinear_le_add`.
@@ -106,14 +109,14 @@ states the certificates of the nonlinear tables for relaxed budgets, with the st
 `Budgets.scaleNonlinear`. `Euler.BoundaryBlowup.modifiedEnergy₄_lt_of_certificates` in
 `EulerBlowup/Boundary/Stability/Bootstrap.lean` closes the Euler bootstrap with
 `Certificates.componentBudget_le` and `FrozenProfile.abs_nonlinearFunctional_le_sub_gap`.
-`EulerBlowup/Boundary/Stability/NonlinearStability.lean` chooses the parameters of (6.112) below
+`EulerBlowup/Boundary/Stability/NonlinearStability.lean` chooses the parameters of (6.113) below
 the two margins, with `Certificates.stabilityMargin_pos` and
 `ScalarCertificates.nonlinearModeGap_pos`.
 `EulerBlowup/Boundary/Stability/OnePointBounds.lean`,
 `EulerBlowup/Boundary/Stability/PlanarTables.lean` and
 `EulerBlowup/Boundary/Stability/FarXiForcing.lean` compare the Euler forcings with the relaxed
 budgets, and `EulerBlowup/Boundary/Stability/StrainForcingEstimate.lean` uses
-`Certificates.strainNonlinear_le_mul_budgetBound`.
+`FrozenProfile.strainTotal_le_mul_budgetBound`.
 
 ## What stays open
 
@@ -127,7 +130,7 @@ preserved. The comparison of a forcing with the relaxed tables is not proved her
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.83), (6.91), (6.112),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.84), (6.91), (6.113),
   Lemma A.2.
 -/
 
@@ -177,12 +180,12 @@ coefficient, and `d̂` bounds the damping coefficient from above, so `-d̂` is a
 for the scalars the inequality is `FrozenProfile.scalarBudget_le`. The common bound contains the
 bound `M` of the tables and the scalar budgets, and the couplings `√2/τ₁` and `μ_{g,i}` of the
 axis and growing weights are at most one. -/
-theorem Certificates.componentBudget_le (C : Certificates P D B) (c : EnergyComponent)
-    {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) :
+theorem Certificates.componentBudget_le (hP : P.Spec) (C : Certificates P D B)
+    (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) :
     P.componentBudget D B c p t ≤ P.budgetBound D B ∧
       P.componentBudget D B c p t ≤
         P.componentDamping D B c p t * energyThreshold - B.stabilityMargin := by
-  have hI := C.inequality
+  have hI := C.inequality hP
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   unfold Budgets.stabilityMargin
   cases c with
@@ -235,8 +238,8 @@ def StabilityTables.scaleNonlinear (b : StabilityTables) (s : ℝ) : StabilityTa
     nonlinearHolder := fun i x z ↦ s * b.nonlinearHolder i x z }
 
 /-- The scalar budgets with the nonlinear strain budgets `N_k` and the finite-rank budget
-`N_{Ŵ₂,ode}` multiplied by `s`; the linear budgets `Γ_k`, the coupling constants of (5.73a) and
-the coefficients `γ_k` of the nonlinear modes are those of `b`. -/
+`N_{Ŵ₂,ode}` multiplied by `s`; the linear budgets `Γ_k` and the coefficients `γ_k` of the
+nonlinear modes are those of `b`. -/
 def ScalarBudget.scaleNonlinear (b : ScalarBudget) (s : ℝ) : ScalarBudget :=
   { b with
     strainNonlinear := fun k ↦ s * b.strainNonlinear k
@@ -284,12 +287,13 @@ unscaled parts `(Γ₀ + μ₅₂ E_*)/μ₅₁`, `Γ₁/μ₅₂`, `(Γ₃ + μ
 scaled part is then at most the budget, which is at most `M` (`Certificates.componentBudget_le`).
 So a relative excess `s - 1` of the nonlinear tables costs the additive error `(s - 1) M` in
 (A.11), a number fixed by the bundle. -/
-theorem Certificates.componentBudget_scaleNonlinear_le_add (C : Certificates P D B)
-    (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) {s : ℝ} (hs : 1 ≤ s) :
+theorem Certificates.componentBudget_scaleNonlinear_le_add (hP : P.Spec)
+    (C : Certificates P D B) (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ)
+    {s : ℝ} (hs : 1 ≤ s) :
     P.componentBudget D (B.scaleNonlinear s) c p t ≤
       P.componentBudget D B c p t + (s - 1) * P.budgetBound D B := by
   -- the budget of `B` is at most `M`
-  have hb := (C.componentBudget_le c hp t).1
+  have hb := (C.componentBudget_le hP c hp t).1
   have hM : 0 ≤ P.budgetBound D B := FrozenProfile.budgetBound_nonneg
   have hs1 : 0 ≤ s - 1 := by linarith
   -- in each case the budget is a nonnegative unscaled part plus the part multiplied by `s`
@@ -341,19 +345,16 @@ theorem Certificates.componentBudget_scaleNonlinear_le_add (C : Certificates P D
     · nlinarith
     · nlinarith
 
-/-- **The nonlinear strain budgets are within the common bound**, scaled by their scalar component:
-`N₀ ≤ μ₅₁ M`, `N₁ ≤ μ₅₂ M`, `N₃ + N_{Ŵ₂,ode} ≤ μ₆ M` and `N₂ ≤ μ₆₂ M` for the scalar budgets `0`,
-`1`, `2`, `3` (`FrozenProfile.scalarBudget`), since `Γ_k ≥ 0`. A relaxation of `N_k` by a factor
-`s ≥ 1`, as in a bound `Γ_k + s N_k + μ e` of a strain forcing, then costs at most `μ (s - 1) M`.
-Proof: each scalar budget is at most `M` (`FrozenProfile.scalarBudget_le_budgetBound`), and the
-budget times its scale is the nonlinear part plus nonnegative terms. -/
-theorem Certificates.strainNonlinear_le_mul_budgetBound (C : Certificates P D B) :
-    B.scalar.strainNonlinear 0 ≤ scalarScale 0 * P.budgetBound D B ∧
-      B.scalar.strainNonlinear 1 ≤ scalarScale 1 * P.budgetBound D B ∧
-      B.scalar.strainNonlinear 3 + B.scalar.strainFiniteRank ≤
+/-- Each total strain price is at most the common budget times its component scale: the
+remaining summands of that scalar budget are nonnegative. The uncut vorticity row also
+carries the finite-rank price. -/
+theorem FrozenProfile.strainTotal_le_mul_budgetBound (P : FrozenProfile)
+    (D : FiniteRankData) (B : Budgets D) :
+    B.scalar.strainLinear 0 + B.scalar.strainNonlinear 0 ≤ scalarScale 0 * P.budgetBound D B ∧
+      B.scalar.strainLinear 1 + B.scalar.strainNonlinear 1 ≤ scalarScale 1 * P.budgetBound D B ∧
+      B.scalar.strainLinear 3 + B.scalar.strainNonlinear 3 + B.scalar.strainFiniteRank ≤
         scalarScale 2 * P.budgetBound D B ∧
-      B.scalar.strainNonlinear 2 ≤ scalarScale 3 * P.budgetBound D B := by
-  have hΓ := C.strain.strainLinear_nonneg
+      B.scalar.strainLinear 2 + B.scalar.strainNonlinear 2 ≤ scalarScale 3 * P.budgetBound D B := by
   have hμ : ∀ k, (0 : ℝ) < scalarScale k := fun k ↦ by fin_cases k <;> norm_num [scalarScale]
   have hμE : ∀ k, (0 : ℝ) ≤ scalarScale k * energyThreshold := fun k ↦
     mul_nonneg (hμ k).le (by norm_num [energyThreshold])
@@ -369,7 +370,7 @@ theorem Certificates.strainNonlinear_le_mul_budgetBound (C : Certificates P D B)
   rw [div_le_iff₀ (hμ 1)] at h₁
   rw [div_le_iff₀ (hμ 2)] at h₂
   rw [div_le_iff₀ (hμ 3)] at h₃
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [hΓ 0, hΓ 1, hΓ 2, hΓ 3, hμE 1, hμE 3]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [hμE 1, hμE 3]
 
 /-- **A forcing within the relaxed budget is within the budget of the bundle up to `(s - 1) M`**:
 if `v ≤ H_s + e` for the budget `H_s` of `B.scaleNonlinear s`, `s ≥ 1`, then
@@ -377,106 +378,67 @@ if `v ≤ H_s + e` for the budget `H_s` of `B.scaleNonlinear s`, `s ≥ 1`, then
 of 3D Euler compares its forcings with the Boussinesq budgets: a relative excess `s - 1 = O(δ)` of
 the coefficient envelopes costs the additive error `(s - 1) M`, with `M` fixed by the bundle.
 Proof: `Certificates.componentBudget_scaleNonlinear_le_add`. -/
-theorem Certificates.le_componentBudget_add_of_le_scaleNonlinear (C : Certificates P D B)
-    (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) {s v e : ℝ} (hs : 1 ≤ s)
-    (h : v ≤ P.componentBudget D (B.scaleNonlinear s) c p t + e) :
+theorem Certificates.le_componentBudget_add_of_le_scaleNonlinear (hP : P.Spec)
+    (C : Certificates P D B) (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ)
+    {s v e : ℝ} (hs : 1 ≤ s) (h : v ≤ P.componentBudget D (B.scaleNonlinear s) c p t + e) :
     v ≤ P.componentBudget D B c p t + ((s - 1) * P.budgetBound D B + e) := by
-  have := C.componentBudget_scaleNonlinear_le_add c hp t hs
+  have := C.componentBudget_scaleNonlinear_le_add hP c hp t hs
   linarith
 
-/-! ### The gap `ε₁` of (5.83) -/
+/-! ### The gap `ε₁` of (5.84) -/
 
-/-- The bounds `(5, 10, 10)ₖ μ₆ E_*` of the coefficients of the nonlinear modes, Part I (5.82) and
-(6.91). -/
-def nonlinearModeBound (k : Fin 3) : ℝ :=
-  ![5, 10, 10] k * (scalarScale 2 : ℝ) * energyThreshold
+/-- The bounds `γ_k E_*` of the coefficients of the nonlinear modes in the bootstrap, for the
+coefficients `γ_k` of the budget `b`: `400 E_*²` and `800 E_*²` for the coefficients of Part I
+(5.84), and the `5 μ₆ E_*`, `10 μ₆ E_*` of (5.83) and (6.91) for theirs
+(`nonlinearModes_iff_printed`, `nonlinearModes_of_printed`). -/
+def ScalarBudget.nonlinearModeBound (b : ScalarBudget) (k : Fin 2) : ℝ :=
+  b.nonlinearMode k * energyThreshold
 
-/-- The gap `ε₁` of the strict inequalities (5.83) with the sharp products: the smaller of
-`5 μ₆ E_* - (μ₈ μ₆ E_*² + |∂_xy F̄₁(0)|)` and `10 μ₆ E_* - (μ₇ μ₆ E_*² + |∂_xy F̄₂(0)|)`. -/
-def FrozenProfile.nonlinearModeGap (P : FrozenProfile) : ℝ :=
-  min (5 * scalarScale 2 * energyThreshold -
-      (scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.omega|))
-    (10 * scalarScale 2 * energyThreshold -
-      (scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.eta|))
+/-- The gap `ε₁` of the strict inequalities (5.84) with the sharp products: the smaller of the
+differences `γ_k E_* - (μ_k μ₆ E_*² + |∂²F̄_k(0)|)` of the two modes. -/
+def FrozenProfile.nonlinearModeGap (P : FrozenProfile) (b : ScalarBudget) : ℝ :=
+  min (b.nonlinearModeBound 0 - P.nonlinearModeProduct 0)
+    (b.nonlinearModeBound 1 - P.nonlinearModeProduct 1)
 
-/-- The gap `ε₁` is positive: the sharp products are below `γ_k E_*`, and `γ_k` is within the text
-bound `(5, 10)ₖ μ₆`. The bootstrap of 3D Euler needs this to choose its parameters below `ε₁`. -/
+/-- The gap is at most the difference of each mode. Proof: the definition as a minimum. -/
+theorem FrozenProfile.nonlinearModeGap_le (P : FrozenProfile) (b : ScalarBudget) (k : Fin 2) :
+    P.nonlinearModeGap b ≤ b.nonlinearModeBound k - P.nonlinearModeProduct k := by
+  unfold FrozenProfile.nonlinearModeGap
+  fin_cases k
+  · exact min_le_left _ _
+  · exact min_le_right _ _
+
+/-- The bounds `γ_k E_*` are positive: the sharp products are nonnegative and below them. -/
+theorem ScalarCertificates.nonlinearModeBound_pos {rate damp : ℝ} {b : ScalarBudget}
+    (hcert : ScalarCertificates P rate damp b) (k : Fin 2) : 0 < b.nonlinearModeBound k := by
+  have h0 : 0 ≤ P.nonlinearModeProduct k := by
+    have hμ : 0 ≤ ![scalarScale 5, scalarScale 4] k * scalarScale 2 := by
+      fin_cases k <;> norm_num [scalarScale]
+    unfold FrozenProfile.nonlinearModeProduct
+    exact add_nonneg (mul_nonneg (by exact_mod_cast hμ) (sq_nonneg _)) (abs_nonneg _)
+  exact h0.trans_lt (hcert.nonlinearModeProduct_lt k)
+
+/-- The gap `ε₁` is positive: the sharp products are below `γ_k E_*`. The bootstrap of 3D Euler
+needs this to choose its parameters below `ε₁`. -/
 theorem ScalarCertificates.nonlinearModeGap_pos {rate damp : ℝ} {b : ScalarBudget}
-    (hcert : ScalarCertificates P rate damp b) : 0 < P.nonlinearModeGap := by
-  have hE : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
-  have h₀ := mul_le_mul_of_nonneg_right (hcert.nonlinearMode_le 0) hE.le
-  have h₁ := mul_le_mul_of_nonneg_right (hcert.nonlinearMode_le 1) hE.le
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h₀ h₁
-  exact lt_min (by linarith [hcert.nonlinearMode_omega]) (by linarith [hcert.nonlinearMode_theta])
+    (hcert : ScalarCertificates P rate damp b) : 0 < P.nonlinearModeGap b := by
+  have h := hcert.nonlinearModeProduct_lt
+  unfold FrozenProfile.nonlinearModeGap ScalarBudget.nonlinearModeBound
+  exact lt_min (by linarith [h 0]) (by linarith [h 1])
 
-/-- **(5.83) with the gap.** If `|c_ω(ω)| ≤ μ₆ E`, `|η_xy(0)| ≤ μ₇ E` and `|ω_xy(0)| ≤ μ₈ E` with
-`0 ≤ E ≤ E_*`, then `|a_nl,k(W)| ≤ (5, 10, 10)ₖ μ₆ E_* - ε₁`, with the sharp products
+/-- **(5.84) with the gap.** If `|c_ω(ω)| ≤ μ₆ E`, `|η_xy(0)| ≤ μ₇ E` and `|ω_xy(0)| ≤ μ₈ E` with
+`0 ≤ E ≤ E_*`, then `|a_nl,k(W)| ≤ γ_k E_* - ε₁` for every budget `b`, with the sharp products
 `|c_ω(ω) J| ≤ μ₆ μ E_*²`. This is the definition of the gap; its positivity is
-`ScalarCertificates.nonlinearModeGap_pos`. The third coefficient needs `ξ_xx(0) = η_xy(0)` and
-`∂_xx F̄₃(0) = ∂_xy F̄₂(0)`. The bootstrap of 3D Euler uses it for coefficients that are close to
-`a_nl,k(W)`. Proof: the triangle inequality, the sharp product
-bound and the definition of the gap as a minimum. -/
+`ScalarCertificates.nonlinearModeGap_pos`. The bootstrap of 3D Euler uses it for coefficients
+that are close to `a_nl,k(W)`. Proof: `abs_nonlinearFunctional_le_of_scalar` and
+`FrozenProfile.nonlinearModeGap_le`. -/
 theorem FrozenProfile.abs_nonlinearFunctional_le_sub_gap {W : PerturbationState} {E : ℝ}
-    (hE0 : 0 ≤ E)
+    (b : ScalarBudget) (hE0 : 0 ≤ E)
     (hEs : E ≤ energyThreshold) (h2 : |strainAtOrigin W.omega| ≤ scalarScale 2 * E)
     (h4 : |mixedDerivAtOrigin W.eta| ≤ scalarScale 4 * E)
-    (h5 : |mixedDerivAtOrigin W.omega| ≤ scalarScale 5 * E)
-    (hξ : xxDerivAtOrigin W.xi = mixedDerivAtOrigin W.eta)
-    (hF : xxDerivAtOrigin P.residual.xi = mixedDerivAtOrigin P.residual.eta) (k : Fin 3) :
-    |P.nonlinearFunctional W k| ≤ nonlinearModeBound k - P.nonlinearModeGap := by
-  have hμ₂ : (0 : ℝ) ≤ scalarScale 2 := by norm_num [scalarScale]
-  have hμ₄ : (0 : ℝ) ≤ scalarScale 4 := by norm_num [scalarScale]
-  have hμ₅ : (0 : ℝ) ≤ scalarScale 5 := by norm_num [scalarScale]
-  -- the sharp product: `|c_ω(ω) J| ≤ μ₆ E · μ E ≤ μ μ₆ E_*²` for a jet with `|J| ≤ μ E`
-  have prod : ∀ {J μ : ℝ}, 0 ≤ μ → |J| ≤ μ * E →
-      |strainAtOrigin W.omega * J| ≤ μ * scalarScale 2 * (energyThreshold : ℝ) ^ 2 :=
-    fun {J μ} hμ hJ ↦ by
-      rw [abs_mul]
-      calc |strainAtOrigin W.omega| * |J| ≤ (scalarScale 2 * E) * (μ * E) :=
-            mul_le_mul h2 hJ (abs_nonneg _) (mul_nonneg hμ₂ hE0)
-        _ = μ * scalarScale 2 * (E * E) := by ring
-        _ ≤ μ * scalarScale 2 * (energyThreshold : ℝ) ^ 2 := by
-            rw [sq]
-            exact mul_le_mul_of_nonneg_left (mul_le_mul hEs hEs hE0 (hE0.trans hEs))
-              (mul_nonneg hμ hμ₂)
-  -- the gap is at most each of the two differences of its definition
-  have hg₀ := min_le_left (5 * scalarScale 2 * energyThreshold -
-      (scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.omega|))
-    (10 * scalarScale 2 * energyThreshold -
-      (scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.eta|))
-  have hg₁ := min_le_right (5 * scalarScale 2 * energyThreshold -
-      (scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.omega|))
-    (10 * scalarScale 2 * energyThreshold -
-      (scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +
-        |mixedDerivAtOrigin P.residual.eta|))
-  rw [← FrozenProfile.nonlinearModeGap] at hg₀ hg₁
-  fin_cases k
-  -- the first mode, `c_ω ω_xy(0) + ∂_xy F̄₁(0)`
-  · change |strainAtOrigin W.omega * mixedDerivAtOrigin W.omega +
-      mixedDerivAtOrigin P.residual.omega| ≤ 5 * (scalarScale 2 : ℝ) * energyThreshold - _
-    have := prod hμ₅ h5
-    calc _ ≤ |strainAtOrigin W.omega * mixedDerivAtOrigin W.omega| +
-          |mixedDerivAtOrigin P.residual.omega| := abs_add_le _ _
-      _ ≤ _ := by linarith
-  -- the second mode, `c_ω η_xy(0) + ∂_xy F̄₂(0)`
-  · change |strainAtOrigin W.omega * mixedDerivAtOrigin W.eta +
-      mixedDerivAtOrigin P.residual.eta| ≤ 10 * (scalarScale 2 : ℝ) * energyThreshold - _
-    have := prod hμ₄ h4
-    calc _ ≤ |strainAtOrigin W.omega * mixedDerivAtOrigin W.eta| +
-          |mixedDerivAtOrigin P.residual.eta| := abs_add_le _ _
-      _ ≤ _ := by linarith
-  -- the third mode has the jets of the second: `ξ_xx(0) = η_xy(0)`, `∂_xx F̄₃(0) = ∂_xy F̄₂(0)`
-  · change |strainAtOrigin W.omega * xxDerivAtOrigin W.xi +
-      xxDerivAtOrigin P.residual.xi| ≤ 10 * (scalarScale 2 : ℝ) * energyThreshold - _
-    rw [hξ, hF]
-    have := prod hμ₄ h4
-    calc _ ≤ |strainAtOrigin W.omega * mixedDerivAtOrigin W.eta| +
-          |mixedDerivAtOrigin P.residual.eta| := abs_add_le _ _
-      _ ≤ _ := by linarith
+    (h5 : |mixedDerivAtOrigin W.omega| ≤ scalarScale 5 * E) (k : Fin 2) :
+    |P.nonlinearFunctional W k.castSucc| ≤ b.nonlinearModeBound k - P.nonlinearModeGap b := by
+  have h := abs_nonlinearFunctional_le_of_scalar (P := P) hE0 hEs h2 h4 h5 k
+  linarith [P.nonlinearModeGap_le b k]
 
 end Boussinesq.BoundaryBlowup

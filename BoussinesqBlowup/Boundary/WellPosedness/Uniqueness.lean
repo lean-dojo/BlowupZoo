@@ -9,7 +9,7 @@ module
 public import BoussinesqBlowup.Boundary.WellPosedness.Existence
 public import PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.Inverse
 public import PDE.Fluid.Boussinesq.VorticityStream.DynamicRescaling.ClockUniqueness
-import PDE.Elliptic.PotentialTheory.GreenFunction.HalfSpace.Dilation
+import BoussinesqBlowup.Boundary.WellPosedness.Reconstruction
 
 /-!
 # Uniqueness for the well-posedness interface, and the interface itself
@@ -53,6 +53,8 @@ data; its slices are then smooth there.
   normalization rates at that time.
 * `eq_of_normalizedRescaledSolutionOn`: two admissible solutions of the normalized class with the
   same data agree on the closed upper half-plane at every common time (all orders `k, k' ≥ 2`).
+* `isUniqueRescaledSolution`: a global admissible solution of the normalized class is the only
+  one from its data, the uniqueness clause of Theorems 3 and 4.
 * `wellPosedness`: `WellPosedness` holds.
 * `contDiffOn_slices_of_forall_admissible`: if the data have solutions of every order on a life
   span at least `T`, every solution on `[0, T)` from these data has slices smooth on the closed
@@ -64,7 +66,8 @@ data; its slices are then smooth there.
 `exists_normalizedSolution` of `WellPosedness/Existence.lean`. The half-plane system, its forward
 uniqueness (`HalfPlane.IsSolutionOn.eq_of_hasDataAt`), the dynamic rescaling and its inverse are
 of PDEAtlas. The identification of the stream function is
-`IsHalfPlaneStream.eqOn_halfSpaceGreenPotential` (`Stream/HalfPlaneStream.lean`).
+`IsHalfPlaneStream.eqOn_halfSpaceGreenPotential` (`Stream/HalfPlaneStream.lean`), and the class of
+the reconstruction is `isSolutionOn_reconstructedFields` (`WellPosedness/Reconstruction.lean`).
 
 `Stability/FiniteRankStability.lean` uses `wellPosedness` in step 1 of the outline, and
 `Blowup/FiniteTime.lean` uses `contDiffOn_slices_of_forall_admissible` for the smoothness of the
@@ -252,69 +255,25 @@ theorem reconstruction_streamFunction (σ : ℝ) (y : ℝ^2) :
 `Boussinesq.HalfPlane.IsSolutionOn` on `[0, t(q))`: classical, with the Green stream function
 on the closed half-plane and supports bounded uniformly in time. Uniqueness of the rescaled
 solutions is reduced to that of the physical system through it. Proof: undoing a dynamic
-rescaling gives a classical solution; the stream function is a dilation of a half-plane stream
-function, hence the Green stream function; the supports are dilations of bounded supports with
-scales bounded on `[0, q]`. -/
+rescaling gives a classical solution; the half-plane stream function of an admissible vorticity is
+its Green potential, and undoing the rescaling keeps the Green stream function and bounded
+supports (`isSolutionOn_reconstructedFields`). -/
 theorem isSolutionOn_reconstruction (hk : 2 ≤ k)
     (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) :
     HalfPlane.IsSolutionOn (reconstruction sol cl cω q)
       (Ico 0 ((clampedRescaling cl cω q).physicalTime q)) := by
-  have himage := physicalTime_clampedRescaling_image hsol hq hqT
   have hsub : Ico 0 q ⊆ lifeSpan T :=
     Ico_subset_Icc_self.trans (HalfPlane.Icc_subset_lifeSpan hqT)
-  have hL (σ : ℝ) : 0 < (clampedRescaling cl cω q).spatialScale σ :=
-    spatialScale_ofRates_pos one_pos _ _ σ
-  have hLx {σ : ℝ} {x : ℝ^2} (hx : 0 ≤ x 1) :
-      0 ≤ (((clampedRescaling cl cω q).spatialScale σ)⁻¹ • x) 1 := by
-    rw [PiLp.smul_apply, smul_eq_mul]
-    exact mul_nonneg (inv_pos.2 (hL σ)).le hx
-  refine ⟨isClassical_reconstruction hsol hq hqT, fun s hs x hx ↦ ?_, fun a b hab ↦ ?_⟩
-  · rw [← himage] at hs
-    obtain ⟨σ, hσ, rfl⟩ := hs
-    have hadmσ := hadm σ (hsub hσ)
-    have hG := (hsol.stream σ (hsub hσ)).eqOn_halfSpaceGreenPotential
-      (hadmσ.vorticity_holder.1.of_le (by exact_mod_cast (show 2 ≤ k by omega)))
-      hadmσ.vorticity_compact hadmσ.symmetric.vorticity_odd
-    have hω : (fun y ↦ (reconstruction sol cl cω q).vorticity y
-        ((clampedRescaling cl cω q).physicalTime σ)) = fun y ↦
-          ((clampedRescaling cl cω q).vorticityScale σ)⁻¹ *
-            sol.vorticity (((clampedRescaling cl cω q).spatialScale σ)⁻¹ • y) σ :=
-      funext (reconstruction_vorticity hsol hq hqT hσ.1)
-    have hcm (c : ℝ) (g : ℝ^2 → ℝ) (z : ℝ^2) :
-        GreenFunction.halfSpaceGreenPotential (fun y ↦ c * g y) z =
-          c * GreenFunction.halfSpaceGreenPotential g z := by
-      simp only [GreenFunction.halfSpaceGreenPotential, ← integral_const_mul]
-      congr 1
-      funext y
-      ring
-    have hdil := GreenFunction.halfSpaceGreenPotential_comp_smul (inv_pos.2 (hL σ))
-      (fun z ↦ sol.vorticity z σ) x
-    have hGx := hG (hLx (σ := σ) hx)
-    beta_reduce at hdil hGx
-    rw [reconstruction_streamFunction hsol hq hqT, hGx, hω, hcm, hdil, inv_pow, inv_inv]
-    ring
-  · obtain ⟨R₀, hR₀⟩ := hsol.support 0 q (HalfPlane.Icc_subset_lifeSpan hqT)
-    obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn
-      ((continuous_spatialScale_clampedRescaling hsol hq hqT).continuousOn (s := Icc 0 q))
-    refine ⟨M * max R₀ 0, fun s hs x hx hxR ↦ ?_⟩
-    have hs' := hab hs
-    rw [← himage] at hs'
-    obtain ⟨σ, hσ, rfl⟩ := hs'
-    have hLM : (clampedRescaling cl cω q).spatialScale σ ≤ M := by
-      have := hM σ (Ico_subset_Icc_self hσ)
-      rw [Real.norm_of_nonneg (hL σ).le] at this
-      exact this
-    have hfar : R₀ < ‖((clampedRescaling cl cω q).spatialScale σ)⁻¹ • x‖ := by
-      rw [norm_smul, Real.norm_of_nonneg (inv_pos.2 (hL σ)).le, lt_inv_mul_iff₀ (hL σ)]
-      calc (clampedRescaling cl cω q).spatialScale σ * R₀
-          ≤ (clampedRescaling cl cω q).spatialScale σ * max R₀ 0 :=
-            mul_le_mul_of_nonneg_left (le_max_left _ _) (hL σ).le
-        _ ≤ M * max R₀ 0 := mul_le_mul_of_nonneg_right hLM (le_max_right _ _)
-        _ < ‖x‖ := hxR
-    obtain ⟨h1, h2⟩ := hR₀ σ (Ico_subset_Icc_self hσ) _ (hLx hx) hfar
-    rw [reconstruction_vorticity hsol hq hqT hσ.1, reconstruction_temperature hsol hq hqT hσ.1,
-      h1, h2, mul_zero, mul_zero]
-    exact ⟨rfl, rfl⟩
+  have hclass := isClassical_reconstruction hsol hq hqT
+  rw [← physicalTime_clampedRescaling_image hsol hq hqT] at hclass ⊢
+  refine isSolutionOn_reconstructedFields one_pos (continuous_clampedSpatialRate hsol hq hqT)
+    (continuous_clampedVorticityRate hsol hq hqT) hclass (fun σ hσ x hx ↦ ?_)
+    (hasBoundedSupportOn_reflectTimeZero (fun σ hσ ↦ hσ.1) (hsol.support.mono hsub))
+  have hadmσ := hadm σ (hsub hσ)
+  rw [funext (sol.reflectTimeZero_vorticity hσ.1)]
+  exact (hsol.stream σ (hsub hσ)).eqOn_halfSpaceGreenPotential
+    (hadmσ.vorticity_holder.1.of_le (by exact_mod_cast (show 2 ≤ k by omega)))
+    hadmσ.vorticity_compact hadmσ.symmetric.vorticity_odd hx
 
 /-- The reconstruction starts from the data of the rescaled solution. -/
 theorem hasDataAt_reconstruction {ω₀ θ₀ : ℝ^2 → ℝ} (hd : HasInitialData sol ω₀ θ₀) :
@@ -574,6 +533,22 @@ theorem eq_of_normalizedRescaledSolutionOn {k k' : ℕ} {α α' : ℝ≥0} {ω�
   rw [a1, b1] at e1
   rw [a2, b2] at e2
   exact ⟨mul_left_cancel₀ (inv_ne_zero hC.ne') e1, mul_left_cancel₀ (inv_ne_zero hCθ.ne') e2⟩
+
+/-- **A global admissible solution is the only one from its data** (`IsUniqueRescaledSolution`,
+"the corresponding solution" of Part I, Theorems 3 and 4): a solution of the normalized class on
+`[0, ∞)` that is admissible of an order `k ≥ 2` at every time agrees with every solution of the
+class from the same data. Proof: `eq_of_normalizedRescaledSolutionOn` with the life spans `[0, T)`
+and `[0, ∞)`, whose common part is `[0, T)`. -/
+theorem isUniqueRescaledSolution {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}
+    {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ} (hk : 2 ≤ k)
+    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hd : HasInitialData sol ω₀ θ₀)
+    (hadm : ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t) : IsUniqueRescaledSolution sol ω₀ θ₀ := by
+  intro k' α' T sol' cl' cω' cθ' hk' hsol' hd' hadm' t ht x hx
+  have hsol₀ : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan ⊤) := by
+    rw [HalfPlane.lifeSpan_top]
+    exact hsol
+  exact eq_of_normalizedRescaledSolutionOn hk' hk hsol' hd' hadm' hsol₀ hd
+    (fun s hs ↦ hadm s hs.1) t (by rwa [min_eq_left le_top]) x hx
 
 /-- **`WellPosedness` holds**: existence from the maximal solution of the half-plane system
 (`exists_normalizedSolution`), uniqueness by undoing the rescaling

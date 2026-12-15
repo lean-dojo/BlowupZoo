@@ -15,12 +15,12 @@ public import EulerBlowup.Boundary.Stability.InnerEstimate
 
 Six components of the energy are numbers that depend on time only. In which form do they enter
 the bootstrap, which is written for quantities that solve equations along paths with a damping
-and a forcing? (step 4 of the Euler outline, the scalars of Part I (5.80); question `bb-steps`)
+and a forcing? (step 4 of the Euler outline, the scalars of Part I (5.81); question `bb-steps`)
 
 ## The idea
 
 The six scalar components of `E_{4,m}`, the four strain pairings `c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`,
-`c_ω(ω)`, `c_ω(η₁)` and the two jets `η_xy(0)`, `ω_xy(0)` of the perturbation (Part I (5.80)),
+`c_ω(ω)`, `c_ω(η₁)` and the two jets `η_xy(0)`, `ω_xy(0)` of the perturbation (Part I (5.81)),
 have no transport: they solve their ODEs along constant paths as soon as they are continuous on
 `[0, T₀]` and have right time derivatives `G_k` at the times of `(0, T₀)`
 (`SplitHistory.HasScalarEvolution`). With the Boussinesq dampings `d_k` the forcing is
@@ -63,7 +63,7 @@ Nothing is estimated in this module: the two predicates are hypotheses of
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.78), (5.79), (5.80),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.79), (5.80), (5.81),
   Section 6.4.8 ("ODE estimates for η") and Section 6.5.
 -/
 

@@ -15,6 +15,7 @@ public import EulerBlowup.Boundary.Stability.FarFieldBounds
 public import BoussinesqBlowup.Boundary.Stability.Margins
 public import BoussinesqBlowup.Boundary.Stability.FarFieldRatios
 import PDE.Fluid.Boussinesq.VorticityStream.OriginJets
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The active bounds of the one-point components
@@ -534,15 +535,14 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.abs_weightedForcing_decayW
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have ha0 : (0 : ℝ) ≤ scalarScale 2 * energyThreshold + |P.poissonStrain| :=
     add_nonneg (mul_nonneg (by norm_num [scalarScale]) hE0) (abs_nonneg _)
-  have hbr : 0 ≤ B.residual.decay i x :=
+  have hbr : 0 ≤ (B.residual P).decay i x :=
     (mul_nonneg (abs_nonneg _) (decayWeight_pos i hx).le).trans (C.residual.decay i x hx)
   have h := abs_weightedForcing_decayWeight_le_of_couplings (bf := B.forcing.scaleState s)
     C.residual rfl hx hG hW₂ hκ hJ
     (fun j ↦ abs_mul_le_div_mul_of_abs_mul_le (decayWeight_pos j hx) (decayWeight_pos i hx).le
       (hd j))
-    (fun f ↦ C.velocityRemainder ⟨G.omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω x hx f)
-    (C.nonlocalBound ⟨G.omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω x hx i) ha hB
-  have hN := decayNonlinearBound_scaleState_le (br := B.residual) (bf := B.forcing) hs ha0 hE0 hx
+    (fun f ↦ C.velocityRemainder ⟨G.omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω x hx f) ha hB
+  have hN := decayNonlinearBound_scaleState_le (br := B.residual P) (bf := B.forcing) hs ha0 hE0 hx
     hbr
   have hn := mul_le_mul_of_nonneg_left (C.decayingWeight.nonlinear i x hx) (zero_le_one.trans hs)
   have hl := C.decayingWeight.linear i x hx
@@ -573,7 +573,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.axisScale_mul_abs_weighted
   have hφ₄ := axisWeight_pos hx
   have hμ : (0 : ℝ) < √2 / holderCoupling :=
     div_pos (by positivity) (by norm_num [holderCoupling])
-  have hbr : 0 ≤ B.residual.axis x :=
+  have hbr : 0 ≤ (B.residual P).axis x :=
     (mul_nonneg (abs_nonneg _) hφ₄.le).trans (C.residual.axis x hx)
   have hX : ∀ j, |G.component j x| * axisWeight x ≤ axisCoupling energyThreshold x j := by
     intro j
@@ -592,7 +592,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.axisScale_mul_abs_weighted
   have h := abs_weightedForcing_axisWeight_le_of_couplings (bf := B.forcing.scaleState s)
     C.residual rfl hx hG hW₂ hκ hJ hX
     (fun f ↦ C.velocityRemainder ⟨G.omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω x hx f) ha hB
-  have hN := axisNonlinearBound_scaleState_le (br := B.residual) (bf := B.forcing) hs ha0 hE0 hx
+  have hN := axisNonlinearBound_scaleState_le (br := B.residual P) (bf := B.forcing) hs ha0 hE0 hx
     hbr
   have hn := mul_le_mul_of_nonneg_left (C.decayingWeight.axisNonlinear x hx)
     (zero_le_one.trans hs)
@@ -621,13 +621,13 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.growScale_mul_abs_weighted
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have ha0 : (0 : ℝ) ≤ scalarScale 2 * energyThreshold + |P.poissonStrain| :=
     add_nonneg (mul_nonneg (by norm_num [scalarScale]) hE0) (abs_nonneg _)
-  have hbr : 0 ≤ B.residual.grow i x :=
+  have hbr : 0 ≤ (B.residual P).grow i x :=
     (mul_nonneg (abs_nonneg _) (growWeight_pos i hx).le).trans (C.residual.grow i x hx)
   have h := growScale_mul_abs_weightedForcing_le_of_couplings (bf := B.forcing.scaleState s)
     C.residual hE0 rfl hx hG hW₂ hκ hJ
     (fun j ↦ abs_mul_growWeight_le_of_le hx hE0 (hd j) (hg j) i)
     (fun f ↦ C.velocityRemainder ⟨G.omega, 0, 0⟩ ψ₁ _ hE0 hodd hψ₁ hω x hx f) ha hB
-  have hN := growNonlinearBound_scaleState_le (br := B.residual) (bf := B.forcing) hs ha0 hE0 hx
+  have hN := growNonlinearBound_scaleState_le (br := B.residual P) (bf := B.forcing) hs ha0 hE0 hx
     hbr
   have hn := mul_le_mul_of_nonneg_left (C.growingWeight.nonlinear i x hx) (zero_le_one.trans hs)
   have hl := mul_le_mul_of_nonneg_left (C.growingWeight.linear i x hx) (growScale_pos i).le
@@ -637,7 +637,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.growScale_mul_abs_weighted
   change _ ≤ growScale i * (B.stability.linearGrow i x + s * B.stability.nonlinearGrow i x)
   calc growScale i * |P.weightedForcing D.approx G (G + W₂) W₂ R ψ₁ ψ (growWeight i) i x|
       ≤ growScale i * P.growLinearBound B.forcing energyThreshold i x +
-          growNonlinearBound B.residual (B.forcing.scaleState s)
+          growNonlinearBound (B.residual P) (B.forcing.scaleState s)
             (scalarScale 2 * energyThreshold + |P.poissonStrain|) energyThreshold i x := h
     _ ≤ growScale i * B.stability.linearGrow i x +
           s * (growScale i * B.stability.nonlinearGrow i x) := add_le_add hl (hN.trans hn)
@@ -1085,7 +1085,7 @@ theorem InnerComparisons.isActiveBound_decay (IC : InnerComparisons P D B χ ν�
           (hFE.trans (by simp only [PerturbationState.component_one]; ring)) hφ.le zero_le_one
           le_rfl hε hE1 ((one_mul _).le.trans hFB) h₁ h₂ (hrate 1) h₄ h₆ h₇ hA hξ₁ hξ₂ hwi hd
       · exact absurd rfl hi2
-  refine (C.le_componentBudget_add_of_le_scaleNonlinear (.decay i) hxq t hs1 key).trans
+  refine (C.le_componentBudget_add_of_le_scaleNonlinear hP (.decay i) hxq t hs1 key).trans
     (le_of_eq ?_)
   simp only [onePointError]
   ring
@@ -1223,7 +1223,7 @@ theorem InnerComparisons.isActiveBound_grow (IC : InnerComparisons P D B χ ν�
           (hFE.trans (by simp only [PerturbationState.component_one]; ring)) hφ.le hμ0 hμ1 hε hE1
           hFB h₁ h₂ (hrate 1) h₄ h₆ h₇ hA hξ₁ hξ₂ hwi hd
       · exact absurd rfl hi2
-  refine (C.le_componentBudget_add_of_le_scaleNonlinear (.grow i) hxq t hs1 key).trans
+  refine (C.le_componentBudget_add_of_le_scaleNonlinear hP (.grow i) hxq t hs1 key).trans
     (le_of_eq ?_)
   simp only [onePointError]
   ring
@@ -1320,7 +1320,7 @@ theorem InnerComparisons.isActiveBound_axis (IC : InnerComparisons P D B χ ν�
       (hFE.trans (by simp only [PerturbationState.component_zero])) hφ.le hμ0 hμ1 hε hE1
       hFB h₁ h₂ (hrate 0) h₄ h₅ h₆ h₇ hax hd
   -- the relaxed budget is at most the budget plus `K σ` times the common bound of the budgets
-  refine (C.le_componentBudget_add_of_le_scaleNonlinear .axis hxq t hs1 key).trans
+  refine (C.le_componentBudget_add_of_le_scaleNonlinear hP .axis hxq t hs1 key).trans
     (le_of_eq ?_)
   simp only [onePointError]
   ring

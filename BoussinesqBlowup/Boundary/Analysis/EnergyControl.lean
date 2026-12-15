@@ -16,8 +16,9 @@ import BoussinesqBlowup.Boundary.Analysis.HolderGap
 ## Motivation
 
 What does a bound of the energy `E₁` give at one point of the quadrant, and how does `E₁` bound
-the quantity by which the velocity tables control the velocity? (step 4 of the outline, the
-bootstrap; question `bb-steps`)
+the quantity by which the velocity tables control the velocity? How does `E₃` bound the
+functionals of the velocity approximation? (step 4 of the outline, the bootstrap; question
+`bb-steps`)
 
 ## The idea
 
@@ -51,6 +52,12 @@ half-plane and to zero elsewhere, which has the same energy and the same seminor
 * `velocityControl_le_max_energy₁`: with any weight `φ` the control is at most
   `max(‖ω₁ φ‖, controlFactor γ · E₁)` (all weights `φ`, all `γ`, all `s ≤ 1`, all `ω₁` odd in `x₁`
   on the closed upper half-plane).
+* `functionalWeight_pos`, `abs_mul_functionalWeight_le`: the weight `φ_{M,1}` is positive on the
+  quadrant, and `|ω| φ_{M,1} ≤ E` there if `E₃(ω, 0, 0) ≤ E`, Part I (5.65).
+* `ofReal_abs_setIntegral_mul_le_energy₃`: `|∫_{ℝ²₊₊} ω p| ≤ c E₃(ω, 0, 0)` if
+  `∫_{ℝ²₊₊} φ_{M,1}⁻¹ |p| ≤ c`, Part I (5.66) (all kernels `p`, all `ω` of finite `E₃`).
+* `VelocityCertificates.functional_le`: `|aᵢ(ω)| ≤ cᵢ E₃(ω, 0, 0)` for the functionals of the
+  velocity approximation (all `ω` odd in `x₁` of finite `E₃`).
 
 ## Relations
 
@@ -66,6 +73,11 @@ The positivity lemmas are used by most modules of `Stability/` (`Stability/Budge
 `Stability/RemainderTables.lean` use `velocityControl_le_max_energy₁` with
 `controlFactor_eq_one` to bound the control of the velocity tables by the energy.
 
+`VelocityCertificates.functional_le` is proved from the fields `functional_eq` and `kernel_le` of
+`VelocityCertificates`, with the weight `functionalWeight` of `Interfaces/Weights.lean`;
+`FiniteRank/CoefficientBounds.lean`, `Stability/VelocityFunctionals.lean` and
+`EulerBlowup/Boundary/Stability/FiniteRankBounds.lean` use it.
+
 ## What stays open
 
 Nothing in this module.
@@ -73,7 +85,7 @@ Nothing in this module.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.25)-(5.29).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.25)-(5.29), (5.65)-(5.66).
 -/
 
 @[expose] public section
@@ -360,5 +372,123 @@ theorem velocityControl_le_max_energy₁ (φ : ℝ^2 → ℝ) (hω : IsTangentia
     _ ≤ ENNReal.ofReal (controlFactor γ) * energy₁ W₁ := by
         rw [one_mul]
         exact iSup_le hj
+
+/-! ### The functionals of the velocity approximation -/
+
+/-- The weight `φ_{M,1}` of (5.65) is positive on the quadrant. -/
+theorem functionalWeight_pos {x : ℝ^2} (hx : x ∈ quadrant) : 0 < functionalWeight x :=
+  lt_max_of_lt_left (decayWeight_pos 0 hx)
+
+/-- **The pointwise control (5.65)** of the vorticity by `E₃`: if `E₃(ω, 0, 0) ≤ E`, then
+`|ω| φ_{M,1} ≤ E` on the quadrant. Proof: `‖ω φ₁‖` and `τ₂ μ₄ ‖ω φ_{g,1}‖` are terms of `E₃`, and
+a value is at most the supremum. -/
+theorem abs_mul_functionalWeight_le {ω : ℝ^2 → ℝ} (hE : energy₃ ⟨ω, 0, 0⟩ ≤ ENNReal.ofReal E)
+    (hE0 : 0 ≤ E) {x : ℝ^2} (hx : x ∈ quadrant) : |ω x| * functionalWeight x ≤ E := by
+  have hμ : (0 : ℝ) ≤ growScale 0 := by norm_num [growScale]
+  have h1 := (abs_component_mul_decayWeight_le
+    (((le_max_left _ _).trans (le_max_left _ _)).trans hE) hE0 hx 0)
+  have h2 : ENNReal.ofReal (growScale 0) * ‖ω x * growWeight 0 x‖ₑ ≤ ENNReal.ofReal E :=
+    ((mul_le_mul' le_rfl (enorm_le_weightedNorm hx)).trans ((le_iSup (fun j : Fin 3 ↦
+      ENNReal.ofReal (growScale j) * weightedNorm ((⟨ω, 0, 0⟩ : PerturbationState).component j)
+        (growWeight j)) 0).trans (le_max_right _ _))).trans hE
+  rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul hμ, ENNReal.ofReal_le_ofReal_iff hE0,
+    abs_mul] at h2
+  simp only [PerturbationState.component, Matrix.cons_val_zero, abs_mul] at h1
+  rw [functionalWeight, mul_max_of_nonneg _ _ (abs_nonneg _)]
+  refine max_le ((mul_le_mul_of_nonneg_left (le_abs_self _) (abs_nonneg _)).trans h1) ?_
+  calc |ω x| * (growScale 0 * growWeight 0 x) ≤ growScale 0 * (|ω x| * |growWeight 0 x|) := by
+        rw [mul_left_comm]
+        exact mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (le_abs_self _) (abs_nonneg _)) hμ
+    _ ≤ E := h2
+
+/-- **Part I (5.66)**: a functional that is the integral against a kernel `p` over the quadrant is
+bounded by `E₃`: if `∫_{ℝ²₊₊} φ_{M,1}⁻¹ |p| ≤ c`, then `|∫_{ℝ²₊₊} ω p| ≤ c E₃(ω, 0, 0)` for every
+`ω` of finite energy. Proof: by (5.65), `|ω p| ≤ E₃ φ_{M,1}⁻¹ |p|` on the quadrant. -/
+theorem ofReal_abs_setIntegral_mul_le_energy₃ {ω p : ℝ^2 → ℝ} {c : ℝ}
+    (hc : ∫⁻ y in quadrant, ENNReal.ofReal (|p y| / functionalWeight y) ≤ ENNReal.ofReal c)
+    (hfin : energy₃ ⟨ω, 0, 0⟩ < ⊤) :
+    ENNReal.ofReal |∫ y in quadrant, ω y * p y| ≤ ENNReal.ofReal c * energy₃ ⟨ω, 0, 0⟩ := by
+  set e := energy₃ ⟨ω, 0, 0⟩
+  have hE : e ≤ ENNReal.ofReal e.toReal := (ENNReal.ofReal_toReal hfin.ne).ge
+  have hE0 : 0 ≤ e.toReal := ENNReal.toReal_nonneg
+  have hq : MeasurableSet quadrant :=
+    (measurableSet_lt measurable_const (EuclideanSpace.proj 0).continuous.measurable).inter
+      (measurableSet_lt measurable_const (EuclideanSpace.proj 1).continuous.measurable)
+  have hpt : ∀ᵐ y ∂(MeasureTheory.volume.restrict quadrant), ‖ω y * p y‖ₑ ≤
+      ENNReal.ofReal e.toReal * ENNReal.ofReal (|p y| / functionalWeight y) := by
+    refine (MeasureTheory.ae_restrict_iff' hq).2 (Filter.Eventually.of_forall fun y hy ↦ ?_)
+    rw [← ENNReal.ofReal_mul hE0, Real.eNorm_eq_ofReal_abs]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [abs_mul, mul_div_assoc', le_div_iff₀ (functionalWeight_pos hy)]
+    calc |ω y| * |p y| * functionalWeight y = |ω y| * functionalWeight y * |p y| := by ring
+      _ ≤ e.toReal * |p y| := mul_le_mul_of_nonneg_right
+          (abs_mul_functionalWeight_le hE hE0 hy) (abs_nonneg _)
+  calc ENNReal.ofReal |∫ y in quadrant, ω y * p y| = ‖∫ y in quadrant, ω y * p y‖ₑ :=
+        (Real.eNorm_eq_ofReal_abs _).symm
+    _ ≤ ∫⁻ y in quadrant, ‖ω y * p y‖ₑ := MeasureTheory.eNorm_integral_le_lintegral_eNorm _
+    _ ≤ ∫⁻ y in quadrant, ENNReal.ofReal e.toReal *
+          ENNReal.ofReal (|p y| / functionalWeight y) := MeasureTheory.lintegral_mono_ae hpt
+    _ = ENNReal.ofReal e.toReal *
+          ∫⁻ y in quadrant, ENNReal.ofReal (|p y| / functionalWeight y) :=
+        MeasureTheory.lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal e.toReal * ENNReal.ofReal c := by gcongr
+    _ = ENNReal.ofReal c * e := by rw [mul_comm, ENNReal.ofReal_toReal hfin.ne]
+
+/-- **The bound of the functionals by the energy**, Part I (5.65)-(5.66):
+`|aᵢ(ω)| ≤ cᵢ E₃(ω, 0, 0)` for every `ω` odd in `x₁` of finite energy. In particular it depends
+only on the values of `ω` on the quadrant; (4.65) is the qualitative form. Proof: `aᵢ(ω)` is the
+integral against the kernel `pᵢ` (`VelocityCertificates.functional_eq`), and
+`∫ φ_{M,1}⁻¹ |pᵢ| ≤ cᵢ` (`VelocityCertificates.kernel_le`), so
+`ofReal_abs_setIntegral_mul_le_energy₃` applies. -/
+theorem VelocityCertificates.functional_le {A : VelocityApproximation} {b : VelocityBudget A}
+    (h : VelocityCertificates A b) (i : Fin A.rank) (ω : ℝ^2 → ℝ) (hω : IsTangentiallyOdd ω)
+    (hfin : energy₃ ⟨ω, 0, 0⟩ < ⊤) :
+    ENNReal.ofReal |A.functional i ω| ≤ ENNReal.ofReal (b.functional i) * energy₃ ⟨ω, 0, 0⟩ := by
+  rw [h.functional_eq i ω hω hfin]
+  exact ofReal_abs_setIntegral_mul_le_energy₃ (h.kernel_le i) hfin
+
+/-- Without normalizing the directional parameters, the decaying control costs at most
+`controlFactor γ` times the energy. -/
+theorem velocityControl_decayWeight_le_controlFactor_mul {γ : Fin 2 → ℝ}
+    (hω : IsTangentiallyOdd W₁.omega) (hE : energy₃ W₁ ≤ ENNReal.ofReal E)
+    (f : VelocityComponent) :
+    velocityControl γ f.holderSwitch (velocityNormWeight 0) W₁.omega quadrant upperHalfPlane ≤
+      ENNReal.ofReal (controlFactor γ * E) := by
+  have hE₁ : energy₁ W₁ ≤ ENNReal.ofReal E :=
+    ((le_max_left _ _).trans (le_max_left _ _)).trans hE
+  have hfac : 1 ≤ controlFactor γ := le_max_left ..
+  have hone : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (controlFactor γ) := by
+    simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hfac
+  rw [ENNReal.ofReal_mul (zero_le_one.trans hfac)]
+  refine (velocityControl_le_max_energy₁ (velocityNormWeight 0) hω γ f.holderSwitch_le_one).trans
+    (max_le ?_ (mul_le_mul' le_rfl hE₁))
+  refine ((weightedNorm_decayWeight_le_energy₁ W₁ 0).trans hE₁).trans ?_
+  simpa only [one_mul] using mul_le_mul' hone (le_refl (ENNReal.ofReal E))
+
+/-- From `ofReal |a| ≤ ofReal C * N` and `N ≤ ofReal B` with `B ≥ 0`, `|a| ≤ max C 0 * B`. -/
+private theorem abs_le_max_mul_of_ofReal_le {a C B : ℝ} {N : ℝ≥0∞} (hB : 0 ≤ B)
+    (h : ENNReal.ofReal |a| ≤ ENNReal.ofReal C * N) (hN : N ≤ ENNReal.ofReal B) :
+    |a| ≤ max C 0 * B := by
+  have h' := h.trans (mul_le_mul' le_rfl hN)
+  rcases le_total 0 C with hC | hC
+  · rw [max_eq_left hC]
+    rwa [← ENNReal.ofReal_mul hC, ENNReal.ofReal_le_ofReal_iff (mul_nonneg hC hB)] at h'
+  · rw [max_eq_right hC, zero_mul]
+    rw [ENNReal.ofReal_of_nonpos hC, zero_mul] at h'
+    exact ENNReal.ofReal_eq_zero.1 (le_antisymm h' zero_le)
+
+/-- A finite real upper bound for the directional control turns the weighted supremum estimate
+of Part II, Lemma 2.3 into a real inequality. The stored table need not be nonnegative. -/
+theorem VelocityCertificates.sup_le_of_control {A : VelocityApproximation}
+    {budget : VelocityBudget A}
+    (cert : VelocityCertificates A budget) (f : VelocityComponent) (k : Fin 3)
+    {ω ψ : ℝ^2 → ℝ} {x : ℝ^2} {cap : ℝ} (odd : IsTangentiallyOdd ω)
+    (stream : IsHalfPlaneStream ω ψ) (point : x ∈ quadrant) (nonneg : 0 ≤ cap)
+    (bound : velocityControl (budget.supGamma k) f.holderSwitch (velocityNormWeight k) ω
+      quadrant upperHalfPlane ≤ ENNReal.ofReal cap) :
+    |f.supWeight x * A.remainder ω ψ f x| ≤ max (budget.sup f k x) 0 * cap :=
+  abs_le_max_mul_of_ofReal_le nonneg
+    (cert.sup f k ω ψ odd stream (bound.trans_lt ENNReal.ofReal_lt_top) x point) bound
 
 end Boussinesq.BoundaryBlowup

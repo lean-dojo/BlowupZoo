@@ -71,7 +71,7 @@ by `M` are hypotheses; `Velocity/MainTermsNorm.lean` derives them from the weigh
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Proposition 6.9, (6.33)-(6.35).
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Proposition 6.9, (6.33)-(6.35).
 -/
 
 @[expose] public noncomputable section

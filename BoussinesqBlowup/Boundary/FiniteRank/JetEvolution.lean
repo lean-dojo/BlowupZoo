@@ -127,8 +127,7 @@ and the bound of `W₁` (`SplitHistory.IsSplit.continuousOn_scalarFunctional`,
 continuity of `E₄` (`SplitHistory.IsSplit.continuousOn_energy`). `Stability/Characteristics.lean`
 uses `hasDerivAt_perturbationJets` for the two Taylor components of the energy
 (`SplitHistory.solvesAlongPaths_taylor`). `Stability/JetDefect.lean` uses
-`strainAtOrigin_perturbation_omega`, and `Stability/NonlinearModes.lean` uses
-`FrozenProfile.Spec.xxDerivAtOrigin_perturbation_xi`. For 3D Euler,
+`strainAtOrigin_perturbation_omega`. For 3D Euler,
 `EulerBlowup/Boundary/Stability/RemainderJets.lean` uses the jet equation of the Duhamel sum with
 the modified coefficients, and `EnergyRegularity.lean`, `ForcingComparison.lean` and
 `JetIdentity.lean` of that folder use the vanishing of the first jets and the parities. Only
@@ -143,11 +142,13 @@ solution at positive times and the continuity of its spatial derivatives in spac
 fields of `IsAdmissibleHistory` (`origin`, `jets`); local well-posedness provides them. The
 separated representation with `C³` spatial states, with coefficients that are integrals of their
 derivatives with one jump (`HasCoefficientDerivatives`) and with integrable strain integrands is
-the field `FiniteRankData.Spec.separated`. The third-order vanishing of the ranges of the
-velocity modes is `VelocityApproximation.IsRegular.range_vanishes` (the field
-`FiniteRankData.Spec.approximation`). The properties of the approximate solutions are the
-hypothesis `SpaceTimeCertificates`. The continuity in time of the coefficients of the split is a
-hypothesis here (`SplitHistory.IsSplit.continuousOn_coefficient` along a split).
+the field `FiniteRankData.Spec.separated`. The vanishing of the jets of the ranges of the
+velocity modes is `FrozenProfile.Spec.originJet_modeRange_eq_zero` (`Stability/JetDefect.lean`),
+from `VelocityApproximation.IsRegular.range_vanishes`, which `FiniteRankData.Spec.approximation`
+(`Stability/VelocityModes.lean`) proves for the data. The properties of the approximate
+solutions are the hypothesis `SpaceTimeCertificates`. The continuity in time of the
+coefficients of the split is a hypothesis here (`SplitHistory.IsSplit.continuousOn_coefficient`
+along a split).
 -/
 
 @[expose] public noncomputable section
@@ -337,10 +338,11 @@ theorem hasDerivAt_jetDuhamel {sd : ℝ} {b : SpaceTimeBudget D}
 
 /-- **The jet equation under the Duhamel integral**: the derivatives of the kernels may be
 replaced by the jet equation of the modes, which holds off a countable set of times. -/
-theorem integral_jetKernelDeriv_eq (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
+theorem integral_jetKernelDeriv_eq {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b) (hR : R.HasCoefficientDerivatives)
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
     (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))
     {c : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (hc : ∀ m, ContinuousOn (c m) (Icc 0 t))
     (m : D.Mode) :
     (∫ s in 0..t, c m s * R.jetKernelDeriv m 0 (t - s)) =
@@ -353,7 +355,7 @@ theorem integral_jetKernelDeriv_eq (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget
         P.jetRateTheta * R.jetDuhamel c m 2 t +
           (∫ s in 0..t, c m s * D.kernel none m (t - s)) * mixedDerivAtOrigin P.state.eta := by
   -- the jet equation of the modes holds at positive times off a countable set `S`
-  obtain ⟨S, hS, hode⟩ := exists_jetKernelDeriv_eq hP hb hR hfield
+  obtain ⟨S, hS, hode⟩ := exists_jetKernelDeriv_eq hb hR hfield hs
   set a : ℝ → ℝ := fun s ↦ c m s with ha_def
   -- the kernel `c_ω(ω̂_m)` and the jet kernels are integrable against the coefficient
   have hV := (R.toSeparatedVorticity hstrain).hasVolterraKernel
@@ -417,21 +419,22 @@ def remainderJet (a : D.Mode → ℝ → ℝ) (j : Fin 3) (t : ℝ) : ℝ :=
   iteratedPartialDeriv (jetWord j) (R.remainderField a t j) 0
 
 /-- **The initial jets of the modes against the coefficients**: for any coefficients `a_m`,
-`∑_m a_m κ_{m,j}(0) = a_strain v_j + a_{nl,j}`: the strain mode starts from
-`v = (ω̄_xy(0), θ̄_xyx(0), θ̄_xyx(0))`, the velocity modes from zero and the nonlinear modes from
-the unit vectors. -/
+`∑_m a_m κ_{m,j}(0) = a_strain v_j + a_{nl,g(j)}` with `g = nonlinearGroup = (0, 1, 1)`: the
+strain mode starts from `v = (ω̄_xy(0), θ̄_xyx(0), θ̄_xyx(0))`, the velocity modes from zero and
+the two nonlinear modes from `(1, 0, 0)` and `(0, 1, 1)`. -/
 theorem sum_coefficient_mul_jetKernel_zero (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b)
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))
+    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)
     (a : D.Mode → ℝ) (j : Fin 3) :
     ∑ m, a m * R.jetKernel m j 0 =
       a (.inl none) * ![mixedDerivAtOrigin P.vorticity,
-        mixedDerivAtOrigin P.state.eta, mixedDerivAtOrigin P.state.eta] j + a (.inr j) := by
+        mixedDerivAtOrigin P.state.eta, mixedDerivAtOrigin P.state.eta] j +
+        a (.inr (nonlinearGroup j)) := by
   rw [Fintype.sum_sum_type, Fintype.sum_option]
   simp only [jetKernel_zero_strain hP hb hfield, jetKernel_zero_velocity hb hfield _ (hrange _),
     jetKernel_zero_nonlinear hb hfield, mul_zero, Finset.sum_const_zero, add_zero, mul_ite,
-    mul_one, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    mul_one, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- **The evolution of the jets of the Duhamel sum** `Ŵ₂ = ∑_m ∫₀ᵗ a_m F̂_m` for coefficients
 `a` continuous on `[0, t₀]`. At `t ∈ (0, t₀)` other than the stopping times,
@@ -448,19 +451,20 @@ theorem hasDerivAt_remainderJet (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
     (hb : SpaceTimeCertificates P D sd b) (hR : R.HasCoefficientDerivatives)
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
     (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))
+    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)
     {a : D.Mode → ℝ → ℝ} {t₀ : ℝ} (hc : ∀ m, ContinuousOn (a m) (Icc 0 t₀)) {t : ℝ}
     (ht : t ∈ Ioo 0 t₀) (htT : ∀ m, t ≠ D.stoppingTime m) :
     HasDerivAt (R.remainderJet a 0)
-        (a (.inl none) t * mixedDerivAtOrigin P.vorticity + a (.inr 0) t +
+        (a (.inl none) t * mixedDerivAtOrigin P.vorticity + a (.inr (nonlinearGroup 0)) t +
           (P.jetRateOmega * R.remainderJet a 0 t + R.remainderJet a 1 t +
             strainAtOrigin (D.duhamelSum a t).omega * mixedDerivAtOrigin P.vorticity)) t ∧
       HasDerivAt (R.remainderJet a 1)
-        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr 1) t +
+        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr (nonlinearGroup 1)) t +
           (P.jetRateTheta * R.remainderJet a 1 t +
             strainAtOrigin (D.duhamelSum a t).omega * mixedDerivAtOrigin P.state.eta)) t ∧
       HasDerivAt (R.remainderJet a 2)
-        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr 2) t +
+        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr (nonlinearGroup 2)) t +
           (P.jetRateTheta * R.remainderJet a 2 t +
             strainAtOrigin (D.duhamelSum a t).omega * mixedDerivAtOrigin P.state.eta)) t := by
   have hct : ∀ t' ∈ Icc 0 t₀, ∀ m, ContinuousOn (a m) (Icc 0 t') := fun t' ht' m ↦
@@ -480,7 +484,7 @@ theorem hasDerivAt_remainderJet (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}
         ∫ s in 0..t, a m s * R.jetKernelDeriv m j (t - s))) t :=
     fun j ↦ HasDerivAt.fun_sum fun m _ ↦ hasDerivAt_jetDuhamel hb hR hfield hc m j ht (htT m)
   -- the jet equation of the modes under the integrals
-  have hI := fun m ↦ integral_jetKernelDeriv_eq hP hb hR hfield hstrain ht.1.le (hct t htI) m
+  have hI := fun m ↦ integral_jetKernelDeriv_eq hb hR hfield hstrain hs ht.1.le (hct t htI) m
   have hI0 : ∀ m, _ := fun m ↦ (hI m).1
   have hI1 : ∀ m, _ := fun m ↦ (hI m).2.1
   have hI2 : ∀ m, _ := fun m ↦ (hI m).2.2
@@ -580,9 +584,9 @@ theorem tendsto_perturbation (j : Fin 3) (l : List (Fin 2)) (hl : l.length ≤ 3
   exact (eqOn_iteratedPartialDeriv_sub isOpen_upperHalfPlane l hl htot.contDiffOn
     hst.contDiffOn hy).symm
 
-/-- `ξ_xx(s, 0) = η_xy(s, 0)` for the perturbation: both are `∂ₓ∂ₓ∂ᵧ` of `θ - θ̄`. So the bound of
-`η_xy(0)` in the energy also bounds `ξ_xx(0)` in the third nonlinear functional
-(`FrozenProfile.Spec.abs_nonlinearFunctional_perturbation_lt`). Proof: the derivatives `∂ₓ` and
+/-- `ξ_xx(s, 0) = η_xy(s, 0)` for the perturbation: both are `∂ₓ∂ₓ∂ᵧ` of `θ - θ̄`. So the third
+nonlinear functional is the second (`nonlinearFunctional_perturbation_group`), and the last two
+directions form one mode. Proof: the derivatives `∂ₓ` and
 `∂ᵧ` of `θ - θ̄` commute on the open upper half-plane, and the limits at the origin agree. -/
 theorem xxDerivAtOrigin_perturbation_xi :
     xxDerivAtOrigin (perturbation P sol s).xi = mixedDerivAtOrigin (perturbation P sol s).eta := by
@@ -603,6 +607,20 @@ theorem xxDerivAtOrigin_perturbation_xi :
   unfold xxDerivAtOrigin mixedDerivAtOrigin
   rw [originLimit_eq_of_tendsto h']
   exact (originLimit_eq_of_tendsto h).symm
+
+/-- `a_{nl,3}(W) = a_{nl,2}(W)` for the perturbation, Part I, Appendix C.2.1, so the coefficients
+of the nonlinear functionals agree on the directions of each of the two modes: the coefficient of
+the mode of the direction `j` is `a_{nl,j}`. Proof: `ξ_xx(0) = η_xy(0)`
+(`xxDerivAtOrigin_perturbation_xi`) and `∂_xx F̄₃(0) = ∂_xy F̄₂(0)`
+(`xxDerivAtOrigin_residual_xi`). -/
+theorem nonlinearFunctional_perturbation_group (j : Fin 3) :
+    P.nonlinearFunctional (perturbation P sol s) (nonlinearGroup j).castSucc =
+      P.nonlinearFunctional (perturbation P sol s) j := by
+  refine apply_nonlinearGroup_castSucc ?_ j
+  change strainAtOrigin (perturbation P sol s).omega * xxDerivAtOrigin (perturbation P sol s).xi +
+      xxDerivAtOrigin P.residual.xi = strainAtOrigin (perturbation P sol s).omega *
+        mixedDerivAtOrigin (perturbation P sol s).eta + mixedDerivAtOrigin P.residual.eta
+  rw [hP.xxDerivAtOrigin_perturbation_xi hωs hθs, hP.xxDerivAtOrigin_residual_xi]
 
 end FrozenProfile.Spec
 
@@ -1066,7 +1084,7 @@ rescaled solution, and suppose:
   representation with `C³` spatial states whose vorticities have integrable strain integrands and
   whose coefficients are integrals of their derivatives with a jump at the stopping time
   (`HasCoefficientDerivatives`);
-* the ranges `F̄ᵢ` of the velocity modes vanish to third order (true for the approximation with
+* the jets of the ranges `F̄ᵢ` of the velocity modes vanish (true for the approximation with
   the strain part `C_{f0} u_x(0)` subtracted, Part I (4.40)).
 
 Then `∇ʲ W₁(t, 0) = 0` for `j ≤ 2`, as limits from the open upper half-plane, for all
@@ -1079,8 +1097,9 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
     (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
     (hR : R.HasCoefficientDerivatives)
     (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))
     {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))
+    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)
     {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}
     (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)
     (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)
@@ -1176,7 +1195,7 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
     have htI : t ∈ Icc 0 t₀ := ⟨ht.1.1.le, ht.1.2.le⟩
     obtain ⟨hW0, hW1, hW2⟩ := hasDerivAt_perturbationJets hP hsol ht₀ hω hθ horig hsym
       (ρ := ρ) (fun t ht x hx hxρ ↦ hsupp t ht x hx hxρ) htr ht.1
-    obtain ⟨hY0, hY1, hY2⟩ := R.hasDerivAt_remainderJet hP hb hR hfield hstrain hrange hc ht.1
+    obtain ⟨hY0, hY1, hY2⟩ := R.hasDerivAt_remainderJet hP hb hR hfield hstrain hs hrange hc ht.1
       htT
     -- the strain is additive along the split: `c_ω(ω) = c_ω(ω₁) + c_ω(ω̂₂)`
     have hadd := strainAtOrigin_perturbation_split hP R hstrain (hω t htI) (hsym t htI)
@@ -1184,8 +1203,9 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
     have e0 : D.coefficient P (W₁ t) (perturbation P sol t) (.inl none) =
         strainAtOrigin (W₁ t).omega := rfl
     have ek : ∀ k, D.coefficient P (W₁ t) (perturbation P sol t) (.inr k) =
-        P.nonlinearFunctional (perturbation P sol t) k := fun _ ↦ rfl
-    simp only [e0, ek] at hY0 hY1 hY2
+        P.nonlinearFunctional (perturbation P sol t) k.castSucc := fun _ ↦ rfl
+    have eg := hP.nonlinearFunctional_perturbation_group (hω t htI) (hθ t htI)
+    simp only [e0, ek, eg] at hY0 hY1 hY2
     -- subtract the jet equation of `Ŵ₂` from that of `W`: the forcing terms cancel
     refine ⟨(hW0.sub hY0).congr_deriv ?_, (hW1.sub hY1).congr_deriv ?_,
       (hW2.sub hY2).congr_deriv ?_⟩
@@ -1273,6 +1293,49 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
     (hsm.contDiffOn.of_le (by exact_mod_cast (by omega : j ≤ 3))) self_mem_nhdsWithin
     fun w hw' ↦ hw w (by omega)
 
+section Normalized
+
+variable (hP : P.Spec) (R : D.SeparatedSolution)
+    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
+    (hR : R.HasCoefficientDerivatives)
+    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
+    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))
+    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
+    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)
+    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}
+    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)
+    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)
+    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)
+    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))
+    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)
+    (hsym : ∀ t ∈ Icc 0 t₀,
+      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))
+    (hsupp : ∀ t ∈ Icc 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ →
+      sol.vorticity x t = 0 ∧ sol.temperature x t = 0)
+    (hE : energy₁ (perturbation P sol 0) < ⊤)
+    (hsplit : ∀ t ∈ Icc 0 t₀,
+      W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t)
+    (hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m)
+      (Icc 0 t₀))
+include hP hfield hR hstrain hs hb hrange hsol ht₀ hω hθ hjets horig hsym hsupp hE hsplit hc
+
+/-- The vanishing boundary jets give both continuity of the fourth energy and a uniform
+pointwise bound for the finite-rank remainder on the time interval. -/
+theorem energy₄_and_remainder_of_normalizedSolution :
+    ContinuousOn (fun t ↦ energy₄ (W₁ t) (perturbation P sol t)) (Icc 0 t₀) ∧
+    ∃ C, ∀ t ∈ Icc 0 t₀, ∀ i, ∀ x ∈ quadrant,
+      |(W₁ t).component i x| ≤ C * min (x 0 * ‖x‖ ^ 2) 1 := by
+  have hjet := tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hR hstrain hs hb hrange
+    hsol ht₀ hω hθ hjets horig hsym hsupp hE hsplit hc
+  constructor
+  · exact continuousOn_energy₄_of_separatedSolution hP R hfield hsol.regularity ht₀ hω hθ hjets
+      hsym hsupp
+      (fun m τ j x hτ hx hL ↦ hb.support.2 m τ j x hτ hx hL)
+      (fun m _ j _ hτ hx0 hx1 ↦ hb.solution_component_eq_zero_of_axis m j hτ hx0 hx1) hsplit hc hjet
+  · exact exists_abs_finiteRankRemainder_le hP R hfield hω hθ hjets hsym hsupp
+      (fun m τ j x hτ hx hL ↦ hb.support.2 m τ j x hτ hx hL)
+      (fun m _ j _ hτ hx0 hx1 ↦ hb.solution_component_eq_zero_of_axis m j hτ hx0 hx1) hsplit hc hjet
+
 /-- **Continuity of `E₄` for a normalized solution**, the continuity hypothesis of
 `energy₄_lt_of_bootstrap_of_pos`: under the hypotheses of
 `tendsto_iteratedFDeriv_finiteRankRemainder`,
@@ -1281,67 +1344,23 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
 `continuousOn_energy₄_of_separatedSolution` with its hypothesis on the jets of `W₁` supplied by
 `tendsto_iteratedFDeriv_finiteRankRemainder`; the support of the modes and their vanishing on the
 axis come from the space-time certificates. -/
-theorem continuousOn_energy₄_of_normalizedSolution (hP : P.Spec) (R : D.SeparatedSolution)
-    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
-    (hR : R.HasCoefficientDerivatives)
-    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
-    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))
-    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}
-    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)
-    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)
-    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)
-    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))
-    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)
-    (hsym : ∀ t ∈ Icc 0 t₀,
-      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))
-    (hsupp : ∀ t ∈ Icc 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ →
-      sol.vorticity x t = 0 ∧ sol.temperature x t = 0)
-    (hE : energy₁ (perturbation P sol 0) < ⊤)
-    (hsplit : ∀ t ∈ Icc 0 t₀,
-      W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t)
-    (hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m)
-      (Icc 0 t₀)) :
+theorem continuousOn_energy₄_of_normalizedSolution :
     ContinuousOn (fun t ↦ energy₄ (W₁ t) (perturbation P sol t)) (Icc 0 t₀) :=
-  continuousOn_energy₄_of_separatedSolution hP R hfield hsol.regularity ht₀ hω hθ hjets hsym hsupp
-    (fun m τ j x hτ hx hL ↦ hb.support.2 m τ j x hτ hx hL)
-    (fun m _ j _ hτ hx0 hx1 ↦ hb.solution_component_eq_zero_of_axis m j hτ hx0 hx1) hsplit hc
-    (tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hR hstrain hb hrange hsol ht₀ hω hθ
-      hjets horig hsym hsupp hE hsplit hc)
+  (energy₄_and_remainder_of_normalizedSolution hP R hfield hR hstrain hs hb hrange hsol ht₀ hω hθ
+    hjets horig hsym hsupp hE hsplit hc).1
 
 /-- **The class of `W₁` for a normalized solution**: `|W₁(t, x)| ≤ C min(x₁ |x|², 1)` on the
 quadrant with one constant for all `t ∈ [0, t₀]` (Part I, Lemma 4.7), under the hypotheses of
 `tendsto_iteratedFDeriv_finiteRankRemainder`. Along a split it is
 `SplitHistory.IsSplit.exists_abs_remainder_le`. Proof: `exists_abs_finiteRankRemainder_le` with
 the jets of `W₁` supplied by `tendsto_iteratedFDeriv_finiteRankRemainder`. -/
-theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution (hP : P.Spec)
-    (R : D.SeparatedSolution) (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))
-    (hR : R.HasCoefficientDerivatives)
-    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
-    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)
-    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))
-    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}
-    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)
-    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)
-    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)
-    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))
-    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)
-    (hsym : ∀ t ∈ Icc 0 t₀,
-      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))
-    (hsupp : ∀ t ∈ Icc 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ →
-      sol.vorticity x t = 0 ∧ sol.temperature x t = 0)
-    (hE : energy₁ (perturbation P sol 0) < ⊤)
-    (hsplit : ∀ t ∈ Icc 0 t₀,
-      W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t)
-    (hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m)
-      (Icc 0 t₀)) :
+theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution :
     ∃ C, ∀ t ∈ Icc 0 t₀, ∀ i, ∀ x ∈ quadrant,
       |(W₁ t).component i x| ≤ C * min (x 0 * ‖x‖ ^ 2) 1 :=
-  exists_abs_finiteRankRemainder_le hP R hfield hω hθ hjets hsym hsupp
-    (fun m τ j x hτ hx hL ↦ hb.support.2 m τ j x hτ hx hL)
-    (fun m _ j _ hτ hx0 hx1 ↦ hb.solution_component_eq_zero_of_axis m j hτ hx0 hx1) hsplit hc
-    (tendsto_iteratedFDeriv_finiteRankRemainder hP R hfield hR hstrain hb hrange hsol ht₀ hω hθ
-      hjets horig hsym hsupp hE hsplit hc)
+  (energy₄_and_remainder_of_normalizedSolution hP R hfield hR hstrain hs hb hrange hsol ht₀ hω hθ
+    hjets horig hsym hsupp hE hsplit hc).2
+
+end Normalized
 
 end Remainder
 

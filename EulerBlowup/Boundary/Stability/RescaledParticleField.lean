@@ -76,7 +76,7 @@ Nothing in this module. The existence of a particle field is not proved here; se
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.13), (6.69) and Sections
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.13), (6.69) and Sections
   6.4-6.5.
 -/
 

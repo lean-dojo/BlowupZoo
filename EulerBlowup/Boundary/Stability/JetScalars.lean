@@ -23,7 +23,7 @@ scalar components of the inner estimate; questions `bb-steps` and `bb-euler`)
 
 ## The idea
 
-The last two scalars of `E_{4,m}` (Part I (5.80)) are the jets `s₄ = θ_xyx(0) = η_xy(0)` and
+The last two scalars of `E_{4,m}` (Part I (5.81)) are the jets `s₄ = θ_xyx(0) = η_xy(0)` and
 `s₅ = ω_xy(0)` of the perturbation `W`. They are the jets of the solution at the wall point minus
 those of the profile, so along a bootstrap history they are differentiable at the times of
 `(0, T₀)` with the jet equations of the solution:
@@ -36,7 +36,7 @@ those of the profile, so along a bootstrap history they are differentiable at th
 with the total strain `s = u_x(0)`. With the normalization `c_ω = c_l/2 + s`, `c_θ = c_l + 2 c_ω`,
 `c_l = c̄_l`, the traces `ω_x(0) = ω̄_x(0)`, `θ_xx(0) = θ̄_xx(0)` and the residual jets
 `∂_xy F̄₁(0)`, `∂_xy F̄₂(0)` of the numerical profile, the forcing with the Boussinesq damping is
-the Boussinesq forcing of the jet ODEs (5.79) plus
+the Boussinesq forcing of the jet ODEs (5.80) plus
 
 ```text
 ε (θ̄_xyx(0) + s₄)   and   ε (ω̄_xy(0) + s₅) + 4 C_l θ̄_xx(0),    ε = c_ω - c̄_ω - c_ω(ω),
@@ -61,15 +61,15 @@ carry. The rate estimate and `C_l(t) < δ` (Assumption 1') make the extra terms 
   damping is the Boussinesq forcing plus the rate defect terms (identities on `[0, T₀]`).
 * `exists_isScalarBound_jets`: the bounds of `IsScalarBound` for `s₄` and `s₅` with the error
   `K (δ + ν^{-γ})`, for `0 < γ ≤ 1/3` (all profiles with `P.Spec`, all data and budgets with the
-  bundle and the vorticity budgets of the modes, all bootstrap histories at the times of the
-  bootstrap premise; `K` and `ν₁` are chosen before `ν`, `δ`, the history and the time).
+  bundle, all bootstrap histories at the times of the bootstrap premise; `K` and `ν₁` are chosen
+  before `ν`, `δ`, the history and the time).
 
 ## Relations
 
 The scalars `SplitHistory.scalarValue` and the bound `SplitHistory.IsScalarBound` are in
 `ScalarComponents.lean`; the time derivatives of the jets of the solution and the traces at the
 origin are in `RemainderJets.lean`; the rate estimate is `exists_rateEstimate` (`Rate.lean`)
-with `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticity.lean`); the Boussinesq
+with `finiteRankVorticityBound_of_certificates` (`FiniteRankVorticityBound.lean`); the Boussinesq
 jet equations are in `BoussinesqBlowup/Boundary/Stability/ScalarComponents.lean`.
 `StrainScalars.lean` uses the two jet equations for the evolution of the six scalars, and
 `ScalarBounds.lean` uses `exists_isScalarBound_jets` for the scalar bounds of the inner
@@ -77,13 +77,13 @@ estimate.
 
 ## What stays open
 
-The vorticity budgets of the modes (`ModeVorticityCertificates`) are a hypothesis of
-`exists_isScalarBound_jets`, with `P.Spec` and the bundle. The constants are not computed.
+`P.Spec` and the bundle are hypotheses of `exists_isScalarBound_jets`. The constants are not
+computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.79), (5.80), (6.69), (6.111) and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.80), (5.81), (6.69), (6.112) and
   Appendix D.1.
 -/
 
@@ -234,17 +234,17 @@ end SplitHistory
 
 /-! ### The bounds of the jet scalars -/
 
-/-- **The bounds of the jet scalars** `s₄ = θ_xyx(0)` and `s₅ = ω_xy(0)`: from `P.Spec`, the
-certificate bundle and the vorticity budgets of the modes, for `0 < γ ≤ 1/3` there are `K ≥ 0` and
-`ν₁ ≥ 1` such that along every bootstrap history with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, at every time of
-`[0, T₀]` at which the bootstrap premise holds, the right sides `G₄`, `G₅` of the jet equations
-satisfy the bounds of `IsScalarBound`, `|G_k + d_k s_k| / μ_k ≤ b_k + K (δ + ν^{-γ})` for
-`k = 4, 5`. The Boussinesq forcings are within the budgets `b₄`, `b₅` by the scalar part of
-`E_{4,m} ≤ E_*`; the rate defect is the rate estimate, and `C_l(t) < δ` by Assumption 1'. These
-are two of the six scalar bounds of the inner estimate (`ScalarBounds.lean`). -/
+/-- **The bounds of the jet scalars** `s₄ = θ_xyx(0)` and `s₅ = ω_xy(0)`: from `P.Spec` and the
+certificate bundle, for `0 < γ ≤ 1/3` there are `K ≥ 0` and `ν₁ ≥ 1` such that along every bootstrap
+history with `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, at every time of `[0, T₀]` at which the bootstrap premise holds,
+the right sides `G₄`, `G₅` of the jet equations satisfy the bounds of `IsScalarBound`,
+`|G_k + d_k s_k| / μ_k ≤ b_k + K (δ + ν^{-γ})` for `k = 4, 5`. The Boussinesq forcings are within
+the budgets `b₄`, `b₅` by the scalar part of `E_{4,m} ≤ E_*`; the rate defect is the rate estimate,
+and `C_l(t) < δ` by Assumption 1'. These are two of the six scalar bounds of the inner estimate
+(`ScalarBounds.lean`). -/
 theorem exists_isScalarBound_jets {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
-    (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ} (hV : ModeVorticityCertificates D b)
-    (χ : ℝ → ℝ) (ν₂ : ℝ) {γ : ℝ} (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) :
+    (hP : P.Spec) (C : Certificates P D B) (χ : ℝ → ℝ) (ν₂ : ℝ) {γ : ℝ} (hγ : 0 < γ)
+    (hγ3 : γ ≤ 1 / 3) :
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory,
       S.IsBootstrapHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon, S.IsInnerPremise P B χ ν t →
         1 / (scalarScale 4 : ℝ) * |S.etaJetTendency t +
@@ -253,7 +253,7 @@ theorem exists_isScalarBound_jets {P : FrozenProfile} {D : FiniteRankData} {B : 
         1 / (scalarScale 5 : ℝ) * |S.omegaJetTendency t +
             P.scalarDamping B.strainDamping 5 * S.scalarValue P χ ν 5 t| ≤
           P.scalarBudget B.scalar 5 + K * (δ + ν ^ (-γ)) := by
-  obtain ⟨CV, ν₁', hν₁', hFV⟩ := finiteRankVorticityBound_of_certificates hP C hV (χ := χ)
+  obtain ⟨CV, ν₁', hν₁', hFV⟩ := finiteRankVorticityBound_of_certificates hP C (χ := χ)
     (ν₂ := ν₂) (ν₁ := 1) le_rfl
   obtain ⟨C₂, ν₁, hν₁, hR⟩ := exists_rateEstimate hP hν₁' hγ hγ3 hFV
   have hE0 := energyThreshold_pos
@@ -287,10 +287,8 @@ theorem exists_isScalarBound_jets {P : FrozenProfile} {D : FiniteRankData} {B : 
         hp.1.le
     have hsc : scalarEnergy (S.remainder t) (S.perturbation P χ ν t) ≤ ENNReal.ofReal E :=
       (le_max_right _ _ |>.trans (le_max_right _ _) |>.trans (le_max_right _ _)).trans hEt
-    have hmode : ∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k :=
-      fun s hs k ↦ (hp.2 s hs k).trans_le (by
-        have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0.le
-        simpa [nonlinearModeBound] using h)
+    have hmode : ∀ s ∈ Icc 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+        B.scalar.nonlinearModeBound k := hp.2
     have hrate := hR ν hν δ hδ S hS t ht hp.1 hmode
     obtain ⟨_, _, _, _, _, T, hA, hT⟩ := hS.admissible
     have hc := hA.solution.scale_pos t (Icc_subset_lifeSpan hT ht)

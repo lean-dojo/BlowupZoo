@@ -97,7 +97,7 @@ estimate of `T^E` is proved here.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.13), (6.73), (6.89) and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.13), (6.73), (6.89) and
   Sections 6.4-6.5.
 -/
 

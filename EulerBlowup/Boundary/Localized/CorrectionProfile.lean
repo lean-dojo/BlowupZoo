@@ -20,7 +20,7 @@ import Mathlib.Analysis.Calculus.FDeriv.WithLp
 ## Motivation
 
 Which explicit function cancels the quadratic term of the source `Z₂,₄` at the origin in Chen and
-Hou, Part I (arXiv:2210.07191v4), Proposition 6.9? (step 2 of the Euler outline, the elliptic
+Hou, Part I (arXiv:2210.07191), Proposition 6.9? (step 2 of the Euler outline, the elliptic
 estimates; question `bb-euler`)
 
 ## The idea
@@ -54,6 +54,8 @@ zero outside the closed disc of radius `2`, so it changes the source only near t
   `κ` and `Δκ` are odd in `x`, at all points.
 * `exists_bound_laplacian_correctionProfile`: one constant bounds `Δκ` and its derivative at all
   points.
+* `cubic`, `hasDerivAt_cubic`: the cubic `-(t³/6)` of `κ` and its derivative; the mixed derivative
+  at the origin in `Velocity/MainTerms.lean` uses them too.
 
 ## Relations
 
@@ -103,9 +105,11 @@ def correctedSource (c : ℝ) (φ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=
 
 /-! ### The cubic monomial -/
 
-private def cubic (t : ℝ) : ℝ := -(t ^ 3 / 6)
+/-- The cubic `t ↦ -(t³/6)`: on the unit disc the profile `κ` is `x · cubic y`. -/
+def cubic (t : ℝ) : ℝ := -(t ^ 3 / 6)
 
-private theorem hasDerivAt_cubic (t : ℝ) : HasDerivAt cubic (-(t ^ 2 / 2)) t := by
+/-- The derivative of the cubic: `-(t²/2)`. -/
+theorem hasDerivAt_cubic (t : ℝ) : HasDerivAt cubic (-(t ^ 2 / 2)) t := by
   have := ((hasDerivAt_pow 3 t).div_const 6).neg
   unfold cubic
   convert this using 1; norm_num; ring

@@ -80,7 +80,7 @@ Nothing in this module. The constants `8`, `48`, `576` and `6000` are not sharp.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.5 and 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.5 and 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -424,13 +424,13 @@ private theorem holderWeight_le_of_quarter_le (i : Fin 3) {y : ℝ^2} (hy : 1 / 
 /-- `ψ₁(y) ≥ |y|^{-1/6}/5`. -/
 theorem rpow_le_holderWeight_zero (y : ℝ^2) :
     ‖y‖ ^ (-(1 / 6) : ℝ) / 5 ≤ holderWeight 0 y := by
-  have e : holderWeight 0 y = ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-1 : ℝ) +
+  have e : holderWeight 0 y = ‖y‖ ^ (-2 : ℝ) + 1 / 2 * ‖y‖ ^ (-(1 / 2) : ℝ) +
       1 / 5 * ‖y‖ ^ (-(1 / 6) : ℝ) + 0 * ‖y‖ ^ (0 : ℝ) := by
     simp only [holderWeight, Fin.sum_univ_four, holderWeightCoeff, holderWeightExponent]
     norm_num
   rw [e]
   have := Real.rpow_nonneg (norm_nonneg y) (-2 : ℝ)
-  have := Real.rpow_nonneg (norm_nonneg y) (-1 : ℝ)
+  have := Real.rpow_nonneg (norm_nonneg y) (-(1 / 2) : ℝ)
   nlinarith
 
 /-- **Products with a gradient of the velocity difference**: let `D` be bounded by `ε` on the

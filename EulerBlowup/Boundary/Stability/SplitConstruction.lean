@@ -108,7 +108,7 @@ split is not unique by this module: only its existence is proved.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.89)-(6.91), footnote 98 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.89)-(6.91), footnote 98 and
   Section 4.4.3.
 -/
 
@@ -204,11 +204,11 @@ def coefficientForcing (S : SplitHistory) (P : FrozenProfile) (D : FiniteRankDat
   | .inl (some i), t =>
     D.approx.functional i (mainSource (S.scale t) (S.perturbation P χ ν t).omega (S.stream t))
   | .inr k, t =>
-    rescaledStrain (S.scale t) (S.stream t) * (S.perturbation P χ ν t).originJet k +
-      P.residual.originJet k +
+    rescaledStrain (S.scale t) (S.stream t) * (S.perturbation P χ ν t).originJet k.castSucc +
+      P.residual.originJet k.castSucc +
       (rescaledStrain (S.scale t) (S.profileStream t) - strainAtOrigin P.vorticity) *
-        P.state.originJet k +
-      if k = 0 then 4 * S.scale t * xxDerivAtOrigin P.temperature else 0
+        P.state.originJet k.castSucc +
+      if k.castSucc = 0 then 4 * S.scale t * xxDerivAtOrigin P.temperature else 0
 
 /-- **The response of the coefficient equation** of the Euler split to the Duhamel integrals
 `q_n` of the coefficients: for each pair `n` the functionals of the rescaled stream `Φ_n(t)` of the
@@ -223,9 +223,9 @@ def coefficientResponse (S : SplitHistory) (P : FrozenProfile) (R : D.SeparatedS
       (mainSource (S.scale t) (cutoffOddPart ρ (R.field n.1 n.2).omega) (Φ n t))
   | .inr k, n, t =>
     (rescaledStrain (S.scale t) (S.profileStream t) - strainAtOrigin P.vorticity) *
-        (R.field n.1 n.2).originJet k +
+        (R.field n.1 n.2).originJet k.castSucc +
       (rescaledStrain (S.scale t) (Φ n t) - streamStrain (R.stream n.1 n.2)) *
-        P.state.originJet k
+        P.state.originJet k.castSucc
 
 end SplitHistory
 
@@ -349,7 +349,7 @@ theorem SplitHistory.coefficient_ofCoefficients (hP : P.Spec) (C : Certificates 
     change Euler.BoundaryBlowup.nonlinearCoefficient P (truncatedProfile P χ ν) c
       (S.profileStream t) (S.stream t) (S.perturbation P χ ν t)
       (S.perturbation P χ ν t - (S.perturbation P χ ν t - F))
-      (fun x ↦ S.stream t x - (S.stream t - φ₂) x) ψ₂ k = _
+      (fun x ↦ S.stream t x - (S.stream t - φ₂) x) ψ₂ k.castSucc = _
     have e1 : S.perturbation P χ ν t - (S.perturbation P χ ν t - F) = F := sub_sub_cancel _ _
     have e2 : (fun x ↦ S.stream t x - (S.stream t - φ₂) x) = φ₂ :=
       funext fun x ↦ by simp
@@ -362,23 +362,23 @@ theorem SplitHistory.coefficient_ofCoefficients (hP : P.Spec) (C : Certificates 
     have hsupp : ∀ x : ℝ^2, 0 ≤ x 1 → 2 * max B.spaceTime.support 0 + 1 < ‖x‖ →
         F.omega x = 0 := fun x hx hxL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hx hxL
     have key := jets_residual_add_sub hP hA.cutoff hν hc hΨ hG (hreg 0).contDiffOn hL hsupp hφ₂
-      (hψ₂.isJetStream_of_eq_zero (hreg 0) hFodd hL hsupp) hψ₂.poisson k
-    have hjet : F.originJet k = ∑ n, q n * (R.field n.1 n.2).originJet k := by
+      (hψ₂.isJetStream_of_eq_zero (hreg 0) hFodd hL hsupp) hψ₂.poisson k.castSucc
+    have hjet : F.originJet k.castSucc = ∑ n, q n * (R.field n.1 n.2).originJet k.castSucc := by
       rw [hrep]
       exact originJet_sum_smul _ q _
-        (fun n _ j ↦ (hfield n.1 n.2 j).contDiffOn.of_le (by norm_num)) k
+        (fun n _ j ↦ (hfield n.1 n.2 j).contDiffOn.of_le (by norm_num)) k.castSucc
     have hss : streamStrain ψ₂ = ∑ n, q n * streamStrain (R.stream n.1 n.2) :=
       streamStrain_sum_smul _ q _ fun n _ ↦ (hstream n.1 n.2).contDiffOn
     rw [eq_add_of_sub_eq key, hjet, hstrain₂, hss]
     simp only [SplitHistory.coefficientForcing, SplitHistory.coefficientResponse]
     have hsum : ∑ n, ((rescaledStrain c (S.profileStream t) - strainAtOrigin P.vorticity) *
-          (R.field n.1 n.2).originJet k +
-        (rescaledStrain c (Φ n t) - streamStrain (R.stream n.1 n.2)) * P.state.originJet k) *
-          q n =
+          (R.field n.1 n.2).originJet k.castSucc +
+        (rescaledStrain c (Φ n t) - streamStrain (R.stream n.1 n.2)) *
+          P.state.originJet k.castSucc) * q n =
         (rescaledStrain c (S.profileStream t) - strainAtOrigin P.vorticity) *
-            ∑ n, q n * (R.field n.1 n.2).originJet k +
+            ∑ n, q n * (R.field n.1 n.2).originJet k.castSucc +
           ((∑ n, q n * rescaledStrain c (Φ n t)) -
-            ∑ n, q n * streamStrain (R.stream n.1 n.2)) * P.state.originJet k := by
+            ∑ n, q n * streamStrain (R.stream n.1 n.2)) * P.state.originJet k.castSucc := by
       simp only [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib,
         ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun n _ ↦ by ring
@@ -757,14 +757,14 @@ theorem exists_isSplit_of_continuousScaleFunctionals (hP : P.Spec) (C : Certific
     rintro ((_ | i) | j)
     · exact hstrainPert
     · exact hvelPert i
-    · have hif : ContinuousOn (fun t ↦ if j = 0 then 4 * S.scale t * xxDerivAtOrigin P.temperature
-          else 0) (Icc 0 S.horizon) := by
-        by_cases hj : j = 0
+    · have hif : ContinuousOn (fun t ↦ if j.castSucc = 0 then
+          4 * S.scale t * xxDerivAtOrigin P.temperature else 0) (Icc 0 S.horizon) := by
+        by_cases hj : j.castSucc = 0
         · simp only [hj, ite_true]
           exact (continuousOn_const.mul hscaleC).mul continuousOn_const
         · simp only [hj, ite_false]
           exact continuousOn_const
-      exact (((hstrainPert.mul (hjet j)).add continuousOn_const).add
+      exact (((hstrainPert.mul (hjet j.castSucc)).add continuousOn_const).add
         ((hfixP.1.sub continuousOn_const).mul continuousOn_const)).add hif
   -- the response
   have hBc : ∀ m n, ContinuousOn (S.coefficientResponse P R ρ Φ m n) (Icc 0 S.horizon) := by

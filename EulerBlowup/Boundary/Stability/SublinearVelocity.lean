@@ -7,7 +7,7 @@ Authors: BlowupZoo Team
 module
 
 public import EulerBlowup.Boundary.Stability.FarFieldBounds
-public import EulerBlowup.Boundary.Stability.FiniteRankVorticity
+public import EulerBlowup.Boundary.Stability.FiniteRankVorticityBound
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 
 /-!
@@ -19,11 +19,11 @@ The support of the rescaled solution must stay small against the scale, and the 
 point outward on the circle `|x| = ν/2`. Both follow if the velocity grows more slowly than
 `|x|`. Does the total velocity of the rescaled Euler solution grow sublinearly under the
 bootstrap assumptions, with constants chosen before `ν`? (steps 4 and 5 of the Euler outline,
-Part I (6.115) and Section 6.5; question `bb-steps`)
+Part I (6.116) and Section 6.5; question `bb-steps`)
 
 ## The idea
 
-Chen and Hou, Part I, (6.115): under the bootstrap assumptions the total velocity `u + ū` of
+Chen and Hou, Part I, (6.116): under the bootstrap assumptions the total velocity `u + ū` of
 the rescaled solution grows sublinearly, which gives both the control of the support and the
 improvement of Assumption 2. Here the bound comes from the velocity estimate (6.61b) for the
 total vorticity in the weighted class (`exists_abs_velocity_le`):
@@ -38,10 +38,10 @@ argument can use the estimate to prove Assumption 2.
 
 ## Main results
 
-* `exists_velocityGrowth`: **(6.115)** with the exponent `δ_u = 1/32`: there are `A ≥ 0` and
-  `ν₁' ≥ ν₁` with `VelocityGrowth P D χ ν₂ ν₁' A (1/32)`, from `P.Spec`, the bundle
-  `Certificates P D B` and the hypothesis `ModeVorticityCertificates D bV` on the vorticity of
-  the modes (all profiles, data and budgets with these hypotheses, all `χ`, `ν₂`, `ν₁ ≥ 1`).
+* `exists_velocityGrowth`: **(6.116)** with the exponent `δ_u = 1/32`: there are `A ≥ 0` and
+  `ν₁' ≥ ν₁` with `VelocityGrowth P D B χ ν₂ ν₁' A (1/32)`, from `P.Spec` and the bundle
+  `Certificates P D B` (all profiles, data and budgets with these hypotheses, all `χ`, `ν₂`,
+  `ν₁ ≥ 1`).
 * `SplitHistory.HasVelocityGrowth` (definition): the bound at one time.
 * `VelocityGrowth` (definition): the bound at the horizon of every supported history, with the
   constants chosen before `ν`; `VelocityGrowth.mono`: the bound for a larger threshold.
@@ -52,7 +52,7 @@ argument can use the estimate to prove Assumption 2.
 
 The velocity estimate `exists_abs_velocity_le` is in `FarFieldBounds.lean`. Its hypothesis, the
 weighted bound of the vorticity of `Ŵ₂`, is `finiteRankVorticityBound_of_certificates`
-(`FiniteRankVorticity.lean`).
+(`FiniteRankVorticityBound.lean`).
 
 `exists_closing_of_certificates` (`Closing.lean`) uses `exists_velocityGrowth`, and
 `forall_isSupportSmall_and_isOutgoing` (`Persistence.lean`) takes `VelocityGrowth` as a
@@ -60,13 +60,13 @@ hypothesis: the growth bound gives the control of the support and Assumption 2.
 
 ## What stays open
 
-Nothing in this module beyond its hypotheses: `P.Spec`, the bundle and
-`ModeVorticityCertificates D bV`. The constants `A` and `ν₁'` are not computed.
+Nothing in this module beyond its hypotheses: `P.Spec` and the bundle. The constants `A` and
+`ν₁'` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.61b), (6.115) and Section 6.5.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.61b), (6.116) and Section 6.5.
 -/
 
 @[expose] public noncomputable section
@@ -82,27 +82,28 @@ open scoped ENNReal NNReal Topology
 
 set_option linter.missingDocs true
 
-/-- The growth bound (6.115) at time `t` on the disc of the support control. -/
+/-- The growth bound (6.116) at time `t` on the disc of the support control. -/
 def SplitHistory.HasVelocityGrowth (S : SplitHistory) (A δu t : ℝ) : Prop :=
   ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ < 2 / 4 ^ 5 / S.scale t →
     ‖S.velocity t x‖ ≤ A * (1 + ‖x‖) ^ (1 - δu)
 
-/-- **The sublinear growth (6.115) of the total velocity** for the profile `P`, the finite-rank
+/-- **The sublinear growth (6.116) of the total velocity** for the profile `P`, the finite-rank
 data `D`, the cutoff `χ` and the radius `ν₂` of Assumption 1, with the threshold `ν₁`, the growth
 constant `A` and the exponent `δ_u` chosen before `ν`: for every `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and supported
 history with `E_{4,m} < E_*` on `[0, T₀]` and (6.91) on `[0, T₀)`, the bound holds at the
 horizon. -/
-def VelocityGrowth (P : FrozenProfile) (D : FiniteRankData) (χ : ℝ → ℝ) (ν₂ ν₁ A δu : ℝ) :
-    Prop :=
+def VelocityGrowth (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D)
+    (χ : ℝ → ℝ) (ν₂ ν₁ A δu : ℝ) : Prop :=
   ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory, S.IsSupportedHistory P D χ ν ν₂ δ →
     runningMax (S.energy P χ ν) S.horizon < ENNReal.ofReal energyThreshold →
-    (∀ s ∈ Ico 0 S.horizon, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k) →
+    (∀ s ∈ Ico 0 S.horizon, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k) →
     S.HasVelocityGrowth A δu S.horizon
 
 /-- The growth bound for a larger threshold. -/
-theorem VelocityGrowth.mono {P : FrozenProfile} {D : FiniteRankData} {χ : ℝ → ℝ}
-    {ν₂ ν₁ ν₁' A δu : ℝ} (h : VelocityGrowth P D χ ν₂ ν₁ A δu) (hν₁ : 0 < ν₁)
-    (hle : ν₁ ≤ ν₁') : VelocityGrowth P D χ ν₂ ν₁' A δu :=
+theorem VelocityGrowth.mono {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ}
+    {ν₂ ν₁ ν₁' A δu : ℝ} (h : VelocityGrowth P D B χ ν₂ ν₁ A δu) (hν₁ : 0 < ν₁)
+    (hle : ν₁ ≤ ν₁') : VelocityGrowth P D B χ ν₂ ν₁' A δu :=
   fun ν hν δ hδ ↦ h ν (hle.trans hν) δ (hδ.trans (inv_anti₀ hν₁ hle))
 
 /-- The rescaled velocity of a `C²` stream function is continuous where the radius
@@ -127,19 +128,19 @@ theorem continuousAt_rescaledVelocity {c : ℝ} {φ : ℝ^2 → ℝ} (hφ : Cont
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
-/-- **The sublinear growth (6.115) of the total velocity**, from `P.Spec`, the bundle and the
-hypothesis `ModeVorticityCertificates D bV`: there are `A ≥ 0` and `ν₁' ≥ ν₁` with
-`VelocityGrowth P D χ ν₂ ν₁' A (1/32)`. The closing argument uses it for the control of the
+/-- **The sublinear growth (6.116) of the total velocity**, from `P.Spec` and the bundle: there
+are `A ≥ 0` and `ν₁' ≥ ν₁` with
+`VelocityGrowth P D B χ ν₂ ν₁' A (1/32)`. The closing argument uses it for the control of the
 support and for Assumption 2. At the horizon, the weighted bound of `ω̂₂` (from (6.91)
 on `[0, T₀)`) puts the total vorticity in the weighted class, and (6.61b) gives
 `|u_tot(x)| ≤ |u_tot,0(x)| + |u_tot,1(x)| ≤ 2 C_u |x| ⟨x⟩^{-1/32} ≤ 2 C_u (1 + |x|)^{31/32}` on the
 open half-plane inside `R₄ = (4⁴ C_l)⁻¹ > 2·4⁻⁵/C_l`; on the wall the bound follows from the
 continuity of `u_tot` along `x + s e₂`, `s → 0⁺`. -/
-theorem exists_velocityGrowth (hP : P.Spec) (C : Certificates P D B) {bV : D.Mode → ℝ}
-    (hV : ModeVorticityCertificates D bV) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
-    ∃ A ν₁', 0 ≤ A ∧ ν₁ ≤ ν₁' ∧ VelocityGrowth P D χ ν₂ ν₁' A (1 / 32) := by
+theorem exists_velocityGrowth (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
+    {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :
+    ∃ A ν₁', 0 ≤ A ∧ ν₁ ≤ ν₁' ∧ VelocityGrowth P D B χ ν₂ ν₁' A (1 / 32) := by
   obtain ⟨CV, νV, hνV, hFV⟩ := finiteRankVorticityBound_of_certificates (χ := χ) (ν₂ := ν₂)
-    hP C hV hν₁
+    hP C hν₁
   obtain ⟨Cu, νU, hCu, hνU, hU⟩ := exists_abs_velocity_le hP (hν₁.trans hνV) hFV
   refine ⟨2 * Cu, νU, by positivity, hνV.trans hνU,
     fun ν hν δ hδ S hS hrun hmode x hx hxR ↦ ?_⟩

@@ -194,8 +194,7 @@ certificates embed their data with `include_str`. -/
 buoyancy constant, and the planar objects and estimates that the libraries `AffineCore` and
 `EulerBlowup` use, apart from the generated certificates, with the certified numbers of the
 landing windows in the web of constants (`BoussinesqBlowup.Num.Constants`). The folder
-`BoussinesqBlowup/Boundary/` is the library `BoussinesqBoundaryBlowup`, the blowup at a boundary
-after Chen and Hou. -/
+`BoussinesqBlowup/Boundary/` is a separate library; see `BoussinesqBoundaryBlowup` below. -/
 @[default_target] lean_lib BoussinesqBlowup where
   roots := #[]
   globs :=
@@ -236,8 +235,7 @@ lean_lib BoussinesqBlowupOriginal where
 -- Level 6: the forced and the unforced Euler equations.
 /-- The forced Euler blowup of Alpöge and Buckmaster, `euler_smooth_force_blowup`, in
 `EulerBlowup/`. The unforced Euler blowup is the library `Euler`. The folder
-`EulerBlowup/Boundary/` is the library `EulerBoundaryBlowup`, the blowup at a boundary after Chen
-and Hou. -/
+`EulerBlowup/Boundary/` is a separate library; see `EulerBoundaryBlowup` below. -/
 @[default_target] lean_lib EulerBlowup where
   roots := #[]
   globs :=
@@ -311,33 +309,34 @@ and `Euler/Torus/Amplification/AmplitudeStrainError.lean` and
   globs := #[.submodules `Euler.Torus]
   leanOptions := torusOptions
 
--- Level 6.5: the 2D Boussinesq equations in the half-plane and the 3D axisymmetric Euler equations
--- in a cylinder, without a force, conditional on stated numerical bounds. Both libraries are
+-- Level 6.5: the inviscid, unforced 2D Boussinesq equations in the upper half-plane with
+-- horizontal reflection symmetry, and the inviscid, unforced 3D axisymmetric Euler equations
+-- with swirl in a periodic cylinder with a solid wall and axial reflection symmetry. Both are
 -- default targets. Their outlines tag the theorems of their steps with the attribute `answers` of
 -- `Questions/`. The local theory of a transport system in the half-plane for a general velocity
 -- law, which the Euler theorem uses, is in PDEAtlas (`PDE/Fluid/HalfPlaneSystem/`).
-/-- The blowup of the 2D Boussinesq equations in the half-plane from smooth data, after Chen and
-Hou, conditional on stated numerical bounds, in `BoussinesqBlowup/Boundary/`. The theorems
-`Boussinesq.BoundaryBlowup.blowupFromBounds`, `stabilityFromBounds` and
-`finiteRankStabilityFromBounds` (`Outline.lean`) are Theorems 1, 3 and 4 of Part I as
-implications: for every profile `P` with `P.Spec`, all finite-rank data `D` with `D.Spec P B` and
-all budgets `B` with `VelocityEstimates P D B` (Part II, Lemma 2.3) and `NumericalBounds P D B`,
-the conclusion of the paper holds. `Statement.lean` states them, and the structures of
-`Interfaces/` list the hypotheses field by field, each with its equation in the papers. No profile
-is constructed here, and neither the velocity estimates nor a numerical bound is proved for one,
-so these are conditional theorems. -/
+/-- Chen and Hou's conditional theorems for the inviscid, unforced 2D Boussinesq equations in the
+upper half-plane, with vorticity odd and temperature even in the horizontal coordinate, in
+`BoussinesqBlowup/Boundary/`. In `Outline.lean`, `blowupFromBounds`, `stabilityFromBounds`
+and `finiteRankStabilityFromBounds` are Theorems 1, 3 and 4 as implications. `Statement.lean`
+quantifies the computed profile, finite-rank data and budgets. It assumes the profile and data
+specifications, Part II's velocity estimates and the numerical bounds. These use the authors'
+code checks and stored data, as well as technical conditions. Eleven comparisons between physical
+quantities and margins on cells, bins or pairs remain open. No profile is constructed here. -/
 @[default_target] lean_lib BoussinesqBoundaryBlowup where
   roots := #[]
   globs := #[.submodules `BoussinesqBlowup.Boundary]
+  needs := #[`@/BoussinesqBoundaryBlowup:SymLean.embeddedInputs]
   leanOptions := standardOptions
 
-/-- The blowup of the 3D axisymmetric Euler equations in a cylinder with a solid wall from smooth
-data, after Chen and Hou, conditional on stated numerical bounds, in `EulerBlowup/Boundary/`. The
-theorems `Euler.BoundaryBlowup.blowupFromBounds` and `stabilityFromBounds` (`Outline.lean`) are
-Theorem 2 and Theorem 5 of Part I (the latter in the form its proof gives, see the docstring of
-`Euler.BoundaryBlowup.Stability`) as implications from the hypotheses of the Boussinesq theorems
-and the two cylinder bounds `CylinderCertificates`. It imports `BoussinesqBoundaryBlowup` and
-none of the modules of the library `Euler`. -/
+/-- Chen and Hou's conditional theorems for the inviscid, unforced 3D axisymmetric Euler equations
+with swirl in a periodic cylinder with a solid wall, with initial swirl even and angular vorticity
+odd in the axial coordinate, in `EulerBlowup/Boundary/`. The
+theorems `blowupFromBounds` and `stabilityFromBounds` in `Outline.lean` are Theorems 2 and
+5 as implications. They assume the planar profile and finite-rank specifications, Part II's
+velocity estimates and the numerical bounds, including the authors' code checks, stored data
+and eleven open physical margin comparisons. The additional cylinder hypothesis is positivity of
+the profile's dilation rate. The library imports `BoussinesqBoundaryBlowup`, not `Euler`. -/
 @[default_target] lean_lib EulerBoundaryBlowup where
   roots := #[]
   globs := #[.submodules `EulerBlowup.Boundary]
@@ -1501,6 +1500,25 @@ lean_lib Upstream where
   roots := #[]
   globs := #[.submodules `Upstream]
   moreLeanArgs := certificateLibArgs
+
+/-- Six sharp Hölder bounds used for the inviscid, unforced 2D Boussinesq equations in the upper
+half-plane with horizontal reflection symmetry. The exact rational tables are build inputs;
+the proofs check their inequalities in Lean. Not a default target. -/
+lean_lib HolderConstants where
+  roots := #[]
+  globs := #[.submodules `HolderConstants]
+  allowNonModules := true
+  needs := #[`@/HolderConstants:SymLean.embeddedInputs]
+  leanOptions := standardOptions
+
+/-- The six velocity bounds used by Chen and Hou for the inviscid, unforced 2D Boussinesq
+equations in the upper half-plane with horizontal reflection symmetry. The shear estimates use
+the exact anisotropy of the weight, not its rounded decimal. Not a default target. -/
+lean_lib BoussinesqBoundarySharpHolder where
+  roots := #[]
+  globs := #[.submodules `BoussinesqBlowup.BoundarySharpHolder]
+  allowNonModules := true
+  leanOptions := standardOptions
 
 -- Beside the ladder: a stationary problem, where the singularity is in space and not in time.
 /-- De Giorgi's discontinuous solution of a linear elliptic system,

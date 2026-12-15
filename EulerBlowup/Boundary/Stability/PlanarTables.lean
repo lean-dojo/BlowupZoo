@@ -6,8 +6,12 @@ Authors: BlowupZoo Team
 
 module
 
+public import BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.Observed
+public import BoussinesqBlowup.Boundary.Stability.NominalForcing.Formal.Nominal
+public import EulerBlowup.Boundary.Stability.ResidualJets
 public import EulerBlowup.Boundary.Stability.OnePointBounds
 public import BoussinesqBlowup.Boundary.Stability.SplitNonlinearBounds
+public import BoussinesqBlowup.Boundary.Stability.ModeErrors
 
 /-!
 # The Boussinesq forcing tables at the Euler state
@@ -22,7 +26,7 @@ Sections 6.4.4-6.4.9; questions `bb-steps` and `bb-euler`)
 
 ## The idea
 
-The Boussinesq forcing of the Euler split (the forcing of the modified system (5.103) with the
+The Boussinesq forcing of the Euler split (the forcing of the modified system (5.104) with the
 planar velocity `U^B = u_2D(ω + ε̄)` of a half-plane stream `ψ` of `ω`, the finite-rank part `Ŵ₂`
 with the Euler coefficients and its residual operator) is bounded in Part I, Sections 6.4.4-6.4.9,
 by the Boussinesq budgets up to `O(δ + ν^{-γ})`. The tables of the nonlinear pieces depend on the
@@ -32,7 +36,7 @@ state through two inputs:
   remainder `u_A(ω₁)`, and the strain `c_ω(ω)`: these are controlled by `E_{4,m}` exactly as by
   `E₄` (`energy₄_vorticity_le_modifiedEnergy₄`: `E₄(ω₁, 0, 0; W) ≤ E_{4,m}(W₁, W)`);
 * the coefficients `b_m` of the modes in `Ŵ₂` and in the stream of `Ŵ₂`: those of the Euler split
-  exceed the group bounds (5.88) by `O(δ)` relative to them, `|b_m| ≤ (1 + K δ) c_m E_*`
+  exceed the group bounds (5.89) by `O(δ)` relative to them, `|b_m| ≤ (1 + K δ) c_m E_*`
   (`exists_abs_coefficient_le_mul`, from `exists_abs_coefficient_le_of_bootstrap` and the
   nonlinear-mode premise of the bootstrap).
 
@@ -58,7 +62,11 @@ numerical approximation: its residual stays in the forcing and its tables are no
   `SplitHistory.IsBootstrapTime.dominates_relax`,
   `SplitHistory.IsBootstrapTime.holderDominates_relax`,
   `SplitHistory.IsBootstrapTime.holderScale_mul_abs_planarForcing_le_relax`: the facts of the
-  nonlinear tables and the dominations for a given factor `q ≥ 1` with `|b_m| ≤ q c_m E_*`.
+  nonlinear tables and the dominations for a given factor `q ≥ 1` with `|b_m| ≤ q c_m E_*`; the
+  domination of the local residual operator uses its envelope at each point and its two-point
+  bound on the segment (Part I (5.90) and Section 5.8).
+* `SplitHistory.IsBootstrapTime.abs_localResidualOperator_mul_decayWeight_le`:
+  `|R_loc,i| φ_{d,i} ≤ q F_{R,i}` on the quadrant for `|b_m| ≤ q c_m E_*`, `q ≥ 0`.
 * `SplitHistory.IsBootstrapTime.streamStrain_eq`: `u_x(ψ)(0) = c_ω(ω)` for every half-plane
   stream of the perturbation vorticity; `SplitHistory.IsBootstrapTime.energy_le`: the energy is
   at most `E_*` on `[0, t]`.
@@ -78,7 +86,9 @@ same folder) and the cost of a relaxation,
 
 `InnerInputs.lean` uses `exists_planarTables` for `OnePointComparisons` and
 `exists_twoPointPlanar` for `TwoPointComparisons`. `StrainForcingEstimate.lean` and
-`FarXiForcing.lean` use the dominations and `exists_abs_coefficient_le_mul`;
+`FarXiForcing.lean` use the dominations and `exists_abs_coefficient_le_mul`, and
+`PlanarTail.lean` uses `exists_abs_coefficient_le_mul` and
+`SplitHistory.IsBootstrapTime.abs_localResidualOperator_mul_decayWeight_le`;
 `FarXiVelocity.lean` and `StrainForcingComparison.lean` use
 `SplitHistory.IsBootstrapTime.energy_le`.
 
@@ -90,7 +100,7 @@ not computed. The constants `K` and `ν₁` are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.88), (5.92)-(5.114), (6.89),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.89), (5.93)-(5.115), (6.89),
   Sections 6.4.4-6.4.9.
 -/
 
@@ -234,9 +244,65 @@ theorem IsBootstrapTime.nonlinearTableState (hP : P.Spec) (C : Certificates P D 
     (hψ.sub hψ₂).congr_vorticity fun y _ ↦ by
       rw [hS.split.eq_sub t ht.mem]
       simp
-  exact C.nonlinearTableState_of_coefficients C.nonlinearTables hq ht.mem.1 hc hb
+  exact C.nonlinearTableState_of_coefficients C.nonlinearTables C.boundsStrainPair
+    C.boundsModePrices hq ht.mem.1 hc hb
     ((energy₄_vorticity_le_modifiedEnergy₄ ν _ _).trans hE) hodd hψ₁ (fun y ↦ by simp
       [duhamelStream]) hstrain
+
+/-- **The local residual operator at the Euler state within its relaxed table**: at a bootstrap
+time `t` at which the coefficients obey `|b_m| ≤ q c_m E_*` on `[0, t]`, `q ≥ 0`, at every point
+of the quadrant `|R_loc,i(x)| φ_{d,i}(x)` is at most `q` times the forcing table of the local
+residual operator. The late signed bracket test bounds the stopped prefix of this history,
+with both atoms and the assembled Poisson velocity at the same site. -/
+theorem IsBootstrapTime.abs_localResidualOperator_mul_decayWeight_le (hP : P.Spec)
+    (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) {q : ℝ} (hq0 : 0 ≤ q)
+    (hb : ∀ m, ∀ s ∈ Icc 0 t,
+      |S.coefficient P D χ ν m s| ≤ q * (B.spaceTime.coefficient m * energyThreshold))
+    (i : Fin 3) {x : ℝ^2} (hx : x ∈ quadrant) :
+    |(P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
+        (S.finiteRankPart P D χ ν t)).component i x| * decayWeight i x ≤
+      q * B.forcing.residualOperator i x := by
+  obtain ⟨R, hfield, -, -, -, -, -⟩ := C.separated.exists_numericalSeparated
+  have hS := ht.history.toIsSupportedHistory
+  have hc : ∀ m, ContinuousOn (S.coefficient P D χ ν m) (Icc 0 t) := fun m ↦
+    (hS.split.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.mem.2)
+  exact R.residualPoint_le_of_late_bracket hP C (fun m k j ↦ (hfield m k j).contDiffOn)
+    ht.mem.1 hq0 hc hb i hx _ (C.residualOperator_ge i x hx)
+
+/-- At a cylinder bootstrap time a physical nominal receipt pays `q²` for the actual nonlinear
+forcing. Slice regularity is recovered from the admissible history, not assumed as a new input. -/
+theorem IsBootstrapTime.finiteRankNonlinear_of_nominalPrice {P : FrozenProfile} {D : FiniteRankData}
+    {B : Budgets D} {S : Euler.BoundaryBlowup.SplitHistory} {χ : ℝ → ℝ} {ν ν₂ δ t : ℝ}
+    (hP : P.Spec) (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t)
+    (hν : 0 < ν) {q : ℝ} (hq : 1 ≤ q) (hb : ∀ m, ∀ s ∈ Icc 0 t,
+      |S.coefficient P D χ ν m s| ≤ q * (B.spaceTime.coefficient m * energyThreshold))
+    {ψ : ℝ^2 → ℝ} (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ)
+    (hstrain : streamStrain ψ = strainAtOrigin (S.perturbation P χ ν t).omega)
+    {price : Fin 3 → ℝ^2 → ℝ} (nominal : P.HasNominalFiniteRankPrice D
+      (fun m ↦ B.spaceTime.coefficient m * energyThreshold) price) (i : Fin 3) {x : ℝ^2}
+    (hx : x ∈ quadrant) :
+    |(P.modifiedNonlinearTerm (S.finiteRankPart P D χ ν t) ψ).component i x| * decayWeight i x ≤
+      q ^ 2 * price i x := by
+  have supported := ht.history.toIsSupportedHistory
+  obtain ⟨_, k, _, _, _, _, adm, horizon⟩ := supported.admissible
+  have slice := adm.slices t (Icc_subset_lifeSpan horizon ht.mem)
+  have order := adm.order
+  have reg := S.isSmoothToBoundary_perturbation (ν := ν) hP adm.cutoff
+    (slice.1.1.of_le (by exact_mod_cast (show 2 ≤ k by omega)))
+    (slice.2.1.of_le (by exact_mod_cast (show 3 ≤ k + 1 by omega)))
+  have state := ht.nonlinearTableState hP C hν hq hb hψ hstrain
+  have weight := (decayWeight_pos i hx).le
+  have result := P.abs_modifiedNonlinearTerm_le_of_nominal_tests D _
+    (fun m ↦ mul_nonneg (C.coefficient_nonneg m) energyThreshold_pos.le) _
+    (supported.split.continuousOn_coefficient_Icc ht.mem) hq hb _ _ _ _ state.energy_le
+    (reg 1) (reg 0) state.odd state.stream₁ state.stream_eq state.strain
+    hψ.contDiffOn (fun j ↦ ((state.contDiff₂ j).of_le (by norm_num)).contDiffOn)
+    i x (decayWeight i x) (price i x) (fun a rem whole first both hc bound energy odd stream
+      split strain ↦ by
+        simpa only [abs_mul, abs_of_nonneg weight, mul_comm (decayWeight i x)] using
+          nominal t ht.mem.1 a rem whole first both hc bound energy odd stream split strain i x hx)
+  simpa only [finiteRankPart, abs_mul, abs_of_nonneg weight, mul_comm (decayWeight i x)] using
+    result
 
 /-- **The Boussinesq forcing tables at the Euler state, relaxed by the coefficients**: under the
 hypotheses of `IsBootstrapTime.nonlinearTableState`, the pieces of the forcing that are not linear
@@ -251,55 +317,23 @@ theorem IsBootstrapTime.dominates_relax (hP : P.Spec) (C : Certificates P D B)
     {x : ℝ^2} (hx : x ∈ quadrant) :
     (B.forcing.relax q).Dominates P D.approx (S.finiteRankPart P D χ ν t)
       (residualOperator P D (S.coefficient P D χ ν) t) ψ x := by
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
-  have hS := ht.history.toIsSupportedHistory
-  have hc : ∀ m, ContinuousOn (S.coefficient P D χ ν m) (Icc 0 t) := fun m ↦
-    (hS.split.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.mem.2)
   have hq0 : 0 ≤ q := zero_le_one.trans hq
   -- the facts of the nonlinear tables at the Euler state, with the inputs and tables relaxed by `q`
   have St := ht.nonlinearTableState hP C hν hq hb hψ hstrain
-  have I := (C.nonlinearTableInputs hP).relax q
+  have I := C.nonlinearTableInputs.relax q
   have L := C.nonlinearTables_relax hq
-  have hnn := C.forcing_nonneg x hx
-  -- the five families of the forcing budget: the Poisson error, the transport ratio, the
-  -- strain-free gradient, the nonlinearity of `Ŵ₂` and the local residual operator
-  refine ⟨fun f ↦ ?_, St.abs_transportRatio_le hP I L hx,
+  -- the six families of the forcing budget: the Poisson error, the transport ratio, the
+  -- strain-free ratio, the strain-free gradient, the nonlinearity of `Ŵ₂` and the local residual
+  -- operator
+  refine ⟨fun f ↦ ?_, St.abs_transportRatio_le hP I L hx, St.abs_strainFreeRatio_le hP I L hx,
     ⟨St.abs_strainFreeGradient_le hP I L 0 hx, St.abs_strainFreeGradient_le hP I L 1 hx,
       St.abs_strainFreeGradient_le hP I L 2 hx⟩, fun i ↦ ?_, fun i ↦ ?_⟩
   -- the velocity remainder of the Poisson error: a table of the profile, not of the split
-  · have h1 := hP.supWeight_remainder_poissonErrorRemainder_le C.velocity C.residual
-      C.poissonError f hx
-    exact (ENNReal.ofReal_le_ofReal_iff (hnn.2.1 f)).1 (h1.trans (C.poissonVelocity_ge f x hx))
-  · exact P.finiteRankNonlinear_le (C.finiteRankNonlinear_relax hq) hx (St.abs_modifiedStrain_le hP)
-      ⟨St.abs_strainFreeGradient_le hP I L 0 hx, St.abs_strainFreeGradient_le hP I L 1 hx,
-        St.abs_strainFreeGradient_le hP I L 2 hx⟩
-      ⟨⟨St.abs_strainFreeVelocity_le hP I L 0 hx, St.abs_strainFreeVelocity_le hP I L 1 hx⟩,
-        fun j ↦ St.range_le j x hx, fun j l ↦ St.rangeDeriv_le j l x hx,
-        fun j ↦ St.strainFlow_le j x hx⟩ i
+  · exact C.poissonVelocity_ge f x hx
+  · exact ht.finiteRankNonlinear_of_nominalPrice hP C hν hq hb hψ hstrain
+      (C.hasNominalFiniteRankPrice hP) i hx
   -- the local residual operator: its envelope times `q`, from the bounds of the coefficients
-  · have h1 := R.enorm_iteratedFDeriv_localResidualOperator_le_of_certificates hP
-      (fun m k j ↦ (hfield m k j).contDiffOn) C.spaceTime C.localEvolution ht.mem.1 hb hc 0 i hx
-    rw [show ((0 : Fin 3) : ℕ) = 0 from rfl, ← ofReal_norm, norm_iteratedFDeriv_zero,
-      Real.norm_eq_abs] at h1
-    have e : ∀ m, ENNReal.ofReal (q * (B.spaceTime.coefficient m * energyThreshold)) =
-        ENNReal.ofReal q * ENNReal.ofReal (B.spaceTime.coefficient m * energyThreshold) :=
-      fun m ↦ ENNReal.ofReal_mul hq0
-    simp only [e, mul_assoc] at h1
-    rw [← Finset.mul_sum] at h1
-    have h2 : ENNReal.ofReal (|(P.localResidualOperator
-        (residualOperator P D (S.coefficient P D χ ν) t)
-        (S.finiteRankPart P D χ ν t)).component i x| * decayWeight i x) ≤
-        ENNReal.ofReal q * (ENNReal.ofReal (decayWeight i x) * B.residualOperatorEnvelope i x) := by
-      rw [mul_comm, ENNReal.ofReal_mul (decayWeight_pos i hx).le]
-      calc ENNReal.ofReal (decayWeight i x) * ENNReal.ofReal |(P.localResidualOperator
-            (residualOperator P D (S.coefficient P D χ ν) t)
-            (S.finiteRankPart P D χ ν t)).component i x|
-          ≤ ENNReal.ofReal (decayWeight i x) * (ENNReal.ofReal q *
-              B.residualOperatorEnvelope i x) := mul_le_mul' le_rfl h1
-        _ = _ := by ring
-    have h3 := h2.trans (mul_le_mul' le_rfl (C.residualOperator_ge i x hx))
-    rw [← ENNReal.ofReal_mul hq0] at h3
-    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hq0 (hnn.2.2.2.2.1 i).2)).1 h3
+  · exact ht.abs_localResidualOperator_mul_decayWeight_le hP C hq0 hb i hx
 
 /-- **The nonlinear Hölder pieces at the Euler state within the relaxed tables**: under the
 hypotheses of `IsBootstrapTime.nonlinearTableState`, at an ordered pair of distinct points of the
@@ -319,61 +353,25 @@ theorem IsBootstrapTime.holderDominates_relax (hP : P.Spec) (C : Certificates P 
       G.component k z * holderWeight k z| ≤ energyThreshold)
     (hVx : ∀ k, |G.component k x * holderWeight k x| ≤ holderValue k x)
     (hVz : ∀ k, |G.component k z * holderWeight k z| ≤ holderValue k z) :
-    (B.nonlinearHolder.relax q).Dominates (P.modifiedVelocity ψ) (P.modifiedStrain ψ) G
+    ((B.nonlinearHolder P).relax q).Dominates (P.modifiedVelocity ψ) (P.modifiedStrain ψ) G
       (S.finiteRankPart P D χ ν t) ((P.localResidual D.approx).component j)
       ((P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
         (S.finiteRankPart P D χ ν t)).component j) j x z := by
-  obtain ⟨R, hfield, -, -, -⟩ := C.separated.exists_separated
+  obtain ⟨R, hfield, -, -, -, -, -⟩ := C.separated.exists_numericalSeparated
   have hS := ht.history.toIsSupportedHistory
   have hc : ∀ m, ContinuousOn (S.coefficient P D χ ν m) (Icc 0 t) := fun m ↦
     (hS.split.continuousOn_coefficient m).mono (Icc_subset_Icc_right ht.mem.2)
-  have hq0 : 0 ≤ q := zero_le_one.trans hq
-  have hμ : (0 : ℝ) ≤ holderScale j := by fin_cases j <;> norm_num [holderScale]
   have St := ht.nonlinearTableState hP C hν hq hb hψ hstrain
-  have I := (C.nonlinearTableInputs hP).relax q
+  have I := C.nonlinearTableInputs.relax q
   have L := C.nonlinearTables_relax hq
   refine ⟨(St.holderTransport_le_of_bounds hP I L j hx hz hxz hne (hH j) (hVx j) (hVz j)).trans
       (L.holderTransport_ge j x hx z hz hxz hne),
     (St.holderStretch_le_of_bounds hP I L j hx hz hxz hne hH hVz).trans
       (L.holderStretch_ge j x hx z hz hxz hne),
     (St.holderFiniteRank_le hP I L j hx hz hxz hne).trans
-      (L.holderFiniteRank_ge j x hx z hz hxz hne), ?_, ?_, ?_⟩
-  · -- the local residual of the profile, unchanged
-    have h1 := P.holderScale_mul_abs_localResidual_sub_le C.residual j hx hz
-    rw [abs_mul, abs_of_nonneg (holderGap_nonneg j _)] at h1
-    calc _ = (holderScale j : ℝ) * (|(P.localResidual D.approx).component j x *
-          holderWeight j x - (P.localResidual D.approx).component j z * holderWeight j z| *
-          holderGap j (x - z)) := by ring
-      _ ≤ _ := h1
-      _ ≤ _ := C.holderLocalResidual_ge j x hx z hz hxz hne
-  · -- the local residual operator, linear in the coefficients
-    set F := (P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
-      (S.finiteRankPart P D χ ν t)).component j
-    have h1 := R.modeNorm_localResidualOperator_le hP (fun m k j ↦ (hfield m k j).contDiffOn)
-      C.spaceTime C.localEvolution ht.mem.1 hb hc 2 j
-    have e : ∀ m, ENNReal.ofReal (q * (B.spaceTime.coefficient m * energyThreshold)) =
-        ENNReal.ofReal q * ENNReal.ofReal (B.spaceTime.coefficient m * energyThreshold) :=
-      fun m ↦ ENNReal.ofReal_mul hq0
-    simp only [e, mul_assoc] at h1
-    rw [← Finset.mul_sum] at h1
-    have h2 := HolderSpace.edist_mul_le_weightedSeminorm (g := holderGap j)
-      (f := fun y ↦ F y * holderWeight j y) hx hz
-    rw [edist_dist, Real.dist_eq, ← ENNReal.ofReal_mul (abs_nonneg _)] at h2
-    have hR := C.holderResidualOperator_ge j x hx z hz hxz hne
-    have h3 : ENNReal.ofReal ((holderScale j : ℝ) * holderGap j (x - z) *
-        |F x * holderWeight j x - F z * holderWeight j z|) ≤
-        ENNReal.ofReal (q * B.nonlinearHolder.residualOperator j x z) := by
-      rw [mul_assoc, ENNReal.ofReal_mul hμ, mul_comm (holderGap j (x - z)),
-        ENNReal.ofReal_mul hq0]
-      calc ENNReal.ofReal (holderScale j) *
-            ENNReal.ofReal (|F x * holderWeight j x - F z * holderWeight j z| *
-              holderGap j (x - z))
-          ≤ ENNReal.ofReal (holderScale j) * (ENNReal.ofReal q * B.residualOperatorBound 2 j) :=
-            mul_le_mul' le_rfl (h2.trans h1)
-        _ = ENNReal.ofReal q * (ENNReal.ofReal (holderScale j) * B.residualOperatorBound 2 j) := by
-            ring
-        _ ≤ _ := mul_le_mul' le_rfl hR.1
-    exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hq0 hR.2)).1 h3
+      (L.holderFiniteRank_ge j x hx z hz hxz hne), ?_, ?_⟩
+  · exact R.residualPair_le_of_certificates hP C (fun m k j ↦ (hfield m k j).contDiffOn)
+      ht.mem.1 hq hc hb j hx hz hxz hne
   · -- the increments of the combined velocity
     obtain ⟨h₀, h₁⟩ := St.abs_modifiedVelocity_sub_le hP I L hx hz hxz hne
     exact ⟨h₀.trans (L.velocityIncrement_ge x hx z hz hxz hne 0),
@@ -404,6 +402,73 @@ theorem IsBootstrapTime.streamStrain_eq (hP : P.Spec) (C : Certificates P D B)
   exact (hS.isComparisonPoint hP C hν ht.mem (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hE) hψ
     hy₀ hcy.ne).perturbationStrain
 
+/-- Relaxed nonlinear rows for the actual Euler state in either table order. Vorticity needs
+no restriction on the radii of the endpoints; the other components use their inner values. -/
+theorem IsBootstrapTime.holderPairDominates_relax (hP : P.Spec)
+    (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) (hν : 0 < ν) {r : ℝ}
+    (hr : 1 ≤ r)
+    (hb : ∀ m, ∀ s ∈ Icc 0 t,
+      |S.coefficient P D χ ν m s| ≤ r * (B.spaceTime.coefficient m * energyThreshold))
+    {ψ : ℝ^2 → ℝ}
+    (hψ : IsHalfPlaneStream (S.perturbation P χ ν t).omega ψ) {j : Fin 3} {q : ℝ^2 × ℝ^2}
+    (hq : q ∈ (EnergyComponent.holder j).domain) (hj : j = 0 ∨ ‖q.1‖ < ν / 2 ∧ ‖q.2‖ < ν / 2) :
+    ∀ p ∈ ({(q.1, q.2), (q.2, q.1)} : Set (ℝ^2 × ℝ^2)), p.1 0 ≤ p.2 0 →
+      ((B.nonlinearHolder P).relax r).Dominates (P.modifiedVelocity ψ) (P.modifiedStrain ψ)
+        (S.remainder t) (S.finiteRankPart P D χ ν t) ((P.localResidual D.approx).component j)
+        ((P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
+          (S.finiteRankPart P D χ ν t)).component j) j p.1 p.2 := by
+  obtain ⟨hx, hz, hxz⟩ := hq
+  have hE0 := energyThreshold_pos.le
+  have hE := ht.energy_le ⟨ht.mem.1, le_rfl⟩
+  have hstrain := ht.streamStrain_eq hP C hν hψ
+  -- the pair bounds of `W₁` and of `(ω₁, η₁, 0)` from `E_{4,m}`
+  have hH₁ : ∀ {a c : ℝ^2}, a ∈ quadrant → c ∈ quadrant → ∀ k,
+      holderFactor k a c * |(S.remainder t).component k a * holderWeight k a -
+        (S.remainder t).component k c * holderWeight k c| ≤ energyThreshold := by
+    intro a c ha hc' k
+    have h := holderScale_mul_abs_sub_le hE0 k
+      ((holderScale_mul_weightedHolder_le_modifiedEnergy₄ ν _ _ k).trans hE) ha hc'
+    calc holderFactor k a c * |(S.remainder t).component k a * holderWeight k a -
+          (S.remainder t).component k c * holderWeight k c| =
+        (holderScale k : ℝ) * (|(S.remainder t).component k a * holderWeight k a -
+          (S.remainder t).component k c * holderWeight k c| * holderGap k (a - c)) := by
+          simp only [holderFactor]; ring
+      _ ≤ _ := h
+  have hV₁ : ∀ {y : ℝ^2}, y ∈ quadrant → ∀ k, (k = 2 → ‖y‖ < ν / 2) →
+      |(S.remainder t).component k y * holderWeight k y| ≤ holderValue k y := fun hy k hk ↦
+    have h := abs_mul_weight_le_of_modifiedEnergy₄ hE0 hE hy k hk
+    abs_mul_holderWeight_le_holderValue k hy h.1 h.2
+  have hval0 : ∀ k {y : ℝ^2}, y ∈ quadrant → 0 ≤ holderValue k y := fun k y hy ↦
+    mul_nonneg (div_nonneg (holderWeight_pos k (ne_zero_of_mem_quadrant hy)).le
+      ((decayWeight_pos k hy).le.trans (le_max_left _ _))) hE0
+  intro p hp hord
+  have hpq : p.1 ∈ quadrant ∧ p.2 ∈ quadrant ∧ p.1 ≠ p.2 ∧
+      (j ≠ 0 → ‖p.1‖ < ν / 2 ∧ ‖p.2‖ < ν / 2) := by
+    rcases hp with rfl | rfl
+    · exact ⟨hx, hz, hxz, fun h0 ↦ hj.resolve_left h0⟩
+    · exact ⟨hz, hx, hxz.symm, fun h0 ↦ (hj.resolve_left h0).symm⟩
+  obtain ⟨ha, hc', hne, hin⟩ := hpq
+  by_cases hj0 : j = 0
+  · subst hj0
+    -- the vorticity pieces read only `ω₁`: use `(ω₁, η₁, 0)`
+    have hD := ht.holderDominates_relax hP C hν hr hb hψ hstrain (G := (S.remainder t).withoutXi)
+      0 ha hc' hord hne (fun k ↦ ?_) (fun k ↦ ?_) (fun k ↦ ?_)
+    · obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hD
+      exact ⟨h1, h2, h3, h4, h5, h6⟩
+    all_goals fin_cases k
+    · exact hH₁ ha hc' 0
+    · exact hH₁ ha hc' 1
+    · simp [PerturbationState.withoutXi, PerturbationState.component, hE0]
+    · exact hV₁ ha 0 fun h ↦ absurd h (by decide)
+    · exact hV₁ ha 1 fun h ↦ absurd h (by decide)
+    · simpa [PerturbationState.withoutXi, PerturbationState.component] using hval0 2 ha
+    · exact hV₁ hc' 0 fun h ↦ absurd h (by decide)
+    · exact hV₁ hc' 1 fun h ↦ absurd h (by decide)
+    · simpa [PerturbationState.withoutXi, PerturbationState.component] using hval0 2 hc'
+  · obtain ⟨haν, hcν⟩ := hin hj0
+    exact ht.holderDominates_relax hP C hν hr hb hψ hstrain j ha hc' hord hne (hH₁ ha hc')
+      (fun k ↦ hV₁ ha k fun _ ↦ haν) (fun k ↦ hV₁ hc' k fun _ ↦ hcν)
+
 /-- **The Boussinesq two-point estimate (D.16) at the Euler state with relaxed tables**: under the
 hypotheses of `IsBootstrapTime.nonlinearTableState` with the factor `r`, for a half-plane stream
 `ψ₁` of `ω₁`, on the pairs controlled by the modified energy (the vorticity component at every
@@ -427,64 +492,12 @@ theorem IsBootstrapTime.holderScale_mul_abs_planarForcing_le_relax (hP : P.Spec)
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hE := ht.energy_le ⟨ht.mem.1, le_rfl⟩
   obtain ⟨hodd, -, -⟩ := hS.exists_isHalfPlaneStream hP C hν ht.mem hE
-  have hstrain := ht.streamStrain_eq hP C hν hψ
   have hc := isHolderPairControlled_of_modifiedEnergy₄ hE0 hE hx hz hj
   have hHol := (holderScale_mul_weightedHolder_le_modifiedEnergy₄ ν _ _ j).trans hE
   have hlin : HolderLinearCertificates P D.approx B.velocity
       (B.stability.scaleNonlinear (r ^ 2)) :=
     ⟨C.holderLinear.gamma_le, C.holderLinear.linear_le⟩
-  -- the pair bounds of `W₁` and of `(ω₁, η₁, 0)` from `E_{4,m}`
-  have hH₁ : ∀ {a c : ℝ^2}, a ∈ quadrant → c ∈ quadrant → ∀ k,
-      holderFactor k a c * |(S.remainder t).component k a * holderWeight k a -
-        (S.remainder t).component k c * holderWeight k c| ≤ energyThreshold := by
-    intro a c ha hc' k
-    have h := holderScale_mul_abs_sub_le hE0 k
-      ((holderScale_mul_weightedHolder_le_modifiedEnergy₄ ν _ _ k).trans hE) ha hc'
-    calc holderFactor k a c * |(S.remainder t).component k a * holderWeight k a -
-          (S.remainder t).component k c * holderWeight k c| =
-        (holderScale k : ℝ) * (|(S.remainder t).component k a * holderWeight k a -
-          (S.remainder t).component k c * holderWeight k c| * holderGap k (a - c)) := by
-          simp only [holderFactor]; ring
-      _ ≤ _ := h
-  have hV₁ : ∀ {y : ℝ^2}, y ∈ quadrant → ∀ k, (k = 2 → ‖y‖ < ν / 2) →
-      |(S.remainder t).component k y * holderWeight k y| ≤ holderValue k y := fun hy k hk ↦
-    have h := abs_mul_weight_le_of_modifiedEnergy₄ hE0 hE hy k hk
-    abs_mul_holderWeight_le_holderValue k hy h.1 h.2
-  have hval0 : ∀ k {y : ℝ^2}, y ∈ quadrant → 0 ≤ holderValue k y := fun k y hy ↦
-    mul_nonneg (div_nonneg (holderWeight_pos k (ne_zero_of_mem_quadrant hy)).le
-      ((decayWeight_pos k hy).le.trans (le_max_left _ _))) hE0
-  have hd : ∀ p ∈ ({(q.1, q.2), (q.2, q.1)} : Set (ℝ^2 × ℝ^2)), p.1 0 ≤ p.2 0 →
-      (B.nonlinearHolder.relax r).Dominates (P.modifiedVelocity ψ) (P.modifiedStrain ψ)
-        (S.remainder t) (S.finiteRankPart P D χ ν t) ((P.localResidual D.approx).component j)
-        ((P.localResidualOperator (residualOperator P D (S.coefficient P D χ ν) t)
-          (S.finiteRankPart P D χ ν t)).component j) j p.1 p.2 := by
-    intro p hp hord
-    have hpq : p.1 ∈ quadrant ∧ p.2 ∈ quadrant ∧ p.1 ≠ p.2 ∧
-        (j ≠ 0 → ‖p.1‖ < ν / 2 ∧ ‖p.2‖ < ν / 2) := by
-      rcases hp with rfl | rfl
-      · exact ⟨hx, hz, hxz, fun h0 ↦ hj.resolve_left h0⟩
-      · exact ⟨hz, hx, hxz.symm, fun h0 ↦ (hj.resolve_left h0).symm⟩
-    obtain ⟨ha, hc', hne, hin⟩ := hpq
-    by_cases hj0 : j = 0
-    · subst hj0
-      -- the vorticity pieces read only `ω₁`: use `(ω₁, η₁, 0)`
-      have hD := ht.holderDominates_relax hP C hν hr hb hψ hstrain (G := (S.remainder t).withoutXi)
-        0 ha hc' hord hne (fun k ↦ ?_) (fun k ↦ ?_) (fun k ↦ ?_)
-      · obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hD
-        exact ⟨h1, h2, h3, h4, h5, h6⟩
-      all_goals fin_cases k
-      · exact hH₁ ha hc' 0
-      · exact hH₁ ha hc' 1
-      · simp [PerturbationState.withoutXi, PerturbationState.component, hE0]
-      · exact hV₁ ha 0 fun h ↦ absurd h (by decide)
-      · exact hV₁ ha 1 fun h ↦ absurd h (by decide)
-      · simpa [PerturbationState.withoutXi, PerturbationState.component] using hval0 2 ha
-      · exact hV₁ hc' 0 fun h ↦ absurd h (by decide)
-      · exact hV₁ hc' 1 fun h ↦ absurd h (by decide)
-      · simpa [PerturbationState.withoutXi, PerturbationState.component] using hval0 2 hc'
-    · obtain ⟨haν, hcν⟩ := hin hj0
-      exact ht.holderDominates_relax hP C hν hr hb hψ hstrain j ha hc' hord hne (hH₁ ha hc')
-        (fun k ↦ hV₁ ha k fun _ ↦ haν) (fun k ↦ hV₁ hc' k fun _ ↦ hcν)
+  have hd := ht.holderPairDominates_relax hP C hν hr hb hψ ⟨hx, hz, hxz⟩ hj
   have h := P.holderScale_mul_abs_holderForcing_le (b := B.stability.scaleNonlinear (r ^ 2))
     C.velocity hlin hodd hψ₁ hc (U := P.modifiedVelocityField ψ)
     (R := fun y ↦ S.planarTendency P D χ ν ψ₁ ψ j y t) ?_ hx hz hxz
@@ -565,7 +578,7 @@ theorem exists_twoPointPlanar (hP : P.Spec) (C : Certificates P D B) {χ : ℝ �
   have hr2 : 1 ≤ (1 + K₁ * δ) ^ 2 := one_le_pow₀ hr
   have h1 := ht.holderScale_mul_abs_planarForcing_le_relax hP C hν0 hr (hK ν hν δ hδ S t ht) hψ₁
     hψ hq hj
-  have h2 := C.componentBudget_scaleNonlinear_le_add (.holder j) hq t hr2
+  have h2 := C.componentBudget_scaleNonlinear_le_add hP (.holder j) hq t hr2
   have h3 : ((1 + K₁ * δ) ^ 2 - 1) * P.budgetBound D B ≤
       (2 * K₁ + K₁ ^ 2) * P.budgetBound D B * (δ + ν ^ (-γ)) := by
     have hνγ : 0 ≤ ν ^ (-γ) := (Real.rpow_pos_of_pos hν0 _).le

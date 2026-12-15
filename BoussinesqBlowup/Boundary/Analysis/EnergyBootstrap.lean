@@ -23,7 +23,7 @@ of the outline, the energy; question `bb-steps`)
 ## The idea
 
 Chen and Hou close their nonlinear estimate by applying Part I, Lemma A.2 to the energy `E₄` of
-Part I (5.80), the maximum of sixteen weighted quantities:
+Part I (5.81), the maximum of sixteen weighted quantities:
 
 * `‖ω₁ φ₁‖`, `‖η₁ φ₂‖`, `‖ξ₁ φ₃‖` (decaying weights, (D.4));
 * `τ₁⁻¹ √2 ‖ω₁ φ₄‖` (the axis weight, (D.6));
@@ -92,7 +92,7 @@ differential form) are proved for the modified system in `Stability/`.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.80), (5.121)-(5.124),
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.81), (5.122)-(5.125),
   Lemma 2.4 and Lemma A.2.
 -/
 
@@ -105,7 +105,7 @@ open scoped ENNReal NNReal
 
 namespace Boussinesq.BoundaryBlowup
 
-/-- The sixteen weighted quantities whose maximum is the energy `E₄` of Part I (5.80): the
+/-- The sixteen weighted quantities whose maximum is the energy `E₄` of Part I (5.81): the
 decaying-weight norms, the axis-weight norm, the Hölder seminorms, the growing-weight norms and
 the six scalar functionals. -/
 inductive EnergyComponent where

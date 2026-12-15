@@ -11,6 +11,7 @@ public import EulerBlowup.Boundary.Stability.ResidualFarTerms
 public import PDE.Analysis.Calculus.Taylor.StarVanishing
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 import PDE.Analysis.Calculus.PowerBounds
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # Factors of the expansion of the profile velocity near the origin

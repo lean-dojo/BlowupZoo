@@ -20,7 +20,7 @@ and the coefficients and exponents of the weights? (question `bb-assumed`)
 ## The idea
 
 These are the weights, the energy couplings and the bootstrap threshold of Chen and Hou, Part I,
-Appendix C.1, equations (C.1)-(C.5) and (C.9), and equation (5.121). Every parameter is the
+Appendix C.1, equations (C.1)-(C.5) and (C.9), and equation (5.122). Every parameter is the
 decimal number printed in the paper, as a rational number. The footnote to (C.1a) says that the
 computations of the authors use the double-precision values of these parameters, which can
 differ from the printed values by the machine precision; the definitions here are the printed
@@ -35,8 +35,8 @@ profile are not part of this module.
 * `holderWeightCoeff`, `holderWeightExponent`, `holderGapCoeff`, `decayCoeff`, `decayExponent`,
   `growCoeff`, `growWeightExponent`, `growExponent`: the coefficients and exponents of the
   weights (C.1)-(C.4) (definitions).
-* `odeCutoffScale`, `nonlinearCutoffScale`: the cutoff parameters `ν₃₁, ν₃₂` and `(2, 10)`
-  (definitions).
+* `odeCutoffScale`, `nonlinearCutoffScale`, `modeErrorCutoffScale`: the cutoff parameters
+  `ν₃₁, ν₃₂`, `(2, 10)` and `(1/3, 3/2)` (definitions).
 
 ## Relations
 
@@ -54,7 +54,7 @@ library are proved for these values, not for other choices of the weights.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Appendix C.1.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Appendix C.1.
 -/
 
 @[expose] public section
@@ -63,7 +63,7 @@ namespace Boussinesq.BoundaryBlowup
 
 set_option linter.missingDocs true
 
-/-- The bootstrap threshold `E_* = 5 · 10⁻⁶` of Part I (5.121) and Theorems 3 and 4. -/
+/-- The bootstrap threshold `E_* = 5 · 10⁻⁶` of Part I (5.122) and Theorems 3 and 4. -/
 def energyThreshold : ℚ := 5 / 1000000
 
 /-- The coupling `τ₁ = 5` between the weighted sup norms and the Hölder seminorms, Part I
@@ -80,27 +80,27 @@ def holderScale : Fin 3 → ℚ :=
 def growScale : Fin 3 → ℚ :=
   ![23 / 100 * (65 / 1000), 23 / 100, 23 / 100]
 
-/-- The scales of the six scalar functionals of `E₄`, Part I (5.80) and (C.5):
-`(μ₅₁, μ₅₂, μ₆, μ₆₂, μ₇, μ₈) = (61, 15, 61, 35.88, 9.5, 4.5)`, dividing in turn
+/-- The scales of the six scalar functionals of `E₄`, Part I (5.81) and (C.5):
+`(μ₅₁, μ₅₂, μ₆, μ₆₂, μ₇, μ₈) = (61.6, 15, 61, 35.88, 9.5, 4.5)`, dividing in turn
 `c_ω(ω₁ χ_ode)`, `c_ω(η₁ χ_ode)`, `c_ω(ω)`, `c_ω(η₁)`, `θ_xxy(0)` and `ω_xy(0)`. -/
 def scalarScale : Fin 6 → ℚ :=
-  ![61, 15, 61, 3588 / 100, 95 / 10, 45 / 10]
+  ![308 / 5, 15, 61, 3588 / 100, 95 / 10, 45 / 10]
 
-/-- The constant `μ₅ = 76` of the bound `|c_ω(ω₁)| < μ₅ E₄`, Part I (5.81) and (C.5). -/
+/-- The constant `μ₅ = 76` of the bound `|c_ω(ω₁)| < μ₅ E₄`, Part I (5.82) and (C.5). -/
 def vorticityStrainScale : ℚ := 76
 
-/-- The coefficients of the Hölder weights `ψ₁ = |x|⁻² + 0.5 |x|⁻¹ + 0.2 |x|^(-1/6)` and
-`ψ₂ = ψ₃ = 0.46 |x|^(-5/2) + 0.245 |x|⁻¹ + 0.3 |x|^(-1/2) + 0.112 |x|^(1/6)`, Part I (C.1a). The
-first row lists the three coefficients of `ψ₁` followed by a zero. -/
+/-- The coefficients of the Hölder weights `ψ₁ = |x|⁻² + 0.5 |x|^(-1/2) + 0.2 |x|^(-1/6)` and
+`ψ₂ = ψ₃ = 0.46 |x|^(-5/2) + 0.245 |x|⁻¹ + 0.3 |x|^(-1/2) + 0.112 |x|^(1/6)`, Part I (C.1a) and
+(5.9). The first row lists the three coefficients of `ψ₁` followed by a zero. -/
 def holderWeightCoeff : Fin 3 → Fin 4 → ℚ :=
   ![![1, 1 / 2, 1 / 5, 0],
     ![46 / 100, 245 / 1000, 3 / 10, 112 / 1000],
     ![46 / 100, 245 / 1000, 3 / 10, 112 / 1000]]
 
-/-- The exponents of the four terms of `ψ_i`, matching `holderWeightCoeff`: `(-2, -1, -1/6)` for
-`ψ₁` (the unused fourth exponent is zero) and `(-5/2, -1, -1/2, 1/6)` for `ψ₂ = ψ₃`. -/
+/-- The exponents of the four terms of `ψ_i`, matching `holderWeightCoeff`: `(-2, -1/2, -1/6)`
+for `ψ₁` (the unused fourth exponent is zero) and `(-5/2, -1, -1/2, 1/6)` for `ψ₂ = ψ₃`. -/
 def holderWeightExponent : Fin 3 → Fin 4 → ℚ :=
-  ![![-2, -1, -1 / 6, 0],
+  ![![-2, -1 / 2, -1 / 6, 0],
     ![-5 / 2, -1, -1 / 2, 1 / 6],
     ![-5 / 2, -1, -1 / 2, 1 / 6]]
 
@@ -158,5 +158,9 @@ def odeCutoffScale : Fin 2 → ℚ := ![80, 1200]
 
 /-- The parameters `(ν₁, ν₂) = (2, 10)` of the one-dimensional factors of `χ_NF`, Part I (C.9b). -/
 def nonlinearCutoffScale : Fin 2 → ℚ := ![2, 10]
+
+/-- The parameters `(1/3, 3/2)` of the one-dimensional factors `κ_* = κ(·; 1/3, 3/2)` of the
+cutoff `χ_ε̂ = κ_*(x₁) κ_*(x₂)` of the Poisson errors of the modes, Part I (C.7) and (C.9a). -/
+def modeErrorCutoffScale : Fin 2 → ℚ := ![1 / 3, 3 / 2]
 
 end Boussinesq.BoundaryBlowup

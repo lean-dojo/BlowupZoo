@@ -69,7 +69,7 @@ split they are proved in `Stability/StrainRegularity.lean`. The constants are no
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Section 5.6 and Appendix D.1.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Section 5.6 and Appendix D.1.
 -/
 
 @[expose] public noncomputable section

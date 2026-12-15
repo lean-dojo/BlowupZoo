@@ -29,7 +29,7 @@ equations of the strain scalars; question `bb-steps`).
 ## The idea
 
 Along a split of an admissible history the right time derivative of `W₁ⱼ` at `(τ, x)` is the
-modified tendency of (5.103) (`FrozenProfile.modifiedTendency`). On every compact interval of
+modified tendency of (5.104) (`FrozenProfile.modifiedTendency`). On every compact interval of
 positive times below the horizon it vanishes outside a fixed disc (outside the support of the
 solution and the box of the modes, `W₁ = -W̄` does not change in time) and, for the vorticity and
 the horizontal temperature gradient, it is `O(x₁)` near the axis with one constant: it is the
@@ -87,7 +87,7 @@ only. The component `ξ` is not treated near the axis.
 ## Reference
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.103) and Lemma 4.7.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.104) and Lemma 4.7.
 -/
 
 @[expose] public noncomputable section

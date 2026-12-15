@@ -45,7 +45,7 @@ and Hou, Part I, Sections 6.4.4-6.4.9):
 * `planarTables`: at the planar state of the Euler split (the finite-rank part with the Euler
   coefficients, its residual operator and a half-plane stream of the perturbation vorticity) the
   four state-dependent tables of the Boussinesq forcing budget dominate after scaling by
-  `1 + K σ` (`ForcingBudget.scaleState`): the Euler coefficients exceed the group bounds (5.88)
+  `1 + K σ` (`ForcingBudget.scaleState`): the Euler coefficients exceed the group bounds (5.89)
   by `O(δ)` relative to them, and the tables are at most quadratic in the coefficient envelopes.
 
 The vorticity components of the jet-corrected residual difference, of the jet-corrected operator
@@ -70,8 +70,8 @@ from its two near-origin halves (`InnerComparisons.exists_finiteRankVelocity_of_
 `finiteRankVelocityAxis` from `finiteRankVelocity` with a larger constant
 (`exists_finiteRankVelocityAxis`, both in `FiniteRankVelocityComparison.lean`), and
 `planarTables` is `exists_planarTables` (`PlanarTables.lean`). `exists_onePointComparisons`
-(`InnerInputs.lean`) builds the structure with a common constant for `γ ≤ 1/32`, from `P.Spec`,
-the bundle and the vorticity budgets of the modes.
+(`InnerInputs.lean`) builds the structure with a common constant for `γ ≤ 1/32`, from `P.Spec`
+and the bundle.
 
 `InnerComparisons.activeBounds` (`OnePointBounds.lean`) uses the structure for the active
 bounds of the seven components, and `TwoPointTendency.lean` uses the fields
@@ -80,13 +80,13 @@ bounds of the seven components, and `TwoPointTendency.lean` uses the fields
 ## What stays open
 
 Nothing is proved in this module: it has one definition. The structure has an instance for
-every profile with `P.Spec`, the bundle and the vorticity budgets of the modes
-(`exists_onePointComparisons`); the constant `K` and the threshold `ν₁` are not computed.
+every profile with `P.Spec` and the bundle (`exists_onePointComparisons`); the constant `K` and the
+threshold `ν₁` are not computed.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, Sections 6.4.4-6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, Sections 6.4.4-6.4.9.
 -/
 
 @[expose] public noncomputable section

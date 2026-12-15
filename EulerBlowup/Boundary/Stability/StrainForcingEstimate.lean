@@ -31,11 +31,11 @@ forcings `G^E_ω = ∂ₜ⁺ω₁ - c̄_ω^N ω₁ - η₁`, `G^E_η = ∂ₜ⁺
 budgets `Γ_k + N_k` up to `μ_k K (δ + ν^{-γ})`. This module proves the bounds from two inputs.
 
 * **The Boussinesq strain forcing at the Euler state.** The forcings `G^B_j` of the modified
-  system (5.103) at the Euler state (the Euler `W₁`, `Ŵ₂` and residual operator, the planar
+  system (5.104) at the Euler state (the Euler `W₁`, `Ŵ₂` and residual operator, the planar
   velocity of a half-plane stream `ψ` of `ω`) satisfy the Boussinesq estimate of Part I,
   Appendix D.1 with the forcing tables relaxed by the coefficients, `q = 1 + K₁ δ`: the
-  nonlinear budget grows to `q² N_k` (`StrainCertificates.nonlinear_relax_le`), the linear
-  budget does not change. The energy enters through the vorticity part `(ω₁, 0, 0)` and the
+  joint budget grows to `q² (Γ_k + N_k)` (`StrainBounds.joint_relax_le`); the underlying
+  linear density does not change. The energy enters through the vorticity part `(ω₁, 0, 0)` and the
   scalar part, both controlled by `E_{4,m}`. For `η₁` the component `ξ₁` enters `G^B_η` only
   through `-(v̄^N_x + V_x) ξ₁`; inside `|x| = ν/2` it has the Boussinesq bound
   `|ξ₁| ≤ E_*/φ_{M,3}`, beyond only the far bound `|ξ₁| ≤ E_*/(p₆₅ |x|^{1/7})` of `E_{4,m}`.
@@ -59,7 +59,7 @@ vanishes beyond `2 S(t)`, is `O(y₀)` inside and has a bounded gradient there, 
   `ν₁ ≥ 1`, for `γ ≤ 1/14`, from the profile (`P.Spec`), the bundle `Certificates P D B` and
   the comparison with its convergence (all profiles, data and budgets with these hypotheses).
 * `SplitHistory.IsBootstrapTime.abs_strainPairing_strainForcing_le`: the Euler strain forcings
-  within `Γ_k + a² N_k`, the comparison and the far tail of `ξ₁`, at a bootstrap time of
+  within `a² (Γ_k + N_k)`, the comparison and the far tail of `ξ₁`, at a bootstrap time of
   `(0, T₀)`.
 * `SplitHistory.IsBootstrapTime.abs_strainPairing_strainForcing_zero_le`,
   `SplitHistory.IsBootstrapTime.abs_strainPairing_strainForcing_one_le`: the Boussinesq
@@ -92,7 +92,7 @@ coefficient bound `exists_abs_coefficient_le_mul` (`PlanarTables.lean`). The Bou
 estimate and its conditions `FrozenProfile.IsStrainRegular` are in
 `BoussinesqBlowup/Boundary/Stability/StrainForcing.lean`, the relaxation of the budgets in
 `BoussinesqBlowup/Boundary/Stability/RelaxedTables.lean`, and
-`Certificates.strainNonlinear_le_mul_budgetBound` in
+`FrozenProfile.strainTotal_le_mul_budgetBound` in
 `BoussinesqBlowup/Boundary/Stability/Margins.lean`.
 
 `exists_bootstrapEstimates` (`InnerInputs.lean`) applies `exists_strainForcingBounds` to the
@@ -110,7 +110,7 @@ constants `K` and `ν₁` are not computed.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (5.68), (5.78), Sections 6.4.8 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (5.68), (5.79), Sections 6.4.8 and
   6.4.9, Appendix D.1.
 -/
 
@@ -188,7 +188,7 @@ Appendix D.1 with relaxed tables: at a bootstrap time at which the coefficients 
 `|b_m| ≤ a c_m E_*` on `[0, t]`, `a ≥ 1`, for half-plane streams `ψ₁` of `ω₁` and `ψ` of `ω`, the
 weights `q = χ_ode` and `q = 1` of the vorticity (`strainComponent k = 0`), the bound
 `|c_ω(ω₁ q)| ≤ γ_k E_*` of the scalar part of the energy and the regularity of the pairings,
-`(4/π) |⟨G^B_ω, q f_*⟩| ≤ Γ_k + a² N_k`. The pointwise bounds use the vorticity part of the energy
+`(4/π) |⟨G^B_ω, q f_*⟩| ≤ a² (Γ_k + N_k)`. The pointwise bounds use the vorticity part of the energy
 and the forcing tables relaxed by `a` (`IsBootstrapTime.dominates_relax`). -/
 theorem IsBootstrapTime.abs_strainPairing_strainForcing_zero_le (hP : P.Spec)
     (C : Certificates P D B) (ht : S.IsBootstrapTime P D χ ν B ν₂ δ t) (hν : 0 < ν) {a : ℝ}
@@ -206,7 +206,7 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_zero_le (hP : P.Spec)
     4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx (S.remainder t)
         (S.perturbation P χ ν t) (S.finiteRankPart P D χ ν t)
         (residualOperator P D (S.coefficient P D χ ν) t) ψ₁ ψ 0)| ≤
-      B.scalar.strainLinear k + a ^ 2 * B.scalar.strainNonlinear k := by
+      a ^ 2 * (B.scalar.strainLinear k + B.scalar.strainNonlinear k) := by
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
   have hE := ht.energy_le ⟨ht.mem.1, le_rfl⟩
   have hE₄ := (energy₄_vorticity_le_modifiedEnergy₄ ν (S.remainder t)
@@ -224,15 +224,14 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_zero_le (hP : P.Spec)
     (contDiff_strainCutoff k).contDiffOn (P.contDiffOn_totalVelocityField hP hI.stream)
     (fun y hy ↦ P.divergence_totalVelocityField hP hI.stream hy) hI.transport hI.kernel
     hI.majorant
-  refine abs_strainPairing_le_of_split hI.forcing hI.transport hI.pairing hI.kernel
+  refine abs_strainPairing_le_of_joint_envelope hI.forcing hI.transport hI.pairing hI.kernel
     (fun y hy ↦ ?_) hibp
     (fun y hy ↦ FrozenProfile.abs_forcingIntegrand_zero_le (bf := B.forcing.relax a)
       (W₁ := ⟨(S.remainder t).omega, 0, 0⟩) C.residual C.velocityRemainder hE₃ hS.odd hS.stream hk
       hy (hD y hy))
-    (C.strain.linear_aemeasurable k) (C.strain.linear_le k)
-    (C.strain.nonlinear_relax_le C.residual C.forcing_nonneg ha k)
-    (FrozenProfile.strain_mul_pairing_le hstrain hγ) (C.strain.strainLinear_nonneg k)
-    (mul_nonneg (sq_nonneg a) (C.strain.strainNonlinear_nonneg k))
+    (C.strain.joint_relax_le C.residual C.forcing_nonneg C.strainFreeRatio_nonneg ha k)
+    (FrozenProfile.strain_mul_pairing_le hstrain hγ)
+    (mul_nonneg (sq_nonneg a) (C.strain.strainTotal_nonneg k))
   rw [P.strainForcing_zero_eq D.approx hS hy]
   simp only [Fin.castSucc_zero, PerturbationState.component_zero]
   ring
@@ -250,7 +249,7 @@ theorem abs_le_div_strainWeight_of_le {f : ℝ^2 → ℝ} {E : ℝ} (i : Fin 3) 
 /-- **The Boussinesq estimate of the `η` strain forcings at the Euler state**, Part I,
 Appendix D.1 with relaxed tables and the far field of `ξ₁`: under the hypotheses of
 `IsBootstrapTime.abs_strainPairing_strainForcing_zero_le` for the weights of `η₁`
-(`strainComponent k = 1`), `(4/π) |⟨G^B_η, q f_*⟩| ≤ Γ_k + a² N_k + (4/π) ∫ |q f_* F|`, where
+(`strainComponent k = 1`), `(4/π) |⟨G^B_η, q f_*⟩| ≤ a² (Γ_k + N_k) + (4/π) ∫ |q f_* F|`, where
 `F = (v̄^N_x + V_x) ξ₁` beyond `|x| = ν/2` is the part of the coupling of `η` to `ξ₁` where
 `E_{4,m}` controls `ξ₁` only with the far weight. Inside `|x| < ν/2` the Boussinesq bound
 `|ξ₁| ≤ E_*/φ_{M,3}` holds, and `ξ₁` enters `G^B_η` only algebraically. -/
@@ -273,7 +272,7 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_one_le (hP : P.Spec)
     4 / Real.pi * |strainPairing (strainCutoff k) (P.strainForcing D.approx (S.remainder t)
         (S.perturbation P χ ν t) (S.finiteRankPart P D χ ν t)
         (residualOperator P D (S.coefficient P D χ ν) t) ψ₁ ψ 1)| ≤
-      B.scalar.strainLinear k + a ^ 2 * B.scalar.strainNonlinear k +
+      a ^ 2 * (B.scalar.strainLinear k + B.scalar.strainNonlinear k) +
         4 / Real.pi * ∫ y in quadrant, |strainCutoff k y * strainKernel y *
           ((P.numericalVelocityDeriv 0 1 y + P.modifiedVelocity ψ .vx y) *
             (Metric.ball (0 : ℝ^2) (ν / 2))ᶜ.indicator (S.remainder t).xi y)| := by
@@ -323,16 +322,15 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_one_le (hP : P.Spec)
     (hI.forcing.add hF).congr_fun (fun y _ ↦ by simp only [Pi.add_apply]; ring)
       isOpen_quadrant.measurableSet
   have hmain : 4 / Real.pi * |strainPairing q (fun y ↦ G y + far y)| ≤
-      B.scalar.strainLinear k + a ^ 2 * B.scalar.strainNonlinear k := by
-    refine abs_strainPairing_le_of_split hG' hI.transport hI.pairing hI.kernel
+      a ^ 2 * (B.scalar.strainLinear k + B.scalar.strainNonlinear k) := by
+    refine abs_strainPairing_le_of_joint_envelope hG' hI.transport hI.pairing hI.kernel
       (fun y hy ↦ ?_) hibp
       (fun y hy ↦ FrozenProfile.abs_forcingIntegrand_one_le (bf := B.forcing.relax a)
         (W₁ := W') C.residual C.velocityRemainder (W₀ := ⟨(S.remainder t).omega, 0, 0⟩) rfl hE₃
         hS.odd hS.stream hk hy (hη y hy) (hξ y hy) (hD y hy))
-      (C.strain.linear_aemeasurable k) (C.strain.linear_le k)
-      (C.strain.nonlinear_relax_le C.residual C.forcing_nonneg ha k)
-      (FrozenProfile.strain_mul_pairing_le hstrain hγ) (C.strain.strainLinear_nonneg k)
-      (mul_nonneg (sq_nonneg a) (C.strain.strainNonlinear_nonneg k))
+      (C.strain.joint_relax_le C.residual C.forcing_nonneg C.strainFreeRatio_nonneg ha k)
+      (FrozenProfile.strain_mul_pairing_le hstrain hγ)
+      (mul_nonneg (sq_nonneg a) (C.strain.strainTotal_nonneg k))
     simp only [G, far]
     rw [P.strainForcing_one_eq D.approx hS hy]
     simp only [Fin.castSucc_one, PerturbationState.component_one, W']
@@ -598,7 +596,7 @@ theorem IsBootstrapTime.integrableOn_farCoupling_and_le (hP : P.Spec) (C : Certi
 
 /-- **The Euler strain forcing is the comparison plus the Boussinesq strain forcing**:
 `G^E_j = (∂ₜ⁺W₁ⱼ - T^B_j) + G^B_j`, with `T^B` the right side and `G^B` the strain forcing of the
-modified system (5.103) at the Euler state, for any streams `ψ₁` and `ψ`. -/
+modified system (5.104) at the Euler state, for any streams `ψ₁` and `ψ`. -/
 theorem strainForcing_eq_add (j : Fin 2) (ψ₁ ψ : ℝ^2 → ℝ) :
     S.strainForcing P D χ ν j t = fun x ↦
       ((S.remainderDeriv P D χ ν t).component j.castSucc x -
@@ -638,7 +636,7 @@ theorem IsSupportedHistory.integrableOn_strainForcing (h : S.IsSupportedHistory 
 /-- **The strain pairing of an Euler strain forcing** at a bootstrap time of `(0, T₀)`: for the
 weight `q_k` and the component `j` of the strain functional `k`, with the coefficients within
 `a c_m E_*`, half-plane streams `ψ₁`, `ψ`, the regularity of the Boussinesq form and a bound `K'` of
-the pairing of `∂ₜ⁺W₁ⱼ - T^B_j`, the pairing of `G^E_j` is within `Γ_k + a² N_k + K'` plus the far
+the pairing of `∂ₜ⁺W₁ⱼ - T^B_j`, the pairing of `G^E_j` is within `a² (Γ_k + N_k) + K'` plus the far
 tail of `ξ₁` (for `η`). Since `G^E_j = (∂ₜ⁺W₁ⱼ - T^B_j) + G^B_j` and the pairings of `G^E_j` and
 `G^B_j` converge, the pairing splits. -/
 theorem IsBootstrapTime.abs_strainPairing_strainForcing_le (hP : P.Spec) (C : Certificates P D B)
@@ -660,7 +658,7 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_le (hP : P.Spec) (C : Ce
     {Cv Mg : ℝ} (hCv : ∀ x ∈ upperHalfPlane, |P.numericalVelocityDeriv 0 1 x| ≤ Cv)
     (hMg : ∀ j, ∀ x ∈ quadrant, B.forcing.strainFreeGradient j x ≤ Mg) :
     4 / Real.pi * |strainPairing (strainCutoff k) (S.strainForcing P D χ ν j t)| ≤
-      B.scalar.strainLinear k + a ^ 2 * B.scalar.strainNonlinear k + K' +
+      a ^ 2 * (B.scalar.strainLinear k + B.scalar.strainNonlinear k) + K' +
         4 / Real.pi * ((Cv + a * Mg) * energyThreshold / decayCoeff 2 4 * 3 ^ (29 / 14 : ℝ) *
           (∫ y : ℝ^2, (1 + ‖y‖) ^ (-(29 / 14) : ℝ)) * (ν / 2) ^ (-(1 / 14) : ℝ)) := by
   have hS := ht.history.toIsSupportedHistory
@@ -703,7 +701,7 @@ theorem IsBootstrapTime.abs_strainPairing_strainForcing_le (hP : P.Spec) (C : Ce
         (Metric.ball (0 : ℝ^2) (ν / 2))ᶜ.indicator (S.remainder t).xi y)| :=
     mul_nonneg hpi (integral_nonneg fun y ↦ abs_nonneg _)
   have hBous : 4 / Real.pi * |strainPairing (strainCutoff k) GB| ≤
-      B.scalar.strainLinear k + a ^ 2 * B.scalar.strainNonlinear k +
+      a ^ 2 * (B.scalar.strainLinear k + B.scalar.strainNonlinear k) +
         4 / Real.pi * ((Cv + a * Mg) * energyThreshold / decayCoeff 2 4 * 3 ^ (29 / 14 : ℝ) *
           (∫ y : ℝ^2, (1 + ‖y‖) ^ (-(29 / 14) : ℝ)) * (ν / 2) ^ (-(1 / 14) : ℝ)) := by
     obtain rfl | rfl | rfl | rfl : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by fin_cases k <;> simp
@@ -930,10 +928,10 @@ private theorem sq_mul_le_add_of_le {N μ M K δ : ℝ} (hN0 : 0 ≤ N) (hN : N 
 
 /-- The final bookkeeping of the strain bounds: the comparison and the tail, both at most a
 multiple of `σ`, and the relaxation cost fit in `μ K σ` for `μ ≥ 15`. -/
-private theorem strain_bookkeeping {Γ N μ M K₁ δ σ Kc T e₁ e₂ e₃ : ℝ} (hμ : 15 ≤ μ)
+private theorem strain_bookkeeping {N μ M K₁ δ σ Kc T e₁ e₂ e₃ : ℝ} (hμ : 15 ≤ μ)
     (hM : 0 ≤ M) (hK₁ : 0 ≤ K₁) (hδσ : δ ≤ σ) (hσ : 0 ≤ σ) (hKc : 0 ≤ Kc) (hT : 0 ≤ T)
     (h₁ : e₁ ≤ N + μ * ((2 * K₁ + K₁ ^ 2) * M * δ)) (h₂ : e₂ ≤ Kc * σ) (h₃ : e₃ ≤ T * σ) :
-    Γ + e₁ + e₂ + e₃ ≤ Γ + N + μ * (((2 * K₁ + K₁ ^ 2) * M + (Kc + T) / 15) * σ) := by
+    e₁ + e₂ + e₃ ≤ N + μ * (((2 * K₁ + K₁ ^ 2) * M + (Kc + T) / 15) * σ) := by
   have hA : 0 ≤ (2 * K₁ + K₁ ^ 2) * M := by positivity
   have hB : 0 ≤ (Kc + T) / 15 * σ := by positivity
   have h4 : μ * ((2 * K₁ + K₁ ^ 2) * M * δ) ≤ μ * ((2 * K₁ + K₁ ^ 2) * M * σ) :=
@@ -956,10 +954,10 @@ private theorem strain_bookkeeping {Γ N μ M K₁ δ σ Kc T e₁ e₂ e₃ : �
   of the Boussinesq forcing `G^B`, and the other conditions of `FrozenProfile.IsStrainRegular` hold
   (`SplitHistory.IsSupportedHistory.isStrainRegular`).
 
-The pairing of `G^E` is that of `G^B` up to `hcmp`; `G^B` is within `Γ_k + q² N_k` with
+The pairing of `G^E` is that of `G^B` up to `hcmp`; `G^B` is within `q² (Γ_k + N_k)` with
 `q = 1 + K₁ δ` (`SplitHistory.IsBootstrapTime.abs_strainPairing_strainForcing_le`), the far tail
-of `ξ₁` costs `C ν^{-1/14}`, and `(q² - 1) N_k ≤ (2 K₁ + K₁²) δ μ_k M`
-(`Certificates.strainNonlinear_le_mul_budgetBound`). All errors are at most `μ_k K (δ + ν^{-γ})`,
+of `ξ₁` costs `C ν^{-1/14}`, and `(q² - 1) (Γ_k + N_k) ≤ (2 K₁ + K₁²) δ μ_k M`
+(`FrozenProfile.strainTotal_le_mul_budgetBound`). All errors are at most `μ_k K (δ + ν^{-γ})`,
 since `μ_k ≥ 15`. With this theorem the strain scalars of the Euler energy are estimated with
 the Boussinesq budgets. -/
 theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ}
@@ -986,7 +984,7 @@ theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : 
     ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ StrainForcingBounds P D B χ ν₂ K ν₁ γ := by
   obtain ⟨K₁, ν₁', hK₁, hν₁', hK⟩ := exists_abs_coefficient_le_mul hP C (χ := χ) (ν₂ := ν₂)
   obtain ⟨Cv, hCv0, hCv⟩ := hP.exists_abs_numericalVelocityDeriv_zero_one_le
-  obtain ⟨Mg, hMg⟩ := C.exists_strainFreeGradient_le
+  obtain ⟨Mg, hMg⟩ := C.exists_strainFreeGradient_le hP
   set Mg' := max Mg 0 with hMg'def
   have hMg' : ∀ j, ∀ x ∈ quadrant, B.forcing.strainFreeGradient j x ≤ Mg' := fun j x hx ↦
     (hMg j x hx).trans (le_max_left _ _)
@@ -1006,7 +1004,7 @@ theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : 
   set L := B.spaceTime.support with hLdef
   set ν₁ := max (max ν₁' νc) (max 1 (4 * |L| + 1)) with hν₁def
   have hν₁1 : 1 ≤ ν₁ := (le_max_left _ _).trans (le_max_right _ _)
-  obtain ⟨hN0, hN1, hN3, hN2⟩ := C.strainNonlinear_le_mul_budgetBound
+  obtain ⟨hN0, hN1, hN3, hN2⟩ := P.strainTotal_le_mul_budgetBound D B
   rw [← hMdef] at hN0 hN1 hN3 hN2
   have hNode := C.strainFiniteRank_nonneg
   have hle₁ : ν₁' ≤ ν₁ := (le_max_left _ _).trans (le_max_left _ _)
@@ -1021,7 +1019,8 @@ theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : 
   -- the bound at one time, for every strain functional
   have key : ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ S : SplitHistory,
       S.IsBootstrapHistory P D χ ν ν₂ δ → ∀ t ∈ Ioo 0 S.horizon, S.IsInnerPremise P B χ ν t →
-      ∀ (k : Fin 4) (μ : ℝ), 15 ≤ μ → B.scalar.strainNonlinear k ≤ μ * M →
+      ∀ (k : Fin 4) (μ : ℝ), 15 ≤ μ →
+        B.scalar.strainLinear k + B.scalar.strainNonlinear k ≤ μ * M →
         4 / Real.pi * |strainPairing (strainCutoff k)
           (S.strainForcing P D χ ν (strainComponent k) t)| ≤
           B.scalar.strainLinear k + B.scalar.strainNonlinear k + μ * (K * (δ + ν ^ (-γ))) := by
@@ -1071,7 +1070,7 @@ theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : 
     have hνγ : 0 ≤ ν ^ (-γ) := (Real.rpow_pos_of_pos hν0 _).le
     have hδσ : δ ≤ δ + ν ^ (-γ) := le_add_of_nonneg_right hνγ
     have hσ0 : 0 ≤ δ + ν ^ (-γ) := add_nonneg hδ0.le hνγ
-    have e1 := sq_mul_le_add_of_le (C.strain.strainNonlinear_nonneg k) hNk hK₁ hδ0.le hδ1
+    have e1 := sq_mul_le_add_of_le (C.strain.strainTotal_nonneg k) hNk hK₁ hδ0.le hδ1
     have hrp : (ν / 2) ^ (-(1 / 14) : ℝ) ≤ 2 ^ (1 / 14 : ℝ) * ν ^ (-γ) := by
       rw [Real.div_rpow hν0.le (by norm_num), Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2),
         div_inv_eq_mul, mul_comm]
@@ -1091,7 +1090,7 @@ theorem exists_strainForcingBounds (hP : P.Spec) (C : Certificates P D B) {χ : 
             gcongr
         _ = T * ν ^ (-γ) := by rw [hTdef]; ring
         _ ≤ T * (δ + ν ^ (-γ)) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hδ0.le) hT0
-    have := strain_bookkeeping (Γ := B.scalar.strainLinear k) hμ hM hK₁ hδσ hσ0 hKc hT0 e1
+    have := strain_bookkeeping hμ hM hK₁ hδσ hσ0 hKc hT0 e1
       le_rfl htail
     calc _ ≤ _ := hmain
       _ ≤ _ := this

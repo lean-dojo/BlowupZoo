@@ -11,6 +11,7 @@ public import EulerBlowup.Boundary.Stability.ResidualJets
 public import BoussinesqBlowup.Boundary.FiniteRank.Operator
 public import BoussinesqBlowup.Boundary.FiniteRank.Regularity
 public import BoussinesqBlowup.Boundary.Stream.QuadraticVanishing
+import BoussinesqBlowup.Boundary.Stream.ProfileStream
 
 /-!
 # The jet identity of the residual and of the operators on the finite-rank part
@@ -53,10 +54,8 @@ and beyond the box of the modes, so the identity applies to `G = Ŵ₂`.
 * `residualJetIdentity_of_certificates`: the proposition `ResidualJetIdentity` for every
   threshold `ν₁ > 0`, that is the identity for `G = Ŵ₂` on the horizon of every supported history
   (all profiles with `P.Spec`, all data and budgets with the bundle).
-* `Certificates.isQuadraticJetState_duhamelSum` and
-  `Certificates.duhamelSum_component_eq_zero_of_lt_norm`: a Duhamel sum of the modes is a
-  quadratic jet state and vanishes on the closed upper half-plane outside the disc of radius
-  `2 max(L, 0) + 1` (all data with the bundle, all continuous coefficients).
+* `Certificates.isQuadraticJetState_duhamelSum`: a Duhamel sum of the modes is a quadratic jet
+  state (all data with the bundle, all continuous coefficients).
 * `IsHalfPlaneStream.isJetStream_of_eq_zero`: a half-plane stream of a `C³` odd vorticity with
   bounded support is a jet stream; `FrozenProfile.Spec.xxDerivAtOrigin_state_xi`:
   `ξ̄_xx(0) = η̄_xy(0)` for the profile.
@@ -69,8 +68,8 @@ turns the identity into the estimate `C₃ (δ + ν^{-γ})` of the jet differenc
 `exists_modifiedEnergy₄_lt_of_certificates` (`NonlinearStability.lean`) and
 `exists_closing_of_certificates` (`Closing.lean`) apply `residualJetIdentity_of_certificates`.
 `FiniteRankComparison.lean`, `ForcingComparison.lean` and `SplitConstruction.lean` use the two
-identities and the properties of the Duhamel sums; the support statement is used by about ten
-modules of this folder.
+identities and the properties of the Duhamel sums. The support statement
+`Certificates.duhamelSum_component_eq_zero_of_lt_norm` is in `FiniteRankVorticity.lean`.
 
 ## What stays open
 
@@ -402,19 +401,6 @@ theorem _root_.Boussinesq.BoundaryBlowup.Certificates.isQuadraticJetState_duhame
           fun m τ hτ ↦ (C.spaceTime.even m τ hτ).2 x hx0 (le_of_lt hx)⟩
       tendsto_omega_x := htend 0
       tendsto_eta_x := htend 1 }
-
-/-- **A Duhamel sum of the modes vanishes beyond the box of the modes**: on the closed upper
-half-plane its components vanish outside the disc of radius `2 max(L, 0) + 1`, `L` the support
-budget of the modes, for any coefficients. -/
-theorem _root_.Boussinesq.BoundaryBlowup.Certificates.duhamelSum_component_eq_zero_of_lt_norm
-    (C : Certificates P D B) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t) (j : Fin 3) {x : ℝ^2}
-    (hx : 0 ≤ x 1) (hxL : 2 * max B.spaceTime.support 0 + 1 < ‖x‖) :
-    (D.duhamelSum a t).component j x = 0 :=
-  FiniteRankData.duhamelSum_component_eq_zero
-    (fun m τ j z hτ hz hzL ↦ C.spaceTime.support.2 m τ j z hτ hz hzL) ht j hx
-    (lt_abs_or_lt_of_two_mul_lt_norm hx (by
-      have := le_max_left B.spaceTime.support 0
-      linarith))
 
 /-! ### The identity on the horizon of a supported history -/
 

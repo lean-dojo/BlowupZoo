@@ -97,7 +97,7 @@ modulus of continuity of the energy is proved.
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (6.74), (6.75), Lemma 4.7 and
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (6.74), (6.75), Lemma 4.7 and
   Section 6.5.
 -/
 

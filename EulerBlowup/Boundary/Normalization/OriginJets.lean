@@ -114,7 +114,7 @@ section Calculus
 
 /-- Two functions differentiable at `x` that agree near `x` on the line through `x` in the
 direction `eᵢ` have the same partial derivative `∂ᵢ` at `x`. -/
-private theorem partialDeriv_eq_of_eventuallyEq_line {f g : ℝ^2 → ℝ} {i : Fin 2} {x : ℝ^2}
+theorem partialDeriv_eq_of_eventuallyEq_line {f g : ℝ^2 → ℝ} {i : Fin 2} {x : ℝ^2}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x)
     (h : ∀ᶠ s : ℝ in 𝓝 0, f (x + s • EuclideanSpace.single i (1 : ℝ)) =
       g (x + s • EuclideanSpace.single i (1 : ℝ))) :

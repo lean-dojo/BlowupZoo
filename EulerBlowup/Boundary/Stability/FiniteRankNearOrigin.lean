@@ -70,8 +70,8 @@ components and the second ones for the jet remainders `hⱼ = Ŵ₂ⱼ - D²ⱼ�
   profiles with `P.Spec`, all data and budgets with the bundle, all bootstrap histories; the
   constants exist and are chosen before `ν`, `δ`, the history and the time).
 * `exists_abs_nonlinearRange_le`: the diagonal components `f_{χ,j}` of the ranges of the
-  nonlinear modes and their first derivatives are bounded on every disc (the three ranges of
-  the nonlinear modes; the constant is not computed).
+  nonlinear modes and their first derivatives are bounded on every disc (the ranges of the three
+  jet directions, which make up the two nonlinear modes; the constant is not computed).
 
 ## Relations
 
@@ -101,16 +101,15 @@ uses it for `∂₁h`; no other module uses these two lemmas or `partialDeriv_on
 ## What stays open
 
 `P.Spec` and the bundle `Certificates P D B` are hypotheses. This module uses directly the
-symmetry of the modes (fields of `SpaceTimeSpec`) and the field `nonlinearMode_le` of the scalar
-inequalities (`NumericalBounds.scalar`), which bounds the coefficients `γ_k` of the bootstrap
-premise by the printed ones; the rest of the bundle enters through the theorems named above.
+symmetry of the modes (fields of `SpaceTimeSpec`); the rest of the bundle enters through the
+theorems named above.
 The constants `K` and `ν₁` are not computed, and `K` depends on `R`. The bounds hold inside a
 fixed radius only.
 
 ## References
 
 * J. Chen and T. Y. Hou, *Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler
-  equations with smooth data I: Analysis*, arXiv:2210.07191v4, (4.22), (6.92), Section 6.4.9.
+  equations with smooth data I: Analysis*, arXiv:2210.07191, (4.22), (6.92), Section 6.4.9.
 -/
 
 @[expose] public noncomputable section
@@ -345,13 +344,10 @@ theorem SplitHistory.exists_finiteRankPart_jet_le (hP : P.Spec) (C : Certificate
   have hν₁ν : ν₁ ≤ ν := (le_max_left _ _).trans hν
   have hδ₁ : δ ≤ ν₁⁻¹ := hδ.trans (inv_anti₀ (by linarith) (le_max_left _ _))
   have hS := ht.history.toIsSupportedHistory
-  -- on `[0, t)` the nonlinear modes are below `(5, 10, 10)_k μ₆ E_*`: `γ_k ≤ (5, 10, 10)_k μ₆`
-  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
-    intro s hs k
-    refine (ht.nonlinear_lt s (Ico_subset_Icc_self hs) k).trans_le ?_
-    have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-    have h := mul_le_mul_of_nonneg_right (C.scalar.nonlinearMode_le k) hE0
-    simpa [nonlinearModeBound] using h
+  -- on `[0, t)` the nonlinear modes are below `γ_k E_*`
+  have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| <
+      B.scalar.nonlinearModeBound k :=
+    fun s hs k ↦ ht.nonlinear_lt s (Ico_subset_Icc_self hs) k
   have hbd := fun j ↦ hreg ν hν₁ν δ hδ₁ S hS t ht.mem ht.energy_lt hmode j
   set G := S.finiteRankPart P D χ ν t with hG
   have hcoef := hS.split.continuousOn_coefficient_Icc ht.mem
